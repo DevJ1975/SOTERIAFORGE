@@ -23,7 +23,9 @@ describe('Storefront AppComponent', () => {
     const text = fixture.nativeElement.textContent;
     expect(text).toContain('Soteria Forge');
     expect(text).not.toContain('Assurance');
-    expect(fixture.nativeElement.querySelector('.store-header__brand img').alt).toBe('Soteria Forge');
+    expect(fixture.nativeElement.querySelector('.store-header__brand img').alt).toBe(
+      'Soteria Forge',
+    );
     expect(text).toContain('Catalog');
   });
 
