@@ -142,5 +142,5 @@ pre-deploy step already does) so the runtime role can use the new OAuth tables.
 
 - **Direct file upload from the assistant.** Files arrive by `forge_import_media`
   or through the admin app's upload.
-- **Frontend deploys** (Vercel) aren't covered by the release tools; they act on
+- **Frontend deploys** (the Railway learner, admin, superadmin and storefront services) aren't covered by the release tools; they act on
   the API service.

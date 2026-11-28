@@ -7,7 +7,7 @@ import { environmentFile } from './forge-env.mjs';
 const parse = (contents) =>
   JSON.parse(contents.slice(contents.indexOf('= {') + 2).replace(/;\s*$/, ''));
 
-test('writes the API and root domain when FORGE_API_BASE_URL is set, off Vercel', () => {
+test('writes the API and root domain when FORGE_API_BASE_URL is set', () => {
   const result = environmentFile('learner', {
     FORGE_API_BASE_URL: ' https://api.staging.soteriaforge.com/// ',
     FORGE_ROOT_DOMAIN: 'staging.soteriaforge.com',
@@ -26,13 +26,9 @@ test('defaults the root domain', () => {
   assert.equal(parse(result.contents).rootDomain, 'soteriaforge.com');
 });
 
-test('keeps the committed file when nothing is set off Vercel', () => {
+test('keeps the committed file when nothing is set', () => {
   assert.equal(environmentFile('learner', {}), null);
   assert.equal(environmentFile('learner', { FORGE_API_BASE_URL: '   ' }), null);
-});
-
-test('fails the build on Vercel without an API URL', () => {
-  assert.throws(() => environmentFile('learner', { VERCEL: '1' }), /FORGE_API_BASE_URL/);
 });
 
 test('rejects an API URL without a scheme', () => {

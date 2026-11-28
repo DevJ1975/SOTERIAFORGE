@@ -18,12 +18,10 @@ is authored by Claude through MCP (see `docs/forge-mcp.md`).
 - [ ] **Connect Claude to staging** (`docs/forge-mcp.md` → Connect) and author one real
       draft course end to end. The OAuth flow is tested in-process, not yet against
       claude.ai.
-- [ ] **Set `FORGE_API_BASE_URL`** on the Vercel `soteriaforge` project (the Django API's
-      public URL, e.g. `https://api-staging-12cc.up.railway.app`). Without it the
-      learner build fails by design. Firebase variables are no longer needed.
-- [ ] **Set `AUTH_COOKIE_SAMESITE=None`** on the API if the frontend runs on a different
-      site than the API (e.g. `*.vercel.app` previews). Keep the default `Lax` when both
-      are under `*.soteriaforge.com`.
+- [ ] **Disconnect the Vercel projects** `soteriaforge` and `backend` from this repo
+      (Vercel → Settings → Git). The frontends run on Railway; until then
+      `vercel.json` and `backend/vercel.json` keep them from building. Then delete both
+      files.
 - [ ] **Configure email** for password-reset and invite links on the API: `EMAIL_BACKEND`
       (SMTP), `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`,
       `DEFAULT_FROM_EMAIL`. Until then emails only print to the server log.

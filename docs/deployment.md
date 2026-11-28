@@ -65,10 +65,12 @@ set in Railway).
   superadmin; `APP` selects the app) and `docker/storefront.Dockerfile`.
 - **Frontend environment**: `FORGE_API_BASE_URL` (the API's public URL) is a build
   variable on each frontend service. `scripts/forge-env.mjs` writes it into
-  `apps/<app>/src/environments/environment.ts` at build time. `vercel.json` still
-  works for the learner app and fails the build when it is missing. `FORGE_ROOT_DOMAIN` is optional (default `soteriaforge.com`). If the
-  frontend runs on a different site than the API (for example `*.vercel.app`
-  previews), also set `AUTH_COOKIE_SAMESITE=None` on the API.
+  `apps/<app>/src/environments/environment.ts` at build time. `FORGE_ROOT_DOMAIN`
+  is optional (default `soteriaforge.com`). The frontends and the API share one site
+  (`*.<root>`), so the refresh cookie stays `SameSite=Lax`.
+- **Vercel is not used.** Every frontend is a Railway service. `vercel.json` (and
+  `backend/vercel.json`) only switch off Git deploys for the Vercel projects that were
+  connected to this repo; delete them once those projects are disconnected.
 
 ## CI/CD
 
