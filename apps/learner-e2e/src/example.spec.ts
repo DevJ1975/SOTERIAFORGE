@@ -22,8 +22,9 @@ test.describe('Learner App – unauthenticated smoke tests', () => {
     await page.goto('/');
 
     // Allow time for any client-side redirect guard to run
-    await page.waitForURL('**/login', { timeout: 10_000 });
+    await page.waitForURL((url) => url.pathname === '/login', { timeout: 10_000 });
 
-    expect(page.url()).toContain('/login');
+    // The guard remembers where the learner was going.
+    expect(new URL(page.url()).searchParams.get('returnUrl')).toBe('/');
   });
 });
