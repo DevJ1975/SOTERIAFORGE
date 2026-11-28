@@ -2,9 +2,12 @@
 
 ## Backend (Django API)
 
-- **Structured logging** via the standard `logging` module to stdout, collected by
-  Railway logs. Privileged endpoints log actor, tenant, and outcome; sensitive
-  values are never logged.
+- **Logging**: plain-text lines from the standard `logging` module to stdout,
+  collected by Railway logs (`LOGGING` in `backend/forge/settings.py`). Log calls
+  carry IDs and error types, not emails, passwords or tokens. Not yet done: JSON
+  format, a request ID per line, and redaction of the one-time cmi5 fetch secret
+  and launch token that uvicorn's access log records in URL paths.
+- **Who did what** is recorded in the audit log (below), not in operational logs.
 - **Error reporting**: uncaught errors go to Sentry when `SENTRY_DSN` is set; DRF
   returns typed error bodies (`{"detail": ...}`) to clients.
 - **Audit trail**: privileged actions also append to the immutable audit log
@@ -23,7 +26,7 @@
 ## Dashboards & alerting (deployment-time)
 
 - Railway metrics and Sentry dashboards: API latency/error rate, Postgres
-  connections and slow queries, Redis memory.
+  connections and slow queries.
 - Alerts: API error-rate and latency thresholds, failed deploys, repeated
   authentication lockouts, budget overruns.
 
@@ -31,7 +34,7 @@
 
 | Concern                                | In repo    | Deployment-time             |
 | -------------------------------------- | ---------- | --------------------------- |
-| Structured API logging                 | ✅ pattern | log-based metrics/alerts    |
+| API logging (plain text; JSON planned) | partial    | log-based metrics/alerts    |
 | Client `ErrorHandler` + sink interface | ✅         | Sentry sink + DSN           |
 | Perf budgets in CI                     | ✅         | —                           |
 | Dashboards & alerts                    | documented | created in Railway / Sentry |
