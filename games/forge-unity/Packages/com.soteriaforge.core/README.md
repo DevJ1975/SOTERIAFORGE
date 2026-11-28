@@ -48,4 +48,17 @@ replayed does. A statement is limited to 64 KB, about 1,500 logged steps.
 Statements are sent one at a time, in order. A network failure or a 5xx is
 retried with backoff; a 4xx other than 401/403 drops that statement and logs why;
 401/403 means the launch has ended and the learner must reopen the lesson.
-The queue is in memory: statements still unsent when the page closes are lost.
+The queue is in memory. In a WebGL build the page also holds the statements not yet
+delivered, plus `terminated`, and sends them in one `fetch` with `keepalive` when the
+page closes (`Plugins/WebGL/ForgeLesson.jslib`). The browser finishes that request after
+the page is gone. `terminated` keeps one id, so if both copies arrive the server keeps
+one. A batch over 60 KB (a very long action log) isn't sent that way. Nothing can be
+sent by a later launch: the token is one-time, and a new launch revokes the session.
+
+## Relaunch in place
+
+A WebGL build tells its host it can start a new attempt without reloading
+(`{type: 'forge:ready', payload: {relaunch: true}}`). The learner app's launcher then
+posts a fresh launch of the same lesson as `{type: 'forge:relaunch', url}`. `ForgeLesson`
+accepts it only from the parent window, and only for the same page and `run`. It starts
+a new session and raises `Relaunched`, where the game resets its run.

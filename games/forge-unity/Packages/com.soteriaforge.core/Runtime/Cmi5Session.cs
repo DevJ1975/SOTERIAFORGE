@@ -57,6 +57,21 @@ namespace SoteriaForge.Core
         private Task _pump = Task.CompletedTask;
         private bool _completed;
         private bool _judged;
+        // `terminated` gets its id once, so the copy sent as a page closes and the one sent
+        // normally are the same statement: the server keeps one.
+        private JObject _terminated;
+
+        /// <summary>A statement batch is at most this many statements (the server's limit).</summary>
+        public const int MaxBatch = 50;
+
+        /// <summary>
+        /// A browser sends at most 64 KiB in a request that outlives its page (fetch
+        /// keepalive); a batch larger than this is not offered for unload.
+        /// </summary>
+        public const int MaxUnloadBytes = 60_000;
+
+        /// <summary>Changes whenever the unload batch would change (a statement queued or delivered).</summary>
+        public int Revision { get; private set; }
         private string _actionLogKey = ActionLogExtension;
 
         public SessionState State { get; private set; } = SessionState.NotStarted;
@@ -184,9 +199,59 @@ namespace SoteriaForge.Core
                 await _pump;
                 return;
             }
-            Enqueue(Adl + "terminated", "terminated", null, null);
+            _queue.Add(TerminatedStatement());
+            Revision++;
             Set(SessionState.Terminated);
+            if (_pump.IsCompleted) _pump = PumpAsync();
             await _pump;
+        }
+
+        /// <summary>The statements endpoint, for a request sent as the page closes.</summary>
+        public string StatementsUrl => _launch.Endpoint + "statements";
+
+        /// <summary>The headers that request needs; empty before the token is fetched.</summary>
+        public IReadOnlyDictionary<string, string> Headers =>
+            _headers ?? new Dictionary<string, string>();
+
+        /// <summary>
+        /// What to send if the page closes now: every statement not yet delivered, then
+        /// `terminated`, as one batch. Null when there is nothing to send (no token, the
+        /// session is over and drained, or the batch is too large for a closing page).
+        /// A statement in flight is included; if it also arrives on its own, the server
+        /// treats the repeat as a no-op.
+        /// </summary>
+        public string UnloadBatch()
+        {
+            if (_headers == null || State == SessionState.Ended) return null;
+            var batch = new JArray();
+            foreach (var statement in _queue)
+            {
+                if (batch.Count >= MaxBatch - 1) break;
+                batch.Add(statement);
+            }
+            var terminated = TerminatedStatement();
+            if (!ContainsId(batch, (string)terminated["id"]))
+            {
+                if (State == SessionState.Terminated && batch.Count == 0) return null;
+                batch.Add(terminated);
+            }
+            var json = batch.ToString(Formatting.None);
+            return json.Length <= MaxUnloadBytes ? json : null;
+        }
+
+        private JObject TerminatedStatement()
+        {
+            if (_terminated == null) _terminated = Statement(Adl + "terminated", "terminated", null, null);
+            return _terminated;
+        }
+
+        private static bool ContainsId(JArray batch, string id)
+        {
+            foreach (var statement in batch)
+            {
+                if ((string)statement["id"] == id) return true;
+            }
+            return false;
         }
 
         /// <summary>Waits until every queued statement is delivered or dropped.</summary>
@@ -221,6 +286,13 @@ namespace SoteriaForge.Core
 
         private void Enqueue(string verb, string display, string objectId, JObject result)
         {
+            _queue.Add(Statement(verb, display, objectId, result));
+            Revision++;
+            if (_pump.IsCompleted) _pump = PumpAsync();
+        }
+
+        private JObject Statement(string verb, string display, string objectId, JObject result)
+        {
             var statement = new JObject
             {
                 ["id"] = Guid.NewGuid().ToString(),
@@ -240,8 +312,7 @@ namespace SoteriaForge.Core
                 ["timestamp"] = _now().ToString("o", CultureInfo.InvariantCulture),
             };
             if (result != null) statement["result"] = result;
-            _queue.Add(statement);
-            if (_pump.IsCompleted) _pump = PumpAsync();
+            return statement;
         }
 
         /// <summary>
@@ -263,6 +334,7 @@ namespace SoteriaForge.Core
                 if (response.Ok)
                 {
                     _queue.RemoveAt(0);
+                    Revision++;
                     attempt = 0;
                 }
                 else if (response.Status == 401 || response.Status == 403)
@@ -281,6 +353,7 @@ namespace SoteriaForge.Core
                     // Rejected for good (400 invalid, 409 out of order): resending cannot help.
                     _log($"Statement dropped ({response.Status}): {response.Body}");
                     _queue.RemoveAt(0);
+                    Revision++;
                     attempt = 0;
                 }
             }

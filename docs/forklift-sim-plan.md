@@ -206,12 +206,16 @@ Rough estimates for one developer, excluding the alternative-path video producti
 > shows it when the run ends (`assurance-au-debrief`, `libs/standards`): verdict, reasons,
 > timeline, and the skills behind the mistakes. The content iframe may use gamepads,
 > autoplay and fullscreen. Tested in the backend and the library, and the learner app
-> builds. Not yet looked at in a browser. **Correction to the outbox item below:** a
+> builds. Not yet looked at in a browser. **Also built:** Try again relaunches in place
+> (`forge:relaunch`, no reload of the 50 MB build), and a closing page sends what is
+> still queued plus `terminated` with `fetch` keepalive. Both verified end to end: a
+> relaunch started a new session with no iframe navigation, and a page left mid-run
+> still delivered its violation and `terminated`. **Correction to the outbox item below:** a
 > closed tab's statements can't be sent later. The fetch token is one-time and a new
 > launch revokes the old session, so the next launch can't post them. What can be done:
 > send `terminated` with `fetch(..., {keepalive: true})` on `pagehide`, and keep retrying
-> transient failures while the tab is open (already the case). Not started: relaunch
-> without reload, lesson gating, the waiver, the native quiz, the course seed, hosting.
+> transient failures while the tab is open (already the case). Not started: lesson
+> gating, the waiver, the native quiz, the course seed, hosting.
 
 - **Debrief lesson type:** reads the cmi5 session for the previous lesson and renders
   the timeline, skill card and reflection.

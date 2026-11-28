@@ -138,6 +138,29 @@ describe('ManagedCmi5PlayerComponent', () => {
     expect(debrief?.textContent).toContain('Tried to move with the seat belt off');
   });
 
+  it('tries again with a fresh launch and keeps the content on the page', async () => {
+    await open();
+    api.cmi5Session.mockResolvedValue(session({ success: false, terminated: true, active: false }));
+    await tick();
+    const before = el().querySelector('assurance-cmi5-launcher');
+    const retry = [...el().querySelectorAll('button')].find((b) =>
+      b.textContent?.includes('Try again'),
+    );
+    expect(retry).toBeTruthy();
+
+    const next = { ...launch, id: 'session-2', fetch: `${launch.fetch}-2` };
+    api.cmi5Launch.mockResolvedValue(next);
+    api.cmi5Session.mockResolvedValue(session({ id: 'session-2' }));
+    retry?.click();
+    await jest.advanceTimersByTimeAsync(0);
+    fixture.detectChanges();
+    expect(api.cmi5Launch).toHaveBeenCalledTimes(2);
+    expect(el().querySelector('assurance-cmi5-launcher')).toBe(before);
+    expect(el().querySelector('assurance-au-debrief')).toBeNull();
+    await tick();
+    expect(api.cmi5Session).toHaveBeenLastCalledWith('session-2');
+  });
+
   it('keeps polling after a failed poll and stops when destroyed', async () => {
     await open();
     api.cmi5Session.mockRejectedValueOnce(new Error('offline'));

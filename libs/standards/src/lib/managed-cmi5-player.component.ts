@@ -32,6 +32,13 @@ export const AU_POLL_MS = 3000;
   standalone: true,
   imports: [Cmi5LauncherComponent, AuDebriefComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: [
+    `
+      .au-retry {
+        margin-top: var(--sf-space-3);
+      }
+    `,
+  ],
   template: `
     @if (error()) {
       <p role="alert">{{ error() }}</p>
@@ -54,6 +61,14 @@ export const AU_POLL_MS = 3000;
       <p role="status">{{ status() }}</p>
       @if (debrief(); as d) {
         <assurance-au-debrief [session]="d" />
+        <button
+          type="button"
+          class="sf-btn sf-btn--secondary au-retry"
+          (click)="retry()"
+          [disabled]="launching()"
+        >
+          Try again
+        </button>
       }
     }
   `,
@@ -90,6 +105,35 @@ export class ManagedCmi5PlayerComponent {
     this.error.set('');
     this.status.set('');
     this.debrief.set(null);
+  }
+
+  /**
+   * A new attempt with a fresh launch. The content stays on the page: a launcher whose
+   * content supports it relaunches in place, so a large game isn't downloaded again.
+   */
+  protected async retry(): Promise<void> {
+    if (this.launching()) return;
+    this.generation++;
+    if (this.timer !== null) clearTimeout(this.timer);
+    this.timer = null;
+    const generation = this.generation;
+    this.reported = '';
+    this.debrief.set(null);
+    this.status.set('');
+    this.error.set('');
+    this.launching.set(true);
+    try {
+      const launch = await this.api.cmi5Launch(this.lessonId());
+      if (generation !== this.generation) return;
+      this.launch.set(launch);
+      this.schedule(launch.id, generation);
+    } catch (error) {
+      if (generation === this.generation) {
+        this.error.set(error instanceof Error ? error.message : 'Could not open this lesson.');
+      }
+    } finally {
+      if (generation === this.generation) this.launching.set(false);
+    }
   }
 
   protected async start(): Promise<void> {

@@ -25,6 +25,8 @@ namespace SoteriaForge.Core.Tests
             public XapiResponse State = new XapiResponse(200, "{\"moveOn\": \"CompletedOrPassed\"}");
             /// <summary>Responses for statement posts, in order; 200 once exhausted.</summary>
             public readonly Queue<XapiResponse> Statements = new Queue<XapiResponse>();
+            /// <summary>When set, statement posts wait on it: the statements stay queued.</summary>
+            public TaskCompletionSource<XapiResponse> Hold;
 
             public Task<XapiResponse> SendAsync(
                 string method, string url, string body, IReadOnlyDictionary<string, string> headers)
@@ -32,6 +34,7 @@ namespace SoteriaForge.Core.Tests
                 Calls.Add((method, url, body, headers));
                 if (url.Contains("/cmi5/fetch/")) return Task.FromResult(Fetch);
                 if (url.Contains("activities/state")) return Task.FromResult(State);
+                if (Hold != null) return Hold.Task;
                 return Task.FromResult(
                     Statements.Count > 0 ? Statements.Dequeue() : new XapiResponse(200, "[]"));
             }
@@ -284,6 +287,56 @@ namespace SoteriaForge.Core.Tests
             StringAssert.Contains("Open it again", session.EndReason);
             Assert.AreEqual(2, _transport.Sent.Count);
             Assert.AreEqual(1, session.Pending);
+        }
+
+        // --- closing the page (UnloadBatch) -------------------------------------------
+
+        [Test]
+        public void NothingToSendBeforeTheTokenOrAfterTheEnd()
+        {
+            Assert.IsNull(Session().UnloadBatch(), "no token yet");
+            var session = Started();
+            session.TerminateAsync().Wait();
+            Assert.AreEqual(SessionState.Terminated, session.State);
+            Assert.IsNull(session.UnloadBatch(), "terminated and delivered");
+        }
+
+        [Test]
+        public void TheUnloadBatchHoldsWhatIsUndeliveredThenTerminated()
+        {
+            _transport.Hold = new TaskCompletionSource<XapiResponse>();
+            var session = Started();
+            int before = session.Revision;
+            session.Passed(0.9f);
+            Assert.Greater(session.Revision, before, "a queued statement changes the batch");
+            var batch = JArray.Parse(session.UnloadBatch());
+            CollectionAssert.AreEqual(
+                new[] { Adl + "initialized", Adl + "passed", Adl + "terminated" },
+                batch.Select(s => (string)s["verb"]["id"]).ToArray());
+            Assert.AreEqual(Endpoint + "statements", session.StatementsUrl);
+            Assert.AreEqual("Basic dG9rZW4=", session.Headers["Authorization"]);
+        }
+
+        [Test]
+        public void TerminatedKeepsOneIdSoBothCopiesAreTheSameStatement()
+        {
+            _transport.Hold = new TaskCompletionSource<XapiResponse>();
+            var session = Started();
+            var offered = (string)JArray.Parse(session.UnloadBatch()).Last["id"];
+            _ = session.TerminateAsync();
+            var batch = JArray.Parse(session.UnloadBatch());
+            Assert.AreEqual(1, batch.Count(s => (string)s["verb"]["id"] == Adl + "terminated"));
+            Assert.AreEqual(offered, (string)batch.Last["id"]);
+        }
+
+        [Test]
+        public void ABatchTooLargeForAClosingPageIsNotOffered()
+        {
+            _transport.Hold = new TaskCompletionSource<XapiResponse>();
+            var session = Started();
+            var actions = Enumerable.Range(0, 4000).Select(i => new SimAction(i, "step-" + i)).ToList();
+            session.Passed(1f, actions);
+            Assert.IsNull(session.UnloadBatch());
         }
     }
 }
