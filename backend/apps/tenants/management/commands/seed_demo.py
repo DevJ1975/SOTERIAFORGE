@@ -15,14 +15,14 @@ from apps.gamification.badges import ensure_default_badges
 from apps.tenants import rls
 from apps.tenants.models import Tenant
 
-TENANT_ID = "lakewood"
+TENANT_ID = "demo"
 PASSWORD = "ForgeDemo!2026"  # noqa: S105  (dev-only; the command needs DEBUG)
 
 ACCOUNTS = [
     ("root@soteriaforge.test", "Platform Admin", Role.SUPERADMIN, None),
-    ("admin@lakewood.test", "Jamie Admin", Role.TENANT_ADMIN, TENANT_ID),
-    ("instructor@lakewood.test", "Ira Instructor", Role.INSTRUCTOR, TENANT_ID),
-    ("learner@lakewood.test", "Lee Learner", Role.LEARNER, TENANT_ID),
+    ("admin@demo.test", "Jamie Admin", Role.TENANT_ADMIN, TENANT_ID),
+    ("instructor@demo.test", "Ira Instructor", Role.INSTRUCTOR, TENANT_ID),
+    ("learner@demo.test", "Lee Learner", Role.LEARNER, TENANT_ID),
 ]
 
 
@@ -35,7 +35,7 @@ class Command(BaseCommand):
         with rls.bypass():
             tenant, _ = Tenant.objects.get_or_create(
                 id=TENANT_ID,
-                defaults={"name": "Lakewood University", "status": Tenant.Status.ACTIVE},
+                defaults={"name": "Soteria Forge Demo", "status": Tenant.Status.ACTIVE},
             )
             for email, name, role, tenant_id in ACCOUNTS:
                 member, _ = Member.objects.get_or_create(
