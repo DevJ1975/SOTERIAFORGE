@@ -35,7 +35,7 @@ def log(steps):
 
 def test_the_server_scores_the_log_itself():
     outcome = sim.replay(SCENARIO, 7, log(ALL))
-    assert outcome["rulesVersion"] == sim.rules_version() == 1
+    assert outcome["rulesVersion"] == sim.rules_version() == 2
     assert (outcome["score"], outcome["passed"]) == (100, True)
     assert outcome["completedSteps"] == ALL
 

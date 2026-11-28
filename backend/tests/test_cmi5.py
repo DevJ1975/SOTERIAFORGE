@@ -213,6 +213,8 @@ def test_a_failed_attempt_alone_does_not_complete_the_lesson(lesson):
     assert not LessonProgress.objects.filter(lesson=lesson, completed_at__isnull=False).exists()
     data = as_("learner").get(f"/api/standards/cmi5/sessions/{launched['id']}").data
     assert data["success"] is False and data["completion"] is None
+    # No scenario: the game's score stands and there is no replayed verdict to show.
+    assert data["verdict"] is None and data["events"] == []
 
 
 def test_statement_order_and_validation(lesson):
@@ -260,6 +262,18 @@ def test_a_batch_is_all_or_nothing(lesson):
     assert send(client, batch).status_code == 409
     assert AuStatement.objects.filter(verb=COMPLETED).count() == 0
     assert not LessonProgress.objects.filter(lesson=lesson, completed_at__isnull=False).exists()
+
+
+def test_a_closing_tab_batch_may_repeat_what_was_already_delivered(lesson):
+    # A game sends what it still holds, plus `terminated`, as the page closes
+    # (fetch keepalive). The first statement may already have arrived on its own.
+    launched, client = started(lesson)
+    done = statement(launched, COMPLETED)
+    assert send(client, done).status_code == 200
+    last = [done, statement(launched, PASSED, scaled=0.9), statement(launched, TERMINATED)]
+    assert send(client, last).status_code == 200
+    assert AuStatement.objects.filter(verb=COMPLETED).count() == 1
+    assert AuStatement.objects.filter(verb=TERMINATED).count() == 1
 
 
 def test_a_new_launch_or_a_revoked_or_expired_session_stops_the_old_token(lesson):

@@ -119,7 +119,8 @@ mod tests {
     #[test]
     fn replays_through_the_c_abi() {
         let reply = call(SCENARIO, "1", r#"[{"t":0,"step":"a"}]"#);
-        assert!(reply.starts_with(r#"{"ok":{"rulesVersion":1,"#), "{reply}");
+        let head = format!(r#"{{"ok":{{"rulesVersion":{},"#, forge_sim::RULES_VERSION);
+        assert!(reply.starts_with(&head), "{reply}");
         assert!(reply.contains(r#""passed":true"#));
     }
 

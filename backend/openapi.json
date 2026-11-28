@@ -5836,17 +5836,26 @@
                     },
                     "completion": {
                         "nullable": true
+                    },
+                    "events": {
+                        "type": "array",
+                        "items": {}
+                    },
+                    "verdict": {
+                        "nullable": true
                     }
                 },
                 "required": [
                     "active",
                     "completed",
                     "completion",
+                    "events",
                     "id",
                     "initialized",
                     "score",
                     "success",
-                    "terminated"
+                    "terminated",
+                    "verdict"
                 ]
             },
             "Award": {

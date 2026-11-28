@@ -21,10 +21,13 @@ use std::fmt;
 use serde::{Deserialize, Serialize};
 
 pub use rng::Rng;
-pub use scenario::{Fault, Scenario, Step};
+pub use scenario::{Deduction, Fault, Scenario, Step};
 
 /// Bumped on any change that could alter a replay's result.
-pub const RULES_VERSION: u32 = 1;
+///
+/// 2 added scenario format 2 (deductions) and fault weights. Format 1 scenarios replay
+/// exactly as they did under 1.
+pub const RULES_VERSION: u32 = 2;
 
 /// Upper bound on a log, so replaying an untrusted one costs bounded work.
 pub const MAX_ACTIONS: usize = 10_000;
@@ -35,8 +38,19 @@ pub const MAX_ACTIONS: usize = 10_000;
 pub struct Action {
     /// Milliseconds since the run started. Never decreases through a log.
     pub t: u64,
-    /// The step performed.
+    /// The step performed, or (format 2) the deduction incurred.
     pub step: String,
+}
+
+#[derive(Debug, Clone, Serialize, PartialEq, Eq)]
+#[serde(rename_all = "camelCase")]
+pub struct DeductionHit {
+    /// Index of the action in the log.
+    pub index: usize,
+    pub id: String,
+    pub points: u32,
+    pub critical: bool,
+    pub t: u64,
 }
 
 #[derive(Debug, Clone, Copy, Serialize, PartialEq, Eq)]
@@ -75,6 +89,17 @@ pub struct Outcome {
     pub missed_required: Vec<String>,
     pub violations: Vec<Violation>,
     pub duration_ms: u64,
+    /// Format 2: every deduction in the log, in order.
+    pub deductions: Vec<DeductionHit>,
+    pub deduction_points: u32,
+    /// Format 2: the first critical deduction, if any. The run fails.
+    pub critical: Option<String>,
+    /// Format 2: deductions that count toward `maxDeductions` (cost points, not critical).
+    pub strikes: u32,
+    /// Format 2: `strikes` reached the scenario's limit. The run fails.
+    pub struck_out: bool,
+    /// Format 2: the log ends sooner than the scenario's minimum duration. The run fails.
+    pub too_fast: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -102,6 +127,9 @@ impl std::error::Error for SimError {}
 /// on already done. Performed too early it earns nothing, costs the scenario's
 /// penalty, and can still be done properly later. Repeating a completed step changes
 /// nothing.
+///
+/// Format 2 also reads deductions from the log: each one costs its points every time,
+/// and the score is 100 less the deductions and penalties, never below 0.
 pub fn replay(scenario: &Scenario, seed: u64, actions: &[Action]) -> Result<Outcome, SimError> {
     scenario.validate()?;
     if actions.len() > MAX_ACTIONS {
@@ -117,6 +145,7 @@ pub fn replay(scenario: &Scenario, seed: u64, actions: &[Action]) -> Result<Outc
     let mut violations = Vec::new();
     let mut earned: u32 = 0;
     let mut last_t: u64 = 0;
+    let mut hits: Vec<DeductionHit> = Vec::new();
 
     for (index, action) in actions.iter().enumerate() {
         if action.t < last_t {
@@ -125,6 +154,16 @@ pub fn replay(scenario: &Scenario, seed: u64, actions: &[Action]) -> Result<Outc
             )));
         }
         last_t = action.t;
+        if let Some(deduction) = scenario.deduction(&action.step) {
+            hits.push(DeductionHit {
+                index,
+                id: deduction.id.clone(),
+                points: deduction.points,
+                critical: deduction.critical,
+                t: action.t,
+            });
+            continue;
+        }
         let Some(step) = scenario.step(&action.step) else {
             return Err(SimError::BadLog(format!(
                 "action {index}: no step {:?} in this scenario",
@@ -158,8 +197,22 @@ pub fn replay(scenario: &Scenario, seed: u64, actions: &[Action]) -> Result<Outc
     let penalty = scenario
         .penalty_points
         .saturating_mul(u32::try_from(violations.len()).unwrap_or(u32::MAX));
-    let net = earned.saturating_sub(penalty);
-    let score = percent(net, total);
+    let deduction_points = hits
+        .iter()
+        .fold(0u32, |sum, hit| sum.saturating_add(hit.points));
+    let deducting = scenario.format >= 2;
+    let score = if deducting {
+        100u32
+            .saturating_sub(deduction_points)
+            .saturating_sub(penalty)
+    } else {
+        percent(earned.saturating_sub(penalty), total)
+    };
+    let critical = hits.iter().find(|h| h.critical).map(|h| h.id.clone());
+    let strikes = u32::try_from(hits.iter().filter(|h| !h.critical && h.points > 0).count())
+        .unwrap_or(u32::MAX);
+    let struck_out = scenario.max_deductions > 0 && strikes >= scenario.max_deductions;
+    let too_fast = last_t < scenario.min_duration_ms;
     let missed_required: Vec<String> = scenario
         .steps
         .iter()
@@ -175,11 +228,21 @@ pub fn replay(scenario: &Scenario, seed: u64, actions: &[Action]) -> Result<Outc
         total_points: total,
         penalty_points: penalty,
         score,
-        passed: missed_required.is_empty() && score >= scenario.pass_score,
+        passed: missed_required.is_empty()
+            && score >= scenario.pass_score
+            && critical.is_none()
+            && !struck_out
+            && !too_fast,
         completed_steps: completed,
         missed_required,
         violations,
         duration_ms: last_t,
+        deductions: hits,
+        deduction_points,
+        critical,
+        strikes,
+        struck_out,
+        too_fast,
     })
 }
 
