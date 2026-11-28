@@ -11,8 +11,9 @@ pages and cheap interactivity.
 - **Access:** no checkout or accounts. "Request access" is a `mailto:` link to
   `contactEmail` (see `src/environments`). The catalog list is a static placeholder
   in `src/app/core/catalog-data.ts` until a public course endpoint exists.
-- **Deploy:** Vercel (`vercel.json`, `framework: angular`). The apex + `www`
-  resolve to this app; tenant subdomains resolve to the learner/admin apps.
+- **Deploy:** Railway service `storefront` (`docker/storefront.Dockerfile`, Node SSR on
+  port 4000; see `docs/deployment.md`). The apex + `www` resolve to this app; tenant
+  subdomains resolve to the learner/admin apps.
 
 ## Run
 

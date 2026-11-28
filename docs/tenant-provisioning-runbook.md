@@ -22,9 +22,10 @@ curl -X POST https://api.soteriaforge.com/api/tenants \
 
 ### DNS / hosting (subdomain routing)
 
-- Add `acme.soteriaforge.com` (wildcard `*.soteriaforge.com` recommended) to the
-  Vercel project hosting the learner/admin apps.
-- The apex + `www` route to the public storefront project.
+- Tenant hosts are covered by the wildcard custom domains on the Railway `learner`
+  (`*.<root>`) and `admin` (`*.admin.<root>`) services, so a new tenant needs no
+  DNS change. Add a single host only if the wildcard is not in place.
+- The apex + `www` route to the Railway `storefront` service.
 - Custom domains: set `customDomain` on the tenant (`PATCH /api/tenants/{id}`) and add
   the host to `AssuranceEnvironment.customDomains`.
 

@@ -1,12 +1,11 @@
 #!/usr/bin/env node
 // Writes apps/<app>/src/environments/environment.ts from build-time variables, so
 // production bundles point at the environment's Forge API instead of the committed
-// placeholders. Used by the root Dockerfile (Railway) and by vercel.json.
+// placeholders. Used by the root Dockerfile, which Railway builds for every frontend.
 //   usage: node scripts/forge-env.mjs <app>        (e.g. learner)
 //
-// FORGE_API_BASE_URL set    -> write the file (any platform).
-// unset, on Vercel          -> fail the build: without it nobody can sign in.
-// unset, anywhere else      -> keep the committed file (local, CI, docker compose).
+// FORGE_API_BASE_URL set    -> write the file.
+// unset                     -> keep the committed file (local, CI, docker compose).
 // The storefront makes no API calls, so it only needs FORGE_ROOT_DOMAIN.
 //
 // Everything written here ends up in a public bundle. Never pass a secret.
@@ -43,14 +42,7 @@ export function environmentFile(app, env) {
   }
 
   const apiBaseUrl = clean(env.FORGE_API_BASE_URL);
-  if (!apiBaseUrl) {
-    if (env.VERCEL) {
-      throw new Error(
-        'Missing FORGE_API_BASE_URL. Add it in Project Settings > Environment Variables, then redeploy.',
-      );
-    }
-    return null;
-  }
+  if (!apiBaseUrl) return null;
   if (!/^https?:\/\//.test(apiBaseUrl)) {
     throw new Error(`FORGE_API_BASE_URL must start with https:// (got "${apiBaseUrl}")`);
   }

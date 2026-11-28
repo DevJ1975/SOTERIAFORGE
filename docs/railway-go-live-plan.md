@@ -148,7 +148,7 @@ anywhere** until someone confirms otherwise.
 service. The three cron services above replace what the platform plan called worker and
 beat.
 
-**Frontend host (D1).** The repo documents Vercel, but only the learner app has a
+**Frontend host (D1). Decided 2026-11-28: Railway; Vercel is retired.** The repo documented Vercel, but only the learner app has a
 `vercel.json` and nothing is confirmed deployed. Recommendation: **host the frontends on
 Railway**. The Dockerfile targets already exist and are exercised by `docker compose`,
 Railway supports wildcard custom domains with managed certificates, it keeps the app and
@@ -641,7 +641,7 @@ with Phases B and C and should merge with them; the rest follows the Phase G tri
 
 | #   | Decision                                                                                                                                     | Recommendation                                                                                                | Blocks        |
 | --- | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ------------- |
-| D1  | Frontends on Railway or on Vercel?                                                                                                           | Railway (section 2).                                                                                          | C2, C3, S14   |
+| D1  | Frontends on Railway or on Vercel?                                                                                                           | **Decided: Railway.**                                                                                         | C2, C3, S14   |
 | D2  | Hosts for the admin and superadmin apps.                                                                                                     | `<tenant>.admin.<root>` and `app.<root>`.                                                                     | C4, S15       |
 | D3  | Which branch is production? `main` is a pre-Django tree; the GitHub default is `claude/sleepy-gates-Z5G6y`.                                  | Merge the staging branch into `main` by pull request and make `main` the default again.                       | F1            |
 | D4  | Who controls the `soteriaforge.com` zone, and is `staging.soteriaforge.com` acceptable as the staging root?                                  | Yes, a sub-zone of the same domain keeps cookies same-site.                                                   | S8, S15, F7   |
