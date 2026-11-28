@@ -122,3 +122,26 @@ def au_statement_event(tenant_id, stored: dict) -> None:
         return
     payload = {k: v for k, v in stored.items() if k not in {"stored", "authority"}}
     _queue(tenant_id, f"au:{payload['id']}", payload)
+
+
+def au_statement_events(tenant_id, stored: list[dict]) -> None:
+    """`au_statement_event` for a whole batch, in one insert. A statement already queued
+    (a retried batch) is skipped by the unique `(tenant, event_key)` constraint."""
+    if not settings.XAPI_RECORDING_ENABLED:
+        return
+    now = timezone.now()
+    rows = []
+    for statement in stored:
+        if statement["verb"]["id"] == VERB + "completed":
+            continue
+        payload = {k: v for k, v in statement.items() if k not in {"stored", "authority"}}
+        rows.append(
+            Statement(
+                id=payload["id"],
+                tenant_id=tenant_id,
+                event_key=f"au:{payload['id']}",
+                payload=payload,
+                next_attempt_at=now,
+            )
+        )
+    Statement.objects.bulk_create(rows, ignore_conflicts=True)

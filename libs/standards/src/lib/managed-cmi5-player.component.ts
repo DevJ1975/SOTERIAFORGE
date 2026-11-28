@@ -75,6 +75,8 @@ export const AU_POLL_MS = 3000;
 })
 export class ManagedCmi5PlayerComponent {
   readonly lessonId = input.required<string>();
+  /** Set from the arcade: launch today's daily challenge (same run for everyone). */
+  readonly challenge = input<'daily' | undefined>(undefined);
   readonly completed = output<StandardsCompletion>();
   protected readonly launch = signal<AuLaunch | null>(null);
   protected readonly launching = signal(false);
@@ -123,7 +125,7 @@ export class ManagedCmi5PlayerComponent {
     this.error.set('');
     this.launching.set(true);
     try {
-      const launch = await this.api.cmi5Launch(this.lessonId());
+      const launch = await this.api.cmi5Launch(this.lessonId(), this.challenge());
       if (generation !== this.generation) return;
       this.launch.set(launch);
       this.schedule(launch.id, generation);
@@ -142,7 +144,7 @@ export class ManagedCmi5PlayerComponent {
     const generation = this.generation;
     this.launching.set(true);
     try {
-      const launch = await this.api.cmi5Launch(this.lessonId());
+      const launch = await this.api.cmi5Launch(this.lessonId(), this.challenge());
       const url = new URL(launch.auUrl);
       if (!['https:', 'http:'].includes(url.protocol) || url.origin === window.location.origin) {
         throw new Error('The API returned an invalid content launch.');

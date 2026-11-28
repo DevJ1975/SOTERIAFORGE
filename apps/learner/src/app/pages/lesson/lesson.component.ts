@@ -125,8 +125,18 @@ const ASSET_REF = /^asset:([0-9a-f-]{36})$/i;
               @case ('unity') {
                 <assurance-managed-cmi5-player
                   [lessonId]="l.id"
+                  [challenge]="challenge()"
                   (completed)="onCompleted($event)"
                 />
+                @for (alt of l.alternatives; track alt.id) {
+                  <p class="sf-sub lesson__alternative">
+                    Can't use the simulator?
+                    <a [routerLink]="['/courses', l.courseId, 'lessons', alt.id]">{{
+                      alt.title
+                    }}</a>
+                    covers the same skills and counts for this lesson.
+                  </p>
+                }
               }
               @default {
                 @if (externalLink(); as href) {
@@ -372,6 +382,10 @@ export class LessonComponent {
   /** Route params (withComponentInputBinding). */
   readonly courseId = input.required<string>();
   readonly lessonId = input.required<string>();
+  /** `?challenge=daily` from the Arcade: play today's shared daily-challenge run. */
+  readonly challenge = input<'daily' | undefined, string | undefined>(undefined, {
+    transform: (value) => (value === 'daily' ? 'daily' : undefined),
+  });
 
   readonly lesson = signal<ApiLesson | null>(null);
   readonly outline = signal<ApiCourseOutline | null>(null);

@@ -125,4 +125,30 @@ describe('AuDebriefComponent', () => {
     expect(text()).toContain('Lesson complete');
     expect(text()).not.toContain('Score');
   });
+
+  it('shows what the arcade made of the run', () => {
+    render(
+      session({
+        success: true,
+        score: 100,
+        verdict: verdict({ passed: true, score: 100 }),
+        arcade: {
+          ranked: true,
+          improved: true,
+          score: 100,
+          clean: true,
+          cleanBonus: 20,
+          attemptsLeft: 2,
+          points: 120,
+        },
+      }),
+    );
+    expect(text()).toContain('New season best: 100');
+    expect(text()).toContain('clean run, +20 bonus');
+    expect(text()).toContain('2 ranked runs left');
+    render(session({ arcade: { ranked: false, reason: 'log is longer than the session' } }));
+    expect(text()).toContain("couldn't be ranked. Your lesson result still stands.");
+    render(session({ arcade: null }));
+    expect(text()).not.toContain('Arcade');
+  });
 });

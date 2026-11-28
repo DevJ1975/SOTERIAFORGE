@@ -11,7 +11,7 @@ from django.db import transaction
 from django.shortcuts import get_object_or_404
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import extend_schema
-from rest_framework import authentication, exceptions
+from rest_framework import authentication, exceptions, serializers
 from rest_framework.exceptions import ValidationError
 from rest_framework.permissions import BasePermission
 from rest_framework.response import Response
@@ -19,8 +19,9 @@ from rest_framework.response import Response
 from apps.audit.models import record as audit
 from apps.games import sim
 from apps.learning.access import Conflict, acting_tenant, get_lesson, require_enrollment
-from apps.learning.models import AU_CONTENT_TYPES, Lesson, PublishStatus
-from apps.learning.progress import lock_enrollment
+from apps.learning.models import AU_CONTENT_TYPES, Enrollment, Lesson, PublishStatus
+from apps.learning.progress import complete_lesson, lock_enrollment
+from apps.library import presentation
 from apps.tenants import rls
 
 from . import cmi5
@@ -40,11 +41,24 @@ class AuLaunchView(PrivateView):
             raise Conflict("Publish this course before launching.")
         au_url = cmi5.au_url_for(lesson, request)
         scenario = cmi5.scenario_for(lesson)
+        challenge_day = None
+        if isinstance(request.data, dict) and request.data.get("challenge") == "daily":
+            from apps.arcade import registry
+
+            challenge_day = registry.today()
+            daily = registry.daily_game(challenge_day)
+            if scenario is None or daily is None or daily.key != lesson.content_key:
+                raise Conflict("This lesson isn't today's arcade challenge.")
         enrollment = require_enrollment(request, lesson.module.course)
         with transaction.atomic():
             enrollment = lock_enrollment(enrollment)
             session, secret = cmi5.start(
-                enrollment=enrollment, lesson=lesson, au_url=au_url, scenario=scenario
+                enrollment=enrollment,
+                lesson=lesson,
+                au_url=au_url,
+                scenario=scenario,
+                presentation=lesson.sim_scenario.presentation if scenario is not None else None,
+                challenge_day=challenge_day,
             )
         return Response(
             {
@@ -84,6 +98,7 @@ class AuSessionView(PrivateView):
                 "terminated": session.terminated_at is not None,
                 "score": session.score,
                 "completion": session.completion,
+                "arcade": session.arcade,
                 **dict(zip(("events", "verdict"), cmi5.debrief_for(session), strict=True)),
             }
         )
@@ -112,12 +127,27 @@ class ScenarioView(StaffView):
             raise Conflict("Only cmi5 and Unity lessons take a simulator scenario.")
         if not isinstance(request.data, dict):
             raise ValidationError({"scenario": ["Send the scenario as a JSON object."]})
-        data = dict(request.data)
+        # Either a bare scenario, or {"scenario": ..., "presentation": ...} for the
+        # data-driven player (apps/library/presentation.py).
+        if "scenario" in request.data and "steps" not in request.data:
+            data = request.data["scenario"]
+            shown = request.data.get("presentation")
+            if not isinstance(data, dict):
+                raise ValidationError({"scenario": ["Send the scenario as a JSON object."]})
+        else:
+            data, shown = dict(request.data), None
         sim.validate_scenario(data)
+        if shown is not None:
+            presentation.validate(shown, data)
         with transaction.atomic():
             Scenario.objects.update_or_create(
                 lesson=lesson,
-                defaults={"tenant": lesson.tenant, "data": data, "updated_by": request.user},
+                defaults={
+                    "tenant": lesson.tenant,
+                    "data": data,
+                    "presentation": shown,
+                    "updated_by": request.user,
+                },
             )
             audit(
                 action="standards.scenario.saved",
@@ -252,3 +282,39 @@ class StateView(AuView):
         if request.query_params.get("stateId") != cmi5.LAUNCH_DATA:
             raise exceptions.NotFound("No such state document.")
         return Response(cmi5.launch_data(request.auth))
+
+
+class WaiveSerializer(serializers.Serializer):
+    memberId = serializers.UUIDField()
+    reason = serializers.CharField(min_length=10, max_length=1000)
+
+
+class WaiveView(StaffView):
+    """Course staff complete a simulator lesson for a learner who can't do it or its text
+    version (docs/forklift-sim-plan.md §3.5). Audited with the reason; no score is
+    recorded and nothing reaches the arcade."""
+
+    @extend_schema(request=WaiveSerializer, responses={200: OpenApiTypes.OBJECT})
+    def post(self, request, lesson_id):
+        lesson = get_object_or_404(Lesson, tenant=acting_tenant(request), pk=lesson_id)
+        if lesson.content_type not in AU_CONTENT_TYPES:
+            raise Conflict("Only cmi5 and Unity lessons are waived; mark others complete.")
+        body = WaiveSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        enrollment = get_object_or_404(
+            Enrollment,
+            tenant=lesson.tenant,
+            course=lesson.module.course,
+            member_id=body.validated_data["memberId"],
+        )
+        with transaction.atomic():
+            completion = complete_lesson(enrollment, lesson).as_json()
+            audit(
+                action="standards.lesson.waived",
+                actor=request.user,
+                tenant=lesson.tenant,
+                target=lesson,
+                member=str(enrollment.member_id),
+                reason=body.validated_data["reason"],
+            )
+        return Response({"completion": completion})

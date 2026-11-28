@@ -60,7 +60,7 @@ describe('ManagedCmi5PlayerComponent', () => {
 
   it('launches the content with the cmi5 parameters from the API', async () => {
     await open();
-    expect(api.cmi5Launch).toHaveBeenCalledWith('lesson-1');
+    expect(api.cmi5Launch).toHaveBeenCalledWith('lesson-1', undefined);
     const src = new URL(el().querySelector('iframe')!.src);
     expect(src.origin + src.pathname).toBe(launch.auUrl);
     expect(src.searchParams.get('endpoint')).toBe(launch.endpoint);

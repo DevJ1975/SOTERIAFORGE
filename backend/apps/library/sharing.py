@@ -2,7 +2,10 @@
 
 Everything gets a new id and the target tenant, so nothing in the tenant is ever
 overwritten. Quizzes (and the games and uploaded files a lesson points at) are
-copied along; a quiz or game shared by several lessons is copied once.
+copied along; a quiz or game shared by several lessons is copied once. A simulator
+lesson keeps its scenario and presentation, so the server still scores its runs, and
+every row keeps its provenance (`content_key`, `content_version`, `content_hash`) so
+the tenant copy can be compared with the library later.
 """
 
 import contextlib
@@ -12,6 +15,7 @@ from apps.assessments.models import Quiz
 from apps.assets.models import Asset, parse_asset_ref
 from apps.games.models import Game
 from apps.learning.models import Course, Lesson, Module, PublishStatus
+from apps.standards.models import Scenario
 
 
 def copy_course(source: Course, tenant, actor) -> Course:
@@ -22,6 +26,8 @@ def copy_course(source: Course, tenant, actor) -> Course:
         status=PublishStatus.DRAFT,
         tags=source.tags,
         available_offline=source.available_offline,
+        content_key=source.content_key,
+        content_version=source.content_version,
         created_by=actor,
     )
     quizzes: dict = {}
@@ -76,6 +82,7 @@ def copy_course(source: Course, tenant, actor) -> Course:
             )
         return assets[original.pk].ref
 
+    copies: dict = {}  # source lesson id -> copy, to re-point accessible alternatives
     for module in source.modules.all():
         new_module = Module.objects.create(
             tenant=tenant,
@@ -83,9 +90,10 @@ def copy_course(source: Course, tenant, actor) -> Course:
             title=module.title,
             label=module.label,
             order=module.order,
+            content_key=module.content_key,
         )
-        for lesson in module.lessons.select_related("quiz").all():
-            Lesson.objects.create(
+        for lesson in module.lessons.select_related("quiz", "sim_scenario").all():
+            copy = Lesson.objects.create(
                 tenant=tenant,
                 module=new_module,
                 title=lesson.title,
@@ -98,6 +106,23 @@ def copy_course(source: Course, tenant, actor) -> Course:
                 xp_reward=lesson.xp_reward,
                 framework_tags=lesson.framework_tags,
                 key_points=lesson.key_points,
+                transcript=lesson.transcript,
+                content_key=lesson.content_key,
+                content_hash=lesson.content_hash,
                 quiz=quiz_for(lesson.quiz) if lesson.quiz else None,
             )
+            copies[lesson.pk] = (copy, lesson.alternative_for_id)
+            scenario = getattr(lesson, "sim_scenario", None)
+            if scenario is not None:
+                Scenario.objects.create(
+                    tenant=tenant,
+                    lesson=copy,
+                    data=scenario.data,
+                    presentation=scenario.presentation,
+                    updated_by=actor,
+                )
+    for copy, alternative_for in copies.values():
+        if alternative_for in copies:
+            copy.alternative_for = copies[alternative_for][0]
+            copy.save(update_fields=["alternative_for"])
     return course

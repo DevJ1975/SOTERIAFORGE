@@ -141,12 +141,27 @@ def scenario_for(lesson) -> dict | None:
     return scenario.data
 
 
-def start(*, enrollment, lesson, au_url: str, scenario: dict | None = None):
+def start(
+    *,
+    enrollment,
+    lesson,
+    au_url: str,
+    scenario: dict | None = None,
+    presentation: dict | None = None,
+    challenge_day=None,
+):
     """A new session and its one-time fetch secret. Earlier launches stop working.
 
     The scenario is copied onto the session with a fresh seed, so the run is replayed
-    against what the learner was given even if the lesson's scenario changes.
+    against what the learner was given even if the lesson's scenario changes. An arcade
+    daily challenge uses that day's shared seed instead, so everyone faces the same run.
     """
+    from apps.arcade import registry
+
+    if challenge_day is not None:
+        seed = registry.daily_seed(lesson.content_key, challenge_day)
+    else:
+        seed = secrets.randbits(63) if scenario is not None else None
     AuSession.objects.filter(enrollment=enrollment, lesson=lesson, revoked=False).update(
         revoked=True
     )
@@ -159,7 +174,9 @@ def start(*, enrollment, lesson, au_url: str, scenario: dict | None = None):
         fetch_hash=_hash(secret),
         expires_at=timezone.now() + timedelta(seconds=settings.CMI5_SESSION_TTL),
         scenario=scenario,
-        seed=secrets.randbits(63) if scenario is not None else None,
+        seed=seed,
+        challenge=challenge_day.isoformat() if challenge_day is not None else "",
+        presentation=presentation if scenario is not None else None,
     )
     return session, secret
 
@@ -278,6 +295,11 @@ def launch_data(session: AuSession) -> dict:
                 "seed": str(session.seed),
                 "rulesVersion": sim.rules_version(),
                 "actionLogExtension": action_log_extension(),
+                # For a data-driven player: what to show, and the condition this seed
+                # starts the run in (the same pick the replay makes).
+                "presentation": session.presentation,
+                "faultId": sim.replay(session.scenario, session.seed, [])["faultId"],
+                "challenge": session.challenge or None,
             }
         )
     return data
@@ -401,6 +423,9 @@ def _judge(session: AuSession, verb: str, statement: dict) -> dict:
             claimed=claimed,
             replayed={"passed": outcome["passed"], "score": outcome["score"]},
         )
+    from apps.arcade import scoring
+
+    session.arcade = scoring.record_run(session, outcome, actions)
     if outcome["passed"]:
         session.completion = complete_lesson(
             session.enrollment, session.lesson, score=session.score
@@ -486,15 +511,20 @@ def record(session: AuSession, statements: list, statement_id: str | None = None
     if not statements or len(statements) > MAX_BATCH:
         raise ValidationError(f"Send between 1 and {MAX_BATCH} statements.")
     now = timezone.now()
-    ids = []
-    for statement in statements:
-        parsed_id, verb = _parse(statement, statement_id)
+    parsed = [_parse(statement, statement_id) for statement in statements]
+    # One lookup for the whole batch, not one per statement (retries are common).
+    existing = {
+        row.statement_id: row
+        for row in AuStatement.objects.filter(
+            tenant_id=session.tenant_id, statement_id__in=[pid for pid, _ in parsed]
+        ).only("statement_id", "session_id", "digest")
+    }
+    ids, new_rows = [], []
+    for statement, (parsed_id, verb) in zip(statements, parsed, strict=True):
         digest = _digest(statement)
-        existing = AuStatement.objects.filter(
-            tenant_id=session.tenant_id, statement_id=parsed_id
-        ).first()
-        if existing is not None:
-            if existing.session_id != session.pk or existing.digest != digest:
+        seen = existing.get(parsed_id)
+        if seen is not None:
+            if seen.session_id != session.pk or seen.digest != digest:
                 raise Conflict("A different statement with this id already exists.")
             ids.append(str(parsed_id))
             continue
@@ -502,7 +532,7 @@ def record(session: AuSession, statements: list, statement_id: str | None = None
             raise TooManyStatements()
         stored = _apply_verb(session, verb, statement, now)
         stamped = _stamp(session, stored, parsed_id, now)
-        AuStatement.objects.create(
+        row = AuStatement(
             tenant_id=session.tenant_id,
             session=session,
             statement_id=parsed_id,
@@ -510,9 +540,12 @@ def record(session: AuSession, statements: list, statement_id: str | None = None
             digest=digest,
             payload=stamped,
         )
-        events.au_statement_event(session.tenant_id, stamped)
+        new_rows.append(row)
+        existing[parsed_id] = row  # the same id twice in one batch is a retry or a conflict
         session.statement_count += 1
         ids.append(str(parsed_id))
+    AuStatement.objects.bulk_create(new_rows)
+    events.au_statement_events(session.tenant_id, [row.payload for row in new_rows])
     session.save()
     touch(session.enrollment)
     return ids
