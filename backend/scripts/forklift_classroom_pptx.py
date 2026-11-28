@@ -27,6 +27,7 @@ from apps.standards.slides.forklift import (  # noqa: E402
     DATA_DIR,
     DOES_NOT_CERTIFY,
     deck_specs,
+    load_quiz,
 )
 
 KIT = BACKEND.parent / "materials" / "soteria-forge-design-kit" / "logo" / "png"
@@ -200,6 +201,9 @@ def notes_for(spec: dict, focus: str) -> str:
 def build(out: Path) -> Presentation:
     b = Builder()
     specs = deck_specs(DATA_DIR)
+    quiz = load_quiz(DATA_DIR)
+    total, passing = len(quiz["questions"]), quiz["passCount"]
+    quiz_line = f"{total} questions, pass mark {passing}/{total}"
 
     # Course opening.
     s = b.slide(
@@ -248,7 +252,7 @@ def build(out: Path) -> Presentation:
     b.text(s, "\n".join(right), 6.9, 2.2, 5.6, 3.2, size=22, color=CHARCOAL, spacing=8, fit_to=16)
     b.text(
         s,
-        "Knowledge quiz: 30 questions, pass mark 24/30. Then practical training and a "
+        f"Knowledge quiz: {quiz_line}. Then practical training and a "
         "workplace evaluation on the truck you will drive.",
         0.8,
         5.55,
@@ -454,7 +458,7 @@ def build(out: Path) -> Presentation:
 
     s = b.slide(
         True,
-        "Close the course. Remind learners of the knowledge quiz (pass 24 of 30) "
+        f"Close the course. Remind learners of the knowledge quiz ({quiz_line}) "
         "and that the practical training and evaluation happen on site.\n\n" + DOES_NOT_CERTIFY,
     )
     b.lockup(s)
@@ -474,7 +478,7 @@ def build(out: Path) -> Presentation:
     b.bar(s, 4.05)
     b.text(
         s,
-        "1. Knowledge quiz: 30 questions, pass mark 24/30.\n2. Practical training on "
+        f"1. Knowledge quiz: {quiz_line}.\n2. Practical training on "
         "the truck you will drive.\n3. Evaluation in your workplace by your trainer.",
         0.8,
         4.3,

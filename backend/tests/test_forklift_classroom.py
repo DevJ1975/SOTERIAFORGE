@@ -238,8 +238,12 @@ def test_seed_creates_course_modules_slide_lessons_and_quiz(lakewood, stored, tm
     assert quiz_lesson.content_type == "quiz"
     quiz = quiz_lesson.quiz
     assert quiz.title == QUIZ_TITLE
-    assert len(quiz.questions) == 30
-    assert quiz.pass_threshold == 80  # 24 of 30
+    # The yard and rail questions (skill 08) are not taught here, so they are left out.
+    assert len(quiz.questions) == 25
+    assert quiz.pass_threshold == 80  # 20 of 25
+    prompts_lower = " ".join(q["prompt"].lower() for q in quiz.questions)
+    assert "railroad" not in prompts_lower and "yard" not in prompts_lower
+    assert "25 questions, pass mark 20/25" in course.description
     assert quiz.questions[0]["feedback"]["correct"].endswith("[29 CFR 1910.178(q)(7)]")
     prompts = [q["prompt"] for q in quiz.questions]
     assert not any("simulator" in p.lower() for p in prompts)
@@ -252,8 +256,8 @@ def test_seed_creates_course_modules_slide_lessons_and_quiz(lakewood, stored, tm
         for q in questions
     ]
     assert grade(questions, answers, quiz.pass_threshold).score_pct == 100
-    # 24 of 30 passes, 23 does not.
-    for right, passed in ((24, True), (23, False)):
+    # 20 of 25 passes, 19 does not.
+    for right, passed in ((20, True), (19, False)):
         mixed = answers[:right] + [
             {"questionId": a["questionId"], "selectedOptionIds": ["zzz"]} for a in answers[right:]
         ]

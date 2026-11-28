@@ -6,7 +6,9 @@
 
 Modules 01-10 each get one SCORM 1.2 lesson: a Forge-branded slide deck built by
 `apps.standards.slides` from the simulator's course text (reworded for a live class, see
-`slides/forklift.py`). A final module holds the 30-question knowledge quiz (pass 24/30).
+`slides/forklift.py`). A final module holds the knowledge quiz: the simulator's 30
+questions without the five yard and rail ones (skill 08, not taught here), so 25
+questions, pass 80% = 20/25.
 `--source`/`--images` default to the repo copy in backend/data/forklift_classroom.
 
 Packages go in exactly as an upload does (`PackagesView.post`): a pending `Package`, its
@@ -41,10 +43,10 @@ from apps.standards.slides import build_deck
 from apps.standards.slides.forklift import (
     COURSE_TITLE,
     DATA_DIR,
-    DESCRIPTION,
     QUIZ_TITLE,
     SourceError,
     citations,
+    course_description,
     deck_specs,
     load_quiz,
     read_image,
@@ -124,7 +126,7 @@ class Command(BaseCommand):
         except (MalformedQuiz, KeyError, IndexError) as err:
             raise CommandError(f"The quiz is malformed: {err}") from err
         total = len(questions)
-        pass_pct = round(quiz_source["passMark"] * 100 / total) if total else 80
+        pass_pct, passing = quiz_source["passPct"], quiz_source["passCount"]
 
         decks = []
         for spec in specs:
@@ -160,7 +162,7 @@ class Command(BaseCommand):
                     title=COURSE_TITLE,
                     defaults={"status": PublishStatus.DRAFT, "created_by": member},
                 )
-                course.description = DESCRIPTION
+                course.description = course_description(total, passing)
                 course.tags = ["forklift", "osha-1910.178", "classroom", "instructor-led"]
                 if publish:
                     course.status = PublishStatus.PUBLISHED
@@ -233,7 +235,7 @@ class Command(BaseCommand):
         self.stdout.write(
             f"'{COURSE_TITLE}' for {tenant}: {len(decks)} slide lessons "
             f"({len(created)} new packages), quiz {total} questions, pass "
-            f"{quiz_source['passMark']}/{total} ({course.status})"
+            f"{passing}/{total} ({course.status})"
         )
 
     def _author(self, tenant: Tenant, email: str | None) -> Member:

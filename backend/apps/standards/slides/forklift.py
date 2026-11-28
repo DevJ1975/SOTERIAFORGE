@@ -8,6 +8,7 @@ simulator are reworded. OSHA citations are never changed.
 """
 
 import json
+import math
 import re
 import struct
 from pathlib import Path
@@ -26,12 +27,21 @@ DOES_NOT_CERTIFY = (
     "truck you will drive and evaluates you in the workplace before certifying you "
     "(29 CFR 1910.178(l))."
 )
-DESCRIPTION = (
-    "Instructor-led forklift operator training for warehouse work: ten classroom modules "
-    "taught live online, each with slides, discussion and a task to do on your own truck, "
-    "then the knowledge quiz. The practical training and evaluation are done on site, on the "
-    "truck, with your trainer. " + DOES_NOT_CERTIFY
-)
+# The simulator's quiz also covers the yard and rail modules (skill "08"), which this
+# warehouse course does not teach. Those questions are left out; the pass mark keeps the
+# source's percentage (24/30 = 80%), so the warehouse quiz is 25 questions, pass 20/25.
+EXCLUDED_SKILLS = {"08"}
+
+
+def course_description(total: int, passing: int) -> str:
+    return (
+        "Instructor-led forklift operator training for warehouse work: ten classroom modules "
+        "taught live online, each with slides, discussion and a task to do on your own truck, "
+        f"then the knowledge quiz ({total} questions, pass mark {passing}/{total}). The "
+        "practical training and evaluation are done on site, on the truck, with your trainer. "
+        + DOES_NOT_CERTIFY
+    )
+
 
 # Per module: `hazard` (the consequence, replacing the simulator's strike), `discuss`
 # (live-class prompts), `tips` (trainer notes), `images` (image -> teach point index, 0-based)
@@ -247,9 +257,23 @@ def load_modules(course: dict) -> list[dict]:
 
 
 def load_quiz(source: Path) -> dict:
+    """The warehouse quiz: yard and rail questions left out, the source's pass % kept.
+
+    Returns `questions`, `passPct` (the source's passMark as a percentage) and
+    `passCount` (the questions needed to reach it here).
+    """
     quiz = read_json(source / "forge-course.json")["quiz"]
-    questions = [{**q, **QUIZ_REWORDS.get(q["q"], {})} for q in quiz["questions"]]
-    return {**quiz, "questions": questions}
+    source_total = len(quiz["questions"])
+    if not source_total:
+        raise SourceError("forge-course.json has no quiz questions.")
+    pass_pct = round(quiz["passMark"] * 100 / source_total)
+    questions = [
+        {**q, **QUIZ_REWORDS.get(q["q"], {})}
+        for q in quiz["questions"]
+        if q.get("skill") not in EXCLUDED_SKILLS
+    ]
+    pass_count = math.ceil(pass_pct * len(questions) / 100)
+    return {"questions": questions, "passPct": pass_pct, "passCount": pass_count}
 
 
 def citations(osha: str) -> list[str]:
