@@ -35,10 +35,26 @@ class ClassroomSerializer(serializers.ModelSerializer):
 
 
 class JoinSerializer(serializers.Serializer):
-    serverUrl = serializers.URLField()
-    token = serializers.CharField()
+    provider = serializers.ChoiceField(choices=["livekit", "zoom"])
+    # LiveKit only: Zoom sessions join through sessions/<id>/zoom once one is live.
+    serverUrl = serializers.URLField(required=False)
+    token = serializers.CharField(required=False)
     canScreenShare = serializers.BooleanField()
     sessionId = serializers.UUIDField(allow_null=True)
+
+
+class ZoomJoinSerializer(serializers.Serializer):
+    """What the browser's Meeting SDK joins with. Only for members allowed in the session."""
+
+    sdkKey = serializers.CharField()
+    signature = serializers.CharField()
+    meetingNumber = serializers.CharField()
+    passcode = serializers.CharField(allow_blank=True)
+    joinUrl = serializers.CharField(allow_blank=True)
+    userName = serializers.CharField()
+    userEmail = serializers.CharField(allow_blank=True)
+    role = serializers.ChoiceField(choices=[0, 1])
+    zak = serializers.CharField(required=False, help_text="Hosts only.")
 
 
 class StageSerializer(serializers.Serializer):
@@ -107,6 +123,7 @@ class SessionStateSerializer(serializers.Serializer):
     classroomId = serializers.UUIDField()
     title = serializers.CharField()
     status = serializers.ChoiceField(choices=["live", "ended"])
+    provider = serializers.ChoiceField(choices=["livekit", "zoom"])
     version = serializers.IntegerField()
     serverTime = serializers.DateTimeField()
     block = serializers.DictField()

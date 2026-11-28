@@ -221,7 +221,11 @@ export class AuDebriefComponent {
       out.push(`A critical error ends the run: ${hit ? hit.text : words(v.critical)}.`);
     }
     if (v.struckOut) out.push('Too many violations in one run.');
-    if (v.tooFast) out.push('The run ended sooner than it could have been played.');
+    // A run that struck out or hit a critical error ends early by design; "too fast" is
+    // only worth saying when nothing else explains the result (a log that can't be real).
+    if (v.tooFast && !v.struckOut && !v.critical) {
+      out.push('The run ended sooner than it could have been played.');
+    }
     if (v.missedRequired?.length) {
       out.push(`Not reached: ${v.missedRequired.map(words).join(', ')}.`);
     }

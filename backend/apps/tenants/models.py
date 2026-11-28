@@ -6,7 +6,7 @@ tenant_slug = RegexValidator(r"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$", "Invalid
 
 
 class Tenant(models.Model):
-    """A customer organization (e.g. Lakewood University). Mirrors `Tenant` in libs/shared."""
+    """A customer organization (e.g. an employer or school). Mirrors `Tenant` in libs/shared."""
 
     class Status(models.TextChoices):
         PROVISIONING = "provisioning"

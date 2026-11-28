@@ -1,10 +1,12 @@
+import logging
 from datetime import timedelta
 
+from django.conf import settings
 from django.db import IntegrityError, transaction
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from drf_spectacular.utils import extend_schema
-from rest_framework.exceptions import APIException, PermissionDenied, ValidationError
+from rest_framework.exceptions import APIException, NotFound, PermissionDenied, ValidationError
 from rest_framework.response import Response as ApiResponse
 from rest_framework.views import APIView
 
@@ -14,8 +16,8 @@ from apps.audit.models import record
 from apps.gamification.awards import award_xp
 from apps.gamification.models import Cohort, CrewMembership, XpSource
 
-from . import media, sessions
-from .media import check_configuration, join_credentials
+from . import media, sessions, zoom
+from .media import join_credentials
 from .models import (
     POLL_POINTS,
     Activity,
@@ -39,7 +41,10 @@ from .serializers import (
     RespondSerializer,
     SessionStartSerializer,
     SessionStateSerializer,
+    ZoomJoinSerializer,
 )
+
+logger = logging.getLogger(__name__)
 
 # A heartbeat arrives every 30 s; a longer gap is time away, not time present.
 HEARTBEAT_GAP = 90
@@ -64,6 +69,22 @@ def private(payload=None, status=200) -> ApiResponse:
 
 def live_session(classroom: Classroom) -> Session | None:
     return classroom.sessions.filter(status=Session.Status.LIVE).first()
+
+
+def check_configuration() -> None:
+    """The configured video provider is ready (ENGAGE_VIDEO_PROVIDER)."""
+    if zoom.enabled():
+        zoom.check_configuration()
+    else:
+        media.check_configuration()
+
+
+def end_zoom_meeting(number: str) -> None:
+    """Best effort: the Forge session is over either way, and Zoom ends an empty meeting."""
+    try:
+        zoom.end_meeting(number)
+    except zoom.ZoomUnavailable:
+        logger.warning("Zoom meeting for an ended Engage session could not be ended")
 
 
 class ClassroomListView(APIView):
@@ -122,10 +143,15 @@ class ClassroomJoinView(APIView):
             ).exists()
         ):
             raise PermissionDenied("The host removed you from this session.")
-        credentials = join_credentials(
-            room, request.user, can_screen_share=sessions.is_host(request.user)
-        )
-        return private({**credentials, "sessionId": str(session.pk) if session else None})
+        session_id = str(session.pk) if session else None
+        host = sessions.is_host(request.user)
+        if zoom.enabled():
+            # No media credentials yet: the meeting exists only while a session is live,
+            # and the browser fetches its join payload from sessions/<id>/zoom.
+            zoom.check_configuration()
+            return private({"provider": "zoom", "canScreenShare": host, "sessionId": session_id})
+        credentials = join_credentials(room, request.user, can_screen_share=host)
+        return private({"provider": "livekit", **credentials, "sessionId": session_id})
 
 
 class HostView(APIView):
@@ -157,16 +183,25 @@ class SessionStartView(HostView):
         body = SessionStartSerializer(data=request.data)
         body.is_valid(raise_exception=True)
         data = body.validated_data
+        title = data.get("title") or room.title
+        meeting = None
+        if zoom.enabled():
+            if live_session(room):
+                raise Conflict("A session is already live in this classroom.")
+            meeting = zoom.create_meeting(title)
         try:
             with transaction.atomic():
                 session = Session.objects.create(
                     tenant=request.tenant,
                     classroom=room,
-                    title=data.get("title") or room.title,
+                    title=title,
                     started_by=request.user,
                     stages=data.get("stages") or default_stages(),
                     block_count=data["blocks"],
                     stage_started_at=timezone.now(),
+                    zoom_meeting_number=meeting["number"] if meeting else "",
+                    zoom_passcode=meeting["passcode"] if meeting else "",
+                    zoom_join_url=meeting["join_url"] if meeting else "",
                 )
                 record(
                     action="engage.session.started",
@@ -174,9 +209,13 @@ class SessionStartView(HostView):
                     tenant=request.tenant,
                     target=session,
                 )
-                room_name, sid = room.room_name, session.pk
-                transaction.on_commit(lambda: media.notify(room_name, sid, 1))
+                if not meeting:
+                    room_name, sid = room.room_name, session.pk
+                    transaction.on_commit(lambda: media.notify(room_name, sid, 1))
         except IntegrityError:
+            # Lost a race with another start: the meeting made for this one is not needed.
+            if meeting:
+                end_zoom_meeting(meeting["number"])
             raise Conflict("A session is already live in this classroom.") from None
         return private(sessions.state(session, request.user), status=201)
 
@@ -209,9 +248,11 @@ class SessionAdvanceView(HostView):
 class SessionEndView(HostView):
     @extend_schema(request=None, responses=SessionStateSerializer)
     def post(self, request, session_id):
+        ended_meeting = None
         with transaction.atomic():
             session = session_for(request, session_id)
             if session.status == Session.Status.LIVE:
+                ended_meeting = session.zoom_meeting_number
                 now = timezone.now()
                 session.status, session.ended_at = Session.Status.ENDED, now
                 session.save(update_fields=["status", "ended_at"])
@@ -224,6 +265,8 @@ class SessionEndView(HostView):
                     target=session,
                 )
                 sessions.bump(session)
+        if ended_meeting:
+            end_zoom_meeting(ended_meeting)
         return state_of(request, session)
 
 
@@ -428,7 +471,10 @@ class ModerateView(HostView):
         session = session_for(request, session_id, live=True)
         target = get_object_or_404(Member, pk=member_id)
         room = session.classroom.room_name
+        on_zoom = session.video_provider == "zoom"
         if action == "mute":
+            if on_zoom:
+                raise Conflict("Mute participants from the Zoom controls: you are the Zoom host.")
             media.mute(room, str(target.pk))
         else:
             if action == "remove" and sessions.is_host(target):
@@ -449,8 +495,11 @@ class ModerateView(HostView):
                     seat.removed_at = now
                 seat.save(update_fields=["hand_raised_at", "removed_at"])
                 sessions.bump(session)
-            if action == "remove":
+            if action == "remove" and not on_zoom:
                 # Recorded first: they cannot rejoin even if the media call below fails.
+                # On Zoom the learner's client leaves the meeting when it sees the
+                # removal, the zoom endpoint refuses them, and the host can also remove
+                # them in Zoom itself.
                 media.remove(room, str(target.pk))
         record(
             action=f"engage.moderation.{action}",
@@ -505,3 +554,41 @@ class HeatmapView(APIView):
             if session.status == Session.Status.LIVE and stage != "debrief":
                 raise PermissionDenied("The heat map opens in the debrief.")
         return private(sessions.heatmap(session))
+
+
+class ZoomJoinView(APIView):
+    """The Meeting SDK join payload for a live Zoom session.
+
+    Who may have it follows the same rules as joining the classroom (tenant, cohort,
+    not removed). The instructor who started the session joins as the Zoom host with the
+    host's ZAK; everyone else, other staff included, joins as a participant (the host can
+    make them co-hosts in Zoom). The passcode and ZAK never reach anyone else.
+    """
+
+    @extend_schema(responses=ZoomJoinSerializer)
+    def get(self, request, session_id):
+        session = session_for(request, session_id)
+        if not zoom.enabled() or session.video_provider != "zoom":
+            raise NotFound("This session does not use Zoom.")
+        if session.status != Session.Status.LIVE:
+            raise Conflict("This session has ended.")
+        if Attendance.objects.filter(
+            session=session, member=request.user, removed_at__isnull=False
+        ).exists():
+            raise PermissionDenied("The host removed you from this session.")
+        member = request.user
+        host = sessions.is_host(member) and session.started_by_id == member.pk
+        role = 1 if host else 0
+        payload = {
+            "sdkKey": settings.ZOOM_SDK_CLIENT_ID,
+            "signature": zoom.signature(session.zoom_meeting_number, role),
+            "meetingNumber": session.zoom_meeting_number,
+            "passcode": session.zoom_passcode or "",
+            "joinUrl": session.zoom_join_url or "",
+            "userName": member.display_name or "Class participant",
+            "userEmail": member.email or "",
+            "role": role,
+        }
+        if host:
+            payload["zak"] = zoom.host_zak()
+        return private(payload)

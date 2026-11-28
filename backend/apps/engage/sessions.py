@@ -56,7 +56,8 @@ def bump(session: Session, *, identities: list[str] | None = None, ping: bool = 
     """Mark the shared state as changed and, once committed, tell the room."""
     Session.objects.filter(pk=session.pk).update(version=F("version") + 1)
     session.refresh_from_db(fields=["version"])
-    if ping:
+    # Zoom sessions have no LiveKit room to ping through: clients poll instead.
+    if ping and session.video_provider == "livekit":
         room, sid, version = session.classroom.room_name, session.pk, session.version
         transaction.on_commit(lambda: media.notify(room, sid, version, identities))
 
@@ -194,6 +195,7 @@ def state(session: Session, member) -> dict:
         "classroomId": str(session.classroom_id),
         "title": session.title,
         "status": session.status,
+        "provider": session.video_provider,
         "version": session.version,
         "serverTime": now.isoformat(),
         "block": {

@@ -46,10 +46,10 @@ A run reaches a board only if **all** of these hold (`apps/arcade/scoring.py`):
 The rest of the platform ranks crews, never learners (`gamification/leaderboard.py`).
 The arcade keeps that default and adds individual boards only on two opt-ins:
 
-| Who           | Chooses                                                                     | Default |
-| ------------- | --------------------------------------------------------------------------- | ------- |
-| Tenant admin  | `league` (take part), `individuals` (members may join boards), `showName`, `alias` | all off |
-| Member        | a handle, and confirms they are 18 or over                                   | none    |
+| Who          | Chooses                                                                            | Default |
+| ------------ | ---------------------------------------------------------------------------------- | ------- |
+| Tenant admin | `league` (take part), `individuals` (members may join boards), `showName`, `alias` | all off |
+| Member       | a handle, and confirms they are 18 or over                                         | none    |
 
 - Handles: 3–16 characters, no real name, email or employer name, no reserved or offensive
   words (`apps/arcade/handles.py`), unique across tenants. Superadmins can remove one
@@ -70,7 +70,7 @@ Writes happen once per judged run, inside the statement transaction: one upsert 
 `LeagueStanding`. Nothing aggregates on read:
 
 - Game boards: a partial index `(game, season, score desc, mistakes, achieved_at) WHERE
-  visible`; top ten is an index range scan. Standings likewise.
+visible`; top ten is an index range scan. Standings likewise.
 - "Where am I": one indexed `COUNT` of rows that beat you; below the top ten you see a
   band (top 10 / 25 / 50 %), not an exact place.
 - Top lists are cached for 20 seconds per board.
@@ -82,17 +82,17 @@ tenants only in `boards.py`, inside `rls.bypass()`, read-only, selecting public 
 
 ## API
 
-| Method and path                              | Who               |                                         |
-| -------------------------------------------- | ----------------- | --------------------------------------- |
-| `GET /api/arcade/games`                      | member            | cabinets, your lesson for each, your best |
-| `GET /api/arcade/daily`                      | member            | today's challenge and its board         |
-| `GET /api/arcade/games/<key>/board?season=`  | member            | top ten and your place                  |
-| `GET /api/arcade/standings?season=`          | member            | season points                           |
-| `GET /api/arcade/league?season=`             | member            | employers                               |
-| `GET/PUT/DELETE /api/arcade/me`              | member            | your handle                             |
-| `GET/PUT /api/arcade/settings`               | tenant admin      | what the tenant shows                   |
-| `DELETE /api/arcade/handles/<handle>`        | superadmin        | moderation                              |
-| `POST /api/standards/lessons/<id>/cmi5/launch` `{"challenge":"daily"}` | member | play the daily challenge |
+| Method and path                                                        | Who          |                                           |
+| ---------------------------------------------------------------------- | ------------ | ----------------------------------------- |
+| `GET /api/arcade/games`                                                | member       | cabinets, your lesson for each, your best |
+| `GET /api/arcade/daily`                                                | member       | today's challenge and its board           |
+| `GET /api/arcade/games/<key>/board?season=`                            | member       | top ten and your place                    |
+| `GET /api/arcade/standings?season=`                                    | member       | season points                             |
+| `GET /api/arcade/league?season=`                                       | member       | employers                                 |
+| `GET/PUT/DELETE /api/arcade/me`                                        | member       | your handle                               |
+| `GET/PUT /api/arcade/settings`                                         | tenant admin | what the tenant shows                     |
+| `DELETE /api/arcade/handles/<handle>`                                  | superadmin   | moderation                                |
+| `POST /api/standards/lessons/<id>/cmi5/launch` `{"challenge":"daily"}` | member       | play the daily challenge                  |
 
 `season` is `current` (default), `daily`, or `YYYY-MM`. The cmi5 session status includes
 `arcade` (ranked or practice, attempts left, points) for the debrief.

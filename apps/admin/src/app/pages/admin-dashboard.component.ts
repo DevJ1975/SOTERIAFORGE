@@ -85,6 +85,12 @@ export class AdminDashboardComponent {
       link: '/games',
     },
     {
+      title: 'Practical evaluations',
+      description:
+        'Record the workplace forklift evaluation on a real truck, from a phone. Your organization certifies; Forge keeps the record.',
+      link: '/practical',
+    },
+    {
       title: 'Cohorts & crews',
       description: 'Organize learners into cohorts, sections and crews for the crew board.',
       link: '/cohorts',

@@ -34,8 +34,10 @@ def main(paths: list[str]) -> int:
         lessons = list(compiled.lessons())
         kinds = {k: sum(1 for ls in lessons if ls.kind == k) for k in {ls.kind for ls in lessons}}
         review = "approved" if compiled.approved else "draft"
-        print(f"ok   {path.name}: {len(compiled.courses)} courses, {len(lessons)} lessons "
-              f"{kinds}, review {review}")
+        print(
+            f"ok   {path.name}: {len(compiled.courses)} courses, {len(lessons)} lessons "
+            f"{kinds}, review {review}"
+        )
         if compiled.slug != path.stem:
             print(f"FAIL {path}: the file must be named {compiled.slug}.json")
             return 1

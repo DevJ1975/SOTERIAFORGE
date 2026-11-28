@@ -100,5 +100,10 @@ export const appRoutes: Routes = [
     loadComponent: () =>
       import('./pages/arcade-settings.component').then((m) => m.ArcadeSettingsComponent),
   },
+  {
+    path: 'practical',
+    canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin', 'instructor')],
+    loadComponent: () => import('./pages/practical.component').then((m) => m.PracticalComponent),
+  },
   { path: '**', redirectTo: '' },
 ];

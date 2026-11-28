@@ -11,7 +11,12 @@ import { requestAccessHref } from './core/catalog-data';
   template: `
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <header class="store-header" role="banner">
-      <a routerLink="/" class="store-header__brand">Soteria Assurance</a>
+      <a routerLink="/" class="store-header__brand"
+        ><img
+          src="assets/forge/logo/forge-lockup-horizontal-on-dark.svg"
+          alt="Soteria Forge"
+          height="32"
+      /></a>
       <button
         type="button"
         class="store-header__toggle"
@@ -36,7 +41,7 @@ import { requestAccessHref } from './core/catalog-data';
       <router-outlet />
     </main>
     <footer class="store-footer">
-      <span>© {{ year }} Soteria Assurance</span>
+      <span>© {{ year }} Soteria Forge</span>
       <span>Powered by Trainovation Technologies, LLC</span>
     </footer>
   `,
@@ -61,14 +66,18 @@ import { requestAccessHref } from './core/catalog-data';
         flex-wrap: wrap;
         gap: 0.5rem;
         padding: clamp(0.75rem, 3vw, 1rem) clamp(1rem, 4vw, 1.5rem);
-        background: var(--assurance-primary, #0b5fff);
-        color: #fff;
+        background: var(--sf-charcoal);
+        color: var(--sf-surface);
       }
       .store-header__brand {
-        font-weight: 700;
-        font-size: clamp(1rem, 3.5vw, 1.25rem);
-        color: #fff;
-        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+      }
+      .store-header__brand img {
+        display: block;
+        height: 32px;
+        width: auto;
       }
       /* Hamburger toggle — visible only on narrow viewports. */
       .store-header__toggle {
@@ -80,7 +89,7 @@ import { requestAccessHref } from './core/catalog-data';
         font-size: 1.25rem;
         background: none;
         border: none;
-        color: #fff;
+        color: var(--sf-surface);
         cursor: pointer;
       }
       .store-header__nav {
@@ -94,7 +103,7 @@ import { requestAccessHref } from './core/catalog-data';
         min-height: 44px;
         padding: 0 0.5rem;
         margin-left: 0.75rem;
-        color: #fff;
+        color: var(--sf-surface);
         text-decoration: none;
       }
       @media (max-width: 40rem) {
