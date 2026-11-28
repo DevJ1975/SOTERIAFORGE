@@ -13,11 +13,26 @@ the log with this same code and records the score it computes. See
 
 ## What it does today
 
-One mechanic: a **procedure** scenario. Steps have points and prerequisites; a step
-done before its prerequisites earns nothing and costs a penalty; the launch seed picks
-one of the scenario's faults, which makes extra steps required for that run. The sample
-scenario in `forge-sim/tests/replay.rs` is a lockout/tagout procedure and is an
-illustration, not reviewed safety content.
+Rules version 2. Two scenario formats:
+
+- **Format 1, procedure.** Steps have points and prerequisites; a step done before its
+  prerequisites earns nothing and costs a penalty. The sample scenario in
+  `forge-sim/tests/replay.rs` is a lockout/tagout procedure and is an illustration, not
+  reviewed safety content. Format 1 replays exactly as it did under rules version 1.
+- **Format 2, deductions**, for continuous simulators such as the forklift sim. Steps
+  are milestones the run must reach (they may be worth 0). `deductions` are mistakes the
+  log may report: each costs its points every time, and the score is 100 less them. A
+  `critical` deduction fails the run; so do `maxDeductions` strikes (deductions that cost
+  points and are not critical) and a log shorter than `minDurationMs`. Tests:
+  `forge-sim/tests/deductions.rs`.
+
+In both, the launch seed picks one of the scenario's faults, which makes extra steps
+required for that run. Format 2 faults may carry a `weight`; with every weight 1 the pick
+is the same draw as format 1.
+
+The replay checks what the log claims. It can't see what the log leaves out: a client
+that omits a mistake is scored as if it hadn't happened. For a driving simulator,
+the practical evaluation on the real truck is the gate, not this score.
 
 ## Work on it
 

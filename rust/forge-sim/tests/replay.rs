@@ -170,7 +170,7 @@ fn json_in_json_out() {
     let outcome: serde_json::Value =
         serde_json::from_str(&replay_json(LOTO, "18446744073709551615", &actions).unwrap())
             .unwrap();
-    assert_eq!(outcome["rulesVersion"], 1);
+    assert_eq!(outcome["rulesVersion"], forge_sim::RULES_VERSION);
     assert_eq!(outcome["scenarioId"], "loto-press-01");
     assert_eq!(outcome["passed"], true);
     assert_eq!(outcome["completedSteps"].as_array().unwrap().len(), 7);
@@ -196,7 +196,7 @@ fn unplayable_scenarios_are_refused() {
     assert_eq!(validate_scenario_json(LOTO), Ok(()));
     let cases = [
         (
-            r#"{"id":"s","format":2,"passScore":50,"steps":[{"id":"a","points":1}]}"#,
+            r#"{"id":"s","format":3,"passScore":50,"steps":[{"id":"a","points":1}]}"#,
             "format",
         ),
         (
