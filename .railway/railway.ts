@@ -205,27 +205,26 @@ export default defineRailway((ctx) => {
     superadmin,
   ];
 
-  if (production) {
-    // Public storefront on the apex and www.
-    resources.push(
-      service('storefront', {
-        regions,
-        source: github(REPO, { branch, checkSuites }),
-        build: {
-          builder: 'DOCKERFILE',
-          dockerfilePath: 'docker/storefront.Dockerfile',
-          watchPatterns: frontendWatch,
-        },
-        healthcheck: '/',
-        deploy: { restartPolicyType: 'ON_FAILURE', restartPolicyMaxRetries: 5 },
-        env: {
-          PORT: '4000',
-          FORGE_ROOT_DOMAIN: root,
-          NG_ALLOWED_HOSTS: `${root},www.${root}`,
-        },
-      }),
-    );
-  }
+  // Public storefront on the apex and www: soteriaforge.com in production,
+  // forge.trainovate.ai on staging.
+  resources.push(
+    service('storefront', {
+      regions,
+      source: github(REPO, { branch, checkSuites }),
+      build: {
+        builder: 'DOCKERFILE',
+        dockerfilePath: 'docker/storefront.Dockerfile',
+        watchPatterns: frontendWatch,
+      },
+      healthcheck: '/',
+      deploy: { restartPolicyType: 'ON_FAILURE', restartPolicyMaxRetries: 5 },
+      env: {
+        PORT: '4000',
+        FORGE_ROOT_DOMAIN: root,
+        NG_ALLOWED_HOSTS: `${root},www.${root}`,
+      },
+    }),
+  );
 
   return project('soteria-forge', { resources });
 });
