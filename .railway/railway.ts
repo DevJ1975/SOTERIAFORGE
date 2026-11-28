@@ -216,7 +216,7 @@ export default defineRailway((ctx) => {
         dockerfilePath: 'docker/storefront.Dockerfile',
         watchPatterns: frontendWatch,
       },
-      healthcheck: '/',
+      healthcheck: '/healthz',
       deploy: { restartPolicyType: 'ON_FAILURE', restartPolicyMaxRetries: 5 },
       env: {
         PORT: '4000',
