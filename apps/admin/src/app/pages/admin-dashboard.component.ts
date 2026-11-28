@@ -94,7 +94,11 @@ export class AdminDashboardComponent {
       description: 'Define mission badges and credentials, and sign off credentials.',
       link: '/badges',
     },
-    { title: 'Leaderboards', description: 'View XP rankings and engagement metrics (Phase 1+).' },
+    {
+      title: 'Arcade',
+      description: 'Choose whether your organization joins the cross-tenant arcade boards.',
+      link: '/arcade',
+    },
     {
       title: 'AI Knowledge Base',
       description: 'Upload documents for AI-powered Q&A (Phase 1+).',

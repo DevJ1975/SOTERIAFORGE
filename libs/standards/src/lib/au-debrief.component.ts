@@ -65,6 +65,26 @@ export interface DebriefLine {
       } @else if (session().verdict) {
         <p class="au-debrief__clean">No mistakes were recorded in this run.</p>
       }
+      @if (session().arcade; as a) {
+        <p class="au-debrief__arcade" role="status">
+          @if (a.ranked) {
+            <span class="au-debrief__tag au-debrief__tag--arcade">Arcade</span>
+            {{ a.improved ? 'New season best: ' : 'Season best stays at ' }}{{ a.score }}
+            @if (a.clean) {
+              · clean run, +{{ a.cleanBonus }} bonus
+            }
+            ·
+            {{
+              a.attemptsLeft === 0
+                ? 'ranked runs used; more runs are practice'
+                : a.attemptsLeft + ' ranked ' + (a.attemptsLeft === 1 ? 'run' : 'runs') + ' left'
+            }}
+          } @else {
+            <span class="au-debrief__tag au-debrief__tag--arcade">Practice</span>
+            {{ arcadeReason(a.reason) }}
+          }
+        </p>
+      }
       @if (skills().length) {
         <h4 class="au-debrief__sub">Skills to work on</h4>
         <ul class="au-debrief__skills">
@@ -83,6 +103,12 @@ export interface DebriefLine {
       .au-debrief__title {
         margin: 0;
         color: var(--sf-danger);
+      }
+      .au-debrief__arcade {
+        margin: var(--sf-space-3) 0 0;
+      }
+      .au-debrief__tag--arcade {
+        margin-right: var(--sf-space-2);
       }
       .au-debrief__title--pass {
         color: var(--sf-success-ink);
@@ -153,6 +179,22 @@ export interface DebriefLine {
 })
 export class AuDebriefComponent {
   readonly session = input.required<AuSession>();
+
+  /** Plain words for why a run didn't count on the arcade boards. */
+  protected arcadeReason(reason: string | undefined): string {
+    switch (reason) {
+      case 'practice run':
+        return 'Your ranked runs for this season are used; this one was practice.';
+      case 'practice game':
+        return 'This round is practice only and is not ranked.';
+      case "scenario differs from the library's":
+        return "Your organization changed this simulator, so it isn't ranked.";
+      case undefined:
+        return 'Not ranked.';
+      default:
+        return "This run couldn't be ranked. Your lesson result still stands.";
+    }
+  }
 
   protected readonly passed = computed(() => {
     const s = this.session();

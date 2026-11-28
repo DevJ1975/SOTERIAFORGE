@@ -5,6 +5,337 @@
         "version": "0.1.0"
     },
     "paths": {
+        "/api/arcade/daily": {
+            "get": {
+                "operationId": "arcade_daily_retrieve",
+                "tags": [
+                    "arcade"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/arcade/games": {
+            "get": {
+                "operationId": "arcade_games_retrieve",
+                "description": "Every arcade game, with the lesson that plays it in this tenant, if any.",
+                "tags": [
+                    "arcade"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/arcade/games/{key}/board": {
+            "get": {
+                "operationId": "arcade_games_board_retrieve",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "key",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "arcade"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/arcade/handles/{handle}": {
+            "delete": {
+                "operationId": "arcade_handles_destroy",
+                "description": "Superadmins remove an offensive handle; its owner is taken off the boards.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "handle",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "arcade"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/arcade/league": {
+            "get": {
+                "operationId": "arcade_league_retrieve",
+                "tags": [
+                    "arcade"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/arcade/me": {
+            "get": {
+                "operationId": "arcade_me_retrieve",
+                "description": "The member's own arcade identity. Joining is their choice alone; leaving takes\nthem off every board at once (`?erase=1` also deletes their arcade results).",
+                "tags": [
+                    "arcade"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "put": {
+                "operationId": "arcade_me_update",
+                "description": "The member's own arcade identity. Joining is their choice alone; leaving takes\nthem off every board at once (`?erase=1` also deletes their arcade results).",
+                "tags": [
+                    "arcade"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ProfileRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ProfileRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ProfileRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "arcade_me_destroy",
+                "description": "The member's own arcade identity. Joining is their choice alone; leaving takes\nthem off every board at once (`?erase=1` also deletes their arcade results).",
+                "tags": [
+                    "arcade"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/arcade/settings": {
+            "get": {
+                "operationId": "arcade_settings_retrieve",
+                "description": "What a tenant lets the arcade show. Tenant admins only.",
+                "tags": [
+                    "arcade"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "put": {
+                "operationId": "arcade_settings_update",
+                "description": "What a tenant lets the arcade show. Tenant admins only.",
+                "tags": [
+                    "arcade"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SettingsRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SettingsRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SettingsRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/arcade/standings": {
+            "get": {
+                "operationId": "arcade_standings_retrieve",
+                "tags": [
+                    "arcade"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/assets": {
             "get": {
                 "operationId": "assets_list",
@@ -3087,6 +3418,80 @@
                 }
             }
         },
+        "/api/library/packs": {
+            "post": {
+                "operationId": "library_packs_create",
+                "description": "Compile a content pack and upsert it into the library (docs/content-packs.md).\n\n`dryRun` returns the diff without writing. The response lists every course, module\nand lesson as created, updated or unchanged, and lessons no longer in the pack.",
+                "tags": [
+                    "library"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PackImportRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PackImportRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PackImportRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/library/updates": {
+            "get": {
+                "operationId": "library_updates_retrieve",
+                "description": "Courses in the acting tenant whose library source has moved on (tenant staff).\n\nCopies are never overwritten: this only says which ones differ, so staff can review\nthe library version and share it again.",
+                "tags": [
+                    "library"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/me": {
             "get": {
                 "operationId": "me_retrieve",
@@ -4523,6 +4928,64 @@
                 }
             }
         },
+        "/api/standards/lessons/{lesson_id}/waive": {
+            "post": {
+                "operationId": "standards_lessons_waive_create",
+                "description": "Course staff complete a simulator lesson for a learner who can't do it or its text\nversion (docs/forklift-sim-plan.md §3.5). Audited with the reason; no score is\nrecorded and nothing reaches the arcade.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "lesson_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "standards"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/WaiveRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/WaiveRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/WaiveRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/standards/packages": {
             "get": {
                 "operationId": "standards_packages_list",
@@ -5015,6 +5478,22 @@
                     "description",
                     "id",
                     "references",
+                    "title"
+                ]
+            },
+            "Alternative": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "title": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "id",
                     "title"
                 ]
             },
@@ -5642,10 +6121,14 @@
                     },
                     "verdict": {
                         "nullable": true
+                    },
+                    "arcade": {
+                        "nullable": true
                     }
                 },
                 "required": [
                     "active",
+                    "arcade",
                     "completed",
                     "completion",
                     "events",
@@ -7386,6 +7869,17 @@
                     "transcript": {
                         "type": "string"
                     },
+                    "alternatives": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Alternative"
+                        }
+                    },
+                    "alternativeFor": {
+                        "type": "string",
+                        "format": "uuid",
+                        "nullable": true
+                    },
                     "quiz": {
                         "allOf": [
                             {
@@ -7404,6 +7898,8 @@
                     }
                 },
                 "required": [
+                    "alternativeFor",
+                    "alternatives",
                     "assetRef",
                     "contentType",
                     "courseId",
@@ -7522,9 +8018,15 @@
                     },
                     "completed": {
                         "type": "boolean"
+                    },
+                    "alternativeFor": {
+                        "type": "string",
+                        "format": "uuid",
+                        "nullable": true
                     }
                 },
                 "required": [
+                    "alternativeFor",
                     "completed",
                     "contentType",
                     "estimatedMinutes",
@@ -8098,6 +8600,35 @@
                     "label"
                 ]
             },
+            "PackImportRequest": {
+                "type": "object",
+                "properties": {
+                    "pack": {},
+                    "auUrl": {
+                        "oneOf": [
+                            {
+                                "type": "string",
+                                "format": "uri"
+                            },
+                            {
+                                "type": "string",
+                                "maxLength": 0
+                            }
+                        ]
+                    },
+                    "dryRun": {
+                        "type": "boolean",
+                        "default": false
+                    },
+                    "publish": {
+                        "type": "boolean",
+                        "default": false
+                    }
+                },
+                "required": [
+                    "pack"
+                ]
+            },
             "Package": {
                 "type": "object",
                 "properties": {
@@ -8531,6 +9062,23 @@
                     "generatedAt",
                     "tenants",
                     "totals"
+                ]
+            },
+            "ProfileRequest": {
+                "type": "object",
+                "properties": {
+                    "handle": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 16
+                    },
+                    "confirmAdult": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "confirmAdult",
+                    "handle"
                 ]
             },
             "ProvisionRequest": {
@@ -9302,6 +9850,29 @@
                 "type": "string",
                 "description": "* `live` - live\n* `ended` - ended"
             },
+            "SettingsRequest": {
+                "type": "object",
+                "properties": {
+                    "league": {
+                        "type": "boolean"
+                    },
+                    "individuals": {
+                        "type": "boolean"
+                    },
+                    "showName": {
+                        "type": "boolean"
+                    },
+                    "alias": {
+                        "type": "string",
+                        "maxLength": 60
+                    }
+                },
+                "required": [
+                    "individuals",
+                    "league",
+                    "showName"
+                ]
+            },
             "ShareRequest": {
                 "type": "object",
                 "properties": {
@@ -9710,6 +10281,24 @@
                     "credential",
                     "reason",
                     "valid"
+                ]
+            },
+            "WaiveRequest": {
+                "type": "object",
+                "properties": {
+                    "memberId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "reason": {
+                        "type": "string",
+                        "minLength": 10,
+                        "maxLength": 1000
+                    }
+                },
+                "required": [
+                    "memberId",
+                    "reason"
                 ]
             }
         },

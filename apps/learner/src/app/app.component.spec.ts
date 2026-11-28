@@ -108,7 +108,7 @@ describe('Learner AppComponent — Forge shell route hooks', () => {
 
   it('renders the rail + breadcrumb from route data', async () => {
     const el = await go('/');
-    expect(el.querySelectorAll('nav.sf-rail .sf-rail__item').length).toBe(6);
+    expect(el.querySelectorAll('nav.sf-rail .sf-rail__item').length).toBe(7); // + Arcade
     expect(
       el.querySelector('nav[aria-label="Breadcrumb"] [aria-current="page"]')?.textContent,
     ).toBe('Home');

@@ -42,7 +42,9 @@ def test_dispatch_migrations_are_ordered_and_the_rls_one_is_the_leaf():
         ("standards", "0006_sim_scenarios_rls"),
         ("tenants", "0003_drop_firebase"),
     }
-    assert ("standards", "0008_dispatches_rls") in graph.leaf_nodes("standards")
+    # Later migrations build on the RLS one; it is never skipped on the way to the leaf.
+    [leaf] = graph.leaf_nodes("standards")
+    assert ("standards", "0008_dispatches_rls") in graph.forwards_plan(leaf)
 
 
 def test_dispatch_table_has_forced_rls_and_a_two_sided_policy():

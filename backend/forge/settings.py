@@ -61,6 +61,7 @@ INSTALLED_APPS = [
     "apps.reports",
     "apps.library",
     "apps.assets",
+    "apps.arcade",
     # Before oauth2_provider so its templates (consent page) override the toolkit's.
     "apps.mcp",
     "oauth2_provider",

@@ -119,13 +119,15 @@ namespace SoteriaForge.Core
             return true;
         }
 
-        /// <summary>Same origin and path, and the same `run` if the content uses one.</summary>
+        /// <summary>Same origin and path, and the same `run` / `content` (a content-pack
+        /// lesson on the shared player) if the content uses one.</summary>
         public static bool SameContent(string a, string b)
         {
             if (!Uri.TryCreate(a, UriKind.Absolute, out var ua) || !Uri.TryCreate(b, UriKind.Absolute, out var ub))
                 return false;
             return ua.GetLeftPart(UriPartial.Path) == ub.GetLeftPart(UriPartial.Path)
-                && Query(ua, "run") == Query(ub, "run");
+                && Query(ua, "run") == Query(ub, "run")
+                && Query(ua, "content") == Query(ub, "content");
         }
 
         private static string Query(Uri uri, string key)

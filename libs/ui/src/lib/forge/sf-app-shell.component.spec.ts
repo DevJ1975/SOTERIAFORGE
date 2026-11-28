@@ -74,6 +74,7 @@ describe('SfAppShellComponent', () => {
       'Courses',
       'Engage',
       'Progress',
+      'Arcade',
       'Analytics',
       'History',
     ]);

@@ -70,6 +70,22 @@ export interface AuSession {
   completion: StandardsCompletion | null;
   events: AuEvent[];
   verdict: AuVerdict | null;
+  /** What the Forge Arcade made of a judged run; null for lessons that aren't games. */
+  arcade?: AuArcadeResult | null;
+}
+
+/** `apps/arcade/scoring.py`: a ranked run, or why it was practice. */
+export interface AuArcadeResult {
+  ranked: boolean;
+  reason?: string;
+  season?: string;
+  attempt?: number;
+  attemptsLeft?: number;
+  improved?: boolean;
+  score?: number;
+  clean?: boolean;
+  points?: number;
+  cleanBonus?: number;
 }
 
 export interface StandardsCommit {
@@ -208,10 +224,11 @@ export class StandardsApi {
     );
   }
 
-  cmi5Launch(lessonId: string): Promise<AuLaunch> {
+  /** `challenge: 'daily'` plays today's arcade challenge: the same seeded run for everyone. */
+  cmi5Launch(lessonId: string, challenge?: 'daily'): Promise<AuLaunch> {
     return firstValueFrom(
       this.http
-        .post<AuLaunch>(this.url(`lessons/${lessonId}/cmi5/launch`), {})
+        .post<AuLaunch>(this.url(`lessons/${lessonId}/cmi5/launch`), challenge ? { challenge } : {})
         .pipe(timeout(30_000)),
     );
   }

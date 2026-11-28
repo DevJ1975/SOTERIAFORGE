@@ -231,6 +231,12 @@ def lesson_detail(lesson: Lesson, enrollment: Enrollment | None) -> dict:
         "frameworkTags": lesson.framework_tags,
         "keyPoints": lesson.key_points,
         "transcript": lesson.transcript,
+        # Accessible alternatives: a learner who can't use this simulator does one of
+        # these instead, and the course counts it for this lesson.
+        "alternatives": [
+            {"id": str(alt.pk), "title": alt.title} for alt in lesson.alternatives.all()
+        ],
+        "alternativeFor": str(lesson.alternative_for_id) if lesson.alternative_for_id else None,
         "quiz": quiz,
         "progress": {
             "completedAt": progress.completed_at.isoformat() if progress.completed_at else None,
@@ -366,13 +372,25 @@ class MyEnrollmentsView(APIView):
             .order_by("module__order", "module__created_at", "order", "created_at")
         ):
             lessons_by_course.setdefault(lsn.module.course_id, []).append(lsn)
+        # An accessible alternative is never "next", and doing it counts for its lesson.
+        alternatives: dict = {}
+        for course_lessons in lessons_by_course.values():
+            for lsn in course_lessons:
+                if lsn.alternative_for_id:
+                    alternatives.setdefault(lsn.alternative_for_id, []).append(lsn.pk)
+
+        def finished(enrollment, lsn) -> bool:
+            return (enrollment.pk, lsn.pk) in done or any(
+                (enrollment.pk, alt) in done for alt in alternatives.get(lsn.pk, [])
+            )
+
         result = []
         for enrollment in enrollments:
             next_lesson = next(
                 (
                     lsn
                     for lsn in lessons_by_course.get(enrollment.course_id, [])
-                    if (enrollment.pk, lsn.pk) not in done
+                    if not lsn.alternative_for_id and not finished(enrollment, lsn)
                 ),
                 None,
             )

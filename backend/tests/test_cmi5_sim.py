@@ -86,6 +86,11 @@ def test_the_launch_data_carries_the_scenario_and_a_seed(sim_lesson):
         "seed": str(session.seed),
         "rulesVersion": sim.rules_version(),
         "actionLogExtension": LOG,
+        # No presentation (a bespoke build like the drill), no daily challenge, and the
+        # fault the seed picks (this scenario has none).
+        "presentation": None,
+        "faultId": None,
+        "challenge": None,
     }
     # A scenario edited mid-run doesn't change what this run is scored against.
     Scenario.objects.update(data={**SCENARIO, "passScore": 100})

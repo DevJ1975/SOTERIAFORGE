@@ -111,6 +111,12 @@ class AuSession(models.Model):
     scenario = models.JSONField(null=True)
     seed = models.PositiveBigIntegerField(null=True)
     outcome = models.JSONField(null=True)
+    # Arcade daily challenge: the UTC day whose shared seed this run uses ("" otherwise).
+    challenge = models.CharField(max_length=10, blank=True, default="")
+    # The scenario's presentation at launch (labels the data-driven player shows).
+    presentation = models.JSONField(null=True)
+    # What the arcade made of the verdict (apps/arcade/scoring.py), shown in the debrief.
+    arcade = models.JSONField(null=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -156,6 +162,10 @@ class Scenario(models.Model):
         "learning.Lesson", on_delete=models.CASCADE, related_name="sim_scenario"
     )
     data = models.JSONField()
+    # What a data-driven player shows for each step, deduction and fault (labels,
+    # prompts, feedback), keyed by locale. Never read by the rules; see
+    # apps/library/presentation.py.
+    presentation = models.JSONField(null=True, blank=True)
     updated_by = models.ForeignKey(
         "accounts.Member", on_delete=models.PROTECT, null=True, related_name="+"
     )
