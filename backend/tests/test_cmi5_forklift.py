@@ -109,3 +109,40 @@ def test_a_mistake_the_scenario_does_not_know_is_a_bad_log(forklift_lesson):
     launched, client = started(forklift_lesson)
     log = [*CLEAN, (150_000, "made_up")]
     assert send(client, verdict(launched, PASSED, log, scaled=1)).status_code == 400
+
+
+VIOLATION = "https://soteriaforge.com/xapi/extensions/forklift-violation"
+
+
+def test_the_session_carries_the_debrief_the_learner_sees(forklift_lesson):
+    from tests.test_cmi5 import statement
+
+    launched, client = started(forklift_lesson)
+    detail = {"code": "seat_belt_off", "points": 10, "skill": "02 Belt on and start-up", "t": 3.2}
+    event = statement(
+        launched,
+        "https://soteriaforge.com/xapi/verbs/violated",
+        result={"extensions": {VIOLATION: detail}},
+    )
+    event["verb"]["display"] = {"en-US": "Tried to move with the seat belt off"}
+    assert send(client, event).status_code == 200
+    url = f"/api/standards/cmi5/sessions/{launched['id']}"
+    mid = as_("learner").get(url).data
+    assert mid["verdict"] is None, "no verdict before the run is judged"
+    assert mid["events"] == [
+        {
+            "verb": "violated",
+            "display": "Tried to move with the seat belt off",
+            "extensions": {VIOLATION: detail},
+        }
+    ]
+
+    log = [CLEAN[0], (3_200, "seat_belt_off"), (8_200, "seat_belt_off"), (13_200, "seat_belt_off")]
+    assert send(client, verdict(launched, FAILED, log, scaled=0.7)).status_code == 200
+    after = as_("learner").get(url).data
+    assert [e["verb"] for e in after["events"]] == ["violated"], "lifecycle verbs are not events"
+    assert after["verdict"]["score"] == 70
+    assert after["verdict"]["struckOut"] is True
+    assert after["verdict"]["missedRequired"] == ["deliver-1", "deliver-2", "deliver-3", "shutdown"]
+    assert "completedSteps" not in after["verdict"]
+    assert as_("peer").get(url).status_code == 404, "only the learner's own run"

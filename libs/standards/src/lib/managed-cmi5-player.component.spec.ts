@@ -23,6 +23,8 @@ describe('ManagedCmi5PlayerComponent', () => {
     terminated: false,
     score: null,
     completion: null,
+    events: [],
+    verdict: null,
     ...over,
   });
   const completion = { progressPct: 50, completed: false, firstCompletion: true, award: null };
@@ -97,6 +99,43 @@ describe('ManagedCmi5PlayerComponent', () => {
     const calls = api.cmi5Session.mock.calls.length;
     await tick();
     expect(api.cmi5Session.mock.calls.length).toBe(calls);
+  });
+
+  it('shows the debrief once the run is judged, and not while it is under way', async () => {
+    await open();
+    await tick();
+    expect(el().querySelector('assurance-au-debrief')).toBeNull();
+
+    api.cmi5Session.mockResolvedValue(
+      session({
+        success: false,
+        terminated: true,
+        active: false,
+        score: 70,
+        events: [
+          {
+            verb: 'violated',
+            display: 'Tried to move with the seat belt off',
+            extensions: { x: { t: 3.2, points: 10, skill: '02 Belt on and start-up' } },
+          },
+        ],
+        verdict: {
+          score: 70,
+          passed: false,
+          critical: null,
+          struckOut: true,
+          tooFast: false,
+          missedRequired: ['deliver-1'],
+          faultId: null,
+          strikes: 3,
+          deductionPoints: 30,
+        },
+      }),
+    );
+    await tick();
+    const debrief = el().querySelector('assurance-au-debrief');
+    expect(debrief?.textContent).toContain('Run not passed');
+    expect(debrief?.textContent).toContain('Tried to move with the seat belt off');
   });
 
   it('keeps polling after a failed poll and stops when destroyed', async () => {

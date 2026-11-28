@@ -41,6 +41,7 @@ import { buildLaunchUrl } from './cmi5';
           [src]="safeLaunchUrl()"
           title="cmi5 content"
           sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals"
+          allow="fullscreen; gamepad; autoplay"
           allowfullscreen
           loading="lazy"
         ></iframe>

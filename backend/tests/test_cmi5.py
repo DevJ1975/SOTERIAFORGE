@@ -213,6 +213,8 @@ def test_a_failed_attempt_alone_does_not_complete_the_lesson(lesson):
     assert not LessonProgress.objects.filter(lesson=lesson, completed_at__isnull=False).exists()
     data = as_("learner").get(f"/api/standards/cmi5/sessions/{launched['id']}").data
     assert data["success"] is False and data["completion"] is None
+    # No scenario: the game's score stands and there is no replayed verdict to show.
+    assert data["verdict"] is None and data["events"] == []
 
 
 def test_statement_order_and_validation(lesson):

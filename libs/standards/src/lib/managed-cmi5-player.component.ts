@@ -8,8 +8,14 @@ import {
   output,
   signal,
 } from '@angular/core';
+import { AuDebriefComponent } from './au-debrief.component';
 import { Cmi5LauncherComponent } from './cmi5-launcher.component';
-import { StandardsApi, type AuLaunch, type StandardsCompletion } from './standards-api';
+import {
+  StandardsApi,
+  type AuLaunch,
+  type AuSession,
+  type StandardsCompletion,
+} from './standards-api';
 
 /** How often the host asks the API what the content has reported. */
 export const AU_POLL_MS = 3000;
@@ -24,7 +30,7 @@ export const AU_POLL_MS = 3000;
 @Component({
   selector: 'assurance-managed-cmi5-player',
   standalone: true,
-  imports: [Cmi5LauncherComponent],
+  imports: [Cmi5LauncherComponent, AuDebriefComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (error()) {
@@ -46,6 +52,9 @@ export const AU_POLL_MS = 3000;
         [activityId]="l.activityId"
       />
       <p role="status">{{ status() }}</p>
+      @if (debrief(); as d) {
+        <assurance-au-debrief [session]="d" />
+      }
     }
   `,
 })
@@ -56,6 +65,8 @@ export class ManagedCmi5PlayerComponent {
   protected readonly launching = signal(false);
   protected readonly error = signal('');
   protected readonly status = signal('');
+  /** The run's result, once it is judged or the run is over. */
+  protected readonly debrief = signal<AuSession | null>(null);
   private readonly api = inject(StandardsApi);
   private generation = 0;
   private timer: ReturnType<typeof setTimeout> | null = null;
@@ -78,6 +89,7 @@ export class ManagedCmi5PlayerComponent {
     this.launching.set(false);
     this.error.set('');
     this.status.set('');
+    this.debrief.set(null);
   }
 
   protected async start(): Promise<void> {
@@ -113,6 +125,7 @@ export class ManagedCmi5PlayerComponent {
       const session = await this.api.cmi5Session(sessionId);
       if (generation !== this.generation) return;
       active = session.active;
+      if (!active || session.success !== null) this.debrief.set(session);
       if (session.completion) {
         // A later `passed` updates the score, so report every change once.
         const key = JSON.stringify(session.completion);

@@ -84,6 +84,7 @@ class AuSessionView(PrivateView):
                 "terminated": session.terminated_at is not None,
                 "score": session.score,
                 "completion": session.completion,
+                **dict(zip(("events", "verdict"), cmi5.debrief_for(session), strict=True)),
             }
         )
 

@@ -164,6 +164,48 @@ def start(*, enrollment, lesson, au_url: str, scenario: dict | None = None):
     return session, secret
 
 
+# What a learner sees after a run (docs/forklift-sim-plan.md, the debrief). Capped so a
+# chatty game can't make the poll heavy; a run that logs more shows the first ones.
+MAX_DEBRIEF_EVENTS = 200
+# The replay's verdict, without the scenario bookkeeping (completed steps, raw log).
+DEBRIEF_OUTCOME_FIELDS = (
+    "score",
+    "passed",
+    "critical",
+    "struckOut",
+    "tooFast",
+    "missedRequired",
+    "faultId",
+    "strikes",
+    "deductionPoints",
+)
+
+
+def debrief_for(session: AuSession) -> tuple[list[dict], dict | None]:
+    """The run's in-game events and the server's verdict on it, for the learner.
+
+    Events are every statement that isn't a cmi5 lifecycle verb, in the order they were
+    stored: the game's own record of what happened (a violation, a milestone). The
+    verdict is the replay of a simulator lesson; `None` for a lesson with no scenario.
+    """
+    events = []
+    rows = session.statements.exclude(verb__in=CMI5_VERBS).order_by("stored_at", "pk")
+    for row in rows[:MAX_DEBRIEF_EVENTS]:
+        payload = row.payload
+        verb = payload.get("verb", {})
+        result = payload.get("result") or {}
+        events.append(
+            {
+                "verb": row.verb.rsplit("/", 1)[-1],
+                "display": (verb.get("display") or {}).get("en-US", ""),
+                "extensions": result.get("extensions") or {},
+            }
+        )
+    outcome = session.outcome
+    verdict = {k: outcome.get(k) for k in DEBRIEF_OUTCOME_FIELDS} if outcome else None
+    return events, verdict
+
+
 def require_live(session: AuSession) -> AuSession:
     enrollment = session.enrollment
     if (
