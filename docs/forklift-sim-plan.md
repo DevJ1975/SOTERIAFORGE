@@ -201,6 +201,18 @@ Rough estimates for one developer, excluding the alternative-path video producti
 
 ### Phase C — Platform work (about 3 weeks)
 
+> **Started 2026-11-27.** Built: the debrief. `GET /cmi5/sessions/{id}` returns the run's
+> in-game `events` and, for a simulator lesson, the replayed `verdict`. The lesson player
+> shows it when the run ends (`assurance-au-debrief`, `libs/standards`): verdict, reasons,
+> timeline, and the skills behind the mistakes. The content iframe may use gamepads,
+> autoplay and fullscreen. Tested in the backend and the library, and the learner app
+> builds. Not yet looked at in a browser. **Correction to the outbox item below:** a
+> closed tab's statements can't be sent later. The fetch token is one-time and a new
+> launch revokes the old session, so the next launch can't post them. What can be done:
+> send `terminated` with `fetch(..., {keepalive: true})` on `pagehide`, and keep retrying
+> transient failures while the tab is open (already the case). Not started: relaunch
+> without reload, lesson gating, the waiver, the native quiz, the course seed, hosting.
+
 - **Debrief lesson type:** reads the cmi5 session for the previous lesson and renders
   the timeline, skill card and reflection.
 - **Relaunch without reload:** the host posts new launch parameters to the running
