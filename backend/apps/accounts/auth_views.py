@@ -27,11 +27,14 @@ from apps.tenants.models import Tenant
 from . import tokens
 from .authentication import TENANT_HEADER
 from .emails import send_link_email
-from .models import Member, OneTimeToken
+from .models import Member, OneTimeToken, Role
 
 log = logging.getLogger(__name__)
 
 BAD_LOGIN = "Invalid email or password."
+BAD_PIN_LOGIN = "Invalid username or PIN."
+# PIN sign-in is for learners only: a 4-digit secret is too weak to guard staff accounts.
+PIN_ROLES = frozenset({Role.LEARNER})
 
 
 @cache
@@ -129,6 +132,44 @@ def verify_password(email: str, tenant_id: str, password: str) -> tuple[Member |
         return member, 0.0
 
 
+def verify_pin(username: str, tenant_id: str, pin: str) -> tuple[Member | None, float]:
+    """`verify_password` for field employees: a tenant's username and its 4-digit PIN.
+
+    Shares the lockout counter, so a handful of wrong PINs locks the account for
+    `AUTH_LOCKOUT_SECONDS` and the 10,000 possible PINs can't be walked.
+    """
+    with rls.bypass(), transaction.atomic():
+        member = (
+            Member.objects.select_for_update()
+            .filter(tenant_id=tenant_id, username=username.strip().lower())
+            .exclude(username="")
+            .first()
+            if tenant_id
+            else None
+        )
+        now = timezone.now()
+        if member is not None and member.locked_until and member.locked_until > now:
+            return None, (member.locked_until - now).total_seconds()
+        if member is None:
+            check_password(pin, _dummy_hash())
+            return None, 0.0
+        if (
+            not member.check_pin(pin)
+            or member.role not in PIN_ROLES
+            or member.status == Member.Status.DEACTIVATED
+            or member.tenant.status != Tenant.Status.ACTIVE
+        ):
+            _note_failure(member, now)
+            return None, 0.0
+        member.failed_logins = 0
+        member.locked_until = None
+        if member.status == Member.Status.INVITED:
+            member.status = Member.Status.ACTIVE
+        member.save(update_fields=["failed_logins", "locked_until", "status", "updated_at"])
+        record(action="auth.login", actor=member, tenant=member.tenant, target=member, via="pin")
+        return member, 0.0
+
+
 def _note_failure(member: Member, now) -> None:
     member.failed_logins += 1
     if member.failed_logins >= settings.AUTH_LOCKOUT_ATTEMPTS:
@@ -155,6 +196,37 @@ class LoginView(_Public):
             )
         if member is None:
             raise exceptions.AuthenticationFailed(BAD_LOGIN)
+        with rls.bypass():
+            refresh = tokens.issue_refresh(member)
+        return _tokens_response(member, refresh, body.validated_data["client"])
+
+
+class PinLoginSerializer(serializers.Serializer):
+    username = serializers.CharField(max_length=64)
+    pin = serializers.CharField(max_length=8, trim_whitespace=False)
+    tenant = serializers.CharField(required=False, allow_blank=True)
+    client = serializers.ChoiceField(choices=["web", "mobile"], default="web")
+
+
+class PinLoginView(_Public):
+    """Sign in to the learner portal with a username and 4-digit PIN (no email needed)."""
+
+    @extend_schema(request=PinLoginSerializer, responses=TokenResponseSerializer)
+    def post(self, request):
+        body = PinLoginSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        tenant_id = (
+            body.validated_data.get("tenant") or request.META.get(TENANT_HEADER, "")
+        ).strip()
+        member, locked_for = verify_pin(
+            body.validated_data["username"], tenant_id, body.validated_data["pin"]
+        )
+        if locked_for:
+            raise exceptions.Throttled(
+                wait=locked_for, detail="Too many failed attempts. Try again later."
+            )
+        if member is None:
+            raise exceptions.AuthenticationFailed(BAD_PIN_LOGIN)
         with rls.bypass():
             refresh = tokens.issue_refresh(member)
         return _tokens_response(member, refresh, body.validated_data["client"])

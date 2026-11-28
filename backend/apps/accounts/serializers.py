@@ -8,7 +8,7 @@ from .models import ASSIGNABLE_ROLES, Member
 class TenantSummarySerializer(serializers.ModelSerializer):
     class Meta:
         model = Tenant
-        fields = ["id", "name", "status", "branding"]
+        fields = ["id", "name", "status", "branding", "modules"]
 
 
 class MemberSerializer(serializers.ModelSerializer):
@@ -16,11 +16,19 @@ class MemberSerializer(serializers.ModelSerializer):
     # Alias of `id`, kept for clients that still read `uid`.
     uid = serializers.SerializerMethodField()
     displayName = serializers.CharField(source="display_name", read_only=True)
+    # Field employees sign in with `username` + PIN; the PIN itself never leaves the server.
+    hasPin = serializers.SerializerMethodField()
 
     class Meta:
         model = Member
-        fields = ["id", "uid", "tenantId", "email", "displayName", "role", "status"]
+        fields = [
+            "id", "uid", "tenantId", "email", "username", "hasPin", "displayName", "role",
+            "status",
+        ]
         read_only_fields = fields
+
+    def get_hasPin(self, obj: Member) -> bool:  # noqa: N802
+        return bool(obj.pin)
 
     def get_uid(self, obj: Member) -> str:
         return str(obj.id)

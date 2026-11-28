@@ -110,7 +110,7 @@ class CohortDetailView(StaffOnly, APIView):
             by_crew.setdefault(m.crew_id, []).append(
                 {
                     "id": str(m.member_id),
-                    "displayName": m.member.display_name or m.member.email,
+                    "displayName": m.member.label,
                     "isLead": m.is_lead,
                 }
             )

@@ -68,6 +68,82 @@ class InviteView(TenantAdminView):
         )
 
 
+class PinMemberSerializer(serializers.Serializer):
+    displayName = serializers.CharField(max_length=200)
+    # Generated from the name / at random when left out.
+    username = serializers.CharField(max_length=64, required=False, allow_blank=True)
+    pin = serializers.CharField(max_length=8, required=False, allow_blank=True)
+    # Optional: a field employee who has an email can also use password sign-in later.
+    email = serializers.EmailField(required=False, allow_blank=True)
+
+
+class PinResultSerializer(serializers.Serializer):
+    member = MemberSerializer()
+    # Shown once so the admin can hand it over; only its hash is kept.
+    pin = serializers.CharField()
+
+
+class PinMemberView(TenantAdminView):
+    """Add a learner with no email, who signs in with a username and 4-digit PIN."""
+
+    @extend_schema(request=PinMemberSerializer, responses={201: PinResultSerializer})
+    def post(self, request):
+        body = PinMemberSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        data = body.validated_data
+        with transaction.atomic():
+            member, pin = services.add_pin_member(
+                request.user,
+                request.tenant,
+                display_name=data["displayName"],
+                username=data.get("username", ""),
+                pin=data.get("pin") or None,
+                email=data.get("email", ""),
+            )
+        response = Response(
+            {"member": MemberSerializer(member).data, "pin": pin}, status=status.HTTP_201_CREATED
+        )
+        response["Cache-Control"] = "no-store"
+        return response
+
+
+class PinSetSerializer(serializers.Serializer):
+    pin = serializers.CharField(max_length=8, required=False, allow_blank=True)
+    username = serializers.CharField(max_length=64, required=False, allow_blank=True)
+
+
+class MemberPinView(TenantAdminView):
+    """Set or reset a learner's PIN (POST; generated when not given), or turn it off (DELETE)."""
+
+    @extend_schema(request=PinSetSerializer, responses=PinResultSerializer)
+    def post(self, request, member_id):
+        body = PinSetSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        with transaction.atomic():
+            target = get_object_or_404(
+                Member.objects.select_for_update(), pk=member_id, tenant=request.tenant
+            )
+            pin = services.set_pin(
+                request.user,
+                request.tenant,
+                target,
+                pin=body.validated_data.get("pin") or None,
+                username=body.validated_data.get("username", ""),
+            )
+        response = Response({"member": MemberSerializer(target).data, "pin": pin})
+        response["Cache-Control"] = "no-store"
+        return response
+
+    @extend_schema(request=None, responses=MemberSerializer)
+    def delete(self, request, member_id):
+        with transaction.atomic():
+            target = get_object_or_404(
+                Member.objects.select_for_update(), pk=member_id, tenant=request.tenant
+            )
+            services.clear_pin(request.user, request.tenant, target)
+        return Response(MemberSerializer(target).data)
+
+
 class MemberStatusSerializer(serializers.Serializer):
     status = serializers.ChoiceField(choices=[Member.Status.ACTIVE, Member.Status.DEACTIVATED])
 
@@ -196,6 +272,8 @@ class DataErasureView(APIView):
             member.email = f"erased+{member.pk}@deleted.invalid"
             member.display_name = "Deleted user"
             member.password = ""
+            member.username = ""
+            member.pin = ""
             member.status = Member.Status.DEACTIVATED
             member.save()
             tokens.revoke_all(member)
