@@ -51,7 +51,8 @@ function unwrap(t: z.ZodTypeAny): { inner: z.ZodTypeAny; optional: boolean; null
     if (inner instanceof z.ZodOptional) optional = true;
     else if (inner instanceof z.ZodNullable) nullable = true;
     else if (!(inner instanceof z.ZodDefault)) break;
-    inner = inner._def.innerType;
+    // zod 4 types wrapper internals as core `$ZodType`; every schema here is classic.
+    inner = inner._def.innerType as z.ZodTypeAny;
   }
   return { inner, optional, nullable };
 }
@@ -92,11 +93,11 @@ function compare(path: string, zod: z.ZodTypeAny, api: OpenApiSchema, problems: 
     }
     const valueSchema = typeof values === 'object' ? (values as OpenApiSchema) : {};
     if (Object.keys(valueSchema).length)
-      compare(`${path}[*]`, inner._def.valueType, valueSchema, problems);
+      compare(`${path}[*]`, inner._def.valueType as z.ZodTypeAny, valueSchema, problems);
   } else if (inner instanceof z.ZodArray) {
     if (kind !== 'array' || !schema.items)
       return void problems.push(`${path}: zod array, API ${kind}`);
-    compare(`${path}[]`, inner.element, schema.items, problems);
+    compare(`${path}[]`, inner.element as z.ZodTypeAny, schema.items, problems);
   } else if (inner instanceof z.ZodEnum) {
     const ours = [...(inner.options as string[])].sort();
     // A plain string in the API (e.g. question `type`) accepts any of our values.
@@ -106,7 +107,8 @@ function compare(path: string, zod: z.ZodTypeAny, api: OpenApiSchema, problems: 
       problems.push(`${path}: enum ${JSON.stringify(ours)} vs API ${JSON.stringify(theirs)}`);
     }
   } else if (inner instanceof z.ZodNumber) {
-    const isInt = inner._def.checks.some((c) => c.kind === 'int');
+    // zod 4: `.int()` sets `isInt` (zod 3 kept a `{ kind: 'int' }` check instead).
+    const isInt = inner.isInt;
     if (kind !== (isInt ? 'integer' : 'number')) {
       problems.push(`${path}: zod ${isInt ? 'integer' : 'number'}, API ${kind}`);
     }

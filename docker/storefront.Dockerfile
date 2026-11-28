@@ -32,7 +32,11 @@ RUN apk upgrade --no-cache
 WORKDIR /app
 
 COPY package.json package-lock.json .npmrc ./
-RUN npm ci --omit=dev --workspaces=false --legacy-peer-deps
+# The runtime needs only `node`; the bundled npm/corepack carry their own vulnerable
+# dependencies, so drop them from the shipped image.
+RUN npm ci --omit=dev --workspaces=false --legacy-peer-deps \
+ && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
+      /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack
 
 COPY --from=build --chown=node:node /workspace/dist/apps/storefront/browser/ ./browser/
 COPY --from=build --chown=node:node /workspace/dist/apps/storefront/server/ ./server/
