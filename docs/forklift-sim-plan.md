@@ -214,8 +214,14 @@ Rough estimates for one developer, excluding the alternative-path video producti
 > closed tab's statements can't be sent later. The fetch token is one-time and a new
 > launch revokes the old session, so the next launch can't post them. What can be done:
 > send `terminated` with `fetch(..., {keepalive: true})` on `pagehide`, and keep retrying
-> transient failures while the tab is open (already the case). Not started: lesson
-> gating, the waiver, the native quiz, the course seed, hosting.
+> transient failures while the tab is open (already the case). **And:** `manage.py
+seed_forklift_course --tenant … --source <ForkliftSim>/Classroom --au-url …` builds both
+> courses from the simulator's own exports (ForkliftSim > Forge > Export course data),
+> including the 30-question quiz (pass 24/30, reasons and citations kept), with every
+> scored lesson's scenario attached. **Change from §3.2 and §4:** a module is one lesson,
+> not three. The briefing is the lesson's key points and citation tag, and the debrief is
+> the player's, both on the shift's own page, so no new lesson type is needed. Not
+> started: lesson gating, the waiver, hosting (they need decisions, §10).
 
 - **Debrief lesson type:** reads the cmi5 session for the previous lesson and renders
   the timeline, skill card and reflection.
