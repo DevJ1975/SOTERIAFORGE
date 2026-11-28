@@ -14,8 +14,10 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          toolchain: stable
       - name: Tag matches the crate version
         run: |
           version=$(cargo metadata --manifest-path rust/Cargo.toml --no-deps --format-version 1 \
@@ -26,7 +28,7 @@ jobs:
         working-directory: rust
         run: cargo test --locked
       - name: Build the forge_sim wheel
-        uses: PyO3/maturin-action@v1
+        uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1
         with:
           command: build
           target: x86_64

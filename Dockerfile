@@ -1,7 +1,7 @@
 # Frontend images. Railway builds the last stage, static-runtime (learner, admin,
 # superadmin; set APP). docker compose picks stages by target. The storefront's
 # Railway image is docker/storefront.Dockerfile, because Railway cannot pick a stage.
-FROM node:24-alpine AS build
+FROM node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5 AS build
 
 WORKDIR /workspace
 
@@ -21,10 +21,14 @@ RUN FORGE_API_BASE_URL="${FORGE_API_BASE_URL}" FORGE_ROOT_DOMAIN="${FORGE_ROOT_D
     FORGE_CONTACT_EMAIL="${FORGE_CONTACT_EMAIL}" node scripts/forge-env.mjs "${APP}" \
  && npx nx build "${APP}" --configuration="${CONFIGURATION}"
 
-FROM node:24-alpine AS storefront-runtime
+FROM node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5 AS storefront-runtime
 
 ENV NODE_ENV=production \
     PORT=4000
+
+# Base images are pinned by digest (Dependabot bumps them); this picks up OS security
+# fixes released since that digest.
+RUN apk upgrade --no-cache
 
 WORKDIR /app
 
@@ -38,12 +42,20 @@ USER node
 EXPOSE 4000
 CMD ["node", "server/server.mjs"]
 
-FROM nginx:alpine AS static-runtime
+# Unprivileged nginx: runs as uid 101 and listens on 8080 (no root, no port 80).
+FROM nginxinc/nginx-unprivileged:alpine@sha256:b5047b9b76845eac124358373c6852377c52e4b05834a47647e955dd91cb8f1e AS static-runtime
+
+USER root
+# Base images are pinned by digest (Dependabot bumps them); this picks up OS security
+# fixes released since that digest.
+RUN apk upgrade --no-cache
+
+USER nginx
 
 ARG APP=learner
 COPY --from=build /workspace/dist/apps/${APP}/browser/ /usr/share/nginx/html/
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
 
-EXPOSE 80
+EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
-  CMD wget -q --spider http://127.0.0.1/ || exit 1
+  CMD wget -q --spider http://127.0.0.1:8080/ || exit 1

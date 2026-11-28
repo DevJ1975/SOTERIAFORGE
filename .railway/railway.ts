@@ -182,7 +182,7 @@ export default defineRailway((ctx) => {
       healthcheck: '/',
       deploy: { restartPolicyType: 'ON_FAILURE', restartPolicyMaxRetries: 5 },
       env: {
-        PORT: '80',
+        PORT: '8080', // unprivileged nginx (root Dockerfile, static-runtime)
         APP: app,
         CONFIGURATION: 'production',
         FORGE_API_BASE_URL: apiOrigin,
