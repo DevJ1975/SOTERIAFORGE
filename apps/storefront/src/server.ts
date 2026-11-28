@@ -13,10 +13,18 @@ const browserDistFolder = resolve(serverDistFolder, '../browser');
 
 const app = express();
 const angularApp = new AngularNodeAppEngine({
-  // Vercel's proxy sets these; host-based tenant resolution needs the original
+  // Railway's proxy sets these; host-based tenant resolution needs the original
   // host. Only safe behind a proxy that overwrites them — see
   // https://angular.dev/best-practices/security#configuring-trusted-proxy-headers
   trustProxyHeaders: ['x-forwarded-host', 'x-forwarded-proto'],
+});
+
+/**
+ * Liveness for Railway's health check. It runs before the Angular engine, whose
+ * allowed-hosts check (NG_ALLOWED_HOSTS) rejects the checker's Host header.
+ */
+app.get('/healthz', (_req, res) => {
+  res.type('text/plain').send('ok');
 });
 
 /** Serve static browser assets. */
@@ -36,7 +44,7 @@ app.use((req, res, next) => {
     .catch(next);
 });
 
-/** Local dev / standalone Node entry. On Vercel the exported handler is used. */
+/** Node entry: Railway (`node server/server.mjs`) and local dev. */
 if (isMainModule(import.meta.url)) {
   const port = process.env['PORT'] || 4000;
   app.listen(port, () => {
