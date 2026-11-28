@@ -66,7 +66,7 @@ describe('BrandingComponent', () => {
     const done = comp.save();
     const req = http.expectOne('http://api.test/api/tenants/acme/branding');
     expect(req.request.method).toBe('PUT');
-    expect(req.request.body.colors['--assurance-color-primary']).toBe('#1d4ed8');
+    expect(req.request.body.colors['--assurance-color-primary']).toBe('#DC481B');
     req.flush({});
     await done;
     fixture.detectChanges();

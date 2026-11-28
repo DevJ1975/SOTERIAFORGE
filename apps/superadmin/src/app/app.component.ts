@@ -11,7 +11,12 @@ import { UserMenuComponent } from '@assurance/auth-ui';
     <a href="#main-content" class="assurance-shell__skip">Skip to main content</a>
     <div class="assurance-shell">
       <header class="assurance-shell__header" role="banner">
-        <span class="assurance-shell__brand">Soteria Assurance</span>
+        <img
+          class="assurance-shell__brand"
+          src="assets/forge/logo/forge-lockup-horizontal-on-dark.svg"
+          alt="Soteria Forge"
+          height="32"
+        />
         <span class="assurance-shell__tenant">Platform Admin</span>
         <span class="assurance-shell__spacer"></span>
         <assurance-user-menu redirectTo="/login" />
@@ -20,7 +25,7 @@ import { UserMenuComponent } from '@assurance/auth-ui';
         <router-outlet />
       </main>
       <footer class="assurance-shell__footer">
-        <span>© {{ year }} Soteria Assurance</span>
+        <span>© {{ year }} Soteria Forge</span>
         <span>Powered by Trainovation Technologies, LLC</span>
       </footer>
     </div>
@@ -31,15 +36,23 @@ import { UserMenuComponent } from '@assurance/auth-ui';
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 0.75rem 1.25rem;
-        background: var(--assurance-primary, #0b5fff);
-        color: #fff;
+        gap: var(--sf-space-4);
+        min-height: var(--sf-topbar-height);
+        padding: 0 var(--sf-space-5);
+        background: var(--sf-charcoal);
+        color: var(--sf-surface);
       }
       .assurance-shell__brand {
-        font-weight: 700;
+        display: block;
+        height: 32px;
+        width: auto;
       }
       .assurance-shell__tenant {
-        opacity: 0.85;
+        padding-left: var(--sf-space-4);
+        border-left: 1px solid var(--sf-charcoal-3);
+        color: var(--sf-dark-text);
+        font-size: var(--sf-text-sm);
+        font-weight: var(--sf-weight-semibold);
       }
       .assurance-shell__spacer {
         flex: 1 1 auto;
@@ -48,9 +61,9 @@ import { UserMenuComponent } from '@assurance/auth-ui';
         position: absolute;
         left: -999px;
         top: 0;
-        background: #fff;
-        color: #000;
-        padding: 0.5rem 1rem;
+        background: var(--sf-surface);
+        color: var(--sf-ink);
+        padding: var(--sf-space-2) var(--sf-space-4);
         z-index: 100;
       }
       .assurance-shell__skip:focus {
@@ -63,8 +76,8 @@ import { UserMenuComponent } from '@assurance/auth-ui';
         justify-content: space-between;
         padding: 1rem 1.25rem;
         margin-top: 2rem;
-        border-top: 1px solid #e5e7eb;
-        color: #6b7280;
+        border-top: 1px solid var(--sf-line);
+        color: var(--sf-muted);
         font-size: 0.8125rem;
       }
     `,
