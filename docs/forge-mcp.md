@@ -2,16 +2,18 @@
 
 The Forge API serves a remote [MCP](https://modelcontextprotocol.io) server at
 `https://<api host>/mcp`. Add it to Claude or ChatGPT as a custom connector and
-the assistant can author courseware (courses, quizzes, card games, media), read an
-organization's members and audit log, and (for platform admins) check deployments
-and propose releases and code changes, all as the signed-in user.
+the assistant can author courseware (courses, quizzes, card games, media), manage an
+organization's members and branding, read its audit log, and (for platform admins)
+check deployments and propose releases and code changes, all as the signed-in user.
 
 This is separate from the in-browser WebMCP tools in Forge admin
 (`docs/webmcp.md`), which only work inside an open admin page.
 
 Code: `backend/apps/mcp/` (server, sign-in, tools), `backend/forge/asgi.py`
 (routing). The tools validate input with the same serializers as the REST API
-(`apps/learning`, `apps/assessments`, `apps/games`, `apps/assets`).
+(`apps/learning`, `apps/assessments`, `apps/games`, `apps/assets`), and member and
+branding changes go through the admin API's services (`apps/accounts/services.py`,
+`apps/tenants/admin_views.py`).
 
 ## Connect
 
@@ -72,7 +74,12 @@ assistant can't believe it changed something it didn't.
 | `forge_list_assets`                                 | instructor, admin | Files in the private bucket                                  |
 | `forge_import_media`                                | instructor, admin | Server-side fetch from an allowlisted host; see below        |
 | `forge_get_organization`                            | tenant admin      | Read-only                                                    |
+| `forge_update_organization`                         | tenant admin      | Branding only (logo, favicon, font, colors); merged, audited |
 | `forge_list_members`                                | tenant admin      | Read-only                                                    |
+| `forge_invite_member`                               | tenant admin      | Invite link is emailed, never returned to the assistant      |
+| `forge_set_member_role`                             | tenant admin      | Not your own role; superadmin can't be granted               |
+| `forge_deactivate_member`                           | tenant admin      | Ends their sessions; not yourself                            |
+| `forge_reactivate_member`                           | tenant admin      | Not for invites that were never accepted                     |
 | `forge_audit_log`                                   | tenant admin      | This organization only                                       |
 | `forge_deploy_status`, `forge_deploy_logs`          | platform admin    | The API service on Railway                                   |
 | `forge_redeploy`                                    | platform admin    | Production needs `confirm=true`                              |
@@ -100,8 +107,10 @@ model, so the fetch is locked down (`backend/apps/assets/importer.py`):
   Forge admin (same rule as the WebMCP tools). New courses are always drafts.
 - **A quiz or game that a published course uses can't be changed here**, because
   that would change what enrolled learners are graded on without anyone reviewing it.
-- **Member changes stay in the admin app** (invite, role, deactivate), where the
-  invite email and session revocation are handled.
+- **Member changes follow the admin app's rules** (same services as
+  `/api/members/...`): no self-demotion or self-deactivation, no granting
+  superadmin, deactivation revokes sessions, and an invite's set-password link only
+  goes to the invitee's inbox. Renaming the organization stays with platform admins.
 - **Production only changes by a reviewed merge.** Release and code tools open
   pull requests; nothing pushes to an existing branch or merges. Code proposals
   can't touch `.github/`, `.railway/`, `.env*` or key files, because a PR branch
@@ -131,8 +140,6 @@ pre-deploy step already does) so the runtime role can use the new OAuth tables.
 
 ## Not yet
 
-- **Member administration tools** (invite, change role, deactivate). The earlier
-  Firebase-based versions were not ported; use the admin app.
 - **Direct file upload from the assistant.** Files arrive by `forge_import_media`
   or through the admin app's upload.
 - **Frontend deploys** (Vercel) aren't covered by the release tools; they act on

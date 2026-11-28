@@ -4,14 +4,12 @@ Ports of the `inviteMember`, `deactivateMember`, `exportUserData` and `deleteUse
 Cloud Functions.
 """
 
-import logging
-
-from django.db import IntegrityError, transaction
+from django.db import transaction
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from drf_spectacular.utils import extend_schema
 from rest_framework import serializers, status
-from rest_framework.exceptions import PermissionDenied, ValidationError
+from rest_framework.exceptions import PermissionDenied
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -20,13 +18,10 @@ from apps.audit.models import record
 from apps.gamification.models import ActivityDay, CrewMembership, XpEvent
 from apps.learning.models import Enrollment, LessonProgress
 
-from . import tokens
-from .emails import _base_url, send_link_email
-from .models import ASSIGNABLE_ROLES, Member, OneTimeToken, Role
+from . import services, tokens
+from .models import ASSIGNABLE_ROLES, Member, Role
 from .permissions import HasTenantRole, IsActiveMember
 from .serializers import MemberSerializer
-
-log = logging.getLogger(__name__)
 
 
 class TenantAdminView(APIView):
@@ -56,34 +51,19 @@ class InviteView(TenantAdminView):
         body.is_valid(raise_exception=True)
         data = body.validated_data
         with transaction.atomic():
-            try:
-                with transaction.atomic():
-                    member = Member.objects.create(
-                        tenant=request.tenant,
-                        email=data["email"],
-                        role=data["role"],
-                        display_name=data.get("displayName", ""),
-                        status=Member.Status.INVITED,
-                    )
-            except IntegrityError as exc:
-                raise ValidationError(
-                    {"email": ["This email already has an account here."]}
-                ) from exc
-            raw = tokens.issue_one_time(member, OneTimeToken.Purpose.INVITE)
-            record(
-                action="member.invited",
-                actor=request.user,
-                tenant=request.tenant,
-                target=member,
-                role=member.role,
+            member, raw = services.invite(
+                request.user,
+                request.tenant,
+                email=data["email"],
+                role=data["role"],
+                display_name=data.get("displayName", ""),
             )
-        try:
-            send_link_email(member, OneTimeToken.Purpose.INVITE, raw)
-        except Exception:
-            log.exception("Could not send invite email")
-        link = f"{_base_url(member)}/accept-invite?token={raw}"
+        services.send_invite(member, raw)
         return Response(
-            {"member": MemberSerializer(member).data, "inviteLink": link},
+            {
+                "member": MemberSerializer(member).data,
+                "inviteLink": services.invite_link(member, raw),
+            },
             status=status.HTTP_201_CREATED,
         )
 
@@ -104,24 +84,7 @@ class MemberStatusView(TenantAdminView):
             target = get_object_or_404(
                 Member.objects.select_for_update(), pk=member_id, tenant=request.tenant
             )
-            if target.pk == request.user.pk:
-                raise PermissionDenied("You can't change your own status.")
-            if new_status == Member.Status.ACTIVE and not target.password:
-                raise ValidationError("This member hasn't accepted their invite yet.")
-            if target.status != new_status:
-                old = target.status
-                target.status = new_status
-                target.save(update_fields=["status", "updated_at"])
-                if new_status == Member.Status.DEACTIVATED:
-                    tokens.revoke_all(target)
-                record(
-                    action="member.status.set",
-                    actor=request.user,
-                    tenant=request.tenant,
-                    target=target,
-                    old=old,
-                    new=new_status,
-                )
+            services.set_status(request.user, request.tenant, target, new_status)
         return Response(MemberSerializer(target).data)
 
 

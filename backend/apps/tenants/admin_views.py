@@ -72,6 +72,18 @@ class BrandingSerializer(serializers.Serializer):
         return {k: v for k, v in super().to_internal_value(data).items() if v not in ("", None)}
 
 
+def set_branding(actor: Member, tenant: Tenant, branding: dict) -> Tenant:
+    """Replace `tenant`'s branding with validated `BrandingSerializer` data (audited).
+
+    Shared with the MCP `forge_update_organization` tool. Call inside a transaction
+    with `tenant` locked.
+    """
+    tenant.branding = {"colors": {}, **branding}
+    tenant.save(update_fields=["branding", "updated_at"])
+    record(action="tenant.branding.set", actor=actor, tenant=tenant, target=tenant)
+    return tenant
+
+
 class TenantSerializer(serializers.ModelSerializer):
     customDomain = serializers.CharField(source="custom_domain", read_only=True)
     createdAt = serializers.DateTimeField(source="created_at", read_only=True)
@@ -98,9 +110,7 @@ class TenantBrandingUpdateView(APIView):
         body.is_valid(raise_exception=True)
         with transaction.atomic():
             tenant = get_object_or_404(Tenant.objects.select_for_update(), pk=tenant_id)
-            tenant.branding = {"colors": {}, **body.validated_data}
-            tenant.save(update_fields=["branding", "updated_at"])
-            record(action="tenant.branding.set", actor=user, tenant=tenant, target=tenant)
+            set_branding(user, tenant, body.validated_data)
         return Response(TenantSerializer(tenant).data)
 
 
