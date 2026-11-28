@@ -6,6 +6,6 @@ const host = typeof location === 'undefined' ? 'localhost' : location.hostname;
 
 export const environment: AssuranceEnvironment = {
   production: false,
-  apiBaseUrl: `http://${host}:8000`,
+  apiBaseUrl: `http://${host}:8010`,
   rootDomain: 'localhost',
 };

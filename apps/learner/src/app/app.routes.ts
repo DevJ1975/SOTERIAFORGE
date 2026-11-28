@@ -81,6 +81,13 @@ export const appRoutes: Routes = [
     loadComponent: () => import('./pages/progress.component').then((m) => m.ProgressComponent),
   },
   {
+    // The Forge Arcade: simulator cabinets, the daily challenge and cross-tenant boards.
+    path: 'arcade',
+    canActivate: [authGuard, tenantGuard],
+    data: { crumbs: crumb('Arcade') },
+    loadComponent: () => import('./pages/arcade/arcade.component').then((m) => m.ArcadeComponent),
+  },
+  {
     path: 'analytics',
     canActivate: [authGuard, tenantGuard],
     data: {

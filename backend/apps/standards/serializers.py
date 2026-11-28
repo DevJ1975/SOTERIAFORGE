@@ -88,3 +88,7 @@ class AuSessionSerializer(serializers.Serializer):
     terminated = serializers.BooleanField()
     score = serializers.IntegerField(allow_null=True)
     completion = serializers.JSONField(allow_null=True)
+    events = serializers.ListField(child=serializers.JSONField())
+    verdict = serializers.JSONField(allow_null=True)
+    # What the arcade made of a judged run: ranked or practice, attempts left, points.
+    arcade = serializers.JSONField(allow_null=True)

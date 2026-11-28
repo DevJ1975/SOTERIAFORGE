@@ -40,6 +40,29 @@ def lock_enrollment(enrollment: Enrollment) -> Enrollment:
     return Enrollment.objects.select_for_update().get(pk=enrollment.pk)
 
 
+def course_progress(enrollment: Enrollment) -> tuple[int, int]:
+    """(places in the course, places done). A lesson and its accessible alternatives are
+    one place: completing any of them counts it (docs/content-packs.md)."""
+    lessons = list(
+        Lesson.objects.filter(module__course_id=enrollment.course_id).values_list(
+            "id", "alternative_for_id"
+        )
+    )
+    completed = set(
+        LessonProgress.objects.filter(
+            enrollment=enrollment, completed_at__isnull=False
+        ).values_list("lesson_id", flat=True)
+    )
+    in_course = {lesson_id for lesson_id, _ in lessons}
+    place = {
+        lesson_id: (alt_for if alt_for in in_course else lesson_id)
+        for lesson_id, alt_for in lessons
+    }
+    total = len(set(place.values())) or 1
+    done = len({place[lesson_id] for lesson_id in completed if lesson_id in place})
+    return total, done
+
+
 def complete_lesson(
     enrollment: Enrollment, lesson: Lesson, *, score: int | None = None, extra_xp: int = 0
 ):
@@ -58,10 +81,7 @@ def complete_lesson(
             progress.score = score
         progress.save()
 
-        total = Lesson.objects.filter(module__course_id=enrollment.course_id).count() or 1
-        done = LessonProgress.objects.filter(
-            enrollment=enrollment, completed_at__isnull=False
-        ).count()
+        total, done = course_progress(enrollment)
         enrollment.progress_pct = min(100, int(done * 100 / total + 0.5))  # Math.round
         course_finished = enrollment.progress_pct == 100 and enrollment.completed_at is None
         if course_finished:

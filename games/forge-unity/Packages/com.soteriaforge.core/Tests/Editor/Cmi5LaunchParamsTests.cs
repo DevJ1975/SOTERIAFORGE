@@ -39,5 +39,17 @@ namespace SoteriaForge.Core.Tests
             Assert.IsFalse(Cmi5LaunchParams.TryParse(url, out var launch));
             Assert.IsNull(launch);
         }
+
+        [Test]
+        public void ARelaunchMustBeTheSameContent()
+        {
+            const string now = "https://games.example.test/forklift/index.html?run=m03&endpoint=a&fetch=b";
+            Assert.IsTrue(ForgeLesson.SameContent("https://games.example.test/forklift/index.html?run=m03&endpoint=c&fetch=d", now));
+            Assert.IsFalse(ForgeLesson.SameContent("https://games.example.test/forklift/index.html?run=m04&endpoint=c", now), "another run");
+            Assert.IsFalse(ForgeLesson.SameContent("https://evil.example.test/forklift/index.html?run=m03", now), "another origin");
+            Assert.IsFalse(ForgeLesson.SameContent("https://games.example.test/other/index.html?run=m03", now), "another page");
+            Assert.IsFalse(ForgeLesson.SameContent("not a url", now));
+            Assert.IsTrue(ForgeLesson.SameContent("https://games.example.test/drill/index.html?endpoint=x", "https://games.example.test/drill/index.html?endpoint=y"), "no run at all");
+        }
     }
 }

@@ -8,8 +8,14 @@ import {
   output,
   signal,
 } from '@angular/core';
+import { AuDebriefComponent } from './au-debrief.component';
 import { Cmi5LauncherComponent } from './cmi5-launcher.component';
-import { StandardsApi, type AuLaunch, type StandardsCompletion } from './standards-api';
+import {
+  StandardsApi,
+  type AuLaunch,
+  type AuSession,
+  type StandardsCompletion,
+} from './standards-api';
 
 /** How often the host asks the API what the content has reported. */
 export const AU_POLL_MS = 3000;
@@ -24,8 +30,15 @@ export const AU_POLL_MS = 3000;
 @Component({
   selector: 'assurance-managed-cmi5-player',
   standalone: true,
-  imports: [Cmi5LauncherComponent],
+  imports: [Cmi5LauncherComponent, AuDebriefComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: [
+    `
+      .au-retry {
+        margin-top: var(--sf-space-3);
+      }
+    `,
+  ],
   template: `
     @if (error()) {
       <p role="alert">{{ error() }}</p>
@@ -46,16 +59,31 @@ export const AU_POLL_MS = 3000;
         [activityId]="l.activityId"
       />
       <p role="status">{{ status() }}</p>
+      @if (debrief(); as d) {
+        <assurance-au-debrief [session]="d" />
+        <button
+          type="button"
+          class="sf-btn sf-btn--secondary au-retry"
+          (click)="retry()"
+          [disabled]="launching()"
+        >
+          Try again
+        </button>
+      }
     }
   `,
 })
 export class ManagedCmi5PlayerComponent {
   readonly lessonId = input.required<string>();
+  /** Set from the arcade: launch today's daily challenge (same run for everyone). */
+  readonly challenge = input<'daily' | undefined>(undefined);
   readonly completed = output<StandardsCompletion>();
   protected readonly launch = signal<AuLaunch | null>(null);
   protected readonly launching = signal(false);
   protected readonly error = signal('');
   protected readonly status = signal('');
+  /** The run's result, once it is judged or the run is over. */
+  protected readonly debrief = signal<AuSession | null>(null);
   private readonly api = inject(StandardsApi);
   private generation = 0;
   private timer: ReturnType<typeof setTimeout> | null = null;
@@ -78,6 +106,36 @@ export class ManagedCmi5PlayerComponent {
     this.launching.set(false);
     this.error.set('');
     this.status.set('');
+    this.debrief.set(null);
+  }
+
+  /**
+   * A new attempt with a fresh launch. The content stays on the page: a launcher whose
+   * content supports it relaunches in place, so a large game isn't downloaded again.
+   */
+  protected async retry(): Promise<void> {
+    if (this.launching()) return;
+    this.generation++;
+    if (this.timer !== null) clearTimeout(this.timer);
+    this.timer = null;
+    const generation = this.generation;
+    this.reported = '';
+    this.debrief.set(null);
+    this.status.set('');
+    this.error.set('');
+    this.launching.set(true);
+    try {
+      const launch = await this.api.cmi5Launch(this.lessonId(), this.challenge());
+      if (generation !== this.generation) return;
+      this.launch.set(launch);
+      this.schedule(launch.id, generation);
+    } catch (error) {
+      if (generation === this.generation) {
+        this.error.set(error instanceof Error ? error.message : 'Could not open this lesson.');
+      }
+    } finally {
+      if (generation === this.generation) this.launching.set(false);
+    }
   }
 
   protected async start(): Promise<void> {
@@ -86,7 +144,7 @@ export class ManagedCmi5PlayerComponent {
     const generation = this.generation;
     this.launching.set(true);
     try {
-      const launch = await this.api.cmi5Launch(this.lessonId());
+      const launch = await this.api.cmi5Launch(this.lessonId(), this.challenge());
       const url = new URL(launch.auUrl);
       if (!['https:', 'http:'].includes(url.protocol) || url.origin === window.location.origin) {
         throw new Error('The API returned an invalid content launch.');
@@ -113,6 +171,7 @@ export class ManagedCmi5PlayerComponent {
       const session = await this.api.cmi5Session(sessionId);
       if (generation !== this.generation) return;
       active = session.active;
+      if (!active || session.success !== null) this.debrief.set(session);
       if (session.completion) {
         // A later `passed` updates the score, so report every change once.
         const key = JSON.stringify(session.completion);

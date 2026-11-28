@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using UnityEngine;
@@ -20,6 +21,17 @@ namespace SoteriaForge.Core
         private Cmi5Session _session;
         private readonly List<SimAction> _actions = new List<SimAction>();
         private double _runStarted = -1;
+        private int _armedRevision = -1;
+        private SessionState _armedState;
+
+        /// <summary>The URL this lesson was launched with (changes on a relaunch).</summary>
+        public string LaunchUrl { get; private set; } = "";
+
+        /// <summary>
+        /// The host started a new attempt in place (`forge:relaunch`): a new session is
+        /// starting. The game resets its run here instead of the page reloading.
+        /// </summary>
+        public event Action Relaunched;
 
         /// <summary>True when there is no lesson to report to.</summary>
         public bool Preview => _session == null;
@@ -56,12 +68,77 @@ namespace SoteriaForge.Core
                 Debug.Log("[Forge] No launch parameters: preview mode, nothing is reported.");
                 return;
             }
+            Begin(url, launch);
+            ForgeHostBridge.Listen();
+        }
+
+        private void Begin(string url, Cmi5LaunchParams launch)
+        {
+            LaunchUrl = url;
+            _actions.Clear();
+            _runStarted = -1;
+            _armedRevision = -1;
             _session = new Cmi5Session(
                 launch,
                 new UnityWebRequestTransport(),
                 async seconds => await Awaitable.WaitForSecondsAsync(seconds),
                 message => Debug.LogWarning("[Forge] " + message));
             _ = _session.StartAsync();
+        }
+
+        private void Update()
+        {
+            if (_session == null) return;
+            // A relaunch from the host: same content, new session.
+            var next = ForgeHostBridge.TakeRelaunch();
+            if (next != null) Relaunch(next);
+            // Keep the page holding what to send if it closes now.
+            if (_session.Revision != _armedRevision || _session.State != _armedState)
+            {
+                _armedRevision = _session.Revision;
+                _armedState = _session.State;
+                ForgeHostBridge.ArmUnload(_session.StatementsUrl, _session.Headers, _session.UnloadBatch());
+            }
+        }
+
+        /// <summary>
+        /// Start a new attempt in this page with a fresh launch from the course. Refused
+        /// unless it is the same content (same page, only the launch parameters differ).
+        /// </summary>
+        public bool Relaunch(string url)
+        {
+            if (!SameContent(url, LaunchUrl) || !Cmi5LaunchParams.TryParse(url, out var launch))
+            {
+                Debug.LogWarning("[Forge] Relaunch refused: not this content's URL.");
+                return false;
+            }
+            // The course revoked the old session when it launched the new one; whatever it
+            // still had queued can't be delivered, so it is simply left behind.
+            Begin(url, launch);
+            Relaunched?.Invoke();
+            return true;
+        }
+
+        /// <summary>Same origin and path, and the same `run` / `content` (a content-pack
+        /// lesson on the shared player) if the content uses one.</summary>
+        public static bool SameContent(string a, string b)
+        {
+            if (!Uri.TryCreate(a, UriKind.Absolute, out var ua) || !Uri.TryCreate(b, UriKind.Absolute, out var ub))
+                return false;
+            return ua.GetLeftPart(UriPartial.Path) == ub.GetLeftPart(UriPartial.Path)
+                && Query(ua, "run") == Query(ub, "run")
+                && Query(ua, "content") == Query(ub, "content");
+        }
+
+        private static string Query(Uri uri, string key)
+        {
+            foreach (var pair in uri.Query.TrimStart('?').Split('&'))
+            {
+                var eq = pair.IndexOf('=');
+                var k = Uri.UnescapeDataString(eq < 0 ? pair : pair.Substring(0, eq));
+                if (k == key) return eq < 0 ? "" : Uri.UnescapeDataString(pair.Substring(eq + 1));
+            }
+            return null;
         }
 
         public void Completed()

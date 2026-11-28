@@ -110,6 +110,7 @@ def lesson_summary(lesson: Lesson, completed_ids: set) -> dict:
         "frameworkTags": lesson.framework_tags,
         "hasQuiz": lesson.quiz_id is not None,
         "completed": lesson.pk in completed_ids,
+        "alternativeFor": str(lesson.alternative_for_id) if lesson.alternative_for_id else None,
     }
 
 
@@ -177,6 +178,7 @@ class LessonSummarySerializer(serializers.Serializer):
     frameworkTags = serializers.ListField(child=serializers.CharField())
     hasQuiz = serializers.BooleanField()
     completed = serializers.BooleanField()
+    alternativeFor = serializers.UUIDField(allow_null=True)
 
 
 class ModuleOutlineSerializer(ModuleSerializer):
@@ -236,6 +238,11 @@ class LessonProgressSerializer(serializers.Serializer):
     runtime = serializers.DictField()
 
 
+class AlternativeSerializer(serializers.Serializer):
+    id = serializers.UUIDField()
+    title = serializers.CharField()
+
+
 class LessonDetailSerializer(serializers.Serializer):
     standardsManaged = serializers.BooleanField()
     xpReward = serializers.IntegerField()
@@ -254,6 +261,8 @@ class LessonDetailSerializer(serializers.Serializer):
     frameworkTags = serializers.ListField(child=serializers.CharField())
     keyPoints = KeyPointSerializer(many=True)
     transcript = serializers.CharField(allow_blank=True)
+    alternatives = AlternativeSerializer(many=True)
+    alternativeFor = serializers.UUIDField(allow_null=True)
     quiz = LessonQuizSerializer(allow_null=True)
     progress = LessonProgressSerializer(allow_null=True)
 

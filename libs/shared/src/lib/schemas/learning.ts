@@ -48,6 +48,8 @@ export const apiLessonSummary = z.object({
   frameworkTags: z.array(z.string()),
   hasQuiz: z.boolean(),
   completed: z.boolean(),
+  /** Set on an accessible alternative: the lesson it stands in for. */
+  alternativeFor: uuid.nullable().default(null),
 });
 export type ApiLessonSummary = z.infer<typeof apiLessonSummary>;
 
@@ -111,6 +113,10 @@ export const apiLesson = z.object({
   frameworkTags: z.array(z.string()),
   keyPoints: z.array(z.object({ title: z.string(), body: z.string().optional() })),
   transcript: z.string(),
+  /** Accessible alternatives (a simulator's text version); doing one counts for this lesson. */
+  alternatives: z.array(z.object({ id: uuid, title: z.string() })).default([]),
+  /** Set on an alternative: the lesson it stands in for. */
+  alternativeFor: uuid.nullable().default(null),
   quiz: apiLessonQuiz.nullable(),
   progress: z
     .object({

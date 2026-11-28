@@ -54,6 +54,14 @@ For UI niceties (e.g. "request fullscreen"), the iframe may `postMessage` to the
 host; `forge-unity-embed` forwards these via its `signal` output. **This path is
 never used for completion/score** — only cmi5/xAPI is authoritative.
 
+Messages in use (`com.soteriaforge.core`, `libs/standards` `cmi5-launcher`):
+
+| Message                                            | From | Meaning                                                                                                                     |
+| -------------------------------------------------- | ---- | --------------------------------------------------------------------------------------------------------------------------- |
+| `{type: 'forge:ready', payload: {relaunch: true}}` | AU   | The AU can take a new launch without reloading.                                                                             |
+| `{type: 'forge:relaunch', url}`                    | Host | A fresh launch of the same AU (same page, same `run`). The AU starts a new session in place. Sent only after `forge:ready`. |
+| `{type: 'forge:finished', payload: {run, passed}}` | AU   | The learner left the end screen. A UI hint only.                                                                            |
+
 ## 5. Launch flow (built on the Forge API)
 
 Implemented in `backend/apps/standards/cmi5.py` and `cmi5_views.py`; the learner app

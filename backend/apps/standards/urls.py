@@ -7,6 +7,7 @@ from .cmi5_views import (
     ScenarioView,
     StatementsView,
     StateView,
+    WaiveView,
 )
 from .dispatch_views import (
     DispatchesView,
@@ -40,6 +41,7 @@ urlpatterns = [
     # cmi5 / Unity lessons (docs/unity-cmi5-contract.md).
     path("lessons/<uuid:lesson_id>/cmi5/launch", AuLaunchView.as_view()),
     path("lessons/<uuid:lesson_id>/scenario", ScenarioView.as_view()),
+    path("lessons/<uuid:lesson_id>/waive", WaiveView.as_view()),
     path("cmi5/sessions/<uuid:session_id>", AuSessionView.as_view()),
     path("cmi5/fetch/<uuid:session_id>/<str:secret>", FetchView.as_view()),
     path("xapi/statements", StatementsView.as_view()),
