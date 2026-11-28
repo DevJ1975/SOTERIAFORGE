@@ -119,6 +119,16 @@ export default defineRailway((ctx) => {
       LIVEKIT_API_URL: preserve(),
       LIVEKIT_API_KEY: preserve(),
       LIVEKIT_API_SECRET: preserve(),
+      // Live class video through Zoom (docs/zoom-setup.md). `livekit` or `zoom`.
+      // The S2S app creates/ends meetings and gets the host's ZAK; the Meeting SDK
+      // app signs join tokens. Secrets are set with `railway variable set --stdin`.
+      ENGAGE_VIDEO_PROVIDER: preserve(),
+      ZOOM_ACCOUNT_ID: preserve(),
+      ZOOM_S2S_CLIENT_ID: preserve(),
+      ZOOM_S2S_CLIENT_SECRET: preserve(),
+      ZOOM_SDK_CLIENT_ID: preserve(),
+      ZOOM_SDK_CLIENT_SECRET: preserve(),
+      ZOOM_HOST_USER: preserve(),
       // Ask Forge only talks to a local Ollama model; off on Railway (plan D13).
       COACH_ENABLED: 'false',
     },
