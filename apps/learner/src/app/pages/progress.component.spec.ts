@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { HttpErrorResponse } from '@angular/common/http';
 import {
   GamificationApi,
+  PracticalApi,
   type ApiBadge,
   type ApiCrewBoard,
   type ApiScoreCard,
@@ -76,6 +77,7 @@ describe('ProgressComponent', () => {
       imports: [ProgressComponent],
       providers: [
         { provide: GamificationApi, useValue: { progress, crewBoard, badges, credential } },
+        { provide: PracticalApi, useValue: { evaluations: jest.fn().mockResolvedValue([]) } },
       ],
     });
   });

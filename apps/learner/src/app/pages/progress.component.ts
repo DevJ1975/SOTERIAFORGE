@@ -15,6 +15,7 @@ import {
   type CrewBoardPeriod,
 } from '@assurance/lms-core';
 import { SfIconComponent, SfStreakStripComponent } from '@assurance/ui';
+import { PracticalEvaluationsCardComponent } from './practical-evaluations-card.component';
 
 const PERIODS: readonly { id: CrewBoardPeriod; label: string }[] = [
   { id: 'daily', label: 'Today' },
@@ -33,7 +34,7 @@ const df = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC'
 @Component({
   selector: 'assurance-progress-page',
   standalone: true,
-  imports: [SfIconComponent, SfStreakStripComponent],
+  imports: [SfIconComponent, SfStreakStripComponent, PracticalEvaluationsCardComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <h1 class="sf-h1">My progress</h1>
@@ -184,6 +185,8 @@ const df = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC'
         <p class="sf-sub" role="status">Loading your badges…</p>
       }
     </section>
+
+    <assurance-practical-evaluations-card />
   `,
   styles: [
     `

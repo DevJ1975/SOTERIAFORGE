@@ -61,6 +61,7 @@ INSTALLED_APPS = [
     "apps.reports",
     "apps.library",
     "apps.assets",
+    "apps.practical",
     # Before oauth2_provider so its templates (consent page) override the toolkit's.
     "apps.mcp",
     "oauth2_provider",
@@ -179,6 +180,8 @@ SPECTACULAR_SETTINGS = {
         "BadgeKindEnum": "apps.gamification.models.Badge.Kind",
         "CoachReviewStatusEnum": "apps.coach.models.Exchange.ReviewStatus",
         "CoachRatingEnum": "apps.coach.models.Exchange.Rating",
+        "PracticalSkillResultEnum": "apps.practical.models.SkillResult",
+        "PracticalResultEnum": "apps.practical.models.OverallResult",
     },
 }
 

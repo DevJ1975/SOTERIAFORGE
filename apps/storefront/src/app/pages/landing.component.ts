@@ -55,15 +55,15 @@ import { SeoService } from '../core/seo.service';
         min-height: 44px;
         padding: 0 1.25rem;
         border-radius: 6px;
-        background: var(--assurance-primary, #0b5fff);
+        background: var(--sf-ember);
         color: #fff;
         font-weight: 600;
         text-decoration: none;
       }
       .hero__cta--alt {
         background: none;
-        color: var(--assurance-primary, #0b5fff);
-        border: 2px solid var(--assurance-primary, #0b5fff);
+        color: var(--sf-ember);
+        border: 2px solid var(--sf-ember);
       }
       @media (max-width: 30rem) {
         .hero__actions {
@@ -86,9 +86,9 @@ export class LandingComponent {
     // SSR-safe: SeoService uses Title/Meta + the injected DOCUMENT, so all tags
     // (title, description, OG, Twitter, canonical) are server-rendered.
     inject(SeoService).setSeo({
-      title: 'Soteria Assurance — Verifiable AI-Grounded Safety Training',
+      title: 'Soteria Forge — Verifiable AI-Grounded Safety Training',
       description:
-        'ASSURANCE delivers safety training with video, interactive games, and an AI tutor. Browse the catalog and request access.',
+        'Soteria Forge delivers safety training with video, interactive games, and an AI tutor. Browse the catalog and request access.',
       path: '/',
       type: 'website',
     });

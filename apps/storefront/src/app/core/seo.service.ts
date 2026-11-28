@@ -71,7 +71,7 @@ export class SeoService {
     this.meta.updateTag({ property: 'og:type', content: type });
     this.meta.updateTag({ property: 'og:url', content: url });
     this.meta.updateTag({ property: 'og:image', content: image });
-    this.meta.updateTag({ property: 'og:site_name', content: 'Soteria Assurance' });
+    this.meta.updateTag({ property: 'og:site_name', content: 'Soteria Forge' });
 
     // Twitter card
     this.meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
