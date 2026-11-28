@@ -1,5 +1,5 @@
 import { TestBed, ComponentFixture } from '@angular/core/testing';
-import { Cmi5LauncherComponent } from './cmi5-launcher.component';
+import { Cmi5LauncherComponent, sameContent } from './cmi5-launcher.component';
 import { buildLaunchUrl } from './cmi5';
 
 describe('Cmi5LauncherComponent', () => {
@@ -61,5 +61,73 @@ describe('Cmi5LauncherComponent', () => {
 
   it('reflects the auUrl signal input', () => {
     expect(fixture.componentInstance.auUrl()).toBe(AU_URL);
+  });
+
+  describe('relaunch in place', () => {
+    const frame = (): HTMLIFrameElement =>
+      (fixture.nativeElement as HTMLElement).querySelector('iframe') as HTMLIFrameElement;
+    const ready = (source: Window | null): void => {
+      window.dispatchEvent(
+        new MessageEvent('message', {
+          data: { type: 'forge:ready', payload: { relaunch: true } },
+          source,
+        }),
+      );
+    };
+
+    beforeEach(() => {
+      fixture.componentRef.setInput('auUrl', `${AU_URL}?run=m03`);
+      fixture.detectChanges();
+    });
+
+    it('posts a new launch of the same content to a frame that can take it, without reloading', () => {
+      const loaded = frame().src;
+      const target = frame().contentWindow as Window;
+      const post = jest.spyOn(target, 'postMessage').mockImplementation(() => undefined);
+      ready(target);
+      fixture.componentRef.setInput('fetch', 'https://api.example.com/auth/token?session=next');
+      fixture.detectChanges();
+      expect(frame().src).toBe(loaded);
+      expect(post).toHaveBeenCalledTimes(1);
+      const [message, origin] = post.mock.calls[0] as unknown as [
+        { type: string; url: string },
+        string,
+      ];
+      expect(message.type).toBe('forge:relaunch');
+      expect(new URL(message.url).searchParams.get('fetch')).toBe(
+        'https://api.example.com/auth/token?session=next',
+      );
+      expect(origin).toBe('https://content.example.com');
+    });
+
+    it('reloads content that never said it can relaunch, or a different run', () => {
+      const loaded = frame().src;
+      fixture.componentRef.setInput('fetch', 'https://api.example.com/auth/token?session=next');
+      fixture.detectChanges();
+      expect(frame().src).not.toBe(loaded);
+
+      ready(frame().contentWindow);
+      const before = frame().src;
+      fixture.componentRef.setInput('auUrl', `${AU_URL}?run=m04`);
+      fixture.detectChanges();
+      expect(frame().src).not.toBe(before);
+      expect(new URL(frame().src).searchParams.get('run')).toBe('m04');
+    });
+
+    it('ignores a ready message from any other window', () => {
+      const loaded = frame().src;
+      ready(window);
+      fixture.componentRef.setInput('fetch', 'https://api.example.com/auth/token?session=next');
+      fixture.detectChanges();
+      expect(frame().src).not.toBe(loaded);
+    });
+
+    it('treats only the same page and run as the same content', () => {
+      const a = 'https://g.example.com/f/index.html?run=m03&fetch=1';
+      expect(sameContent(a, 'https://g.example.com/f/index.html?run=m03&fetch=2')).toBe(true);
+      expect(sameContent(a, 'https://g.example.com/f/index.html?run=m04&fetch=2')).toBe(false);
+      expect(sameContent(a, 'https://h.example.com/f/index.html?run=m03')).toBe(false);
+      expect(sameContent(a, 'not a url')).toBe(false);
+    });
   });
 });

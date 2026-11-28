@@ -16,14 +16,7 @@ const authStub = { principal: signal(null), signOutUser: jest.fn() };
 const testEnv: AssuranceEnvironment = {
   production: false,
   rootDomain: 'localhost',
-  firebase: {
-    apiKey: 'x',
-    authDomain: 'x',
-    projectId: 'x',
-    storageBucket: 'x',
-    messagingSenderId: 'x',
-    appId: 'x',
-  },
+  apiBaseUrl: '',
 };
 
 describe('Admin AppComponent', () => {
@@ -42,6 +35,10 @@ describe('Admin AppComponent', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     expect(fixture.componentInstance).toBeTruthy();
-    expect(fixture.nativeElement.textContent).toContain('Soteria Assurance');
+    const logo: HTMLImageElement = fixture.nativeElement.querySelector('.assurance-shell__brand');
+    expect(logo.alt).toBe('Soteria Forge');
+    expect(logo.getAttribute('src')).toContain('forge-lockup');
+    expect(fixture.nativeElement.textContent).toContain('Soteria Forge');
+    expect(fixture.nativeElement.textContent).not.toContain('Assurance');
   });
 });

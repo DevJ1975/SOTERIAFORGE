@@ -1,0 +1,1987 @@
+{
+  "format": 1,
+  "pack": "equipment-sims",
+  "version": "0.2.0",
+  "title": "Industrial equipment simulators",
+  "category": "equipment",
+  "locale": "en",
+  "review": {
+    "status": "draft",
+    "reviewer": "",
+    "credential": "",
+    "reviewedOn": "",
+    "reviewBy": "",
+    "notes": "Drafted by Claude for SME review. Check every step, hazard, figure and citation, and each machine's manufacturer instructions."
+  },
+  "courses": [
+    {
+      "slug": "aerial-work-platforms",
+      "title": "Aerial work platforms",
+      "description": "Pre-start inspection, function testing and tying off in boom lifts, and pre-use checks of scissor lifts, on construction sites (29 CFR 1926). These lessons practise the checks; they don't authorize anyone to operate a lift. Your employer decides who is trained and authorized.",
+      "tags": ["1926 Subpart L", "Aerial lifts", "Scissor lifts"],
+      "modules": [
+        {
+          "slug": "boom-lifts",
+          "title": "Boom lifts",
+          "label": "Module 1",
+          "lessons": [
+            {
+              "slug": "boom-lift-prestart",
+              "kind": "procedure",
+              "title": "Boom lift pre-start inspection and function test (construction)",
+              "minutes": 10,
+              "xp": 50,
+              "cite": ["29 CFR 1926.453(b)(2)(i)", "29 CFR 1926.453(b)(2)(v)"],
+              "briefing": "Construction site, 29 CFR 1926. You're starting the shift on a telescopic boom lift. Before anyone works from it, walk around it and test its controls, using the checklist in the manufacturer's operating manual.",
+              "steps": [
+                {
+                  "id": "manual-decals",
+                  "label": "Check the operator's manual is on board and the decals and capacity placard are legible",
+                  "why": "The manual holds the manufacturer's pre-start checklist, and the placard gives the platform's rated load, which must not be exceeded."
+                },
+                {
+                  "id": "survey-area",
+                  "label": "Survey the work area for overhead power lines, holes, drop-offs, slopes and soft ground",
+                  "why": "Power lines, holes, drop-offs, slopes and soft ground are behind many aerial lift electrocutions and tip-overs. Find them before you move the lift."
+                },
+                {
+                  "id": "walkaround",
+                  "label": "Walk around the lift: tires, wheels, axles or outriggers, boom sections, pins and welds",
+                  "why": "Cracked welds, missing pins and damaged tires are found on the ground, not at height."
+                },
+                {
+                  "id": "hydraulics",
+                  "label": "Look over hydraulic hoses, fittings and cylinders for leaks, rubbing and damage",
+                  "why": "A failing hose or cylinder can let the boom drift or drop."
+                },
+                {
+                  "id": "platform-check",
+                  "label": "Check the platform: guardrails, entry gate or bar, floor and lanyard anchor points",
+                  "why": "The guardrails and anchor points are what keep you in the basket."
+                },
+                {
+                  "id": "ground-controls",
+                  "label": "From the ground controls, test each function, the emergency stop and the emergency lowering",
+                  "why": "The ground controls are how a coworker brings you down in an emergency. Lift controls must be tested each day before use (29 CFR 1926.453(b)(2)(i))."
+                },
+                {
+                  "id": "enter-tie-off",
+                  "label": "Step in, close the gate and clip your lanyard to the platform's anchor point",
+                  "why": "You test the platform controls from the platform, so you're tied off before anything moves. Wear a full-body harness with the lanyard attached to the boom or basket (29 CFR 1926.453(b)(2)(v))."
+                },
+                {
+                  "id": "platform-controls",
+                  "label": "From the platform, test each control, the foot switch or function enable, and the emergency stop",
+                  "why": "Each control must move the boom the way it's labelled, and stop when you let go or hit the emergency stop."
+                },
+                {
+                  "id": "tag-out-estop",
+                  "label": "Lower and park the lift, take the key, tag it out of service and report the failed emergency stop",
+                  "onlyWhen": "estop-fails",
+                  "after": ["platform-controls"],
+                  "why": "A lift whose controls aren't in safe working condition can't be used until it's repaired."
+                },
+                {
+                  "id": "tag-out-leak",
+                  "label": "Lower and park the lift, take the key, tag it out of service and report the leaking cylinder",
+                  "onlyWhen": "boom-leak",
+                  "after": ["platform-controls"],
+                  "why": "A leak at a lift cylinder is a defect to repair before the lift is used."
+                }
+              ],
+              "hazards": [
+                {
+                  "id": "skip-ground-test",
+                  "label": "Skip the ground-control test: you'll test everything from the basket",
+                  "points": 20,
+                  "feedback": "Test the ground controls too: they're how someone lowers you if you're hurt or stuck. Lift controls are tested each day before use (29 CFR 1926.453(b)(2)(i))."
+                },
+                {
+                  "id": "wedge-foot-switch",
+                  "label": "Wedge the foot switch down so the controls stay live",
+                  "critical": true,
+                  "feedback": "Defeating the function enable means any bump of a control moves the boom, which can crush you against overhead steel. Never defeat a safety device; use the lift as the manufacturer designed it."
+                },
+                {
+                  "id": "use-and-report-later",
+                  "label": "Put the lift to work and write up the defect at the end of the shift",
+                  "critical": true,
+                  "feedback": "A lift with a failed control or a leaking cylinder can fail with you in the air. Tag it out and report it now; it stays out of service until it's repaired."
+                },
+                {
+                  "id": "skip-area-survey",
+                  "label": "Skip the area survey: the ground crew already looked",
+                  "points": 20,
+                  "feedback": "Check the ground and overhead yourself before you move the lift: holes, slopes and power lines are what tip lifts and electrocute operators."
+                }
+              ],
+              "faults": [
+                {
+                  "id": "estop-fails",
+                  "briefing": "When you test it from the platform, the emergency stop button doesn't stop the boom.",
+                  "weight": 1
+                },
+                {
+                  "id": "boom-leak",
+                  "briefing": "When you raise the boom during the function test, hydraulic fluid drips from a lift-cylinder fitting.",
+                  "weight": 1
+                },
+                {
+                  "id": "lift-sound",
+                  "briefing": "The lift came back from service last week and looks clean.",
+                  "weight": 2
+                }
+              ],
+              "keyPoints": [
+                {
+                  "title": "Test before each day's use",
+                  "body": "Lift controls are tested each day before use to determine that they're in safe working condition: ground controls, platform controls and the emergency stops."
+                },
+                {
+                  "title": "Defects take the lift out of service",
+                  "body": "If a control fails or the lift leaks, lower it, tag it out of service and report it. It isn't used until it's repaired."
+                },
+                {
+                  "title": "Follow the manufacturer's checklist",
+                  "body": "The operator's manual lists the checks for that model. This lesson is the common core, not a replacement for it."
+                }
+              ],
+              "passScore": 80,
+              "maxMistakes": 3
+            },
+            {
+              "slug": "boom-lift-tie-off",
+              "kind": "procedure",
+              "title": "Tie off and work from a boom lift basket (construction)",
+              "minutes": 8,
+              "xp": 40,
+              "cite": [
+                "29 CFR 1926.453(b)(2)(iii)",
+                "29 CFR 1926.453(b)(2)(iv)",
+                "29 CFR 1926.453(b)(2)(v)",
+                "29 CFR 1926.502(d)(21)"
+              ],
+              "briefing": "Construction site, 29 CFR 1926. The boom lift passed its pre-start inspection. You're going up to bolt off a steel connection beside the building.",
+              "steps": [
+                {
+                  "id": "confirm-prestart",
+                  "label": "Confirm today's pre-start inspection and function test were done and passed",
+                  "why": "You don't go up in a lift that hasn't been checked today."
+                },
+                {
+                  "id": "inspect-harness",
+                  "label": "Inspect your harness: webbing, stitching, buckles, D-ring and labels",
+                  "why": "Damaged webbing or a bent D-ring may not hold you if the lift is struck or jolts."
+                },
+                {
+                  "id": "replace-harness",
+                  "label": "Remove the damaged harness from service and get a serviceable one",
+                  "onlyWhen": "bent-d-ring",
+                  "why": "Fall protection is inspected before each use, and defective components are removed from service (29 CFR 1926.502(d)(21))."
+                },
+                {
+                  "id": "inspect-lanyard",
+                  "label": "Inspect your lanyard: webbing or cable, the shock pack and the snap hooks",
+                  "why": "A deployed or torn shock pack means the lanyard has taken a fall or is damaged."
+                },
+                {
+                  "id": "replace-lanyard",
+                  "label": "Remove the damaged lanyard from service and get a serviceable one",
+                  "onlyWhen": "torn-shock-pack",
+                  "why": "Fall protection is inspected before each use, and defective components are removed from service (29 CFR 1926.502(d)(21))."
+                },
+                {
+                  "id": "don-harness",
+                  "label": "Put the harness on and snug the leg and chest straps",
+                  "why": "Loose straps let you slide or slip out of the harness in a fall."
+                },
+                {
+                  "id": "enter-close",
+                  "label": "Step into the platform and close the gate or drop bar",
+                  "why": "The gate is part of the guardrail around you."
+                },
+                {
+                  "id": "attach-anchor",
+                  "label": "Clip your lanyard to the platform's designated anchor point",
+                  "why": "When you work from an aerial lift, your lanyard is attached to the boom or basket (29 CFR 1926.453(b)(2)(v)). Use a full-body harness: body belts aren't permitted for fall arrest."
+                },
+                {
+                  "id": "stand-floor",
+                  "label": "Stand firmly on the platform floor and keep both feet there while you work",
+                  "why": "Employees stand firmly on the floor of the basket and don't sit or climb on its edge or use planks or ladders in it (29 CFR 1926.453(b)(2)(iv))."
+                },
+                {
+                  "id": "check-overhead",
+                  "label": "Look up and around for overhead structure and power lines before you raise the platform",
+                  "why": "Being pinned against overhead steel is one of the ways boom lift operators are killed."
+                }
+              ],
+              "hazards": [
+                {
+                  "id": "tie-to-beam",
+                  "label": "Clip off to the steel beam beside the basket instead",
+                  "critical": true,
+                  "feedback": "Never belt off to an adjacent pole, structure or equipment from an aerial lift: if the lift moves, the lanyard can pull you out of the basket. Attach to the boom or basket (29 CFR 1926.453(b)(2)(iii), (v))."
+                },
+                {
+                  "id": "climb-midrail",
+                  "label": "Stand on the mid-rail to reach the last bolt",
+                  "critical": true,
+                  "feedback": "Stand firmly on the floor; don't sit or climb on the edge of the basket or use planks or ladders (29 CFR 1926.453(b)(2)(iv)). Reposition the lift instead."
+                },
+                {
+                  "id": "skip-harness-check",
+                  "label": "Skip the harness inspection: you checked it yesterday",
+                  "points": 20,
+                  "feedback": "Inspect your harness and lanyard each time before you use them, and remove damaged gear from service (29 CFR 1926.502(d)(21)). Damage happens between uses."
+                },
+                {
+                  "id": "gate-open",
+                  "label": "Tie the gate open so it's easier to pass tools in",
+                  "points": 30,
+                  "feedback": "Keep the gate or drop bar closed whenever you're on the platform; an open gate is a gap in the guardrail. Pass tools in before you go up or use a tool bag."
+                }
+              ],
+              "faults": [
+                {
+                  "id": "torn-shock-pack",
+                  "briefing": "The cover on your lanyard's shock pack is torn and the stitching inside has started to pull out.",
+                  "weight": 1
+                },
+                {
+                  "id": "bent-d-ring",
+                  "briefing": "The back D-ring on your harness is bent and the webbing near it is frayed.",
+                  "weight": 1
+                },
+                {
+                  "id": "gear-sound",
+                  "briefing": "Your harness and lanyard were issued new this month.",
+                  "weight": 2
+                }
+              ],
+              "keyPoints": [
+                {
+                  "title": "Tie off to the boom or basket",
+                  "body": "In a boom lift, the harness lanyard is attached to the boom or basket, never to an adjacent pole, structure or equipment."
+                },
+                {
+                  "title": "Feet on the floor",
+                  "body": "Stand firmly on the floor of the basket. Don't sit or climb on the edge, and don't use planks or ladders to gain height."
+                },
+                {
+                  "title": "Inspect your fall protection",
+                  "body": "Check harness and lanyard before each use and remove damaged gear from service."
+                }
+              ],
+              "maxMistakes": 3
+            }
+          ]
+        },
+        {
+          "slug": "scissor-lifts",
+          "title": "Scissor lifts",
+          "label": "Module 2",
+          "lessons": [
+            {
+              "slug": "scissor-lift-preuse",
+              "kind": "procedure",
+              "title": "Scissor lift pre-use inspection (construction)",
+              "minutes": 10,
+              "xp": 50,
+              "cite": ["29 CFR 1926.451", "29 CFR 1926.452(w)"],
+              "briefing": "Construction site, 29 CFR 1926. On construction sites OSHA treats a scissor lift as a mobile scaffold. You're about to use one to hang ductwork inside a building shell. Check it against the manufacturer's checklist first.",
+              "steps": [
+                {
+                  "id": "check-surface",
+                  "label": "Check the travel and work surface for holes, slopes, drop-offs, debris and soft ground",
+                  "why": "Scissor lifts tip over when a wheel drops into a hole or off an edge, or the ground gives way."
+                },
+                {
+                  "id": "check-overhead",
+                  "label": "Check overhead for power lines, beams and other obstructions",
+                  "why": "Workers are crushed between the platform and overhead structure, or electrocuted by lines."
+                },
+                {
+                  "id": "walkaround",
+                  "label": "Walk around the lift: tires, scissor arms, pins and the pothole guards",
+                  "why": "Damaged arms, missing pins or stuck pothole guards are defects to fix before use."
+                },
+                {
+                  "id": "hydraulics",
+                  "label": "Look for hydraulic leaks under the lift and around the lift cylinder",
+                  "why": "A leaking cylinder can let the platform drift or drop."
+                },
+                {
+                  "id": "guardrails",
+                  "label": "Check every guardrail is in place and pinned, and the entry gate or chain closes",
+                  "why": "The guardrails are your fall protection on a scissor lift."
+                },
+                {
+                  "id": "ground-controls",
+                  "label": "From the ground controls, test raise, lower, the emergency stop and the emergency lowering",
+                  "why": "The ground controls are how someone brings you down in an emergency."
+                },
+                {
+                  "id": "platform-controls",
+                  "label": "From the platform, with the gate closed, test drive, steer, raise, lower and the emergency stop",
+                  "why": "Every control must work as labelled and stop when released or when the emergency stop is pressed."
+                },
+                {
+                  "id": "alarms",
+                  "label": "Confirm the tilt alarm and the motion alarm work, as the operator's manual describes",
+                  "why": "The tilt alarm warns you before the lift is out of level; the motion alarm warns people around you."
+                },
+                {
+                  "id": "tag-out-rail",
+                  "label": "Lower the lift, tag it out of service and report the loose guardrail",
+                  "onlyWhen": "rail-pin-missing",
+                  "after": ["alarms"],
+                  "why": "A scissor lift with a missing guardrail section isn't used until it's repaired."
+                },
+                {
+                  "id": "tag-out-estop",
+                  "label": "Lower the lift, tag it out of service and report the failed emergency stop",
+                  "onlyWhen": "platform-estop-fails",
+                  "after": ["alarms"],
+                  "why": "A lift whose emergency stop doesn't work isn't used until it's repaired."
+                }
+              ],
+              "hazards": [
+                {
+                  "id": "wire-rail",
+                  "label": "Wire the loose rail section on and go up",
+                  "critical": true,
+                  "feedback": "A wired-on rail isn't a guardrail. Damaged scaffold parts are repaired, replaced or removed from service (29 CFR 1926.451(f)). Tag the lift out and use one with a complete, pinned guardrail system."
+                },
+                {
+                  "id": "climb-rails",
+                  "label": "Stand on the mid-rail to reach the last hanger",
+                  "critical": true,
+                  "feedback": "Keep your feet on the platform. Never climb the rails or set a ladder or bucket on the platform to gain height (29 CFR 1926.451(f)); reposition the lift or use one that reaches."
+                },
+                {
+                  "id": "chain-open",
+                  "label": "Leave the entry chain unhooked: you're only going up a little way",
+                  "points": 30,
+                  "feedback": "Close the gate or chain every time. An open entry is a gap in the guardrail at any height."
+                },
+                {
+                  "id": "skip-surface",
+                  "label": "Skip the floor check: you used the lift here yesterday",
+                  "points": 20,
+                  "feedback": "Floors change between shifts: new openings, removed covers, debris. Check the surface before every use."
+                }
+              ],
+              "faults": [
+                {
+                  "id": "rail-pin-missing",
+                  "briefing": "A pin is missing from one side guardrail, and the rail section lifts out of its socket.",
+                  "weight": 1
+                },
+                {
+                  "id": "platform-estop-fails",
+                  "briefing": "When you test it from the platform, the emergency stop doesn't stop the drive.",
+                  "weight": 1
+                },
+                {
+                  "id": "lift-sound",
+                  "briefing": "The lift was delivered from the rental yard this morning with a fresh inspection sticker.",
+                  "weight": 2
+                }
+              ],
+              "keyPoints": [
+                {
+                  "title": "A scissor lift is a mobile scaffold",
+                  "body": "On construction sites, OSHA applies the scaffold standards (29 CFR 1926.451 and 1926.452(w)) to scissor lifts. The guardrails are your fall protection."
+                },
+                {
+                  "title": "Check the ground and overhead",
+                  "body": "Tip-overs and crush injuries start with holes, drop-offs, slopes and overhead structure. Check them before you drive or raise."
+                },
+                {
+                  "title": "Defects take it out of service",
+                  "body": "Missing rails or failed controls mean the lift is tagged out and reported, not worked around."
+                }
+              ],
+              "maxMistakes": 3
+            },
+            {
+              "slug": "aerial-lifts-quiz",
+              "kind": "quiz",
+              "title": "Aerial work platforms knowledge check (construction)",
+              "minutes": 8,
+              "xp": 40,
+              "cite": ["29 CFR 1926.453", "29 CFR 1926.451", "29 CFR 1926.452(w)"],
+              "passScore": 80,
+              "maxAttempts": 0,
+              "questions": [
+                {
+                  "prompt": "How often must aerial lift controls be tested?",
+                  "answer": "Each day, before use",
+                  "wrong": ["Once a week", "Only after a repair", "At the annual inspection"],
+                  "why": "Lift controls are tested each day prior to use to determine that they're in safe working condition.",
+                  "cite": "29 CFR 1926.453(b)(2)(i)"
+                },
+                {
+                  "prompt": "In a boom lift basket, what do you attach your harness lanyard to?",
+                  "answer": "The boom or basket",
+                  "wrong": [
+                    "The nearest structural beam",
+                    "A pole next to the lift",
+                    "Nothing: the guardrails are enough"
+                  ],
+                  "why": "The lanyard is attached to the boom or basket. Belting off to an adjacent pole, structure or equipment isn't permitted.",
+                  "cite": "29 CFR 1926.453(b)(2)(v)"
+                },
+                {
+                  "prompt": "Why is tying off to an adjacent structure from a boom lift prohibited?",
+                  "answer": "If the lift moves, the lanyard can pull you out of the basket",
+                  "wrong": [
+                    "Structures are never strong enough",
+                    "Lanyards are too short to reach",
+                    "It's allowed if the structure is steel"
+                  ],
+                  "why": "Belting off to an adjacent pole, structure or equipment while working from an aerial lift isn't permitted.",
+                  "cite": "29 CFR 1926.453(b)(2)(iii)"
+                },
+                {
+                  "prompt": "You can't quite reach your work from the basket floor. What do you do?",
+                  "answer": "Lower and reposition the lift",
+                  "wrong": [
+                    "Stand on the mid-rail",
+                    "Put a step ladder in the basket",
+                    "Sit on the top rail and lean out"
+                  ],
+                  "why": "Employees stand firmly on the floor of the basket and don't sit or climb on its edge or use planks, ladders or other devices for a work position.",
+                  "cite": "29 CFR 1926.453(b)(2)(iv)"
+                },
+                {
+                  "prompt": "Who may operate an aerial lift?",
+                  "answer": "Only persons the employer has trained and authorized",
+                  "wrong": [
+                    "Anyone who has finished this online lesson",
+                    "Anyone with a driver's license",
+                    "Anyone the rental yard shows the controls to"
+                  ],
+                  "why": "Only authorized persons operate an aerial lift. Practice lessons like this one don't authorize anyone; the employer does.",
+                  "cite": "29 CFR 1926.453(b)(2)(ii)"
+                },
+                {
+                  "prompt": "On a construction site, which OSHA standards apply to scissor lifts?",
+                  "answer": "The scaffold standards, as mobile scaffolds",
+                  "wrong": [
+                    "None: they're exempt",
+                    "Only the forklift standard",
+                    "Only the crane standard"
+                  ],
+                  "why": "OSHA treats scissor lifts as mobile scaffolds under the construction scaffold standards.",
+                  "cite": "29 CFR 1926.452(w)"
+                },
+                {
+                  "prompt": "During the pre-use check, a scissor lift guardrail section lifts out because its pin is missing. What now?",
+                  "answer": "Tag the lift out of service and report it",
+                  "wrong": [
+                    "Wire the rail on and go up",
+                    "Use it but stay in the middle of the platform",
+                    "Tie off to the remaining rails"
+                  ],
+                  "why": "The guardrails are the fall protection on a scissor lift. A lift with a defect is taken out of service until it's repaired.",
+                  "cite": "29 CFR 1926.451"
+                }
+              ]
+            },
+            {
+              "slug": "aerial-lifts-arcade",
+              "kind": "arcade-quiz",
+              "title": "Aerial lifts lightning round (construction)",
+              "minutes": 4,
+              "xp": 20,
+              "questions": [
+                {
+                  "prompt": "Boom lift lanyard goes to…",
+                  "answer": "The boom or basket",
+                  "wrong": ["The building steel", "A nearby pole"],
+                  "why": "Attach to the boom or basket, never to adjacent structures.",
+                  "cite": "29 CFR 1926.453(b)(2)(v)"
+                },
+                {
+                  "prompt": "Lift controls are tested…",
+                  "answer": "Each day before use",
+                  "wrong": ["Weekly", "After a breakdown"],
+                  "why": "Daily, before use.",
+                  "cite": "29 CFR 1926.453(b)(2)(i)"
+                },
+                {
+                  "prompt": "Can't reach? You…",
+                  "answer": "Reposition the lift",
+                  "wrong": ["Climb the mid-rail", "Use a ladder in the basket"],
+                  "why": "Stand firmly on the basket floor.",
+                  "cite": "29 CFR 1926.453(b)(2)(iv)"
+                },
+                {
+                  "prompt": "Emergency stop fails the function test. You…",
+                  "answer": "Tag the lift out and report it",
+                  "wrong": ["Use it carefully", "Report it at shift end"],
+                  "why": "Controls must be in safe working condition before use.",
+                  "cite": "29 CFR 1926.453(b)(2)(i)"
+                },
+                {
+                  "prompt": "A scissor lift on a construction site is treated as…",
+                  "answer": "A mobile scaffold",
+                  "wrong": ["A forklift", "A crane"],
+                  "why": "OSHA applies the scaffold standards.",
+                  "cite": "29 CFR 1926.452(w)"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "cranes-and-rigging",
+      "title": "Cranes and rigging",
+      "description": "Mobile crane shift inspection and pre-lift setup on construction sites (29 CFR 1926 Subpart CC), and sling inspection and overhead bridge crane daily checks in general industry (29 CFR 1910). Each lesson says which setting it's in. These lessons don't qualify, certify or authorize anyone to operate a crane, rig or signal: on construction sites, crane operators are certified by an accredited testing organization and evaluated by their employer (29 CFR 1926.1427).",
+      "tags": ["1926 Subpart CC", "1910.179", "1910.184", "Cranes", "Rigging"],
+      "modules": [
+        {
+          "slug": "mobile-cranes",
+          "title": "Mobile cranes (construction)",
+          "label": "Module 1",
+          "lessons": [
+            {
+              "slug": "crane-shift-inspection",
+              "kind": "procedure",
+              "title": "Mobile crane shift inspection (construction)",
+              "minutes": 12,
+              "xp": 50,
+              "cite": ["29 CFR 1926.1412(d)", "29 CFR 1926.1413(a)", "29 CFR 1926.1416"],
+              "briefing": "Construction site, 29 CFR 1926 Subpart CC. Before the crane works this shift, a competent person does a visual inspection. In this scenario you play the competent person your employer has designated, walking the crane before the first lift.",
+              "steps": [
+                {
+                  "id": "controls",
+                  "label": "Check the control mechanisms for maladjustment that interferes with proper operation",
+                  "why": "Control mechanisms are on the shift inspection list (29 CFR 1926.1412(d)(1))."
+                },
+                {
+                  "id": "hydraulics",
+                  "label": "Inspect hydraulic hoses and fittings, especially those that flex in normal operation, for leaks and damage",
+                  "why": "Hoses that flex wear first; a failure can drop the boom or load."
+                },
+                {
+                  "id": "hook-latch",
+                  "label": "Inspect the hook and its safety latch for deformation, cracks, wear and damage",
+                  "why": "A cracked or opened hook, or a latch that doesn't close, can let the load slip off."
+                },
+                {
+                  "id": "wire-rope",
+                  "label": "Inspect the running wire rope for broken wires, kinks, crushing and birdcaging",
+                  "why": "Wire rope is checked each shift for apparent deficiencies (29 CFR 1926.1413(a))."
+                },
+                {
+                  "id": "safety-devices",
+                  "label": "Check the safety devices and operational aids, including the load moment indicator, work properly",
+                  "why": "Safety devices and operational aids are on the shift inspection list (29 CFR 1926.1412(d)(1)). The load moment indicator warns the operator before the crane is overloaded."
+                },
+                {
+                  "id": "tires",
+                  "label": "Check the tires for inflation and damage",
+                  "why": "Tire condition affects the crane's stability when it's used on rubber."
+                },
+                {
+                  "id": "ground-level",
+                  "label": "Check the ground conditions around the crane and that the crane is level",
+                  "why": "Ground conditions and level are part of the shift inspection; both affect capacity and stability."
+                },
+                {
+                  "id": "cab-windows",
+                  "label": "Check the cab windows for cracks or breaks that obstruct the operator's view",
+                  "why": "The operator needs a clear view of the load and the signal person."
+                },
+                {
+                  "id": "out-of-service-rope",
+                  "label": "Report the damaged rope and keep the crane out of service until it's assessed and corrected",
+                  "onlyWhen": "damaged-rope",
+                  "after": ["cab-windows"],
+                  "why": "When a deficiency is found, a competent person decides whether it's a safety hazard; if it is, the equipment is taken out of service until it's corrected (29 CFR 1926.1412(d)(2))."
+                },
+                {
+                  "id": "out-of-service-lmi",
+                  "label": "Stop before the first lift and report the load moment indicator fault: no lifting until it's repaired or the measures 29 CFR 1926.1416 allows are in place",
+                  "onlyWhen": "lmi-fault",
+                  "after": ["cab-windows"],
+                  "why": "A deficiency in a safety device or operational aid is dealt with as 29 CFR 1926.1415 and 1926.1416 require before the crane is used. Your employer or the manufacturer may require the crane to stay down until it's repaired."
+                }
+              ],
+              "hazards": [
+                {
+                  "id": "override-lmi",
+                  "label": "Put the load moment indicator in override so the first lift can go ahead",
+                  "critical": true,
+                  "feedback": "Overriding the load moment indicator removes the warning between the crew and a tip-over or boom collapse. Report the fault; never bypass it to make a lift (29 CFR 1926.1416)."
+                },
+                {
+                  "id": "wire-latch",
+                  "label": "The hook latch is sprung: tie it shut with wire and carry on",
+                  "critical": true,
+                  "feedback": "A wired latch can let the sling come off the hook under load. Report the damaged hook and latch; it's a deficiency for the competent person to assess."
+                },
+                {
+                  "id": "skip-rope",
+                  "label": "Skip the wire rope: it was replaced last month",
+                  "points": 20,
+                  "feedback": "Wire rope is checked every shift. New rope gets crushed and kinked too."
+                },
+                {
+                  "id": "leak-later",
+                  "label": "Note a weeping hose for the mechanic and lift anyway",
+                  "points": 30,
+                  "feedback": "Leaks are a deficiency. The competent person decides whether it's a safety hazard before the crane works (29 CFR 1926.1412(d)(2))."
+                }
+              ],
+              "faults": [
+                {
+                  "id": "damaged-rope",
+                  "briefing": "Near the hook block, the hoist rope has a group of broken outer wires and a kink.",
+                  "weight": 1
+                },
+                {
+                  "id": "lmi-fault",
+                  "briefing": "At start-up, the load moment indicator shows a fault code and isn't reading the boom angle.",
+                  "weight": 1
+                },
+                {
+                  "id": "crane-sound",
+                  "briefing": "The crane passed its monthly inspection two days ago.",
+                  "weight": 2
+                }
+              ],
+              "keyPoints": [
+                {
+                  "title": "Every shift, by a competent person",
+                  "body": "A competent person visually inspects the crane each shift it's used, covering controls, hydraulics, hooks and latches, wire rope, safety devices, tires, ground conditions, level and cab windows."
+                },
+                {
+                  "title": "Deficiencies are decided, not ignored",
+                  "body": "When a deficiency is found, the competent person decides whether it's a safety hazard. If it is, the crane is out of service until it's corrected."
+                },
+                {
+                  "title": "Never bypass operational aids",
+                  "body": "The load moment indicator is there to stop an overload. Report faults; don't override them."
+                }
+              ],
+              "maxMistakes": 3
+            },
+            {
+              "slug": "crane-prelift-setup",
+              "kind": "procedure",
+              "title": "Mobile crane pre-lift setup: ground, swing radius and power lines (construction)",
+              "minutes": 12,
+              "xp": 50,
+              "cite": [
+                "29 CFR 1926.1402(b)",
+                "29 CFR 1926.1402(c)",
+                "29 CFR 1926.1408(a)",
+                "29 CFR 1926.1408(b)",
+                "29 CFR 1926.1409",
+                "29 CFR 1926.1424(a)",
+                "29 CFR 1926.1425"
+              ],
+              "briefing": "Construction site, 29 CFR 1926 Subpart CC. A truck crane is setting up to lift rooftop units onto a two-story building. Before the first lift, the crew sets up the crane and the area around it.",
+              "steps": [
+                {
+                  "id": "ground",
+                  "label": "Confirm with the controlling entity that the ground is firm, drained and graded to support the crane",
+                  "why": "The equipment isn't assembled or used unless ground conditions are firm, drained and graded, with supporting materials if needed (29 CFR 1926.1402(b))."
+                },
+                {
+                  "id": "stop-ground",
+                  "label": "Stop and report the soft ground to the controlling entity and the lift director before going on",
+                  "onlyWhen": "soft-ground",
+                  "why": "The controlling entity is responsible for the ground preparations that let the crane be used safely (29 CFR 1926.1402(c))."
+                },
+                {
+                  "id": "outriggers",
+                  "label": "Extend the outriggers as the load chart for this setup requires and set them on pads or blocking",
+                  "why": "The load chart only applies to the outrigger position it's written for."
+                },
+                {
+                  "id": "level",
+                  "label": "Level the crane within the manufacturer's tolerance",
+                  "why": "An out-of-level crane loses capacity and can side-load the boom."
+                },
+                {
+                  "id": "work-zone",
+                  "label": "Mark the work zone and check whether the crane, load line or load could get within 20 feet of a power line",
+                  "why": "If any part of the equipment, load line or load could get closer than 20 feet to a power line at the crane's maximum working radius in the work zone, the employer must take one of the options in 29 CFR 1926.1408(a)."
+                },
+                {
+                  "id": "stop-power-line",
+                  "label": "Hold the setup until the line is deenergized and grounded, or encroachment prevention measures are in place to keep the required clearance",
+                  "onlyWhen": "line-in-zone",
+                  "why": "The options are: the utility deenergizes and visibly grounds the line; keep 20 feet away with encroachment prevention measures; or keep the Table A clearance for the voltage the utility confirms, with the same measures (29 CFR 1926.1408(a), (b))."
+                },
+                {
+                  "id": "barricade",
+                  "label": "Barricade the swing radius of the counterweight with warning lines or railings",
+                  "why": "Control lines, warning lines, railings or similar barriers mark the swing hazard area so no one is struck or pinched (29 CFR 1926.1424(a)(2))."
+                },
+                {
+                  "id": "lmi-config",
+                  "label": "Set the load moment indicator to the actual configuration: outriggers, counterweight and boom",
+                  "why": "If the indicator is set to the wrong configuration, its warnings are wrong."
+                },
+                {
+                  "id": "load-chart",
+                  "label": "Confirm the load and rigging weight against the load chart for the planned radius",
+                  "why": "The load includes the rigging, and capacity falls as the radius grows."
+                },
+                {
+                  "id": "signals",
+                  "label": "Agree the signals and the load path, around the crew, with the signal person before the first lift",
+                  "why": "Where they're available, hoisting routes that minimize workers' exposure to the load are used, and no one is in the fall zone except as the standard allows (29 CFR 1926.1425)."
+                }
+              ],
+              "hazards": [
+                {
+                  "id": "swing-over-crew",
+                  "label": "Plan the swing path over the roofing crew to keep the lift short",
+                  "critical": true,
+                  "feedback": "Don't route a load over workers. Use a route around them and keep people out of the fall zone (29 CFR 1926.1425)."
+                },
+                {
+                  "id": "assume-low-voltage",
+                  "label": "Assume the overhead line is low voltage and set up closer to it",
+                  "critical": true,
+                  "feedback": "Never guess a line's voltage. Until the utility confirms it, you can't use the Table A distances: have the line deenergized and grounded, or keep the crane, load line and load more than 20 feet away (more for lines over 350 kV) with encroachment prevention measures in place (29 CFR 1926.1408(a), (b); 1926.1409)."
+                },
+                {
+                  "id": "short-outriggers",
+                  "label": "Set the outriggers part way to fit the space and use the full-extension chart",
+                  "critical": true,
+                  "feedback": "A load chart only applies to its outrigger configuration. Using the wrong chart overstates capacity and can tip the crane."
+                },
+                {
+                  "id": "skip-barricade",
+                  "label": "Skip the swing barricade: everyone knows to stay clear of the counterweight",
+                  "points": 30,
+                  "feedback": "People walk into the swing radius when they're focused on other work. Mark it with a barrier (29 CFR 1926.1424(a))."
+                }
+              ],
+              "faults": [
+                {
+                  "id": "line-in-zone",
+                  "briefing": "An overhead line runs along the edge of the lot. The planned swing passes close to it, and nobody knows its voltage.",
+                  "weight": 1
+                },
+                {
+                  "id": "soft-ground",
+                  "briefing": "The ground where the front outriggers will go is soft and wet from last night's rain.",
+                  "weight": 1
+                },
+                {
+                  "id": "site-ready",
+                  "briefing": "The pad was prepared and compacted yesterday, and there are no overhead lines nearby.",
+                  "weight": 2
+                }
+              ],
+              "keyPoints": [
+                {
+                  "title": "Ground first",
+                  "body": "The crane isn't set up or used until the ground is firm, drained and graded. The controlling entity is responsible for ground preparations."
+                },
+                {
+                  "title": "Power lines: 20 feet",
+                  "body": "If the crane, load line or load could get within 20 feet of a power line, the steps in 29 CFR 1926.1408 apply before work starts. Lines over 350 kV need more clearance (29 CFR 1926.1409)."
+                },
+                {
+                  "title": "Barricade the swing radius and keep the load off people",
+                  "body": "Mark the counterweight's swing radius with a barrier, and plan the load path around workers."
+                }
+              ],
+              "maxMistakes": 3
+            }
+          ]
+        },
+        {
+          "slug": "rigging-and-overhead-cranes",
+          "title": "Rigging and overhead cranes (general industry)",
+          "label": "Module 2",
+          "lessons": [
+            {
+              "slug": "sling-inspection",
+              "kind": "procedure",
+              "title": "Inspect a wire rope sling before use (general industry)",
+              "minutes": 8,
+              "xp": 40,
+              "cite": ["29 CFR 1910.184(c)", "29 CFR 1910.184(d)", "29 CFR 1910.184(f)"],
+              "briefing": "General-industry plant, 29 CFR 1910. Slings are inspected each day before use. In this scenario you play the competent person your employer has designated, checking a wire rope sling before the first lift with the shop's bridge crane.",
+              "steps": [
+                {
+                  "id": "id-tag",
+                  "label": "Check the sling's identification tag is attached, legible and shows its rated load",
+                  "why": "Without the tag you don't know what the sling is rated to lift."
+                },
+                {
+                  "id": "rated-load",
+                  "label": "Confirm the rated load for the hitch you'll use covers the load",
+                  "why": "A sling's rated load changes with the hitch and the sling angle."
+                },
+                {
+                  "id": "rope-body",
+                  "label": "Look along the rope body for broken wires, kinks, crushing, birdcaging, heat damage and corrosion",
+                  "why": "These are signs of damage that take a wire rope sling out of service (29 CFR 1910.184(f))."
+                },
+                {
+                  "id": "eyes-fittings",
+                  "label": "Inspect the eyes, splices and end fittings for cracks, wear and distortion",
+                  "why": "Failures often start at the eyes and end attachments."
+                },
+                {
+                  "id": "hardware",
+                  "label": "Inspect the hook and shackle: throat opening, twist, cracks and the latch or pin",
+                  "why": "An opened or twisted hook, or a missing shackle pin, can release the load."
+                },
+                {
+                  "id": "edge-protection",
+                  "label": "Plan padding where the sling will bear on the load's sharp edges",
+                  "why": "Slings are padded or protected from the sharp edges of their loads (29 CFR 1910.184(c))."
+                },
+                {
+                  "id": "remove-damaged",
+                  "label": "Tag the damaged sling 'Do not use' and remove it from service",
+                  "onlyWhen": "broken-wires",
+                  "after": ["edge-protection"],
+                  "why": "Damaged or defective slings are immediately removed from service (29 CFR 1910.184(d))."
+                },
+                {
+                  "id": "remove-untagged",
+                  "label": "Remove the untagged sling from service and get a tagged one",
+                  "onlyWhen": "missing-tag",
+                  "after": ["edge-protection"],
+                  "why": "A sling with no identification can't be matched to a rated load, so it isn't used."
+                }
+              ],
+              "hazards": [
+                {
+                  "id": "use-damaged",
+                  "label": "Use the damaged sling for this one light pick and tag it afterwards",
+                  "critical": true,
+                  "feedback": "Damaged or defective slings are removed from service immediately (29 CFR 1910.184(d)). A sling failure drops the load on whoever is near it."
+                },
+                {
+                  "id": "steady-underneath",
+                  "label": "Steady the load from underneath as it comes off the floor",
+                  "critical": true,
+                  "feedback": "Keep clear of loads about to be lifted and of suspended loads (29 CFR 1910.184(c)). Use a tag line from outside the fall zone."
+                },
+                {
+                  "id": "knot-sling",
+                  "label": "Tie a knot in the sling to shorten it",
+                  "points": 30,
+                  "feedback": "Slings are never shortened with knots, bolts or other makeshift devices (29 CFR 1910.184(c)). Use a sling of the right length."
+                },
+                {
+                  "id": "no-padding",
+                  "label": "Wrap the sling around the sharp steel edge without padding",
+                  "points": 30,
+                  "feedback": "A sharp edge can cut a sling under load. Pad or protect the sling from sharp edges (29 CFR 1910.184(c))."
+                }
+              ],
+              "faults": [
+                {
+                  "id": "broken-wires",
+                  "briefing": "Near one eye, the sling has several broken wires and a flattened, crushed section.",
+                  "weight": 1
+                },
+                {
+                  "id": "missing-tag",
+                  "briefing": "The sling looks serviceable, but its identification tag is missing.",
+                  "weight": 1
+                },
+                {
+                  "id": "sling-sound",
+                  "briefing": "The sling came out of the rigging loft this morning with its tag and no visible damage.",
+                  "weight": 2
+                }
+              ],
+              "keyPoints": [
+                {
+                  "title": "Each day before use",
+                  "body": "Slings and their fastenings and attachments are inspected each day before use by a competent person the employer designates, and again during use when conditions warrant."
+                },
+                {
+                  "title": "Damaged slings come out of service immediately",
+                  "body": "Don't use a damaged sling 'just this once'. Tag it and remove it."
+                },
+                {
+                  "title": "Stay out from under the load",
+                  "body": "Keep clear of loads about to be lifted and suspended loads; use tag lines."
+                }
+              ],
+              "maxMistakes": 3
+            },
+            {
+              "slug": "bridge-crane-daily",
+              "kind": "procedure",
+              "title": "Overhead bridge crane daily inspection (general industry)",
+              "minutes": 10,
+              "xp": 50,
+              "cite": ["29 CFR 1910.179(j)(2)", "29 CFR 1910.179(n)"],
+              "briefing": "General-industry plant, 29 CFR 1910. You're starting the shift on a pendant-controlled overhead bridge crane in the fabrication bay. Do the daily checks before you lift anything.",
+              "steps": [
+                {
+                  "id": "area-clear",
+                  "label": "Check the floor under the crane's travel path is clear and nothing is on the runway",
+                  "why": "You need a clear path for the crane and the load before you move either."
+                },
+                {
+                  "id": "pendant",
+                  "label": "Check each pendant button moves the crane as labelled and stops when released",
+                  "why": "Functional operating mechanisms are checked for maladjustment that interferes with operation (29 CFR 1910.179(j)(2))."
+                },
+                {
+                  "id": "hook",
+                  "label": "Inspect the hook for deformation and cracks, and check the safety latch closes",
+                  "why": "Hooks are visually inspected daily for deformation or cracks (29 CFR 1910.179(j)(2))."
+                },
+                {
+                  "id": "rope-chain",
+                  "label": "Inspect the hoist rope or chain and its end connections for wear, kinks and damage",
+                  "why": "Hoist chains and rope reeving are on the frequent inspection list (29 CFR 1910.179(j)(2))."
+                },
+                {
+                  "id": "leaks",
+                  "label": "Look for oil leaking from the hoist gearbox, lines or valves",
+                  "why": "Deterioration or leakage in lines, tanks, valves and pumps is checked as part of frequent inspection."
+                },
+                {
+                  "id": "upper-limit",
+                  "label": "With no load, inch the empty block up into the upper limit switch to test it",
+                  "why": "The upper limit switch of each hoist is tried out under no load at the start of each operator's shift, inching the block into the limit (29 CFR 1910.179(n)). If it doesn't work, the appointed person is told at once."
+                },
+                {
+                  "id": "brakes",
+                  "label": "Test that the hoist, trolley and bridge brakes stop and hold",
+                  "why": "Brakes that slip can let the load drift into people or equipment."
+                },
+                {
+                  "id": "tag-out-hook",
+                  "label": "Park the crane, tag the pendant 'Out of service' and report the cracked hook",
+                  "onlyWhen": "hook-crack",
+                  "after": ["brakes"],
+                  "why": "A cracked hook is a defect to repair before the crane is used."
+                },
+                {
+                  "id": "tag-out-limit",
+                  "label": "Park the crane, tag the pendant 'Out of service' and report the failed limit switch",
+                  "onlyWhen": "limit-fails",
+                  "after": ["brakes"],
+                  "why": "Without a working upper limit, the block can be pulled into the drum and the rope can part."
+                }
+              ],
+              "hazards": [
+                {
+                  "id": "load-over-people",
+                  "label": "Carry the load over the assembly line crew to save a trip around",
+                  "critical": true,
+                  "feedback": "Don't carry loads over people: the operator avoids it (29 CFR 1910.179(n)). Route the load around them or clear the area first."
+                },
+                {
+                  "id": "limit-as-stop",
+                  "label": "Use the upper limit switch as the normal way to stop hoisting",
+                  "points": 30,
+                  "feedback": "The upper limit switch is a safety device, not an operating control (29 CFR 1910.179(n)). Stop with the pendant."
+                },
+                {
+                  "id": "skip-daily",
+                  "label": "Skip the checks: the night shift used the crane without problems",
+                  "points": 20,
+                  "feedback": "Daily checks catch damage from the shift before you. Do them each shift you start."
+                },
+                {
+                  "id": "side-pull",
+                  "label": "Drag a load out from under the mezzanine with the hoist at an angle",
+                  "points": 30,
+                  "feedback": "Side pulls overload the hoist and swing the load. Position the crane directly over the load before lifting."
+                }
+              ],
+              "faults": [
+                {
+                  "id": "hook-crack",
+                  "briefing": "There's a hairline crack at the hook's throat, and the latch hangs open.",
+                  "weight": 1
+                },
+                {
+                  "id": "limit-fails",
+                  "briefing": "When you inch the empty block up, the upper limit switch doesn't stop it.",
+                  "weight": 1
+                },
+                {
+                  "id": "crane-sound",
+                  "briefing": "The crane had its periodic inspection last week.",
+                  "weight": 2
+                }
+              ],
+              "keyPoints": [
+                {
+                  "title": "Daily checks",
+                  "body": "Operating mechanisms, hooks, hoist chains and rope, and lines and valves are part of the frequent inspection; hooks and hoist chains are checked visually every day."
+                },
+                {
+                  "title": "Test the upper limit, don't use it",
+                  "body": "Try the upper limit switch under no load at the start of the shift, but never use it as the normal stop."
+                },
+                {
+                  "title": "No loads over people",
+                  "body": "Avoid carrying loads over people: plan the travel path around the crew."
+                }
+              ],
+              "maxMistakes": 3
+            },
+            {
+              "slug": "mobile-crane-quiz",
+              "kind": "quiz",
+              "title": "Mobile crane knowledge check (construction)",
+              "minutes": 8,
+              "xp": 40,
+              "cite": [
+                "29 CFR 1926.1412(d)",
+                "29 CFR 1926.1408(a)",
+                "29 CFR 1926.1424(a)",
+                "29 CFR 1926.1402",
+                "29 CFR 1926.1425"
+              ],
+              "passScore": 80,
+              "maxAttempts": 0,
+              "questions": [
+                {
+                  "prompt": "Who does the visual shift inspection of a mobile crane, and when?",
+                  "answer": "A competent person, each shift the equipment is used",
+                  "wrong": [
+                    "The operator, once a week",
+                    "The manufacturer's representative, once a year",
+                    "The signal person, before each lift"
+                  ],
+                  "why": "A competent person begins a visual inspection prior to each shift the equipment will be used.",
+                  "cite": "29 CFR 1926.1412(d)(1)"
+                },
+                {
+                  "prompt": "The shift inspection finds a deficiency. What happens?",
+                  "answer": "A competent person decides whether it's a safety hazard; if so, the crane is out of service until it's corrected",
+                  "wrong": [
+                    "The crane is used and the defect is logged for the monthly inspection",
+                    "The operator decides whether to keep working",
+                    "Nothing, unless it's a structural crack"
+                  ],
+                  "why": "If a deficiency is identified, an immediate determination is made by the competent person; a safety hazard takes the equipment out of service until it's corrected.",
+                  "cite": "29 CFR 1926.1412(d)(2)"
+                },
+                {
+                  "prompt": "When is the employer required to take power-line precautions before crane work?",
+                  "answer": "When any part of the crane, load line or load could get within 20 feet of a power line",
+                  "wrong": [
+                    "Only when the boom touches the line",
+                    "Only for lines over 350 kV",
+                    "Only when the crane is within 5 feet of the line"
+                  ],
+                  "why": "The employer identifies the work zone and determines whether any part of the equipment, load line or load could get closer than 20 feet to a power line.",
+                  "cite": "29 CFR 1926.1408(a)"
+                },
+                {
+                  "prompt": "The utility hasn't confirmed a line's voltage, so Table A can't be used. The line isn't deenergized. For a line up to 350 kV, what's the minimum clearance?",
+                  "answer": "At least 20 feet",
+                  "wrong": ["At least 10 feet", "At least 6 feet", "At least 3 feet"],
+                  "why": "Without the utility's voltage you can't use Table A. For lines up to 350 kV, keep the equipment, load line and load more than 20 feet away, with encroachment prevention measures in place.",
+                  "cite": "29 CFR 1926.1408(a)"
+                },
+                {
+                  "prompt": "What marks the hazard area within the swing radius of a crane's rotating superstructure?",
+                  "answer": "Control lines, warning lines, railings or similar barriers",
+                  "wrong": [
+                    "A sign on the cab door",
+                    "Nothing, if the operator sounds the horn",
+                    "A worker standing inside the swing radius"
+                  ],
+                  "why": "Barriers mark the boundaries of the hazard area so employees aren't struck or pinched.",
+                  "cite": "29 CFR 1926.1424(a)"
+                },
+                {
+                  "prompt": "Who must make sure the ground can support the crane?",
+                  "answer": "The controlling entity",
+                  "wrong": [
+                    "The rigger alone",
+                    "Nobody, if outrigger pads are used",
+                    "The truck driver who delivered the crane"
+                  ],
+                  "why": "The controlling entity ensures ground preparations needed to meet the ground-condition requirements.",
+                  "cite": "29 CFR 1926.1402"
+                },
+                {
+                  "prompt": "What's the right load path for a lift near a crew at work?",
+                  "answer": "Around the crew, so no one is under the suspended load",
+                  "wrong": [
+                    "Over the crew, if the lift is short",
+                    "Over the crew, if they wear hard hats",
+                    "Wherever the operator can see best"
+                  ],
+                  "why": "Where available, hoisting routes that minimize workers' exposure to the load are used, and workers are kept out of the fall zone except as the standard allows.",
+                  "cite": "29 CFR 1926.1425"
+                }
+              ]
+            },
+            {
+              "slug": "overhead-crane-arcade",
+              "kind": "arcade-quiz",
+              "title": "Overhead cranes and slings lightning round (general industry)",
+              "minutes": 4,
+              "xp": 20,
+              "cite": ["29 CFR 1910.179", "29 CFR 1910.184"],
+              "questions": [
+                {
+                  "prompt": "Slings are inspected…",
+                  "answer": "Each day before use",
+                  "wrong": ["Once a month", "Once a year"],
+                  "why": "Daily, before use, by a competent person.",
+                  "cite": "29 CFR 1910.184(d)"
+                },
+                {
+                  "prompt": "You find a damaged sling. It is…",
+                  "answer": "Removed from service immediately",
+                  "wrong": ["Used for light loads", "Used until shift end"],
+                  "why": "Damaged slings come out of service immediately.",
+                  "cite": "29 CFR 1910.184(d)"
+                },
+                {
+                  "prompt": "Shorten a sling with a knot?",
+                  "answer": "No",
+                  "wrong": ["Yes, for short lifts"],
+                  "why": "No knots, bolts or makeshift devices.",
+                  "cite": "29 CFR 1910.184(c)"
+                },
+                {
+                  "prompt": "The upper limit switch is…",
+                  "answer": "A safety device, never the normal stop",
+                  "wrong": ["The normal stop", "Only for heavy loads"],
+                  "why": "Test it at shift start; don't operate with it.",
+                  "cite": "29 CFR 1910.179(n)"
+                },
+                {
+                  "prompt": "Bridge crane hook is cracked. You…",
+                  "answer": "Tag it out and report it",
+                  "wrong": ["Lift light loads only", "Turn the hook around"],
+                  "why": "Hooks are checked daily for cracks and deformation.",
+                  "cite": "29 CFR 1910.179(j)(2)"
+                },
+                {
+                  "prompt": "Carry a load over people?",
+                  "answer": "No: route it around them",
+                  "wrong": ["Yes, if it's low", "Yes, if you sound a horn"],
+                  "why": "Avoid carrying loads over people.",
+                  "cite": "29 CFR 1910.179(n)"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "powered-industrial-trucks",
+      "title": "Powered industrial trucks",
+      "description": "Forklift pre-shift inspection and battery charging in general industry (29 CFR 1910.178). Driving practice is in the separate forklift simulator. These lessons are part of formal instruction only: operator training, evaluation and certification are the employer's responsibility under 29 CFR 1910.178(l).",
+      "tags": ["1910.178", "Forklifts"],
+      "modules": [
+        {
+          "slug": "forklift-pre-shift",
+          "title": "Pre-shift inspection",
+          "label": "Module 1",
+          "lessons": [
+            {
+              "slug": "forklift-preshift",
+              "kind": "procedure",
+              "title": "Forklift pre-shift inspection (general industry)",
+              "minutes": 10,
+              "xp": 50,
+              "cite": [
+                "29 CFR 1910.178(q)(7)",
+                "29 CFR 1910.178(q)(1)",
+                "29 CFR 1910.178(m)",
+                "29 CFR 1910.178(a)"
+              ],
+              "briefing": "Warehouse, 29 CFR 1910. You're starting the shift on a sit-down counterbalanced forklift. It has to be examined before it's placed in service. Use the truck's checklist from the manufacturer or your site.",
+              "steps": [
+                {
+                  "id": "data-plate",
+                  "label": "Check the data plate is on the truck and legible",
+                  "why": "Nameplates and markings are kept in place and legible (29 CFR 1910.178(a)); the data plate gives the truck's rated capacity with its attachments."
+                },
+                {
+                  "id": "forks",
+                  "label": "Inspect the forks for cracks, bends and heel wear, and check the locking pins",
+                  "why": "A cracked fork or unlocked pin can drop the load."
+                },
+                {
+                  "id": "mast-chains",
+                  "label": "Inspect the mast, lift chains and hydraulic hoses, and look under the truck for leaks",
+                  "why": "Chains and hoses hold the load up, and a puddle under the truck is a leak to trace before you start."
+                },
+                {
+                  "id": "tires",
+                  "label": "Check the tires for damage, chunking and wear",
+                  "why": "Damaged tires affect stability and stopping."
+                },
+                {
+                  "id": "overhead-guard",
+                  "label": "Check the overhead guard and load backrest are secure and undamaged",
+                  "why": "They protect you from falling objects."
+                },
+                {
+                  "id": "seat-belt",
+                  "label": "Sit in, fasten the seat belt and check it latches and isn't cut or frayed",
+                  "why": "The seat belt keeps you inside the overhead guard if the truck tips."
+                },
+                {
+                  "id": "operating-checks",
+                  "label": "With the engine on, test the horn, lights, steering, service brake, parking brake and backup alarm",
+                  "why": "These are the controls you rely on to warn people and to stop."
+                },
+                {
+                  "id": "hydraulic-controls",
+                  "label": "Test lift, lower and tilt through their full travel with the forks clear of people",
+                  "why": "Hydraulic functions must work smoothly and hold position."
+                },
+                {
+                  "id": "remove-leak",
+                  "label": "Lower the forks, shut down, take the key, tag the truck out of service and report the leaking hose",
+                  "onlyWhen": "mast-hose-leak",
+                  "after": ["hydraulic-controls"],
+                  "why": "A truck not in safe operating condition is removed from service (29 CFR 1910.178(q)(1))."
+                },
+                {
+                  "id": "remove-brake",
+                  "label": "Lower the forks, shut down, take the key, tag the truck out of service and report the parking brake",
+                  "onlyWhen": "brake-fails",
+                  "after": ["hydraulic-controls"],
+                  "why": "A truck not in safe operating condition is removed from service (29 CFR 1910.178(q)(1))."
+                }
+              ],
+              "hazards": [
+                {
+                  "id": "under-forks",
+                  "label": "Duck under the raised forks to look at the chain anchors",
+                  "critical": true,
+                  "feedback": "No one stands or passes under the elevated portion of a truck, loaded or empty (29 CFR 1910.178(m)(2)). Lower the forks first and inspect from the side."
+                },
+                {
+                  "id": "ride-forks",
+                  "label": "Have a coworker ride up on the forks to check the mast up close",
+                  "critical": true,
+                  "feedback": "Riding the forks kills people. Unauthorized personnel aren't permitted to ride on powered industrial trucks (29 CFR 1910.178(m)(3)). Inspect the mast from the ground with the forks lowered."
+                },
+                {
+                  "id": "skip-exam",
+                  "label": "Skip the check: the last shift used this truck",
+                  "points": 20,
+                  "feedback": "Trucks are examined before being placed in service, at least daily, and after each shift where they're used around the clock (29 CFR 1910.178(q)(7))."
+                },
+                {
+                  "id": "run-with-defect",
+                  "label": "Top up the hydraulic fluid and run the truck to the end of the shift",
+                  "critical": true,
+                  "feedback": "A truck with a condition that adversely affects its safety isn't placed in service. Remove it from service and report it (29 CFR 1910.178(q)(1), (q)(7))."
+                }
+              ],
+              "faults": [
+                {
+                  "id": "mast-hose-leak",
+                  "briefing": "When you raise the forks, hydraulic fluid sprays from a hose on the mast.",
+                  "weight": 1
+                },
+                {
+                  "id": "brake-fails",
+                  "briefing": "When you test it on the dock ramp, the parking brake doesn't hold the truck.",
+                  "weight": 1
+                },
+                {
+                  "id": "truck-sound",
+                  "briefing": "The truck was serviced over the weekend.",
+                  "weight": 2
+                }
+              ],
+              "keyPoints": [
+                {
+                  "title": "Examine before service",
+                  "body": "Trucks are examined before being placed in service, at least daily, and after each shift when used around the clock."
+                },
+                {
+                  "title": "Unsafe means out of service",
+                  "body": "A truck with a condition that adversely affects its safety isn't placed in service. Tag it, take the key and report it."
+                },
+                {
+                  "title": "Never under, never on the forks",
+                  "body": "Don't stand or pass under raised forks, and don't ride on them."
+                }
+              ],
+              "maxMistakes": 3
+            }
+          ]
+        },
+        {
+          "slug": "battery-charging",
+          "title": "Battery charging",
+          "label": "Module 2",
+          "lessons": [
+            {
+              "slug": "forklift-battery-charging",
+              "kind": "procedure",
+              "title": "Charge an electric forklift battery (general industry)",
+              "minutes": 10,
+              "xp": 50,
+              "cite": ["29 CFR 1910.178(g)", "29 CFR 1910.151(c)"],
+              "briefing": "Warehouse, 29 CFR 1910. Your electric forklift's battery is low. Charge it in the designated charging area. Lead-acid batteries give off hydrogen while charging, and the electrolyte is corrosive.",
+              "steps": [
+                {
+                  "id": "designated-area",
+                  "label": "Drive to the designated battery charging area",
+                  "why": "Battery charging installations are located in areas designated for that purpose (29 CFR 1910.178(g))."
+                },
+                {
+                  "id": "park-brake",
+                  "label": "Lower the forks, set the parking brake and turn the truck off",
+                  "why": "The truck is properly positioned with the brake applied before charging or changing batteries (29 CFR 1910.178(g))."
+                },
+                {
+                  "id": "ppe",
+                  "label": "Put on the eye and face protection, gloves and apron your site requires for battery work",
+                  "why": "Electrolyte is corrosive and can blind."
+                },
+                {
+                  "id": "eyewash",
+                  "label": "Check the eyewash or flushing station is clear and working",
+                  "why": "Where eyes or body can be exposed to corrosive materials, facilities for drenching or flushing must be provided (29 CFR 1910.151(c))."
+                },
+                {
+                  "id": "open-cover",
+                  "label": "Open the battery compartment cover so the battery can vent",
+                  "why": "The battery or compartment cover is open during charging to dissipate heat, which also lets hydrogen disperse (29 CFR 1910.178(g))."
+                },
+                {
+                  "id": "check-battery",
+                  "label": "Check the vent caps are in place and the battery top and cables are clean and undamaged",
+                  "why": "Vent caps must work, and damaged cables or connectors can arc."
+                },
+                {
+                  "id": "clean-spill",
+                  "label": "Neutralize and clean the electrolyte on the battery top with the station's spill kit",
+                  "onlyWhen": "electrolyte-spill",
+                  "why": "Facilities for flushing and neutralizing spilled electrolyte are provided at the charging area for this (29 CFR 1910.178(g))."
+                },
+                {
+                  "id": "charger-off",
+                  "label": "Check the charger and its cable are undamaged and the charger is off, then connect the charger plug to the battery",
+                  "why": "Connecting with the charger on can arc and ignite hydrogen."
+                },
+                {
+                  "id": "swap-charger",
+                  "label": "Tag the damaged charger out of service, report it and use another charger",
+                  "onlyWhen": "cracked-plug",
+                  "after": ["check-battery"],
+                  "why": "Damaged charging equipment is a spark and shock hazard."
+                },
+                {
+                  "id": "charger-on",
+                  "label": "Turn the charger on and confirm it's charging",
+                  "why": "Switch on only once the connection is made."
+                }
+              ],
+              "hazards": [
+                {
+                  "id": "smoke-nearby",
+                  "label": "Have a cigarette by the charger while you wait",
+                  "critical": true,
+                  "feedback": "Smoking is prohibited in the charging area, and open flames, sparks and arcs are kept away: charging batteries give off hydrogen, which can explode (29 CFR 1910.178(g))."
+                },
+                {
+                  "id": "unplug-live",
+                  "label": "Pull the plug with the charger still running when you're done",
+                  "points": 30,
+                  "feedback": "Breaking the connection under charge makes an arc in a hydrogen atmosphere. Turn the charger off before you disconnect."
+                },
+                {
+                  "id": "wrench-on-top",
+                  "label": "Set your wrench down on top of the battery",
+                  "points": 30,
+                  "feedback": "Keep tools and other metal objects away from the tops of uncovered batteries (29 CFR 1910.178(g)). A wrench across terminals can short, spark and burn."
+                },
+                {
+                  "id": "skip-ppe",
+                  "label": "Skip the face shield: you're only plugging it in",
+                  "points": 20,
+                  "feedback": "Wear the eye and face protection your site requires for battery work. Electrolyte and a battery explosion both go for the eyes."
+                }
+              ],
+              "faults": [
+                {
+                  "id": "cracked-plug",
+                  "briefing": "The charger's cable is cracked where it enters the plug, and copper is showing.",
+                  "weight": 1
+                },
+                {
+                  "id": "electrolyte-spill",
+                  "briefing": "There's wet electrolyte pooled on top of the battery around one cell.",
+                  "weight": 1
+                },
+                {
+                  "id": "station-ready",
+                  "briefing": "The charging station was inspected this week and everything looks in order.",
+                  "weight": 2
+                }
+              ],
+              "keyPoints": [
+                {
+                  "title": "Designated area, brake set",
+                  "body": "Charge only in the designated area, with the truck properly positioned and the brake applied."
+                },
+                {
+                  "title": "No sparks or flames",
+                  "body": "Charging batteries give off hydrogen. No smoking, keep flames, sparks and arcs away, and keep metal off the battery top."
+                },
+                {
+                  "title": "Flushing and neutralizing",
+                  "body": "Electrolyte is corrosive. Know where the eyewash and spill kit are before you start."
+                }
+              ],
+              "maxMistakes": 3
+            },
+            {
+              "slug": "forklift-quiz",
+              "kind": "quiz",
+              "title": "Powered industrial trucks knowledge check (general industry)",
+              "minutes": 8,
+              "xp": 40,
+              "cite": ["29 CFR 1910.178"],
+              "passScore": 80,
+              "maxAttempts": 0,
+              "questions": [
+                {
+                  "prompt": "When must a forklift be examined?",
+                  "answer": "Before being placed in service, at least daily, and after each shift if used around the clock",
+                  "wrong": [
+                    "Once a week",
+                    "Only after it's been repaired",
+                    "Only at the annual service"
+                  ],
+                  "why": "Trucks are examined before being placed in service, at least daily; round-the-clock trucks after each shift.",
+                  "cite": "29 CFR 1910.178(q)(7)"
+                },
+                {
+                  "prompt": "The pre-shift check shows the parking brake won't hold. What happens to the truck?",
+                  "answer": "It's removed from service until it's repaired",
+                  "wrong": [
+                    "It's used on level floors only",
+                    "It's used and reported at shift end",
+                    "It's chocked whenever it's parked"
+                  ],
+                  "why": "A truck not in safe operating condition is removed from service.",
+                  "cite": "29 CFR 1910.178(q)(1)"
+                },
+                {
+                  "prompt": "May a coworker ride on the forks to reach a high shelf?",
+                  "answer": "No",
+                  "wrong": [
+                    "Yes, if they hold the mast",
+                    "Yes, if they wear a harness",
+                    "Yes, for a short distance"
+                  ],
+                  "why": "Unauthorized personnel aren't permitted to ride on powered industrial trucks.",
+                  "cite": "29 CFR 1910.178(m)(3)"
+                },
+                {
+                  "prompt": "Can you stand under raised forks if the truck is empty?",
+                  "answer": "No, not loaded or empty",
+                  "wrong": [
+                    "Yes, if the truck is empty",
+                    "Yes, if the engine is off",
+                    "Yes, if you stay near the mast"
+                  ],
+                  "why": "No person is allowed to stand or pass under the elevated portion of any truck, loaded or empty.",
+                  "cite": "29 CFR 1910.178(m)(2)"
+                },
+                {
+                  "prompt": "What must be done to the truck before charging or changing its battery?",
+                  "answer": "Position it properly and apply the brake",
+                  "wrong": ["Raise the forks", "Leave it running", "Nothing in particular"],
+                  "why": "Trucks are properly positioned and the brake applied before attempting to change or charge batteries.",
+                  "cite": "29 CFR 1910.178(g)"
+                },
+                {
+                  "prompt": "Why is smoking prohibited in the battery charging area?",
+                  "answer": "Charging batteries give off hydrogen, which can explode",
+                  "wrong": [
+                    "Smoke damages the charger",
+                    "It's a housekeeping rule only",
+                    "It isn't, if the door is open"
+                  ],
+                  "why": "Smoking is prohibited in the charging area, and flames, sparks and arcs are kept away.",
+                  "cite": "29 CFR 1910.178(g)"
+                },
+                {
+                  "prompt": "When mixing electrolyte, which way round?",
+                  "answer": "Pour acid into water",
+                  "wrong": ["Pour water into acid", "Either way", "Mix them at the same time"],
+                  "why": "Acid is poured into water; water is never poured into acid.",
+                  "cite": "29 CFR 1910.178(g)"
+                },
+                {
+                  "prompt": "Does finishing these lessons certify you to operate a forklift?",
+                  "answer": "No: the employer trains, evaluates and certifies operators",
+                  "wrong": [
+                    "Yes, once you pass the quiz",
+                    "Yes, after both simulators",
+                    "Yes, if your supervisor watches"
+                  ],
+                  "why": "Operator training, evaluation of performance in the workplace and certification are the employer's responsibility.",
+                  "cite": "29 CFR 1910.178(l)"
+                }
+              ]
+            },
+            {
+              "slug": "forklift-arcade",
+              "kind": "arcade-quiz",
+              "title": "Forklift checks lightning round (general industry)",
+              "minutes": 4,
+              "xp": 20,
+              "cite": ["29 CFR 1910.178"],
+              "questions": [
+                {
+                  "prompt": "Forklifts are examined…",
+                  "answer": "Before being placed in service",
+                  "wrong": ["Weekly", "Only when they sound wrong"],
+                  "why": "At least daily, before service.",
+                  "cite": "29 CFR 1910.178(q)(7)"
+                },
+                {
+                  "prompt": "Hydraulic hose is spraying. The truck is…",
+                  "answer": "Removed from service",
+                  "wrong": ["Used until lunch", "Topped up and used"],
+                  "why": "Unsafe trucks come out of service.",
+                  "cite": "29 CFR 1910.178(q)(1)"
+                },
+                {
+                  "prompt": "Ride on the forks?",
+                  "answer": "Never",
+                  "wrong": ["If the load is light", "If you hold on"],
+                  "why": "No unauthorized riders.",
+                  "cite": "29 CFR 1910.178(m)(3)"
+                },
+                {
+                  "prompt": "Charging area rule:",
+                  "answer": "No smoking or sparks",
+                  "wrong": ["Smoking near the door only", "Sparks are fine with fans on"],
+                  "why": "Hydrogen can explode.",
+                  "cite": "29 CFR 1910.178(g)"
+                },
+                {
+                  "prompt": "Wrench on top of the battery?",
+                  "answer": "No: keep metal off the top",
+                  "wrong": ["Yes, if it's insulated tape", "Yes, while charging"],
+                  "why": "Metal across terminals shorts and sparks.",
+                  "cite": "29 CFR 1910.178(g)"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "earthmoving-compact-equipment",
+      "title": "Earthmoving and compact equipment",
+      "description": "Pre-use walkaround of a skid steer loader and backing a loader with an alarm or observer, on construction sites (29 CFR 1926 Subpart O). These lessons practise the checks; they don't qualify or authorize anyone to operate equipment. Your employer decides who is trained and authorized.",
+      "tags": ["1926 Subpart O", "Skid steers", "Loaders"],
+      "modules": [
+        {
+          "slug": "skid-steers-and-loaders",
+          "title": "Skid steers and loaders",
+          "label": "Module 1",
+          "lessons": [
+            {
+              "slug": "skid-steer-preuse",
+              "kind": "procedure",
+              "title": "Skid steer pre-use walkaround, seat belt and ROPS (construction)",
+              "minutes": 10,
+              "xp": 50,
+              "cite": [
+                "29 CFR 1926.602(a)(2)",
+                "29 CFR 1926.602(a)(9)",
+                "29 CFR 1926.600(a)(3)",
+                "29 CFR 1926.1000"
+              ],
+              "briefing": "Construction site, 29 CFR 1926. You're about to use a skid steer loader with a bucket to move fill. Walk it around and check it before you start, using the checklist in the operator's manual.",
+              "steps": [
+                {
+                  "id": "arms-down",
+                  "label": "Before you walk around, confirm the lift arms are down with the bucket on the ground",
+                  "why": "Raised lift arms can come down on you. Loader buckets and similar equipment are fully lowered or blocked when being repaired or not in use (29 CFR 1926.600(a)(3)(i))."
+                },
+                {
+                  "id": "tires-tracks",
+                  "label": "Check the tires or tracks for damage, wear, and pressure or tension",
+                  "why": "A flat or thrown track changes how the machine handles and can tip it."
+                },
+                {
+                  "id": "leaks-hoses",
+                  "label": "Look under and around the machine for leaks, and check the hoses along the lift arms",
+                  "why": "A burst hose can drop the arms or spray hot fluid."
+                },
+                {
+                  "id": "rops",
+                  "label": "Check the ROPS cab for cracks, bent members and missing bolts, and that the side screens and door are intact",
+                  "why": "The ROPS only protects you if it's undamaged and you stay inside it."
+                },
+                {
+                  "id": "attachment",
+                  "label": "Check the attachment's locking levers are down and both pins go fully through the mounting plate",
+                  "why": "An attachment that isn't locked can fall off or come back toward the cab."
+                },
+                {
+                  "id": "fluids",
+                  "label": "Check engine oil, coolant and hydraulic fluid levels as the operator's manual directs",
+                  "why": "Low fluids are early signs of a leak or a failure."
+                },
+                {
+                  "id": "belt-bar",
+                  "label": "Fasten the seat belt and lower the seat bar",
+                  "why": "The seat belt and restraint keep you inside the ROPS if the machine tips. Seat belts are provided on the equipment the standard covers (29 CFR 1926.602(a)(2))."
+                },
+                {
+                  "id": "test-controls",
+                  "label": "Start up and test the controls, horn, lights, backup alarm and the seat-bar interlock",
+                  "why": "The interlock should stop the lift arms and drive when the seat bar is raised."
+                },
+                {
+                  "id": "tag-out-interlock",
+                  "label": "Lower the arms, shut down, tag the machine out of service and report the interlock",
+                  "onlyWhen": "interlock-fails",
+                  "after": ["test-controls"],
+                  "why": "Without a working interlock, the arms can move while you're getting in or out."
+                },
+                {
+                  "id": "report-alarm",
+                  "label": "Report the dead backup alarm and don't back up until it's fixed or an observer is assigned to signal you",
+                  "onlyWhen": "alarm-dead",
+                  "after": ["test-controls"],
+                  "why": "Equipment with an obstructed rear view is backed only with a working reverse alarm or an employee signalling that it's safe (29 CFR 1926.602(a)(9)(ii))."
+                }
+              ],
+              "hazards": [
+                {
+                  "id": "reach-under-arms",
+                  "label": "Lean in under the raised lift arms to check a hose fitting",
+                  "critical": true,
+                  "feedback": "Never put any part of your body under raised lift arms unless they're held by the manufacturer's lift-arm support or blocked (29 CFR 1926.600(a)(3)(i)). Lower them first."
+                },
+                {
+                  "id": "bypass-interlock",
+                  "label": "Bypass the seat-bar interlock so you can work the controls from outside the cab",
+                  "critical": true,
+                  "feedback": "Operating from outside the cab is how skid steer operators get crushed between the arms and the frame. Never defeat an interlock; operate only from the seat."
+                },
+                {
+                  "id": "pin-not-seated",
+                  "label": "One attachment pin won't seat fully: lift with it anyway",
+                  "critical": true,
+                  "feedback": "A partly locked attachment can fall off or tip back. Both pins must engage fully; if they won't, don't use it and report it."
+                },
+                {
+                  "id": "skip-belt",
+                  "label": "Leave the seat belt off: you're getting in and out all day",
+                  "points": 40,
+                  "feedback": "The seat belt keeps you inside the ROPS in a tip-over. Wear it every time you operate."
+                },
+                {
+                  "id": "skip-walkaround",
+                  "label": "Skip the walkaround: you used the machine yesterday",
+                  "points": 20,
+                  "feedback": "Damage and leaks happen between shifts. Walk it around before each use."
+                }
+              ],
+              "faults": [
+                {
+                  "id": "interlock-fails",
+                  "briefing": "When you raise the seat bar during the control test, the lift arms still respond to the controls.",
+                  "weight": 1
+                },
+                {
+                  "id": "alarm-dead",
+                  "briefing": "When you shift into reverse during the control test, the backup alarm doesn't sound.",
+                  "weight": 1
+                },
+                {
+                  "id": "machine-sound",
+                  "briefing": "The skid steer came back from the shop yesterday.",
+                  "weight": 2
+                }
+              ],
+              "keyPoints": [
+                {
+                  "title": "Never under raised arms",
+                  "body": "Lower the arms or engage the lift-arm support before you work near or under them."
+                },
+                {
+                  "title": "Seat belt, seat bar, ROPS",
+                  "body": "The ROPS protects you only if it's intact and you're belted in. Report any damage to it."
+                },
+                {
+                  "title": "Interlocks and attachments",
+                  "body": "Never bypass an interlock, and don't lift with an attachment that isn't fully locked."
+                }
+              ],
+              "maxMistakes": 3
+            },
+            {
+              "slug": "loader-backing",
+              "kind": "procedure",
+              "title": "Back a loader with an alarm or observer (construction)",
+              "minutes": 8,
+              "xp": 40,
+              "cite": ["29 CFR 1926.602(a)(9)", "29 CFR 1926.600(a)(3)"],
+              "briefing": "Construction site, 29 CFR 1926. You're loading trucks with a wheel loader whose view to the rear is obstructed. Laborers are setting forms nearby.",
+              "steps": [
+                {
+                  "id": "walk-path",
+                  "label": "Before you get in, walk the area you'll back through and note who's working nearby",
+                  "why": "Knowing where people and obstacles are is the first protection against a backover."
+                },
+                {
+                  "id": "mirrors",
+                  "label": "Clean and adjust the mirrors and check the rear camera, if one is fitted",
+                  "why": "Dirty or misaligned mirrors hide people behind the machine."
+                },
+                {
+                  "id": "alarm-test",
+                  "label": "Confirm the backup alarm sounds and can be heard over the site noise",
+                  "why": "With an obstructed rear view, the machine is backed only with a reverse alarm distinguishable from the surrounding noise, or with an employee signalling (29 CFR 1926.602(a)(9)(ii))."
+                },
+                {
+                  "id": "get-observer",
+                  "label": "Arrange an observer and agree the signals before you back",
+                  "onlyWhen": "alarm-drowned",
+                  "why": "If the alarm can't be heard over the noise, an employee signals that it's safe to back (29 CFR 1926.602(a)(9)(ii))."
+                },
+                {
+                  "id": "horn",
+                  "label": "Sound the horn before you move",
+                  "why": "A loader's horn is used as needed when it moves in either direction, to warn people near it (29 CFR 1926.602(a)(9)(i))."
+                },
+                {
+                  "id": "look-back",
+                  "label": "Look over both shoulders and check the mirrors before you start to back",
+                  "why": "Check every time: people move into the path between passes."
+                },
+                {
+                  "id": "wait-worker",
+                  "label": "Stay stopped until the worker has moved clear and acknowledged you",
+                  "onlyWhen": "worker-behind",
+                  "why": "Don't back while anyone is in the path."
+                },
+                {
+                  "id": "back-clear",
+                  "label": "Back only while the path stays clear, watching the mirrors and the path",
+                  "why": "Stop if you lose sight of the path or of your observer."
+                },
+                {
+                  "id": "park",
+                  "label": "Park: lower the bucket to the ground, set the parking brake and shut down",
+                  "why": "Loader buckets are fully lowered or blocked when not in use, and the parking brake is set whenever the machine is parked (29 CFR 1926.600(a)(3))."
+                }
+              ],
+              "hazards": [
+                {
+                  "id": "back-blind",
+                  "label": "Back up without looking and rely on the alarm to warn people",
+                  "critical": true,
+                  "feedback": "The alarm warns, it doesn't stop anyone. Look behind and use your mirrors every time, and use an observer when the alarm can't be heard or you can't see."
+                },
+                {
+                  "id": "random-wave",
+                  "label": "Back on a wave from a coworker you haven't agreed signals with",
+                  "points": 30,
+                  "feedback": "Agree the signals with one observer before you back. A wave from someone else may not mean what you think."
+                },
+                {
+                  "id": "skip-walk",
+                  "label": "Skip walking the path: you backed through there an hour ago",
+                  "points": 20,
+                  "feedback": "Crews move. Walk the path before you start, and look again before each pass."
+                },
+                {
+                  "id": "bucket-up",
+                  "label": "Leave the bucket raised when you climb down for lunch",
+                  "points": 30,
+                  "feedback": "Fully lower or block the bucket when the machine isn't in use (29 CFR 1926.600(a)(3))."
+                }
+              ],
+              "faults": [
+                {
+                  "id": "alarm-drowned",
+                  "briefing": "A plate compactor is running near your path, and you can't hear your backup alarm over it.",
+                  "weight": 1
+                },
+                {
+                  "id": "worker-behind",
+                  "briefing": "As you check behind you, a laborer with his head down steps into the area you're about to back through.",
+                  "weight": 1
+                },
+                {
+                  "id": "routine",
+                  "briefing": "The site is quiet and the crew is working well away from your path.",
+                  "weight": 2
+                }
+              ],
+              "keyPoints": [
+                {
+                  "title": "Alarm or observer",
+                  "body": "With an obstructed rear view, back only with a reverse alarm that can be heard over the surrounding noise, or with an employee signalling that it's safe."
+                },
+                {
+                  "title": "Look every time",
+                  "body": "Walk the path first, check the mirrors and look over both shoulders before each move."
+                },
+                {
+                  "title": "Bucket down when parked",
+                  "body": "Lower the bucket to the ground, set the brake and shut down before you climb out."
+                }
+              ],
+              "maxMistakes": 3
+            },
+            {
+              "slug": "earthmoving-quiz",
+              "kind": "quiz",
+              "title": "Earthmoving and compact equipment knowledge check (construction)",
+              "minutes": 8,
+              "xp": 40,
+              "cite": ["29 CFR 1926.600", "29 CFR 1926.602"],
+              "passScore": 80,
+              "maxAttempts": 0,
+              "questions": [
+                {
+                  "prompt": "An earthmoving machine's view to the rear is obstructed. When may it be backed?",
+                  "answer": "When it has a reverse alarm that can be heard over the surrounding noise, or an employee signals that it's safe",
+                  "wrong": [
+                    "Any time, if the operator sounds the horn first",
+                    "Only after dark with lights on",
+                    "Any time, if the operator is experienced"
+                  ],
+                  "why": "Obstructed-view equipment is backed only with a distinguishable reverse signal alarm or an employee signalling.",
+                  "cite": "29 CFR 1926.602(a)(9)(ii)"
+                },
+                {
+                  "prompt": "What must bidirectional earthmoving machines have?",
+                  "answer": "A horn that can be heard over the surrounding noise",
+                  "wrong": ["A rear camera", "A flashing beacon only", "Nothing extra"],
+                  "why": "Bidirectional machines are equipped with a horn, distinguishable from the surrounding noise level, operated as needed when moving in either direction.",
+                  "cite": "29 CFR 1926.602(a)(9)(i)"
+                },
+                {
+                  "prompt": "What does 1926.602(a)(2) require on the earthmoving equipment it covers?",
+                  "answer": "Seat belts",
+                  "wrong": ["Cup holders", "A rear-view camera", "Air conditioning"],
+                  "why": "Seat belts are provided on the equipment covered by the section.",
+                  "cite": "29 CFR 1926.602(a)(2)"
+                },
+                {
+                  "prompt": "You need to check a hose under a skid steer's raised lift arms. What first?",
+                  "answer": "Lower the arms, or engage the lift-arm support or block them",
+                  "wrong": [
+                    "Ask someone to hold the controls",
+                    "Turn the engine off and lean in",
+                    "Reach in from the side"
+                  ],
+                  "why": "Raised equipment is lowered or blocked before anyone works under it; skid steer lift arms are held by the manufacturer's support device or blocked.",
+                  "cite": "29 CFR 1926.600(a)(3)(i)"
+                },
+                {
+                  "prompt": "You're parking a loader for lunch. Where does the bucket go?",
+                  "answer": "Fully lowered to the ground",
+                  "wrong": [
+                    "Raised to keep it clean",
+                    "Half raised for the next truck",
+                    "Wherever it stopped"
+                  ],
+                  "why": "End-loader buckets are fully lowered or blocked when not in use.",
+                  "cite": "29 CFR 1926.600(a)(3)(i)"
+                },
+                {
+                  "prompt": "During the control test, the seat-bar interlock doesn't stop the lift arms. What do you do?",
+                  "answer": "Shut down, tag the machine out and report it",
+                  "wrong": [
+                    "Use it but keep the bar down",
+                    "Bypass the interlock permanently",
+                    "Report it at the end of the week"
+                  ],
+                  "why": "A failed safety interlock is a defect to repair before use, as the manufacturer's instructions require."
+                },
+                {
+                  "prompt": "Your observer walks out of sight while you're backing. What do you do?",
+                  "answer": "Stop and wait until you can see them again",
+                  "wrong": [
+                    "Keep backing on the last signal",
+                    "Sound the horn and keep going",
+                    "Rely on the alarm"
+                  ],
+                  "why": "The standard lets you back on an employee's signal. Once you can't see your observer you have no signal, so you stop.",
+                  "cite": "29 CFR 1926.602(a)(9)(ii)"
+                }
+              ]
+            },
+            {
+              "slug": "earthmoving-arcade",
+              "kind": "arcade-quiz",
+              "title": "Skid steers and loaders lightning round (construction)",
+              "minutes": 4,
+              "xp": 20,
+              "cite": ["29 CFR 1926.600", "29 CFR 1926.602"],
+              "questions": [
+                {
+                  "prompt": "Obstructed rear view and no working alarm. You…",
+                  "answer": "Back only with an observer signalling",
+                  "wrong": ["Back carefully on your own", "Sound the horn and go"],
+                  "why": "Alarm or observer.",
+                  "cite": "29 CFR 1926.602(a)(9)(ii)"
+                },
+                {
+                  "prompt": "Raised lift arms, hose to check. You…",
+                  "answer": "Lower or support the arms first",
+                  "wrong": ["Lean in with the engine off", "Have a buddy hold the controls"],
+                  "why": "Block or lower raised equipment.",
+                  "cite": "29 CFR 1926.600(a)(3)"
+                },
+                {
+                  "prompt": "Bypass the seat-bar interlock?",
+                  "answer": "Never",
+                  "wrong": ["To work from outside the cab", "If it's faulty"],
+                  "why": "Interlocks prevent crush injuries."
+                },
+                {
+                  "prompt": "Attachment pin won't seat. You…",
+                  "answer": "Don't use it and report it",
+                  "wrong": ["Lift light loads only", "Tie it with wire"],
+                  "why": "A partly locked attachment can fall."
+                },
+                {
+                  "prompt": "Parked loader bucket goes…",
+                  "answer": "Down on the ground",
+                  "wrong": ["Up, out of the mud", "Half raised"],
+                  "why": "Lowered or blocked when not in use.",
+                  "cite": "29 CFR 1926.600(a)(3)"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

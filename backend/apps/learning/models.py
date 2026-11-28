@@ -13,6 +13,8 @@ from django.db import models
 
 # Keep aligned with CONTENT_TYPES in libs/shared/src/lib/constants.ts.
 CONTENT_TYPES = ["video", "scorm", "cmi5", "quiz", "game", "unity"]
+# Launched as cmi5 Assignable Units; only their xAPI statements complete them.
+AU_CONTENT_TYPES = {"cmi5", "unity"}
 
 
 class PublishStatus(models.TextChoices):
@@ -30,6 +32,10 @@ class Course(models.Model):
     tags = models.JSONField(default=list, blank=True)
     # Author opt-in (MO-07): learners may download cacheable content for offline use.
     available_offline = models.BooleanField(default=False)
+    # Provenance (apps/library/packs.py): the content pack entry this course came from,
+    # kept on library copies so a tenant can see when the library has a newer version.
+    content_key = models.CharField(max_length=200, blank=True, default="", db_index=True)
+    content_version = models.CharField(max_length=40, blank=True, default="")
     created_by = models.ForeignKey(
         "accounts.Member", on_delete=models.PROTECT, null=True, blank=True, related_name="+"
     )
@@ -54,6 +60,7 @@ class Module(models.Model):
     # Grouping shown above the title, e.g. "Week 5 · Secure I".
     label = models.CharField(max_length=100, blank=True, default="")
     order = models.PositiveIntegerField(default=0)
+    content_key = models.CharField(max_length=200, blank=True, default="")
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -85,10 +92,24 @@ class Lesson(models.Model):
         max_length=4, choices=[("1.2", "1.2"), ("2004", "2004")], blank=True, default=""
     )
     estimated_minutes = models.PositiveIntegerField(null=True, blank=True)
+    # XP for the first completion (quiz points are added on top); see gamification.awards.
+    xp_reward = models.PositiveIntegerField(default=20)
     framework_tags = models.JSONField(default=list, blank=True)
     key_points = models.JSONField(default=list, blank=True)
+    # The narration script or transcript of a video/audio lesson (plain text or Markdown).
+    transcript = models.TextField(max_length=100_000, blank=True, default="")
     quiz = models.ForeignKey(
         "assessments.Quiz", on_delete=models.PROTECT, null=True, blank=True, related_name="+"
+    )
+    # Provenance: "<pack>/<lesson slug>" for pack content, kept on copies. Also the
+    # arcade game this lesson's runs count towards (apps/arcade).
+    content_key = models.CharField(max_length=200, blank=True, default="", db_index=True)
+    # SHA-256 of the pack entry as imported, so drift from the library is visible.
+    content_hash = models.CharField(max_length=64, blank=True, default="")
+    # An accessible alternative to another lesson in the same course (a text version of a
+    # simulator). Doing either one completes that place in the course; see progress.py.
+    alternative_for = models.ForeignKey(
+        "self", on_delete=models.SET_NULL, null=True, blank=True, related_name="alternatives"
     )
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
