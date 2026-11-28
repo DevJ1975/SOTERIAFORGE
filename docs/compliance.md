@@ -1,5 +1,9 @@
 # Compliance — data protection & retention
 
+This page describes what the code does **today**. Where a control is planned but not
+built, it is listed under "Known gaps" rather than described as done. The SOC 2 /
+ISO 27001 readiness work is tracked in the plan referenced at the end.
+
 ## Data subject rights (GDPR / CCPA)
 
 Implemented as server-authoritative API endpoints (audit-logged):
@@ -9,39 +13,79 @@ Implemented as server-authoritative API endpoints (audit-logged):
 | Access / portability | `GET /api/members/{id}/export`                 | self, tenant_admin (own tenant), or superadmin |
 | Erasure              | `POST /api/members/{id}/erase {confirm: true}` | superadmin + explicit `confirm`                |
 
-**Export** returns the subject's member profile, enrollments and related records as
-JSON.
+**Export** returns the subject's member profile, enrollments, lesson progress,
+knowledge-check answers, quiz attempts, XP, activity days and crews as JSON. It does
+not yet include coach exchanges, practical evaluations, badge awards, Engage
+attendance/responses/huddle notes, xAPI/cmi5 statements, or audit entries about the
+member.
 
-**Erasure** anonymizes PII on the member record (email and display name replaced),
-revokes outstanding one-time tokens, and deactivates the account so it can no longer
-sign in. The AI coach keeps no chat history (transient). Non-identifying aggregates
-(XP, completion counts) are preserved for tenant analytics integrity.
+**Erasure** replaces the email and display name, clears the password, deactivates the
+account, revokes refresh and one-time tokens, and blanks free-text knowledge-check and
+quiz responses. Non-identifying aggregates (XP, completion counts) are kept for tenant
+analytics. It does not yet remove: the MCP shadow `auth.User` (which holds the email),
+OAuth grants/tokens, coach exchanges, practical-evaluation notes, Engage huddle notes,
+attendance and responses, xAPI/cmi5 statements (pseudonymous by member ID), bucket
+files the member uploaded, or copies in backups and at processors.
 
 > Erasure is irreversible and requires `confirm: true`. Per the working
 > agreement, destructive operations are never run without explicit confirmation.
 
+## AI coach records
+
+The coach **stores** each question and answer (`apps/coach` `Exchange`) for
+`COACH_LOG_RETENTION_DAYS` (default 90). The learner is stored as an HMAC pseudonym,
+and emails, SSNs and phone numbers are redacted from the text before it is saved.
+`manage.py purge_coach_log` deletes expired rows; it is **not yet scheduled** in any
+environment.
+
 ## Data retention
 
-- xAPI statements, audit logs, and conversations have configurable
-  retention; default = retain for the tenant's contract term, then purge via a
-  scheduled job (deployment-time).
+- Coach exchanges: 90 days via `purge_coach_log` (manual run until scheduled).
+- Everything else — xAPI statements, audit log, Engage attendance/responses/notes,
+  Django sessions and expired OAuth tokens — currently has **no retention limit and
+  no purge job**. The audit log cannot be purged by the application role at all.
 
 ## Encryption
 
-- **In transit**: TLS everywhere (Railway and Vercel edge).
-- **At rest**: encrypted volumes for Postgres and the bucket (provider-managed);
-  customer-managed keys are a follow-up for compliance-sensitive tenants.
+- **In transit**: TLS at the Railway and Vercel edge; the API redirects HTTP to HTTPS
+  and sends HSTS (currently 1 hour).
+- **At rest**: provider-managed volume/bucket encryption. No application-level
+  field encryption. Customer-managed keys are a follow-up for compliance-sensitive
+  tenants.
 
 ## Audit logging
 
-Privileged actions (role changes, tenant lifecycle, data export/erasure) append
-to an append-only audit log (`backend/apps/audit`), written server-side only.
+Privileged actions (sign-in success/failure for known emails, password set/change,
+role and status changes, invites, tenant provisioning/updates, branding, data
+export/erasure, content and grading actions, release tools) append to the audit log
+(`backend/apps/audit`), written server-side only. Append-only is enforced three ways:
+the model refuses update/delete, a Postgres trigger blocks UPDATE/DELETE, and the
+runtime role `forge_app` has no UPDATE/DELETE/TRUNCATE grant on the table.
 
-## Posture toward SOC 2 / FedRAMP (GovCon)
+## Posture toward SOC 2 / ISO 27001 / FedRAMP (GovCon)
 
-- Tenant isolation enforced at the data layer (Postgres row-level security) + API permissions.
-- Least-privilege roles; server-only privileged operations.
-- Audit trail of administrative actions.
-- Separate environments (dev/staging/prod) with separate Railway environments.
-- Path toward continuous control monitoring, access reviews, and data-residency
-  configuration is documented for the compliance program (not code).
+In place:
+
+- Tenant isolation enforced at the data layer (forced Postgres row-level security,
+  runtime role without BYPASSRLS) plus API permissions, with isolation tests.
+- Least-privilege roles; superadmin granted only by management command.
+- Account lockout (5 failures / 15 min), 12-character password policy, rotating
+  hashed refresh tokens in an HttpOnly cookie, access token held in memory only.
+- Append-only audit trail of administrative actions.
+- Separate staging and production Railway environments.
+
+## Known gaps
+
+Being closed by the SOC 2 / ISO 27001 readiness plan:
+
+- No MFA and no tenant SSO (removed with Firebase).
+- No IP/global rate limiting on sign-in or password reset.
+- Audit entries lack source IP, user agent and request ID; no tamper-evident hash
+  chain or off-database copy; logout, token reuse, OAuth client registration and
+  Django-admin edits are not audited.
+- Operational logs are plain text, not structured; Sentry has no request-body scrubber.
+- No scheduled retention jobs (see above); erasure and export are incomplete (see above).
+- No field-level encryption of sensitive free text.
+- No dependency, secret or container scanning in CI; no CODEOWNERS or branch protection.
+- No documented RPO/RTO, backup schedule evidence or restore drill.
+- No written ISMS policies, incident response plan, risk register or subprocessor list.

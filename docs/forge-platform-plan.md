@@ -12,6 +12,9 @@
 > only backend. The sections below are the original plan and are kept as a
 > historical record: where they say "keep Firebase" or describe Firebase token
 > auth, FCM or `firebase-admin`, they no longer apply.
+> In particular, the MFA and SAML/OIDC SSO that Firebase/GCIP provided **left with
+> it**: Django sign-in is email + password only today. TOTP MFA is planned (see
+> `docs/compliance.md`, "Known gaps"); tenant SSO is not yet scheduled.
 
 ### Local AI pilot (2026-10-27)
 
