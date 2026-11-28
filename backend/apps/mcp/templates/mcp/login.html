@@ -9,7 +9,7 @@
     {% csrf_token %}
     <input type="hidden" name="next" value="{{ next }}">
     <label for="org">Organization ID</label>
-    <input id="org" name="org" type="text" value="{{ org }}" autocomplete="organization" autocapitalize="none" placeholder="e.g. lakewood (blank for platform admins)">
+    <input id="org" name="org" type="text" value="{{ org }}" autocomplete="organization" autocapitalize="none" placeholder="e.g. demo (blank for platform admins)">
     <label for="email">Email</label>
     <input id="email" name="email" type="email" value="{{ email }}" autocomplete="username" required>
     <label for="password">Password</label>

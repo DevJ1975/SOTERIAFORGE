@@ -342,7 +342,7 @@ export function reasonLabel(
         height: 0.625rem;
         max-width: calc(100% - 3rem);
         border-radius: 999px;
-        background: #1d4ed8;
+        background: var(--sf-ember);
         vertical-align: middle;
       }
       .an__bar--alt {

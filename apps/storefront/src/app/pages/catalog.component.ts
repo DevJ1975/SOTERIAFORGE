@@ -69,8 +69,8 @@ export class CatalogComponent {
 
   constructor() {
     inject(SeoService).setSeo({
-      title: 'Course Catalog — Soteria Assurance',
-      description: 'Browse ASSURANCE safety-training courses and request access for your team.',
+      title: 'Course Catalog — Soteria Forge',
+      description: 'Browse Soteria Forge safety-training courses and request access for your team.',
       path: '/catalog',
       type: 'website',
     });

@@ -2,10 +2,15 @@ import { type ApplicationConfig, provideZoneChangeDetection } from '@angular/cor
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { providePrimeNG } from 'primeng/config';
+import { definePreset } from '@primeng/themes';
 import Aura from '@primeng/themes/aura';
 import { ASSURANCE_ENV, forgeApiInterceptor, provideForgeApi } from '@assurance/auth';
-import { provideObservability } from '@assurance/ui';
-import { provideForgeTransloco } from '@assurance/ui';
+import {
+  FORGE_PRIMENG_OPTIONS,
+  FORGE_PRIMENG_TOKENS,
+  provideForgeTransloco,
+  provideObservability,
+} from '@assurance/ui';
 import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
 import { environment } from '../environments/environment';
 import { appRoutes } from './app.routes';
@@ -20,7 +25,10 @@ export const appConfig: ApplicationConfig = {
     provideForgeApi(),
     provideForgeTransloco(),
     provideAnimationsAsync(),
-    providePrimeNG({ theme: { preset: Aura } }),
+    // Soteria Forge: PrimeNG widgets read the --sf-* kit tokens (libs/ui/src/styles/forge).
+    providePrimeNG({
+      theme: { preset: definePreset(Aura, FORGE_PRIMENG_TOKENS), options: FORGE_PRIMENG_OPTIONS },
+    }),
     { provide: ASSURANCE_ENV, useValue: environment },
   ],
 };
