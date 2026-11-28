@@ -2387,6 +2387,43 @@
                 }
             }
         },
+        "/api/engage/sessions/{session_id}/zoom": {
+            "get": {
+                "operationId": "engage_sessions_zoom_retrieve",
+                "description": "The Meeting SDK join payload for a live Zoom session.\n\nWho may have it follows the same rules as joining the classroom (tenant, cohort,\nnot removed). The instructor who started the session joins as the Zoom host with the\nhost's ZAK; everyone else, other staff included, joins as a participant (the host can\nmake them co-hosts in Zoom). The passcode and ZAK never reach anyone else.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "session_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "engage"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ZoomJoin"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/enrollments/me": {
             "get": {
                 "operationId": "enrollments_me_list",
@@ -7593,6 +7630,9 @@
             "Join": {
                 "type": "object",
                 "properties": {
+                    "provider": {
+                        "$ref": "#/components/schemas/ProviderEnum"
+                    },
                     "serverUrl": {
                         "type": "string",
                         "format": "uri"
@@ -7611,9 +7651,8 @@
                 },
                 "required": [
                     "canScreenShare",
-                    "serverUrl",
-                    "sessionId",
-                    "token"
+                    "provider",
+                    "sessionId"
                 ]
             },
             "KeyPoint": {
@@ -8927,6 +8966,14 @@
                 "type": "string",
                 "description": "* `pass` - Pass\n* `needs_practice` - Needs practice\n* `not_observed` - Not observed"
             },
+            "ProviderEnum": {
+                "enum": [
+                    "livekit",
+                    "zoom"
+                ],
+                "type": "string",
+                "description": "* `livekit` - livekit\n* `zoom` - zoom"
+            },
             "ProvisionRequest": {
                 "type": "object",
                 "properties": {
@@ -9627,6 +9674,9 @@
                     "status": {
                         "$ref": "#/components/schemas/SessionStateStatusEnum"
                     },
+                    "provider": {
+                        "$ref": "#/components/schemas/ProviderEnum"
+                    },
                     "version": {
                         "type": "integer"
                     },
@@ -9682,6 +9732,7 @@
                     "huddle",
                     "id",
                     "me",
+                    "provider",
                     "serverTime",
                     "status",
                     "title",
@@ -10190,6 +10241,58 @@
                     "reason",
                     "valid"
                 ]
+            },
+            "ZoomJoin": {
+                "type": "object",
+                "description": "What the browser's Meeting SDK joins with. Only for members allowed in the session.",
+                "properties": {
+                    "sdkKey": {
+                        "type": "string"
+                    },
+                    "signature": {
+                        "type": "string"
+                    },
+                    "meetingNumber": {
+                        "type": "string"
+                    },
+                    "passcode": {
+                        "type": "string"
+                    },
+                    "joinUrl": {
+                        "type": "string"
+                    },
+                    "userName": {
+                        "type": "string"
+                    },
+                    "userEmail": {
+                        "type": "string"
+                    },
+                    "role": {
+                        "$ref": "#/components/schemas/ZoomJoinRoleEnum"
+                    },
+                    "zak": {
+                        "type": "string",
+                        "description": "Hosts only."
+                    }
+                },
+                "required": [
+                    "joinUrl",
+                    "meetingNumber",
+                    "passcode",
+                    "role",
+                    "sdkKey",
+                    "signature",
+                    "userEmail",
+                    "userName"
+                ]
+            },
+            "ZoomJoinRoleEnum": {
+                "enum": [
+                    0,
+                    1
+                ],
+                "type": "integer",
+                "description": "* `0` - 0\n* `1` - 1"
             }
         },
         "securitySchemes": {
