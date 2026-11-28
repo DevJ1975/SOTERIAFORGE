@@ -68,11 +68,28 @@ export interface RaisedHand {
   raisedAt: string;
 }
 
+export type VideoProvider = 'livekit' | 'zoom';
+
+/** GET sessions/<id>/zoom: what the Meeting SDK joins with. Only `zak` for the host. */
+export interface ZoomJoin {
+  sdkKey: string;
+  signature: string;
+  meetingNumber: string;
+  passcode: string;
+  joinUrl: string;
+  userName: string;
+  userEmail: string;
+  role: 0 | 1;
+  zak?: string;
+}
+
 export interface SessionState {
   id: string;
   classroomId: string;
   title: string;
   status: 'live' | 'ended';
+  /** Where the class video runs. Missing from older servers, which are LiveKit only. */
+  provider?: VideoProvider;
   version: number;
   serverTime: string;
   block: {

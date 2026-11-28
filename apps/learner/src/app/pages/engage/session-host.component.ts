@@ -223,14 +223,16 @@ const tf = new Intl.DateTimeFormat('en-US', { timeStyle: 'short' });
                   >
                     Lower hand
                   </button>
-                  <button
-                    type="button"
-                    class="eg-btn"
-                    [attr.aria-label]="'Mute ' + hand.name"
-                    (click)="store.moderate(hand.memberId, 'mute')"
-                  >
-                    Mute
-                  </button>
+                  @if (!onZoom()) {
+                    <button
+                      type="button"
+                      class="eg-btn"
+                      [attr.aria-label]="'Mute ' + hand.name"
+                      (click)="store.moderate(hand.memberId, 'mute')"
+                    >
+                      Mute
+                    </button>
+                  }
                   @if (removing() === hand.memberId) {
                     <button
                       type="button"
@@ -297,14 +299,16 @@ const tf = new Intl.DateTimeFormat('en-US', { timeStyle: 'short' });
                       <td>
                         @if (!row.removed) {
                           <span class="row">
-                            <button
-                              type="button"
-                              class="eg-btn"
-                              [attr.aria-label]="'Mute ' + row.name"
-                              (click)="store.moderate(row.memberId, 'mute')"
-                            >
-                              Mute
-                            </button>
+                            @if (!onZoom()) {
+                              <button
+                                type="button"
+                                class="eg-btn"
+                                [attr.aria-label]="'Mute ' + row.name"
+                                (click)="store.moderate(row.memberId, 'mute')"
+                              >
+                                Mute
+                              </button>
+                            }
                             @if (removing() === row.memberId) {
                               <button
                                 type="button"
@@ -458,6 +462,8 @@ const tf = new Intl.DateTimeFormat('en-US', { timeStyle: 'short' });
 })
 export class SessionHostComponent {
   protected readonly store = inject(EngageSessionStore);
+  /** On Zoom the instructor mutes from Zoom's own host controls. */
+  protected readonly onZoom = computed(() => this.store.state()?.provider === 'zoom');
 
   protected readonly blocks = signal(4);
   protected readonly kind = signal<'hunt' | 'poll'>('hunt');
