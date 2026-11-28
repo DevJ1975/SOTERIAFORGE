@@ -254,6 +254,21 @@ LIVEKIT_API_URL = os.environ.get("LIVEKIT_API_URL", LIVEKIT_URL)
 LIVEKIT_API_KEY = os.environ.get("LIVEKIT_API_KEY", "")
 LIVEKIT_API_SECRET = os.environ.get("LIVEKIT_API_SECRET", "")
 
+# Forge Engage video: "livekit" (Forge's own media server) or "zoom" (embedded Zoom
+# Meeting SDK, the instructor joins as the Zoom host). See docs/zoom-setup.md.
+ENGAGE_VIDEO_PROVIDER = os.environ.get("ENGAGE_VIDEO_PROVIDER", "livekit").strip().lower()
+if ENGAGE_VIDEO_PROVIDER not in {"livekit", "zoom"}:
+    raise RuntimeError("ENGAGE_VIDEO_PROVIDER must be 'livekit' or 'zoom'.")
+# Server-to-Server OAuth app: creates and ends meetings, fetches the host's ZAK.
+ZOOM_ACCOUNT_ID = os.environ.get("ZOOM_ACCOUNT_ID", "")
+ZOOM_S2S_CLIENT_ID = os.environ.get("ZOOM_S2S_CLIENT_ID", "")
+ZOOM_S2S_CLIENT_SECRET = os.environ.get("ZOOM_S2S_CLIENT_SECRET", "")
+# General app with the Meeting SDK enabled: signs the browser's join JWTs.
+ZOOM_SDK_CLIENT_ID = os.environ.get("ZOOM_SDK_CLIENT_ID", "")
+ZOOM_SDK_CLIENT_SECRET = os.environ.get("ZOOM_SDK_CLIENT_SECRET", "")
+# The Zoom user (id or email) who hosts every class meeting; "me" is the account owner.
+ZOOM_HOST_USER = os.environ.get("ZOOM_HOST_USER", "").strip() or "me"
+
 # Local AI pilot: intentionally loopback-only; Railway cannot reach a Mac's localhost.
 COACH_ENABLED = env_bool("COACH_ENABLED")
 # Questions and answers are kept this long for the thumbs and the staff review queue.

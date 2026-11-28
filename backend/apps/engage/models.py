@@ -68,6 +68,11 @@ class Session(models.Model):
     stage = models.PositiveSmallIntegerField(default=0)  # index into `stages`
     stage_started_at = models.DateTimeField()
     version = models.PositiveIntegerField(default=1)
+    # Set when the session runs on Zoom (ENGAGE_VIDEO_PROVIDER=zoom). The passcode and
+    # join URL go only to members allowed to join, through the zoom endpoint.
+    zoom_meeting_number = models.CharField(max_length=20, blank=True, default="")
+    zoom_passcode = models.CharField(max_length=10, blank=True, default="")
+    zoom_join_url = models.URLField(max_length=1024, blank=True, default="")
 
     class Meta:
         ordering = ["-started_at"]
@@ -81,6 +86,10 @@ class Session(models.Model):
 
     def __str__(self) -> str:
         return self.title
+
+    @property
+    def video_provider(self) -> str:
+        return "zoom" if self.zoom_meeting_number else "livekit"
 
 
 class Activity(models.Model):
