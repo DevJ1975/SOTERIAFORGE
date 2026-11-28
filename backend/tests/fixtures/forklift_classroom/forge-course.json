@@ -1,0 +1,409 @@
+{
+  "format": 1,
+  "quiz": {
+    "passMark": 24,
+    "questions": [
+      {
+        "q": "When must a forklift be examined?",
+        "o": [
+          "Once a week",
+          "Before it is placed in service: every day or every shift",
+          "Only after a repair",
+          "Once a month"
+        ],
+        "a": 1,
+        "skill": "01",
+        "osha": "(q)(7)",
+        "why": "Trucks are examined before being placed in service, at least daily, and after each shift when used around the clock."
+      },
+      {
+        "q": "During your inspection the horn does not work. Everything else checks out. What do you do?",
+        "o": [
+          "Drive carefully and call out at corners",
+          "Finish the shift and report it afterward",
+          "Tag the truck out and report it",
+          "Use it only in quiet areas"
+        ],
+        "a": 2,
+        "skill": "01",
+        "osha": "(q)(7), (p)(1)",
+        "why": "Any defect that affects safe operation takes the truck out of service until it is repaired."
+      },
+      {
+        "q": "A truck you tagged out may be used again when...",
+        "o": [
+          "the next shift starts",
+          "it has been repaired by an authorized person",
+          "a supervisor says it is needed",
+          "the defect seems small"
+        ],
+        "a": 1,
+        "skill": "01",
+        "osha": "(q)(1), (p)(1)",
+        "why": "Repairs are made by authorized personnel, and the truck stays out of service until it is restored to safe condition."
+      },
+      {
+        "q": "When do you fasten the seat belt on a truck that has one?",
+        "o": [
+          "Only when travelling outdoors",
+          "Only when carrying a load",
+          "Only above walking speed",
+          "Every time you operate the truck, even for a few feet"
+        ],
+        "a": 3,
+        "skill": "02",
+        "osha": "Operator manual",
+        "why": "The belt keeps you inside the protective zone of the overhead guard. Short moves tip trucks too."
+      },
+      {
+        "q": "Your sit-down forklift starts to tip over sideways. What do you do?",
+        "o": [
+          "Jump clear on the low side",
+          "Stay in the seat, hold the wheel, brace your feet, lean away from the fall",
+          "Jump out the back",
+          "Unbuckle and stand up"
+        ],
+        "a": 1,
+        "skill": "02",
+        "osha": "Operator manual",
+        "why": "Operators who jump are caught by the overhead guard. Stay belted in and ride it out."
+      },
+      {
+        "q": "How should the forks be carried while you travel?",
+        "o": [
+          "As low as practical, just clear of the floor, and tilted back",
+          "At eye level so you can see them",
+          "About 1 m up to clear obstacles",
+          "Fully raised"
+        ],
+        "a": 0,
+        "skill": "03",
+        "osha": "(n)(7), (o)(6)",
+        "why": "A low, tilted-back load keeps the truck stable and the view clear."
+      },
+      {
+        "q": "You sound the horn at a crosswalk. A worker wearing earmuffs keeps walking toward your path. What do you do?",
+        "o": [
+          "Honk again and steer around them",
+          "Ease forward so they notice the truck",
+          "Stop and wait until they see you",
+          "Flash your lights and keep rolling"
+        ],
+        "a": 2,
+        "skill": "03",
+        "osha": "(n)(4)",
+        "why": "The horn only works if it is heard. Stop, and move only after the person has seen you."
+      },
+      {
+        "q": "You and a person on foot reach a crosswalk at the same time. Who goes first?",
+        "o": [
+          "The forklift: it is harder to stop",
+          "The person on foot: you stop and wait",
+          "Whoever arrived first",
+          "Whoever is carrying the heavier load"
+        ],
+        "a": 1,
+        "skill": "03",
+        "osha": "(n)(4), (m)(1)",
+        "why": "People on foot always get the way. The operator is responsible for stopping."
+      },
+      {
+        "q": "What do you do as you approach a blind corner?",
+        "o": [
+          "Keep your speed so you clear it quickly",
+          "Swing wide and keep moving",
+          "Raise the forks so others can see you",
+          "Slow down and sound the horn"
+        ],
+        "a": 3,
+        "skill": "03",
+        "osha": "(n)(4)",
+        "why": "Slow down and sound the horn at cross aisles and anywhere your vision is obstructed."
+      },
+      {
+        "q": "How far back should you stay when following another forklift?",
+        "o": [
+          "One truck length",
+          "About three truck lengths",
+          "Close enough to read its plate",
+          "It does not matter indoors"
+        ],
+        "a": 1,
+        "skill": "03",
+        "osha": "(n)(1)",
+        "why": "Keep a safe distance, about three truck lengths, and keep the truck under control at all times."
+      },
+      {
+        "q": "A load tag reads 2,150 kg. Your capacity plate reads 2,000 kg. What do you do?",
+        "o": [
+          "Lift it slowly and keep it low",
+          "Lift it if the rear wheels stay down",
+          "Add weight to the back of the truck",
+          "Do not lift it. Report it"
+        ],
+        "a": 3,
+        "skill": "04",
+        "osha": "(o)(2)",
+        "why": "Only loads within the rated capacity are handled. Report it so it can be split or moved with the right truck."
+      },
+      {
+        "q": "Where do you find how much your truck can lift?",
+        "o": [
+          "On the capacity (data) plate on the truck",
+          "On the pallet label",
+          "From the last operator",
+          "On the fork tips"
+        ],
+        "a": 0,
+        "skill": "04",
+        "osha": "(a)(6), (o)(2)",
+        "why": "The plate on the truck gives its rated capacity and load centre. It must be in place and readable."
+      },
+      {
+        "q": "A load is longer than normal, so its weight sits farther out on the forks. What happens to the truck's safe capacity?",
+        "o": [
+          "It goes up",
+          "It stays the same",
+          "It goes down",
+          "It only changes outdoors"
+        ],
+        "a": 2,
+        "skill": "04",
+        "osha": "(o)(2)",
+        "why": "The farther the load's centre is from the mast, the less the truck can safely carry."
+      },
+      {
+        "q": "When do you raise a load to rack height?",
+        "o": [
+          "While driving toward the rack, to save time",
+          "As soon as you pick it up",
+          "While turning into the aisle",
+          "When you are stopped and square to the rack"
+        ],
+        "a": 3,
+        "skill": "05",
+        "osha": "(o)",
+        "why": "Travel low. Raise only when the truck is stopped and lined up at the rack."
+      },
+      {
+        "q": "A coworker starts to walk under your raised pallet. What do you do?",
+        "o": [
+          "Stop all lift movement and tell them to get clear",
+          "Hold steady: they will be quick",
+          "Lower quickly to get it out of the way",
+          "Sound the horn and keep lifting"
+        ],
+        "a": 0,
+        "skill": "05",
+        "osha": "(m)(2)",
+        "why": "No one stands or passes under a raised load or raised forks, loaded or empty."
+      },
+      {
+        "q": "Why is turning with a raised load dangerous?",
+        "o": [
+          "It wears the tires",
+          "The raised load moves the centre of gravity up, so the truck can roll over",
+          "It slows the lift motor",
+          "It is hard on the brakes"
+        ],
+        "a": 1,
+        "skill": "05",
+        "osha": "(o)",
+        "why": "A turn that is fine at floor level can tip the truck when the load is high. Lower first, then turn."
+      },
+      {
+        "q": "A tall load blocks your view ahead. How do you travel?",
+        "o": [
+          "Forward, leaning out to see around it",
+          "Forward slowly with the horn on",
+          "In reverse, with the load trailing",
+          "Forward with the load raised above your eye line"
+        ],
+        "a": 2,
+        "skill": "06",
+        "osha": "(n)(4)",
+        "why": "If the load blocks your forward view, travel with the load trailing."
+      },
+      {
+        "q": "While you drive in reverse, where do you look?",
+        "o": [
+          "At the load",
+          "In the direction you are travelling",
+          "At the mirror only",
+          "At the floor beside the truck"
+        ],
+        "a": 1,
+        "skill": "06",
+        "osha": "(n)(6)",
+        "why": "Look in the direction of travel and keep a clear view of the path. A mirror helps; it does not replace turning to look."
+      },
+      {
+        "q": "What must be true before you drive into a trailer?",
+        "o": [
+          "The trailer doors are open",
+          "The driver has gone for a break",
+          "The dock light is on",
+          "The trailer's brakes are set and its wheels are chocked or it is held by a restraint"
+        ],
+        "a": 3,
+        "skill": "07",
+        "osha": "(k)(1), (m)(7)",
+        "why": "The trailer must be secured against movement, and the floor checked, before a truck drives on."
+      },
+      {
+        "q": "The dock light is green, but you cannot see that the trailer restraint is engaged. What do you do?",
+        "o": [
+          "Stop and verify before you enter",
+          "Go: green means it is secured",
+          "Enter slowly and stay near the door",
+          "Ask the next operator to go first"
+        ],
+        "a": 0,
+        "skill": "07",
+        "osha": "(k)(1)",
+        "why": "A light is a signal, not a guarantee. Confirm the trailer is secured with your own eyes."
+      },
+      {
+        "q": "Dock door 1 is open and there is no trailer behind it. What do you do?",
+        "o": [
+          "Use it as a shortcut to the yard",
+          "Park in front of it",
+          "Keep a safe distance from the open edge",
+          "Back up to the edge to turn around"
+        ],
+        "a": 2,
+        "skill": "07",
+        "osha": "(m)(6)",
+        "why": "Keep a safe distance from the edge of any dock or platform."
+      },
+      {
+        "q": "You are about to drive out through a doorway into the yard. What do you do first?",
+        "o": [
+          "Speed up to clear the doorway",
+          "Stop, sound the horn and look before you go out",
+          "Raise the forks so drivers can see you",
+          "Follow the truck ahead closely"
+        ],
+        "a": 1,
+        "skill": "08",
+        "osha": "(n)(4)",
+        "why": "A doorway is a blind spot. Stop, sound the horn, look, then go."
+      },
+      {
+        "q": "A yard tractor-trailer is coming along the yard road as you reach it. What do you do?",
+        "o": [
+          "Cross quickly ahead of it",
+          "Flash your lights and go",
+          "Sound the horn so it stops",
+          "Stop and let it pass"
+        ],
+        "a": 3,
+        "skill": "08",
+        "osha": "(n)(4), site rule",
+        "why": "Give way to yard trucks. They cannot stop quickly and the driver may not see you."
+      },
+      {
+        "q": "It is dark in the yard. When do you switch on the truck's work lights?",
+        "o": [
+          "Before you move",
+          "Once you reach the yard road",
+          "Only near people on foot",
+          "Only when loading"
+        ],
+        "a": 0,
+        "skill": "08",
+        "osha": "(h)(2)",
+        "why": "Where the light is poor, the truck's own lights must be on."
+      },
+      {
+        "q": "How do you cross railroad tracks?",
+        "o": [
+          "Square-on and fast",
+          "Square-on and slow",
+          "Diagonally, wherever possible, and slowly",
+          "Stop on the tracks to check for traffic"
+        ],
+        "a": 2,
+        "skill": "08",
+        "osha": "(n)(5)",
+        "why": "Cross tracks diagonally wherever possible."
+      },
+      {
+        "q": "How close to railroad tracks may you park?",
+        "o": [
+          "Right beside the rails, if out of the way",
+          "No closer than 8 ft (2.4 m) from the centre of the tracks",
+          "Anywhere with the brake set",
+          "On the crossing, for under a minute"
+        ],
+        "a": 1,
+        "skill": "08",
+        "osha": "(n)(5)",
+        "why": "Parking closer than 8 feet from the centre of railroad tracks is prohibited."
+      },
+      {
+        "q": "You enter an area with a posted 5 MPH limit. What do you do?",
+        "o": [
+          "Keep your speed if the aisle is empty",
+          "Slow down only when carrying a load",
+          "Slow down only at night",
+          "Stay at or under the limit, at a speed that lets you stop safely"
+        ],
+        "a": 3,
+        "skill": "03",
+        "osha": "(n)(8), site rule",
+        "why": "Obey posted limits, and always drive at a speed that lets you stop safely."
+      },
+      {
+        "q": "You need to leave the truck for a few minutes. How do you leave it?",
+        "o": [
+          "Forks fully lowered, controls in neutral, power off, brake set",
+          "Engine running, forks raised out of the way",
+          "Forks lowered, engine running",
+          "In neutral with the forks at waist height"
+        ],
+        "a": 0,
+        "skill": "09",
+        "osha": "(m)(5)(i)",
+        "why": "An unattended truck has its forks fully lowered, controls neutralized, power off and brakes set."
+      },
+      {
+        "q": "When does a forklift count as \"unattended\"?",
+        "o": [
+          "Only when the key is out",
+          "Only at the end of the shift",
+          "When you are 25 ft or more away, or the truck is out of your view",
+          "Only when it is on the charger"
+        ],
+        "a": 2,
+        "skill": "09",
+        "osha": "(m)(5)(ii)",
+        "why": "25 feet or more away, or out of the operator's view, is unattended."
+      },
+      {
+        "q": "You passed the simulator Skills Test. What does that mean?",
+        "o": [
+          "You are certified to operate any forklift",
+          "You are ready for your trainer's hands-on evaluation on the real truck; your employer certifies you",
+          "You may operate alone starting today",
+          "You never need to be evaluated again"
+        ],
+        "a": 1,
+        "skill": "-",
+        "osha": "(l)(2)(ii), (l)(6)",
+        "why": "The simulator builds skill and judgment. Certification comes from the employer after practical training and an evaluation in the workplace."
+      }
+    ]
+  },
+  "skills": [
+    "01 Pre-shift inspection",
+    "02 Belt on and start-up",
+    "03 Travel and people",
+    "04 Read the load",
+    "05 Rack work",
+    "06 Blocked view",
+    "07 Dock and trailer",
+    "08 Yard and rail",
+    "09 Park and shut down"
+  ]
+}

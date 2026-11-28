@@ -3,8 +3,8 @@
 #   docker compose up --build
 #
 # Open a tenant host, not bare localhost (the tenant comes from the subdomain):
-#   learner      http://lakewood.localhost:8080
-#   admin        http://lakewood.localhost:8081
+#   learner      http://demo.localhost:8080
+#   admin        http://demo.localhost:8081
 #   superadmin   http://localhost:8082      (platform-level, no tenant)
 #   storefront   http://localhost:8083
 #   API          http://localhost:8000/api/schema   (docs: /api/schema/swagger-ui/ if enabled)

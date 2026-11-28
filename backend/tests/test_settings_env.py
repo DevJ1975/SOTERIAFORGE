@@ -43,6 +43,13 @@ CLEARED = {
     "BADGE_SIGNING_KEY",
     "SENTRY_DSN",
     "REDIS_URL",
+    "ENGAGE_VIDEO_PROVIDER",
+    "ZOOM_ACCOUNT_ID",
+    "ZOOM_S2S_CLIENT_ID",
+    "ZOOM_S2S_CLIENT_SECRET",
+    "ZOOM_SDK_CLIENT_ID",
+    "ZOOM_SDK_CLIENT_SECRET",
+    "ZOOM_HOST_USER",
 }
 
 PROBE = """
@@ -67,6 +74,11 @@ print(json.dumps({
     "BADGE_SIGNING_KEY": s.BADGE_SIGNING_KEY,
     "CACHES": getattr(s, "CACHES", None),
     "CHANNEL_LAYERS": getattr(s, "CHANNEL_LAYERS", None),
+    "ZOOM": {k: getattr(s, k) for k in (
+        "ENGAGE_VIDEO_PROVIDER", "ZOOM_ACCOUNT_ID", "ZOOM_S2S_CLIENT_ID",
+        "ZOOM_S2S_CLIENT_SECRET", "ZOOM_SDK_CLIENT_ID", "ZOOM_SDK_CLIENT_SECRET",
+        "ZOOM_HOST_USER",
+    )},
 }))
 """
 
@@ -274,3 +286,34 @@ def test_asgi_entry_point_loads():
     )
     assert result.returncode == 0, result.stderr
     assert result.stdout.strip().endswith("True")
+
+
+def test_engage_video_defaults_to_livekit_with_zoom_unset():
+    assert load(PRODUCTION)["ZOOM"] == {
+        "ENGAGE_VIDEO_PROVIDER": "livekit",
+        "ZOOM_ACCOUNT_ID": "",
+        "ZOOM_S2S_CLIENT_ID": "",
+        "ZOOM_S2S_CLIENT_SECRET": "",
+        "ZOOM_SDK_CLIENT_ID": "",
+        "ZOOM_SDK_CLIENT_SECRET": "",
+        "ZOOM_HOST_USER": "me",
+    }
+
+
+def test_zoom_variables_are_read_from_the_environment():
+    env = {
+        "ENGAGE_VIDEO_PROVIDER": " Zoom ",
+        "ZOOM_ACCOUNT_ID": "acct",
+        "ZOOM_S2S_CLIENT_ID": "s2s-id",
+        "ZOOM_S2S_CLIENT_SECRET": "s2s-secret",
+        "ZOOM_SDK_CLIENT_ID": "sdk-id",
+        "ZOOM_SDK_CLIENT_SECRET": "sdk-secret",
+        "ZOOM_HOST_USER": "classes@example.com",
+    }
+    assert load({**PRODUCTION, **env})["ZOOM"] == {**env, "ENGAGE_VIDEO_PROVIDER": "zoom"}
+
+
+def test_an_unknown_video_provider_is_refused():
+    result = run({**PRODUCTION, "ENGAGE_VIDEO_PROVIDER": "teams"})
+    assert result.returncode != 0
+    assert "ENGAGE_VIDEO_PROVIDER must be" in result.stderr

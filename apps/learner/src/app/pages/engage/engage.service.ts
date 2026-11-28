@@ -13,7 +13,12 @@ import {
   VideoPresets,
 } from 'livekit-client';
 import { firstValueFrom } from 'rxjs';
-import { ENGAGE_TOPIC, type SessionPing, parsePing } from './engage-session.model';
+import {
+  ENGAGE_TOPIC,
+  type SessionPing,
+  type VideoProvider,
+  parsePing,
+} from './engage-session.model';
 
 export interface Classroom {
   id: string;
@@ -29,8 +34,12 @@ export interface Classroom {
 }
 
 interface JoinCredentials {
-  serverUrl: string;
-  token: string;
+  /** Missing from older servers, which are LiveKit only. */
+  provider?: VideoProvider;
+  /** LiveKit only. */
+  serverUrl?: string;
+  /** LiveKit only. */
+  token?: string;
   canScreenShare: boolean;
   sessionId?: string | null;
 }
@@ -135,6 +144,12 @@ export class EngageService implements OnDestroy {
   readonly needsAudioStart = signal(false);
   /** The live session in the joined classroom when the learner joined, if any. */
   readonly sessionId = signal<string | null>(null);
+  /**
+   * The classroom's video provider. On Zoom there is no LiveKit room: the session view
+   * embeds the Zoom meeting (session-zoom.component.ts) and Zoom owns mic, camera and
+   * share, while Forge keeps the class controls.
+   */
+  readonly provider = signal<VideoProvider>('livekit');
   /** The server's latest "session state changed" message (engage-session.store.ts). */
   readonly sessionPing = signal<SessionPing | null>(null);
   /** Identities of the participants speaking now. Never used to order tiles. */
@@ -181,7 +196,7 @@ export class EngageService implements OnDestroy {
   }
 
   async join(classroom: Classroom): Promise<void> {
-    if (this.busy() || this.room || this.destroyed) return;
+    if (this.busy() || this.room || this.activeClassroom() || this.destroyed) return;
     const generation = ++this.generation;
     this.busy.set(true);
     this.error.set('');
@@ -195,6 +210,19 @@ export class EngageService implements OnDestroy {
         this.http.post<JoinCredentials>(this.url(`/${classroom.id}/join`), {}),
       );
       if (generation !== this.generation) return;
+      if (credentials.provider === 'zoom') {
+        // Joined the Forge classroom; the Zoom meeting itself is joined once a session
+        // is live, from the session view.
+        this.provider.set('zoom');
+        this.activeClassroom.set(classroom);
+        this.canScreenShare.set(credentials.canScreenShare);
+        this.sessionId.set(credentials.sessionId ?? null);
+        this.state.set(ConnectionState.Connected);
+        return;
+      }
+      if (!credentials.serverUrl || !credentials.token) {
+        throw new Error('The classroom did not send video credentials.');
+      }
       room = this.makeRoom();
       this.room = room;
       this.activeClassroom.set(classroom);
@@ -380,6 +408,7 @@ export class EngageService implements OnDestroy {
 
   private reset(): void {
     this.room = undefined;
+    this.provider.set('livekit');
     this.activeClassroom.set(null);
     this.tiles.set([]);
     this.state.set(ConnectionState.Disconnected);

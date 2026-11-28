@@ -276,10 +276,10 @@ export class BrandingComponent implements OnInit {
     faviconUrl: '',
     fontFamily: '',
     emailFromName: '',
-    colorPrimary: '#1d4ed8',
+    colorPrimary: '#DC481B',
     colorSurface: '#ffffff',
-    colorAccent: '#7c3aed',
-    colorText: '#111827',
+    colorAccent: '#F69A3C',
+    colorText: '#1B1E23',
     colorTextMuted: '#6b7280',
   });
 
@@ -306,10 +306,10 @@ export class BrandingComponent implements OnInit {
           faviconUrl: b.faviconUrl ?? '',
           fontFamily: b.fontFamily ?? '',
           emailFromName: b.emailFromName ?? '',
-          colorPrimary: colors['--assurance-color-primary'] ?? '#1d4ed8',
+          colorPrimary: colors['--assurance-color-primary'] ?? '#DC481B',
           colorSurface: colors['--assurance-color-surface'] ?? '#ffffff',
-          colorAccent: colors['--assurance-color-accent'] ?? '#7c3aed',
-          colorText: colors['--assurance-color-text'] ?? '#111827',
+          colorAccent: colors['--assurance-color-accent'] ?? '#F69A3C',
+          colorText: colors['--assurance-color-text'] ?? '#1B1E23',
           colorTextMuted: colors['--assurance-color-text-muted'] ?? '#6b7280',
         });
       }

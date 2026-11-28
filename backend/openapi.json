@@ -2387,6 +2387,43 @@
                 }
             }
         },
+        "/api/engage/sessions/{session_id}/zoom": {
+            "get": {
+                "operationId": "engage_sessions_zoom_retrieve",
+                "description": "The Meeting SDK join payload for a live Zoom session.\n\nWho may have it follows the same rules as joining the classroom (tenant, cohort,\nnot removed). The instructor who started the session joins as the Zoom host with the\nhost's ZAK; everyone else, other staff included, joins as a participant (the host can\nmake them co-hosts in Zoom). The passcode and ZAK never reach anyone else.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "session_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "engage"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ZoomJoin"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/enrollments/me": {
             "get": {
                 "operationId": "enrollments_me_list",
@@ -3631,6 +3668,170 @@
                             "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/PlatformAnalytics"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/practical/checklist": {
+            "get": {
+                "operationId": "practical_checklist_retrieve",
+                "description": "The nine skills, truck types and result choices the checklist offers.",
+                "tags": [
+                    "practical"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Checklist"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/practical/evaluations": {
+            "get": {
+                "operationId": "practical_evaluations_list",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "dueBefore",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        },
+                        "description": "Next evaluation due on or before this date."
+                    },
+                    {
+                        "in": "query",
+                        "name": "operator",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "description": "Staff only."
+                    },
+                    {
+                        "in": "query",
+                        "name": "result",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "needs_practice",
+                                "pass"
+                            ]
+                        }
+                    }
+                ],
+                "tags": [
+                    "practical"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Evaluation"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "post": {
+                "operationId": "practical_evaluations_create",
+                "tags": [
+                    "practical"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/EvaluationCreateRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/EvaluationCreateRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/EvaluationCreateRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Evaluation"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/practical/evaluations/{evaluation_id}": {
+            "get": {
+                "operationId": "practical_evaluations_retrieve",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "evaluation_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "practical"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Evaluation"
                                 }
                             }
                         },
@@ -6011,6 +6212,53 @@
                     "solved"
                 ]
             },
+            "Checklist": {
+                "type": "object",
+                "properties": {
+                    "skills": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/SkillDefinition"
+                        }
+                    },
+                    "truckTypes": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Choice"
+                        }
+                    },
+                    "results": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Choice"
+                        }
+                    },
+                    "reEvaluationYears": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "reEvaluationYears",
+                    "results",
+                    "skills",
+                    "truckTypes"
+                ]
+            },
+            "Choice": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "label": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "id",
+                    "label"
+                ]
+            },
             "Citation": {
                 "type": "object",
                 "properties": {
@@ -6981,6 +7229,160 @@
                     "confirm"
                 ]
             },
+            "Evaluation": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "operator": {
+                        "$ref": "#/components/schemas/Person"
+                    },
+                    "evaluator": {
+                        "$ref": "#/components/schemas/Person"
+                    },
+                    "courseId": {
+                        "type": "string",
+                        "format": "uuid",
+                        "nullable": true
+                    },
+                    "courseTitle": {
+                        "type": "string",
+                        "nullable": true,
+                        "readOnly": true
+                    },
+                    "truckType": {
+                        "$ref": "#/components/schemas/TruckTypeEnum"
+                    },
+                    "truckTypeLabel": {
+                        "type": "string"
+                    },
+                    "truckModel": {
+                        "type": "string"
+                    },
+                    "site": {
+                        "type": "string"
+                    },
+                    "trainingDate": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "evaluationDate": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "skills": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/SkillResult"
+                        },
+                        "readOnly": true
+                    },
+                    "result": {
+                        "$ref": "#/components/schemas/PracticalResultEnum"
+                    },
+                    "notes": {
+                        "type": "string"
+                    },
+                    "nextEvaluationDue": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "supersedesId": {
+                        "type": "string",
+                        "format": "uuid",
+                        "nullable": true
+                    },
+                    "supersededById": {
+                        "type": "string",
+                        "nullable": true,
+                        "readOnly": true
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                },
+                "required": [
+                    "courseId",
+                    "courseTitle",
+                    "createdAt",
+                    "evaluationDate",
+                    "evaluator",
+                    "id",
+                    "nextEvaluationDue",
+                    "notes",
+                    "operator",
+                    "result",
+                    "site",
+                    "skills",
+                    "supersededById",
+                    "supersedesId",
+                    "trainingDate",
+                    "truckModel",
+                    "truckType",
+                    "truckTypeLabel"
+                ]
+            },
+            "EvaluationCreateRequest": {
+                "type": "object",
+                "properties": {
+                    "operatorId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "courseId": {
+                        "type": "string",
+                        "format": "uuid",
+                        "nullable": true
+                    },
+                    "truckType": {
+                        "$ref": "#/components/schemas/TruckTypeEnum"
+                    },
+                    "truckModel": {
+                        "type": "string",
+                        "default": "",
+                        "maxLength": 200
+                    },
+                    "site": {
+                        "type": "string",
+                        "default": "",
+                        "maxLength": 200
+                    },
+                    "trainingDate": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "evaluationDate": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "skills": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/SkillInputRequest"
+                        }
+                    },
+                    "notes": {
+                        "type": "string",
+                        "default": "",
+                        "maxLength": 4000
+                    },
+                    "supersedesId": {
+                        "type": "string",
+                        "format": "uuid",
+                        "nullable": true
+                    }
+                },
+                "required": [
+                    "evaluationDate",
+                    "operatorId",
+                    "skills",
+                    "trainingDate",
+                    "truckType"
+                ]
+            },
             "FormatEnum": {
                 "enum": [
                     "scorm12",
@@ -7237,6 +7639,9 @@
             "Join": {
                 "type": "object",
                 "properties": {
+                    "provider": {
+                        "$ref": "#/components/schemas/ProviderEnum"
+                    },
                     "serverUrl": {
                         "type": "string",
                         "format": "uri"
@@ -7255,9 +7660,8 @@
                 },
                 "required": [
                     "canScreenShare",
-                    "serverUrl",
-                    "sessionId",
-                    "token"
+                    "provider",
+                    "sessionId"
                 ]
             },
             "KeyPoint": {
@@ -8510,6 +8914,27 @@
                 "type": "string",
                 "description": "* `daily` - daily\n* `weekly` - weekly\n* `allTime` - allTime"
             },
+            "Person": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "displayName": {
+                        "type": "string"
+                    },
+                    "email": {
+                        "type": "string",
+                        "format": "email"
+                    }
+                },
+                "required": [
+                    "displayName",
+                    "email",
+                    "id"
+                ]
+            },
             "PlatformAnalytics": {
                 "type": "object",
                 "properties": {
@@ -8532,6 +8957,31 @@
                     "tenants",
                     "totals"
                 ]
+            },
+            "PracticalResultEnum": {
+                "enum": [
+                    "pass",
+                    "needs_practice"
+                ],
+                "type": "string",
+                "description": "* `pass` - Pass\n* `needs_practice` - Needs practice"
+            },
+            "PracticalSkillResultEnum": {
+                "enum": [
+                    "pass",
+                    "needs_practice",
+                    "not_observed"
+                ],
+                "type": "string",
+                "description": "* `pass` - Pass\n* `needs_practice` - Needs practice\n* `not_observed` - Not observed"
+            },
+            "ProviderEnum": {
+                "enum": [
+                    "livekit",
+                    "zoom"
+                ],
+                "type": "string",
+                "description": "* `livekit` - livekit\n* `zoom` - zoom"
             },
             "ProvisionRequest": {
                 "type": "object",
@@ -9233,6 +9683,9 @@
                     "status": {
                         "$ref": "#/components/schemas/SessionStateStatusEnum"
                     },
+                    "provider": {
+                        "$ref": "#/components/schemas/ProviderEnum"
+                    },
                     "version": {
                         "type": "integer"
                     },
@@ -9288,6 +9741,7 @@
                     "huddle",
                     "id",
                     "me",
+                    "provider",
                     "serverTime",
                     "status",
                     "title",
@@ -9352,6 +9806,79 @@
                     "credential",
                     "jwt",
                     "verifyUrl"
+                ]
+            },
+            "SkillDefinition": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "id",
+                    "name"
+                ]
+            },
+            "SkillInputIdEnum": {
+                "enum": [
+                    "01",
+                    "02",
+                    "03",
+                    "04",
+                    "05",
+                    "06",
+                    "07",
+                    "08",
+                    "09"
+                ],
+                "type": "string",
+                "description": "* `01` - 01\n* `02` - 02\n* `03` - 03\n* `04` - 04\n* `05` - 05\n* `06` - 06\n* `07` - 07\n* `08` - 08\n* `09` - 09"
+            },
+            "SkillInputRequest": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "$ref": "#/components/schemas/SkillInputIdEnum"
+                    },
+                    "result": {
+                        "$ref": "#/components/schemas/PracticalSkillResultEnum"
+                    },
+                    "note": {
+                        "type": "string",
+                        "default": "",
+                        "maxLength": 500
+                    }
+                },
+                "required": [
+                    "id",
+                    "result"
+                ]
+            },
+            "SkillResult": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "result": {
+                        "$ref": "#/components/schemas/PracticalSkillResultEnum"
+                    },
+                    "note": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "id",
+                    "name",
+                    "note",
+                    "result"
                 ]
             },
             "Source": {
@@ -9677,6 +10204,18 @@
                     "expiresIn"
                 ]
             },
+            "TruckTypeEnum": {
+                "enum": [
+                    "counterbalance_sit_down",
+                    "stand_up_reach",
+                    "order_picker",
+                    "powered_pallet_jack",
+                    "rough_terrain",
+                    "other"
+                ],
+                "type": "string",
+                "description": "* `counterbalance_sit_down` - Counterbalance sit-down\n* `stand_up_reach` - Stand-up reach\n* `order_picker` - Order picker\n* `powered_pallet_jack` - Pallet jack (powered)\n* `rough_terrain` - Rough terrain\n* `other` - Other"
+            },
             "VerifyRequestRequest": {
                 "type": "object",
                 "properties": {
@@ -9711,6 +10250,58 @@
                     "reason",
                     "valid"
                 ]
+            },
+            "ZoomJoin": {
+                "type": "object",
+                "description": "What the browser's Meeting SDK joins with. Only for members allowed in the session.",
+                "properties": {
+                    "sdkKey": {
+                        "type": "string"
+                    },
+                    "signature": {
+                        "type": "string"
+                    },
+                    "meetingNumber": {
+                        "type": "string"
+                    },
+                    "passcode": {
+                        "type": "string"
+                    },
+                    "joinUrl": {
+                        "type": "string"
+                    },
+                    "userName": {
+                        "type": "string"
+                    },
+                    "userEmail": {
+                        "type": "string"
+                    },
+                    "role": {
+                        "$ref": "#/components/schemas/ZoomJoinRoleEnum"
+                    },
+                    "zak": {
+                        "type": "string",
+                        "description": "Hosts only."
+                    }
+                },
+                "required": [
+                    "joinUrl",
+                    "meetingNumber",
+                    "passcode",
+                    "role",
+                    "sdkKey",
+                    "signature",
+                    "userEmail",
+                    "userName"
+                ]
+            },
+            "ZoomJoinRoleEnum": {
+                "enum": [
+                    0,
+                    1
+                ],
+                "type": "integer",
+                "description": "* `0` - 0\n* `1` - 1"
             }
         },
         "securitySchemes": {

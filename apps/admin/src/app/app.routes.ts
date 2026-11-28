@@ -94,5 +94,10 @@ export const appRoutes: Routes = [
     canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin', 'instructor')],
     loadComponent: () => import('./pages/badges.component').then((m) => m.BadgesComponent),
   },
+  {
+    path: 'practical',
+    canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin', 'instructor')],
+    loadComponent: () => import('./pages/practical.component').then((m) => m.PracticalComponent),
+  },
   { path: '**', redirectTo: '' },
 ];

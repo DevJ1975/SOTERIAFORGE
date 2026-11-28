@@ -21,6 +21,7 @@ import { SessionCrewComponent } from './session-crew.component';
 import { SessionHeatmapComponent } from './session-heatmap.component';
 import { SessionHostComponent } from './session-host.component';
 import { SessionHuddleComponent } from './session-huddle.component';
+import { SessionZoomComponent } from './session-zoom.component';
 
 @Component({
   selector: 'assurance-engage',
@@ -34,6 +35,7 @@ import { SessionHuddleComponent } from './session-huddle.component';
     SessionHeatmapComponent,
     SessionHostComponent,
     SessionHuddleComponent,
+    SessionZoomComponent,
   ],
   providers: [EngageService, EngageSessionStore],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -55,38 +57,45 @@ import { SessionHuddleComponent } from './session-huddle.component';
           @if (live.live()) {
             <span class="live">Live</span>
           }
-          <span class="count">{{ people() }} in room</span>
+          @if (onZoom()) {
+            <span class="count">Video on Zoom</span>
+          } @else {
+            <span class="count">{{ people() }} in room</span>
+          }
           <p role="status" class="status">Connection: {{ classroom.state() }}</p>
         </div>
         @if (live.error()) {
           <p role="alert" class="error">{{ live.error() }}</p>
         }
         <div class="controls" role="group" aria-label="Classroom controls">
-          <button
-            type="button"
-            (click)="classroom.toggle('microphone')"
-            [disabled]="classroom.busy() || classroom.state() !== 'connected'"
-            [attr.aria-pressed]="classroom.microphoneEnabled()"
-          >
-            {{ classroom.microphoneEnabled() ? 'Mute microphone' : 'Enable microphone' }}
-          </button>
-          <button
-            type="button"
-            (click)="classroom.toggle('camera')"
-            [disabled]="classroom.busy() || classroom.state() !== 'connected'"
-            [attr.aria-pressed]="classroom.cameraEnabled()"
-          >
-            {{ classroom.cameraEnabled() ? 'Turn camera off' : 'Enable camera' }}
-          </button>
-          @if (classroom.canScreenShare() && classroom.supportsScreenShare) {
+          <!-- On Zoom, microphone, camera and sharing are Zoom's own controls. -->
+          @if (!onZoom()) {
             <button
               type="button"
-              (click)="classroom.toggle('screen')"
+              (click)="classroom.toggle('microphone')"
               [disabled]="classroom.busy() || classroom.state() !== 'connected'"
-              [attr.aria-pressed]="classroom.screenShareEnabled()"
+              [attr.aria-pressed]="classroom.microphoneEnabled()"
             >
-              {{ classroom.screenShareEnabled() ? 'Stop sharing' : 'Share screen' }}
+              {{ classroom.microphoneEnabled() ? 'Mute microphone' : 'Enable microphone' }}
             </button>
+            <button
+              type="button"
+              (click)="classroom.toggle('camera')"
+              [disabled]="classroom.busy() || classroom.state() !== 'connected'"
+              [attr.aria-pressed]="classroom.cameraEnabled()"
+            >
+              {{ classroom.cameraEnabled() ? 'Turn camera off' : 'Enable camera' }}
+            </button>
+            @if (classroom.canScreenShare() && classroom.supportsScreenShare) {
+              <button
+                type="button"
+                (click)="classroom.toggle('screen')"
+                [disabled]="classroom.busy() || classroom.state() !== 'connected'"
+                [attr.aria-pressed]="classroom.screenShareEnabled()"
+              >
+                {{ classroom.screenShareEnabled() ? 'Stop sharing' : 'Share screen' }}
+              </button>
+            }
           }
           @if (live.live() && live.state(); as s) {
             <button
@@ -102,14 +111,32 @@ import { SessionHuddleComponent } from './session-huddle.component';
           }
           <button type="button" class="leave" (click)="classroom.leave()">Leave classroom</button>
         </div>
-        <p>Your camera and microphone are off when you join. Enable them when you are ready.</p>
-        @if (classroom.canScreenShare() && !classroom.supportsScreenShare) {
+        @if (onZoom()) {
+          <p>
+            Video, audio and screen sharing run in Zoom inside this page. Raise your hand, answer
+            activities and take notes here in Forge.
+          </p>
+        } @else {
+          <p>Your camera and microphone are off when you join. Enable them when you are ready.</p>
+        }
+        @if (!onZoom() && classroom.canScreenShare() && !classroom.supportsScreenShare) {
           <p>Screen sharing is unavailable in this browser. Use desktop Chrome over HTTPS.</p>
         }
 
         <div class="room" [class.room--session]="!!live.state() || session.canAuthor()">
           <div class="main">
-            <div class="grid" aria-label="Classroom participants">
+            @if (onZoom()) {
+              @for (id of zoomSession(); track id) {
+                <assurance-session-zoom [sessionId]="id" />
+              } @empty {
+                @if (live.state()?.status !== 'ended') {
+                  <p class="pane" role="status">
+                    The class video opens here on Zoom when the instructor starts the session.
+                  </p>
+                }
+              }
+            }
+            <div class="grid" aria-label="Classroom participants" [hidden]="onZoom()">
               @for (tile of pageTiles(); track tile.id) {
                 <article
                   class="tile"
@@ -157,7 +184,13 @@ import { SessionHuddleComponent } from './session-huddle.component';
 
             @if (live.state(); as s) {
               @if (s.status === 'ended') {
-                <p class="pane" role="status">This session has ended. You can stay to talk.</p>
+                <p class="pane" role="status">
+                  {{
+                    onZoom()
+                      ? 'This session has ended, and its Zoom meeting with it.'
+                      : 'This session has ended. You can stay to talk.'
+                  }}
+                </p>
               }
               @if (s.activity; as activity) {
                 <assurance-session-activity
@@ -469,6 +502,12 @@ export class EngageComponent implements OnInit {
   protected readonly offPageAudio = computed(() => {
     const shown = new Set(this.pageTiles().map((tile) => tile.id));
     return this.ordered().filter((tile) => tile.audio && !shown.has(tile.id));
+  });
+  protected readonly onZoom = computed(() => this.classroom.provider() === 'zoom');
+  /** The live Zoom session to embed, as a list of zero or one so it remounts per session. */
+  protected readonly zoomSession = computed(() => {
+    const state = this.live.state();
+    return state?.status === 'live' && state.provider === 'zoom' ? [state.id] : [];
   });
   protected readonly people = computed(
     () => this.classroom.tiles().filter((tile) => !tile.screen).length,

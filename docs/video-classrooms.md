@@ -4,6 +4,11 @@ The learner app's `/engage` route uses our Angular classroom UI and a self-hoste
 LiveKit WebRTC SFU. Django authorizes access and signs media credentials; it does
 not relay audio/video. This replaces the draft plan's Zoom Video SDK integration.
 
+> **Zoom instead of LiveKit.** With `ENGAGE_VIDEO_PROVIDER=zoom` the video area embeds a
+> Zoom meeting (Meeting SDK Component View) created when the session starts, with the
+> instructor as the Zoom host. Forge keeps its class controls. Setup, behaviour and
+> trade-offs: [zoom-setup.md](zoom-setup.md). The default stays `livekit`.
+
 ## Initial scope
 
 - Instructors, tenant admins and superadmins acting in a tenant can create rooms.

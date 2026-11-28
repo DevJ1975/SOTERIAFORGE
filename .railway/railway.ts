@@ -26,10 +26,11 @@ export default defineRailway((ctx) => {
   const production = ctx.isEnvironment('production');
   // Production deploys from main once the release pull request merges (plan D3).
   const branch = production ? 'main' : 'feat/angular-22-upgrade';
-  // Railway's "Wait for CI". Off while GitHub Actions is unavailable on the account:
-  // with no CI run to wait for, every deploy would stall.
-  const checkSuites = false;
-  const root = production ? 'soteriaforge.com' : 'staging.soteriaforge.com';
+  // Railway's "Wait for CI": a commit deploys only after its GitHub checks pass.
+  const checkSuites = true;
+  // Staging lives under trainovate.ai (DNS on Vercel) until soteriaforge.com's DNS
+  // moves off JustHost; production stays on soteriaforge.com.
+  const root = production ? 'soteriaforge.com' : 'forge.trainovate.ai';
   const apiOrigin = `https://api.${root}`;
 
   // US East (Virginia) for every environment: tenants are in the US (plan D5).
@@ -118,6 +119,16 @@ export default defineRailway((ctx) => {
       LIVEKIT_API_URL: preserve(),
       LIVEKIT_API_KEY: preserve(),
       LIVEKIT_API_SECRET: preserve(),
+      // Live class video through Zoom (docs/zoom-setup.md). `livekit` or `zoom`.
+      // The S2S app creates/ends meetings and gets the host's ZAK; the Meeting SDK
+      // app signs join tokens. Secrets are set with `railway variable set --stdin`.
+      ENGAGE_VIDEO_PROVIDER: preserve(),
+      ZOOM_ACCOUNT_ID: preserve(),
+      ZOOM_S2S_CLIENT_ID: preserve(),
+      ZOOM_S2S_CLIENT_SECRET: preserve(),
+      ZOOM_SDK_CLIENT_ID: preserve(),
+      ZOOM_SDK_CLIENT_SECRET: preserve(),
+      ZOOM_HOST_USER: preserve(),
       // Ask Forge only talks to a local Ollama model; off on Railway (plan D13).
       COACH_ENABLED: 'false',
     },
