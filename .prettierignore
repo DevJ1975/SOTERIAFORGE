@@ -29,3 +29,7 @@ backend/openapi.json
 # Unity writes these itself
 games/forge-unity/Packages
 games/forge-unity/ProjectSettings
+
+# Verbatim copies of ForkliftSim exports (seed_forklift_classroom reads them as-is).
+backend/data/forklift_classroom/
+backend/tests/fixtures/forklift_classroom/
