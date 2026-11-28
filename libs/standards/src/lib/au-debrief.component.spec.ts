@@ -96,6 +96,16 @@ describe('AuDebriefComponent', () => {
     expect(text()).not.toContain('03 Travel and people');
   });
 
+  it('says "too fast" only when nothing else explains the result', () => {
+    // A strike-out ends the run early by design: that is not a run "too fast to be real".
+    render(session({ events: [belt], verdict: verdict({ struckOut: true, tooFast: true }) }));
+    expect(text()).toContain('Too many violations in one run.');
+    expect(text()).not.toContain('sooner than it could have been played');
+
+    render(session({ events: [], verdict: verdict({ tooFast: true }) }));
+    expect(text()).toContain('The run ended sooner than it could have been played.');
+  });
+
   it('says a clean pass is clean', () => {
     render(
       session({
