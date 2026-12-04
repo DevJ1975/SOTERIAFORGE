@@ -57,7 +57,7 @@ class EnrollmentReportView(APIView):
             [
                 {
                     "memberId": e.member_id,
-                    "memberName": e.member.display_name or e.member.email,
+                    "memberName": e.member.label,
                     "email": e.member.email,
                     "courseId": e.course_id,
                     "courseTitle": e.course.title,

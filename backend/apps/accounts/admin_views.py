@@ -17,6 +17,7 @@ from apps.assessments.models import CheckAnswer, QuizAttempt
 from apps.audit.models import record
 from apps.gamification.models import ActivityDay, CrewMembership, XpEvent
 from apps.learning.models import Enrollment, LessonProgress
+from apps.programs.models import Registration, Seat
 
 from . import services, tokens
 from .models import ASSIGNABLE_ROLES, Member, Role
@@ -66,6 +67,86 @@ class InviteView(TenantAdminView):
             },
             status=status.HTTP_201_CREATED,
         )
+
+
+class PinMemberSerializer(serializers.Serializer):
+    displayName = serializers.CharField(max_length=200)
+    # Generated from the name / at random when left out.
+    username = serializers.CharField(max_length=64, required=False, allow_blank=True)
+    pin = serializers.CharField(max_length=8, required=False, allow_blank=True)
+    # Optional: a field employee who has an email can also use password sign-in later.
+    email = serializers.EmailField(required=False, allow_blank=True)
+
+
+class PinResultSerializer(serializers.Serializer):
+    member = MemberSerializer()
+    # Shown once so the admin can hand it over; only its hash is kept.
+    pin = serializers.CharField()
+
+
+class PinMemberView(TenantAdminView):
+    """Add a learner with no email, who signs in with a username and 4-digit PIN."""
+
+    @extend_schema(
+        operation_id="members_pin_member_create",
+        request=PinMemberSerializer,
+        responses={201: PinResultSerializer},
+    )
+    def post(self, request):
+        body = PinMemberSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        data = body.validated_data
+        with transaction.atomic():
+            member, pin = services.add_pin_member(
+                request.user,
+                request.tenant,
+                display_name=data["displayName"],
+                username=data.get("username", ""),
+                pin=data.get("pin") or None,
+                email=data.get("email", ""),
+            )
+        response = Response(
+            {"member": MemberSerializer(member).data, "pin": pin}, status=status.HTTP_201_CREATED
+        )
+        response["Cache-Control"] = "no-store"
+        return response
+
+
+class PinSetSerializer(serializers.Serializer):
+    pin = serializers.CharField(max_length=8, required=False, allow_blank=True)
+    username = serializers.CharField(max_length=64, required=False, allow_blank=True)
+
+
+class MemberPinView(TenantAdminView):
+    """Set or reset a learner's PIN (POST; generated when not given), or turn it off (DELETE)."""
+
+    @extend_schema(request=PinSetSerializer, responses=PinResultSerializer)
+    def post(self, request, member_id):
+        body = PinSetSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        with transaction.atomic():
+            target = get_object_or_404(
+                Member.objects.select_for_update(), pk=member_id, tenant=request.tenant
+            )
+            pin = services.set_pin(
+                request.user,
+                request.tenant,
+                target,
+                pin=body.validated_data.get("pin") or None,
+                username=body.validated_data.get("username", ""),
+            )
+        response = Response({"member": MemberSerializer(target).data, "pin": pin})
+        response["Cache-Control"] = "no-store"
+        return response
+
+    @extend_schema(request=None, responses=MemberSerializer)
+    def delete(self, request, member_id):
+        with transaction.atomic():
+            target = get_object_or_404(
+                Member.objects.select_for_update(), pk=member_id, tenant=request.tenant
+            )
+            services.clear_pin(request.user, request.tenant, target)
+        return Response(MemberSerializer(target).data)
 
 
 class MemberStatusSerializer(serializers.Serializer):
@@ -153,6 +234,25 @@ class DataExportView(APIView):
             "crews": list(
                 CrewMembership.objects.filter(member=member).values("crew__name", "cohort__name")
             ),
+            # Public programs (academy): sign-ups they made, and classes they hold a seat in.
+            "programRegistrations": list(
+                Registration.objects.filter(contact=member).values(
+                    "id",
+                    "offering__program__title",
+                    "offering__name",
+                    "kind",
+                    "company_name",
+                    "phone",
+                    "seats",
+                    "status",
+                    "created_at",
+                )
+            ),
+            "programSeats": list(
+                Seat.objects.filter(member=member).values(
+                    "offering__program__title", "offering__name", "created_at"
+                )
+            ),
         }
         with transaction.atomic():
             record(
@@ -196,11 +296,15 @@ class DataErasureView(APIView):
             member.email = f"erased+{member.pk}@deleted.invalid"
             member.display_name = "Deleted user"
             member.password = ""
+            member.username = ""
+            member.pin = ""
             member.status = Member.Status.DEACTIVATED
             member.save()
             tokens.revoke_all(member)
             member.one_time_tokens.all().delete()
             CheckAnswer.objects.filter(enrollment__member=member).update(first_response={})
             QuizAttempt.objects.filter(enrollment__member=member).update(responses=[])
+            # The sign-up's phone is theirs; the company name and seat count stay for the class.
+            Registration.objects.filter(contact=member).update(phone="")
             record(action="data.erasure", actor=request.user, tenant=member.tenant, target=member)
         return Response(status=status.HTTP_204_NO_CONTENT)

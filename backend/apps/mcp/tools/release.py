@@ -25,7 +25,7 @@ Environment = Literal["staging", "production"]
 def _platform(what: str):
     def check(p: Principal) -> str:
         p.require_superadmin(what)
-        return p.member.email
+        return p.member.email or p.member.username
 
     return check
 

@@ -13,14 +13,17 @@ Implemented as server-authoritative API endpoints (audit-logged):
 | Access / portability | `GET /api/members/{id}/export`                 | self, tenant_admin (own tenant), or superadmin |
 | Erasure              | `POST /api/members/{id}/erase {confirm: true}` | superadmin + explicit `confirm`                |
 
-**Export** returns the subject's member profile, enrollments, lesson progress,
-knowledge-check answers, quiz attempts, XP, activity days and crews as JSON. It does
+**Export** returns the subject's member profile (including the PIN sign-in username
+and whether a PIN is set, never the PIN), enrollments, lesson progress,
+knowledge-check answers, quiz attempts, XP, activity days, crews, and public-program
+sign-ups (company name, phone, seats) and class seats as JSON. It does
 not yet include coach exchanges, practical evaluations, badge awards, Engage
 attendance/responses/huddle notes, xAPI/cmi5 statements, or audit entries about the
 member.
 
-**Erasure** replaces the email and display name, clears the password, deactivates the
-account, revokes refresh and one-time tokens, and blanks free-text knowledge-check and
+**Erasure** replaces the email and display name, clears the password, the PIN-sign-in
+username and PIN hash, and the phone number on their public-program sign-ups,
+deactivates the account, revokes refresh and one-time tokens, and blanks free-text knowledge-check and
 quiz responses. Non-identifying aggregates (XP, completion counts) are kept for tenant
 analytics. It does not yet remove: the MCP shadow `auth.User` (which holds the email),
 OAuth grants/tokens, coach exchanges, practical-evaluation notes, Engage huddle notes,
@@ -29,6 +32,16 @@ files the member uploaded, or copies in backups and at processors.
 
 > Erasure is irreversible and requires `confirm: true`. Per the working
 > agreement, destructive operations are never run without explicit confirmation.
+
+## Personal data added by PIN sign-in and public programs
+
+- **Members** may have a tenant-scoped `username` (often an employee number) and a
+  PIN, stored only as a Django password hash. They may have no email. PINs are
+  4 digits, so PIN sign-in is limited to learners; staff always use a password.
+- **Public-program sign-ups** (`apps/programs` `Registration`, in the platform's
+  `academy` tenant) store the contact's company name and phone number. Company
+  coordinators can create learner accounts for their employees, by email invite or
+  by username and PIN.
 
 ## AI coach records
 
@@ -79,7 +92,9 @@ In place:
 Being closed by the SOC 2 / ISO 27001 readiness plan:
 
 - No MFA and no tenant SSO (removed with Firebase).
-- No IP/global rate limiting on sign-in or password reset.
+- Per-IP rate limits exist only on PIN sign-in and public-program sign-up, and their
+  counters are per API instance until a shared cache is configured. Password sign-in
+  and password reset have none; all sign-ins share the per-account lockout.
 - Audit entries lack source IP, user agent and request ID; no tamper-evident hash
   chain or off-database copy; logout, token reuse, OAuth client registration and
   Django-admin edits are not audited.
