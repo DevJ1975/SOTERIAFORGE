@@ -288,3 +288,36 @@ def test_program_rows_are_tenant_isolated(offering, acme):
     assert not Program.objects.exists()
     rls.set_tenant("academy")
     assert Program.objects.exists()
+
+
+def test_public_sign_up_is_rate_limited_per_client_address(offering, monkeypatch):
+    from apps.accounts.throttles import PublicSignUpThrottle
+
+    monkeypatch.setattr(PublicSignUpThrottle, "THROTTLE_RATES", {"public_sign_up": "2/hour"})
+    codes = [
+        public_register(offering["id"], email=f"bulk{n}@example.com").status_code for n in range(3)
+    ]
+    assert codes == [201, 201, 429]
+
+
+def test_export_includes_program_sign_ups_and_erasure_clears_their_phone(root, offering):
+    res = public_register(
+        offering["id"],
+        kind="company",
+        email="coord@builders.example",
+        companyName="Builders Inc",
+        phone="555-0100",
+        seats=2,
+    )
+    assert res.status_code == 201, res.data
+    contact = Member.objects.get(email="coord@builders.example")
+
+    export = root.get(f"/api/members/{contact.pk}/export").json()
+    [signup] = export["programRegistrations"]
+    assert signup["phone"] == "555-0100" and signup["company_name"] == "Builders Inc"
+    assert [s["offering__name"] for s in export["programSeats"]] == ["March cohort"]
+
+    erased = root.post(f"/api/members/{contact.pk}/erase", {"confirm": True}, format="json")
+    assert erased.status_code == 204
+    registration = Registration.objects.get(contact=contact)
+    assert registration.phone == "" and registration.company_name == "Builders Inc"

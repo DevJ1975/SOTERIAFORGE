@@ -24,6 +24,7 @@ from apps.accounts import services as member_services
 from apps.accounts.models import Member, Role
 from apps.accounts.permissions import IsActiveMember
 from apps.accounts.serializers import MemberSerializer
+from apps.accounts.throttles import PublicSignUpThrottle
 from apps.audit.models import record
 from apps.learning.models import Course, Enrollment
 from apps.tenants import rls
@@ -106,6 +107,8 @@ class PublicRegisterView(_Public):
 
     Someone who already has one signs in and registers from the portal instead.
     """
+
+    throttle_classes = [PublicSignUpThrottle]
 
     @extend_schema(request=PublicRegisterSerializer, responses={201: RegistrationResultSerializer})
     def post(self, request, offering_id):

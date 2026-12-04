@@ -17,6 +17,7 @@ from apps.assessments.models import CheckAnswer, QuizAttempt
 from apps.audit.models import record
 from apps.gamification.models import ActivityDay, CrewMembership, XpEvent
 from apps.learning.models import Enrollment, LessonProgress
+from apps.programs.models import Registration, Seat
 
 from . import services, tokens
 from .models import ASSIGNABLE_ROLES, Member, Role
@@ -233,6 +234,25 @@ class DataExportView(APIView):
             "crews": list(
                 CrewMembership.objects.filter(member=member).values("crew__name", "cohort__name")
             ),
+            # Public programs (academy): sign-ups they made, and classes they hold a seat in.
+            "programRegistrations": list(
+                Registration.objects.filter(contact=member).values(
+                    "id",
+                    "offering__program__title",
+                    "offering__name",
+                    "kind",
+                    "company_name",
+                    "phone",
+                    "seats",
+                    "status",
+                    "created_at",
+                )
+            ),
+            "programSeats": list(
+                Seat.objects.filter(member=member).values(
+                    "offering__program__title", "offering__name", "created_at"
+                )
+            ),
         }
         with transaction.atomic():
             record(
@@ -284,5 +304,7 @@ class DataErasureView(APIView):
             member.one_time_tokens.all().delete()
             CheckAnswer.objects.filter(enrollment__member=member).update(first_response={})
             QuizAttempt.objects.filter(enrollment__member=member).update(responses=[])
+            # The sign-up's phone is theirs; the company name and seat count stay for the class.
+            Registration.objects.filter(contact=member).update(phone="")
             record(action="data.erasure", actor=request.user, tenant=member.tenant, target=member)
         return Response(status=status.HTTP_204_NO_CONTENT)

@@ -146,3 +146,29 @@ def test_member_list_shows_username_and_pin_flag_never_the_pin(admin):
     rows = admin.get("/api/members").data
     row = next(r for r in (rows["results"] if isinstance(rows, dict) else rows) if r["username"])
     assert row["hasPin"] is True and "pin" not in row
+
+
+def test_pin_sign_in_is_rate_limited_per_client_address(admin, monkeypatch):
+    from apps.accounts.throttles import PinLoginThrottle
+
+    monkeypatch.setattr(PinLoginThrottle, "THROTTLE_RATES", {"pin_login": "3/min"})
+
+    def attempt(spoofed):
+        # The client sets the first entry; Railway's edge appends the real address.
+        return APIClient().post(
+            "/api/auth/pin",
+            {"username": f"user{spoofed}", "pin": "4826", "tenant": "acme"},
+            format="json",
+            HTTP_X_FORWARDED_FOR=f"10.9.9.{spoofed}, 203.0.113.7",
+        )
+
+    # Spraying one PIN across usernames, with a fresh spoofed address each time.
+    assert [attempt(n).status_code for n in range(3)] == [401, 401, 401]
+    assert attempt(3).status_code == 429
+    other = APIClient().post(
+        "/api/auth/pin",
+        {"username": "user9", "pin": "4826", "tenant": "acme"},
+        format="json",
+        HTTP_X_FORWARDED_FOR="203.0.113.8",
+    )
+    assert other.status_code == 401  # another client still gets through

@@ -163,6 +163,14 @@ REST_FRAMEWORK = {
     "DEFAULT_PERMISSION_CLASSES": ["apps.accounts.permissions.IsActiveMember"],
     "DEFAULT_SCHEMA_CLASS": "forge.schema.ForgeAutoSchema",
     "UNAUTHENTICATED_USER": None,
+    # Per-IP limits on public endpoints (apps/accounts/throttles.py).
+    "DEFAULT_THROTTLE_RATES": {
+        "pin_login": os.environ.get("FORGE_PIN_LOGIN_RATE", "30/min"),
+        "public_sign_up": os.environ.get("FORGE_PUBLIC_SIGN_UP_RATE", "10/hour"),
+    },
+    # Proxies in front of the API that append to X-Forwarded-For (Railway's edge: 1).
+    # The client is the address that many hops back; a client-sent header can't spoof it.
+    "NUM_PROXIES": int(os.environ.get("FORGE_TRUSTED_PROXIES", "1")),
 }
 SPECTACULAR_SETTINGS = {
     "TITLE": "Soteria Forge API",

@@ -28,6 +28,7 @@ from . import tokens
 from .authentication import TENANT_HEADER
 from .emails import send_link_email
 from .models import Member, OneTimeToken, Role
+from .throttles import PinLoginThrottle
 
 log = logging.getLogger(__name__)
 
@@ -210,6 +211,8 @@ class PinLoginSerializer(serializers.Serializer):
 
 class PinLoginView(_Public):
     """Sign in to the learner portal with a username and 4-digit PIN (no email needed)."""
+
+    throttle_classes = [PinLoginThrottle]
 
     @extend_schema(request=PinLoginSerializer, responses=TokenResponseSerializer)
     def post(self, request):
