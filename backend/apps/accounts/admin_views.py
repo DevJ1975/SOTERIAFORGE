@@ -86,7 +86,11 @@ class PinResultSerializer(serializers.Serializer):
 class PinMemberView(TenantAdminView):
     """Add a learner with no email, who signs in with a username and 4-digit PIN."""
 
-    @extend_schema(request=PinMemberSerializer, responses={201: PinResultSerializer})
+    @extend_schema(
+        operation_id="members_pin_member_create",
+        request=PinMemberSerializer,
+        responses={201: PinResultSerializer},
+    )
     def post(self, request):
         body = PinMemberSerializer(data=request.data)
         body.is_valid(raise_exception=True)

@@ -184,6 +184,10 @@ SPECTACULAR_SETTINGS = {
         "CoachRatingEnum": "apps.coach.models.Exchange.Rating",
         "PracticalSkillResultEnum": "apps.practical.models.SkillResult",
         "PracticalResultEnum": "apps.practical.models.OverallResult",
+        "ProgramKindEnum": "apps.programs.models.Program.Kind",
+        "OfferingStatusEnum": "apps.programs.models.Offering.Status",
+        "RegistrationKindEnum": "apps.programs.models.Registration.Kind",
+        "RegistrationStatusEnum": "apps.programs.models.Registration.Status",
     },
 }
 

@@ -634,6 +634,50 @@
                 }
             }
         },
+        "/api/auth/pin": {
+            "post": {
+                "operationId": "auth_pin_create",
+                "description": "Sign in to the learner portal with a username and 4-digit PIN (no email needed).",
+                "tags": [
+                    "auth"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PinLoginRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PinLoginRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PinLoginRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {}
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TokenResponse"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/auth/refresh": {
             "post": {
                 "operationId": "auth_refresh_create",
@@ -3756,6 +3800,90 @@
                 }
             }
         },
+        "/api/members/{member_id}/pin": {
+            "post": {
+                "operationId": "members_pin_create",
+                "description": "Set or reset a learner's PIN (POST; generated when not given), or turn it off (DELETE).",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "member_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "members"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PinSetRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PinSetRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PinSetRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PinResult"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "members_pin_destroy",
+                "description": "Set or reset a learner's PIN (POST; generated when not given), or turn it off (DELETE).",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "member_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "members"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
         "/api/members/{member_id}/role": {
             "patch": {
                 "operationId": "members_role_partial_update",
@@ -3906,6 +4034,52 @@
                             "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/InviteResult"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/members/pin": {
+            "post": {
+                "operationId": "members_pin_member_create",
+                "description": "Add a learner with no email, who signs in with a username and 4-digit PIN.",
+                "tags": [
+                    "members"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PinMemberRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PinMemberRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PinMemberRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PinResult"
                                 }
                             }
                         },
@@ -4237,6 +4411,771 @@
                             "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/Evaluation"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/programs/admin/courses": {
+            "get": {
+                "operationId": "programs_admin_courses_retrieve",
+                "description": "Academy courses a program can include (copy them in from the library first).",
+                "tags": [
+                    "programs"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/programs/admin/live-classes/{live_class_id}": {
+            "patch": {
+                "operationId": "programs_admin_live_classes_partial_update",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "live_class_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "programs"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedLiveClassRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedLiveClassRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedLiveClassRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LiveClass"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "programs_admin_live_classes_destroy",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "live_class_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "programs"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/programs/admin/offerings/{offering_id}": {
+            "patch": {
+                "operationId": "programs_admin_offerings_partial_update",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "offering_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "programs"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedOfferingWriteRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedOfferingWriteRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedOfferingWriteRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Offering"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/programs/admin/offerings/{offering_id}/live-classes": {
+            "post": {
+                "operationId": "programs_admin_offerings_live_classes_create",
+                "description": "Schedule a live class in an offering (POST); they are listed on the offering.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "offering_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "programs"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LiveClassRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LiveClassRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LiveClassRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LiveClass"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/programs/admin/offerings/{offering_id}/registrations": {
+            "get": {
+                "operationId": "programs_admin_offerings_registrations_list",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "offering_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "programs"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/RegistrationAdmin"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/programs/admin/programs": {
+            "get": {
+                "operationId": "programs_admin_programs_list",
+                "tags": [
+                    "programs"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/ProgramAdmin"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "post": {
+                "operationId": "programs_admin_programs_create",
+                "tags": [
+                    "programs"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ProgramAdminRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ProgramAdminRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ProgramAdminRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProgramAdmin"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/programs/admin/programs/{program_id}": {
+            "patch": {
+                "operationId": "programs_admin_programs_partial_update",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "program_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "programs"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedProgramAdminRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedProgramAdminRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedProgramAdminRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ProgramAdmin"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/programs/admin/programs/{program_id}/offerings": {
+            "get": {
+                "operationId": "programs_admin_programs_offerings_list",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "program_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "programs"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Offering"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "post": {
+                "operationId": "programs_admin_programs_offerings_create",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "program_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "programs"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/OfferingWriteRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/OfferingWriteRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/OfferingWriteRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Offering"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/programs/mine": {
+            "get": {
+                "operationId": "programs_mine_retrieve",
+                "description": "The classes I hold a seat in, and the company registrations I coordinate.",
+                "tags": [
+                    "programs"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/programs/offerings/{offering_id}/register": {
+            "post": {
+                "operationId": "programs_offerings_register_create",
+                "description": "A signed-in academy member signs up for another offering.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "offering_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "programs"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RegisterRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RegisterRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RegisterRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RegistrationResult"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/programs/registrations/{registration_id}/attendees": {
+            "post": {
+                "operationId": "programs_registrations_attendees_create",
+                "description": "A company coordinator seats an employee (with an email, or a username + PIN).",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "registration_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "programs"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AttendeeRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AttendeeRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AttendeeRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AttendeeResult"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/programs/registrations/{registration_id}/attendees/{member_id}/pin": {
+            "post": {
+                "operationId": "programs_registrations_attendees_pin_create",
+                "description": "A coordinator gives one of their PIN-only attendees a new PIN.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "member_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "registration_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "programs"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AttendeeResult"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/public/offerings/{offering_id}/register": {
+            "post": {
+                "operationId": "public_offerings_register_create",
+                "description": "Sign up for an offering from the landing page, creating an academy account.\n\nSomeone who already has one signs in and registers from the portal instead.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "offering_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "public"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PublicRegisterRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PublicRegisterRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PublicRegisterRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {}
+                ],
+                "responses": {
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RegistrationResult"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/public/programs": {
+            "get": {
+                "operationId": "public_programs_list",
+                "description": "Published programs and their upcoming cohorts, for the landing page.",
+                "tags": [
+                    "public"
+                ],
+                "security": [
+                    {}
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/PublicProgram"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/public/programs/{slug}": {
+            "get": {
+                "operationId": "public_programs_retrieve",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "slug",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "public"
+                ],
+                "security": [
+                    {}
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PublicProgram"
                                 }
                             }
                         },
@@ -5377,6 +6316,35 @@
                 }
             }
         },
+        "/api/tenant-modules": {
+            "get": {
+                "operationId": "tenant_modules_list",
+                "description": "The modules a superadmin can switch on for a tenant.",
+                "tags": [
+                    "tenant-modules"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/TenantModule"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/tenant/branding": {
             "get": {
                 "operationId": "tenant_branding_retrieve",
@@ -5465,7 +6433,7 @@
                         "content": {
                             "application/json": {
                                 "schema": {
-                                    "$ref": "#/components/schemas/Tenant"
+                                    "$ref": "#/components/schemas/ProvisionResult"
                                 }
                             }
                         },
@@ -6239,6 +7207,56 @@
                     "minutes",
                     "name",
                     "removed"
+                ]
+            },
+            "AttendeeRequest": {
+                "type": "object",
+                "properties": {
+                    "displayName": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                    },
+                    "email": {
+                        "oneOf": [
+                            {
+                                "type": "string",
+                                "format": "email"
+                            },
+                            {
+                                "type": "string",
+                                "maxLength": 0
+                            }
+                        ]
+                    },
+                    "username": {
+                        "type": "string",
+                        "maxLength": 64
+                    },
+                    "pin": {
+                        "type": "string",
+                        "maxLength": 8
+                    }
+                },
+                "required": [
+                    "displayName"
+                ]
+            },
+            "AttendeeResult": {
+                "type": "object",
+                "properties": {
+                    "member": {
+                        "$ref": "#/components/schemas/Member"
+                    },
+                    "pin": {
+                        "type": "string"
+                    },
+                    "inviteLink": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "member"
                 ]
             },
             "AuLaunch": {
@@ -8525,6 +9543,68 @@
                     "title"
                 ]
             },
+            "LiveClass": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "readOnly": true
+                    },
+                    "title": {
+                        "type": "string",
+                        "maxLength": 200
+                    },
+                    "description": {
+                        "type": "string",
+                        "maxLength": 2000
+                    },
+                    "startsAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "durationMinutes": {
+                        "type": "integer",
+                        "maximum": 720,
+                        "minimum": 5
+                    }
+                },
+                "required": [
+                    "description",
+                    "durationMinutes",
+                    "id",
+                    "startsAt",
+                    "title"
+                ]
+            },
+            "LiveClassRequest": {
+                "type": "object",
+                "properties": {
+                    "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                    },
+                    "description": {
+                        "type": "string",
+                        "maxLength": 2000
+                    },
+                    "startsAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "durationMinutes": {
+                        "type": "integer",
+                        "maximum": 720,
+                        "minimum": 5
+                    }
+                },
+                "required": [
+                    "durationMinutes",
+                    "startsAt",
+                    "title"
+                ]
+            },
             "LoginRequest": {
                 "type": "object",
                 "properties": {
@@ -8621,6 +9701,14 @@
                         "format": "email",
                         "readOnly": true
                     },
+                    "username": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "hasPin": {
+                        "type": "boolean",
+                        "readOnly": true
+                    },
                     "displayName": {
                         "type": "string",
                         "readOnly": true
@@ -8645,11 +9733,13 @@
                 "required": [
                     "displayName",
                     "email",
+                    "hasPin",
                     "id",
                     "role",
                     "status",
                     "tenantId",
-                    "uid"
+                    "uid",
+                    "username"
                 ]
             },
             "MemberBadge": {
@@ -8844,6 +9934,19 @@
                     "title"
                 ]
             },
+            "ModulesEnum": {
+                "enum": [
+                    "courses",
+                    "virtual_classroom",
+                    "gamification",
+                    "arcade",
+                    "games",
+                    "ai_coach",
+                    "practical"
+                ],
+                "type": "string",
+                "description": "* `courses` - courses\n* `virtual_classroom` - virtual_classroom\n* `gamification` - gamification\n* `arcade` - arcade\n* `games` - games\n* `ai_coach` - ai_coach\n* `practical` - practical"
+            },
             "MyCrew": {
                 "type": "object",
                 "properties": {
@@ -8984,6 +10087,127 @@
             "NullEnum": {
                 "enum": [
                     null
+                ]
+            },
+            "Offering": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "readOnly": true
+                    },
+                    "name": {
+                        "type": "string",
+                        "maxLength": 120
+                    },
+                    "startsOn": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "endsOn": {
+                        "type": "string",
+                        "format": "date",
+                        "nullable": true
+                    },
+                    "timezone": {
+                        "type": "string",
+                        "maxLength": 64
+                    },
+                    "capacity": {
+                        "type": "integer",
+                        "maximum": 2147483647,
+                        "minimum": 0,
+                        "nullable": true
+                    },
+                    "registrationClosesAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    },
+                    "status": {
+                        "$ref": "#/components/schemas/OfferingStatusEnum"
+                    },
+                    "liveClasses": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/LiveClass"
+                        },
+                        "readOnly": true
+                    },
+                    "seatsLeft": {
+                        "type": "integer",
+                        "nullable": true,
+                        "readOnly": true
+                    },
+                    "registrationOpen": {
+                        "type": "boolean",
+                        "readOnly": true
+                    }
+                },
+                "required": [
+                    "capacity",
+                    "endsOn",
+                    "id",
+                    "liveClasses",
+                    "name",
+                    "registrationClosesAt",
+                    "registrationOpen",
+                    "seatsLeft",
+                    "startsOn",
+                    "status",
+                    "timezone"
+                ]
+            },
+            "OfferingStatusEnum": {
+                "enum": [
+                    "open",
+                    "closed",
+                    "cancelled"
+                ],
+                "type": "string",
+                "description": "* `open` - Open\n* `closed` - Closed\n* `cancelled` - Cancelled"
+            },
+            "OfferingWriteRequest": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                    },
+                    "startsOn": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "endsOn": {
+                        "type": "string",
+                        "format": "date",
+                        "nullable": true
+                    },
+                    "timezone": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64
+                    },
+                    "capacity": {
+                        "type": "integer",
+                        "maximum": 2147483647,
+                        "minimum": 0,
+                        "nullable": true
+                    },
+                    "registrationClosesAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    },
+                    "status": {
+                        "$ref": "#/components/schemas/OfferingStatusEnum"
+                    }
+                },
+                "required": [
+                    "name",
+                    "startsOn"
                 ]
             },
             "OptionRequest": {
@@ -9357,6 +10581,29 @@
                     }
                 }
             },
+            "PatchedLiveClassRequest": {
+                "type": "object",
+                "properties": {
+                    "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                    },
+                    "description": {
+                        "type": "string",
+                        "maxLength": 2000
+                    },
+                    "startsAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "durationMinutes": {
+                        "type": "integer",
+                        "maximum": 720,
+                        "minimum": 5
+                    }
+                }
+            },
             "PatchedMemberStatusRequest": {
                 "type": "object",
                 "properties": {
@@ -9381,6 +10628,92 @@
                         "type": "integer",
                         "maximum": 2147483647,
                         "minimum": 0
+                    }
+                }
+            },
+            "PatchedOfferingWriteRequest": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                    },
+                    "startsOn": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "endsOn": {
+                        "type": "string",
+                        "format": "date",
+                        "nullable": true
+                    },
+                    "timezone": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64
+                    },
+                    "capacity": {
+                        "type": "integer",
+                        "maximum": 2147483647,
+                        "minimum": 0,
+                        "nullable": true
+                    },
+                    "registrationClosesAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    },
+                    "status": {
+                        "$ref": "#/components/schemas/OfferingStatusEnum"
+                    }
+                }
+            },
+            "PatchedProgramAdminRequest": {
+                "type": "object",
+                "properties": {
+                    "slug": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "^[a-z0-9](?:[a-z0-9-]{0,78}[a-z0-9])?$",
+                        "maxLength": 80
+                    },
+                    "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                    },
+                    "kind": {
+                        "$ref": "#/components/schemas/ProgramKindEnum"
+                    },
+                    "summary": {
+                        "type": "string",
+                        "maxLength": 500
+                    },
+                    "description": {
+                        "type": "string",
+                        "maxLength": 10000
+                    },
+                    "hours": {
+                        "type": "integer",
+                        "maximum": 32767,
+                        "minimum": 0,
+                        "nullable": true
+                    },
+                    "priceCents": {
+                        "type": "integer",
+                        "minimum": 0
+                    },
+                    "status": {
+                        "$ref": "#/components/schemas/PublishStatusEnum"
+                    },
+                    "courseIds": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "writeOnly": true
                     }
                 }
             },
@@ -9433,6 +10766,12 @@
                     "customDomain": {
                         "type": "string",
                         "maxLength": 253
+                    },
+                    "modules": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ModulesEnum"
+                        }
                     }
                 }
             },
@@ -9465,6 +10804,97 @@
                     "email",
                     "id"
                 ]
+            },
+            "PinLoginRequest": {
+                "type": "object",
+                "properties": {
+                    "username": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64
+                    },
+                    "pin": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 8
+                    },
+                    "tenant": {
+                        "type": "string"
+                    },
+                    "client": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/ClientEnum"
+                            }
+                        ],
+                        "default": "web"
+                    }
+                },
+                "required": [
+                    "pin",
+                    "username"
+                ]
+            },
+            "PinMemberRequest": {
+                "type": "object",
+                "properties": {
+                    "displayName": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                    },
+                    "username": {
+                        "type": "string",
+                        "maxLength": 64
+                    },
+                    "pin": {
+                        "type": "string",
+                        "maxLength": 8
+                    },
+                    "email": {
+                        "oneOf": [
+                            {
+                                "type": "string",
+                                "format": "email"
+                            },
+                            {
+                                "type": "string",
+                                "maxLength": 0
+                            }
+                        ]
+                    }
+                },
+                "required": [
+                    "displayName"
+                ]
+            },
+            "PinResult": {
+                "type": "object",
+                "properties": {
+                    "member": {
+                        "$ref": "#/components/schemas/Member"
+                    },
+                    "pin": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "member",
+                    "pin"
+                ]
+            },
+            "PinSetRequest": {
+                "type": "object",
+                "properties": {
+                    "pin": {
+                        "type": "string",
+                        "maxLength": 8
+                    },
+                    "username": {
+                        "type": "string",
+                        "maxLength": 64
+                    }
+                }
             },
             "PlatformAnalytics": {
                 "type": "object",
@@ -9523,6 +10953,134 @@
                     "handle"
                 ]
             },
+            "ProgramAdmin": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "readOnly": true
+                    },
+                    "slug": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9](?:[a-z0-9-]{0,78}[a-z0-9])?$",
+                        "maxLength": 80
+                    },
+                    "title": {
+                        "type": "string",
+                        "maxLength": 200
+                    },
+                    "kind": {
+                        "$ref": "#/components/schemas/ProgramKindEnum"
+                    },
+                    "summary": {
+                        "type": "string",
+                        "maxLength": 500
+                    },
+                    "description": {
+                        "type": "string",
+                        "maxLength": 10000
+                    },
+                    "hours": {
+                        "type": "integer",
+                        "maximum": 32767,
+                        "minimum": 0,
+                        "nullable": true
+                    },
+                    "priceCents": {
+                        "type": "integer",
+                        "minimum": 0
+                    },
+                    "status": {
+                        "$ref": "#/components/schemas/PublishStatusEnum"
+                    },
+                    "modules": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": {}
+                        },
+                        "readOnly": true
+                    },
+                    "offeringCount": {
+                        "type": "integer",
+                        "readOnly": true
+                    }
+                },
+                "required": [
+                    "description",
+                    "hours",
+                    "id",
+                    "kind",
+                    "modules",
+                    "offeringCount",
+                    "priceCents",
+                    "slug",
+                    "status",
+                    "summary",
+                    "title"
+                ]
+            },
+            "ProgramAdminRequest": {
+                "type": "object",
+                "properties": {
+                    "slug": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "^[a-z0-9](?:[a-z0-9-]{0,78}[a-z0-9])?$",
+                        "maxLength": 80
+                    },
+                    "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                    },
+                    "kind": {
+                        "$ref": "#/components/schemas/ProgramKindEnum"
+                    },
+                    "summary": {
+                        "type": "string",
+                        "maxLength": 500
+                    },
+                    "description": {
+                        "type": "string",
+                        "maxLength": 10000
+                    },
+                    "hours": {
+                        "type": "integer",
+                        "maximum": 32767,
+                        "minimum": 0,
+                        "nullable": true
+                    },
+                    "priceCents": {
+                        "type": "integer",
+                        "minimum": 0
+                    },
+                    "status": {
+                        "$ref": "#/components/schemas/PublishStatusEnum"
+                    },
+                    "courseIds": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "writeOnly": true
+                    }
+                },
+                "required": [
+                    "slug",
+                    "title"
+                ]
+            },
+            "ProgramKindEnum": {
+                "enum": [
+                    "course",
+                    "webinar"
+                ],
+                "type": "string",
+                "description": "* `course` - Course\n* `webinar` - Webinar"
+            },
             "ProviderEnum": {
                 "enum": [
                     "livekit",
@@ -9555,11 +11113,75 @@
                         "type": "string",
                         "format": "email",
                         "minLength": 1
+                    },
+                    "adminName": {
+                        "type": "string",
+                        "maxLength": 200
+                    },
+                    "modules": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ModulesEnum"
+                        }
                     }
                 },
                 "required": [
                     "id",
                     "name"
+                ]
+            },
+            "ProvisionResult": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "name": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "status": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/TenantStatusEnum"
+                            }
+                        ],
+                        "readOnly": true
+                    },
+                    "plan": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "customDomain": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "branding": {
+                        "readOnly": true
+                    },
+                    "modules": {
+                        "readOnly": true
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "readOnly": true
+                    },
+                    "inviteLink": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "branding",
+                    "createdAt",
+                    "customDomain",
+                    "id",
+                    "inviteLink",
+                    "modules",
+                    "name",
+                    "plan",
+                    "status"
                 ]
             },
             "PublicOption": {
@@ -9575,6 +11197,76 @@
                 "required": [
                     "id",
                     "text"
+                ]
+            },
+            "PublicProgram": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "readOnly": true
+                    },
+                    "slug": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "title": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "kind": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/ProgramKindEnum"
+                            }
+                        ],
+                        "readOnly": true
+                    },
+                    "summary": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "description": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "hours": {
+                        "type": "integer",
+                        "readOnly": true,
+                        "nullable": true
+                    },
+                    "priceCents": {
+                        "type": "integer"
+                    },
+                    "modules": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": {}
+                        },
+                        "readOnly": true
+                    },
+                    "offerings": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": {}
+                        },
+                        "readOnly": true
+                    }
+                },
+                "required": [
+                    "description",
+                    "hours",
+                    "id",
+                    "kind",
+                    "modules",
+                    "offerings",
+                    "priceCents",
+                    "slug",
+                    "summary",
+                    "title"
                 ]
             },
             "PublicQuestion": {
@@ -9613,6 +11305,54 @@
                     "points",
                     "prompt",
                     "type"
+                ]
+            },
+            "PublicRegisterRequest": {
+                "type": "object",
+                "description": "Sign-up from the landing page: also creates the academy account.",
+                "properties": {
+                    "kind": {
+                        "$ref": "#/components/schemas/RegistrationKindEnum"
+                    },
+                    "companyName": {
+                        "type": "string",
+                        "maxLength": 200
+                    },
+                    "phone": {
+                        "type": "string",
+                        "maxLength": 40
+                    },
+                    "seats": {
+                        "type": "integer",
+                        "maximum": 500,
+                        "minimum": 1,
+                        "default": 1
+                    },
+                    "attending": {
+                        "type": "boolean",
+                        "default": true
+                    },
+                    "displayName": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                    },
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "minLength": 1
+                    },
+                    "password": {
+                        "type": "string",
+                        "writeOnly": true,
+                        "minLength": 1
+                    }
+                },
+                "required": [
+                    "displayName",
+                    "email",
+                    "kind",
+                    "password"
                 ]
             },
             "PublishStatusEnum": {
@@ -9844,6 +11584,131 @@
                         "default": "web"
                     }
                 }
+            },
+            "RegisterRequest": {
+                "type": "object",
+                "properties": {
+                    "kind": {
+                        "$ref": "#/components/schemas/RegistrationKindEnum"
+                    },
+                    "companyName": {
+                        "type": "string",
+                        "maxLength": 200
+                    },
+                    "phone": {
+                        "type": "string",
+                        "maxLength": 40
+                    },
+                    "seats": {
+                        "type": "integer",
+                        "maximum": 500,
+                        "minimum": 1,
+                        "default": 1
+                    },
+                    "attending": {
+                        "type": "boolean",
+                        "default": true
+                    }
+                },
+                "required": [
+                    "kind"
+                ]
+            },
+            "RegistrationAdmin": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "readOnly": true
+                    },
+                    "kind": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/RegistrationKindEnum"
+                            }
+                        ],
+                        "readOnly": true
+                    },
+                    "contact": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/Member"
+                            }
+                        ],
+                        "readOnly": true
+                    },
+                    "companyName": {
+                        "type": "string"
+                    },
+                    "phone": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "seats": {
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "seatsUsed": {
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "status": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/RegistrationStatusEnum"
+                            }
+                        ],
+                        "readOnly": true
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                },
+                "required": [
+                    "companyName",
+                    "contact",
+                    "createdAt",
+                    "id",
+                    "kind",
+                    "phone",
+                    "seats",
+                    "seatsUsed",
+                    "status"
+                ]
+            },
+            "RegistrationKindEnum": {
+                "enum": [
+                    "individual",
+                    "company"
+                ],
+                "type": "string",
+                "description": "* `individual` - Individual\n* `company` - Company"
+            },
+            "RegistrationResult": {
+                "type": "object",
+                "properties": {
+                    "registrationId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "portalUrl": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "portalUrl",
+                    "registrationId"
+                ]
+            },
+            "RegistrationStatusEnum": {
+                "enum": [
+                    "confirmed",
+                    "cancelled"
+                ],
+                "type": "string",
+                "description": "* `confirmed` - Confirmed\n* `cancelled` - Cancelled"
             },
             "RespondRequest": {
                 "type": "object",
@@ -10663,6 +12528,9 @@
                     "branding": {
                         "readOnly": true
                     },
+                    "modules": {
+                        "readOnly": true
+                    },
                     "createdAt": {
                         "type": "string",
                         "format": "date-time",
@@ -10674,6 +12542,7 @@
                     "createdAt",
                     "customDomain",
                     "id",
+                    "modules",
                     "name",
                     "plan",
                     "status"
@@ -10723,6 +12592,29 @@
                     "tenantId"
                 ]
             },
+            "TenantModule": {
+                "type": "object",
+                "properties": {
+                    "key": {
+                        "type": "string"
+                    },
+                    "label": {
+                        "type": "string"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "required": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "description",
+                    "key",
+                    "label",
+                    "required"
+                ]
+            },
             "TenantStatusEnum": {
                 "enum": [
                     "provisioning",
@@ -10748,11 +12640,13 @@
                     "status": {
                         "$ref": "#/components/schemas/TenantStatusEnum"
                     },
-                    "branding": {}
+                    "branding": {},
+                    "modules": {}
                 },
                 "required": [
                     "branding",
                     "id",
+                    "modules",
                     "name",
                     "status"
                 ]

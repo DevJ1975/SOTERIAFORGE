@@ -105,7 +105,7 @@ class TenantSerializer(serializers.ModelSerializer):
         read_only_fields = fields
 
 
-class ModuleSerializer(serializers.Serializer):
+class TenantModuleSerializer(serializers.Serializer):
     key = serializers.CharField()
     label = serializers.CharField()
     description = serializers.CharField()
@@ -117,9 +117,9 @@ class ModuleCatalogView(APIView):
 
     permission_classes = [IsActiveMember]
 
-    @extend_schema(responses=ModuleSerializer(many=True))
+    @extend_schema(responses=TenantModuleSerializer(many=True))
     def get(self, request):
-        return Response(ModuleSerializer(MODULES, many=True).data)
+        return Response(TenantModuleSerializer(MODULES, many=True).data)
 
 
 class TenantBrandingUpdateView(APIView):
