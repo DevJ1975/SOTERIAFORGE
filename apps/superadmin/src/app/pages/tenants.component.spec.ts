@@ -12,6 +12,7 @@ const testEnv: AssuranceEnvironment = {
 
 const acme: TenantRow = {
   id: 'acme',
+  identityNumber: '482917',
   name: 'Acme Corp',
   status: 'active',
   plan: 'pro',
@@ -95,5 +96,15 @@ describe('TenantsComponent', () => {
     apiStub.list.mockRejectedValueOnce(new Error('boom'));
     const fixture = await create();
     expect(fixture.nativeElement.textContent).toContain('Failed to load tenants');
+  });
+
+  it("shows each tenant's 6-digit Tenant ID in two groups of three", async () => {
+    apiStub.list.mockResolvedValueOnce([acme]);
+    const fixture = TestBed.createComponent(TenantsComponent);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const cell = (fixture.nativeElement as HTMLElement).querySelector('.tenants__number');
+    expect(cell?.textContent?.trim()).toBe('482 917');
   });
 });

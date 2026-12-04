@@ -4,6 +4,7 @@ import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
 import { InputTextModule } from 'primeng/inputtext';
 import { TableModule } from 'primeng/table';
+import { formatTenantId } from '@assurance/auth';
 import { apiErrorMessage } from '../services/api-error';
 import { type TenantRow, type TenantStatus, TenantsService } from '../services/tenants.service';
 
@@ -63,6 +64,7 @@ import { type TenantRow, type TenantStatus, TenantsService } from '../services/t
             <tr>
               <th>Name</th>
               <th>ID (Subdomain)</th>
+              <th>Tenant ID</th>
               <th>Status</th>
               <th>Plan</th>
               <th>Actions</th>
@@ -72,6 +74,7 @@ import { type TenantRow, type TenantStatus, TenantsService } from '../services/t
             <tr>
               <td>{{ t.name }}</td>
               <td>{{ t.id }}</td>
+              <td class="tenants__number">{{ tenantId(t.identityNumber) }}</td>
               <td>{{ t.status }}</td>
               <td>{{ t.plan }}</td>
               <td>
@@ -107,7 +110,7 @@ import { type TenantRow, type TenantStatus, TenantsService } from '../services/t
           </ng-template>
           <ng-template pTemplate="emptymessage">
             <tr>
-              <td colspan="5">No tenants found.</td>
+              <td colspan="6">No tenants found.</td>
             </tr>
           </ng-template>
         </p-table>
@@ -116,6 +119,10 @@ import { type TenantRow, type TenantStatus, TenantsService } from '../services/t
   `,
   styles: [
     `
+      .tenants__number {
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
       .tenants {
         max-width: 72rem;
         margin: 2rem auto;
@@ -138,6 +145,8 @@ import { type TenantRow, type TenantStatus, TenantsService } from '../services/t
   ],
 })
 export class TenantsComponent implements OnInit {
+  protected readonly tenantId = formatTenantId;
+
   private readonly api = inject(TenantsService);
 
   protected readonly tenants = signal<TenantRow[]>([]);

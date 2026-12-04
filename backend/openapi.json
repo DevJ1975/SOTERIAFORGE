@@ -6369,6 +6369,40 @@
                 }
             }
         },
+        "/api/tenant/lookup": {
+            "get": {
+                "operationId": "tenant_lookup_retrieve",
+                "description": "Find an organization by its 6-digit Tenant ID (`?number=482917`).\n\nThe desktop course builder calls this when someone types their Tenant ID, to show\nthe organization's name and logo before sending them to its sign-in page. Public,\nlike the branding endpoint, and returns the same three fields plus the tenant's\nsubdomain id. Rate-limited per address so the numbers can't be walked.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "number",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "tenant"
+                ],
+                "security": [
+                    {}
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TenantLookup"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/tenants": {
             "get": {
                 "operationId": "tenants_list",
@@ -11137,6 +11171,11 @@
                         "type": "string",
                         "readOnly": true
                     },
+                    "identityNumber": {
+                        "type": "string",
+                        "readOnly": true,
+                        "nullable": true
+                    },
                     "name": {
                         "type": "string",
                         "readOnly": true
@@ -11177,6 +11216,7 @@
                     "createdAt",
                     "customDomain",
                     "id",
+                    "identityNumber",
                     "inviteLink",
                     "modules",
                     "name",
@@ -12505,6 +12545,11 @@
                         "type": "string",
                         "readOnly": true
                     },
+                    "identityNumber": {
+                        "type": "string",
+                        "readOnly": true,
+                        "nullable": true
+                    },
                     "name": {
                         "type": "string",
                         "readOnly": true
@@ -12542,6 +12587,7 @@
                     "createdAt",
                     "customDomain",
                     "id",
+                    "identityNumber",
                     "modules",
                     "name",
                     "plan",
@@ -12590,6 +12636,32 @@
                     "plan",
                     "status",
                     "tenantId"
+                ]
+            },
+            "TenantLookup": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "identityNumber": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "name": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "branding": {
+                        "readOnly": true
+                    }
+                },
+                "required": [
+                    "branding",
+                    "id",
+                    "identityNumber",
+                    "name"
                 ]
             },
             "TenantModule": {
@@ -12641,11 +12713,17 @@
                         "$ref": "#/components/schemas/TenantStatusEnum"
                     },
                     "branding": {},
-                    "modules": {}
+                    "modules": {},
+                    "identityNumber": {
+                        "type": "string",
+                        "readOnly": true,
+                        "nullable": true
+                    }
                 },
                 "required": [
                     "branding",
                     "id",
+                    "identityNumber",
                     "modules",
                     "name",
                     "status"
