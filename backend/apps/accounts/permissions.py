@@ -1,6 +1,7 @@
 from rest_framework.permissions import BasePermission
 
 from apps.tenants.models import Tenant
+from apps.tenants.modules import blocked_module
 
 from .models import Member, Role
 
@@ -22,7 +23,13 @@ class IsActiveMember(BasePermission):
         if member.is_superadmin:
             return True
         tenant = getattr(request, "tenant", None)
-        return tenant is not None and tenant.status == Tenant.Status.ACTIVE
+        if tenant is None or tenant.status != Tenant.Status.ACTIVE:
+            return False
+        module = blocked_module(request.path, tenant.modules or [])
+        if module is not None:
+            self.message = f"{module.label} isn't switched on for your organization."
+            return False
+        return True
 
 
 class HasTenantRole(BasePermission):

@@ -16,10 +16,12 @@ def _base_url(member: Member) -> str:
 
 
 def send_link_email(member: Member, purpose: str, raw_token: str) -> None:
+    if not member.email:  # PIN-only field employee: nothing to send to
+        return
     invite = purpose == OneTimeToken.Purpose.INVITE
     path = "accept-invite" if invite else "reset-password"
     link = f"{_base_url(member)}/{path}?token={raw_token}"
-    name = member.display_name or member.email
+    name = member.label
     if invite:
         subject = "You're invited to Soteria Forge"
         lead = "You've been invited to Soteria Forge. Set your password to get started."

@@ -113,7 +113,12 @@ def achievement(badge: Badge) -> dict:
 def credential(award: BadgeAward) -> dict:
     """The unsigned OpenBadgeCredential for an award (select_related badge, tenant, member)."""
     salt = award.pk.hex
-    email = award.member.email.strip().lower()
+    member = award.member
+    # Field employees have no email; they are identified by their tenant username.
+    if member.email:
+        identity_type, identity = "emailAddress", member.email.strip().lower()
+    else:
+        identity_type, identity = "sourcedId", f"{award.tenant_id}:{member.username}"
     return {
         "@context": CONTEXT,
         "id": _url(str(award.pk)),
@@ -130,11 +135,11 @@ def credential(award: BadgeAward) -> dict:
             "identifier": [
                 {
                     "type": "IdentityObject",
-                    "identityType": "emailAddress",
+                    "identityType": identity_type,
                     "hashed": True,
                     "salt": salt,
                     "identityHash": "sha256$"
-                    + hashlib.sha256(f"{email}{salt}".encode()).hexdigest(),
+                    + hashlib.sha256(f"{identity}{salt}".encode()).hexdigest(),
                 }
             ],
             "achievement": achievement(award.badge),

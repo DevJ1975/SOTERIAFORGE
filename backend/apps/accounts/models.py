@@ -1,3 +1,4 @@
+import re
 import uuid
 
 from django.contrib.auth.hashers import check_password, make_password
@@ -30,6 +31,9 @@ class Member(models.Model):
 
     Postgres is the source of truth for roles (plan §2). Members sign in with an
     email and password that Django verifies (see `auth_views`). Superadmins belong to no tenant.
+
+    Field employees often have no email: a tenant admin gives them a `username`
+    (e.g. an employee number) and a 4-digit `pin` for the learner portal instead.
     """
 
     class Status(models.TextChoices):
@@ -41,7 +45,12 @@ class Member(models.Model):
     tenant = models.ForeignKey(
         Tenant, on_delete=models.PROTECT, null=True, blank=True, related_name="members"
     )
-    email = models.EmailField()
+    # Blank for a PIN-only member (they sign in with `username` + `pin`).
+    email = models.EmailField(blank=True, default="")
+    # Sign-in id for members without email, unique per tenant; stored lowercase.
+    username = models.CharField(max_length=64, blank=True, default="")
+    # Django hash of a 4-digit PIN. Empty means PIN sign-in is off for this member.
+    pin = models.CharField(max_length=128, blank=True, default="")
     # Django password hash. Empty means no password yet (invited).
     password = models.CharField(max_length=128, blank=True, default="")
     # Consecutive wrong passwords; kept in Postgres because serverless instances
@@ -61,8 +70,19 @@ class Member(models.Model):
             models.UniqueConstraint(
                 Lower("email"),
                 "tenant",
-                condition=Q(tenant__isnull=False),
+                condition=Q(tenant__isnull=False) & ~Q(email=""),
                 name="member_email_unique_per_tenant",
+            ),
+            models.UniqueConstraint(
+                "username",
+                "tenant",
+                condition=~Q(username=""),
+                name="member_username_unique_per_tenant",
+            ),
+            # Everyone needs something to sign in with.
+            models.CheckConstraint(
+                condition=~Q(email="") | ~Q(username=""),
+                name="member_has_sign_in_id",
             ),
             models.UniqueConstraint(
                 Lower("email"),
@@ -78,17 +98,29 @@ class Member(models.Model):
         ]
 
     def __str__(self) -> str:
-        return f"{self.email} ({self.role}@{self.tenant_id or 'platform'})"
+        return f"{self.email or self.username} ({self.role}@{self.tenant_id or 'platform'})"
 
     def save(self, *args, **kwargs):
         self.email = self.email.strip().lower()
+        self.username = self.username.strip().lower()
         super().save(*args, **kwargs)
+
+    @property
+    def label(self) -> str:
+        """How to name this member in lists and emails."""
+        return self.display_name or self.email or self.username
 
     def set_password(self, raw: str) -> None:
         self.password = make_password(raw)
 
     def check_password(self, raw: str) -> bool:
         return bool(self.password) and check_password(raw, self.password)
+
+    def set_pin(self, raw: str) -> None:
+        self.pin = make_password(raw)
+
+    def check_pin(self, raw: str) -> bool:
+        return bool(self.pin) and check_password(raw, self.pin)
 
     # DRF calls these on request.user.
     @property
@@ -106,6 +138,21 @@ class Member(models.Model):
     @property
     def can_author(self) -> bool:
         return self.role in AUTHORING_ROLES
+
+
+USERNAME_RE = re.compile(r"[a-z0-9][a-z0-9._-]{1,62}[a-z0-9]")
+PIN_LENGTH = 4
+
+
+def pin_problem(pin: str) -> str | None:
+    """Why `pin` can't be used, or None. Rules out the guesses people try first."""
+    if not (len(pin) == PIN_LENGTH and pin.isdigit()):
+        return f"A PIN is exactly {PIN_LENGTH} digits."
+    digits = [int(c) for c in pin]
+    steps = {b - a for a, b in zip(digits, digits[1:], strict=False)}
+    if steps in ({0}, {1}, {-1}):
+        return "Pick a PIN that isn't a repeated or sequential run (like 1111 or 1234)."
+    return None
 
 
 class RefreshToken(models.Model):

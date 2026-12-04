@@ -31,7 +31,8 @@ def _hash(raw: str) -> str:
 
 
 def _password_fingerprint(member: Member) -> str:
-    return _hash(member.password)[:16]
+    # A new password or PIN ends access tokens issued before it.
+    return _hash(member.password + member.pin)[:16]
 
 
 # --- access ------------------------------------------------------------------

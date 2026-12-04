@@ -267,7 +267,7 @@ def at_risk(scope: Scope) -> dict:
         learners.append(
             {
                 "memberId": member_id,
-                "memberName": member.display_name or member.email,
+                "memberName": member.label,
                 "email": member.email,
                 "cohortName": membership.cohort.name if membership else None,
                 "crewName": membership.crew.name if membership else None,

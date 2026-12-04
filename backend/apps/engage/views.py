@@ -531,7 +531,7 @@ class AttendanceView(HostView):
             [
                 {
                     "memberId": str(seat.member_id),
-                    "name": seat.member.display_name or seat.member.email,
+                    "name": seat.member.label,
                     "crew": crews.get(seat.member_id),
                     "firstJoinedAt": seat.first_joined_at.isoformat(),
                     "lastSeenAt": seat.last_seen_at.isoformat(),
