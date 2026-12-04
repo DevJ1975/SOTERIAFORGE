@@ -5,6 +5,7 @@ import { TranslocoTestingModule } from '@jsverse/transloco';
 import { ASSURANCE_ENV, type AssuranceEnvironment, AuthService } from '@assurance/auth';
 import { ConnectivityService } from '@assurance/ui';
 import { AppComponent } from './app.component';
+import { CompletionOutbox } from './services/completion-outbox.service';
 
 const transloco = () =>
   TranslocoTestingModule.forRoot({
@@ -41,13 +42,15 @@ describe('Learner AppComponent', () => {
 });
 
 // ---------------------------------------------------------------------------
-// Offline banner: no pending count, because nothing is queued offline
+// Offline banner counts the completion outbox
 // ---------------------------------------------------------------------------
 describe('Learner AppComponent — offline banner', () => {
   const online = signal(true);
+  const queued = signal(0);
 
   beforeEach(async () => {
     online.set(true);
+    queued.set(0);
     await TestBed.configureTestingModule({
       imports: [AppComponent, transloco()],
       providers: [
@@ -55,11 +58,12 @@ describe('Learner AppComponent — offline banner', () => {
         { provide: ASSURANCE_ENV, useValue: testEnv },
         { provide: AuthService, useValue: authStub },
         { provide: ConnectivityService, useValue: { online } },
+        { provide: CompletionOutbox, useValue: { pendingCount: queued.asReadonly() } },
       ],
     }).compileComponents();
   });
 
-  it('shows the banner offline without promising a sync', () => {
+  it('shows the banner offline without promising a sync when nothing is queued', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('.assurance-offline-banner')).toBeNull();
@@ -71,6 +75,15 @@ describe('Learner AppComponent — offline banner', () => {
     expect(banner.textContent).toContain('Reconnect to save');
     expect(banner.textContent).not.toContain('pending');
     expect(banner.textContent).not.toContain('will sync');
+  });
+
+  it('shows how many completions are waiting to be sent', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    online.set(false);
+    queued.set(2);
+    fixture.detectChanges();
+    const banner: HTMLElement = fixture.nativeElement.querySelector('.assurance-offline-banner');
+    expect(banner.textContent).toContain('2 updates will sync when you');
   });
 });
 

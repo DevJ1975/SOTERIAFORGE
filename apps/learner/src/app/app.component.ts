@@ -5,7 +5,10 @@ import {
   computed,
   effect,
   inject,
+  PLATFORM_ID,
+  signal,
 } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { type ActivatedRouteSnapshot, NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
@@ -14,6 +17,7 @@ import { UserMenuComponent } from '@assurance/auth-ui';
 import { SfxToggleComponent } from '@assurance/sfx';
 import { AssuranceOfflineBannerComponent, SfAppShellComponent } from '@assurance/ui';
 import type { ForgeRouteData } from './app.routes';
+import { CompletionOutbox } from './services/completion-outbox.service';
 import { LearnerProfileStore } from './services/learner-profile.store';
 
 @Component({
@@ -39,9 +43,8 @@ import { LearnerProfileStore } from './services/learner-profile.store';
       <assurance-sfx-toggle sfTopbarEnd />
       <assurance-user-menu sfTopbarEnd variant="compact" redirectTo="/login" />
 
-      <!-- Offline connectivity banner (non-blocking, polite live region). No pending
-           count: quiz submissions and completions go straight to the API, nothing queues. -->
-      <assurance-offline-banner />
+      <!-- Offline connectivity banner (non-blocking, polite live region) -->
+      <assurance-offline-banner [pendingCount]="pendingCount()" />
 
       <router-outlet />
 
@@ -89,7 +92,19 @@ export class AppComponent {
   /** 'none' (auth pages), 'dark' (Engage) or 'light'. */
   protected readonly shellMode = computed(() => this.routeData().sfShell ?? 'light');
 
+  /**
+   * Pending offline work for the offline banner: lessons marked complete while the API
+   * was unreachable. Quiz submissions are graded online and never queue.
+   */
+  protected readonly pendingCount: Signal<number>;
+
   constructor() {
+    // Create the outbox eagerly (browser only) so it sends on reconnect and at start-up
+    // from any page. On the server there is no offline work -> constant 0.
+    this.pendingCount = isPlatformBrowser(inject(PLATFORM_ID))
+      ? inject(CompletionOutbox).pendingCount
+      : signal(0).asReadonly();
+
     // Load the learner's member doc (name + streak for the top bar) once signed
     // in; drop it on sign-out so a shared device never shows the last learner.
     effect(() => {
