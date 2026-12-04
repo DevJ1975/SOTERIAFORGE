@@ -38,7 +38,16 @@ describe('AssuranceOfflineBannerComponent (MO-04)', () => {
     fixture.componentRef.setInput('pendingCount', 3);
     fixture.detectChanges();
     const banner: HTMLElement = fixture.nativeElement.querySelector('.assurance-offline-banner');
-    expect(banner.textContent).toContain('3 updates pending');
+    expect(banner.textContent).toContain('3 updates will sync when you');
+    expect(banner.textContent).not.toContain('Reconnect to save');
+  });
+
+  it('uses the singular for one pending update', () => {
+    onlineSig.set(false);
+    fixture.componentRef.setInput('pendingCount', 1);
+    fixture.detectChanges();
+    const banner: HTMLElement = fixture.nativeElement.querySelector('.assurance-offline-banner');
+    expect(banner.textContent).toContain('1 update will sync');
   });
 
   it('does not show the pending count when zero', () => {
@@ -46,6 +55,7 @@ describe('AssuranceOfflineBannerComponent (MO-04)', () => {
     fixture.componentRef.setInput('pendingCount', 0);
     fixture.detectChanges();
     const banner: HTMLElement = fixture.nativeElement.querySelector('.assurance-offline-banner');
-    expect(banner.textContent).not.toContain('pending');
+    expect(banner.textContent).not.toContain('will sync');
+    expect(banner.textContent).toContain('Reconnect to save quiz answers and lesson progress.');
   });
 });

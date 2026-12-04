@@ -73,10 +73,14 @@ is authored by Claude through MCP (see `docs/forge-mcp.md`).
 ### 2. Frontend
 
 - [ ] Admin lesson editor: a transcript field.
-- [ ] `OfflineXapiQueue` (libs/standards) has no sender and nothing enqueues to it. The
-      server writes its own xAPI statements on completion, so a client ingest endpoint
-      would let clients assert completions. Remove the queue and point the offline banner
-      at the real outboxes (quiz, completion).
+- [x] `OfflineXapiQueue` removed (it had no sender and nothing enqueued to it; the server
+      writes its own xAPI statements on completion). The quiz and completion outboxes the
+      banner used to count went with Firebase, so there is nothing left to count: the
+      learner's offline banner now shows no count and no longer promises a sync.
+- [ ] **Offline completion outbox** (optional): "Mark as complete" and quiz submission
+      fail while offline and the learner must retry. A durable outbox for
+      `POST /lessons/{id}/complete` would let the banner show a real pending count again.
+      Quizzes are graded on the server, so they can't be queued the same way.
 - [ ] **Offline lesson download** (left over from platform Phase 2): `DownloadService`
       (libs/player, unused by the apps) still takes the deprecated Firestore `Module` and
       treats `asset:<id>` refs as not cacheable. Port it to `ApiLesson`, resolve signed

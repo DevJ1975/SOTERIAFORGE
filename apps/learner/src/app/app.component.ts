@@ -5,17 +5,13 @@ import {
   computed,
   effect,
   inject,
-  PLATFORM_ID,
-  signal,
 } from '@angular/core';
-import { isPlatformBrowser } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { type ActivatedRouteSnapshot, NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { AuthService } from '@assurance/auth';
 import { UserMenuComponent } from '@assurance/auth-ui';
 import { SfxToggleComponent } from '@assurance/sfx';
-import { OfflineXapiQueue } from '@assurance/standards';
 import { AssuranceOfflineBannerComponent, SfAppShellComponent } from '@assurance/ui';
 import type { ForgeRouteData } from './app.routes';
 import { LearnerProfileStore } from './services/learner-profile.store';
@@ -43,8 +39,9 @@ import { LearnerProfileStore } from './services/learner-profile.store';
       <assurance-sfx-toggle sfTopbarEnd />
       <assurance-user-menu sfTopbarEnd variant="compact" redirectTo="/login" />
 
-      <!-- Offline connectivity banner (non-blocking, polite live region) -->
-      <assurance-offline-banner [pendingCount]="pendingCount()" />
+      <!-- Offline connectivity banner (non-blocking, polite live region). No pending
+           count: quiz submissions and completions go straight to the API, nothing queues. -->
+      <assurance-offline-banner />
 
       <router-outlet />
 
@@ -92,21 +89,7 @@ export class AppComponent {
   /** 'none' (auth pages), 'dark' (Engage) or 'light'. */
   protected readonly shellMode = computed(() => this.routeData().sfShell ?? 'light');
 
-  /**
-   * Pending offline work surfaced in the offline banner: the xAPI statement queue.
-   */
-  protected readonly pendingCount: Signal<number>;
-
   constructor() {
-    // Eagerly inject the offline queue (browser only) so its window `online` listener is
-    // registered for the lifetime of the app (automatic flush on reconnect). On the server
-    // there is no offline work -> constant 0.
-    if (isPlatformBrowser(inject(PLATFORM_ID))) {
-      this.pendingCount = inject(OfflineXapiQueue).pendingCount;
-    } else {
-      this.pendingCount = signal(0).asReadonly();
-    }
-
     // Load the learner's member doc (name + streak for the top bar) once signed
     // in; drop it on sign-out so a shared device never shows the last learner.
     effect(() => {
