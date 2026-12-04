@@ -6,6 +6,7 @@ export * from './lib/theme.service';
 
 // Observability (ErrorHandler + pluggable telemetry sink)
 export * from './lib/observability';
+export * from './lib/sentry-sink';
 
 // i18n (Transloco)
 export * from './lib/i18n';

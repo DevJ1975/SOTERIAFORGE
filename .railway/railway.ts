@@ -187,6 +187,9 @@ export default defineRailway((ctx) => {
         CONFIGURATION: 'production',
         FORGE_API_BASE_URL: apiOrigin,
         FORGE_ROOT_DOMAIN: rootDomain,
+        // Browser errors (libs/ui sentry-sink). Public DSN, baked into the bundle.
+        FORGE_SENTRY_DSN: preserve(),
+        FORGE_ENVIRONMENT: production ? 'production' : 'staging',
       },
     });
 

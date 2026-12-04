@@ -10,6 +10,7 @@ import {
   FORGE_PRIMENG_TOKENS,
   provideForgeTransloco,
   provideObservability,
+  sentryTelemetrySink,
 } from '@assurance/ui';
 import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
 import { environment } from '../environments/environment';
@@ -19,7 +20,14 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(appRoutes, withComponentInputBinding()),
-    provideObservability(),
+    // Errors go to Sentry when the build sets FORGE_SENTRY_DSN; otherwise the console.
+    provideObservability(
+      sentryTelemetrySink(
+        environment.sentryDsn
+          ? { dsn: environment.sentryDsn, environment: environment.name, app: 'admin' }
+          : null,
+      ),
+    ),
     // Forge API (Django): the interceptor adds the access token + tenant.
     provideHttpClient(withFetch(), withInterceptors([forgeApiInterceptor])),
     provideForgeApi(),

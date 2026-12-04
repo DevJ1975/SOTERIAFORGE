@@ -9,6 +9,10 @@ export interface AssuranceEnvironment {
   apiBaseUrl: string;
   /** Map of host -> tenantId for custom domains (Phase 1+). */
   customDomains?: Record<string, string>;
+  /** Public Sentry DSN for browser errors; unset keeps errors in the console. */
+  sentryDsn?: string;
+  /** Deployment name reported with errors, e.g. "staging" or "production". */
+  name?: string;
 }
 
 export const ASSURANCE_ENV = new InjectionToken<AssuranceEnvironment>('ASSURANCE_ENV');
