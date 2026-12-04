@@ -12,9 +12,9 @@ from .auth_views import (
     LoginView,
     LogoutView,
     PasswordChangeView,
-    PinLoginView,
     PasswordResetConfirmView,
     PasswordResetRequestView,
+    PinLoginView,
     RefreshView,
 )
 from .views import MemberListView, MemberRoleView, MeView

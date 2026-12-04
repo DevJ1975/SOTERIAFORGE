@@ -22,7 +22,14 @@ class MemberSerializer(serializers.ModelSerializer):
     class Meta:
         model = Member
         fields = [
-            "id", "uid", "tenantId", "email", "username", "hasPin", "displayName", "role",
+            "id",
+            "uid",
+            "tenantId",
+            "email",
+            "username",
+            "hasPin",
+            "displayName",
+            "role",
             "status",
         ]
         read_only_fields = fields

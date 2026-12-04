@@ -113,9 +113,7 @@ class PublicRegisterView(_Public):
         body.is_valid(raise_exception=True)
         data = body.validated_data
         with transaction.atomic():
-            offering = get_object_or_404(
-                Offering, pk=offering_id, tenant_id=PUBLIC_TENANT_ID
-            )
+            offering = get_object_or_404(Offering, pk=offering_id, tenant_id=PUBLIC_TENANT_ID)
             tenant = offering.tenant
             if Member.objects.filter(tenant=tenant, email__iexact=data["email"]).exists():
                 raise ValidationError(
@@ -223,8 +221,9 @@ class MyProgramsView(_Academy):
             )
             enrollments = {
                 e.course_id: e
-                for e in Enrollment.objects.filter(member=me, course_id__in=course_ids)
-                .select_related("course")
+                for e in Enrollment.objects.filter(
+                    member=me, course_id__in=course_ids
+                ).select_related("course")
             }
             classes.append(
                 {
@@ -305,7 +304,9 @@ class AttendeePinView(_Academy):
         with transaction.atomic():
             registration = _my_registration(request, registration_id)
             seat = get_object_or_404(
-                Seat.objects.select_related("member"), registration=registration, member_id=member_id
+                Seat.objects.select_related("member"),
+                registration=registration,
+                member_id=member_id,
             )
             if seat.member.email:
                 raise ValidationError("This attendee signs in with their email and password.")
@@ -353,7 +354,9 @@ class AdminProgramListView(_Admin):
         body.is_valid(raise_exception=True)
         course_ids = body.validated_data.pop("courseIds", [])
         with transaction.atomic():
-            if Program.objects.filter(tenant=self.tenant, slug=body.validated_data["slug"]).exists():
+            if Program.objects.filter(
+                tenant=self.tenant, slug=body.validated_data["slug"]
+            ).exists():
                 raise ValidationError({"slug": ["Another program uses this slug."]})
             program = body.save(tenant=self.tenant)
             _set_courses(program, course_ids)
@@ -372,9 +375,12 @@ class AdminProgramDetailView(_Admin):
             body.is_valid(raise_exception=True)
             course_ids = body.validated_data.pop("courseIds", None)
             slug = body.validated_data.get("slug")
-            if slug and Program.objects.filter(tenant=self.tenant, slug=slug).exclude(
-                pk=program.pk
-            ).exists():
+            if (
+                slug
+                and Program.objects.filter(tenant=self.tenant, slug=slug)
+                .exclude(pk=program.pk)
+                .exists()
+            ):
                 raise ValidationError({"slug": ["Another program uses this slug."]})
             body.save()
             if course_ids is not None:
@@ -400,10 +406,7 @@ class AdminOfferingListView(_Admin):
         program = get_object_or_404(Program, pk=program_id, tenant=self.tenant)
         offerings = program.offerings.prefetch_related("live_classes")
         return Response(
-            [
-                {**OfferingSerializer(o).data, "classroomId": str(o.classroom_id)}
-                for o in offerings
-            ]
+            [{**OfferingSerializer(o).data, "classroomId": str(o.classroom_id)} for o in offerings]
         )
 
     @extend_schema(request=OfferingWriteSerializer, responses={201: OfferingSerializer})
@@ -498,7 +501,4 @@ class AdminCourseOptionsView(_Admin):
     @extend_schema(responses={200: None})
     def get(self, request):
         courses = Course.objects.filter(tenant=self.tenant).order_by("title")
-        return Response(
-            [{"id": str(c.pk), "title": c.title, "status": c.status} for c in courses]
-        )
-
+        return Response([{"id": str(c.pk), "title": c.title, "status": c.status} for c in courses])

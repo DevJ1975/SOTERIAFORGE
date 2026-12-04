@@ -87,7 +87,7 @@ def test_other_members_progress_is_not_shared(content, learner, people):
 
 
 def test_staff_sign_off_a_credential_and_it_shows_as_credential(content, learner, people):
-    credential = Badge.objects.get(kind="credential")
+    credential = Badge.objects.get(tenant_id="lakewood", kind="credential")
     url = f"/api/badges/{credential.pk}/award"
     body = {"memberId": str(people["learner"].pk)}
     assert as_("learner").post(url, body, format="json").status_code == 403
@@ -101,7 +101,7 @@ def test_staff_sign_off_a_credential_and_it_shows_as_credential(content, learner
 
 def test_sign_off_is_limited_to_active_learners_of_the_tenant(content, people, acme):
     outsider = make_member(acme, "outsider")
-    badge = Badge.objects.get(key="crew-lead")
+    badge = Badge.objects.get(tenant_id="lakewood", key="crew-lead")
     url = f"/api/badges/{badge.pk}/award"
     teacher = as_("teacher")
     assert teacher.post(url, {"memberId": str(outsider.pk)}, format="json").status_code == 404
@@ -140,14 +140,14 @@ def test_staff_manage_the_catalog_but_credentials_must_stay_manual(content, peop
 
 def test_a_badge_members_hold_cannot_be_deleted_only_retired(content, learner, people):
     learner.post(f"/api/lessons/{content.video.pk}/complete")
-    recruit = Badge.objects.get(key="recruit")
+    recruit = Badge.objects.get(tenant_id="lakewood", key="recruit")
     teacher = as_("teacher")
     assert teacher.delete(f"/api/badges/{recruit.pk}").status_code == 400
     assert (
         teacher.patch(f"/api/badges/{recruit.pk}", {"active": False}, format="json").status_code
         == 200
     )
-    unused = Badge.objects.get(key="blue-cell")
+    unused = Badge.objects.get(tenant_id="lakewood", key="blue-cell")
     assert teacher.delete(f"/api/badges/{unused.pk}").status_code == 204
 
 

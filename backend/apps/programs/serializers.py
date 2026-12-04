@@ -11,7 +11,9 @@ from .models import LiveClass, Offering, Program, Registration
 
 class LiveClassSerializer(serializers.ModelSerializer):
     startsAt = serializers.DateTimeField(source="starts_at")
-    durationMinutes = serializers.IntegerField(source="duration_minutes", min_value=5, max_value=720)
+    durationMinutes = serializers.IntegerField(
+        source="duration_minutes", min_value=5, max_value=720
+    )
 
     class Meta:
         model = LiveClass

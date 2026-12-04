@@ -250,7 +250,8 @@ def test_platform_analytics_counts_per_tenant(superadmin, people, acme):
     assert res.status_code == 200
     data = res.json()
     rows = {t["tenantId"]: t for t in data["tenants"]}
-    assert set(rows) == {"lakewood", "acme"}  # no library
+    # The academy (public programs) is a real tenant with learners; the library isn't.
+    assert set(rows) == {"lakewood", "acme", "academy"}
     assert rows["lakewood"] == {
         "tenantId": "lakewood",
         "name": "Lakewood University",
@@ -264,7 +265,7 @@ def test_platform_analytics_counts_per_tenant(superadmin, people, acme):
     }
     assert rows["acme"]["members"] == 0 and rows["acme"]["completionRate"] == 0
     assert data["totals"] == {
-        "tenants": 2,
+        "tenants": 3,  # lakewood, acme, academy
         "members": 3,
         "learners": 1,
         "enrollments": 2,

@@ -78,9 +78,7 @@ def public_register(offering_id, **body):
         "password": PASSWORD,
         **body,
     }
-    return APIClient().post(
-        f"/api/public/offerings/{offering_id}/register", data, format="json"
-    )
+    return APIClient().post(f"/api/public/offerings/{offering_id}/register", data, format="json")
 
 
 def academy_client(email):
@@ -212,9 +210,7 @@ def test_company_books_seats_and_seats_field_employees_with_pins(offering, cours
 
 
 def test_coordinators_only_manage_their_own_registration(offering):
-    public_register(
-        offering["id"], kind="company", email="a@a.example", companyName="A", seats=2
-    )
+    public_register(offering["id"], kind="company", email="a@a.example", companyName="A", seats=2)
     public_register(offering["id"], email="b@b.example")
     reg = Registration.objects.get(company_name="A")
     other = academy_client("b@b.example")
@@ -234,7 +230,9 @@ def test_capacity_is_enforced(offering):
 
 
 def test_closed_offerings_take_no_sign_ups(root, offering):
-    root.patch(f"/api/programs/admin/offerings/{offering['id']}", {"status": "closed"}, format="json")
+    root.patch(
+        f"/api/programs/admin/offerings/{offering['id']}", {"status": "closed"}, format="json"
+    )
     assert public_register(offering["id"]).status_code == 400
 
 

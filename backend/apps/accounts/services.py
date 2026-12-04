@@ -176,12 +176,18 @@ def add_pin_member(
         with transaction.atomic():
             member.save()
     except IntegrityError as exc:
-        field = "email" if email and Member.objects.filter(
-            tenant=tenant, email__iexact=email
-        ).exists() else "username"
+        field = (
+            "email"
+            if email and Member.objects.filter(tenant=tenant, email__iexact=email).exists()
+            else "username"
+        )
         raise ValidationError({field: ["This is already taken in this organization."]}) from exc
     record(
-        action="member.created", actor=actor, tenant=tenant, target=member, role=member.role,
+        action="member.created",
+        actor=actor,
+        tenant=tenant,
+        target=member,
+        role=member.role,
         via="pin",
     )
     return member, raw_pin
@@ -209,7 +215,9 @@ def set_pin(
         with transaction.atomic():
             target.save()
     except IntegrityError as exc:
-        raise ValidationError({"username": ["This is already taken in this organization."]}) from exc
+        raise ValidationError(
+            {"username": ["This is already taken in this organization."]}
+        ) from exc
     tokens.revoke_all(target)
     record(action="member.pin.set", actor=actor, tenant=tenant, target=target)
     return raw_pin

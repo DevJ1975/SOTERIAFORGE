@@ -71,6 +71,9 @@ class ProgramCourse(models.Model):
             models.UniqueConstraint(fields=["program", "course"], name="program_course_unique"),
         ]
 
+    def __str__(self) -> str:
+        return f"{self.program_id} / {self.course_id}"
+
 
 class Offering(models.Model):
     """One scheduled run of a program: the cohort people sign up for."""
@@ -186,3 +189,6 @@ class Seat(models.Model):
         constraints = [
             models.UniqueConstraint(fields=["offering", "member"], name="seat_once_per_offering"),
         ]
+
+    def __str__(self) -> str:
+        return f"{self.member_id} in {self.offering_id}"

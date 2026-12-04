@@ -93,7 +93,14 @@ class TenantSerializer(serializers.ModelSerializer):
     class Meta:
         model = Tenant
         fields = [
-            "id", "name", "status", "plan", "customDomain", "branding", "modules", "createdAt",
+            "id",
+            "name",
+            "status",
+            "plan",
+            "customDomain",
+            "branding",
+            "modules",
+            "createdAt",
         ]
         read_only_fields = fields
 
