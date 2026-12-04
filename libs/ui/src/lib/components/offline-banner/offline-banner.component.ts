@@ -9,12 +9,12 @@ import { ConnectivityService } from '../../connectivity.service';
  * the state change without stealing focus, and it never blocks interaction with
  * the page beneath it.
  *
- * An optional `pendingCount` (e.g. the offline xAPI queue size) is surfaced when
- * greater than zero. It is an input rather than an injected dependency so this
+ * An optional `pendingCount` (the size of a durable outbox, if an app has one) is
+ * surfaced when greater than zero, and only then does the banner promise a sync. It is an input rather than an injected dependency so this
  * UI-layer component does not depend on feature libraries (Nx boundaries).
  *
  * @example
- * <assurance-offline-banner [pendingCount]="queue.pendingCount()" />
+ * <assurance-offline-banner [pendingCount]="outbox.pendingCount()" />
  */
 @Component({
   selector: 'assurance-offline-banner',
@@ -25,11 +25,14 @@ import { ConnectivityService } from '../../connectivity.service';
       <div class="assurance-offline-banner" role="status" aria-live="polite">
         <span class="assurance-offline-banner__dot" aria-hidden="true"></span>
         <span class="assurance-offline-banner__text">
-          You're offline — showing saved content. Changes will sync when you reconnect.
+          You're offline — showing saved content.
           @if (pendingCount() > 0) {
             <strong class="assurance-offline-banner__pending">
-              ({{ pendingCount() }} update{{ pendingCount() === 1 ? '' : 's' }} pending)
+              {{ pendingCount() }} update{{ pendingCount() === 1 ? '' : 's' }} will sync when you
+              reconnect.
             </strong>
+          } @else {
+            Reconnect to save quiz answers and lesson progress.
           }
         </span>
       </div>

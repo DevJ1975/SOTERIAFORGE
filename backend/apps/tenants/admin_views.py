@@ -19,11 +19,13 @@ from apps.accounts import tokens
 from apps.accounts.emails import send_link_email
 from apps.accounts.models import Member, OneTimeToken, Role
 from apps.accounts.permissions import IsActiveMember
+from apps.accounts.services import invite_link
 from apps.audit.models import record
 from apps.gamification.badges import ensure_default_badges
 
-from .library import LIBRARY_TENANT_ID
+from .library import LIBRARY_TENANT_ID, PUBLIC_TENANT_ID
 from .models import Tenant, tenant_slug
+from .modules import MODULE_KEYS, MODULES, default_modules, normalize
 
 log = logging.getLogger(__name__)
 
@@ -90,8 +92,34 @@ class TenantSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Tenant
-        fields = ["id", "name", "status", "plan", "customDomain", "branding", "createdAt"]
+        fields = [
+            "id",
+            "name",
+            "status",
+            "plan",
+            "customDomain",
+            "branding",
+            "modules",
+            "createdAt",
+        ]
         read_only_fields = fields
+
+
+class TenantModuleSerializer(serializers.Serializer):
+    key = serializers.CharField()
+    label = serializers.CharField()
+    description = serializers.CharField()
+    required = serializers.BooleanField()
+
+
+class ModuleCatalogView(APIView):
+    """The modules a superadmin can switch on for a tenant."""
+
+    permission_classes = [IsActiveMember]
+
+    @extend_schema(responses=TenantModuleSerializer(many=True))
+    def get(self, request):
+        return Response(TenantModuleSerializer(MODULES, many=True).data)
 
 
 class TenantBrandingUpdateView(APIView):
@@ -127,8 +155,25 @@ class SuperadminView(APIView):
 # `staging` is the staging environment's root (staging.<root>). Mirrors
 # RESERVED_SUBDOMAINS in libs/shared/src/lib/constants.ts.
 RESERVED_TENANT_IDS = frozenset(
-    {"www", "app", "admin", "api", "static", "assets", "staging", "content", LIBRARY_TENANT_ID}
+    {
+        "www",
+        "app",
+        "admin",
+        "api",
+        "static",
+        "assets",
+        "staging",
+        "content",
+        LIBRARY_TENANT_ID,
+        PUBLIC_TENANT_ID,
+    }
 )
+
+
+def _modules_field(**kw):
+    return serializers.ListField(
+        child=serializers.ChoiceField(choices=MODULE_KEYS), allow_empty=True, **kw
+    )
 
 
 class ProvisionSerializer(serializers.Serializer):
@@ -136,6 +181,9 @@ class ProvisionSerializer(serializers.Serializer):
     name = serializers.CharField(max_length=200)
     plan = serializers.CharField(max_length=50, default="starter")
     adminEmail = serializers.EmailField(required=False)
+    adminName = serializers.CharField(max_length=200, required=False, allow_blank=True)
+    # Switched-on modules; every module when left out. Courses are always on.
+    modules = _modules_field(required=False)
 
     def validate_id(self, value):
         if value in RESERVED_TENANT_IDS:
@@ -148,6 +196,16 @@ class TenantUpdateSerializer(serializers.Serializer):
     plan = serializers.CharField(max_length=50, required=False)
     status = serializers.ChoiceField(choices=Tenant.Status.choices, required=False)
     customDomain = serializers.CharField(max_length=253, required=False, allow_blank=True)
+    modules = _modules_field(required=False)
+
+
+class ProvisionResultSerializer(TenantSerializer):
+    # The link the admin's invite email carries, so it can be passed on by hand.
+    inviteLink = serializers.CharField(required=False)
+
+    class Meta(TenantSerializer.Meta):
+        fields = [*TenantSerializer.Meta.fields, "inviteLink"]
+        read_only_fields = fields
 
 
 class TenantListView(SuperadminView):
@@ -159,7 +217,7 @@ class TenantListView(SuperadminView):
             TenantSerializer(Tenant.objects.exclude(pk=LIBRARY_TENANT_ID), many=True).data
         )
 
-    @extend_schema(request=ProvisionSerializer, responses={201: TenantSerializer})
+    @extend_schema(request=ProvisionSerializer, responses={201: ProvisionResultSerializer})
     def post(self, request):
         body = ProvisionSerializer(data=request.data)
         body.is_valid(raise_exception=True)
@@ -173,8 +231,15 @@ class TenantListView(SuperadminView):
                 plan=data["plan"],
                 status=Tenant.Status.ACTIVE,
                 branding={"colors": {}},
+                modules=normalize(data["modules"]) if "modules" in data else default_modules(),
             )
-            record(action="tenant.provisioned", actor=request.user, tenant=tenant, target=tenant)
+            record(
+                action="tenant.provisioned",
+                actor=request.user,
+                tenant=tenant,
+                target=tenant,
+                modules=tenant.modules,
+            )
             ensure_default_badges(tenant)
             admin, raw = None, None
             if data.get("adminEmail"):
@@ -183,6 +248,7 @@ class TenantListView(SuperadminView):
                         admin = Member.objects.create(
                             tenant=tenant,
                             email=data["adminEmail"],
+                            display_name=data.get("adminName", ""),
                             role=Role.TENANT_ADMIN,
                             status=Member.Status.INVITED,
                         )
@@ -196,12 +262,14 @@ class TenantListView(SuperadminView):
                     target=admin,
                     role=admin.role,
                 )
+        result = TenantSerializer(tenant).data
         if admin is not None:
             try:
                 send_link_email(admin, OneTimeToken.Purpose.INVITE, raw)
             except Exception:  # they can ask for a new link from the sign-in page
                 log.exception("Could not send invite email")
-        return Response(TenantSerializer(tenant).data, status=status.HTTP_201_CREATED)
+            result["inviteLink"] = invite_link(admin, raw)
+        return Response(result, status=status.HTTP_201_CREATED)
 
 
 class TenantDetailView(SuperadminView):
@@ -220,6 +288,13 @@ class TenantDetailView(SuperadminView):
             "status": "status",
             "customDomain": "custom_domain",
         }
+        if "modules" in data:
+            data["modules"] = normalize(data["modules"])
+        if tenant_id == PUBLIC_TENANT_ID and data.get("status", Tenant.Status.ACTIVE) != (
+            Tenant.Status.ACTIVE
+        ):
+            raise ValidationError({"status": ["The public academy tenant stays active."]})
+        fields["modules"] = "modules"
         with transaction.atomic():
             tenant = get_object_or_404(Tenant.objects.select_for_update(), pk=tenant_id)
             changed = {}

@@ -35,6 +35,7 @@ def _member(m: Member) -> dict:
     return {
         "id": str(m.id),
         "email": m.email,
+        "username": m.username,
         "displayName": m.display_name,
         "role": m.role,
         "status": m.status,
@@ -204,7 +205,7 @@ def register(server: MCPServer) -> None:
                     {
                         "at": e.created_at.isoformat(),
                         "action": e.action,
-                        "actor": e.actor.email if e.actor else None,
+                        "actor": e.actor.email or e.actor.username if e.actor else None,
                         "target": f"{e.target_type}:{e.target_id}" if e.target_type else None,
                         "details": e.details,
                     }

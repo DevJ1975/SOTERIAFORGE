@@ -22,6 +22,14 @@ def django_db_setup(django_db_setup, django_db_blocker):
 
 
 @pytest.fixture(autouse=True)
+def clear_throttles():
+    """Rate-limit counters live in the cache; start every test with none."""
+    from django.core.cache import cache
+
+    cache.clear()
+
+
+@pytest.fixture(autouse=True)
 def rls_bypass(request):
     """Fixtures and assertions see every tenant; RlsMiddleware scopes each request.
 
