@@ -46,10 +46,18 @@ export function environmentFile(app, env) {
   if (!/^https?:\/\//.test(apiBaseUrl)) {
     throw new Error(`FORGE_API_BASE_URL must start with https:// (got "${apiBaseUrl}")`);
   }
+  const sentryDsn = clean(env.FORGE_SENTRY_DSN);
+  if (sentryDsn && !/^https:\/\/[^@/\s]+@[^/\s]+\/\d+$/.test(sentryDsn)) {
+    throw new Error('FORGE_SENTRY_DSN must look like https://<key>@<host>/<project id>');
+  }
+  const name = clean(env.FORGE_ENVIRONMENT);
   const environment = {
     production: true,
     apiBaseUrl: apiBaseUrl.replace(/\/+$/, ''),
     rootDomain,
+    // A Sentry DSN is public by design: it can only submit events.
+    ...(sentryDsn ? { sentryDsn } : {}),
+    ...(name ? { name } : {}),
   };
   return {
     file,

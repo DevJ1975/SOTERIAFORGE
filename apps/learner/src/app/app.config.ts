@@ -7,7 +7,12 @@ import { definePreset } from '@primeng/themes';
 import Aura from '@primeng/themes/aura';
 import { ASSURANCE_ENV, forgeApiInterceptor, provideForgeApi } from '@assurance/auth';
 import { AUTH_BRAND_LOGO } from '@assurance/auth-ui';
-import { FORGE_PRIMENG_OPTIONS, FORGE_PRIMENG_TOKENS, provideObservability } from '@assurance/ui';
+import {
+  FORGE_PRIMENG_OPTIONS,
+  FORGE_PRIMENG_TOKENS,
+  provideObservability,
+  sentryTelemetrySink,
+} from '@assurance/ui';
 import { provideForgeTransloco } from '@assurance/ui';
 import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
 import { provideTenantTheme } from '@assurance/tenant';
@@ -18,7 +23,14 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(appRoutes, withComponentInputBinding()),
-    provideObservability(),
+    // Errors go to Sentry when the build sets FORGE_SENTRY_DSN; otherwise the console.
+    provideObservability(
+      sentryTelemetrySink(
+        environment.sentryDsn
+          ? { dsn: environment.sentryDsn, environment: environment.name, app: 'learner' }
+          : null,
+      ),
+    ),
     // Forge API (Django): the interceptor adds the access token + tenant.
     provideHttpClient(withFetch(), withInterceptors([forgeApiInterceptor])),
     provideForgeApi(),
