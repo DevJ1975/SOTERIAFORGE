@@ -6,6 +6,8 @@ import { LearningApi, type ApiCourseOutline, type ApiLesson } from '@assurance/l
 import { LessonComponent } from './lesson.component';
 import { ManagedScormPlayerComponent, StandardsApi } from '@assurance/standards';
 import { By } from '@angular/platform-browser';
+import { HttpErrorResponse } from '@angular/common/http';
+import { CompletionOutbox } from '../../services/completion-outbox.service';
 
 function lesson(over: Partial<ApiLesson> = {}): ApiLesson {
   return {
@@ -185,10 +187,44 @@ describe('LessonComponent', () => {
       b.textContent?.includes('Mark as complete'),
     ) as HTMLButtonElement;
     btn.click();
-    await fixture.whenStable();
+    await new Promise((r) => setTimeout(r)); // the outbox adds an async hop
     fixture.detectChanges();
     expect(api.complete).toHaveBeenCalledWith('l2');
     expect(el().textContent).toContain('Course progress: 66%');
+  });
+
+  it('saves the completion on the device when the API is unreachable', async () => {
+    api.lesson.mockResolvedValue(lesson());
+    api.complete.mockImplementation(async () => {
+      throw new HttpErrorResponse({ status: 0 });
+    });
+    await create();
+    const btn = Array.from(el().querySelectorAll('button')).find((b) =>
+      b.textContent?.includes('Mark as complete'),
+    ) as HTMLButtonElement;
+    btn.click();
+    await new Promise((r) => setTimeout(r)); // the outbox adds an async hop
+    fixture.detectChanges();
+    expect(el().textContent).toContain('Saved on this device');
+    expect(el().textContent).not.toContain('Mark as complete');
+    expect(el().querySelector('.ls__error')).toBeNull();
+    expect(TestBed.inject(CompletionOutbox).pendingCount()).toBe(1);
+  });
+
+  it('still shows an error when the server refuses the completion', async () => {
+    api.lesson.mockResolvedValue(lesson());
+    api.complete.mockImplementation(async () => {
+      throw new HttpErrorResponse({ status: 409, error: { detail: 'Finish the quiz.' } });
+    });
+    await create();
+    const btn = Array.from(el().querySelectorAll('button')).find((b) =>
+      b.textContent?.includes('Mark as complete'),
+    ) as HTMLButtonElement;
+    btn.click();
+    await new Promise((r) => setTimeout(r)); // the outbox adds an async hop
+    fixture.detectChanges();
+    expect(el().querySelector('.ls__error')?.textContent).toContain('Finish the quiz.');
+    expect(TestBed.inject(CompletionOutbox).pendingCount()).toBe(0);
   });
 
   it('hides Mark as complete when the lesson has a quiz', async () => {

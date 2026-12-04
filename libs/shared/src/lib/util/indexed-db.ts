@@ -2,8 +2,8 @@
  * Tiny, dependency-free IndexedDB key/value wrapper.
  *
  * Why hand-rolled: the workspace forbids adding npm dependencies (so no `idb`),
- * and the offline features (xAPI queue — MO-05; quiz drafts + submission outbox
- * — MO-08) only need a simple keyed store with promise ergonomics.
+ * and the offline features (today only the download manifests in `player`) need
+ * just a simple keyed store with promise ergonomics.
  *
  * Placement: this lives in `@assurance/shared` (`type:util`) so the three
  * `type:feature` libraries that need durable offline storage — `standards`,
@@ -60,9 +60,8 @@ function requestToPromise<T>(req: IDBRequest<T>): Promise<T> {
  * AND the same complete `allStores` list; if one instance opens the shared
  * database first declaring only its own store, the siblings are silently never
  * created and their transactions throw `NotFoundError` at runtime (a bug unit
- * tests miss, since each test uses a fresh database). The offline features here —
- * xAPI queue, quiz outbox, quiz drafts, completion outbox, downloads — each use a
- * dedicated database for exactly this reason.
+ * tests miss, since each test uses a fresh database). Each offline feature should
+ * use a dedicated database for exactly this reason.
  */
 export class IndexedDbStore<V = unknown> {
   private dbPromise: Promise<IDBDatabase> | null = null;
