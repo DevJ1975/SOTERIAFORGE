@@ -5011,6 +5011,14 @@
                 "description": "The simulator scenario a `cmi5` / `unity` lesson is scored against.\n\nThe body is a forge-sim scenario (rust/README.md). Launches already under way keep\nthe scenario they started with.",
                 "parameters": [
                     {
+                        "in": "query",
+                        "name": "full",
+                        "schema": {
+                            "type": "boolean"
+                        },
+                        "description": "Wrap the scenario as {scenario, presentation}, the shape PUT takes."
+                    },
+                    {
                         "in": "path",
                         "name": "lesson_id",
                         "schema": {

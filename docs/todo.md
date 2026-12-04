@@ -72,7 +72,7 @@ is authored by Claude through MCP (see `docs/forge-mcp.md`).
 
 ### 2. Frontend
 
-- [ ] Admin lesson editor: a transcript field.
+- [x] Admin lesson editor: a transcript field.
 - [ ] `OfflineXapiQueue` (libs/standards) has no sender and nothing enqueues to it. The
       server writes its own xAPI statements on completion, so a client ingest endpoint
       would let clients assert completions. Remove the queue and point the offline banner
@@ -87,8 +87,8 @@ is authored by Claude through MCP (see `docs/forge-mcp.md`).
 - [ ] See `docs/unity-games-plan.md` for what each phase still lacks. Next: the Phase 0
       spikes (forge-sim linked into iOS, Android and WebGL players), the forge-sim wheel
       in the API image, and a WebGL run of the drill against a lesson with a scenario.
-- [ ] Admin lesson editor: attach a simulator scenario
-      (`PUT /api/standards/lessons/{id}/scenario` exists; no UI yet).
+- [x] Admin lesson editor: attach a simulator scenario (JSON editor on saved cmi5 and
+      Unity lessons; keeps the presentation via `GET …/scenario?full=1`).
 
 ### 4. Housekeeping
 

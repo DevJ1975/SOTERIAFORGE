@@ -64,10 +64,21 @@ export interface LessonInput {
   xpReward?: number;
   frameworkTags?: string[];
   keyPoints?: KeyPoint[];
+  /** Narration script or transcript (plain text or Markdown), up to 100,000 characters. */
+  transcript?: string;
   quizId?: string | null;
 }
 
 export type LessonUpdate = Partial<LessonInput>;
+
+/**
+ * A forge-sim scenario as `PUT /api/standards/lessons/{id}/scenario` stores it, with the
+ * optional presentation (labels) the data-driven player shows. See rust/README.md.
+ */
+export interface LessonScenario {
+  scenario: Record<string, unknown>;
+  presentation: Record<string, unknown> | null;
+}
 
 export interface ApiQuiz {
   id: string;
@@ -240,6 +251,37 @@ export class AuthoringApi {
   /** Persist a new ordering of lessons within one module (ids in the desired order). */
   async reorderLessons(orderedIds: string[]): Promise<void> {
     await Promise.all(orderedIds.map((id, order) => this.updateLesson(id, { order })));
+  }
+
+  // --- simulator scenarios (cmi5 / Unity lessons) --------------------------
+
+  private scenarioUrl(lessonId: string): string {
+    return this.url(`standards/lessons/${lessonId}/scenario`);
+  }
+
+  /** The lesson's simulator scenario, or null when none is attached. */
+  async lessonScenario(lessonId: string): Promise<LessonScenario | null> {
+    try {
+      return await firstValueFrom(
+        this.http.get<LessonScenario>(this.scenarioUrl(lessonId), { params: { full: '1' } }),
+      );
+    } catch (err) {
+      if (err instanceof HttpErrorResponse && err.status === 404) return null;
+      throw err;
+    }
+  }
+
+  /**
+   * Attach or replace the scenario. The server validates it (400) and refuses lessons
+   * that aren't cmi5 or Unity (409). Launches already under way keep their scenario.
+   */
+  async saveLessonScenario(lessonId: string, value: LessonScenario): Promise<void> {
+    const body = value.presentation ? value : value.scenario;
+    await firstValueFrom(this.http.put(this.scenarioUrl(lessonId), body));
+  }
+
+  async removeLessonScenario(lessonId: string): Promise<void> {
+    await firstValueFrom(this.http.delete(this.scenarioUrl(lessonId)));
   }
 
   // --- quizzes -------------------------------------------------------------
