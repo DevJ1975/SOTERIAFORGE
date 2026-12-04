@@ -44,6 +44,44 @@ describe('AuthoringApi', () => {
     await updated;
   });
 
+  it('reads a lesson scenario with its presentation, and null when none is attached', async () => {
+    setup();
+    const url = `${base}/api/standards/lessons/l1/scenario?full=1`;
+    const found = api.lessonScenario('l1');
+    const get = http.expectOne(url);
+    expect(get.request.method).toBe('GET');
+    get.flush({ scenario: { id: 's' }, presentation: null });
+    expect(await found).toEqual({ scenario: { id: 's' }, presentation: null });
+
+    const missing = api.lessonScenario('l1');
+    http.expectOne(url).flush({ detail: 'Not found.' }, { status: 404, statusText: 'Not Found' });
+    expect(await missing).toBeNull();
+  });
+
+  it('saves a bare scenario, or the wrapper when it has a presentation, and removes it', async () => {
+    setup();
+    const url = `${base}/api/standards/lessons/l1/scenario`;
+    const bare = api.saveLessonScenario('l1', { scenario: { id: 's' }, presentation: null });
+    const a = http.expectOne(url);
+    expect(a.request.method).toBe('PUT');
+    expect(a.request.body).toEqual({ id: 's' });
+    a.flush({});
+    await bare;
+
+    const shown = { en: { steps: {} } };
+    const wrapped = api.saveLessonScenario('l1', { scenario: { id: 's' }, presentation: shown });
+    const b = http.expectOne(url);
+    expect(b.request.body).toEqual({ scenario: { id: 's' }, presentation: shown });
+    b.flush({});
+    await wrapped;
+
+    const removed = api.removeLessonScenario('l1');
+    const c = http.expectOne(url);
+    expect(c.request.method).toBe('DELETE');
+    c.flush(null, { status: 204, statusText: 'No Content' });
+    await removed;
+  });
+
   it('publishes and unpublishes through the status field only', async () => {
     setup();
     const published = api.publish('c1');

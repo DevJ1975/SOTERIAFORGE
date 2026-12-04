@@ -10,7 +10,7 @@ import json
 from django.db import transaction
 from django.shortcuts import get_object_or_404
 from drf_spectacular.types import OpenApiTypes
-from drf_spectacular.utils import extend_schema
+from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import authentication, exceptions, serializers
 from rest_framework.exceptions import ValidationError
 from rest_framework.permissions import BasePermission
@@ -115,9 +115,21 @@ class ScenarioView(StaffView):
     def _lesson(self, request, lesson_id) -> Lesson:
         return get_object_or_404(Lesson, tenant=acting_tenant(request), pk=lesson_id)
 
-    @extend_schema(responses=OpenApiTypes.OBJECT)
+    @extend_schema(
+        parameters=[
+            OpenApiParameter(
+                "full",
+                bool,
+                description="Wrap the scenario as {scenario, presentation}, the shape PUT takes.",
+            )
+        ],
+        responses=OpenApiTypes.OBJECT,
+    )
     def get(self, request, lesson_id):
         scenario = get_object_or_404(Scenario, lesson=self._lesson(request, lesson_id))
+        # The admin editor asks for both, so saving the scenario back keeps its labels.
+        if request.query_params.get("full") in {"1", "true"}:
+            return Response({"scenario": scenario.data, "presentation": scenario.presentation})
         return Response(scenario.data)
 
     @extend_schema(request=OpenApiTypes.OBJECT, responses=OpenApiTypes.OBJECT)
