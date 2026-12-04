@@ -4,6 +4,11 @@
     "signOut": "Cerrar sesión",
     "email": "Correo electrónico",
     "password": "Contraseña",
+    "signInWith": "Iniciar sesión con",
+    "usernameAndPin": "Usuario y PIN",
+    "username": "Usuario",
+    "pin": "PIN",
+    "forgotPin": "¿Olvidaste tu PIN? Pide a tu supervisor o administrador de formación que lo restablezca.",
     "forgotPassword": "¿Olvidaste tu contraseña?",
     "resetPassword": "Restablecer contraseña",
     "sendResetLink": "Enviar enlace de restablecimiento",
@@ -24,7 +29,8 @@
       "network": "Error de red. Comprueba tu conexión e inténtalo de nuevo.",
       "generic": "Algo salió mal. Inténtalo de nuevo.",
       "invalidLink": "Este enlace no es válido o ha caducado. Solicita uno nuevo.",
-      "passwordsDontMatch": "Las contraseñas no coinciden."
+      "passwordsDontMatch": "Las contraseñas no coinciden.",
+      "invalidPin": "Usuario o PIN no válidos."
     },
     "chooseNewPassword": "Elige una nueva contraseña",
     "acceptInvite": "Configura tu cuenta",

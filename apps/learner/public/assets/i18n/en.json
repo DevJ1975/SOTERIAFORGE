@@ -4,6 +4,11 @@
     "signOut": "Sign out",
     "email": "Email",
     "password": "Password",
+    "signInWith": "Sign in with",
+    "usernameAndPin": "Username & PIN",
+    "username": "Username",
+    "pin": "PIN",
+    "forgotPin": "Forgot your PIN? Ask your supervisor or training admin to reset it.",
     "forgotPassword": "Forgot password?",
     "resetPassword": "Reset password",
     "sendResetLink": "Send reset link",
@@ -24,7 +29,8 @@
       "network": "Network error. Check your connection and try again.",
       "generic": "Something went wrong. Please try again.",
       "invalidLink": "This link is invalid or has expired. Request a new one.",
-      "passwordsDontMatch": "The passwords don't match."
+      "passwordsDontMatch": "The passwords don't match.",
+      "invalidPin": "Invalid username or PIN."
     },
     "chooseNewPassword": "Choose a new password",
     "acceptInvite": "Set up your account",

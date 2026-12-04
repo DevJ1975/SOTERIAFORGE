@@ -130,6 +130,35 @@ describe('AuthService', () => {
     expect(auth.isAuthenticated()).toBe(false);
   });
 
+  it('signs in with a username and PIN, scoped to the host tenant', async () => {
+    replies = {
+      ...signInReplies(),
+      '/api/auth/pin': { body: { access: 'tok-1', expiresIn: 900 } },
+    };
+    const auth = service();
+    await auth.ready();
+    await auth.signInWithPin('  E1042 ', '4826');
+
+    const pin = calls.find((c) => c.url.endsWith('/api/auth/pin'))!;
+    expect(pin.init?.credentials).toBe('include');
+    expect(JSON.parse(pin.init?.body as string)).toEqual({
+      username: 'E1042',
+      pin: '4826',
+      tenant: 'acme',
+    });
+    expect(auth.isAuthenticated()).toBe(true);
+  });
+
+  it('maps a 401 from PIN sign-in to auth/invalid-credential', async () => {
+    replies = { ...signInReplies(), '/api/auth/pin': { status: 401, body: { detail: 'no' } } };
+    const auth = service();
+    await auth.ready();
+    await expect(auth.signInWithPin('e1042', '0000')).rejects.toMatchObject({
+      code: 'auth/invalid-credential',
+    });
+    expect(auth.isAuthenticated()).toBe(false);
+  });
+
   it('reports a network failure as auth/network-request-failed', async () => {
     replies = signInReplies();
     const auth = service();
