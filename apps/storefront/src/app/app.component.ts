@@ -43,6 +43,8 @@ import { requestAccessHref } from './core/catalog-data';
     <footer class="store-footer">
       <span>© {{ year }} Soteria Forge</span>
       <span>Powered by Trainovation Technologies, LLC</span>
+      <a routerLink="/privacy">Privacy</a>
+      <a routerLink="/terms">Terms</a>
     </footer>
   `,
   styles: [
@@ -136,6 +138,9 @@ import { requestAccessHref } from './core/catalog-data';
         padding: clamp(1.5rem, 5vw, 2rem) 1.5rem;
         opacity: 0.7;
         text-align: center;
+      }
+      .store-footer a {
+        color: inherit;
       }
     `,
   ],

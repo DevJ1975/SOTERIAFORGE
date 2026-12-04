@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { axe, toHaveNoViolations } from 'jest-axe';
+import { ASSURANCE_ENV } from '@assurance/auth';
 import { AUTH_BRAND_LOGO, AuthShellComponent } from './auth-shell.component';
 
 expect.extend(toHaveNoViolations);
@@ -34,5 +35,21 @@ describe('AuthShellComponent', () => {
     expect(img.getAttribute('src')).toBe('assets/forge/logo/x.svg');
     expect(img.alt).toBe('Soteria Forge');
     expect(await axe(el)).toHaveNoViolations();
+  });
+
+  it('links the privacy policy and terms on the platform site', async () => {
+    TestBed.configureTestingModule({
+      imports: [AuthShellComponent],
+      providers: [{ provide: ASSURANCE_ENV, useValue: { rootDomain: 'soteriaforge.com' } }],
+    });
+    const el = render();
+    const links = Array.from(el.querySelectorAll('nav a')).map((a) => a.getAttribute('href'));
+    expect(links).toEqual(['https://soteriaforge.com/privacy', 'https://soteriaforge.com/terms']);
+    expect(await axe(el)).toHaveNoViolations();
+  });
+
+  it('has no legal links without a real root domain', () => {
+    TestBed.configureTestingModule({ imports: [AuthShellComponent] });
+    expect(render().querySelector('nav')).toBeNull();
   });
 });

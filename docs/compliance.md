@@ -15,20 +15,36 @@ Implemented as server-authoritative API endpoints (audit-logged):
 
 **Export** returns the subject's member profile (including the PIN sign-in username
 and whether a PIN is set, never the PIN), enrollments, lesson progress,
-knowledge-check answers, quiz attempts, XP, activity days, crews, and public-program
-sign-ups (company name, phone, seats) and class seats as JSON. It does
-not yet include coach exchanges, practical evaluations, badge awards, Engage
-attendance/responses/huddle notes, xAPI/cmi5 statements, or audit entries about the
-member.
+knowledge-check answers, quiz attempts, XP, activity days, crews, public-program
+sign-ups (company name, phone, seats) and class seats, badge awards, practical
+evaluations where they were the operator (skills, result, notes, evaluator name),
+live-class attendance and answers, their coach questions and answers, and the AI apps
+connected through MCP, as JSON. It does not include Engage huddle notes (shared crew
+text, not attributable to one person), xAPI/cmi5 statements, or audit entries about the
+member; those are provided on request from the database.
 
 **Erasure** replaces the email and display name, clears the password, the PIN-sign-in
 username and PIN hash, and the phone number on their public-program sign-ups,
-deactivates the account, revokes refresh and one-time tokens, and blanks free-text knowledge-check and
-quiz responses. Non-identifying aggregates (XP, completion counts) are kept for tenant
-analytics. It does not yet remove: the MCP shadow `auth.User` (which holds the email),
-OAuth grants/tokens, coach exchanges, practical-evaluation notes, Engage huddle notes,
-attendance and responses, xAPI/cmi5 statements (pseudonymous by member ID), bucket
-files the member uploaded, or copies in backups and at processors.
+deactivates the account, revokes refresh and one-time tokens, blanks free-text
+knowledge-check and quiz responses, deletes their coach questions and answers, and
+deletes their MCP shadow `auth.User` rows, which also deletes their OAuth grants and
+access and refresh tokens. Non-identifying aggregates (XP, completion counts) are kept
+for tenant analytics.
+
+Kept on purpose:
+
+- **Practical evaluations** (forklift operator certifications) are records the
+  employer must keep under OSHA 29 CFR 1910.178(l)(6). They are kept and tied to the
+  now-anonymous member, under the legal-obligation exception.
+- **Live-class attendance and answers** are kept as training records, linked only to
+  the anonymous member.
+- **Engage huddle notes** are shared crew text; they are not removed.
+- **xAPI/cmi5 statements** are pseudonymous (member ID, no name or email) and kept.
+- **Bucket files** are course content uploaded by staff, not learner data.
+- **Backups** keep erased data until they expire; processors delete per their terms.
+
+Coach rows are found by an HMAC of `DJANGO_SECRET_KEY`. Rotating that key orphans
+older rows from erasure until `purge_coach_log` removes them.
 
 > Erasure is irreversible and requires `confirm: true`. Per the working
 > agreement, destructive operations are never run without explicit confirmation.

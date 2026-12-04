@@ -48,3 +48,25 @@ test('storefront takes only the root domain and keeps its own type', () => {
     contactEmail: 'hello@soteriaforge.com',
   });
 });
+
+test('adds the Sentry DSN and environment name when set', () => {
+  const result = environmentFile('learner', {
+    FORGE_API_BASE_URL: 'https://api.soteriaforge.com',
+    FORGE_SENTRY_DSN: ' https://abc@o1.ingest.us.sentry.io/456 ',
+    FORGE_ENVIRONMENT: 'production',
+  });
+  const env = parse(result.contents);
+  assert.equal(env.sentryDsn, 'https://abc@o1.ingest.us.sentry.io/456');
+  assert.equal(env.name, 'production');
+});
+
+test('rejects a malformed Sentry DSN', () => {
+  assert.throws(
+    () =>
+      environmentFile('learner', {
+        FORGE_API_BASE_URL: 'https://api.soteriaforge.com',
+        FORGE_SENTRY_DSN: 'not-a-dsn',
+      }),
+    /FORGE_SENTRY_DSN/,
+  );
+});

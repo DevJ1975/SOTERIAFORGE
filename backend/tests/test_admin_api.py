@@ -113,6 +113,42 @@ def test_erasure_is_superadmin_only_and_needs_confirmation(people, superadmin):
     assert AuditEntry.objects.filter(action="data.erasure").exists()
 
 
+def test_erasure_removes_coach_log_and_mcp_access_and_export_lists_them(people, superadmin):
+    from django.contrib.auth import get_user_model
+    from oauth2_provider.models import get_access_token_model
+
+    from apps.coach.models import Exchange
+    from apps.coach.views import pseudonym
+    from tests.mcp_harness import oauth_token
+
+    learner = people["learner"]
+    tenant = learner.tenant
+    course = Course.objects.create(tenant=tenant, title="C")
+    Exchange.objects.create(
+        tenant=tenant, course=course, learner=pseudonym(learner, tenant), question="q", answer="a"
+    )
+    other = Exchange.objects.create(
+        tenant=tenant,
+        course=course,
+        learner=pseudonym(people["instructor"], tenant),
+        question="q2",
+        answer="a2",
+    )
+    oauth_token(learner, tenant)
+
+    export = as_("marcus").get(f"/api/members/{learner.pk}/export").json()
+    assert [e["question"] for e in export["coachQuestions"]] == ["q"]
+    assert len(export["connectedApps"]) == 1
+    for key in ("badgeAwards", "practicalEvaluations", "liveClassAttendance", "liveClassResponses"):
+        assert export[key] == []
+
+    url = f"/api/members/{learner.pk}/erase"
+    assert root().post(url, {"confirm": True}, format="json").status_code == 204
+    assert list(Exchange.objects.values_list("pk", flat=True)) == [other.pk]
+    assert not get_user_model().objects.filter(username__startswith=f"mcp:{learner.pk}:").exists()
+    assert not get_access_token_model().objects.exists()
+
+
 # --- branding and tenants --------------------------------------------------
 def test_branding_update_validates_and_is_limited_to_own_tenant_admins(people, acme):
     admin = as_("jamil")
