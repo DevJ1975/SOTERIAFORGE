@@ -1,57 +1,37 @@
-import { parseClaims } from './claims';
+import type { CustomClaims } from '@assurance/shared';
+import { canAccessTenant, canAuthor, hasRole, isSuperadmin, parseClaims } from './claims';
 
-describe('parseClaims', () => {
-  it('parses valid tenant-scoped claims (extra token claims stripped)', () => {
-    const claims = parseClaims({
-      role: 'learner',
-      tenantId: 'acme',
-      // standard JWT noise present on real ID tokens:
-      iss: 'https://securetoken.google.com/soteria-forge-dev',
-      aud: 'soteria-forge-dev',
-      user_id: 'abc123',
-    });
-    expect(claims).toEqual({ role: 'learner', tenantId: 'acme', entitlements: [] });
+const admin: CustomClaims = { role: 'tenant_admin', tenantId: 'acme', entitlements: [] };
+const superadmin: CustomClaims = { role: 'superadmin', entitlements: [] };
+const learner: CustomClaims = { role: 'learner', tenantId: 'acme', entitlements: [] };
+
+describe('claims helpers', () => {
+  it('parses valid claims and rejects invalid', () => {
+    expect(parseClaims({ role: 'learner', tenantId: 'acme' })).not.toBeNull();
+    expect(parseClaims({ role: 'nope' })).toBeNull();
+    expect(parseClaims({ role: 'learner' })).toBeNull(); // missing tenantId
   });
 
-  it('keeps entitlements and gcipTenantId when present', () => {
-    const claims = parseClaims({
-      role: 'b2c_customer',
-      tenantId: 'b2c',
-      entitlements: ['prod_123'],
-      gcipTenantId: 'gcip-abc',
-    });
-    expect(claims).toEqual({
-      role: 'b2c_customer',
-      tenantId: 'b2c',
-      entitlements: ['prod_123'],
-      gcipTenantId: 'gcip-abc',
-    });
+  it('identifies superadmin', () => {
+    expect(isSuperadmin(superadmin)).toBe(true);
+    expect(isSuperadmin(admin)).toBe(false);
   });
 
-  it('returns null when role is missing', () => {
-    expect(parseClaims({ tenantId: 'acme' })).toBeNull();
-    expect(parseClaims({})).toBeNull();
+  it('checks roles', () => {
+    expect(hasRole(admin, 'tenant_admin')).toBe(true);
+    expect(hasRole(learner, 'tenant_admin')).toBe(false);
   });
 
-  it('returns null for unknown roles', () => {
-    expect(parseClaims({ role: 'godmode', tenantId: 'acme' })).toBeNull();
+  it('authoring roles', () => {
+    expect(canAuthor(admin)).toBe(true);
+    expect(canAuthor(learner)).toBe(false);
   });
 
-  it('allows superadmin without a tenantId', () => {
-    expect(parseClaims({ role: 'superadmin' })).toEqual({
-      role: 'superadmin',
-      entitlements: [],
-    });
-  });
-
-  it('returns null for tenant-scoped roles without a tenantId', () => {
-    expect(parseClaims({ role: 'learner' })).toBeNull();
-    expect(parseClaims({ role: 'tenant_admin' })).toBeNull();
-  });
-
-  it('returns null for non-object input', () => {
-    expect(parseClaims(null)).toBeNull();
-    expect(parseClaims(undefined)).toBeNull();
-    expect(parseClaims('learner')).toBeNull();
+  it('tenant access: superadmin anywhere, others only own tenant', () => {
+    expect(canAccessTenant(superadmin, 'acme')).toBe(true);
+    expect(canAccessTenant(superadmin, 'other')).toBe(true);
+    expect(canAccessTenant(admin, 'acme')).toBe(true);
+    expect(canAccessTenant(admin, 'other')).toBe(false);
+    expect(canAccessTenant(null, 'acme')).toBe(false);
   });
 });

@@ -1,0 +1,10 @@
+.venv
+**/node_modules
+.env
+.env.*
+!.env.example
+**/__pycache__
+staticfiles
+.pytest_cache
+.ruff_cache
+openapi.yaml

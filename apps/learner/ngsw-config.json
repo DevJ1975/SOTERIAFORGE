@@ -6,7 +6,14 @@
       "name": "app",
       "installMode": "prefetch",
       "resources": {
-        "files": ["/favicon.ico", "/index.html", "/manifest.webmanifest", "/*.css", "/*.js"]
+        "files": [
+          "/favicon.ico",
+          "/index.html",
+          "/manifest.webmanifest",
+          "/*.css",
+          "/*.js",
+          "!/component-view.es.min-*.js"
+        ]
       }
     },
     {
@@ -14,13 +21,51 @@
       "installMode": "lazy",
       "updateMode": "prefetch",
       "resources": {
-        "files": [
-          "/media/**",
-          "/brand/**",
-          "/*.(eot|svg|cur|jpg|jpeg|png|apng|webp|avif|gif|otf|ttf|woff|woff2|ico)"
-        ]
+        "files": ["/assets/**", "/*.(svg|png|jpg|jpeg|woff2)"]
       }
     }
   ],
-  "navigationUrls": ["/**", "!/__/**", "!/**/*.*"]
+  "dataGroups": [
+    {
+      "name": "api-catalog",
+      "urls": ["/api/catalog/**", "/api/courses/**"],
+      "cacheConfig": {
+        "strategy": "performance",
+        "maxSize": 100,
+        "maxAge": "1d",
+        "timeout": "5s"
+      }
+    },
+    {
+      "name": "api-dynamic",
+      "urls": ["/api/**", "/**/*cloudfunctions.net/**", "/**/run.app/**"],
+      "cacheConfig": {
+        "strategy": "freshness",
+        "maxSize": 100,
+        "maxAge": "1h",
+        "timeout": "5s"
+      }
+    },
+    {
+      "name": "content-media",
+      "urls": [
+        "/**/*.mp4",
+        "/**/*.webm",
+        "/**/*.png",
+        "/**/*.jpg",
+        "/**/*.jpeg",
+        "/**/*.gif",
+        "/**/*.svg",
+        "/**/*.woff2",
+        "/**/*.woff",
+        "/**/*.ttf"
+      ],
+      "cacheConfig": {
+        "strategy": "performance",
+        "maxSize": 50,
+        "maxAge": "7d",
+        "timeout": "10s"
+      }
+    }
+  ]
 }

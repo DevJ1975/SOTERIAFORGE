@@ -1,2 +1,47 @@
-/* Global styles: Adobe Spectrum tokens + base styles shared by all apps. */
-@use '../../../libs/ui/src/lib/theme/spectrum';
+/* Learner PWA global styles.
+   The Soteria Forge kit (Inter, --sf-* tokens, sf-* components, shell) is loaded
+   first from libs/ui/src/styles/forge/index.css (see project.json). Per-tenant
+   theming overrides --sf-* / --assurance-* at runtime via @assurance/ui ThemeService.
+   PrimeIcons stays for PrimeNG widgets that render their own glyphs; Forge UI uses
+   <sf-icon> (kit sprite) only. */
+@import 'primeicons/primeicons.css';
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: var(--sf-font);
+  color: var(--sf-ink);
+  background: var(--sf-cream);
+}
+
+/* Visually-hidden utility (legacy name; prefer .sf-visually-hidden). */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip link for the shell-less frame (auth pages); the Forge shell has its own. */
+.skip-link {
+  position: absolute;
+  top: -999px;
+  left: 0;
+  z-index: 9999;
+  padding: var(--sf-space-2) var(--sf-space-4);
+  background: var(--sf-charcoal);
+  color: var(--sf-surface);
+  font-weight: var(--sf-weight-bold);
+  border-radius: 0 0 var(--sf-radius-sm) var(--sf-radius-sm);
+  text-decoration: none;
+
+  &:focus {
+    top: 0;
+  }
+}

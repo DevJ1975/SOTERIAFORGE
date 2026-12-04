@@ -1,2 +1,34 @@
-/* Global styles: Adobe Spectrum tokens + base styles shared by all apps. */
-@use '../../../libs/ui/src/lib/theme/spectrum';
+/* Superadmin console global styles. PrimeIcons + theming via CSS custom
+   properties applied at runtime by @assurance/ui ThemeService. */
+@import 'primeicons/primeicons.css';
+
+/* Legacy --assurance-* names resolve to Soteria Forge kit tokens (--sf-*), loaded
+   first from libs/ui/src/styles/forge/index.css (see project.json). */
+:root {
+  --assurance-primary: var(--sf-ember);
+  --assurance-surface: var(--sf-cream);
+  --assurance-text: var(--sf-ink);
+  --assurance-font: var(--sf-font);
+  --assurance-border: var(--sf-line);
+  --assurance-text-muted: var(--sf-muted);
+  --assurance-radius: var(--sf-radius-md);
+  --assurance-color-primary: var(--sf-ember);
+  --assurance-color-surface: var(--sf-surface);
+  --assurance-color-accent: var(--sf-flame);
+  --assurance-color-text: var(--sf-ink);
+  --assurance-color-text-muted: var(--sf-muted);
+  --assurance-font-family: var(--sf-font);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: var(--sf-font);
+  color: var(--assurance-text);
+  background: var(--assurance-surface);
+}

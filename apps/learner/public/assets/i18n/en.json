@@ -1,0 +1,58 @@
+{
+  "auth": {
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "email": "Email",
+    "password": "Password",
+    "forgotPassword": "Forgot password?",
+    "resetPassword": "Reset password",
+    "sendResetLink": "Send reset link",
+    "resetHint": "Enter your account email and we'll send you a link to reset your password.",
+    "checkEmail": "If an account exists for that email, a password reset link is on its way. Check your inbox.",
+    "backToSignIn": "Back to sign in",
+    "forbidden": {
+      "title": "Access denied",
+      "message": "You don't have permission to view this page in this tenant.",
+      "switch": "Switch account"
+    },
+    "errors": {
+      "invalidCredentials": "Invalid email or password.",
+      "emailInUse": "An account with this email already exists.",
+      "weakPassword": "Password must be at least 12 characters.",
+      "invalidEmail": "Please enter a valid email address.",
+      "tooManyRequests": "Too many attempts. Please try again later.",
+      "network": "Network error. Check your connection and try again.",
+      "generic": "Something went wrong. Please try again.",
+      "invalidLink": "This link is invalid or has expired. Request a new one.",
+      "passwordsDontMatch": "The passwords don't match."
+    },
+    "chooseNewPassword": "Choose a new password",
+    "acceptInvite": "Set up your account",
+    "newPassword": "New password",
+    "confirmPassword": "Confirm password",
+    "savePassword": "Save password",
+    "passwordHint": "Use at least {{min}} characters. A short phrase is easy to remember and hard to guess.",
+    "passwordSet": "Your password is set. You can sign in now."
+  },
+  "common": {
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "loading": "Loading…",
+    "save": "Save",
+    "cancel": "Cancel"
+  },
+  "nav": {
+    "courses": "Courses",
+    "leaderboard": "Leaderboard",
+    "tutor": "AI Tutor",
+    "catalog": "Catalog",
+    "account": "My learning",
+    "reports": "Reports"
+  },
+  "dashboard": {
+    "welcome": "Welcome"
+  },
+  "footer": {
+    "poweredBy": "Powered by Trainovation Technologies, LLC"
+  }
+}

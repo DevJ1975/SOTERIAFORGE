@@ -1,6 +1,5 @@
-import type { Config } from 'jest';
-import { getJestProjectsAsync } from '@nx/jest';
+const { getJestProjectsAsync } = require('@nx/jest');
 
-export default async (): Promise<Config> => ({
+module.exports = async () => ({
   projects: await getJestProjectsAsync(),
 });

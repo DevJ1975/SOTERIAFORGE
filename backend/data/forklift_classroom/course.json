@@ -1,0 +1,305 @@
+{
+  "title": "Forklift Simulator Classroom Course",
+  "teachMin": 10,
+  "debriefMin": 5,
+  "changeMin": 1.5,
+  "classMax": 12,
+  "modules": [
+    {
+      "n": 1,
+      "name": "Floor Staging",
+      "env": "Warehouse",
+      "min": 5.0,
+      "osha": "29 CFR 1910.178(m)(1), (m)(2), (n)(6)",
+      "objective": "Travel with the forks low and give way to people on foot.",
+      "teach": [
+        "Carry the load low, just clear of the floor, with the mast tilted back. Truck makers commonly say about 4 to 6 inches; follow the manual for your truck.",
+        "Look in the direction you are travelling and keep a clear view of the path.",
+        "People on foot come first. Stop and wait; never drive up to a person standing in front of a rack, bench or wall.",
+        "Nobody stands or walks under raised forks, loaded or empty."
+      ],
+      "sim": "Stage 3 pallets in the orange floor bays.",
+      "strike": "Travelling with the forks raised, or striking racking. Striking a person ends the shift.",
+      "debrief": [
+        "Where were your forks while you travelled, and how did you know?",
+        "What did you do each time a person stepped into the aisle?",
+        "Why is a raised load more dangerous while the truck is moving?"
+      ],
+      "real": "Show the travel position on your truck and read the travel-height line in its operator manual.",
+      "img": [
+        [
+          "ang_side_low",
+          "Travel position: forks low, load back"
+        ],
+        [
+          "ang_side_raised",
+          "Not for travel: forks raised"
+        ]
+      ]
+    },
+    {
+      "n": 2,
+      "name": "High-Rack Putaway",
+      "env": "Warehouse",
+      "min": 5.0,
+      "osha": "29 CFR 1910.178(o)(6), (n)(15), (m)(2)",
+      "objective": "Raise a load only when stopped and square at the rack.",
+      "teach": [
+        "A truck is least stable with the load high. Raise only at the rack, with the truck stopped and square.",
+        "Never turn or travel with the load raised. Slow down for every turn.",
+        "Tilt with extreme care when the load is high. Forward tilt with the load raised is only for placing it on the rack.",
+        "Use the clearance gauge: check the beam and the load before you move in."
+      ],
+      "sim": "Lift 3 loads over the 1.5 m beam into the rack slots.",
+      "strike": "A hard turn with a raised load. A tip-over ends the shift.",
+      "debrief": [
+        "When exactly did you start raising the load?",
+        "What did the clearance gauge tell you before you moved in?",
+        "What happens to the truck's balance as the load goes up?"
+      ],
+      "real": "Know your rack beam heights and your truck's maximum fork height and capacity at height.",
+      "img": [
+        [
+          "mkt_gauge",
+          "Clearance gauge at the rack"
+        ],
+        [
+          "mkt_setdown",
+          "Load set on the beam"
+        ]
+      ]
+    },
+    {
+      "n": 3,
+      "name": "Busy Aisles",
+      "env": "Warehouse",
+      "min": 5.0,
+      "osha": "29 CFR 1910.178(n)(4), (l)(3)(ii)(D)",
+      "objective": "Slow down and sound the horn at every crosswalk and blind spot.",
+      "teach": [
+        "Slow down and sound the horn at cross aisles and anywhere your view is blocked.",
+        "The horn is a warning, not a right of way. Be ready to stop.",
+        "Make eye contact with people on foot before you pass.",
+        "Stay inside marked travel lanes and obey site traffic rules."
+      ],
+      "sim": "Stage pallets with four workers crossing. Sound the horn before each crosswalk.",
+      "strike": "Entering a crosswalk zone without the horn. Striking a person ends the shift.",
+      "debrief": [
+        "How early did you sound the horn, and was it early enough?",
+        "Did the horn make it safe to keep going? Why not?",
+        "Where are the blind corners on your own site?"
+      ],
+      "real": "Walk your site's crosswalks, mirrors and blind corners before you drive them.",
+      "img": [
+        [
+          "mkt_hero",
+          "Approaching a crosswalk"
+        ],
+        [
+          "ang_top",
+          "From above: the operator cannot see around the load and mast"
+        ]
+      ]
+    },
+    {
+      "n": 4,
+      "name": "Trailer Loading",
+      "env": "Warehouse",
+      "min": 5.0,
+      "osha": "29 CFR 1910.178(k)(1), (m)(7)",
+      "objective": "Enter a trailer slowly and squarely, only after it is secured.",
+      "teach": [
+        "Before you enter: trailer brakes set and wheels chocked or restrained, following your site's dock procedure.",
+        "Check the trailer floor for breaks and weakness before driving on it.",
+        "Line up square with the door. Enter slowly; there is no room to correct inside.",
+        "Keep the load low and watch the overhead clearance."
+      ],
+      "sim": "Load the trailer at dock door 2, nose first.",
+      "strike": "Scraping the trailer walls.",
+      "debrief": [
+        "What must be true about a trailer before a truck enters it?",
+        "How did you line up before you crossed into the trailer?",
+        "Who checks the trailer floor at your site, and how?"
+      ],
+      "real": "Learn your site's dock procedure: restraints or chocks, dock plate, and who gives the all-clear.",
+      "img": [
+        [
+          "ang_trailer_square",
+          "Squared up to the trailer before entering"
+        ]
+      ]
+    },
+    {
+      "n": 5,
+      "name": "Night Shift",
+      "env": "Warehouse",
+      "min": 5.0,
+      "osha": "29 CFR 1910.178(h)(2), (n)(8)",
+      "objective": "In low light, slow down and look longer.",
+      "teach": [
+        "Drive at a speed that lets you stop safely in the distance you can see.",
+        "Where the area lighting is poor, the truck needs its own directional lights.",
+        "Hazards and people appear later in low light. Sound the horn in the horn zones.",
+        "Report failed lighting; do not work around it."
+      ],
+      "sim": "Rack 3 loads with the warehouse lights low. Only 2 strikes allowed.",
+      "strike": "The same errors as earlier levels, with one less strike to spare.",
+      "debrief": [
+        "What did you see later than you would have in daylight?",
+        "How did you change your speed?",
+        "Which areas of your site are poorly lit?"
+      ],
+      "real": "Check that your truck's lights work during the pre-shift check, and report dark areas.",
+      "img": [
+        [
+          "ang_night_inside",
+          "Low light in the aisle"
+        ]
+      ]
+    },
+    {
+      "n": 6,
+      "name": "Pre-Shift Inspection",
+      "env": "Warehouse",
+      "min": 5.0,
+      "osha": "29 CFR 1910.178(q)(7), (p)(1)",
+      "objective": "Examine the truck before use and take a defective truck out of service.",
+      "teach": [
+        "Examine the truck before it goes into service: at least daily, and after each shift when it runs around the clock.",
+        "Check every item: forks, chains and mast, tires, horn, lights, hoses, brakes, seat belt and overhead guard.",
+        "A truck with a defect that affects safety is not used. Tag it out and report it.",
+        "Operators report defects. Repairs are made by authorized people only."
+      ],
+      "sim": "Complete the 8-item checklist, find the defect and tag the truck out.",
+      "strike": "Starting with unchecked items, or tagging out a good truck. Starting with a known or missed defect ends the shift.",
+      "debrief": [
+        "Which item had the defect, and how did you spot it?",
+        "What would you do on your site after tagging a truck out?",
+        "Why is 'it still drives' not good enough?"
+      ],
+      "real": "Use your employer's checklist for your truck type. Fuel, battery and fluid checks are done on the real truck.",
+      "img": [
+        [
+          "mkt_inspection",
+          "The pre-shift checklist"
+        ]
+      ]
+    },
+    {
+      "n": 7,
+      "name": "Capacity and Speed",
+      "env": "Warehouse",
+      "min": 5.0,
+      "osha": "29 CFR 1910.178(o)(2), (a)(6), (n)(8)",
+      "objective": "Never lift more than the capacity plate allows, and obey speed limits.",
+      "teach": [
+        "Read the data plate: it gives the rated capacity at a stated load center.",
+        "A longer, taller or off-center load reduces what the truck can safely lift. So does an attachment.",
+        "Know the weight before you lift. If you cannot find it, ask.",
+        "Obey posted limits and drive at a speed that lets you stop safely."
+      ],
+      "sim": "Move 4 weighed loads. One is over the simulator truck's 2,000 kg (about 4,400 lb) capacity. Hold 5 MPH in the marked zones.",
+      "strike": "Lifting the overweight load, or speeding in a 5 MPH zone.",
+      "debrief": [
+        "How did you know which load was too heavy?",
+        "What would you do with an overweight load on your site?",
+        "Where is the data plate on your truck, and what does it say?"
+      ],
+      "real": "Read the data plate on the truck you will operate. The capacity in the simulator is not your truck's capacity.",
+      "img": [
+        [
+          "ang_front34",
+          "Know the truck's rated capacity before you lift"
+        ]
+      ]
+    },
+    {
+      "n": 8,
+      "name": "Blocked View",
+      "env": "Warehouse",
+      "min": 5.0,
+      "osha": "29 CFR 1910.178(n)(4), (n)(6)",
+      "objective": "If the load blocks your view forward, travel with the load trailing.",
+      "teach": [
+        "If you cannot see over or around the load, drive in reverse with the load trailing.",
+        "Turn and look in the direction of travel. Mirrors help; they do not replace looking.",
+        "Slow down, and use the horn where your view is blocked.",
+        "If you still cannot see, stop and use a spotter."
+      ],
+      "sim": "Move tall loads. Travel in reverse; forward travel is allowed only close to the bay.",
+      "strike": "Driving forward blind with a tall load.",
+      "debrief": [
+        "What could you see from the seat with the tall load in front?",
+        "What changed when you looked back and reversed?",
+        "When would you ask for a spotter?"
+      ],
+      "real": "Practice reverse travel on your truck with a trainer before you carry tall loads.",
+      "img": [
+        [
+          "ang_blocked_cab",
+          "From the seat: the load is in the way"
+        ],
+        [
+          "ang_rear34",
+          "Look back and travel with the load trailing"
+        ]
+      ]
+    },
+    {
+      "n": 9,
+      "name": "Dock Safety",
+      "env": "Warehouse",
+      "min": 5.0,
+      "osha": "29 CFR 1910.178(k)(1), (m)(6), (m)(7)",
+      "objective": "Confirm the trailer is secured, and stay clear of open dock edges.",
+      "teach": [
+        "Do not enter a trailer until it is confirmed secured. In the simulator a green dock light shows this.",
+        "Dock signal lights are a site system. Learn what red and green mean where you work.",
+        "Keep a safe distance from the edge of docks, ramps and platforms.",
+        "An open dock door with no trailer is a fall hazard."
+      ],
+      "sim": "Load the trailer, entering only on the green light. Door 1 is an open dock edge.",
+      "strike": "Entering on red, or driving at the open edge. Only 2 strikes allowed.",
+      "debrief": [
+        "What did you check before you entered the trailer?",
+        "What does a green light mean at your site? Who controls it?",
+        "How close is too close to a dock edge?"
+      ],
+      "real": "Learn your site's restraint and signal system before you work a dock.",
+      "img": [
+        [
+          "ang_dock_light",
+          "Green light at the dock door"
+        ]
+      ]
+    },
+    {
+      "n": 10,
+      "name": "Warehouse Exam",
+      "env": "Warehouse",
+      "min": 5.5,
+      "osha": "29 CFR 1910.178(l)(2)(ii), (l)(6)",
+      "objective": "Apply every warehouse rule in one night shift.",
+      "teach": [
+        "This is a simulator exam only.",
+        "It does not certify an operator. The employer certifies after hands-on training and a workplace evaluation.",
+        "Expect inspection, weighed loads, speed zones, horn zones and high racking together.",
+        "Work the routine: inspect, plan, look, signal, slow, lift only at the rack."
+      ],
+      "sim": "At night: inspect the truck, then rack the loads while obeying capacity, speed and horn rules.",
+      "strike": "Any earlier rule. Only 2 strikes allowed.",
+      "debrief": [
+        "Which rule was hardest to keep up under time pressure?",
+        "What did you do first, and why?",
+        "What still has to happen before you drive a real truck?"
+      ],
+      "real": "Next comes practical training on the real truck, then an evaluation in your workplace.",
+      "img": [
+        [
+          "mkt_setdown",
+          "Every rule, every time"
+        ]
+      ]
+    }
+  ]
+}

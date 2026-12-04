@@ -1,34 +1,109 @@
-import { Route } from '@angular/router';
-import { authGuard, ForgeLogin, roleGuard } from '@forge/auth';
-import { Home } from './home';
+import { Routes } from '@angular/router';
+import { authGuard, tenantGuard, roleGuard } from '@assurance/auth';
+import {
+  ForbiddenComponent,
+  ForgotPasswordComponent,
+  LoginComponent,
+  SetPasswordComponent,
+} from '@assurance/auth-ui';
 
-export const appRoutes: Route[] = [
-  { path: '', pathMatch: 'full', component: Home },
-  // Static import: @forge/auth is already in the initial bundle (shell button,
-  // guards, Firebase providers), so lazy-loading it would be a false economy
-  // and trips the lazy-vs-static module boundary lint rule.
-  { path: 'login', component: ForgeLogin },
+export const appRoutes: Routes = [
+  { path: 'login', component: LoginComponent },
+  { path: 'forgot-password', component: ForgotPasswordComponent },
+  { path: 'reset-password', component: SetPasswordComponent },
+  {
+    path: 'accept-invite',
+    component: SetPasswordComponent,
+    data: { mode: 'invite' },
+  },
+  { path: 'forbidden', component: ForbiddenComponent },
+  {
+    path: '',
+    canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin', 'instructor')],
+    loadComponent: () =>
+      import('./pages/admin-dashboard.component').then((m) => m.AdminDashboardComponent),
+  },
+  {
+    path: 'members',
+    canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin', 'instructor')],
+    loadComponent: () => import('./pages/members.component').then((m) => m.MembersComponent),
+  },
+  {
+    path: 'branding',
+    canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin', 'instructor')],
+    loadComponent: () => import('./pages/branding.component').then((m) => m.BrandingComponent),
+  },
   {
     path: 'courses',
-    canActivate: [authGuard, roleGuard('tenant_admin', 'instructor')],
-    loadComponent: () => import('./courses/course-list-page').then((m) => m.CourseListPage),
+    canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin', 'instructor')],
+    loadChildren: () => import('./courses.routes').then((m) => m.courseRoutes),
   },
   {
-    path: 'courses/:courseId',
-    canActivate: [authGuard, roleGuard('tenant_admin', 'instructor')],
-    loadComponent: () => import('./courses/course-builder-page').then((m) => m.CourseBuilderPage),
+    path: 'quizzes',
+    canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin', 'instructor')],
+    loadComponent: () => import('./pages/quizzes.component').then((m) => m.QuizzesComponent),
   },
   {
-    path: 'live-sessions',
-    canActivate: [authGuard, roleGuard('tenant_admin', 'instructor')],
+    path: 'quizzes/:id',
+    canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin', 'instructor')],
+    loadComponent: () => import('./pages/quiz-editor.component').then((m) => m.QuizEditorComponent),
+  },
+  {
+    path: 'games',
+    canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin', 'instructor')],
+    loadComponent: () => import('./pages/games.component').then((m) => m.GamesComponent),
+  },
+  {
+    path: 'games/:id',
+    canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin', 'instructor')],
+    loadComponent: () => import('./pages/game-editor.component').then((m) => m.GameEditorComponent),
+  },
+  {
+    path: 'knowledge',
+    canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin')],
+    loadComponent: () => import('./pages/knowledge.component').then((m) => m.KnowledgeComponent),
+  },
+  {
+    path: 'coach-review',
+    canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin', 'instructor')],
     loadComponent: () =>
-      import('./live-sessions/live-sessions-list-page').then((m) => m.LiveSessionsListPage),
+      import('./pages/coach-review.component').then((m) => m.CoachReviewComponent),
   },
   {
-    path: 'live-sessions/:sessionId',
-    canActivate: [authGuard, roleGuard('tenant_admin', 'instructor')],
+    path: 'standards',
+    canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin', 'instructor')],
+    loadComponent: () => import('./pages/standards.component').then((m) => m.StandardsComponent),
+  },
+  {
+    path: 'reports',
+    canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin', 'instructor')],
+    loadComponent: () => import('./pages/reports.component').then((m) => m.ReportsComponent),
+  },
+  {
+    path: 'analytics',
+    canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin', 'instructor')],
+    loadComponent: () => import('./pages/analytics.component').then((m) => m.AnalyticsComponent),
+  },
+  {
+    path: 'cohorts',
+    canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin', 'instructor')],
+    loadComponent: () => import('./pages/cohorts.component').then((m) => m.CohortsComponent),
+  },
+  {
+    path: 'badges',
+    canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin', 'instructor')],
+    loadComponent: () => import('./pages/badges.component').then((m) => m.BadgesComponent),
+  },
+  {
+    path: 'arcade',
+    canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin')],
     loadComponent: () =>
-      import('./live-sessions/live-session-detail-page').then((m) => m.LiveSessionDetailPage),
+      import('./pages/arcade-settings.component').then((m) => m.ArcadeSettingsComponent),
+  },
+  {
+    path: 'practical',
+    canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin', 'instructor')],
+    loadComponent: () => import('./pages/practical.component').then((m) => m.PracticalComponent),
   },
   { path: '**', redirectTo: '' },
 ];

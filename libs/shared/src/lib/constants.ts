@@ -1,9 +1,9 @@
 /**
- * Platform-wide constants for Soteria FORGE.
- * Keep these aligned with Firestore security rules and Cloud Functions claim-setters.
+ * Platform-wide constants for Soteria ASSURANCE.
+ * Keep these aligned with the Django role definitions (backend/apps/accounts).
  */
 
-/** Roles encoded as Firebase custom claims. */
+/** Member roles (the API issues them as claims). */
 export const ROLES = [
   'superadmin',
   'tenant_admin',
@@ -48,14 +48,6 @@ export type PublishStatus = (typeof PUBLISH_STATUSES)[number];
 export const LEADERBOARD_PERIODS = ['daily', 'weekly', 'allTime'] as const;
 export type LeaderboardPeriod = (typeof LEADERBOARD_PERIODS)[number];
 
-/** Live (Zoom) session delivery types. */
-export const LIVE_SESSION_TYPES = ['meeting', 'webinar'] as const;
-export type LiveSessionType = (typeof LIVE_SESSION_TYPES)[number];
-
-/** Live session lifecycle states. */
-export const LIVE_SESSION_STATUSES = ['scheduled', 'live', 'ended', 'canceled'] as const;
-export type LiveSessionStatus = (typeof LIVE_SESSION_STATUSES)[number];
-
 /** Quiz question types. */
 export const QUESTION_TYPES = [
   'mcq',
@@ -71,7 +63,21 @@ export type QuestionType = (typeof QUESTION_TYPES)[number];
 export const B2C_TENANT_ID = 'b2c';
 
 /** Reserved subdomains that never resolve to a tenant. */
-export const RESERVED_SUBDOMAINS = ['www', 'app', 'admin', 'api', 'static', 'assets'] as const;
+/**
+ * Platform hosts under the root domain; never a tenant. `staging` is the staging
+ * environment's root (staging.<root>). Mirrors RESERVED_TENANT_IDS in
+ * backend/apps/tenants/admin_views.py.
+ */
+export const RESERVED_SUBDOMAINS = [
+  'www',
+  'app',
+  'admin',
+  'api',
+  'static',
+  'assets',
+  'staging',
+  'content',
+] as const;
 
 /** xAPI verbs emitted by the platform (ADL + custom). */
 export const XAPI_VERBS = {

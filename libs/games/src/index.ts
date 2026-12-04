@@ -1,28 +1,12 @@
-export * from './lib/hazard-hunt/hazard-hunt.component';
-export * from './lib/peril/peril.component';
+// Card-game configuration model
+export * from './lib/card-game.model';
 
-// Hazard Hunter level/hazard data (incl. ATL RAMP level 3).
-export {
-  LEVELS,
-  getLevel,
-  type HazardKind,
-  type HazardDef,
-  type LevelDef,
-} from './lib/hazard-hunt/hazard-data';
+// Accessible (keyboard + screen-reader) DOM game renderer — the default.
+export * from './lib/accessible-card-game.component';
 
-// PERIL! board data + selectable boards (OSHA default, aviation via ?board=airport).
-export {
-  AIRPORT_BOARD,
-  AIRPORT_FINAL_PERIL,
-  AIRPORT_ROUND_ONE_CATEGORIES,
-  AIRPORT_ROUND_TWO_CATEGORIES,
-  DEFAULT_BOARD,
-  OSHA_BOARD,
-  PERIL_BOARDS,
-  resolveBoard,
-  type PerilBoard,
-  type PerilBoardId,
-  type PerilCategory,
-  type PerilClue,
-  type FinalPeril,
-} from './lib/peril/peril-data';
+// Game engine components
+// These components are designed to be @defer-loaded by host apps.
+// See libs/games/src/lib/README.md for usage guidance.
+export * from './lib/phaser-host.component';
+export * from './lib/rive-character.component';
+export * from './lib/unity-embed.component';

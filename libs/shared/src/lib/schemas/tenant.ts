@@ -6,7 +6,7 @@ import { auditable, count, storageRef, tenantId, uid } from './primitives';
 export const branding = z.object({
   logoUrl: z.string().url().optional(),
   faviconUrl: z.string().url().optional(),
-  /** Design tokens mapped to CSS custom properties (e.g. "--forge-primary"). */
+  /** Design tokens mapped to CSS custom properties (e.g. "--assurance-primary"). */
   colors: z.record(z.string(), z.string()).default({}),
   fontFamily: z.string().optional(),
   emailFromName: z.string().optional(),
@@ -22,8 +22,6 @@ export const tenant = auditable.extend({
   /** Custom domain mapped to this tenant, if any (Phase 1+). */
   customDomain: z.string().optional(),
   branding: branding.default({ colors: {} }),
-  /** GCIP Identity Platform tenant id. */
-  gcipTenantId: z.string().optional(),
 });
 export type Tenant = z.infer<typeof tenant>;
 
@@ -41,6 +39,8 @@ export const member = auditable.extend({
   level: count.default(1),
   streakDays: count.default(0),
   lastActiveAt: z.string().datetime({ offset: true }).optional(),
+  /** Open Badges earned (badgeIds); awarded server-side on completion. */
+  earnedBadgeIds: z.array(z.string()).default([]),
 });
 export type Member = z.infer<typeof member>;
 

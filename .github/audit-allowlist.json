@@ -1,0 +1,4 @@
+{
+  "$comment": "Accepted dependency advisories. Each entry is a recorded risk acceptance by the risk owner: id (GHSA), package, reason, acceptedBy, expires (YYYY-MM-DD). Expired entries fail the audit gate, so they must be fixed or re-accepted. Read by scripts/audit-gate.mjs.",
+  "npm": []
+}

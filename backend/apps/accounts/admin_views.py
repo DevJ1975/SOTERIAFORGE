@@ -1,0 +1,373 @@
+"""Tenant admins manage their members; data-rights requests (export, erasure).
+
+Ports of the `inviteMember`, `deactivateMember`, `exportUserData` and `deleteUserData`
+Cloud Functions.
+"""
+
+from django.contrib.auth import get_user_model
+from django.db import transaction
+from django.shortcuts import get_object_or_404
+from django.utils import timezone
+from drf_spectacular.utils import extend_schema
+from rest_framework import serializers, status
+from rest_framework.exceptions import PermissionDenied
+from rest_framework.response import Response
+from rest_framework.views import APIView
+
+from apps.assessments.models import CheckAnswer, QuizAttempt
+from apps.audit.models import record
+from apps.coach.models import Exchange
+from apps.engage.models import Attendance
+from apps.engage.models import Response as EngageResponse
+from apps.gamification.models import ActivityDay, BadgeAward, CrewMembership, XpEvent
+from apps.learning.models import Enrollment, LessonProgress
+from apps.practical.models import PracticalEvaluation
+from apps.programs.models import Registration, Seat
+
+from . import services, tokens
+from .models import ASSIGNABLE_ROLES, Member, Role
+from .permissions import HasTenantRole, IsActiveMember
+from .serializers import MemberSerializer
+
+
+class TenantAdminView(APIView):
+    permission_classes = [IsActiveMember, HasTenantRole]
+    tenant_roles = (Role.TENANT_ADMIN,)
+
+
+class InviteSerializer(serializers.Serializer):
+    email = serializers.EmailField()
+    role = serializers.ChoiceField(choices=ASSIGNABLE_ROLES)
+    displayName = serializers.CharField(max_length=200, required=False, allow_blank=True)
+
+
+class InviteResultSerializer(serializers.Serializer):
+    member = MemberSerializer()
+    # The same link the email carries, so an admin can pass it on while email
+    # delivery isn't configured.
+    inviteLink = serializers.CharField()
+
+
+class InviteView(TenantAdminView):
+    """Invite someone to the acting tenant; they set a password from the emailed link."""
+
+    @extend_schema(request=InviteSerializer, responses={201: InviteResultSerializer})
+    def post(self, request):
+        body = InviteSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        data = body.validated_data
+        with transaction.atomic():
+            member, raw = services.invite(
+                request.user,
+                request.tenant,
+                email=data["email"],
+                role=data["role"],
+                display_name=data.get("displayName", ""),
+            )
+        services.send_invite(member, raw)
+        return Response(
+            {
+                "member": MemberSerializer(member).data,
+                "inviteLink": services.invite_link(member, raw),
+            },
+            status=status.HTTP_201_CREATED,
+        )
+
+
+class PinMemberSerializer(serializers.Serializer):
+    displayName = serializers.CharField(max_length=200)
+    # Generated from the name / at random when left out.
+    username = serializers.CharField(max_length=64, required=False, allow_blank=True)
+    pin = serializers.CharField(max_length=8, required=False, allow_blank=True)
+    # Optional: a field employee who has an email can also use password sign-in later.
+    email = serializers.EmailField(required=False, allow_blank=True)
+
+
+class PinResultSerializer(serializers.Serializer):
+    member = MemberSerializer()
+    # Shown once so the admin can hand it over; only its hash is kept.
+    pin = serializers.CharField()
+
+
+class PinMemberView(TenantAdminView):
+    """Add a learner with no email, who signs in with a username and 4-digit PIN."""
+
+    @extend_schema(
+        operation_id="members_pin_member_create",
+        request=PinMemberSerializer,
+        responses={201: PinResultSerializer},
+    )
+    def post(self, request):
+        body = PinMemberSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        data = body.validated_data
+        with transaction.atomic():
+            member, pin = services.add_pin_member(
+                request.user,
+                request.tenant,
+                display_name=data["displayName"],
+                username=data.get("username", ""),
+                pin=data.get("pin") or None,
+                email=data.get("email", ""),
+            )
+        response = Response(
+            {"member": MemberSerializer(member).data, "pin": pin}, status=status.HTTP_201_CREATED
+        )
+        response["Cache-Control"] = "no-store"
+        return response
+
+
+class PinSetSerializer(serializers.Serializer):
+    pin = serializers.CharField(max_length=8, required=False, allow_blank=True)
+    username = serializers.CharField(max_length=64, required=False, allow_blank=True)
+
+
+class MemberPinView(TenantAdminView):
+    """Set or reset a learner's PIN (POST; generated when not given), or turn it off (DELETE)."""
+
+    @extend_schema(request=PinSetSerializer, responses=PinResultSerializer)
+    def post(self, request, member_id):
+        body = PinSetSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        with transaction.atomic():
+            target = get_object_or_404(
+                Member.objects.select_for_update(), pk=member_id, tenant=request.tenant
+            )
+            pin = services.set_pin(
+                request.user,
+                request.tenant,
+                target,
+                pin=body.validated_data.get("pin") or None,
+                username=body.validated_data.get("username", ""),
+            )
+        response = Response({"member": MemberSerializer(target).data, "pin": pin})
+        response["Cache-Control"] = "no-store"
+        return response
+
+    @extend_schema(request=None, responses=MemberSerializer)
+    def delete(self, request, member_id):
+        with transaction.atomic():
+            target = get_object_or_404(
+                Member.objects.select_for_update(), pk=member_id, tenant=request.tenant
+            )
+            services.clear_pin(request.user, request.tenant, target)
+        return Response(MemberSerializer(target).data)
+
+
+class MemberStatusSerializer(serializers.Serializer):
+    status = serializers.ChoiceField(choices=[Member.Status.ACTIVE, Member.Status.DEACTIVATED])
+
+
+class MemberStatusView(TenantAdminView):
+    """Deactivate a member (ending their sessions) or reactivate them."""
+
+    @extend_schema(request=MemberStatusSerializer, responses=MemberSerializer)
+    def patch(self, request, member_id):
+        body = MemberStatusSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        new_status = body.validated_data["status"]
+        with transaction.atomic():
+            target = get_object_or_404(
+                Member.objects.select_for_update(), pk=member_id, tenant=request.tenant
+            )
+            services.set_status(request.user, request.tenant, target, new_status)
+        return Response(MemberSerializer(target).data)
+
+
+def _subject(request, member_id) -> Member:
+    """The member a data-rights request is about: yourself, or (as an admin) someone else."""
+    if str(member_id) == str(request.user.pk):
+        return request.user
+    if request.user.is_superadmin:
+        return get_object_or_404(Member, pk=member_id)
+    if request.user.role == Role.TENANT_ADMIN:
+        return get_object_or_404(Member, pk=member_id, tenant=request.tenant)
+    raise PermissionDenied("You can only export your own data.")
+
+
+def _coach_pseudonyms(member: Member) -> list[str]:
+    """The member's stand-ins in the coach log, one per tenant they asked questions in."""
+    from apps.coach.views import pseudonym  # coach imports accounts; avoid a cycle
+    from apps.tenants.models import Tenant
+
+    # Superadmins can ask in any tenant, so cover every tenant the log has rows for.
+    ids = Exchange.objects.order_by().values_list("tenant_id", flat=True).distinct()
+    return [pseudonym(member, t) for t in Tenant.objects.filter(pk__in=ids)]
+
+
+def _mcp_users(member: Member):
+    """The OAuth shadow users (`mcp:<member>:<tenant>`) behind the member's MCP sign-ins."""
+    from apps.mcp.principal import USERNAME_PREFIX
+
+    return get_user_model().objects.filter(username__startswith=f"{USERNAME_PREFIX}{member.pk}:")
+
+
+class DataExportView(APIView):
+    """Everything Forge holds about one member (data portability)."""
+
+    @extend_schema(responses={200: None})
+    def get(self, request, member_id):
+        member = _subject(request, member_id)
+        enrollments = Enrollment.objects.filter(member=member)
+        data = {
+            "exportedAt": timezone.now().isoformat(),
+            "member": MemberSerializer(member).data | {"createdAt": member.created_at.isoformat()},
+            "enrollments": list(
+                enrollments.values(
+                    "id",
+                    "course_id",
+                    "course__title",
+                    "progress_pct",
+                    "completed_at",
+                    "due_at",
+                    "created_at",
+                )
+            ),
+            "lessonProgress": list(
+                LessonProgress.objects.filter(enrollment__in=enrollments).values(
+                    "lesson_id", "lesson__title", "score", "completed_at", "updated_at"
+                )
+            ),
+            "knowledgeChecks": list(
+                CheckAnswer.objects.filter(enrollment__in=enrollments).values(
+                    "lesson_id",
+                    "question_id",
+                    "first_response",
+                    "first_correct",
+                    "first_answered_at",
+                    "attempts",
+                    "solved_at",
+                )
+            ),
+            "quizAttempts": list(
+                QuizAttempt.objects.filter(enrollment__in=enrollments).values(
+                    "lesson_id", "number", "responses", "score_pct", "passed", "created_at"
+                )
+            ),
+            "xpEvents": list(
+                XpEvent.objects.filter(member=member).values(
+                    "amount", "source", "source_id", "created_at"
+                )
+            ),
+            "activityDays": [
+                d.isoformat()
+                for d in ActivityDay.objects.filter(member=member).values_list("day", flat=True)
+            ],
+            "crews": list(
+                CrewMembership.objects.filter(member=member).values("crew__name", "cohort__name")
+            ),
+            # Public programs (academy): sign-ups they made, and classes they hold a seat in.
+            "programRegistrations": list(
+                Registration.objects.filter(contact=member).values(
+                    "id",
+                    "offering__program__title",
+                    "offering__name",
+                    "kind",
+                    "company_name",
+                    "phone",
+                    "seats",
+                    "status",
+                    "created_at",
+                )
+            ),
+            "programSeats": list(
+                Seat.objects.filter(member=member).values(
+                    "offering__program__title", "offering__name", "created_at"
+                )
+            ),
+            "badgeAwards": list(
+                BadgeAward.objects.filter(member=member).values("badge__name", "awarded_at")
+            ),
+            "practicalEvaluations": list(
+                PracticalEvaluation.objects.filter(operator=member).values(
+                    "id",
+                    "truck_type",
+                    "truck_model",
+                    "site",
+                    "training_date",
+                    "evaluation_date",
+                    "skills",
+                    "result",
+                    "notes",
+                    "next_evaluation_due",
+                    "evaluator__display_name",
+                )
+            ),
+            "liveClassAttendance": list(
+                Attendance.objects.filter(member=member).values(
+                    "session_id", "first_joined_at", "last_seen_at", "seconds", "removed_at"
+                )
+            ),
+            "liveClassResponses": list(
+                EngageResponse.objects.filter(member=member).values(
+                    "activity_id", "option", "correct", "points", "answered_at"
+                )
+            ),
+            "coachQuestions": list(
+                Exchange.objects.filter(learner__in=_coach_pseudonyms(member)).values(
+                    "course_id", "question", "answer", "rating", "rating_note", "created_at"
+                )
+            ),
+            "connectedApps": list(
+                _mcp_users(member).values("username", "date_joined", "last_login")
+            ),
+        }
+        with transaction.atomic():
+            record(
+                action="data.export",
+                actor=request.user,
+                tenant=member.tenant,
+                target=member,
+            )
+        response = Response(data)
+        response["Cache-Control"] = "no-store"
+        return response
+
+
+class ErasureSerializer(serializers.Serializer):
+    # Must be explicitly true: erasure can't be undone.
+    confirm = serializers.BooleanField()
+
+    def validate_confirm(self, value):
+        if value is not True:
+            raise serializers.ValidationError("Erasure must be confirmed.")
+        return value
+
+
+class DataErasureView(APIView):
+    """Right to erasure (superadmin only).
+
+    Removes the member's personal data and access, and keeps the non-identifying
+    learning records (progress, scores, XP) that tenant reports and the audit trail
+    rely on.
+    """
+
+    @extend_schema(request=ErasureSerializer, responses={204: None})
+    def post(self, request, member_id):
+        if not request.user.is_superadmin:
+            raise PermissionDenied("Only a superadmin can erase a member's data.")
+        ErasureSerializer(data=request.data).is_valid(raise_exception=True)
+        with transaction.atomic():
+            member = get_object_or_404(Member.objects.select_for_update(), pk=member_id)
+            if member.pk == request.user.pk:
+                raise PermissionDenied("You can't erase your own account.")
+            member.email = f"erased+{member.pk}@deleted.invalid"
+            member.display_name = "Deleted user"
+            member.password = ""
+            member.username = ""
+            member.pin = ""
+            member.status = Member.Status.DEACTIVATED
+            member.save()
+            tokens.revoke_all(member)
+            member.one_time_tokens.all().delete()
+            CheckAnswer.objects.filter(enrollment__member=member).update(first_response={})
+            QuizAttempt.objects.filter(enrollment__member=member).update(responses=[])
+            # The sign-up's phone is theirs; the company name and seat count stay for the class.
+            Registration.objects.filter(contact=member).update(phone="")
+            # Coach questions are free text about the learner's work.
+            Exchange.objects.filter(learner__in=_coach_pseudonyms(member)).delete()
+            # MCP shadow users hold the email; deleting them also deletes their OAuth
+            # grants, access and refresh tokens (django-oauth-toolkit cascades).
+            _mcp_users(member).delete()
+            record(action="data.erasure", actor=request.user, tenant=member.tenant, target=member)
+        return Response(status=status.HTTP_204_NO_CONTENT)

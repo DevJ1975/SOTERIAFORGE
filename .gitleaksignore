@@ -1,0 +1,10 @@
+# Reviewed false positives (gitleaks fingerprints). Add a line only after confirming a
+# finding is not a real secret; real secrets must be rotated, not ignored.
+# scorm-runtime.service.ts: `api:` is the SCORM API object parameter, not a key.
+# progress.spec.ts: `evt_abc12345` is an idempotency-key test fixture.
+481d476c0c0102b3b96a404c34e714879c7c9343:libs/standards/src/lib/scorm-runtime.service.ts:generic-api-key:128
+e572193bf2bf263630938483d0ddcc1ff9060907:libs/standards/src/lib/scorm-runtime.service.ts:generic-api-key:128
+716a99ab717a03db4cffd99ffb57053823a8605e:libs/standards/src/lib/scorm-runtime.service.ts:generic-api-key:128
+7e6909c0df64af5027d1b02a96f91339b156fa12:libs/standards/src/lib/scorm-runtime.service.ts:generic-api-key:122
+0beeaeb6992d289a006f4234b42bb2f6f3b461d6:libs/shared/src/lib/schemas/progress.spec.ts:generic-api-key:8
+0beeaeb6992d289a006f4234b42bb2f6f3b461d6:libs/shared/src/lib/schemas/progress.spec.ts:generic-api-key:109

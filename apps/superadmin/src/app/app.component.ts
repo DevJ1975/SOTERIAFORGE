@@ -1,0 +1,88 @@
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+import { UserMenuComponent } from '@assurance/auth-ui';
+
+@Component({
+  selector: 'assurance-superadmin-root',
+  standalone: true,
+  imports: [RouterOutlet, UserMenuComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <a href="#main-content" class="assurance-shell__skip">Skip to main content</a>
+    <div class="assurance-shell">
+      <header class="assurance-shell__header" role="banner">
+        <img
+          class="assurance-shell__brand"
+          src="assets/forge/logo/forge-lockup-horizontal-on-dark.svg"
+          alt="Soteria Forge"
+          height="32"
+        />
+        <span class="assurance-shell__tenant">Platform Admin</span>
+        <span class="assurance-shell__spacer"></span>
+        <assurance-user-menu redirectTo="/login" />
+      </header>
+      <main id="main-content" tabindex="-1">
+        <router-outlet />
+      </main>
+      <footer class="assurance-shell__footer">
+        <span>© {{ year }} Soteria Forge</span>
+        <span>Powered by Trainovation Technologies, LLC</span>
+      </footer>
+    </div>
+  `,
+  styles: [
+    `
+      .assurance-shell__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--sf-space-4);
+        min-height: var(--sf-topbar-height);
+        padding: 0 var(--sf-space-5);
+        background: var(--sf-charcoal);
+        color: var(--sf-surface);
+      }
+      .assurance-shell__brand {
+        display: block;
+        height: 32px;
+        width: auto;
+      }
+      .assurance-shell__tenant {
+        padding-left: var(--sf-space-4);
+        border-left: 1px solid var(--sf-charcoal-3);
+        color: var(--sf-dark-text);
+        font-size: var(--sf-text-sm);
+        font-weight: var(--sf-weight-semibold);
+      }
+      .assurance-shell__spacer {
+        flex: 1 1 auto;
+      }
+      .assurance-shell__skip {
+        position: absolute;
+        left: -999px;
+        top: 0;
+        background: var(--sf-surface);
+        color: var(--sf-ink);
+        padding: var(--sf-space-2) var(--sf-space-4);
+        z-index: 100;
+      }
+      .assurance-shell__skip:focus {
+        left: 0;
+      }
+      .assurance-shell__footer {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 1rem;
+        justify-content: space-between;
+        padding: 1rem 1.25rem;
+        margin-top: 2rem;
+        border-top: 1px solid var(--sf-line);
+        color: var(--sf-muted);
+        font-size: 0.8125rem;
+      }
+    `,
+  ],
+})
+export class AppComponent {
+  protected readonly year = new Date().getFullYear();
+}

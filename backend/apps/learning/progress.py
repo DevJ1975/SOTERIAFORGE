@@ -1,0 +1,124 @@
+"""Server-authoritative lesson completion (port of `recordModuleCompletion`).
+
+The enrollment row is locked for the whole decision, so two concurrent calls
+(a quiz submission racing a completion, or an offline replay) agree on exactly
+one first completion. That first completion is also where XP and the Pulse streak
+are awarded (gamification.awards); badges join this path next.
+"""
+
+from dataclasses import dataclass, replace
+
+from django.db import transaction
+from django.utils import timezone
+
+from apps.audit.models import record
+from apps.gamification import badges
+from apps.gamification.awards import Award, award_lesson
+from apps.standards import events
+
+from .models import Enrollment, Lesson, LessonProgress
+
+
+@dataclass(frozen=True)
+class Completion:
+    progress_pct: int
+    completed: bool
+    first_completion: bool
+    award: Award | None = None  # set only on a first completion
+
+    def as_json(self) -> dict:
+        return {
+            "progressPct": self.progress_pct,
+            "completed": self.completed,
+            "firstCompletion": self.first_completion,
+            "award": self.award.as_json() if self.award else None,
+        }
+
+
+def lock_enrollment(enrollment: Enrollment) -> Enrollment:
+    """Re-read the enrollment under a row lock. Call inside `transaction.atomic()`."""
+    return Enrollment.objects.select_for_update().get(pk=enrollment.pk)
+
+
+def course_progress(enrollment: Enrollment) -> tuple[int, int]:
+    """(places in the course, places done). A lesson and its accessible alternatives are
+    one place: completing any of them counts it (docs/content-packs.md)."""
+    lessons = list(
+        Lesson.objects.filter(module__course_id=enrollment.course_id).values_list(
+            "id", "alternative_for_id"
+        )
+    )
+    completed = set(
+        LessonProgress.objects.filter(
+            enrollment=enrollment, completed_at__isnull=False
+        ).values_list("lesson_id", flat=True)
+    )
+    in_course = {lesson_id for lesson_id, _ in lessons}
+    place = {
+        lesson_id: (alt_for if alt_for in in_course else lesson_id)
+        for lesson_id, alt_for in lessons
+    }
+    total = len(set(place.values())) or 1
+    done = len({place[lesson_id] for lesson_id in completed if lesson_id in place})
+    return total, done
+
+
+def complete_lesson(
+    enrollment: Enrollment, lesson: Lesson, *, score: int | None = None, extra_xp: int = 0
+):
+    """`extra_xp` is quiz points converted to XP by the caller; it is paid only on the
+    first completion, together with the lesson's own reward."""
+    with transaction.atomic():
+        enrollment = lock_enrollment(enrollment)
+        now = timezone.now()
+        progress, _ = LessonProgress.objects.get_or_create(
+            enrollment=enrollment, lesson=lesson, defaults={"tenant_id": enrollment.tenant_id}
+        )
+        first = progress.completed_at is None
+        if first:
+            progress.completed_at = now
+        if score is not None:
+            progress.score = score
+        progress.save()
+
+        total, done = course_progress(enrollment)
+        enrollment.progress_pct = min(100, int(done * 100 / total + 0.5))  # Math.round
+        course_finished = enrollment.progress_pct == 100 and enrollment.completed_at is None
+        if course_finished:
+            enrollment.completed_at = now
+        enrollment.last_activity_at = now
+        enrollment.save()
+
+        award = None
+        if first:
+            events.completed_event(enrollment, lesson, score)
+            award = award_lesson(enrollment=enrollment, lesson=lesson, extra_xp=extra_xp, now=now)
+            earned = badges.evaluate(tenant=enrollment.tenant, member=enrollment.member, now=now)
+            award = replace(
+                award,
+                badges=tuple((str(b.pk), b.key, b.name, b.icon, b.kind) for b in earned),
+            )
+            record(
+                action="learning.lesson.completed",
+                actor=enrollment.member,
+                tenant=enrollment.tenant,
+                target=lesson,
+                enrollment=str(enrollment.pk),
+                score=score,
+            )
+        if course_finished:
+            events.course_completed_event(enrollment)
+            record(
+                action="learning.course.completed",
+                actor=enrollment.member,
+                tenant=enrollment.tenant,
+                target=enrollment.course,
+                enrollment=str(enrollment.pk),
+            )
+    return Completion(enrollment.progress_pct, enrollment.completed_at is not None, first, award)
+
+
+def touch(enrollment: Enrollment) -> None:
+    Enrollment.objects.filter(pk=enrollment.pk).update(
+        last_activity_at=timezone.now(), updated_at=timezone.now()
+    )
