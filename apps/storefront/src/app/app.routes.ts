@@ -9,5 +9,9 @@ export const appRoutes: Routes = [
     path: 'catalog',
     loadComponent: () => import('./pages/catalog.component').then((m) => m.CatalogComponent),
   },
+  {
+    path: 'contact',
+    loadComponent: () => import('./pages/contact.component').then((m) => m.ContactComponent),
+  },
   { path: '**', redirectTo: '' },
 ];

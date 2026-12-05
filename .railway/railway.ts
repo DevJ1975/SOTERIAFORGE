@@ -79,6 +79,20 @@ export default defineRailway((ctx) => {
     STANDARDS_ENABLED: preserve(),
   };
 
+  // GoHighLevel CRM sync settings, shared by the API (which queues) and crm-worker
+  // (which sends). Values live in Railway; the worker references the API's.
+  const ghlKeys = [
+    'GHL_ENABLED',
+    'GHL_TOKEN',
+    'GHL_LOCATION_ID',
+    'GHL_REGISTRATION_PIPELINE_ID',
+    'GHL_REGISTRATION_STAGE_ID',
+    'GHL_SALES_PIPELINE_ID',
+    'GHL_SALES_STAGE_ID',
+  ];
+  const ghl = Object.fromEntries(ghlKeys.map((key) => [key, preserve()]));
+  const ghlFromApi = Object.fromEntries(ghlKeys.map((key) => [key, `\${{api.${key}}}`]));
+
   const api = service('api', {
     regions,
     source: backendSource,
@@ -129,6 +143,9 @@ export default defineRailway((ctx) => {
       ZOOM_SDK_CLIENT_ID: preserve(),
       ZOOM_SDK_CLIENT_SECRET: preserve(),
       ZOOM_HOST_USER: preserve(),
+      // GoHighLevel CRM sync (docs/gohighlevel.md). The token is a secret: set it with
+      // `railway variable set --stdin`, never here.
+      ...ghl,
       // Ask Forge only talks to a local Ollama model; off on Railway (plan D13).
       COACH_ENABLED: 'false',
     },
@@ -162,6 +179,16 @@ export default defineRailway((ctx) => {
     startCommand: 'python manage.py process_scorm',
     deploy: { cronSchedule: '*/5 * * * *', restartPolicyType: 'NEVER' },
     env: { ...fromApi, ...storage, SENTRY_DSN: preserve() },
+  });
+
+  // Sends queued CRM events to GoHighLevel (apps/crm). Exits quickly when the sync is off.
+  const crmWorker = service('crm-worker', {
+    regions,
+    source: backendSource,
+    build: backendBuild,
+    startCommand: 'python manage.py forward_crm',
+    deploy: { cronSchedule: '*/5 * * * *', restartPolicyType: 'NEVER' },
+    env: { ...fromApi, ...ghlFromApi, SENTRY_DSN: preserve() },
   });
 
   // Learner, admin and superadmin: root Dockerfile, last stage (nginx). Public values only.
@@ -200,6 +227,7 @@ export default defineRailway((ctx) => {
     api,
     content,
     scormWorker,
+    crmWorker,
     learner,
     admin,
     superadmin,
@@ -221,6 +249,7 @@ export default defineRailway((ctx) => {
       env: {
         PORT: '4000',
         FORGE_ROOT_DOMAIN: root,
+        FORGE_API_BASE_URL: apiOrigin, // the "Talk to us" form posts leads here
         NG_ALLOWED_HOSTS: `${root},www.${root}`,
       },
     }),

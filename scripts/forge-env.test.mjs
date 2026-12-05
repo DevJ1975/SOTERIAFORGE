@@ -38,7 +38,7 @@ test('rejects an API URL without a scheme', () => {
   );
 });
 
-test('storefront takes only the root domain and keeps its own type', () => {
+test('storefront needs the root domain and keeps its own type', () => {
   assert.equal(environmentFile('storefront', { FORGE_API_BASE_URL: 'https://x.test' }), null);
   const result = environmentFile('storefront', { FORGE_ROOT_DOMAIN: 'staging.soteriaforge.com' });
   assert.match(result.contents, /StorefrontEnvironment/);
@@ -46,5 +46,14 @@ test('storefront takes only the root domain and keeps its own type', () => {
     production: true,
     rootDomain: 'staging.soteriaforge.com',
     contactEmail: 'hello@soteriaforge.com',
+    apiBaseUrl: 'https://api.staging.soteriaforge.com',
   });
+});
+
+test('storefront takes an explicit API origin for its contact form', () => {
+  const result = environmentFile('storefront', {
+    FORGE_ROOT_DOMAIN: 'forge.trainovate.ai',
+    FORGE_API_BASE_URL: 'https://api.forge.trainovate.ai/',
+  });
+  assert.equal(parse(result.contents).apiBaseUrl, 'https://api.forge.trainovate.ai');
 });

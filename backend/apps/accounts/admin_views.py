@@ -15,6 +15,7 @@ from rest_framework.views import APIView
 
 from apps.assessments.models import CheckAnswer, QuizAttempt
 from apps.audit.models import record
+from apps.crm import events as crm_events
 from apps.gamification.models import ActivityDay, CrewMembership, XpEvent
 from apps.learning.models import Enrollment, LessonProgress
 from apps.programs.models import Registration, Seat
@@ -189,7 +190,13 @@ class DataExportView(APIView):
         enrollments = Enrollment.objects.filter(member=member)
         data = {
             "exportedAt": timezone.now().isoformat(),
-            "member": MemberSerializer(member).data | {"createdAt": member.created_at.isoformat()},
+            "member": MemberSerializer(member).data
+            | {
+                "createdAt": member.created_at.isoformat(),
+                "marketingOptInAt": member.marketing_opt_in_at.isoformat()
+                if member.marketing_opt_in_at
+                else None,
+            },
             "enrollments": list(
                 enrollments.values(
                     "id",
@@ -299,6 +306,7 @@ class DataErasureView(APIView):
             member.username = ""
             member.pin = ""
             member.status = Member.Status.DEACTIVATED
+            member.marketing_opt_in_at = None
             member.save()
             tokens.revoke_all(member)
             member.one_time_tokens.all().delete()
@@ -306,5 +314,6 @@ class DataErasureView(APIView):
             QuizAttempt.objects.filter(enrollment__member=member).update(responses=[])
             # The sign-up's phone is theirs; the company name and seat count stay for the class.
             Registration.objects.filter(contact=member).update(phone="")
+            crm_events.member_erased(member)  # and their GoHighLevel contact
             record(action="data.erasure", actor=request.user, tenant=member.tenant, target=member)
         return Response(status=status.HTTP_204_NO_CONTENT)

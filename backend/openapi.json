@@ -5069,6 +5069,50 @@
                 }
             }
         },
+        "/api/public/leads": {
+            "post": {
+                "operationId": "public_leads_create",
+                "description": "Someone asks about Forge for their team. Stored here, then synced to the CRM.",
+                "tags": [
+                    "public"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LeadRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LeadRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LeadRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {}
+                ],
+                "responses": {
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LeadResult"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/public/offerings/{offering_id}/register": {
             "post": {
                 "operationId": "public_offerings_register_create",
@@ -9235,6 +9279,76 @@
                     "url"
                 ]
             },
+            "LeadRequest": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                    },
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "minLength": 1
+                    },
+                    "company": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                    },
+                    "phone": {
+                        "type": "string",
+                        "default": "",
+                        "maxLength": 40
+                    },
+                    "teamSize": {
+                        "default": "",
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/TeamSizeEnum"
+                            },
+                            {
+                                "$ref": "#/components/schemas/BlankEnum"
+                            }
+                        ]
+                    },
+                    "message": {
+                        "type": "string",
+                        "default": "",
+                        "maxLength": 2000
+                    },
+                    "interest": {
+                        "type": "string",
+                        "default": "",
+                        "maxLength": 200
+                    },
+                    "marketingOptIn": {
+                        "type": "boolean",
+                        "default": false
+                    },
+                    "website": {
+                        "type": "string",
+                        "default": ""
+                    }
+                },
+                "required": [
+                    "company",
+                    "email",
+                    "name"
+                ]
+            },
+            "LeadResult": {
+                "type": "object",
+                "properties": {
+                    "received": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "received"
+                ]
+            },
             "LessonDetail": {
                 "type": "object",
                 "properties": {
@@ -11340,6 +11454,10 @@
                         "type": "boolean",
                         "default": true
                     },
+                    "marketingOptIn": {
+                        "type": "boolean",
+                        "default": false
+                    },
                     "displayName": {
                         "type": "string",
                         "minLength": 1,
@@ -11616,6 +11734,10 @@
                     "attending": {
                         "type": "boolean",
                         "default": true
+                    },
+                    "marketingOptIn": {
+                        "type": "boolean",
+                        "default": false
                     }
                 },
                 "required": [
@@ -12505,6 +12627,17 @@
                     "last_error",
                     "next_attempt_at"
                 ]
+            },
+            "TeamSizeEnum": {
+                "enum": [
+                    "1-10",
+                    "11-50",
+                    "51-200",
+                    "201-1000",
+                    "1000+"
+                ],
+                "type": "string",
+                "description": "* `1-10` - Up To 10\n* `11-50` - Up To 50\n* `51-200` - Up To 200\n* `201-1000` - Up To 1000\n* `1000+` - Over 1000"
             },
             "Tenant": {
                 "type": "object",

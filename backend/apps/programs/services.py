@@ -12,6 +12,7 @@ from rest_framework.exceptions import PermissionDenied, ValidationError
 from apps.accounts import services as member_services
 from apps.accounts.models import Member, Role
 from apps.audit.models import record
+from apps.crm import events as crm_events
 from apps.engage.models import Classroom
 from apps.gamification.models import Cohort, Crew, CrewMembership, Section
 from apps.learning.models import Enrollment
@@ -158,6 +159,7 @@ def register(
         kind=kind,
         seats=seats,
     )
+    crm_events.registration_created(registration)
     if attending:
         seat(registration, contact)
     return registration
