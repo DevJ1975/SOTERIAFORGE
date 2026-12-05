@@ -40,9 +40,28 @@ function isoDateToLocal(isoString: string): string {
         <ul class="courses__list">
           @for (item of items(); track item.course.id) {
             <li class="courses__item sf-card">
+              @if (covers()[item.course.id]; as src) {
+                @if (item.course.coverKind === 'video') {
+                  <video
+                    class="courses__cover"
+                    [src]="src"
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    preload="metadata"
+                    aria-hidden="true"
+                    [muted]="true"
+                  ></video>
+                } @else {
+                  <img class="courses__cover" [src]="src" alt="" />
+                }
+              }
               <h2 class="sf-h3">{{ item.course.title }}</h2>
-              @if (item.course.description) {
-                <p class="courses__desc">{{ item.course.description }}</p>
+              @if (item.course.summary || item.course.description) {
+                <p class="courses__desc" [class.courses__desc--clamped]="!item.course.summary">
+                  {{ item.course.summary || item.course.description }}
+                </p>
               }
               @if (item.enrollment; as enr) {
                 @if (enr.assigned) {
@@ -97,6 +116,23 @@ function isoDateToLocal(isoString: string): string {
         flex-direction: column;
         gap: 0.5rem;
       }
+      .courses__cover {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        background: #1e232b;
+        border-radius: var(--sf-radius-md, 8px);
+      }
+      .courses__desc {
+        margin: 0;
+      }
+      .courses__desc--clamped {
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
       .courses__assigned {
         display: flex;
         align-items: center;
@@ -134,6 +170,8 @@ export class CoursesComponent implements OnInit {
   protected readonly error = signal<string | null>(null);
   private readonly courses = signal<ApiCourse[]>([]);
   private readonly enrollments = signal<ApiMyEnrollment[]>([]);
+  /** Signed URLs of the course cards' pictures and videos, by course id. */
+  protected readonly covers = signal<Record<string, string>>({});
 
   protected readonly items = computed<CourseItem[]>(() => {
     const byCourse = new Map(this.enrollments().map((e) => [e.courseId, e]));
@@ -161,10 +199,28 @@ export class CoursesComponent implements OnInit {
       ]);
       this.courses.set(courses);
       this.enrollments.set(enrollments);
+      void this.loadCovers(courses);
     } catch (err) {
       this.error.set(apiErrorMessage(err, 'Could not load courses. Please try again.'));
     } finally {
       this.loading.set(false);
     }
+  }
+
+  /** A cover that can't be fetched is left off; the card still works. */
+  private async loadCovers(courses: ApiCourse[]): Promise<void> {
+    const entries = await Promise.all(
+      courses
+        .filter((c) => c.coverRef?.startsWith('asset:'))
+        .map(async (c) => {
+          try {
+            const { url } = await this.api.assetUrl(c.coverRef.slice('asset:'.length));
+            return [c.id, url] as const;
+          } catch {
+            return null;
+          }
+        }),
+    );
+    this.covers.set(Object.fromEntries(entries.filter((e) => e !== null)));
   }
 }

@@ -18,6 +18,11 @@ export const apiCourse = z.object({
   id: uuid,
   title: z.string(),
   description: z.string(),
+  /** A sentence or two for the course card; the description stays on the course page. */
+  summary: z.string(),
+  /** The card's picture or short video ("asset:<id>"), or "". */
+  coverRef: z.string(),
+  coverKind: z.string(),
   status: z.enum(PUBLISH_STATUSES),
   tags: z.array(z.string()),
   availableOffline: z.boolean(),
