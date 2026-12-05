@@ -3,22 +3,25 @@
 import uuid
 
 from django.db.models import Count, Q
+from django.http import Http404, HttpResponse
 from django.utils import timezone
+from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import serializers
-from rest_framework.exceptions import PermissionDenied
+from rest_framework.exceptions import PermissionDenied, ValidationError
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from apps.accounts.models import Member, Role
 from apps.accounts.permissions import TENANT_STAFF, HasTenantRole, IsActiveMember
+from apps.audit.models import record
 from apps.learning.access import acting_tenant
 from apps.learning.models import Enrollment
 from apps.tenants import rls
 from apps.tenants.library import LIBRARY_TENANT_ID
 from apps.tenants.models import Tenant
 
-from . import analytics
+from . import analytics, certificates, client_export, client_report, logo
 
 
 class EnrollmentRowSerializer(serializers.Serializer):
@@ -267,3 +270,372 @@ class PlatformAnalyticsView(APIView):
                 "generatedAt": timezone.now(),
             }
         )
+
+
+# --- client compliance & competency report -------------------------------------------
+
+
+class _Counts(serializers.Serializer):
+    assigned = serializers.IntegerField()
+    completed = serializers.IntegerField()
+    completedOnTime = serializers.IntegerField()
+    overdue = serializers.IntegerField()
+    dueSoon = serializers.IntegerField()
+    completionRate = serializers.FloatField()
+    complianceRate = serializers.FloatField()
+
+
+class ClientSummarySerializer(_Counts):
+    learners = serializers.IntegerField()
+    compliantLearners = serializers.IntegerField()
+    averageQuizScore = serializers.IntegerField(allow_null=True)
+    firstAttemptPassRate = serializers.FloatField(allow_null=True)
+    knowledgeCheckFirstTryPct = serializers.IntegerField(allow_null=True)
+    simulatorAverageScore = serializers.IntegerField(allow_null=True)
+    practicalCurrentRate = serializers.FloatField(allow_null=True)
+
+
+class ClientCourseSerializer(_Counts):
+    courseId = serializers.UUIDField()
+    title = serializers.CharField()
+
+
+class ClientCohortSerializer(_Counts):
+    cohortId = serializers.UUIDField()
+    name = serializers.CharField()
+    learners = serializers.IntegerField()
+
+
+class ClientOverdueSerializer(serializers.Serializer):
+    memberId = serializers.UUIDField()
+    memberName = serializers.CharField()
+    courseTitle = serializers.CharField()
+    dueAt = serializers.DateTimeField()
+    daysOverdue = serializers.IntegerField()
+    progressPct = serializers.IntegerField()
+
+
+class ClientRegulationSerializer(serializers.Serializer):
+    citation = serializers.CharField()
+    lessons = serializers.IntegerField()
+    learners = serializers.IntegerField()
+    covered = serializers.IntegerField()
+    coverageRate = serializers.FloatField()
+
+
+class ClientCertificationSerializer(serializers.Serializer):
+    memberId = serializers.UUIDField()
+    memberName = serializers.CharField()
+    truckType = serializers.CharField()
+    site = serializers.CharField(allow_blank=True)
+    evaluationDate = serializers.DateField()
+    nextEvaluationDue = serializers.DateField()
+    status = serializers.ChoiceField(choices=["current", "expiring", "expired", "needs_practice"])
+
+
+class ClientSkillSerializer(serializers.Serializer):
+    skillId = serializers.CharField()
+    name = serializers.CharField()
+    observed = serializers.IntegerField()
+    passRate = serializers.FloatField(allow_null=True)
+
+
+class ClientPracticalSerializer(serializers.Serializer):
+    operators = serializers.IntegerField()
+    current = serializers.IntegerField()
+    expiring = serializers.IntegerField()
+    expired = serializers.IntegerField()
+    needsPractice = serializers.IntegerField()
+    currentRate = serializers.FloatField()
+    certifications = ClientCertificationSerializer(many=True)
+    skills = ClientSkillSerializer(many=True)
+
+
+class _MatrixCounts(serializers.Serializer):
+    required = serializers.IntegerField()
+    completed = serializers.IntegerField()
+    overdue = serializers.IntegerField()
+    dueSoon = serializers.IntegerField()
+    expiring = serializers.IntegerField()
+    expired = serializers.IntegerField()
+    completionRate = serializers.FloatField(allow_null=True)
+    complianceRate = serializers.FloatField(allow_null=True)
+
+
+class ClientPositionSerializer(_MatrixCounts):
+    positionId = serializers.UUIDField()
+    name = serializers.CharField()
+    learners = serializers.IntegerField()
+
+
+class ClientSupervisorSerializer(_MatrixCounts):
+    supervisorId = serializers.UUIDField()
+    name = serializers.CharField()
+    reports = serializers.IntegerField()
+
+
+class ClientWorkforceSerializer(serializers.Serializer):
+    positions = ClientPositionSerializer(many=True)
+    supervisors = ClientSupervisorSerializer(many=True)
+
+
+class ClientComplianceSerializer(serializers.Serializer):
+    courses = ClientCourseSerializer(many=True)
+    cohorts = ClientCohortSerializer(many=True)
+    overdue = ClientOverdueSerializer(many=True)
+    overdueTotal = serializers.IntegerField()
+    regulations = ClientRegulationSerializer(many=True)
+    practical = ClientPracticalSerializer(allow_null=True)
+    workforce = ClientWorkforceSerializer(allow_null=True)
+
+
+class ClientQuizSerializer(serializers.Serializer):
+    quizTitle = serializers.CharField()
+    learners = serializers.IntegerField()
+    attempts = serializers.IntegerField()
+    averageBestScore = serializers.IntegerField()
+    passRate = serializers.FloatField()
+    firstAttemptPassRate = serializers.FloatField()
+    averageAttemptsToPass = serializers.FloatField(allow_null=True)
+
+
+class ClientSimulationSerializer(serializers.Serializer):
+    lessonTitle = serializers.CharField()
+    runs = serializers.IntegerField()
+    learners = serializers.IntegerField()
+    averageScore = serializers.IntegerField()
+    passRate = serializers.FloatField()
+
+
+class ClientWeakTopicSerializer(serializers.Serializer):
+    lessonTitle = serializers.CharField()
+    answers = serializers.IntegerField()
+    firstTryPct = serializers.IntegerField()
+
+
+class ClientLearnerSerializer(serializers.Serializer):
+    memberId = serializers.UUIDField()
+    memberName = serializers.CharField()
+    email = serializers.CharField(allow_blank=True)
+    assigned = serializers.IntegerField()
+    completed = serializers.IntegerField()
+    overdue = serializers.IntegerField()
+    dueSoon = serializers.IntegerField()
+    status = serializers.ChoiceField(choices=["compliant", "at_risk", "non_compliant"])
+    averageQuizScore = serializers.IntegerField(allow_null=True)
+    quizzesPassed = serializers.IntegerField()
+    quizzesTaken = serializers.IntegerField()
+    firstTryPct = serializers.IntegerField(allow_null=True)
+    simulatorAverage = serializers.IntegerField(allow_null=True)
+
+
+class ClientCompetencySerializer(serializers.Serializer):
+    quizzes = ClientQuizSerializer(many=True)
+    simulations = ClientSimulationSerializer(many=True)
+    weakTopics = ClientWeakTopicSerializer(many=True)
+    learners = ClientLearnerSerializer(many=True)
+
+
+class ClientTrendSerializer(serializers.Serializer):
+    month = serializers.DateField()
+    completions = serializers.IntegerField()
+    quizAttempts = serializers.IntegerField()
+    averageQuizScore = serializers.IntegerField(allow_null=True)
+    firstAttemptPassRate = serializers.FloatField(allow_null=True)
+
+
+class ClientTenantSerializer(serializers.Serializer):
+    id = serializers.CharField()
+    name = serializers.CharField()
+
+
+# `from` is a Python keyword, so this serializer is built with type().
+ClientPeriodSerializer = type(
+    "ClientPeriodSerializer",
+    (serializers.Serializer,),
+    {"from": serializers.DateField(), "to": serializers.DateField()},
+)
+
+
+class ClientFiltersSerializer(serializers.Serializer):
+    courseId = serializers.UUIDField(allow_null=True)
+    cohortId = serializers.UUIDField(allow_null=True)
+
+
+class ClientRulesSerializer(serializers.Serializer):
+    dueSoonDays = serializers.IntegerField()
+    expiringDays = serializers.IntegerField()
+
+
+class ClientReportSerializer(serializers.Serializer):
+    generatedAt = serializers.DateTimeField()
+    tenant = ClientTenantSerializer()
+    period = ClientPeriodSerializer()
+    filters = ClientFiltersSerializer()
+    rules = ClientRulesSerializer()
+    summary = ClientSummarySerializer()
+    compliance = ClientComplianceSerializer()
+    competency = ClientCompetencySerializer()
+    trends = ClientTrendSerializer(many=True)
+
+
+CLIENT_REPORT_PARAMETERS = [
+    *SCOPE_PARAMETERS,
+    OpenApiParameter("from", OpenApiTypes.DATE, required=False),
+    OpenApiParameter("to", OpenApiTypes.DATE, required=False),
+]
+
+EXPORT_FORMATS = {
+    "pdf": ("application/pdf", "pdf", client_export.to_pdf),
+    "pptx": (
+        "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+        "pptx",
+        client_export.to_pptx,
+    ),
+    "both": ("application/zip", "zip", client_export.to_zip),
+}
+
+
+def _client_report(request):
+    tenant = acting_tenant(request)
+    start, end = client_report.period(request)
+    return tenant, client_report.build(analytics.Scope(request, tenant), start, end)
+
+
+class ClientReportView(APIView):
+    """A tenant's compliance and competency standing (tenant admins and superadmins)."""
+
+    permission_classes = [IsActiveMember, HasTenantRole]
+    tenant_roles = (Role.TENANT_ADMIN,)
+
+    @extend_schema(parameters=CLIENT_REPORT_PARAMETERS, responses=ClientReportSerializer)
+    def get(self, request):
+        _, data = _client_report(request)
+        response = Response(ClientReportSerializer(data).data)
+        response["Cache-Control"] = "no-store"
+        return response
+
+
+class ClientReportExportView(APIView):
+    """The client report as a PDF, a PowerPoint deck, or both in a zip."""
+
+    permission_classes = [IsActiveMember, HasTenantRole]
+    tenant_roles = (Role.TENANT_ADMIN,)
+
+    @extend_schema(
+        parameters=[
+            *CLIENT_REPORT_PARAMETERS,
+            OpenApiParameter("kind", str, enum=list(EXPORT_FORMATS), required=True),
+        ],
+        responses={(200, "application/octet-stream"): OpenApiTypes.BINARY},
+    )
+    def get(self, request):
+        # Not `format`: DRF reads that as a renderer override.
+        kind = request.query_params.get("kind", "")
+        if kind not in EXPORT_FORMATS:
+            raise ValidationError({"kind": f"Use one of: {', '.join(EXPORT_FORMATS)}."})
+        content_type, extension, render = EXPORT_FORMATS[kind]
+        tenant, data = _client_report(request)
+        body = render(data, tenant, logo.for_tenant(tenant))
+        record(
+            action="report.client.export",
+            actor=request.user,
+            tenant=tenant,
+            format=kind,
+            period={"from": str(data["period"]["from"]), "to": str(data["period"]["to"])},
+            courseId=str(data["filters"]["courseId"] or ""),
+            cohortId=str(data["filters"]["cohortId"] or ""),
+        )
+        response = HttpResponse(body, content_type=content_type)
+        name = client_export.filename(data, extension)
+        response["Content-Disposition"] = f'attachment; filename="{name}"'
+        response["Cache-Control"] = "no-store"
+        return response
+
+
+def _pdf(body: bytes, name: str) -> HttpResponse:
+    response = HttpResponse(body, content_type="application/pdf")
+    response["Content-Disposition"] = f'attachment; filename="{name}"'
+    response["Cache-Control"] = "no-store"
+    return response
+
+
+class CertificateView(APIView):
+    """The Certificate of Completion for one finished enrollment, as a PDF.
+
+    Learners get their own; tenant staff and superadmins can get anyone's in the tenant.
+    Anything else, including an unfinished course, is a 404.
+    """
+
+    permission_classes = [IsActiveMember]
+
+    @extend_schema(
+        operation_id="reports_certificate_retrieve",
+        responses={(200, "application/pdf"): OpenApiTypes.BINARY},
+    )
+    def get(self, request, enrollment_id):
+        tenant = acting_tenant(request)
+        enrollment = (
+            Enrollment.objects.select_related("member", "course")
+            .filter(tenant=tenant, pk=enrollment_id, completed_at__isnull=False)
+            .first()
+        )
+        member = request.user
+        staff = member.is_superadmin or member.role in TENANT_STAFF
+        if enrollment is None or (enrollment.member_id != member.pk and not staff):
+            raise Http404
+        body = certificates.render(tenant, [enrollment], logo.for_tenant(tenant))
+        record(action="certificate.download", actor=member, tenant=tenant, target=enrollment)
+        return _pdf(body, certificates.filename(tenant, [enrollment]))
+
+
+class CertificateBatchView(APIView):
+    """Every certificate earned in a period (optionally one course), one page each."""
+
+    permission_classes = [IsActiveMember, HasTenantRole]
+    tenant_roles = TENANT_STAFF
+
+    @extend_schema(
+        operation_id="reports_certificates_batch",
+        parameters=[
+            OpenApiParameter("courseId", OpenApiTypes.UUID, required=False),
+            OpenApiParameter("from", OpenApiTypes.DATE, required=False),
+            OpenApiParameter("to", OpenApiTypes.DATE, required=False),
+        ],
+        responses={(200, "application/pdf"): OpenApiTypes.BINARY},
+    )
+    def get(self, request):
+        tenant = acting_tenant(request)
+        start, end = client_report.period(request)
+        rows = Enrollment.objects.filter(
+            tenant=tenant,
+            completed_at__date__gte=start,
+            completed_at__date__lte=end,
+        ).select_related("member", "course")
+        course_id = request.query_params.get("courseId")
+        if course_id:
+            try:
+                rows = rows.filter(course_id=uuid.UUID(course_id))
+            except ValueError:
+                raise ValidationError({"courseId": "Not a valid id."}) from None
+        rows = list(
+            rows.order_by("course__title", "member__display_name", "member__email")[
+                : certificates.MAX_BATCH + 1
+            ]
+        )
+        if not rows:
+            raise ValidationError({"detail": "No completed courses in this period."})
+        if len(rows) > certificates.MAX_BATCH:
+            raise ValidationError(
+                {"detail": f"More than {certificates.MAX_BATCH} certificates; narrow the dates."}
+            )
+        body = certificates.render(tenant, rows, logo.for_tenant(tenant))
+        record(
+            action="certificate.export",
+            actor=request.user,
+            tenant=tenant,
+            count=len(rows),
+            period={"from": str(start), "to": str(end)},
+            courseId=course_id or "",
+        )
+        return _pdf(body, certificates.filename(tenant, rows))

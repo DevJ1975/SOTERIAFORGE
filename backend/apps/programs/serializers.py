@@ -170,6 +170,8 @@ class RegisterSerializer(serializers.Serializer):
     seats = serializers.IntegerField(min_value=1, max_value=500, default=1)
     # Company coordinators may book seats only for their employees.
     attending = serializers.BooleanField(default=True)
+    # "Send me training news and offers": unticked unless they tick it.
+    marketingOptIn = serializers.BooleanField(default=False)
 
 
 class PublicRegisterSerializer(RegisterSerializer):

@@ -17,14 +17,17 @@ from rest_framework.views import APIView
 from apps.assessments.models import CheckAnswer, QuizAttempt
 from apps.audit.models import record
 from apps.coach.models import Exchange
+from apps.crm import events as crm_events
 from apps.engage.models import Attendance
 from apps.engage.models import Response as EngageResponse
 from apps.gamification.models import ActivityDay, BadgeAward, CrewMembership, XpEvent
-from apps.learning.models import Enrollment, LessonProgress, SyncReceipt
+from apps.learning.models import CompletionRecord, Enrollment, LessonProgress, SyncReceipt
 from apps.practical.models import PracticalEvaluation
 from apps.programs.models import Registration, Seat, SeatInvite
+from apps.workforce.models import EmployeeProfile, PositionAssignment, TrainingAssignment
 
-from . import services, tokens
+from . import avatars, services, tokens
+from .emails import pin_sign_in_url
 from .models import ASSIGNABLE_ROLES, Member, Role
 from .permissions import HasTenantRole, IsActiveMember
 from .serializers import MemberSerializer
@@ -87,6 +90,17 @@ class PinResultSerializer(serializers.Serializer):
     member = MemberSerializer()
     # Shown once so the admin can hand it over; only its hash is kept.
     pin = serializers.CharField()
+    # Where the worker signs in: their tenant's learner portal, on the PIN tab.
+    signInUrl = serializers.CharField()  # noqa: N815
+
+
+def _pin_result(member: Member, pin: str, status_code: int = 200) -> Response:
+    response = Response(
+        {"member": MemberSerializer(member).data, "pin": pin, "signInUrl": pin_sign_in_url(member)},
+        status=status_code,
+    )
+    response["Cache-Control"] = "no-store"
+    return response
 
 
 class PinMemberView(TenantAdminView):
@@ -110,11 +124,7 @@ class PinMemberView(TenantAdminView):
                 pin=data.get("pin") or None,
                 email=data.get("email", ""),
             )
-        response = Response(
-            {"member": MemberSerializer(member).data, "pin": pin}, status=status.HTTP_201_CREATED
-        )
-        response["Cache-Control"] = "no-store"
-        return response
+        return _pin_result(member, pin, status.HTTP_201_CREATED)
 
 
 class PinSetSerializer(serializers.Serializer):
@@ -140,9 +150,7 @@ class MemberPinView(TenantAdminView):
                 pin=body.validated_data.get("pin") or None,
                 username=body.validated_data.get("username", ""),
             )
-        response = Response({"member": MemberSerializer(target).data, "pin": pin})
-        response["Cache-Control"] = "no-store"
-        return response
+        return _pin_result(target, pin)
 
     @extend_schema(request=None, responses=MemberSerializer)
     def delete(self, request, member_id):
@@ -211,7 +219,13 @@ class DataExportView(APIView):
         enrollments = Enrollment.objects.filter(member=member)
         data = {
             "exportedAt": timezone.now().isoformat(),
-            "member": MemberSerializer(member).data | {"createdAt": member.created_at.isoformat()},
+            "member": MemberSerializer(member).data
+            | {
+                "createdAt": member.created_at.isoformat(),
+                "marketingOptInAt": member.marketing_opt_in_at.isoformat()
+                if member.marketing_opt_in_at
+                else None,
+            },
             "enrollments": list(
                 enrollments.values(
                     "id",
@@ -221,6 +235,12 @@ class DataExportView(APIView):
                     "completed_at",
                     "due_at",
                     "created_at",
+                )
+            ),
+            # Earlier passes through a course, archived when a refresher reopened it.
+            "completionHistory": list(
+                CompletionRecord.objects.filter(enrollment__in=enrollments).values(
+                    "enrollment__course__title", "cycle", "completed_at", "lessons", "reason"
                 )
             ),
             "lessonProgress": list(
@@ -328,6 +348,22 @@ class DataExportView(APIView):
                     "course_id", "question", "answer", "rating", "rating_note", "created_at"
                 )
             ),
+            # Training matrix: who they report to, positions held, required training.
+            "employeeProfile": list(
+                EmployeeProfile.objects.filter(member=member).values(
+                    "supervisor_id", "hire_date", "notify_route"
+                )
+            ),
+            "positions": list(
+                PositionAssignment.objects.filter(member=member).values(
+                    "position__name", "starts_on", "ends_on"
+                )
+            ),
+            "requiredTraining": list(
+                TrainingAssignment.objects.filter(member=member).values(
+                    "course_id", "course__title", "available_on", "due_on", "status"
+                )
+            ),
             "connectedApps": list(
                 _mcp_users(member).values("username", "date_joined", "last_login")
             ),
@@ -377,6 +413,9 @@ class DataErasureView(APIView):
             member.username = ""
             member.pin = ""
             member.status = Member.Status.DEACTIVATED
+            avatars.forget_photo(avatars.photo_asset(member))
+            member.avatar = ""
+            member.marketing_opt_in_at = None
             member.save()
             tokens.revoke_all(member)
             member.one_time_tokens.all().delete()
@@ -384,6 +423,7 @@ class DataErasureView(APIView):
             QuizAttempt.objects.filter(enrollment__member=member).update(responses=[])
             # The sign-up's phone is theirs; the company name and seat count stay for the class.
             Registration.objects.filter(contact=member).update(phone="")
+            crm_events.member_erased(member)  # and their GoHighLevel contact
             # Coach questions are free text about the learner's work.
             Exchange.objects.filter(learner__in=_coach_pseudonyms(member)).delete()
             # MCP shadow users hold the email; deleting them also deletes their OAuth

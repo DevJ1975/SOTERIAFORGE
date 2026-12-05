@@ -59,8 +59,13 @@ export const QUESTION_TYPES = [
 ] as const;
 export type QuestionType = (typeof QUESTION_TYPES)[number];
 
-/** The dedicated public B2C tenant id. */
-export const B2C_TENANT_ID = 'b2c';
+/**
+ * The platform's public open-enrollment tenant (individuals and companies who sign up
+ * from the storefront). The apex resolves to it. Must match PUBLIC_TENANT_ID in
+ * backend/apps/tenants/library.py, or sign-in on the apex names a tenant the API
+ * doesn't have.
+ */
+export const B2C_TENANT_ID = 'academy';
 
 /** Reserved subdomains that never resolve to a tenant. */
 /**

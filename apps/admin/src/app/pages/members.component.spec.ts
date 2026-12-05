@@ -149,4 +149,88 @@ describe('MembersComponent', () => {
     expect(comp.actionError()).toBe("You can't change your own role.");
     expect(fixture.nativeElement.textContent).toContain('alice@example.com');
   });
+
+  describe('field workers (username + PIN)', () => {
+    const worker = {
+      ...alice,
+      id: 'w1',
+      uid: 'w1',
+      email: '',
+      username: 'jo.smith',
+      hasPin: true,
+      pinLocked: true,
+      displayName: 'Jo Smith',
+    };
+    type PinInternals = Internals & {
+      workerName: string;
+      workerPin: string;
+      addWorker(): Promise<void>;
+      resetPin(m: typeof worker): Promise<void>;
+      clearPin(m: typeof worker): Promise<void>;
+      pinResult(): { pin: string; signInUrl: string } | null;
+    };
+    const result = { member: worker, pin: '482613', signInUrl: 'https://acme.test/login?mode=pin' };
+
+    it('shows the username, a PIN-locked tag and the PIN actions', async () => {
+      const { fixture } = await load([worker]);
+      const text: string = fixture.nativeElement.textContent;
+      expect(text).toContain('Add Field Worker');
+      expect(text).toContain('jo.smith · PIN');
+      expect(text).toContain('PIN locked');
+      expect(text).toContain('Reset PIN');
+      expect(text).not.toContain('Turn off PIN'); // PIN-only: turning it off would strand them
+    });
+
+    it('adds a worker and shows the PIN once, with where to sign in', async () => {
+      const { fixture, comp } = await load();
+      const c = comp as unknown as PinInternals;
+      c.workerName = ' Jo Smith ';
+      c.workerPin = '482613';
+      const done = c.addWorker();
+      const req = http.expectOne('http://api.test/api/members/pin');
+      expect(req.request.method).toBe('POST');
+      expect(req.request.body).toEqual({
+        displayName: 'Jo Smith',
+        username: undefined,
+        pin: '482613',
+        email: undefined,
+      });
+      req.flush(result);
+      await Promise.resolve();
+      http.expectOne('http://api.test/api/members').flush([worker]);
+      await done;
+      fixture.detectChanges();
+      const text: string = fixture.nativeElement.textContent;
+      expect(text).toContain('482613');
+      expect(text).toContain('https://acme.test/login?mode=pin');
+    });
+
+    it('resets a PIN with POST members/{id}/pin and shows the new one', async () => {
+      const { comp } = await load([worker]);
+      const c = comp as unknown as PinInternals;
+      const done = c.resetPin(worker);
+      const req = http.expectOne('http://api.test/api/members/w1/pin');
+      expect(req.request.method).toBe('POST');
+      expect(req.request.body).toEqual({});
+      req.flush({ ...result, member: { ...worker, pinLocked: false } });
+      await Promise.resolve();
+      await Promise.resolve();
+      http.expectOne('http://api.test/api/members').flush([worker]);
+      await done;
+      expect(c.pinResult()?.pin).toBe('482613');
+    });
+
+    it('turns a PIN off with DELETE members/{id}/pin', async () => {
+      const both = { ...worker, email: 'jo@example.com' };
+      const { fixture, comp } = await load([both]);
+      expect(fixture.nativeElement.textContent).toContain('Turn off PIN');
+      const done = (comp as unknown as PinInternals).clearPin(both);
+      const req = http.expectOne('http://api.test/api/members/w1/pin');
+      expect(req.request.method).toBe('DELETE');
+      req.flush({ ...both, hasPin: false });
+      await Promise.resolve();
+      http.expectOne('http://api.test/api/members').flush([]);
+      await done;
+    });
+  });
 });

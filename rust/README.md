@@ -26,6 +26,15 @@ own ElevenLabs voice). The checklist includes an American English spell check
 that knows common safety terms and accepts a tenant's own words. Any change to the JSON
 format bumps `FORMAT_VERSION`.
 
+It also grades activities (the card games in `Game.config`): `grade_activity` scores
+what a learner did (where each card went, each OK/Defect verdict and the final decision,
+the scenario choices) and applies the activity's optional `passMark`; `learner_activity`
+takes the answer key out of sort boards and inspections before a learner gets them.
+Django grades with it (`apps/games/activity.py`, `POST /api/lessons/{id}/activity`), so
+the browser never sends a score. The editor preview's TypeScript copy
+(`libs/games/src/lib/activity-grade.ts`) runs the same cases as the Rust tests, from
+`forge-deck/tests/fixtures/activity-grading.json`.
+
 | Crate             | What it is                                   | Used by                        |
 | ----------------- | -------------------------------------------- | ------------------------------ |
 | `forge-deck`      | Deck format, validation, checklist, stats    | The two crates below           |
@@ -57,6 +66,92 @@ One crate for the learner app's offline queue, used on the device and on the ser
 Rebuild the app's copy after a change: `scripts/build-forge-sync-wasm.sh` (needs the
 `wasm32-unknown-unknown` target and `wasm-bindgen-cli` 0.2.130). Without the Python
 wheel the endpoint answers 503 and the app keeps its queue.
+
+## forge-report: reports and certificates
+
+Renders the client compliance & competency report (PDF and PowerPoint) and Certificates
+of Completion (PDF). Django works out the numbers and all the wording
+(`backend/apps/reports/client_export.py` `spec()`, `certificates.py`) and sends a JSON spec;
+this crate only lays it out. No I/O; the tenant logo arrives as PNG bytes Django already
+fetched and checked (`apps/reports/logo.py`).
+
+| Crate             | What it is                                     | Used by                 |
+| ----------------- | ---------------------------------------------- | ----------------------- |
+| `forge-report`    | PDF (pdf-writer, standard fonts) and .pptx     | The crate below         |
+| `forge-report-py` | Python module `forge_report` (PyO3, GIL freed) | Django, `apps/reports/` |
+
+- PDFs use the 14 standard PDF fonts (Helvetica, Times) with WinAnsi encoding, like the
+  reportlab version; characters outside Latin-1 print as `?`. Widths in `src/metrics.rs`
+  come from the Adobe AFM files.
+- The deck is written as Office Open XML directly. Charts are native and editable: each
+  embeds its data as an .xlsx. Theme, master and blank layout (`forge-report/ooxml/`)
+  are python-pptx's default template (MIT).
+- If the wheel isn't installed, or a render fails, Django falls back to reportlab and
+  python-pptx, so nothing breaks before a release ships.
+
+Speed, end to end from Django (spec and JSON included), on a synthetic tenant:
+
+| Output            | Size            | Python | Rust   |
+| ----------------- | --------------- | ------ | ------ |
+| Report PDF        | 500 learners    | 784 ms | 15 ms  |
+| Report PDF        | 10,000 learners | 10.5 s | 140 ms |
+| Report PowerPoint | 500 learners    | 310 ms | 13 ms  |
+| Certificates PDF  | 1,000 pages     | 1.1 s  | 41 ms  |
+
+Build it for local tests the same way as `forge_deck`:
+`uvx maturin build --release -m forge-report-py/Cargo.toml -i ../backend/.venv/bin/python`.
+
+## forge-matrix: training matrix rules
+
+The daily `run_training_matrix` job's decisions: when position training unlocks and is
+due, its state (`not_started` ... `overdue`, `expiring`, `expired`), certification expiry
+(`add_months`, clamped to month end), the reminder due today (7 and 1 days before by
+default, overdue weekly, refresher once per retake, expiring and expired) and who gets
+it (`notify_route`, supervisor copied once overdue). Pure functions over plain values;
+Django loads the rows and acts on the answers. Dates are Python `date.toordinal()`
+integers, so no date library is needed.
+
+| Crate             | What it is                          | Used by                           |
+| ----------------- | ----------------------------------- | --------------------------------- |
+| `forge-matrix`    | The rules. Pure Rust, no I/O.       | The crate below                   |
+| `forge-matrix-py` | Python module `forge_matrix` (PyO3) | Django, `apps/workforce/rules.py` |
+
+`rules.py` keeps a Python copy of every rule and uses it when the wheel isn't installed
+(`FORGE_MATRIX_ENGINE=auto|rust|python`). A change to a rule changes both, and
+`backend/tests/test_matrix_rules.py` fails until they agree.
+
+## forge-media: upload checks and media processing
+
+Heavy media work, kept off Django's request path where it can be.
+
+| Crate            | What it is                                       | Used by                                     |
+| ---------------- | ------------------------------------------------ | ------------------------------------------- |
+| `forge-media`    | Type sniffing, pictures, video plans and ffmpeg  | The crate below                             |
+| `forge-media-py` | Python module `forge_media` (PyO3, releases GIL) | `backend/apps/assets/media.py`, `worker.py` |
+
+- **Every upload** is judged by its bytes (`check_upload`), not its name or the
+  browser's type. HTML, SVG, XML, scripts and programs are refused however they are
+  named; a PNG named `.jpg` is stored as PNG; text that claims to be a PDF is refused;
+  iPhone HEIC photos get a "save it as a JPEG" message.
+- **Pictures** are processed during the upload: decoded with pixel and memory limits
+  (decompression bombs are refused from the header), turned upright from the camera's
+  orientation tag, shrunk to 1920 px, re-encoded (JPEG, or PNG when see-through), which
+  drops camera metadata such as GPS position, plus a 480 px thumbnail. Animated GIFs are
+  kept as they are (thumbnail only). `avatar` makes a 512 px square profile photo.
+- **Videos** are stored as uploaded and queued. `manage.py process_media` (a cron job,
+  like `process_scorm`) converts them: a video that is already H.264 / AAC MP4 at 720p
+  or less is only remuxed (cheap); anything else is encoded with libx264 `veryfast`,
+  CRF 23, at most 1280 x 720 (720 x 1280 for portrait), AAC 128k, metadata dropped,
+  `+faststart`. Then a poster frame and thumbnail. The encoding is ffmpeg's, on the CPU
+  (Railway has no GPU); Rust decides the plan and runs ffmpeg with the demuxer forced
+  from the sniffed type, `-protocol_whitelist file`, and a time limit. Videos over 15
+  minutes are refused (they belong on Vimeo). The original plays until the new file is
+  ready.
+
+Without the wheel, uploads fall back to the old declared-type check and nothing is
+processed, so nothing breaks while a release is pending. Settings:
+`FORGE_MEDIA_FFMPEG`, `FORGE_MEDIA_FFPROBE`, `FORGE_MEDIA_MAX_VIDEO_SECONDS` (900),
+`FORGE_MEDIA_VIDEO_TIMEOUT` (1800), `FORGE_MEDIA_THREADS` (0, ffmpeg decides).
 
 ## What it does today
 
@@ -132,7 +227,7 @@ A replay must give the same answer on a phone, in a browser and on the server.
 
 ## Shipping the wheels
 
-The API image installs `forge_sim`, `forge_deck` and `forge_sync` from a GitHub release, pinned by
+The API image installs `forge_sim`, `forge_deck`, `forge_report`, `forge_matrix`, `forge_media` and `forge_sync` from a GitHub release, pinned by
 SHA-256 in `backend/rust-wheels.lock` (`backend/install_rust_wheels.py`). To ship a
 change to any of them: bump `version` in `rust/Cargo.toml`, merge, then create a
 release with the tag `rust-wheels-v<version>` on GitHub's Releases page (or push the

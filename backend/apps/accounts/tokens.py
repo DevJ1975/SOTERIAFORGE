@@ -79,6 +79,38 @@ def fingerprint_matches(member: Member, fingerprint: str) -> bool:
     return secrets.compare_digest(fingerprint, _password_fingerprint(member))
 
 
+# --- device ------------------------------------------------------------------
+DEVICE_SALT = "forge.device.v1"
+# A shared kiosk remembers this many recent members; older ones fall off.
+DEVICE_MAX_MEMBERS = 20
+
+
+def read_device(raw: str | None) -> frozenset[str]:
+    """Member ids that signed in on the device holding this token (empty if not ours)."""
+    if not raw:
+        return frozenset()
+    try:
+        data = signing.loads(raw, salt=DEVICE_SALT, max_age=settings.AUTH_DEVICE_TTL)
+    except signing.BadSignature:
+        return frozenset()
+    if not isinstance(data, list):
+        return frozenset()
+    return frozenset(str(m) for m in data)
+
+
+def issue_device(raw: str | None, member: Member) -> str:
+    """A device token that also names `member`, most recent first.
+
+    It proves only that this device signed in as them before; it is never a
+    credential. It lets attempts from the device skip the stranger lockout (`guard`).
+    """
+    previous = []
+    if raw and read_device(raw):
+        previous = [m for m in signing.loads(raw, salt=DEVICE_SALT) if str(m) != str(member.id)]
+    ids = [str(member.id), *previous][:DEVICE_MAX_MEMBERS]
+    return signing.dumps(ids, salt=DEVICE_SALT, compress=True)
+
+
 # --- refresh -----------------------------------------------------------------
 def is_privileged(member: Member) -> bool:
     return member.role in settings.AUTH_PRIVILEGED_ROLES

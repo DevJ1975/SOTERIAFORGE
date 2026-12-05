@@ -177,7 +177,8 @@ def test_sign_in_shares_the_api_lockout(client, lakewood, settings):
         sign_in_page(client, "ana", password="not it")
     member.refresh_from_db()
     assert member.locked_until is not None
-    assert b"Too many failed attempts" in sign_in_page(client, "ana").content
+    # Right password while locked: the same answer as a wrong one.
+    assert b"Invalid email or password." in sign_in_page(client, "ana").content
 
 
 def test_deactivated_members_and_suspended_orgs_cant_sign_in(client, lakewood):

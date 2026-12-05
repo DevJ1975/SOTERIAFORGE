@@ -9,12 +9,16 @@
 //! - [`check`] lists what a person should fix before publishing (a picture with no
 //!   description, a question with no right answer). Blockers stop a publish; warnings don't.
 //! - [`stats`] counts what the deck costs to narrate and how long it takes to read.
+//! - [`grade_activity`] grades a learner's run of an activity (a `Game` card game), and
+//!   [`learner_activity`] takes its answer key out before a learner gets it.
 //!
 //! Rules for anything added here: no I/O, no clock, no randomness, deterministic output.
 //! A change to what parses bumps [`FORMAT_VERSION`] and gets an upgrade in [`parse`].
 //!
 //! Video is never uploaded to the platform: a video block holds a Vimeo (or YouTube) link.
 
+mod activity;
+mod answer;
 mod check;
 mod deck;
 mod spelling;
@@ -23,8 +27,17 @@ mod voices;
 
 use std::fmt;
 
+pub use activity::{
+    grade_activity, grade_activity_json, learner_activity, pass_mark, percent, ActivityGrade,
+    ItemMark, Responses, ACTIVITY_KINDS, MAX_ACTIVITY_BYTES, MAX_MATCH_ATTEMPTS,
+    MAX_RESPONSE_BYTES,
+};
+pub use answer::{grade, grade_json, learner_deck, learner_json, Grade};
 pub use check::{check, CheckContext, Issue, Severity};
-pub use deck::{is_hex_color, Background, Block, Deck, Layout, Narration, Slide, Tone, Transition};
+pub use deck::{
+    is_hex_color, Background, Block, Choice, Deck, Layout, Narration, Slide, Tone, Transition,
+    DEFAULT_QUESTION_XP,
+};
 pub use spelling::misspelled;
 pub use video::{video_host, VideoHost};
 pub use voices::{builtin_voice, is_known_voice, Gender, Voice, DEFAULT_VOICE, VOICES};
@@ -41,6 +54,8 @@ pub const MAX_TITLE_CHARS: usize = 200;
 pub const MAX_TEXT_CHARS: usize = 4_000;
 pub const MAX_SCRIPT_CHARS: usize = 5_000;
 pub const MAX_ID_CHARS: usize = 64;
+pub const MAX_CHOICES: usize = 6;
+pub const MAX_QUESTION_XP: u32 = 100;
 
 /// Words a learner reads per minute, for [`stats`].
 pub const READING_WPM: usize = 200;
@@ -142,7 +157,7 @@ pub fn stats(deck: &Deck) -> Stats {
         }
         for block in &slide.blocks {
             match block {
-                Block::Check { .. } => s.questions += 1,
+                Block::Check { .. } | Block::Question { .. } => s.questions += 1,
                 Block::Video { .. } => s.videos += 1,
                 Block::Picture { .. } => s.pictures += 1,
                 _ => {}

@@ -74,7 +74,7 @@ class SyncBatchSerializer(serializers.Serializer):
     items = serializers.ListField(child=serializers.DictField(), allow_empty=True)
 
 
-class SyncResultSerializer(serializers.Serializer):
+class OfflineSyncResultSerializer(serializers.Serializer):
     id = serializers.CharField()
     status = serializers.ChoiceField(choices=["accept", "duplicate", "reject"])
     code = serializers.CharField(required=False)
@@ -84,7 +84,7 @@ class SyncResultSerializer(serializers.Serializer):
 
 class SyncBatchResponseSerializer(serializers.Serializer):
     protocol = serializers.IntegerField()
-    results = SyncResultSerializer(many=True)
+    results = OfflineSyncResultSerializer(many=True)
 
 
 def _apply(request, item: dict, flags: list[str]) -> None:

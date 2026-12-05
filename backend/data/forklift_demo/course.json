@@ -8,8 +8,8 @@
   "cover": "cover",
   "voice": {
     "provider": "elevenlabs",
-    "id": "cUzv1F9FliOZW8ZfGo8u",
-    "name": "Josh - Coaching Voice",
+    "id": "TN1kP6pZcw9FN1fZzGwC",
+    "name": "Brandon - Warm, Calm American Narrator",
     "model": "eleven_v4"
   },
   "quiz": {
@@ -549,7 +549,7 @@
         ],
         "narration": {
           "script": "Nice work in the truck. Now let's slow down and look at what you were sitting in, and why each part is there.",
-          "voice": "eleven:cUzv1F9FliOZW8ZfGo8u"
+          "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
         }
       },
       {
@@ -577,7 +577,7 @@
         ],
         "narration": {
           "script": "The forks carry the load. They ride on the carriage, and the carriage rides up and down the mast. Lift chains do the pulling. If any one of those is damaged, the load can come down.",
-          "voice": "eleven:cUzv1F9FliOZW8ZfGo8u"
+          "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
         }
       },
       {
@@ -610,7 +610,7 @@
         ],
         "narration": {
           "script": "The overhead guard is there for falling objects. The seat belt keeps you inside that guard if the truck tips. Belt on, every time.",
-          "voice": "eleven:cUzv1F9FliOZW8ZfGo8u"
+          "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
         }
       },
       {
@@ -637,7 +637,7 @@
         ],
         "narration": {
           "script": "A forklift is a seesaw. The front axle is the pivot. The load sits out front, and that heavy counterweight at the back balances it. Too much load, and the back end gets light.",
-          "voice": "eleven:cUzv1F9FliOZW8ZfGo8u"
+          "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
         }
       },
       {
@@ -670,7 +670,7 @@
         ],
         "narration": {
           "script": "Before you drive any truck, find the data plate. It tells you how much this truck can lift, and at what load center. If you can't read the plate, the truck doesn't go to work.",
-          "voice": "eleven:cUzv1F9FliOZW8ZfGo8u"
+          "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
         }
       },
       {
@@ -691,7 +691,7 @@
         ],
         "narration": {
           "script": "That's your truck. Now see if you can put each part where it belongs.",
-          "voice": "eleven:cUzv1F9FliOZW8ZfGo8u"
+          "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
         }
       }
     ],
@@ -715,7 +715,7 @@
         ],
         "narration": {
           "script": "You just found a defect with me in the simulator. Here is the thinking behind that checklist.",
-          "voice": "eleven:cUzv1F9FliOZW8ZfGo8u"
+          "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
         }
       },
       {
@@ -748,7 +748,7 @@
         ],
         "narration": {
           "script": "Every truck is examined before it goes into service. At least once a day, and after every shift if it runs around the clock.",
-          "voice": "eleven:cUzv1F9FliOZW8ZfGo8u"
+          "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
         }
       },
       {
@@ -777,7 +777,7 @@
         ],
         "narration": {
           "script": "Start with the truck off, and walk around it. Forks and carriage. Chains and mast. Tires. Hydraulic hoses. You're looking for cracks, slack, missing chunks, and leaks.",
-          "voice": "eleven:cUzv1F9FliOZW8ZfGo8u"
+          "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
         }
       },
       {
@@ -806,7 +806,7 @@
         ],
         "narration": {
           "script": "Now climb on. Horn. Lights and beacon. Brakes and parking brake. Seat belt and overhead guard. If it's supposed to work, prove it works.",
-          "voice": "eleven:cUzv1F9FliOZW8ZfGo8u"
+          "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
         }
       },
       {
@@ -839,7 +839,7 @@
         ],
         "narration": {
           "script": "Any defect means tag it out and report it. You don't fix it yourself, and you don't drive it. An authorized person repairs it before it goes back to work.",
-          "voice": "eleven:cUzv1F9FliOZW8ZfGo8u"
+          "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
         }
       },
       {
@@ -860,7 +860,7 @@
         ],
         "narration": {
           "script": "Your turn. Inspect this next truck on your own. Check every item, every time.",
-          "voice": "eleven:cUzv1F9FliOZW8ZfGo8u"
+          "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
         }
       }
     ],
@@ -884,7 +884,7 @@
         ],
         "narration": {
           "script": "The truck checks out. Before you drive it, three things about how it moves.",
-          "voice": "eleven:cUzv1F9FliOZW8ZfGo8u"
+          "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
         }
       },
       {
@@ -911,7 +911,7 @@
         ],
         "narration": {
           "script": "This truck steers with its rear wheels, so the back end swings wide when you turn. Give the tail room.",
-          "voice": "eleven:cUzv1F9FliOZW8ZfGo8u"
+          "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
         }
       },
       {
@@ -943,7 +943,7 @@
         ],
         "narration": {
           "script": "Keep your arms and legs inside the truck. The frame protects what's inside it, and nothing else.",
-          "voice": "eleven:cUzv1F9FliOZW8ZfGo8u"
+          "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
         }
       },
       {
@@ -976,7 +976,7 @@
         ],
         "narration": {
           "script": "Keep a speed you can stop from, and look where you're going. In reverse, that means turning to look behind you the whole way.",
-          "voice": "eleven:cUzv1F9FliOZW8ZfGo8u"
+          "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
         }
       },
       {
@@ -1010,7 +1010,7 @@
         ],
         "narration": {
           "script": "When you leave a truck: forks flat on the floor, controls in neutral, power off, brake set. If you're twenty-five feet away, or you can't see it, that truck is unattended.",
-          "voice": "eleven:cUzv1F9FliOZW8ZfGo8u"
+          "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
         }
       },
       {
@@ -1031,7 +1031,7 @@
         ],
         "narration": {
           "script": "Let's drive. Slow, smooth, and stop when I tell you.",
-          "voice": "eleven:cUzv1F9FliOZW8ZfGo8u"
+          "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
         }
       }
     ]

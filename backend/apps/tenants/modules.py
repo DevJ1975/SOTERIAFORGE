@@ -68,6 +68,12 @@ MODULES: tuple[ModuleInfo, ...] = (
         "Hands-on skill checklists signed off by an evaluator.",
         api_prefixes=("/api/practical/",),
     ),
+    ModuleInfo(
+        "training_matrix",
+        "Training matrix",
+        "Positions and the courses each requires; auto-enrollment and due reminders.",
+        api_prefixes=("/api/workforce/",),
+    ),
 )
 
 BY_KEY = {m.key: m for m in MODULES}

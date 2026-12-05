@@ -85,12 +85,20 @@ describe('SlideDeckPlayerComponent', () => {
       return fixture;
     }
 
-    it('shows an audio player for a slide that has a clip, without starting it', () => {
+    it('shows a narration bar for a slide that has a clip, without starting it', () => {
       const fixture = renderNarrated([['s1', '/a/s1.mp3']]);
-      const audio = fixture.nativeElement.querySelector('audio') as HTMLAudioElement;
+      const el: HTMLElement = fixture.nativeElement;
+      const audio = el.querySelector('audio') as HTMLAudioElement;
       expect(audio.getAttribute('src')).toBe('/a/s1.mp3');
-      expect(audio.controls).toBe(true);
+      expect(audio.controls).toBe(false);
       expect(play).not.toHaveBeenCalled();
+      const button = el.querySelector('.deck__play') as HTMLButtonElement;
+      expect(button.getAttribute('aria-label')).toBe('Play narration');
+      button.click();
+      expect(play).toHaveBeenCalledTimes(1);
+      audio.dispatchEvent(new Event('play'));
+      fixture.detectChanges();
+      expect(button.getAttribute('aria-label')).toBe('Pause narration');
     });
 
     it('starts the clip when the learner moves to a narrated slide', () => {
@@ -113,17 +121,51 @@ describe('SlideDeckPlayerComponent', () => {
       expect(play).not.toHaveBeenCalled();
     });
 
-    it('shows the script as the caption on request', () => {
+    it('shows the script as the caption until the learner turns captions off', () => {
       const fixture = renderNarrated([['s1', '/a/s1.mp3']]);
       const el: HTMLElement = fixture.nativeElement;
-      expect(el.textContent).not.toContain('Belt on, every time.');
-      const toggle = Array.from(el.querySelectorAll('button')).find((b) =>
-        b.textContent?.includes('Show narration text'),
-      );
-      toggle?.click();
-      fixture.detectChanges();
       expect(el.querySelector('.deck__script')?.textContent).toContain('Belt on, every time.');
-      expect(toggle?.getAttribute('aria-expanded')).toBe('true');
+      const toggle = el.querySelector('.deck__cc') as HTMLButtonElement;
+      expect(toggle.getAttribute('aria-pressed')).toBe('true');
+      toggle.click();
+      fixture.detectChanges();
+      expect(el.querySelector('.deck__script')).toBeNull();
+      expect(toggle.getAttribute('aria-pressed')).toBe('false');
+    });
+  });
+
+  it('shows one progress tick per slide', () => {
+    const fixture = render();
+    const ticks = fixture.nativeElement.querySelectorAll('.deck__progress i');
+    expect(ticks.length).toBe(2);
+    expect(ticks[0].className).toContain('is-current');
+  });
+
+  describe('picture beside text', () => {
+    const split: Deck = {
+      format: 1,
+      slides: [
+        {
+          id: 's1',
+          title: 'Mast',
+          layout: 'media_right',
+          blocks: [
+            { type: 'bullets', id: 'b1', items: ['Forks carry the load.'] },
+            { type: 'picture', id: 'p1', assetRef: 'asset:1', alt: 'Mast' },
+          ],
+        },
+      ],
+    };
+
+    it('gives the picture its own half of the frame and keeps the text in the other', () => {
+      const fixture = TestBed.createComponent(SlideDeckPlayerComponent);
+      fixture.componentRef.setInput('deck', split);
+      fixture.componentRef.setInput('pictures', new Map([['asset:1', '/p/1.jpg']]));
+      fixture.detectChanges();
+      const el: HTMLElement = fixture.nativeElement;
+      expect(el.querySelector('.slide__hero img')?.getAttribute('src')).toBe('/p/1.jpg');
+      expect(el.querySelector('.slide__main img')).toBeNull();
+      expect(el.querySelector('.slide__main')?.textContent).toContain('Forks carry the load.');
     });
   });
 
@@ -188,5 +230,62 @@ describe('SlideDeckPlayerComponent', () => {
       fixture.detectChanges();
       expect(el.querySelector('video')).toBeNull();
     });
+  });
+
+  it('preview: grades a question in the browser and holds Next until it is right', async () => {
+    const fixture = TestBed.createComponent(SlideDeckPlayerComponent);
+    fixture.componentRef.setInput('deck', {
+      format: 1,
+      slides: [
+        {
+          id: 's1',
+          title: 'Check',
+          blocks: [
+            {
+              type: 'question',
+              id: 'q1',
+              prompt: 'First step?',
+              choices: [
+                { id: 'a', text: 'Lock it out' },
+                { id: 'b', text: 'Open it' },
+              ],
+              correct: ['a'],
+              explain: 'Energy first.',
+              xp: 10,
+            },
+          ],
+        },
+        { id: 's2', title: 'Next', blocks: [] },
+      ],
+    } satisfies Deck);
+    fixture.detectChanges();
+    const el: HTMLElement = fixture.nativeElement;
+    const next = () =>
+      Array.from(el.querySelectorAll('button')).find((b) =>
+        b.textContent?.includes('Next'),
+      ) as HTMLButtonElement;
+    const answer = async (index: number) => {
+      el.querySelectorAll('input')[index].dispatchEvent(new Event('change'));
+      fixture.detectChanges();
+      (
+        Array.from(el.querySelectorAll('button')).find((b) =>
+          b.textContent?.includes('Check my answer'),
+        ) as HTMLButtonElement
+      ).click();
+      await fixture.whenStable();
+      fixture.detectChanges();
+    };
+    expect(next().disabled).toBe(true);
+    expect(el.textContent).toContain('Answer the question to carry on.');
+
+    await answer(1);
+    expect(el.textContent).toContain('Not quite');
+    expect(next().disabled).toBe(true);
+
+    await answer(0);
+    expect(el.textContent).toContain('That’s it!');
+    expect(el.textContent).toContain('Energy first.');
+    expect(el.textContent).not.toContain('XP earned');
+    expect(next().disabled).toBe(false);
   });
 });

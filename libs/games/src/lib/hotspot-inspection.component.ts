@@ -9,6 +9,7 @@ import {
   signal,
 } from '@angular/core';
 import { SfxService } from '@assurance/sfx';
+import { type ActivityGrade, type ActivityGrader, localGrader } from './activity-grade';
 import {
   type GameResult,
   type InspectHotspotsConfig,
@@ -29,6 +30,10 @@ type Verdict = 'ok' | 'defect';
  *
  * Score: the share of judgements (spots plus the final decision) that were right.
  * Putting equipment with a defect to work scores 0, whatever else was right.
+ *
+ * Grading is the `grader`'s job: the learner app passes one that sends the verdicts and
+ * the decision to the server, which grades them with `forge_deck` (learners' copies have
+ * no `defect` flags). Without one, it grades in the browser, for the editor's preview.
  */
 @Component({
   selector: 'assurance-hotspot-inspection',
@@ -41,6 +46,19 @@ type Verdict = 'ok' | 'defect';
       <section class="hsi" [attr.aria-label]="config().title">
         <h2 class="hsi__title">{{ config().title }}</h2>
         <p class="hsi__status" role="status" aria-live="polite">{{ announce() }}</p>
+        @if (!done()) {
+          <div class="hsi__progress">
+            <span>Checked {{ judgedCount() }} of {{ config().spots.length }}</span>
+            <span class="hsi__ticks" aria-hidden="true">
+              @for (spot of config().spots; track spot.id) {
+                <i
+                  [class.is-ok]="verdicts()[spot.id] === 'ok'"
+                  [class.is-defect]="verdicts()[spot.id] === 'defect'"
+                ></i>
+              }
+            </span>
+          </div>
+        }
 
         <div class="hsi__layout">
           <div class="hsi__stage">
@@ -88,7 +106,9 @@ type Verdict = 'ok' | 'defect';
                 </div>
               } @else {
                 <p class="hsi__answer">
-                  {{ spot.defect ? 'This was a defect.' : 'This was OK.' }}
+                  @if (expected(spot); as answer) {
+                    {{ answer === 'defect' ? 'This was a defect.' : 'This was OK.' }}
+                  }
                   {{ wasRight(spot) ? 'You got it.' : 'You marked it the other way.' }}
                 </p>
               }
@@ -110,12 +130,14 @@ type Verdict = 'ok' | 'defect';
         </div>
 
         @if (!done()) {
-          <p class="hsi__progress">Checked {{ judgedCount() }} of {{ config().spots.length }}</p>
+          @if (gradeError()) {
+            <p class="hsi__error" role="alert">{{ gradeError() }}</p>
+          }
           <div class="hsi__decide">
             <button
               type="button"
               class="hsi__btn hsi__btn--remove"
-              [disabled]="!allJudged()"
+              [disabled]="!allJudged() || grading()"
               (click)="decide('remove')"
             >
               {{ config().removeLabel || 'Tag out and report' }}
@@ -123,7 +145,7 @@ type Verdict = 'ok' | 'defect';
             <button
               type="button"
               class="hsi__btn hsi__btn--proceed"
-              [disabled]="!allJudged()"
+              [disabled]="!allJudged() || grading()"
               (click)="decide('proceed')"
             >
               {{ config().proceedLabel || 'Begin shift' }}
@@ -141,11 +163,17 @@ type Verdict = 'ok' | 'defect';
         margin: 0 0 0.5rem;
         font-size: 1.125rem;
       }
+      /* Spoken to screen readers only: the panel beside the picture shows the same words. */
       .hsi__status {
-        min-height: 1.25rem;
-        margin: 0 0 0.75rem;
-        font-size: 0.875rem;
-        color: var(--assurance-color-text-muted, #6b7280);
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
       }
       .hsi__layout {
         display: grid;
@@ -160,7 +188,7 @@ type Verdict = 'ok' | 'defect';
       .hsi__stage {
         position: relative;
         align-self: start;
-        border-radius: var(--assurance-radius, 0.5rem);
+        border-radius: var(--sf-radius-md, 12px);
         overflow: hidden;
         background: #e5e7eb;
       }
@@ -176,22 +204,29 @@ type Verdict = 'ok' | 'defect';
         height: 2.75rem;
         border-radius: 50%;
         border: 3px solid #fff;
-        background: var(--assurance-primary, #0b5fff);
+        background: var(--sf-charcoal, #1b1e23);
         color: #fff;
         font: inherit;
         font-weight: 700;
         cursor: pointer;
         box-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
       }
-      .hsi__spot--open {
-        outline: 3px solid #fde047;
-        outline-offset: 2px;
-      }
       .hsi__spot--ok {
-        background: #047857;
+        background: var(--sf-success, #1e9e6a);
       }
       .hsi__spot--defect {
-        background: #b45309;
+        background: var(--sf-ember-dark, #ae3a14);
+      }
+      .hsi__spot--open {
+        background: var(--sf-amber, #f5b82e);
+        color: var(--sf-charcoal, #1b1e23);
+        box-shadow:
+          0 0 0 5px rgb(245 184 46 / 0.4),
+          0 1px 6px rgba(0, 0, 0, 0.45);
+      }
+      .hsi__spot:focus-visible {
+        outline: 3px solid #fff;
+        outline-offset: 2px;
       }
       .hsi__panel {
         display: flex;
@@ -217,7 +252,7 @@ type Verdict = 'ok' | 'defect';
         min-height: 2.75rem;
         padding: 0 1.25rem;
         border: 2px solid transparent;
-        border-radius: var(--assurance-radius, 0.5rem);
+        border-radius: var(--sf-radius-md, 12px);
         color: #fff;
         font: inherit;
         font-weight: 600;
@@ -232,11 +267,11 @@ type Verdict = 'ok' | 'defect';
       }
       .hsi__btn--ok,
       .hsi__btn--proceed {
-        background: #047857;
+        background: var(--sf-success-ink, #0f5e3c);
       }
       .hsi__btn--defect,
       .hsi__btn--remove {
-        background: #b45309;
+        background: var(--sf-ember-dark, #ae3a14);
       }
       .hsi__list {
         margin: 0.5rem 0 0;
@@ -254,8 +289,8 @@ type Verdict = 'ok' | 'defect';
         justify-content: space-between;
         gap: 0.75rem;
         padding: 0.25rem 0.5rem;
-        border: 1px solid var(--assurance-border, #d1d5db);
-        border-radius: var(--assurance-radius, 0.5rem);
+        border: 1px solid var(--sf-line, #e6e1d8);
+        border-radius: var(--sf-radius-sm, 8px);
         background: #fff;
         color: inherit;
         font: inherit;
@@ -272,8 +307,33 @@ type Verdict = 'ok' | 'defect';
         font-weight: 600;
       }
       .hsi__progress {
-        margin: 1rem 0 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin: 0 0 0.75rem;
         font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--sf-ink-2, #4b5563);
+      }
+      .hsi__ticks {
+        display: flex;
+        gap: 4px;
+        flex: 0 1 12rem;
+      }
+      .hsi__ticks i {
+        flex: 1;
+        height: 6px;
+        border-radius: 3px;
+        background: var(--sf-line, #e6e1d8);
+      }
+      .hsi__ticks i.is-ok {
+        background: var(--sf-success, #1e9e6a);
+      }
+      .hsi__ticks i.is-defect {
+        background: var(--sf-ember, #dc481b);
+      }
+      .hsi__decide {
+        margin-top: 1rem;
       }
       .hsi__done {
         margin-top: 1rem;
@@ -289,6 +349,8 @@ export class HotspotInspectionComponent implements OnInit {
   readonly config = input.required<InspectHotspotsConfig>();
   /** The picture's URL when `config.imageUrl` is an `asset:` ref the host resolved. */
   readonly imageUrl = input<string | null>(null);
+  /** Grades the run; the default grades in the browser (previews). */
+  readonly grader = input<ActivityGrader | null>(null);
   readonly completed = output<GameResult>();
 
   private readonly sfx = inject(SfxService);
@@ -299,6 +361,10 @@ export class HotspotInspectionComponent implements OnInit {
   protected readonly verdicts = signal<Record<string, Verdict>>({});
   protected readonly done = signal(false);
   protected readonly doneMessage = signal('');
+  protected readonly grading = signal(false);
+  protected readonly gradeError = signal<string | null>(null);
+  /** The grade of the finished run: which judgements were right. */
+  private readonly grade = signal<ActivityGrade | null>(null);
 
   protected readonly imageSrc = computed(() => this.imageUrl() ?? this.config().imageUrl);
   protected readonly openSpot = computed(
@@ -308,7 +374,7 @@ export class HotspotInspectionComponent implements OnInit {
   protected readonly allJudged = computed(() => this.judgedCount() === this.config().spots.length);
 
   ngOnInit(): void {
-    const errors = validateCardGameConfig(this.config());
+    const errors = validateCardGameConfig(this.config(), { requireAnswerKey: false });
     if (errors.length > 0) {
       this.configError.set(errors[0]);
       return;
@@ -330,7 +396,12 @@ export class HotspotInspectionComponent implements OnInit {
   }
 
   protected wasRight(spot: InspectSpot): boolean {
-    return (this.verdicts()[spot.id] === 'defect') === spot.defect;
+    return !!this.grade()?.items.find((i) => i.id === spot.id)?.correct;
+  }
+
+  /** 'ok' or 'defect' once the server shows the answer; null before that. */
+  protected expected(spot: InspectSpot): string | null {
+    return this.grade()?.items.find((i) => i.id === spot.id)?.expected[0] ?? null;
   }
 
   protected open(spot: InspectSpot): void {
@@ -340,7 +411,7 @@ export class HotspotInspectionComponent implements OnInit {
   }
 
   protected judge(spot: InspectSpot, verdict: Verdict): void {
-    if (this.done()) return;
+    if (this.done() || this.grading()) return;
     this.verdicts.set({ ...this.verdicts(), [spot.id]: verdict });
     const left = this.config().spots.length - this.judgedCount();
     this.announce.set(
@@ -349,32 +420,47 @@ export class HotspotInspectionComponent implements OnInit {
     );
   }
 
-  protected decide(decision: 'remove' | 'proceed'): void {
-    if (this.done() || !this.allJudged()) return;
+  protected async decide(decision: 'remove' | 'proceed'): Promise<void> {
+    if (this.done() || this.grading() || !this.allJudged()) return;
     const spots = this.config().spots;
-    const hasDefect = spots.some((s) => s.defect);
-    const rightDecision = (decision === 'remove') === hasDefect;
-    const rightSpots = spots.filter((s) => this.wasRight(s)).length;
-    const total = spots.length + 1;
-    const correct = rightSpots + (rightDecision ? 1 : 0);
-    const unsafe = decision === 'proceed' && hasDefect;
-    const score = unsafe ? 0 : Math.round((correct / total) * 100);
+    const responses = { verdicts: { ...this.verdicts() }, decision };
+    this.grading.set(true);
+    this.gradeError.set(null);
+    // Handled at once with `.then`: zone.js reports a rejection that a plain `await`
+    // only picks up a tick later.
+    const grade = await (this.grader() ?? localGrader(this.config()))(responses).then(
+      (g) => g,
+      () => null,
+    );
+    this.grading.set(false);
+    if (!grade) {
+      this.gradeError.set('Could not check your inspection. Please try again.');
+      return;
+    }
+    const rightDecision = !!grade.items.find((i) => i.id === 'decision')?.correct;
+    const rightSpots = grade.correctCount - (rightDecision ? 1 : 0);
+    const score = grade.score ?? 0;
 
-    const message = unsafe
-      ? 'That truck had a defect and it went to work anyway. Any defect means tag it out and report it.'
-      : !rightDecision
-        ? `Nothing was wrong with it. Take equipment out of service only when you find a defect. You judged ${rightSpots} of ${spots.length} items correctly.`
-        : `Right call. You judged ${rightSpots} of ${spots.length} items correctly: ${score}%.`;
+    const message =
+      (grade.unsafe
+        ? 'That truck had a defect and it went to work anyway. Any defect means tag it out and report it.'
+        : !rightDecision
+          ? `Nothing was wrong with it. Take equipment out of service only when you find a defect. You judged ${rightSpots} of ${spots.length} items correctly.`
+          : `Right call. You judged ${rightSpots} of ${spots.length} items correctly: ${score}%.`) +
+      (grade.passed ? '' : ` You need ${grade.passMark}% to complete this lesson.`);
 
+    this.grade.set(grade);
     this.done.set(true);
     this.doneMessage.set(message);
     this.announce.set(message);
-    this.sfx.play(unsafe || !rightDecision ? 'incorrect' : 'lesson-complete');
+    this.sfx.play(grade.unsafe || !rightDecision ? 'incorrect' : 'lesson-complete');
     this.completed.emit({
       kind: 'inspect_hotspots',
-      totalItems: total,
-      correctCount: correct,
+      totalItems: grade.totalItems,
+      correctCount: grade.correctCount,
       score,
+      responses,
+      grade,
     });
   }
 }

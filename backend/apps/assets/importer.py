@@ -23,7 +23,7 @@ from django.conf import settings
 from django.core.exceptions import ValidationError
 from rest_framework.exceptions import ValidationError as ApiValidationError
 
-from . import service
+from . import media, service
 
 TIMEOUT = httpx.Timeout(30.0, connect=5.0)
 CHUNK = 64 * 1024
@@ -131,22 +131,18 @@ def fetch(tenant_id: str, url: str, filename: str = "") -> dict:
                     spool.write(chunk)
                 if size == 0:
                     raise ImportRefused("The file is empty.")
-                spool.seek(0)
-                asset_id, key = service.store(tenant_id, spool, content_type)
+                # The bytes decide the type, as for uploads; pictures are processed.
+                content_type, family = _checked(media.check_upload, spool, content_type, name)
+                stored = _checked(
+                    media.store_upload, tenant_id, spool, content_type, family, name, size
+                )
     except httpx.HTTPError as exc:
         raise ImportRefused(f"Couldn't download from {host}: {type(exc).__name__}.") from None
-    return {
-        "asset_id": asset_id,
-        "key": key,
-        "filename": name,
-        "content_type": content_type,
-        "size": size,
-        "source_host": host,
-    }
+    return {**stored, "source_host": host}
 
 
-def _checked(check, value: str) -> str:
+def _checked(check, *args):
     try:
-        return check(value)
+        return check(*args)
     except ApiValidationError as exc:
         raise ImportRefused("; ".join(m for msgs in exc.detail.values() for m in msgs)) from None

@@ -10,3 +10,5 @@ export type {
 } from './lib/download.service';
 export { SlideViewComponent } from './lib/slide-view.component';
 export { SlideDeckPlayerComponent, transitionClass } from './lib/slide-deck-player.component';
+export { SlideQuestionComponent } from './lib/slide-question.component';
+export type { SlideGrader } from './lib/slide-question.component';

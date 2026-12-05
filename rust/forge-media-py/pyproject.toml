@@ -1,0 +1,12 @@
+[build-system]
+requires = ["maturin>=1.7,<2"]
+build-backend = "maturin"
+
+[project]
+name = "forge-media"
+description = "Upload checks, picture resizing, thumbnails and video transcoding for Soteria Forge (Rust)."
+requires-python = ">=3.13"
+dynamic = ["version"]
+
+[tool.maturin]
+module-name = "forge_media"

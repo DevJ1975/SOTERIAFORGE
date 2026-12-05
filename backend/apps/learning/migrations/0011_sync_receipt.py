@@ -9,8 +9,8 @@ from apps.tenants.rls import policy_sql
 class Migration(migrations.Migration):
 
     dependencies = [
-        ("accounts", "0008_email_sign_in_code"),
-        ("learning", "0008_course_card"),
+        ("accounts", "0012_email_sign_in_code"),
+        ("learning", "0010_completionrecord_rls"),
         ("tenants", "0006_course_builder_module"),
     ]
 

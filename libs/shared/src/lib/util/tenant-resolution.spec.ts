@@ -12,8 +12,16 @@ describe('resolveTenantFromHost', () => {
   });
 
   it('resolves the apex to the B2C storefront', () => {
-    expect(resolveTenantFromHost('soteriaforge.com', opts).tenantId).toBe('b2c');
+    expect(resolveTenantFromHost('soteriaforge.com', opts).tenantId).toBe('academy');
     expect(resolveTenantFromHost('www.soteriaforge.com', opts).isB2c).toBe(true);
+  });
+
+  it('resolves the academy subdomain to the same public tenant as the apex', () => {
+    expect(resolveTenantFromHost('academy.soteriaforge.com', opts)).toEqual({
+      tenantId: 'academy',
+      isB2c: true,
+      via: 'subdomain',
+    });
   });
 
   it('ignores reserved subdomains', () => {

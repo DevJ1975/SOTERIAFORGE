@@ -31,11 +31,12 @@ const placeholder = () =>
 
 export const appRoutes: Routes = [
   // The iPhone / iPad app signs in with a work email and an emailed code: there is no
-  // tenant subdomain to scope a password sign-in to.
+  // tenant subdomain to scope a password sign-in to. On the web, field employees
+  // without email sign in with a username and PIN.
   {
     path: 'login',
     component: environment.native ? EmailCodeSignInComponent : LoginComponent,
-    data: { sfShell: 'none' },
+    data: { sfShell: 'none', pinSignIn: true },
   },
   { path: 'forgot-password', component: ForgotPasswordComponent, data: { sfShell: 'none' } },
   { path: 'reset-password', component: SetPasswordComponent, data: { sfShell: 'none' } },
@@ -90,10 +91,23 @@ export const appRoutes: Routes = [
     loadComponent: () => import('./pages/engage/engage.component').then((m) => m.EngageComponent),
   },
   {
+    path: 'profile',
+    canActivate: [authGuard, tenantGuard],
+    data: { crumbs: crumb('Profile') },
+    loadComponent: () => import('./pages/profile.component').then((m) => m.ProfileComponent),
+  },
+  {
     path: 'progress',
     canActivate: [authGuard, tenantGuard],
     data: { crumbs: crumb('Progress') },
     loadComponent: () => import('./pages/progress.component').then((m) => m.ProgressComponent),
+  },
+  {
+    // Supervisors: their team's required training, printable (apps/workforce).
+    path: 'my-team',
+    canActivate: [authGuard, tenantGuard],
+    data: { crumbs: crumb('My team') },
+    loadComponent: () => import('./pages/my-team.component').then((m) => m.MyTeamComponent),
   },
   {
     // The Forge Arcade: simulator cabinets, the daily challenge and cross-tenant boards.
