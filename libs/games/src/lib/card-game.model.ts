@@ -6,6 +6,8 @@
  * validation and returns a list of human-readable error strings (empty = valid).
  */
 
+import type { ActivityGrade, ActivityResponses } from './activity-grade';
+
 // ---------------------------------------------------------------------------
 // Shared building blocks
 // ---------------------------------------------------------------------------
@@ -111,8 +113,11 @@ export interface InspectSpot {
   y: number;
   /** What the learner sees when they look, e.g. "Right lift chain is slack". */
   finding: string;
-  /** True when the finding is a defect. */
-  defect: boolean;
+  /**
+   * True when the finding is a defect. Learners' copies leave it out: the server holds
+   * the answer key and grades the inspection.
+   */
+  defect?: boolean;
 }
 
 /**
@@ -138,12 +143,19 @@ export interface InspectHotspotsConfig {
 // Union type
 // ---------------------------------------------------------------------------
 
-export type CardGameConfig =
+export type CardGameConfig = (
   | FlipRevealConfig
   | MatchPairsConfig
   | SortBucketsConfig
   | ScenarioCardsConfig
-  | InspectHotspotsConfig;
+  | InspectHotspotsConfig
+) & {
+  /**
+   * The score (0-100) a run needs to complete its lesson. Omitted: any finished run
+   * completes it. The server applies it when it grades (forge_deck `grade_activity`).
+   */
+  passMark?: number;
+};
 
 /**
  * Result emitted when a card game is completed. `score` is a 0–100 percentage
@@ -158,6 +170,10 @@ export interface GameResult {
   correctCount: number;
   /** 0–100; omitted for flip_reveal. */
   score?: number;
+  /** What the learner did, which the server grades (it never takes `score` on trust). */
+  responses?: ActivityResponses;
+  /** The grade the run got (from the server in the learner app). */
+  grade?: ActivityGrade;
 }
 
 // ---------------------------------------------------------------------------
@@ -262,7 +278,8 @@ function validateScenarioCards(cfg: ScenarioCardsConfig): string[] {
   return errors;
 }
 
-function validateInspectHotspots(cfg: InspectHotspotsConfig): string[] {
+/** `requireAnswerKey` false accepts a learner's copy, which has no `defect` flags. */
+function validateInspectHotspots(cfg: InspectHotspotsConfig, requireAnswerKey: boolean): string[] {
   const errors: string[] = [];
   if (!isNonEmptyString(cfg.title)) errors.push('inspect_hotspots: title is required');
   if (!isNonEmptyString(cfg.imageUrl)) errors.push('inspect_hotspots: imageUrl is required');
@@ -275,7 +292,8 @@ function validateInspectHotspots(cfg: InspectHotspotsConfig): string[] {
       if (!isNonEmptyString(s.id)) errors.push(`${where}: id is required`);
       if (!isNonEmptyString(s.label)) errors.push(`${where}: label is required`);
       if (!isNonEmptyString(s.finding)) errors.push(`${where}: finding is required`);
-      if (typeof s.defect !== 'boolean') errors.push(`${where}: defect must be true or false`);
+      if (typeof s.defect !== 'boolean' && (requireAnswerKey || s.defect !== undefined))
+        errors.push(`${where}: defect must be true or false`);
       for (const axis of ['x', 'y'] as const) {
         const v = s[axis];
         if (typeof v !== 'number' || !(v >= 0 && v <= 100))
@@ -292,7 +310,22 @@ function validateInspectHotspots(cfg: InspectHotspotsConfig): string[] {
  * Validates a `CardGameConfig` and returns a list of error strings.
  * An empty array means the config is valid.
  */
-export function validateCardGameConfig(config: CardGameConfig): string[] {
+export function validateCardGameConfig(
+  config: CardGameConfig,
+  { requireAnswerKey = true }: { requireAnswerKey?: boolean } = {},
+): string[] {
+  const mark = config.passMark;
+  if (
+    mark !== undefined &&
+    mark !== null &&
+    !(typeof mark === 'number' && Number.isInteger(mark) && mark >= 0 && mark <= 100)
+  ) {
+    return [`${config.kind}: passMark must be a whole number from 0 to 100`];
+  }
+  return validateKind(config, requireAnswerKey);
+}
+
+function validateKind(config: CardGameConfig, requireAnswerKey: boolean): string[] {
   switch (config.kind) {
     case 'flip_reveal':
       return validateFlipReveal(config);
@@ -303,6 +336,6 @@ export function validateCardGameConfig(config: CardGameConfig): string[] {
     case 'scenario_cards':
       return validateScenarioCards(config);
     case 'inspect_hotspots':
-      return validateInspectHotspots(config);
+      return validateInspectHotspots(config, requireAnswerKey);
   }
 }

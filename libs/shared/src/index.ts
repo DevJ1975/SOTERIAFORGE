@@ -12,6 +12,9 @@ export * from './lib/schemas/gamification';
 export * from './lib/schemas/xapi';
 export * from './lib/schemas/ai';
 
+// Profile avatars
+export * from './lib/avatars';
+
 // Utilities
 export * from './lib/util/tenant-resolution';
 export * from './lib/util/validation';

@@ -82,6 +82,12 @@ export const appRoutes: Routes = [
     loadComponent: () => import('./pages/engage/engage.component').then((m) => m.EngageComponent),
   },
   {
+    path: 'profile',
+    canActivate: [authGuard, tenantGuard],
+    data: { crumbs: crumb('Profile') },
+    loadComponent: () => import('./pages/profile.component').then((m) => m.ProfileComponent),
+  },
+  {
     path: 'progress',
     canActivate: [authGuard, tenantGuard],
     data: { crumbs: crumb('Progress') },

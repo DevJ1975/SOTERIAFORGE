@@ -498,7 +498,7 @@
         "/api/assets/{asset_id}/url": {
             "get": {
                 "operationId": "assets_url_retrieve",
-                "description": "A short-lived signed URL to read one asset (any active member of the tenant).",
+                "description": "A short-lived signed URL to read one asset (any active member of the tenant).\n\n`?variant=thumb` (pictures and processed videos) or `?variant=poster` (processed\nvideos) gives the preview picture instead; 404 when the asset has none.",
                 "parameters": [
                     {
                         "in": "path",
@@ -508,6 +508,17 @@
                             "format": "uuid"
                         },
                         "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "variant",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "poster",
+                                "thumb"
+                            ]
+                        }
                     }
                 ],
                 "tags": [
@@ -1415,6 +1426,101 @@
                     },
                     "200": {
                         "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/builder/lessons/{lesson_id}/answers": {
+            "get": {
+                "operationId": "builder_lessons_answers_list",
+                "description": "A learner answers the questions on a slide lesson's published deck.\n\nThe server grades: learners' copy of the deck has no right answers. The first answer\nto each question is kept as given and earns the question's XP if it is right; the\nlearner can try again until it is right, for no XP.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "lesson_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "builder"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/AnswerResult"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "post": {
+                "operationId": "builder_lessons_answers_create",
+                "description": "A learner answers the questions on a slide lesson's published deck.\n\nThe server grades: learners' copy of the deck has no right answers. The first answer\nto each question is kept as given and earns the question's XP if it is right; the\nlearner can try again until it is right, for no XP.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "lesson_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "builder"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AnswerRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AnswerRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AnswerRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AnswerResult"
+                                }
+                            }
+                        },
+                        "description": ""
                     }
                 }
             }
@@ -4110,6 +4216,63 @@
                 }
             }
         },
+        "/api/lessons/{lesson_id}/activity": {
+            "post": {
+                "operationId": "lessons_activity_create",
+                "description": "Grades a finished run of an activity lesson (`game`) and completes the lesson.\n\nThe learner's answers come in; the score is computed here by `forge_deck` from the\nstored config (apps/games/activity.py). The first run that passes completes the\nlesson with its score. Later runs are graded as practice and change nothing.\nEach item's right answer is returned only once the lesson is complete, so a failed\nrun below the pass mark can't be turned into a perfect one by copying the key.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "lesson_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "lessons"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ActivitySubmitRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ActivitySubmitRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ActivitySubmitRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ActivityResult"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/lessons/{lesson_id}/attempts": {
             "post": {
                 "operationId": "lessons_attempts_create",
@@ -4514,6 +4677,105 @@
                             "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/Me"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/me/avatar": {
+            "put": {
+                "operationId": "me_avatar_update",
+                "description": "Your profile picture: pick a preset avatar (PUT) or go back to initials (DELETE).",
+                "tags": [
+                    "me"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AvatarPresetRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AvatarPresetRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AvatarPresetRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Avatar"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "me_avatar_destroy",
+                "description": "Your profile picture: pick a preset avatar (PUT) or go back to initials (DELETE).",
+                "tags": [
+                    "me"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/me/avatar/photo": {
+            "post": {
+                "operationId": "me_avatar_photo_create",
+                "description": "Upload your own photo (multipart `file`). The app shrinks it to ~512 px first.",
+                "tags": [
+                    "me"
+                ],
+                "requestBody": {
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AvatarPhotoRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Avatar"
                                 }
                             }
                         },
@@ -8610,6 +8872,108 @@
                     "prompt"
                 ]
             },
+            "ActivityGrade": {
+                "type": "object",
+                "properties": {
+                    "kind": {
+                        "type": "string"
+                    },
+                    "totalItems": {
+                        "type": "integer"
+                    },
+                    "correctCount": {
+                        "type": "integer"
+                    },
+                    "score": {
+                        "type": "integer",
+                        "nullable": true
+                    },
+                    "passMark": {
+                        "type": "integer",
+                        "nullable": true
+                    },
+                    "passed": {
+                        "type": "boolean"
+                    },
+                    "unsafe": {
+                        "type": "boolean"
+                    },
+                    "items": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ActivityItem"
+                        }
+                    }
+                },
+                "required": [
+                    "correctCount",
+                    "items",
+                    "kind",
+                    "passMark",
+                    "passed",
+                    "score",
+                    "totalItems",
+                    "unsafe"
+                ]
+            },
+            "ActivityItem": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "correct": {
+                        "type": "boolean"
+                    },
+                    "expected": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "feedback": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "correct",
+                    "expected",
+                    "id"
+                ]
+            },
+            "ActivityResult": {
+                "type": "object",
+                "properties": {
+                    "result": {
+                        "$ref": "#/components/schemas/ActivityGrade"
+                    },
+                    "completion": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/Completion"
+                            }
+                        ],
+                        "nullable": true
+                    }
+                },
+                "required": [
+                    "completion",
+                    "result"
+                ]
+            },
+            "ActivitySubmitRequest": {
+                "type": "object",
+                "description": "What the learner did in an activity (never a score). One of: `placements`\n{cardId: bucketId}, `verdicts` {spotId: \"ok\"|\"defect\"} with `decision`\n\"remove\"|\"proceed\", `choices` {scenarioId: choiceId}, `attempts`, `revealed`.",
+                "properties": {
+                    "responses": {
+                        "type": "object",
+                        "additionalProperties": {}
+                    }
+                },
+                "required": [
+                    "responses"
+                ]
+            },
             "AdvanceRequest": {
                 "type": "object",
                 "properties": {
@@ -8856,6 +9220,82 @@
                     "followUps"
                 ]
             },
+            "AnswerRequest": {
+                "type": "object",
+                "properties": {
+                    "blockId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "^[A-Za-z0-9_-]{1,64}$"
+                    },
+                    "choiceIds": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "pattern": "^[A-Za-z0-9_-]{1,64}$"
+                        },
+                        "maxItems": 6,
+                        "minItems": 1
+                    }
+                },
+                "required": [
+                    "blockId",
+                    "choiceIds"
+                ]
+            },
+            "AnswerResult": {
+                "type": "object",
+                "properties": {
+                    "blockId": {
+                        "type": "string"
+                    },
+                    "firstCorrect": {
+                        "type": "boolean"
+                    },
+                    "solved": {
+                        "type": "boolean"
+                    },
+                    "attempts": {
+                        "type": "integer"
+                    },
+                    "xpAwarded": {
+                        "type": "integer"
+                    },
+                    "correctChoiceIds": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Empty until the question is solved."
+                    },
+                    "explain": {
+                        "type": "string"
+                    },
+                    "correct": {
+                        "type": "boolean",
+                        "description": "On a POST: whether this answer was right."
+                    },
+                    "award": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/Award"
+                            }
+                        ],
+                        "nullable": true,
+                        "description": "On a right first answer: the XP it earned."
+                    }
+                },
+                "required": [
+                    "attempts",
+                    "blockId",
+                    "correctChoiceIds",
+                    "explain",
+                    "firstCorrect",
+                    "solved",
+                    "xpAwarded"
+                ]
+            },
             "Answered": {
                 "type": "object",
                 "properties": {
@@ -8889,14 +9329,55 @@
                     },
                     "size": {
                         "type": "integer"
+                    },
+                    "mediaStatus": {
+                        "description": "Videos are converted for the web after upload: pending, processing, then ready (or failed, see mediaError). Pictures are ready at once. Empty: not processed.\n\n* `` - \n* `pending` - pending\n* `processing` - processing\n* `ready` - ready\n* `failed` - failed",
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/MediaStatusEnum"
+                            },
+                            {
+                                "$ref": "#/components/schemas/BlankEnum"
+                            }
+                        ]
+                    },
+                    "mediaError": {
+                        "type": "string"
+                    },
+                    "width": {
+                        "type": "integer",
+                        "nullable": true
+                    },
+                    "height": {
+                        "type": "integer",
+                        "nullable": true
+                    },
+                    "durationMs": {
+                        "type": "integer",
+                        "nullable": true
+                    },
+                    "hasThumb": {
+                        "type": "boolean",
+                        "description": "GET .../url?variant=thumb works."
+                    },
+                    "hasPoster": {
+                        "type": "boolean",
+                        "description": "GET .../url?variant=poster works."
                     }
                 },
                 "required": [
                     "assetRef",
                     "contentType",
+                    "durationMs",
                     "filename",
+                    "hasPoster",
+                    "hasThumb",
+                    "height",
                     "id",
-                    "size"
+                    "mediaError",
+                    "mediaStatus",
+                    "size",
+                    "width"
                 ]
             },
             "AssetUploadRequest": {
@@ -9417,6 +9898,46 @@
                     "targetType",
                     "tenant",
                     "userAgent"
+                ]
+            },
+            "Avatar": {
+                "type": "object",
+                "description": "The member's profile picture after a change.",
+                "properties": {
+                    "avatar": {
+                        "type": "string"
+                    },
+                    "avatarUrl": {
+                        "type": "string",
+                        "nullable": true
+                    }
+                },
+                "required": [
+                    "avatar",
+                    "avatarUrl"
+                ]
+            },
+            "AvatarPhotoRequest": {
+                "type": "object",
+                "properties": {
+                    "file": {
+                        "type": "string",
+                        "format": "binary"
+                    }
+                },
+                "required": [
+                    "file"
+                ]
+            },
+            "AvatarPresetRequest": {
+                "type": "object",
+                "properties": {
+                    "preset": {
+                        "$ref": "#/components/schemas/PresetEnum"
+                    }
+                },
+                "required": [
+                    "preset"
                 ]
             },
             "Award": {
@@ -13232,9 +13753,14 @@
                     },
                     "mfa": {
                         "$ref": "#/components/schemas/MeMfa"
+                    },
+                    "avatarUrl": {
+                        "type": "string",
+                        "nullable": true
                     }
                 },
                 "required": [
+                    "avatarUrl",
                     "canAuthor",
                     "member",
                     "mfa",
@@ -13263,6 +13789,16 @@
                     "recoveryCodesLeft",
                     "required"
                 ]
+            },
+            "MediaStatusEnum": {
+                "enum": [
+                    "pending",
+                    "processing",
+                    "ready",
+                    "failed"
+                ],
+                "type": "string",
+                "description": "* `` - \n* `pending` - pending\n* `processing` - processing\n* `ready` - ready\n* `failed` - failed"
             },
             "Member": {
                 "type": "object",
@@ -13298,6 +13834,10 @@
                         "type": "string",
                         "readOnly": true
                     },
+                    "avatar": {
+                        "type": "string",
+                        "readOnly": true
+                    },
                     "role": {
                         "allOf": [
                             {
@@ -13316,6 +13856,7 @@
                     }
                 },
                 "required": [
+                    "avatar",
                     "displayName",
                     "email",
                     "hasPin",
@@ -14734,6 +15275,30 @@
                 ],
                 "type": "string",
                 "description": "* `pass` - Pass\n* `needs_practice` - Needs practice\n* `not_observed` - Not observed"
+            },
+            "PresetEnum": {
+                "enum": [
+                    "crew-lead",
+                    "welder",
+                    "lineman",
+                    "forklift-operator",
+                    "safety-lead",
+                    "mechanic",
+                    "electrician",
+                    "hazmat-tech",
+                    "miner",
+                    "ironworker",
+                    "gear-works",
+                    "hazard-sign",
+                    "forklift",
+                    "crane-hook",
+                    "hard-hat",
+                    "wrench-shield",
+                    "high-voltage",
+                    "fire-extinguisher"
+                ],
+                "type": "string",
+                "description": "* `crew-lead` - crew-lead\n* `welder` - welder\n* `lineman` - lineman\n* `forklift-operator` - forklift-operator\n* `safety-lead` - safety-lead\n* `mechanic` - mechanic\n* `electrician` - electrician\n* `hazmat-tech` - hazmat-tech\n* `miner` - miner\n* `ironworker` - ironworker\n* `gear-works` - gear-works\n* `hazard-sign` - hazard-sign\n* `forklift` - forklift\n* `crane-hook` - crane-hook\n* `hard-hat` - hard-hat\n* `wrench-shield` - wrench-shield\n* `high-voltage` - high-voltage\n* `fire-extinguisher` - fire-extinguisher"
             },
             "ProfileRequest": {
                 "type": "object",

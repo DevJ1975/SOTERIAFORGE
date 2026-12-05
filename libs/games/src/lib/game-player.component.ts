@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import type { ActivityGrader } from './activity-grade';
 import { AccessibleCardGameComponent } from './accessible-card-game.component';
 import {
   type CardGameConfig,
@@ -25,11 +26,16 @@ import { SortBoardComponent } from './sort-board.component';
         <assurance-hotspot-inspection
           [config]="hotspots()"
           [imageUrl]="imageUrl()"
+          [grader]="grader()"
           (completed)="completed.emit($event)"
         />
       }
       @case ('sort_buckets') {
-        <assurance-sort-board [config]="sort()" (completed)="completed.emit($event)" />
+        <assurance-sort-board
+          [config]="sort()"
+          [grader]="grader()"
+          (completed)="completed.emit($event)"
+        />
       }
       @default {
         <assurance-accessible-card-game [config]="config()" (completed)="completed.emit($event)" />
@@ -41,6 +47,11 @@ export class GamePlayerComponent {
   readonly config = input.required<CardGameConfig>();
   /** The resolved picture URL when an `inspect_hotspots` config points at an `asset:` ref. */
   readonly imageUrl = input<string | null>(null);
+  /**
+   * Grades sort boards and inspections, which learners play without the answer key.
+   * The learner app passes one that asks the server; without one they grade locally.
+   */
+  readonly grader = input<ActivityGrader | null>(null);
   readonly completed = output<GameResult>();
 
   protected readonly hotspots = computed(() => this.config() as InspectHotspotsConfig);

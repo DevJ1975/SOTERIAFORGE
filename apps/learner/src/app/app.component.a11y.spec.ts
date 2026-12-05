@@ -14,7 +14,7 @@ const transloco = () =>
     translocoConfig: { availableLangs: ['en'], defaultLang: 'en' },
     preloadLangs: true,
   });
-const authStub = { principal: signal(null), signOutUser: jest.fn() };
+const authStub = { principal: signal(null), me: signal(null), signOutUser: jest.fn() };
 
 const testEnv: AssuranceEnvironment = {
   production: false,

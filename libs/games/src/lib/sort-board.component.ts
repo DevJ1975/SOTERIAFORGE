@@ -9,6 +9,7 @@ import {
   signal,
 } from '@angular/core';
 import { SfxService } from '@assurance/sfx';
+import { type ActivityGrade, type ActivityGrader, localGrader } from './activity-grade';
 import {
   type CardAsset,
   type GameResult,
@@ -23,6 +24,10 @@ import {
  * Dragging is never the only way: selecting a card (click, Enter or Space) and then
  * a bucket moves it too, which is how keyboard, switch and screen-reader users play.
  * Scoring matches `AccessibleCardGameComponent` (share of cards in a correct bucket).
+ *
+ * Grading is the `grader`'s job: the learner app passes one that sends the placements
+ * to the server, which grades them with `forge_deck` (learners' copies carry no answer
+ * key). Without one, the board grades in the browser, for the editor's preview.
  */
 @Component({
   selector: 'assurance-sort-board',
@@ -132,8 +137,16 @@ import {
         </div>
 
         @if (!done()) {
-          <button type="button" class="sb__action" [disabled]="!allPlaced()" (click)="check()">
-            Check answers
+          @if (gradeError()) {
+            <p class="sb__error" role="alert">{{ gradeError() }}</p>
+          }
+          <button
+            type="button"
+            class="sb__action"
+            [disabled]="!allPlaced() || grading()"
+            (click)="check()"
+          >
+            {{ grading() ? 'Checking…' : 'Check answers' }}
           </button>
         } @else {
           <p class="sb__done">{{ doneMessage() }}</p>
@@ -202,6 +215,11 @@ import {
         grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
         gap: 0.75rem;
         margin-top: 0.75rem;
+      }
+      .sb__error {
+        margin: 0 0 0.5rem;
+        color: #b00020;
+        font-weight: 600;
       }
       .sb__zone-btn {
         display: block;
@@ -298,6 +316,8 @@ import {
 })
 export class SortBoardComponent implements OnInit {
   readonly config = input.required<SortBucketsConfig>();
+  /** Grades the placements; the default grades in the browser (previews). */
+  readonly grader = input<ActivityGrader | null>(null);
   readonly completed = output<GameResult>();
 
   private readonly sfx = inject(SfxService);
@@ -311,6 +331,10 @@ export class SortBoardComponent implements OnInit {
   protected readonly over = signal<string | null>(null);
   protected readonly done = signal(false);
   protected readonly doneMessage = signal('');
+  protected readonly grading = signal(false);
+  protected readonly gradeError = signal<string | null>(null);
+  /** The grade of the finished run: which cards were right. */
+  private readonly grade = signal<ActivityGrade | null>(null);
 
   protected readonly placedCount = computed(() => {
     const p = this.placement();
@@ -324,7 +348,7 @@ export class SortBoardComponent implements OnInit {
 
   ngOnInit(): void {
     const cfg = this.config();
-    const errors = validateCardGameConfig(cfg);
+    const errors = validateCardGameConfig(cfg, { requireAnswerKey: false });
     if (errors.length > 0) {
       this.configError.set(errors[0]);
       return;
@@ -344,8 +368,7 @@ export class SortBoardComponent implements OnInit {
   }
 
   protected isRight(cardId: string): boolean {
-    const bucket = this.config().buckets.find((b) => b.id === this.placement().get(cardId));
-    return !!bucket?.correctCardIds.includes(cardId);
+    return !!this.grade()?.items.find((i) => i.id === cardId)?.correct;
   }
 
   protected pick(card: CardAsset): void {
@@ -383,7 +406,7 @@ export class SortBoardComponent implements OnInit {
   private move(cardId: string, bucketId: string): void {
     const cfg = this.config();
     const card = cfg.cards.find((c) => c.id === cardId);
-    if (!card || this.done()) return;
+    if (!card || this.done() || this.grading()) return;
     this.placement.set(new Map(this.placement()).set(card.id, bucketId));
     this.picked.set(null);
     const bucket = cfg.buckets.find((b) => b.id === bucketId);
@@ -394,17 +417,43 @@ export class SortBoardComponent implements OnInit {
     );
   }
 
-  protected check(): void {
-    if (this.done() || !this.allPlaced()) return;
+  protected async check(): Promise<void> {
+    if (this.done() || this.grading() || !this.allPlaced()) return;
     const cfg = this.config();
-    const total = cfg.cards.length;
-    const correct = cfg.cards.filter((c) => this.isRight(c.id)).length;
-    const score = Math.round((correct / total) * 100);
-    const message = `You placed ${correct} of ${total} correctly: ${score}%.`;
+    const placements = Object.fromEntries(
+      cfg.cards.map((c) => [c.id, this.placement().get(c.id) ?? '']),
+    );
+    const responses = { placements };
+    this.grading.set(true);
+    this.gradeError.set(null);
+    // Handled at once with `.then`: zone.js reports a rejection that a plain `await`
+    // only picks up a tick later.
+    const grade = await (this.grader() ?? localGrader(cfg))(responses).then(
+      (g) => g,
+      () => null,
+    );
+    this.grading.set(false);
+    if (!grade) {
+      this.gradeError.set('Could not check your answers. Please try again.');
+      return;
+    }
+    const { correctCount: correct, totalItems: total } = grade;
+    const score = grade.score ?? 0;
+    const message =
+      `You placed ${correct} of ${total} correctly: ${score}%.` +
+      (grade.passed ? '' : ` You need ${grade.passMark}% to complete this lesson.`);
+    this.grade.set(grade);
     this.done.set(true);
     this.doneMessage.set(message);
     this.announce.set(message);
     this.sfx.play(correct === total ? 'lesson-complete' : 'incorrect');
-    this.completed.emit({ kind: 'sort_buckets', totalItems: total, correctCount: correct, score });
+    this.completed.emit({
+      kind: 'sort_buckets',
+      totalItems: total,
+      correctCount: correct,
+      score,
+      responses,
+      grade,
+    });
   }
 }

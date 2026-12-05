@@ -7,9 +7,11 @@ RUN npm ci --omit=dev --ignore-scripts
 
 FROM python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
 
-# Pick up Debian security fixes released since the pinned digest.
+# Pick up Debian security fixes released since the pinned digest. ffmpeg is for the
+# video worker (manage.py process_media, rust/forge-media); it encodes on the CPU.
 RUN apt-get update \
  && apt-get upgrade -y --no-install-recommends \
+ && apt-get install -y --no-install-recommends ffmpeg \
  && rm -rf /var/lib/apt/lists/*
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -28,10 +30,10 @@ RUN uv sync --frozen --no-dev --no-install-project
 RUN rm -rf /usr/local/lib/python3.13/site-packages/pip /usr/local/lib/python3.13/site-packages/pip-* /usr/local/bin/pip*
 
 COPY . .
-# The Rust modules (simulator scoring, course builder rules), pinned by SHA-256 in
+# The Rust modules (simulator scoring, course builder rules, media), pinned by SHA-256 in
 # rust-wheels.lock. Skipped when there is no lock; those features then answer 503.
 RUN python install_rust_wheels.py rust-wheels.lock \
- && python -c "import importlib.util as u; print('forge_sim', bool(u.find_spec('forge_sim')), 'forge_deck', bool(u.find_spec('forge_deck')))"
+ && python -c "import importlib.util as u; print('forge_sim', bool(u.find_spec('forge_sim')), 'forge_deck', bool(u.find_spec('forge_deck')), 'forge_media', bool(u.find_spec('forge_media')))"
 COPY --from=scorm-runtime /runtime/node_modules/scorm-again/dist/scorm-again.min.js /app/runtime/node_modules/scorm-again/dist/scorm-again.min.js
 RUN DJANGO_SECRET_KEY=collectstatic-only python manage.py collectstatic --noinput
 

@@ -3,14 +3,26 @@ from django.http import JsonResponse
 from django.shortcuts import get_object_or_404
 from drf_spectacular.utils import extend_schema
 from rest_framework import generics, status
+from rest_framework.exceptions import ValidationError
+from rest_framework.parsers import MultiPartParser
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from . import services
+from apps.assets.models import Asset
+from apps.assets.service import register, store
+
+from . import avatars, services
 from .mfa_views import mfa_status
 from .models import Member, Role
 from .permissions import TENANT_STAFF, HasTenantRole, IsActiveMember
-from .serializers import MemberSerializer, MeSerializer, RoleChangeSerializer
+from .serializers import (
+    AvatarPhotoSerializer,
+    AvatarPresetSerializer,
+    AvatarSerializer,
+    MemberSerializer,
+    MeSerializer,
+    RoleChangeSerializer,
+)
 
 
 def healthz(_request):
@@ -30,8 +42,81 @@ class MeView(APIView):
             "tenant": request.tenant,
             "canAuthor": request.user.can_author,
             "mfa": mfa_status(request.user),
+            "avatarUrl": avatars.photo_url(request, request.user),
         }
         return Response(MeSerializer(data).data)
+
+
+def _avatar_response(request, member: Member) -> Response:
+    return Response(
+        {
+            "avatar": avatars.public_value(member),
+            "avatarUrl": avatars.photo_url(request, member),
+        }
+    )
+
+
+class MyAvatarView(APIView):
+    """Your profile picture: pick a preset avatar (PUT) or go back to initials (DELETE)."""
+
+    @extend_schema(request=AvatarPresetSerializer, responses=AvatarSerializer)
+    def put(self, request):
+        body = AvatarPresetSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        value = avatars.check_preset(body.validated_data["preset"])
+        with transaction.atomic():
+            member = Member.objects.select_for_update().get(pk=request.user.pk)
+            avatars.set_avatar(member, value, actor=member, action="member.avatar.set")
+        return _avatar_response(request, member)
+
+    @extend_schema(responses=AvatarSerializer)
+    def delete(self, request):
+        with transaction.atomic():
+            member = Member.objects.select_for_update().get(pk=request.user.pk)
+            avatars.set_avatar(member, "", actor=member, action="member.avatar.cleared")
+        return _avatar_response(request, member)
+
+
+class MyAvatarPhotoView(APIView):
+    """Upload your own photo (multipart `file`). The app shrinks it to ~512 px first."""
+
+    parser_classes = [MultiPartParser]
+
+    @extend_schema(
+        request={"multipart/form-data": AvatarPhotoSerializer}, responses=AvatarSerializer
+    )
+    def post(self, request):
+        member = request.user
+        if member.tenant_id is None:
+            raise ValidationError({"file": ["Platform accounts can pick an avatar instead."]})
+        try:
+            length = int(request.META.get("CONTENT_LENGTH") or 0)
+        except ValueError:
+            raise ValidationError({"file": ["Invalid Content-Length."]}) from None
+        if length > avatars.MAX_PHOTO_BYTES + 64 * 1024:  # headroom for multipart framing
+            raise ValidationError({"file": ["Photos can be at most 512 KB."]})
+        body = AvatarPhotoSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        upload = body.validated_data["file"]
+        content_type = avatars.check_photo(upload)
+        extension = content_type.split("/")[1].replace("jpeg", "jpg")
+        # Stored under the member's own tenant: their photo never lands in another one.
+        asset_id, key = store(member.tenant_id, upload.file, content_type)
+        with transaction.atomic():
+            member = Member.objects.select_for_update().get(pk=member.pk)
+            asset = register(
+                tenant=member.tenant,
+                member=member,
+                asset_id=asset_id,
+                key=key,
+                filename=f"profile-photo.{extension}",
+                content_type=content_type,
+                size=upload.size,
+                action="assets.asset.uploaded",
+                purpose=Asset.Purpose.AVATAR,
+            )
+            avatars.set_avatar(member, asset.ref, actor=member, action="member.avatar.photo")
+        return _avatar_response(request, member)
 
 
 class MemberListView(generics.ListAPIView):
