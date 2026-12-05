@@ -32,6 +32,19 @@ image, `0 11 * * *`). It unlocks scheduled training and sends reminders. Safe to
 each email is recorded in `TrainingNotice` and goes out once; a failed send is retried next run.
 `--date YYYY-MM-DD` runs as another day; `--no-email` only unlocks.
 
+## Rules engine (Rust)
+
+The decisions (unlock and due dates, each training's state, certification expiry, which
+reminder is due today, and who receives it) live in `apps/workforce/rules.py`. They run
+on `forge_matrix`, the Rust crate in `rust/forge-matrix`, when its wheel is installed,
+and on an identical Python copy otherwise. Django still loads and writes every row under
+the tenant's row-level security; Rust only answers questions about the rows it is given.
+
+`FORGE_MATRIX_ENGINE` chooses: `auto` (default), `rust` (fail without the wheel) or
+`python`. `tests/test_matrix_rules.py` runs thousands of generated trainings through both
+engines and requires identical answers, and every test in `tests/test_workforce.py` runs
+once per engine.
+
 ## Who is emailed
 
 - Employee: N days before due (default 7 and 1), overdue (then weekly), refresher due / expired.
