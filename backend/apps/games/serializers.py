@@ -44,4 +44,10 @@ class GameSerializer(serializers.ModelSerializer):
         kind = value.get("kind")
         if kind is not None and kind not in CARD_GAME_KINDS:
             raise serializers.ValidationError(f"Unknown card game kind {kind!r}.")
+        mark = value.get("passMark")
+        if mark is not None and (
+            not isinstance(mark, int) or isinstance(mark, bool) or not 0 <= mark <= 100
+        ):
+            # The score a run needs to complete its lesson; none means any finished run.
+            raise serializers.ValidationError("passMark must be a whole number from 0 to 100.")
         return value

@@ -53,3 +53,15 @@ pub fn learner(deck: &str) -> Result<String, JsError> {
 pub fn grade(deck: &str, block_id: &str, choice_ids: &str) -> Result<String, JsError> {
     forge_deck::grade_json(deck, block_id, choice_ids).map_err(js)
 }
+
+/// An activity as learners receive it (no answer key for sort boards and inspections).
+#[wasm_bindgen(js_name = learnerActivity)]
+pub fn learner_activity(config: &str) -> Result<String, JsError> {
+    forge_deck::learner_activity(config).map_err(js)
+}
+
+/// Grade a finished run of an activity, exactly as the server does, as JSON.
+#[wasm_bindgen(js_name = gradeActivity)]
+pub fn grade_activity(config: &str, responses: &str) -> Result<String, JsError> {
+    forge_deck::grade_activity_json(config, responses).map_err(js)
+}

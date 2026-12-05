@@ -156,4 +156,9 @@ def card_game_errors(config: dict) -> list[str]:
     if kind not in _RULES:
         return [f"Unknown card game kind {kind!r}."]
     errors = [] if _text(config.get("title")) else [f"{kind}: title is required"]
+    mark = config.get("passMark")
+    if mark is not None and (
+        not isinstance(mark, int) or isinstance(mark, bool) or not 0 <= mark <= 100
+    ):
+        errors.append(f"{kind}: passMark must be a whole number from 0 to 100")
     return errors + _RULES[kind](config)

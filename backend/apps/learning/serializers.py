@@ -355,3 +355,34 @@ class CompletionSerializer(serializers.Serializer):
     completed = serializers.BooleanField()
     firstCompletion = serializers.BooleanField()
     award = AwardSerializer(allow_null=True)
+
+
+class ActivitySubmitSerializer(serializers.Serializer):
+    """What the learner did in an activity (never a score). One of: `placements`
+    {cardId: bucketId}, `verdicts` {spotId: "ok"|"defect"} with `decision`
+    "remove"|"proceed", `choices` {scenarioId: choiceId}, `attempts`, `revealed`."""
+
+    responses = serializers.DictField()
+
+
+class ActivityItemSerializer(serializers.Serializer):
+    id = serializers.CharField()
+    correct = serializers.BooleanField()
+    expected = serializers.ListField(child=serializers.CharField())
+    feedback = serializers.CharField(required=False)
+
+
+class ActivityGradeSerializer(serializers.Serializer):
+    kind = serializers.CharField()
+    totalItems = serializers.IntegerField()
+    correctCount = serializers.IntegerField()
+    score = serializers.IntegerField(allow_null=True)
+    passMark = serializers.IntegerField(allow_null=True)
+    passed = serializers.BooleanField()
+    unsafe = serializers.BooleanField()
+    items = ActivityItemSerializer(many=True)
+
+
+class ActivityResultSerializer(serializers.Serializer):
+    result = ActivityGradeSerializer()
+    completion = CompletionSerializer(allow_null=True)
