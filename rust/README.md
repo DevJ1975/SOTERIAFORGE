@@ -37,6 +37,25 @@ Build the Python module for local tests:
 then `uv pip install` the wheel. Without it the builder API answers 503 and its tests
 are skipped. Like `forge_sim`, it is not in the API image yet.
 
+## forge-matrix: training matrix rules
+
+The daily `run_training_matrix` job's decisions: when position training unlocks and is
+due, its state (`not_started` ... `overdue`, `expiring`, `expired`), certification expiry
+(`add_months`, clamped to month end), the reminder due today (7 and 1 days before by
+default, overdue weekly, refresher once per retake, expiring and expired) and who gets
+it (`notify_route`, supervisor copied once overdue). Pure functions over plain values;
+Django loads the rows and acts on the answers. Dates are Python `date.toordinal()`
+integers, so no date library is needed.
+
+| Crate             | What it is                          | Used by                           |
+| ----------------- | ----------------------------------- | --------------------------------- |
+| `forge-matrix`    | The rules. Pure Rust, no I/O.       | The crate below                   |
+| `forge-matrix-py` | Python module `forge_matrix` (PyO3) | Django, `apps/workforce/rules.py` |
+
+`rules.py` keeps a Python copy of every rule and uses it when the wheel isn't installed
+(`FORGE_MATRIX_ENGINE=auto|rust|python`). A change to a rule changes both, and
+`backend/tests/test_matrix_rules.py` fails until they agree.
+
 ## What it does today
 
 Rules version 2. Two scenario formats:
@@ -111,9 +130,9 @@ A replay must give the same answer on a phone, in a browser and on the server.
 
 ## Shipping the wheels
 
-The API image installs `forge_sim` and `forge_deck` from a GitHub release, pinned by
+The API image installs `forge_sim`, `forge_deck` and `forge_matrix` from a GitHub release, pinned by
 SHA-256 in `backend/rust-wheels.lock` (`backend/install_rust_wheels.py`). To ship a
 change to either crate: bump `version` in `rust/Cargo.toml`, merge, then create a
 release with the tag `rust-wheels-v<version>` on GitHub's Releases page (or push the
-tag). The `rust wheels release` workflow attaches both wheels and `SHA256SUMS`; copy
+tag). The `rust wheels release` workflow attaches the wheels and `SHA256SUMS`; copy
 those lines into the lock in a pull request.

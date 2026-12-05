@@ -15,6 +15,15 @@ from conftest import client_for, make_member, sign_in
 pytestmark = pytest.mark.django_db
 
 
+@pytest.fixture(autouse=True, params=["python", "rust"])
+def matrix_engine(request, settings):
+    """Every training matrix test runs on both rules engines (apps/workforce/rules.py)."""
+    if request.param == "rust":
+        pytest.importorskip("forge_matrix")
+    settings.FORGE_MATRIX_ENGINE = request.param
+    return request.param
+
+
 def as_(uid):
     return client_for(sign_in(uid))
 
