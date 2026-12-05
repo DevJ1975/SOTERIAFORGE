@@ -43,7 +43,9 @@ import { requestAccessHref } from './core/catalog-data';
     <footer class="store-footer">
       <span>© {{ year }} Soteria Forge</span>
       <span>Powered by Trainovation Technologies, LLC</span>
-      <span>Made with <span role="img" aria-label="love">❤️</span> in Las Vegas by Trainovations</span>
+      <span
+        >Made with <span role="img" aria-label="love">❤️</span> in Las Vegas by Trainovations</span
+      >
       <a routerLink="/privacy">Privacy</a>
       <a routerLink="/terms">Terms</a>
     </footer>
