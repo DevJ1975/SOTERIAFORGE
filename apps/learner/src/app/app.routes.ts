@@ -28,7 +28,12 @@ const placeholder = () =>
   import('./pages/forge-placeholder.component').then((m) => m.ForgePlaceholderPageComponent);
 
 export const appRoutes: Routes = [
-  { path: 'login', component: LoginComponent, data: { sfShell: 'none' } },
+  {
+    path: 'login',
+    component: LoginComponent,
+    // Field employees without email sign in with a username and PIN.
+    data: { sfShell: 'none', pinSignIn: true },
+  },
   { path: 'forgot-password', component: ForgotPasswordComponent, data: { sfShell: 'none' } },
   { path: 'reset-password', component: SetPasswordComponent, data: { sfShell: 'none' } },
   {

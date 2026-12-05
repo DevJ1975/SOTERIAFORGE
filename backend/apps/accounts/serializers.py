@@ -1,3 +1,4 @@
+from django.utils import timezone
 from rest_framework import serializers
 
 from apps.tenants.models import Tenant
@@ -24,6 +25,8 @@ class MemberSerializer(serializers.ModelSerializer):
     displayName = serializers.CharField(source="display_name", read_only=True)
     # Field employees sign in with `username` + PIN; the PIN itself never leaves the server.
     hasPin = serializers.SerializerMethodField()
+    # PIN sign-in is locked for new devices after wrong PINs; resetting the PIN clears it.
+    pinLocked = serializers.SerializerMethodField()
     # "" (initials), "preset:<slug>" or "photo".
     avatar = serializers.SerializerMethodField()
 
@@ -36,6 +39,7 @@ class MemberSerializer(serializers.ModelSerializer):
             "email",
             "username",
             "hasPin",
+            "pinLocked",
             "displayName",
             "avatar",
             "role",
@@ -45,6 +49,9 @@ class MemberSerializer(serializers.ModelSerializer):
 
     def get_hasPin(self, obj: Member) -> bool:  # noqa: N802
         return bool(obj.pin)
+
+    def get_pinLocked(self, obj: Member) -> bool:  # noqa: N802
+        return bool(obj.pin_locked_until and obj.pin_locked_until > timezone.now())
 
     def get_avatar(self, obj: Member) -> str:
         return avatars.public_value(obj)

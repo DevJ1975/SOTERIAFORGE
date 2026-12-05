@@ -38,6 +38,12 @@ export interface ApiMember {
   uid: string;
   tenantId: string | null;
   email: string;
+  /** Sign-in id for field workers without email (blank when they have none). */
+  username?: string;
+  /** Whether the member can sign in with a username and PIN. */
+  hasPin?: boolean;
+  /** PIN sign-in is locked for new devices after wrong PINs; resetting the PIN clears it. */
+  pinLocked?: boolean;
   displayName: string;
   role: Role;
   status: MemberStatus;
@@ -57,6 +63,23 @@ export interface InviteMemberInput {
 export interface InviteMemberResult {
   member: ApiMember;
   inviteLink: string;
+}
+/** A field worker who signs in with a username and PIN (no email needed). */
+export interface AddPinMemberInput {
+  displayName: string;
+  /** Generated from the name when left out. */
+  username?: string;
+  /** Generated when left out. */
+  pin?: string;
+  /** Optional: lets them use password sign-in too, later. */
+  email?: string;
+}
+/** The PIN in plain text, shown to the admin once; the server keeps only its hash. */
+export interface PinResult {
+  member: ApiMember;
+  pin: string;
+  /** The worker's sign-in page: the tenant's learner portal on the PIN tab. */
+  signInUrl: string;
 }
 
 /** Tenant lifecycle (superadmin). */
@@ -119,6 +142,22 @@ export class MemberAdminService {
 
   reactivateMember(memberId: string): Promise<ApiMember> {
     return this.setMemberStatus(memberId, 'active');
+  }
+
+  addPinMember(input: AddPinMemberInput): Promise<PinResult> {
+    return firstValueFrom(this.http.post<PinResult>(this.url('members/pin'), input));
+  }
+
+  /** A new PIN (generated when left out); ends their sessions and clears any PIN lock. */
+  resetMemberPin(memberId: string, pin?: string): Promise<PinResult> {
+    return firstValueFrom(
+      this.http.post<PinResult>(this.url(`members/${memberId}/pin`), pin ? { pin } : {}),
+    );
+  }
+
+  /** Turns PIN sign-in off (only for members who also have an email). */
+  clearMemberPin(memberId: string): Promise<ApiMember> {
+    return firstValueFrom(this.http.delete<ApiMember>(this.url(`members/${memberId}/pin`)));
   }
 
   /** Everything Forge holds about one member (data portability). */
