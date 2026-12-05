@@ -1,0 +1,146 @@
+import { HttpClient } from '@angular/common/http';
+import { Injectable, inject } from '@angular/core';
+import { ASSURANCE_ENV, forgeApiUrl } from '@assurance/auth';
+import { firstValueFrom } from 'rxjs';
+
+/**
+ * The course builder's slide decks (`slides` lessons). The JSON shape is defined by the
+ * Rust crate `rust/forge-deck`; the server stores only what that crate accepts.
+ */
+
+export type Layout = 'title' | 'content' | 'media_left' | 'media_right' | 'full_media' | 'activity';
+export type Tone = 'hazard' | 'tip' | 'rule';
+export type Transition = 'none' | 'fade' | 'slide' | 'zoom' | 'wipe';
+
+export type Background =
+  | { kind: 'color'; color: string }
+  | { kind: 'picture'; assetRef: string; dim?: boolean };
+
+export interface Narration {
+  script: string;
+  voice: string;
+}
+
+export type Block =
+  | { type: 'text'; id: string; text: string }
+  | { type: 'bullets'; id: string; items: string[] }
+  | { type: 'picture'; id: string; assetRef: string; alt: string }
+  | { type: 'video'; id: string; url: string; mustFinish?: boolean }
+  | { type: 'callout'; id: string; tone: Tone; text: string }
+  | { type: 'check'; id: string; questionId: string }
+  | { type: 'game'; id: string; gameId: string }
+  | { type: 'acknowledge'; id: string; text: string };
+
+export type BlockType = Block['type'];
+
+export interface Slide {
+  id: string;
+  title: string;
+  layout?: Layout;
+  blocks: Block[];
+  notes?: string;
+  narration?: Narration;
+  hidden?: boolean;
+  transition?: Transition;
+  background?: Background;
+}
+
+export interface Deck {
+  format: number;
+  slides: Slide[];
+}
+
+export interface DeckIssue {
+  severity: 'blocker' | 'warning';
+  code: string;
+  message: string;
+  slideId: string | null;
+  blockId: string | null;
+  words?: string[];
+}
+
+export interface DeckStats {
+  slides: number;
+  visibleSlides: number;
+  words: number;
+  narrationChars: number;
+  narratedSlides: number;
+  questions: number;
+  videos: number;
+  pictures: number;
+  estimatedMinutes: number;
+}
+
+export interface DeckDraft {
+  lessonId: string;
+  deck: Deck;
+  /** 0 until the first save. Every save names the revision it was based on. */
+  revision: number;
+  publishedVersion: number | null;
+  issues: DeckIssue[];
+  stats: DeckStats;
+}
+
+export interface DeckVersion {
+  number: number;
+  sha256: string;
+  publishedAt: string;
+  publishedBy: string | null;
+}
+
+export interface PublishedDeck {
+  lessonId: string;
+  version: number;
+  deck: Deck;
+}
+
+export interface NarrationVoice {
+  id: string;
+  name: string;
+  gender: 'female' | 'male';
+  language: string;
+  lang: string;
+  style: string;
+}
+
+@Injectable({ providedIn: 'root' })
+export class BuilderApi {
+  private readonly http = inject(HttpClient);
+  private readonly base = inject(ASSURANCE_ENV).apiBaseUrl;
+
+  private url(path: string): string {
+    if (!this.base) throw new Error('The Forge API is not configured.');
+    return forgeApiUrl(this.base, `/api/builder/${path}`);
+  }
+
+  draft(lessonId: string): Promise<DeckDraft> {
+    return firstValueFrom(this.http.get<DeckDraft>(this.url(`lessons/${lessonId}/deck`)));
+  }
+
+  /** 409 when someone else saved since `revision`. */
+  saveDraft(lessonId: string, deck: Deck, revision: number): Promise<DeckDraft> {
+    return firstValueFrom(
+      this.http.put<DeckDraft>(this.url(`lessons/${lessonId}/deck`), { deck, revision }),
+    );
+  }
+
+  /** 400 with `{issues}` while the checklist has blockers. */
+  publish(lessonId: string, revision: number): Promise<DeckVersion> {
+    return firstValueFrom(
+      this.http.post<DeckVersion>(this.url(`lessons/${lessonId}/publish`), { revision }),
+    );
+  }
+
+  versions(lessonId: string): Promise<DeckVersion[]> {
+    return firstValueFrom(this.http.get<DeckVersion[]>(this.url(`lessons/${lessonId}/versions`)));
+  }
+
+  /** What learners play. 404 until the deck is first published. */
+  published(lessonId: string): Promise<PublishedDeck> {
+    return firstValueFrom(this.http.get<PublishedDeck>(this.url(`lessons/${lessonId}/published`)));
+  }
+
+  voices(): Promise<NarrationVoice[]> {
+    return firstValueFrom(this.http.get<NarrationVoice[]>(this.url('voices')));
+  }
+}

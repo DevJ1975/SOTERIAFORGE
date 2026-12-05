@@ -20,6 +20,12 @@ export const courseRoutes: Routes = [
         loadComponent: () =>
           import('./pages/course-editor.component').then((m) => m.CourseEditorComponent),
       },
+      {
+        // The course builder for a `slides` lesson.
+        path: ':id/lessons/:lessonId/slides',
+        loadComponent: () =>
+          import('./pages/slide-builder.component').then((m) => m.SlideBuilderComponent),
+      },
     ],
   },
 ];
