@@ -42,6 +42,7 @@ export function transitionClass(transition: Transition | undefined, forward: boo
               [class]="animClass()"
               [slide]="s"
               [pictures]="pictures()"
+              [clip]="clips().get(s.id) ?? null"
               [questionLabel]="questionLabel()"
               [gameLabel]="gameLabel()"
             />
@@ -234,6 +235,8 @@ export function transitionClass(transition: Transition | undefined, forward: boo
 export class SlideDeckPlayerComponent {
   readonly deck = input.required<Deck>();
   readonly pictures = input<ReadonlyMap<string, string>>(new Map());
+  /** Slide id to the URL of the video uploaded for it. */
+  readonly clips = input<ReadonlyMap<string, string>>(new Map());
   /** Slide id to the URL of its recorded narration clip. */
   readonly narration = input<ReadonlyMap<string, string>>(new Map());
   readonly startAt = input(0);

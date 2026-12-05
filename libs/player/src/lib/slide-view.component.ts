@@ -6,7 +6,9 @@ import { VideoPlayerComponent } from './video-player.component';
  * One course builder slide, drawn the same way in the editor's canvas, its preview and
  * the learner's player. Layout decides placement; authors never position by pixel.
  *
- * `pictures` maps `asset:<id>` to a signed URL the caller fetched. In the editor
+ * `pictures` maps `asset:<id>` to a signed URL the caller fetched. `clip` is the URL of
+ * a video uploaded for this slide: it plays in place of the slide's first video or
+ * picture, or after the other blocks when the slide has neither. In the editor
  * (`editable`) blocks are clickable and empty ones show what to fill in.
  */
 @Component({
@@ -38,62 +40,89 @@ import { VideoPlayerComponent } from './video-player.component';
             (click)="editable() && blockSelected.emit(b.id)"
             (keydown.enter)="editable() && blockSelected.emit(b.id)"
           >
-            @switch (b.type) {
-              @case ('text') {
-                <p class="slide__text" [class.slide__empty]="!b.text">
-                  {{ b.text || (editable() ? 'Type your text' : '') }}
-                </p>
-              }
-              @case ('bullets') {
-                <ul class="slide__bullets">
-                  @for (item of b.items; track $index) {
-                    <li [class.slide__empty]="!item">
-                      {{ item || (editable() ? 'List item' : '') }}
-                    </li>
+            @if (b.id === clipBlockId() && clip(); as clipSrc) {
+              <video
+                class="slide__clip"
+                [src]="clipSrc"
+                controls
+                playsinline
+                loop
+                [muted]="true"
+                (loadedmetadata)="startClip($event)"
+                data-testid="slide-clip"
+              ></video>
+            } @else {
+              @switch (b.type) {
+                @case ('text') {
+                  <p class="slide__text" [class.slide__empty]="!b.text">
+                    {{ b.text || (editable() ? 'Type your text' : '') }}
+                  </p>
+                }
+                @case ('bullets') {
+                  <ul class="slide__bullets">
+                    @for (item of b.items; track $index) {
+                      <li [class.slide__empty]="!item">
+                        {{ item || (editable() ? 'List item' : '') }}
+                      </li>
+                    }
+                  </ul>
+                }
+                @case ('picture') {
+                  @if (pictureUrl(b); as src) {
+                    <img class="slide__picture" [src]="src" [alt]="b.alt" />
+                  } @else {
+                    <div class="slide__placeholder">
+                      🖼️ {{ editable() ? 'Choose a picture' : '' }}
+                    </div>
                   }
-                </ul>
-              }
-              @case ('picture') {
-                @if (pictureUrl(b); as src) {
-                  <img class="slide__picture" [src]="src" [alt]="b.alt" />
-                } @else {
-                  <div class="slide__placeholder">
-                    🖼️ {{ editable() ? 'Choose a picture' : '' }}
+                }
+                @case ('video') {
+                  @if (b.url) {
+                    @if (editable()) {
+                      <div class="slide__placeholder">▶️ Vimeo video</div>
+                    } @else {
+                      <assurance-video-player [url]="b.url" />
+                    }
+                  } @else {
+                    <div class="slide__placeholder">▶️ Paste a Vimeo link</div>
+                  }
+                }
+                @case ('callout') {
+                  <div class="slide__callout" [class]="'slide__callout slide__callout--' + b.tone">
+                    <span aria-hidden="true">{{ toneIcon(b.tone) }}</span>
+                    <span [class.slide__empty]="!b.text">{{
+                      b.text || (editable() ? 'Type the message' : '')
+                    }}</span>
                   </div>
                 }
-              }
-              @case ('video') {
-                @if (b.url) {
-                  @if (editable()) {
-                    <div class="slide__placeholder">▶️ Vimeo video</div>
-                  } @else {
-                    <assurance-video-player [url]="b.url" />
-                  }
-                } @else {
-                  <div class="slide__placeholder">▶️ Paste a Vimeo link</div>
+                @case ('check') {
+                  <div class="slide__placeholder">❓ {{ questionLabel()(b.questionId) }}</div>
+                }
+                @case ('game') {
+                  <div class="slide__placeholder">🎮 {{ gameLabel()(b.gameId) }}</div>
+                }
+                @case ('acknowledge') {
+                  <label class="slide__ack">
+                    <input type="checkbox" [disabled]="editable()" />
+                    <span>{{ b.text }}</span>
+                  </label>
                 }
               }
-              @case ('callout') {
-                <div class="slide__callout" [class]="'slide__callout slide__callout--' + b.tone">
-                  <span aria-hidden="true">{{ toneIcon(b.tone) }}</span>
-                  <span [class.slide__empty]="!b.text">{{
-                    b.text || (editable() ? 'Type the message' : '')
-                  }}</span>
-                </div>
-              }
-              @case ('check') {
-                <div class="slide__placeholder">❓ {{ questionLabel()(b.questionId) }}</div>
-              }
-              @case ('game') {
-                <div class="slide__placeholder">🎮 {{ gameLabel()(b.gameId) }}</div>
-              }
-              @case ('acknowledge') {
-                <label class="slide__ack">
-                  <input type="checkbox" [disabled]="editable()" />
-                  <span>{{ b.text }}</span>
-                </label>
-              }
             }
+          </div>
+        }
+        @if (!clipBlockId() && clip(); as clipSrc) {
+          <div class="slide__block slide__block--media">
+            <video
+              class="slide__clip"
+              [src]="clipSrc"
+              controls
+              playsinline
+              loop
+              [muted]="true"
+              (loadedmetadata)="startClip($event)"
+              data-testid="slide-clip"
+            ></video>
           </div>
         }
       </div>
@@ -178,6 +207,16 @@ import { VideoPlayerComponent } from './video-player.component';
         object-fit: contain;
         border-radius: 8px;
       }
+      .slide__clip {
+        display: block;
+        width: 100%;
+        max-height: 30cqw;
+        border-radius: 8px;
+        background: #000;
+      }
+      .slide--full_media .slide__clip {
+        max-height: 100%;
+      }
       .slide__placeholder {
         border: 2px dashed currentColor;
         opacity: 0.6;
@@ -221,6 +260,8 @@ import { VideoPlayerComponent } from './video-player.component';
 export class SlideViewComponent {
   readonly slide = input.required<Slide>();
   readonly pictures = input<ReadonlyMap<string, string>>(new Map());
+  /** URL of the video uploaded for this slide, if any. */
+  readonly clip = input<string | null>(null);
   readonly editable = input(false);
   readonly selectedBlockId = input<string | null>(null);
   readonly questionLabel = input<(id: string) => string>((id) =>
@@ -249,6 +290,24 @@ export class SlideViewComponent {
     if (bg?.kind === 'picture') return bg.dim !== false ? '#ffffff' : null;
     return null;
   });
+
+  /** The block the uploaded clip stands in for: the first video, else the first picture. */
+  protected readonly clipBlockId = computed(() => {
+    if (!this.clip()) return null;
+    const blocks = this.slide().blocks;
+    return (
+      (blocks.find((b) => b.type === 'video') ?? blocks.find((b) => b.type === 'picture'))?.id ??
+      null
+    );
+  });
+
+  /** Learners see the clip moving straight away. It is muted, so browsers allow that. */
+  protected startClip(event: Event): void {
+    if (this.editable()) return;
+    const video = event.target as HTMLVideoElement;
+    video.muted = true;
+    void video.play().catch(() => undefined);
+  }
 
   protected pictureUrl(b: Extract<Block, { type: 'picture' }>): string | null {
     return b.assetRef ? (this.pictures().get(b.assetRef) ?? null) : null;
