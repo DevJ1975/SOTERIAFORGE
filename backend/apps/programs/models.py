@@ -192,3 +192,37 @@ class Seat(models.Model):
 
     def __str__(self) -> str:
         return f"{self.member_id} in {self.offering_id}"
+
+
+class SeatInvite(models.Model):
+    """A coordinator's offer of a seat to someone who already has an academy account.
+
+    They're seated only once they accept, so nobody is put in a class (and shared with
+    a company's crew) without saying yes. A pending invite holds the seat.
+    """
+
+    class Status(models.TextChoices):
+        PENDING = "pending"
+        ACCEPTED = "accepted"
+        DECLINED = "declined"
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    tenant = models.ForeignKey("tenants.Tenant", on_delete=models.PROTECT)
+    registration = models.ForeignKey(
+        Registration, on_delete=models.CASCADE, related_name="seat_invites"
+    )
+    member = models.ForeignKey("accounts.Member", on_delete=models.CASCADE, related_name="+")
+    status = models.CharField(max_length=10, choices=Status, default=Status.PENDING)
+    created_at = models.DateTimeField(auto_now_add=True)
+    responded_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["registration", "member"], name="seat_invite_once_per_registration"
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.member_id} invited to {self.registration_id}"

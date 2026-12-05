@@ -31,7 +31,7 @@ from apps.tenants import rls
 from apps.tenants.library import PUBLIC_TENANT_ID
 
 from . import services
-from .models import LiveClass, Offering, Program, ProgramCourse, Registration, Seat
+from .models import LiveClass, Offering, Program, ProgramCourse, Registration, Seat, SeatInvite
 from .serializers import (
     AttendeeResultSerializer,
     AttendeeSerializer,
@@ -42,6 +42,7 @@ from .serializers import (
     PublicRegisterSerializer,
     RegisterSerializer,
     RegistrationAdminSerializer,
+    SeatInviteAnswerSerializer,
 )
 
 
@@ -261,9 +262,22 @@ class MyProgramsView(_Academy):
                     "status": reg.status,
                     "offering": _offering_summary(reg.offering),
                     "attendees": MemberSerializer(attendees, many=True).data,
+                    "pendingInvites": SeatInvite.objects.filter(
+                        registration=reg, status=SeatInvite.Status.PENDING
+                    ).count(),
                 }
             )
-        return Response({"classes": classes, "coordinating": coordinating})
+        invites = [
+            {
+                "id": str(inv.pk),
+                "companyName": inv.registration.company_name,
+                "offering": _offering_summary(inv.registration.offering),
+            }
+            for inv in SeatInvite.objects.filter(
+                member=me, status=SeatInvite.Status.PENDING
+            ).select_related("registration__offering__program")
+        ]
+        return Response({"classes": classes, "coordinating": coordinating, "invites": invites})
 
 
 def _my_registration(request, registration_id) -> Registration:
@@ -293,7 +307,11 @@ class AttendeeView(_Academy):
                 username=data.get("username", ""),
                 pin=data.get("pin") or None,
             )
-        payload = {**result, "member": MemberSerializer(result["member"]).data}
+        if result.get("pendingConsent"):
+            # They already have an account: share nothing about it until they accept.
+            payload = {"pendingConsent": True}
+        else:
+            payload = {**result, "member": MemberSerializer(result["member"]).data}
         response = Response(payload, status=status.HTTP_201_CREATED)
         response["Cache-Control"] = "no-store"
         return response
@@ -317,6 +335,24 @@ class AttendeePinView(_Academy):
         response = Response({"member": MemberSerializer(seat.member).data, "pin": pin})
         response["Cache-Control"] = "no-store"
         return response
+
+
+class SeatInviteView(_Academy):
+    """An academy learner accepts or declines a company's offer of a seat."""
+
+    @extend_schema(request=SeatInviteAnswerSerializer, responses={204: None})
+    def post(self, request, invite_id):
+        body = SeatInviteAnswerSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        with transaction.atomic():
+            invite = get_object_or_404(
+                SeatInvite.objects.select_for_update(),
+                pk=invite_id,
+                tenant=request.tenant,
+                member=request.user,
+            )
+            services.respond_to_invite(request.user, invite, accept=body.validated_data["accept"])
+        return Response(status=status.HTTP_204_NO_CONTENT)
 
 
 # --- superadmin --------------------------------------------------------------
@@ -400,6 +436,17 @@ class OfferingWriteSerializer(OfferingSerializer):
             ends = attrs.get("ends_on", self.instance.ends_on)
         if starts and ends and ends < starts:
             raise ValidationError({"endsOn": ["Ends before it starts."]})
+        capacity = attrs.get("capacity")
+        if self.instance is not None and capacity is not None:
+            taken = services.seats_taken(self.instance)
+            if capacity < taken:
+                raise ValidationError(
+                    {
+                        "capacity": [
+                            f"{taken} seats are already taken; capacity can't go below that."
+                        ]
+                    }
+                )
         return attrs
 
 
@@ -432,6 +479,11 @@ class AdminOfferingDetailView(_Admin):
             body = OfferingWriteSerializer(offering, data=request.data, partial=True)
             body.is_valid(raise_exception=True)
             body.save()
+            # The cohort (leaderboards, classroom access) runs on the offering's dates.
+            cohort = offering.cohort
+            if (cohort.starts_on, cohort.ends_on) != (offering.starts_on, offering.ends_on):
+                cohort.starts_on, cohort.ends_on = offering.starts_on, offering.ends_on
+                cohort.save(update_fields=["starts_on", "ends_on"])
             record(
                 action="program.offering.updated",
                 actor=request.user,
