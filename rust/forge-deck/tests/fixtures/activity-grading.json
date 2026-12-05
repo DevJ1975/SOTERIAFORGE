@@ -1,0 +1,344 @@
+{
+  "about": "Shared grading cases. rust/forge-deck/tests/activity.rs and libs/games/src/lib/activity-grade.spec.ts both run every case, so the Rust grader (server) and the TypeScript one (editor preview) can't drift apart.",
+  "configs": {
+    "sort": {
+      "kind": "sort_buckets",
+      "title": "Sort the hazards",
+      "cards": [
+        { "id": "c1", "label": "Frayed chain" },
+        { "id": "c2", "label": "Clean forks" },
+        { "id": "c3", "label": "Leaking hose" }
+      ],
+      "buckets": [
+        { "id": "tag", "label": "Tag out", "correctCardIds": ["c1", "c3"] },
+        { "id": "ok", "label": "Fine", "correctCardIds": ["c2"] }
+      ]
+    },
+    "sortPass80": {
+      "kind": "sort_buckets",
+      "title": "Sort the hazards",
+      "passMark": 80,
+      "cards": [
+        { "id": "c1", "label": "Frayed chain" },
+        { "id": "c2", "label": "Clean forks" },
+        { "id": "c3", "label": "Leaking hose" }
+      ],
+      "buckets": [
+        { "id": "tag", "label": "Tag out", "correctCardIds": ["c1", "c3"] },
+        { "id": "ok", "label": "Fine", "correctCardIds": ["c2"] }
+      ]
+    },
+    "inspect": {
+      "kind": "inspect_hotspots",
+      "title": "Pre-shift check",
+      "imageUrl": "asset:00000000-0000-0000-0000-000000000001",
+      "imageAlt": "A forklift",
+      "spots": [
+        { "id": "chain", "label": "Chains", "x": 10, "y": 10, "finding": "Slack", "defect": true },
+        { "id": "tyre", "label": "Tyres", "x": 20, "y": 20, "finding": "Good", "defect": false },
+        { "id": "horn", "label": "Horn", "x": 30, "y": 30, "finding": "Works", "defect": false }
+      ]
+    },
+    "inspectClean": {
+      "kind": "inspect_hotspots",
+      "title": "Pre-shift check",
+      "imageUrl": "asset:00000000-0000-0000-0000-000000000001",
+      "imageAlt": "A forklift",
+      "spots": [
+        { "id": "tyre", "label": "Tyres", "x": 20, "y": 20, "finding": "Good", "defect": false },
+        { "id": "horn", "label": "Horn", "x": 30, "y": 30, "finding": "Works", "defect": false }
+      ]
+    },
+    "scenario": {
+      "kind": "scenario_cards",
+      "title": "What would you do?",
+      "scenarios": [
+        {
+          "id": "s1",
+          "prompt": "A pedestrian steps out.",
+          "choices": [
+            { "id": "a", "text": "Stop and sound the horn", "isCorrect": true },
+            { "id": "b", "text": "Keep going", "isCorrect": false, "feedback": "Always stop." }
+          ]
+        },
+        {
+          "id": "s2",
+          "prompt": "The load blocks your view.",
+          "choices": [
+            { "id": "a", "text": "Drive in reverse", "isCorrect": true },
+            { "id": "b", "text": "Lean out", "isCorrect": false }
+          ]
+        }
+      ]
+    },
+    "match": {
+      "kind": "match_pairs",
+      "title": "Match the signs",
+      "pairs": [
+        {
+          "id": "p1",
+          "question": { "id": "q1", "label": "Red" },
+          "answer": { "id": "a1", "label": "Stop" }
+        },
+        {
+          "id": "p2",
+          "question": { "id": "q2", "label": "Amber" },
+          "answer": { "id": "a2", "label": "Caution" }
+        },
+        {
+          "id": "p3",
+          "question": { "id": "q3", "label": "Green" },
+          "answer": { "id": "a3", "label": "Go" }
+        }
+      ]
+    },
+    "flip": {
+      "kind": "flip_reveal",
+      "title": "Facts",
+      "cards": [
+        { "id": "f1", "label": "Load", "revealText": "Know the capacity" },
+        { "id": "f2", "label": "Speed", "revealText": "Walking pace" }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "name": "sort, all right",
+      "config": "sort",
+      "responses": { "placements": { "c1": "tag", "c2": "ok", "c3": "tag" } },
+      "expect": {
+        "score": 100,
+        "correctCount": 3,
+        "totalItems": 3,
+        "passed": true,
+        "unsafe": false,
+        "wrong": []
+      }
+    },
+    {
+      "name": "sort, two of three rounds 66.7 up to 67",
+      "config": "sort",
+      "responses": { "placements": { "c1": "tag", "c2": "tag", "c3": "tag" } },
+      "expect": {
+        "score": 67,
+        "correctCount": 2,
+        "totalItems": 3,
+        "passed": true,
+        "unsafe": false,
+        "wrong": ["c2"]
+      }
+    },
+    {
+      "name": "sort, below the pass mark fails",
+      "config": "sortPass80",
+      "responses": { "placements": { "c1": "tag", "c2": "tag", "c3": "tag" } },
+      "expect": {
+        "score": 67,
+        "correctCount": 2,
+        "totalItems": 3,
+        "passed": false,
+        "unsafe": false,
+        "wrong": ["c2"]
+      }
+    },
+    {
+      "name": "sort, at the pass mark passes",
+      "config": "sortPass80",
+      "responses": { "placements": { "c1": "tag", "c2": "ok", "c3": "tag" } },
+      "expect": {
+        "score": 100,
+        "correctCount": 3,
+        "totalItems": 3,
+        "passed": true,
+        "unsafe": false,
+        "wrong": []
+      }
+    },
+    {
+      "name": "sort, a card left out",
+      "config": "sort",
+      "responses": { "placements": { "c1": "tag", "c2": "ok" } },
+      "error": true
+    },
+    {
+      "name": "sort, an unknown card",
+      "config": "sort",
+      "responses": { "placements": { "c1": "tag", "c2": "ok", "c3": "tag", "c9": "ok" } },
+      "error": true
+    },
+    {
+      "name": "sort, an unknown box",
+      "config": "sort",
+      "responses": { "placements": { "c1": "tag", "c2": "bin", "c3": "tag" } },
+      "error": true
+    },
+    {
+      "name": "sort, a score instead of answers",
+      "config": "sort",
+      "responses": { "score": 100 },
+      "error": true
+    },
+    {
+      "name": "sort, answers for another kind",
+      "config": "sort",
+      "responses": { "placements": { "c1": "tag", "c2": "ok", "c3": "tag" }, "attempts": 3 },
+      "error": true
+    },
+
+    {
+      "name": "inspect, all right",
+      "config": "inspect",
+      "responses": {
+        "verdicts": { "chain": "defect", "tyre": "ok", "horn": "ok" },
+        "decision": "remove"
+      },
+      "expect": {
+        "score": 100,
+        "correctCount": 4,
+        "totalItems": 4,
+        "passed": true,
+        "unsafe": false,
+        "wrong": []
+      }
+    },
+    {
+      "name": "inspect, one spot wrong",
+      "config": "inspect",
+      "responses": {
+        "verdicts": { "chain": "defect", "tyre": "defect", "horn": "ok" },
+        "decision": "remove"
+      },
+      "expect": {
+        "score": 75,
+        "correctCount": 3,
+        "totalItems": 4,
+        "passed": true,
+        "unsafe": false,
+        "wrong": ["tyre"]
+      }
+    },
+    {
+      "name": "inspect, a defective truck put to work scores 0",
+      "config": "inspect",
+      "responses": {
+        "verdicts": { "chain": "defect", "tyre": "ok", "horn": "ok" },
+        "decision": "proceed"
+      },
+      "expect": {
+        "score": 0,
+        "correctCount": 3,
+        "totalItems": 4,
+        "passed": true,
+        "unsafe": true,
+        "wrong": ["decision"]
+      }
+    },
+    {
+      "name": "inspect, a sound truck tagged out",
+      "config": "inspectClean",
+      "responses": { "verdicts": { "tyre": "ok", "horn": "ok" }, "decision": "remove" },
+      "expect": {
+        "score": 67,
+        "correctCount": 2,
+        "totalItems": 3,
+        "passed": true,
+        "unsafe": false,
+        "wrong": ["decision"]
+      }
+    },
+    {
+      "name": "inspect, no decision",
+      "config": "inspect",
+      "responses": { "verdicts": { "chain": "defect", "tyre": "ok", "horn": "ok" } },
+      "error": true
+    },
+    {
+      "name": "inspect, a spot not judged",
+      "config": "inspect",
+      "responses": { "verdicts": { "chain": "defect", "tyre": "ok" }, "decision": "remove" },
+      "error": true
+    },
+    {
+      "name": "inspect, an unknown verdict",
+      "config": "inspect",
+      "responses": {
+        "verdicts": { "chain": "broken", "tyre": "ok", "horn": "ok" },
+        "decision": "remove"
+      },
+      "error": true
+    },
+
+    {
+      "name": "scenarios, one of two",
+      "config": "scenario",
+      "responses": { "choices": { "s1": "b", "s2": "a" } },
+      "expect": {
+        "score": 50,
+        "correctCount": 1,
+        "totalItems": 2,
+        "passed": true,
+        "unsafe": false,
+        "wrong": ["s1"]
+      }
+    },
+    {
+      "name": "scenarios, an unknown choice",
+      "config": "scenario",
+      "responses": { "choices": { "s1": "z", "s2": "a" } },
+      "error": true
+    },
+
+    {
+      "name": "match, no misses",
+      "config": "match",
+      "responses": { "attempts": 3 },
+      "expect": {
+        "score": 100,
+        "correctCount": 3,
+        "totalItems": 3,
+        "passed": true,
+        "unsafe": false,
+        "wrong": []
+      }
+    },
+    {
+      "name": "match, 3 pairs in 8 turns rounds 37.5 up to 38",
+      "config": "match",
+      "responses": { "attempts": 8 },
+      "expect": {
+        "score": 38,
+        "correctCount": 3,
+        "totalItems": 3,
+        "passed": true,
+        "unsafe": false,
+        "wrong": []
+      }
+    },
+    {
+      "name": "match, fewer turns than pairs",
+      "config": "match",
+      "responses": { "attempts": 2 },
+      "error": true
+    },
+
+    {
+      "name": "flip, every card",
+      "config": "flip",
+      "responses": { "revealed": ["f2", "f1"] },
+      "expect": {
+        "score": null,
+        "correctCount": 2,
+        "totalItems": 2,
+        "passed": true,
+        "unsafe": false,
+        "wrong": []
+      }
+    },
+    {
+      "name": "flip, a card missed",
+      "config": "flip",
+      "responses": { "revealed": ["f1"] },
+      "error": true
+    }
+  ]
+}

@@ -2,6 +2,7 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { ASSURANCE_ENV, forgeApiUrl } from '@assurance/auth';
 import type {
+  ApiActivityResult,
   ApiAttemptResult,
   ApiCheckResult,
   ApiCompletion,
@@ -20,6 +21,8 @@ import { firstValueFrom } from 'rxjs';
  */
 
 export type {
+  ApiActivityGrade,
+  ApiActivityResult,
   ApiAttemptResult,
   ApiAward,
   ApiAwardBadge,
@@ -95,6 +98,16 @@ export class LearningApi {
         this.url(`lessons/${lessonId}/complete`),
         score === undefined ? {} : { score },
       ),
+    );
+  }
+
+  /**
+   * Sends what the learner did in an activity lesson. The server grades it (never a
+   * score from here) and completes the lesson on the first run that passes.
+   */
+  submitActivity(lessonId: string, responses: object): Promise<ApiActivityResult> {
+    return firstValueFrom(
+      this.http.post<ApiActivityResult>(this.url(`lessons/${lessonId}/activity`), { responses }),
     );
   }
 

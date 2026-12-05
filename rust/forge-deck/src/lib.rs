@@ -9,12 +9,15 @@
 //! - [`check`] lists what a person should fix before publishing (a picture with no
 //!   description, a question with no right answer). Blockers stop a publish; warnings don't.
 //! - [`stats`] counts what the deck costs to narrate and how long it takes to read.
+//! - [`grade_activity`] grades a learner's run of an activity (a `Game` card game), and
+//!   [`learner_activity`] takes its answer key out before a learner gets it.
 //!
 //! Rules for anything added here: no I/O, no clock, no randomness, deterministic output.
 //! A change to what parses bumps [`FORMAT_VERSION`] and gets an upgrade in [`parse`].
 //!
 //! Video is never uploaded to the platform: a video block holds a Vimeo (or YouTube) link.
 
+mod activity;
 mod answer;
 mod check;
 mod deck;
@@ -24,6 +27,11 @@ mod voices;
 
 use std::fmt;
 
+pub use activity::{
+    grade_activity, grade_activity_json, learner_activity, pass_mark, percent, ActivityGrade,
+    ItemMark, Responses, ACTIVITY_KINDS, MAX_ACTIVITY_BYTES, MAX_MATCH_ATTEMPTS,
+    MAX_RESPONSE_BYTES,
+};
 pub use answer::{grade, grade_json, learner_deck, learner_json, Grade};
 pub use check::{check, CheckContext, Issue, Severity};
 pub use deck::{

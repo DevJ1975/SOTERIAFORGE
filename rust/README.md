@@ -26,6 +26,15 @@ own ElevenLabs voice). The checklist includes an American English spell check
 that knows common safety terms and accepts a tenant's own words. Any change to the JSON
 format bumps `FORMAT_VERSION`.
 
+It also grades activities (the card games in `Game.config`): `grade_activity` scores
+what a learner did (where each card went, each OK/Defect verdict and the final decision,
+the scenario choices) and applies the activity's optional `passMark`; `learner_activity`
+takes the answer key out of sort boards and inspections before a learner gets them.
+Django grades with it (`apps/games/activity.py`, `POST /api/lessons/{id}/activity`), so
+the browser never sends a score. The editor preview's TypeScript copy
+(`libs/games/src/lib/activity-grade.ts`) runs the same cases as the Rust tests, from
+`forge-deck/tests/fixtures/activity-grading.json`.
+
 | Crate             | What it is                                   | Used by                        |
 | ----------------- | -------------------------------------------- | ------------------------------ |
 | `forge-deck`      | Deck format, validation, checklist, stats    | The two crates below           |
