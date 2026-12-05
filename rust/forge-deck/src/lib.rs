@@ -11,6 +11,8 @@
 //! - [`stats`] counts what the deck costs to narrate and how long it takes to read.
 //! - [`grade_activity`] grades a learner's run of an activity (a `Game` card game), and
 //!   [`learner_activity`] takes its answer key out before a learner gets it.
+//! - [`grade_quiz`] grades a learner's attempt at a quiz (`assessments.Quiz`), the one
+//!   grader the server and the apps share.
 //!
 //! Rules for anything added here: no I/O, no clock, no randomness, deterministic output.
 //! A change to what parses bumps [`FORMAT_VERSION`] and gets an upgrade in [`parse`].
@@ -21,6 +23,7 @@ mod activity;
 mod answer;
 mod check;
 mod deck;
+mod quiz;
 mod spelling;
 mod video;
 mod voices;
@@ -37,6 +40,12 @@ pub use check::{check, CheckContext, Issue, Severity};
 pub use deck::{
     is_hex_color, Background, Block, Choice, Deck, Layout, Narration, Slide, Tone, Transition,
     DEFAULT_QUESTION_XP,
+};
+pub use quiz::{
+    grade_quiz, grade_quiz_json, parse_questions, parse_responses, quiz_answer_correct,
+    quiz_answer_correct_json, quiz_percent, QuestionMark, QuestionType, QuizGrade, QuizOption,
+    QuizQuestion, QuizResponse, MAX_QUIZ_BYTES, MAX_QUIZ_ID_CHARS, MAX_QUIZ_QUESTIONS,
+    MAX_QUIZ_RESPONSE_BYTES, QUESTION_TYPES,
 };
 pub use spelling::misspelled;
 pub use video::{video_host, VideoHost};

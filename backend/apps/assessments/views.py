@@ -15,7 +15,7 @@ from apps.learning.access import Conflict, acting_tenant, get_lesson, require_en
 from apps.learning.progress import Completion, complete_lesson, lock_enrollment, touch
 from apps.standards import events
 
-from .grading import MalformedQuiz, grade, is_correct, parse_questions
+from .grading import MalformedQuiz, grade, is_correct, parse_questions, percent
 from .models import CheckAnswer, Quiz, QuizAttempt
 from .serializers import (
     AttemptResultSerializer,
@@ -128,7 +128,7 @@ class LessonCheckView(APIView):
                 )
                 total = sum(q["points"] for q in questions)
                 earned = sum(q["points"] for q in questions if q["id"] in first_right)
-                score = int(earned * 100 / total + 0.5) if total else 100
+                score = percent(earned, total) if total else 100
                 completion = complete_lesson(
                     enrollment, lesson, score=score, extra_xp=earned * XP_PER_QUIZ_POINT
                 )

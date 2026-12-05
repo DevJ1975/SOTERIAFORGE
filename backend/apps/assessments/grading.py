@@ -1,13 +1,25 @@
-"""Server-authoritative grading: a port of `gradeQuiz` (libs/shared/src/lib/util/quiz-grading.ts).
+"""Server-authoritative quiz grading: `forge_deck.grade_quiz`, the Rust crate in
+`rust/forge-deck` (src/quiz.rs).
 
-Pure and deterministic. The client may grade for preview, but only this result
-is stored (anti-cheat).
+The apps can run the same grader as WebAssembly, so a preview, an offline attempt and
+the server can't disagree. Only the server's result is stored (anti-cheat).
+
+The Python rules below (`_is_correct_py`, `_grade_py`) are the fallback for an API image
+whose `forge_deck` wheel predates `grade_quiz`. They run the same shared cases
+(rust/forge-deck/tests/fixtures/quiz-grading.json), and can go once the wheel with
+`grade_quiz` is in the image.
 """
 
 import hashlib
+import json
 from dataclasses import asdict, dataclass
 
 from rest_framework import serializers
+
+try:
+    import forge_deck
+except ImportError:  # the wheel isn't built into this environment
+    forge_deck = None
 
 # Keep aligned with QUESTION_TYPES in libs/shared/src/lib/constants.ts.
 QUESTION_TYPES = ["mcq", "multi_select", "true_false", "ordering", "matching", "fill_in"]
@@ -90,6 +102,13 @@ class Grade:
         return [asdict(r) for r in self.per_question]
 
 
+def _rules():
+    """`forge_deck` when its wheel has the quiz grader, else None (the Python fallback)."""
+    if forge_deck is not None and hasattr(forge_deck, "grade_quiz"):
+        return forge_deck
+    return None
+
+
 def _norm(s: str) -> str:
     return s.strip().lower()
 
@@ -98,7 +117,7 @@ def _same_set(a: list[str], b: list[str]) -> bool:
     return len(a) == len(b) and sorted(a) == sorted(b)
 
 
-def is_correct(question: dict, response: dict | None) -> bool:
+def _is_correct_py(question: dict, response: dict | None) -> bool:
     if not response:
         return False
     correct_ids = [o["id"] for o in question["options"] if o.get("isCorrect")]
@@ -120,19 +139,60 @@ def is_correct(question: dict, response: dict | None) -> bool:
     return False
 
 
-def grade(questions: list[dict], responses: list[dict], pass_threshold: int) -> Grade:
+def percent(earned: int, total: int) -> int:
+    """Whole percent, halves up, exact (23 of 40 is 58): `quiz_percent` in the crate."""
+    return (earned * 200 + total) // (2 * total) if total else 0
+
+
+def _grade_py(questions: list[dict], responses: list[dict], pass_threshold: int) -> Grade:
     by_id = {r["questionId"]: r for r in responses}
     earned = total = 0
     results = []
     for q in questions:
         total += q["points"]
-        correct = is_correct(q, by_id.get(q["id"]))
+        correct = _is_correct_py(q, by_id.get(q["id"]))
         awarded = q["points"] if correct else 0
         earned += awarded
         results.append(QuestionResult(q["id"], correct, awarded))
-    # Math.round in the TypeScript original rounds .5 up; match it.
-    score = int(earned * 100 / total + 0.5) if total else 0
+    score = percent(earned, total)
     return Grade(earned, total, score, score >= pass_threshold, results)
+
+
+def is_correct(question: dict, response: dict | None) -> bool:
+    """Whether `response` answers `question` (a parsed question) correctly."""
+    if not response:
+        return False
+    rules = _rules()
+    if rules is None:
+        return _is_correct_py(question, response)
+    try:
+        return rules.quiz_answer_correct(json.dumps(question), json.dumps(response))
+    except rules.InvalidDeck:
+        raise MalformedQuiz() from None
+
+
+def grade(questions: list[dict], responses: list[dict], pass_threshold: int) -> Grade:
+    """Grade an attempt. `questions` come from `parse_questions`, `responses` from
+    `ResponseSerializer`. Raises MalformedQuiz if the grader refuses the quiz."""
+    rules = _rules()
+    if rules is None:
+        return _grade_py(questions, responses, pass_threshold)
+    try:
+        raw = json.loads(
+            rules.grade_quiz(json.dumps(questions), json.dumps(responses), pass_threshold)
+        )
+    except rules.InvalidDeck:
+        raise MalformedQuiz() from None
+    return Grade(
+        raw["earnedPoints"],
+        raw["totalPoints"],
+        raw["scorePct"],
+        raw["passed"],
+        [
+            QuestionResult(m["questionId"], m["correct"], m["awardedPoints"])
+            for m in raw["perQuestion"]
+        ],
+    )
 
 
 def _stable_shuffle(question_id: str, items: list[str]) -> list[str]:

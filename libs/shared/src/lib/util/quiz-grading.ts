@@ -27,13 +27,30 @@ export interface QuizGrade {
 }
 
 const norm = (s: string) => s.trim().toLowerCase();
-const sameSet = (a: string[], b: string[]) =>
-  a.length === b.length && [...a].sort().join('|') === [...b].sort().join('|');
+/** Same items, same counts, any order. */
+const sameSet = (a: string[], b: string[]) => {
+  if (a.length !== b.length) return false;
+  const x = [...a].sort();
+  const y = [...b].sort();
+  return x.every((v, i) => v === y[i]);
+};
 
 /**
- * Grade a quiz against a learner's responses. Pure + deterministic so it can run
- * identically on the client (preview) and on the server (authoritative,
- * anti-cheat). The server is the source of truth; client grading is advisory.
+ * `earned` of `total` as a whole percent, halves up, computed exactly (23 of 40 is 58,
+ * where `Math.round(23 / 40 * 100)` gives 57). The same as `quiz_percent` in Rust.
+ */
+export function quizPercent(earned: number, total: number): number {
+  if (total <= 0) return 0;
+  return Math.floor((Math.min(earned, total) * 200 + total) / (2 * total));
+}
+
+/**
+ * Grade a quiz against a learner's responses. The server grades with the Rust crate
+ * (`grade_quiz` in rust/forge-deck/src/quiz.rs), which the apps can also load as
+ * WebAssembly (`gradeQuiz` in forge-deck-wasm). This is the TypeScript copy for hosts
+ * without the WebAssembly module; it runs the same cases
+ * (rust/forge-deck/tests/fixtures/quiz-grading.json), so the three can't drift apart.
+ * The server is the source of truth; client grading is advisory.
  */
 export function gradeQuiz(quiz: Quiz, responses: QuizResponse[]): QuizGrade {
   const byId = new Map(responses.map((r) => [r.questionId, r]));
@@ -49,7 +66,7 @@ export function gradeQuiz(quiz: Quiz, responses: QuizResponse[]): QuizGrade {
     perQuestion.push({ questionId: q.id, correct, awardedPoints });
   }
 
-  const scorePct = totalPoints > 0 ? Math.round((earnedPoints / totalPoints) * 100) : 0;
+  const scorePct = quizPercent(earnedPoints, totalPoints);
   return {
     earnedPoints,
     totalPoints,
