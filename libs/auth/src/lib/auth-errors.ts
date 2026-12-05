@@ -23,6 +23,8 @@ export function authErrorMessageKey(err: unknown): string {
       return 'auth.errors.network';
     case 'auth/invalid-mfa-code':
       return 'auth.mfa.invalidCode';
+    case 'auth/invalid-email-code':
+      return 'auth.emailCode.invalidCode';
     case 'auth/invalid-action-code':
       return 'auth.errors.invalidLink';
     default:

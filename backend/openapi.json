@@ -671,6 +671,131 @@
                 }
             }
         },
+        "/api/auth/email/choose": {
+            "post": {
+                "operationId": "auth_email_choose_create",
+                "description": "Finish an email-code sign-in in the tenant the person picked.",
+                "tags": [
+                    "auth"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/EmailCodeChooseRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/EmailCodeChooseRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/EmailCodeChooseRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {}
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TokenResponse"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/auth/email/start": {
+            "post": {
+                "operationId": "auth_email_start_create",
+                "description": "Email a sign-in code. Always 202, so it never reveals which emails have accounts.",
+                "tags": [
+                    "auth"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/EmailCodeStartRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/EmailCodeStartRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/EmailCodeStartRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {}
+                ],
+                "responses": {
+                    "202": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/auth/email/verify": {
+            "post": {
+                "operationId": "auth_email_verify_create",
+                "description": "Check the emailed code and sign in, or ask which company when there are several.",
+                "tags": [
+                    "auth"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/EmailCodeVerifyRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/EmailCodeVerifyRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/EmailCodeVerifyRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {}
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EmailCodeVerifyResponse"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/auth/login": {
             "post": {
                 "operationId": "auth_login_create",
@@ -9811,6 +9936,98 @@
                     "revision"
                 ]
             },
+            "EmailCodeChooseRequest": {
+                "type": "object",
+                "properties": {
+                    "ticket": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "tenant": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "client": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/ClientEnum"
+                            }
+                        ],
+                        "default": "mobile"
+                    }
+                },
+                "required": [
+                    "tenant",
+                    "ticket"
+                ]
+            },
+            "EmailCodeStartRequest": {
+                "type": "object",
+                "properties": {
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "minLength": 1
+                    }
+                },
+                "required": [
+                    "email"
+                ]
+            },
+            "EmailCodeVerifyRequest": {
+                "type": "object",
+                "properties": {
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "minLength": 1
+                    },
+                    "code": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 12
+                    },
+                    "client": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/ClientEnum"
+                            }
+                        ],
+                        "default": "mobile"
+                    }
+                },
+                "required": [
+                    "code",
+                    "email"
+                ]
+            },
+            "EmailCodeVerifyResponse": {
+                "type": "object",
+                "description": "Tokens, or (for an email in several tenants) a ticket and the tenants to pick from.",
+                "properties": {
+                    "access": {
+                        "type": "string"
+                    },
+                    "expiresIn": {
+                        "type": "integer"
+                    },
+                    "refresh": {
+                        "type": "string"
+                    },
+                    "chooseTenant": {
+                        "type": "boolean"
+                    },
+                    "ticket": {
+                        "type": "string"
+                    },
+                    "tenants": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/TenantChoice"
+                        }
+                    }
+                }
+            },
             "EngineEnum": {
                 "enum": [
                     "phaser",
@@ -14138,6 +14355,26 @@
                     "plan",
                     "status",
                     "tenantId"
+                ]
+            },
+            "TenantChoice": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "branding": {
+                        "type": "object",
+                        "additionalProperties": {}
+                    }
+                },
+                "required": [
+                    "branding",
+                    "id",
+                    "name"
                 ]
             },
             "TenantLookup": {
