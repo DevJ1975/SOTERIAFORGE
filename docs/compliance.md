@@ -71,7 +71,8 @@ and emails, SSNs and phone numbers are redacted from the text before it is saved
 
 ## Data retention
 
-- Coach exchanges: 90 days. Expired refresh tokens and emailed links: 30 days after
+- Coach exchanges: 90 days. Expired refresh tokens, emailed links and emailed sign-in
+  codes (the mobile app's work-email sign-in; email address + hashed code): 30 days after
   expiry. Django sessions and OAuth tokens: until expiry. All by the daily
   `purge_expired` job.
 - xAPI statements, the audit log and Engage attendance/responses/notes have **no

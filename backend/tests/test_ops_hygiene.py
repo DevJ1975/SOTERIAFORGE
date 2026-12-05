@@ -13,7 +13,7 @@ from django.utils import timezone
 from rest_framework.test import APIClient
 
 from apps.accounts import mfa, tokens
-from apps.accounts.models import MfaFactor, RefreshToken
+from apps.accounts.models import EmailSignInCode, MfaFactor, RefreshToken
 from apps.audit.context import RequestContext, _current
 from conftest import make_member
 from forge.logging import JsonFormatter
@@ -60,7 +60,14 @@ def test_purge_expired_removes_old_tokens_and_keeps_live_ones(acme, capsys):
     )
     mfa.begin_setup(learner)
     MfaFactor.objects.filter(member=learner).update(created_at=timezone.now() - timedelta(days=60))
+    EmailSignInCode.objects.create(
+        email="ada@example.com", code_hash="x", expires_at=timezone.now() - timedelta(days=60)
+    )
+    EmailSignInCode.objects.create(
+        email="ada@example.com", code_hash="y", expires_at=timezone.now() + timedelta(minutes=5)
+    )
     call_command("purge_expired")
+    assert list(EmailSignInCode.objects.values_list("code_hash", flat=True)) == ["y"]
     assert RefreshToken.objects.filter(member=learner).count() == 1
     assert not MfaFactor.objects.filter(member=learner).exists()
     out = capsys.readouterr().out
