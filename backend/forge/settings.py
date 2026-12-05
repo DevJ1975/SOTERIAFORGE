@@ -219,6 +219,8 @@ CORS_ALLOW_HEADERS = (
 )
 # The refresh token travels in an HttpOnly cookie on /api/auth/.
 CORS_ALLOW_CREDENTIALS = True
+# Report exports name their file here; the admin app reads it cross-origin.
+CORS_EXPOSE_HEADERS = ["Content-Disposition"]
 if DEBUG:
     CORS_ALLOWED_ORIGIN_REGEXES.append(r"^http://([a-z0-9-]+\.)?localhost(:\d+)?$")
 
