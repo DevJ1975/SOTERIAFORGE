@@ -190,3 +190,36 @@ class OneTimeToken(models.Model):
 
     def __str__(self) -> str:
         return f"{self.purpose} link for {self.member_id}"
+
+
+class MfaFactor(models.Model):
+    """A member's authenticator app (TOTP, RFC 6238). One per member.
+
+    The shared secret is encrypted at rest (`apps.accounts.mfa`). The factor only
+    counts once `confirmed_at` is set, after the member typed a code from it.
+    """
+
+    member = models.OneToOneField(
+        Member, on_delete=models.CASCADE, primary_key=True, related_name="mfa_factor"
+    )
+    secret = models.TextField()  # Fernet token of the base32 secret
+    confirmed_at = models.DateTimeField(null=True, blank=True)
+    # Highest time step accepted so far: a code can't be replayed.
+    last_step = models.BigIntegerField(default=0)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self) -> str:
+        return f"authenticator for {self.member_id}"
+
+
+class MfaRecoveryCode(models.Model):
+    """Single-use backup code for a member who lost their authenticator."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    member = models.ForeignKey(Member, on_delete=models.CASCADE, related_name="mfa_recovery_codes")
+    code_hash = models.CharField(max_length=64, unique=True)  # sha256
+    used_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self) -> str:
+        return f"recovery code for {self.member_id}"

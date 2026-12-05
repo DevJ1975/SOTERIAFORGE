@@ -13,6 +13,17 @@ export interface ForgeMe {
   };
   tenant: { id: string; name: string; status: string; branding: Record<string, unknown> } | null;
   canAuthor: boolean;
+  /** Two-step sign-in state (absent from older API builds). */
+  mfa?: ForgeMfaStatus;
+}
+
+export interface ForgeMfaStatus {
+  enabled: boolean;
+  /** The member's role must use two-step sign-in. */
+  required: boolean;
+  /** The API serves nothing but sign-in and enrolment until the member enrols. */
+  enrolmentPending: boolean;
+  recoveryCodesLeft: number;
 }
 
 /** Joins the configured API base URL and a path (`/api/me`). */

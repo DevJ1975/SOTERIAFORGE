@@ -71,6 +71,8 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "forge.health.HealthCheckMiddleware",
+    # Request id + source address for audit entries and log lines (apps/audit/context.py).
+    "apps.audit.context.RequestContextMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "corsheaders.middleware.CorsMiddleware",
@@ -235,6 +237,16 @@ AUTH_COOKIE_NAME = "forge_refresh"
 AUTH_COOKIE_SAMESITE = os.environ.get("AUTH_COOKIE_SAMESITE", "Lax")
 # Base URL for emailed links; defaults to the member's tenant host.
 AUTH_LINK_BASE_URL = os.environ.get("AUTH_LINK_BASE_URL", "")
+# Two-step sign-in (apps/accounts/mfa.py). Roles that must enrol an authenticator app;
+# with enforcement on, the API serves them only sign-in and enrolment until they do.
+MFA_REQUIRED_ROLES = frozenset(
+    env_list("FORGE_MFA_REQUIRED_ROLES") or ["superadmin", "tenant_admin"]
+)
+MFA_ENFORCED = env_bool("FORGE_MFA_ENFORCED", True)
+# Fernet key (urlsafe base64, 32 bytes) for secrets stored in the database, such as
+# authenticator seeds. Derived from DJANGO_SECRET_KEY when unset; set it explicitly
+# in production so rotating the secret key doesn't strand enrolled authenticators.
+FIELD_ENCRYPTION_KEY = os.environ.get("FORGE_FIELD_ENCRYPTION_KEY", "")
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
     {

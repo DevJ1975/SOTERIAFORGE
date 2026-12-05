@@ -13,3 +13,5 @@ MIDDLEWARE = [m for m in MIDDLEWARE if "whitenoise" not in m]  # noqa: F405
 SECURE_SSL_REDIRECT = False
 # Real hashing is deliberately slow; tests only need it to round-trip.
 PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
+# Most tests act as staff without an authenticator; the MFA tests turn this on.
+MFA_ENFORCED = False

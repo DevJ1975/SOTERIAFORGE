@@ -11,17 +11,32 @@ from .admin_views import (
 from .auth_views import (
     LoginView,
     LogoutView,
+    MfaVerifyView,
     PasswordChangeView,
     PasswordResetConfirmView,
     PasswordResetRequestView,
     PinLoginView,
     RefreshView,
 )
+from .mfa_views import (
+    MemberMfaResetView,
+    MfaConfirmView,
+    MfaDisableView,
+    MfaRecoveryCodesView,
+    MfaSetupView,
+    MfaStatusView,
+)
 from .views import MemberListView, MemberRoleView, MeView
 
 urlpatterns = [
     path("auth/login", LoginView.as_view(), name="auth-login"),
     path("auth/pin", PinLoginView.as_view(), name="auth-pin"),
+    path("auth/mfa/verify", MfaVerifyView.as_view(), name="auth-mfa-verify"),
+    path("auth/mfa", MfaStatusView.as_view(), name="auth-mfa"),
+    path("auth/mfa/setup", MfaSetupView.as_view(), name="auth-mfa-setup"),
+    path("auth/mfa/confirm", MfaConfirmView.as_view(), name="auth-mfa-confirm"),
+    path("auth/mfa/recovery-codes", MfaRecoveryCodesView.as_view(), name="auth-mfa-recovery"),
+    path("auth/mfa/disable", MfaDisableView.as_view(), name="auth-mfa-disable"),
     path("auth/refresh", RefreshView.as_view(), name="auth-refresh"),
     path("auth/logout", LogoutView.as_view(), name="auth-logout"),
     path("auth/password", PasswordChangeView.as_view(), name="auth-password"),
@@ -38,6 +53,9 @@ urlpatterns = [
     path("members/<uuid:member_id>/pin", MemberPinView.as_view(), name="member-pin"),
     path("members/<uuid:member_id>/role", MemberRoleView.as_view(), name="member-role"),
     path("members/<uuid:member_id>/status", MemberStatusView.as_view(), name="member-status"),
+    path(
+        "members/<uuid:member_id>/mfa/reset", MemberMfaResetView.as_view(), name="member-mfa-reset"
+    ),
     path("members/<uuid:member_id>/export", DataExportView.as_view(), name="member-export"),
     path("members/<uuid:member_id>/erase", DataErasureView.as_view(), name="member-erase"),
 ]

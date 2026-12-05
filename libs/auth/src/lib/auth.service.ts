@@ -51,6 +51,15 @@ interface TokenResponse {
   expiresIn: number;
 }
 
+/** What `/api/auth/login` answers for a member with an authenticator app. */
+interface MfaChallengeResponse {
+  mfaRequired: true;
+  challenge: string;
+}
+
+/** `signInWithPassword` either finishes or needs a code (`verifyMfaCode`). */
+export type SignInResult = 'signed-in' | 'mfa-required';
+
 /**
  * Sign-in against the Forge API (Django): email + password, a short-lived access
  * token held in memory, and a refresh token the API keeps in an HttpOnly cookie
@@ -67,6 +76,8 @@ export class AuthService {
   private readonly cleanups = inject(SIGN_OUT_CLEANUP, { optional: true }) ?? [];
 
   private access: { token: string; expiresAt: number } | null = null;
+  /** Pending second sign-in step, from a correct password. */
+  private mfaChallenge: string | null = null;
   private refreshing: Promise<string | null> | null = null;
   /** Set after a refresh fails, so signed-out pages don't retry on every API call. */
   private signedOut = false;
@@ -115,14 +126,65 @@ export class AuthService {
     return this.restored;
   }
 
-  async signInWithPassword(email: string, password: string): Promise<void> {
+  async signInWithPassword(email: string, password: string): Promise<SignInResult> {
     const res = await this.call('/api/auth/login', {
       email,
       password,
       tenant: this.tenant.tenantId() ?? '',
     });
     if (!res.ok) throw await this.failure(res, 'auth/invalid-credential');
+    const body = (await res.json()) as TokenResponse | MfaChallengeResponse;
+    if ('mfaRequired' in body && body.mfaRequired) {
+      this.mfaChallenge = body.challenge;
+      return 'mfa-required';
+    }
+    await this.finishSignIn(body as TokenResponse);
+    return 'signed-in';
+  }
+
+  /** Second sign-in step: a code from the authenticator app, or a recovery code. */
+  async verifyMfaCode(code: string): Promise<void> {
+    if (!this.mfaChallenge) throw new AuthError('auth/invalid-credential', 'Sign in again.');
+    const res = await this.call('/api/auth/mfa/verify', {
+      challenge: this.mfaChallenge,
+      code: code.trim(),
+    });
+    if (!res.ok) {
+      const err = await this.failure(res, 'auth/invalid-credential');
+      throw err.status === 401 ? new AuthError('auth/invalid-mfa-code', err.message, 401) : err;
+    }
+    this.mfaChallenge = null;
+    await this.finishSignIn((await res.json()) as TokenResponse);
+  }
+
+  /** Reloads `/api/me` (after enrolling, so guards see the new MFA state). */
+  async reloadMe(): Promise<void> {
+    await this.loadMe();
+  }
+
+  /** Ends every other session of this member; this one continues on a fresh pair. */
+  async signOutEverywhere(): Promise<void> {
+    const token = await this.getAccessToken();
+    if (!token || !this.env.apiBaseUrl) throw new AuthError('auth/invalid-credential');
+    const headers: Record<string, string> = {
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json',
+      'X-Forge-Client': 'web',
+    };
+    const tenantId = this.tenant.tenantId();
+    if (tenantId) headers['X-Forge-Tenant'] = tenantId;
+    const res = await fetch(forgeApiUrl(this.env.apiBaseUrl, '/api/auth/sessions/revoke'), {
+      method: 'POST',
+      credentials: 'include',
+      headers,
+      body: '{}',
+    });
+    if (!res.ok) throw await this.failure(res, 'auth/internal-error');
     this.store((await res.json()) as TokenResponse);
+  }
+
+  private async finishSignIn(body: TokenResponse): Promise<void> {
+    this.store(body);
     await this.loadMe();
     if (!this.meState()) throw new AuthError('auth/user-disabled', 'Not allowed in', 403);
   }
@@ -292,6 +354,7 @@ export class AuthService {
 
   private clearSession(): void {
     this.access = null;
+    this.mfaChallenge = null;
     this.signedOut = true;
     this.meState.set(null);
     this.meStatusState.set(null);

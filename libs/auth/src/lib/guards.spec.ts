@@ -116,4 +116,23 @@ describe('route guards', () => {
     expect(await run(tenantGuard)).toBe(true);
     expect(await run(superadminGuard)).toBe(true);
   });
+
+  it('send members who must enrol in two-step sign-in to /security first', async () => {
+    const pending = {
+      enabled: false,
+      required: true,
+      enrolmentPending: true,
+      recoveryCodesLeft: 0,
+    };
+    access = { kind: 'member', me: { ...me({ role: 'tenant_admin' }), mfa: pending } };
+    expect(await run(roleGuard('tenant_admin'), '/members')).toBe(
+      '/security?returnUrl=%2Fmembers',
+    );
+    expect(await run(tenantGuard, '/members')).toBe('/security?returnUrl=%2Fmembers');
+    access = {
+      kind: 'member',
+      me: { ...me({ role: 'superadmin', tenantId: null }), mfa: pending },
+    };
+    expect(await run(superadminGuard, '/tenants')).toBe('/security?returnUrl=%2Ftenants');
+  });
 });

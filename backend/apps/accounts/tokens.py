@@ -54,7 +54,15 @@ def read_access(token: str) -> dict | None:
 
 
 def access_matches(member: Member, payload: dict) -> bool:
-    return secrets.compare_digest(payload.get("pw", ""), _password_fingerprint(member))
+    return fingerprint_matches(member, payload.get("pw", ""))
+
+
+def password_fingerprint(member: Member) -> str:
+    return _password_fingerprint(member)
+
+
+def fingerprint_matches(member: Member, fingerprint: str) -> bool:
+    return secrets.compare_digest(fingerprint, _password_fingerprint(member))
 
 
 # --- refresh -----------------------------------------------------------------
@@ -85,7 +93,12 @@ def rotate_refresh(raw: str) -> tuple[Member, str] | None:
     if token is None or token.revoked_at or token.expires_at <= now:
         return None
     if token.used_at:
+        # A spent token came back: it leaked. End the chain and say so in the trail.
+        from apps.audit.models import record
+
         revoke_family(token.family)
+        member = token.member
+        record(action="auth.refresh.reused", actor=None, tenant=member.tenant, target=member)
         return None
     token.used_at = now
     token.save(update_fields=["used_at"])
@@ -98,10 +111,13 @@ def revoke_family(family: uuid.UUID) -> None:
     )
 
 
-def revoke_by_raw(raw: str) -> None:
-    token = RefreshToken.objects.filter(token_hash=_hash(raw)).first()
+def revoke_by_raw(raw: str) -> Member | None:
+    """End the sign-in this refresh token belongs to; returns its member."""
+    token = RefreshToken.objects.select_related("member").filter(token_hash=_hash(raw)).first()
     if token:
         revoke_family(token.family)
+        return token.member
+    return None
 
 
 def revoke_all(member: Member) -> None:

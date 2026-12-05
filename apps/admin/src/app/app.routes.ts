@@ -4,6 +4,7 @@ import {
   ForbiddenComponent,
   ForgotPasswordComponent,
   LoginComponent,
+  SecurityComponent,
   SetPasswordComponent,
 } from '@assurance/auth-ui';
 
@@ -17,6 +18,7 @@ export const appRoutes: Routes = [
     data: { mode: 'invite' },
   },
   { path: 'forbidden', component: ForbiddenComponent },
+  { path: 'security', component: SecurityComponent, canActivate: [authGuard] },
   {
     path: '',
     canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin', 'instructor')],
