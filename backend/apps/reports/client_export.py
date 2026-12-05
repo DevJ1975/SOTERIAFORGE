@@ -1,8 +1,7 @@
 """The client report as a PDF (reportlab) or a PowerPoint deck (python-pptx).
 
-Both are built from the dict `client_report.build` returns, in memory, with nothing
-fetched from the network: the tenant's logo is a remote URL and is left out on purpose
-(fetching it server-side would let a tenant admin point the API at internal hosts). The
+Both are built in memory from the dict `client_report.build` returns. The tenant's logo
+arrives as PNG bytes already fetched and checked by `logo.py` (or None), and the
 tenant's primary brand colour is used when it is a plain hex value.
 """
 
@@ -256,7 +255,7 @@ def tables(data: dict) -> list[tuple[str, list[str], list[list[str]]]]:
 # --- PDF ---------------------------------------------------------------------------
 
 
-def to_pdf(data: dict, tenant) -> bytes:
+def to_pdf(data: dict, tenant, logo: bytes | None = None) -> bytes:
     from reportlab.graphics.charts.barcharts import VerticalBarChart
     from reportlab.graphics.charts.legends import Legend
     from reportlab.graphics.charts.linecharts import HorizontalLineChart
@@ -266,6 +265,7 @@ def to_pdf(data: dict, tenant) -> bytes:
     from reportlab.lib.pagesizes import landscape, letter
     from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
     from reportlab.lib.units import inch
+    from reportlab.platypus import Image as Picture
     from reportlab.platypus import (
         KeepTogether,
         Paragraph,
@@ -327,12 +327,30 @@ def to_pdf(data: dict, tenant) -> bytes:
         drawing.add(String(0, 185, title, fontSize=10, fillColor=brand))
         return drawing
 
-    story = [
+    heading = [
         Paragraph(_escape(data["tenant"]["name"]), h1),
         Paragraph("Compliance &amp; Competency Report", styles["Heading2"]),
         Paragraph(f"Period {_period(data)}. Compliance as of {_day(data['generatedAt'])}.", body),
-        Spacer(1, 12),
     ]
+    if logo:
+        picture = Picture(io.BytesIO(logo))
+        scale = min(2.2 * inch / picture.imageWidth, 0.9 * inch / picture.imageHeight)
+        picture.drawWidth = picture.imageWidth * scale
+        picture.drawHeight = picture.imageHeight * scale
+        picture.hAlign = "RIGHT"
+        banner = Table([[heading, picture]], colWidths=[width - 2.4 * inch, 2.4 * inch])
+        banner.setStyle(
+            TableStyle(
+                [
+                    ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+                    ("LEFTPADDING", (0, 0), (0, 0), 0),
+                ]
+            )
+        )
+        story = [banner]
+    else:
+        story = list(heading)
+    story.append(Spacer(1, 12))
     tiles = kpis(data)
     tile_rows = [tiles[i : i + 3] for i in range(0, len(tiles), 3)]
     grid = [
@@ -465,7 +483,7 @@ SLIDE_ROWS = 12
 MAX_TABLE_SLIDES = 5
 
 
-def to_pptx(data: dict, tenant) -> bytes:
+def to_pptx(data: dict, tenant, logo: bytes | None = None) -> bytes:
     from pptx import Presentation
     from pptx.chart.data import CategoryChartData
     from pptx.dml.color import RGBColor
@@ -507,7 +525,17 @@ def to_pptx(data: dict, tenant) -> bytes:
             10,
             color=grey,
         )
+        if logo:
+            place(slide, Inches(12.83), Inches(0.25), Inches(1.6), Inches(0.7))
         return slide
+
+    def place(slide, right, top, max_width, max_height):
+        """The logo, fitted in a box whose top-right corner is (right, top)."""
+        picture = slide.shapes.add_picture(io.BytesIO(logo), right, top)
+        scale = min(max_width / picture.width, max_height / picture.height)
+        picture.width = int(picture.width * scale)
+        picture.height = int(picture.height * scale)
+        picture.left = int(right - picture.width)
 
     # Title slide.
     slide = deck.slides.add_slide(blank)
@@ -516,6 +544,8 @@ def to_pptx(data: dict, tenant) -> bytes:
     band.fill.fore_color.rgb = brand
     band.line.fill.background()
     white = RGBColor(0xFF, 0xFF, 0xFF)
+    if logo:
+        place(slide, Inches(12.5), Inches(0.6), Inches(4), Inches(1.5))
     text(
         slide,
         data["tenant"]["name"],
@@ -753,9 +783,9 @@ def to_pptx(data: dict, tenant) -> bytes:
     return buffer.getvalue()
 
 
-def to_zip(data: dict, tenant) -> bytes:
+def to_zip(data: dict, tenant, logo: bytes | None = None) -> bytes:
     buffer = io.BytesIO()
     with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:
-        archive.writestr(filename(data, "pdf"), to_pdf(data, tenant))
-        archive.writestr(filename(data, "pptx"), to_pptx(data, tenant))
+        archive.writestr(filename(data, "pdf"), to_pdf(data, tenant, logo))
+        archive.writestr(filename(data, "pptx"), to_pptx(data, tenant, logo))
     return buffer.getvalue()

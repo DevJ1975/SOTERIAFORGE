@@ -211,3 +211,79 @@ def test_empty_tenant_still_exports(lakewood):
     assert data["summary"]["averageQuizScore"] is None
     for kind in ("pdf", "pptx"):
         assert as_("admin").get(f"{URL}/export?kind={kind}").status_code == 200
+
+
+# --- tenant logo -----------------------------------------------------------------------
+
+
+def _png(size=(1200, 400)) -> bytes:
+    from PIL import Image
+
+    out = io.BytesIO()
+    Image.new("RGB", size, "#0A7C66").save(out, format="PNG")
+    return out.getvalue()
+
+
+def test_logo_fetch_refuses_unsafe_urls_without_connecting(monkeypatch):
+    from apps.reports import logo
+
+    def boom(*args):
+        raise AssertionError("must not connect")
+
+    monkeypatch.setattr(logo, "_download", boom)
+    for url in (
+        "http://logo.example.com/a.png",
+        "https://logo.example.com:8443/a.png",
+        "https://user:pw@logo.example.com/a.png",
+        "",
+    ):
+        assert logo.fetch_png(url) is None
+    monkeypatch.setattr(
+        logo.socket, "getaddrinfo", lambda *a, **k: [(2, 1, 6, "", ("10.0.0.5", 443))]
+    )
+    assert logo.fetch_png("https://intranet.example.com/a.png") is None
+    monkeypatch.setattr(
+        logo.socket,
+        "getaddrinfo",
+        lambda *a, **k: [(2, 1, 6, "", ("93.184.216.34", 443)), (2, 1, 6, "", ("127.0.0.1", 443))],
+    )
+    assert logo.fetch_png("https://mixed.example.com/a.png") is None
+
+
+def test_logo_is_reencoded_resized_and_cached(monkeypatch):
+    from PIL import Image
+
+    from apps.reports import logo
+
+    calls = []
+    monkeypatch.setattr(logo, "_public_address", lambda host: "93.184.216.34")
+
+    def download(host, address, target):
+        calls.append((host, address, target))
+        return _png()
+
+    monkeypatch.setattr(logo, "_download", download)
+    png = logo.fetch_png("https://cdn.example.com/brand/logo.png?v=2")
+    assert calls == [("cdn.example.com", "93.184.216.34", "/brand/logo.png?v=2")]
+    assert Image.open(io.BytesIO(png)).size == (600, 200)
+    assert logo.fetch_png("https://cdn.example.com/brand/logo.png?v=2") == png
+    assert len(calls) == 1
+
+    monkeypatch.setattr(logo, "_download", lambda *a: b"<svg onload=alert(1)>")
+    assert logo.fetch_png("https://cdn.example.com/other.svg") is None
+
+
+def test_exports_carry_the_logo(setup, monkeypatch, lakewood):
+    from apps.reports import logo
+
+    seen = []
+    monkeypatch.setattr(logo, "fetch_png", lambda url: seen.append(url) or _png())
+    lakewood.branding = {"logoUrl": "https://cdn.example.com/lakewood.png"}
+    lakewood.save()
+    admin = as_("admin")
+    deck = admin.get(f"{URL}/export?kind=pptx")
+    with zipfile.ZipFile(io.BytesIO(deck.content)) as archive:
+        assert any(n.startswith("ppt/media/image") for n in archive.namelist())
+    pdf = admin.get(f"{URL}/export?kind=pdf")
+    assert pdf.status_code == 200 and b"/Subtype /Image" in pdf.content
+    assert seen == ["https://cdn.example.com/lakewood.png"] * 2

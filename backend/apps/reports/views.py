@@ -21,7 +21,7 @@ from apps.tenants import rls
 from apps.tenants.library import LIBRARY_TENANT_ID
 from apps.tenants.models import Tenant
 
-from . import analytics, client_export, client_report
+from . import analytics, client_export, client_report, logo
 
 
 class EnrollmentRowSerializer(serializers.Serializer):
@@ -507,7 +507,7 @@ class ClientReportExportView(APIView):
             raise ValidationError({"kind": f"Use one of: {', '.join(EXPORT_FORMATS)}."})
         content_type, extension, render = EXPORT_FORMATS[kind]
         tenant, data = _client_report(request)
-        body = render(data, tenant)
+        body = render(data, tenant, logo.for_tenant(tenant))
         record(
             action="report.client.export",
             actor=request.user,
