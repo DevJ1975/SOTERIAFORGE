@@ -80,6 +80,12 @@ export const appRoutes: Routes = [
     loadComponent: () => import('./pages/reports.component').then((m) => m.ReportsComponent),
   },
   {
+    path: 'client-report',
+    canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin')],
+    loadComponent: () =>
+      import('./pages/client-report.component').then((m) => m.ClientReportComponent),
+  },
+  {
     path: 'analytics',
     canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin', 'instructor')],
     loadComponent: () => import('./pages/analytics.component').then((m) => m.AnalyticsComponent),
