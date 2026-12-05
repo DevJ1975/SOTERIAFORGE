@@ -289,14 +289,17 @@ export class AuthService {
   async confirmPasswordReset(token: string, password: string): Promise<void> {
     const res = await this.call('/api/auth/password-reset/confirm', { token, password });
     if (res.ok) return;
-    const body = (await res.json().catch(() => ({}))) as Record<string, unknown>;
-    if (res.status === 400 && body['password']) {
+    const body = (await res.json().catch(() => ({}))) as Record<string, unknown> | unknown[];
+    // Password problems arrive as {"password": [...]}; older APIs sent a bare list.
+    const reasons = Array.isArray(body) ? body : body['password'];
+    if (res.status === 400 && reasons) {
       throw new AuthError(
         'auth/weak-password',
-        ([] as string[]).concat(body['password'] as string[]).join(' '),
+        ([] as string[]).concat(reasons as string[]).join(' '),
         400,
       );
     }
+    if (Array.isArray(body)) throw await this.failure(res, 'auth/internal-error');
     if (res.status === 400 && body['token']) {
       throw new AuthError('auth/invalid-action-code', 'This link is invalid or has expired.', 400);
     }

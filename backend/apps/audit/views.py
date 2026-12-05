@@ -110,9 +110,17 @@ class _AuditBase(APIView):
         return qs.select_related("actor")
 
 
+# Inside a tenant, row-level security hides platform members (they have no tenant), so a
+# superadmin's entries there come back without their member row.
+PLATFORM_ACTOR_LABEL = "Platform admin"
+
+
 def _row(entry: AuditEntry) -> dict:
     data = as_dict(entry)
-    data["actorLabel"] = entry.actor.label if entry.actor_id else None
+    if not entry.actor_id:
+        data["actorLabel"] = None
+    else:
+        data["actorLabel"] = entry.actor.label if entry.actor else PLATFORM_ACTOR_LABEL
     return data
 
 

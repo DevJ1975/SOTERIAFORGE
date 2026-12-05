@@ -317,11 +317,13 @@ MFA_ENFORCED = env_bool("FORGE_MFA_ENFORCED", True)
 # authenticator seeds. Derived from DJANGO_SECRET_KEY when unset; set it explicitly
 # in production so rotating the secret key doesn't strand enrolled authenticators.
 FIELD_ENCRYPTION_KEY = os.environ.get("FORGE_FIELD_ENCRYPTION_KEY", "")
+# Kept in step with MIN_PASSWORD_LENGTH in libs/auth-ui set-password.component.ts.
+PASSWORD_MIN_LENGTH = int(os.environ.get("FORGE_PASSWORD_MIN_LENGTH", "8"))
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
     {
         "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator",
-        "OPTIONS": {"min_length": 12},
+        "OPTIONS": {"min_length": PASSWORD_MIN_LENGTH},
     },
     {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},

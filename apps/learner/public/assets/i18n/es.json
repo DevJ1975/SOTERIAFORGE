@@ -23,7 +23,7 @@
     "errors": {
       "invalidCredentials": "Correo o contraseña no válidos. Tras varios intentos fallidos, el inicio de sesión se pausa un tiempo.",
       "emailInUse": "Ya existe una cuenta con este correo.",
-      "weakPassword": "La contraseña debe tener al menos 12 caracteres.",
+      "weakPassword": "La contraseña debe tener al menos 8 caracteres.",
       "invalidEmail": "Introduce un correo electrónico válido.",
       "tooManyRequests": "Demasiados intentos. Inténtalo de nuevo más tarde.",
       "network": "Error de red. Comprueba tu conexión e inténtalo de nuevo.",

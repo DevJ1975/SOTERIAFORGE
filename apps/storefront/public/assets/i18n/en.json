@@ -18,7 +18,7 @@
     "errors": {
       "invalidCredentials": "Invalid email or password. After several wrong tries, sign-in pauses for a while.",
       "emailInUse": "An account with this email already exists.",
-      "weakPassword": "Password must be at least 12 characters.",
+      "weakPassword": "Password must be at least 8 characters.",
       "invalidEmail": "Please enter a valid email address.",
       "tooManyRequests": "Too many attempts. Please try again later.",
       "network": "Network error. Check your connection and try again.",

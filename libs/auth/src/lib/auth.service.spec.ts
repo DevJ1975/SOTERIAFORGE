@@ -231,6 +231,8 @@ describe('AuthService', () => {
       '/api/auth/password-reset/confirm': [
         { status: 400, body: { password: ['This password is too short.'] } },
         { status: 400, body: { token: 'This link is invalid or has expired.' } },
+        // APIs before the fix sent the reasons as a bare list.
+        { status: 400, body: ['This password is too common.'] },
         { status: 204 },
       ],
     };
@@ -242,6 +244,10 @@ describe('AuthService', () => {
     });
     await expect(auth.confirmPasswordReset('t', 'x')).rejects.toMatchObject({
       code: 'auth/invalid-action-code',
+    });
+    await expect(auth.confirmPasswordReset('t', 'password1')).rejects.toMatchObject({
+      code: 'auth/weak-password',
+      message: 'This password is too common.',
     });
     await expect(auth.confirmPasswordReset('t', 'a long passphrase')).resolves.toBeUndefined();
   });

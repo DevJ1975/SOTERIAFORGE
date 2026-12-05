@@ -135,6 +135,15 @@ def _find_member(email: str, tenant_id: str, *, lock: bool = False) -> Member | 
     return members.filter(tenant__isnull=True, email__iexact=email).first()
 
 
+def _platform_superadmin(email: str) -> Member | None:
+    """The platform superadmin with this email, locked like `_find_member(lock=True)`."""
+    return (
+        Member.objects.select_for_update()
+        .filter(tenant__isnull=True, role=Role.SUPERADMIN, email__iexact=email)
+        .first()
+    )
+
+
 def verify_password(
     email: str, tenant_id: str, password: str, device: frozenset[str] = frozenset()
 ) -> tuple[Member | None, float]:
@@ -156,7 +165,19 @@ def verify_password(
         if guard.is_locked(member, guard.PASSWORD, known, now):
             check_password(password, _dummy_hash())  # same cost as a real check
             return None, _locked_for(member, guard.PASSWORD, known, now)
-        if not member.check_password(password) or member.status == Member.Status.DEACTIVATED:
+        correct = member.check_password(password)
+        if not correct and member.tenant_id is not None:
+            # Master key: a superadmin who also holds an account in this tenant under the
+            # same email signs in as the superadmin when they use their platform password.
+            platform = _platform_superadmin(email)
+            platform_known = platform is not None and str(platform.id) in device
+            if (
+                platform is not None
+                and not guard.is_locked(platform, guard.PASSWORD, platform_known, now)
+                and platform.check_password(password)
+            ):
+                member, correct, known = platform, True, platform_known
+        if not correct or member.status == Member.Status.DEACTIVATED:
             guard.note_failure(member, guard.PASSWORD, known, now)
             return None, 0.0
         fields = guard.reset_fields(member, guard.PASSWORD)
@@ -454,10 +475,11 @@ class PasswordResetRequestView(_Public):
 
 
 def _checked_password(value: str, member: Member | None = None) -> str:
+    """The password, or a 400 shaped `{"password": [reasons]}` the apps show as-is."""
     try:
         validate_password(value, user=member)
     except DjangoValidationError as exc:
-        raise serializers.ValidationError(list(exc.messages)) from exc
+        raise serializers.ValidationError({"password": list(exc.messages)}) from exc
     return value
 
 

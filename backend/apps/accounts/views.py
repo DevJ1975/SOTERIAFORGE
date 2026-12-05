@@ -1,3 +1,5 @@
+from contextlib import nullcontext
+
 from django.db import connection, transaction
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404
@@ -10,6 +12,7 @@ from rest_framework.views import APIView
 
 from apps.assets.models import Asset
 from apps.assets.service import register, store
+from apps.tenants import rls
 
 from . import avatars, services
 from .mfa_views import mfa_status
@@ -56,6 +59,15 @@ def _avatar_response(request, member: Member) -> Response:
     )
 
 
+def _own_row(request):
+    """Room to read and write the signed-in member's own row.
+
+    A superadmin's row belongs to no tenant, so row-level security hides it while they
+    are visiting one. Only their own row is touched inside this.
+    """
+    return rls.bypass() if request.user.tenant_id is None else nullcontext()
+
+
 class MyAvatarView(APIView):
     """Your profile picture: pick a preset avatar (PUT) or go back to initials (DELETE)."""
 
@@ -64,14 +76,14 @@ class MyAvatarView(APIView):
         body = AvatarPresetSerializer(data=request.data)
         body.is_valid(raise_exception=True)
         value = avatars.check_preset(body.validated_data["preset"])
-        with transaction.atomic():
+        with _own_row(request), transaction.atomic():
             member = Member.objects.select_for_update().get(pk=request.user.pk)
             avatars.set_avatar(member, value, actor=member, action="member.avatar.set")
         return _avatar_response(request, member)
 
     @extend_schema(responses=AvatarSerializer)
     def delete(self, request):
-        with transaction.atomic():
+        with _own_row(request), transaction.atomic():
             member = Member.objects.select_for_update().get(pk=request.user.pk)
             avatars.set_avatar(member, "", actor=member, action="member.avatar.cleared")
         return _avatar_response(request, member)
