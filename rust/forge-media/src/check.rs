@@ -55,6 +55,19 @@ pub enum Rejection {
     Empty,
 }
 
+impl Rejection {
+    /// A stable code for the reason, for callers that keep their own messages.
+    pub fn code(&self) -> &'static str {
+        match self {
+            Rejection::Active(_) => "active",
+            Rejection::Mismatch { .. } => "mismatch",
+            Rejection::Heic => "heic",
+            Rejection::Unknown => "unknown",
+            Rejection::Empty => "empty",
+        }
+    }
+}
+
 fn family_of_declared(declared: &str) -> Option<Family> {
     let (top, _) = declared.split_once('/')?;
     Some(match top {

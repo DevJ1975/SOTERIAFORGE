@@ -112,8 +112,8 @@ fn ftyp(h: &[u8]) -> Option<Kind> {
     // The compatible brands that follow the major brand, within the ftyp box.
     let size = u32::from_be_bytes([h[0], h[1], h[2], h[3]]) as usize;
     let end = size.clamp(16, 256).min(h.len());
-    let compatible: Vec<&[u8]> = h[16.min(end)..end].chunks_exact(4).collect();
-    let has = |b: &[u8]| brand == b || compatible.contains(&b);
+    let (compatible, _) = h[16.min(end)..end].as_chunks::<4>();
+    let has = |b: &[u8; 4]| brand == b || compatible.contains(b);
     if has(b"avif") || has(b"avis") {
         return kind("image/avif", Image);
     }

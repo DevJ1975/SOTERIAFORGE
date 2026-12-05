@@ -27,18 +27,20 @@ create_exception!(
     "Processing failed. The message is safe to show staff."
 );
 
+/// Raised with (code, message): callers show their own text for the code; the
+/// message (which may quote ffmpeg or a decoder) is for logs.
 fn failed(error: MediaError) -> PyErr {
-    MediaFailed::new_err(error.to_string())
+    MediaFailed::new_err((error.code(), error.to_string()))
 }
 
 /// check_upload(declared: str, head: bytes) -> dict
 ///
 /// Decide from the first HEAD_LEN bytes whether an upload is accepted. Returns
-/// {"contentType", "family", "corrected"}; raises Rejected with a message for the user.
+/// {"contentType", "family", "corrected"}; raises Rejected(code, message).
 #[pyfunction]
 fn check_upload<'py>(py: Python<'py>, declared: &str, head: &[u8]) -> PyResult<Bound<'py, PyDict>> {
-    let verdict =
-        forge_media::check_upload(declared, head).map_err(|r| Rejected::new_err(r.to_string()))?;
+    let verdict = forge_media::check_upload(declared, head)
+        .map_err(|r| Rejected::new_err((r.code(), r.to_string())))?;
     let d = PyDict::new(py);
     d.set_item("contentType", verdict.content_type)?;
     d.set_item(

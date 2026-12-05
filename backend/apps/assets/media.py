@@ -46,6 +46,41 @@ EXTENSIONS = {
 }
 
 
+# What people are told, by forge_media's reason code. The Rust messages can quote a
+# decoder or ffmpeg, so they go to the log, never to the response.
+REJECTED = {
+    "active": "This file can run code in a browser, so it can't be uploaded.",
+    "mismatch": "This file's contents don't match its type.",
+    "heic": "iPhone HEIC photos can't be shown in most browsers. "
+    "Export it as a JPEG and upload that.",
+    "unknown": "This kind of file isn't accepted. Upload a picture, video, audio, PDF, "
+    "ZIP or plain text file.",
+    "empty": "The file is empty.",
+}
+FAILED = {
+    "decode": "The picture could not be read. Save it again as a JPEG or PNG and upload that.",
+    "encode": "The picture could not be saved.",
+    "unsupported": "This kind of file can't be processed.",
+    "too_large": "It is too big. Pictures can be at most 64 megapixels and videos 8192 px.",
+    "too_long": "The video is too long. Put longer videos on Vimeo.",
+    "no_video": "The file has no video picture in it.",
+    "probe": "The video could not be read.",
+    "tool": "The video could not be converted.",
+    "timeout": "The video took too long to convert.",
+}
+
+
+def reason(exc: Exception, table: dict[str, str], fallback: str) -> str:
+    """The message to show for a forge_media exception, logged in full."""
+    code = exc.args[0] if exc.args else ""
+    logger.info("forge_media: %s", exc.args[1] if len(exc.args) > 1 else exc)
+    return table.get(code, fallback)
+
+
+def failure_code(exc: Exception) -> str:
+    return exc.args[0] if exc.args else ""
+
+
 def available() -> bool:
     return forge_media is not None
 
@@ -74,7 +109,8 @@ def check_upload(stream, declared: str, filename: str) -> tuple[str, str]:
     try:
         verdict = forge_media.check_upload(declared, read_head(stream))
     except forge_media.Rejected as exc:
-        raise ValidationError({"file": [str(exc)]}) from None
+        message = reason(exc, REJECTED, REJECTED["unknown"])
+        raise ValidationError({"file": [message]}) from None
     return verdict["contentType"], verdict["family"]
 
 
@@ -103,10 +139,9 @@ def process_picture(data: bytes) -> dict | None:
     try:
         return forge_media.process_image(data, max_side=PICTURE_MAX_SIDE, thumb_side=THUMB_SIDE)
     except forge_media.MediaFailed as exc:
-        message = str(exc)
-        if "can't be processed" in message:
+        if failure_code(exc) == "unsupported":
             return None
-        raise ValidationError({"file": [message]}) from None
+        raise ValidationError({"file": [reason(exc, FAILED, FAILED["decode"])]}) from None
 
 
 def avatar_photo(data: bytes) -> bytes | None:
@@ -116,7 +151,7 @@ def avatar_photo(data: bytes) -> bytes | None:
     try:
         return forge_media.avatar(data, side=AVATAR_SIDE)["bytes"]
     except forge_media.MediaFailed as exc:
-        raise ValidationError({"file": [str(exc)]}) from None
+        raise ValidationError({"file": [reason(exc, FAILED, FAILED["decode"])]}) from None
 
 
 PREVIEW_TYPES = {".jpg": "image/jpeg", ".png": "image/png"}

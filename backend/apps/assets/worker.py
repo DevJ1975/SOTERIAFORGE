@@ -82,7 +82,7 @@ def process(asset: Asset) -> Asset:
             with src.open("rb") as stream:
                 sniffed = fm.sniff(stream.read(media.HEAD_LEN))
             if not sniffed or not sniffed.startswith("video/"):
-                raise fm.MediaFailed("The file is not a video.")
+                raise fm.MediaFailed("no_video", "The file is not a video.")
             result = json.loads(fm.transcode_video(src, dst, sniffed, **media.video_options()))
             frame = fm.video_frame(dst, "video/mp4", 1000, ffmpeg=media.video_options()["ffmpeg"])
             pictures = fm.process_image(frame, max_side=1280, thumb_side=media.THUMB_SIDE)
@@ -106,7 +106,8 @@ def process(asset: Asset) -> Asset:
             plan = result["plan"]["action"]
     except Exception as exc:  # noqa: BLE001 - every failure is recorded on the asset
         if fm is not None and isinstance(exc, fm.MediaFailed):  # the video itself is bad
-            asset.media_status, asset.media_error = Asset.MediaStatus.FAILED, str(exc)[:300]
+            asset.media_status = Asset.MediaStatus.FAILED
+            asset.media_error = media.reason(exc, media.FAILED, media.FAILED["tool"])
         else:
             logger.exception("Video %s failed to process", asset.pk)
             if asset.media_attempts < MAX_ATTEMPTS:

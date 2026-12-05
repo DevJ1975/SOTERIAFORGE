@@ -113,8 +113,8 @@ fn flatten_on_white(img: &DynamicImage) -> DynamicImage {
     let mut rgba = img.to_rgba8();
     for p in rgba.pixels_mut() {
         let a = u16::from(p.0[3]);
-        for c in 0..3 {
-            p.0[c] = ((u16::from(p.0[c]) * a + 255 * (255 - a)) / 255) as u8;
+        for c in p.0.iter_mut().take(3) {
+            *c = ((u16::from(*c) * a + 255 * (255 - a)) / 255) as u8;
         }
         p.0[3] = 255;
     }

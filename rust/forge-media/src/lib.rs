@@ -47,3 +47,20 @@ pub enum MediaError {
     #[error("Video processing took longer than {0} seconds and was stopped.")]
     Timeout(u64),
 }
+
+impl MediaError {
+    /// A stable code for the reason, for callers that keep their own messages.
+    pub fn code(&self) -> &'static str {
+        match self {
+            MediaError::Decode(_) => "decode",
+            MediaError::Encode(_) => "encode",
+            MediaError::Unsupported(_) => "unsupported",
+            MediaError::TooLarge { .. } => "too_large",
+            MediaError::TooLong { .. } => "too_long",
+            MediaError::NoVideo => "no_video",
+            MediaError::Probe(_) => "probe",
+            MediaError::Tool(_) => "tool",
+            MediaError::Timeout(_) => "timeout",
+        }
+    }
+}
