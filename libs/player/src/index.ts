@@ -8,3 +8,5 @@ export type {
   DownloadState,
   DownloadResult,
 } from './lib/download.service';
+export { SlideViewComponent } from './lib/slide-view.component';
+export { SlideDeckPlayerComponent, transitionClass } from './lib/slide-deck-player.component';

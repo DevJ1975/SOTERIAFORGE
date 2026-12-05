@@ -57,6 +57,12 @@ MODULES: tuple[ModuleInfo, ...] = (
         api_prefixes=("/api/coach/",),
     ),
     ModuleInfo(
+        "course_builder",
+        "Course builder",
+        "Build narrated slide courses with pictures, Vimeo video, quizzes and games.",
+        api_prefixes=("/api/builder/",),
+    ),
+    ModuleInfo(
         "practical",
         "Practical evaluations",
         "Hands-on skill checklists signed off by an evaluator.",

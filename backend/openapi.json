@@ -1416,6 +1416,257 @@
                 }
             }
         },
+        "/api/builder/lessons/{lesson_id}/deck": {
+            "get": {
+                "operationId": "builder_lessons_deck_retrieve",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "lesson_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "builder"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Draft"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "put": {
+                "operationId": "builder_lessons_deck_update",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "lesson_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "builder"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DraftWriteRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DraftWriteRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DraftWriteRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Draft"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/builder/lessons/{lesson_id}/publish": {
+            "post": {
+                "operationId": "builder_lessons_publish_create",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "lesson_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "builder"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PublishRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PublishRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PublishRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Version"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/builder/lessons/{lesson_id}/published": {
+            "get": {
+                "operationId": "builder_lessons_published_retrieve",
+                "description": "The published deck a learner plays. Any member of the tenant who can see the lesson.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "lesson_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "builder"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PublishedDeck"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/builder/lessons/{lesson_id}/versions": {
+            "get": {
+                "operationId": "builder_lessons_versions_list",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "lesson_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "builder"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Version"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/builder/voices": {
+            "get": {
+                "operationId": "builder_voices_list",
+                "description": "The narration voices the voice picker offers. The first is the default.",
+                "tags": [
+                    "builder"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Voice"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/coach/ask": {
             "post": {
                 "operationId": "coach_ask_create",
@@ -6894,6 +7145,40 @@
                 }
             }
         },
+        "/api/tenant/lookup": {
+            "get": {
+                "operationId": "tenant_lookup_retrieve",
+                "description": "Find an organization by its 6-digit Tenant ID (`?number=482917`).\n\nThe desktop course builder calls this when someone types their Tenant ID, to show\nthe organization's name and logo before sending them to its sign-in page. Public,\nlike the branding endpoint, and returns the same three fields plus the tenant's\nsubdomain id. Rate-limited per address so the numbers can't be walked.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "number",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "tenant"
+                ],
+                "security": [
+                    {}
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TenantLookup"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/tenants": {
             "get": {
                 "operationId": "tenants_list",
@@ -8829,10 +9114,11 @@
                     "cmi5",
                     "quiz",
                     "game",
-                    "unity"
+                    "unity",
+                    "slides"
                 ],
                 "type": "string",
-                "description": "* `video` - video\n* `scorm` - scorm\n* `cmi5` - cmi5\n* `quiz` - quiz\n* `game` - game\n* `unity` - unity"
+                "description": "* `video` - video\n* `scorm` - scorm\n* `cmi5` - cmi5\n* `quiz` - quiz\n* `game` - game\n* `unity` - unity\n* `slides` - slides"
             },
             "Course": {
                 "type": "object",
@@ -9284,6 +9570,56 @@
                     "scorePct"
                 ]
             },
+            "Draft": {
+                "type": "object",
+                "properties": {
+                    "lessonId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "deck": {},
+                    "revision": {
+                        "type": "integer",
+                        "description": "0 until the first save."
+                    },
+                    "publishedVersion": {
+                        "type": "integer",
+                        "nullable": true
+                    },
+                    "issues": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Issue"
+                        }
+                    },
+                    "stats": {
+                        "$ref": "#/components/schemas/Stats"
+                    }
+                },
+                "required": [
+                    "deck",
+                    "issues",
+                    "lessonId",
+                    "publishedVersion",
+                    "revision",
+                    "stats"
+                ]
+            },
+            "DraftWriteRequest": {
+                "type": "object",
+                "properties": {
+                    "deck": {},
+                    "revision": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "description": "The revision this edit is based on; 0 for a new deck."
+                    }
+                },
+                "required": [
+                    "deck",
+                    "revision"
+                ]
+            },
             "EngineEnum": {
                 "enum": [
                     "phaser",
@@ -9665,6 +10001,14 @@
                     "title"
                 ]
             },
+            "GenderEnum": {
+                "enum": [
+                    "female",
+                    "male"
+                ],
+                "type": "string",
+                "description": "* `female` - female\n* `male` - male"
+            },
             "HandRequest": {
                 "type": "object",
                 "properties": {
@@ -9823,6 +10167,42 @@
                 "required": [
                     "inviteLink",
                     "member"
+                ]
+            },
+            "Issue": {
+                "type": "object",
+                "properties": {
+                    "severity": {
+                        "$ref": "#/components/schemas/SeverityEnum"
+                    },
+                    "code": {
+                        "type": "string"
+                    },
+                    "message": {
+                        "type": "string"
+                    },
+                    "slideId": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "blockId": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "words": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "For `spelling`: words to underline."
+                    }
+                },
+                "required": [
+                    "blockId",
+                    "code",
+                    "message",
+                    "severity",
+                    "slideId"
                 ]
             },
             "Join": {
@@ -10746,10 +11126,11 @@
                     "arcade",
                     "games",
                     "ai_coach",
+                    "course_builder",
                     "practical"
                 ],
                 "type": "string",
-                "description": "* `courses` - courses\n* `virtual_classroom` - virtual_classroom\n* `gamification` - gamification\n* `arcade` - arcade\n* `games` - games\n* `ai_coach` - ai_coach\n* `practical` - practical"
+                "description": "* `courses` - courses\n* `virtual_classroom` - virtual_classroom\n* `gamification` - gamification\n* `arcade` - arcade\n* `games` - games\n* `ai_coach` - ai_coach\n* `course_builder` - course_builder\n* `practical` - practical"
             },
             "MyCrew": {
                 "type": "object",
@@ -11941,6 +12322,11 @@
                         "type": "string",
                         "readOnly": true
                     },
+                    "identityNumber": {
+                        "type": "string",
+                        "readOnly": true,
+                        "nullable": true
+                    },
                     "name": {
                         "type": "string",
                         "readOnly": true
@@ -11981,6 +12367,7 @@
                     "createdAt",
                     "customDomain",
                     "id",
+                    "identityNumber",
                     "inviteLink",
                     "modules",
                     "name",
@@ -12159,6 +12546,18 @@
                     "password"
                 ]
             },
+            "PublishRequest": {
+                "type": "object",
+                "properties": {
+                    "revision": {
+                        "type": "integer",
+                        "minimum": 1
+                    }
+                },
+                "required": [
+                    "revision"
+                ]
+            },
             "PublishStatusEnum": {
                 "enum": [
                     "draft",
@@ -12167,6 +12566,24 @@
                 ],
                 "type": "string",
                 "description": "* `draft` - Draft\n* `published` - Published\n* `archived` - Archived"
+            },
+            "PublishedDeck": {
+                "type": "object",
+                "properties": {
+                    "lessonId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "version": {
+                        "type": "integer"
+                    },
+                    "deck": {}
+                },
+                "required": [
+                    "deck",
+                    "lessonId",
+                    "version"
+                ]
             },
             "QuestionRequest": {
                 "type": "object",
@@ -13010,6 +13427,14 @@
                     "showName"
                 ]
             },
+            "SeverityEnum": {
+                "enum": [
+                    "blocker",
+                    "warning"
+                ],
+                "type": "string",
+                "description": "* `blocker` - blocker\n* `warning` - warning"
+            },
             "ShareRequest": {
                 "type": "object",
                 "properties": {
@@ -13325,12 +13750,60 @@
                     "next_attempt_at"
                 ]
             },
+            "Stats": {
+                "type": "object",
+                "properties": {
+                    "slides": {
+                        "type": "integer"
+                    },
+                    "visibleSlides": {
+                        "type": "integer"
+                    },
+                    "words": {
+                        "type": "integer"
+                    },
+                    "narrationChars": {
+                        "type": "integer"
+                    },
+                    "narratedSlides": {
+                        "type": "integer"
+                    },
+                    "questions": {
+                        "type": "integer"
+                    },
+                    "videos": {
+                        "type": "integer"
+                    },
+                    "pictures": {
+                        "type": "integer"
+                    },
+                    "estimatedMinutes": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "estimatedMinutes",
+                    "narratedSlides",
+                    "narrationChars",
+                    "pictures",
+                    "questions",
+                    "slides",
+                    "videos",
+                    "visibleSlides",
+                    "words"
+                ]
+            },
             "Tenant": {
                 "type": "object",
                 "properties": {
                     "id": {
                         "type": "string",
                         "readOnly": true
+                    },
+                    "identityNumber": {
+                        "type": "string",
+                        "readOnly": true,
+                        "nullable": true
                     },
                     "name": {
                         "type": "string",
@@ -13369,6 +13842,7 @@
                     "createdAt",
                     "customDomain",
                     "id",
+                    "identityNumber",
                     "modules",
                     "name",
                     "plan",
@@ -13417,6 +13891,32 @@
                     "plan",
                     "status",
                     "tenantId"
+                ]
+            },
+            "TenantLookup": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "identityNumber": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "name": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "branding": {
+                        "readOnly": true
+                    }
+                },
+                "required": [
+                    "branding",
+                    "id",
+                    "identityNumber",
+                    "name"
                 ]
             },
             "TenantModule": {
@@ -13468,11 +13968,17 @@
                         "$ref": "#/components/schemas/TenantStatusEnum"
                     },
                     "branding": {},
-                    "modules": {}
+                    "modules": {},
+                    "identityNumber": {
+                        "type": "string",
+                        "readOnly": true,
+                        "nullable": true
+                    }
                 },
                 "required": [
                     "branding",
                     "id",
+                    "identityNumber",
                     "modules",
                     "name",
                     "status"
@@ -13541,6 +14047,63 @@
                     "credential",
                     "reason",
                     "valid"
+                ]
+            },
+            "Version": {
+                "type": "object",
+                "properties": {
+                    "number": {
+                        "type": "integer"
+                    },
+                    "sha256": {
+                        "type": "string"
+                    },
+                    "publishedAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "publishedBy": {
+                        "type": "string",
+                        "nullable": true
+                    }
+                },
+                "required": [
+                    "number",
+                    "publishedAt",
+                    "publishedBy",
+                    "sha256"
+                ]
+            },
+            "Voice": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "gender": {
+                        "$ref": "#/components/schemas/GenderEnum"
+                    },
+                    "language": {
+                        "type": "string"
+                    },
+                    "lang": {
+                        "type": "string",
+                        "description": "BCP 47 language tag."
+                    },
+                    "style": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "gender",
+                    "id",
+                    "lang",
+                    "language",
+                    "name",
+                    "style"
                 ]
             },
             "WaiveRequest": {

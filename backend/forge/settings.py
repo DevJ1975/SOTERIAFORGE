@@ -58,6 +58,7 @@ INSTALLED_APPS = [
     "apps.coach",
     "apps.standards",
     "apps.games",
+    "apps.builder",
     "apps.reports",
     "apps.library",
     "apps.assets",
@@ -185,6 +186,7 @@ REST_FRAMEWORK = {
         "password_login": os.environ.get("FORGE_PASSWORD_LOGIN_RATE", "30/min"),
         "password_reset": os.environ.get("FORGE_PASSWORD_RESET_RATE", "10/hour"),
         "mfa_verify": os.environ.get("FORGE_MFA_VERIFY_RATE", "30/min"),
+        "tenant_lookup": os.environ.get("FORGE_TENANT_LOOKUP_RATE", "10/min"),
     },
     # Proxies in front of the API that append to X-Forwarded-For (Railway's edge: 1).
     # The client is the address that many hops back; a client-sent header can't spoof it.

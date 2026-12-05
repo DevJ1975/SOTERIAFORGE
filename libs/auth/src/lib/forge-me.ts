@@ -11,7 +11,14 @@ export interface ForgeMe {
     role: Role;
     status: 'invited' | 'active' | 'deactivated';
   };
-  tenant: { id: string; name: string; status: string; branding: Record<string, unknown> } | null;
+  tenant: {
+    id: string;
+    name: string;
+    status: string;
+    branding: Record<string, unknown>;
+    /** The 6-digit Tenant ID that connects the desktop course builder; null for the library. */
+    identityNumber?: string | null;
+  } | null;
   canAuthor: boolean;
   /** Two-step sign-in state (absent from older API builds). */
   mfa?: ForgeMfaStatus;
@@ -29,4 +36,10 @@ export interface ForgeMfaStatus {
 /** Joins the configured API base URL and a path (`/api/me`). */
 export function forgeApiUrl(base: string, path: string): string {
   return `${base.replace(/\/+$/, '')}/${path.replace(/^\/+/, '')}`;
+}
+
+/** A Tenant ID as people read it out: "482917" -> "482 917". */
+export function formatTenantId(identityNumber: string | null | undefined): string {
+  if (!identityNumber || identityNumber.length !== 6) return identityNumber ?? '';
+  return `${identityNumber.slice(0, 3)} ${identityNumber.slice(3)}`;
 }

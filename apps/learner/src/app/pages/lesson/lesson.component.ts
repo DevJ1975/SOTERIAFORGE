@@ -28,6 +28,7 @@ import { AwardOverlayComponent } from './award-overlay.component';
 import { KnowledgeCheckComponent } from './knowledge-check.component';
 import { CompletionOutbox } from '../../services/completion-outbox.service';
 import { ManagedCmi5PlayerComponent, ManagedScormPlayerComponent } from '@assurance/standards';
+import { SlidesLessonComponent } from './slides-lesson.component';
 
 const VIDEO_FILE = /\.(mp4|webm|ogg|m4v)(\?|#|$)/i;
 const HTTP_URL = /^https?:\/\//i;
@@ -45,6 +46,7 @@ const ASSET_REF = /^asset:([0-9a-f-]{36})$/i;
     ManagedCmi5PlayerComponent,
     AwardOverlayComponent,
     TutorChatComponent,
+    SlidesLessonComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -117,6 +119,13 @@ const ASSET_REF = /^asset:([0-9a-f-]{36})$/i;
                 } @else {
                   <p class="sf-sub" role="note">No video is available for this lesson yet.</p>
                 }
+              }
+              @case ('slides') {
+                <assurance-slides-lesson
+                  [lessonId]="l.id"
+                  [questions]="l.quiz?.questions ?? []"
+                  (finished)="markComplete()"
+                />
               }
               @case ('cmi5') {
                 <assurance-managed-cmi5-player

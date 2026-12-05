@@ -24,7 +24,7 @@ class PublicSignUpThrottle(AnonRateThrottle):
 
 
 class PasswordLoginThrottle(AnonRateThrottle):
-    """Password sign-in (API and the MCP sign-in page): credential stuffing across
+    """Password sign-in: credential stuffing across
     many accounts from one address."""
 
     scope = "password_login"
@@ -38,3 +38,8 @@ class PasswordResetThrottle(AnonRateThrottle):
 
 class MfaVerifyThrottle(AnonRateThrottle):
     scope = "mfa_verify"
+
+
+class TenantLookupThrottle(AnonRateThrottle):
+    # Tenant IDs are six digits; this keeps anyone from walking them to list customers.
+    scope = "tenant_lookup"

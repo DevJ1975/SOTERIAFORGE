@@ -1,0 +1,43 @@
+//! The course builder editor's copy of the deck rules, compiled to WebAssembly.
+//!
+//! The editor calls `check` after every change to keep the publish checklist live,
+//! with the same code the server runs before it stores or publishes a deck.
+//! Errors come back as JS exceptions holding a message safe to show the author.
+//!
+//! Build: `wasm-pack build rust/forge-deck-wasm --target web` (see rust/README.md).
+
+use wasm_bindgen::prelude::*;
+
+fn js(error: forge_deck::DeckError) -> JsError {
+    JsError::new(&error.to_string())
+}
+
+/// Canonical JSON of a valid deck; throws on an invalid one.
+#[wasm_bindgen]
+pub fn normalize(deck: &str) -> Result<String, JsError> {
+    forge_deck::normalize_json(deck).map_err(js)
+}
+
+/// The publish checklist as a JSON array (`severity`, `code`, `message`, `slideId`, `blockId`).
+#[wasm_bindgen]
+pub fn check(deck: &str, context: &str) -> Result<String, JsError> {
+    forge_deck::check_json(deck, context).map_err(js)
+}
+
+/// Counts and estimated length, as JSON.
+#[wasm_bindgen]
+pub fn stats(deck: &str) -> Result<String, JsError> {
+    forge_deck::stats_json(deck).map_err(js)
+}
+
+/// The deck format this build reads and writes.
+#[wasm_bindgen(js_name = formatVersion)]
+pub fn format_version() -> u32 {
+    forge_deck::FORMAT_VERSION
+}
+
+/// The narration voice catalog as JSON, for the voice picker.
+#[wasm_bindgen]
+pub fn voices() -> String {
+    forge_deck::voices_json()
+}
