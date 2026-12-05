@@ -60,7 +60,7 @@ Only events created after `GHL_ENABLED` is turned on are sent.
 
 ## Payments: GHL checkout unlocks Forge
 
-People pay in GoHighLevel (Stripe underneath). A GHL workflow then calls Forge, which
+People pay in GoHighLevel (Stripe underneath). Forge picks up the paid order and
 seats or enrolls them in the academy tenant. A refund takes that access away again.
 
 **1. Map each GHL price to what it buys.** On the API service:
@@ -77,10 +77,18 @@ One unit of a price with `--seats 1` registers the buyer as an individual and se
 them. More seats make a company registration the buyer fills from the portal, as for
 any company sign-up. A `--course` price enrolls the buyer in that course.
 
-**2. Set the secret.** Put a long random value in `GHL_WEBHOOK_SECRET` on the API
-service. Until it is set, the webhook answers 503 and grants nothing.
+**2. Turn on the order pull (recommended, no GHL workflow needed).** Put the sub-account's
+Private Integration Token in `GHL_TOKEN` and its id in `GHL_LOCATION_ID` on the API
+service (the crm-worker cron inherits them). The token needs the
+`payments/orders.readonly` scope as well as the contact ones. Every 5 minutes the
+crm-worker lists orders paid or refunded in the last 30 days and applies the new ones
+(`apps/crm/order_sync.py`). This works even with `GHL_ENABLED` off; that switch only
+controls the contact sync. The worker log shows `Order sync: applied N, unmatched N, ...`.
 
-**3. Build two GHL workflows** (Automation, then Workflows):
+**Optional: instant webhook.** For access within seconds instead of within 5 minutes,
+also put a long random value in `GHL_WEBHOOK_SECRET` and build two GHL workflows
+(Automation, then Workflows). Without the secret the webhook answers 503; the order
+pull still works. Both paths are idempotent, so running both never doubles an order.
 
 | Workflow             | Trigger                                              | Action               |
 | -------------------- | ---------------------------------------------------- | -------------------- |
