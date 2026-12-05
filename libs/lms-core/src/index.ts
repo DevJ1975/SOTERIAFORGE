@@ -9,3 +9,4 @@ export * from './lib/practical-api';
 export * from './lib/builder-api';
 export * from './lib/deck-edit';
 export * from './lib/shrink-image';
+export * from './lib/profile-api';

@@ -33,6 +33,16 @@ URL_TTL_SECONDS = 900
 LOCAL_URL_SALT = "assets.local-content"
 
 
+def signed_url(request, asset: Asset, *, expires: int = URL_TTL_SECONDS) -> str:
+    """A short-lived URL to read `asset`: Django-served in the DEBUG pilot, else S3."""
+    if storage.local_root() is not None:  # DEBUG pilot: Django serves the file itself
+        token = signing.dumps(str(asset.pk), salt=LOCAL_URL_SALT)
+        return request.build_absolute_uri(f"/api/assets/{asset.pk}/content?sig={token}")
+    return storage.presigned_get(
+        asset.key, expires=expires, filename=asset.filename, content_type=asset.content_type
+    )
+
+
 class AssetSerializer(serializers.Serializer):
     id = serializers.UUIDField()
     assetRef = serializers.CharField()
@@ -60,7 +70,7 @@ class AssetListView(APIView):
 
     @extend_schema(responses=AssetSerializer(many=True))
     def get(self, request):
-        assets = Asset.objects.filter(tenant=acting_tenant(request))
+        assets = Asset.objects.filter(tenant=acting_tenant(request), purpose=Asset.Purpose.CONTENT)
         return Response([asset_json(a) for a in assets])
 
     @extend_schema(
@@ -100,17 +110,7 @@ class AssetUrlView(APIView):
     @extend_schema(responses=AssetUrlSerializer)
     def get(self, request, asset_id):
         asset = get_object_or_404(Asset, tenant=acting_tenant(request), pk=asset_id)
-        if storage.local_root() is not None:  # DEBUG pilot: Django serves the file itself
-            token = signing.dumps(str(asset.pk), salt=LOCAL_URL_SALT)
-            url = request.build_absolute_uri(f"/api/assets/{asset.pk}/content?sig={token}")
-        else:
-            url = storage.presigned_get(
-                asset.key,
-                expires=URL_TTL_SECONDS,
-                filename=asset.filename,
-                content_type=asset.content_type,
-            )
-        return Response({"url": url, "expiresIn": URL_TTL_SECONDS})
+        return Response({"url": signed_url(request, asset), "expiresIn": URL_TTL_SECONDS})
 
 
 class AssetContentView(APIView):

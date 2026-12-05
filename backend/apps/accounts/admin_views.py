@@ -24,7 +24,7 @@ from apps.learning.models import Enrollment, LessonProgress
 from apps.practical.models import PracticalEvaluation
 from apps.programs.models import Registration, Seat, SeatInvite
 
-from . import services, tokens
+from . import avatars, services, tokens
 from .models import ASSIGNABLE_ROLES, Member, Role
 from .permissions import HasTenantRole, IsActiveMember
 from .serializers import MemberSerializer
@@ -367,6 +367,8 @@ class DataErasureView(APIView):
             member.username = ""
             member.pin = ""
             member.status = Member.Status.DEACTIVATED
+            avatars.forget_photo(avatars.photo_asset(member))
+            member.avatar = ""
             member.save()
             tokens.revoke_all(member)
             member.one_time_tokens.all().delete()
