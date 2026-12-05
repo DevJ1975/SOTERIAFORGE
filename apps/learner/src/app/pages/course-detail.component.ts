@@ -124,7 +124,7 @@ const CONTENT_TYPE_LABELS: Record<ContentType, string> = {
 
         @if (tenantId() && uid()) {
           <details class="sf-card cd__tutor">
-            <summary class="cd__tutor-summary">Ask the AI Tutor</summary>
+            <summary class="cd__tutor-summary">Ask Otis, the AI Tutor</summary>
             <div class="cd__tutor-chat" role="region" aria-label="AI Tutor chat">
               <assurance-tutor-chat [tenantId]="tenantId()!" [uid]="uid()!" [courseId]="c.id" />
             </div>

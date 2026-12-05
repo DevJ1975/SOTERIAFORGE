@@ -8,15 +8,24 @@ import {
   signal,
 } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
-import { GamePlayerComponent, type CardGameConfig, type GameResult } from '@assurance/games';
+import {
+  GamePlayerComponent,
+  type ActivityGrade,
+  type ActivityGrader,
+  type ActivityResponses,
+  type CardGameConfig,
+  type GameResult,
+} from '@assurance/games';
 import { LearningApi, apiErrorMessage, type ApiCompletion } from '@assurance/lms-core';
 
 const ASSET_REF = /^asset:([0-9a-f-]{36})$/i;
 
 /**
- * An activity lesson (`game`): loads the game the lesson points at, plays it, and
- * completes the lesson with the score when the learner finishes. A finished activity
- * can be played again; the lesson keeps the completion it already has.
+ * An activity lesson (`game`): loads the game the lesson points at and plays it. What
+ * the learner did goes to the server, which grades it with `forge_deck` and completes
+ * the lesson on the first run that passes; the browser never sends a score. Sort boards
+ * and inspections arrive without their answer key and show the server's marks. A
+ * finished activity can be played again; the lesson keeps the completion it has.
  */
 @Component({
   selector: 'assurance-game-lesson',
@@ -26,7 +35,12 @@ const ASSET_REF = /^asset:([0-9a-f-]{36})$/i;
   template: `
     @if (config(); as c) {
       @for (run of [round()]; track run) {
-        <assurance-game-player [config]="c" [imageUrl]="imageUrl()" (completed)="finish($event)" />
+        <assurance-game-player
+          [config]="c"
+          [imageUrl]="imageUrl()"
+          [grader]="grader"
+          (completed)="finish($event)"
+        />
       }
       @if (result()) {
         <div class="gl__after">
@@ -35,6 +49,10 @@ const ASSET_REF = /^asset:([0-9a-f-]{36})$/i;
             <button type="button" class="sf-btn sf-btn--primary" (click)="save()">
               Save my result
             </button>
+          } @else if (notPassed(); as mark) {
+            <p class="gl__note" role="status">
+              You need {{ mark }}% to complete this lesson. Have another go.
+            </p>
           }
           <button type="button" class="sf-btn sf-btn--secondary" (click)="again()">
             Try again
@@ -55,6 +73,10 @@ const ASSET_REF = /^asset:([0-9a-f-]{36})$/i;
         align-items: center;
         gap: var(--sf-space-3);
         margin-top: var(--sf-space-4);
+      }
+      .gl__note {
+        flex-basis: 100%;
+        margin: 0;
       }
       .gl__error {
         flex-basis: 100%;
@@ -80,7 +102,21 @@ export class GameLessonComponent {
   protected readonly saveError = signal<string | null>(null);
   /** Bumped by "Try again" so the player starts fresh. */
   protected readonly round = signal(0);
+  /** The pass mark the last run missed, if it missed one. */
+  protected readonly notPassed = signal<number | null>(null);
   private saved = false;
+
+  /**
+   * Sort boards and inspections are graded through here: the server grades the
+   * responses and completes the lesson when the run passes.
+   */
+  protected readonly grader: ActivityGrader = (responses) =>
+    // `.then` rather than `await`, so a failure is handled at once (zone.js reports a
+    // rejection that native `await` only picks up a tick later).
+    this.api.submitActivity(this.lessonId(), responses).then((res) => {
+      this.record(res.completion);
+      return res.result as ActivityGrade;
+    });
 
   constructor() {
     effect(() => void this.load(this.gameId()));
@@ -92,6 +128,7 @@ export class GameLessonComponent {
     this.error.set(null);
     this.result.set(null);
     this.saveError.set(null);
+    this.notPassed.set(null);
     this.saved = false;
     if (!gameId) {
       this.error.set('This lesson has no activity yet.');
@@ -121,25 +158,41 @@ export class GameLessonComponent {
 
   protected finish(result: GameResult): void {
     this.result.set(result);
-    if (!this.saved) void this.save();
+    if (result.grade) {
+      // Graded by the server already (sort boards, inspections).
+      this.notPassed.set(result.grade.passed ? null : result.grade.passMark);
+      return;
+    }
+    void this.save();
   }
 
-  /** The first finished run completes the lesson; later runs are practice. */
+  /** Sends a run the player graded only for display; the server grades it again. */
   protected async save(): Promise<void> {
     const result = this.result();
-    if (!result || this.saved) return;
+    if (!result?.responses) return;
     this.saveError.set(null);
     try {
-      const completion = await this.api.complete(this.lessonId(), result.score);
-      this.saved = true;
-      this.completed.emit(completion);
+      const res = await this.api.submitActivity(
+        this.lessonId(),
+        result.responses as ActivityResponses,
+      );
+      this.notPassed.set(res.result.passed ? null : res.result.passMark);
+      this.record(res.completion);
     } catch (e) {
       this.saveError.set(apiErrorMessage(e, 'Could not save your result. Please try again.'));
     }
   }
 
+  /** The first passing run completes the lesson; later runs are practice. */
+  private record(completion: ApiCompletion | null): void {
+    if (!completion || this.saved) return;
+    this.saved = true;
+    this.completed.emit(completion);
+  }
+
   protected again(): void {
     this.result.set(null);
+    this.notPassed.set(null);
     this.round.update((n) => n + 1);
   }
 }

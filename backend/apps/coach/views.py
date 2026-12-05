@@ -31,7 +31,7 @@ from . import provider as slot
 from .documents import content_hash, pages_from_input, split_pages
 from .models import Chunk, Exchange, Source
 from .profiles import catalog
-from .provider import PROMPT_BYTES, Ollama, Unavailable, fail, inference_slot
+from .provider import PROMPT_BYTES, Ollama, Unavailable, current, fail, inference_slot
 from .serializers import (
     AgentProfileSerializer,
     AnswerSerializer,
@@ -130,7 +130,7 @@ class SourceView(StaffView):
             pages = pages_from_input(data)
             digest = content_hash(pages)
             parts = split_pages(pages)
-            provider = Ollama()
+            provider = current()
             provider.verify_models()
             old = Source.objects.filter(tenant=tenant, pk=source_id).first()
             if old and old.course_id != course.pk:
@@ -282,7 +282,7 @@ def begin(request, data) -> Asking | dict:
         )
     token = slot.acquire()
     try:
-        provider = Ollama()
+        provider = current()
         provider.verify_models()
         vector = provider.embed([question], query=True)[0]
         scope = Q(source__module__isnull=True)
@@ -386,7 +386,7 @@ class AskView(PrivateView):
         if isinstance(asking, dict):
             return private(Response(asking))
         try:
-            result = Ollama().answer(asking.question, asking.passages, agent=asking.agent)
+            result = current().answer(asking.question, asking.passages, agent=asking.agent)
             return private(Response(finish(request, asking, result)))
         finally:
             slot.release(asking.token)
@@ -440,7 +440,7 @@ class AskStreamView(PrivateView):
             return
         # Everything that touches the database or blocks runs on the request's own
         # thread, so it uses the connection that holds the inference slot.
-        stream = Ollama().answer_stream(asking.question, asking.passages, agent=asking.agent)
+        stream = current().answer_stream(asking.question, asking.passages, agent=asking.agent)
 
         def complete(result):
             # The request's tenant scope ended when the view returned; restore it.

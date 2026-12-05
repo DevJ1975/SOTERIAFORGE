@@ -31,9 +31,10 @@ is authored by Claude through MCP (see `docs/forge-mcp.md`).
       retire them once MCP authoring is proven? (Default plan: keep them for now.)
 - [x] **Decided:** B2C storefront is a public catalog with a request-access path; no B2C
       signup or Stripe checkout.
-- [ ] **Decide:** AI tutor hosting. Ask Forge (Phase 4) is built but only talks to a local
-      Ollama model, so it is off on AWS and Railway until a hosted model and embedding
-      provider are chosen.
+- [x] **Decided:** AI tutor hosting: Vercel AI Gateway (Qwen3 14B + Qwen3 embeddings),
+      `COACH_PROVIDER=gateway`. To turn it on: create an AI Gateway key, set the
+      variables in docs/local-ai-tutor.md#hosted-models-vercel-ai-gateway on the API
+      service, then schedule `purge_coach_log`.
 - [ ] **Tell me which LMS Lakewood uses**, then import the SCORM 1.2 and cmi5 exports
       there (admin console → SCORM and xAPI → Export for an LMS). That is the Phase 6
       exit gate, and only a generic SCORM runtime has been tried so far.

@@ -9,10 +9,13 @@ import {
   signal,
 } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
-import { BuilderApi, type Deck, LearningApi } from '@assurance/lms-core';
-import { SlideDeckPlayerComponent } from '@assurance/player';
+import { BuilderApi, type Deck, LearningApi, type SlideAnswer } from '@assurance/lms-core';
+import { SlideDeckPlayerComponent, type SlideGrader } from '@assurance/player';
 
-/** A course builder lesson: plays the published slide deck, then offers to finish. */
+/**
+ * A course builder lesson: plays the published slide deck, then offers to finish.
+ * Questions on the slides are graded by the server, which pays their XP.
+ */
 @Component({
   selector: 'assurance-slides-lesson',
   standalone: true,
@@ -26,6 +29,8 @@ import { SlideDeckPlayerComponent } from '@assurance/player';
         [narration]="narration()"
         [clips]="clips()"
         [questionLabel]="questionLabel"
+        [answers]="answers()"
+        [grader]="grader"
         finishLabel="I've finished the slides"
         (finished)="finished.emit()"
       />
@@ -48,6 +53,9 @@ export class SlidesLessonComponent {
   protected readonly deck = signal<Deck | null>(null);
   protected readonly error = signal<string | null>(null);
   protected readonly pictures = signal<ReadonlyMap<string, string>>(new Map());
+  protected readonly answers = signal<SlideAnswer[]>([]);
+  protected readonly grader: SlideGrader = (blockId, choiceIds) =>
+    this.builder.answer(this.lessonId(), blockId, choiceIds);
   /** Slide id to a signed URL of its recorded narration. */
   protected readonly narration = signal<ReadonlyMap<string, string>>(new Map());
   /** Slide id to a signed URL of the video uploaded for it. */
@@ -64,11 +72,17 @@ export class SlidesLessonComponent {
   private async load(lessonId: string): Promise<void> {
     this.deck.set(null);
     this.error.set(null);
+    this.answers.set([]);
     this.narration.set(new Map());
     this.clips.set(new Map());
     try {
-      const { deck, narration, clips } = await this.builder.published(lessonId);
+      const [{ deck, narration, clips }, answers] = await Promise.all([
+        this.builder.published(lessonId),
+        // Not enrolled yet (403) or nothing answered: start fresh.
+        this.builder.answers(lessonId).catch(() => [] as SlideAnswer[]),
+      ]);
       if (lessonId !== this.lessonId()) return;
+      this.answers.set(answers);
       this.deck.set(deck);
       await Promise.all([
         this.loadPictures(deck),
