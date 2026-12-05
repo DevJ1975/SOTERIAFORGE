@@ -24,6 +24,7 @@ import { SlideDeckPlayerComponent } from '@assurance/player';
         [deck]="d"
         [pictures]="pictures()"
         [narration]="narration()"
+        [clips]="clips()"
         [questionLabel]="questionLabel"
         finishLabel="I've finished the slides"
         (finished)="finished.emit()"
@@ -49,6 +50,8 @@ export class SlidesLessonComponent {
   protected readonly pictures = signal<ReadonlyMap<string, string>>(new Map());
   /** Slide id to a signed URL of its recorded narration. */
   protected readonly narration = signal<ReadonlyMap<string, string>>(new Map());
+  /** Slide id to a signed URL of the video uploaded for it. */
+  protected readonly clips = signal<ReadonlyMap<string, string>>(new Map());
   private readonly prompts = computed(() => new Map(this.questions().map((q) => [q.id, q.prompt])));
 
   protected readonly questionLabel = (id: string): string =>
@@ -62,11 +65,16 @@ export class SlidesLessonComponent {
     this.deck.set(null);
     this.error.set(null);
     this.narration.set(new Map());
+    this.clips.set(new Map());
     try {
-      const { deck, narration } = await this.builder.published(lessonId);
+      const { deck, narration, clips } = await this.builder.published(lessonId);
       if (lessonId !== this.lessonId()) return;
       this.deck.set(deck);
-      await Promise.all([this.loadPictures(deck), this.loadNarration(narration ?? {})]);
+      await Promise.all([
+        this.loadPictures(deck),
+        this.slideMedia(narration ?? {}).then((m) => this.narration.set(m)),
+        this.slideMedia(clips ?? {}).then((m) => this.clips.set(m)),
+      ]);
     } catch (e) {
       this.error.set(
         e instanceof HttpErrorResponse && e.status === 404
@@ -76,8 +84,8 @@ export class SlidesLessonComponent {
     }
   }
 
-  /** A clip that can't be fetched is skipped: the slide still shows its text. */
-  private async loadNarration(refs: Record<string, string>): Promise<void> {
+  /** Signed URLs by slide id. A file that can't be fetched is skipped: the slide still shows. */
+  private async slideMedia(refs: Record<string, string>): Promise<ReadonlyMap<string, string>> {
     const pairs = await Promise.all(
       Object.entries(refs).map(async ([slideId, ref]) => {
         try {
@@ -87,7 +95,7 @@ export class SlidesLessonComponent {
         }
       }),
     );
-    this.narration.set(new Map(pairs.filter((p): p is readonly [string, string] => p !== null)));
+    return new Map(pairs.filter((p): p is readonly [string, string] => p !== null));
   }
 
   private async loadPictures(deck: Deck): Promise<void> {

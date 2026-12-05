@@ -11,6 +11,7 @@ const testEnv: StorefrontEnvironment = {
   production: false,
   rootDomain: 'localhost',
   contactEmail: 'hello@example.test',
+  apiBaseUrl: 'https://api.example.test',
 };
 
 describe('CatalogComponent', () => {
@@ -30,17 +31,14 @@ describe('CatalogComponent', () => {
     }
   });
 
-  it('offers a mailto request-access link to the configured contact address', () => {
+  it('sends Request access to the contact page with the course', () => {
     const fixture = TestBed.createComponent(CatalogComponent);
     fixture.detectChanges();
     const links = Array.from<HTMLAnchorElement>(
       fixture.nativeElement.querySelectorAll('a.catalog__request'),
     );
     expect(links).toHaveLength(PLACEHOLDER_COURSES.length);
-    expect(links[0].getAttribute('href')).toMatch(/^mailto:hello@example\.test\?subject=/);
-    expect(decodeURIComponent(links[0].getAttribute('href') ?? '')).toContain(
-      PLACEHOLDER_COURSES[0].title,
-    );
+    expect(links[0].getAttribute('href')).toBe(`/contact?course=${PLACEHOLDER_COURSES[0].id}`);
   });
 
   it('has no checkout or buy action', () => {

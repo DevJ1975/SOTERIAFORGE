@@ -6,7 +6,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ("accounts", "0007_session_started_at"),
+        ("accounts", "0008_marketing_opt_in"),
     ]
 
     operations = [

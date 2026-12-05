@@ -73,6 +73,22 @@ older rows from erasure until `purge_coach_log` removes them.
   the old one. Erasure deletes it too. The data export lists the member's `avatar`
   choice. Changes are audited (`member.avatar.*`).
 
+## Personal data sent to GoHighLevel (CRM)
+
+When `GHL_ENABLED` is on (`apps/crm`, `docs/gohighlevel.md`), academy registrations and
+storefront "Talk to us" leads are sent to GoHighLevel, a processor: name, email,
+phone, company, the program signed up for, and a lead's team size and message. Nothing
+from the learning record is sent, and employer tenants' members never are.
+
+- **Consent**: `Member.marketing_opt_in_at` and `Lead.marketing_opt_in_at` record when
+  someone ticked the (unticked by default) marketing box. Only they get the
+  `sf-marketing-opt-in` tag. The member's consent time is in their data export.
+- **Leads** (`crm.Lead`, academy tenant) are kept in Forge too, with no retention
+  limit yet. They are not members, so export and erasure don't cover them; delete
+  the row in Django admin and the GoHighLevel contact by hand on request.
+- **Erasure** clears the member's consent, cancels their queued CRM events and queues
+  deletion of their GoHighLevel contact.
+
 ## AI coach records
 
 The coach **stores** each question and answer (`apps/coach` `Exchange`) for

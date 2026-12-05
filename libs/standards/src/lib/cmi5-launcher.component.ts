@@ -48,7 +48,11 @@ import { buildLaunchUrl } from './cmi5';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (isBrowser) {
-      <div class="assurance-cmi5-launcher__wrapper">
+      <div
+        #wrapper
+        class="assurance-cmi5-launcher__wrapper"
+        [class.assurance-cmi5-launcher__wrapper--filled]="filled()"
+      >
         <iframe
           #frame
           class="assurance-cmi5-launcher__frame"
@@ -59,6 +63,14 @@ import { buildLaunchUrl } from './cmi5';
           allowfullscreen
           loading="lazy"
         ></iframe>
+        <button
+          type="button"
+          class="assurance-cmi5-launcher__expand"
+          (click)="toggleFullScreen()"
+          [attr.aria-pressed]="expanded()"
+        >
+          {{ expanded() ? 'Exit full screen' : 'Full screen' }}
+        </button>
       </div>
     }
   `,
@@ -75,6 +87,37 @@ import { buildLaunchUrl } from './cmi5';
         background: #000;
         border-radius: 4px;
         overflow: hidden;
+      }
+      .assurance-cmi5-launcher__wrapper:fullscreen,
+      .assurance-cmi5-launcher__wrapper--filled {
+        aspect-ratio: auto;
+        width: 100%;
+        height: 100%;
+        border-radius: 0;
+      }
+      .assurance-cmi5-launcher__wrapper--filled {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        height: 100dvh;
+      }
+      .assurance-cmi5-launcher__expand {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        padding: 6px 12px;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.55);
+        color: #fff;
+        font: inherit;
+        font-size: 0.875rem;
+        cursor: pointer;
+        opacity: 0.75;
+      }
+      .assurance-cmi5-launcher__expand:hover,
+      .assurance-cmi5-launcher__expand:focus-visible {
+        opacity: 1;
       }
       .assurance-cmi5-launcher__frame {
         position: absolute;
@@ -127,6 +170,13 @@ export class Cmi5LauncherComponent {
   private readonly sanitizer = inject(DomSanitizer);
   private readonly platformId = inject(PLATFORM_ID);
   private readonly frame = viewChild<ElementRef<HTMLIFrameElement>>('frame');
+  private readonly wrapper = viewChild<ElementRef<HTMLDivElement>>('wrapper');
+
+  /** The browser shows the content full screen. */
+  private readonly nativeFull = signal(false);
+  /** Full screen isn't available (an iPhone allows it only for video), so the content fills the window instead. */
+  readonly filled = signal(false);
+  readonly expanded = computed(() => this.nativeFull() || this.filled());
 
   readonly isBrowser: boolean = isPlatformBrowser(this.platformId);
 
@@ -167,7 +217,37 @@ export class Cmi5LauncherComponent {
       if (data?.type === 'forge:ready' && data.payload?.relaunch === true) this.relaunchable = true;
     };
     window.addEventListener('message', onMessage);
-    inject(DestroyRef).onDestroy(() => window.removeEventListener('message', onMessage));
+    const onFullScreen = (): void => {
+      const box = this.wrapper()?.nativeElement;
+      this.nativeFull.set(!!box && document.fullscreenElement === box);
+    };
+    const onKey = (ev: KeyboardEvent): void => {
+      if (ev.key === 'Escape' && this.filled()) this.filled.set(false);
+    };
+    document.addEventListener('fullscreenchange', onFullScreen);
+    document.addEventListener('keydown', onKey);
+    inject(DestroyRef).onDestroy(() => {
+      window.removeEventListener('message', onMessage);
+      document.removeEventListener('fullscreenchange', onFullScreen);
+      document.removeEventListener('keydown', onKey);
+    });
+  }
+
+  /** Shows the content full screen, or fills the window where the browser can't; a second press goes back. */
+  async toggleFullScreen(): Promise<void> {
+    const box = this.wrapper()?.nativeElement;
+    if (!box) return;
+    if (this.filled()) {
+      this.filled.set(false);
+    } else if (document.fullscreenElement) {
+      await document.exitFullscreen().catch(() => undefined);
+    } else if (typeof box.requestFullscreen === 'function' && document.fullscreenEnabled) {
+      await box.requestFullscreen().catch(() => this.filled.set(true));
+    } else {
+      this.filled.set(true);
+    }
+    // Keys go to the game, not to the button.
+    this.frame()?.nativeElement.focus();
   }
 
   // ---------------------------------------------------------------------------

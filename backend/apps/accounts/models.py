@@ -62,6 +62,9 @@ class Member(models.Model):
     avatar = models.CharField(max_length=64, blank=True, default="")
     role = models.CharField(max_length=20, choices=Role, default=Role.LEARNER)
     status = models.CharField(max_length=20, choices=Status, default=Status.ACTIVE)
+    # When they ticked "send me training news and offers" (unticked by default). Only
+    # these members get the marketing tag in the CRM (apps/crm); null means no consent.
+    marketing_opt_in_at = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
