@@ -30,6 +30,7 @@ import { UserMenuComponent } from '@assurance/auth-ui';
       <footer class="assurance-shell__footer">
         <span>© {{ year }} Soteria Forge</span>
         <span>Powered by Trainovation Technologies, LLC</span>
+        <span>Made with <span role="img" aria-label="love">❤️</span> in Las Vegas by Trainovations</span>
       </footer>
     </div>
   `,
