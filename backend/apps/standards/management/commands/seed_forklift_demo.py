@@ -41,7 +41,7 @@ from apps.assessments.models import Quiz
 from apps.assets import service as assets
 from apps.assets.models import Asset
 from apps.builder import deck as rules
-from apps.builder.models import Deck, DeckVersion, SlideNarration
+from apps.builder.models import Deck, DeckVersion, SlideClip, SlideNarration
 from apps.games.models import Game
 from apps.games.validation import card_game_errors
 from apps.learning.models import Course, Lesson, Module, PublishStatus
@@ -52,7 +52,12 @@ from apps.tenants.models import Tenant
 DATA = Path(settings.BASE_DIR) / "data" / "forklift_demo"
 ASSET_PREFIX = "forklift-demo-"
 PICTURE_REF = "picture:"
-CONTENT_TYPES = {".jpg": "image/jpeg", ".png": "image/png", ".mp3": "audio/mpeg"}
+CONTENT_TYPES = {
+    ".jpg": "image/jpeg",
+    ".png": "image/png",
+    ".mp3": "audio/mpeg",
+    ".mp4": "video/mp4",
+}
 
 
 def load_course(source: Path) -> dict:
@@ -218,6 +223,13 @@ class Command(BaseCommand):
             for slides in course_data["decks"].values()
             for slide in slides
         }
+        # Optional: a short video clip for a slide, shown in place of its picture.
+        video_files = {
+            slide["id"]: media / f"{slide['id']}.mp4"
+            for slides in course_data["decks"].values()
+            for slide in slides
+            if (media / f"{slide['id']}.mp4").is_file()
+        }
 
         # Files go to the bucket first: slow, and not something to hold a transaction for.
         with rls.bypass():
@@ -235,6 +247,10 @@ class Command(BaseCommand):
                     slide_id: store_asset(tenant_obj, path)
                     for slide_id, path in clip_files.items()
                     if path
+                }
+                videos = {
+                    slide_id: store_asset(tenant_obj, path)
+                    for slide_id, path in video_files.items()
                 }
             except storage.StorageUnavailable as err:
                 raise CommandError(f"Asset storage is unavailable: {err.detail}") from err
@@ -327,13 +343,20 @@ class Command(BaseCommand):
                                     slide_id=slide["id"],
                                     defaults={"tenant": tenant_obj, "asset": clip},
                                 )
+                            video = videos.get(slide["id"])
+                            if video:
+                                SlideClip.objects.update_or_create(
+                                    lesson=lesson,
+                                    slide_id=slide["id"],
+                                    defaults={"tenant": tenant_obj, "asset": video},
+                                )
                         counts["slides"] += len(slides)
                     counts["lessons"] += 1
 
         self.stdout.write(
             f"'{course.title}' for {tenant}: {counts['lessons']} lessons, "
             f"{counts['slides']} slides, {len(pictures)} pictures, {len(clips)} narration "
-            f"clips ({course.status})"
+            f"clips, {len(videos)} videos ({course.status})"
         )
         if counts["skipped"]:
             self.stdout.write(self.style.WARNING("Left out: " + ", ".join(counts["skipped"])))

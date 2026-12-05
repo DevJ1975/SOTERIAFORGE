@@ -21,6 +21,8 @@ export function authErrorMessageKey(err: unknown): string {
       return 'auth.errors.tooManyRequests';
     case 'auth/network-request-failed':
       return 'auth.errors.network';
+    case 'auth/invalid-mfa-code':
+      return 'auth.mfa.invalidCode';
     case 'auth/invalid-action-code':
       return 'auth.errors.invalidLink';
     default:

@@ -5,6 +5,7 @@ tenant is their own; a superadmin (no tenant) names the tenant to act in with
 `X-Forge-Tenant`.
 """
 
+from django.core.cache import cache
 from django.utils.translation import gettext_lazy as _
 from rest_framework import authentication, exceptions
 
@@ -30,6 +31,17 @@ def enter_request(request, member: Member, tenant: Tenant | None) -> None:
         member.save(update_fields=["status", "updated_at"])
         record(action="member.invite.accepted", actor=member, tenant=tenant, target=member)
     request.tenant = tenant
+
+
+# One trail entry per superadmin, tenant and window, not one per request.
+TENANT_ACCESS_WINDOW = 3600
+
+
+def _note_tenant_access(member: Member, tenant: Tenant) -> None:
+    """Record a superadmin working inside a customer's tenant (SOC 2 CC6.1/CC7.2)."""
+    key = f"audit:tenant-access:{member.pk}:{tenant.pk}"
+    if cache.add(key, 1, TENANT_ACCESS_WINDOW):
+        record(action="superadmin.tenant.accessed", actor=member, tenant=tenant, target=tenant)
 
 
 class TokenAuthentication(authentication.BaseAuthentication):
@@ -67,6 +79,8 @@ class TokenAuthentication(authentication.BaseAuthentication):
         else:
             tenant = None
         enter_request(request, member, tenant)
+        if member.is_superadmin and tenant is not None:
+            _note_tenant_access(member, tenant)
         return member, {"uid": str(member.id), "method": "password"}
 
     def authenticate_header(self, request):

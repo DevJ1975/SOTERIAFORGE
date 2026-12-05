@@ -31,6 +31,9 @@ describe('SlideBuilderComponent', () => {
     saveDraft: jest.fn(),
     publish: jest.fn(),
     voices: jest.fn(),
+    clips: jest.fn(),
+    setClip: jest.fn(),
+    removeClip: jest.fn(),
   };
   const authoring = {
     lesson: jest.fn(),
@@ -44,6 +47,7 @@ describe('SlideBuilderComponent', () => {
     Object.values(authoring).forEach((f) => f.mockReset());
     authoring.lesson.mockResolvedValue({ id: 'l1', title: 'Lockout basics', quiz: null });
     authoring.games.mockResolvedValue([]);
+    builder.clips.mockResolvedValue({ clips: {} });
     builder.voices.mockResolvedValue([
       {
         id: 'af_heart',
@@ -257,5 +261,62 @@ describe('SlideBuilderComponent', () => {
     await Promise.resolve();
     fixture.detectChanges();
     expect(fixture.nativeElement.textContent).toContain('Someone else saved this lesson');
+  });
+
+  describe('video from your computer', () => {
+    const createObjectURL = jest.fn(() => 'blob:clip');
+    const original = URL.createObjectURL;
+
+    beforeEach(() => {
+      URL.createObjectURL = createObjectURL;
+    });
+    afterEach(() => {
+      URL.createObjectURL = original;
+    });
+
+    function choose(el: HTMLElement, file: File) {
+      const input = el.querySelector('[data-testid="clip-file"]') as HTMLInputElement;
+      Object.defineProperty(input, 'files', { value: [file], configurable: true });
+      input.dispatchEvent(new Event('change'));
+    }
+
+    async function settle(fixture: { detectChanges(): void }) {
+      await jest.advanceTimersByTimeAsync(0);
+      fixture.detectChanges();
+    }
+
+    it('uploads the video, puts it on the open slide and shows it', async () => {
+      const fixture = await open();
+      const el: HTMLElement = fixture.nativeElement;
+      authoring.uploadAsset.mockResolvedValue({ id: 'a1', assetRef: 'asset:a1' });
+      builder.setClip.mockResolvedValue({ clips: { 's-1': 'asset:a1' } });
+      const file = new File(['x'], 'tail-swing.mp4', { type: 'video/mp4' });
+      choose(el, file);
+      await settle(fixture);
+      expect(authoring.uploadAsset).toHaveBeenCalledWith(file, 'tail-swing.mp4');
+      expect(builder.setClip).toHaveBeenCalledWith('l1', 's-1', 'asset:a1');
+      expect(el.querySelector('video')?.getAttribute('src')).toBe('blob:clip');
+
+      builder.removeClip.mockResolvedValue({ clips: {} });
+      click(el, '[data-testid="clip-remove"]');
+      await settle(fixture);
+      expect(builder.removeClip).toHaveBeenCalledWith('l1', 's-1');
+      expect(el.querySelector('video')).toBeNull();
+    });
+
+    it('shows videos already on the lesson and refuses a file that is not a video', async () => {
+      builder.clips.mockResolvedValue({ clips: { 's-1': 'asset:a9' } });
+      authoring.assetUrl.mockResolvedValue({ url: '/signed/a9.mp4', expiresIn: 300 });
+      const fixture = await open();
+      await settle(fixture);
+      const el: HTMLElement = fixture.nativeElement;
+      expect(authoring.assetUrl).toHaveBeenCalledWith('a9');
+      expect(el.querySelector('video')?.getAttribute('src')).toBe('/signed/a9.mp4');
+
+      choose(el, new File(['x'], 'notes.pdf', { type: 'application/pdf' }));
+      await settle(fixture);
+      expect(authoring.uploadAsset).not.toHaveBeenCalled();
+      expect(el.textContent).toContain("isn't a video");
+    });
   });
 });

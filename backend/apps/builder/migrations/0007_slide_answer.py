@@ -7,7 +7,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ("builder", "0004_slide_narration_rls"),
+        ("builder", "0006_slide_clip_rls"),
         ("learning", "0007_alter_lesson_content_type"),
         ("tenants", "0006_course_builder_module"),
     ]

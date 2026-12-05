@@ -4,7 +4,12 @@ import { provideAnimationsAsync } from '@angular/platform-browser/animations/asy
 import { providePrimeNG } from 'primeng/config';
 import { definePreset } from '@primeng/themes';
 import Aura from '@primeng/themes/aura';
-import { ASSURANCE_ENV, forgeApiInterceptor, provideForgeApi } from '@assurance/auth';
+import {
+  ASSURANCE_ENV,
+  forgeApiInterceptor,
+  provideForgeApi,
+  provideIdleSignOut,
+} from '@assurance/auth';
 import {
   FORGE_PRIMENG_OPTIONS,
   FORGE_PRIMENG_TOKENS,
@@ -31,6 +36,8 @@ export const appConfig: ApplicationConfig = {
     // Forge API (Django): the interceptor adds the access token + tenant.
     provideHttpClient(withFetch(), withInterceptors([forgeApiInterceptor])),
     provideForgeApi(),
+    // Admin consoles end idle sessions after 30 minutes (SOC 2 CC6.1).
+    provideIdleSignOut(30),
     provideForgeTransloco(),
     provideAnimationsAsync(),
     // Soteria Forge: PrimeNG widgets read the --sf-* kit tokens (libs/ui/src/styles/forge).

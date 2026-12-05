@@ -127,6 +127,69 @@ describe('SlideDeckPlayerComponent', () => {
     });
   });
 
+  describe('uploaded video', () => {
+    const withMedia: Deck = {
+      format: 1,
+      slides: [
+        {
+          id: 's1',
+          title: 'Rear steering',
+          blocks: [
+            { type: 'text', id: 't1', text: 'The tail swings wide.' },
+            { type: 'picture', id: 'p1', assetRef: 'asset:1', alt: 'Tail swing' },
+          ],
+        },
+        { id: 's2', title: 'Parking', blocks: [{ type: 'text', id: 't2', text: 'Forks down.' }] },
+        { id: 's3', title: 'No video', blocks: [] },
+      ],
+    };
+    let play: jest.SpyInstance;
+
+    beforeEach(() => {
+      play = jest.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined);
+    });
+    afterEach(() => play.mockRestore());
+
+    function renderClips() {
+      const fixture = TestBed.createComponent(SlideDeckPlayerComponent);
+      fixture.componentRef.setInput('deck', withMedia);
+      fixture.componentRef.setInput('pictures', new Map([['asset:1', '/p/1.jpg']]));
+      fixture.componentRef.setInput(
+        'clips',
+        new Map([
+          ['s1', '/v/s1.mp4'],
+          ['s2', '/v/s2.mp4'],
+        ]),
+      );
+      fixture.detectChanges();
+      return fixture;
+    }
+
+    it("plays in place of the slide's picture, muted and moving", () => {
+      const el: HTMLElement = renderClips().nativeElement;
+      const video = el.querySelector('video') as HTMLVideoElement;
+      expect(video.getAttribute('src')).toBe('/v/s1.mp4');
+      expect(video.controls).toBe(true);
+      expect(el.querySelector('img')).toBeNull();
+      expect(el.textContent).toContain('The tail swings wide.');
+      video.dispatchEvent(new Event('loadedmetadata'));
+      expect(video.muted).toBe(true);
+      expect(play).toHaveBeenCalledTimes(1);
+    });
+
+    it('comes after the text on a slide with no picture, and only on its own slide', () => {
+      const fixture = renderClips();
+      fixture.componentInstance.go(1);
+      fixture.detectChanges();
+      const el: HTMLElement = fixture.nativeElement;
+      expect(el.querySelector('video')?.getAttribute('src')).toBe('/v/s2.mp4');
+      expect(el.textContent).toContain('Forks down.');
+      fixture.componentInstance.go(1);
+      fixture.detectChanges();
+      expect(el.querySelector('video')).toBeNull();
+    });
+  });
+
   it('preview: grades a question in the browser and holds Next until it is right', async () => {
     const fixture = TestBed.createComponent(SlideDeckPlayerComponent);
     fixture.componentRef.setInput('deck', {

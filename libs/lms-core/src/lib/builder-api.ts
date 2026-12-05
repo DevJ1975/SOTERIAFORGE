@@ -119,6 +119,13 @@ export interface PublishedDeck {
   deck: Deck;
   /** Recorded narration by slide id: an `asset:<uuid>` audio ref. */
   narration?: Record<string, string>;
+  /** Uploaded video clip by slide id (`asset:<uuid>`), shown in place of the slide's picture. */
+  clips?: Record<string, string>;
+}
+
+/** Uploaded video clips by slide id, each an `asset:<uuid>` ref. */
+export interface SlideClips {
+  clips: Record<string, string>;
 }
 
 export interface XpAward {
@@ -201,6 +208,24 @@ export class BuilderApi {
   answer(lessonId: string, blockId: string, choiceIds: string[]): Promise<SlideAnswer> {
     return firstValueFrom(
       this.http.post<SlideAnswer>(this.url(`lessons/${lessonId}/answers`), { blockId, choiceIds }),
+    );
+  }
+
+  /** Uploaded video clips on a lesson's slides (staff). */
+  clips(lessonId: string): Promise<SlideClips> {
+    return firstValueFrom(this.http.get<SlideClips>(this.url(`lessons/${lessonId}/clips`)));
+  }
+
+  /** Put a video uploaded through the assets API on a slide. Not versioned: live at once. */
+  setClip(lessonId: string, slideId: string, assetRef: string): Promise<SlideClips> {
+    return firstValueFrom(
+      this.http.put<SlideClips>(this.url(`lessons/${lessonId}/clips/${slideId}`), { assetRef }),
+    );
+  }
+
+  removeClip(lessonId: string, slideId: string): Promise<SlideClips> {
+    return firstValueFrom(
+      this.http.delete<SlideClips>(this.url(`lessons/${lessonId}/clips/${slideId}`)),
     );
   }
 
