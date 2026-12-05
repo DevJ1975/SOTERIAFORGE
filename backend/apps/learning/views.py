@@ -101,7 +101,7 @@ class CourseListView(AuthorWrites, APIView):
 
     @extend_schema(request=CourseSerializer, responses={201: CourseSerializer})
     def post(self, request):
-        body = CourseSerializer(data=request.data)
+        body = CourseSerializer(data=request.data, context={"request": request})
         body.is_valid(raise_exception=True)
         with transaction.atomic():
             course = body.save(tenant=acting_tenant(request), created_by=request.user)
@@ -124,7 +124,9 @@ class CourseDetailView(AuthorWrites, APIView):
     def patch(self, request, course_id):
         course = get_course(request, course_id)
         old_status = course.status
-        body = CourseSerializer(course, data=request.data, partial=True)
+        body = CourseSerializer(
+            course, data=request.data, partial=True, context={"request": request}
+        )
         body.is_valid(raise_exception=True)
         with transaction.atomic():
             course = body.save()

@@ -46,6 +46,19 @@ type Verdict = 'ok' | 'defect';
       <section class="hsi" [attr.aria-label]="config().title">
         <h2 class="hsi__title">{{ config().title }}</h2>
         <p class="hsi__status" role="status" aria-live="polite">{{ announce() }}</p>
+        @if (!done()) {
+          <div class="hsi__progress">
+            <span>Checked {{ judgedCount() }} of {{ config().spots.length }}</span>
+            <span class="hsi__ticks" aria-hidden="true">
+              @for (spot of config().spots; track spot.id) {
+                <i
+                  [class.is-ok]="verdicts()[spot.id] === 'ok'"
+                  [class.is-defect]="verdicts()[spot.id] === 'defect'"
+                ></i>
+              }
+            </span>
+          </div>
+        }
 
         <div class="hsi__layout">
           <div class="hsi__stage">
@@ -117,7 +130,6 @@ type Verdict = 'ok' | 'defect';
         </div>
 
         @if (!done()) {
-          <p class="hsi__progress">Checked {{ judgedCount() }} of {{ config().spots.length }}</p>
           @if (gradeError()) {
             <p class="hsi__error" role="alert">{{ gradeError() }}</p>
           }
@@ -151,11 +163,17 @@ type Verdict = 'ok' | 'defect';
         margin: 0 0 0.5rem;
         font-size: 1.125rem;
       }
+      /* Spoken to screen readers only: the panel beside the picture shows the same words. */
       .hsi__status {
-        min-height: 1.25rem;
-        margin: 0 0 0.75rem;
-        font-size: 0.875rem;
-        color: var(--assurance-color-text-muted, #6b7280);
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
       }
       .hsi__layout {
         display: grid;
@@ -170,7 +188,7 @@ type Verdict = 'ok' | 'defect';
       .hsi__stage {
         position: relative;
         align-self: start;
-        border-radius: var(--assurance-radius, 0.5rem);
+        border-radius: var(--sf-radius-md, 12px);
         overflow: hidden;
         background: #e5e7eb;
       }
@@ -186,22 +204,29 @@ type Verdict = 'ok' | 'defect';
         height: 2.75rem;
         border-radius: 50%;
         border: 3px solid #fff;
-        background: var(--assurance-primary, #0b5fff);
+        background: var(--sf-charcoal, #1b1e23);
         color: #fff;
         font: inherit;
         font-weight: 700;
         cursor: pointer;
         box-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
       }
-      .hsi__spot--open {
-        outline: 3px solid #fde047;
-        outline-offset: 2px;
-      }
       .hsi__spot--ok {
-        background: #047857;
+        background: var(--sf-success, #1e9e6a);
       }
       .hsi__spot--defect {
-        background: #b45309;
+        background: var(--sf-ember-dark, #ae3a14);
+      }
+      .hsi__spot--open {
+        background: var(--sf-amber, #f5b82e);
+        color: var(--sf-charcoal, #1b1e23);
+        box-shadow:
+          0 0 0 5px rgb(245 184 46 / 0.4),
+          0 1px 6px rgba(0, 0, 0, 0.45);
+      }
+      .hsi__spot:focus-visible {
+        outline: 3px solid #fff;
+        outline-offset: 2px;
       }
       .hsi__panel {
         display: flex;
@@ -227,7 +252,7 @@ type Verdict = 'ok' | 'defect';
         min-height: 2.75rem;
         padding: 0 1.25rem;
         border: 2px solid transparent;
-        border-radius: var(--assurance-radius, 0.5rem);
+        border-radius: var(--sf-radius-md, 12px);
         color: #fff;
         font: inherit;
         font-weight: 600;
@@ -242,11 +267,11 @@ type Verdict = 'ok' | 'defect';
       }
       .hsi__btn--ok,
       .hsi__btn--proceed {
-        background: #047857;
+        background: var(--sf-success-ink, #0f5e3c);
       }
       .hsi__btn--defect,
       .hsi__btn--remove {
-        background: #b45309;
+        background: var(--sf-ember-dark, #ae3a14);
       }
       .hsi__list {
         margin: 0.5rem 0 0;
@@ -264,8 +289,8 @@ type Verdict = 'ok' | 'defect';
         justify-content: space-between;
         gap: 0.75rem;
         padding: 0.25rem 0.5rem;
-        border: 1px solid var(--assurance-border, #d1d5db);
-        border-radius: var(--assurance-radius, 0.5rem);
+        border: 1px solid var(--sf-line, #e6e1d8);
+        border-radius: var(--sf-radius-sm, 8px);
         background: #fff;
         color: inherit;
         font: inherit;
@@ -282,8 +307,33 @@ type Verdict = 'ok' | 'defect';
         font-weight: 600;
       }
       .hsi__progress {
-        margin: 1rem 0 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin: 0 0 0.75rem;
         font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--sf-ink-2, #4b5563);
+      }
+      .hsi__ticks {
+        display: flex;
+        gap: 4px;
+        flex: 0 1 12rem;
+      }
+      .hsi__ticks i {
+        flex: 1;
+        height: 6px;
+        border-radius: 3px;
+        background: var(--sf-line, #e6e1d8);
+      }
+      .hsi__ticks i.is-ok {
+        background: var(--sf-success, #1e9e6a);
+      }
+      .hsi__ticks i.is-defect {
+        background: var(--sf-ember, #dc481b);
+      }
+      .hsi__decide {
+        margin-top: 1rem;
       }
       .hsi__done {
         margin-top: 1rem;

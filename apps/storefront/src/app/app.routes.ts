@@ -10,6 +10,10 @@ export const appRoutes: Routes = [
     loadComponent: () => import('./pages/catalog.component').then((m) => m.CatalogComponent),
   },
   {
+    path: 'contact',
+    loadComponent: () => import('./pages/contact.component').then((m) => m.ContactComponent),
+  },
+  {
     path: 'privacy',
     data: { doc: 'privacy' },
     loadComponent: () => import('./pages/legal.component').then((m) => m.LegalComponent),
