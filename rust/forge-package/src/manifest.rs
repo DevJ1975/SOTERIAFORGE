@@ -43,7 +43,7 @@ fn decode(raw: &[u8]) -> Result<String, PackageError> {
         if !rest.len().is_multiple_of(2) {
             return Err(PackageError::InvalidZip);
         }
-        let units = rest.chunks_exact(2).map(|p| {
+        let units = rest.as_chunks::<2>().0.iter().map(|p| {
             if le {
                 u16::from_le_bytes([p[0], p[1]])
             } else {
