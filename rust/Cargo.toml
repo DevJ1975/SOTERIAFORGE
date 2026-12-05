@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["forge-deck", "forge-deck-py", "forge-deck-wasm", "forge-sim", "forge-sim-ffi", "forge-sim-py"]
+members = ["forge-deck", "forge-deck-py", "forge-deck-wasm", "forge-matrix", "forge-matrix-py", "forge-sim", "forge-sim-ffi", "forge-sim-py"]
 
 [workspace.package]
 version = "0.1.0"
