@@ -81,6 +81,13 @@ export const appRoutes: Routes = [
     loadComponent: () => import('./pages/progress.component').then((m) => m.ProgressComponent),
   },
   {
+    // Supervisors: their team's required training, printable (apps/workforce).
+    path: 'my-team',
+    canActivate: [authGuard, tenantGuard],
+    data: { crumbs: crumb('My team') },
+    loadComponent: () => import('./pages/my-team.component').then((m) => m.MyTeamComponent),
+  },
+  {
     // The Forge Arcade: simulator cabinets, the daily challenge and cross-tenant boards.
     path: 'arcade',
     canActivate: [authGuard, tenantGuard],

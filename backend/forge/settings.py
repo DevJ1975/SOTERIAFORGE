@@ -58,12 +58,14 @@ INSTALLED_APPS = [
     "apps.coach",
     "apps.standards",
     "apps.games",
+    "apps.builder",
     "apps.reports",
     "apps.library",
     "apps.assets",
     "apps.arcade",
     "apps.practical",
     "apps.programs",
+    "apps.workforce",
     # Before oauth2_provider so its templates (consent page) override the toolkit's.
     "apps.mcp",
     "oauth2_provider",
@@ -167,6 +169,7 @@ REST_FRAMEWORK = {
     "DEFAULT_THROTTLE_RATES": {
         "pin_login": os.environ.get("FORGE_PIN_LOGIN_RATE", "30/min"),
         "public_sign_up": os.environ.get("FORGE_PUBLIC_SIGN_UP_RATE", "10/hour"),
+        "tenant_lookup": os.environ.get("FORGE_TENANT_LOOKUP_RATE", "10/min"),
     },
     # Proxies in front of the API that append to X-Forwarded-For (Railway's edge: 1).
     # The client is the address that many hops back; a client-sent header can't spoof it.

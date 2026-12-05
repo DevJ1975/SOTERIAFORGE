@@ -23,6 +23,7 @@ from apps.gamification.models import ActivityDay, BadgeAward, CrewMembership, Xp
 from apps.learning.models import Enrollment, LessonProgress
 from apps.practical.models import PracticalEvaluation
 from apps.programs.models import Registration, Seat
+from apps.workforce.models import EmployeeProfile, PositionAssignment, TrainingAssignment
 
 from . import services, tokens
 from .models import ASSIGNABLE_ROLES, Member, Role
@@ -306,6 +307,22 @@ class DataExportView(APIView):
             "coachQuestions": list(
                 Exchange.objects.filter(learner__in=_coach_pseudonyms(member)).values(
                     "course_id", "question", "answer", "rating", "rating_note", "created_at"
+                )
+            ),
+            # Training matrix: who they report to, positions held, required training.
+            "employeeProfile": list(
+                EmployeeProfile.objects.filter(member=member).values(
+                    "supervisor_id", "hire_date", "notify_route"
+                )
+            ),
+            "positions": list(
+                PositionAssignment.objects.filter(member=member).values(
+                    "position__name", "starts_on", "ends_on"
+                )
+            ),
+            "requiredTraining": list(
+                TrainingAssignment.objects.filter(member=member).values(
+                    "course_id", "course__title", "available_on", "due_on", "status"
                 )
             ),
             "connectedApps": list(
