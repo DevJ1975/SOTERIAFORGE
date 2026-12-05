@@ -1,10 +1,34 @@
+import secrets
+
 from django.core.validators import RegexValidator
 from django.db import models
 
+from .library import LIBRARY_TENANT_ID
 from .modules import default_modules
 
 # Same shape as `tenantId` in libs/shared: the subdomain label (acme.soteriaforge.com).
 tenant_slug = RegexValidator(r"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$", "Invalid tenant id.")
+
+
+identity_number_format = RegexValidator(r"^[1-9][0-9]{5}$", "A Tenant ID is six digits.")
+
+IDENTITY_NUMBER_MIN = 100_000
+IDENTITY_NUMBER_MAX = 999_999
+
+
+def random_identity_number() -> str:
+    """A random 6-digit Tenant ID. Random, so it says nothing about how many tenants exist."""
+    return str(
+        IDENTITY_NUMBER_MIN + secrets.randbelow(IDENTITY_NUMBER_MAX - IDENTITY_NUMBER_MIN + 1)
+    )
+
+
+def normalize_identity_number(value: str) -> str | None:
+    """The six digits of what a person typed ("482 917", "482-917"), else None."""
+    digits = "".join(ch for ch in str(value) if ch not in " -")
+    if len(digits) == 6 and digits.isdigit() and digits[0] != "0":
+        return digits
+    return None
 
 
 class Tenant(models.Model):
@@ -24,6 +48,17 @@ class Tenant(models.Model):
     branding = models.JSONField(default=dict, blank=True)
     # Switched-on product modules (keys from `modules.MODULES`).
     modules = models.JSONField(default=default_modules, blank=True)
+    # The 6-digit Tenant ID people type to connect the desktop course builder to their
+    # organization. Assigned once, never changed or reused. An address, not a secret:
+    # it only names the tenant whose sign-in page to show. The library tenant has none.
+    identity_number = models.CharField(
+        max_length=6,
+        unique=True,
+        null=True,
+        blank=True,
+        editable=False,
+        validators=[identity_number_format],
+    )
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -32,6 +67,26 @@ class Tenant(models.Model):
 
     def __str__(self) -> str:
         return f"{self.name} ({self.id})"
+
+    def save(self, *args, **kwargs):
+        if self.identity_number is None and self.pk != LIBRARY_TENANT_ID:
+            self.identity_number = self.unused_identity_number()
+        super().save(*args, **kwargs)
+
+    @classmethod
+    def unused_identity_number(cls) -> str:
+        # 900,000 numbers: a clash is rare, and the unique constraint is the backstop.
+        for _ in range(50):
+            number = random_identity_number()
+            if not cls.objects.filter(identity_number=number).exists():
+                return number
+        raise RuntimeError("Could not find an unused Tenant ID.")
+
+    @property
+    def identity_number_display(self) -> str:
+        """`482 917`: two groups of three, as people read it out."""
+        n = self.identity_number or ""
+        return f"{n[:3]} {n[3:]}" if n else ""
 
     def has_module(self, key: str) -> bool:
         return key in (self.modules or [])

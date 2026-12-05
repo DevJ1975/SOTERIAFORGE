@@ -1,0 +1,18 @@
+[package]
+name = "forge-deck-py"
+description = "Python module `forge_deck`, for the Django API."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "forge_deck"
+crate-type = ["cdylib"]
+
+[lints]
+workspace = true
+
+[dependencies]
+forge-deck = { path = "../forge-deck" }
+pyo3 = "0.30.1"

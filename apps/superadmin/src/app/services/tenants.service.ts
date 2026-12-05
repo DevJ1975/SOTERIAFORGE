@@ -9,6 +9,8 @@ export type TenantStatus = 'provisioning' | 'active' | 'suspended' | 'archived';
 
 export interface TenantRow {
   id: string;
+  /** 6-digit Tenant ID people type to connect the desktop course builder. */
+  identityNumber: string | null;
   name: string;
   status: TenantStatus;
   plan: string;

@@ -12,7 +12,7 @@ from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 
 # Keep aligned with CONTENT_TYPES in libs/shared/src/lib/constants.ts.
-CONTENT_TYPES = ["video", "scorm", "cmi5", "quiz", "game", "unity"]
+CONTENT_TYPES = ["video", "scorm", "cmi5", "quiz", "game", "unity", "slides"]
 # Launched as cmi5 Assignable Units; only their xAPI statements complete them.
 AU_CONTENT_TYPES = {"cmi5", "unity"}
 
@@ -72,7 +72,9 @@ class Module(models.Model):
 
 
 class Lesson(models.Model):
-    """One piece of content in a module: a video, SCORM package, game or quiz.
+    """One piece of content in a module: a video, SCORM package, game, quiz or slide deck.
+
+    A `slides` lesson is built in the course builder; its deck is `builder.Deck`.
 
     `key_points` is a list of `{"title", "body"}`; `framework_tags` holds labels
     such as "OWASP LLM01:2025". `quiz` is graded as a whole when

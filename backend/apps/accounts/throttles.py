@@ -20,3 +20,8 @@ class PinLoginThrottle(AnonRateThrottle):
 
 class PublicSignUpThrottle(AnonRateThrottle):
     scope = "public_sign_up"
+
+
+class TenantLookupThrottle(AnonRateThrottle):
+    # Tenant IDs are six digits; this keeps anyone from walking them to list customers.
+    scope = "tenant_lookup"
