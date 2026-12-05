@@ -16,7 +16,7 @@ Implemented as server-authoritative API endpoints (audit-logged):
 **Export** returns the subject's member profile (including the PIN sign-in username
 and whether a PIN is set, never the PIN), enrollments, lesson progress,
 knowledge-check answers, quiz attempts, XP, activity days, crews, public-program
-sign-ups (company name, phone, seats) and class seats, badge awards, practical
+sign-ups (company name, phone, seats), class seats and seat invites from companies, badge awards, practical
 evaluations where they were the operator (skills, result, notes, evaluator name),
 live-class attendance and answers, their coach questions and answers, and the AI apps
 connected through MCP, as JSON. It does not include Engage huddle notes (shared crew
@@ -57,7 +57,9 @@ older rows from erasure until `purge_coach_log` removes them.
 - **Public-program sign-ups** (`apps/programs` `Registration`, in the platform's
   `academy` tenant) store the contact's company name and phone number. Company
   coordinators can create learner accounts for their employees, by email invite or
-  by username and PIN.
+  by username and PIN. When the email already has an academy account, the person is
+  asked first (`SeatInvite`) and seated only if they accept; the coordinator sees
+  nothing about that account until then. Coordinators never see invite links.
 
 ## AI coach records
 

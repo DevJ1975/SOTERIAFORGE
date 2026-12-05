@@ -9,6 +9,8 @@ from pathlib import Path
 import dj_database_url
 from corsheaders.defaults import default_headers
 
+from forge.logs import split_handlers
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
@@ -452,18 +454,23 @@ LOG_FORMAT = os.environ.get("LOG_FORMAT", "text" if DEBUG else "json")
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
+    "filters": {"below_warning": {"()": "forge.logs.BelowWarning"}},
     "formatters": {
         "json": {"()": "forge.logging.JsonFormatter"},
         "text": {"format": "%(asctime)s %(levelname)s %(name)s %(message)s"},
     },
+    # Info to stdout, warnings and errors to stderr (Railway shows stderr as errors).
     "handlers": {
-        "console": {
-            "class": "logging.StreamHandler",
-            "formatter": "json" if LOG_FORMAT == "json" else "text",
-        }
+        **split_handlers("json" if LOG_FORMAT == "json" else "text"),
+        "null": {"class": "logging.NullHandler"},
     },
-    "root": {"handlers": ["console"], "level": os.environ.get("LOG_LEVEL", "INFO")},
-    "loggers": {"forge.audit": {"level": "INFO"}},
+    "root": {"handlers": ["stdout", "stderr"], "level": os.environ.get("LOG_LEVEL", "INFO")},
+    "loggers": {
+        "forge.audit": {"level": "INFO"},
+        # Scanners probing a stale or raw host get a 400 either way; a traceback per
+        # probe only buries real errors.
+        "django.security.DisallowedHost": {"handlers": ["null"], "propagate": False},
+    },
 }
 
 if os.environ.get("SENTRY_DSN"):

@@ -26,6 +26,20 @@ class InvalidToken(Exception):
     """The presented token is unknown, expired, spent or revoked."""
 
 
+class Superseded(Exception):
+    """The token was rotated a moment ago by a parallel request (another tab).
+
+    Not treated as theft: the browser already holds the replacement cookie, so the
+    caller should retry once instead of signing out.
+    """
+
+
+# Two tabs restoring a session at once both send the same cookie; the slower one
+# arrives just after the faster one rotated it. Within this window a reused token
+# gets no new token but doesn't revoke the family either.
+REUSE_GRACE_SECONDS = 15
+
+
 def _hash(raw: str) -> str:
     return hashlib.sha256(raw.encode()).hexdigest()
 
@@ -108,7 +122,8 @@ def rotate_refresh(raw: str) -> tuple[Member, str] | None:
     """Spend a refresh token and return its member and the replacement token.
 
     Returns None (rather than raising) when the token is no good, so a caller's
-    transaction still commits the revocation that a replayed token triggers.
+    transaction still commits the revocation that a replayed token triggers. Raises
+    `Superseded` for a token spent within the last REUSE_GRACE_SECONDS.
     """
     token = (
         RefreshToken.objects.select_for_update()
@@ -120,6 +135,8 @@ def rotate_refresh(raw: str) -> tuple[Member, str] | None:
     if token is None or token.revoked_at or token.expires_at <= now:
         return None
     if token.used_at:
+        if (now - token.used_at).total_seconds() <= REUSE_GRACE_SECONDS:
+            raise Superseded()
         # A spent token came back: it leaked. End the chain and say so in the trail.
         from apps.audit.models import record
 

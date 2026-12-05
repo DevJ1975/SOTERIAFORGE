@@ -2,14 +2,17 @@
 
 import json
 import logging
+from datetime import timedelta
 
 import pytest
 from django.contrib.admin.models import CHANGE, LogEntry
 from django.contrib.auth import get_user_model
 from django.contrib.contenttypes.models import ContentType
+from django.utils import timezone
 from rest_framework.test import APIClient
 
-from apps.accounts.models import Member, Role
+from apps.accounts import tokens
+from apps.accounts.models import Member, RefreshToken, Role
 from apps.accounts.tokens import issue_access
 from apps.audit.models import AuditEntry, record
 from conftest import client_for, make_member
@@ -84,6 +87,10 @@ def test_logout_and_refresh_reuse_are_recorded(acme):
     )
     spent = client.cookies["forge_refresh"].value
     client.post("/api/auth/refresh", {}, format="json", HTTP_X_FORGE_CLIENT="web")
+    # Past the cross-tab grace window, so this is a replay rather than a racing tab.
+    RefreshToken.objects.filter(used_at__isnull=False).update(
+        used_at=timezone.now() - timedelta(seconds=tokens.REUSE_GRACE_SECONDS + 1)
+    )
     APIClient().post("/api/auth/refresh", {"refresh": spent}, format="json")
     assert AuditEntry.objects.filter(action="auth.refresh.reused").exists()
 
