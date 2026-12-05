@@ -1,4 +1,8 @@
-"""Loopback-only Ollama adapter for the local pilot. No remote/cloud fallback."""
+"""Model adapters for the course tutor.
+
+`Ollama` is the loopback-only local pilot. `Gateway` talks to an OpenAI-compatible
+hosted API (Vercel AI Gateway by default). `COACH_PROVIDER` picks one; there is never a
+silent fallback from one to the other."""
 
 import http.client
 import json
@@ -9,6 +13,7 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from contextvars import ContextVar
 from typing import NoReturn
+from urllib.parse import urlsplit
 
 from django.conf import settings
 from django.db import connection
@@ -41,30 +46,41 @@ def fail(reason: str) -> NoReturn:
     raise Unavailable()
 
 
-def acquire(*, require_enabled: bool = True):
-    """Take the single inference slot, or raise. Pair every call with `release`."""
+class Slot:
+    """A held inference slot: which advisory lock it took and the deadline it set."""
+
+    def __init__(self, lock: int, deadline) -> None:
+        self.lock = lock
+        self.deadline = deadline
+
+
+def acquire(*, require_enabled: bool = True) -> Slot:
+    """Take an inference slot, or raise. Pair every call with `release`."""
     if require_enabled and not settings.COACH_ENABLED:
         raise Unavailable("The local tutor has not been enabled on this server.")
-    # One admitted operation across web workers, not an unbounded inference queue.
+    # A fixed number of admitted operations across web workers (one for local
+    # inference), not an unbounded queue.
     with connection.cursor() as cursor:
-        cursor.execute("SELECT pg_try_advisory_lock(%s)", [LOCK_ID])
-        acquired = cursor.fetchone()[0]
-    if not acquired:
-        raise Busy()
-    return DEADLINE.set(time.monotonic() + 90)
+        for lock in range(LOCK_ID, LOCK_ID + max(1, settings.COACH_SLOTS)):
+            cursor.execute("SELECT pg_try_advisory_lock(%s)", [lock])
+            if cursor.fetchone()[0]:
+                return Slot(lock, DEADLINE.set(time.monotonic() + 90))
+    raise Busy()
 
 
-def release(token=None) -> None:
+def release(token: Slot | None = None) -> None:
     """Give the slot back. Must run on the database connection that took it."""
     if token is not None:
         try:
-            DEADLINE.reset(token)
+            DEADLINE.reset(token.deadline)
         except ValueError:
             # Reset from another context (a streamed answer finishing): just clear it.
             DEADLINE.set(None)
     try:
         with connection.cursor() as cursor:
-            cursor.execute("SELECT pg_advisory_unlock(%s)", [LOCK_ID])
+            cursor.execute(
+                "SELECT pg_advisory_unlock(%s)", [token.lock if token is not None else LOCK_ID]
+            )
     except Exception:
         # The lock is tied to the session, so dropping a broken connection frees it.
         connection.close()
@@ -78,6 +94,39 @@ def inference_slot(*, require_enabled: bool = True) -> Iterator[None]:
         yield
     finally:
         release(token)
+
+
+def remaining_time() -> float:
+    remaining = (DEADLINE.get() or time.monotonic() + 90) - time.monotonic()
+    if remaining <= 0:
+        fail("operation deadline exceeded")
+    return remaining
+
+
+def query_texts(texts: list[str]) -> list[str]:
+    """Qwen3 embeddings expect an instruction on queries (not on documents)."""
+    return [
+        "Instruct: Given a question, retrieve relevant course passages that answer "
+        f"the question\nQuery: {text}"
+        for text in texts
+    ]
+
+
+def checked_vectors(vectors, count: int) -> list[list[float]]:
+    if not isinstance(vectors, list) or len(vectors) != count:
+        fail("wrong embedding count")
+    for vector in vectors:
+        if (
+            not isinstance(vector, list)
+            or len(vector) != DIMENSIONS
+            or any(
+                isinstance(n, bool) or not isinstance(n, (float, int)) or not math.isfinite(n)
+                for n in vector
+            )
+            or not any(vector)
+        ):
+            fail("invalid embedding vector")
+    return vectors
 
 
 class AnswerText:
@@ -176,10 +225,7 @@ class Ollama:
         return system, json.dumps({"sources": passages, "question": question}, ensure_ascii=False)
 
     def call(self, endpoint: str, payload: dict | None = None) -> dict:
-        remaining = (DEADLINE.get() or time.monotonic() + 90) - time.monotonic()
-        if remaining <= 0:
-            fail("operation deadline exceeded")
-        conn = http.client.HTTPConnection("127.0.0.1", 11434, timeout=remaining)
+        conn = http.client.HTTPConnection("127.0.0.1", 11434, timeout=remaining_time())
         try:
             body = json.dumps(payload).encode() if payload is not None else None
             conn.request(
@@ -219,11 +265,7 @@ class Ollama:
 
     def embed(self, texts: list[str], *, query: bool = False) -> list[list[float]]:
         if query:
-            texts = [
-                "Instruct: Given a question, retrieve relevant course passages that answer "
-                f"the question\nQuery: {text}"
-                for text in texts
-            ]
+            texts = query_texts(texts)
         result = self.call(
             "embed",
             {
@@ -234,21 +276,7 @@ class Ollama:
                 "options": {"num_ctx": 4096},
             },
         )
-        vectors = result.get("embeddings")
-        if not isinstance(vectors, list) or len(vectors) != len(texts):
-            fail("wrong embedding count")
-        for vector in vectors:
-            if (
-                not isinstance(vector, list)
-                or len(vector) != DIMENSIONS
-                or any(
-                    isinstance(n, bool) or not isinstance(n, (float, int)) or not math.isfinite(n)
-                    for n in vector
-                )
-                or not any(vector)
-            ):
-                fail("invalid embedding vector")
-        return vectors
+        return checked_vectors(result.get("embeddings"), len(texts))
 
     def request(self, question: str, passages: list[dict], *, agent: str, stream: bool) -> dict:
         if not passages:
@@ -349,3 +377,167 @@ class Ollama:
             yield "result", json.loads(content)
         except ValueError:
             fail("invalid answer JSON")
+
+
+class Gateway(Ollama):
+    """OpenAI-compatible hosted models (Vercel AI Gateway by default).
+
+    Same prompt, answer schema and validation as the local model; only the transport
+    differs. Course passages and the redacted question leave the server, so only
+    approved learner-facing sources are ever sent (see docs/local-ai-tutor.md).
+    """
+
+    def __init__(self) -> None:
+        url = urlsplit(settings.COACH_GATEWAY_URL)
+        if url.scheme != "https" or not url.hostname or url.query or url.fragment:
+            fail("gateway URL must be https")
+        self.host, self.port = url.hostname, url.port or 443
+        self.base = url.path.rstrip("/")
+
+    def connect(self) -> http.client.HTTPSConnection:
+        return http.client.HTTPSConnection(self.host, self.port, timeout=remaining_time())
+
+    def headers(self) -> dict:
+        return {
+            "Authorization": f"Bearer {settings.COACH_GATEWAY_API_KEY}",
+            "Content-Type": "application/json",
+        }
+
+    def call(self, endpoint: str, payload: dict | None = None) -> dict:
+        conn = self.connect()
+        try:
+            conn.request(
+                "POST", f"{self.base}/{endpoint}", body=json.dumps(payload), headers=self.headers()
+            )
+            response = conn.getresponse()
+            if response.status != 200:
+                fail(f"HTTP {response.status}")
+            raw = response.read(4_000_001)
+            if len(raw) > 4_000_000:
+                fail("oversized response")
+            value = json.loads(raw)
+            if not isinstance(value, dict) or "error" in value:
+                fail("invalid response envelope")
+            return value
+        except (OSError, http.client.HTTPException, ValueError):
+            fail("connection, timeout, or JSON failure")
+        finally:
+            conn.close()
+
+    def verify_models(self) -> None:
+        # Model names are checked by the gateway on every call; a key is all we can check
+        # without spending a request.
+        if not settings.COACH_GATEWAY_API_KEY:
+            fail("gateway API key not configured")
+
+    def embed(self, texts: list[str], *, query: bool = False) -> list[list[float]]:
+        if query:
+            texts = query_texts(texts)
+        result = self.call(
+            "embeddings",
+            {
+                "model": settings.COACH_GATEWAY_EMBED_MODEL,
+                "input": texts,
+                "encoding_format": "float",
+            },
+        )
+        data = result.get("data")
+        if not isinstance(data, list) or not all(isinstance(item, dict) for item in data):
+            fail("invalid embedding envelope")
+        try:
+            ordered = sorted(data, key=lambda item: int(item.get("index", 0)))
+        except (TypeError, ValueError):
+            fail("invalid embedding index")
+        return checked_vectors([item.get("embedding") for item in ordered], len(texts))
+
+    def request(self, question: str, passages: list[dict], *, agent: str, stream: bool) -> dict:
+        local = super().request(question, passages, agent=agent, stream=stream)
+        payload = {
+            "model": settings.COACH_GATEWAY_MODEL,
+            "stream": stream,
+            "messages": local["messages"],
+            "response_format": {
+                "type": "json_schema",
+                "json_schema": {"name": "tutor_answer", "schema": local["format"]},
+            },
+            "max_tokens": OUTPUT_TOKENS,
+            "temperature": 0,
+            # Same as the local model's think=False: a short cited answer needs no
+            # hidden reasoning, and reasoning tokens would eat the output budget.
+            "reasoning": {"enabled": False},
+        }
+        if settings.COACH_GATEWAY_ZDR:
+            payload["providerOptions"] = {"gateway": {"zeroDataRetention": True}}
+        return payload
+
+    def answer(self, question: str, passages: list[dict], *, agent: str = Agent.GENERAL) -> dict:
+        result = self.call(
+            "chat/completions", self.request(question, passages, agent=agent, stream=False)
+        )
+        try:
+            choice = result["choices"][0]
+            if choice.get("finish_reason") == "length":
+                fail("incomplete generation")
+            return json.loads(choice["message"]["content"])
+        except (KeyError, IndexError, TypeError, ValueError, AttributeError):
+            fail("invalid answer JSON")
+
+    def answer_stream(
+        self, question: str, passages: list[dict], *, agent: str = Agent.GENERAL
+    ) -> Iterator[tuple[str, object]]:
+        """Yields ("delta", text) as the answer is written, then one ("result", dict)."""
+        payload = self.request(question, passages, agent=agent, stream=True)
+        deadline = DEADLINE.get() or time.monotonic() + 90
+        conn = self.connect()
+        text, content, read, reason, done = AnswerText(), "", 0, None, False
+        try:
+            conn.request(
+                "POST",
+                f"{self.base}/chat/completions",
+                body=json.dumps(payload),
+                headers={**self.headers(), "Accept": "text/event-stream"},
+            )
+            response = conn.getresponse()
+            if response.status != 200:
+                fail(f"HTTP {response.status}")
+            while not done:
+                if time.monotonic() > deadline:
+                    fail("operation deadline exceeded")
+                line = response.readline(200_001)
+                read += len(line)
+                if not line or len(line) > 200_000 or read > 4_000_000:
+                    fail("truncated or oversized stream")
+                line = line.strip()
+                if not line.startswith(b"data:"):
+                    continue  # blank separators, comments, `event:` lines
+                data = line[5:].strip()
+                if data == b"[DONE]":
+                    done = True
+                    continue
+                event = json.loads(data)
+                if not isinstance(event, dict) or "error" in event:
+                    fail("invalid response envelope")
+                for choice in event.get("choices") or []:
+                    piece = (choice.get("delta") or {}).get("content") or ""
+                    if not isinstance(piece, str):
+                        fail("invalid stream content")
+                    content += piece
+                    delta = text.feed(piece)
+                    if delta:
+                        yield "delta", delta
+                    reason = choice.get("finish_reason") or reason
+        except (OSError, http.client.HTTPException, ValueError, AttributeError):
+            fail("connection, timeout, or JSON failure")
+        finally:
+            conn.close()
+        if reason == "length":
+            fail("incomplete generation")
+        try:
+            yield "result", json.loads(content)
+        except ValueError:
+            fail("invalid answer JSON")
+
+
+def current() -> Ollama:
+    """The configured provider. Never falls back to another one."""
+    return Gateway() if settings.COACH_PROVIDER == "gateway" else Ollama()

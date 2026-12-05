@@ -126,20 +126,22 @@ describe('LessonComponent', () => {
     });
   });
 
-  it('opens Ask Forge scoped to the lesson’s module, and only loads it on first open', async () => {
+  it('opens Otis scoped to the lesson’s module, and only loads him on first open', async () => {
     api.lesson.mockResolvedValue(lesson());
     coach.profiles.mockClear();
     coach.askStream.mockReset().mockResolvedValue({ answer: 'A', abstained: true, citations: [] });
     await create();
-    const panel = el().querySelector('details.ls__tutor') as HTMLDetailsElement;
-    expect(panel.querySelector('assurance-tutor-chat')).toBeNull();
+    const launch = el().querySelector('.ls__otis-launch') as HTMLButtonElement;
+    expect(launch.textContent).toContain('Ask Otis');
+    expect(el().querySelector('assurance-tutor-chat')).toBeNull();
     expect(coach.profiles).not.toHaveBeenCalled();
 
-    panel.open = true;
-    panel.dispatchEvent(new Event('toggle'));
+    launch.click();
     fixture.detectChanges();
     await fixture.whenStable();
     fixture.detectChanges();
+    expect(launch.getAttribute('aria-expanded')).toBe('true');
+    const panel = el().querySelector('#ls-otis-panel') as HTMLElement;
     const input = panel.querySelector('.tutor-chat__input') as HTMLInputElement;
     input.value = 'Why?';
     input.dispatchEvent(new Event('input'));
@@ -152,6 +154,10 @@ describe('LessonComponent', () => {
       agent: 'general',
       moduleId: lesson().moduleId,
     });
+    launch.click();
+    fixture.detectChanges();
+    expect(panel.hidden).toBe(true);
+    expect(el().querySelector('assurance-tutor-chat')).not.toBeNull(); // kept, not destroyed
   });
 
   it('renders label, tags, key points, open link and prev/next', async () => {
