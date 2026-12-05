@@ -21,6 +21,11 @@ urlpatterns = [
         views.EmployeeDetailView.as_view(),
         name="workforce-employee",
     ),
+    path(
+        "workforce/employees/<uuid:member_id>/retake/<uuid:course_id>",
+        views.RetakeView.as_view(),
+        name="workforce-retake",
+    ),
     path("workforce/compliance", views.ComplianceView.as_view(), name="workforce-compliance"),
     path("workforce/team-report", views.TeamReportView.as_view(), name="workforce-team-report"),
     path("workforce/my-team", views.MyTeamView.as_view(), name="workforce-my-team"),

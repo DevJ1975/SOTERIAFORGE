@@ -22,11 +22,14 @@ from django.utils import timezone
 
 from apps.accounts.models import Member
 from apps.learning.models import Enrollment, LessonProgress, PublishStatus
+from apps.learning.progress import start_new_cycle
 
 from .models import PositionAssignment, PositionRequirement, TrainingAssignment
 
 DUE_SOON_DAYS = 7
 EXPIRING_DAYS = 30
+# A certification's course reopens this many days before it expires (the refresher).
+REOPEN_DAYS = EXPIRING_DAYS
 
 
 def add_months(day: date, months: int) -> date:
@@ -123,6 +126,49 @@ class SyncResult:
     enrolled: int = 0
     scheduled: int = 0
     withdrawn: int = 0
+    reopened: int = 0
+
+
+def reopen_for_refresher(
+    training: TrainingAssignment,
+    *,
+    due_on: date,
+    actor: Member | None = None,
+    reason: str = "refresher",
+) -> bool:
+    """Start the retake of a finished course; every requirement sharing the enrollment
+    gets the retake's due date. False when the course isn't finished."""
+    enrollment = training.enrollment
+    if enrollment is None:
+        return False
+    if start_new_cycle(enrollment, due_at=end_of_day(due_on), reason=reason, actor=actor) is None:
+        return False
+    TrainingAssignment.objects.filter(enrollment=enrollment).update(refresher_due_on=due_on)
+    training.refresher_due_on = due_on
+    training.enrollment.refresh_from_db()
+    return True
+
+
+def _reopen_due_refreshers(member: Member, today: date, actor: Member | None) -> int:
+    reopened = 0
+    trainings = TrainingAssignment.objects.filter(
+        member=member,
+        status=TrainingAssignment.Status.ACTIVE,
+        refresher_months__isnull=False,
+        enrollment__completed_at__isnull=False,
+    ).select_related("enrollment")
+    done: set = set()
+    for training in trainings:
+        if training.enrollment_id in done:
+            continue
+        expiry = expires_on(training)
+        if expiry is not None and expiry - today <= timedelta(days=REOPEN_DAYS):
+            # An already-expired certification gets a short window rather than a past due date.
+            due = max(expiry, today + timedelta(days=DUE_SOON_DAYS))
+            if reopen_for_refresher(training, due_on=due, actor=actor):
+                reopened += 1
+            done.add(training.enrollment_id)
+    return reopened
 
 
 def sync_member(
@@ -193,6 +239,7 @@ def sync_member(
                     result.enrolled += 1
                 else:
                     result.scheduled += 1
+        result.reopened = _reopen_due_refreshers(member, today, actor)
     return result
 
 
@@ -247,10 +294,11 @@ def state_of(training: TrainingAssignment, today: date) -> str:
         if expiry - today <= timedelta(days=EXPIRING_DAYS):
             return State.EXPIRING
         return State.COMPLETED
-    if training.due_on is not None:
-        if training.due_on < today:
+    due = training.effective_due_on
+    if due is not None:
+        if due < today:
             return State.OVERDUE
-        if training.due_on - today <= timedelta(days=DUE_SOON_DAYS):
+        if due - today <= timedelta(days=DUE_SOON_DAYS):
             return State.DUE_SOON
     return State.IN_PROGRESS if e.progress_pct > 0 else State.NOT_STARTED
 

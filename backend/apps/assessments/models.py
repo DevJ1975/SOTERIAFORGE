@@ -76,7 +76,9 @@ class QuizAttempt(models.Model):
     )
     lesson = models.ForeignKey("learning.Lesson", on_delete=models.PROTECT, related_name="+")
     quiz = models.ForeignKey(Quiz, on_delete=models.PROTECT, related_name="+")
+    # Numbers keep counting across cycles; `max_attempts` counts only this cycle's.
     number = models.PositiveIntegerField()
+    cycle = models.PositiveSmallIntegerField(default=1)
     responses = models.JSONField()
     earned_points = models.PositiveIntegerField()
     total_points = models.PositiveIntegerField()

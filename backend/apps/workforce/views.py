@@ -4,7 +4,7 @@ Tenant staff can read; tenant admins change positions, requirements, employees
 and reminder settings. Every query is scoped to the acting tenant (and RLS backs it).
 """
 
-from datetime import date
+from datetime import date, timedelta
 
 from django.db import transaction
 from django.db.models import Count, Q
@@ -132,12 +132,15 @@ class TrainingSerializer(serializers.Serializer):
     expiresOn = serializers.DateField(allow_null=True)
     progressPct = serializers.IntegerField()
     state = serializers.CharField()
+    # Which pass through the course (2+ = a refresher retake).
+    cycle = serializers.IntegerField()
 
 
 class SyncResultSerializer(serializers.Serializer):
     enrolled = serializers.IntegerField()
     scheduled = serializers.IntegerField()
     withdrawn = serializers.IntegerField()
+    reopened = serializers.IntegerField()
 
 
 class EmployeeDetailSerializer(serializers.Serializer):
@@ -245,10 +248,11 @@ def _training_json(member: Member, today: date) -> list[dict]:
             "positionName": t.position_assignment.position.name,
             "onboarding": t.onboarding,
             "availableOn": t.available_on,
-            "dueOn": t.due_on,
+            "dueOn": t.effective_due_on,
             "expiresOn": services.expires_on(t),
             "progressPct": t.enrollment.progress_pct if t.enrollment else 0,
             "state": services.state_of(t, today),
+            "cycle": t.enrollment.cycle if t.enrollment else 1,
         }
         for t in rows
     ]
@@ -487,6 +491,7 @@ class EmployeeDetailView(StaffView):
                         "enrolled": result.enrolled,
                         "scheduled": result.scheduled,
                         "withdrawn": result.withdrawn,
+                        "reopened": result.reopened,
                     },
                 }
             ).data
@@ -564,7 +569,9 @@ class ComplianceView(StaffView):
                 {"memberId": t.member_id, "name": t.member.label, "positions": set(), "cells": {}},
             )
             row["positions"].add(t.position_assignment.position.name)
-            row["cells"].setdefault(t.course_id, []).append((services.state_of(t, today), t.due_on))
+            row["cells"].setdefault(t.course_id, []).append(
+                (services.state_of(t, today), t.effective_due_on)
+            )
         out_rows = []
         for row in sorted(rows.values(), key=lambda r: r["name"].lower()):
             cells = []
@@ -665,7 +672,7 @@ def team_report(tenant, supervisor: Member, *, include_done: bool = False) -> di
                     "onboarding": t.onboarding,
                     "state": state,
                     "availableOn": t.available_on,
-                    "dueOn": t.due_on,
+                    "dueOn": t.effective_due_on,
                     "expiresOn": services.expires_on(t),
                     "progressPct": t.enrollment.progress_pct if t.enrollment else 0,
                 }
@@ -714,3 +721,50 @@ class MyTeamView(APIView):
         include_done = request.query_params.get("all") == "1"
         report = team_report(request.tenant, request.user, include_done=include_done)
         return Response(TeamReportSerializer(report).data)
+
+
+class RetakeSerializer(serializers.Serializer):
+    # Days the employee gets to finish the retake.
+    dueWithinDays = serializers.IntegerField(min_value=1, max_value=365, default=30)
+
+
+class RetakeView(StaffView):
+    """Reopen a finished required course now (early refresher, or after an incident).
+    The finished pass is kept in the employee's completion history."""
+
+    @extend_schema(request=RetakeSerializer, responses=EmployeeDetailSerializer)
+    def post(self, request, member_id, course_id):
+        member = _employee(request, member_id)
+        body = RetakeSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        training = (
+            TrainingAssignment.objects.filter(
+                member=member, course_id=course_id, status=TrainingAssignment.Status.ACTIVE
+            )
+            .select_related("enrollment")
+            .first()
+        )
+        if training is None or training.enrollment is None:
+            raise ValidationError({"courseId": ["This isn't required training for them."]})
+        today = timezone.localdate()
+        due = today + timedelta(days=body.validated_data["dueWithinDays"])
+        with transaction.atomic():
+            if not services.reopen_for_refresher(
+                training, due_on=due, actor=request.user, reason="manual"
+            ):
+                raise Conflict("They haven't finished this course yet.")
+            record(
+                action="workforce.training.retake",
+                actor=request.user,
+                tenant=request.tenant,
+                target=member,
+                course=str(course_id),
+            )
+        return Response(
+            EmployeeDetailSerializer(
+                {
+                    "employee": _employee_json(member, today),
+                    "training": _training_json(member, today),
+                }
+            ).data
+        )

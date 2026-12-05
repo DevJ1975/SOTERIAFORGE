@@ -146,3 +146,66 @@ describe('TrainingMatrixComponent', () => {
     expect(comp.routeLabel(worker)).toBe('Supervisor (no email)');
   });
 });
+
+describe('TrainingMatrixComponent retakes', () => {
+  let http: HttpTestingController;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [TrainingMatrixComponent],
+      providers: [
+        provideRouter([]),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        { provide: ASSURANCE_ENV, useValue: testEnv },
+      ],
+    }).compileComponents();
+    http = TestBed.inject(HttpTestingController);
+  });
+
+  afterEach(() => http.verify());
+
+  it('starts a retake of finished training', async () => {
+    const fixture = TestBed.createComponent(TrainingMatrixComponent);
+    fixture.detectChanges();
+    http.expectOne(`${API}/matrix`).flush(matrix);
+    http.expectOne(`${API}/employees`).flush([worker]);
+    await fixture.whenStable();
+    const comp = fixture.componentInstance as unknown as Internals & {
+      retake(m: string, c: string): Promise<void>;
+      open(tab: string): void;
+    };
+    comp.open('employees');
+    const item = {
+      courseId: 'c1',
+      courseTitle: 'Forklift safety',
+      positionId: 'p1',
+      positionName: 'Forklift Operator',
+      onboarding: false,
+      availableOn: '2025-01-01',
+      dueOn: null,
+      expiresOn: '2026-12-20',
+      progressPct: 100,
+      state: 'expiring',
+      cycle: 1,
+    };
+    const opening = comp.editEmployee('m1');
+    http.expectOne(`${API}/employees/m1`).flush({ employee: worker, training: [item] });
+    await opening;
+    fixture.detectChanges();
+    const button = Array.from(
+      (fixture.nativeElement as HTMLElement).querySelectorAll('button'),
+    ).find((b) => b.textContent?.includes('Start retake'));
+    expect(button).toBeTruthy();
+
+    const started = comp.retake('m1', 'c1');
+    const post = http.expectOne(`${API}/employees/m1/retake/c1`);
+    expect(post.request.method).toBe('POST');
+    post.flush({
+      employee: worker,
+      training: [{ ...item, state: 'not_started', cycle: 2, progressPct: 0 }],
+    });
+    await started;
+    expect(comp.notice()).toContain('Retake started');
+  });
+});

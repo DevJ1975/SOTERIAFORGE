@@ -64,29 +64,43 @@ def _event(
     """(kind, dedupe suffix) of the reminder due today for this training, if any."""
     state = services.state_of(training, today)
     if state == State.OVERDUE:
-        weeks = (today - training.due_on).days // 7
-        return "overdue", f"{training.due_on}:w{weeks}"
+        due = training.effective_due_on
+        weeks = (today - due).days // 7
+        return "overdue", f"{due}:w{weeks}"
     if state == State.EXPIRED:
         return "expired", str(services.expires_on(training))
     if state == State.EXPIRING:
         return "expiring", str(services.expires_on(training))
-    if state in (State.NOT_STARTED, State.IN_PROGRESS, State.DUE_SOON) and training.due_on:
-        left = (training.due_on - today).days
+    open_states = (State.NOT_STARTED, State.IN_PROGRESS, State.DUE_SOON)
+    if state in open_states and training.refresher_due_on:
+        # Once per retake: the course has reopened for its refresher.
+        key = f"{training.refresher_due_on}:c{training.enrollment.cycle}"
+        if not TrainingNotice.objects.filter(key__endswith=f":refresher:{key}").exists():
+            return "refresher", key
+    if state in open_states and training.effective_due_on:
+        left = (training.effective_due_on - today).days
         # The tightest reminder window we're inside, so a missed run still catches up once.
         hit = [d for d in remind_days if left <= d]
         if hit:
             window = min(hit)
-            return f"due_{window}", f"{training.due_on}"
+            return f"due_{window}", f"{training.effective_due_on}"
     return None
 
 
 def _wording(kind: str, training: TrainingAssignment, employee: Member, *, to_supervisor: bool):
     course = training.course.title
     who = f"{employee.label}'s" if to_supervisor else "Your"
+    due = training.effective_due_on
+    if kind == "refresher":
+        return (
+            f"Refresher open: {course}",
+            f'{who} certification for "{course}" is coming up for renewal. The course is open '
+            f"again and the refresher is due by {due:%B %-d, %Y}.",
+        )
     if kind == "overdue":
         return (
             f"Overdue: {course}",
-            f'{who} required training "{course}" was due on {training.due_on:%B %-d, %Y} '
+            f'{who} required training "{course}" was due on {due:%B %-d, %Y} '
             "and isn't finished yet.",
         )
     if kind == "expired":
@@ -102,8 +116,8 @@ def _wording(kind: str, training: TrainingAssignment, employee: Member, *, to_su
             f"{services.expires_on(training):%B %-d, %Y}. Plan the refresher now.",
         )
     return (
-        f"Training due {training.due_on:%b %-d}: {course}",
-        f'{who} required training "{course}" is due on {training.due_on:%B %-d, %Y}.',
+        f"Training due {due:%b %-d}: {course}",
+        f'{who} required training "{course}" is due on {due:%B %-d, %Y}.',
     )
 
 
@@ -198,9 +212,7 @@ def send_reminders(tenant, today: date) -> int:
 def _admin_digest(tenant, today: date) -> int:
     overdue: dict[str, list[str]] = defaultdict(list)
     trainings = (
-        TrainingAssignment.objects.filter(
-            tenant=tenant, status=TrainingAssignment.Status.ACTIVE, due_on__lt=today
-        )
+        TrainingAssignment.objects.filter(tenant=tenant, status=TrainingAssignment.Status.ACTIVE)
         .select_related("enrollment", "course", "member")
         .filter(member__status=Member.Status.ACTIVE)
     )

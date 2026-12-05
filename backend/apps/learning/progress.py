@@ -122,3 +122,53 @@ def touch(enrollment: Enrollment) -> None:
     Enrollment.objects.filter(pk=enrollment.pk).update(
         last_activity_at=timezone.now(), updated_at=timezone.now()
     )
+
+
+def start_new_cycle(enrollment: Enrollment, *, due_at=None, reason: str = "refresher", actor=None):
+    """Reopen a finished course for a refresher. Returns the archived record, or None
+    when the enrollment isn't finished (already reopened: nothing to do).
+
+    The finished pass is copied to `CompletionRecord`; lesson completions, scores and
+    SCORM/cmi5 runtime state are cleared so the course can be taken again, and quiz
+    attempts start counting afresh (they're numbered per cycle).
+    """
+    from .models import CompletionRecord
+
+    with transaction.atomic():
+        enrollment = lock_enrollment(enrollment)
+        if enrollment.completed_at is None:
+            return None
+        progress = LessonProgress.objects.filter(enrollment=enrollment)
+        snapshot = [
+            {
+                "lessonId": str(p.lesson_id),
+                "score": p.score,
+                "completedAt": p.completed_at.isoformat() if p.completed_at else None,
+            }
+            for p in progress
+        ]
+        archived = CompletionRecord.objects.create(
+            tenant_id=enrollment.tenant_id,
+            enrollment=enrollment,
+            cycle=enrollment.cycle,
+            completed_at=enrollment.completed_at,
+            lessons=snapshot,
+            reason=reason,
+        )
+        progress.update(completed_at=None, score=None, runtime={})
+        enrollment.cycle += 1
+        enrollment.progress_pct = 0
+        enrollment.completed_at = None
+        enrollment.due_at = due_at
+        enrollment.save(
+            update_fields=["cycle", "progress_pct", "completed_at", "due_at", "updated_at"]
+        )
+        record(
+            action="learning.enrollment.new_cycle",
+            actor=actor,
+            tenant=enrollment.tenant,
+            target=enrollment,
+            cycle=enrollment.cycle,
+            reason=reason,
+        )
+    return archived

@@ -20,7 +20,7 @@ from apps.coach.models import Exchange
 from apps.engage.models import Attendance
 from apps.engage.models import Response as EngageResponse
 from apps.gamification.models import ActivityDay, BadgeAward, CrewMembership, XpEvent
-from apps.learning.models import Enrollment, LessonProgress
+from apps.learning.models import CompletionRecord, Enrollment, LessonProgress
 from apps.practical.models import PracticalEvaluation
 from apps.programs.models import Registration, Seat
 from apps.workforce.models import EmployeeProfile, PositionAssignment, TrainingAssignment
@@ -222,6 +222,12 @@ class DataExportView(APIView):
                     "completed_at",
                     "due_at",
                     "created_at",
+                )
+            ),
+            # Earlier passes through a course, archived when a refresher reopened it.
+            "completionHistory": list(
+                CompletionRecord.objects.filter(enrollment__in=enrollments).values(
+                    "enrollment__course__title", "cycle", "completed_at", "lessons", "reason"
                 )
             ),
             "lessonProgress": list(

@@ -6991,6 +6991,71 @@
                 }
             }
         },
+        "/api/workforce/employees/{member_id}/retake/{course_id}": {
+            "post": {
+                "operationId": "workforce_employees_retake_create",
+                "description": "Reopen a finished required course now (early refresher, or after an incident).\nThe finished pass is kept in the employee's completion history.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "course_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "member_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "workforce"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RetakeRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RetakeRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RetakeRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EmployeeDetail"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/workforce/matrix": {
             "get": {
                 "operationId": "workforce_matrix_retrieve",
@@ -13222,6 +13287,17 @@
                     "questionId"
                 ]
             },
+            "RetakeRequest": {
+                "type": "object",
+                "properties": {
+                    "dueWithinDays": {
+                        "type": "integer",
+                        "maximum": 365,
+                        "minimum": 1,
+                        "default": 30
+                    }
+                }
+            },
             "ReviewCitation": {
                 "type": "object",
                 "properties": {
@@ -14023,10 +14099,14 @@
                     },
                     "withdrawn": {
                         "type": "integer"
+                    },
+                    "reopened": {
+                        "type": "integer"
                     }
                 },
                 "required": [
                     "enrolled",
+                    "reopened",
                     "scheduled",
                     "withdrawn"
                 ]
@@ -14385,12 +14465,16 @@
                     },
                     "state": {
                         "type": "string"
+                    },
+                    "cycle": {
+                        "type": "integer"
                     }
                 },
                 "required": [
                     "availableOn",
                     "courseId",
                     "courseTitle",
+                    "cycle",
                     "dueOn",
                     "expiresOn",
                     "onboarding",

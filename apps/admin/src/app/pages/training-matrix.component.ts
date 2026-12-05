@@ -382,6 +382,7 @@ function today(): string {
                   <th>Opens</th>
                   <th>Due</th>
                   <th>Status</th>
+                  <th></th>
                 </tr>
               </thead>
               <tbody>
@@ -400,11 +401,27 @@ function today(): string {
                       <span class="tm__state" [class]="'tm__state s-' + t.state">{{
                         label(t.state)
                       }}</span>
+                      @if (t.cycle > 1) {
+                        <small> refresher</small>
+                      }
+                    </td>
+                    <td>
+                      @if (
+                        t.state === 'completed' || t.state === 'expiring' || t.state === 'expired'
+                      ) {
+                        <p-button
+                          size="small"
+                          severity="secondary"
+                          [text]="true"
+                          label="Start retake"
+                          (onClick)="retake(d.employee.id, t.courseId)"
+                        />
+                      }
                     </td>
                   </tr>
                 } @empty {
                   <tr>
-                    <td colspan="5">No required training yet.</td>
+                    <td colspan="6">No required training yet.</td>
                   </tr>
                 }
               </tbody>
@@ -1022,11 +1039,19 @@ export class TrainingMatrixComponent implements OnInit {
       const s = result.sync;
       if (s) {
         this.notice.set(
-          `Saved. ${s.enrolled} course(s) loaded now, ${s.scheduled} scheduled, ${s.withdrawn} withdrawn.`,
+          `Saved. ${s.enrolled} course(s) loaded now, ${s.scheduled} scheduled, ${s.withdrawn} withdrawn.` +
+            (s.reopened ? ` ${s.reopened} reopened for a refresher.` : ''),
         );
       }
       await Promise.all([this.loadEmployees(), this.loadMatrix()]);
     }, 'Could not save the employee');
+  }
+
+  protected async retake(memberId: string, courseId: string): Promise<void> {
+    await this.guard(async () => {
+      this.detail.set(await this.api.startRetake(memberId, courseId));
+      this.notice.set('Retake started. Their finished pass is kept in their history.');
+    }, 'Could not start the retake');
   }
 
   // --- compliance and print-outs ------------------------------------------
