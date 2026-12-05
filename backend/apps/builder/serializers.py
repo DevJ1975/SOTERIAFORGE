@@ -1,5 +1,7 @@
 from rest_framework import serializers
 
+from apps.learning.serializers import AwardSerializer
+
 
 class IssueSerializer(serializers.Serializer):
     severity = serializers.ChoiceField(choices=["blocker", "warning"])
@@ -66,3 +68,28 @@ class VoiceSerializer(serializers.Serializer):
     language = serializers.CharField()
     lang = serializers.CharField(help_text="BCP 47 language tag.")
     style = serializers.CharField()
+
+
+class AnswerSerializer(serializers.Serializer):
+    blockId = serializers.RegexField(r"^[A-Za-z0-9_-]{1,64}$")
+    choiceIds = serializers.ListField(
+        child=serializers.RegexField(r"^[A-Za-z0-9_-]{1,64}$"), min_length=1, max_length=6
+    )
+
+
+class AnswerResultSerializer(serializers.Serializer):
+    blockId = serializers.CharField()
+    firstCorrect = serializers.BooleanField()
+    solved = serializers.BooleanField()
+    attempts = serializers.IntegerField()
+    xpAwarded = serializers.IntegerField()
+    correctChoiceIds = serializers.ListField(
+        child=serializers.CharField(), help_text="Empty until the question is solved."
+    )
+    explain = serializers.CharField(allow_blank=True)
+    correct = serializers.BooleanField(
+        required=False, help_text="On a POST: whether this answer was right."
+    )
+    award = AwardSerializer(
+        required=False, allow_null=True, help_text="On a right first answer: the XP it earned."
+    )

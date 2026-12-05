@@ -29,7 +29,32 @@ export type Block =
   | { type: 'callout'; id: string; tone: Tone; text: string }
   | { type: 'check'; id: string; questionId: string }
   | { type: 'game'; id: string; gameId: string }
-  | { type: 'acknowledge'; id: string; text: string };
+  | { type: 'acknowledge'; id: string; text: string }
+  | QuestionBlock;
+
+export interface Choice {
+  id: string;
+  text: string;
+}
+
+/**
+ * A question written on the slide. Learners' copy of the deck has no `correct` or
+ * `explain`: the server grades each answer (`BuilderApi.answer`).
+ */
+export interface QuestionBlock {
+  type: 'question';
+  id: string;
+  prompt: string;
+  choices: Choice[];
+  /** Ids of the right choices. Authors only. */
+  correct?: string[];
+  /** "Choose all that apply". */
+  multiple?: boolean;
+  /** Shown after the learner answers. */
+  explain?: string;
+  /** Earned when the first answer is right. */
+  xp: number;
+}
 
 export type BlockType = Block['type'];
 
@@ -94,6 +119,31 @@ export interface PublishedDeck {
   deck: Deck;
 }
 
+export interface XpAward {
+  awarded: number;
+  totalXp: number;
+  level: number;
+  leveledUp: boolean;
+  streakDays: number;
+  streakExtended: boolean;
+}
+
+/** A learner's state on one question. */
+export interface SlideAnswer {
+  blockId: string;
+  firstCorrect: boolean;
+  solved: boolean;
+  attempts: number;
+  xpAwarded: number;
+  /** Empty until the question is solved. */
+  correctChoiceIds: string[];
+  explain: string;
+  /** On an answer just given: whether it was right. */
+  correct?: boolean;
+  /** On a right first answer: the XP it earned. */
+  award?: XpAward | null;
+}
+
 export interface NarrationVoice {
   id: string;
   name: string;
@@ -138,6 +188,18 @@ export class BuilderApi {
   /** What learners play. 404 until the deck is first published. */
   published(lessonId: string): Promise<PublishedDeck> {
     return firstValueFrom(this.http.get<PublishedDeck>(this.url(`lessons/${lessonId}/published`)));
+  }
+
+  /** The learner's answers so far to this lesson's slide questions. */
+  answers(lessonId: string): Promise<SlideAnswer[]> {
+    return firstValueFrom(this.http.get<SlideAnswer[]>(this.url(`lessons/${lessonId}/answers`)));
+  }
+
+  /** Answer a question on the published deck. The server grades it and pays the XP. */
+  answer(lessonId: string, blockId: string, choiceIds: string[]): Promise<SlideAnswer> {
+    return firstValueFrom(
+      this.http.post<SlideAnswer>(this.url(`lessons/${lessonId}/answers`), { blockId, choiceIds }),
+    );
   }
 
   voices(): Promise<NarrationVoice[]> {

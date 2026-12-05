@@ -55,6 +55,21 @@ def stats(deck: dict) -> dict:
     return json.loads(rules.stats(json.dumps(deck)))
 
 
+def learner(deck: dict) -> dict:
+    """The deck as learners receive it: no right answers, notes or hidden slides."""
+    return json.loads(_module().learner(json.dumps(deck)))
+
+
+def grade(deck: dict, block_id: str, choice_ids: list[str]) -> dict:
+    """`{correct, correctChoiceIds, explain, xp}`, or a 400 when the answer isn't one a
+    learner could give to a question on this deck."""
+    rules = _module()
+    try:
+        return json.loads(rules.grade(json.dumps(deck), block_id, json.dumps(choice_ids)))
+    except rules.InvalidDeck as exc:
+        raise ValidationError({"choiceIds": [str(exc)]}) from exc
+
+
 def voices() -> list[dict]:
     return json.loads(_module().voices())
 

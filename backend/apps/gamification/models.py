@@ -15,6 +15,7 @@ from django.utils import timezone
 class XpSource(models.TextChoices):
     LESSON = "lesson", "Lesson completed"
     ENGAGE_HUNT = "engage_hunt", "Threat Hunt solved in a live class"
+    SLIDE_QUESTION = "slide_question", "Slide question right first time"
 
 
 class XpEvent(models.Model):

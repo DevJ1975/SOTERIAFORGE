@@ -21,7 +21,7 @@ SQL aggregates behind superadmin-only endpoints.
 | `learning`            | Course, Module, Lesson (key points, tags), Enrollment, LessonProgress |
 | `assessments`         | Quiz, questions, attempts (first-try, server timestamp)               |
 | `games`               | Game (engine, config, assetRefs, riveAssetRef)                        |
-| `builder`             | Deck (draft of a `slides` lesson), DeckVersion (published, immutable) |
+| `builder`             | Deck (draft of a `slides` lesson), DeckVersion (published, immutable), SlideAnswer (a learner's first answer and attempts on a slide question) |
 | `gamification`        | XpEvent, ActivityDay, Cohort, Section, Crew (badges still to come)    |
 | `coach`               | Knowledge sources, chunks (pgvector), coach turns                     |
 | `engage`              | Live sessions, polls, game rounds, attendance                         |

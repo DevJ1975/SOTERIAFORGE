@@ -6,8 +6,8 @@ use serde::{Deserialize, Serialize};
 
 use crate::video::video_host;
 use crate::{
-    words, DeckError, FORMAT_VERSION, MAX_BLOCKS_PER_SLIDE, MAX_BULLETS, MAX_ID_CHARS,
-    MAX_SCRIPT_CHARS, MAX_SLIDES, MAX_TEXT_CHARS, MAX_TITLE_CHARS,
+    words, DeckError, FORMAT_VERSION, MAX_BLOCKS_PER_SLIDE, MAX_BULLETS, MAX_CHOICES, MAX_ID_CHARS,
+    MAX_QUESTION_XP, MAX_SCRIPT_CHARS, MAX_SLIDES, MAX_TEXT_CHARS, MAX_TITLE_CHARS,
 };
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -182,6 +182,43 @@ pub enum Block {
         id: String,
         text: String,
     },
+    /// A question written on the slide and answered there, worth `xp` when the first
+    /// answer is right. Learners never receive `correct` or `explain` with the deck
+    /// ([`crate::learner_deck`]); the server grades with [`crate::grade`].
+    Question {
+        id: String,
+        #[serde(default)]
+        prompt: String,
+        #[serde(default)]
+        choices: Vec<Choice>,
+        /// Ids of the right choices.
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        correct: Vec<String>,
+        /// "Choose all that apply": more than one choice may be right.
+        #[serde(default, skip_serializing_if = "is_false")]
+        multiple: bool,
+        /// Shown after the learner answers.
+        #[serde(default, skip_serializing_if = "String::is_empty")]
+        explain: String,
+        #[serde(default = "default_xp")]
+        xp: u32,
+    },
+}
+
+/// One answer a learner can pick in a [`Block::Question`].
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Choice {
+    pub id: String,
+    #[serde(default)]
+    pub text: String,
+}
+
+/// XP a question is worth when the author doesn't say.
+pub const DEFAULT_QUESTION_XP: u32 = 10;
+
+fn default_xp() -> u32 {
+    DEFAULT_QUESTION_XP
 }
 
 impl Block {
@@ -194,7 +231,8 @@ impl Block {
             | Block::Callout { id, .. }
             | Block::Check { id, .. }
             | Block::Game { id, .. }
-            | Block::Acknowledge { id, .. } => id,
+            | Block::Acknowledge { id, .. }
+            | Block::Question { id, .. } => id,
         }
     }
 
@@ -205,6 +243,9 @@ impl Block {
             | Block::Callout { text, .. }
             | Block::Acknowledge { text, .. } => words(text),
             Block::Bullets { items, .. } => items.iter().map(|i| words(i)).sum(),
+            Block::Question {
+                prompt, choices, ..
+            } => words(prompt) + choices.iter().map(|c| words(&c.text)).sum::<usize>(),
             _ => 0,
         }
     }
@@ -349,6 +390,53 @@ impl Deck {
                 Ok(())
             }
             Block::Check { question_id, .. } => check_id(&format!("{at}: a question"), question_id),
+            Block::Question {
+                prompt,
+                choices,
+                correct,
+                multiple,
+                explain,
+                xp,
+                ..
+            } => {
+                check_len(&format!("{at}: a question"), prompt, MAX_TITLE_CHARS * 2)?;
+                check_len(&format!("{at}: an explanation"), explain, MAX_TEXT_CHARS)?;
+                if choices.len() > MAX_CHOICES {
+                    return Err(DeckError::Invalid(format!(
+                        "{at}: a question can have at most {MAX_CHOICES} answers."
+                    )));
+                }
+                let mut seen = BTreeSet::new();
+                for c in choices {
+                    check_id(&format!("{at}: an answer"), &c.id)?;
+                    if !seen.insert(c.id.as_str()) {
+                        return Err(DeckError::Invalid(format!(
+                            "{at}: answer id {:?} is used twice.",
+                            c.id
+                        )));
+                    }
+                    check_len(&format!("{at}: an answer"), &c.text, MAX_TITLE_CHARS)?;
+                }
+                let mut right = BTreeSet::new();
+                for id in correct {
+                    if !seen.contains(id.as_str()) || !right.insert(id.as_str()) {
+                        return Err(DeckError::Invalid(format!(
+                            "{at}: a question's right answer must be one of its answers."
+                        )));
+                    }
+                }
+                if !multiple && correct.len() > 1 {
+                    return Err(DeckError::Invalid(format!(
+                        "{at}: a question with one right answer has more than one ticked."
+                    )));
+                }
+                if *xp > MAX_QUESTION_XP {
+                    return Err(DeckError::Invalid(format!(
+                        "{at}: a question is worth at most {MAX_QUESTION_XP} XP."
+                    )));
+                }
+                Ok(())
+            }
             Block::Game { game_id, .. } => {
                 if is_uuid(game_id) {
                     Ok(())

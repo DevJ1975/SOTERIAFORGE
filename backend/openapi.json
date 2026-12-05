@@ -932,6 +932,101 @@
                 }
             }
         },
+        "/api/builder/lessons/{lesson_id}/answers": {
+            "get": {
+                "operationId": "builder_lessons_answers_list",
+                "description": "A learner answers the questions on a slide lesson's published deck.\n\nThe server grades: learners' copy of the deck has no right answers. The first answer\nto each question is kept as given and earns the question's XP if it is right; the\nlearner can try again until it is right, for no XP.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "lesson_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "builder"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/AnswerResult"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "post": {
+                "operationId": "builder_lessons_answers_create",
+                "description": "A learner answers the questions on a slide lesson's published deck.\n\nThe server grades: learners' copy of the deck has no right answers. The first answer\nto each question is kept as given and earns the question's XP if it is right; the\nlearner can try again until it is right, for no XP.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "lesson_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "builder"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AnswerRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AnswerRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AnswerRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AnswerResult"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/builder/lessons/{lesson_id}/deck": {
             "get": {
                 "operationId": "builder_lessons_deck_retrieve",
@@ -7201,6 +7296,82 @@
                     "diagram",
                     "exchangeId",
                     "followUps"
+                ]
+            },
+            "AnswerRequest": {
+                "type": "object",
+                "properties": {
+                    "blockId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "^[A-Za-z0-9_-]{1,64}$"
+                    },
+                    "choiceIds": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "pattern": "^[A-Za-z0-9_-]{1,64}$"
+                        },
+                        "maxItems": 6,
+                        "minItems": 1
+                    }
+                },
+                "required": [
+                    "blockId",
+                    "choiceIds"
+                ]
+            },
+            "AnswerResult": {
+                "type": "object",
+                "properties": {
+                    "blockId": {
+                        "type": "string"
+                    },
+                    "firstCorrect": {
+                        "type": "boolean"
+                    },
+                    "solved": {
+                        "type": "boolean"
+                    },
+                    "attempts": {
+                        "type": "integer"
+                    },
+                    "xpAwarded": {
+                        "type": "integer"
+                    },
+                    "correctChoiceIds": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Empty until the question is solved."
+                    },
+                    "explain": {
+                        "type": "string"
+                    },
+                    "correct": {
+                        "type": "boolean",
+                        "description": "On a POST: whether this answer was right."
+                    },
+                    "award": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/Award"
+                            }
+                        ],
+                        "nullable": true,
+                        "description": "On a right first answer: the XP it earned."
+                    }
+                },
+                "required": [
+                    "attempts",
+                    "blockId",
+                    "correctChoiceIds",
+                    "explain",
+                    "firstCorrect",
+                    "solved",
+                    "xpAwarded"
                 ]
             },
             "Answered": {

@@ -1,6 +1,6 @@
 from django.urls import path
 
-from .views import DraftView, PublishedDeckView, PublishView, VersionsView, VoicesView
+from .views import AnswersView, DraftView, PublishedDeckView, PublishView, VersionsView, VoicesView
 
 urlpatterns = [
     path("builder/voices", VoicesView.as_view(), name="builder-voices"),
@@ -14,4 +14,5 @@ urlpatterns = [
         PublishedDeckView.as_view(),
         name="builder-published",
     ),
+    path("builder/lessons/<uuid:lesson_id>/answers", AnswersView.as_view(), name="builder-answers"),
 ]

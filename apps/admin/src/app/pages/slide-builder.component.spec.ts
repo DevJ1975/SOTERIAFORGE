@@ -116,6 +116,51 @@ describe('SlideBuilderComponent', () => {
     expect(deck.slides[0].blocks[0].type).toBe('text');
   });
 
+  it('writes a question on the slide: answers, the right one and its XP', async () => {
+    const fixture = await open();
+    const el: HTMLElement = fixture.nativeElement;
+    click(el, '[data-testid="tile-question"]');
+    fixture.detectChanges();
+    const type = (selector: string, value: string) => {
+      const input = el.querySelector(selector) as HTMLInputElement | HTMLTextAreaElement;
+      input.value = value;
+      input.dispatchEvent(new Event('input'));
+      fixture.detectChanges();
+    };
+    type('#sb-qp', 'What do you do first?');
+    type('[data-testid="answer-0"]', 'Lock it out');
+    type('[data-testid="answer-1"]', 'Open the panel');
+    click(el, '[data-testid="add-answer"]');
+    fixture.detectChanges();
+    click(el, '[data-testid="right-0"]');
+    fixture.detectChanges();
+    (
+      Array.from(el.querySelectorAll('[role="radio"]')).find(
+        (b) => b.textContent?.trim() === '20 XP',
+      ) as HTMLElement
+    ).click();
+    fixture.detectChanges();
+    // The slide on the canvas shows it, with the right answer ticked.
+    expect(
+      el.querySelector('.sb__canvas, .sb__stage, assurance-slide-view')?.textContent,
+    ).toContain('What do you do first?');
+
+    builder.saveDraft.mockResolvedValue(draft(oneSlide, 2));
+    jest.advanceTimersByTime(1300);
+    await Promise.resolve();
+    const [, deck] = builder.saveDraft.mock.calls.at(-1);
+    const q = deck.slides[0].blocks[0];
+    expect(q.type).toBe('question');
+    expect(q.prompt).toBe('What do you do first?');
+    expect(q.choices.map((c: { text: string }) => c.text)).toEqual([
+      'Lock it out',
+      'Open the panel',
+      '',
+    ]);
+    expect(q.correct).toEqual([q.choices[0].id]);
+    expect(q.xp).toBe(20);
+  });
+
   it('undo takes the last change back', async () => {
     const fixture = await open();
     const el: HTMLElement = fixture.nativeElement;

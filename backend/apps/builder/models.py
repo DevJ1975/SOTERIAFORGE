@@ -60,3 +60,37 @@ class DeckVersion(models.Model):
         if not self._state.adding:
             raise RuntimeError("Published deck versions are immutable")
         super().save(*args, **kwargs)
+
+
+class SlideAnswer(models.Model):
+    """A learner's answers to one question written on a slide.
+
+    Mirrors `assessments.CheckAnswer`: the first answer is kept as given and never
+    changes (it decides the XP and feeds reporting); later answers only count `attempts`
+    and set `solved_at` once one is right.
+    """
+
+    tenant = models.ForeignKey("tenants.Tenant", on_delete=models.PROTECT)
+    enrollment = models.ForeignKey(
+        "learning.Enrollment", on_delete=models.PROTECT, related_name="+"
+    )
+    lesson = models.ForeignKey("learning.Lesson", on_delete=models.PROTECT, related_name="+")
+    block_id = models.CharField(max_length=64)
+    # The published version the first answer was given against.
+    version = models.PositiveIntegerField()
+    first_choice_ids = models.JSONField()
+    first_correct = models.BooleanField()
+    first_answered_at = models.DateTimeField()
+    attempts = models.PositiveIntegerField(default=1)
+    solved_at = models.DateTimeField(null=True, blank=True)
+    xp_awarded = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["enrollment", "lesson", "block_id"], name="builder_slide_answer_unique"
+            )
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.enrollment_id} {self.lesson_id} {self.block_id}"

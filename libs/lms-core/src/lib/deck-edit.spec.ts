@@ -1,5 +1,12 @@
+import type { QuestionBlock } from './builder-api';
 import {
   addBlock,
+  addChoice,
+  gradeLocally,
+  removeChoice,
+  setChoiceText,
+  setMultiple,
+  toggleCorrect,
   addSlide,
   duplicateSlide,
   emptyDeck,
@@ -58,5 +65,55 @@ describe('deck edits', () => {
   it('shrinks wide pictures to 1920 px and keeps the shape', () => {
     expect(fitWidth(4000, 3000)).toEqual({ width: 1920, height: 1440 });
     expect(fitWidth(800, 600)).toEqual({ width: 800, height: 600 });
+  });
+
+  describe('questions', () => {
+    const fresh = () => newBlock('question') as QuestionBlock;
+
+    it('starts with two empty answers, none ticked, worth 10 XP', () => {
+      const q = fresh();
+      expect(q.choices.length).toBe(2);
+      expect(q.correct).toEqual([]);
+      expect(q.xp).toBe(10);
+    });
+
+    it('adds up to six answers and keeps at least two', () => {
+      let q = fresh();
+      for (let i = 0; i < 6; i++) q = addChoice(q);
+      expect(q.choices.length).toBe(6);
+      for (const c of [...q.choices]) q = removeChoice(q, c.id);
+      expect(q.choices.length).toBe(2);
+    });
+
+    it('ticks one right answer, or several for choose-all-that-apply', () => {
+      let q = addChoice(fresh());
+      const [a, b, c] = q.choices.map((x) => x.id);
+      q = toggleCorrect(toggleCorrect(q, a), b);
+      expect(q.correct).toEqual([b]);
+      q = setMultiple(q, true);
+      q = toggleCorrect(toggleCorrect(q, c), a);
+      expect(q.correct).toEqual([a, b, c]);
+      q = setMultiple(q, false);
+      expect(q.correct).toEqual([a]);
+      expect(q.multiple).toBeUndefined();
+    });
+
+    it('removing an answer unticks it and text edits stay put', () => {
+      let q = addChoice(fresh());
+      const [a] = q.choices.map((x) => x.id);
+      q = setChoiceText(toggleCorrect(q, a), a, 'Lock it out');
+      expect(q.choices[0].text).toBe('Lock it out');
+      q = removeChoice(q, a);
+      expect(q.correct).toEqual([]);
+    });
+
+    it('grades the preview: exactly the right set', () => {
+      let q = setMultiple(addChoice(fresh()), true);
+      const [a, b] = q.choices.map((x) => x.id);
+      q = toggleCorrect(toggleCorrect(q, a), b);
+      expect(gradeLocally(q, [b, a])).toBe(true);
+      expect(gradeLocally(q, [a])).toBe(false);
+      expect(gradeLocally(fresh(), [])).toBe(false);
+    });
   });
 });

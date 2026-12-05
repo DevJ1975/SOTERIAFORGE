@@ -6,7 +6,8 @@ from django.db import connection
 from apps.accounts.models import Role
 from apps.audit.models import AuditEntry
 from apps.builder import deck as rules
-from apps.builder.models import Deck, DeckVersion
+from apps.builder.models import Deck, DeckVersion, SlideAnswer
+from apps.gamification.models import XpEvent
 from apps.games.models import Game
 from apps.learning.models import Lesson
 from apps.tenants import rls
@@ -269,11 +270,13 @@ def test_deck_tables_have_rls_policies():
     with connection.cursor() as cur:
         cur.execute(
             "SELECT relname, relrowsecurity, relforcerowsecurity FROM pg_class "
-            "WHERE relname IN ('builder_deck', 'builder_deckversion') ORDER BY relname"
+            "WHERE relname IN ('builder_deck', 'builder_deckversion', 'builder_slideanswer') "
+            "ORDER BY relname"
         )
         assert cur.fetchall() == [
             ("builder_deck", True, True),
             ("builder_deckversion", True, True),
+            ("builder_slideanswer", True, True),
         ]
 
 
@@ -317,3 +320,114 @@ def test_spelling_mistakes_are_warnings_not_blockers(world):
     assert spelling[0]["words"] == ["safty"]
     res = teacher.post(url(world["lesson"], "publish"), {"revision": 1}, format="json")
     assert res.status_code == 201
+
+
+# --- Questions on slides and XP ------------------------------------------------
+
+
+def question(qid="q1", **extra):
+    return {
+        "type": "question",
+        "id": qid,
+        "prompt": "What do you do before you open the panel?",
+        "choices": [
+            {"id": "a", "text": "Lock it out"},
+            {"id": "b", "text": "Call a friend"},
+            {"id": "c", "text": "Nothing"},
+        ],
+        "correct": ["a"],
+        "explain": "Energy must be isolated first.",
+        "xp": 15,
+        **extra,
+    }
+
+
+@pytest.fixture
+def quiz_deck(world):
+    teacher = as_("teacher")
+    doc = deck(
+        slide(notes="Mention the 2019 incident.", blocks=[question()]),
+        slide("s2", blocks=[question("q2")], hidden=True),
+    )
+    assert save(teacher, world["lesson"], doc, 0).status_code == 200
+    assert (
+        teacher.post(url(world["lesson"], "publish"), {"revision": 1}, format="json").status_code
+        == 201
+    )
+    learner = as_("learner")
+    learner.post(f"/api/courses/{world['content'].course.pk}/enroll")
+    return learner
+
+
+def answer(client, lesson, block_id, *choices):
+    return client.post(
+        url(lesson, "answers"), {"blockId": block_id, "choiceIds": list(choices)}, format="json"
+    )
+
+
+def test_learners_get_no_answers_notes_or_hidden_slides(world, quiz_deck):
+    played = quiz_deck.get(url(world["lesson"], "published")).json()["deck"]
+    assert [s["id"] for s in played["slides"]] == ["s1"]
+    q = played["slides"][0]["blocks"][0]
+    assert "correct" not in q and "explain" not in q
+    assert "notes" not in played["slides"][0]
+    assert q["xp"] == 15
+    # Staff still see everything in the draft.
+    draft = as_("teacher").get(url(world["lesson"])).json()["deck"]
+    assert draft["slides"][0]["blocks"][0]["correct"] == ["a"]
+
+
+def test_right_first_answer_earns_xp_once(world, quiz_deck):
+    res = answer(quiz_deck, world["lesson"], "q1", "a")
+    assert res.status_code == 200, res.json()
+    body = res.json()
+    assert body["correct"] and body["solved"] and body["firstCorrect"]
+    assert body["correctChoiceIds"] == ["a"]
+    assert body["explain"] == "Energy must be isolated first."
+    assert body["award"]["awarded"] == 15
+    assert body["xpAwarded"] == 15
+
+    again = answer(quiz_deck, world["lesson"], "q1", "a").json()
+    assert again["award"] is None and again["attempts"] == 2
+    assert XpEvent.objects.filter(source="slide_question").count() == 1
+    assert XpEvent.objects.get(source="slide_question").amount == 15
+
+
+def test_wrong_first_answer_earns_nothing_and_hides_the_answer(world, quiz_deck):
+    wrong = answer(quiz_deck, world["lesson"], "q1", "b").json()
+    assert not wrong["correct"] and not wrong["solved"]
+    assert wrong["correctChoiceIds"] == []
+    assert wrong["explain"] == "Energy must be isolated first."
+    assert wrong["award"] is None
+
+    right = answer(quiz_deck, world["lesson"], "q1", "a").json()
+    assert right["correct"] and right["solved"] and not right["firstCorrect"]
+    assert right["correctChoiceIds"] == ["a"]
+    assert right["award"] is None and right["xpAwarded"] == 0
+    assert not XpEvent.objects.filter(source="slide_question").exists()
+
+    stored = SlideAnswer.objects.get()
+    assert stored.first_choice_ids == ["b"] and stored.attempts == 2 and stored.version == 1
+
+    listed = quiz_deck.get(url(world["lesson"], "answers")).json()
+    assert [(a["blockId"], a["solved"], a["firstCorrect"]) for a in listed] == [("q1", True, False)]
+
+
+@pytest.mark.parametrize(
+    "block_id,choices",
+    [("q1", []), ("q1", ["z"]), ("q1", ["a", "b"]), ("q2", ["a"]), ("s1-t", ["a"])],
+)
+def test_answers_a_learner_could_not_give_are_refused(world, quiz_deck, block_id, choices):
+    res = answer(quiz_deck, world["lesson"], block_id, *choices)
+    assert res.status_code == 400
+    assert not SlideAnswer.objects.exists()
+
+
+def test_answering_needs_an_enrollment(world, quiz_deck):
+    make_member(world["lesson"].tenant, "drifter")
+    res = answer(as_("drifter"), world["lesson"], "q1", "a")
+    assert res.status_code == 403
+
+
+def test_other_tenants_cannot_answer(world, quiz_deck):
+    assert answer(as_("wile"), world["lesson"], "q1", "a").status_code == 404

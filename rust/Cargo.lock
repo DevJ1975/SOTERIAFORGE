@@ -22,7 +22,7 @@ checksum = "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
 
 [[package]]
 name = "forge-deck"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -31,7 +31,7 @@ dependencies = [
 
 [[package]]
 name = "forge-deck-py"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "forge-deck",
  "pyo3",
@@ -39,7 +39,7 @@ dependencies = [
 
 [[package]]
 name = "forge-deck-wasm"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "forge-deck",
  "wasm-bindgen",
@@ -47,7 +47,7 @@ dependencies = [
 
 [[package]]
 name = "forge-sim"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -55,14 +55,14 @@ dependencies = [
 
 [[package]]
 name = "forge-sim-ffi"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "forge-sim",
 ]
 
 [[package]]
 name = "forge-sim-py"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "forge-sim",
  "pyo3",

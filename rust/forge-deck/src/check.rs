@@ -62,6 +62,17 @@ fn texts(slide: &Slide) -> Vec<(Option<&str>, String)> {
             | Block::Acknowledge { text, .. } => text.clone(),
             Block::Bullets { items, .. } => items.join("\n"),
             Block::Picture { alt, .. } => alt.clone(),
+            Block::Question {
+                prompt,
+                choices,
+                explain,
+                ..
+            } => {
+                let mut all = vec![prompt.as_str()];
+                all.extend(choices.iter().map(|c| c.text.as_str()));
+                all.push(explain);
+                all.join("\n")
+            }
             _ => continue,
         };
         out.push((Some(block.id()), text));
@@ -242,6 +253,26 @@ pub fn check(deck: &Deck, ctx: &CheckContext) -> Vec<Issue> {
                         out.push(Severity::Blocker, "question_missing", id, "this question was deleted. Add it again or remove it.".into());
                     } else if ctx.unanswered_question_ids.contains(question_id) {
                         out.push(Severity::Blocker, "question_unanswered", id, "tick the right answer to the question.".into());
+                    }
+                }
+                Block::Question {
+                    prompt,
+                    choices,
+                    correct,
+                    ..
+                } => {
+                    if prompt.trim().is_empty() {
+                        out.push(Severity::Blocker, "question_prompt_missing", id, "write the question.".into());
+                    }
+                    if choices.len() < 2 {
+                        out.push(Severity::Blocker, "question_choices", id, "give the question at least two answers.".into());
+                    } else if choices.iter().any(|c| c.text.trim().is_empty()) {
+                        out.push(Severity::Blocker, "question_choice_empty", id, "an answer is empty. Fill it in or remove it.".into());
+                    }
+                    if correct.is_empty() {
+                        out.push(Severity::Blocker, "question_unanswered", id, "tick the right answer to the question.".into());
+                    } else if correct.len() == choices.len() && choices.len() > 1 {
+                        out.push(Severity::Warning, "question_all_right", id, "every answer is ticked as right, so nobody can get it wrong.".into());
                     }
                 }
                 Block::Game { game_id, .. }

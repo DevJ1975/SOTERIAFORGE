@@ -7,6 +7,7 @@ a 404, the same as a lesson that doesn't exist.
 
 from django.db import transaction
 from django.shortcuts import get_object_or_404
+from django.utils import timezone
 from drf_spectacular.utils import extend_schema
 from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
@@ -15,12 +16,17 @@ from rest_framework.views import APIView
 from apps.accounts.permissions import TENANT_STAFF, HasTenantRole, IsActiveMember
 from apps.audit.models import record
 from apps.games.models import Game
-from apps.learning.access import Conflict, acting_tenant, get_lesson
+from apps.gamification.awards import award_xp
+from apps.gamification.models import XpSource
+from apps.learning.access import Conflict, acting_tenant, get_lesson, require_enrollment
 from apps.learning.models import Lesson
+from apps.learning.progress import lock_enrollment, touch
 
 from . import deck as rules
-from .models import Deck, DeckVersion
+from .models import Deck, DeckVersion, SlideAnswer
 from .serializers import (
+    AnswerResultSerializer,
+    AnswerSerializer,
     DraftSerializer,
     DraftWriteSerializer,
     PublishedDeckSerializer,
@@ -174,8 +180,113 @@ class PublishedDeckView(APIView):
             Deck.objects.select_related("published"), lesson=lesson, published__isnull=False
         )
         return Response(
-            {"lessonId": lesson.pk, "version": deck.published.number, "deck": deck.published.doc}
+            {
+                "lessonId": lesson.pk,
+                "version": deck.published.number,
+                "deck": rules.learner(deck.published.doc),
+            }
         )
+
+
+def answer_body(answer: SlideAnswer, deck: dict) -> dict:
+    """What the player shows for a question: the right answers only once it's solved."""
+    try:
+        graded = rules.grade(deck, answer.block_id, answer.first_choice_ids)
+    except ValidationError:  # the question changed or left the deck since
+        graded = {"correctChoiceIds": [], "explain": ""}
+    solved = answer.solved_at is not None
+    return {
+        "blockId": answer.block_id,
+        "firstCorrect": answer.first_correct,
+        "solved": solved,
+        "attempts": answer.attempts,
+        "xpAwarded": answer.xp_awarded,
+        "correctChoiceIds": graded["correctChoiceIds"] if solved else [],
+        "explain": graded["explain"],
+    }
+
+
+class AnswersView(APIView):
+    """A learner answers the questions on a slide lesson's published deck.
+
+    The server grades: learners' copy of the deck has no right answers. The first answer
+    to each question is kept as given and earns the question's XP if it is right; the
+    learner can try again until it is right, for no XP.
+    """
+
+    permission_classes = [IsActiveMember]
+
+    def _published(self, request, lesson_id):
+        lesson = slides_lesson(request, lesson_id)
+        deck = get_object_or_404(
+            Deck.objects.select_related("published"), lesson=lesson, published__isnull=False
+        )
+        return lesson, deck.published
+
+    @extend_schema(responses=AnswerResultSerializer(many=True))
+    def get(self, request, lesson_id):
+        lesson, version = self._published(request, lesson_id)
+        enrollment = require_enrollment(request, lesson.module.course)
+        answers = SlideAnswer.objects.filter(enrollment=enrollment, lesson=lesson).order_by(
+            "first_answered_at"
+        )
+        return Response([answer_body(a, version.doc) for a in answers])
+
+    @extend_schema(request=AnswerSerializer, responses=AnswerResultSerializer)
+    def post(self, request, lesson_id):
+        lesson, version = self._published(request, lesson_id)
+        enrollment = require_enrollment(request, lesson.module.course)
+        body = AnswerSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        block_id = body.validated_data["blockId"]
+        choice_ids = body.validated_data["choiceIds"]
+        graded = rules.grade(version.doc, block_id, choice_ids)
+        correct = graded["correct"]
+
+        with transaction.atomic():
+            enrollment = lock_enrollment(enrollment)
+            now = timezone.now()
+            answer = (
+                SlideAnswer.objects.select_for_update()
+                .filter(enrollment=enrollment, lesson=lesson, block_id=block_id)
+                .first()
+            )
+            award = None
+            if answer is None:
+                answer = SlideAnswer.objects.create(
+                    tenant=enrollment.tenant,
+                    enrollment=enrollment,
+                    lesson=lesson,
+                    block_id=block_id,
+                    version=version.number,
+                    first_choice_ids=choice_ids,
+                    first_correct=correct,
+                    first_answered_at=now,
+                    solved_at=now if correct else None,
+                )
+                if correct and graded["xp"] > 0:
+                    award = award_xp(
+                        tenant=enrollment.tenant,
+                        member=enrollment.member,
+                        amount=graded["xp"],
+                        source=XpSource.SLIDE_QUESTION,
+                        source_id=f"{lesson.pk.hex}:{block_id}",
+                        now=now,
+                        active_day=False,
+                    )
+                    answer.xp_awarded = award.awarded
+                    answer.save(update_fields=["xp_awarded"])
+            else:
+                answer.attempts += 1
+                if correct and answer.solved_at is None:
+                    answer.solved_at = now
+                answer.save(update_fields=["attempts", "solved_at"])
+            touch(enrollment)
+
+        result = answer_body(answer, version.doc)
+        result["correct"] = correct
+        result["award"] = award.as_json() if award else None
+        return Response(result)
 
 
 class VoicesView(StaffOnly, APIView):

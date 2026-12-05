@@ -4,7 +4,7 @@ import { BuilderApi, LearningApi } from '@assurance/lms-core';
 import { SlidesLessonComponent } from './slides-lesson.component';
 
 describe('SlidesLessonComponent', () => {
-  const builder = { published: jest.fn() };
+  const builder = { published: jest.fn(), answers: jest.fn(), answer: jest.fn() };
   const learning = { assetUrl: jest.fn() };
 
   async function render() {
@@ -28,6 +28,8 @@ describe('SlidesLessonComponent', () => {
 
   beforeEach(() => {
     builder.published.mockReset();
+    builder.answers.mockReset().mockResolvedValue([]);
+    builder.answer.mockReset();
     learning.assetUrl.mockReset();
   });
 
@@ -72,5 +74,69 @@ describe('SlidesLessonComponent', () => {
     builder.published.mockRejectedValue(new HttpErrorResponse({ status: 404 }));
     const fixture = await render();
     expect(fixture.nativeElement.textContent).toContain("aren't published yet");
+  });
+
+  it('sends answers to the server, holds Next until right, and shows the XP', async () => {
+    builder.published.mockResolvedValue({
+      lessonId: 'l1',
+      version: 1,
+      deck: {
+        format: 1,
+        slides: [
+          {
+            id: 's1',
+            title: 'Quick check',
+            blocks: [
+              {
+                type: 'question',
+                id: 'q1',
+                prompt: 'First step?',
+                choices: [
+                  { id: 'a', text: 'Lock it out' },
+                  { id: 'b', text: 'Open the panel' },
+                ],
+                xp: 15,
+              },
+            ],
+          },
+          { id: 's2', title: 'Done', blocks: [] },
+        ],
+      },
+    });
+    builder.answer.mockResolvedValue({
+      blockId: 'q1',
+      correct: true,
+      firstCorrect: true,
+      solved: true,
+      attempts: 1,
+      xpAwarded: 15,
+      correctChoiceIds: ['a'],
+      explain: 'Isolate energy first.',
+      award: null,
+    });
+    const fixture = await render();
+    const el: HTMLElement = fixture.nativeElement;
+    const button = (text: string) =>
+      Array.from(el.querySelectorAll('button')).find((b) =>
+        b.textContent?.includes(text),
+      ) as HTMLButtonElement;
+    expect(el.textContent).toContain('+15 XP');
+    expect(button('Next').disabled).toBe(true);
+
+    const radio = el.querySelectorAll('input[type=radio]')[0] as HTMLInputElement;
+    radio.dispatchEvent(new Event('change'));
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(button('Check my answer').disabled).toBe(false);
+    button('Check my answer').click();
+    for (let i = 0; i < 3; i++) {
+      await fixture.whenStable();
+      fixture.detectChanges();
+    }
+    expect(builder.answer).toHaveBeenCalledWith('l1', 'q1', ['a']);
+    expect(el.textContent).toContain('Right first time!');
+    expect(el.textContent).toContain('Isolate energy first.');
+    expect(el.textContent).toContain('⭐ 15 XP');
+    expect(button('Next').disabled).toBe(false);
   });
 });

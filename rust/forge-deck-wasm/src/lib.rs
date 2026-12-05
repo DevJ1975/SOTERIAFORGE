@@ -41,3 +41,15 @@ pub fn format_version() -> u32 {
 pub fn voices() -> String {
     forge_deck::voices_json()
 }
+
+/// The deck as learners receive it (no right answers, notes or hidden slides), as JSON.
+#[wasm_bindgen]
+pub fn learner(deck: &str) -> Result<String, JsError> {
+    forge_deck::learner_json(deck).map_err(js)
+}
+
+/// Grade an answer (JSON array of choice ids) to a question, for the editor's preview.
+#[wasm_bindgen]
+pub fn grade(deck: &str, block_id: &str, choice_ids: &str) -> Result<String, JsError> {
+    forge_deck::grade_json(deck, block_id, choice_ids).map_err(js)
+}
