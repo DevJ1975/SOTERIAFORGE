@@ -6897,6 +6897,624 @@
                     }
                 }
             }
+        },
+        "/api/workforce/compliance": {
+            "get": {
+                "operationId": "workforce_compliance_retrieve",
+                "description": "Employees x the courses their positions require, with each cell's state.",
+                "tags": [
+                    "workforce"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Compliance"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/workforce/employees": {
+            "get": {
+                "operationId": "workforce_employees_list",
+                "description": "Reads for tenant staff; writes for tenant admins.",
+                "tags": [
+                    "workforce"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Employee"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/workforce/employees/{member_id}": {
+            "get": {
+                "operationId": "workforce_employees_retrieve",
+                "description": "Reads for tenant staff; writes for tenant admins.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "member_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "workforce"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EmployeeDetail"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "put": {
+                "operationId": "workforce_employees_update",
+                "description": "Set supervisor, hire date and positions; training is queued right away.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "member_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "workforce"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/EmployeeUpdateRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/EmployeeUpdateRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/EmployeeUpdateRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EmployeeDetail"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/workforce/employees/{member_id}/retake/{course_id}": {
+            "post": {
+                "operationId": "workforce_employees_retake_create",
+                "description": "Reopen a finished required course now (early refresher, or after an incident).\nThe finished pass is kept in the employee's completion history.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "course_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "member_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "workforce"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RetakeRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RetakeRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RetakeRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EmployeeDetail"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/workforce/matrix": {
+            "get": {
+                "operationId": "workforce_matrix_retrieve",
+                "description": "Positions x published courses, and which cells are required.",
+                "tags": [
+                    "workforce"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Matrix"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/workforce/my-team": {
+            "get": {
+                "operationId": "workforce_my_team_retrieve",
+                "description": "A supervisor's own printable list of their team's training (any role).",
+                "tags": [
+                    "workforce"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TeamReport"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/workforce/positions": {
+            "get": {
+                "operationId": "workforce_positions_list",
+                "description": "Reads for tenant staff; writes for tenant admins.",
+                "tags": [
+                    "workforce"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Position"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "post": {
+                "operationId": "workforce_positions_create",
+                "description": "Reads for tenant staff; writes for tenant admins.",
+                "tags": [
+                    "workforce"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PositionRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PositionRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PositionRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Position"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/workforce/positions/{position_id}": {
+            "patch": {
+                "operationId": "workforce_positions_partial_update",
+                "description": "Reads for tenant staff; writes for tenant admins.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "position_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "workforce"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedPositionRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedPositionRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedPositionRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Position"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "workforce_positions_destroy",
+                "description": "Reads for tenant staff; writes for tenant admins.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "position_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "workforce"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/workforce/positions/{position_id}/requirements/{course_id}": {
+            "put": {
+                "operationId": "workforce_positions_requirements_update",
+                "description": "Tick (PUT) or untick (DELETE) one matrix cell. Holders are updated right away.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "course_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "position_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "workforce"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RequirementRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RequirementRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RequirementRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Requirement"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "workforce_positions_requirements_destroy",
+                "description": "Tick (PUT) or untick (DELETE) one matrix cell. Holders are updated right away.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "course_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "position_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "workforce"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/workforce/settings": {
+            "get": {
+                "operationId": "workforce_settings_retrieve",
+                "description": "Reads for tenant staff; writes for tenant admins.",
+                "tags": [
+                    "workforce"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MatrixSettings"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "put": {
+                "operationId": "workforce_settings_update",
+                "description": "Reads for tenant staff; writes for tenant admins.",
+                "tags": [
+                    "workforce"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/MatrixSettingsRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/MatrixSettingsRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/MatrixSettingsRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MatrixSettings"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/workforce/team-report": {
+            "get": {
+                "operationId": "workforce_team_report_retrieve",
+                "description": "Admins print any supervisor's list: `?supervisor=<member id>`.",
+                "tags": [
+                    "workforce"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TeamReport"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
         }
     },
     "components": {
@@ -8471,6 +9089,86 @@
                     "progressPct"
                 ]
             },
+            "Compliance": {
+                "type": "object",
+                "properties": {
+                    "courses": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/MatrixCourse"
+                        }
+                    },
+                    "rows": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ComplianceRow"
+                        }
+                    },
+                    "totals": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "integer"
+                        }
+                    }
+                },
+                "required": [
+                    "courses",
+                    "rows",
+                    "totals"
+                ]
+            },
+            "ComplianceCell": {
+                "type": "object",
+                "properties": {
+                    "courseId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "state": {
+                        "type": "string"
+                    },
+                    "dueOn": {
+                        "type": "string",
+                        "format": "date",
+                        "nullable": true
+                    }
+                },
+                "required": [
+                    "courseId",
+                    "dueOn",
+                    "state"
+                ]
+            },
+            "ComplianceRow": {
+                "type": "object",
+                "properties": {
+                    "memberId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "positions": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "cells": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ComplianceCell"
+                        }
+                    }
+                },
+                "required": [
+                    "cells",
+                    "memberId",
+                    "name",
+                    "positions"
+                ]
+            },
             "Configuration": {
                 "type": "object",
                 "properties": {
@@ -8992,6 +9690,102 @@
                     "deck",
                     "revision"
                 ]
+            },
+            "Employee": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "email": {
+                        "type": "string"
+                    },
+                    "role": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string"
+                    },
+                    "supervisorId": {
+                        "type": "string",
+                        "format": "uuid",
+                        "nullable": true
+                    },
+                    "hireDate": {
+                        "type": "string",
+                        "format": "date",
+                        "nullable": true
+                    },
+                    "notifyRoute": {
+                        "$ref": "#/components/schemas/NotifyRouteEnum"
+                    },
+                    "positions": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/PositionHolding"
+                        }
+                    }
+                },
+                "required": [
+                    "email",
+                    "hireDate",
+                    "id",
+                    "name",
+                    "notifyRoute",
+                    "positions",
+                    "role",
+                    "status",
+                    "supervisorId"
+                ]
+            },
+            "EmployeeDetail": {
+                "type": "object",
+                "properties": {
+                    "employee": {
+                        "$ref": "#/components/schemas/Employee"
+                    },
+                    "training": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Training"
+                        }
+                    },
+                    "sync": {
+                        "$ref": "#/components/schemas/SyncResult"
+                    }
+                },
+                "required": [
+                    "employee",
+                    "training"
+                ]
+            },
+            "EmployeeUpdateRequest": {
+                "type": "object",
+                "properties": {
+                    "supervisorId": {
+                        "type": "string",
+                        "format": "uuid",
+                        "nullable": true
+                    },
+                    "hireDate": {
+                        "type": "string",
+                        "format": "date",
+                        "nullable": true
+                    },
+                    "notifyRoute": {
+                        "$ref": "#/components/schemas/NotifyRouteEnum"
+                    },
+                    "positions": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/PositionHoldingRequest"
+                        }
+                    }
+                }
             },
             "EngineEnum": {
                 "enum": [
@@ -10096,6 +10890,108 @@
                     "right"
                 ]
             },
+            "Matrix": {
+                "type": "object",
+                "properties": {
+                    "positions": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Position"
+                        }
+                    },
+                    "courses": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/MatrixCourse"
+                        }
+                    },
+                    "requirements": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Requirement"
+                        }
+                    }
+                },
+                "required": [
+                    "courses",
+                    "positions",
+                    "requirements"
+                ]
+            },
+            "MatrixCourse": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "title": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "id",
+                    "title"
+                ]
+            },
+            "MatrixSettings": {
+                "type": "object",
+                "properties": {
+                    "notifyEmployee": {
+                        "type": "boolean"
+                    },
+                    "notifySupervisor": {
+                        "$ref": "#/components/schemas/NotifySupervisorEnum"
+                    },
+                    "adminDigest": {
+                        "type": "boolean"
+                    },
+                    "remindDaysBefore": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer",
+                            "maximum": 90,
+                            "minimum": 1
+                        },
+                        "maxItems": 5
+                    }
+                },
+                "required": [
+                    "adminDigest",
+                    "notifyEmployee",
+                    "notifySupervisor",
+                    "remindDaysBefore"
+                ]
+            },
+            "MatrixSettingsRequest": {
+                "type": "object",
+                "properties": {
+                    "notifyEmployee": {
+                        "type": "boolean"
+                    },
+                    "notifySupervisor": {
+                        "$ref": "#/components/schemas/NotifySupervisorEnum"
+                    },
+                    "adminDigest": {
+                        "type": "boolean"
+                    },
+                    "remindDaysBefore": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer",
+                            "maximum": 90,
+                            "minimum": 1
+                        },
+                        "maxItems": 5
+                    }
+                },
+                "required": [
+                    "adminDigest",
+                    "notifyEmployee",
+                    "notifySupervisor",
+                    "remindDaysBefore"
+                ]
+            },
             "Me": {
                 "type": "object",
                 "properties": {
@@ -10384,10 +11280,11 @@
                     "games",
                     "ai_coach",
                     "course_builder",
-                    "practical"
+                    "practical",
+                    "training_matrix"
                 ],
                 "type": "string",
-                "description": "* `courses` - courses\n* `virtual_classroom` - virtual_classroom\n* `gamification` - gamification\n* `arcade` - arcade\n* `games` - games\n* `ai_coach` - ai_coach\n* `course_builder` - course_builder\n* `practical` - practical"
+                "description": "* `courses` - courses\n* `virtual_classroom` - virtual_classroom\n* `gamification` - gamification\n* `arcade` - arcade\n* `games` - games\n* `ai_coach` - ai_coach\n* `course_builder` - course_builder\n* `practical` - practical\n* `training_matrix` - training_matrix"
             },
             "MyCrew": {
                 "type": "object",
@@ -10525,6 +11422,25 @@
                     "moduleTitle",
                     "title"
                 ]
+            },
+            "NotifyRouteEnum": {
+                "enum": [
+                    "auto",
+                    "employee",
+                    "supervisor",
+                    "both"
+                ],
+                "type": "string",
+                "description": "* `auto` - auto\n* `employee` - employee\n* `supervisor` - supervisor\n* `both` - both"
+            },
+            "NotifySupervisorEnum": {
+                "enum": [
+                    "always",
+                    "overdue",
+                    "never"
+                ],
+                "type": "string",
+                "description": "* `always` - always\n* `overdue` - overdue\n* `never` - never"
             },
             "NullEnum": {
                 "enum": [
@@ -11111,6 +12027,27 @@
                     }
                 }
             },
+            "PatchedPositionRequest": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                    },
+                    "code": {
+                        "type": "string",
+                        "maxLength": 40
+                    },
+                    "description": {
+                        "type": "string",
+                        "maxLength": 500
+                    },
+                    "active": {
+                        "type": "boolean"
+                    }
+                }
+            },
             "PatchedProgramAdminRequest": {
                 "type": "object",
                 "properties": {
@@ -11359,6 +12296,102 @@
                     "generatedAt",
                     "tenants",
                     "totals"
+                ]
+            },
+            "Position": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "readOnly": true
+                    },
+                    "name": {
+                        "type": "string",
+                        "maxLength": 120
+                    },
+                    "code": {
+                        "type": "string",
+                        "maxLength": 40
+                    },
+                    "description": {
+                        "type": "string",
+                        "maxLength": 500
+                    },
+                    "active": {
+                        "type": "boolean"
+                    },
+                    "holders": {
+                        "type": "integer",
+                        "readOnly": true,
+                        "default": 0
+                    }
+                },
+                "required": [
+                    "active",
+                    "code",
+                    "description",
+                    "holders",
+                    "id",
+                    "name"
+                ]
+            },
+            "PositionHolding": {
+                "type": "object",
+                "properties": {
+                    "positionId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "startsOn": {
+                        "type": "string",
+                        "format": "date"
+                    }
+                },
+                "required": [
+                    "positionId",
+                    "startsOn"
+                ]
+            },
+            "PositionHoldingRequest": {
+                "type": "object",
+                "properties": {
+                    "positionId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "startsOn": {
+                        "type": "string",
+                        "format": "date"
+                    }
+                },
+                "required": [
+                    "positionId",
+                    "startsOn"
+                ]
+            },
+            "PositionRequest": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                    },
+                    "code": {
+                        "type": "string",
+                        "maxLength": 40
+                    },
+                    "description": {
+                        "type": "string",
+                        "maxLength": 500
+                    },
+                    "active": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "name"
                 ]
             },
             "PracticalResultEnum": {
@@ -12188,6 +13221,76 @@
                 "type": "string",
                 "description": "* `confirmed` - Confirmed\n* `cancelled` - Cancelled"
             },
+            "Requirement": {
+                "type": "object",
+                "properties": {
+                    "positionId": {
+                        "type": "string",
+                        "format": "uuid",
+                        "readOnly": true
+                    },
+                    "courseId": {
+                        "type": "string",
+                        "format": "uuid",
+                        "readOnly": true
+                    },
+                    "onboarding": {
+                        "type": "boolean"
+                    },
+                    "startOffsetDays": {
+                        "type": "integer",
+                        "maximum": 3650,
+                        "minimum": 0,
+                        "default": 0
+                    },
+                    "dueWithinDays": {
+                        "type": "integer",
+                        "maximum": 3650,
+                        "minimum": 0,
+                        "nullable": true
+                    },
+                    "refresherMonths": {
+                        "type": "integer",
+                        "maximum": 120,
+                        "minimum": 1,
+                        "nullable": true
+                    }
+                },
+                "required": [
+                    "courseId",
+                    "dueWithinDays",
+                    "onboarding",
+                    "positionId",
+                    "refresherMonths",
+                    "startOffsetDays"
+                ]
+            },
+            "RequirementRequest": {
+                "type": "object",
+                "properties": {
+                    "onboarding": {
+                        "type": "boolean"
+                    },
+                    "startOffsetDays": {
+                        "type": "integer",
+                        "maximum": 3650,
+                        "minimum": 0,
+                        "default": 0
+                    },
+                    "dueWithinDays": {
+                        "type": "integer",
+                        "maximum": 3650,
+                        "minimum": 0,
+                        "nullable": true
+                    },
+                    "refresherMonths": {
+                        "type": "integer",
+                        "maximum": 120,
+                        "minimum": 1,
+                        "nullable": true
+                    }
+                }
+            },
             "RespondRequest": {
                 "type": "object",
                 "properties": {
@@ -12236,6 +13339,17 @@
                 "required": [
                     "questionId"
                 ]
+            },
+            "RetakeRequest": {
+                "type": "object",
+                "properties": {
+                    "dueWithinDays": {
+                        "type": "integer",
+                        "maximum": 365,
+                        "minimum": 1,
+                        "default": 30
+                    }
+                }
             },
             "ReviewCitation": {
                 "type": "object",
@@ -13038,6 +14152,135 @@
                     "words"
                 ]
             },
+            "SyncResult": {
+                "type": "object",
+                "properties": {
+                    "enrolled": {
+                        "type": "integer"
+                    },
+                    "scheduled": {
+                        "type": "integer"
+                    },
+                    "withdrawn": {
+                        "type": "integer"
+                    },
+                    "reopened": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "enrolled",
+                    "reopened",
+                    "scheduled",
+                    "withdrawn"
+                ]
+            },
+            "TeamItem": {
+                "type": "object",
+                "properties": {
+                    "courseTitle": {
+                        "type": "string"
+                    },
+                    "onboarding": {
+                        "type": "boolean"
+                    },
+                    "state": {
+                        "type": "string"
+                    },
+                    "availableOn": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "dueOn": {
+                        "type": "string",
+                        "format": "date",
+                        "nullable": true
+                    },
+                    "expiresOn": {
+                        "type": "string",
+                        "format": "date",
+                        "nullable": true
+                    },
+                    "progressPct": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "availableOn",
+                    "courseTitle",
+                    "dueOn",
+                    "expiresOn",
+                    "onboarding",
+                    "progressPct",
+                    "state"
+                ]
+            },
+            "TeamMember": {
+                "type": "object",
+                "properties": {
+                    "memberId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "username": {
+                        "type": "string"
+                    },
+                    "positions": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "items": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/TeamItem"
+                        }
+                    }
+                },
+                "required": [
+                    "items",
+                    "memberId",
+                    "name",
+                    "positions",
+                    "username"
+                ]
+            },
+            "TeamReport": {
+                "type": "object",
+                "properties": {
+                    "supervisorId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "supervisorName": {
+                        "type": "string"
+                    },
+                    "organization": {
+                        "type": "string"
+                    },
+                    "generatedOn": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "members": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/TeamMember"
+                        }
+                    }
+                },
+                "required": [
+                    "generatedOn",
+                    "members",
+                    "organization",
+                    "supervisorId",
+                    "supervisorName"
+                ]
+            },
             "Tenant": {
                 "type": "object",
                 "properties": {
@@ -13245,6 +14488,64 @@
                 "required": [
                     "access",
                     "expiresIn"
+                ]
+            },
+            "Training": {
+                "type": "object",
+                "properties": {
+                    "courseId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "courseTitle": {
+                        "type": "string"
+                    },
+                    "positionId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "positionName": {
+                        "type": "string"
+                    },
+                    "onboarding": {
+                        "type": "boolean"
+                    },
+                    "availableOn": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "dueOn": {
+                        "type": "string",
+                        "format": "date",
+                        "nullable": true
+                    },
+                    "expiresOn": {
+                        "type": "string",
+                        "format": "date",
+                        "nullable": true
+                    },
+                    "progressPct": {
+                        "type": "integer"
+                    },
+                    "state": {
+                        "type": "string"
+                    },
+                    "cycle": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "availableOn",
+                    "courseId",
+                    "courseTitle",
+                    "cycle",
+                    "dueOn",
+                    "expiresOn",
+                    "onboarding",
+                    "positionId",
+                    "positionName",
+                    "progressPct",
+                    "state"
                 ]
             },
             "TruckTypeEnum": {
