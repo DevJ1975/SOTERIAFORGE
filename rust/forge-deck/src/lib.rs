@@ -15,6 +15,7 @@
 //!
 //! Video is never uploaded to the platform: a video block holds a Vimeo (or YouTube) link.
 
+mod answer;
 mod check;
 mod deck;
 mod spelling;
@@ -23,8 +24,12 @@ mod voices;
 
 use std::fmt;
 
+pub use answer::{grade, grade_json, learner_deck, learner_json, Grade};
 pub use check::{check, CheckContext, Issue, Severity};
-pub use deck::{is_hex_color, Background, Block, Deck, Layout, Narration, Slide, Tone, Transition};
+pub use deck::{
+    is_hex_color, Background, Block, Choice, Deck, Layout, Narration, Slide, Tone, Transition,
+    DEFAULT_QUESTION_XP,
+};
 pub use spelling::misspelled;
 pub use video::{video_host, VideoHost};
 pub use voices::{builtin_voice, is_known_voice, Gender, Voice, DEFAULT_VOICE, VOICES};
@@ -41,6 +46,8 @@ pub const MAX_TITLE_CHARS: usize = 200;
 pub const MAX_TEXT_CHARS: usize = 4_000;
 pub const MAX_SCRIPT_CHARS: usize = 5_000;
 pub const MAX_ID_CHARS: usize = 64;
+pub const MAX_CHOICES: usize = 6;
+pub const MAX_QUESTION_XP: u32 = 100;
 
 /// Words a learner reads per minute, for [`stats`].
 pub const READING_WPM: usize = 200;
@@ -142,7 +149,7 @@ pub fn stats(deck: &Deck) -> Stats {
         }
         for block in &slide.blocks {
             match block {
-                Block::Check { .. } => s.questions += 1,
+                Block::Check { .. } | Block::Question { .. } => s.questions += 1,
                 Block::Video { .. } => s.videos += 1,
                 Block::Picture { .. } => s.pictures += 1,
                 _ => {}

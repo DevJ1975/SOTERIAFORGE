@@ -1,4 +1,12 @@
-import type { Background, Block, BlockType, Deck, Slide, Transition } from './builder-api';
+import type {
+  Background,
+  Block,
+  BlockType,
+  Deck,
+  QuestionBlock,
+  Slide,
+  Transition,
+} from './builder-api';
 
 /**
  * Pure, immutable edits on a deck for the slide editor. Every function returns a new
@@ -8,6 +16,9 @@ import type { Background, Block, BlockType, Deck, Slide, Transition } from './bu
 export const DECK_FORMAT = 1;
 export const MAX_SLIDES = 200;
 export const MAX_BLOCKS_PER_SLIDE = 20;
+export const MAX_CHOICES = 6;
+export const DEFAULT_QUESTION_XP = 10;
+export const MAX_QUESTION_XP = 100;
 
 /** A short random id, valid for the deck format (letters, digits, `-`). */
 export function newId(prefix: string): string {
@@ -43,7 +54,61 @@ export function newBlock(type: BlockType): Block {
       return { type, id, gameId: '' };
     case 'acknowledge':
       return { type, id, text: 'I understand and will follow this.' };
+    case 'question':
+      return {
+        type,
+        id,
+        prompt: '',
+        choices: [
+          { id: newId('c'), text: '' },
+          { id: newId('c'), text: '' },
+        ],
+        correct: [],
+        xp: DEFAULT_QUESTION_XP,
+      };
   }
+}
+
+// --- Questions ----------------------------------------------------------------
+
+export function addChoice(q: QuestionBlock): QuestionBlock {
+  if (q.choices.length >= MAX_CHOICES) return q;
+  return { ...q, choices: [...q.choices, { id: newId('c'), text: '' }] };
+}
+
+export function removeChoice(q: QuestionBlock, choiceId: string): QuestionBlock {
+  if (q.choices.length <= 2) return q;
+  return {
+    ...q,
+    choices: q.choices.filter((c) => c.id !== choiceId),
+    correct: (q.correct ?? []).filter((id) => id !== choiceId),
+  };
+}
+
+export function setChoiceText(q: QuestionBlock, choiceId: string, text: string): QuestionBlock {
+  return { ...q, choices: q.choices.map((c) => (c.id === choiceId ? { ...c, text } : c)) };
+}
+
+/** Tick or untick a right answer. With one right answer, ticking one unticks the rest. */
+export function toggleCorrect(q: QuestionBlock, choiceId: string): QuestionBlock {
+  const now = q.correct ?? [];
+  if (!q.multiple) return { ...q, correct: now.includes(choiceId) ? [] : [choiceId] };
+  const correct = now.includes(choiceId)
+    ? now.filter((id) => id !== choiceId)
+    : q.choices.map((c) => c.id).filter((id) => id === choiceId || now.includes(id));
+  return { ...q, correct };
+}
+
+/** Switch "choose all that apply". Going back to one answer keeps the first ticked. */
+export function setMultiple(q: QuestionBlock, multiple: boolean): QuestionBlock {
+  const correct = multiple ? (q.correct ?? []) : (q.correct ?? []).slice(0, 1);
+  return { ...q, multiple: multiple || undefined, correct };
+}
+
+/** Grade in the browser, for the editor's preview only (learners are graded by the server). */
+export function gradeLocally(q: QuestionBlock, chosen: readonly string[]): boolean {
+  const right = new Set(q.correct ?? []);
+  return right.size > 0 && chosen.length === right.size && chosen.every((id) => right.has(id));
 }
 
 /** Decks are plain JSON, so a JSON copy is a deep copy. */

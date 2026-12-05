@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { type Block, type Slide, textColorOn } from '@assurance/lms-core';
+import { type Block, type Slide, type SlideAnswer, textColorOn } from '@assurance/lms-core';
+import { SlideQuestionComponent, type SlideGrader } from './slide-question.component';
 import { VideoPlayerComponent } from './video-player.component';
 
 /**
@@ -14,7 +15,7 @@ import { VideoPlayerComponent } from './video-player.component';
 @Component({
   selector: 'assurance-slide-view',
   standalone: true,
-  imports: [VideoPlayerComponent],
+  imports: [VideoPlayerComponent, SlideQuestionComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <article
@@ -100,6 +101,15 @@ import { VideoPlayerComponent } from './video-player.component';
                 }
                 @case ('game') {
                   <div class="slide__placeholder">🎮 {{ gameLabel()(b.gameId) }}</div>
+                }
+                @case ('question') {
+                  <assurance-slide-question
+                    [question]="b"
+                    [editable]="editable()"
+                    [state]="answers().get(b.id) ?? null"
+                    [grader]="grader()"
+                    (answered)="answered.emit($event)"
+                  />
                 }
                 @case ('acknowledge') {
                   <label class="slide__ack">
@@ -268,7 +278,12 @@ export class SlideViewComponent {
     id ? 'Question' : 'Pick a question',
   );
   readonly gameLabel = input<(id: string) => string>((id) => (id ? 'Game' : 'Pick a game'));
+  /** The learner's answers so far, by question block id. */
+  readonly answers = input<ReadonlyMap<string, SlideAnswer>>(new Map());
+  /** Grades question answers; none means the preview grades in the browser. */
+  readonly grader = input<SlideGrader | null>(null);
   readonly blockSelected = output<string>();
+  readonly answered = output<SlideAnswer>();
 
   protected readonly bgColor = computed(() => {
     const bg = this.slide().background;
