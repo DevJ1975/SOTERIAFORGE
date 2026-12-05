@@ -168,6 +168,10 @@ class LessonProgress(models.Model):
     runtime = models.JSONField(default=dict, blank=True)
     score = models.PositiveSmallIntegerField(null=True, blank=True)
     completed_at = models.DateTimeField(null=True, blank=True)
+    # What the learner app's offline queue reported, combined by `forge_sync.merge`
+    # (rust/forge-sync): furthest percent, first completion time on the device, and
+    # where the learner left off. Times are the device's, in ms since the epoch.
+    sync_state = models.JSONField(default=dict, blank=True)
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
@@ -177,3 +181,31 @@ class LessonProgress(models.Model):
 
     def __str__(self) -> str:
         return f"{self.enrollment_id} {self.lesson_id}"
+
+
+class SyncReceipt(models.Model):
+    """One offline queue item the server has applied (`POST /api/sync/batch`).
+
+    The id comes from the device, so a resend of the same item is recognised and never
+    counts twice. `recorded_at` is when it happened by the device's clock; `received_at`
+    when it reached us. Flags (e.g. "stale") mark items an admin may want to review.
+    """
+
+    tenant = models.ForeignKey("tenants.Tenant", on_delete=models.PROTECT)
+    member = models.ForeignKey(
+        "accounts.Member", on_delete=models.CASCADE, related_name="sync_receipts"
+    )
+    item_id = models.UUIDField()
+    kind = models.CharField(max_length=20)
+    lesson = models.ForeignKey(Lesson, on_delete=models.CASCADE, related_name="+")
+    recorded_at = models.DateTimeField()
+    received_at = models.DateTimeField(auto_now_add=True)
+    flags = models.JSONField(default=list, blank=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["member", "item_id"], name="sync_receipt_unique")
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.kind} {self.item_id}"

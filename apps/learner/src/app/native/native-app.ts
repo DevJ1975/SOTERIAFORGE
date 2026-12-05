@@ -2,8 +2,10 @@ import { type EnvironmentProviders, makeEnvironmentProviders } from '@angular/co
 import { Capacitor } from '@capacitor/core';
 import { SecureStoragePlugin } from 'capacitor-secure-storage-plugin';
 import { NATIVE_TOKEN_VAULT, type TokenVault } from '@assurance/auth';
+import { SYNC_KEY_STORE, type SyncKeyStore, WebSyncKeyStore, keyFrom } from '../sync/forge-sync';
 
 const REFRESH_KEY = 'forge.refresh';
+const SYNC_KEY = 'forge.syncKey';
 
 /**
  * The refresh token in the iOS Keychain (Android Keystore later). Only this app can
@@ -48,12 +50,37 @@ export function memoryTokenVault(): TokenVault {
   };
 }
 
+/** The offline queue's sealing key, kept in the Keychain next to the refresh token. */
+export function keychainSyncKeyStore(): SyncKeyStore {
+  let cached: Promise<Uint8Array> | null = null;
+  return {
+    key: () =>
+      (cached ??= keyFrom(
+        async () => {
+          try {
+            return (await SecureStoragePlugin.get({ key: SYNC_KEY })).value || null;
+          } catch {
+            return null; // first run
+          }
+        },
+        async (value) => {
+          await SecureStoragePlugin.set({ key: SYNC_KEY, value });
+        },
+      )),
+  };
+}
+
 /** Providers for the iPhone / iPad build (see `environment.native.ts`). */
 export function provideNativeApp(): EnvironmentProviders {
   return makeEnvironmentProviders([
     {
       provide: NATIVE_TOKEN_VAULT,
       useFactory: () => (Capacitor.isNativePlatform() ? keychainTokenVault : memoryTokenVault()),
+    },
+    {
+      provide: SYNC_KEY_STORE,
+      useFactory: () =>
+        Capacitor.isNativePlatform() ? keychainSyncKeyStore() : new WebSyncKeyStore(),
     },
   ]);
 }

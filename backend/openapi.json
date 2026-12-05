@@ -7408,6 +7408,52 @@
                 }
             }
         },
+        "/api/sync/batch": {
+            "post": {
+                "operationId": "sync_batch_create",
+                "description": "Apply a batch of the learner's offline work and say what happened to each item.",
+                "tags": [
+                    "sync"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SyncBatchRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SyncBatchRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SyncBatchRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SyncBatchResponse"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/tenant-modules": {
             "get": {
                 "operationId": "tenant_modules_list",
@@ -14302,6 +14348,75 @@
                     "visibleSlides",
                     "words"
                 ]
+            },
+            "SyncBatchRequest": {
+                "type": "object",
+                "properties": {
+                    "items": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": {}
+                        }
+                    }
+                },
+                "required": [
+                    "items"
+                ]
+            },
+            "SyncBatchResponse": {
+                "type": "object",
+                "properties": {
+                    "protocol": {
+                        "type": "integer"
+                    },
+                    "results": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/SyncResult"
+                        }
+                    }
+                },
+                "required": [
+                    "protocol",
+                    "results"
+                ]
+            },
+            "SyncResult": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "$ref": "#/components/schemas/SyncResultStatusEnum"
+                    },
+                    "code": {
+                        "type": "string"
+                    },
+                    "message": {
+                        "type": "string"
+                    },
+                    "flags": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "required": [
+                    "id",
+                    "status"
+                ]
+            },
+            "SyncResultStatusEnum": {
+                "enum": [
+                    "accept",
+                    "duplicate",
+                    "reject"
+                ],
+                "type": "string",
+                "description": "* `accept` - accept\n* `duplicate` - duplicate\n* `reject` - reject"
             },
             "Tenant": {
                 "type": "object",

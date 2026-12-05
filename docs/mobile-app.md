@@ -56,6 +56,16 @@ To point the app at staging, change `apiBaseUrl` in
 Try the flow in a desktop browser without Xcode: `npx nx serve learner -c native`
 (the refresh token is then kept in memory only).
 
+## Offline sync queue
+
+`SyncQueue` (`apps/learner/src/app/sync/`) records completions, progress and bookmarks
+made offline, sealed in IndexedDB, and sends them to `POST /api/sync/batch` when a
+connection is back. Its rules are the Rust crate `rust/forge-sync`, compiled to
+WebAssembly for the app and to a Python wheel for the API, so both sides decide the
+same way (see `rust/README.md`). The endpoint answers 503 until the API image ships
+the `forge_sync` wheel; the queue then just waits. "Mark as complete" still uses
+`CompletionOutbox` until that wheel is live, then moves to `SyncQueue`.
+
 ## Not done yet (next phases)
 
 - Face ID unlock of the saved session; iPad two-column layout and iPhone tab bar.
@@ -63,5 +73,5 @@ Try the flow in a desktop browser without Xcode: `npx nx serve learner -c native
   the next launch.
 - Shared-device mode (Tenant ID setup, admin approval, crew PIN lock screen, auto
   sign-out) — needs PR 29.
-- Offline downloads, offline quizzes and the sync queue; push reminders; App Store
+- Offline downloads, offline quizzes, moving `CompletionOutbox` onto `SyncQueue`; push reminders; App Store
   submission (needs the Apple Developer account and final privacy and terms pages).

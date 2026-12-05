@@ -37,6 +37,27 @@ Build the Python module for local tests:
 then `uv pip install` the wheel. Without it the builder API answers 503 and its tests
 are skipped. Like `forge_sim`, it is not in the API image yet.
 
+## forge-sync: the offline queue's rules
+
+One crate for the learner app's offline queue, used on the device and on the server:
+
+| Crate             | What                                                   | Used by                                     |
+| ----------------- | ------------------------------------------------------ | ------------------------------------------- |
+| `forge-sync`      | Item format, checks, dedupe, merge, sealing (AES-GCM)  | The two crates below                        |
+| `forge-sync-py`   | Python module `forge_sync`: `plan_batch`, `merge`      | `POST /api/sync/batch` (`learning/sync.py`) |
+| `forge-sync-wasm` | `seal`, `open`, `compact`, `retryDelayMs`, `planBatch` | `SyncQueue` in the learner app              |
+
+- Every item has a UUID; the server keeps a `SyncReceipt` per (learner, id), so a
+  resend is answered `duplicate` and never applied twice.
+- Merge keeps the furthest progress, the earliest completion and the latest bookmark,
+  in any order and any number of times (tested in `forge-sync/tests/sync.rs`).
+- Items are sealed on the device with a 32-byte key (Keychain on iPhone / iPad), the
+  learner's uid bound in, so another learner on a shared iPad can't open them.
+
+Rebuild the app's copy after a change: `scripts/build-forge-sync-wasm.sh` (needs the
+`wasm32-unknown-unknown` target and `wasm-bindgen-cli` 0.2.130). Without the Python
+wheel the endpoint answers 503 and the app keeps its queue.
+
 ## What it does today
 
 Rules version 2. Two scenario formats:
@@ -111,9 +132,9 @@ A replay must give the same answer on a phone, in a browser and on the server.
 
 ## Shipping the wheels
 
-The API image installs `forge_sim` and `forge_deck` from a GitHub release, pinned by
+The API image installs `forge_sim`, `forge_deck` and `forge_sync` from a GitHub release, pinned by
 SHA-256 in `backend/rust-wheels.lock` (`backend/install_rust_wheels.py`). To ship a
-change to either crate: bump `version` in `rust/Cargo.toml`, merge, then create a
+change to any of them: bump `version` in `rust/Cargo.toml`, merge, then create a
 release with the tag `rust-wheels-v<version>` on GitHub's Releases page (or push the
-tag). The `rust wheels release` workflow attaches both wheels and `SHA256SUMS`; copy
+tag). The `rust wheels release` workflow attaches the wheels and `SHA256SUMS`; copy
 those lines into the lock in a pull request.

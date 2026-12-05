@@ -14,6 +14,7 @@ export default [
       '**/staticfiles',
       // Capacitor's copy of the built app inside the iOS project (gitignored).
       '**/ios/App/App/public',
+      'apps/learner/src/app/sync/wasm/**',
     ],
   },
   {

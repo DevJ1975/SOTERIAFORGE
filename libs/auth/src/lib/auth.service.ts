@@ -17,6 +17,7 @@ const OFFLINE_IDB_DATABASES = [
   'assurance.quiz-outbox',
   'assurance.quiz-drafts',
   'assurance.completion-outbox',
+  'assurance.sync-queue',
   'assurance.downloads',
 ] as const;
 
