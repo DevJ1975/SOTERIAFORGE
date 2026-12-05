@@ -261,7 +261,7 @@ export class SortBoardComponent implements OnInit {
   protected readonly configError = signal<string | null>(null);
   protected readonly announce = signal('');
   /** cardId -> bucketId; '' is the tray. */
-  protected readonly placement = signal<Record<string, string>>({});
+  protected readonly placement = signal<ReadonlyMap<string, string>>(new Map());
   protected readonly picked = signal<string | null>(null);
   /** The zone a card is being dragged over ('' is the tray). */
   protected readonly over = signal<string | null>(null);
@@ -270,7 +270,7 @@ export class SortBoardComponent implements OnInit {
 
   protected readonly allPlaced = computed(() => {
     const p = this.placement();
-    return this.config().cards.every((c) => !!p[c.id]);
+    return this.config().cards.every((c) => !!p.get(c.id));
   });
 
   ngOnInit(): void {
@@ -281,12 +281,12 @@ export class SortBoardComponent implements OnInit {
       return;
     }
     this.sfx.preload(['select', 'correct', 'incorrect', 'lesson-complete']);
-    this.placement.set(Object.fromEntries(cfg.cards.map((c) => [c.id, ''])));
+    this.placement.set(new Map(cfg.cards.map((c) => [c.id, ''])));
   }
 
   protected cardsIn(bucketId: string): CardAsset[] {
     const p = this.placement();
-    return this.config().cards.filter((c) => (p[c.id] ?? '') === bucketId);
+    return this.config().cards.filter((c) => (p.get(c.id) ?? '') === bucketId);
   }
 
   protected bucketLabel(label: string): string {
@@ -295,7 +295,7 @@ export class SortBoardComponent implements OnInit {
   }
 
   protected isRight(cardId: string): boolean {
-    const bucket = this.config().buckets.find((b) => b.id === this.placement()[cardId]);
+    const bucket = this.config().buckets.find((b) => b.id === this.placement().get(cardId));
     return !!bucket?.correctCardIds.includes(cardId);
   }
 
@@ -335,10 +335,10 @@ export class SortBoardComponent implements OnInit {
     const cfg = this.config();
     const card = cfg.cards.find((c) => c.id === cardId);
     if (!card || this.done()) return;
-    this.placement.set({ ...this.placement(), [cardId]: bucketId });
+    this.placement.set(new Map(this.placement()).set(card.id, bucketId));
     this.picked.set(null);
     const bucket = cfg.buckets.find((b) => b.id === bucketId);
-    const left = cfg.cards.length - cfg.cards.filter((c) => !!this.placement()[c.id]).length;
+    const left = cfg.cards.length - cfg.cards.filter((c) => !!this.placement().get(c.id)).length;
     this.announce.set(
       `${card.label} ${bucket ? 'placed in ' + bucket.label : 'returned to the tray'}. ` +
         (left > 0 ? `${left} left.` : 'All placed. Check your answers.'),
