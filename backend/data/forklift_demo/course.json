@@ -373,64 +373,64 @@
           {
             "id": "forks",
             "label": "Forks and carriage",
-            "x": 12,
-            "y": 80,
+            "x": 16,
+            "y": 82,
             "finding": "Both forks are straight, with no cracks at the heels. The carriage is sound.",
             "defect": false
           },
           {
             "id": "chains",
             "label": "Lift chains and mast",
-            "x": 30,
-            "y": 40,
+            "x": 36,
+            "y": 22,
             "finding": "The right lift chain is slack and hangs lower than the left.",
             "defect": true
           },
           {
             "id": "tires",
             "label": "Tires and wheels",
-            "x": 40,
-            "y": 82,
+            "x": 42,
+            "y": 76,
             "finding": "Tread is even. No cuts or missing chunks. Lug nuts are tight.",
             "defect": false
           },
           {
             "id": "horn",
             "label": "Horn",
-            "x": 50,
-            "y": 42,
+            "x": 53,
+            "y": 34,
             "finding": "You press the horn. It sounds loud and clear.",
             "defect": false
           },
           {
             "id": "lights",
             "label": "Lights and beacon",
-            "x": 58,
-            "y": 10,
+            "x": 77,
+            "y": 5,
             "finding": "Work lights come on. The beacon flashes.",
             "defect": false
           },
           {
             "id": "hoses",
             "label": "Hydraulic hoses",
-            "x": 32,
-            "y": 62,
+            "x": 37,
+            "y": 54,
             "finding": "Fluid is dripping from a fitting at the tilt cylinder. There is a small puddle on the floor.",
             "defect": true
           },
           {
             "id": "brakes",
             "label": "Brakes and parking brake",
-            "x": 55,
-            "y": 66,
+            "x": 50,
+            "y": 58,
             "finding": "The pedal is firm. The parking brake holds the truck on the test ramp.",
             "defect": false
           },
           {
             "id": "belt",
             "label": "Seat belt and overhead guard",
-            "x": 64,
-            "y": 38,
+            "x": 67,
+            "y": 44,
             "finding": "The belt latches and holds. The overhead guard has no cracks or bends.",
             "defect": false
           }
