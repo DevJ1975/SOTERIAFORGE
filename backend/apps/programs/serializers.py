@@ -191,4 +191,4 @@ class AttendeeSerializer(serializers.Serializer):
 class AttendeeResultSerializer(serializers.Serializer):
     member = MemberSerializer()
     pin = serializers.CharField(required=False)
-    inviteLink = serializers.CharField(required=False)
+    invited = serializers.BooleanField(required=False)

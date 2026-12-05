@@ -160,6 +160,18 @@ describe('AuthService', () => {
     expect(calls.filter((c) => c.url.endsWith('/api/auth/refresh'))).toHaveLength(2);
   });
 
+  it('retries a refresh another tab beat it to instead of signing out', async () => {
+    replies = {
+      '/api/auth/refresh': [{ status: 409 }, { body: { access: 'tok-b', expiresIn: 900 } }],
+      '/api/me': { body: ME },
+    };
+    const auth = service();
+    await auth.ready();
+    expect(auth.isAuthenticated()).toBe(true);
+    expect(await auth.getAccessToken()).toBe('tok-b');
+    expect(calls.filter((c) => c.url.endsWith('/api/auth/refresh'))).toHaveLength(2);
+  });
+
   it('sign-out revokes server-side, clears state, and never throws offline', async () => {
     replies = signInReplies();
     const auth = service();

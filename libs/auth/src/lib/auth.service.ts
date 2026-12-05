@@ -51,6 +51,9 @@ interface TokenResponse {
   expiresIn: number;
 }
 
+/** Pause before retrying a refresh another tab beat us to (API answers 409). */
+const REFRESH_RETRY_MS = 250;
+
 /**
  * Sign-in against the Forge API (Django): email + password, a short-lived access
  * token held in memory, and a refresh token the API keeps in an HttpOnly cookie
@@ -254,7 +257,13 @@ export class AuthService {
     // cookie on every use, so parallel refreshes would trip reuse detection).
     this.refreshing ??= (async () => {
       try {
-        const res = await this.call('/api/auth/refresh', {});
+        let res = await this.call('/api/auth/refresh', {});
+        if (res.status === 409) {
+          // Another tab rotated the cookie a moment ago; the browser now holds the
+          // replacement, so try once more with it instead of signing out.
+          await new Promise((resolve) => setTimeout(resolve, REFRESH_RETRY_MS));
+          res = await this.call('/api/auth/refresh', {});
+        }
         if (!res.ok) {
           this.clearSession();
           return null;

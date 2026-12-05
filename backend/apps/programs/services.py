@@ -228,8 +228,9 @@ def add_attendee(
 ) -> dict:
     """A company coordinator seats one employee.
 
-    With an email the employee gets an invite to set a password (or, if they already
-    have an academy account, is seated straight away). Without one they get a
+    With an email the employee is emailed an invite to set a password (or, if they
+    already have an academy account, is seated straight away); the coordinator never
+    sees the invite link. Without one they get a
     username and 4-digit PIN, returned here for the coordinator to hand over.
     """
     if registration.contact_id != coordinator.pk:
@@ -249,7 +250,9 @@ def add_attendee(
                 coordinator, tenant, email=email, role=Role.LEARNER, display_name=display_name
             )
             transaction.on_commit(lambda: member_services.send_invite(member, raw))
-            result["inviteLink"] = member_services.invite_link(member, raw)
+            # The link goes only to the attendee's inbox. Handing it to the
+            # coordinator would let them set the password on someone else's email.
+            result["invited"] = True
     else:
         member, raw_pin = member_services.add_pin_member(
             coordinator, tenant, display_name=display_name, username=username, pin=pin

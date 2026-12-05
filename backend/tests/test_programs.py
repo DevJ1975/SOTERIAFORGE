@@ -183,7 +183,10 @@ def test_company_books_seats_and_seats_field_employees_with_pins(offering, cours
         {"displayName": "Kim Park", "email": "kim@builders.example"},
         format="json",
     )
-    assert emailed.status_code == 201 and "accept-invite" in emailed.data["inviteLink"]
+    assert emailed.status_code == 201 and emailed.data["invited"] is True
+    # The invite link is emailed to Kim only, never shown to the coordinator.
+    assert "inviteLink" not in emailed.data
+    assert "accept-invite" not in str(emailed.data)
 
     # Company employees share their own crew, apart from individual sign-ups.
     crews = set(

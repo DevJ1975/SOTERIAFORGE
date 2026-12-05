@@ -717,6 +717,9 @@
                             }
                         },
                         "description": ""
+                    },
+                    "409": {
+                        "description": "No response body"
                     }
                 }
             }
@@ -7259,8 +7262,8 @@
                     "pin": {
                         "type": "string"
                     },
-                    "inviteLink": {
-                        "type": "string"
+                    "invited": {
+                        "type": "boolean"
                     }
                 },
                 "required": [
