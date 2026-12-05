@@ -1,12 +1,15 @@
 """Django-issued sign-in: login, refresh rotation, logout, lockout, reset and invites."""
 
 import re
+from datetime import timedelta
 
 import pytest
 from django.conf import settings
 from django.core import mail
+from django.utils import timezone
 from rest_framework.test import APIClient
 
+from apps.accounts import tokens
 from apps.accounts.models import Member, RefreshToken, Role
 from conftest import client_for, make_member
 
@@ -116,12 +119,29 @@ def test_refresh_rotates_and_reuse_revokes_the_family(learner):
     second = rotated.cookies[COOKIE].value
     assert second != first
 
-    # Replaying the spent token (as a thief would) ends the whole chain.
+    # Replaying the spent token later (as a thief would) ends the whole chain.
+    RefreshToken.objects.filter(member=learner, used_at__isnull=False).update(
+        used_at=timezone.now() - timedelta(seconds=tokens.REUSE_GRACE_SECONDS + 1)
+    )
     thief = APIClient()
     thief.cookies[COOKIE] = first
     assert refresh(thief).status_code == 401
     assert refresh(client).status_code == 401  # the legitimate newer token is revoked too
     assert not RefreshToken.objects.filter(member=learner, revoked_at__isnull=True).exists()
+
+
+def test_parallel_refresh_from_two_tabs_does_not_sign_out(learner):
+    client, res = login("ada@example.com", tenant="acme")
+    first = res.cookies[COOKIE].value
+    assert refresh(client).status_code == 200  # tab A rotates the cookie
+
+    tab_b = APIClient()  # tab B sent the same, now spent, cookie a moment later
+    tab_b.cookies[COOKIE] = first
+    late = refresh(tab_b)
+    assert late.status_code == 409
+    assert COOKIE not in late.cookies  # must not clear the browser's new cookie
+    assert refresh(client).status_code == 200  # the session lives on
+    assert RefreshToken.objects.filter(member=learner, revoked_at__isnull=True).exists()
 
 
 def test_cookie_refresh_requires_the_client_header(learner):
