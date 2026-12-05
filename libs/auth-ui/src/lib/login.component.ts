@@ -66,58 +66,61 @@ import { AuthShellComponent } from './auth-shell.component';
           {{ 'auth.backToSignIn' | transloco }}
         </button>
       } @else {
-      <form class="auth-form" (ngSubmit)="submit()" novalidate>
-        <div class="auth-form__field">
-          <label for="login-email">{{ 'auth.email' | transloco }}</label>
-          <input
-            pInputText
-            id="login-email"
-            name="email"
-            type="email"
-            autocomplete="email"
-            required
-            aria-required="true"
-            [attr.aria-invalid]="error() ? true : null"
-            [attr.aria-describedby]="error() ? 'login-error' : null"
-            [(ngModel)]="email"
-            [disabled]="loading()"
+        @if (idle) {
+          <p class="auth-form__hint" role="status">{{ 'auth.idleSignedOut' | transloco }}</p>
+        }
+        <form class="auth-form" (ngSubmit)="submit()" novalidate>
+          <div class="auth-form__field">
+            <label for="login-email">{{ 'auth.email' | transloco }}</label>
+            <input
+              pInputText
+              id="login-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              required
+              aria-required="true"
+              [attr.aria-invalid]="error() ? true : null"
+              [attr.aria-describedby]="error() ? 'login-error' : null"
+              [(ngModel)]="email"
+              [disabled]="loading()"
+            />
+          </div>
+
+          <div class="auth-form__field">
+            <label for="login-password">{{ 'auth.password' | transloco }}</label>
+            <input
+              pInputText
+              id="login-password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              required
+              aria-required="true"
+              [attr.aria-invalid]="error() ? true : null"
+              [attr.aria-describedby]="error() ? 'login-error' : null"
+              [(ngModel)]="password"
+              [disabled]="loading()"
+            />
+          </div>
+
+          <div aria-live="assertive" aria-atomic="true" class="auth-form__error-region">
+            @if (error()) {
+              <p id="login-error" class="auth-form__error" role="alert">{{ error() }}</p>
+            }
+          </div>
+
+          <p-button
+            type="submit"
+            [label]="'auth.signIn' | transloco"
+            [loading]="loading()"
+            [disabled]="loading() || !email || !password"
           />
-        </div>
+        </form>
 
-        <div class="auth-form__field">
-          <label for="login-password">{{ 'auth.password' | transloco }}</label>
-          <input
-            pInputText
-            id="login-password"
-            name="password"
-            type="password"
-            autocomplete="current-password"
-            required
-            aria-required="true"
-            [attr.aria-invalid]="error() ? true : null"
-            [attr.aria-describedby]="error() ? 'login-error' : null"
-            [(ngModel)]="password"
-            [disabled]="loading()"
-          />
-        </div>
-
-        <div aria-live="assertive" aria-atomic="true" class="auth-form__error-region">
-          @if (error()) {
-            <p id="login-error" class="auth-form__error" role="alert">{{ error() }}</p>
-          }
-        </div>
-
-        <p-button
-          type="submit"
-          [label]="'auth.signIn' | transloco"
-          [loading]="loading()"
-          [disabled]="loading() || !email || !password"
-        />
-      </form>
-
-      <a class="auth-form__link" routerLink="/forgot-password">
-        {{ 'auth.forgotPassword' | transloco }}
-      </a>
+        <a class="auth-form__link" routerLink="/forgot-password">
+          {{ 'auth.forgotPassword' | transloco }}
+        </a>
       }
     </assurance-auth-shell>
   `,
@@ -179,6 +182,8 @@ export class LoginComponent {
   protected email = '';
   protected password = '';
   protected code = '';
+  /** Arrived here after the idle sign-out (`provideIdleSignOut`). */
+  protected readonly idle = this.route.snapshot.queryParamMap?.get('reason') === 'idle';
   /** `password` first; `code` when the account has an authenticator app. */
   protected readonly step = signal<'password' | 'code'>('password');
   protected readonly loading = signal(false);

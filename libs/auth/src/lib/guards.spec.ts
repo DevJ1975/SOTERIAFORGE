@@ -125,9 +125,7 @@ describe('route guards', () => {
       recoveryCodesLeft: 0,
     };
     access = { kind: 'member', me: { ...me({ role: 'tenant_admin' }), mfa: pending } };
-    expect(await run(roleGuard('tenant_admin'), '/members')).toBe(
-      '/security?returnUrl=%2Fmembers',
-    );
+    expect(await run(roleGuard('tenant_admin'), '/members')).toBe('/security?returnUrl=%2Fmembers');
     expect(await run(tenantGuard, '/members')).toBe('/security?returnUrl=%2Fmembers');
     access = {
       kind: 'member',

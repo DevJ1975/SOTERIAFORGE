@@ -5,3 +5,5 @@ export * from './lib/set-password.component';
 export * from './lib/user-menu.component';
 export * from './lib/forbidden.component';
 export * from './lib/security.component';
+export * from './lib/audit-log.component';
+export * from './lib/access-review.component';

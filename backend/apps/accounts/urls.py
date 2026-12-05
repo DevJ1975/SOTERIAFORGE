@@ -1,5 +1,6 @@
 from django.urls import path
 
+from .access_review import AccessReviewExportView, AccessReviewSignOffView, AccessReviewView
 from .admin_views import (
     DataErasureView,
     DataExportView,
@@ -17,6 +18,7 @@ from .auth_views import (
     PasswordResetRequestView,
     PinLoginView,
     RefreshView,
+    SessionsRevokeView,
 )
 from .mfa_views import (
     MemberMfaResetView,
@@ -37,6 +39,7 @@ urlpatterns = [
     path("auth/mfa/confirm", MfaConfirmView.as_view(), name="auth-mfa-confirm"),
     path("auth/mfa/recovery-codes", MfaRecoveryCodesView.as_view(), name="auth-mfa-recovery"),
     path("auth/mfa/disable", MfaDisableView.as_view(), name="auth-mfa-disable"),
+    path("auth/sessions/revoke", SessionsRevokeView.as_view(), name="auth-sessions-revoke"),
     path("auth/refresh", RefreshView.as_view(), name="auth-refresh"),
     path("auth/logout", LogoutView.as_view(), name="auth-logout"),
     path("auth/password", PasswordChangeView.as_view(), name="auth-password"),
@@ -47,6 +50,11 @@ urlpatterns = [
         name="auth-reset-confirm",
     ),
     path("me", MeView.as_view(), name="me"),
+    path("access-review", AccessReviewView.as_view(), name="access-review"),
+    path("access-review/export", AccessReviewExportView.as_view(), name="access-review-export"),
+    path(
+        "access-review/sign-off", AccessReviewSignOffView.as_view(), name="access-review-sign-off"
+    ),
     path("members", MemberListView.as_view(), name="member-list"),
     path("members/invite", InviteView.as_view(), name="member-invite"),
     path("members/pin", PinMemberView.as_view(), name="member-pin-create"),

@@ -165,6 +165,9 @@ class RefreshToken(models.Model):
     family = models.UUIDField(db_index=True)
     token_hash = models.CharField(max_length=64, unique=True)  # sha256 of the secret
     created_at = models.DateTimeField(auto_now_add=True)
+    # When the sign-in this family descends from happened; caps the session's
+    # absolute lifetime however often it is refreshed.
+    session_started_at = models.DateTimeField(null=True, blank=True)
     expires_at = models.DateTimeField()
     used_at = models.DateTimeField(null=True, blank=True)
     revoked_at = models.DateTimeField(null=True, blank=True)

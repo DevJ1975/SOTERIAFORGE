@@ -121,8 +121,8 @@ describe('SecurityComponent', () => {
       .flush({ code: ["That code didn't match."] }, { status: 400, statusText: 'Bad Request' });
     await confirmed;
     fixture.detectChanges();
-    expect((fixture.nativeElement as HTMLElement).querySelector('[role="alert"]')?.textContent).toContain(
-      "That code didn't match.",
-    );
+    expect(
+      (fixture.nativeElement as HTMLElement).querySelector('[role="alert"]')?.textContent,
+    ).toContain("That code didn't match.");
   });
 });

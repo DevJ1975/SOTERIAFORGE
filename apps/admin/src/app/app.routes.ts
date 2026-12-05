@@ -1,6 +1,8 @@
 import { Routes } from '@angular/router';
 import { authGuard, tenantGuard, roleGuard } from '@assurance/auth';
 import {
+  AccessReviewComponent,
+  AuditLogComponent,
   ForbiddenComponent,
   ForgotPasswordComponent,
   LoginComponent,
@@ -106,6 +108,16 @@ export const appRoutes: Routes = [
     path: 'practical',
     canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin', 'instructor')],
     loadComponent: () => import('./pages/practical.component').then((m) => m.PracticalComponent),
+  },
+  {
+    path: 'audit',
+    component: AuditLogComponent,
+    canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin')],
+  },
+  {
+    path: 'access-review',
+    component: AccessReviewComponent,
+    canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin')],
   },
   { path: '**', redirectTo: '' },
 ];

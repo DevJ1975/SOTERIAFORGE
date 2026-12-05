@@ -78,11 +78,11 @@ class LoginResponseSerializer(serializers.Serializer):
     challenge = serializers.CharField(required=False)
 
 
-def _set_refresh_cookie(response: Response, raw: str) -> None:
+def _set_refresh_cookie(response: Response, raw: str, max_age: int) -> None:
     response.set_cookie(
         settings.AUTH_COOKIE_NAME,
         raw,
-        max_age=settings.AUTH_REFRESH_TTL,
+        max_age=max_age,
         httponly=True,
         secure=not settings.DEBUG,
         samesite=settings.AUTH_COOKIE_SAMESITE,
@@ -101,7 +101,7 @@ def _tokens_response(member: Member, refresh: str, client: str) -> Response:
     if client == "mobile":
         data["refresh"] = refresh
     response = Response(data)
-    _set_refresh_cookie(response, refresh)
+    _set_refresh_cookie(response, refresh, tokens.refresh_ttl(member))
     return response
 
 
@@ -470,4 +470,19 @@ class PasswordChangeView(APIView):
             )
             refresh = tokens.issue_refresh(member)
         # Other sessions end; this one continues on a fresh pair.
+        return _tokens_response(member, refresh, "web")
+
+
+class SessionsRevokeView(APIView):
+    """Sign out every other device; this session continues on a fresh pair."""
+
+    @extend_schema(request=None, responses=TokenResponseSerializer)
+    def post(self, request):
+        member = request.user
+        with rls.bypass(), transaction.atomic():
+            tokens.revoke_all(member)
+            record(
+                action="auth.sessions.revoked", actor=member, tenant=member.tenant, target=member
+            )
+            refresh = tokens.issue_refresh(member)
         return _tokens_response(member, refresh, "web")

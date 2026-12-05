@@ -63,7 +63,8 @@
       "signedOutEverywhere": "Se cerró la sesión en los demás dispositivos.",
       "sessions": "Sesiones"
     },
-    "security": "Seguridad"
+    "security": "Seguridad",
+    "idleSignedOut": "Se cerró tu sesión tras 30 minutos sin actividad."
   },
   "common": {
     "signIn": "Iniciar sesión",

@@ -63,7 +63,8 @@
       "signedOutEverywhere": "Other devices are signed out.",
       "sessions": "Sessions"
     },
-    "security": "Security"
+    "security": "Security",
+    "idleSignedOut": "You were signed out after 30 minutes without activity."
   },
   "common": {
     "signIn": "Sign in",

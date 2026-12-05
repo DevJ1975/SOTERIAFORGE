@@ -227,6 +227,16 @@ if DEBUG:
 # --- Sign-in (apps/accounts/auth_views.py) ------------------------------------
 AUTH_ACCESS_TTL = int(os.environ.get("AUTH_ACCESS_TTL_SECONDS", "900"))
 AUTH_REFRESH_TTL = int(os.environ.get("AUTH_REFRESH_TTL_SECONDS", str(14 * 86400)))
+# Absolute session lifetime, however often the session is refreshed.
+AUTH_SESSION_MAX_AGE = int(os.environ.get("AUTH_SESSION_MAX_AGE_SECONDS", str(30 * 86400)))
+# Admin sessions (SOC 2 CC6.1): end after 12 idle hours and 24 hours at most.
+AUTH_PRIVILEGED_ROLES = frozenset(
+    env_list("AUTH_PRIVILEGED_ROLES") or ["superadmin", "tenant_admin"]
+)
+AUTH_PRIVILEGED_REFRESH_TTL = int(os.environ.get("AUTH_PRIVILEGED_REFRESH_TTL_SECONDS", "43200"))
+AUTH_PRIVILEGED_SESSION_MAX_AGE = int(
+    os.environ.get("AUTH_PRIVILEGED_SESSION_MAX_AGE_SECONDS", "86400")
+)
 AUTH_RESET_TTL = 3600
 AUTH_INVITE_TTL = 7 * 86400
 AUTH_LOCKOUT_ATTEMPTS = 5

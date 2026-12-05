@@ -1,6 +1,8 @@
 import { Routes } from '@angular/router';
 import { authGuard, superadminGuard } from '@assurance/auth';
 import {
+  AccessReviewComponent,
+  AuditLogComponent,
   ForbiddenComponent,
   ForgotPasswordComponent,
   LoginComponent,
@@ -45,6 +47,18 @@ export const appRoutes: Routes = [
     canActivate: [authGuard, superadminGuard],
     loadComponent: () =>
       import('./pages/library-editor.component').then((m) => m.LibraryEditorComponent),
+  },
+  {
+    path: 'audit',
+    component: AuditLogComponent,
+    canActivate: [authGuard, superadminGuard],
+    data: { platform: true },
+  },
+  {
+    path: 'access-review',
+    component: AccessReviewComponent,
+    canActivate: [authGuard, superadminGuard],
+    data: { platform: true },
   },
   { path: '**', redirectTo: '' },
 ];
