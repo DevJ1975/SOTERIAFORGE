@@ -510,3 +510,12 @@ def test_clip_table_has_rls_and_hides_other_tenants(world, lakewood):
     assert SlideClip.objects.count() == 0
     rls.set_tenant("lakewood")
     assert SlideClip.objects.count() == 1
+
+
+def test_learner_fallback_matches_the_rust_rules():
+    doc = deck(
+        slide(notes="Private.", blocks=[question()]),
+        slide("s2", blocks=[question("q2")], hidden=True),
+    )
+    canonical = rules.normalize(doc)
+    assert rules._learner_fallback(canonical) == rules.learner(canonical)
