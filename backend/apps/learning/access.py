@@ -39,7 +39,13 @@ def get_lesson(request, lesson_id) -> Lesson:
 
 
 def my_enrollment(request, course: Course) -> Enrollment | None:
-    return Enrollment.objects.filter(course=course, member=request.user).first()
+    enrollment = Enrollment.objects.filter(course=course, member=request.user).first()
+    if enrollment is not None:
+        # The signed-in member is the learner. Reading them again could fail for a
+        # superadmin, whose member row belongs to no tenant and is hidden by row-level
+        # security once the request is scoped to the tenant they are visiting.
+        enrollment.member = request.user
+    return enrollment
 
 
 def require_enrollment(request, course: Course) -> Enrollment:
