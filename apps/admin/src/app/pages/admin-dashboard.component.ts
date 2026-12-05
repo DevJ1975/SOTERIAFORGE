@@ -91,6 +91,12 @@ export class AdminDashboardComponent {
       link: '/practical',
     },
     {
+      title: 'Training matrix',
+      description:
+        'Positions and the courses each requires. New hires get their training automatically, with due reminders.',
+      link: '/training-matrix',
+    },
+    {
       title: 'Cohorts & crews',
       description: 'Organize learners into cohorts, sections and crews for the crew board.',
       link: '/cohorts',
