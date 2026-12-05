@@ -66,22 +66,24 @@ older rows from erasure until `purge_coach_log` removes them.
 The coach **stores** each question and answer (`apps/coach` `Exchange`) for
 `COACH_LOG_RETENTION_DAYS` (default 90). The learner is stored as an HMAC pseudonym,
 and emails, SSNs and phone numbers are redacted from the text before it is saved.
-`manage.py purge_coach_log` deletes expired rows; it is **not yet scheduled** in any
-environment.
+`manage.py purge_coach_log` deletes expired rows; the daily `retention` cron
+(`manage.py purge_expired`, `.railway/railway.ts`) runs it.
 
 ## Data retention
 
-- Coach exchanges: 90 days via `purge_coach_log` (manual run until scheduled).
-- Everything else — xAPI statements, audit log, Engage attendance/responses/notes,
-  Django sessions and expired OAuth tokens — currently has **no retention limit and
-  no purge job**. The audit log cannot be purged by the application role at all.
+- Coach exchanges: 90 days. Expired refresh tokens and emailed links: 30 days after
+  expiry. Django sessions and OAuth tokens: until expiry. All by the daily
+  `purge_expired` job.
+- xAPI statements, the audit log and Engage attendance/responses/notes have **no
+  retention limit yet**. The audit log cannot be purged by the application role at all.
 
 ## Encryption
 
 - **In transit**: TLS at the Railway and Vercel edge; the API redirects HTTP to HTTPS
   and sends HSTS (currently 1 hour).
-- **At rest**: provider-managed volume/bucket encryption. No application-level
-  field encryption. Customer-managed keys are a follow-up for compliance-sensitive
+- **At rest**: provider-managed volume/bucket encryption. Authenticator seeds are
+  also encrypted in the database (`FORGE_FIELD_ENCRYPTION_KEY`); no other
+  application-level field encryption. Customer-managed keys are a follow-up for compliance-sensitive
   tenants.
 
 ## Audit logging
@@ -107,18 +109,18 @@ In place:
 
 ## Known gaps
 
-Being closed by the SOC 2 / ISO 27001 readiness plan:
+The SOC 2 readiness work (December 2026) closed several: two-step sign-in for admins,
+richer audit entries with an off-database copy, an audit log viewer and export, access
+reviews, session limits, per-IP limits on every sign-in path, JSON logs, a Sentry
+scrubber and a daily retention job. What remains is tracked in
+[`compliance/controls-matrix.md`](./compliance/controls-matrix.md); in short:
 
-- No MFA and no tenant SSO (removed with Firebase).
-- Per-IP rate limits exist only on PIN sign-in and public-program sign-up, and their
-  counters are per API instance until a shared cache is configured. Password sign-in
-  and password reset have none; all sign-ins share the per-account lockout.
-- Audit entries lack source IP, user agent and request ID; no tamper-evident hash
-  chain or off-database copy; logout, token reuse, OAuth client registration and
-  Django-admin edits are not audited.
-- Operational logs are plain text, not structured; Sentry has no request-body scrubber.
-- No scheduled retention jobs (see above); erasure and export are incomplete (see above).
+- No tenant SSO (SAML/OIDC).
+- Rate-limit counters are per API instance until `FORGE_CACHE_URL` points at a shared Redis.
+- The MCP sign-in page shares the account lockout but has no per-IP limit.
+- No tamper-evident hash chain on the audit log; the JSON copy needs a log drain with
+  at least a year's retention.
+- xAPI statements and Engage attendance have no retention limit yet.
 - No field-level encryption of sensitive free text.
-- No dependency, secret or container scanning in CI; no CODEOWNERS or branch protection.
-- No documented RPO/RTO, backup schedule evidence or restore drill.
-- No written ISMS policies, incident response plan, risk register or subprocessor list.
+- No documented restore drill yet; backups schedule pending.
+- Policies in `compliance/policies/` are drafts until adopted.

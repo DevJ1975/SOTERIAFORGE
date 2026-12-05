@@ -103,6 +103,8 @@ export default defineRailway((ctx) => {
       STANDARDS_CONTENT_ORIGIN: preserve(),
       STANDARDS_APP_ORIGINS: preserve(),
       SENTRY_DSN: preserve(),
+      // Encrypts authenticator seeds at rest (apps/accounts/mfa.py). Set once; never rotate casually.
+      FORGE_FIELD_ENCRYPTION_KEY: preserve(),
       // smtp once a provider is chosen (plan D14); until then emails go to the log.
       EMAIL_BACKEND: preserve(),
       EMAIL_HOST: preserve(),
@@ -164,6 +166,17 @@ export default defineRailway((ctx) => {
     env: { ...fromApi, ...storage, SENTRY_DSN: preserve() },
   });
 
+  // Daily retention jobs (SOC 2 C1.2): expired tokens, sessions, coach log. Its log is
+  // the evidence that disposal runs.
+  const retention = service('retention', {
+    regions,
+    source: backendSource,
+    build: backendBuild,
+    startCommand: 'python manage.py purge_expired',
+    deploy: { cronSchedule: '17 9 * * *', restartPolicyType: 'NEVER' },
+    env: { ...fromApi, SENTRY_DSN: preserve() },
+  });
+
   // Learner, admin and superadmin: root Dockerfile, last stage (nginx). Public values only.
   const frontendWatch = [
     'apps/**',
@@ -203,6 +216,7 @@ export default defineRailway((ctx) => {
     api,
     content,
     scormWorker,
+    retention,
     learner,
     admin,
     superadmin,

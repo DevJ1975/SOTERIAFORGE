@@ -5,6 +5,102 @@
         "version": "0.1.0"
     },
     "paths": {
+        "/api/access-review": {
+            "get": {
+                "operationId": "access_review_retrieve",
+                "description": "The access list for the acting tenant (or the platform, for superadmins).",
+                "tags": [
+                    "access-review"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AccessReview"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/access-review/export": {
+            "get": {
+                "operationId": "access_review_export_retrieve",
+                "tags": [
+                    "access-review"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "text/csv": {
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/access-review/sign-off": {
+            "post": {
+                "operationId": "access_review_sign_off_create",
+                "description": "Record that the reviewer checked the list and removed what shouldn't be there.",
+                "tags": [
+                    "access-review"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SignOffRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SignOffRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SignOffRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AccessReview"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/arcade/daily": {
             "get": {
                 "operationId": "arcade_daily_retrieve",
@@ -436,6 +532,145 @@
                 }
             }
         },
+        "/api/audit": {
+            "get": {
+                "operationId": "audit_list",
+                "description": "The audit trail, newest first, a page at a time.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "action",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Action, or a prefix ending in '.'"
+                    },
+                    {
+                        "in": "query",
+                        "name": "actor",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "since",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "ISO date or datetime"
+                    },
+                    {
+                        "in": "query",
+                        "name": "target",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Target id"
+                    },
+                    {
+                        "in": "query",
+                        "name": "until",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "ISO date or datetime"
+                    }
+                ],
+                "tags": [
+                    "audit"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/AuditEntry"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/audit/export": {
+            "get": {
+                "operationId": "audit_export_retrieve",
+                "description": "The filtered audit trail as CSV (at most 50,000 rows).",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "action",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Action, or a prefix ending in '.'"
+                    },
+                    {
+                        "in": "query",
+                        "name": "actor",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "since",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "ISO date or datetime"
+                    },
+                    {
+                        "in": "query",
+                        "name": "target",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Target id"
+                    },
+                    {
+                        "in": "query",
+                        "name": "until",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "ISO date or datetime"
+                    }
+                ],
+                "tags": [
+                    "audit"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "text/csv": {
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/auth/login": {
             "post": {
                 "operationId": "auth_login_create",
@@ -470,7 +705,7 @@
                         "content": {
                             "application/json": {
                                 "schema": {
-                                    "$ref": "#/components/schemas/TokenResponse"
+                                    "$ref": "#/components/schemas/LoginResponse"
                                 }
                             }
                         },
@@ -510,6 +745,232 @@
                 "responses": {
                     "204": {
                         "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/auth/mfa": {
+            "get": {
+                "operationId": "auth_mfa_retrieve",
+                "tags": [
+                    "auth"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MfaStatus"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/auth/mfa/confirm": {
+            "post": {
+                "operationId": "auth_mfa_confirm_create",
+                "description": "Finish enrolment with a code from the app; returns recovery codes (shown once).",
+                "tags": [
+                    "auth"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CodeRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CodeRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CodeRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RecoveryCodes"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/auth/mfa/disable": {
+            "post": {
+                "operationId": "auth_mfa_disable_create",
+                "description": "Turn two-step sign-in off (not allowed for roles that require it).",
+                "tags": [
+                    "auth"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DisableRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DisableRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DisableRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/auth/mfa/recovery-codes": {
+            "post": {
+                "operationId": "auth_mfa_recovery_codes_create",
+                "description": "Replace the recovery codes (needs a current code).",
+                "tags": [
+                    "auth"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CodeRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CodeRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CodeRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RecoveryCodes"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/auth/mfa/setup": {
+            "post": {
+                "operationId": "auth_mfa_setup_create",
+                "description": "Start enrolment: a new secret to add to an authenticator app.",
+                "tags": [
+                    "auth"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MfaSetup"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/auth/mfa/verify": {
+            "post": {
+                "operationId": "auth_mfa_verify_create",
+                "description": "Finish a sign-in with a code from the authenticator app or a recovery code.",
+                "tags": [
+                    "auth"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/MfaVerifyRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/MfaVerifyRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/MfaVerifyRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {}
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TokenResponse"
+                                }
+                            }
+                        },
+                        "description": ""
                     }
                 }
             }
@@ -720,6 +1181,32 @@
                     },
                     "409": {
                         "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/auth/sessions/revoke": {
+            "post": {
+                "operationId": "auth_sessions_revoke_create",
+                "description": "Sign out every other device; this session continues on a fresh pair.",
+                "tags": [
+                    "auth"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TokenResponse"
+                                }
+                            }
+                        },
+                        "description": ""
                     }
                 }
             }
@@ -4054,6 +4541,36 @@
                 }
             }
         },
+        "/api/members/{member_id}/mfa/reset": {
+            "post": {
+                "operationId": "members_mfa_reset_create",
+                "description": "Staff clear a member's authenticator (lost phone). Signs them out everywhere.\n\nTenant admins reset members of their tenant; only a superadmin may reset another\ntenant admin, so one admin can't strip a peer's second factor.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "member_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "members"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
         "/api/members/{member_id}/pin": {
             "post": {
                 "operationId": "members_pin_create",
@@ -6901,6 +7418,77 @@
     },
     "components": {
         "schemas": {
+            "AccessReview": {
+                "type": "object",
+                "properties": {
+                    "members": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/AccessReviewRow"
+                        }
+                    },
+                    "lastReview": {
+                        "type": "object",
+                        "additionalProperties": {},
+                        "nullable": true
+                    }
+                },
+                "required": [
+                    "lastReview",
+                    "members"
+                ]
+            },
+            "AccessReviewRow": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "tenant": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "email": {
+                        "type": "string"
+                    },
+                    "username": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "role": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string"
+                    },
+                    "mfa": {
+                        "type": "boolean"
+                    },
+                    "lastSignIn": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    },
+                    "created": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                },
+                "required": [
+                    "created",
+                    "email",
+                    "id",
+                    "lastSignIn",
+                    "mfa",
+                    "name",
+                    "role",
+                    "status",
+                    "tenant",
+                    "username"
+                ]
+            },
             "ActionEnum": {
                 "enum": [
                     "mute",
@@ -7705,6 +8293,67 @@
                     "verdict"
                 ]
             },
+            "AuditEntry": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "at": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "action": {
+                        "type": "string"
+                    },
+                    "tenant": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "actor": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "actorLabel": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "targetType": {
+                        "type": "string"
+                    },
+                    "targetId": {
+                        "type": "string"
+                    },
+                    "details": {
+                        "type": "object",
+                        "additionalProperties": {}
+                    },
+                    "ip": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "userAgent": {
+                        "type": "string"
+                    },
+                    "requestId": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "action",
+                    "actor",
+                    "actorLabel",
+                    "at",
+                    "details",
+                    "id",
+                    "ip",
+                    "requestId",
+                    "targetId",
+                    "targetType",
+                    "tenant",
+                    "userAgent"
+                ]
+            },
             "Award": {
                 "type": "object",
                 "description": "What a first completion earned, for the award overlay.",
@@ -8256,6 +8905,19 @@
                 ],
                 "type": "string",
                 "description": "* `open` - Open\n* `reviewed` - Reviewed"
+            },
+            "CodeRequest": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 32
+                    }
+                },
+                "required": [
+                    "code"
+                ]
             },
             "Cohort": {
                 "type": "object",
@@ -8815,6 +9477,24 @@
                     "rank",
                     "score",
                     "totalXp"
+                ]
+            },
+            "DisableRequest": {
+                "type": "object",
+                "properties": {
+                    "password": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "code": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 32
+                    }
+                },
+                "required": [
+                    "code",
+                    "password"
                 ]
             },
             "Dispatch": {
@@ -10075,6 +10755,27 @@
                     "password"
                 ]
             },
+            "LoginResponse": {
+                "type": "object",
+                "description": "Tokens, or (for members with an authenticator) a challenge for `auth/mfa/verify`.",
+                "properties": {
+                    "access": {
+                        "type": "string"
+                    },
+                    "expiresIn": {
+                        "type": "integer"
+                    },
+                    "refresh": {
+                        "type": "string"
+                    },
+                    "mfaRequired": {
+                        "type": "boolean"
+                    },
+                    "challenge": {
+                        "type": "string"
+                    }
+                }
+            },
             "MatchingColumns": {
                 "type": "object",
                 "properties": {
@@ -10112,12 +10813,39 @@
                     },
                     "canAuthor": {
                         "type": "boolean"
+                    },
+                    "mfa": {
+                        "$ref": "#/components/schemas/MeMfa"
                     }
                 },
                 "required": [
                     "canAuthor",
                     "member",
+                    "mfa",
                     "tenant"
+                ]
+            },
+            "MeMfa": {
+                "type": "object",
+                "properties": {
+                    "enabled": {
+                        "type": "boolean"
+                    },
+                    "required": {
+                        "type": "boolean"
+                    },
+                    "enrolmentPending": {
+                        "type": "boolean"
+                    },
+                    "recoveryCodesLeft": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "enabled",
+                    "enrolmentPending",
+                    "recoveryCodesLeft",
+                    "required"
                 ]
             },
             "Member": {
@@ -10256,6 +10984,74 @@
                 ],
                 "type": "string",
                 "description": "* `active` - active\n* `deactivated` - deactivated"
+            },
+            "MfaSetup": {
+                "type": "object",
+                "properties": {
+                    "secret": {
+                        "type": "string"
+                    },
+                    "otpauthUri": {
+                        "type": "string"
+                    },
+                    "qrSvg": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "otpauthUri",
+                    "qrSvg",
+                    "secret"
+                ]
+            },
+            "MfaStatus": {
+                "type": "object",
+                "properties": {
+                    "enabled": {
+                        "type": "boolean"
+                    },
+                    "required": {
+                        "type": "boolean"
+                    },
+                    "enrolmentPending": {
+                        "type": "boolean"
+                    },
+                    "recoveryCodesLeft": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "enabled",
+                    "enrolmentPending",
+                    "recoveryCodesLeft",
+                    "required"
+                ]
+            },
+            "MfaVerifyRequest": {
+                "type": "object",
+                "properties": {
+                    "challenge": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "code": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 32
+                    },
+                    "client": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/ClientEnum"
+                            }
+                        ],
+                        "default": "web"
+                    }
+                },
+                "required": [
+                    "challenge",
+                    "code"
+                ]
             },
             "ModeEnum": {
                 "enum": [
@@ -12014,6 +12810,20 @@
                 "type": "string",
                 "description": "* `inactive` - inactive\n* `overdue` - overdue\n* `behind` - behind\n* `low_scores` - low_scores\n* `missed_sessions` - missed_sessions"
             },
+            "RecoveryCodes": {
+                "type": "object",
+                "properties": {
+                    "recoveryCodes": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "required": [
+                    "recoveryCodes"
+                ]
+            },
             "Reference": {
                 "type": "object",
                 "properties": {
@@ -12728,6 +13538,15 @@
                 "required": [
                     "created"
                 ]
+            },
+            "SignOffRequest": {
+                "type": "object",
+                "properties": {
+                    "notes": {
+                        "type": "string",
+                        "maxLength": 4000
+                    }
+                }
             },
             "SignedCredential": {
                 "type": "object",

@@ -6,3 +6,4 @@ export * from './lib/auth.service';
 export * from './lib/guards';
 export * from './lib/forge-me';
 export * from './lib/forge-api';
+export * from './lib/idle-sign-out';

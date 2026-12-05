@@ -11,6 +11,14 @@ def _member(request) -> Member | None:
     return user if isinstance(user, Member) else None
 
 
+# Served while a privileged member still has to enrol an authenticator app.
+def _enrolment_path(path: str) -> bool:
+    return path == "/api/me" or path.startswith("/api/auth/")
+
+
+MFA_ENROLMENT_MESSAGE = "Set up two-step sign-in to continue."
+
+
 class IsActiveMember(BasePermission):
     """Default for every API view: a signed-in, active member of an active tenant."""
 
@@ -19,6 +27,10 @@ class IsActiveMember(BasePermission):
     def has_permission(self, request, view) -> bool:
         member = _member(request)
         if member is None or not member.is_active:
+            return False
+        if not _enrolment_path(request.path) and _enrolment_pending(member):
+            self.message = MFA_ENROLMENT_MESSAGE
+            self.code = "mfa_enrolment_required"
             return False
         if member.is_superadmin:
             return True
@@ -30,6 +42,20 @@ class IsActiveMember(BasePermission):
             self.message = f"{module.label} isn't switched on for your organization."
             return False
         return True
+
+
+def _enrolment_pending(member: Member) -> bool:
+    from django.conf import settings
+
+    from apps.tenants import rls
+
+    from . import mfa
+
+    # Cheap checks first: most requests are learners, who never need the database here.
+    if not (settings.MFA_ENFORCED and mfa.is_required(member)):
+        return False
+    with rls.bypass():
+        return not mfa.is_enabled(member)
 
 
 class HasTenantRole(BasePermission):

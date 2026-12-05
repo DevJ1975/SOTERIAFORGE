@@ -5,6 +5,17 @@
   <p class="muted">Claude or ChatGPT will act as you, with your role in your organization. You can disconnect it at any time.</p>
   {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
 
+  {% if challenge %}
+  <form method="post">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <input type="hidden" name="org" value="{{ org }}">
+    <input type="hidden" name="challenge" value="{{ challenge }}">
+    <label for="code">Code from your authenticator app (or a recovery code)</label>
+    <input id="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" autofocus required>
+    <button type="submit">Verify</button>
+  </form>
+  {% else %}
   <form method="post">
     {% csrf_token %}
     <input type="hidden" name="next" value="{{ next }}">
@@ -16,4 +27,5 @@
     <input id="password" name="password" type="password" autocomplete="current-password" required>
     <button type="submit">Sign in</button>
   </form>
+  {% endif %}
 {% endblock %}
