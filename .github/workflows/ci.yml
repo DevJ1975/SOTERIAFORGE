@@ -144,6 +144,13 @@ jobs:
           target: x86_64
           manylinux: 2_28
           args: --release --locked -m rust/forge-deck-py/Cargo.toml -i python3.13 --out dist
+      - name: Build the forge_report wheel
+        uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1
+        with:
+          command: build
+          target: x86_64
+          manylinux: 2_28
+          args: --release --locked -m rust/forge-report-py/Cargo.toml -i python3.13 --out dist
       - name: Build the forge_matrix wheel
         uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1
         with:
@@ -194,11 +201,12 @@ jobs:
       # Not in pyproject.toml yet, so install it beside the locked dependencies.
       # `uv run` keeps it; the import fails the job if the wheel doesn't load, which
       # would otherwise only show as skipped tests.
-      - name: Install the forge_sim, forge_deck and forge_matrix wheels
+      - name: Install the forge_sim, forge_deck, forge_report and forge_matrix wheels
         run: |
           uv pip install dist/*.whl
           uv run python -c "import forge_sim; print('rules', forge_sim.RULES_VERSION)"
           uv run python -c "import forge_deck; print('deck format', forge_deck.FORMAT_VERSION)"
+          uv run python -c "import forge_report; print('report spec', forge_report.SPEC_VERSION)"
           uv run python -c "import forge_matrix; print('matrix due soon', forge_matrix.DUE_SOON_DAYS)"
       - name: Lint
         run: uv run ruff check . && uv run ruff format --check .

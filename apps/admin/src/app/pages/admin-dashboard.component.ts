@@ -206,6 +206,12 @@ export class AdminDashboardComponent {
       link: '/analytics',
     },
     {
+      title: 'Compliance & competency report',
+      description:
+        'Where your people stand on required training and how well they perform, as PDF or PowerPoint.',
+      link: '/client-report',
+    },
+    {
       title: 'SCORM and xAPI',
       description:
         'Import SCORM packages, export courses for another LMS, and monitor LRS delivery.',
