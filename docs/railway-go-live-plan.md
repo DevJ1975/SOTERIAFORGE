@@ -122,6 +122,7 @@ anywhere** until someone confirms otherwise.
                                  ├── postgres (pgvector, volume, backups)
                                  ├── bucket   (private, S3 API)
                                  ├── cron: process_scorm   (same image)
+                                 ├── cron: process_media   (same image, uploaded videos)
                                  ├── cron: forward_xapi    (same image, only with an LRS)
                                  └── cron: purge_coach_log (same image, only with coach)
 
@@ -133,6 +134,7 @@ anywhere** until someone confirms otherwise.
 | `api`                  | `backend/Dockerfile`, root `backend`       | Dockerfile `CMD` (uvicorn)         | `api.{root}`    | The only service that runs migrations.                                                 |
 | `content`              | same image                                 | same `CMD`                         | separate domain | `DJANGO_SETTINGS_MODULE=forge.settings_content`. No pre-deploy. No LRS or MCP secrets. |
 | `scorm-worker`         | same image                                 | `python manage.py process_scorm`   | none            | Cron. Runtime role, never `DB_USE_OWNER`. Cap memory.                                  |
+| `media-worker`         | same image                                 | `python manage.py process_media`   | none            | Cron, every 5 min. Converts uploaded videos (ffmpeg, CPU). Runtime role. 2 vCPU / 2 GB. |
 | `xapi-forwarder`       | same image                                 | `python manage.py forward_xapi`    | none            | Cron. The only service that holds `XAPI_LRS_AUTH`. Only if an LRS is chosen (D10).     |
 | `coach-purge`          | same image                                 | `python manage.py purge_coach_log` | none            | Daily cron. Only once the coach is hosted (D13).                                       |
 | `postgres`             | Railway Postgres with pgvector             | image                              | none            | Private networking only. Volume backups on.                                            |

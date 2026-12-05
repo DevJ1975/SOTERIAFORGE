@@ -37,6 +37,39 @@ Build the Python module for local tests:
 then `uv pip install` the wheel. Without it the builder API answers 503 and its tests
 are skipped. Like `forge_sim`, it is not in the API image yet.
 
+## forge-media: upload checks and media processing
+
+Heavy media work, kept off Django's request path where it can be.
+
+| Crate            | What it is                                        | Used by                         |
+| ---------------- | ------------------------------------------------- | ------------------------------- |
+| `forge-media`    | Type sniffing, pictures, video plans and ffmpeg   | The crate below                 |
+| `forge-media-py` | Python module `forge_media` (PyO3, releases GIL)  | `backend/apps/assets/media.py`, `worker.py` |
+
+- **Every upload** is judged by its bytes (`check_upload`), not its name or the
+  browser's type. HTML, SVG, XML, scripts and programs are refused however they are
+  named; a PNG named `.jpg` is stored as PNG; text that claims to be a PDF is refused;
+  iPhone HEIC photos get a "save it as a JPEG" message.
+- **Pictures** are processed during the upload: decoded with pixel and memory limits
+  (decompression bombs are refused from the header), turned upright from the camera's
+  orientation tag, shrunk to 1920 px, re-encoded (JPEG, or PNG when see-through), which
+  drops camera metadata such as GPS position, plus a 480 px thumbnail. Animated GIFs are
+  kept as they are (thumbnail only). `avatar` makes a 512 px square profile photo.
+- **Videos** are stored as uploaded and queued. `manage.py process_media` (a cron job,
+  like `process_scorm`) converts them: a video that is already H.264 / AAC MP4 at 720p
+  or less is only remuxed (cheap); anything else is encoded with libx264 `veryfast`,
+  CRF 23, at most 1280 x 720 (720 x 1280 for portrait), AAC 128k, metadata dropped,
+  `+faststart`. Then a poster frame and thumbnail. The encoding is ffmpeg's, on the CPU
+  (Railway has no GPU); Rust decides the plan and runs ffmpeg with the demuxer forced
+  from the sniffed type, `-protocol_whitelist file`, and a time limit. Videos over 15
+  minutes are refused (they belong on Vimeo). The original plays until the new file is
+  ready.
+
+Without the wheel, uploads fall back to the old declared-type check and nothing is
+processed, so nothing breaks while a release is pending. Settings:
+`FORGE_MEDIA_FFMPEG`, `FORGE_MEDIA_FFPROBE`, `FORGE_MEDIA_MAX_VIDEO_SECONDS` (900),
+`FORGE_MEDIA_VIDEO_TIMEOUT` (1800), `FORGE_MEDIA_THREADS` (0, ffmpeg decides).
+
 ## What it does today
 
 Rules version 2. Two scenario formats:

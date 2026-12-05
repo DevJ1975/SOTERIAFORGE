@@ -12,6 +12,7 @@ from apps.games.models import Game
 from apps.learning.models import Course
 from apps.tenants.models import Tenant
 from conftest import client_for, make_member, sign_in
+from tests import media_samples as samples
 
 pytestmark = pytest.mark.django_db
 
@@ -234,7 +235,8 @@ def test_branding_rejects_non_https_urls(world, url):
     assert res.status_code == 400
 
 
-def upload(client, name="a.png", data=b"x", content_type="image/png"):
+def upload(client, name="a.png", data=None, content_type="image/png"):
+    data = samples.png() if data is None else data
     return client.post(
         "/api/assets",
         {"file": SimpleUploadedFile(name, data, content_type=content_type)},

@@ -153,6 +153,21 @@ def put_stream(key: str, stream, content_type: str) -> None:
         raise StorageUnavailable() from error
 
 
+def delete(key: str) -> None:
+    """Remove one stored object (missing objects are fine)."""
+    root = local_root()
+    if root:
+        path = local_path(key)
+        if path is not None:
+            path.unlink(missing_ok=True)
+        return
+    try:
+        client().delete_object(Bucket=settings.STANDARDS_S3_BUCKET, Key=key)
+    except (BotoCoreError, ClientError) as error:
+        logger.error("Object delete failed: %s", type(error).__name__)
+        raise StorageUnavailable() from error
+
+
 def local_path(key: str) -> Path | None:
     """Filesystem path of a locally stored object (DEBUG pilot only), else None."""
     root = local_root()
@@ -180,3 +195,19 @@ def presigned_get(key: str, *, expires: int, filename: str, content_type: str) -
     except (BotoCoreError, ClientError) as error:
         logger.error("Presigning failed: %s", type(error).__name__)
         raise StorageUnavailable() from error
+
+
+def download_to(key: str, target: Path, *, limit: int) -> None:
+    """Copy a stored object to a local file without reading it all into memory."""
+    root = local_root()
+    try:
+        if root:
+            with (root / key).open("rb") as src, target.open("wb") as out:
+                shutil.copyfileobj(src, out)
+        else:
+            client().download_file(settings.STANDARDS_S3_BUCKET, key, str(target))
+    except (OSError, BotoCoreError, ClientError) as error:
+        logger.error("Object download failed: %s", type(error).__name__)
+        raise StorageUnavailable() from error
+    if target.stat().st_size > limit:
+        raise StorageUnavailable("Stored object exceeds its allowed size.")
