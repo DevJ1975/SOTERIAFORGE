@@ -374,6 +374,9 @@ GHL_REGISTRATION_PIPELINE_ID = os.environ.get("GHL_REGISTRATION_PIPELINE_ID", ""
 GHL_REGISTRATION_STAGE_ID = os.environ.get("GHL_REGISTRATION_STAGE_ID", "")
 GHL_SALES_PIPELINE_ID = os.environ.get("GHL_SALES_PIPELINE_ID", "")
 GHL_SALES_STAGE_ID = os.environ.get("GHL_SALES_STAGE_ID", "")
+# Shared secret GHL's payment workflows send (X-Forge-Webhook-Secret). Unset: the
+# payment webhook answers 503 and nothing is granted.
+GHL_WEBHOOK_SECRET = os.environ.get("GHL_WEBHOOK_SECRET", "")
 
 # --- MCP server + OAuth 2.1 (apps/mcp, docs/forge-mcp.md) ---------------------
 # The API's public origin: the OAuth issuer, and the MCP resource is <origin>/mcp.

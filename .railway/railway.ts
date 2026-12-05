@@ -148,6 +148,8 @@ export default defineRailway((ctx) => {
       // GoHighLevel CRM sync (docs/gohighlevel.md). The token is a secret: set it with
       // `railway variable set --stdin`, never here.
       ...ghl,
+      // Shared secret GHL payment workflows send to /api/integrations/ghl/payment.
+      GHL_WEBHOOK_SECRET: preserve(),
       // Ask Forge only talks to a local Ollama model; off on Railway (plan D13).
       COACH_ENABLED: 'false',
     },

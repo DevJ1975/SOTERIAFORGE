@@ -99,3 +99,87 @@ class CrmLink(models.Model):
 
     def __str__(self) -> str:
         return f"{self.kind} {self.local_id} -> {self.remote_id}"
+
+
+class GhlProduct(models.Model):
+    """What a GoHighLevel price buys in Forge: seats in an offering, or one course.
+
+    Paid at a GHL checkout, the payment webhook looks the price up here. A price maps
+    to exactly one of `offering` (a cohort or webinar run) or `course` (self-paced).
+    """
+
+    tenant = models.ForeignKey("tenants.Tenant", on_delete=models.PROTECT)
+    ghl_price_id = models.CharField(max_length=64)
+    label = models.CharField(max_length=200)
+    offering = models.ForeignKey(
+        "programs.Offering", on_delete=models.PROTECT, null=True, blank=True, related_name="+"
+    )
+    course = models.ForeignKey(
+        "learning.Course", on_delete=models.PROTECT, null=True, blank=True, related_name="+"
+    )
+    # Seats one unit buys, e.g. 10 for "Team of 10". Ignored for a course.
+    seats = models.PositiveIntegerField(default=1)
+    active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["label"]
+        constraints = [
+            models.UniqueConstraint(fields=["tenant", "ghl_price_id"], name="ghl_product_once"),
+            models.CheckConstraint(
+                condition=(
+                    models.Q(offering__isnull=False, course__isnull=True)
+                    | models.Q(offering__isnull=True, course__isnull=False)
+                ),
+                name="ghl_product_one_target",
+            ),
+            models.CheckConstraint(condition=models.Q(seats__gte=1), name="ghl_product_seats_min"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.label} ({self.ghl_price_id})"
+
+
+class GhlPayment(models.Model):
+    """One GoHighLevel order, as its payment webhooks reported it. Keyed by order id
+    so a retried webhook never grants access twice."""
+
+    class Status(models.TextChoices):
+        APPLIED = "applied"  # access granted
+        REVOKED = "revoked"  # refunded or cancelled: access removed
+        UNMATCHED = "unmatched"  # no GhlProduct for the price yet; needs a person
+        FAILED = "failed"  # matched, but Forge couldn't grant it (e.g. class full)
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    tenant = models.ForeignKey("tenants.Tenant", on_delete=models.PROTECT)
+    order_id = models.CharField(max_length=100)
+    ghl_price_id = models.CharField(max_length=64, blank=True, default="")
+    product = models.ForeignKey(
+        GhlProduct, on_delete=models.PROTECT, null=True, blank=True, related_name="payments"
+    )
+    member = models.ForeignKey(
+        "accounts.Member", on_delete=models.PROTECT, null=True, blank=True, related_name="+"
+    )
+    registration = models.ForeignKey(
+        "programs.Registration",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+    )
+    quantity = models.PositiveIntegerField(default=1)
+    amount_cents = models.PositiveIntegerField(default=0)
+    status = models.CharField(max_length=10, choices=Status)
+    detail = models.CharField(max_length=300, blank=True, default="")
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        constraints = [
+            models.UniqueConstraint(fields=["tenant", "order_id"], name="ghl_payment_once"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.order_id} ({self.status})"

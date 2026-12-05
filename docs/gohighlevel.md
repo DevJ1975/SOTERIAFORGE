@@ -58,6 +58,71 @@ asked to be contacted is fine without it. Texting needs separate SMS consent.
 
 Only events created after `GHL_ENABLED` is turned on are sent.
 
+## Payments: GHL checkout unlocks Forge
+
+People pay in GoHighLevel (Stripe underneath). A GHL workflow then calls Forge, which
+seats or enrolls them in the academy tenant. A refund takes that access away again.
+
+**1. Map each GHL price to what it buys.** On the API service:
+
+```
+python manage.py ghl_products set <ghl price id> --label "Cohort seat" --offering <offering id>
+python manage.py ghl_products set <ghl price id> --label "Team of 10" --offering <offering id> --seats 10
+python manage.py ghl_products set <ghl price id> --label "Virtual Forklift Academy" --course <course id>
+python manage.py ghl_products list
+python manage.py ghl_products payments   # recent orders and what happened to each
+```
+
+One unit of a price with `--seats 1` registers the buyer as an individual and seats
+them. More seats make a company registration the buyer fills from the portal, as for
+any company sign-up. A `--course` price enrolls the buyer in that course.
+
+**2. Set the secret.** Put a long random value in `GHL_WEBHOOK_SECRET` on the API
+service. Until it is set, the webhook answers 503 and grants nothing.
+
+**3. Build two GHL workflows** (Automation, then Workflows):
+
+| Workflow | Trigger | Action |
+| --- | --- | --- |
+| Forge: grant access | Payment Received (and Order Submitted for $0 prices) | Custom Webhook, POST |
+| Forge: revoke access | Refund, or subscription cancelled | Custom Webhook, POST |
+
+Custom Webhook settings: URL `https://<api host>/api/integrations/ghl/payment`, header
+`X-Forge-Webhook-Secret: <the secret>`, JSON body:
+
+```json
+{
+  "event": "paid",
+  "orderId": "{{order.id}}",
+  "priceId": "{{order.price_id}}",
+  "email": "{{contact.email}}",
+  "firstName": "{{contact.first_name}}",
+  "lastName": "{{contact.last_name}}",
+  "company": "{{contact.company_name}}",
+  "phone": "{{contact.phone}}",
+  "quantity": "{{order.quantity}}",
+  "amount": "{{order.amount}}"
+}
+```
+
+Pick the real merge fields from the workflow's custom-value picker; the names above are
+placeholders. The revoke workflow sends `"event": "refunded"` (or `"cancelled"`) with
+the same `orderId`. Snake case keys (`order_id`, `price_id`) are accepted too.
+
+**What Forge does**
+
+- **Idempotent:** each `orderId` is applied once; a retried webhook changes nothing.
+- **New buyers** get an academy account and the usual set-your-password invite.
+  Existing learners get a short "You're in" email.
+- **Unmatched price or a full/closed class:** stored as `unmatched` or `failed`, logged
+  and audited, and nothing is granted. Fix the mapping or the class, then re-send the
+  webhook from the workflow's history; it is applied then.
+- **Refund or cancellation:** the registration is cancelled and its seats freed;
+  enrollments nobody started are removed. Progress already made and certificates
+  earned stay on record.
+- GHL always gets 200 for a handled order (even `unmatched`/`failed`), because retrying
+  won't fix those; a person will.
+
 ## Privacy
 
 - Sign-up and registration take `marketingOptIn` (unticked by default); the time it was
