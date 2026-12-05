@@ -19,7 +19,7 @@ from apps.learning.access import Conflict, acting_tenant, get_lesson
 from apps.learning.models import Lesson
 
 from . import deck as rules
-from .models import Deck, DeckVersion
+from .models import Deck, DeckVersion, SlideNarration
 from .serializers import (
     DraftSerializer,
     DraftWriteSerializer,
@@ -173,8 +173,20 @@ class PublishedDeckView(APIView):
         deck = get_object_or_404(
             Deck.objects.select_related("published"), lesson=lesson, published__isnull=False
         )
+        doc = deck.published.doc
+        slide_ids = {s.get("id") for s in doc.get("slides", [])}
+        narration = {
+            n.slide_id: f"asset:{n.asset_id}"
+            for n in SlideNarration.objects.filter(tenant=lesson.tenant, lesson=lesson)
+            if n.slide_id in slide_ids
+        }
         return Response(
-            {"lessonId": lesson.pk, "version": deck.published.number, "deck": deck.published.doc}
+            {
+                "lessonId": lesson.pk,
+                "version": deck.published.number,
+                "deck": doc,
+                "narration": narration,
+            }
         )
 
 

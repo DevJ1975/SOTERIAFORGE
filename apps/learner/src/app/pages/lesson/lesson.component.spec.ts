@@ -71,6 +71,7 @@ describe('LessonComponent', () => {
     complete: jest.Mock;
     enroll: jest.Mock;
     assetUrl: jest.Mock;
+    game: jest.Mock;
   };
   const coach = {
     profiles: jest.fn().mockResolvedValue([]),
@@ -98,6 +99,19 @@ describe('LessonComponent', () => {
       complete: jest.fn(),
       enroll: jest.fn().mockResolvedValue({}),
       assetUrl: jest.fn(),
+      game: jest.fn().mockResolvedValue({
+        id: 'g1',
+        title: 'Parts',
+        config: {
+          kind: 'sort_buckets',
+          title: 'Name the parts',
+          cards: [{ id: 'forks', label: 'Forks' }],
+          buckets: [
+            { id: 'lift', label: 'Lifts the load', correctCardIds: ['forks'] },
+            { id: 'protect', label: 'Protects you', correctCardIds: [] },
+          ],
+        },
+      }),
     };
     TestBed.configureTestingModule({
       imports: [LessonComponent],
@@ -151,6 +165,15 @@ describe('LessonComponent', () => {
     expect(text).toContain('Open game content');
     expect(text).toContain('Previous: Intro');
     expect(text).toContain('Next: Wrap up');
+  });
+
+  it('plays a game lesson that points at an activity, with no manual completion', async () => {
+    const gameId = '7d1b8a52-55a5-4a8e-9a37-0d7a3f9e2b11';
+    api.lesson.mockResolvedValue(lesson({ assetRef: gameId, externalUrl: '' }));
+    await create();
+    expect(api.game).toHaveBeenCalledWith(gameId);
+    expect(el().querySelector('assurance-game-lesson assurance-sort-board')).not.toBeNull();
+    expect(el().textContent).not.toContain('Mark as complete');
   });
 
   it.each(['cmi5', 'unity'] as const)(
