@@ -40,14 +40,14 @@ impl Logo {
         let mut alpha = Vec::with_capacity(pixels);
         match info.color_type {
             png::ColorType::Rgba => {
-                for p in buf.chunks_exact(4) {
+                for p in buf.as_chunks::<4>().0 {
                     rgb.extend_from_slice(&p[..3]);
                     alpha.push(p[3]);
                 }
             }
             png::ColorType::Rgb => rgb = buf,
             png::ColorType::GrayscaleAlpha => {
-                for p in buf.chunks_exact(2) {
+                for p in buf.as_chunks::<2>().0 {
                     rgb.extend_from_slice(&[p[0], p[0], p[0]]);
                     alpha.push(p[1]);
                 }
