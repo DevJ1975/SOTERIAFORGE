@@ -46,6 +46,59 @@ Build the Python module for local tests:
 then `uv pip install` the wheel. Without it the builder API answers 503 and its tests
 are skipped. Like `forge_sim`, it is not in the API image yet.
 
+## forge-report: reports and certificates
+
+Renders the client compliance & competency report (PDF and PowerPoint) and Certificates
+of Completion (PDF). Django works out the numbers and all the wording
+(`backend/apps/reports/client_export.py` `spec()`, `certificates.py`) and sends a JSON spec;
+this crate only lays it out. No I/O; the tenant logo arrives as PNG bytes Django already
+fetched and checked (`apps/reports/logo.py`).
+
+| Crate             | What it is                                     | Used by                 |
+| ----------------- | ---------------------------------------------- | ----------------------- |
+| `forge-report`    | PDF (pdf-writer, standard fonts) and .pptx     | The crate below         |
+| `forge-report-py` | Python module `forge_report` (PyO3, GIL freed) | Django, `apps/reports/` |
+
+- PDFs use the 14 standard PDF fonts (Helvetica, Times) with WinAnsi encoding, like the
+  reportlab version; characters outside Latin-1 print as `?`. Widths in `src/metrics.rs`
+  come from the Adobe AFM files.
+- The deck is written as Office Open XML directly. Charts are native and editable: each
+  embeds its data as an .xlsx. Theme, master and blank layout (`forge-report/ooxml/`)
+  are python-pptx's default template (MIT).
+- If the wheel isn't installed, or a render fails, Django falls back to reportlab and
+  python-pptx, so nothing breaks before a release ships.
+
+Speed, end to end from Django (spec and JSON included), on a synthetic tenant:
+
+| Output            | Size            | Python | Rust   |
+| ----------------- | --------------- | ------ | ------ |
+| Report PDF        | 500 learners    | 784 ms | 15 ms  |
+| Report PDF        | 10,000 learners | 10.5 s | 140 ms |
+| Report PowerPoint | 500 learners    | 310 ms | 13 ms  |
+| Certificates PDF  | 1,000 pages     | 1.1 s  | 41 ms  |
+
+Build it for local tests the same way as `forge_deck`:
+`uvx maturin build --release -m forge-report-py/Cargo.toml -i ../backend/.venv/bin/python`.
+
+## forge-matrix: training matrix rules
+
+The daily `run_training_matrix` job's decisions: when position training unlocks and is
+due, its state (`not_started` ... `overdue`, `expiring`, `expired`), certification expiry
+(`add_months`, clamped to month end), the reminder due today (7 and 1 days before by
+default, overdue weekly, refresher once per retake, expiring and expired) and who gets
+it (`notify_route`, supervisor copied once overdue). Pure functions over plain values;
+Django loads the rows and acts on the answers. Dates are Python `date.toordinal()`
+integers, so no date library is needed.
+
+| Crate             | What it is                          | Used by                           |
+| ----------------- | ----------------------------------- | --------------------------------- |
+| `forge-matrix`    | The rules. Pure Rust, no I/O.       | The crate below                   |
+| `forge-matrix-py` | Python module `forge_matrix` (PyO3) | Django, `apps/workforce/rules.py` |
+
+`rules.py` keeps a Python copy of every rule and uses it when the wheel isn't installed
+(`FORGE_MATRIX_ENGINE=auto|rust|python`). A change to a rule changes both, and
+`backend/tests/test_matrix_rules.py` fails until they agree.
+
 ## forge-media: upload checks and media processing
 
 Heavy media work, kept off Django's request path where it can be.
@@ -153,9 +206,9 @@ A replay must give the same answer on a phone, in a browser and on the server.
 
 ## Shipping the wheels
 
-The API image installs `forge_sim` and `forge_deck` from a GitHub release, pinned by
+The API image installs `forge_sim`, `forge_deck`, `forge_report` and `forge_matrix` from a GitHub release, pinned by
 SHA-256 in `backend/rust-wheels.lock` (`backend/install_rust_wheels.py`). To ship a
 change to either crate: bump `version` in `rust/Cargo.toml`, merge, then create a
 release with the tag `rust-wheels-v<version>` on GitHub's Releases page (or push the
-tag). The `rust wheels release` workflow attaches both wheels and `SHA256SUMS`; copy
+tag). The `rust wheels release` workflow attaches the wheels and `SHA256SUMS`; copy
 those lines into the lock in a pull request.

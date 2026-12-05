@@ -1,0 +1,18 @@
+[package]
+name = "forge-report-py"
+description = "Python module `forge_report`, for the Django API."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "forge_report"
+crate-type = ["cdylib"]
+
+[lints]
+workspace = true
+
+[dependencies]
+forge-report = { path = "../forge-report" }
+pyo3 = "0.30.1"

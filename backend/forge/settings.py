@@ -69,6 +69,7 @@ INSTALLED_APPS = [
     "apps.arcade",
     "apps.practical",
     "apps.programs",
+    "apps.workforce",
     "apps.crm",
     # Before oauth2_provider so its templates (consent page) override the toolkit's.
     "apps.mcp",
@@ -229,6 +230,10 @@ SPECTACULAR_SETTINGS = {
 # the apex, and admin on <tenant>.<admin root> (docs/railway-go-live-plan.md, D2). Each
 # pattern allows exactly one label under its root.
 ROOT_DOMAIN = os.environ.get("FORGE_ROOT_DOMAIN", "soteriaforge.com")
+
+# Training matrix rules engine (apps/workforce/rules.py): auto (Rust forge_matrix when
+# installed, else Python), rust, or python.
+FORGE_MATRIX_ENGINE = os.environ.get("FORGE_MATRIX_ENGINE", "auto")
 ADMIN_ROOT_DOMAIN = os.environ.get("FORGE_ADMIN_ROOT_DOMAIN", f"admin.{ROOT_DOMAIN}")
 # Platform hosts that never run our apps (SCORM content, static files, the API itself)
 # are left out: a script there must not be able to spend the refresh cookie. Keep
@@ -251,6 +256,8 @@ CORS_ALLOW_HEADERS = (
 )
 # The refresh token travels in an HttpOnly cookie on /api/auth/.
 CORS_ALLOW_CREDENTIALS = True
+# Report exports name their file here; the admin app reads it cross-origin.
+CORS_EXPOSE_HEADERS = ["Content-Disposition"]
 if DEBUG:
     CORS_ALLOWED_ORIGIN_REGEXES.append(r"^http://([a-z0-9-]+\.)?localhost(:\d+)?$")
 

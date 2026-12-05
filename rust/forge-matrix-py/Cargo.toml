@@ -1,0 +1,18 @@
+[package]
+name = "forge-matrix-py"
+description = "Python module `forge_matrix`, for the Django API's training matrix job."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "forge_matrix"
+crate-type = ["cdylib"]
+
+[lints]
+workspace = true
+
+[dependencies]
+forge-matrix = { path = "../forge-matrix" }
+pyo3 = "0.30.1"

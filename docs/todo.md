@@ -40,6 +40,9 @@ is authored by Claude through MCP (see `docs/forge-mcp.md`).
       exit gate, and only a generic SCORM runtime has been tried so far.
 - [ ] **Choose an LRS** if Lakewood wants xAPI statements, then set `XAPI_LRS_ENDPOINT`
       and `XAPI_LRS_AUTH` and schedule `manage.py forward_xapi`.
+- [ ] **Schedule the training matrix job:** a daily Railway cron on the API image running
+      `python manage.py run_training_matrix` (unlocks scheduled training, sends due and
+      overdue reminders). Needs working outbound email (see docs/training-matrix.md).
 - [ ] **Decide:** how long coach questions and answers are kept (default 90 days), then
       schedule `manage.py purge_coach_log` daily.
 - [ ] Review and push the branch: `feat/angular-22-upgrade` is ~11 commits ahead of

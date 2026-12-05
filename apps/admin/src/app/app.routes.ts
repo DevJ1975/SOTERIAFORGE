@@ -84,6 +84,12 @@ export const appRoutes: Routes = [
     loadComponent: () => import('./pages/reports.component').then((m) => m.ReportsComponent),
   },
   {
+    path: 'client-report',
+    canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin')],
+    loadComponent: () =>
+      import('./pages/client-report.component').then((m) => m.ClientReportComponent),
+  },
+  {
     path: 'analytics',
     canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin', 'instructor')],
     loadComponent: () => import('./pages/analytics.component').then((m) => m.AnalyticsComponent),
@@ -108,6 +114,12 @@ export const appRoutes: Routes = [
     path: 'practical',
     canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin', 'instructor')],
     loadComponent: () => import('./pages/practical.component').then((m) => m.PracticalComponent),
+  },
+  {
+    path: 'training-matrix',
+    canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin', 'instructor')],
+    loadComponent: () =>
+      import('./pages/training-matrix.component').then((m) => m.TrainingMatrixComponent),
   },
   {
     path: 'audit',

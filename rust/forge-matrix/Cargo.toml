@@ -1,0 +1,10 @@
+[package]
+name = "forge-matrix"
+description = "Training matrix rules: schedule, status, refresher expiry and reminder windows."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

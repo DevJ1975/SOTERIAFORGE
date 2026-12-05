@@ -143,6 +143,9 @@ class Enrollment(models.Model):
     )
     completed_at = models.DateTimeField(null=True, blank=True)
     last_activity_at = models.DateTimeField(null=True, blank=True)
+    # Which pass through the course this is. A refresher (recertification) archives the
+    # finished pass in `CompletionRecord` and starts the next cycle (progress.start_new_cycle).
+    cycle = models.PositiveSmallIntegerField(default=1)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -157,6 +160,37 @@ class Enrollment(models.Model):
 
     def __str__(self) -> str:
         return f"{self.member_id} in {self.course_id}"
+
+
+class CompletionRecord(models.Model):
+    """A finished pass through a course, kept when the enrollment starts a refresher cycle.
+
+    The enrollment then holds only the current cycle; this keeps the proof that the
+    earlier certification was earned (when, and each lesson's score).
+    """
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    tenant = models.ForeignKey("tenants.Tenant", on_delete=models.PROTECT)
+    enrollment = models.ForeignKey(
+        Enrollment, on_delete=models.PROTECT, related_name="completion_records"
+    )
+    cycle = models.PositiveSmallIntegerField()
+    completed_at = models.DateTimeField()
+    # [{"lessonId", "score", "completedAt"}] as they stood when the cycle closed.
+    lessons = models.JSONField(default=list, blank=True)
+    reason = models.CharField(max_length=40, blank=True, default="")
+    archived_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["enrollment", "cycle"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["enrollment", "cycle"], name="completion_record_cycle_unique"
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.enrollment_id} cycle {self.cycle}"
 
 
 class LessonProgress(models.Model):
