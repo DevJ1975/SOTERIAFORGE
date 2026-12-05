@@ -82,10 +82,10 @@ service. Until it is set, the webhook answers 503 and grants nothing.
 
 **3. Build two GHL workflows** (Automation, then Workflows):
 
-| Workflow | Trigger | Action |
-| --- | --- | --- |
-| Forge: grant access | Payment Received (and Order Submitted for $0 prices) | Custom Webhook, POST |
-| Forge: revoke access | Refund, or subscription cancelled | Custom Webhook, POST |
+| Workflow             | Trigger                                              | Action               |
+| -------------------- | ---------------------------------------------------- | -------------------- |
+| Forge: grant access  | Payment Received (and Order Submitted for $0 prices) | Custom Webhook, POST |
+| Forge: revoke access | Refund, or subscription cancelled                    | Custom Webhook, POST |
 
 Custom Webhook settings: URL `https://<api host>/api/integrations/ghl/payment`, header
 `X-Forge-Webhook-Secret: <the secret>`, JSON body:
