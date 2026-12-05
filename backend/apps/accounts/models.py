@@ -58,6 +58,8 @@ class Member(models.Model):
     failed_logins = models.PositiveSmallIntegerField(default=0)
     locked_until = models.DateTimeField(null=True, blank=True)
     display_name = models.CharField(max_length=200, blank=True, default="")
+    # Profile picture: "" (initials), "preset:<slug>" or "asset:<uuid>" (see avatars.py).
+    avatar = models.CharField(max_length=64, blank=True, default="")
     role = models.CharField(max_length=20, choices=Role, default=Role.LEARNER)
     status = models.CharField(max_length=20, choices=Status, default=Status.ACTIVE)
     created_at = models.DateTimeField(auto_now_add=True)

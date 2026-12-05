@@ -157,6 +157,35 @@
   gap: var(--sf-space-3);
   flex: none;
 }
+.sf-shell__user--link {
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--sf-radius-full);
+}
+.sf-shell__user--link:hover .sf-avatar,
+.sf-shell__user--link:focus-visible .sf-avatar,
+a.sf-shell__rail-avatar:hover,
+a.sf-shell__rail-avatar:focus-visible {
+  box-shadow: 0 0 0 2px var(--sf-ember);
+}
+.sf-shell__user--link:focus-visible,
+a.sf-shell__rail-avatar:focus-visible {
+  outline: var(--sf-focus-ring);
+  outline-offset: 2px;
+}
+a.sf-shell__rail-avatar {
+  text-decoration: none;
+}
+.sf-avatar {
+  overflow: hidden;
+  flex: none;
+}
+.sf-avatar__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
 .sf-shell__uname {
   font-size: 14px;
   font-weight: var(--sf-weight-semibold);

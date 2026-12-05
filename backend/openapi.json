@@ -4478,6 +4478,105 @@
                 }
             }
         },
+        "/api/me/avatar": {
+            "put": {
+                "operationId": "me_avatar_update",
+                "description": "Your profile picture: pick a preset avatar (PUT) or go back to initials (DELETE).",
+                "tags": [
+                    "me"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AvatarPresetRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AvatarPresetRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AvatarPresetRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Avatar"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "me_avatar_destroy",
+                "description": "Your profile picture: pick a preset avatar (PUT) or go back to initials (DELETE).",
+                "tags": [
+                    "me"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/me/avatar/photo": {
+            "post": {
+                "operationId": "me_avatar_photo_create",
+                "description": "Upload your own photo (multipart `file`). The app shrinks it to ~512 px first.",
+                "tags": [
+                    "me"
+                ],
+                "requestBody": {
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AvatarPhotoRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Avatar"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/me/badges": {
             "get": {
                 "operationId": "me_badges_list",
@@ -8492,6 +8591,46 @@
                     "userAgent"
                 ]
             },
+            "Avatar": {
+                "type": "object",
+                "description": "The member's profile picture after a change.",
+                "properties": {
+                    "avatar": {
+                        "type": "string"
+                    },
+                    "avatarUrl": {
+                        "type": "string",
+                        "nullable": true
+                    }
+                },
+                "required": [
+                    "avatar",
+                    "avatarUrl"
+                ]
+            },
+            "AvatarPhotoRequest": {
+                "type": "object",
+                "properties": {
+                    "file": {
+                        "type": "string",
+                        "format": "binary"
+                    }
+                },
+                "required": [
+                    "file"
+                ]
+            },
+            "AvatarPresetRequest": {
+                "type": "object",
+                "properties": {
+                    "preset": {
+                        "$ref": "#/components/schemas/PresetEnum"
+                    }
+                },
+                "required": [
+                    "preset"
+                ]
+            },
             "Award": {
                 "type": "object",
                 "description": "What a first completion earned, for the award overlay.",
@@ -10954,9 +11093,14 @@
                     },
                     "mfa": {
                         "$ref": "#/components/schemas/MeMfa"
+                    },
+                    "avatarUrl": {
+                        "type": "string",
+                        "nullable": true
                     }
                 },
                 "required": [
+                    "avatarUrl",
                     "canAuthor",
                     "member",
                     "mfa",
@@ -11020,6 +11164,10 @@
                         "type": "string",
                         "readOnly": true
                     },
+                    "avatar": {
+                        "type": "string",
+                        "readOnly": true
+                    },
                     "role": {
                         "allOf": [
                             {
@@ -11038,6 +11186,7 @@
                     }
                 },
                 "required": [
+                    "avatar",
                     "displayName",
                     "email",
                     "hasPin",
@@ -12311,6 +12460,30 @@
                 ],
                 "type": "string",
                 "description": "* `pass` - Pass\n* `needs_practice` - Needs practice\n* `not_observed` - Not observed"
+            },
+            "PresetEnum": {
+                "enum": [
+                    "crew-lead",
+                    "welder",
+                    "lineman",
+                    "forklift-operator",
+                    "safety-lead",
+                    "mechanic",
+                    "electrician",
+                    "hazmat-tech",
+                    "miner",
+                    "ironworker",
+                    "gear-works",
+                    "hazard-sign",
+                    "forklift",
+                    "crane-hook",
+                    "hard-hat",
+                    "wrench-shield",
+                    "high-voltage",
+                    "fire-extinguisher"
+                ],
+                "type": "string",
+                "description": "* `crew-lead` - crew-lead\n* `welder` - welder\n* `lineman` - lineman\n* `forklift-operator` - forklift-operator\n* `safety-lead` - safety-lead\n* `mechanic` - mechanic\n* `electrician` - electrician\n* `hazmat-tech` - hazmat-tech\n* `miner` - miner\n* `ironworker` - ironworker\n* `gear-works` - gear-works\n* `hazard-sign` - hazard-sign\n* `forklift` - forklift\n* `crane-hook` - crane-hook\n* `hard-hat` - hard-hat\n* `wrench-shield` - wrench-shield\n* `high-voltage` - high-voltage\n* `fire-extinguisher` - fire-extinguisher"
             },
             "ProfileRequest": {
                 "type": "object",

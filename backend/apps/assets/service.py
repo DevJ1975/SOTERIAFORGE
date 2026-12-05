@@ -72,7 +72,17 @@ def store(tenant_id: str, stream, content_type: str) -> tuple[uuid.UUID, str]:
 
 
 def register(
-    *, tenant, member, asset_id, key, filename, content_type, size, action, **details
+    *,
+    tenant,
+    member,
+    asset_id,
+    key,
+    filename,
+    content_type,
+    size,
+    action,
+    purpose=Asset.Purpose.CONTENT,
+    **details,
 ) -> Asset:
     """Record a stored file as an asset of `tenant`, audited."""
     with transaction.atomic():
@@ -84,6 +94,7 @@ def register(
             content_type=content_type,
             size=size,
             created_by=member,
+            purpose=purpose,
         )
         record(
             action=action,
