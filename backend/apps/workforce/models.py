@@ -147,6 +147,9 @@ class TrainingAssignment(models.Model):
     available_on = models.DateField()
     due_on = models.DateField(null=True, blank=True)
     refresher_months = models.PositiveSmallIntegerField(null=True, blank=True)
+    # Set when a finished course is reopened for its refresher: the retake is due by the
+    # old certification's expiry. Takes over from `due_on` while the retake is open.
+    refresher_due_on = models.DateField(null=True, blank=True)
     status = models.CharField(max_length=20, choices=Status, default=Status.SCHEDULED)
     enrollment = models.ForeignKey(
         "learning.Enrollment", on_delete=models.SET_NULL, null=True, blank=True, related_name="+"
@@ -166,6 +169,10 @@ class TrainingAssignment(models.Model):
 
     def __str__(self) -> str:
         return f"{self.member_id}: {self.course_id} ({self.status})"
+
+    @property
+    def effective_due_on(self):
+        return self.refresher_due_on or self.due_on
 
 
 class NotifyPolicy(models.TextChoices):

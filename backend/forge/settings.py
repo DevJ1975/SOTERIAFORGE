@@ -9,6 +9,8 @@ from pathlib import Path
 import dj_database_url
 from corsheaders.defaults import default_headers
 
+from forge.logs import split_handlers
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
@@ -206,6 +208,10 @@ SPECTACULAR_SETTINGS = {
 # the apex, and admin on <tenant>.<admin root> (docs/railway-go-live-plan.md, D2). Each
 # pattern allows exactly one label under its root.
 ROOT_DOMAIN = os.environ.get("FORGE_ROOT_DOMAIN", "soteriaforge.com")
+
+# Training matrix rules engine (apps/workforce/rules.py): auto (Rust forge_matrix when
+# installed, else Python), rust, or python.
+FORGE_MATRIX_ENGINE = os.environ.get("FORGE_MATRIX_ENGINE", "auto")
 ADMIN_ROOT_DOMAIN = os.environ.get("FORGE_ADMIN_ROOT_DOMAIN", f"admin.{ROOT_DOMAIN}")
 CORS_ALLOWED_ORIGIN_REGEXES = [
     rf"^https://([a-z0-9-]+\.)?{re.escape(domain)}$" for domain in (ROOT_DOMAIN, ADMIN_ROOT_DOMAIN)
@@ -411,8 +417,15 @@ X_FRAME_OPTIONS = "DENY"
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
-    "handlers": {"console": {"class": "logging.StreamHandler"}},
-    "root": {"handlers": ["console"], "level": os.environ.get("LOG_LEVEL", "INFO")},
+    "filters": {"below_warning": {"()": "forge.logs.BelowWarning"}},
+    # Info to stdout, warnings and errors to stderr (Railway shows stderr as errors).
+    "handlers": {**split_handlers(), "null": {"class": "logging.NullHandler"}},
+    "root": {"handlers": ["stdout", "stderr"], "level": os.environ.get("LOG_LEVEL", "INFO")},
+    "loggers": {
+        # Scanners probing a stale or raw host get a 400 either way; a traceback per
+        # probe only buries real errors.
+        "django.security.DisallowedHost": {"handlers": ["null"], "propagate": False},
+    },
 }
 
 if os.environ.get("SENTRY_DSN"):

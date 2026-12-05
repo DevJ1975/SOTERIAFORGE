@@ -15,6 +15,15 @@ from conftest import client_for, make_member, sign_in
 pytestmark = pytest.mark.django_db
 
 
+@pytest.fixture(autouse=True, params=["python", "rust"])
+def matrix_engine(request, settings):
+    """Every training matrix test runs on both rules engines (apps/workforce/rules.py)."""
+    if request.param == "rust":
+        pytest.importorskip("forge_matrix")
+    settings.FORGE_MATRIX_ENGINE = request.param
+    return request.param
+
+
 def as_(uid):
     return client_for(sign_in(uid))
 
@@ -376,3 +385,88 @@ def test_dates_helper():
 
     assert add_months(date(2026, 1, 31), 1) == date(2026, 2, 28)
     assert add_months(date(2026, 12, 15), 12) == date(2027, 12, 15)
+
+
+# --- refresher retakes -------------------------------------------------------------------
+
+
+def _finish(member, course_obj, when):
+    from apps.learning.models import Lesson, LessonProgress
+
+    e = Enrollment.objects.get(member=member, course=course_obj)
+    for lesson in Lesson.objects.filter(module__course=course_obj):
+        LessonProgress.objects.update_or_create(
+            enrollment=e,
+            lesson=lesson,
+            defaults={"tenant": e.tenant, "completed_at": when, "score": 90},
+        )
+    e.completed_at = when
+    e.progress_pct = 100
+    e.save()
+    return e
+
+
+@pytest.fixture
+def quiz_course(org):
+    from tests.content import build_course
+
+    return build_course(org["admin"].tenant, org["admin"], max_attempts=1)
+
+
+def test_refresher_reopens_the_course_and_allows_a_retake(org, quiz_course):
+    from apps.learning.models import CompletionRecord
+    from tests.content import PASSING
+
+    pos = new_position()
+    require(pos, quiz_course.course, refresherMonths=12)
+    hire(org["worker"], pos, supervisorId=str(org["boss"].pk))
+    worker = as_("worker")
+    first = worker.post(
+        f"/api/lessons/{quiz_course.exam.pk}/attempts", {"responses": PASSING}, format="json"
+    )
+    assert first.status_code == 200 and first.data["attemptsRemaining"] == 0
+    _finish(org["worker"], quiz_course.course, timezone.now() - timedelta(days=345))
+
+    # Still more than 30 days from expiry: nothing happens.
+    call_command(
+        "run_training_matrix", date=str(timezone.localdate() - timedelta(days=30)), no_email=True
+    )
+    assert Enrollment.objects.get(member=org["worker"]).cycle == 1
+
+    run_on(timezone.localdate())
+    e = Enrollment.objects.get(member=org["worker"])
+    assert e.cycle == 2 and e.completed_at is None and e.progress_pct == 0
+    record = CompletionRecord.objects.get(enrollment=e)
+    assert record.cycle == 1 and len(record.lessons) == 3
+    training = TrainingAssignment.objects.get(member=org["worker"])
+    assert training.refresher_due_on is not None
+    assert timezone.localtime(e.due_at).date() == training.refresher_due_on
+    assert [m.subject for m in mail.outbox] == [f"Refresher open: {quiz_course.course.title}"]
+
+    # The quiz's single attempt is available again in the new cycle.
+    again = worker.post(
+        f"/api/lessons/{quiz_course.exam.pk}/attempts", {"responses": PASSING}, format="json"
+    )
+    assert again.status_code == 200, again.data
+    assert again.data["attemptsUsed"] == 1
+
+    detail = as_("admin").get(f"/api/workforce/employees/{org['worker'].pk}").data
+    assert detail["training"][0]["cycle"] == 2
+    assert detail["training"][0]["state"] in ("in_progress", "not_started")
+
+
+def test_admin_can_start_a_retake_now(org, quiz_course):
+    pos = new_position()
+    require(pos, quiz_course.course)
+    hire(org["worker"], pos)
+    url = f"/api/workforce/employees/{org['worker'].pk}/retake/{quiz_course.course.pk}"
+    assert as_("admin").post(url, {}, format="json").status_code == 409  # not finished yet
+    _finish(org["worker"], quiz_course.course, timezone.now())
+    res = as_("admin").post(url, {"dueWithinDays": 14}, format="json")
+    assert res.status_code == 200, res.data
+    item = res.data["training"][0]
+    assert item["cycle"] == 2
+    assert item["dueOn"] == str(timezone.localdate() + timedelta(days=14))
+    teacher = make_member(org["admin"].tenant, "teacher", Role.INSTRUCTOR)
+    assert teacher
+    assert as_("teacher").post(url, {}, format="json").status_code == 403

@@ -717,6 +717,9 @@
                             }
                         },
                         "description": ""
+                    },
+                    "409": {
+                        "description": "No response body"
                     }
                 }
             }
@@ -5141,6 +5144,56 @@
                 }
             }
         },
+        "/api/programs/invites/{invite_id}": {
+            "post": {
+                "operationId": "programs_invites_create",
+                "description": "An academy learner accepts or declines a company's offer of a seat.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "invite_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "programs"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SeatInviteAnswerRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SeatInviteAnswerRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SeatInviteAnswerRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
         "/api/programs/mine": {
             "get": {
                 "operationId": "programs_mine_retrieve",
@@ -7212,6 +7265,71 @@
                 }
             }
         },
+        "/api/workforce/employees/{member_id}/retake/{course_id}": {
+            "post": {
+                "operationId": "workforce_employees_retake_create",
+                "description": "Reopen a finished required course now (early refresher, or after an incident).\nThe finished pass is kept in the employee's completion history.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "course_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "member_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "workforce"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RetakeRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RetakeRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RetakeRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EmployeeDetail"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/workforce/matrix": {
             "get": {
                 "operationId": "workforce_matrix_retrieve",
@@ -8318,13 +8436,13 @@
                     "pin": {
                         "type": "string"
                     },
-                    "inviteLink": {
-                        "type": "string"
+                    "invited": {
+                        "type": "boolean"
+                    },
+                    "pendingConsent": {
+                        "type": "boolean"
                     }
-                },
-                "required": [
-                    "member"
-                ]
+                }
             },
             "AuLaunch": {
                 "type": "object",
@@ -14318,6 +14436,17 @@
                     "questionId"
                 ]
             },
+            "RetakeRequest": {
+                "type": "object",
+                "properties": {
+                    "dueWithinDays": {
+                        "type": "integer",
+                        "maximum": 365,
+                        "minimum": 1,
+                        "default": 30
+                    }
+                }
+            },
             "ReviewCitation": {
                 "type": "object",
                 "properties": {
@@ -14584,6 +14713,17 @@
                 ],
                 "type": "string",
                 "description": "* `1.2` - 1.2\n* `2004` - 2004"
+            },
+            "SeatInviteAnswerRequest": {
+                "type": "object",
+                "properties": {
+                    "accept": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "accept"
+                ]
             },
             "Section": {
                 "type": "object",
@@ -15119,10 +15259,14 @@
                     },
                     "withdrawn": {
                         "type": "integer"
+                    },
+                    "reopened": {
+                        "type": "integer"
                     }
                 },
                 "required": [
                     "enrolled",
+                    "reopened",
                     "scheduled",
                     "withdrawn"
                 ]
@@ -15481,12 +15625,16 @@
                     },
                     "state": {
                         "type": "string"
+                    },
+                    "cycle": {
+                        "type": "integer"
                     }
                 },
                 "required": [
                     "availableOn",
                     "courseId",
                     "courseTitle",
+                    "cycle",
                     "dueOn",
                     "expiresOn",
                     "onboarding",

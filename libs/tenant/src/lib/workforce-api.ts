@@ -89,12 +89,14 @@ export interface TrainingItem {
   expiresOn: string | null;
   progressPct: number;
   state: TrainingState;
+  /** Pass through the course: 2+ is a refresher retake. */
+  cycle: number;
 }
 
 export interface EmployeeDetail {
   employee: Employee;
   training: TrainingItem[];
-  sync?: { enrolled: number; scheduled: number; withdrawn: number };
+  sync?: { enrolled: number; scheduled: number; withdrawn: number; reopened: number };
 }
 
 export interface Compliance {
@@ -205,6 +207,15 @@ export class WorkforceService {
 
   updateEmployee(id: string, update: EmployeeUpdate): Promise<EmployeeDetail> {
     return firstValueFrom(this.http.put<EmployeeDetail>(this.url(`employees/${id}`), update));
+  }
+
+  /** Reopen a finished required course now; the finished pass stays in their history. */
+  startRetake(memberId: string, courseId: string, dueWithinDays = 30): Promise<EmployeeDetail> {
+    return firstValueFrom(
+      this.http.post<EmployeeDetail>(this.url(`employees/${memberId}/retake/${courseId}`), {
+        dueWithinDays,
+      }),
+    );
   }
 
   compliance(positionId?: string): Promise<Compliance> {

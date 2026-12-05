@@ -15,8 +15,15 @@ Backend: `backend/apps/workforce` (module `training_matrix`, API under `/api/wor
   reset (their due date only moves earlier).
 - Removing a requirement or a position withdraws training never started; started or finished
   training stays, marked "not required".
-- Refreshers (v1): expiry is tracked, shown ("Refresher soon" / "Expired") and reminded.
-  Re-taking a finished course needs enrollment cycles in `apps/learning` (follow-up).
+- Refreshers: a certification expires `refresherMonths` after completion. 30 days before
+  that, the daily job reopens the course (`learning.progress.start_new_cycle`): the finished
+  pass is archived in `learning.CompletionRecord` (date and each lesson's score), lesson
+  completions, scores and SCORM/cmi5 runtime state are cleared, `Enrollment.cycle` goes up,
+  and quiz attempts count afresh (`QuizAttempt.cycle`; `max_attempts` is per cycle). The
+  retake is due by the old expiry (`TrainingAssignment.refresher_due_on`), and the employee
+  gets a "Refresher open" email. Admins can also start a retake early ("Start retake",
+  `POST /api/workforce/employees/{member}/retake/{course}`). XP is awarded again for the
+  retake's lessons. Knowledge-check answers (`CheckAnswer`) are not reset.
 
 ## Daily job
 
@@ -24,6 +31,19 @@ Backend: `backend/apps/workforce` (module `training_matrix`, API under `/api/wor
 image, `0 11 * * *`). It unlocks scheduled training and sends reminders. Safe to re-run:
 each email is recorded in `TrainingNotice` and goes out once; a failed send is retried next run.
 `--date YYYY-MM-DD` runs as another day; `--no-email` only unlocks.
+
+## Rules engine (Rust)
+
+The decisions (unlock and due dates, each training's state, certification expiry, which
+reminder is due today, and who receives it) live in `apps/workforce/rules.py`. They run
+on `forge_matrix`, the Rust crate in `rust/forge-matrix`, when its wheel is installed,
+and on an identical Python copy otherwise. Django still loads and writes every row under
+the tenant's row-level security; Rust only answers questions about the rows it is given.
+
+`FORGE_MATRIX_ENGINE` chooses: `auto` (default), `rust` (fail without the wheel) or
+`python`. `tests/test_matrix_rules.py` runs thousands of generated trainings through both
+engines and requires identical answers, and every test in `tests/test_workforce.py` runs
+once per engine.
 
 ## Who is emailed
 

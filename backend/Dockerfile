@@ -46,4 +46,4 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
 # PORT comes from the platform (Railway injects it; set it in an AWS task definition).
 # Proxy headers let Django see the original https scheme behind the load balancer.
 # WEB_KEEP_ALIVE must exceed an AWS load balancer's idle timeout (60s) to avoid 502s.
-CMD ["sh", "-c", "exec uvicorn forge.asgi:application --host 0.0.0.0 --port ${PORT:-8000} --workers ${WEB_CONCURRENCY:-2} --timeout-keep-alive ${WEB_KEEP_ALIVE:-5} --proxy-headers --forwarded-allow-ips='*'"]
+CMD ["sh", "-c", "exec uvicorn forge.asgi:application --host 0.0.0.0 --port ${PORT:-8000} --workers ${WEB_CONCURRENCY:-2} --timeout-keep-alive ${WEB_KEEP_ALIVE:-5} --proxy-headers --forwarded-allow-ips='*' --log-config forge/uvicorn_logging.json"]

@@ -87,6 +87,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "forge-matrix"
+version = "0.2.0"
+
+[[package]]
+name = "forge-matrix-py"
+version = "0.2.0"
+dependencies = [
+ "forge-matrix",
+ "pyo3",
+]
+
+[[package]]
 name = "forge-report"
 version = "0.2.0"
 dependencies = [

@@ -12,7 +12,6 @@ Rules (kept in one place so the API and the daily job agree):
   started is withdrawn. Anything with progress stays, marked "not required".
 """
 
-import calendar
 from dataclasses import dataclass
 from datetime import date, datetime, time, timedelta
 
@@ -22,18 +21,17 @@ from django.utils import timezone
 
 from apps.accounts.models import Member
 from apps.learning.models import Enrollment, LessonProgress, PublishStatus
+from apps.learning.progress import start_new_cycle
 
+from . import rules
 from .models import PositionAssignment, PositionRequirement, TrainingAssignment
+from .rules import DUE_SOON_DAYS, EXPIRING_DAYS, REOPEN_DAYS, SEVERITY, State  # noqa: F401
 
-DUE_SOON_DAYS = 7
-EXPIRING_DAYS = 30
-
-
-def add_months(day: date, months: int) -> date:
-    month = day.month - 1 + months
-    year = day.year + month // 12
-    month = month % 12 + 1
-    return date(year, month, min(day.day, calendar.monthrange(year, month)[1]))
+# The rules themselves live in `rules` (Rust `forge_matrix`, or its Python copy).
+add_months = rules.add_months
+expires_on = rules.expires_on
+state_of = rules.state_of
+worst = rules.worst
 
 
 def end_of_day(day: date) -> datetime:
@@ -43,9 +41,7 @@ def end_of_day(day: date) -> datetime:
 def schedule_for(
     assignment: PositionAssignment, req: PositionRequirement
 ) -> tuple[date, date | None]:
-    available = assignment.starts_on + timedelta(days=req.start_offset_days)
-    due = available + timedelta(days=req.due_within_days) if req.due_within_days else None
-    return available, due
+    return rules.schedule(assignment.starts_on, req.start_offset_days, req.due_within_days)
 
 
 def _open_assignments(member: Member, today: date):
@@ -123,6 +119,49 @@ class SyncResult:
     enrolled: int = 0
     scheduled: int = 0
     withdrawn: int = 0
+    reopened: int = 0
+
+
+def reopen_for_refresher(
+    training: TrainingAssignment,
+    *,
+    due_on: date,
+    actor: Member | None = None,
+    reason: str = "refresher",
+) -> bool:
+    """Start the retake of a finished course; every requirement sharing the enrollment
+    gets the retake's due date. False when the course isn't finished."""
+    enrollment = training.enrollment
+    if enrollment is None:
+        return False
+    if start_new_cycle(enrollment, due_at=end_of_day(due_on), reason=reason, actor=actor) is None:
+        return False
+    TrainingAssignment.objects.filter(enrollment=enrollment).update(refresher_due_on=due_on)
+    training.refresher_due_on = due_on
+    training.enrollment.refresh_from_db()
+    return True
+
+
+def _reopen_due_refreshers(member: Member, today: date, actor: Member | None) -> int:
+    reopened = 0
+    trainings = TrainingAssignment.objects.filter(
+        member=member,
+        status=TrainingAssignment.Status.ACTIVE,
+        refresher_months__isnull=False,
+        enrollment__completed_at__isnull=False,
+    ).select_related("enrollment")
+    done: set = set()
+    for training in trainings:
+        if training.enrollment_id in done:
+            continue
+        expiry = expires_on(training)
+        if expiry is not None and expiry - today <= timedelta(days=REOPEN_DAYS):
+            # An already-expired certification gets a short window rather than a past due date.
+            due = max(expiry, today + timedelta(days=DUE_SOON_DAYS))
+            if reopen_for_refresher(training, due_on=due, actor=actor):
+                reopened += 1
+            done.add(training.enrollment_id)
+    return reopened
 
 
 def sync_member(
@@ -193,6 +232,7 @@ def sync_member(
                     result.enrolled += 1
                 else:
                     result.scheduled += 1
+        result.reopened = _reopen_due_refreshers(member, today, actor)
     return result
 
 
@@ -208,66 +248,3 @@ def members_holding(position) -> list[Member]:
 def sync_position(position, *, actor: Member | None = None) -> None:
     for member in members_holding(position):
         sync_member(member, actor=actor)
-
-
-# ---------------------------------------------------------------- status
-
-
-class State:
-    NOT_REQUIRED = "not_required"
-    SCHEDULED = "scheduled"
-    NOT_STARTED = "not_started"
-    IN_PROGRESS = "in_progress"
-    DUE_SOON = "due_soon"
-    OVERDUE = "overdue"
-    COMPLETED = "completed"
-    EXPIRING = "expiring"
-    EXPIRED = "expired"
-
-
-def expires_on(training: TrainingAssignment) -> date | None:
-    e = training.enrollment
-    if e is None or e.completed_at is None or not training.refresher_months:
-        return None
-    return add_months(timezone.localtime(e.completed_at).date(), training.refresher_months)
-
-
-def state_of(training: TrainingAssignment, today: date) -> str:
-    if training.status == TrainingAssignment.Status.NOT_REQUIRED:
-        return State.NOT_REQUIRED
-    e = training.enrollment
-    if training.status == TrainingAssignment.Status.SCHEDULED or e is None:
-        return State.SCHEDULED
-    if e.completed_at is not None:
-        expiry = expires_on(training)
-        if expiry is None:
-            return State.COMPLETED
-        if expiry <= today:
-            return State.EXPIRED
-        if expiry - today <= timedelta(days=EXPIRING_DAYS):
-            return State.EXPIRING
-        return State.COMPLETED
-    if training.due_on is not None:
-        if training.due_on < today:
-            return State.OVERDUE
-        if training.due_on - today <= timedelta(days=DUE_SOON_DAYS):
-            return State.DUE_SOON
-    return State.IN_PROGRESS if e.progress_pct > 0 else State.NOT_STARTED
-
-
-# Worst first: a cell covering several requirements shows the most urgent one.
-SEVERITY = [
-    State.OVERDUE,
-    State.EXPIRED,
-    State.DUE_SOON,
-    State.EXPIRING,
-    State.NOT_STARTED,
-    State.IN_PROGRESS,
-    State.SCHEDULED,
-    State.COMPLETED,
-    State.NOT_REQUIRED,
-]
-
-
-def worst(states: list[str]) -> str:
-    return min(states, key=SEVERITY.index)

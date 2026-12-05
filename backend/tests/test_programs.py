@@ -11,7 +11,7 @@ from apps.accounts.models import Member, Role
 from apps.engage.models import Classroom
 from apps.gamification.models import CrewMembership
 from apps.learning.models import Course, Enrollment
-from apps.programs.models import Program, Registration, Seat
+from apps.programs.models import Program, Registration, Seat, SeatInvite
 from apps.tenants import rls
 from conftest import client_for, make_member, sign_in
 
@@ -183,7 +183,10 @@ def test_company_books_seats_and_seats_field_employees_with_pins(offering, cours
         {"displayName": "Kim Park", "email": "kim@builders.example"},
         format="json",
     )
-    assert emailed.status_code == 201 and "accept-invite" in emailed.data["inviteLink"]
+    assert emailed.status_code == 201 and emailed.data["invited"] is True
+    # The invite link is emailed to Kim only, never shown to the coordinator.
+    assert "inviteLink" not in emailed.data
+    assert "accept-invite" not in str(emailed.data)
 
     # Company employees share their own crew, apart from individual sign-ups.
     crews = set(
@@ -218,6 +221,109 @@ def test_coordinators_only_manage_their_own_registration(offering):
         f"/api/programs/registrations/{reg.pk}/attendees", {"displayName": "X"}, format="json"
     )
     assert res.status_code == 404
+
+
+def test_existing_academy_account_is_asked_before_being_seated(
+    offering, course, mailoutbox, django_capture_on_commit_callbacks
+):
+    public_register(offering["id"], email="sam@example.com")  # Sam already has an account
+    # They already have an account but aren't in this class.
+    Seat.objects.filter(member__email="sam@example.com").delete()
+    CrewMembership.objects.filter(member__email="sam@example.com").delete()
+    public_register(
+        offering["id"],
+        kind="company",
+        email="co@builders.example",
+        companyName="Builders",
+        seats=2,
+        attending=False,
+    )
+    reg = Registration.objects.get(company_name="Builders")
+    portal = academy_client("co@builders.example")
+    with django_capture_on_commit_callbacks(execute=True):
+        added = portal.post(
+            f"/api/programs/registrations/{reg.pk}/attendees",
+            {"displayName": "Sam", "email": "SAM@example.com"},
+            format="json",
+        )
+    assert added.status_code == 201, added.data
+    # The coordinator learns nothing about Sam's account, and Sam isn't seated yet.
+    assert added.data == {"pendingConsent": True}
+    sam = Member.objects.get(email="sam@example.com")
+    assert not Seat.objects.filter(registration=reg, member=sam).exists()
+    assert any("Builders" in m.subject for m in mailoutbox)
+    again = portal.post(
+        f"/api/programs/registrations/{reg.pk}/attendees",
+        {"displayName": "Sam", "email": "sam@example.com"},
+        format="json",
+    )
+    assert again.status_code == 400
+    (mine,) = portal.get("/api/programs/mine").data["coordinating"]
+    assert mine["pendingInvites"] == 1 and mine["attendees"] == []
+
+    learner = academy_client("sam@example.com")
+    (invite,) = learner.get("/api/programs/mine").data["invites"]
+    assert invite["companyName"] == "Builders"
+    # Nobody else can answer it.
+    assert (
+        portal.post(
+            f"/api/programs/invites/{invite['id']}", {"accept": True}, format="json"
+        ).status_code
+        == 404
+    )
+    yes = learner.post(f"/api/programs/invites/{invite['id']}", {"accept": True}, format="json")
+    assert yes.status_code == 204
+    assert Seat.objects.filter(registration=reg, member=sam).exists()
+    assert Enrollment.objects.filter(member=sam, course=course).exists()
+    assert learner.get("/api/programs/mine").data["invites"] == []
+    twice = learner.post(f"/api/programs/invites/{invite['id']}", {"accept": True}, format="json")
+    assert twice.status_code == 400
+
+
+def test_declined_seat_invite_frees_the_seat(offering):
+    public_register(offering["id"], email="kim@example.com")
+    # They already have an account but aren't in this class.
+    Seat.objects.filter(member__email="kim@example.com").delete()
+    CrewMembership.objects.filter(member__email="kim@example.com").delete()
+    public_register(
+        offering["id"],
+        kind="company",
+        email="co@acme.example",
+        companyName="Acme Co",
+        seats=1,
+        attending=False,
+    )
+    reg = Registration.objects.get(company_name="Acme Co")
+    portal = academy_client("co@acme.example")
+    url = f"/api/programs/registrations/{reg.pk}/attendees"
+    portal.post(url, {"displayName": "Kim", "email": "kim@example.com"}, format="json")
+    # The pending invite holds the only seat.
+    held = portal.post(url, {"displayName": "Pat"}, format="json")
+    assert held.status_code == 400
+
+    learner = academy_client("kim@example.com")
+    invite = SeatInvite.objects.get(registration=reg)
+    no = learner.post(f"/api/programs/invites/{invite.pk}", {"accept": False}, format="json")
+    assert no.status_code == 204
+    assert not Seat.objects.filter(registration=reg).exists()
+    assert portal.post(url, {"displayName": "Pat"}, format="json").status_code == 201
+
+
+def test_offering_changes_keep_the_cohort_in_step_and_capacity_above_seats(root, offering):
+    public_register(offering["id"], kind="company", email="c@c.example", companyName="C", seats=3)
+    url = f"/api/programs/admin/offerings/{offering['id']}"
+    low = root.patch(url, {"capacity": 2}, format="json")
+    assert low.status_code == 400 and "capacity" in low.data
+    assert root.patch(url, {"capacity": 3}, format="json").status_code == 200
+
+    start = timezone.localdate() + timedelta(days=30)
+    moved = root.patch(
+        url, {"startsOn": str(start), "endsOn": str(start + timedelta(days=2))}, format="json"
+    )
+    assert moved.status_code == 200, moved.data
+    with rls.bypass():
+        cohort = Registration.objects.get(company_name="C").offering.cohort
+    assert (cohort.starts_on, cohort.ends_on) == (start, start + timedelta(days=2))
 
 
 def test_capacity_is_enforced(offering):
