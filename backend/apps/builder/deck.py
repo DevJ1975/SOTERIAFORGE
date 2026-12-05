@@ -66,8 +66,11 @@ def grade(deck: dict, block_id: str, choice_ids: list[str]) -> dict:
     rules = _module()
     try:
         return json.loads(rules.grade(json.dumps(deck), block_id, json.dumps(choice_ids)))
-    except rules.InvalidDeck as exc:
-        raise ValidationError({"choiceIds": [str(exc)]}) from exc
+    except rules.InvalidDeck:
+        # A fixed message: the learner only needs to know the answer wasn't accepted.
+        raise ValidationError(
+            {"choiceIds": ["That isn't an answer to a question in this lesson."]}
+        ) from None
 
 
 def voices() -> list[dict]:
