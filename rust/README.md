@@ -41,10 +41,10 @@ are skipped. Like `forge_sim`, it is not in the API image yet.
 
 Heavy media work, kept off Django's request path where it can be.
 
-| Crate            | What it is                                        | Used by                         |
-| ---------------- | ------------------------------------------------- | ------------------------------- |
-| `forge-media`    | Type sniffing, pictures, video plans and ffmpeg   | The crate below                 |
-| `forge-media-py` | Python module `forge_media` (PyO3, releases GIL)  | `backend/apps/assets/media.py`, `worker.py` |
+| Crate            | What it is                                       | Used by                                     |
+| ---------------- | ------------------------------------------------ | ------------------------------------------- |
+| `forge-media`    | Type sniffing, pictures, video plans and ffmpeg  | The crate below                             |
+| `forge-media-py` | Python module `forge_media` (PyO3, releases GIL) | `backend/apps/assets/media.py`, `worker.py` |
 
 - **Every upload** is judged by its bytes (`check_upload`), not its name or the
   browser's type. HTML, SVG, XML, scripts and programs are refused however they are

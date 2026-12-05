@@ -129,22 +129,22 @@ anywhere** until someone confirms otherwise.
  Outside Railway:  LiveKit VPS per environment (deploy/livekit)   ·   SMTP   ·   Sentry
 ```
 
-| Service                | Source                                     | Start                              | Public          | Notes                                                                                  |
-| ---------------------- | ------------------------------------------ | ---------------------------------- | --------------- | -------------------------------------------------------------------------------------- |
-| `api`                  | `backend/Dockerfile`, root `backend`       | Dockerfile `CMD` (uvicorn)         | `api.{root}`    | The only service that runs migrations.                                                 |
-| `content`              | same image                                 | same `CMD`                         | separate domain | `DJANGO_SETTINGS_MODULE=forge.settings_content`. No pre-deploy. No LRS or MCP secrets. |
-| `scorm-worker`         | same image                                 | `python manage.py process_scorm`   | none            | Cron. Runtime role, never `DB_USE_OWNER`. Cap memory.                                  |
+| Service                | Source                                     | Start                              | Public          | Notes                                                                                   |
+| ---------------------- | ------------------------------------------ | ---------------------------------- | --------------- | --------------------------------------------------------------------------------------- |
+| `api`                  | `backend/Dockerfile`, root `backend`       | Dockerfile `CMD` (uvicorn)         | `api.{root}`    | The only service that runs migrations.                                                  |
+| `content`              | same image                                 | same `CMD`                         | separate domain | `DJANGO_SETTINGS_MODULE=forge.settings_content`. No pre-deploy. No LRS or MCP secrets.  |
+| `scorm-worker`         | same image                                 | `python manage.py process_scorm`   | none            | Cron. Runtime role, never `DB_USE_OWNER`. Cap memory.                                   |
 | `media-worker`         | same image                                 | `python manage.py process_media`   | none            | Cron, every 5 min. Converts uploaded videos (ffmpeg, CPU). Runtime role. 2 vCPU / 2 GB. |
-| `xapi-forwarder`       | same image                                 | `python manage.py forward_xapi`    | none            | Cron. The only service that holds `XAPI_LRS_AUTH`. Only if an LRS is chosen (D10).     |
-| `coach-purge`          | same image                                 | `python manage.py purge_coach_log` | none            | Daily cron. Only once the coach is hosted (D13).                                       |
-| `postgres`             | Railway Postgres with pgvector             | image                              | none            | Private networking only. Volume backups on.                                            |
-| bucket                 | Railway Bucket                             | n/a                                | none            | Private. One per environment.                                                          |
-| `learner`              | root `Dockerfile`, target `static-runtime` | nginx                              | `*.{root}`      | If frontends are on Railway (D1).                                                      |
-| `admin`                | same, `APP=admin`                          | nginx                              | per D2          |                                                                                        |
-| `superadmin`           | same, `APP=superadmin`                     | nginx                              | per D2          |                                                                                        |
-| `storefront`           | root `Dockerfile`, `storefront-runtime`    | `node server/server.mjs`           | apex + `www`    | Needs `NG_ALLOWED_HOSTS`. Production only unless a staging storefront is wanted.       |
-| `redis`                | remove                                     |                                    |                 | Unused (D7).                                                                           |
-| `@assurance/functions` | remove                                     |                                    |                 | Firebase leftover (D11).                                                               |
+| `xapi-forwarder`       | same image                                 | `python manage.py forward_xapi`    | none            | Cron. The only service that holds `XAPI_LRS_AUTH`. Only if an LRS is chosen (D10).      |
+| `coach-purge`          | same image                                 | `python manage.py purge_coach_log` | none            | Daily cron. Only once the coach is hosted (D13).                                        |
+| `postgres`             | Railway Postgres with pgvector             | image                              | none            | Private networking only. Volume backups on.                                             |
+| bucket                 | Railway Bucket                             | n/a                                | none            | Private. One per environment.                                                           |
+| `learner`              | root `Dockerfile`, target `static-runtime` | nginx                              | `*.{root}`      | If frontends are on Railway (D1).                                                       |
+| `admin`                | same, `APP=admin`                          | nginx                              | per D2          |                                                                                         |
+| `superadmin`           | same, `APP=superadmin`                     | nginx                              | per D2          |                                                                                         |
+| `storefront`           | root `Dockerfile`, `storefront-runtime`    | `node server/server.mjs`           | apex + `www`    | Needs `NG_ALLOWED_HOSTS`. Production only unless a staging storefront is wanted.        |
+| `redis`                | remove                                     |                                    |                 | Unused (D7).                                                                            |
+| `@assurance/functions` | remove                                     |                                    |                 | Firebase leftover (D11).                                                                |
 
 **Workers and Celery:** none exist and none are needed for go-live. Do not add a worker
 service. The three cron services above replace what the platform plan called worker and
