@@ -1,9 +1,9 @@
 [workspace]
 resolver = "2"
-members = ["forge-deck", "forge-deck-py", "forge-deck-wasm", "forge-sim", "forge-sim-ffi", "forge-sim-py"]
+members = ["forge-deck", "forge-deck-py", "forge-deck-wasm", "forge-sim", "forge-sim-ffi", "forge-sim-py", "forge-report", "forge-report-py"]
 
 [workspace.package]
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 license = "UNLICENSED"
 publish = false

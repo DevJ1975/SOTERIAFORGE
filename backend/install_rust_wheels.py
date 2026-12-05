@@ -1,4 +1,4 @@
-"""Install the Rust wheels (forge_sim, forge_deck) pinned in rust-wheels.lock.
+"""Install the Rust wheels (forge_sim, forge_deck, forge_report) pinned in rust-wheels.lock.
 
 Run by the Dockerfile. The lock names a GitHub release tag and the SHA-256 of each
 wheel; a wheel whose hash doesn't match is refused. With no lock, nothing is

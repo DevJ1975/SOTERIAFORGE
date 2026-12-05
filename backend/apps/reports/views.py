@@ -3,7 +3,7 @@
 import uuid
 
 from django.db.models import Count, Q
-from django.http import HttpResponse
+from django.http import Http404, HttpResponse
 from django.utils import timezone
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import OpenApiParameter, extend_schema
@@ -21,7 +21,7 @@ from apps.tenants import rls
 from apps.tenants.library import LIBRARY_TENANT_ID
 from apps.tenants.models import Tenant
 
-from . import analytics, client_export, client_report, logo
+from . import analytics, certificates, client_export, client_report, logo
 
 
 class EnrollmentRowSerializer(serializers.Serializer):
@@ -551,3 +551,91 @@ class ClientReportExportView(APIView):
         response["Content-Disposition"] = f'attachment; filename="{name}"'
         response["Cache-Control"] = "no-store"
         return response
+
+
+def _pdf(body: bytes, name: str) -> HttpResponse:
+    response = HttpResponse(body, content_type="application/pdf")
+    response["Content-Disposition"] = f'attachment; filename="{name}"'
+    response["Cache-Control"] = "no-store"
+    return response
+
+
+class CertificateView(APIView):
+    """The Certificate of Completion for one finished enrollment, as a PDF.
+
+    Learners get their own; tenant staff and superadmins can get anyone's in the tenant.
+    Anything else, including an unfinished course, is a 404.
+    """
+
+    permission_classes = [IsActiveMember]
+
+    @extend_schema(
+        operation_id="reports_certificate_retrieve",
+        responses={(200, "application/pdf"): OpenApiTypes.BINARY},
+    )
+    def get(self, request, enrollment_id):
+        tenant = acting_tenant(request)
+        enrollment = (
+            Enrollment.objects.select_related("member", "course")
+            .filter(tenant=tenant, pk=enrollment_id, completed_at__isnull=False)
+            .first()
+        )
+        member = request.user
+        staff = member.is_superadmin or member.role in TENANT_STAFF
+        if enrollment is None or (enrollment.member_id != member.pk and not staff):
+            raise Http404
+        body = certificates.render(tenant, [enrollment], logo.for_tenant(tenant))
+        record(action="certificate.download", actor=member, tenant=tenant, target=enrollment)
+        return _pdf(body, certificates.filename(tenant, [enrollment]))
+
+
+class CertificateBatchView(APIView):
+    """Every certificate earned in a period (optionally one course), one page each."""
+
+    permission_classes = [IsActiveMember, HasTenantRole]
+    tenant_roles = TENANT_STAFF
+
+    @extend_schema(
+        operation_id="reports_certificates_batch",
+        parameters=[
+            OpenApiParameter("courseId", OpenApiTypes.UUID, required=False),
+            OpenApiParameter("from", OpenApiTypes.DATE, required=False),
+            OpenApiParameter("to", OpenApiTypes.DATE, required=False),
+        ],
+        responses={(200, "application/pdf"): OpenApiTypes.BINARY},
+    )
+    def get(self, request):
+        tenant = acting_tenant(request)
+        start, end = client_report.period(request)
+        rows = Enrollment.objects.filter(
+            tenant=tenant,
+            completed_at__date__gte=start,
+            completed_at__date__lte=end,
+        ).select_related("member", "course")
+        course_id = request.query_params.get("courseId")
+        if course_id:
+            try:
+                rows = rows.filter(course_id=uuid.UUID(course_id))
+            except ValueError:
+                raise ValidationError({"courseId": "Not a valid id."}) from None
+        rows = list(
+            rows.order_by("course__title", "member__display_name", "member__email")[
+                : certificates.MAX_BATCH + 1
+            ]
+        )
+        if not rows:
+            raise ValidationError({"detail": "No completed courses in this period."})
+        if len(rows) > certificates.MAX_BATCH:
+            raise ValidationError(
+                {"detail": f"More than {certificates.MAX_BATCH} certificates; narrow the dates."}
+            )
+        body = certificates.render(tenant, rows, logo.for_tenant(tenant))
+        record(
+            action="certificate.export",
+            actor=request.user,
+            tenant=tenant,
+            count=len(rows),
+            period={"from": str(start), "to": str(end)},
+            courseId=course_id or "",
+        )
+        return _pdf(body, certificates.filename(tenant, rows))

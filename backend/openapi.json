@@ -5683,6 +5683,97 @@
                 }
             }
         },
+        "/api/reports/certificates": {
+            "get": {
+                "operationId": "reports_certificates_batch",
+                "description": "Every certificate earned in a period (optionally one course), one page each.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "courseId",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "from",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "to",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    }
+                ],
+                "tags": [
+                    "reports"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/pdf": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "binary"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/reports/certificates/{enrollment_id}": {
+            "get": {
+                "operationId": "reports_certificate_retrieve",
+                "description": "The Certificate of Completion for one finished enrollment, as a PDF.\n\nLearners get their own; tenant staff and superadmins can get anyone's in the tenant.\nAnything else, including an unfinished course, is a 404.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "enrollment_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "reports"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/pdf": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "binary"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/reports/client": {
             "get": {
                 "operationId": "reports_client_retrieve",

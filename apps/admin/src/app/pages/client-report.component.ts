@@ -113,6 +113,13 @@ function isoDay(day: Date): string {
         <button type="button" [disabled]="!report()" (click)="exportRoster()">
           Learner roster CSV
         </button>
+        <button
+          type="button"
+          [disabled]="exporting() || !report()?.summary?.completed"
+          (click)="downloadCertificates()"
+        >
+          Certificates (PDF)
+        </button>
         @if (exportError()) {
           <p role="alert" class="cr__error">{{ exportError() }}</p>
         }
@@ -808,6 +815,20 @@ export class ClientReportComponent implements OnInit {
       this.save(file.blob, file.filename);
     } catch (err) {
       this.exportError.set(adminErrorMessage(err, 'Could not prepare the download.'));
+    } finally {
+      this.exporting.set(false);
+    }
+  }
+
+  /** Every certificate earned in the period (and course), one page each. */
+  async downloadCertificates(): Promise<void> {
+    this.exporting.set(true);
+    this.exportError.set('');
+    try {
+      const file = await this.reports.certificates(this.scope());
+      this.save(file.blob, file.filename);
+    } catch (err) {
+      this.exportError.set(adminErrorMessage(err, 'Could not prepare the certificates.'));
     } finally {
       this.exporting.set(false);
     }
