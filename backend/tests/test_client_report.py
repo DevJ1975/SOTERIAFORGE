@@ -1,0 +1,213 @@
+"""The client compliance and competency report and its PDF / PowerPoint exports."""
+
+import datetime
+import io
+import zipfile
+from datetime import timedelta
+
+import pytest
+from django.utils import timezone
+
+from apps.accounts.models import Role
+from apps.audit.models import AuditEntry
+from apps.learning.models import Enrollment, LessonProgress
+from apps.practical.models import PracticalEvaluation
+from apps.practical.skills import SKILL_IDS
+from conftest import client_for, make_member, sign_in
+from tests.content import FAILING, PASSING, build_course
+
+pytestmark = pytest.mark.django_db
+URL = "/api/reports/client"
+
+
+def as_(uid):
+    return client_for(sign_in(uid))
+
+
+def _skills(**results):
+    return {s: {"result": results.get(f"s{s}", "pass"), "note": ""} for s in SKILL_IDS}
+
+
+@pytest.fixture
+def setup(lakewood):
+    admin = make_member(lakewood, "admin", Role.TENANT_ADMIN)
+    make_member(lakewood, "teacher", Role.INSTRUCTOR)
+    content = build_course(lakewood, admin)
+    now = timezone.now()
+    people = {
+        name: make_member(lakewood, name, display_name=name.title())
+        for name in ("ada", "ben", "cy")
+    }
+    # Ada finished on time, Ben is two days overdue, Cy is due in ten days.
+    Enrollment.objects.create(
+        tenant=lakewood,
+        course=content.course,
+        member=people["ada"],
+        due_at=now + timedelta(days=5),
+        completed_at=now,
+        progress_pct=100,
+    )
+    Enrollment.objects.create(
+        tenant=lakewood,
+        course=content.course,
+        member=people["ben"],
+        due_at=now - timedelta(days=2, hours=1),
+        progress_pct=33,
+    )
+    Enrollment.objects.create(
+        tenant=lakewood,
+        course=content.course,
+        member=people["cy"],
+        due_at=now + timedelta(days=10),
+    )
+    exam = f"/api/lessons/{content.exam.pk}/attempts"
+    assert as_("ada").post(exam, {"responses": PASSING}, format="json").status_code == 200
+    assert as_("ben").post(exam, {"responses": FAILING}, format="json").status_code == 200
+    assert as_("ben").post(exam, {"responses": PASSING}, format="json").status_code == 200
+    ada = Enrollment.objects.get(member=people["ada"])
+    LessonProgress.objects.update_or_create(
+        tenant=lakewood, enrollment=ada, lesson=content.checked, defaults={"completed_at": now}
+    )
+    today = timezone.localdate()
+    for name, evaluated, skills in (
+        ("ada", today - timedelta(days=30), _skills()),
+        ("ben", today - timedelta(days=3 * 365 + 10), _skills()),  # past re-evaluation
+        ("cy", today, _skills(s05="needs_practice")),
+    ):
+        PracticalEvaluation.objects.create(
+            tenant=lakewood,
+            operator=people[name],
+            evaluator=admin,
+            truck_type="counterbalance_sit_down",
+            training_date=evaluated,
+            evaluation_date=evaluated,
+            skills=skills,
+            result="needs_practice" if name == "cy" else "pass",
+            next_evaluation_due=evaluated.replace(year=evaluated.year + 3),
+        )
+    content.people = people
+    return content
+
+
+def test_only_tenant_admins_see_the_report(setup, acme):
+    assert as_("ada").get(URL).status_code == 403
+    assert as_("teacher").get(URL).status_code == 403
+    assert as_("admin").get(URL).status_code == 200
+    make_member(acme, "outsider", Role.TENANT_ADMIN)
+    other = as_("outsider").get(URL).data
+    assert other["tenant"]["id"] == "acme"
+    assert other["summary"]["learners"] == 0 and other["compliance"]["practical"]["operators"] == 0
+    assert as_("outsider").get(f"{URL}/export?kind=pdf").status_code == 200
+
+
+def test_compliance_snapshot(setup):
+    response = as_("admin").get(URL)
+    assert response["Cache-Control"] == "no-store"
+    data = response.data
+    summary = data["summary"]
+    assert (summary["learners"], summary["assigned"], summary["completed"]) == (3, 3, 1)
+    assert (summary["overdue"], summary["dueSoon"], summary["completedOnTime"]) == (1, 1, 1)
+    assert summary["complianceRate"] == 66.7 and summary["completionRate"] == 33.3
+    assert summary["compliantLearners"] == 1
+
+    (course,) = data["compliance"]["courses"]
+    assert course["title"] == "AI Cyber Defender" and course["overdue"] == 1
+    (overdue,) = data["compliance"]["overdue"]
+    assert (overdue["memberName"], overdue["daysOverdue"]) == ("Ben", 2)
+
+    statuses = {r["memberName"]: r["status"] for r in data["competency"]["learners"]}
+    assert statuses == {"Ada": "compliant", "Ben": "non_compliant", "Cy": "at_risk"}
+    assert [r["memberName"] for r in data["competency"]["learners"]] == ["Ben", "Cy", "Ada"]
+
+    (regulation,) = data["compliance"]["regulations"]
+    assert regulation["citation"] == "OWASP LLM01:2025"
+    assert (regulation["learners"], regulation["covered"], regulation["coverageRate"]) == (
+        3,
+        1,
+        33.3,
+    )
+
+    practical = data["compliance"]["practical"]
+    assert (practical["current"], practical["expired"], practical["needsPractice"]) == (1, 1, 1)
+    assert [r["status"] for r in practical["certifications"]] == [
+        "expired",
+        "needs_practice",
+        "current",
+    ]
+    rack = next(s for s in practical["skills"] if s["skillId"] == "05")
+    assert (rack["observed"], rack["passRate"]) == (3, 66.7)
+
+
+def test_competency_and_trends(setup):
+    data = as_("admin").get(URL).data
+    (quiz,) = data["competency"]["quizzes"]
+    assert quiz["quizTitle"] == "Knowledge check 5"
+    assert (quiz["learners"], quiz["attempts"], quiz["passRate"]) == (2, 3, 100.0)
+    assert quiz["firstAttemptPassRate"] == 50.0 and quiz["averageAttemptsToPass"] == 1.5
+    assert data["summary"]["averageQuizScore"] == 100
+    assert data["summary"]["firstAttemptPassRate"] == 50.0
+    ben = next(r for r in data["competency"]["learners"] if r["memberName"] == "Ben")
+    assert (ben["quizzesPassed"], ben["quizzesTaken"], ben["averageQuizScore"]) == (1, 1, 100)
+
+    this_month = timezone.localdate().replace(day=1)
+    assert len(data["trends"]) == 12
+    latest = data["trends"][-1]
+    assert latest["month"] == this_month.isoformat()
+    assert (latest["completions"], latest["quizAttempts"]) == (1, 3)
+
+    # A period before any of this activity has no attempts, but compliance is still now.
+    old = as_("admin").get(f"{URL}?from=2024-01-01&to=2024-03-31").data
+    assert old["competency"]["quizzes"] == [] and old["summary"]["overdue"] == 1
+    assert [m["month"] for m in old["trends"]] == ["2024-01-01", "2024-02-01", "2024-03-01"]
+
+
+def test_bad_parameters(setup):
+    admin = as_("admin")
+    assert admin.get(f"{URL}?from=yesterday").status_code == 400
+    assert admin.get(f"{URL}?from=2026-02-01&to=2026-01-01").status_code == 400
+    assert admin.get(f"{URL}?from=2020-01-01&to=2026-01-01").status_code == 400
+    assert admin.get(f"{URL}?courseId=nope").status_code == 400
+    assert admin.get(f"{URL}/export").status_code == 400
+    assert admin.get(f"{URL}/export?kind=docx").status_code == 400
+
+
+def test_exports_are_real_files_and_audited(setup, lakewood):
+    lakewood.branding = {"colors": {"--assurance-color-primary": "#0A7C66"}}
+    lakewood.save()
+    admin = as_("admin")
+    today = datetime.date.today().isoformat()
+
+    pdf = admin.get(f"{URL}/export?kind=pdf")
+    assert pdf.status_code == 200 and pdf["Content-Type"] == "application/pdf"
+    assert pdf.content.startswith(b"%PDF")
+    assert f'filename="lakewood-compliance-competency-{today}.pdf"' in pdf["Content-Disposition"]
+
+    deck = admin.get(f"{URL}/export?kind=pptx")
+    assert deck.status_code == 200 and "presentationml" in deck["Content-Type"]
+    with zipfile.ZipFile(io.BytesIO(deck.content)) as archive:
+        names = archive.namelist()
+        slides = [n for n in names if n.startswith("ppt/slides/slide")]
+        assert len(slides) >= 8
+        assert any(n.startswith("ppt/charts/") for n in names)
+        text = b"".join(archive.read(n) for n in slides)
+    assert b"Compliance &amp; Competency Report" in text and b"0A7C66" in text
+
+    both = admin.get(f"{URL}/export?kind=both")
+    assert both["Content-Type"] == "application/zip"
+    with zipfile.ZipFile(io.BytesIO(both.content)) as archive:
+        assert sorted(n.rsplit(".", 1)[1] for n in archive.namelist()) == ["pdf", "pptx"]
+
+    entries = AuditEntry.objects.filter(action="report.client.export").order_by("created_at")
+    assert [e.details["format"] for e in entries] == ["pdf", "pptx", "both"]
+    assert all(e.tenant_id == "lakewood" for e in entries)
+
+
+def test_empty_tenant_still_exports(lakewood):
+    lakewood.modules = ["courses"]
+    lakewood.save()
+    make_member(lakewood, "admin", Role.TENANT_ADMIN)
+    data = as_("admin").get(URL).data
+    assert data["compliance"]["practical"] is None
+    assert data["summary"]["averageQuizScore"] is None
+    for kind in ("pdf", "pptx"):
+        assert as_("admin").get(f"{URL}/export?kind={kind}").status_code == 200
