@@ -174,3 +174,13 @@ def test_receipts_are_tenant_isolated(content):
             ["learning_syncreceipt"],
         )
         assert cur.fetchone() == (True, True)
+
+
+def test_the_learners_data_export_lists_their_offline_sync(content):
+    as_("learner").post(f"/api/courses/{content.course.pk}/enroll")
+    done = item("completion", content.video)
+    assert statuses(sync([done])) == ["accept"]
+    member = SyncReceipt.objects.get().member
+    exported = as_("learner").get(f"/api/members/{member.pk}/export").json()
+    assert [r["item_id"] for r in exported["offlineSync"]] == [done["id"]]
+    assert exported["lessonProgress"][0]["sync_state"]["completedAt"] == done["recordedAt"]

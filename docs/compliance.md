@@ -14,7 +14,8 @@ Implemented as server-authoritative API endpoints (audit-logged):
 | Erasure              | `POST /api/members/{id}/erase {confirm: true}` | superadmin + explicit `confirm`                |
 
 **Export** returns the subject's member profile (including the PIN sign-in username
-and whether a PIN is set, never the PIN), enrollments, lesson progress,
+and whether a PIN is set, never the PIN), enrollments, lesson progress (with
+what the app synced offline: `offlineSync` receipts),
 knowledge-check answers, quiz attempts, XP, activity days, crews, public-program
 sign-ups (company name, phone, seats), class seats and seat invites from companies, badge awards, practical
 evaluations where they were the operator (skills, result, notes, evaluator name),
