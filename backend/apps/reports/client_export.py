@@ -123,6 +123,36 @@ def tables(data: dict) -> list[tuple[str, list[str], list[list[str]]]]:
                 ],
             )
         )
+    workforce = c.get("workforce")
+    if workforce:
+        header = ["Required", "Completed", "Overdue", "Due soon", "Expired", "Compliance"]
+
+        def counts(r):
+            return [
+                str(r["required"]),
+                str(r["completed"]),
+                str(r["overdue"]),
+                str(r["dueSoon"]),
+                str(r["expired"]),
+                _pct(r["complianceRate"]),
+            ]
+
+        if workforce["positions"]:
+            out.append(
+                (
+                    "Required training by position",
+                    ["Position", "People", *header],
+                    [[r["name"], str(r["learners"]), *counts(r)] for r in workforce["positions"]],
+                )
+            )
+        if workforce["supervisors"]:
+            out.append(
+                (
+                    "Required training by supervisor",
+                    ["Supervisor", "Reports", *header],
+                    [[r["name"], str(r["reports"]), *counts(r)] for r in workforce["supervisors"]],
+                )
+            )
     title = "Overdue training"
     if c["overdueTotal"] > len(c["overdue"]):
         title += f" (first {len(c['overdue'])} of {c['overdueTotal']})"
@@ -668,6 +698,18 @@ def to_pptx(data: dict, tenant, logo: bytes | None = None) -> bytes:
             [
                 ("Compliance", [r["complianceRate"] for r in courses]),
                 ("Completion", [r["completionRate"] for r in courses]),
+            ],
+        )
+    workforce = data["compliance"].get("workforce") or {}
+    positions = [r for r in workforce.get("positions", []) if r["required"]][:15]
+    if positions:
+        chart(
+            "Required training compliance by position (%)",
+            XL_CHART_TYPE.COLUMN_CLUSTERED,
+            [r["name"] for r in positions],
+            [
+                ("Compliance", [r["complianceRate"] for r in positions]),
+                ("Completion", [r["completionRate"] for r in positions]),
             ],
         )
     practical = data["compliance"]["practical"]

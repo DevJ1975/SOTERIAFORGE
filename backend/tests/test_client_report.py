@@ -287,3 +287,60 @@ def test_exports_carry_the_logo(setup, monkeypatch, lakewood):
     pdf = admin.get(f"{URL}/export?kind=pdf")
     assert pdf.status_code == 200 and b"/Subtype /Image" in pdf.content
     assert seen == ["https://cdn.example.com/lakewood.png"] * 2
+
+
+# --- training matrix breakdown --------------------------------------------------------
+
+
+def test_required_training_by_position_and_supervisor(lakewood):
+    from apps.learning.models import Course
+    from apps.workforce.models import TrainingAssignment
+
+    make_member(lakewood, "admin", Role.TENANT_ADMIN)
+    boss = make_member(lakewood, "boss", display_name="Bo Boss")
+    workers = [make_member(lakewood, n, display_name=n.title()) for n in ("wes", "wyn")]
+    forklift = Course.objects.create(tenant=lakewood, title="Forklift safety", status="published")
+    loto = Course.objects.create(tenant=lakewood, title="Lockout/tagout", status="published")
+    admin = as_("admin")
+    position = admin.post("/api/workforce/positions", {"name": "Forklift Operator"}, format="json")
+    pos = position.data["id"]
+    for c in (forklift, loto):
+        url = f"/api/workforce/positions/{pos}/requirements/{c.pk}"
+        assert admin.put(url, {"dueWithinDays": 30}, format="json").status_code == 200
+    for worker in workers:
+        res = admin.put(
+            f"/api/workforce/employees/{worker.pk}",
+            {
+                "positions": [{"positionId": pos, "startsOn": str(timezone.localdate())}],
+                "supervisorId": str(boss.pk),
+            },
+            format="json",
+        )
+        assert res.status_code == 200, res.data
+    # Wes is overdue on forklift and has finished lockout/tagout.
+    wes = TrainingAssignment.objects.filter(member=workers[0])
+    wes.filter(course=forklift).update(due_on=timezone.localdate() - timedelta(days=3))
+    done = wes.get(course=loto).enrollment
+    done.completed_at, done.progress_pct = timezone.now(), 100
+    done.save()
+
+    workforce = admin.get(URL).data["compliance"]["workforce"]
+    (row,) = workforce["positions"]
+    assert (row["name"], row["learners"], row["required"]) == ("Forklift Operator", 2, 4)
+    assert (row["completed"], row["overdue"], row["complianceRate"]) == (1, 1, 75.0)
+    (supervisor,) = workforce["supervisors"]
+    assert (supervisor["name"], supervisor["reports"], supervisor["overdue"]) == ("Bo Boss", 2, 1)
+
+    # Narrowed to one course, only that requirement counts.
+    narrowed = admin.get(f"{URL}?courseId={loto.pk}").data["compliance"]["workforce"]
+    assert narrowed["positions"][0]["required"] == 2
+    assert narrowed["positions"][0]["overdue"] == 0
+
+    deck = admin.get(f"{URL}/export?kind=pptx")
+    with zipfile.ZipFile(io.BytesIO(deck.content)) as archive:
+        text = b"".join(archive.read(n) for n in archive.namelist() if n.startswith("ppt/slides/"))
+    assert b"Required training by position" in text and b"Bo Boss" in text
+
+    lakewood.modules = [m for m in lakewood.modules if m != "training_matrix"]
+    lakewood.save()
+    assert admin.get(URL).data["compliance"]["workforce"] is None

@@ -170,6 +170,102 @@ def _practical(scope: Scope, today: datetime.date) -> dict:
     }
 
 
+def _matrix_counts(states: list) -> dict:
+    """Training-matrix states (apps.workforce.services.State) rolled up for one group."""
+    from apps.workforce.services import State
+
+    required = len(states)
+    completed = sum(1 for st in states if st in (State.COMPLETED, State.EXPIRING))
+    overdue = states.count(State.OVERDUE)
+    expired = states.count(State.EXPIRED)
+    return {
+        "required": required,
+        "completed": completed,
+        "overdue": overdue,
+        "dueSoon": states.count(State.DUE_SOON),
+        "expiring": states.count(State.EXPIRING),
+        "expired": expired,
+        "completionRate": _rate(completed, required) if required else None,
+        "complianceRate": _rate(required - overdue - expired, required) if required else None,
+    }
+
+
+def _worst_first(row: dict) -> tuple:
+    rate = row["complianceRate"]
+    return (rate is None, rate if rate is not None else 0, row["name"].lower())
+
+
+def _workforce(scope: Scope, today: datetime.date) -> dict | None:
+    """Required training by position and by supervisor, from the training matrix.
+
+    Uses the matrix's own states (`services.state_of`), so these rows agree with the
+    matrix screen: a requirement still scheduled for a future start, or no longer
+    required, is left out. Only the learners and courses in the report's scope count.
+    """
+    if not scope.tenant.has_module("training_matrix"):
+        return None
+    from django.db.models import Q
+
+    from apps.workforce.models import EmployeeProfile, TrainingAssignment
+    from apps.workforce.services import State, state_of
+
+    trainings = TrainingAssignment.objects.filter(
+        tenant=scope.tenant, member_id__in=scope.member_ids
+    ).select_related("enrollment", "position_assignment__position", "member")
+    if scope.course_id:
+        trainings = trainings.filter(course_id=scope.course_id)
+    live = Q(position_assignment__ends_on__isnull=True) | Q(position_assignment__ends_on__gt=today)
+    trainings = trainings.filter(live)
+
+    by_position: dict = defaultdict(lambda: {"states": [], "members": set()})
+    by_member: dict = defaultdict(list)
+    for training in trainings:
+        state = state_of(training, today)
+        if state in (State.NOT_REQUIRED, State.SCHEDULED):
+            continue
+        position = training.position_assignment.position
+        group = by_position[position.pk]
+        group["name"] = position.name
+        group["states"].append(state)
+        group["members"].add(training.member_id)
+        by_member[training.member_id].append(state)
+
+    positions = sorted(
+        (
+            {
+                "positionId": position_id,
+                "name": group["name"],
+                "learners": len(group["members"]),
+                **_matrix_counts(group["states"]),
+            }
+            for position_id, group in by_position.items()
+        ),
+        key=_worst_first,
+    )
+
+    reports: dict = defaultdict(list)
+    profiles = EmployeeProfile.objects.filter(
+        tenant=scope.tenant, member_id__in=scope.member_ids, supervisor__isnull=False
+    ).select_related("supervisor")
+    supervisors = {}
+    for profile in profiles:
+        supervisors[profile.supervisor_id] = profile.supervisor
+        reports[profile.supervisor_id].append(profile.member_id)
+    by_supervisor = sorted(
+        (
+            {
+                "supervisorId": supervisor_id,
+                "name": supervisors[supervisor_id].label,
+                "reports": len(members),
+                **_matrix_counts([st for m in members for st in by_member.get(m, [])]),
+            }
+            for supervisor_id, members in reports.items()
+        ),
+        key=_worst_first,
+    )
+    return {"positions": positions, "supervisors": by_supervisor}
+
+
 def _regulations(scope: Scope, lessons: list, completed_pairs: set) -> list:
     """Per regulation cited on lessons: how many learners finished every cited lesson."""
     by_tag: dict = defaultdict(list)
@@ -433,6 +529,7 @@ def build(scope: Scope, start: datetime.date, end: datetime.date) -> dict:
             "overdueTotal": len(overdue),
             "regulations": _regulations(scope, lessons, completed_pairs),
             "practical": practical,
+            "workforce": _workforce(scope, today),
         },
         "competency": {
             "quizzes": quizzes,

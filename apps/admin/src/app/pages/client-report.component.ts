@@ -255,6 +255,67 @@ function isoDay(day: Date): string {
           </table>
         }
 
+        @if (r.compliance.workforce; as workforce) {
+          <h2 id="cr-positions">Required training by position</h2>
+          @if (workforce.positions.length) {
+            <table class="cr__table" aria-labelledby="cr-positions">
+              <thead>
+                <tr>
+                  <th scope="col">Position</th>
+                  <th scope="col">People</th>
+                  <th scope="col">Completed</th>
+                  <th scope="col">Overdue</th>
+                  <th scope="col">Due soon</th>
+                  <th scope="col">Expired</th>
+                  <th scope="col">Compliance</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (row of workforce.positions; track row.positionId) {
+                  <tr>
+                    <th scope="row">{{ row.name }}</th>
+                    <td>{{ row.learners }}</td>
+                    <td>{{ row.completed }} of {{ row.required }}</td>
+                    <td>{{ row.overdue }}</td>
+                    <td>{{ row.dueSoon }}</td>
+                    <td>{{ row.expired }}</td>
+                    <td>{{ pct(row.complianceRate) }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          } @else {
+            <p>No one in this report holds a position with required training yet.</p>
+          }
+          @if (workforce.supervisors.length) {
+            <h2 id="cr-supervisors">Required training by supervisor</h2>
+            <table class="cr__table" aria-labelledby="cr-supervisors">
+              <thead>
+                <tr>
+                  <th scope="col">Supervisor</th>
+                  <th scope="col">Reports</th>
+                  <th scope="col">Completed</th>
+                  <th scope="col">Overdue</th>
+                  <th scope="col">Expired</th>
+                  <th scope="col">Compliance</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (row of workforce.supervisors; track row.supervisorId) {
+                  <tr>
+                    <th scope="row">{{ row.name }}</th>
+                    <td>{{ row.reports }}</td>
+                    <td>{{ row.completed }} of {{ row.required }}</td>
+                    <td>{{ row.overdue }}</td>
+                    <td>{{ row.expired }}</td>
+                    <td>{{ pct(row.complianceRate) }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          }
+        }
+
         <h2 id="cr-overdue">Overdue training ({{ r.compliance.overdueTotal }})</h2>
         @if (r.compliance.overdue.length) {
           <table class="cr__table" aria-labelledby="cr-overdue">

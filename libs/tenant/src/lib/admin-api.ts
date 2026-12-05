@@ -225,6 +225,30 @@ export interface ClientPractical {
   skills: { skillId: string; name: string; observed: number; passRate: number | null }[];
 }
 
+/** Required-training counts from the training matrix (its own states and thresholds). */
+export interface ClientMatrixCounts {
+  required: number;
+  completed: number;
+  overdue: number;
+  dueSoon: number;
+  expiring: number;
+  expired: number;
+  completionRate: number | null;
+  complianceRate: number | null;
+}
+
+export interface ClientPositionRow extends ClientMatrixCounts {
+  positionId: string;
+  name: string;
+  learners: number;
+}
+
+export interface ClientSupervisorRow extends ClientMatrixCounts {
+  supervisorId: string;
+  name: string;
+  reports: number;
+}
+
 export interface ClientQuizRow {
   quizTitle: string;
   learners: number;
@@ -284,6 +308,8 @@ export interface ClientReport {
     overdueTotal: number;
     regulations: ClientRegulationRow[];
     practical: ClientPractical | null;
+    /** Null when the tenant does not have the training matrix module. */
+    workforce: { positions: ClientPositionRow[]; supervisors: ClientSupervisorRow[] } | null;
   };
   competency: {
     quizzes: ClientQuizRow[];

@@ -68,6 +68,38 @@ const reportData = (over: Partial<ClientReport> = {}): ClientReport => ({
       ],
       skills: [{ skillId: '01', name: 'Pre-shift inspection', observed: 1, passRate: 100 }],
     },
+    workforce: {
+      positions: [
+        {
+          positionId: 'p1',
+          name: 'Forklift Operator',
+          learners: 2,
+          required: 4,
+          completed: 1,
+          overdue: 1,
+          dueSoon: 0,
+          expiring: 0,
+          expired: 0,
+          completionRate: 25,
+          complianceRate: 75,
+        },
+      ],
+      supervisors: [
+        {
+          supervisorId: 's1',
+          name: 'Bo Boss',
+          reports: 2,
+          required: 4,
+          completed: 1,
+          overdue: 1,
+          dueSoon: 0,
+          expiring: 0,
+          expired: 0,
+          completionRate: 25,
+          complianceRate: 75,
+        },
+      ],
+    },
   },
   competency: {
     quizzes: [
@@ -185,6 +217,9 @@ describe('ClientReportComponent', () => {
     expect(text()).toContain('Ben Ortiz');
     expect(text()).toContain('29 CFR 1910.178(l)');
     expect(text()).toContain('Final exam');
+    expect(text()).toContain('Required training by position');
+    expect(text()).toContain('Forklift Operator');
+    expect(text()).toContain('Bo Boss');
     const chips = Array.from(el().querySelectorAll('.cr__chip')).map((c) => c.textContent?.trim());
     expect(chips).toEqual(['Expired', 'Overdue', 'Compliant']);
   });

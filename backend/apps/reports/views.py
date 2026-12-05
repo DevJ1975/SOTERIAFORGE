@@ -351,6 +351,34 @@ class ClientPracticalSerializer(serializers.Serializer):
     skills = ClientSkillSerializer(many=True)
 
 
+class _MatrixCounts(serializers.Serializer):
+    required = serializers.IntegerField()
+    completed = serializers.IntegerField()
+    overdue = serializers.IntegerField()
+    dueSoon = serializers.IntegerField()
+    expiring = serializers.IntegerField()
+    expired = serializers.IntegerField()
+    completionRate = serializers.FloatField(allow_null=True)
+    complianceRate = serializers.FloatField(allow_null=True)
+
+
+class ClientPositionSerializer(_MatrixCounts):
+    positionId = serializers.UUIDField()
+    name = serializers.CharField()
+    learners = serializers.IntegerField()
+
+
+class ClientSupervisorSerializer(_MatrixCounts):
+    supervisorId = serializers.UUIDField()
+    name = serializers.CharField()
+    reports = serializers.IntegerField()
+
+
+class ClientWorkforceSerializer(serializers.Serializer):
+    positions = ClientPositionSerializer(many=True)
+    supervisors = ClientSupervisorSerializer(many=True)
+
+
 class ClientComplianceSerializer(serializers.Serializer):
     courses = ClientCourseSerializer(many=True)
     cohorts = ClientCohortSerializer(many=True)
@@ -358,6 +386,7 @@ class ClientComplianceSerializer(serializers.Serializer):
     overdueTotal = serializers.IntegerField()
     regulations = ClientRegulationSerializer(many=True)
     practical = ClientPracticalSerializer(allow_null=True)
+    workforce = ClientWorkforceSerializer(allow_null=True)
 
 
 class ClientQuizSerializer(serializers.Serializer):

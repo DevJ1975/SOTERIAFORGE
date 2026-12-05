@@ -9008,6 +9008,14 @@
                             }
                         ],
                         "nullable": true
+                    },
+                    "workforce": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/ClientWorkforce"
+                            }
+                        ],
+                        "nullable": true
                     }
                 },
                 "required": [
@@ -9016,7 +9024,8 @@
                     "overdue",
                     "overdueTotal",
                     "practical",
-                    "regulations"
+                    "regulations",
+                    "workforce"
                 ]
             },
             "ClientCourse": {
@@ -9212,6 +9221,62 @@
                 "required": [
                     "from",
                     "to"
+                ]
+            },
+            "ClientPosition": {
+                "type": "object",
+                "properties": {
+                    "required": {
+                        "type": "integer"
+                    },
+                    "completed": {
+                        "type": "integer"
+                    },
+                    "overdue": {
+                        "type": "integer"
+                    },
+                    "dueSoon": {
+                        "type": "integer"
+                    },
+                    "expiring": {
+                        "type": "integer"
+                    },
+                    "expired": {
+                        "type": "integer"
+                    },
+                    "completionRate": {
+                        "type": "number",
+                        "format": "double",
+                        "nullable": true
+                    },
+                    "complianceRate": {
+                        "type": "number",
+                        "format": "double",
+                        "nullable": true
+                    },
+                    "positionId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "learners": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "completed",
+                    "completionRate",
+                    "complianceRate",
+                    "dueSoon",
+                    "expired",
+                    "expiring",
+                    "learners",
+                    "name",
+                    "overdue",
+                    "positionId",
+                    "required"
                 ]
             },
             "ClientPractical": {
@@ -9514,6 +9579,62 @@
                     "simulatorAverageScore"
                 ]
             },
+            "ClientSupervisor": {
+                "type": "object",
+                "properties": {
+                    "required": {
+                        "type": "integer"
+                    },
+                    "completed": {
+                        "type": "integer"
+                    },
+                    "overdue": {
+                        "type": "integer"
+                    },
+                    "dueSoon": {
+                        "type": "integer"
+                    },
+                    "expiring": {
+                        "type": "integer"
+                    },
+                    "expired": {
+                        "type": "integer"
+                    },
+                    "completionRate": {
+                        "type": "number",
+                        "format": "double",
+                        "nullable": true
+                    },
+                    "complianceRate": {
+                        "type": "number",
+                        "format": "double",
+                        "nullable": true
+                    },
+                    "supervisorId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "reports": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "completed",
+                    "completionRate",
+                    "complianceRate",
+                    "dueSoon",
+                    "expired",
+                    "expiring",
+                    "name",
+                    "overdue",
+                    "reports",
+                    "required",
+                    "supervisorId"
+                ]
+            },
             "ClientTenant": {
                 "type": "object",
                 "properties": {
@@ -9577,6 +9698,27 @@
                     "answers",
                     "firstTryPct",
                     "lessonTitle"
+                ]
+            },
+            "ClientWorkforce": {
+                "type": "object",
+                "properties": {
+                    "positions": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ClientPosition"
+                        }
+                    },
+                    "supervisors": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ClientSupervisor"
+                        }
+                    }
+                },
+                "required": [
+                    "positions",
+                    "supervisors"
                 ]
             },
             "CoachAgentEnum": {
