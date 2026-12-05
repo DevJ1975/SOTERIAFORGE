@@ -14,7 +14,8 @@ Implemented as server-authoritative API endpoints (audit-logged):
 | Erasure              | `POST /api/members/{id}/erase {confirm: true}` | superadmin + explicit `confirm`                |
 
 **Export** returns the subject's member profile (including the PIN sign-in username
-and whether a PIN is set, never the PIN), enrollments, lesson progress,
+and whether a PIN is set, never the PIN), enrollments, lesson progress (with
+what the app synced offline: `offlineSync` receipts),
 knowledge-check answers, quiz attempts, XP, activity days, crews, public-program
 sign-ups (company name, phone, seats), class seats and seat invites from companies, badge awards, practical
 evaluations where they were the operator (skills, result, notes, evaluator name),
@@ -71,7 +72,8 @@ and emails, SSNs and phone numbers are redacted from the text before it is saved
 
 ## Data retention
 
-- Coach exchanges: 90 days. Expired refresh tokens and emailed links: 30 days after
+- Coach exchanges: 90 days. Expired refresh tokens, emailed links and emailed sign-in
+  codes (the mobile app's work-email sign-in; email address + hashed code): 30 days after
   expiry. Django sessions and OAuth tokens: until expiry. All by the daily
   `purge_expired` job.
 - xAPI statements, the audit log and Engage attendance/responses/notes have **no

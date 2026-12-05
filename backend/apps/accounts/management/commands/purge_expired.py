@@ -3,7 +3,8 @@
 Run daily (Railway cron service: `python manage.py purge_expired`). Each step reports
 what it removed, so the cron log is the evidence that disposal runs.
 
-- Refresh tokens and emailed links past expiry (kept 30 days for investigations).
+- Refresh tokens, emailed links and emailed sign-in codes past expiry (kept 30 days
+  for investigations).
 - Expired Django sessions (the MCP sign-in page) and OAuth tokens.
 - Coach exchanges past COACH_LOG_RETENTION_DAYS (purge_coach_log).
 """
@@ -16,7 +17,7 @@ from django.core.management.base import BaseCommand
 from django.db.models import Q
 from django.utils import timezone
 
-from apps.accounts.models import MfaFactor, OneTimeToken, RefreshToken
+from apps.accounts.models import EmailSignInCode, MfaFactor, OneTimeToken, RefreshToken
 from apps.tenants import rls
 
 
@@ -38,11 +39,13 @@ class Command(BaseCommand):
                 Q(expires_at__lt=cutoff) | Q(revoked_at__lt=cutoff)
             ).delete()
             links, _ = OneTimeToken.objects.filter(expires_at__lt=cutoff).delete()
+            codes, _ = EmailSignInCode.objects.filter(expires_at__lt=cutoff).delete()
             # Enrolment started but never finished.
             stale_mfa, _ = MfaFactor.objects.filter(
                 confirmed_at__isnull=True, created_at__lt=cutoff
             ).delete()
         self.stdout.write(f"Deleted {refresh} refresh tokens and {links} emailed links")
+        self.stdout.write(f"Deleted {codes} emailed sign-in codes")
         self.stdout.write(f"Deleted {stale_mfa} unfinished authenticator enrolments")
         call_command("clearsessions", stdout=self.stdout)
         self.stdout.write("Cleared expired sessions")

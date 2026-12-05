@@ -5,7 +5,17 @@ export default [
   ...nx.configs['flat/typescript'],
   ...nx.configs['flat/javascript'],
   {
-    ignores: ['**/dist', '**/node_modules', '**/.angular', '**/.nx', '**/.venv', '**/staticfiles'],
+    ignores: [
+      '**/dist',
+      '**/node_modules',
+      '**/.angular',
+      '**/.nx',
+      '**/.venv',
+      '**/staticfiles',
+      // Capacitor's copy of the built app inside the iOS project (gitignored).
+      '**/ios/App/App/public',
+      'apps/learner/src/app/sync/wasm/**',
+    ],
   },
   {
     files: ['**/*.ts', '**/*.tsx', '**/*.js', '**/*.jsx'],

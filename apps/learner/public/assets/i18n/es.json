@@ -64,7 +64,22 @@
       "sessions": "Sesiones"
     },
     "security": "Seguridad",
-    "idleSignedOut": "Se cerró tu sesión tras 30 minutos sin actividad."
+    "idleSignedOut": "Se cerró tu sesión tras 30 minutos sin actividad.",
+    "emailCode": {
+      "title": "Inicia sesión con tu correo del trabajo",
+      "hint": "Escribe tu correo del trabajo. Te enviaremos un código de 6 dígitos, así no necesitas contraseña.",
+      "send": "Envíame un código",
+      "codeTitle": "Revisa tu correo",
+      "codeHint": "Enviamos un código de 6 dígitos a {{email}}. Vence en 10 minutos.",
+      "code": "Código de 6 dígitos",
+      "verify": "Iniciar sesión",
+      "resend": "Enviar un código nuevo",
+      "resent": "Si ese correo tiene una cuenta, va en camino un código nuevo.",
+      "useAnotherEmail": "Usar otro correo",
+      "invalidCode": "Ese código no funcionó. Revisa el correo más reciente o pide un código nuevo.",
+      "chooseTitle": "¿Qué empresa?",
+      "chooseHint": "Tu correo se usa en más de una empresa. Elige aquella para la que te estás capacitando."
+    }
   },
   "common": {
     "signIn": "Iniciar sesión",
