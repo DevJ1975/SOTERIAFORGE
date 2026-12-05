@@ -95,7 +95,8 @@ describe('AccessibleCardGameComponent', () => {
     (cmp as unknown as { reveal: (id: string) => void }).reveal('c1');
     expect(result()).toBeUndefined();
     (cmp as unknown as { reveal: (id: string) => void }).reveal('c2');
-    expect(result()).toEqual({ kind: 'flip_reveal', totalItems: 2, correctCount: 2 });
+    expect(result()).toMatchObject({ kind: 'flip_reveal', totalItems: 2, correctCount: 2 });
+    expect(result()?.responses?.revealed).toHaveLength(2);
     expect(result()?.score).toBeUndefined();
   });
 
@@ -112,7 +113,13 @@ describe('AccessibleCardGameComponent', () => {
     pick(p1a);
     pick(p2q);
     pick(p2a);
-    expect(result()).toEqual({ kind: 'match_pairs', totalItems: 2, correctCount: 2, score: 100 });
+    expect(result()).toEqual({
+      kind: 'match_pairs',
+      totalItems: 2,
+      correctCount: 2,
+      score: 100,
+      responses: { attempts: 2 },
+    });
   });
 
   it('match_pairs score reflects extra attempts on mismatch', () => {
@@ -143,7 +150,13 @@ describe('AccessibleCardGameComponent', () => {
     setBucket('c1', 'b1'); // correct
     setBucket('c2', 'b1'); // wrong (c2 belongs in b2)
     (cmp as unknown as { checkSort: () => void }).checkSort();
-    expect(result()).toEqual({ kind: 'sort_buckets', totalItems: 2, correctCount: 1, score: 50 });
+    expect(result()).toMatchObject({
+      kind: 'sort_buckets',
+      totalItems: 2,
+      correctCount: 1,
+      score: 50,
+    });
+    expect(Object.keys(result()?.responses?.placements ?? {})).toHaveLength(2);
   });
 
   it('scenario_cards scores correct choices', () => {
@@ -155,7 +168,13 @@ describe('AccessibleCardGameComponent', () => {
     setAnswer(s[0], s[0].choices[0]); // correct (x1)
     setAnswer(s[1], s[1].choices[0]); // wrong (y1)
     (cmp as unknown as { finishScenarios: () => void }).finishScenarios();
-    expect(result()).toEqual({ kind: 'scenario_cards', totalItems: 2, correctCount: 1, score: 50 });
+    expect(result()).toMatchObject({
+      kind: 'scenario_cards',
+      totalItems: 2,
+      correctCount: 1,
+      score: 50,
+    });
+    expect(Object.keys(result()?.responses?.choices ?? {})).toHaveLength(2);
   });
 
   it('shows an error for an invalid config and does not render the game', () => {

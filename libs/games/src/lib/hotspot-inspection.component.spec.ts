@@ -52,6 +52,13 @@ describe('HotspotInspectionComponent', () => {
     return found;
   }
 
+  /** Clicks a decision and waits for the (async) grading. */
+  async function decide(text: string) {
+    button(text).click();
+    await new Promise((r) => setTimeout(r));
+    fixture.detectChanges();
+  }
+
   function judge(index: number, verdict: 'OK' | 'Defect') {
     (el.querySelectorAll('.hsi__spot')[index] as HTMLButtonElement).click();
     fixture.detectChanges();
@@ -83,7 +90,7 @@ describe('HotspotInspectionComponent', () => {
     expect(el.textContent).toContain('Checked 0 of 3');
   });
 
-  it('scores a full inspection and the right decision at 100', () => {
+  it('scores a full inspection and the right decision at 100', async () => {
     render();
     judge(0, 'OK');
     judge(1, 'Defect');
@@ -91,46 +98,103 @@ describe('HotspotInspectionComponent', () => {
     expect(el.querySelectorAll('.hsi__spot')[1].getAttribute('aria-label')).toBe(
       '2. Lift chains, marked defect',
     );
-    button('Tag out and report').click();
-    fixture.detectChanges();
-    expect(results).toEqual([
-      { kind: 'inspect_hotspots', totalItems: 4, correctCount: 4, score: 100 },
-    ]);
+    await decide('Tag out and report');
+    expect(results).toHaveLength(1);
+    expect(results[0]).toMatchObject({
+      kind: 'inspect_hotspots',
+      totalItems: 4,
+      correctCount: 4,
+      score: 100,
+      responses: { verdicts: { forks: 'ok', chains: 'defect', horn: 'ok' }, decision: 'remove' },
+    });
     expect(el.querySelector('.hsi__done')?.textContent).toContain('Right call');
   });
 
-  it('counts a missed defect against the score', () => {
+  it('counts a missed defect against the score', async () => {
     render();
     judge(0, 'OK');
     judge(1, 'OK');
     judge(2, 'OK');
-    button('Tag out and report').click();
-    fixture.detectChanges();
+    await decide('Tag out and report');
     expect(results[0]).toMatchObject({ correctCount: 3, score: 75 });
     expect(el.textContent).toContain('✗ Wrong');
   });
 
-  it('scores 0 when a truck with a defect is put to work', () => {
+  it('scores 0 when a truck with a defect is put to work', async () => {
     render();
     judge(0, 'OK');
     judge(1, 'Defect');
     judge(2, 'OK');
-    button('Begin shift').click();
-    fixture.detectChanges();
+    await decide('Begin shift');
     expect(results[0].score).toBe(0);
     expect(el.querySelector('.hsi__done')?.textContent).toContain('went to work anyway');
   });
 
-  it('marks tagging out a sound truck as the wrong decision', () => {
+  it('marks tagging out a sound truck as the wrong decision', async () => {
     const sound = { ...config, spots: config.spots.map((s) => ({ ...s, defect: false })) };
     render(sound);
     judge(0, 'OK');
     judge(1, 'OK');
     judge(2, 'OK');
-    button('Tag out and report').click();
-    fixture.detectChanges();
+    await decide('Tag out and report');
     expect(results[0]).toMatchObject({ correctCount: 3, totalItems: 4, score: 75 });
     expect(el.querySelector('.hsi__done')?.textContent).toContain('Nothing was wrong');
+  });
+
+  it("plays a learner copy with no defect flags and shows the grader's marks", async () => {
+    const copy = {
+      ...config,
+      spots: config.spots.map((spot) => {
+        const learnerSpot = { ...spot };
+        delete learnerSpot.defect;
+        return learnerSpot;
+      }),
+    };
+    const grader = jest.fn().mockResolvedValue({
+      kind: 'inspect_hotspots',
+      totalItems: 4,
+      correctCount: 3,
+      score: 75,
+      passMark: null,
+      passed: true,
+      unsafe: false,
+      items: [
+        { id: 'forks', correct: true, expected: ['ok'] },
+        { id: 'chains', correct: false, expected: ['defect'] },
+        { id: 'horn', correct: true, expected: ['ok'] },
+        { id: 'decision', correct: true, expected: ['remove'] },
+      ],
+    });
+    render(copy);
+    fixture.componentRef.setInput('grader', grader);
+    fixture.detectChanges();
+    expect(el.querySelector('[role="alert"]')).toBeNull();
+    judge(0, 'OK');
+    judge(1, 'OK');
+    judge(2, 'OK');
+    await decide('Tag out and report');
+    expect(grader).toHaveBeenCalledWith({
+      verdicts: { forks: 'ok', chains: 'ok', horn: 'ok' },
+      decision: 'remove',
+    });
+    expect(results[0]).toMatchObject({ score: 75, correctCount: 3 });
+    expect(el.textContent).toContain('✗ Wrong');
+    (el.querySelectorAll('.hsi__spot')[1] as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(el.querySelector('.hsi__answer')?.textContent).toContain('This was a defect.');
+  });
+
+  it('keeps the run open when grading fails', async () => {
+    render();
+    fixture.componentRef.setInput('grader', jest.fn().mockRejectedValue(new Error('offline')));
+    fixture.detectChanges();
+    judge(0, 'OK');
+    judge(1, 'Defect');
+    judge(2, 'OK');
+    await decide('Tag out and report');
+    expect(results).toEqual([]);
+    expect(el.querySelector('[role="alert"]')?.textContent).toContain('Could not check');
+    expect(button('Tag out and report').disabled).toBe(false);
   });
 
   it('reports a broken config instead of rendering', () => {

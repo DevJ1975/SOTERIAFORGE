@@ -4161,6 +4161,63 @@
                 }
             }
         },
+        "/api/lessons/{lesson_id}/activity": {
+            "post": {
+                "operationId": "lessons_activity_create",
+                "description": "Grades a finished run of an activity lesson (`game`) and completes the lesson.\n\nThe learner's answers come in; the score is computed here by `forge_deck` from the\nstored config (apps/games/activity.py). The first run that passes completes the\nlesson with its score. Later runs are graded as practice and change nothing.\nEach item's right answer is returned only once the lesson is complete, so a failed\nrun below the pass mark can't be turned into a perfect one by copying the key.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "lesson_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "lessons"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ActivitySubmitRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ActivitySubmitRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ActivitySubmitRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ActivityResult"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/lessons/{lesson_id}/attempts": {
             "post": {
                 "operationId": "lessons_attempts_create",
@@ -7776,6 +7833,108 @@
                     "kind",
                     "options",
                     "prompt"
+                ]
+            },
+            "ActivityGrade": {
+                "type": "object",
+                "properties": {
+                    "kind": {
+                        "type": "string"
+                    },
+                    "totalItems": {
+                        "type": "integer"
+                    },
+                    "correctCount": {
+                        "type": "integer"
+                    },
+                    "score": {
+                        "type": "integer",
+                        "nullable": true
+                    },
+                    "passMark": {
+                        "type": "integer",
+                        "nullable": true
+                    },
+                    "passed": {
+                        "type": "boolean"
+                    },
+                    "unsafe": {
+                        "type": "boolean"
+                    },
+                    "items": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ActivityItem"
+                        }
+                    }
+                },
+                "required": [
+                    "correctCount",
+                    "items",
+                    "kind",
+                    "passMark",
+                    "passed",
+                    "score",
+                    "totalItems",
+                    "unsafe"
+                ]
+            },
+            "ActivityItem": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "correct": {
+                        "type": "boolean"
+                    },
+                    "expected": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "feedback": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "correct",
+                    "expected",
+                    "id"
+                ]
+            },
+            "ActivityResult": {
+                "type": "object",
+                "properties": {
+                    "result": {
+                        "$ref": "#/components/schemas/ActivityGrade"
+                    },
+                    "completion": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/Completion"
+                            }
+                        ],
+                        "nullable": true
+                    }
+                },
+                "required": [
+                    "completion",
+                    "result"
+                ]
+            },
+            "ActivitySubmitRequest": {
+                "type": "object",
+                "description": "What the learner did in an activity (never a score). One of: `placements`\n{cardId: bucketId}, `verdicts` {spotId: \"ok\"|\"defect\"} with `decision`\n\"remove\"|\"proceed\", `choices` {scenarioId: choiceId}, `attempts`, `revealed`.",
+                "properties": {
+                    "responses": {
+                        "type": "object",
+                        "additionalProperties": {}
+                    }
+                },
+                "required": [
+                    "responses"
                 ]
             },
             "AdvanceRequest": {
