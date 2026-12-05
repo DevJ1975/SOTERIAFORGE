@@ -11834,11 +11834,19 @@
                     "version": {
                         "type": "integer"
                     },
-                    "deck": {}
+                    "deck": {},
+                    "narration": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "string"
+                        },
+                        "description": "Recorded narration by slide id: an `asset:<uuid>` audio ref."
+                    }
                 },
                 "required": [
                     "deck",
                     "lessonId",
+                    "narration",
                     "version"
                 ]
             },

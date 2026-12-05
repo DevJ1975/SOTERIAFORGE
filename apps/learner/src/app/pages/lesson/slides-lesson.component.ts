@@ -23,6 +23,7 @@ import { SlideDeckPlayerComponent } from '@assurance/player';
       <assurance-slide-deck-player
         [deck]="d"
         [pictures]="pictures()"
+        [narration]="narration()"
         [questionLabel]="questionLabel"
         finishLabel="I've finished the slides"
         (finished)="finished.emit()"
@@ -46,6 +47,8 @@ export class SlidesLessonComponent {
   protected readonly deck = signal<Deck | null>(null);
   protected readonly error = signal<string | null>(null);
   protected readonly pictures = signal<ReadonlyMap<string, string>>(new Map());
+  /** Slide id to a signed URL of its recorded narration. */
+  protected readonly narration = signal<ReadonlyMap<string, string>>(new Map());
   private readonly prompts = computed(() => new Map(this.questions().map((q) => [q.id, q.prompt])));
 
   protected readonly questionLabel = (id: string): string =>
@@ -58,11 +61,12 @@ export class SlidesLessonComponent {
   private async load(lessonId: string): Promise<void> {
     this.deck.set(null);
     this.error.set(null);
+    this.narration.set(new Map());
     try {
-      const { deck } = await this.builder.published(lessonId);
+      const { deck, narration } = await this.builder.published(lessonId);
       if (lessonId !== this.lessonId()) return;
       this.deck.set(deck);
-      await this.loadPictures(deck);
+      await Promise.all([this.loadPictures(deck), this.loadNarration(narration ?? {})]);
     } catch (e) {
       this.error.set(
         e instanceof HttpErrorResponse && e.status === 404
@@ -70,6 +74,20 @@ export class SlidesLessonComponent {
           : 'Could not load the slides. Please try again.',
       );
     }
+  }
+
+  /** A clip that can't be fetched is skipped: the slide still shows its text. */
+  private async loadNarration(refs: Record<string, string>): Promise<void> {
+    const pairs = await Promise.all(
+      Object.entries(refs).map(async ([slideId, ref]) => {
+        try {
+          return [slideId, (await this.learning.assetUrl(ref.slice('asset:'.length))).url] as const;
+        } catch {
+          return null;
+        }
+      }),
+    );
+    this.narration.set(new Map(pairs.filter((p): p is readonly [string, string] => p !== null)));
   }
 
   private async loadPictures(deck: Deck): Promise<void> {
