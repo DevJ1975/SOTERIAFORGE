@@ -337,3 +337,50 @@ describe('validateCardGameConfig — union exhaustiveness', () => {
     });
   });
 });
+
+// ---------------------------------------------------------------------------
+// inspect_hotspots (same messages as backend/apps/games/validation.py)
+// ---------------------------------------------------------------------------
+
+describe('validateCardGameConfig — inspect_hotspots', () => {
+  const valid = (): CardGameConfig => ({
+    kind: 'inspect_hotspots',
+    title: 'Inspect this truck',
+    imageUrl: 'asset:7d1b8a52-55a5-4a8e-9a37-0d7a3f9e2b11',
+    imageAlt: 'A forklift from the side',
+    spots: [
+      { id: 'forks', label: 'Forks', x: 10, y: 80, finding: 'No cracks.', defect: false },
+      { id: 'chains', label: 'Chains', x: 30, y: 40, finding: 'Slack.', defect: true },
+    ],
+  });
+
+  it('accepts a valid config', () => {
+    expect(validateCardGameConfig(valid())).toEqual([]);
+  });
+
+  it('needs a picture, its description and two spots', () => {
+    const errors = validateCardGameConfig({
+      ...valid(),
+      imageUrl: '',
+      imageAlt: ' ',
+      spots: [],
+    } as CardGameConfig);
+    expect(errors).toEqual([
+      'inspect_hotspots: imageUrl is required',
+      'inspect_hotspots: imageAlt is required',
+      'inspect_hotspots: at least 2 spots are required',
+    ]);
+  });
+
+  it('checks each spot and that ids are unique', () => {
+    const cfg = valid();
+    if (cfg.kind !== 'inspect_hotspots') throw new Error('unreachable');
+    cfg.spots[0] = { ...cfg.spots[0], x: 140, finding: '' };
+    cfg.spots[1] = { ...cfg.spots[1], id: 'forks' };
+    expect(validateCardGameConfig(cfg)).toEqual([
+      'inspect_hotspots.spots[0]: finding is required',
+      'inspect_hotspots.spots[0]: x must be between 0 and 100',
+      'inspect_hotspots: spot ids must be unique',
+    ]);
+  });
+});

@@ -59,6 +59,10 @@ class PublishedDeckSerializer(serializers.Serializer):
     lessonId = serializers.UUIDField()
     version = serializers.IntegerField()
     deck = serializers.JSONField()
+    narration = serializers.DictField(
+        child=serializers.CharField(),
+        help_text="Recorded narration by slide id: an `asset:<uuid>` audio ref.",
+    )
 
 
 class VoiceSerializer(serializers.Serializer):

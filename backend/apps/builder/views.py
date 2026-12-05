@@ -23,7 +23,7 @@ from apps.learning.models import Lesson
 from apps.learning.progress import lock_enrollment, touch
 
 from . import deck as rules
-from .models import Deck, DeckVersion, SlideAnswer
+from .models import Deck, DeckVersion, SlideAnswer, SlideNarration
 from .serializers import (
     AnswerResultSerializer,
     AnswerSerializer,
@@ -179,11 +179,19 @@ class PublishedDeckView(APIView):
         deck = get_object_or_404(
             Deck.objects.select_related("published"), lesson=lesson, published__isnull=False
         )
+        doc = rules.learner(deck.published.doc)  # no answers, notes or hidden slides
+        slide_ids = {s.get("id") for s in doc.get("slides", [])}
+        narration = {
+            n.slide_id: f"asset:{n.asset_id}"
+            for n in SlideNarration.objects.filter(tenant=lesson.tenant, lesson=lesson)
+            if n.slide_id in slide_ids
+        }
         return Response(
             {
                 "lessonId": lesson.pk,
                 "version": deck.published.number,
-                "deck": rules.learner(deck.published.doc),
+                "deck": doc,
+                "narration": narration,
             }
         )
 

@@ -1,11 +1,14 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
   HostListener,
   computed,
+  effect,
   input,
   output,
   signal,
+  viewChild,
 } from '@angular/core';
 import type { Deck, SlideAnswer, Transition } from '@assurance/lms-core';
 import type { SlideGrader } from './slide-question.component';
@@ -23,6 +26,12 @@ export function transitionClass(transition: Transition | undefined, forward: boo
  *
  * A slide with questions holds Next until each is answered right; the XP the learner
  * earned so far shows beside the slide count.
+ *
+
+ * A slide with a recorded narration clip gets an audio player. The clip starts by
+ * itself when the learner moves to the slide (browsers allow that after a click or
+ * key press; on the first slide the learner presses play). "Show narration text"
+ * shows the script, which is the clip's caption.
  */
 @Component({
   selector: 'assurance-slide-deck-player',
@@ -46,6 +55,31 @@ export function transitionClass(transition: Transition | undefined, forward: boo
             />
           }
         </div>
+        @if (audioSrc(); as src) {
+          <div class="deck__narration">
+            <audio
+              #narrationAudio
+              class="deck__audio"
+              controls
+              preload="auto"
+              [src]="src"
+              aria-label="Narration for this slide"
+            ></audio>
+            @if (script()) {
+              <button
+                type="button"
+                class="deck__btn deck__btn--small"
+                [attr.aria-expanded]="showScript()"
+                (click)="showScript.set(!showScript())"
+              >
+                {{ showScript() ? 'Hide narration text' : 'Show narration text' }}
+              </button>
+            }
+          </div>
+          @if (showScript() && script()) {
+            <p class="deck__script">{{ script() }}</p>
+          }
+        }
         <div class="deck__controls">
           <button type="button" class="deck__btn" (click)="go(-1)" [disabled]="index() === 0">
             ← Back
@@ -147,6 +181,29 @@ export function transitionClass(transition: Transition | undefined, forward: boo
         color: #475569;
         font-size: 0.9rem;
       }
+      .deck__btn--small {
+        font-size: 0.9rem;
+        padding: 6px 14px;
+      }
+      .deck__narration {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+      }
+      .deck__audio {
+        flex: 1 1 16rem;
+        min-width: 0;
+        height: 44px;
+      }
+      .deck__script {
+        margin: 0;
+        padding: 10px 14px;
+        border-left: 4px solid #2563eb;
+        background: #f1f5f9;
+        color: #0f172a;
+        border-radius: 6px;
+      }
       .deck__count {
         color: #475569;
       }
@@ -217,6 +274,8 @@ export function transitionClass(transition: Transition | undefined, forward: boo
 export class SlideDeckPlayerComponent {
   readonly deck = input.required<Deck>();
   readonly pictures = input<ReadonlyMap<string, string>>(new Map());
+  /** Slide id to the URL of its recorded narration clip. */
+  readonly narration = input<ReadonlyMap<string, string>>(new Map());
   readonly startAt = input(0);
   readonly finishLabel = input('Finish');
   readonly questionLabel = input<(id: string) => string>(() => 'Question');
@@ -256,6 +315,28 @@ export class SlideDeckPlayerComponent {
 
   protected onAnswered(answer: SlideAnswer): void {
     this.given.update((m) => new Map(m).set(answer.blockId, answer));
+  }
+
+  protected readonly audioSrc = computed(() => {
+    const slide = this.current();
+    return slide ? (this.narration().get(slide.id) ?? null) : null;
+  });
+  protected readonly script = computed(() => this.current()?.narration?.script ?? '');
+  protected readonly showScript = signal(false);
+  private readonly audio = viewChild<ElementRef<HTMLAudioElement>>('narrationAudio');
+
+  constructor() {
+    // Start the clip when the learner moves to a slide. Not on the slide the deck opens
+    // on: nothing has been pressed yet, so the browser would refuse to play it.
+    effect(() => {
+      const el = this.audio()?.nativeElement;
+      if (!el || !this.audioSrc() || this.position() === null) return;
+      try {
+        void el.play()?.catch(() => undefined);
+      } catch {
+        // Autoplay refused or not supported: the learner presses play.
+      }
+    });
   }
 
   go(by: -1 | 1): void {
