@@ -26,6 +26,7 @@ from apps.practical.models import PracticalEvaluation
 from apps.programs.models import Registration, Seat, SeatInvite
 
 from . import avatars, services, tokens
+from .emails import pin_sign_in_url
 from .models import ASSIGNABLE_ROLES, Member, Role
 from .permissions import HasTenantRole, IsActiveMember
 from .serializers import MemberSerializer
@@ -88,6 +89,17 @@ class PinResultSerializer(serializers.Serializer):
     member = MemberSerializer()
     # Shown once so the admin can hand it over; only its hash is kept.
     pin = serializers.CharField()
+    # Where the worker signs in: their tenant's learner portal, on the PIN tab.
+    signInUrl = serializers.CharField()  # noqa: N815
+
+
+def _pin_result(member: Member, pin: str, status_code: int = 200) -> Response:
+    response = Response(
+        {"member": MemberSerializer(member).data, "pin": pin, "signInUrl": pin_sign_in_url(member)},
+        status=status_code,
+    )
+    response["Cache-Control"] = "no-store"
+    return response
 
 
 class PinMemberView(TenantAdminView):
@@ -111,11 +123,7 @@ class PinMemberView(TenantAdminView):
                 pin=data.get("pin") or None,
                 email=data.get("email", ""),
             )
-        response = Response(
-            {"member": MemberSerializer(member).data, "pin": pin}, status=status.HTTP_201_CREATED
-        )
-        response["Cache-Control"] = "no-store"
-        return response
+        return _pin_result(member, pin, status.HTTP_201_CREATED)
 
 
 class PinSetSerializer(serializers.Serializer):
@@ -141,9 +149,7 @@ class MemberPinView(TenantAdminView):
                 pin=body.validated_data.get("pin") or None,
                 username=body.validated_data.get("username", ""),
             )
-        response = Response({"member": MemberSerializer(target).data, "pin": pin})
-        response["Cache-Control"] = "no-store"
-        return response
+        return _pin_result(target, pin)
 
     @extend_schema(request=None, responses=MemberSerializer)
     def delete(self, request, member_id):

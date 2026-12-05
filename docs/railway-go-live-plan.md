@@ -438,6 +438,11 @@ the learner wildcard can share a zone.
   on the same registrable domain. It would not be sent from `*.up.railway.app` or
   `*.vercel.app` (`up.railway.app` and `vercel.app` are public suffixes), which is why
   the tenant apps need real domains before sign-in can be tested end to end.
+- The device cookie `forge_device` has the same flags. It is a signed list of the
+  member ids that signed in on that browser (no other data), lets them skip the
+  stranger lockout, and is never a credential (`apps/accounts/guard.py`).
+- CORS allows credentialed requests from `*.<root>` app hosts but not `api`, `content`,
+  `static`, `assets`, `cdn`, `media` or `files` (`CORS_UNTRUSTED_LABELS`).
 - `SECURE_SSL_REDIRECT` is on outside debug, `/healthz` is exempt, and
   `SECURE_PROXY_SSL_HEADER` trusts `X-Forwarded-Proto`. Railway's edge sets it.
 - `FORGE_PUBLIC_URL` must equal the API's custom origin before any MCP client connects.

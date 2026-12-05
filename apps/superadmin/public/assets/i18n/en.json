@@ -16,7 +16,7 @@
       "switch": "Switch account"
     },
     "errors": {
-      "invalidCredentials": "Invalid email or password.",
+      "invalidCredentials": "Invalid email or password. After several wrong tries, sign-in pauses for a while.",
       "emailInUse": "An account with this email already exists.",
       "weakPassword": "Password must be at least 8 characters.",
       "invalidEmail": "Please enter a valid email address.",
