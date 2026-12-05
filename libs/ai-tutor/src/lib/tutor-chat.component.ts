@@ -1,6 +1,16 @@
-import { ChangeDetectionStrategy, Component, effect, inject, input, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  inject,
+  input,
+  NgZone,
+  signal,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CoachDiagramComponent } from './coach-diagram.component';
+import { OtisComponent, type OtisMood } from './otis.component';
 import { TutorService, type TutorMessage } from './tutor.service';
 import {
   CoachApi,
@@ -16,11 +26,12 @@ import {
  * Django derives identity and tenant from authentication, never the chat body.
  * Each mounted chat owns transient history, cleared when its context changes.
  * Answers stream in as they are written and are always rendered as plain text.
+ * The tutor is presented as Otis, the SoteriaOS robot, whose mood follows the chat.
  */
 @Component({
   selector: 'assurance-tutor-chat',
   standalone: true,
-  imports: [FormsModule, CoachDiagramComponent],
+  imports: [FormsModule, CoachDiagramComponent, OtisComponent],
   providers: [TutorService],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [
@@ -36,6 +47,32 @@ import {
         flex-direction: column;
         height: 100%;
         font-family: inherit;
+      }
+
+      .tutor-chat__otis {
+        display: flex;
+        align-items: center;
+        gap: 0.875rem;
+        padding: 0.75rem 1rem;
+        border-radius: 0.75rem;
+        background: #0e1117;
+        background-image: linear-gradient(#161c26 1px, transparent 1px),
+          linear-gradient(90deg, #161c26 1px, transparent 1px);
+        background-size: 24px 24px;
+        color: #f4f5f7;
+      }
+
+      .tutor-chat__otis-name {
+        margin: 0;
+        font-size: 1.125rem;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+      }
+
+      .tutor-chat__otis-status {
+        margin: 0.125rem 0 0;
+        font-size: 0.875rem;
+        color: #a9b1bd;
       }
 
       .tutor-chat__messages {
@@ -224,6 +261,13 @@ import {
   ],
   template: `
     <div class="tutor-chat">
+      <div class="tutor-chat__otis">
+        <assurance-otis [mood]="otisMood()" [size]="72" />
+        <div>
+          <p class="tutor-chat__otis-name">Otis</p>
+          <p class="tutor-chat__otis-status">{{ otisStatus() }}</p>
+        </div>
+      </div>
       <label>
         Agent
         <select
@@ -231,7 +275,7 @@ import {
           [ngModel]="selectedAgent()"
           (ngModelChange)="selectedAgent.set($event)"
         >
-          <option value="general">Course Tutor</option>
+          <option value="general">Otis, course tutor</option>
           @for (profile of profiles(); track profile.id) {
             @if (profile.id !== 'general') {
               <option [value]="profile.id">{{ profile.title }}</option>
@@ -365,7 +409,11 @@ import {
 
         @if (tutorService.pending()) {
           <div class="tutor-chat__pending">
-            {{ tutorService.stage() === 'generating' ? 'Writing an answer…' : 'Finding sources…' }}
+            {{
+              tutorService.stage() === 'generating'
+                ? 'Otis is writing an answer…'
+                : 'Otis is finding sources…'
+            }}
           </div>
         }
 
@@ -382,7 +430,7 @@ import {
         <input
           class="tutor-chat__input"
           type="text"
-          placeholder="Ask a question…"
+          placeholder="Ask Otis a question…"
           aria-label="Ask the course tutor"
           maxlength="1000"
           [(ngModel)]="questionText"
@@ -407,6 +455,7 @@ export class TutorChatComponent {
   /** Narrows answers to this module's sources (plus course-wide ones) when set. */
   readonly moduleId = input('');
   private readonly api = inject(CoachApi);
+  private readonly zone = inject(NgZone);
   protected readonly courses = signal<CoachCourse[]>([]);
   protected readonly selectedCourse = signal('');
   protected readonly courseError = signal<string | null>(null);
@@ -422,11 +471,60 @@ export class TutorChatComponent {
   protected readonly noteText = signal('');
   protected readonly noteSent = signal('');
 
+  /** True for a few seconds after an answer arrives: Otis looks pleased. */
+  private readonly celebrating = signal(false);
+
+  private readonly lastAnswer = computed(() => {
+    const messages = this.tutorService.messages();
+    const last = messages[messages.length - 1];
+    return last?.role === 'assistant' && !last.streaming ? last : null;
+  });
+
+  protected readonly otisMood = computed<OtisMood>(() => {
+    if (this.tutorService.error()) return 'warn';
+    if (this.tutorService.pending()) {
+      return this.tutorService.stage() === 'generating' ? 'talking' : 'scan';
+    }
+    const answer = this.lastAnswer();
+    if (answer?.abstained) return 'alert';
+    return this.celebrating() ? 'happy' : 'idle';
+  });
+
+  protected readonly otisStatus = computed(() => {
+    switch (this.otisMood()) {
+      case 'scan':
+        return 'Searching your course material…';
+      case 'talking':
+        return 'Answering…';
+      case 'warn':
+        return 'Something went wrong. Try again in a moment.';
+      case 'alert':
+        return "I couldn't answer that from your course sources.";
+      case 'happy':
+        return 'Here you go. Check the sources below.';
+      default:
+        return 'Your safety tutor. Ask me about this course.';
+    }
+  });
+
   protected activeCourse(): string {
     return this.courseId() || this.selectedCourse();
   }
 
   constructor() {
+    effect((onCleanup) => {
+      const answer = this.lastAnswer();
+      if (!answer || answer.abstained) {
+        this.celebrating.set(false);
+        return;
+      }
+      this.celebrating.set(true);
+      // Outside the zone so a cosmetic timer never delays app stability.
+      const timer = this.zone.runOutsideAngular(() =>
+        setTimeout(() => this.celebrating.set(false), 3000),
+      );
+      onCleanup(() => clearTimeout(timer));
+    });
     effect((onCleanup) => {
       this.tenantId();
       this.uid();
