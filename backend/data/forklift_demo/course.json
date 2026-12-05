@@ -406,7 +406,7 @@
             "id": "lights",
             "label": "Lights and beacon",
             "x": 77,
-            "y": 5,
+            "y": 7,
             "finding": "Work lights come on. The beacon flashes.",
             "defect": false
           },
