@@ -38,6 +38,16 @@ import {
           Drag each card into a box. Or select a card, then select the box it belongs in.
         </p>
         <p class="sb__status" role="status" aria-live="polite">{{ announce() }}</p>
+        @if (!done()) {
+          <div class="sb__progress">
+            <span>{{ placedCount() }} of {{ config().cards.length }} placed</span>
+            <span class="sb__ticks" aria-hidden="true">
+              @for (card of config().cards; track card.id; let i = $index) {
+                <i [class.is-on]="i < placedCount()"></i>
+              }
+            </span>
+          </div>
+        }
 
         <div
           class="sb__tray"
@@ -141,22 +151,51 @@ import {
         margin: 0 0 0.25rem;
         font-size: 0.875rem;
       }
+      /* Spoken to screen readers only; the board itself shows where each card is. */
       .sb__status {
-        min-height: 1.25rem;
-        margin: 0 0 0.75rem;
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+      .sb__progress {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin: 0.5rem 0 0.75rem;
         font-size: 0.875rem;
-        color: var(--assurance-color-text-muted, #6b7280);
+        font-weight: 600;
+        color: var(--sf-ink-2, #4b5563);
+      }
+      .sb__ticks {
+        display: flex;
+        gap: 4px;
+        flex: 0 1 12rem;
+      }
+      .sb__ticks i {
+        flex: 1;
+        height: 6px;
+        border-radius: 3px;
+        background: var(--sf-line, #e6e1d8);
+      }
+      .sb__ticks i.is-on {
+        background: var(--sf-ember, #dc481b);
       }
       .sb__tray,
       .sb__bucket {
-        border: 2px dashed var(--assurance-border, #9ca3af);
-        border-radius: var(--assurance-radius, 0.5rem);
+        border: 2px dashed var(--sf-line, #cfc8ba);
+        border-radius: var(--sf-radius-md, 12px);
         padding: 0.75rem;
         min-height: 5.5rem;
       }
       .sb__zone--over {
-        border-color: var(--assurance-primary, #0b5fff);
-        background: #eff6ff;
+        border-color: var(--sf-amber, #f5b82e);
+        background: #fff8e6;
       }
       .sb__buckets {
         display: grid;
@@ -171,16 +210,17 @@ import {
         margin: 0 0 0.5rem;
         padding: 0.25rem 0.5rem;
         border: 0;
-        border-radius: var(--assurance-radius, 0.5rem);
-        background: #f3f4f6;
-        color: #111827;
+        border-radius: var(--sf-radius-sm, 8px);
+        background: var(--sf-muted-bg, #f1eee7);
+        color: var(--sf-ink, #1b1e23);
         font: inherit;
         font-weight: 700;
         text-align: left;
       }
+      /* A card is selected: the boxes it can go in light up. */
       .sb__zone-btn:not(:disabled) {
-        background: var(--assurance-primary, #0b5fff);
-        color: #fff;
+        background: var(--sf-charcoal, #1b1e23);
+        color: var(--sf-amber, #f5b82e);
         cursor: pointer;
       }
       .sb__zone-btn:disabled {
@@ -197,19 +237,22 @@ import {
       .sb__card {
         min-height: 2.75rem;
         padding: 0 0.875rem;
-        border: 1px solid var(--assurance-border, #d1d5db);
-        border-radius: 999px;
+        border: 1px solid var(--sf-line, #d9d3c7);
+        border-radius: var(--sf-radius-sm, 8px);
         background: #fff;
-        color: #111827;
+        color: var(--sf-ink, #1b1e23);
+        font-weight: 600;
+        box-shadow: 0 2px 0 rgb(27 30 35 / 0.1);
         font: inherit;
         cursor: grab;
       }
       .sb__card--picked {
-        outline: 3px solid var(--assurance-primary, #0b5fff);
+        outline: 3px solid var(--sf-amber, #f5b82e);
+        outline-offset: 1px;
       }
       .sb__card--right {
-        background: #ecfdf5;
-        border-color: #10b981;
+        background: var(--sf-success-soft, #e6f6ef);
+        border-color: var(--sf-success, #1e9e6a);
       }
       .sb__card--wrong {
         background: #fef2f2;
@@ -232,10 +275,11 @@ import {
         min-height: 2.75rem;
         padding: 0 1.25rem;
         border: 0;
-        border-radius: var(--assurance-radius, 0.5rem);
-        background: var(--assurance-primary, #0b5fff);
+        border-radius: var(--sf-radius-md, 12px);
+        background: var(--sf-ember, #dc481b);
         color: #fff;
         font: inherit;
+        font-weight: 600;
         cursor: pointer;
       }
       .sb__action:disabled {
@@ -267,6 +311,11 @@ export class SortBoardComponent implements OnInit {
   protected readonly over = signal<string | null>(null);
   protected readonly done = signal(false);
   protected readonly doneMessage = signal('');
+
+  protected readonly placedCount = computed(() => {
+    const p = this.placement();
+    return this.config().cards.filter((c) => !!p.get(c.id)).length;
+  });
 
   protected readonly allPlaced = computed(() => {
     const p = this.placement();

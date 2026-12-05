@@ -233,6 +233,7 @@ const GAME_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
           !l.standardsManaged &&
           !launched() &&
           !gameId() &&
+          (view() !== 'slides' || completeError()) &&
           !completion() &&
           !l.progress?.completedAt
         ) {
