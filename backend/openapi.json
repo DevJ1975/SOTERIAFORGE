@@ -9327,6 +9327,18 @@
                         "type": "string",
                         "maxLength": 5000
                     },
+                    "summary": {
+                        "type": "string",
+                        "maxLength": 300
+                    },
+                    "coverRef": {
+                        "type": "string",
+                        "maxLength": 1024
+                    },
+                    "coverKind": {
+                        "type": "string",
+                        "readOnly": true
+                    },
                     "status": {
                         "$ref": "#/components/schemas/PublishStatusEnum"
                     },
@@ -9354,10 +9366,13 @@
                 },
                 "required": [
                     "availableOffline",
+                    "coverKind",
+                    "coverRef",
                     "createdAt",
                     "description",
                     "id",
                     "status",
+                    "summary",
                     "tags",
                     "title",
                     "updatedAt"
@@ -9378,6 +9393,18 @@
                     "description": {
                         "type": "string",
                         "maxLength": 5000
+                    },
+                    "summary": {
+                        "type": "string",
+                        "maxLength": 300
+                    },
+                    "coverRef": {
+                        "type": "string",
+                        "maxLength": 1024
+                    },
+                    "coverKind": {
+                        "type": "string",
+                        "readOnly": true
                     },
                     "status": {
                         "$ref": "#/components/schemas/PublishStatusEnum"
@@ -9420,12 +9447,15 @@
                 },
                 "required": [
                     "availableOffline",
+                    "coverKind",
+                    "coverRef",
                     "createdAt",
                     "description",
                     "enrollment",
                     "id",
                     "modules",
                     "status",
+                    "summary",
                     "tags",
                     "title",
                     "updatedAt"
@@ -9458,6 +9488,14 @@
                     "description": {
                         "type": "string",
                         "maxLength": 5000
+                    },
+                    "summary": {
+                        "type": "string",
+                        "maxLength": 300
+                    },
+                    "coverRef": {
+                        "type": "string",
+                        "maxLength": 1024
                     },
                     "status": {
                         "$ref": "#/components/schemas/PublishStatusEnum"
@@ -11815,6 +11853,14 @@
                     "description": {
                         "type": "string",
                         "maxLength": 5000
+                    },
+                    "summary": {
+                        "type": "string",
+                        "maxLength": 300
+                    },
+                    "coverRef": {
+                        "type": "string",
+                        "maxLength": 1024
                     },
                     "status": {
                         "$ref": "#/components/schemas/PublishStatusEnum"

@@ -2,6 +2,8 @@
   "format": 1,
   "title": "Forklift Operator: Demo",
   "description": "A short demo of the forklift course. Learn the truck with Coach Ray in the simulator, then go deeper with narrated lessons, a drag-and-drop on the parts of the truck, a point-and-click inspection, and a knowledge quiz. A simulator course: part of formal instruction under 29 CFR 1910.178(l)(2)(ii). It does not certify an operator. Your employer trains you on the truck you will drive and evaluates you in the workplace before certifying you.",
+  "summary": "Drive the truck with Coach Ray in the simulator, then narrated lessons, two hands-on activities and a quiz.",
+  "card": "course_card.mp4",
   "tags": ["forklift", "osha-1910.178", "simulator", "demo"],
   "cover": "cover",
   "voice": {
