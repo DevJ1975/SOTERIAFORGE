@@ -72,9 +72,23 @@ def store(tenant_id: str, stream, content_type: str) -> tuple[uuid.UUID, str]:
 
 
 def register(
-    *, tenant, member, asset_id, key, filename, content_type, size, action, **details
+    *,
+    tenant,
+    member,
+    asset_id,
+    key,
+    filename,
+    content_type,
+    size,
+    action,
+    media_fields: dict | None = None,
+    **details,
 ) -> Asset:
-    """Record a stored file as an asset of `tenant`, audited."""
+    """Record a stored file as an asset of `tenant`, audited.
+
+    `media_fields` are Asset fields from apps.assets.media.store_upload (status, size
+    in pixels, thumbnail key).
+    """
     with transaction.atomic():
         asset = Asset.objects.create(
             id=asset_id,
@@ -84,6 +98,7 @@ def register(
             content_type=content_type,
             size=size,
             created_by=member,
+            **(media_fields or {}),
         )
         record(
             action=action,
@@ -105,6 +120,13 @@ def asset_json(asset: Asset) -> dict:
         "filename": asset.filename,
         "contentType": asset.content_type,
         "size": asset.size,
+        "mediaStatus": asset.media_status,
+        "mediaError": asset.media_error,
+        "width": asset.width,
+        "height": asset.height,
+        "durationMs": asset.duration_ms,
+        "hasThumb": bool(asset.thumb_key),
+        "hasPoster": bool(asset.poster_key),
     }
 
 

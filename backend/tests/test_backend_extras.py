@@ -13,6 +13,7 @@ from apps.learning.models import Course, Enrollment, Lesson, Module
 from apps.tenants import rls
 from apps.tenants.models import Tenant
 from conftest import client_for, make_member, sign_in
+from tests import media_samples as samples
 from tests.content import build_course
 
 pytestmark = pytest.mark.django_db
@@ -288,7 +289,7 @@ def local_storage(settings, tmp_path):
     return tmp_path
 
 
-def upload(client, name="clip.mp4", data=b"0123456789", content_type="video/mp4"):
+def upload(client, name="clip.mp4", data=samples.MP4, content_type="video/mp4"):
     return client.post(
         "/api/assets",
         {"file": SimpleUploadedFile(name, data, content_type=content_type)},
@@ -301,10 +302,10 @@ def test_staff_upload_stores_the_file_and_audits(people, local_storage):
     assert res.status_code == 201
     body = res.json()
     assert body["assetRef"] == f"asset:{body['id']}"
-    assert body["filename"] == "clip.mp4" and body["size"] == 10
+    assert body["filename"] == "clip.mp4" and body["size"] == len(samples.MP4)
     asset = Asset.objects.get(pk=body["id"])
     assert asset.tenant_id == "lakewood" and asset.created_by == people["instructor"]
-    assert (local_storage / asset.key).read_bytes() == b"0123456789"
+    assert (local_storage / asset.key).read_bytes() == samples.MP4
     assert AuditEntry.objects.filter(action="assets.asset.uploaded", target_id=body["id"]).exists()
     assert [a["id"] for a in as_("jamil").get("/api/assets").json()] == [body["id"]]
 
@@ -346,22 +347,24 @@ def test_uploaded_path_is_reduced_to_a_base_name_and_never_used_in_the_key(peopl
 
 
 def test_upload_accepts_allowed_types(people, local_storage):
-    for name, ctype in [
-        ("a.png", "image/png"),
-        ("a.mp3", "audio/mpeg"),
-        ("a.pdf", "application/pdf"),
-        ("a.zip", "application/zip"),
-        ("a.json", "application/json"),
-        ("a.txt", "text/plain"),
+    for name, ctype, data in [
+        ("a.png", "image/png", samples.png()),
+        ("a.mp3", "audio/mpeg", samples.MP3),
+        ("a.pdf", "application/pdf", samples.PDF),
+        ("a.zip", "application/zip", samples.ZIP),
+        ("a.json", "application/json", b'{"a": 1}'),
+        ("a.txt", "text/plain", b"hello"),
     ]:
-        assert upload(as_("ta"), name=name, content_type=ctype).status_code == 201, name
+        res = upload(as_("ta"), name=name, content_type=ctype, data=data)
+        assert res.status_code == 201, (name, res.json())
 
 
 def test_upload_enforces_size_limit_and_rejects_empty(people, local_storage, monkeypatch):
     monkeypatch.setattr("apps.assets.views.MAX_UPLOAD_BYTES", 5)
-    assert upload(as_("ta"), data=b"123456").status_code == 400
-    assert upload(as_("ta"), data=b"").status_code == 400
-    assert upload(as_("ta"), data=b"12345").status_code == 201
+    as_text = {"name": "a.txt", "content_type": "text/plain"}
+    assert upload(as_("ta"), data=b"123456", **as_text).status_code == 400
+    assert upload(as_("ta"), data=b"", **as_text).status_code == 400
+    assert upload(as_("ta"), data=b"12345", **as_text).status_code == 201
 
 
 def test_signed_url_is_tenant_scoped_and_local_content_needs_the_signature(
@@ -375,7 +378,7 @@ def test_signed_url_is_tenant_scoped_and_local_content_needs_the_signature(
     anon = client_for()
     served = anon.get(url.removeprefix("http://testserver"))
     assert served.status_code == 200
-    assert b"".join(served.streaming_content) == b"0123456789"
+    assert b"".join(served.streaming_content) == samples.MP4
     assert served["Content-Type"] == "video/mp4"
     assert anon.get(f"/api/assets/{asset_id}/content").status_code == 404
     assert anon.get(f"/api/assets/{asset_id}/content?sig=garbage").status_code == 404
