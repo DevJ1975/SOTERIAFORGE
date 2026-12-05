@@ -28,11 +28,13 @@ import { AwardOverlayComponent } from './award-overlay.component';
 import { KnowledgeCheckComponent } from './knowledge-check.component';
 import { CompletionOutbox } from '../../services/completion-outbox.service';
 import { ManagedCmi5PlayerComponent, ManagedScormPlayerComponent } from '@assurance/standards';
+import { GameLessonComponent } from './game-lesson.component';
 import { SlidesLessonComponent } from './slides-lesson.component';
 
 const VIDEO_FILE = /\.(mp4|webm|ogg|m4v)(\?|#|$)/i;
 const HTTP_URL = /^https?:\/\//i;
 const ASSET_REF = /^asset:([0-9a-f-]{36})$/i;
+const GAME_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /** Lesson screen: label, framework tags, content, key points and the knowledge check. */
 @Component({
@@ -47,6 +49,7 @@ const ASSET_REF = /^asset:([0-9a-f-]{36})$/i;
     AwardOverlayComponent,
     TutorChatComponent,
     SlidesLessonComponent,
+    GameLessonComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -88,7 +91,7 @@ const ASSET_REF = /^asset:([0-9a-f-]{36})$/i;
           @if (l.standardsManaged) {
             <assurance-managed-scorm-player [lessonId]="l.id" (completed)="onCompleted($event)" />
           } @else {
-            @switch (l.contentType) {
+            @switch (view()) {
               @case ('quiz') {
                 <p class="sf-sub">Complete the quiz below to finish this lesson.</p>
               }
@@ -125,6 +128,13 @@ const ASSET_REF = /^asset:([0-9a-f-]{36})$/i;
                   [lessonId]="l.id"
                   [questions]="l.quiz?.questions ?? []"
                   (finished)="markComplete()"
+                />
+              }
+              @case ('game') {
+                <assurance-game-lesson
+                  [lessonId]="l.id"
+                  [gameId]="gameId()"
+                  (completed)="onCompleted($event)"
                 />
               }
               @case ('cmi5') {
@@ -220,7 +230,11 @@ const ASSET_REF = /^asset:([0-9a-f-]{36})$/i;
             Saved on this device. Your completion will be sent when you're back online.
           </p>
         } @else if (
-          !l.standardsManaged && !launched() && !completion() && !l.progress?.completedAt
+          !l.standardsManaged &&
+          !launched() &&
+          !gameId() &&
+          !completion() &&
+          !l.progress?.completedAt
         ) {
           <div class="ls__actions">
             @if (completeError()) {
@@ -527,6 +541,18 @@ export class LessonComponent {
   readonly launched = computed(() => {
     const t = this.lesson()?.contentType;
     return t === 'cmi5' || t === 'unity';
+  });
+
+  /** The id of the activity a `game` lesson plays here; empty when it only links out. */
+  readonly gameId = computed(() => {
+    const l = this.lesson();
+    return l?.contentType === 'game' && GAME_ID.test(l.assetRef) ? l.assetRef : '';
+  });
+
+  /** Which player the lesson gets. A game lesson with no activity falls back to its link. */
+  readonly view = computed(() => {
+    const t = this.lesson()?.contentType;
+    return t === 'game' && !this.gameId() ? 'other' : t;
   });
 
   readonly typeName = computed(() => {

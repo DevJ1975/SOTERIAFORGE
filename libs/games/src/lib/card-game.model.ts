@@ -101,6 +101,39 @@ export interface ScenarioCardsConfig {
   showImmediateFeedback?: boolean;
 }
 
+/** One place on the picture the learner inspects. */
+export interface InspectSpot {
+  id: string;
+  /** What is checked here, e.g. "Lift chains and mast". */
+  label: string;
+  /** Centre of the spot, as a percentage of the picture's width and height (0-100). */
+  x: number;
+  y: number;
+  /** What the learner sees when they look, e.g. "Right lift chain is slack". */
+  finding: string;
+  /** True when the finding is a defect. */
+  defect: boolean;
+}
+
+/**
+ * Inspect-hotspots: a point-and-click inspection. The learner opens every spot on a
+ * picture, judges each finding OK or Defect, then decides: take it out of service or
+ * put it to work.
+ */
+export interface InspectHotspotsConfig {
+  kind: 'inspect_hotspots';
+  title: string;
+  /** The picture: an `asset:<uuid>` ref (resolved by the host app) or a URL. */
+  imageUrl: string;
+  /** Description of the picture for screen readers. */
+  imageAlt: string;
+  spots: InspectSpot[];
+  /** Decision when a defect was found (default "Tag out and report"). */
+  removeLabel?: string;
+  /** Decision when nothing is wrong (default "Begin shift"). */
+  proceedLabel?: string;
+}
+
 // ---------------------------------------------------------------------------
 // Union type
 // ---------------------------------------------------------------------------
@@ -109,11 +142,12 @@ export type CardGameConfig =
   | FlipRevealConfig
   | MatchPairsConfig
   | SortBucketsConfig
-  | ScenarioCardsConfig;
+  | ScenarioCardsConfig
+  | InspectHotspotsConfig;
 
 /**
  * Result emitted when a card game is completed. `score` is a 0–100 percentage
- * for the graded kinds (match_pairs, sort_buckets, scenario_cards) and is omitted
+ * for the graded kinds (match_pairs, sort_buckets, scenario_cards, inspect_hotspots) and is omitted
  * for flip_reveal, which is completion-only.
  */
 export interface GameResult {
@@ -228,6 +262,32 @@ function validateScenarioCards(cfg: ScenarioCardsConfig): string[] {
   return errors;
 }
 
+function validateInspectHotspots(cfg: InspectHotspotsConfig): string[] {
+  const errors: string[] = [];
+  if (!isNonEmptyString(cfg.title)) errors.push('inspect_hotspots: title is required');
+  if (!isNonEmptyString(cfg.imageUrl)) errors.push('inspect_hotspots: imageUrl is required');
+  if (!isNonEmptyString(cfg.imageAlt)) errors.push('inspect_hotspots: imageAlt is required');
+  if (!Array.isArray(cfg.spots) || cfg.spots.length < 2) {
+    errors.push('inspect_hotspots: at least 2 spots are required');
+  } else {
+    cfg.spots.forEach((s, i) => {
+      const where = `inspect_hotspots.spots[${i}]`;
+      if (!isNonEmptyString(s.id)) errors.push(`${where}: id is required`);
+      if (!isNonEmptyString(s.label)) errors.push(`${where}: label is required`);
+      if (!isNonEmptyString(s.finding)) errors.push(`${where}: finding is required`);
+      if (typeof s.defect !== 'boolean') errors.push(`${where}: defect must be true or false`);
+      for (const axis of ['x', 'y'] as const) {
+        const v = s[axis];
+        if (typeof v !== 'number' || !(v >= 0 && v <= 100))
+          errors.push(`${where}: ${axis} must be between 0 and 100`);
+      }
+    });
+    const ids = cfg.spots.map((s) => s.id);
+    if (new Set(ids).size !== ids.length) errors.push('inspect_hotspots: spot ids must be unique');
+  }
+  return errors;
+}
+
 /**
  * Validates a `CardGameConfig` and returns a list of error strings.
  * An empty array means the config is valid.
@@ -242,5 +302,7 @@ export function validateCardGameConfig(config: CardGameConfig): string[] {
       return validateSortBuckets(config);
     case 'scenario_cards':
       return validateScenarioCards(config);
+    case 'inspect_hotspots':
+      return validateInspectHotspots(config);
   }
 }

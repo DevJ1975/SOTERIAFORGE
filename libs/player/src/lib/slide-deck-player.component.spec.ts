@@ -50,4 +50,80 @@ describe('SlideDeckPlayerComponent', () => {
     expect(transitionClass('slide', false)).toBe('deck__in--slide-back');
     expect(transitionClass(undefined, true)).toBe('');
   });
+
+  describe('narration', () => {
+    const narrated: Deck = {
+      format: 1,
+      slides: [
+        {
+          id: 's1',
+          title: 'One',
+          blocks: [],
+          narration: { script: 'Belt on, every time.', voice: '' },
+        },
+        {
+          id: 's2',
+          title: 'Two',
+          blocks: [],
+          narration: { script: 'Give the tail room.', voice: '' },
+        },
+        { id: 's3', title: 'Three', blocks: [] },
+      ],
+    };
+    let play: jest.SpyInstance;
+
+    beforeEach(() => {
+      play = jest.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined);
+    });
+    afterEach(() => play.mockRestore());
+
+    function renderNarrated(clips: [string, string][]) {
+      const fixture = TestBed.createComponent(SlideDeckPlayerComponent);
+      fixture.componentRef.setInput('deck', narrated);
+      fixture.componentRef.setInput('narration', new Map(clips));
+      fixture.detectChanges();
+      return fixture;
+    }
+
+    it('shows an audio player for a slide that has a clip, without starting it', () => {
+      const fixture = renderNarrated([['s1', '/a/s1.mp3']]);
+      const audio = fixture.nativeElement.querySelector('audio') as HTMLAudioElement;
+      expect(audio.getAttribute('src')).toBe('/a/s1.mp3');
+      expect(audio.controls).toBe(true);
+      expect(play).not.toHaveBeenCalled();
+    });
+
+    it('starts the clip when the learner moves to a narrated slide', () => {
+      const fixture = renderNarrated([
+        ['s1', '/a/s1.mp3'],
+        ['s2', '/a/s2.mp3'],
+      ]);
+      fixture.componentInstance.go(1);
+      fixture.detectChanges();
+      const audio = fixture.nativeElement.querySelector('audio') as HTMLAudioElement;
+      expect(audio.getAttribute('src')).toBe('/a/s2.mp3');
+      expect(play).toHaveBeenCalledTimes(1);
+    });
+
+    it('has no player on a slide without a clip', () => {
+      const fixture = renderNarrated([['s1', '/a/s1.mp3']]);
+      fixture.componentInstance.go(1);
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector('audio')).toBeNull();
+      expect(play).not.toHaveBeenCalled();
+    });
+
+    it('shows the script as the caption on request', () => {
+      const fixture = renderNarrated([['s1', '/a/s1.mp3']]);
+      const el: HTMLElement = fixture.nativeElement;
+      expect(el.textContent).not.toContain('Belt on, every time.');
+      const toggle = Array.from(el.querySelectorAll('button')).find((b) =>
+        b.textContent?.includes('Show narration text'),
+      );
+      toggle?.click();
+      fixture.detectChanges();
+      expect(el.querySelector('.deck__script')?.textContent).toContain('Belt on, every time.');
+      expect(toggle?.getAttribute('aria-expanded')).toBe('true');
+    });
+  });
 });

@@ -92,6 +92,8 @@ export interface PublishedDeck {
   lessonId: string;
   version: number;
   deck: Deck;
+  /** Recorded narration by slide id: an `asset:<uuid>` audio ref. */
+  narration?: Record<string, string>;
 }
 
 export interface NarrationVoice {
