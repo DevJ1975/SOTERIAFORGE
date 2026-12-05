@@ -6,8 +6,9 @@ in bulk. These limits cap that per client address. Rates are in
 `REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]`; DRF finds the client behind
 `NUM_PROXIES` trusted proxies.
 
-The counters live in the Django cache, so they hold per API instance until a shared
-cache is configured. The account lockout, kept in Postgres, is the backstop.
+The counters live in the Django cache: shared across API instances when
+`FORGE_CACHE_URL` is set, per instance otherwise. The account lockout, kept in
+Postgres, is the backstop.
 """
 
 from rest_framework.throttling import AnonRateThrottle
@@ -20,3 +21,20 @@ class PinLoginThrottle(AnonRateThrottle):
 
 class PublicSignUpThrottle(AnonRateThrottle):
     scope = "public_sign_up"
+
+
+class PasswordLoginThrottle(AnonRateThrottle):
+    """Password sign-in (API and the MCP sign-in page): credential stuffing across
+    many accounts from one address."""
+
+    scope = "password_login"
+
+
+class PasswordResetThrottle(AnonRateThrottle):
+    """Reset emails: stops one address mail-bombing members or probing at volume."""
+
+    scope = "password_reset"
+
+
+class MfaVerifyThrottle(AnonRateThrottle):
+    scope = "mfa_verify"

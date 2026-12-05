@@ -45,12 +45,17 @@ class IsActiveMember(BasePermission):
 
 
 def _enrolment_pending(member: Member) -> bool:
+    from django.conf import settings
+
     from apps.tenants import rls
 
     from . import mfa
 
+    # Cheap checks first: most requests are learners, who never need the database here.
+    if not (settings.MFA_ENFORCED and mfa.is_required(member)):
+        return False
     with rls.bypass():
-        return mfa.enrolment_pending(member)
+        return not mfa.is_enabled(member)
 
 
 class HasTenantRole(BasePermission):

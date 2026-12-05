@@ -5,6 +5,7 @@ import os
 os.environ.setdefault("DJANGO_DEBUG", "false")
 os.environ.setdefault("DJANGO_SECRET_KEY", "test-secret")
 os.environ.setdefault("DJANGO_ALLOWED_HOSTS", "testserver")
+os.environ.setdefault("FORGE_DJANGO_ADMIN_ENABLED", "true")
 
 from .settings import *  # noqa: E402, F403
 

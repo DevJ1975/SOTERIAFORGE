@@ -22,7 +22,7 @@ from functools import cache
 from urllib.parse import quote, urlencode
 
 import segno
-from cryptography.fernet import Fernet
+from cryptography.fernet import Fernet, MultiFernet
 from django.conf import settings
 from django.core import signing
 from django.utils import timezone
@@ -40,12 +40,15 @@ CHALLENGE_TTL = 300
 
 # --- encryption at rest ----------------------------------------------------------
 @cache
-def _fernet() -> Fernet:
-    key = settings.FIELD_ENCRYPTION_KEY
-    if not key:
-        digest = hashlib.sha256(f"forge.field-encryption:{settings.SECRET_KEY}".encode()).digest()
-        key = base64.urlsafe_b64encode(digest).decode()
-    return Fernet(key.encode() if isinstance(key, str) else key)
+def _fernet() -> MultiFernet:
+    """Encrypts with FORGE_FIELD_ENCRYPTION_KEY when set; still decrypts values written
+    under the key derived from DJANGO_SECRET_KEY, so setting the key later strands
+    no enrolled authenticator."""
+    digest = hashlib.sha256(f"forge.field-encryption:{settings.SECRET_KEY}".encode()).digest()
+    keys = [Fernet(base64.urlsafe_b64encode(digest))]
+    if settings.FIELD_ENCRYPTION_KEY:
+        keys.insert(0, Fernet(settings.FIELD_ENCRYPTION_KEY.encode()))
+    return MultiFernet(keys)
 
 
 def encrypt(value: str) -> str:

@@ -156,6 +156,19 @@ STORAGES = {
     "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},
 }
 
+# --- Cache ---------------------------------------------------------------------
+# Rate-limit counters and the audit de-duplication window. With FORGE_CACHE_URL (a
+# redis:// URL) every API instance shares them; otherwise each instance counts on its
+# own. Deliberately not REDIS_URL: the go-live plan removes that unused variable (D7).
+if os.environ.get("FORGE_CACHE_URL"):
+    CACHES = {
+        "default": {
+            "BACKEND": "django.core.cache.backends.redis.RedisCache",
+            "LOCATION": os.environ["FORGE_CACHE_URL"],
+            "KEY_PREFIX": "forge",
+        }
+    }
+
 # --- API ---------------------------------------------------------------------
 REST_FRAMEWORK = {
     # Django-issued access tokens only: no session/basic auth on the API.
@@ -169,6 +182,9 @@ REST_FRAMEWORK = {
     "DEFAULT_THROTTLE_RATES": {
         "pin_login": os.environ.get("FORGE_PIN_LOGIN_RATE", "30/min"),
         "public_sign_up": os.environ.get("FORGE_PUBLIC_SIGN_UP_RATE", "10/hour"),
+        "password_login": os.environ.get("FORGE_PASSWORD_LOGIN_RATE", "30/min"),
+        "password_reset": os.environ.get("FORGE_PASSWORD_RESET_RATE", "10/hour"),
+        "mfa_verify": os.environ.get("FORGE_MFA_VERIFY_RATE", "30/min"),
     },
     # Proxies in front of the API that append to X-Forwarded-For (Railway's edge: 1).
     # The client is the address that many hops back; a client-sent header can't spoof it.
@@ -238,6 +254,8 @@ AUTH_PRIVILEGED_SESSION_MAX_AGE = int(
     os.environ.get("AUTH_PRIVILEGED_SESSION_MAX_AGE_SECONDS", "86400")
 )
 AUTH_RESET_TTL = 3600
+# Expired tokens are kept this long for investigations, then purge_expired deletes them.
+AUTH_EXPIRED_TOKEN_GRACE_DAYS = 30
 AUTH_INVITE_TTL = 7 * 86400
 AUTH_LOCKOUT_ATTEMPTS = 5
 AUTH_LOCKOUT_SECONDS = 900
@@ -414,6 +432,7 @@ FORGE_PRODUCTION_BRANCH = os.environ.get("FORGE_PRODUCTION_BRANCH", "main")
 BADGE_SIGNING_KEY = os.environ.get("BADGE_SIGNING_KEY", "").replace("\\n", "\n")
 
 # --- Security ----------------------------------------------------------------
+DJANGO_ADMIN_ENABLED = env_bool("FORGE_DJANGO_ADMIN_ENABLED", DEBUG)
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 SECURE_SSL_REDIRECT = not DEBUG
 # Health checks probe over plain HTTP inside the platform's network.
@@ -425,20 +444,36 @@ CSRF_COOKIE_SECURE = not DEBUG
 SECURE_CONTENT_TYPE_NOSNIFF = True
 X_FRAME_OPTIONS = "DENY"
 
+# JSON lines by default outside DEBUG, so the log drain can index them; LOG_FORMAT=text
+# for plain lines. Audit entries arrive on the `forge.audit` logger (apps/audit).
+LOG_FORMAT = os.environ.get("LOG_FORMAT", "text" if DEBUG else "json")
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
-    "handlers": {"console": {"class": "logging.StreamHandler"}},
+    "formatters": {
+        "json": {"()": "forge.logging.JsonFormatter"},
+        "text": {"format": "%(asctime)s %(levelname)s %(name)s %(message)s"},
+    },
+    "handlers": {
+        "console": {
+            "class": "logging.StreamHandler",
+            "formatter": "json" if LOG_FORMAT == "json" else "text",
+        }
+    },
     "root": {"handlers": ["console"], "level": os.environ.get("LOG_LEVEL", "INFO")},
+    "loggers": {"forge.audit": {"level": "INFO"}},
 }
 
 if os.environ.get("SENTRY_DSN"):
     import sentry_sdk
+
+    from forge.sentry import before_send as sentry_before_send
 
     sentry_sdk.init(
         dsn=os.environ["SENTRY_DSN"],
         environment=os.environ.get("FORGE_ENVIRONMENT")
         or os.environ.get("RAILWAY_ENVIRONMENT_NAME", "local"),
         send_default_pii=False,  # FERPA: no learner PII in error reports
+        before_send=sentry_before_send,  # request bodies, auth headers, tokens
         traces_sample_rate=float(os.environ.get("SENTRY_TRACES_SAMPLE_RATE", "0")),
     )

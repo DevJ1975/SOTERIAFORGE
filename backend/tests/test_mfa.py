@@ -63,6 +63,21 @@ def test_secret_is_encrypted_at_rest(admin):
     assert secret not in stored and mfa.decrypt(stored) == secret
 
 
+def test_setting_an_encryption_key_later_keeps_old_secrets_readable(admin, settings):
+    from cryptography.fernet import Fernet
+
+    secret = mfa.begin_setup(admin)
+    stored = MfaFactor.objects.get(member=admin).secret
+    settings.FIELD_ENCRYPTION_KEY = Fernet.generate_key().decode()
+    mfa._fernet.cache_clear()
+    try:
+        assert mfa.decrypt(stored) == secret
+        fresh = mfa.encrypt("x")
+        assert Fernet(settings.FIELD_ENCRYPTION_KEY.encode()).decrypt(fresh.encode()) == b"x"
+    finally:
+        mfa._fernet.cache_clear()
+
+
 def test_enrolment_flow_returns_qr_and_recovery_codes(admin):
     api = client_for(issue_access(admin), tenant="acme")
     setup = api.post("/api/auth/mfa/setup")

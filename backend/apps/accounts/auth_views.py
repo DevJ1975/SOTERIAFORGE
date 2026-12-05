@@ -28,7 +28,12 @@ from . import mfa, tokens
 from .authentication import TENANT_HEADER
 from .emails import send_link_email
 from .models import Member, OneTimeToken, Role
-from .throttles import PinLoginThrottle
+from .throttles import (
+    MfaVerifyThrottle,
+    PasswordLoginThrottle,
+    PasswordResetThrottle,
+    PinLoginThrottle,
+)
 
 log = logging.getLogger(__name__)
 
@@ -201,6 +206,8 @@ def _note_failure(member: Member, now, action: str = "auth.login.failed") -> Non
 
 
 class LoginView(_Public):
+    throttle_classes = [PasswordLoginThrottle]
+
     @extend_schema(request=LoginSerializer, responses=LoginResponseSerializer)
     def post(self, request):
         body = LoginSerializer(data=request.data)
@@ -267,6 +274,8 @@ def verify_mfa_challenge(challenge: str, code: str) -> tuple[Member | None, floa
 
 class MfaVerifyView(_Public):
     """Finish a sign-in with a code from the authenticator app or a recovery code."""
+
+    throttle_classes = [MfaVerifyThrottle]
 
     @extend_schema(request=MfaVerifySerializer, responses=TokenResponseSerializer)
     def post(self, request):
@@ -373,6 +382,8 @@ class PasswordResetRequestSerializer(serializers.Serializer):
 
 class PasswordResetRequestView(_Public):
     """Always answers 202, so the response never reveals which emails have accounts."""
+
+    throttle_classes = [PasswordResetThrottle]
 
     @extend_schema(request=PasswordResetRequestSerializer, responses={202: None})
     def post(self, request):
