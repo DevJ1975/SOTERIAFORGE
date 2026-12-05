@@ -2,12 +2,7 @@
   "format": 1,
   "title": "Forklift Operator: Demo",
   "description": "A short demo of the forklift course. Learn the truck with Coach Ray in the simulator, then go deeper with narrated lessons, a drag-and-drop on the parts of the truck, a point-and-click inspection, and a knowledge quiz. A simulator course: part of formal instruction under 29 CFR 1910.178(l)(2)(ii). It does not certify an operator. Your employer trains you on the truck you will drive and evaluates you in the workplace before certifying you.",
-  "tags": [
-    "forklift",
-    "osha-1910.178",
-    "simulator",
-    "demo"
-  ],
+  "tags": ["forklift", "osha-1910.178", "simulator", "demo"],
   "cover": "cover",
   "voice": {
     "provider": "elevenlabs",
@@ -281,12 +276,7 @@
             "text": "Set the brake"
           }
         ],
-        "answerKey": [
-          "forks",
-          "neutral",
-          "power",
-          "brake"
-        ],
+        "answerKey": ["forks", "neutral", "power", "brake"],
         "feedback": {
           "correct": "Forks down, neutral, power off, brake set. [29 CFR 1910.178(m)(5)]",
           "incorrect": "Forks flat on the floor, controls in neutral, power off, brake set. [29 CFR 1910.178(m)(5)]"
@@ -355,28 +345,17 @@
           {
             "id": "lift",
             "label": "Lifts the load",
-            "correctCardIds": [
-              "forks",
-              "carriage",
-              "mast",
-              "chains"
-            ]
+            "correctCardIds": ["forks", "carriage", "mast", "chains"]
           },
           {
             "id": "protect",
             "label": "Protects you",
-            "correctCardIds": [
-              "guard",
-              "belt"
-            ]
+            "correctCardIds": ["guard", "belt"]
           },
           {
             "id": "balance",
             "label": "Keeps it balanced and within limits",
-            "correctCardIds": [
-              "counterweight",
-              "plate"
-            ]
+            "correctCardIds": ["counterweight", "plate"]
           }
         ]
       }
@@ -468,10 +447,7 @@
           "title": "Coach Ray 01 · Know your truck",
           "run": "ray01",
           "minutes": 5,
-          "tags": [
-            "29 CFR 1910.178(l)(1)-(2)",
-            "29 CFR 1910.178(a)(6)"
-          ],
+          "tags": ["29 CFR 1910.178(l)(1)-(2)", "29 CFR 1910.178(a)(6)"],
           "xp": 30
         },
         {
@@ -479,10 +455,7 @@
           "title": "Your truck, part by part",
           "deck": "a",
           "minutes": 4,
-          "tags": [
-            "29 CFR 1910.178(a)(6)",
-            "29 CFR 1910.178(e)(1)"
-          ],
+          "tags": ["29 CFR 1910.178(a)(6)", "29 CFR 1910.178(e)(1)"],
           "xp": 20
         },
         {
@@ -490,9 +463,7 @@
           "title": "Name the parts",
           "game": "parts",
           "minutes": 3,
-          "tags": [
-            "29 CFR 1910.178(l)(3)(i)"
-          ],
+          "tags": ["29 CFR 1910.178(l)(3)(i)"],
           "xp": 25
         }
       ]
@@ -505,10 +476,7 @@
           "title": "Coach Ray 02 · Pre-shift check",
           "run": "ray02",
           "minutes": 5,
-          "tags": [
-            "29 CFR 1910.178(q)(7)",
-            "29 CFR 1910.178(p)(1)"
-          ],
+          "tags": ["29 CFR 1910.178(q)(7)", "29 CFR 1910.178(p)(1)"],
           "xp": 30
         },
         {
@@ -516,10 +484,7 @@
           "title": "The pre-use inspection",
           "deck": "b",
           "minutes": 4,
-          "tags": [
-            "29 CFR 1910.178(q)(7)",
-            "29 CFR 1910.178(p)(1)"
-          ],
+          "tags": ["29 CFR 1910.178(q)(7)", "29 CFR 1910.178(p)(1)"],
           "xp": 20
         },
         {
@@ -527,9 +492,7 @@
           "title": "Inspect this truck",
           "game": "inspection",
           "minutes": 5,
-          "tags": [
-            "29 CFR 1910.178(q)(7)"
-          ],
+          "tags": ["29 CFR 1910.178(q)(7)"],
           "xp": 30
         }
       ]
@@ -542,11 +505,7 @@
           "title": "Moving safely",
           "deck": "c",
           "minutes": 4,
-          "tags": [
-            "29 CFR 1910.178(m)(4)",
-            "29 CFR 1910.178(m)(5)",
-            "29 CFR 1910.178(n)(8)"
-          ],
+          "tags": ["29 CFR 1910.178(m)(4)", "29 CFR 1910.178(m)(5)", "29 CFR 1910.178(n)(8)"],
           "xp": 20
         },
         {
@@ -554,20 +513,14 @@
           "title": "Coach Ray 03 · Start, stop, steer",
           "run": "ray03",
           "minutes": 6,
-          "tags": [
-            "29 CFR 1910.178(n)(6)",
-            "29 CFR 1910.178(n)(8)",
-            "29 CFR 1910.178(m)(5)"
-          ],
+          "tags": ["29 CFR 1910.178(n)(6)", "29 CFR 1910.178(n)(8)", "29 CFR 1910.178(m)(5)"],
           "xp": 30
         },
         {
           "type": "quiz",
           "title": "Forklift demo knowledge quiz",
           "minutes": 8,
-          "tags": [
-            "29 CFR 1910.178(l)(3)"
-          ],
+          "tags": ["29 CFR 1910.178(l)(3)"],
           "xp": 50
         }
       ]
