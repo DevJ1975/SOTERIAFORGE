@@ -35,3 +35,9 @@ pub fn stats(deck: &str) -> Result<String, JsError> {
 pub fn format_version() -> u32 {
     forge_deck::FORMAT_VERSION
 }
+
+/// The narration voice catalog as JSON, for the voice picker.
+#[wasm_bindgen]
+pub fn voices() -> String {
+    forge_deck::voices_json()
+}

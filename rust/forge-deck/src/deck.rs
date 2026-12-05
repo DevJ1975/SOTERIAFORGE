@@ -41,6 +41,54 @@ pub struct Slide {
     /// Kept in the deck but skipped by the player.
     #[serde(default, skip_serializing_if = "is_false")]
     pub hidden: bool,
+    /// How the slide comes in when the learner moves to it.
+    #[serde(default, skip_serializing_if = "Transition::is_none")]
+    pub transition: Transition,
+    /// Behind everything on the slide. None is the tenant's theme background.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub background: Option<Background>,
+}
+
+/// Slide transitions the player knows. Players honour "reduce motion" by fading instead.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Transition {
+    #[default]
+    None,
+    Fade,
+    Slide,
+    Zoom,
+    Wipe,
+}
+
+impl Transition {
+    fn is_none(&self) -> bool {
+        *self == Transition::None
+    }
+}
+
+/// A slide background: a solid colour or one of the tenant's pictures.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
+pub enum Background {
+    /// `#RRGGBB`. The player picks dark or light text so it stays readable.
+    Color { color: String },
+    /// `asset:<uuid>`. `dim` darkens the picture so text on top stays readable.
+    Picture {
+        #[serde(rename = "assetRef", default)]
+        asset_ref: String,
+        #[serde(default = "yes")]
+        dim: bool,
+    },
+}
+
+fn yes() -> bool {
+    true
+}
+
+/// True for `#RRGGBB` (hex digits, either case).
+pub fn is_hex_color(value: &str) -> bool {
+    value.len() == 7 && value.starts_with('#') && value[1..].bytes().all(|b| b.is_ascii_hexdigit())
 }
 
 fn is_false(b: &bool) -> bool {
@@ -226,6 +274,27 @@ impl Deck {
                     MAX_SCRIPT_CHARS,
                 )?;
                 check_len(&format!("{at}: the voice"), &n.voice, MAX_ID_CHARS)?;
+                if !n.voice.is_empty() && !crate::voices::is_known_voice(&n.voice) {
+                    return Err(DeckError::Invalid(format!(
+                        "{at}: {:?} isn't one of the narration voices.",
+                        n.voice
+                    )));
+                }
+            }
+            match &slide.background {
+                Some(Background::Color { color }) if !is_hex_color(color) => {
+                    return Err(DeckError::Invalid(format!(
+                        "{at}: the background colour must look like #1A2B3C."
+                    )));
+                }
+                Some(Background::Picture { asset_ref, .. })
+                    if !asset_ref.is_empty() && !is_asset_ref(asset_ref) =>
+                {
+                    return Err(DeckError::Invalid(format!(
+                        "{at}: the background picture must be one of your uploaded pictures."
+                    )));
+                }
+                _ => {}
             }
             if slide.blocks.len() > MAX_BLOCKS_PER_SLIDE {
                 return Err(DeckError::Invalid(format!(

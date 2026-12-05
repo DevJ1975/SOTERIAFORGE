@@ -275,3 +275,45 @@ def test_deck_tables_have_rls_policies():
             ("builder_deck", True, True),
             ("builder_deckversion", True, True),
         ]
+
+
+# --- Transitions, backgrounds, voices, spelling --------------------------------
+
+
+def test_transition_background_and_voice_are_kept(world):
+    styled = slide(
+        transition="fade",
+        background={"kind": "color", "color": "#0B3D5C"},
+        narration={"script": "Lock it out first.", "voice": "bm_george"},
+    )
+    res = save(as_("teacher"), world["lesson"], deck(styled), 0)
+    assert res.status_code == 200, res.json()
+    stored = res.json()["deck"]["slides"][0]
+    assert stored["transition"] == "fade"
+    assert stored["background"] == {"kind": "color", "color": "#0B3D5C"}
+    assert stored["narration"]["voice"] == "bm_george"
+
+
+def test_unknown_voice_is_refused(world):
+    bad = slide(narration={"script": "Hi", "voice": "robot"})
+    assert save(as_("teacher"), world["lesson"], deck(bad), 0).status_code == 400
+
+
+def test_voice_list_for_the_picker(world):
+    res = as_("teacher").get("/api/builder/voices")
+    assert res.status_code == 200
+    voices = res.json()
+    assert voices[0]["id"] == "af_heart"
+    assert {v["gender"] for v in voices} == {"female", "male"}
+    assert as_("learner").get("/api/builder/voices").status_code == 403
+
+
+def test_spelling_mistakes_are_warnings_not_blockers(world):
+    teacher = as_("teacher")
+    typo = slide(title="Ladder safty")
+    body = save(teacher, world["lesson"], deck(typo), 0).json()
+    spelling = [i for i in body["issues"] if i["code"] == "spelling"]
+    assert spelling[0]["severity"] == "warning"
+    assert spelling[0]["words"] == ["safty"]
+    res = teacher.post(url(world["lesson"], "publish"), {"revision": 1}, format="json")
+    assert res.status_code == 201

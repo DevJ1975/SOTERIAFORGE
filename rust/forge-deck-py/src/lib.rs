@@ -47,11 +47,21 @@ fn stats(py: Python<'_>, deck: &str) -> PyResult<String> {
     py.detach(|| forge_deck::stats_json(deck)).map_err(raise)
 }
 
+/// voices() -> str
+///
+/// The narration voice catalog as a JSON array (id, name, gender, language, lang, style).
+#[pyfunction]
+fn voices() -> String {
+    forge_deck::voices_json()
+}
+
 #[pymodule(name = "forge_deck")]
 fn forge_deck_module(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(normalize, m)?)?;
     m.add_function(wrap_pyfunction!(check, m)?)?;
     m.add_function(wrap_pyfunction!(stats, m)?)?;
+    m.add_function(wrap_pyfunction!(voices, m)?)?;
+    m.add("DEFAULT_VOICE", forge_deck::DEFAULT_VOICE)?;
     m.add("FORMAT_VERSION", forge_deck::FORMAT_VERSION)?;
     m.add("InvalidDeck", m.py().get_type::<InvalidDeck>())?;
     Ok(())

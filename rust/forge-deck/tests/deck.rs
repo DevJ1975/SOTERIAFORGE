@@ -12,7 +12,7 @@ fn sample() -> serde_json::Value {
         "format": 1,
         "slides": [
             {"id": "s1", "title": "Ladder safety", "layout": "title",
-             "narration": {"script": "Five minutes on ladders.", "voice": "calm"}},
+             "narration": {"script": "Five minutes on ladders.", "voice": "af_heart"}},
             {"id": "s2", "title": "Three points of contact", "layout": "media_left",
              "narration": {"script": "Two hands and a foot, or two feet and a hand."},
              "blocks": [
@@ -272,4 +272,142 @@ fn stats_count_narration_and_time() {
     );
     assert_eq!((s.questions, s.videos, s.pictures), (1, 1, 1));
     assert_eq!(s.estimated_minutes, 2);
+}
+
+// --- Transitions and backgrounds ----------------------------------------------
+
+fn one_slide(extra: &str) -> String {
+    format!(
+        r#"{{"format":1,"slides":[{{"id":"s1","title":"Hi","blocks":[{{"type":"text","id":"t","text":"x"}}]{extra}}}]}}"#
+    )
+}
+
+#[test]
+fn transition_and_colour_background_round_trip() {
+    let json =
+        one_slide(r##","transition":"fade","background":{"kind":"color","color":"#0B3D5C"}"##);
+    let out = normalize_json(&json).unwrap();
+    assert!(out.contains(r#""transition":"fade""#), "{out}");
+    assert!(
+        out.contains(r##""background":{"kind":"color","color":"#0B3D5C"}"##),
+        "{out}"
+    );
+}
+
+#[test]
+fn no_transition_is_left_out() {
+    let out = normalize_json(&one_slide(r#","transition":"none""#)).unwrap();
+    assert!(!out.contains("transition"), "{out}");
+}
+
+#[test]
+fn picture_background_dims_by_default() {
+    let json = one_slide(
+        r#","background":{"kind":"picture","assetRef":"asset:7d1b8a52-55a5-4a8e-9a37-0d7a3f9e2b11"}"#,
+    );
+    let out = normalize_json(&json).unwrap();
+    assert!(out.contains(r#""dim":true"#), "{out}");
+}
+
+#[test]
+fn bad_backgrounds_and_transitions_are_refused() {
+    for extra in [
+        r#","transition":"spin""#,
+        r#","background":{"kind":"color","color":"red"}"#,
+        r##","background":{"kind":"color","color":"#12345"}"##,
+        r#","background":{"kind":"picture","assetRef":"https://x/y.png"}"#,
+        r#","background":{"kind":"video","url":"x"}"#,
+        r##","background":{"kind":"color","color":"#000000","css":"x"}"##,
+    ] {
+        assert!(
+            normalize_json(&one_slide(extra)).is_err(),
+            "accepted {extra}"
+        );
+    }
+}
+
+#[test]
+fn empty_picture_background_blocks_publishing() {
+    let deck = parse(&one_slide(
+        r#","background":{"kind":"picture","assetRef":""}"#,
+    ))
+    .unwrap();
+    let issues = check(&deck, &CheckContext::default());
+    assert!(issues
+        .iter()
+        .any(|i| i.code == "background_missing" && i.severity == Severity::Blocker));
+}
+
+// --- Voices ------------------------------------------------------------------
+
+#[test]
+fn voices_are_built_in_or_the_tenants_elevenlabs() {
+    use forge_deck::{is_known_voice, DEFAULT_VOICE, VOICES};
+    assert!(VOICES.iter().any(|v| v.id == DEFAULT_VOICE));
+    assert!(is_known_voice("bm_george"));
+    assert!(is_known_voice("eleven:21m00Tcm4TlvDq8ikWAM"));
+    for bad in ["calm", "eleven:", "eleven:../x", "AF_HEART"] {
+        assert!(!is_known_voice(bad), "{bad}");
+    }
+    let ids: std::collections::BTreeSet<_> = VOICES.iter().map(|v| v.id).collect();
+    assert_eq!(ids.len(), VOICES.len(), "voice ids are unique");
+}
+
+#[test]
+fn an_unknown_voice_is_refused() {
+    let json = r#"{"format":1,"slides":[{"id":"s1","title":"Hi","narration":{"script":"Hello","voice":"robot"}}]}"#;
+    assert!(normalize_json(json).is_err());
+}
+
+#[test]
+fn voice_catalog_json_has_picker_fields() {
+    let v: serde_json::Value = serde_json::from_str(&forge_deck::voices_json()).unwrap();
+    assert_eq!(v[0]["id"], "af_heart");
+    assert_eq!(v[0]["gender"], "female");
+    assert_eq!(v[0]["language"], "American English");
+}
+
+// --- Spelling ----------------------------------------------------------------
+
+#[test]
+fn misspelled_words_are_found_and_safety_terms_are_not() {
+    use forge_deck::misspelled;
+    use std::collections::BTreeSet;
+    let none = BTreeSet::new();
+    assert_eq!(
+        misspelled("Recieve the hazzard briefing. Wear PPE and follow lockout/tagout at the forklift's bay 3B.", &none),
+        vec!["Recieve", "hazzard"]
+    );
+    assert!(misspelled(
+        "Don't stand under the load; it's the supervisor's job.",
+        &none
+    )
+    .is_empty());
+    let site: BTreeSet<String> = ["acmeville".to_string()].into();
+    assert!(misspelled("Welcome to Acmeville", &site).is_empty());
+}
+
+#[test]
+fn spelling_is_a_warning_on_the_right_block_with_a_suggestion() {
+    let json = r#"{"format":1,"slides":[{"id":"s1","title":"Ladder safty","blocks":[{"type":"text","id":"t1","text":"Allways face the ladder."}]}]}"#;
+    let deck = parse(json).unwrap();
+    let issues = check(&deck, &CheckContext::default());
+    let title = issues
+        .iter()
+        .find(|i| i.code == "spelling" && i.block_id.is_none())
+        .unwrap();
+    assert_eq!(title.severity, Severity::Warning);
+    assert_eq!(title.words, vec!["safty"]);
+    assert!(
+        title
+            .message
+            .starts_with("Slide 1: check the spelling of “safty” (safety?)"),
+        "{}",
+        title.message
+    );
+    let text = issues
+        .iter()
+        .find(|i| i.block_id.as_deref() == Some("t1"))
+        .unwrap();
+    assert_eq!(text.words, vec!["Allways"]);
 }

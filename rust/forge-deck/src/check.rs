@@ -4,8 +4,9 @@ use std::collections::BTreeSet;
 
 use serde::{Deserialize, Serialize};
 
+use crate::spelling::{misspelled, suggestion};
 use crate::video::{video_host, VideoHost};
-use crate::{Block, Deck, Layout, WORDS_PER_SLIDE_WARNING};
+use crate::{Background, Block, Deck, Layout, Slide, WORDS_PER_SLIDE_WARNING};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize)]
 #[serde(rename_all = "snake_case")]
@@ -27,6 +28,9 @@ pub struct Issue {
     /// Where the "Fix" button goes. None for the whole deck.
     pub slide_id: Option<String>,
     pub block_id: Option<String>,
+    /// For `spelling`: the words to underline.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub words: Vec<String>,
 }
 
 /// What the server knows that the deck alone doesn't. Each list, when given, is the
@@ -43,6 +47,73 @@ pub struct CheckContext {
     /// Game ids in the tenant.
     #[serde(default)]
     pub game_ids: Option<BTreeSet<String>>,
+    /// The tenant's own words (site and product names) the spell check accepts. Lower case.
+    #[serde(default)]
+    pub extra_words: BTreeSet<String>,
+}
+
+/// The texts on a slide a learner reads or hears, with the block each belongs to.
+fn texts(slide: &Slide) -> Vec<(Option<&str>, String)> {
+    let mut out = vec![(None, slide.title.clone())];
+    for block in &slide.blocks {
+        let text = match block {
+            Block::Text { text, .. }
+            | Block::Callout { text, .. }
+            | Block::Acknowledge { text, .. } => text.clone(),
+            Block::Bullets { items, .. } => items.join("\n"),
+            Block::Picture { alt, .. } => alt.clone(),
+            _ => continue,
+        };
+        out.push((Some(block.id()), text));
+    }
+    if let Some(n) = &slide.narration {
+        out.push((None, n.script.clone()));
+    }
+    out
+}
+
+fn spelling(out: &mut Out<'_>, slide: &Slide, extra: &BTreeSet<String>) {
+    let mut by_place: Vec<(Option<&str>, Vec<String>)> = Vec::new();
+    for (block, text) in texts(slide) {
+        let words = misspelled(&text, extra);
+        if words.is_empty() {
+            continue;
+        }
+        match by_place.iter_mut().find(|(b, _)| *b == block) {
+            Some((_, list)) => {
+                for w in words {
+                    if !list.contains(&w) {
+                        list.push(w);
+                    }
+                }
+            }
+            None => by_place.push((block, words)),
+        }
+    }
+    for (block, words) in by_place {
+        let shown: Vec<String> = words
+            .iter()
+            .take(5)
+            .map(|w| match suggestion(w) {
+                Some(s) => format!("\u{201c}{w}\u{201d} ({s}?)"),
+                None => format!("\u{201c}{w}\u{201d}"),
+            })
+            .collect();
+        let more = if words.len() > 5 {
+            format!(" and {} more", words.len() - 5)
+        } else {
+            String::new()
+        };
+        out.push(
+            Severity::Warning,
+            "spelling",
+            block,
+            format!("check the spelling of {}{more}.", shown.join(", ")),
+        );
+        if let Some(last) = out.issues.last_mut() {
+            last.words = words;
+        }
+    }
 }
 
 struct Out<'a> {
@@ -70,6 +141,7 @@ impl Out<'_> {
             message,
             slide_id: self.slide.map(str::to_owned),
             block_id: block.map(str::to_owned),
+            words: Vec::new(),
         });
     }
 }
@@ -107,6 +179,15 @@ pub fn check(deck: &Deck, ctx: &CheckContext) -> Vec<Issue> {
                 "empty_slide",
                 None,
                 "the slide has nothing on it yet.".into(),
+            );
+        }
+        if matches!(&slide.background, Some(Background::Picture { asset_ref, .. }) if asset_ref.is_empty())
+        {
+            out.push(
+                Severity::Blocker,
+                "background_missing",
+                None,
+                "choose a background picture or switch the background off.".into(),
             );
         }
         let words = slide.word_count();
@@ -176,6 +257,7 @@ pub fn check(deck: &Deck, ctx: &CheckContext) -> Vec<Issue> {
                 _ => {}
             }
         }
+        spelling(&mut out, slide, &ctx.extra_words);
     }
     out.slide = None;
     if unnarrated > 0 && unnarrated < deck.slides.iter().filter(|s| !s.hidden).count() {

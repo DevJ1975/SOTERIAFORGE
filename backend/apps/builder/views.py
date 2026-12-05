@@ -26,6 +26,7 @@ from .serializers import (
     PublishedDeckSerializer,
     PublishSerializer,
     VersionSerializer,
+    VoiceSerializer,
 )
 
 
@@ -175,3 +176,11 @@ class PublishedDeckView(APIView):
         return Response(
             {"lessonId": lesson.pk, "version": deck.published.number, "deck": deck.published.doc}
         )
+
+
+class VoicesView(StaffOnly, APIView):
+    """The narration voices the voice picker offers. The first is the default."""
+
+    @extend_schema(responses=VoiceSerializer(many=True))
+    def get(self, request):
+        return Response(rules.voices())

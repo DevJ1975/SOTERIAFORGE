@@ -17,13 +17,17 @@
 
 mod check;
 mod deck;
+mod spelling;
 mod video;
+mod voices;
 
 use std::fmt;
 
 pub use check::{check, CheckContext, Issue, Severity};
-pub use deck::{Block, Deck, Layout, Narration, Slide, Tone};
+pub use deck::{is_hex_color, Background, Block, Deck, Layout, Narration, Slide, Tone, Transition};
+pub use spelling::misspelled;
 pub use video::{video_host, VideoHost};
+pub use voices::{builtin_voice, is_known_voice, Gender, Voice, DEFAULT_VOICE, VOICES};
 
 /// The deck format this crate writes. Decks of an older format are upgraded on parse.
 pub const FORMAT_VERSION: u32 = 1;
@@ -173,4 +177,9 @@ pub fn check_json(deck: &str, context: &str) -> Result<String, DeckError> {
 pub fn stats_json(deck: &str) -> Result<String, DeckError> {
     let deck = parse(deck)?;
     serde_json::to_string(&stats(&deck)).map_err(|e| DeckError::Malformed(e.to_string()))
+}
+
+/// The narration voice catalog as JSON, for the voice picker.
+pub fn voices_json() -> String {
+    serde_json::to_string(VOICES).expect("the voice catalog serializes")
 }

@@ -1151,6 +1151,35 @@
                 }
             }
         },
+        "/api/builder/voices": {
+            "get": {
+                "operationId": "builder_voices_list",
+                "description": "The narration voices the voice picker offers. The first is the default.",
+                "tags": [
+                    "builder"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Voice"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/coach/ask": {
             "post": {
                 "operationId": "coach_ask_create",
@@ -9284,6 +9313,14 @@
                     "title"
                 ]
             },
+            "GenderEnum": {
+                "enum": [
+                    "female",
+                    "male"
+                ],
+                "type": "string",
+                "description": "* `female` - female\n* `male` - male"
+            },
             "HandRequest": {
                 "type": "object",
                 "properties": {
@@ -9463,6 +9500,13 @@
                     "blockId": {
                         "type": "string",
                         "nullable": true
+                    },
+                    "words": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "For `spelling`: words to underline."
                     }
                 },
                 "required": [
@@ -13201,6 +13245,38 @@
                     "publishedAt",
                     "publishedBy",
                     "sha256"
+                ]
+            },
+            "Voice": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "gender": {
+                        "$ref": "#/components/schemas/GenderEnum"
+                    },
+                    "language": {
+                        "type": "string"
+                    },
+                    "lang": {
+                        "type": "string",
+                        "description": "BCP 47 language tag."
+                    },
+                    "style": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "gender",
+                    "id",
+                    "lang",
+                    "language",
+                    "name",
+                    "style"
                 ]
             },
             "WaiveRequest": {

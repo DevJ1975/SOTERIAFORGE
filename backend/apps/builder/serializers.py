@@ -7,6 +7,11 @@ class IssueSerializer(serializers.Serializer):
     message = serializers.CharField()
     slideId = serializers.CharField(allow_null=True)
     blockId = serializers.CharField(allow_null=True)
+    words = serializers.ListField(
+        child=serializers.CharField(),
+        required=False,
+        help_text="For `spelling`: words to underline.",
+    )
 
 
 class StatsSerializer(serializers.Serializer):
@@ -52,3 +57,12 @@ class PublishedDeckSerializer(serializers.Serializer):
     lessonId = serializers.UUIDField()
     version = serializers.IntegerField()
     deck = serializers.JSONField()
+
+
+class VoiceSerializer(serializers.Serializer):
+    id = serializers.CharField()
+    name = serializers.CharField()
+    gender = serializers.ChoiceField(choices=["female", "male"])
+    language = serializers.CharField()
+    lang = serializers.CharField(help_text="BCP 47 language tag.")
+    style = serializers.CharField()

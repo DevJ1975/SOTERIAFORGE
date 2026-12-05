@@ -17,7 +17,13 @@ The format of a course builder slide deck (a `slides` lesson), its limits, and t
 publish checklist. The editor runs it as WebAssembly while the author works; Django
 runs the same code before it stores a draft (`normalize`) and before it publishes
 (`check`), so the two can never disagree. Video links must be Vimeo (YouTube plays,
-with a warning); pictures are `asset:<uuid>` references. Any change to the JSON
+with a warning); pictures are `asset:<uuid>` references. Each slide can have a
+transition (`fade`, `slide`, `zoom`, `wipe`) and a background (a `#RRGGBB` colour or
+a picture, dimmed by default). Narration voices come from the catalog in
+`forge-deck/src/voices.rs` (Kokoro built-in voices, or `eleven:<id>` for a tenant's
+own ElevenLabs voice). The checklist includes an American English spell check
+(SCOWL dictionary in `forge-deck/dict/`, see its licence file; `spellbook`, MPL-2.0)
+that knows common safety terms and accepts a tenant's own words. Any change to the JSON
 format bumps `FORMAT_VERSION`.
 
 | Crate             | What it is                                   | Used by                        |
