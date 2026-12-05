@@ -54,9 +54,8 @@ def login_view(request: HttpRequest) -> HttpResponse:
 def _sign_in(email: str, password: str, org: str) -> tuple[Member, Tenant | None]:
     if not email or not password:
         raise _SignInError("Enter your email and password.")
-    member, locked_for = verify_password(email, org, password)
-    if locked_for:
-        raise _SignInError("Too many failed attempts. Try again later.")
+    member, _locked = verify_password(email, org, password)
+    # Locked or wrong: one answer, so a lock doesn't confirm the account exists.
     if member is None:
         raise _SignInError(BAD_LOGIN)
     if member.tenant_id is not None:

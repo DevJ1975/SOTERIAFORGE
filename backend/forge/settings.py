@@ -208,8 +208,14 @@ SPECTACULAR_SETTINGS = {
 # pattern allows exactly one label under its root.
 ROOT_DOMAIN = os.environ.get("FORGE_ROOT_DOMAIN", "soteriaforge.com")
 ADMIN_ROOT_DOMAIN = os.environ.get("FORGE_ADMIN_ROOT_DOMAIN", f"admin.{ROOT_DOMAIN}")
+# Platform hosts that never run our apps (SCORM content, static files, the API itself)
+# are left out: a script there must not be able to spend the refresh cookie. Keep
+# SCORM content on a separate registrable domain anyway (railway-go-live-plan D9).
+CORS_UNTRUSTED_LABELS = ("api", "content", "static", "assets", "cdn", "media", "files")
+_untrusted = "|".join(CORS_UNTRUSTED_LABELS)
 CORS_ALLOWED_ORIGIN_REGEXES = [
-    rf"^https://([a-z0-9-]+\.)?{re.escape(domain)}$" for domain in (ROOT_DOMAIN, ADMIN_ROOT_DOMAIN)
+    rf"^https://(?!(?:{_untrusted})\.)([a-z0-9-]+\.)?{re.escape(domain)}$"
+    for domain in (ROOT_DOMAIN, ADMIN_ROOT_DOMAIN)
 ]
 CORS_ALLOWED_ORIGINS = env_list("CORS_EXTRA_ORIGINS")
 # Bearer token + the host-resolved tenant (apps/accounts/authentication.py), and the
@@ -233,6 +239,16 @@ AUTH_RESET_TTL = 3600
 AUTH_INVITE_TTL = 7 * 86400
 AUTH_LOCKOUT_ATTEMPTS = 5
 AUTH_LOCKOUT_SECONDS = 900
+# Each lock in a row lasts this many times longer, up to MAX_STEPS growths (16 h).
+AUTH_LOCKOUT_GROWTH = 4
+AUTH_LOCKOUT_MAX_STEPS = 3
+# Per-tenant budget of failed PIN attempts in a rolling window (apps/accounts/guard.py).
+# Over it, PIN sign-in pauses for the tenant except on devices members used before.
+AUTH_PIN_TENANT_FAILURES = int(os.environ.get("FORGE_PIN_TENANT_FAILURES", "100"))
+AUTH_PIN_TENANT_WINDOW = int(os.environ.get("FORGE_PIN_TENANT_WINDOW_SECONDS", "900"))
+# Signed token naming the members who signed in on a browser or app (guard.py).
+AUTH_DEVICE_COOKIE_NAME = "forge_device"
+AUTH_DEVICE_TTL = 365 * 86400
 AUTH_COOKIE_NAME = "forge_refresh"
 # "Lax" works when the app and API share a site (*.soteriaforge.com); a frontend on
 # another site (e.g. *.vercel.app previews) needs "None" (always with Secure).

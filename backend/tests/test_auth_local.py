@@ -83,7 +83,10 @@ def test_lockout_after_repeated_failures(learner):
     for _ in range(settings.AUTH_LOCKOUT_ATTEMPTS):
         login("ada@example.com", "nope", tenant="acme")
     _, res = login("ada@example.com", tenant="acme")  # right password, still locked
-    assert res.status_code == 429
+    # Same answer as a wrong password: a lock doesn't confirm the account exists.
+    assert res.status_code == 401
+    learner.refresh_from_db()
+    assert learner.locked_until is not None
 
 
 def test_deactivated_member_cannot_sign_in(learner):

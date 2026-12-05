@@ -18,6 +18,12 @@ import { AuthShellComponent } from './auth-shell.component';
  * `returnUrl` query param attached by `authGuard`, defaulting to `/`. Sign-in
  * errors are mapped to friendly, translated messages via `authErrorMessageKey`.
  */
+/** PIN sign-in has its own wording for these (a 429 there is the tenant-wide pause). */
+const PIN_ERRORS: Record<string, string> = {
+  'auth.errors.invalidCredentials': 'auth.errors.invalidPin',
+  'auth.errors.tooManyRequests': 'auth.errors.pinPaused',
+};
+
 @Component({
   selector: 'assurance-login',
   standalone: true,
@@ -85,7 +91,7 @@ import { AuthShellComponent } from './auth-shell.component';
               type="password"
               inputmode="numeric"
               pattern="[0-9]*"
-              maxlength="4"
+              maxlength="8"
               autocomplete="current-password"
               required
               aria-required="true"
@@ -265,11 +271,7 @@ export class LoginComponent {
       await this.router.navigateByUrl(returnUrl);
     } catch (err) {
       const key = authErrorMessageKey(err);
-      this.error.set(
-        this.transloco.translate(
-          pinMode && key === 'auth.errors.invalidCredentials' ? 'auth.errors.invalidPin' : key,
-        ),
-      );
+      this.error.set(this.transloco.translate(pinMode ? (PIN_ERRORS[key] ?? key) : key));
       if (pinMode) this.pin = '';
     } finally {
       this.loading.set(false);
