@@ -241,3 +241,20 @@ def test_inspection_spot_rules(course_data):
     assert "inspect_hotspots.spots[0]: defect must be true or false" in errors
     assert "inspect_hotspots.spots[0]: finding is required" in errors
     assert "inspect_hotspots: spot ids must be unique" in errors
+
+
+def test_a_slide_with_a_video_link_plays_it_in_place_of_its_picture(course_data):
+    from apps.standards.management.commands.seed_forklift_demo import resolve_deck
+
+    slides = course_data["decks"]["a"]
+    pictures = {"mast_forks": "asset:00000000-0000-0000-0000-000000000001"}
+    doc = resolve_deck(slides, pictures, {"a2": "https://vimeo.com/123456789"})
+    a2 = next(s for s in doc["slides"] if s["id"] == "a2")
+    assert [b["type"] for b in a2["blocks"] if b["type"] in ("picture", "video")] == ["video"]
+    assert a2["layout"] == "media_right"
+    rules.normalize(doc)
+    assert not [i for i in rules.check(doc, {}) if i["code"].startswith("video")]
+
+    plain = resolve_deck(slides, pictures, {"a2": ""})
+    a2 = next(s for s in plain["slides"] if s["id"] == "a2")
+    assert [b["type"] for b in a2["blocks"] if b["type"] in ("picture", "video")] == ["picture"]

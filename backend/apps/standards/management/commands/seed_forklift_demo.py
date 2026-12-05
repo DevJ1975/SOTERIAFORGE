@@ -88,9 +88,13 @@ def store_asset(tenant: Tenant, path: Path) -> Asset:
     )
 
 
-def resolve_deck(slides: list[dict], pictures: dict[str, str]) -> dict:
+def resolve_deck(
+    slides: list[dict], pictures: dict[str, str], videos: dict[str, str] | None = None
+) -> dict:
     """The deck document: `picture:<name>` refs become asset refs. A picture that isn't
-    in the media folder is left out (its block, or the slide's background)."""
+    in the media folder is left out (its block, or the slide's background). A slide with
+    a link under `videos` plays that video in place of its picture."""
+    videos = videos or {}
     out = []
     for slide in copy.deepcopy(slides):
         background = slide.get("background")
@@ -101,7 +105,12 @@ def resolve_deck(slides: list[dict], pictures: dict[str, str]) -> dict:
             else:
                 slide["background"] = {"kind": "color", "color": "#0F172A"}
         blocks = []
+        video = videos.get(slide["id"], "")
         for block in slide["blocks"]:
+            if block["type"] == "picture" and video:
+                blocks.append({"type": "video", "id": f"{slide['id']}-v", "url": video})
+                video = ""
+                continue
             if block["type"] == "picture":
                 ref = pictures.get(block["assetRef"].removeprefix(PICTURE_REF))
                 if not ref:
@@ -109,7 +118,7 @@ def resolve_deck(slides: list[dict], pictures: dict[str, str]) -> dict:
                 block["assetRef"] = ref
             blocks.append(block)
         slide["blocks"] = blocks
-        if not any(b["type"] == "picture" for b in blocks) and slide.get("layout") in (
+        if not any(b["type"] in ("picture", "video") for b in blocks) and slide.get("layout") in (
             "media_left",
             "media_right",
         ):
@@ -305,7 +314,11 @@ class Command(BaseCommand):
                         )
                     lesson.save()
                     if kind == "slides":
-                        publish_deck(tenant_obj, lesson, resolve_deck(slides, pictures))
+                        publish_deck(
+                            tenant_obj,
+                            lesson,
+                            resolve_deck(slides, pictures, course_data.get("videos")),
+                        )
                         for slide in slides:
                             clip = clips.get(slide["id"])
                             if clip:
