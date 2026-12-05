@@ -32,9 +32,12 @@ reporting path for SCORM lessons. Non-managed external-link lessons are unchange
 - `POST /api/standards/packages`: tenant staff upload a ZIP, maximum 50 MB.
   The original goes to a private Railway Bucket; the database records a SHA-256.
 - `python manage.py process_scorm`: processes at most five pending packages per
-  run. ZIP/XML parsing and temporary extraction run in a spawned child process:
-  30-second wall timeout, 15-second CPU budget, 768 MB address-space limit on
-  Linux. Limits: 2,000 entries, 200 MB expanded, 25 MB per file, 1 MB manifest,
+  run. ZIP/XML parsing and extraction are done in Rust (`forge_package`,
+  rust/forge-package) when its wheel is installed: entries stream to disk and are
+  never inflated past their declared size, the manifest parser expands no entities
+  and has a node limit, and the whole package has a 30-second budget. Without the
+  wheel, the Python checks run in a spawned child process: 30-second wall timeout,
+  15-second CPU budget, 768 MB address-space limit on Linux. Limits: 2,000 entries, 200 MB expanded, 25 MB per file, 1 MB manifest,
   200:1 member compression ratio. Traversal, encoded paths, symlinks, encryption,
   duplicate filenames, unsafe XML/entities and unsupported manifests fail closed.
   Extracted objects are published only after validation; failures are visible.

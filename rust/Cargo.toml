@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["forge-deck", "forge-deck-py", "forge-deck-wasm", "forge-matrix", "forge-matrix-py", "forge-media", "forge-media-py", "forge-sim", "forge-sim-ffi", "forge-sim-py", "forge-sync", "forge-sync-py", "forge-sync-wasm", "forge-report", "forge-report-py"]
+members = ["forge-deck", "forge-deck-py", "forge-deck-wasm", "forge-matrix", "forge-matrix-py", "forge-media", "forge-media-py", "forge-package", "forge-package-py", "forge-sim", "forge-sim-ffi", "forge-sim-py", "forge-sync", "forge-sync-py", "forge-sync-wasm", "forge-report", "forge-report-py"]
 
 [workspace.package]
 version = "0.2.0"

@@ -1,4 +1,11 @@
-"""Single-SCO imports. XML/ZIP parsing runs in a resource-limited child process."""
+"""Single-SCO imports: open an uploaded SCORM ZIP and check its manifest.
+
+The work is done in Rust (`forge_package`, rust/forge-package) when its wheel is
+installed (rust-wheels.lock): it inflates no entry past its declared size, stops at a
+30-second budget, and parses the manifest without entities, so it runs in the worker
+process and streams files straight to disk. Without the wheel, the Python code below
+does the same checks in a resource-limited child process. Both give the same messages.
+"""
 
 import hashlib
 import io
@@ -16,10 +23,16 @@ from xml.etree.ElementTree import ParseError
 from defusedxml.common import DefusedXmlException
 from defusedxml.ElementTree import fromstring
 
+try:
+    import forge_package
+except ImportError:  # wheel not installed: the Python path below
+    forge_package = None
+
 MAX_ZIP = 50_000_000
 MAX_EXPANDED = 200_000_000
 MAX_FILE = 25_000_000
 MAX_FILES = 2000
+EXTRACT_SECONDS = 30
 
 
 class InvalidPackage(ValueError):
@@ -42,6 +55,16 @@ def safe_path(value: str) -> str:
 
 
 def inspect_zip(raw: bytes) -> tuple[dict, list[tuple[str, bytes]]]:
+    """Check a package in memory: (metadata, [(name, bytes)]). Raises InvalidPackage."""
+    if forge_package is not None:
+        try:
+            return forge_package.inspect(raw, EXTRACT_SECONDS)
+        except forge_package.Rejected as error:
+            raise InvalidPackage(error.args[1]) from error
+    return _inspect_zip_python(raw)
+
+
+def _inspect_zip_python(raw: bytes) -> tuple[dict, list[tuple[str, bytes]]]:
     try:
         with zipfile.ZipFile(io.BytesIO(raw)) as archive:
             entries = archive.infolist()
@@ -148,7 +171,7 @@ def _extract(raw: bytes, directory: str, sender) -> None:
 
         if sys.platform == "linux":
             resource.setrlimit(resource.RLIMIT_AS, (768_000_000, 768_000_000))
-        metadata, files = inspect_zip(raw)
+        metadata, files = _inspect_zip_python(raw)
         for name, body in files:
             path = Path(directory) / name
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -163,6 +186,20 @@ def _extract(raw: bytes, directory: str, sender) -> None:
 @contextmanager
 def extract_isolated(raw: bytes):
     """Yield parsed metadata and a temporary directory, removed after upload."""
+    if forge_package is not None:
+        with TemporaryDirectory(prefix="forge-scorm-") as directory:
+            try:
+                metadata = forge_package.extract(raw, directory, EXTRACT_SECONDS)
+            except forge_package.Rejected as error:
+                raise InvalidPackage(error.args[1]) from error
+            yield metadata, Path(directory)
+        return
+    with _extract_in_child(raw) as result:
+        yield result
+
+
+@contextmanager
+def _extract_in_child(raw: bytes):
     with TemporaryDirectory(prefix="forge-scorm-") as directory:
         context = multiprocessing.get_context("spawn")
         receiver, sender = context.Pipe(duplex=False)
@@ -170,7 +207,7 @@ def extract_isolated(raw: bytes):
         process.start()
         sender.close()
         try:
-            if not receiver.poll(30):
+            if not receiver.poll(EXTRACT_SECONDS):
                 raise InvalidPackage("Package extraction exceeded 30 seconds.")
             try:
                 status, metadata = receiver.recv()

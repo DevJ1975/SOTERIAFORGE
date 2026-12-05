@@ -120,6 +120,32 @@ integers, so no date library is needed.
 (`FORGE_MATRIX_ENGINE=auto|rust|python`). A change to a rule changes both, and
 `backend/tests/test_matrix_rules.py` fails until they agree.
 
+## forge-package: SCORM package import
+
+Uploaded SCORM ZIPs are opened here instead of in Python's `zipfile` + `defusedxml`.
+
+| Crate              | What it is                                         | Used by                              |
+| ------------------ | -------------------------------------------------- | ------------------------------------ |
+| `forge-package`    | ZIP limits, path checks, manifest rules            | The crate below                      |
+| `forge-package-py` | Python module `forge_package` (PyO3, releases GIL) | `backend/apps/standards/packages.py` |
+
+- Limits come from the central directory before anything is inflated: 50 MB upload,
+  2,000 entries, 200 MB expanded, 25 MB per file, 200:1 compression ratio, 1 MB
+  manifest. Each entry is then inflated through a reader capped at its declared size,
+  so a header that lies is refused rather than trusted. Only stored and deflated
+  entries; encrypted entries and symbolic links are refused.
+- Paths: relative, `/`-separated, no empty, `.` or `..` parts, no `\`, `:`, NUL, or
+  `%XX` escapes. `extract` writes with `create_new` under a fresh directory and never
+  follows or makes links.
+- `imsmanifest.xml` is parsed with `roxmltree`: any `<!ENTITY` is refused (as
+  defusedxml does), at most 200,000 nodes, UTF-8 / UTF-16 / ISO-8859-1. Then the
+  import rules: SCORM 1.2 or single-SCO 2004, one item pointing at the one SCO, no
+  sequencing, no dependencies, no `xml:base`, a local launch file that exists.
+- A 30-second budget covers the whole package. Messages match the Python importer word
+  for word; `backend/tests/test_package_import.py` runs 48 packages through both and
+  fails if they disagree. Without the wheel, Python does the work in a
+  resource-limited child process, as before.
+
 ## forge-media: upload checks and media processing
 
 Heavy media work, kept off Django's request path where it can be.
