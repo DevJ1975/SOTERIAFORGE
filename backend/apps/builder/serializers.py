@@ -61,6 +61,11 @@ class PublishedDeckSerializer(serializers.Serializer):
         child=serializers.CharField(),
         help_text="Recorded narration by slide id: an `asset:<uuid>` audio ref.",
     )
+    clips = serializers.DictField(
+        child=serializers.CharField(),
+        help_text="Stored video clip by slide id (`asset:<uuid>`), shown in place of the "
+        "slide's picture.",
+    )
 
 
 class VoiceSerializer(serializers.Serializer):
@@ -70,3 +75,16 @@ class VoiceSerializer(serializers.Serializer):
     language = serializers.CharField()
     lang = serializers.CharField(help_text="BCP 47 language tag.")
     style = serializers.CharField()
+
+
+class SlideClipsSerializer(serializers.Serializer):
+    clips = serializers.DictField(
+        child=serializers.CharField(),
+        help_text="Uploaded video clip by slide id: an `asset:<uuid>` ref.",
+    )
+
+
+class SlideClipWriteSerializer(serializers.Serializer):
+    assetRef = serializers.CharField(
+        max_length=64, help_text="`asset:<uuid>` of a video uploaded through the assets API."
+    )

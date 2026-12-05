@@ -131,6 +131,7 @@ class PublicRegisterView(_Public):
                 if data["kind"] == Registration.Kind.INDIVIDUAL
                 else Role.B2C_CUSTOMER,
                 status=Member.Status.ACTIVE,
+                marketing_opt_in_at=timezone.now() if data["marketingOptIn"] else None,
             )
             try:
                 validate_password(data["password"], user=contact)
@@ -151,6 +152,9 @@ class PublicRegisterView(_Public):
 
 
 def _register(offering: Offering, contact: Member, data: dict) -> Registration:
+    if data.get("marketingOptIn") and contact.marketing_opt_in_at is None:
+        contact.marketing_opt_in_at = timezone.now()
+        contact.save(update_fields=["marketing_opt_in_at", "updated_at"])
     return services.register(
         offering,
         contact,

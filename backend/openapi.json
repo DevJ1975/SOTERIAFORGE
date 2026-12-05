@@ -5,6 +5,102 @@
         "version": "0.1.0"
     },
     "paths": {
+        "/api/access-review": {
+            "get": {
+                "operationId": "access_review_retrieve",
+                "description": "The access list for the acting tenant (or the platform, for superadmins).",
+                "tags": [
+                    "access-review"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AccessReview"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/access-review/export": {
+            "get": {
+                "operationId": "access_review_export_retrieve",
+                "tags": [
+                    "access-review"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "text/csv": {
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/access-review/sign-off": {
+            "post": {
+                "operationId": "access_review_sign_off_create",
+                "description": "Record that the reviewer checked the list and removed what shouldn't be there.",
+                "tags": [
+                    "access-review"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SignOffRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SignOffRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SignOffRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AccessReview"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/arcade/daily": {
             "get": {
                 "operationId": "arcade_daily_retrieve",
@@ -436,6 +532,145 @@
                 }
             }
         },
+        "/api/audit": {
+            "get": {
+                "operationId": "audit_list",
+                "description": "The audit trail, newest first, a page at a time.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "action",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Action, or a prefix ending in '.'"
+                    },
+                    {
+                        "in": "query",
+                        "name": "actor",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "since",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "ISO date or datetime"
+                    },
+                    {
+                        "in": "query",
+                        "name": "target",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Target id"
+                    },
+                    {
+                        "in": "query",
+                        "name": "until",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "ISO date or datetime"
+                    }
+                ],
+                "tags": [
+                    "audit"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/AuditEntry"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/audit/export": {
+            "get": {
+                "operationId": "audit_export_retrieve",
+                "description": "The filtered audit trail as CSV (at most 50,000 rows).",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "action",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Action, or a prefix ending in '.'"
+                    },
+                    {
+                        "in": "query",
+                        "name": "actor",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "since",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "ISO date or datetime"
+                    },
+                    {
+                        "in": "query",
+                        "name": "target",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Target id"
+                    },
+                    {
+                        "in": "query",
+                        "name": "until",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "ISO date or datetime"
+                    }
+                ],
+                "tags": [
+                    "audit"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "text/csv": {
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/auth/login": {
             "post": {
                 "operationId": "auth_login_create",
@@ -470,7 +705,7 @@
                         "content": {
                             "application/json": {
                                 "schema": {
-                                    "$ref": "#/components/schemas/TokenResponse"
+                                    "$ref": "#/components/schemas/LoginResponse"
                                 }
                             }
                         },
@@ -510,6 +745,232 @@
                 "responses": {
                     "204": {
                         "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/auth/mfa": {
+            "get": {
+                "operationId": "auth_mfa_retrieve",
+                "tags": [
+                    "auth"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MfaStatus"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/auth/mfa/confirm": {
+            "post": {
+                "operationId": "auth_mfa_confirm_create",
+                "description": "Finish enrolment with a code from the app; returns recovery codes (shown once).",
+                "tags": [
+                    "auth"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CodeRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CodeRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CodeRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RecoveryCodes"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/auth/mfa/disable": {
+            "post": {
+                "operationId": "auth_mfa_disable_create",
+                "description": "Turn two-step sign-in off (not allowed for roles that require it).",
+                "tags": [
+                    "auth"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DisableRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DisableRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DisableRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/auth/mfa/recovery-codes": {
+            "post": {
+                "operationId": "auth_mfa_recovery_codes_create",
+                "description": "Replace the recovery codes (needs a current code).",
+                "tags": [
+                    "auth"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CodeRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CodeRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CodeRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RecoveryCodes"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/auth/mfa/setup": {
+            "post": {
+                "operationId": "auth_mfa_setup_create",
+                "description": "Start enrolment: a new secret to add to an authenticator app.",
+                "tags": [
+                    "auth"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MfaSetup"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/auth/mfa/verify": {
+            "post": {
+                "operationId": "auth_mfa_verify_create",
+                "description": "Finish a sign-in with a code from the authenticator app or a recovery code.",
+                "tags": [
+                    "auth"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/MfaVerifyRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/MfaVerifyRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/MfaVerifyRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {}
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TokenResponse"
+                                }
+                            }
+                        },
+                        "description": ""
                     }
                 }
             }
@@ -724,6 +1185,32 @@
                 }
             }
         },
+        "/api/auth/sessions/revoke": {
+            "post": {
+                "operationId": "auth_sessions_revoke_create",
+                "description": "Sign out every other device; this session continues on a fresh pair.",
+                "tags": [
+                    "auth"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TokenResponse"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/badges": {
             "get": {
                 "operationId": "badges_list",
@@ -927,6 +1414,144 @@
                         "description": "No response body"
                     },
                     "200": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/builder/lessons/{lesson_id}/clips": {
+            "get": {
+                "operationId": "builder_lessons_clips_retrieve",
+                "description": "Every uploaded video clip on a lesson's slides, for the editor.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "lesson_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "builder"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SlideClips"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/builder/lessons/{lesson_id}/clips/{slide_id}": {
+            "put": {
+                "operationId": "builder_lessons_clips_update",
+                "description": "Put an uploaded video on one slide, or take it off.\n\nThe file itself goes through the assets upload first. Unlike the deck, a clip is\nnot versioned: it shows on the published slide as soon as it is set.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "lesson_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "slide_id",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "builder"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SlideClipWriteRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SlideClipWriteRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SlideClipWriteRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SlideClips"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "builder_lessons_clips_destroy",
+                "description": "Put an uploaded video on one slide, or take it off.\n\nThe file itself goes through the assets upload first. Unlike the deck, a clip is\nnot versioned: it shows on the published slide as soon as it is set.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "lesson_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "slide_id",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "builder"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "204": {
                         "description": "No response body"
                     }
                 }
@@ -3274,6 +3899,50 @@
                 }
             }
         },
+        "/api/integrations/ghl/payment": {
+            "post": {
+                "operationId": "integrations_ghl_payment_create",
+                "description": "GoHighLevel tells Forge an order was paid (grant access) or refunded (revoke it).\n\nAuthenticated by a shared secret in the `X-Forge-Webhook-Secret` header, set on the\nGHL workflow's Custom Webhook action and in `GHL_WEBHOOK_SECRET` here.",
+                "tags": [
+                    "integrations"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/GhlPaymentRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/GhlPaymentRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/GhlPaymentRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {}
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/GhlPaymentResult"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/leaderboard/crews": {
             "get": {
                 "operationId": "leaderboard_crews_retrieve",
@@ -4049,6 +4718,36 @@
                 ],
                 "responses": {
                     "200": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/members/{member_id}/mfa/reset": {
+            "post": {
+                "operationId": "members_mfa_reset_create",
+                "description": "Staff clear a member's authenticator (lost phone). Signs them out everywhere.\n\nTenant admins reset members of their tenant; only a superadmin may reset another\ntenant admin, so one admin can't strip a peer's second factor.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "member_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "members"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "204": {
                         "description": "No response body"
                     }
                 }
@@ -5365,6 +6064,50 @@
                             "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/AttendeeResult"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/public/leads": {
+            "post": {
+                "operationId": "public_leads_create",
+                "description": "Someone asks about Forge for their team. Stored here, then synced to the CRM.",
+                "tags": [
+                    "public"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LeadRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LeadRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LeadRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {}
+                ],
+                "responses": {
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LeadResult"
                                 }
                             }
                         },
@@ -6901,6 +7644,77 @@
     },
     "components": {
         "schemas": {
+            "AccessReview": {
+                "type": "object",
+                "properties": {
+                    "members": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/AccessReviewRow"
+                        }
+                    },
+                    "lastReview": {
+                        "type": "object",
+                        "additionalProperties": {},
+                        "nullable": true
+                    }
+                },
+                "required": [
+                    "lastReview",
+                    "members"
+                ]
+            },
+            "AccessReviewRow": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "tenant": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "email": {
+                        "type": "string"
+                    },
+                    "username": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "role": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string"
+                    },
+                    "mfa": {
+                        "type": "boolean"
+                    },
+                    "lastSignIn": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    },
+                    "created": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                },
+                "required": [
+                    "created",
+                    "email",
+                    "id",
+                    "lastSignIn",
+                    "mfa",
+                    "name",
+                    "role",
+                    "status",
+                    "tenant",
+                    "username"
+                ]
+            },
             "ActionEnum": {
                 "enum": [
                     "mute",
@@ -7705,6 +8519,67 @@
                     "verdict"
                 ]
             },
+            "AuditEntry": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "at": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "action": {
+                        "type": "string"
+                    },
+                    "tenant": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "actor": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "actorLabel": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "targetType": {
+                        "type": "string"
+                    },
+                    "targetId": {
+                        "type": "string"
+                    },
+                    "details": {
+                        "type": "object",
+                        "additionalProperties": {}
+                    },
+                    "ip": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "userAgent": {
+                        "type": "string"
+                    },
+                    "requestId": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "action",
+                    "actor",
+                    "actorLabel",
+                    "at",
+                    "details",
+                    "id",
+                    "ip",
+                    "requestId",
+                    "targetId",
+                    "targetType",
+                    "tenant",
+                    "userAgent"
+                ]
+            },
             "Award": {
                 "type": "object",
                 "description": "What a first completion earned, for the award overlay.",
@@ -8257,6 +9132,19 @@
                 "type": "string",
                 "description": "* `open` - Open\n* `reviewed` - Reviewed"
             },
+            "CodeRequest": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 32
+                    }
+                },
+                "required": [
+                    "code"
+                ]
+            },
             "Cohort": {
                 "type": "object",
                 "properties": {
@@ -8527,6 +9415,18 @@
                         "type": "string",
                         "maxLength": 5000
                     },
+                    "summary": {
+                        "type": "string",
+                        "maxLength": 300
+                    },
+                    "coverRef": {
+                        "type": "string",
+                        "maxLength": 1024
+                    },
+                    "coverKind": {
+                        "type": "string",
+                        "readOnly": true
+                    },
                     "status": {
                         "$ref": "#/components/schemas/PublishStatusEnum"
                     },
@@ -8554,10 +9454,13 @@
                 },
                 "required": [
                     "availableOffline",
+                    "coverKind",
+                    "coverRef",
                     "createdAt",
                     "description",
                     "id",
                     "status",
+                    "summary",
                     "tags",
                     "title",
                     "updatedAt"
@@ -8578,6 +9481,18 @@
                     "description": {
                         "type": "string",
                         "maxLength": 5000
+                    },
+                    "summary": {
+                        "type": "string",
+                        "maxLength": 300
+                    },
+                    "coverRef": {
+                        "type": "string",
+                        "maxLength": 1024
+                    },
+                    "coverKind": {
+                        "type": "string",
+                        "readOnly": true
                     },
                     "status": {
                         "$ref": "#/components/schemas/PublishStatusEnum"
@@ -8620,12 +9535,15 @@
                 },
                 "required": [
                     "availableOffline",
+                    "coverKind",
+                    "coverRef",
                     "createdAt",
                     "description",
                     "enrollment",
                     "id",
                     "modules",
                     "status",
+                    "summary",
                     "tags",
                     "title",
                     "updatedAt"
@@ -8658,6 +9576,14 @@
                     "description": {
                         "type": "string",
                         "maxLength": 5000
+                    },
+                    "summary": {
+                        "type": "string",
+                        "maxLength": 300
+                    },
+                    "coverRef": {
+                        "type": "string",
+                        "maxLength": 1024
                     },
                     "status": {
                         "$ref": "#/components/schemas/PublishStatusEnum"
@@ -8815,6 +9741,24 @@
                     "rank",
                     "score",
                     "totalXp"
+                ]
+            },
+            "DisableRequest": {
+                "type": "object",
+                "properties": {
+                    "password": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "code": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 32
+                    }
+                },
+                "required": [
+                    "code",
+                    "password"
                 ]
             },
             "Dispatch": {
@@ -9281,6 +10225,15 @@
                     "truckType"
                 ]
             },
+            "EventEnum": {
+                "enum": [
+                    "paid",
+                    "refunded",
+                    "cancelled"
+                ],
+                "type": "string",
+                "description": "* `paid` - paid\n* `refunded` - refunded\n* `cancelled` - cancelled"
+            },
             "FormatEnum": {
                 "enum": [
                     "scorm12",
@@ -9381,6 +10334,87 @@
                 ],
                 "type": "string",
                 "description": "* `female` - female\n* `male` - male"
+            },
+            "GhlPaymentRequest": {
+                "type": "object",
+                "description": "What the GHL workflow's Custom Webhook action sends (field names are ours).",
+                "properties": {
+                    "event": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/EventEnum"
+                            }
+                        ],
+                        "default": "paid"
+                    },
+                    "orderId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 100
+                    },
+                    "priceId": {
+                        "type": "string",
+                        "maxLength": 64
+                    },
+                    "email": {
+                        "oneOf": [
+                            {
+                                "type": "string",
+                                "format": "email"
+                            },
+                            {
+                                "type": "string",
+                                "maxLength": 0
+                            }
+                        ]
+                    },
+                    "name": {
+                        "type": "string",
+                        "maxLength": 200
+                    },
+                    "firstName": {
+                        "type": "string",
+                        "maxLength": 100
+                    },
+                    "lastName": {
+                        "type": "string",
+                        "maxLength": 100
+                    },
+                    "company": {
+                        "type": "string",
+                        "maxLength": 200
+                    },
+                    "phone": {
+                        "type": "string",
+                        "maxLength": 40
+                    },
+                    "quantity": {
+                        "type": "string",
+                        "maxLength": 10
+                    },
+                    "amount": {
+                        "type": "string",
+                        "maxLength": 20
+                    },
+                    "amountCents": {
+                        "type": "string",
+                        "maxLength": 20
+                    }
+                },
+                "required": [
+                    "orderId"
+                ]
+            },
+            "GhlPaymentResult": {
+                "type": "object",
+                "properties": {
+                    "status": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "status"
+                ]
             },
             "HandRequest": {
                 "type": "object",
@@ -9666,6 +10700,76 @@
                     "id",
                     "origin",
                     "url"
+                ]
+            },
+            "LeadRequest": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                    },
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "minLength": 1
+                    },
+                    "company": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                    },
+                    "phone": {
+                        "type": "string",
+                        "default": "",
+                        "maxLength": 40
+                    },
+                    "teamSize": {
+                        "default": "",
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/TeamSizeEnum"
+                            },
+                            {
+                                "$ref": "#/components/schemas/BlankEnum"
+                            }
+                        ]
+                    },
+                    "message": {
+                        "type": "string",
+                        "default": "",
+                        "maxLength": 2000
+                    },
+                    "interest": {
+                        "type": "string",
+                        "default": "",
+                        "maxLength": 200
+                    },
+                    "marketingOptIn": {
+                        "type": "boolean",
+                        "default": false
+                    },
+                    "website": {
+                        "type": "string",
+                        "default": ""
+                    }
+                },
+                "required": [
+                    "company",
+                    "email",
+                    "name"
+                ]
+            },
+            "LeadResult": {
+                "type": "object",
+                "properties": {
+                    "received": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "received"
                 ]
             },
             "LessonDetail": {
@@ -10075,6 +11179,27 @@
                     "password"
                 ]
             },
+            "LoginResponse": {
+                "type": "object",
+                "description": "Tokens, or (for members with an authenticator) a challenge for `auth/mfa/verify`.",
+                "properties": {
+                    "access": {
+                        "type": "string"
+                    },
+                    "expiresIn": {
+                        "type": "integer"
+                    },
+                    "refresh": {
+                        "type": "string"
+                    },
+                    "mfaRequired": {
+                        "type": "boolean"
+                    },
+                    "challenge": {
+                        "type": "string"
+                    }
+                }
+            },
             "MatchingColumns": {
                 "type": "object",
                 "properties": {
@@ -10112,12 +11237,39 @@
                     },
                     "canAuthor": {
                         "type": "boolean"
+                    },
+                    "mfa": {
+                        "$ref": "#/components/schemas/MeMfa"
                     }
                 },
                 "required": [
                     "canAuthor",
                     "member",
+                    "mfa",
                     "tenant"
+                ]
+            },
+            "MeMfa": {
+                "type": "object",
+                "properties": {
+                    "enabled": {
+                        "type": "boolean"
+                    },
+                    "required": {
+                        "type": "boolean"
+                    },
+                    "enrolmentPending": {
+                        "type": "boolean"
+                    },
+                    "recoveryCodesLeft": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "enabled",
+                    "enrolmentPending",
+                    "recoveryCodesLeft",
+                    "required"
                 ]
             },
             "Member": {
@@ -10256,6 +11408,74 @@
                 ],
                 "type": "string",
                 "description": "* `active` - active\n* `deactivated` - deactivated"
+            },
+            "MfaSetup": {
+                "type": "object",
+                "properties": {
+                    "secret": {
+                        "type": "string"
+                    },
+                    "otpauthUri": {
+                        "type": "string"
+                    },
+                    "qrSvg": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "otpauthUri",
+                    "qrSvg",
+                    "secret"
+                ]
+            },
+            "MfaStatus": {
+                "type": "object",
+                "properties": {
+                    "enabled": {
+                        "type": "boolean"
+                    },
+                    "required": {
+                        "type": "boolean"
+                    },
+                    "enrolmentPending": {
+                        "type": "boolean"
+                    },
+                    "recoveryCodesLeft": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "enabled",
+                    "enrolmentPending",
+                    "recoveryCodesLeft",
+                    "required"
+                ]
+            },
+            "MfaVerifyRequest": {
+                "type": "object",
+                "properties": {
+                    "challenge": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "code": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 32
+                    },
+                    "client": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/ClientEnum"
+                            }
+                        ],
+                        "default": "web"
+                    }
+                },
+                "required": [
+                    "challenge",
+                    "code"
+                ]
             },
             "ModeEnum": {
                 "enum": [
@@ -10881,6 +12101,14 @@
                     "description": {
                         "type": "string",
                         "maxLength": 5000
+                    },
+                    "summary": {
+                        "type": "string",
+                        "maxLength": 300
+                    },
+                    "coverRef": {
+                        "type": "string",
+                        "maxLength": 1024
                     },
                     "status": {
                         "$ref": "#/components/schemas/PublishStatusEnum"
@@ -11780,6 +13008,10 @@
                         "type": "boolean",
                         "default": true
                     },
+                    "marketingOptIn": {
+                        "type": "boolean",
+                        "default": false
+                    },
                     "displayName": {
                         "type": "string",
                         "minLength": 1,
@@ -11841,9 +13073,17 @@
                             "type": "string"
                         },
                         "description": "Recorded narration by slide id: an `asset:<uuid>` audio ref."
+                    },
+                    "clips": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "string"
+                        },
+                        "description": "Stored video clip by slide id (`asset:<uuid>`), shown in place of the slide's picture."
                     }
                 },
                 "required": [
+                    "clips",
                     "deck",
                     "lessonId",
                     "narration",
@@ -12014,6 +13254,20 @@
                 "type": "string",
                 "description": "* `inactive` - inactive\n* `overdue` - overdue\n* `behind` - behind\n* `low_scores` - low_scores\n* `missed_sessions` - missed_sessions"
             },
+            "RecoveryCodes": {
+                "type": "object",
+                "properties": {
+                    "recoveryCodes": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "required": [
+                    "recoveryCodes"
+                ]
+            },
             "Reference": {
                 "type": "object",
                 "properties": {
@@ -12094,6 +13348,10 @@
                     "attending": {
                         "type": "boolean",
                         "default": true
+                    },
+                    "marketingOptIn": {
+                        "type": "boolean",
+                        "default": false
                     }
                 },
                 "required": [
@@ -12729,6 +13987,15 @@
                     "created"
                 ]
             },
+            "SignOffRequest": {
+                "type": "object",
+                "properties": {
+                    "notes": {
+                        "type": "string",
+                        "maxLength": 4000
+                    }
+                }
+            },
             "SignedCredential": {
                 "type": "object",
                 "properties": {
@@ -12820,6 +14087,35 @@
                     "name",
                     "note",
                     "result"
+                ]
+            },
+            "SlideClipWriteRequest": {
+                "type": "object",
+                "properties": {
+                    "assetRef": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "`asset:<uuid>` of a video uploaded through the assets API.",
+                        "maxLength": 64
+                    }
+                },
+                "required": [
+                    "assetRef"
+                ]
+            },
+            "SlideClips": {
+                "type": "object",
+                "properties": {
+                    "clips": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "string"
+                        },
+                        "description": "Uploaded video clip by slide id: an `asset:<uuid>` ref."
+                    }
+                },
+                "required": [
+                    "clips"
                 ]
             },
             "Source": {
@@ -13045,6 +14341,17 @@
                     "visibleSlides",
                     "words"
                 ]
+            },
+            "TeamSizeEnum": {
+                "enum": [
+                    "1-10",
+                    "11-50",
+                    "51-200",
+                    "201-1000",
+                    "1000+"
+                ],
+                "type": "string",
+                "description": "* `1-10` - Up To 10\n* `11-50` - Up To 50\n* `51-200` - Up To 200\n* `201-1000` - Up To 1000\n* `1000+` - Over 1000"
             },
             "Tenant": {
                 "type": "object",

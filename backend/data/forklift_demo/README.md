@@ -7,7 +7,8 @@ Loaded by `manage.py seed_forklift_demo` (see the command's docstring).
 - `media/`: `<key>.jpg` for each entry under `pictures`, and `<slide id>.mp3` for each
   slide's narration (`a1`-`a6`, `b1`-`b6`, `c1`-`c6`). Generated with ElevenLabs (voice
   and model are recorded under `voice` in `course.json`). Pictures are at most 1920 px
-  wide and about 300 KB. A missing file is skipped and reported by the loader.
+  wide and about 300 KB. A missing file is skipped and reported by the loader. An optional
+  `<slide id>.mp4` is stored as that slide's video clip and plays in place of its picture.
 
 The spot positions of the point-and-click inspection (`games.inspection.config.spots`,
 `x`/`y` in percent) belong to `media/inspection_side.jpg`: change them together.

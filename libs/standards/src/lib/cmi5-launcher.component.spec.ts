@@ -130,4 +130,37 @@ describe('Cmi5LauncherComponent', () => {
       expect(sameContent(a, 'not a url')).toBe(false);
     });
   });
+
+  describe('full screen', () => {
+    const button = (): HTMLButtonElement =>
+      fixture.nativeElement.querySelector('.assurance-cmi5-launcher__expand');
+    const wrapper = (): HTMLElement =>
+      fixture.nativeElement.querySelector('.assurance-cmi5-launcher__wrapper');
+
+    it('asks the browser to show the content full screen', async () => {
+      fixture.detectChanges();
+      const request = jest.fn().mockResolvedValue(undefined);
+      Object.defineProperty(wrapper(), 'requestFullscreen', { value: request });
+      Object.defineProperty(document, 'fullscreenEnabled', { value: true, configurable: true });
+      expect(button().textContent?.trim()).toBe('Full screen');
+      await fixture.componentInstance.toggleFullScreen();
+      expect(request).toHaveBeenCalled();
+    });
+
+    it('fills the window where the browser has no full screen, and goes back on a second press or Escape', async () => {
+      fixture.detectChanges();
+      Object.defineProperty(document, 'fullscreenEnabled', { value: false, configurable: true });
+      await fixture.componentInstance.toggleFullScreen();
+      fixture.detectChanges();
+      expect(wrapper().classList).toContain('assurance-cmi5-launcher__wrapper--filled');
+      expect(button().textContent?.trim()).toBe('Exit full screen');
+      await fixture.componentInstance.toggleFullScreen();
+      fixture.detectChanges();
+      expect(wrapper().classList).not.toContain('assurance-cmi5-launcher__wrapper--filled');
+      await fixture.componentInstance.toggleFullScreen();
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+      fixture.detectChanges();
+      expect(wrapper().classList).not.toContain('assurance-cmi5-launcher__wrapper--filled');
+    });
+  });
 });

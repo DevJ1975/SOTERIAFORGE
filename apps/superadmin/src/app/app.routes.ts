@@ -1,9 +1,12 @@
 import { Routes } from '@angular/router';
 import { authGuard, superadminGuard } from '@assurance/auth';
 import {
+  AccessReviewComponent,
+  AuditLogComponent,
   ForbiddenComponent,
   ForgotPasswordComponent,
   LoginComponent,
+  SecurityComponent,
   SetPasswordComponent,
 } from '@assurance/auth-ui';
 
@@ -17,6 +20,7 @@ export const appRoutes: Routes = [
     data: { mode: 'invite' },
   },
   { path: 'forbidden', component: ForbiddenComponent },
+  { path: 'security', component: SecurityComponent, canActivate: [authGuard] },
   {
     path: '',
     canActivate: [authGuard, superadminGuard],
@@ -43,6 +47,18 @@ export const appRoutes: Routes = [
     canActivate: [authGuard, superadminGuard],
     loadComponent: () =>
       import('./pages/library-editor.component').then((m) => m.LibraryEditorComponent),
+  },
+  {
+    path: 'audit',
+    component: AuditLogComponent,
+    canActivate: [authGuard, superadminGuard],
+    data: { platform: true },
+  },
+  {
+    path: 'access-review',
+    component: AccessReviewComponent,
+    canActivate: [authGuard, superadminGuard],
+    data: { platform: true },
   },
   { path: '**', redirectTo: '' },
 ];

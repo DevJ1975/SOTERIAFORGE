@@ -14,7 +14,8 @@ Coach Ray's first three simulator lessons:
 3. "Moving safely" (slides) -> Coach Ray 03 (Unity) -> the knowledge quiz.
 
 Media (`backend/data/forklift_demo/media`): one picture per teaching slide and one
-narration clip per slide, generated with ElevenLabs. They are stored as tenant assets;
+narration clip per slide, generated with ElevenLabs, and a short recording of the
+simulator for the course card. They are stored as tenant assets;
 a slide whose picture or clip is missing from the folder is loaded without it (the
 point-and-click inspection is left out without its picture), and the command says which
 files were missing.
@@ -41,7 +42,7 @@ from apps.assessments.models import Quiz
 from apps.assets import service as assets
 from apps.assets.models import Asset
 from apps.builder import deck as rules
-from apps.builder.models import Deck, DeckVersion, SlideNarration
+from apps.builder.models import Deck, DeckVersion, SlideClip, SlideNarration
 from apps.games.models import Game
 from apps.games.validation import card_game_errors
 from apps.learning.models import Course, Lesson, Module, PublishStatus
@@ -52,7 +53,12 @@ from apps.tenants.models import Tenant
 DATA = Path(settings.BASE_DIR) / "data" / "forklift_demo"
 ASSET_PREFIX = "forklift-demo-"
 PICTURE_REF = "picture:"
-CONTENT_TYPES = {".jpg": "image/jpeg", ".png": "image/png", ".mp3": "audio/mpeg"}
+CONTENT_TYPES = {
+    ".jpg": "image/jpeg",
+    ".png": "image/png",
+    ".mp3": "audio/mpeg",
+    ".mp4": "video/mp4",
+}
 
 
 def load_course(source: Path) -> dict:
@@ -218,6 +224,16 @@ class Command(BaseCommand):
             for slides in course_data["decks"].values()
             for slide in slides
         }
+        # Optional: a short video clip for a slide, shown in place of its picture.
+        video_files = {
+            slide["id"]: media / f"{slide['id']}.mp4"
+            for slides in course_data["decks"].values()
+            for slide in slides
+            if (media / f"{slide['id']}.mp4").is_file()
+        }
+
+        # The course card's picture: a short recording of the simulator.
+        card_file = media_file(course_data["card"]) if course_data.get("card") else None
 
         # Files go to the bucket first: slow, and not something to hold a transaction for.
         with rls.bypass():
@@ -236,6 +252,11 @@ class Command(BaseCommand):
                     for slide_id, path in clip_files.items()
                     if path
                 }
+                videos = {
+                    slide_id: store_asset(tenant_obj, path)
+                    for slide_id, path in video_files.items()
+                }
+                card = store_asset(tenant_obj, card_file).ref if card_file else ""
             except storage.StorageUnavailable as err:
                 raise CommandError(f"Asset storage is unavailable: {err.detail}") from err
 
@@ -273,6 +294,8 @@ class Command(BaseCommand):
                 defaults={"status": PublishStatus.DRAFT},
             )
             course.description = course_data["description"]
+            course.summary = course_data.get("summary", "")
+            course.cover_ref = card
             course.tags = course_data["tags"]
             if publish:
                 course.status = PublishStatus.PUBLISHED
@@ -327,13 +350,20 @@ class Command(BaseCommand):
                                     slide_id=slide["id"],
                                     defaults={"tenant": tenant_obj, "asset": clip},
                                 )
+                            video = videos.get(slide["id"])
+                            if video:
+                                SlideClip.objects.update_or_create(
+                                    lesson=lesson,
+                                    slide_id=slide["id"],
+                                    defaults={"tenant": tenant_obj, "asset": video},
+                                )
                         counts["slides"] += len(slides)
                     counts["lessons"] += 1
 
         self.stdout.write(
             f"'{course.title}' for {tenant}: {counts['lessons']} lessons, "
             f"{counts['slides']} slides, {len(pictures)} pictures, {len(clips)} narration "
-            f"clips ({course.status})"
+            f"clips, {len(videos)} videos ({course.status})"
         )
         if counts["skipped"]:
             self.stdout.write(self.style.WARNING("Left out: " + ", ".join(counts["skipped"])))

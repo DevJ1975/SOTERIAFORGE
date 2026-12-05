@@ -6,7 +6,8 @@
 //
 // FORGE_API_BASE_URL set    -> write the file.
 // unset                     -> keep the committed file (local, CI, docker compose).
-// The storefront makes no API calls, so it only needs FORGE_ROOT_DOMAIN.
+// The storefront needs FORGE_ROOT_DOMAIN; its API (for the "Talk to us" form) defaults to
+// https://api.<root> unless FORGE_API_BASE_URL says otherwise.
 //
 // Everything written here ends up in a public bundle. Never pass a secret.
 import { writeFileSync } from 'node:fs';
@@ -16,6 +17,13 @@ const DEFAULT_ROOT = 'soteriaforge.com';
 const DEFAULT_CONTACT = 'hello@soteriaforge.com';
 
 const clean = (value) => (value?.trim() ? value.trim() : undefined);
+
+function apiOrigin(apiBaseUrl) {
+  if (!/^https?:\/\//.test(apiBaseUrl)) {
+    throw new Error(`FORGE_API_BASE_URL must start with https:// (got "${apiBaseUrl}")`);
+  }
+  return apiBaseUrl.replace(/\/+$/, '');
+}
 
 /**
  * The environment file for `app`, or `null` to keep the committed one.
@@ -31,6 +39,7 @@ export function environmentFile(app, env) {
       production: true,
       rootDomain,
       contactEmail: clean(env.FORGE_CONTACT_EMAIL) ?? DEFAULT_CONTACT,
+      apiBaseUrl: apiOrigin(clean(env.FORGE_API_BASE_URL) ?? `https://api.${rootDomain}`),
     };
     return {
       file,
@@ -53,7 +62,7 @@ export function environmentFile(app, env) {
   const name = clean(env.FORGE_ENVIRONMENT);
   const environment = {
     production: true,
-    apiBaseUrl: apiBaseUrl.replace(/\/+$/, ''),
+    apiBaseUrl: apiOrigin(apiBaseUrl),
     rootDomain,
     // A Sentry DSN is public by design: it can only submit events.
     ...(sentryDsn ? { sentryDsn } : {}),
