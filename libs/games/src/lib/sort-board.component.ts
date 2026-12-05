@@ -1,0 +1,361 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  OnInit,
+  computed,
+  inject,
+  input,
+  output,
+  signal,
+} from '@angular/core';
+import { SfxService } from '@assurance/sfx';
+import {
+  type CardAsset,
+  type GameResult,
+  type SortBucketsConfig,
+  validateCardGameConfig,
+} from './card-game.model';
+
+/**
+ * Drag-and-drop renderer for `sort_buckets`: cards start in a tray and are dragged
+ * into labelled buckets.
+ *
+ * Dragging is never the only way: selecting a card (click, Enter or Space) and then
+ * a bucket moves it too, which is how keyboard, switch and screen-reader users play.
+ * Scoring matches `AccessibleCardGameComponent` (share of cards in a correct bucket).
+ */
+@Component({
+  selector: 'assurance-sort-board',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    @if (configError()) {
+      <p class="sb__error" role="alert">{{ configError() }}</p>
+    } @else {
+      <section class="sb" [attr.aria-label]="config().title">
+        <h2 class="sb__title">{{ config().title }}</h2>
+        <p class="sb__help">
+          Drag each card into a box. Or select a card, then select the box it belongs in.
+        </p>
+        <p class="sb__status" role="status" aria-live="polite">{{ announce() }}</p>
+
+        <div
+          class="sb__tray"
+          [class.sb__zone--over]="over() === ''"
+          (dragover)="allow($event, '')"
+          (dragleave)="over.set(null)"
+          (drop)="drop($event, '')"
+        >
+          <button
+            type="button"
+            class="sb__zone-btn"
+            [disabled]="!picked() || done()"
+            (click)="place('')"
+          >
+            Cards to sort
+          </button>
+          <ul class="sb__cards" role="list">
+            @for (card of cardsIn(''); track card.id) {
+              <li>
+                <button
+                  type="button"
+                  class="sb__card"
+                  [class.sb__card--picked]="picked() === card.id"
+                  [attr.aria-pressed]="picked() === card.id"
+                  [attr.draggable]="!done()"
+                  [disabled]="done()"
+                  (dragstart)="drag($event, card)"
+                  (click)="pick(card)"
+                >
+                  {{ card.label }}
+                </button>
+              </li>
+            } @empty {
+              <li class="sb__empty">All cards are placed.</li>
+            }
+          </ul>
+        </div>
+
+        <div class="sb__buckets">
+          @for (bucket of config().buckets; track bucket.id) {
+            <div
+              class="sb__bucket"
+              [class.sb__zone--over]="over() === bucket.id"
+              (dragover)="allow($event, bucket.id)"
+              (dragleave)="over.set(null)"
+              (drop)="drop($event, bucket.id)"
+            >
+              <button
+                type="button"
+                class="sb__zone-btn"
+                [disabled]="!picked() || done()"
+                [attr.aria-label]="bucketLabel(bucket.label)"
+                (click)="place(bucket.id)"
+              >
+                {{ bucket.label }}
+              </button>
+              <ul class="sb__cards" role="list">
+                @for (card of cardsIn(bucket.id); track card.id) {
+                  <li>
+                    <button
+                      type="button"
+                      class="sb__card"
+                      [class.sb__card--picked]="picked() === card.id"
+                      [class.sb__card--right]="done() && isRight(card.id)"
+                      [class.sb__card--wrong]="done() && !isRight(card.id)"
+                      [attr.aria-pressed]="picked() === card.id"
+                      [attr.draggable]="!done()"
+                      [disabled]="done()"
+                      (dragstart)="drag($event, card)"
+                      (click)="pick(card)"
+                    >
+                      {{ card.label }}
+                      @if (done()) {
+                        <span class="sb__mark">{{ isRight(card.id) ? '✓' : '✗' }}</span>
+                      }
+                    </button>
+                  </li>
+                }
+              </ul>
+            </div>
+          }
+        </div>
+
+        @if (!done()) {
+          <button type="button" class="sb__action" [disabled]="!allPlaced()" (click)="check()">
+            Check answers
+          </button>
+        } @else {
+          <p class="sb__done">{{ doneMessage() }}</p>
+        }
+      </section>
+    }
+  `,
+  styles: [
+    `
+      .sb__title {
+        margin: 0 0 0.25rem;
+        font-size: 1.125rem;
+      }
+      .sb__help {
+        margin: 0 0 0.25rem;
+        font-size: 0.875rem;
+      }
+      .sb__status {
+        min-height: 1.25rem;
+        margin: 0 0 0.75rem;
+        font-size: 0.875rem;
+        color: var(--assurance-color-text-muted, #6b7280);
+      }
+      .sb__tray,
+      .sb__bucket {
+        border: 2px dashed var(--assurance-border, #9ca3af);
+        border-radius: var(--assurance-radius, 0.5rem);
+        padding: 0.75rem;
+        min-height: 5.5rem;
+      }
+      .sb__zone--over {
+        border-color: var(--assurance-primary, #0b5fff);
+        background: #eff6ff;
+      }
+      .sb__buckets {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+        gap: 0.75rem;
+        margin-top: 0.75rem;
+      }
+      .sb__zone-btn {
+        display: block;
+        width: 100%;
+        min-height: 2.5rem;
+        margin: 0 0 0.5rem;
+        padding: 0.25rem 0.5rem;
+        border: 0;
+        border-radius: var(--assurance-radius, 0.5rem);
+        background: #f3f4f6;
+        color: #111827;
+        font: inherit;
+        font-weight: 700;
+        text-align: left;
+      }
+      .sb__zone-btn:not(:disabled) {
+        background: var(--assurance-primary, #0b5fff);
+        color: #fff;
+        cursor: pointer;
+      }
+      .sb__zone-btn:disabled {
+        opacity: 1;
+      }
+      .sb__cards {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      .sb__card {
+        min-height: 2.75rem;
+        padding: 0 0.875rem;
+        border: 1px solid var(--assurance-border, #d1d5db);
+        border-radius: 999px;
+        background: #fff;
+        color: #111827;
+        font: inherit;
+        cursor: grab;
+      }
+      .sb__card--picked {
+        outline: 3px solid var(--assurance-primary, #0b5fff);
+      }
+      .sb__card--right {
+        background: #ecfdf5;
+        border-color: #10b981;
+      }
+      .sb__card--wrong {
+        background: #fef2f2;
+        border-color: #dc2626;
+      }
+      .sb__card:disabled {
+        cursor: default;
+        opacity: 1;
+      }
+      .sb__mark {
+        margin-left: 0.375rem;
+        font-weight: 700;
+      }
+      .sb__empty {
+        font-size: 0.875rem;
+        color: var(--assurance-color-text-muted, #6b7280);
+      }
+      .sb__action {
+        margin-top: 1rem;
+        min-height: 2.75rem;
+        padding: 0 1.25rem;
+        border: 0;
+        border-radius: var(--assurance-radius, 0.5rem);
+        background: var(--assurance-primary, #0b5fff);
+        color: #fff;
+        font: inherit;
+        cursor: pointer;
+      }
+      .sb__action:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      .sb__done {
+        margin-top: 1rem;
+        font-weight: 600;
+      }
+      .sb__error {
+        color: #b00020;
+      }
+    `,
+  ],
+})
+export class SortBoardComponent implements OnInit {
+  readonly config = input.required<SortBucketsConfig>();
+  readonly completed = output<GameResult>();
+
+  private readonly sfx = inject(SfxService);
+
+  protected readonly configError = signal<string | null>(null);
+  protected readonly announce = signal('');
+  /** cardId -> bucketId; '' is the tray. */
+  protected readonly placement = signal<ReadonlyMap<string, string>>(new Map());
+  protected readonly picked = signal<string | null>(null);
+  /** The zone a card is being dragged over ('' is the tray). */
+  protected readonly over = signal<string | null>(null);
+  protected readonly done = signal(false);
+  protected readonly doneMessage = signal('');
+
+  protected readonly allPlaced = computed(() => {
+    const p = this.placement();
+    return this.config().cards.every((c) => !!p.get(c.id));
+  });
+
+  ngOnInit(): void {
+    const cfg = this.config();
+    const errors = validateCardGameConfig(cfg);
+    if (errors.length > 0) {
+      this.configError.set(errors[0]);
+      return;
+    }
+    this.sfx.preload(['select', 'correct', 'incorrect', 'lesson-complete']);
+    this.placement.set(new Map(cfg.cards.map((c) => [c.id, ''])));
+  }
+
+  protected cardsIn(bucketId: string): CardAsset[] {
+    const p = this.placement();
+    return this.config().cards.filter((c) => (p.get(c.id) ?? '') === bucketId);
+  }
+
+  protected bucketLabel(label: string): string {
+    const card = this.config().cards.find((c) => c.id === this.picked());
+    return card ? `Put ${card.label} in ${label}` : label;
+  }
+
+  protected isRight(cardId: string): boolean {
+    const bucket = this.config().buckets.find((b) => b.id === this.placement().get(cardId));
+    return !!bucket?.correctCardIds.includes(cardId);
+  }
+
+  protected pick(card: CardAsset): void {
+    if (this.done()) return;
+    const same = this.picked() === card.id;
+    this.picked.set(same ? null : card.id);
+    this.sfx.play('select');
+    this.announce.set(same ? '' : `${card.label} selected. Now select a box.`);
+  }
+
+  /** Moves the selected card into a bucket ('' returns it to the tray). */
+  protected place(bucketId: string): void {
+    const cardId = this.picked();
+    if (cardId) this.move(cardId, bucketId);
+  }
+
+  protected drag(event: DragEvent, card: CardAsset): void {
+    event.dataTransfer?.setData('text/plain', card.id);
+    if (event.dataTransfer) event.dataTransfer.effectAllowed = 'move';
+  }
+
+  protected allow(event: DragEvent, bucketId: string): void {
+    if (this.done()) return;
+    event.preventDefault();
+    this.over.set(bucketId);
+  }
+
+  protected drop(event: DragEvent, bucketId: string): void {
+    event.preventDefault();
+    this.over.set(null);
+    const cardId = event.dataTransfer?.getData('text/plain');
+    if (cardId) this.move(cardId, bucketId);
+  }
+
+  private move(cardId: string, bucketId: string): void {
+    const cfg = this.config();
+    const card = cfg.cards.find((c) => c.id === cardId);
+    if (!card || this.done()) return;
+    this.placement.set(new Map(this.placement()).set(card.id, bucketId));
+    this.picked.set(null);
+    const bucket = cfg.buckets.find((b) => b.id === bucketId);
+    const left = cfg.cards.length - cfg.cards.filter((c) => !!this.placement().get(c.id)).length;
+    this.announce.set(
+      `${card.label} ${bucket ? 'placed in ' + bucket.label : 'returned to the tray'}. ` +
+        (left > 0 ? `${left} left.` : 'All placed. Check your answers.'),
+    );
+  }
+
+  protected check(): void {
+    if (this.done() || !this.allPlaced()) return;
+    const cfg = this.config();
+    const total = cfg.cards.length;
+    const correct = cfg.cards.filter((c) => this.isRight(c.id)).length;
+    const score = Math.round((correct / total) * 100);
+    const message = `You placed ${correct} of ${total} correctly: ${score}%.`;
+    this.done.set(true);
+    this.doneMessage.set(message);
+    this.announce.set(message);
+    this.sfx.play(correct === total ? 'lesson-complete' : 'incorrect');
+    this.completed.emit({ kind: 'sort_buckets', totalItems: total, correctCount: correct, score });
+  }
+}

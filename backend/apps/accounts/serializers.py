@@ -6,9 +6,14 @@ from .models import ASSIGNABLE_ROLES, Member
 
 
 class TenantSummarySerializer(serializers.ModelSerializer):
+    # The 6-digit Tenant ID people type to connect the desktop course builder.
+    identityNumber = serializers.CharField(  # noqa: N815
+        source="identity_number", read_only=True, allow_null=True
+    )
+
     class Meta:
         model = Tenant
-        fields = ["id", "name", "status", "branding", "modules"]
+        fields = ["id", "name", "status", "branding", "modules", "identityNumber"]
 
 
 class MemberSerializer(serializers.ModelSerializer):
@@ -41,10 +46,18 @@ class MemberSerializer(serializers.ModelSerializer):
         return str(obj.id)
 
 
+class MeMfaSerializer(serializers.Serializer):
+    enabled = serializers.BooleanField()
+    required = serializers.BooleanField()
+    enrolmentPending = serializers.BooleanField()  # noqa: N815
+    recoveryCodesLeft = serializers.IntegerField()  # noqa: N815
+
+
 class MeSerializer(serializers.Serializer):
     member = MemberSerializer()
     tenant = TenantSummarySerializer(allow_null=True)
     canAuthor = serializers.BooleanField()
+    mfa = MeMfaSerializer()
 
 
 class RoleChangeSerializer(serializers.Serializer):

@@ -5,6 +5,102 @@
         "version": "0.1.0"
     },
     "paths": {
+        "/api/access-review": {
+            "get": {
+                "operationId": "access_review_retrieve",
+                "description": "The access list for the acting tenant (or the platform, for superadmins).",
+                "tags": [
+                    "access-review"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AccessReview"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/access-review/export": {
+            "get": {
+                "operationId": "access_review_export_retrieve",
+                "tags": [
+                    "access-review"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "text/csv": {
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/access-review/sign-off": {
+            "post": {
+                "operationId": "access_review_sign_off_create",
+                "description": "Record that the reviewer checked the list and removed what shouldn't be there.",
+                "tags": [
+                    "access-review"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SignOffRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SignOffRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SignOffRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AccessReview"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/arcade/daily": {
             "get": {
                 "operationId": "arcade_daily_retrieve",
@@ -436,6 +532,145 @@
                 }
             }
         },
+        "/api/audit": {
+            "get": {
+                "operationId": "audit_list",
+                "description": "The audit trail, newest first, a page at a time.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "action",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Action, or a prefix ending in '.'"
+                    },
+                    {
+                        "in": "query",
+                        "name": "actor",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "since",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "ISO date or datetime"
+                    },
+                    {
+                        "in": "query",
+                        "name": "target",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Target id"
+                    },
+                    {
+                        "in": "query",
+                        "name": "until",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "ISO date or datetime"
+                    }
+                ],
+                "tags": [
+                    "audit"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/AuditEntry"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/audit/export": {
+            "get": {
+                "operationId": "audit_export_retrieve",
+                "description": "The filtered audit trail as CSV (at most 50,000 rows).",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "action",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Action, or a prefix ending in '.'"
+                    },
+                    {
+                        "in": "query",
+                        "name": "actor",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "since",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "ISO date or datetime"
+                    },
+                    {
+                        "in": "query",
+                        "name": "target",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Target id"
+                    },
+                    {
+                        "in": "query",
+                        "name": "until",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "ISO date or datetime"
+                    }
+                ],
+                "tags": [
+                    "audit"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "text/csv": {
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/auth/login": {
             "post": {
                 "operationId": "auth_login_create",
@@ -470,7 +705,7 @@
                         "content": {
                             "application/json": {
                                 "schema": {
-                                    "$ref": "#/components/schemas/TokenResponse"
+                                    "$ref": "#/components/schemas/LoginResponse"
                                 }
                             }
                         },
@@ -510,6 +745,232 @@
                 "responses": {
                     "204": {
                         "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/auth/mfa": {
+            "get": {
+                "operationId": "auth_mfa_retrieve",
+                "tags": [
+                    "auth"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MfaStatus"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/auth/mfa/confirm": {
+            "post": {
+                "operationId": "auth_mfa_confirm_create",
+                "description": "Finish enrolment with a code from the app; returns recovery codes (shown once).",
+                "tags": [
+                    "auth"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CodeRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CodeRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CodeRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RecoveryCodes"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/auth/mfa/disable": {
+            "post": {
+                "operationId": "auth_mfa_disable_create",
+                "description": "Turn two-step sign-in off (not allowed for roles that require it).",
+                "tags": [
+                    "auth"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DisableRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DisableRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DisableRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/auth/mfa/recovery-codes": {
+            "post": {
+                "operationId": "auth_mfa_recovery_codes_create",
+                "description": "Replace the recovery codes (needs a current code).",
+                "tags": [
+                    "auth"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CodeRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CodeRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CodeRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RecoveryCodes"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/auth/mfa/setup": {
+            "post": {
+                "operationId": "auth_mfa_setup_create",
+                "description": "Start enrolment: a new secret to add to an authenticator app.",
+                "tags": [
+                    "auth"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MfaSetup"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/auth/mfa/verify": {
+            "post": {
+                "operationId": "auth_mfa_verify_create",
+                "description": "Finish a sign-in with a code from the authenticator app or a recovery code.",
+                "tags": [
+                    "auth"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/MfaVerifyRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/MfaVerifyRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/MfaVerifyRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {}
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TokenResponse"
+                                }
+                            }
+                        },
+                        "description": ""
                     }
                 }
             }
@@ -706,6 +1167,35 @@
                 },
                 "security": [
                     {}
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TokenResponse"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "409": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/auth/sessions/revoke": {
+            "post": {
+                "operationId": "auth_sessions_revoke_create",
+                "description": "Sign out every other device; this session continues on a fresh pair.",
+                "tags": [
+                    "auth"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
                 ],
                 "responses": {
                     "200": {
@@ -925,6 +1415,395 @@
                     },
                     "200": {
                         "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/builder/lessons/{lesson_id}/clips": {
+            "get": {
+                "operationId": "builder_lessons_clips_retrieve",
+                "description": "Every uploaded video clip on a lesson's slides, for the editor.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "lesson_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "builder"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SlideClips"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/builder/lessons/{lesson_id}/clips/{slide_id}": {
+            "put": {
+                "operationId": "builder_lessons_clips_update",
+                "description": "Put an uploaded video on one slide, or take it off.\n\nThe file itself goes through the assets upload first. Unlike the deck, a clip is\nnot versioned: it shows on the published slide as soon as it is set.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "lesson_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "slide_id",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "builder"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SlideClipWriteRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SlideClipWriteRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SlideClipWriteRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SlideClips"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "builder_lessons_clips_destroy",
+                "description": "Put an uploaded video on one slide, or take it off.\n\nThe file itself goes through the assets upload first. Unlike the deck, a clip is\nnot versioned: it shows on the published slide as soon as it is set.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "lesson_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "slide_id",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "builder"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/builder/lessons/{lesson_id}/deck": {
+            "get": {
+                "operationId": "builder_lessons_deck_retrieve",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "lesson_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "builder"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Draft"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "put": {
+                "operationId": "builder_lessons_deck_update",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "lesson_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "builder"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DraftWriteRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DraftWriteRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DraftWriteRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Draft"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/builder/lessons/{lesson_id}/publish": {
+            "post": {
+                "operationId": "builder_lessons_publish_create",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "lesson_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "builder"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PublishRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PublishRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PublishRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Version"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/builder/lessons/{lesson_id}/published": {
+            "get": {
+                "operationId": "builder_lessons_published_retrieve",
+                "description": "The published deck a learner plays. Any member of the tenant who can see the lesson.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "lesson_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "builder"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PublishedDeck"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/builder/lessons/{lesson_id}/versions": {
+            "get": {
+                "operationId": "builder_lessons_versions_list",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "lesson_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "builder"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Version"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/builder/voices": {
+            "get": {
+                "operationId": "builder_voices_list",
+                "description": "The narration voices the voice picker offers. The first is the default.",
+                "tags": [
+                    "builder"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Voice"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
                     }
                 }
             }
@@ -3800,6 +4679,36 @@
                 }
             }
         },
+        "/api/members/{member_id}/mfa/reset": {
+            "post": {
+                "operationId": "members_mfa_reset_create",
+                "description": "Staff clear a member's authenticator (lost phone). Signs them out everywhere.\n\nTenant admins reset members of their tenant; only a superadmin may reset another\ntenant admin, so one admin can't strip a peer's second factor.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "member_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "members"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
         "/api/members/{member_id}/pin": {
             "post": {
                 "operationId": "members_pin_create",
@@ -4890,6 +5799,56 @@
                 }
             }
         },
+        "/api/programs/invites/{invite_id}": {
+            "post": {
+                "operationId": "programs_invites_create",
+                "description": "An academy learner accepts or declines a company's offer of a seat.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "invite_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "programs"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SeatInviteAnswerRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SeatInviteAnswerRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SeatInviteAnswerRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
         "/api/programs/mine": {
             "get": {
                 "operationId": "programs_mine_retrieve",
@@ -5061,50 +6020,6 @@
                             "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/AttendeeResult"
-                                }
-                            }
-                        },
-                        "description": ""
-                    }
-                }
-            }
-        },
-        "/api/public/leads": {
-            "post": {
-                "operationId": "public_leads_create",
-                "description": "Someone asks about Forge for their team. Stored here, then synced to the CRM.",
-                "tags": [
-                    "public"
-                ],
-                "requestBody": {
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/LeadRequest"
-                            }
-                        },
-                        "application/x-www-form-urlencoded": {
-                            "schema": {
-                                "$ref": "#/components/schemas/LeadRequest"
-                            }
-                        },
-                        "multipart/form-data": {
-                            "schema": {
-                                "$ref": "#/components/schemas/LeadRequest"
-                            }
-                        }
-                    },
-                    "required": true
-                },
-                "security": [
-                    {}
-                ],
-                "responses": {
-                    "201": {
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/LeadResult"
                                 }
                             }
                         },
@@ -6421,6 +7336,40 @@
                 }
             }
         },
+        "/api/tenant/lookup": {
+            "get": {
+                "operationId": "tenant_lookup_retrieve",
+                "description": "Find an organization by its 6-digit Tenant ID (`?number=482917`).\n\nThe desktop course builder calls this when someone types their Tenant ID, to show\nthe organization's name and logo before sending them to its sign-in page. Public,\nlike the branding endpoint, and returns the same three fields plus the tenant's\nsubdomain id. Rate-limited per address so the numbers can't be walked.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "number",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "tenant"
+                ],
+                "security": [
+                    {}
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TenantLookup"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/tenants": {
             "get": {
                 "operationId": "tenants_list",
@@ -6607,6 +7556,77 @@
     },
     "components": {
         "schemas": {
+            "AccessReview": {
+                "type": "object",
+                "properties": {
+                    "members": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/AccessReviewRow"
+                        }
+                    },
+                    "lastReview": {
+                        "type": "object",
+                        "additionalProperties": {},
+                        "nullable": true
+                    }
+                },
+                "required": [
+                    "lastReview",
+                    "members"
+                ]
+            },
+            "AccessReviewRow": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "tenant": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "email": {
+                        "type": "string"
+                    },
+                    "username": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "role": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string"
+                    },
+                    "mfa": {
+                        "type": "boolean"
+                    },
+                    "lastSignIn": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    },
+                    "created": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                },
+                "required": [
+                    "created",
+                    "email",
+                    "id",
+                    "lastSignIn",
+                    "mfa",
+                    "name",
+                    "role",
+                    "status",
+                    "tenant",
+                    "username"
+                ]
+            },
             "ActionEnum": {
                 "enum": [
                     "mute",
@@ -7303,13 +8323,13 @@
                     "pin": {
                         "type": "string"
                     },
-                    "inviteLink": {
-                        "type": "string"
+                    "invited": {
+                        "type": "boolean"
+                    },
+                    "pendingConsent": {
+                        "type": "boolean"
                     }
-                },
-                "required": [
-                    "member"
-                ]
+                }
             },
             "AuLaunch": {
                 "type": "object",
@@ -7409,6 +8429,67 @@
                     "success",
                     "terminated",
                     "verdict"
+                ]
+            },
+            "AuditEntry": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "at": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "action": {
+                        "type": "string"
+                    },
+                    "tenant": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "actor": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "actorLabel": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "targetType": {
+                        "type": "string"
+                    },
+                    "targetId": {
+                        "type": "string"
+                    },
+                    "details": {
+                        "type": "object",
+                        "additionalProperties": {}
+                    },
+                    "ip": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "userAgent": {
+                        "type": "string"
+                    },
+                    "requestId": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "action",
+                    "actor",
+                    "actorLabel",
+                    "at",
+                    "details",
+                    "id",
+                    "ip",
+                    "requestId",
+                    "targetId",
+                    "targetType",
+                    "tenant",
+                    "userAgent"
                 ]
             },
             "Award": {
@@ -7963,6 +9044,19 @@
                 "type": "string",
                 "description": "* `open` - Open\n* `reviewed` - Reviewed"
             },
+            "CodeRequest": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 32
+                    }
+                },
+                "required": [
+                    "code"
+                ]
+            },
             "Cohort": {
                 "type": "object",
                 "properties": {
@@ -8211,10 +9305,11 @@
                     "cmi5",
                     "quiz",
                     "game",
-                    "unity"
+                    "unity",
+                    "slides"
                 ],
                 "type": "string",
-                "description": "* `video` - video\n* `scorm` - scorm\n* `cmi5` - cmi5\n* `quiz` - quiz\n* `game` - game\n* `unity` - unity"
+                "description": "* `video` - video\n* `scorm` - scorm\n* `cmi5` - cmi5\n* `quiz` - quiz\n* `game` - game\n* `unity` - unity\n* `slides` - slides"
             },
             "Course": {
                 "type": "object",
@@ -8522,6 +9617,24 @@
                     "totalXp"
                 ]
             },
+            "DisableRequest": {
+                "type": "object",
+                "properties": {
+                    "password": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "code": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 32
+                    }
+                },
+                "required": [
+                    "code",
+                    "password"
+                ]
+            },
             "Dispatch": {
                 "type": "object",
                 "properties": {
@@ -8646,6 +9759,56 @@
                     "lmsOrigins",
                     "progressPct",
                     "scorePct"
+                ]
+            },
+            "Draft": {
+                "type": "object",
+                "properties": {
+                    "lessonId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "deck": {},
+                    "revision": {
+                        "type": "integer",
+                        "description": "0 until the first save."
+                    },
+                    "publishedVersion": {
+                        "type": "integer",
+                        "nullable": true
+                    },
+                    "issues": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Issue"
+                        }
+                    },
+                    "stats": {
+                        "$ref": "#/components/schemas/Stats"
+                    }
+                },
+                "required": [
+                    "deck",
+                    "issues",
+                    "lessonId",
+                    "publishedVersion",
+                    "revision",
+                    "stats"
+                ]
+            },
+            "DraftWriteRequest": {
+                "type": "object",
+                "properties": {
+                    "deck": {},
+                    "revision": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "description": "The revision this edit is based on; 0 for a new deck."
+                    }
+                },
+                "required": [
+                    "deck",
+                    "revision"
                 ]
             },
             "EngineEnum": {
@@ -9029,6 +10192,14 @@
                     "title"
                 ]
             },
+            "GenderEnum": {
+                "enum": [
+                    "female",
+                    "male"
+                ],
+                "type": "string",
+                "description": "* `female` - female\n* `male` - male"
+            },
             "HandRequest": {
                 "type": "object",
                 "properties": {
@@ -9189,6 +10360,42 @@
                     "member"
                 ]
             },
+            "Issue": {
+                "type": "object",
+                "properties": {
+                    "severity": {
+                        "$ref": "#/components/schemas/SeverityEnum"
+                    },
+                    "code": {
+                        "type": "string"
+                    },
+                    "message": {
+                        "type": "string"
+                    },
+                    "slideId": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "blockId": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "words": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "For `spelling`: words to underline."
+                    }
+                },
+                "required": [
+                    "blockId",
+                    "code",
+                    "message",
+                    "severity",
+                    "slideId"
+                ]
+            },
             "Join": {
                 "type": "object",
                 "properties": {
@@ -9277,76 +10484,6 @@
                     "id",
                     "origin",
                     "url"
-                ]
-            },
-            "LeadRequest": {
-                "type": "object",
-                "properties": {
-                    "name": {
-                        "type": "string",
-                        "minLength": 1,
-                        "maxLength": 200
-                    },
-                    "email": {
-                        "type": "string",
-                        "format": "email",
-                        "minLength": 1
-                    },
-                    "company": {
-                        "type": "string",
-                        "minLength": 1,
-                        "maxLength": 200
-                    },
-                    "phone": {
-                        "type": "string",
-                        "default": "",
-                        "maxLength": 40
-                    },
-                    "teamSize": {
-                        "default": "",
-                        "oneOf": [
-                            {
-                                "$ref": "#/components/schemas/TeamSizeEnum"
-                            },
-                            {
-                                "$ref": "#/components/schemas/BlankEnum"
-                            }
-                        ]
-                    },
-                    "message": {
-                        "type": "string",
-                        "default": "",
-                        "maxLength": 2000
-                    },
-                    "interest": {
-                        "type": "string",
-                        "default": "",
-                        "maxLength": 200
-                    },
-                    "marketingOptIn": {
-                        "type": "boolean",
-                        "default": false
-                    },
-                    "website": {
-                        "type": "string",
-                        "default": ""
-                    }
-                },
-                "required": [
-                    "company",
-                    "email",
-                    "name"
-                ]
-            },
-            "LeadResult": {
-                "type": "object",
-                "properties": {
-                    "received": {
-                        "type": "boolean"
-                    }
-                },
-                "required": [
-                    "received"
                 ]
             },
             "LessonDetail": {
@@ -9756,6 +10893,27 @@
                     "password"
                 ]
             },
+            "LoginResponse": {
+                "type": "object",
+                "description": "Tokens, or (for members with an authenticator) a challenge for `auth/mfa/verify`.",
+                "properties": {
+                    "access": {
+                        "type": "string"
+                    },
+                    "expiresIn": {
+                        "type": "integer"
+                    },
+                    "refresh": {
+                        "type": "string"
+                    },
+                    "mfaRequired": {
+                        "type": "boolean"
+                    },
+                    "challenge": {
+                        "type": "string"
+                    }
+                }
+            },
             "MatchingColumns": {
                 "type": "object",
                 "properties": {
@@ -9793,12 +10951,39 @@
                     },
                     "canAuthor": {
                         "type": "boolean"
+                    },
+                    "mfa": {
+                        "$ref": "#/components/schemas/MeMfa"
                     }
                 },
                 "required": [
                     "canAuthor",
                     "member",
+                    "mfa",
                     "tenant"
+                ]
+            },
+            "MeMfa": {
+                "type": "object",
+                "properties": {
+                    "enabled": {
+                        "type": "boolean"
+                    },
+                    "required": {
+                        "type": "boolean"
+                    },
+                    "enrolmentPending": {
+                        "type": "boolean"
+                    },
+                    "recoveryCodesLeft": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "enabled",
+                    "enrolmentPending",
+                    "recoveryCodesLeft",
+                    "required"
                 ]
             },
             "Member": {
@@ -9938,6 +11123,74 @@
                 "type": "string",
                 "description": "* `active` - active\n* `deactivated` - deactivated"
             },
+            "MfaSetup": {
+                "type": "object",
+                "properties": {
+                    "secret": {
+                        "type": "string"
+                    },
+                    "otpauthUri": {
+                        "type": "string"
+                    },
+                    "qrSvg": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "otpauthUri",
+                    "qrSvg",
+                    "secret"
+                ]
+            },
+            "MfaStatus": {
+                "type": "object",
+                "properties": {
+                    "enabled": {
+                        "type": "boolean"
+                    },
+                    "required": {
+                        "type": "boolean"
+                    },
+                    "enrolmentPending": {
+                        "type": "boolean"
+                    },
+                    "recoveryCodesLeft": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "enabled",
+                    "enrolmentPending",
+                    "recoveryCodesLeft",
+                    "required"
+                ]
+            },
+            "MfaVerifyRequest": {
+                "type": "object",
+                "properties": {
+                    "challenge": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "code": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 32
+                    },
+                    "client": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/ClientEnum"
+                            }
+                        ],
+                        "default": "web"
+                    }
+                },
+                "required": [
+                    "challenge",
+                    "code"
+                ]
+            },
             "ModeEnum": {
                 "enum": [
                     "graded",
@@ -10064,10 +11317,11 @@
                     "arcade",
                     "games",
                     "ai_coach",
+                    "course_builder",
                     "practical"
                 ],
                 "type": "string",
-                "description": "* `courses` - courses\n* `virtual_classroom` - virtual_classroom\n* `gamification` - gamification\n* `arcade` - arcade\n* `games` - games\n* `ai_coach` - ai_coach\n* `practical` - practical"
+                "description": "* `courses` - courses\n* `virtual_classroom` - virtual_classroom\n* `gamification` - gamification\n* `arcade` - arcade\n* `games` - games\n* `ai_coach` - ai_coach\n* `course_builder` - course_builder\n* `practical` - practical"
             },
             "MyCrew": {
                 "type": "object",
@@ -11259,6 +12513,11 @@
                         "type": "string",
                         "readOnly": true
                     },
+                    "identityNumber": {
+                        "type": "string",
+                        "readOnly": true,
+                        "nullable": true
+                    },
                     "name": {
                         "type": "string",
                         "readOnly": true
@@ -11299,6 +12558,7 @@
                     "createdAt",
                     "customDomain",
                     "id",
+                    "identityNumber",
                     "inviteLink",
                     "modules",
                     "name",
@@ -11454,10 +12714,6 @@
                         "type": "boolean",
                         "default": true
                     },
-                    "marketingOptIn": {
-                        "type": "boolean",
-                        "default": false
-                    },
                     "displayName": {
                         "type": "string",
                         "minLength": 1,
@@ -11481,6 +12737,18 @@
                     "password"
                 ]
             },
+            "PublishRequest": {
+                "type": "object",
+                "properties": {
+                    "revision": {
+                        "type": "integer",
+                        "minimum": 1
+                    }
+                },
+                "required": [
+                    "revision"
+                ]
+            },
             "PublishStatusEnum": {
                 "enum": [
                     "draft",
@@ -11489,6 +12757,40 @@
                 ],
                 "type": "string",
                 "description": "* `draft` - Draft\n* `published` - Published\n* `archived` - Archived"
+            },
+            "PublishedDeck": {
+                "type": "object",
+                "properties": {
+                    "lessonId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "version": {
+                        "type": "integer"
+                    },
+                    "deck": {},
+                    "narration": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "string"
+                        },
+                        "description": "Recorded narration by slide id: an `asset:<uuid>` audio ref."
+                    },
+                    "clips": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "string"
+                        },
+                        "description": "Stored video clip by slide id (`asset:<uuid>`), shown in place of the slide's picture."
+                    }
+                },
+                "required": [
+                    "clips",
+                    "deck",
+                    "lessonId",
+                    "narration",
+                    "version"
+                ]
             },
             "QuestionRequest": {
                 "type": "object",
@@ -11654,6 +12956,20 @@
                 "type": "string",
                 "description": "* `inactive` - inactive\n* `overdue` - overdue\n* `behind` - behind\n* `low_scores` - low_scores\n* `missed_sessions` - missed_sessions"
             },
+            "RecoveryCodes": {
+                "type": "object",
+                "properties": {
+                    "recoveryCodes": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "required": [
+                    "recoveryCodes"
+                ]
+            },
             "Reference": {
                 "type": "object",
                 "properties": {
@@ -11734,10 +13050,6 @@
                     "attending": {
                         "type": "boolean",
                         "default": true
-                    },
-                    "marketingOptIn": {
-                        "type": "boolean",
-                        "default": false
                     }
                 },
                 "required": [
@@ -12156,6 +13468,17 @@
                 "type": "string",
                 "description": "* `1.2` - 1.2\n* `2004` - 2004"
             },
+            "SeatInviteAnswerRequest": {
+                "type": "object",
+                "properties": {
+                    "accept": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "accept"
+                ]
+            },
             "Section": {
                 "type": "object",
                 "properties": {
@@ -12322,6 +13645,14 @@
                     "showName"
                 ]
             },
+            "SeverityEnum": {
+                "enum": [
+                    "blocker",
+                    "warning"
+                ],
+                "type": "string",
+                "description": "* `blocker` - blocker\n* `warning` - warning"
+            },
             "ShareRequest": {
                 "type": "object",
                 "properties": {
@@ -12353,6 +13684,15 @@
                 "required": [
                     "created"
                 ]
+            },
+            "SignOffRequest": {
+                "type": "object",
+                "properties": {
+                    "notes": {
+                        "type": "string",
+                        "maxLength": 4000
+                    }
+                }
             },
             "SignedCredential": {
                 "type": "object",
@@ -12445,6 +13785,35 @@
                     "name",
                     "note",
                     "result"
+                ]
+            },
+            "SlideClipWriteRequest": {
+                "type": "object",
+                "properties": {
+                    "assetRef": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "`asset:<uuid>` of a video uploaded through the assets API.",
+                        "maxLength": 64
+                    }
+                },
+                "required": [
+                    "assetRef"
+                ]
+            },
+            "SlideClips": {
+                "type": "object",
+                "properties": {
+                    "clips": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "string"
+                        },
+                        "description": "Uploaded video clip by slide id: an `asset:<uuid>` ref."
+                    }
+                },
+                "required": [
+                    "clips"
                 ]
             },
             "Source": {
@@ -12628,16 +13997,48 @@
                     "next_attempt_at"
                 ]
             },
-            "TeamSizeEnum": {
-                "enum": [
-                    "1-10",
-                    "11-50",
-                    "51-200",
-                    "201-1000",
-                    "1000+"
-                ],
-                "type": "string",
-                "description": "* `1-10` - Up To 10\n* `11-50` - Up To 50\n* `51-200` - Up To 200\n* `201-1000` - Up To 1000\n* `1000+` - Over 1000"
+            "Stats": {
+                "type": "object",
+                "properties": {
+                    "slides": {
+                        "type": "integer"
+                    },
+                    "visibleSlides": {
+                        "type": "integer"
+                    },
+                    "words": {
+                        "type": "integer"
+                    },
+                    "narrationChars": {
+                        "type": "integer"
+                    },
+                    "narratedSlides": {
+                        "type": "integer"
+                    },
+                    "questions": {
+                        "type": "integer"
+                    },
+                    "videos": {
+                        "type": "integer"
+                    },
+                    "pictures": {
+                        "type": "integer"
+                    },
+                    "estimatedMinutes": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "estimatedMinutes",
+                    "narratedSlides",
+                    "narrationChars",
+                    "pictures",
+                    "questions",
+                    "slides",
+                    "videos",
+                    "visibleSlides",
+                    "words"
+                ]
             },
             "Tenant": {
                 "type": "object",
@@ -12645,6 +14046,11 @@
                     "id": {
                         "type": "string",
                         "readOnly": true
+                    },
+                    "identityNumber": {
+                        "type": "string",
+                        "readOnly": true,
+                        "nullable": true
                     },
                     "name": {
                         "type": "string",
@@ -12683,6 +14089,7 @@
                     "createdAt",
                     "customDomain",
                     "id",
+                    "identityNumber",
                     "modules",
                     "name",
                     "plan",
@@ -12731,6 +14138,32 @@
                     "plan",
                     "status",
                     "tenantId"
+                ]
+            },
+            "TenantLookup": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "identityNumber": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "name": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "branding": {
+                        "readOnly": true
+                    }
+                },
+                "required": [
+                    "branding",
+                    "id",
+                    "identityNumber",
+                    "name"
                 ]
             },
             "TenantModule": {
@@ -12782,11 +14215,17 @@
                         "$ref": "#/components/schemas/TenantStatusEnum"
                     },
                     "branding": {},
-                    "modules": {}
+                    "modules": {},
+                    "identityNumber": {
+                        "type": "string",
+                        "readOnly": true,
+                        "nullable": true
+                    }
                 },
                 "required": [
                     "branding",
                     "id",
+                    "identityNumber",
                     "modules",
                     "name",
                     "status"
@@ -12855,6 +14294,63 @@
                     "credential",
                     "reason",
                     "valid"
+                ]
+            },
+            "Version": {
+                "type": "object",
+                "properties": {
+                    "number": {
+                        "type": "integer"
+                    },
+                    "sha256": {
+                        "type": "string"
+                    },
+                    "publishedAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "publishedBy": {
+                        "type": "string",
+                        "nullable": true
+                    }
+                },
+                "required": [
+                    "number",
+                    "publishedAt",
+                    "publishedBy",
+                    "sha256"
+                ]
+            },
+            "Voice": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "gender": {
+                        "$ref": "#/components/schemas/GenderEnum"
+                    },
+                    "language": {
+                        "type": "string"
+                    },
+                    "lang": {
+                        "type": "string",
+                        "description": "BCP 47 language tag."
+                    },
+                    "style": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "gender",
+                    "id",
+                    "lang",
+                    "language",
+                    "name",
+                    "style"
                 ]
             },
             "WaiveRequest": {

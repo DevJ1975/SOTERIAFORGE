@@ -17,8 +17,11 @@
 
 - `@assurance/ui` provides `provideObservability(sink?)`: a custom Angular
   `ErrorHandler` that forwards uncaught errors + telemetry events to a pluggable
-  `TelemetrySink` (default: console). Apps swap in a **Sentry** sink at deployment by providing a `TelemetrySink` implementation —
-  the app code never changes.
+  `TelemetrySink` (default: console). The learner, admin and superadmin apps use
+  `SentryTelemetrySink` (libs/ui, no SDK dependency) when the build sets
+  `FORGE_SENTRY_DSN` (a Railway service variable on each frontend; the DSN is public
+  by design). Events carry the error, page path, app tag and `FORGE_ENVIRONMENT`;
+  no user, email, cookie or query string. At most 20 distinct errors per page load.
 - **Web Vitals**: SSR + incremental hydration (storefront) and route-level
   `@defer` for heavy widgets (players/games) keep LCP/TBT low; build budgets fail
   CI on regressions.

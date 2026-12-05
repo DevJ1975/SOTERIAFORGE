@@ -65,6 +65,15 @@ function makeDefaultConfig(kind: CardGameConfig['kind'], title: string): CardGam
           },
         ],
       };
+    // Not offered in the list below: it needs a picture, which the course loader sets.
+    case 'inspect_hotspots':
+      return {
+        kind: 'inspect_hotspots',
+        title,
+        imageUrl: '',
+        imageAlt: '',
+        spots: [],
+      };
   }
 }
 

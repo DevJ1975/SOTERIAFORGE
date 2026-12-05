@@ -13,5 +13,15 @@ export const appRoutes: Routes = [
     path: 'contact',
     loadComponent: () => import('./pages/contact.component').then((m) => m.ContactComponent),
   },
+  {
+    path: 'privacy',
+    data: { doc: 'privacy' },
+    loadComponent: () => import('./pages/legal.component').then((m) => m.LegalComponent),
+  },
+  {
+    path: 'terms',
+    data: { doc: 'terms' },
+    loadComponent: () => import('./pages/legal.component').then((m) => m.LegalComponent),
+  },
   { path: '**', redirectTo: '' },
 ];

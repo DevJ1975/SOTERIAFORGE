@@ -1,5 +1,7 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { AuthService, formatTenantId } from '@assurance/auth';
+import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
 
 interface AdminSection {
@@ -11,11 +13,33 @@ interface AdminSection {
 @Component({
   selector: 'assurance-admin-dashboard',
   standalone: true,
-  imports: [CardModule, RouterLink],
+  imports: [ButtonModule, CardModule, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="admin-dash">
       <h1>Admin Console</h1>
+      @if (tenantId(); as id) {
+        <div class="admin-dash__tenant-id" data-testid="tenant-id">
+          <div>
+            <p class="admin-dash__tenant-id-label">Your Tenant ID</p>
+            <p class="admin-dash__tenant-id-number">{{ id }}</p>
+            <p class="admin-dash__tenant-id-help">
+              Course builders type this number to connect the Soteria Forge desktop app to
+              {{ tenantName() }}. It is not a password: they still sign in with their own account.
+            </p>
+          </div>
+          <p-button
+            [label]="copied() ? 'Copied' : 'Copy'"
+            [icon]="copied() ? 'pi pi-check' : 'pi pi-copy'"
+            severity="secondary"
+            [attr.aria-label]="'Copy Tenant ID ' + id"
+            (onClick)="copy()"
+          />
+          <span class="admin-dash__sr-only" aria-live="polite">{{
+            copied() ? 'Tenant ID copied' : ''
+          }}</span>
+        </div>
+      }
       <div class="admin-dash__grid">
         @for (section of sections(); track section.title) {
           @if (section.link) {
@@ -40,6 +64,39 @@ interface AdminSection {
         margin: 2rem auto;
         padding: 0 1rem;
       }
+      .admin-dash__tenant-id {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-top: 1rem;
+        padding: 1rem 1.25rem;
+        border: 1px solid var(--p-content-border-color, #e6e1d8);
+        border-radius: 0.75rem;
+      }
+      .admin-dash__tenant-id p {
+        margin: 0;
+      }
+      .admin-dash__tenant-id-label {
+        font-weight: 600;
+      }
+      .admin-dash__tenant-id-number {
+        font-size: 2rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        font-variant-numeric: tabular-nums;
+      }
+      .admin-dash__tenant-id-help {
+        max-width: 40rem;
+      }
+      .admin-dash__sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
       .admin-dash__grid {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
@@ -58,6 +115,28 @@ interface AdminSection {
   ],
 })
 export class AdminDashboardComponent {
+  private readonly auth = inject(AuthService);
+  /** "482 917", or '' when the acting tenant has none (the library). */
+  protected readonly tenantId = computed(() =>
+    formatTenantId(this.auth.me()?.tenant?.identityNumber),
+  );
+  protected readonly tenantName = computed(
+    () => this.auth.me()?.tenant?.name ?? 'your organization',
+  );
+  protected readonly copied = signal(false);
+
+  protected async copy(): Promise<void> {
+    const number = this.auth.me()?.tenant?.identityNumber;
+    if (!number) return;
+    try {
+      await navigator.clipboard.writeText(number);
+      this.copied.set(true);
+      setTimeout(() => this.copied.set(false), 2000);
+    } catch {
+      this.copied.set(false);
+    }
+  }
+
   protected readonly sections = signal<AdminSection[]>([
     {
       title: 'Members',
@@ -130,6 +209,21 @@ export class AdminDashboardComponent {
       title: 'Reports',
       description: 'Export completion, compliance, and usage reports (Phase 1+).',
       link: '/reports',
+    },
+    {
+      title: 'Audit log',
+      description: 'Review sign-ins, role changes and other sensitive actions, and export them.',
+      link: '/audit',
+    },
+    {
+      title: 'Access review',
+      description: 'Check who holds staff and admin rights each quarter, and sign it off.',
+      link: '/access-review',
+    },
+    {
+      title: 'Security',
+      description: 'Two-step sign-in and your active sessions.',
+      link: '/security',
     },
   ]);
 }

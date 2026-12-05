@@ -191,6 +191,12 @@ class AttendeeSerializer(serializers.Serializer):
 
 
 class AttendeeResultSerializer(serializers.Serializer):
-    member = MemberSerializer()
+    member = MemberSerializer(required=False)
     pin = serializers.CharField(required=False)
-    inviteLink = serializers.CharField(required=False)
+    invited = serializers.BooleanField(required=False)
+    # The email already has an academy account: they're asked, and seated if they accept.
+    pendingConsent = serializers.BooleanField(required=False)
+
+
+class SeatInviteAnswerSerializer(serializers.Serializer):
+    accept = serializers.BooleanField()

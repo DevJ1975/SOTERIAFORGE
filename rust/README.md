@@ -11,6 +11,32 @@ the log with this same code and records the score it computes. See
 | `forge-sim-ffi` | C ABI (`forge_sim_replay`, `forge_sim_free`) | Unity, through P/Invoke     |
 | `forge-sim-py`  | Python module `forge_sim` (PyO3)             | Django, `apps/games/sim.py` |
 
+## forge-deck: course builder slide rules
+
+The format of a course builder slide deck (a `slides` lesson), its limits, and the
+publish checklist. The editor runs it as WebAssembly while the author works; Django
+runs the same code before it stores a draft (`normalize`) and before it publishes
+(`check`), so the two can never disagree. Video links must be Vimeo (YouTube plays,
+with a warning); pictures are `asset:<uuid>` references. Each slide can have a
+transition (`fade`, `slide`, `zoom`, `wipe`) and a background (a `#RRGGBB` colour or
+a picture, dimmed by default). Narration voices come from the catalog in
+`forge-deck/src/voices.rs` (Kokoro built-in voices, or `eleven:<id>` for a tenant's
+own ElevenLabs voice). The checklist includes an American English spell check
+(SCOWL dictionary in `forge-deck/dict/`, see its licence file; `spellbook`, MPL-2.0)
+that knows common safety terms and accepts a tenant's own words. Any change to the JSON
+format bumps `FORMAT_VERSION`.
+
+| Crate             | What it is                                   | Used by                        |
+| ----------------- | -------------------------------------------- | ------------------------------ |
+| `forge-deck`      | Deck format, validation, checklist, stats    | The two crates below           |
+| `forge-deck-py`   | Python module `forge_deck` (PyO3)            | Django, `apps/builder/deck.py` |
+| `forge-deck-wasm` | `normalize`, `check`, `stats` (wasm-bindgen) | The course builder editor      |
+
+Build the Python module for local tests:
+`uvx maturin build --release -m forge-deck-py/Cargo.toml -i ../backend/.venv/bin/python`
+then `uv pip install` the wheel. Without it the builder API answers 503 and its tests
+are skipped. Like `forge_sim`, it is not in the API image yet.
+
 ## What it does today
 
 Rules version 2. Two scenario formats:
@@ -76,8 +102,18 @@ A replay must give the same answer on a phone, in a browser and on the server.
 - **Not in the API image.** CI builds the Linux wheel on every run and the backend job
   tests against it. Pushing a tag `forge-sim-v<version>` (matching `rust/Cargo.toml`)
   publishes the wheel and its SHA-256 as a GitHub release. Still to do after the first
-  release: have `backend/Dockerfile` download that wheel, check the hash and install it.
+  release: superseded. The API image now installs the wheels pinned in
+  `backend/rust-wheels.lock` (see "Shipping the wheels" below).
 - **Unity builds.** The C ABI is tested from Rust only. Building it for iOS
   (`aarch64-apple-ios`, static), Android (`aarch64-linux-android`) and WebGL is the
   Phase 0 spike.
 - **Old rules versions.** Only the current `RULES_VERSION` can be replayed.
+
+## Shipping the wheels
+
+The API image installs `forge_sim` and `forge_deck` from a GitHub release, pinned by
+SHA-256 in `backend/rust-wheels.lock` (`backend/install_rust_wheels.py`). To ship a
+change to either crate: bump `version` in `rust/Cargo.toml`, merge, then create a
+release with the tag `rust-wheels-v<version>` on GitHub's Releases page (or push the
+tag). The `rust wheels release` workflow attaches both wheels and `SHA256SUMS`; copy
+those lines into the lock in a pull request.

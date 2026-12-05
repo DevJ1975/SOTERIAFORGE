@@ -3,7 +3,13 @@ import uuid
 from django.db import models
 
 ENGINES = ["phaser", "pixi", "rive"]
-CARD_GAME_KINDS = ["flip_reveal", "match_pairs", "sort_buckets", "scenario_cards"]
+CARD_GAME_KINDS = [
+    "flip_reveal",
+    "match_pairs",
+    "sort_buckets",
+    "scenario_cards",
+    "inspect_hotspots",
+]
 
 
 class Game(models.Model):

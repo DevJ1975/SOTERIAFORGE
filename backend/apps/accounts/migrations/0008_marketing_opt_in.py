@@ -6,7 +6,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ("accounts", "0005_pin_sign_in"),
+        ("accounts", "0007_session_started_at"),
     ]
 
     operations = [

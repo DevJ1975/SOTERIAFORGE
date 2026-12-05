@@ -15,20 +15,36 @@ Implemented as server-authoritative API endpoints (audit-logged):
 
 **Export** returns the subject's member profile (including the PIN sign-in username
 and whether a PIN is set, never the PIN), enrollments, lesson progress,
-knowledge-check answers, quiz attempts, XP, activity days, crews, and public-program
-sign-ups (company name, phone, seats) and class seats as JSON. It does
-not yet include coach exchanges, practical evaluations, badge awards, Engage
-attendance/responses/huddle notes, xAPI/cmi5 statements, or audit entries about the
-member.
+knowledge-check answers, quiz attempts, XP, activity days, crews, public-program
+sign-ups (company name, phone, seats), class seats and seat invites from companies, badge awards, practical
+evaluations where they were the operator (skills, result, notes, evaluator name),
+live-class attendance and answers, their coach questions and answers, and the AI apps
+connected through MCP, as JSON. It does not include Engage huddle notes (shared crew
+text, not attributable to one person), xAPI/cmi5 statements, or audit entries about the
+member; those are provided on request from the database.
 
 **Erasure** replaces the email and display name, clears the password, the PIN-sign-in
 username and PIN hash, and the phone number on their public-program sign-ups,
-deactivates the account, revokes refresh and one-time tokens, and blanks free-text knowledge-check and
-quiz responses. Non-identifying aggregates (XP, completion counts) are kept for tenant
-analytics. It does not yet remove: the MCP shadow `auth.User` (which holds the email),
-OAuth grants/tokens, coach exchanges, practical-evaluation notes, Engage huddle notes,
-attendance and responses, xAPI/cmi5 statements (pseudonymous by member ID), bucket
-files the member uploaded, or copies in backups and at processors.
+deactivates the account, revokes refresh and one-time tokens, blanks free-text
+knowledge-check and quiz responses, deletes their coach questions and answers, and
+deletes their MCP shadow `auth.User` rows, which also deletes their OAuth grants and
+access and refresh tokens. Non-identifying aggregates (XP, completion counts) are kept
+for tenant analytics.
+
+Kept on purpose:
+
+- **Practical evaluations** (forklift operator certifications) are records the
+  employer must keep under OSHA 29 CFR 1910.178(l)(6). They are kept and tied to the
+  now-anonymous member, under the legal-obligation exception.
+- **Live-class attendance and answers** are kept as training records, linked only to
+  the anonymous member.
+- **Engage huddle notes** are shared crew text; they are not removed.
+- **xAPI/cmi5 statements** are pseudonymous (member ID, no name or email) and kept.
+- **Bucket files** are course content uploaded by staff, not learner data.
+- **Backups** keep erased data until they expire; processors delete per their terms.
+
+Coach rows are found by an HMAC of `DJANGO_SECRET_KEY`. Rotating that key orphans
+older rows from erasure until `purge_coach_log` removes them.
 
 > Erasure is irreversible and requires `confirm: true`. Per the working
 > agreement, destructive operations are never run without explicit confirmation.
@@ -41,7 +57,9 @@ files the member uploaded, or copies in backups and at processors.
 - **Public-program sign-ups** (`apps/programs` `Registration`, in the platform's
   `academy` tenant) store the contact's company name and phone number. Company
   coordinators can create learner accounts for their employees, by email invite or
-  by username and PIN.
+  by username and PIN. When the email already has an academy account, the person is
+  asked first (`SeatInvite`) and seated only if they accept; the coordinator sees
+  nothing about that account until then. Coordinators never see invite links.
 
 ## Personal data sent to GoHighLevel (CRM)
 
@@ -64,22 +82,24 @@ from the learning record is sent, and employer tenants' members never are.
 The coach **stores** each question and answer (`apps/coach` `Exchange`) for
 `COACH_LOG_RETENTION_DAYS` (default 90). The learner is stored as an HMAC pseudonym,
 and emails, SSNs and phone numbers are redacted from the text before it is saved.
-`manage.py purge_coach_log` deletes expired rows; it is **not yet scheduled** in any
-environment.
+`manage.py purge_coach_log` deletes expired rows; the daily `retention` cron
+(`manage.py purge_expired`, `.railway/railway.ts`) runs it.
 
 ## Data retention
 
-- Coach exchanges: 90 days via `purge_coach_log` (manual run until scheduled).
-- Everything else — xAPI statements, audit log, Engage attendance/responses/notes,
-  Django sessions and expired OAuth tokens — currently has **no retention limit and
-  no purge job**. The audit log cannot be purged by the application role at all.
+- Coach exchanges: 90 days. Expired refresh tokens and emailed links: 30 days after
+  expiry. Django sessions and OAuth tokens: until expiry. All by the daily
+  `purge_expired` job.
+- xAPI statements, the audit log and Engage attendance/responses/notes have **no
+  retention limit yet**. The audit log cannot be purged by the application role at all.
 
 ## Encryption
 
 - **In transit**: TLS at the Railway and Vercel edge; the API redirects HTTP to HTTPS
   and sends HSTS (currently 1 hour).
-- **At rest**: provider-managed volume/bucket encryption. No application-level
-  field encryption. Customer-managed keys are a follow-up for compliance-sensitive
+- **At rest**: provider-managed volume/bucket encryption. Authenticator seeds are
+  also encrypted in the database (`FORGE_FIELD_ENCRYPTION_KEY`); no other
+  application-level field encryption. Customer-managed keys are a follow-up for compliance-sensitive
   tenants.
 
 ## Audit logging
@@ -105,18 +125,18 @@ In place:
 
 ## Known gaps
 
-Being closed by the SOC 2 / ISO 27001 readiness plan:
+The SOC 2 readiness work (December 2026) closed several: two-step sign-in for admins,
+richer audit entries with an off-database copy, an audit log viewer and export, access
+reviews, session limits, per-IP limits on every sign-in path, JSON logs, a Sentry
+scrubber and a daily retention job. What remains is tracked in
+[`compliance/controls-matrix.md`](./compliance/controls-matrix.md); in short:
 
-- No MFA and no tenant SSO (removed with Firebase).
-- Per-IP rate limits exist only on PIN sign-in and public-program sign-up, and their
-  counters are per API instance until a shared cache is configured. Password sign-in
-  and password reset have none; all sign-ins share the per-account lockout.
-- Audit entries lack source IP, user agent and request ID; no tamper-evident hash
-  chain or off-database copy; logout, token reuse, OAuth client registration and
-  Django-admin edits are not audited.
-- Operational logs are plain text, not structured; Sentry has no request-body scrubber.
-- No scheduled retention jobs (see above); erasure and export are incomplete (see above).
+- No tenant SSO (SAML/OIDC).
+- Rate-limit counters are per API instance until `FORGE_CACHE_URL` points at a shared Redis.
+- The MCP sign-in page shares the account lockout but has no per-IP limit.
+- No tamper-evident hash chain on the audit log; the JSON copy needs a log drain with
+  at least a year's retention.
+- xAPI statements and Engage attendance have no retention limit yet.
 - No field-level encryption of sensitive free text.
-- No dependency, secret or container scanning in CI; no CODEOWNERS or branch protection.
-- No documented RPO/RTO, backup schedule evidence or restore drill.
-- No written ISMS policies, incident response plan, risk register or subprocessor list.
+- No documented restore drill yet; backups schedule pending.
+- Policies in `compliance/policies/` are drafts until adopted.
