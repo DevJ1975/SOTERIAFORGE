@@ -194,6 +194,8 @@ REST_FRAMEWORK = {
         "password_reset": os.environ.get("FORGE_PASSWORD_RESET_RATE", "10/hour"),
         "mfa_verify": os.environ.get("FORGE_MFA_VERIFY_RATE", "30/min"),
         "tenant_lookup": os.environ.get("FORGE_TENANT_LOOKUP_RATE", "10/min"),
+        "email_code_start": os.environ.get("FORGE_EMAIL_CODE_START_RATE", "10/hour"),
+        "email_code_verify": os.environ.get("FORGE_EMAIL_CODE_VERIFY_RATE", "30/min"),
     },
     # Proxies in front of the API that append to X-Forwarded-For (Railway's edge: 1).
     # The client is the address that many hops back; a client-sent header can't spoof it.
@@ -245,6 +247,10 @@ CORS_ALLOWED_ORIGIN_REGEXES = [
     for domain in (ROOT_DOMAIN, ADMIN_ROOT_DOMAIN)
 ]
 CORS_ALLOWED_ORIGINS = env_list("CORS_EXTRA_ORIGINS")
+# The iPhone / iPad app (Capacitor, apps/learner/capacitor.config.ts) serves the learner
+# app from capacitor://localhost. It signs in with bearer tokens and keeps the refresh
+# token in the iOS Keychain (client "mobile"), so it never relies on the cookie.
+CORS_ALLOWED_ORIGINS += ["capacitor://localhost"]
 # Bearer token + the host-resolved tenant (apps/accounts/authentication.py), and the
 # client marker the refresh endpoint requires alongside its cookie.
 # `x-experience-api-version` is sent by cmi5 Assignable Units (apps/standards/cmi5.py).
@@ -296,6 +302,11 @@ AUTH_COOKIE_NAME = "forge_refresh"
 AUTH_COOKIE_SAMESITE = os.environ.get("AUTH_COOKIE_SAMESITE", "Lax")
 # Base URL for emailed links; defaults to the member's tenant host.
 AUTH_LINK_BASE_URL = os.environ.get("AUTH_LINK_BASE_URL", "")
+# Emailed sign-in codes for the mobile app (apps/accounts/email_code.py).
+AUTH_EMAIL_CODE_TTL = int(os.environ.get("AUTH_EMAIL_CODE_TTL_SECONDS", "600"))
+AUTH_EMAIL_CODE_ATTEMPTS = 5
+# A new code for the same email is not sent more often than this.
+AUTH_EMAIL_CODE_RESEND_SECONDS = 30
 # Two-step sign-in (apps/accounts/mfa.py). Roles that must enrol an authenticator app;
 # with enforcement on, the API serves them only sign-in and enrolment until they do.
 MFA_REQUIRED_ROLES = frozenset(

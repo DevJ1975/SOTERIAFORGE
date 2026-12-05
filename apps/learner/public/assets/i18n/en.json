@@ -71,7 +71,22 @@
       "sessions": "Sessions"
     },
     "security": "Security",
-    "idleSignedOut": "You were signed out after 30 minutes without activity."
+    "idleSignedOut": "You were signed out after 30 minutes without activity.",
+    "emailCode": {
+      "title": "Sign in with your work email",
+      "hint": "Type your work email. We'll email you a 6-digit code, so there's no password to remember.",
+      "send": "Email me a code",
+      "codeTitle": "Check your email",
+      "codeHint": "We sent a 6-digit code to {{email}}. It expires in 10 minutes.",
+      "code": "6-digit code",
+      "verify": "Sign in",
+      "resend": "Send a new code",
+      "resent": "If that email has an account, a new code is on its way.",
+      "useAnotherEmail": "Use a different email",
+      "invalidCode": "That code didn't work. Check the latest email or ask for a new code.",
+      "chooseTitle": "Which company?",
+      "chooseHint": "Your email is used at more than one company. Pick the one you're training for."
+    }
   },
   "common": {
     "signIn": "Sign in",

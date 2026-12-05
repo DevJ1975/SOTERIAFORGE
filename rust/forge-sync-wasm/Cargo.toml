@@ -1,0 +1,17 @@
+[package]
+name = "forge-sync-wasm"
+description = "WebAssembly build of forge-sync, for the learner app's offline queue (web and the iPhone / iPad app)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[lints]
+workspace = true
+
+[dependencies]
+forge-sync = { path = "../forge-sync" }
+wasm-bindgen = "0.2"

@@ -43,3 +43,13 @@ class MfaVerifyThrottle(AnonRateThrottle):
 class TenantLookupThrottle(AnonRateThrottle):
     # Tenant IDs are six digits; this keeps anyone from walking them to list customers.
     scope = "tenant_lookup"
+
+
+class EmailCodeStartThrottle(AnonRateThrottle):
+    """Sign-in code emails: one address can't mail-bomb members or probe at volume."""
+
+    scope = "email_code_start"
+
+
+class EmailCodeVerifyThrottle(AnonRateThrottle):
+    scope = "email_code_verify"

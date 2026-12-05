@@ -271,3 +271,30 @@ class MfaRecoveryCode(models.Model):
 
     def __str__(self) -> str:
         return f"recovery code for {self.member_id}"
+
+
+class EmailSignInCode(models.Model):
+    """A 6-digit code emailed to sign in from the mobile app (`apps.accounts.email_code`).
+
+    The app asks only for a work email: the code proves the person reads that mailbox,
+    and the tenant is then found from the members that share the email. Not tenant-owned
+    (the tenant isn't known yet), so it lives outside row-level security. Only a keyed
+    hash of the code is stored.
+    """
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    email = models.EmailField(db_index=True)
+    code_hash = models.CharField(max_length=64)
+    attempts = models.PositiveSmallIntegerField(default=0)
+    created_at = models.DateTimeField(auto_now_add=True)
+    expires_at = models.DateTimeField()
+    # Set when the right code is typed; the sign-in finishes then, or after the person
+    # picks one of several tenants (`used_at`).
+    verified_at = models.DateTimeField(null=True, blank=True)
+    used_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self) -> str:
+        return f"sign-in code for {self.email}"

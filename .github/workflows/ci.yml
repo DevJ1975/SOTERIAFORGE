@@ -168,6 +168,13 @@ jobs:
           target: x86_64
           manylinux: 2_28
           args: --release --locked -m rust/forge-media-py/Cargo.toml -i python3.13 --out dist
+      - name: Build the forge_sync wheel
+        uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1
+        with:
+          command: build
+          target: x86_64
+          manylinux: 2_28
+          args: --release --locked -m rust/forge-sync-py/Cargo.toml -i python3.13 --out dist
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: rust-wheels
@@ -211,7 +218,7 @@ jobs:
       # Not in pyproject.toml yet, so install it beside the locked dependencies.
       # `uv run` keeps it; the import fails the job if the wheel doesn't load, which
       # would otherwise only show as skipped tests.
-      - name: Install the forge_sim, forge_deck, forge_report, forge_matrix and forge_media wheels
+      - name: Install the forge_sim, forge_deck, forge_report, forge_matrix, forge_media and forge_sync wheels
         run: |
           uv pip install dist/*.whl
           uv run python -c "import forge_sim; print('rules', forge_sim.RULES_VERSION)"
@@ -219,6 +226,7 @@ jobs:
           uv run python -c "import forge_report; print('report spec', forge_report.SPEC_VERSION)"
           uv run python -c "import forge_matrix; print('matrix due soon', forge_matrix.DUE_SOON_DAYS)"
           uv run python -c "import forge_media; print('media pipeline', forge_media.PIPELINE_VERSION)"
+          uv run python -c "import forge_sync; print('sync protocol', forge_sync.PROTOCOL_VERSION)"
       # The video worker's tests run ffmpeg, as the API image does.
       - name: Install ffmpeg
         run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg

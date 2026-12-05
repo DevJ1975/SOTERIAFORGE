@@ -1,6 +1,6 @@
 name: rust wheels release
 
-# Publishes the forge_sim, forge_deck, forge_report, forge_matrix and forge_media wheels for the API image. Push a tag
+# Publishes the forge_sim, forge_deck, forge_report, forge_matrix, forge_media and forge_sync wheels for the API image. Push a tag
 # `rust-wheels-v<version>` matching the workspace version in rust/Cargo.toml (or
 # create a release with that new tag on GitHub's Releases page); the wheels and their
 # SHA-256 sums are attached to the GitHub release with that tag. Then
@@ -64,6 +64,13 @@ jobs:
           target: x86_64
           manylinux: 2_28
           args: --release --locked -m rust/forge-media-py/Cargo.toml -i python3.13 --out dist
+      - name: Build the forge_sync wheel
+        uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1
+        with:
+          command: build
+          target: x86_64
+          manylinux: 2_28
+          args: --release --locked -m rust/forge-sync-py/Cargo.toml -i python3.13 --out dist
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
@@ -77,5 +84,5 @@ jobs:
           else
             gh release create "$GITHUB_REF_NAME" *.whl SHA256SUMS \
               --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" \
-              --notes "forge_sim, forge_deck, forge_report, forge_matrix and forge_media wheels for the API image (CPython 3.13, manylinux 2_28 x86-64). Copy SHA256SUMS into backend/rust-wheels.lock."
+              --notes "forge_sim, forge_deck, forge_report, forge_matrix, forge_media and forge_sync wheels for the API image (CPython 3.13, manylinux 2_28 x86-64). Copy SHA256SUMS into backend/rust-wheels.lock."
           fi

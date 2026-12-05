@@ -1,8 +1,9 @@
 from django.urls import path
 
-from . import views
+from . import sync, views
 
 urlpatterns = [
+    path("sync/batch", sync.SyncBatchView.as_view(), name="sync-batch"),
     path("courses", views.CourseListView.as_view(), name="courses"),
     path("courses/<uuid:course_id>", views.CourseDetailView.as_view(), name="course"),
     path("courses/<uuid:course_id>/modules", views.ModuleCreateView.as_view(), name="modules"),

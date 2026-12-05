@@ -5,7 +5,7 @@ export interface TenantResolution {
   /** True when the host resolves to the public B2C storefront tenant. */
   isB2c: boolean;
   /** The matched strategy, for diagnostics. */
-  via: 'subdomain' | 'custom-domain' | 'b2c-apex' | 'none';
+  via: 'subdomain' | 'custom-domain' | 'b2c-apex' | 'device' | 'none';
 }
 
 export interface ResolveTenantOptions {

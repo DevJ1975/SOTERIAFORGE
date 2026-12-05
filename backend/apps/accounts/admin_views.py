@@ -21,7 +21,7 @@ from apps.crm import events as crm_events
 from apps.engage.models import Attendance
 from apps.engage.models import Response as EngageResponse
 from apps.gamification.models import ActivityDay, BadgeAward, CrewMembership, XpEvent
-from apps.learning.models import CompletionRecord, Enrollment, LessonProgress
+from apps.learning.models import CompletionRecord, Enrollment, LessonProgress, SyncReceipt
 from apps.practical.models import PracticalEvaluation
 from apps.programs.models import Registration, Seat, SeatInvite
 from apps.workforce.models import EmployeeProfile, PositionAssignment, TrainingAssignment
@@ -245,7 +245,17 @@ class DataExportView(APIView):
             ),
             "lessonProgress": list(
                 LessonProgress.objects.filter(enrollment__in=enrollments).values(
-                    "lesson_id", "lesson__title", "score", "completed_at", "updated_at"
+                    "lesson_id",
+                    "lesson__title",
+                    "score",
+                    "completed_at",
+                    "updated_at",
+                    "sync_state",
+                )
+            ),
+            "offlineSync": list(
+                SyncReceipt.objects.filter(member=member).values(
+                    "item_id", "kind", "lesson_id", "recorded_at", "received_at", "flags"
                 )
             ),
             "knowledgeChecks": list(
