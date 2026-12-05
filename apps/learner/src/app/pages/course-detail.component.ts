@@ -26,6 +26,7 @@ const CONTENT_TYPE_LABELS: Record<ContentType, string> = {
   quiz: 'Quiz',
   game: 'Game',
   unity: 'Simulation',
+  slides: 'Slides',
 };
 
 /** Course outline: progress, modules (with labels such as "Week 5") and their lessons. */
