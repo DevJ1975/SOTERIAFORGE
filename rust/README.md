@@ -11,6 +11,26 @@ the log with this same code and records the score it computes. See
 | `forge-sim-ffi` | C ABI (`forge_sim_replay`, `forge_sim_free`) | Unity, through P/Invoke     |
 | `forge-sim-py`  | Python module `forge_sim` (PyO3)             | Django, `apps/games/sim.py` |
 
+## forge-deck: course builder slide rules
+
+The format of a course builder slide deck (a `slides` lesson), its limits, and the
+publish checklist. The editor runs it as WebAssembly while the author works; Django
+runs the same code before it stores a draft (`normalize`) and before it publishes
+(`check`), so the two can never disagree. Video links must be Vimeo (YouTube plays,
+with a warning); pictures are `asset:<uuid>` references. Any change to the JSON
+format bumps `FORMAT_VERSION`.
+
+| Crate             | What it is                                   | Used by                        |
+| ----------------- | -------------------------------------------- | ------------------------------ |
+| `forge-deck`      | Deck format, validation, checklist, stats    | The two crates below           |
+| `forge-deck-py`   | Python module `forge_deck` (PyO3)            | Django, `apps/builder/deck.py` |
+| `forge-deck-wasm` | `normalize`, `check`, `stats` (wasm-bindgen) | The course builder editor      |
+
+Build the Python module for local tests:
+`uvx maturin build --release -m forge-deck-py/Cargo.toml -i ../backend/.venv/bin/python`
+then `uv pip install` the wheel. Without it the builder API answers 503 and its tests
+are skipped. Like `forge_sim`, it is not in the API image yet.
+
 ## What it does today
 
 Rules version 2. Two scenario formats:

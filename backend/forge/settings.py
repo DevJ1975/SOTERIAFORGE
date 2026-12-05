@@ -58,6 +58,7 @@ INSTALLED_APPS = [
     "apps.coach",
     "apps.standards",
     "apps.games",
+    "apps.builder",
     "apps.reports",
     "apps.library",
     "apps.assets",

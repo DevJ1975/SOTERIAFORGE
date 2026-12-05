@@ -1,0 +1,177 @@
+"""Course builder API: a tenant's staff edit and publish slide decks for their own lessons.
+
+Every lookup goes through `get_lesson`, which is scoped to the acting tenant (and RLS
+backs that up), so one tenant can never read or publish another tenant's deck: it gets
+a 404, the same as a lesson that doesn't exist.
+"""
+
+from django.db import transaction
+from django.shortcuts import get_object_or_404
+from drf_spectacular.utils import extend_schema
+from rest_framework.exceptions import ValidationError
+from rest_framework.response import Response
+from rest_framework.views import APIView
+
+from apps.accounts.permissions import TENANT_STAFF, HasTenantRole, IsActiveMember
+from apps.audit.models import record
+from apps.games.models import Game
+from apps.learning.access import Conflict, acting_tenant, get_lesson
+from apps.learning.models import Lesson
+
+from . import deck as rules
+from .models import Deck, DeckVersion
+from .serializers import (
+    DraftSerializer,
+    DraftWriteSerializer,
+    PublishedDeckSerializer,
+    PublishSerializer,
+    VersionSerializer,
+)
+
+
+class StaffOnly:
+    permission_classes = [IsActiveMember, HasTenantRole]
+    tenant_roles = TENANT_STAFF
+
+
+def slides_lesson(request, lesson_id) -> Lesson:
+    lesson = get_lesson(request, lesson_id)
+    if lesson.content_type != "slides":
+        raise Conflict("Only slide lessons are built in the course builder.")
+    return lesson
+
+
+def answered(question: dict) -> bool:
+    return any(o.get("isCorrect") for o in question.get("options") or []) or bool(
+        question.get("answerKey")
+    )
+
+
+def check_context(lesson: Lesson) -> dict:
+    """What the publish checklist checks a deck's links against."""
+    questions = [q for q in (lesson.quiz.questions if lesson.quiz else []) if q.get("id")]
+    games = Game.objects.filter(tenant=lesson.tenant).values_list("id", flat=True)
+    return {
+        "questionIds": [q["id"] for q in questions],
+        "unansweredQuestionIds": [q["id"] for q in questions if not answered(q)],
+        "gameIds": [str(g) for g in games],
+    }
+
+
+def draft_body(lesson: Lesson, deck: Deck | None) -> dict:
+    doc = deck.draft if deck else rules.empty_deck()
+    return {
+        "lessonId": lesson.pk,
+        "deck": doc,
+        "revision": deck.revision if deck else 0,
+        "publishedVersion": deck.published.number if deck and deck.published else None,
+        "issues": rules.check(doc, check_context(lesson)),
+        "stats": rules.stats(doc),
+    }
+
+
+class DraftView(StaffOnly, APIView):
+    @extend_schema(responses=DraftSerializer)
+    def get(self, request, lesson_id):
+        lesson = slides_lesson(request, lesson_id)
+        deck = Deck.objects.select_related("published").filter(lesson=lesson).first()
+        return Response(draft_body(lesson, deck))
+
+    @extend_schema(request=DraftWriteSerializer, responses=DraftSerializer)
+    def put(self, request, lesson_id):
+        body = DraftWriteSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        lesson = slides_lesson(request, lesson_id)
+        doc = rules.normalize(body.validated_data["deck"])
+        based_on = body.validated_data["revision"]
+        with transaction.atomic():
+            deck = Deck.objects.select_for_update().filter(lesson=lesson).first()
+            current = deck.revision if deck else 0
+            if based_on != current:
+                raise Conflict(
+                    "Someone else saved this deck since you opened it. Reload to see their changes."
+                )
+            if deck is None:
+                deck = Deck(tenant=lesson.tenant, lesson=lesson, revision=1)
+            else:
+                deck.revision += 1
+            deck.draft = doc
+            deck.format_version = doc["format"]
+            deck.updated_by = request.user
+            deck.save()
+        deck = Deck.objects.select_related("published").get(pk=deck.pk)
+        return Response(draft_body(lesson, deck))
+
+
+class PublishView(StaffOnly, APIView):
+    @extend_schema(request=PublishSerializer, responses=VersionSerializer)
+    def post(self, request, lesson_id):
+        body = PublishSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        lesson = slides_lesson(request, lesson_id)
+        with transaction.atomic():
+            deck = Deck.objects.select_for_update().filter(lesson=lesson).first()
+            if deck is None:
+                raise ValidationError({"deck": ["Add a slide before publishing."]})
+            if body.validated_data["revision"] != deck.revision:
+                raise Conflict("This deck changed since you checked it. Check it again first.")
+            issues = rules.check(deck.draft, check_context(lesson))
+            blockers = [i for i in issues if i["severity"] == "blocker"]
+            if blockers:
+                raise ValidationError({"issues": blockers})
+            last = deck.versions.order_by("-number").first()
+            version = DeckVersion.objects.create(
+                tenant=deck.tenant,
+                deck=deck,
+                number=(last.number + 1) if last else 1,
+                doc=deck.draft,
+                format_version=deck.format_version,
+                sha256=rules.sha256(deck.draft),
+                published_by=request.user,
+            )
+            deck.published = version
+            deck.save(update_fields=["published", "updated_at"])
+            record(
+                action="builder.deck.publish",
+                actor=request.user,
+                tenant=deck.tenant,
+                target=lesson,
+                version=version.number,
+                sha256=version.sha256,
+            )
+        return Response(version_body(version), status=201)
+
+
+def version_body(version: DeckVersion) -> dict:
+    return {
+        "number": version.number,
+        "sha256": version.sha256,
+        "publishedAt": version.published_at,
+        "publishedBy": version.published_by.email if version.published_by else None,
+    }
+
+
+class VersionsView(StaffOnly, APIView):
+    @extend_schema(responses=VersionSerializer(many=True))
+    def get(self, request, lesson_id):
+        lesson = slides_lesson(request, lesson_id)
+        versions = DeckVersion.objects.filter(
+            tenant=acting_tenant(request), deck__lesson=lesson
+        ).select_related("published_by")
+        return Response([version_body(v) for v in versions])
+
+
+class PublishedDeckView(APIView):
+    """The published deck a learner plays. Any member of the tenant who can see the lesson."""
+
+    permission_classes = [IsActiveMember]
+
+    @extend_schema(responses=PublishedDeckSerializer)
+    def get(self, request, lesson_id):
+        lesson = slides_lesson(request, lesson_id)
+        deck = get_object_or_404(
+            Deck.objects.select_related("published"), lesson=lesson, published__isnull=False
+        )
+        return Response(
+            {"lessonId": lesson.pk, "version": deck.published.number, "deck": deck.published.doc}
+        )
