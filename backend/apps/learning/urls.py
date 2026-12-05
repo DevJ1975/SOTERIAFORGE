@@ -17,6 +17,11 @@ urlpatterns = [
         name="lesson-complete",
     ),
     path(
+        "lessons/<uuid:lesson_id>/activity",
+        views.LessonActivityView.as_view(),
+        name="lesson-activity",
+    ),
+    path(
         "lessons/<uuid:lesson_id>/runtime", views.LessonRuntimeView.as_view(), name="lesson-runtime"
     ),
     path("enrollments/me", views.MyEnrollmentsView.as_view(), name="my-enrollments"),

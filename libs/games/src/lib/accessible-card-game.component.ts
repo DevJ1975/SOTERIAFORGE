@@ -35,7 +35,7 @@ interface MatchCell {
  *
  * Graded kinds (match_pairs, sort_buckets, scenario_cards) compute a 0–100 score
  * reported via the `completed` output; flip_reveal is completion-only. The server
- * remains authoritative for XP/badges — the score is advisory input to the LMS.
+ * grades `responses` (what the learner did) itself; this score is only shown here.
  */
 @Component({
   selector: 'assurance-accessible-card-game',
@@ -341,7 +341,12 @@ export class AccessibleCardGameComponent implements OnInit {
     this.announce.set(`Revealed ${next.size} of ${total}.`);
     if (next.size === total) {
       this.finish(
-        { kind: 'flip_reveal', totalItems: total, correctCount: total },
+        {
+          kind: 'flip_reveal',
+          totalItems: total,
+          correctCount: total,
+          responses: { revealed: [...next] },
+        },
         'All cards revealed.',
       );
     }
@@ -395,7 +400,13 @@ export class AccessibleCardGameComponent implements OnInit {
       if (next.size === totalPairs) {
         const score = Math.min(100, Math.round((totalPairs / this.attempts()) * 100));
         this.finish(
-          { kind: 'match_pairs', totalItems: totalPairs, correctCount: totalPairs, score },
+          {
+            kind: 'match_pairs',
+            totalItems: totalPairs,
+            correctCount: totalPairs,
+            score,
+            responses: { attempts: this.attempts() },
+          },
           `All pairs matched — ${score}%.`,
         );
       }
@@ -420,7 +431,13 @@ export class AccessibleCardGameComponent implements OnInit {
     const total = cfg.cards.length;
     const score = Math.round((correct / total) * 100);
     this.finish(
-      { kind: 'sort_buckets', totalItems: total, correctCount: correct, score },
+      {
+        kind: 'sort_buckets',
+        totalItems: total,
+        correctCount: correct,
+        score,
+        responses: { placements: { ...placement } },
+      },
       `You placed ${correct} of ${total} correctly — ${score}%.`,
     );
   }
@@ -449,7 +466,13 @@ export class AccessibleCardGameComponent implements OnInit {
     const total = cfg.scenarios.length;
     const score = Math.round((correct / total) * 100);
     this.finish(
-      { kind: 'scenario_cards', totalItems: total, correctCount: correct, score },
+      {
+        kind: 'scenario_cards',
+        totalItems: total,
+        correctCount: correct,
+        score,
+        responses: { choices: { ...answers } },
+      },
       `You answered ${correct} of ${total} correctly — ${score}%.`,
     );
   }
