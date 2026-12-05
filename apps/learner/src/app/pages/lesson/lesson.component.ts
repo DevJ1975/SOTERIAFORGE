@@ -13,7 +13,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TutorChatComponent } from '@assurance/ai-tutor';
+import { OtisComponent, TutorChatComponent } from '@assurance/ai-tutor';
 import { AuthService, TenantService } from '@assurance/auth';
 import {
   LearningApi,
@@ -48,6 +48,7 @@ const GAME_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
     ManagedCmi5PlayerComponent,
     AwardOverlayComponent,
     TutorChatComponent,
+    OtisComponent,
     SlidesLessonComponent,
     GameLessonComponent,
   ],
@@ -200,20 +201,36 @@ const GAME_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
         }
 
         @if (tenantId() && uid()) {
-          <details class="sf-card ls__tutor" (toggle)="onTutorToggle($event)">
-            <summary class="ls__tutor-summary">Ask Forge about this lesson</summary>
-            <!-- Mounted on first open, so reading a lesson makes no coach requests. -->
+          <!-- Otis stands by on every lesson. The chat is created on first open, then kept
+               (hidden, not destroyed) so the conversation survives closing the panel. -->
+          <div class="ls__otis">
             @if (tutorOpened()) {
-              <div class="ls__tutor-chat" role="region" aria-label="Ask Forge chat">
+              <section
+                id="ls-otis-panel"
+                class="ls__otis-panel"
+                role="region"
+                aria-label="Ask Otis about this lesson"
+                [hidden]="!tutorVisible()"
+              >
                 <assurance-tutor-chat
                   [tenantId]="tenantId()!"
                   [uid]="uid()!"
                   [courseId]="courseId()"
                   [moduleId]="l.moduleId"
                 />
-              </div>
+              </section>
             }
-          </details>
+            <button
+              type="button"
+              class="ls__otis-launch"
+              aria-controls="ls-otis-panel"
+              [attr.aria-expanded]="tutorVisible()"
+              (click)="toggleTutor()"
+            >
+              <assurance-otis [size]="52" [mood]="tutorVisible() ? 'happy' : 'idle'" />
+              <span>{{ tutorVisible() ? 'Close Otis' : 'Ask Otis' }}</span>
+            </button>
+          </div>
         }
 
         @if (l.quiz; as quiz) {
@@ -369,13 +386,45 @@ const GAME_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
         outline: 3px solid rgba(220, 72, 27, 0.45);
         outline-offset: 4px;
       }
-      .ls__tutor-summary {
-        cursor: pointer;
-        padding: var(--sf-space-3) 0;
-        font-weight: var(--sf-weight-semibold);
+      .ls__otis {
+        position: fixed;
+        right: 1rem;
+        bottom: 1rem;
+        z-index: 40;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 0.75rem;
       }
-      .ls__tutor-chat {
-        height: 28rem;
+      .ls__otis-panel {
+        width: min(26rem, calc(100vw - 2rem));
+        height: min(38rem, calc(100dvh - 8rem));
+        overflow: hidden;
+        border-radius: 1rem;
+        background: var(--sf-surface, #fff);
+        box-shadow: 0 18px 48px rgba(14, 17, 23, 0.28);
+      }
+      .ls__otis-panel[hidden] {
+        display: none;
+      }
+      .ls__otis-launch {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-height: 44px;
+        padding: 0.25rem 1rem 0.25rem 0.375rem;
+        border: 2px solid #22c9e0;
+        border-radius: 999px;
+        background: #0e1117;
+        color: #f4f5f7;
+        font: inherit;
+        font-weight: var(--sf-weight-semibold, 600);
+        cursor: pointer;
+        box-shadow: 0 8px 24px rgba(14, 17, 23, 0.3);
+      }
+      .ls__otis-launch:focus-visible {
+        outline: 3px solid #22c9e0;
+        outline-offset: 3px;
       }
       .ls__error {
         color: var(--sf-danger);
@@ -404,10 +453,12 @@ export class LessonComponent {
   private readonly tenantSvc = inject(TenantService);
   protected readonly tenantId = computed(() => this.tenantSvc.tenantId() ?? null);
   protected readonly uid = computed(() => this.auth.principal()?.uid ?? null);
-  /** The coach chat is created the first time its panel is opened, then kept. */
+  /** The coach chat is created the first time Otis is opened, then kept. */
   protected readonly tutorOpened = signal(false);
-  protected onTutorToggle(event: Event): void {
-    if ((event.target as HTMLDetailsElement).open) this.tutorOpened.set(true);
+  protected readonly tutorVisible = signal(false);
+  protected toggleTutor(): void {
+    this.tutorOpened.set(true);
+    this.tutorVisible.update((open) => !open);
   }
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly injector = inject(Injector);

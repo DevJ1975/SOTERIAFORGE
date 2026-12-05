@@ -13,14 +13,16 @@ import { isPlatformBrowser } from '@angular/common';
 
 /**
  * What Otis is doing. The tutor chat maps its state onto these:
- * scan = finding sources, talking = writing an answer, happy = answered,
+ * listening = hearing a spoken question, scan = finding sources,
+ * talking = writing or reading out an answer, happy = answered,
  * alert = not sure (abstained), warn = something went wrong.
  */
-export type OtisMood = 'idle' | 'scan' | 'talking' | 'happy' | 'alert' | 'warn';
+export type OtisMood = 'idle' | 'listening' | 'scan' | 'talking' | 'happy' | 'alert' | 'warn';
 
 const INK = '#F4F5F7';
 const COLORS: Record<OtisMood, string> = {
   idle: '#22C9E0',
+  listening: '#22C9E0',
   scan: '#22C9E0',
   talking: '#22C9E0',
   happy: '#22C9E0',
@@ -159,7 +161,13 @@ export class OtisComponent {
 
   protected readonly bob = computed(() => Math.sin(this.t() * 1.85) * 4);
   protected readonly tilt = computed(() =>
-    this.mood() === 'alert' ? -6 : this.mood() === 'happy' ? Math.sin(this.t() * 6) * 3 : 0,
+    this.mood() === 'alert'
+      ? -6
+      : this.mood() === 'listening'
+        ? 8
+        : this.mood() === 'happy'
+          ? Math.sin(this.t() * 6) * 3
+          : 0,
   );
   protected readonly scanX = computed(() => 58 + 84 * ((this.t() / 1.1) % 1));
 
@@ -180,6 +188,8 @@ export class OtisComponent {
         0.3 + 0.7 * Math.abs(Math.sin(t * 14 + 1)),
         0.35 + 0.65 * Math.abs(Math.sin(t * 9 + 2)),
       ];
+    } else if (mood === 'listening') {
+      levels = [0.05, 0.05, 0.05];
     } else if (mood === 'happy') {
       levels = [0.5, 0.7, 0.5].map((v) => v * Math.abs(Math.sin(t * 9)));
     } else {

@@ -76,3 +76,88 @@ describe('Tutor chat as Otis', () => {
     expect(el.querySelector('.tutor-chat__otis-status')?.textContent).toContain("couldn't answer");
   });
 });
+
+describe('Talking to Otis', () => {
+  const api = { courses: jest.fn(), profiles: jest.fn(), askStream: jest.fn(), rate: jest.fn() };
+  let recognition: {
+    start: jest.Mock;
+    stop: jest.Mock;
+    onresult: ((e: unknown) => void) | null;
+    onend: (() => void) | null;
+    onerror: ((e: { error: string }) => void) | null;
+    lang?: string;
+  };
+  const spoken: string[] = [];
+  const g = globalThis as Record<string, unknown>;
+
+  beforeEach(() => {
+    spoken.length = 0;
+    g['SpeechRecognition'] = jest.fn(() => {
+      recognition = {
+        start: jest.fn(),
+        stop: jest.fn(),
+        onresult: null,
+        onend: null,
+        onerror: null,
+      };
+      return recognition;
+    });
+    g['SpeechSynthesisUtterance'] = jest.fn((text: string) => ({ text }));
+    g['speechSynthesis'] = {
+      speak: jest.fn((u: { text: string }) => spoken.push(u.text)),
+      cancel: jest.fn(),
+    };
+    api.courses.mockReset().mockResolvedValue([]);
+    api.profiles.mockReset().mockResolvedValue([]);
+    api.askStream
+      .mockReset()
+      .mockResolvedValue({ answer: 'Sound the horn.', citations: [], abstained: false });
+    TestBed.configureTestingModule({
+      imports: [TutorChatComponent],
+      providers: [{ provide: CoachApi, useValue: api }],
+    });
+  });
+
+  afterEach(() => {
+    delete g['SpeechRecognition'];
+    delete g['SpeechSynthesisUtterance'];
+    delete g['speechSynthesis'];
+  });
+
+  it('asks a spoken question and reads the answer back', async () => {
+    const fixture = TestBed.createComponent(TutorChatComponent);
+    fixture.componentRef.setInput('tenantId', 'acme');
+    fixture.componentRef.setInput('uid', 'learner');
+    fixture.componentRef.setInput('courseId', 'c1');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    const mic = el.querySelector('.tutor-chat__mic') as HTMLButtonElement;
+    mic.click();
+    fixture.detectChanges();
+    expect(recognition.start).toHaveBeenCalled();
+    expect(el.querySelector('.tutor-chat__otis-status')?.textContent).toContain('listening');
+    recognition.onresult?.({
+      resultIndex: 0,
+      results: [{ isFinal: true, 0: { transcript: 'Do I honk at intersections?' } }],
+    });
+    recognition.onend?.();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(api.askStream.mock.calls[0][0]).toMatchObject({
+      question: 'Do I honk at intersections?',
+      courseId: 'c1',
+    });
+    expect(spoken).toEqual(['Sound the horn.']);
+  });
+
+  it('hides the mic where the browser cannot listen', async () => {
+    delete g['SpeechRecognition'];
+    const fixture = TestBed.createComponent(TutorChatComponent);
+    fixture.componentRef.setInput('tenantId', 'acme');
+    fixture.componentRef.setInput('uid', 'learner');
+    fixture.componentRef.setInput('courseId', 'c1');
+    fixture.detectChanges();
+    expect((fixture.nativeElement as HTMLElement).querySelector('.tutor-chat__mic')).toBeNull();
+  });
+});

@@ -7,11 +7,13 @@ import {
   input,
   NgZone,
   signal,
+  untracked,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CoachDiagramComponent } from './coach-diagram.component';
 import { OtisComponent, type OtisMood } from './otis.component';
 import { TutorService, type TutorMessage } from './tutor.service';
+import { VoiceService } from './voice.service';
 import {
   CoachApi,
   coachError,
@@ -32,7 +34,7 @@ import {
   selector: 'assurance-tutor-chat',
   standalone: true,
   imports: [FormsModule, CoachDiagramComponent, OtisComponent],
-  providers: [TutorService],
+  providers: [TutorService, VoiceService],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [
     `
@@ -242,6 +244,35 @@ import {
         border-color: var(--assurance-color-primary, #4f46e5);
       }
 
+      .tutor-chat__mic {
+        min-width: 44px;
+        min-height: 44px;
+        padding: 0 0.75rem;
+        border: 2px solid #22c9e0;
+        border-radius: 0.5rem;
+        background: #0e1117;
+        color: #f4f5f7;
+        font: inherit;
+        cursor: pointer;
+      }
+
+      .tutor-chat__mic[aria-pressed='true'] {
+        background: #22c9e0;
+        color: #0e1117;
+      }
+
+      .tutor-chat__mic:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .tutor-chat__voice-note {
+        margin: 0;
+        padding: 0 1rem 0.5rem;
+        font-size: 0.75rem;
+        color: var(--text-color-secondary, #6b7280);
+      }
+
       .tutor-chat__send-btn {
         padding: 0.5rem 1.25rem;
         border: none;
@@ -322,6 +353,21 @@ import {
             <span class="tutor-chat__text">{{ msg.content }}</span>
 
             @if (msg.role === 'assistant' && !msg.streaming) {
+              @if (voice.canSpeak()) {
+                <div class="tutor-chat__tools">
+                  <button
+                    type="button"
+                    class="tutor-chat__thumb"
+                    [attr.aria-pressed]="voice.speaking() && speakingId() === msg.id"
+                    (click)="readAloud(msg)"
+                  >
+                    <span aria-hidden="true">🔊</span>
+                    {{
+                      voice.speaking() && speakingId() === msg.id ? 'Stop reading' : 'Read aloud'
+                    }}
+                  </button>
+                </div>
+              }
               @if (msg.diagram; as diagram) {
                 <assurance-coach-diagram [diagram]="diagram" />
               }
@@ -420,6 +466,16 @@ import {
         @if (tutorService.error()) {
           <div class="tutor-chat__error" role="alert">{{ tutorService.error() }}</div>
         }
+
+        @if (voice.listening()) {
+          <div class="tutor-chat__pending" role="status">
+            Listening… {{ voice.heard() ? '“' + voice.heard() + '”' : '' }}
+          </div>
+        }
+
+        @if (voice.error()) {
+          <div class="tutor-chat__error" role="alert">{{ voice.error() }}</div>
+        }
       </div>
       <!-- One announcement when an answer starts and one when it is complete, never per token. -->
       <p class="tutor-chat__sr" role="status" aria-live="polite">
@@ -437,6 +493,18 @@ import {
           (keydown.enter)="send()"
           [disabled]="tutorService.pending() || !activeCourse()"
         />
+        @if (voice.canListen()) {
+          <button
+            type="button"
+            class="tutor-chat__mic"
+            [attr.aria-pressed]="voice.listening()"
+            [attr.aria-label]="voice.listening() ? 'Stop listening' : 'Ask Otis out loud'"
+            [disabled]="tutorService.pending() || !activeCourse()"
+            (click)="toggleListening()"
+          >
+            <span aria-hidden="true">🎙️</span>
+          </button>
+        }
         <button
           class="tutor-chat__send-btn"
           (click)="send()"
@@ -445,6 +513,12 @@ import {
           Send
         </button>
       </div>
+      @if (voice.canListen()) {
+        <p class="tutor-chat__voice-note">
+          Tap the mic to ask out loud. Your browser's speech service turns your voice into text;
+          Forge receives only the text.
+        </p>
+      }
     </div>
   `,
 })
@@ -464,6 +538,11 @@ export class TutorChatComponent {
   protected readonly profileError = signal<string | null>(null);
 
   protected readonly tutorService = inject(TutorService);
+  protected readonly voice = inject(VoiceService);
+  /** The answer being read aloud, if any. */
+  protected readonly speakingId = signal('');
+  /** Set when the pending question was spoken, so its answer is read back. */
+  private askedByVoice = false;
 
   protected readonly questionText = signal('');
   /** The answer whose "what was wrong" note is open, and the note being typed. */
@@ -481,7 +560,9 @@ export class TutorChatComponent {
   });
 
   protected readonly otisMood = computed<OtisMood>(() => {
-    if (this.tutorService.error()) return 'warn';
+    if (this.voice.listening()) return 'listening';
+    if (this.voice.speaking()) return 'talking';
+    if (this.tutorService.error() || this.voice.error()) return 'warn';
     if (this.tutorService.pending()) {
       return this.tutorService.stage() === 'generating' ? 'talking' : 'scan';
     }
@@ -492,10 +573,12 @@ export class TutorChatComponent {
 
   protected readonly otisStatus = computed(() => {
     switch (this.otisMood()) {
+      case 'listening':
+        return "I'm listening…";
       case 'scan':
         return 'Searching your course material…';
       case 'talking':
-        return 'Answering…';
+        return this.voice.speaking() ? 'Reading the answer aloud…' : 'Answering…';
       case 'warn':
         return 'Something went wrong. Try again in a moment.';
       case 'alert':
@@ -519,6 +602,10 @@ export class TutorChatComponent {
         return;
       }
       this.celebrating.set(true);
+      if (this.askedByVoice) {
+        this.askedByVoice = false;
+        untracked(() => this.readAloud(answer));
+      }
       // Outside the zone so a cosmetic timer never delays app stability.
       const timer = this.zone.runOutsideAngular(() =>
         setTimeout(() => this.celebrating.set(false), 3000),
@@ -564,6 +651,9 @@ export class TutorChatComponent {
       this.activeCourse();
       this.selectedAgent();
       this.tutorService.reset();
+      this.voice.stopListening();
+      this.voice.stopSpeaking();
+      this.askedByVoice = false;
       this.questionText.set('');
       this.noteFor.set('');
       this.noteText.set('');
@@ -588,6 +678,28 @@ export class TutorChatComponent {
       agent: this.selectedAgent(),
       ...(this.moduleId() ? { moduleId: this.moduleId() } : {}),
     });
+  }
+
+  protected toggleListening(): void {
+    if (this.voice.listening()) {
+      this.voice.stopListening();
+      return;
+    }
+    const lang = globalThis.document?.documentElement.lang || 'en-US';
+    this.voice.listen((question) => {
+      this.askedByVoice = true;
+      this.ask(question);
+    }, lang);
+  }
+
+  protected readAloud(message: TutorMessage): void {
+    if (this.speakingId() === message.id && this.voice.speaking()) {
+      this.voice.stopSpeaking();
+      this.speakingId.set('');
+      return;
+    }
+    this.speakingId.set(message.id);
+    this.voice.speak(message.content, globalThis.document?.documentElement.lang || 'en-US');
   }
 
   protected rate(message: TutorMessage, rating: 'up' | 'down'): void {
