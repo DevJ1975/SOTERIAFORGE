@@ -470,6 +470,29 @@ export class ReportsApi {
       filename: attachmentName(response.headers.get('Content-Disposition'), kind),
     };
   }
+
+  /**
+   * Every Certificate of Completion earned in the period (and course, when one is
+   * picked), one page each in a single PDF. Tenant staff only; the cohort filter
+   * doesn't apply.
+   */
+  async certificates(scope: ClientReportScope = {}): Promise<ReportFile> {
+    const params: Record<string, string> = {};
+    if (scope.from) params['from'] = scope.from;
+    if (scope.to) params['to'] = scope.to;
+    if (scope.courseId) params['courseId'] = scope.courseId;
+    const response = await firstValueFrom(
+      this.http.get(this.url('certificates'), {
+        params,
+        responseType: 'blob',
+        observe: 'response',
+      }),
+    );
+    return {
+      blob: response.body ?? new Blob(),
+      filename: attachmentName(response.headers.get('Content-Disposition'), 'pdf'),
+    };
+  }
 }
 
 /** A tenant's branding (own tenant_admin or superadmin writes). */

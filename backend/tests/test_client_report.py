@@ -13,6 +13,7 @@ from apps.audit.models import AuditEntry
 from apps.learning.models import Enrollment, LessonProgress
 from apps.practical.models import PracticalEvaluation
 from apps.practical.skills import SKILL_IDS
+from apps.reports import client_export
 from conftest import client_for, make_member, sign_in
 from tests.content import FAILING, PASSING, build_course
 
@@ -344,3 +345,35 @@ def test_required_training_by_position_and_supervisor(lakewood):
     lakewood.modules = [m for m in lakewood.modules if m != "training_matrix"]
     lakewood.save()
     assert admin.get(URL).data["compliance"]["workforce"] is None
+
+
+@pytest.mark.skipif(client_export.forge_report is None, reason="forge_report wheel not installed")
+def test_exports_are_rendered_in_rust(setup):
+    pdf = as_("admin").get(f"{URL}/export?kind=pdf").content
+    assert b"forge-report" in pdf  # the PDF producer
+    deck = as_("admin").get(f"{URL}/export?kind=pptx").content
+    with zipfile.ZipFile(io.BytesIO(deck)) as archive:
+        assert archive.read("docProps/app.xml").find(b"Soteria Forge") > 0
+        books = [n for n in archive.namelist() if n.startswith("ppt/embeddings/")]
+        assert books and all(n.endswith(".xlsx") for n in books)
+        with zipfile.ZipFile(io.BytesIO(archive.read(books[0]))) as book:
+            assert "xl/worksheets/sheet1.xml" in book.namelist()
+
+
+def test_python_renderers_still_work(setup, monkeypatch):
+    monkeypatch.setattr(client_export, "forge_report", None)
+    pdf = as_("admin").get(f"{URL}/export?kind=pdf").content
+    assert pdf.startswith(b"%PDF") and b"forge-report" not in pdf
+    deck = as_("admin").get(f"{URL}/export?kind=pptx").content
+    with zipfile.ZipFile(io.BytesIO(deck)) as archive:
+        assert any(n.startswith("ppt/charts/") for n in archive.namelist())
+
+
+@pytest.mark.skipif(client_export.forge_report is None, reason="forge_report wheel not installed")
+def test_a_rust_failure_falls_back_to_python(setup, monkeypatch):
+    def broken(*_):
+        raise client_export.forge_report.RenderError("boom")
+
+    monkeypatch.setattr(client_export.forge_report, "report_pdf", broken)
+    pdf = as_("admin").get(f"{URL}/export?kind=pdf").content
+    assert pdf.startswith(b"%PDF") and b"forge-report" not in pdf

@@ -171,6 +171,7 @@ describe('ClientReportComponent', () => {
   let fixture: ComponentFixture<ClientReportComponent>;
   const client = jest.fn();
   const clientExport = jest.fn();
+  const certificates = jest.fn();
   const courses = jest.fn();
   const cohorts = jest.fn();
   const el = () => fixture.nativeElement as HTMLElement;
@@ -188,7 +189,7 @@ describe('ClientReportComponent', () => {
       imports: [ClientReportComponent],
       providers: [
         provideRouter([]),
-        { provide: ReportsApi, useValue: { client, clientExport } },
+        { provide: ReportsApi, useValue: { client, clientExport, certificates } },
         { provide: LearningApi, useValue: { courses } },
         { provide: GamificationAdminApi, useValue: { cohorts } },
       ],
@@ -202,6 +203,9 @@ describe('ClientReportComponent', () => {
     clientExport
       .mockReset()
       .mockResolvedValue({ blob: new Blob(['x']), filename: 'lakewood-report.pdf' });
+    certificates
+      .mockReset()
+      .mockResolvedValue({ blob: new Blob(['x']), filename: 'lakewood-certificates.pdf' });
     courses.mockReset().mockResolvedValue([{ id: 'c1', title: 'Forklift Operator' }]);
     cohorts.mockReset().mockResolvedValue([]);
   });
@@ -257,6 +261,27 @@ describe('ClientReportComponent', () => {
     await component.download();
     fixture.detectChanges();
     expect(text()).toContain('Admins only.');
+  });
+
+  it('downloads the certificates earned in the scope', async () => {
+    await create();
+    const component = fixture.componentInstance;
+    component.courseId = 'c1';
+    URL.createObjectURL = jest.fn(() => 'blob:x');
+    URL.revokeObjectURL = jest.fn();
+    const click = jest
+      .spyOn(HTMLAnchorElement.prototype, 'click')
+      .mockImplementation(() => undefined);
+    await component.downloadCertificates();
+    expect(certificates).toHaveBeenCalledWith(expect.objectContaining({ courseId: 'c1' }));
+    expect(click).toHaveBeenCalled();
+
+    certificates.mockImplementation(async () => {
+      throw new HttpErrorResponse({ status: 400, error: { detail: 'No completed courses.' } });
+    });
+    await component.downloadCertificates();
+    fixture.detectChanges();
+    expect(text()).toContain('No completed courses.');
   });
 
   it('shows a load failure', async () => {

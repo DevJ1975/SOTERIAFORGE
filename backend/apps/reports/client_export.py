@@ -1,16 +1,32 @@
-"""The client report as a PDF (reportlab) or a PowerPoint deck (python-pptx).
+"""The client report as a PDF or a PowerPoint deck.
 
 Both are built in memory from the dict `client_report.build` returns. The tenant's logo
 arrives as PNG bytes already fetched and checked by `logo.py` (or None), and the
 tenant's primary brand colour is used when it is a plain hex value.
+
+The wording and number formats live here, in `kpis`, `tables` and `spec`. The layout is
+done by the Rust module `forge_report` (rust/forge-report) when it is installed, which
+is many times faster; otherwise, or if it fails, by reportlab and python-pptx below.
 """
 
 import datetime
 import io
+import json
+import logging
 import re
 import zipfile
 
 from django.utils import timezone
+
+try:  # The Rust renderer ships as a wheel (backend/rust-wheels.lock).
+    import forge_report
+except ImportError:  # pragma: no cover - depends on the image
+    forge_report = None
+
+log = logging.getLogger(__name__)
+
+SLIDE_ROWS = 12
+MAX_TABLE_SLIDES = 5
 
 HEX = re.compile(r"#?([0-9a-fA-F]{6})")
 DEFAULT_ACCENT = "1F4E79"
@@ -282,10 +298,189 @@ def tables(data: dict) -> list[tuple[str, list[str], list[list[str]]]]:
     return out
 
 
-# --- PDF ---------------------------------------------------------------------------
+# --- Rust renderer -----------------------------------------------------------------
+
+
+def _chart(title, kind, categories, series, percent=True) -> dict:
+    return {
+        "chart": {
+            "title": title,
+            "kind": kind,
+            "categories": [str(c) for c in categories],
+            "series": [{"name": name, "values": list(values)} for name, values in series],
+            "percent": percent,
+        }
+    }
+
+
+def _table(title, header, rows, keep_together=False) -> dict:
+    return {
+        "table": {"title": title, "header": header, "rows": rows, "keepTogether": keep_together}
+    }
+
+
+def spec(data: dict, tenant) -> dict:
+    """What forge_report draws: the same content as the Python renderers below."""
+    name = data["tenant"]["name"]
+    c, k, trends = data["compliance"], data["competency"], data["trends"]
+    trending = any(m["completions"] or m["quizAttempts"] for m in trends)
+    months = [_month(m["month"]) for m in trends]
+    course_chart = [
+        ("Compliance", [r["complianceRate"] for r in c["courses"]]),
+        ("Completion", [r["completionRate"] for r in c["courses"]]),
+    ]
+    trend_series = [
+        ("Average attempt score", [m["averageQuizScore"] for m in trends]),
+        ("First-attempt pass", [m["firstAttemptPassRate"] for m in trends]),
+    ]
+    sections = [_table(title, header, rows) for title, header, rows in tables(data)]
+
+    pdf = []
+    courses = c["courses"][:12]
+    if courses:
+        pdf.append(
+            _chart(
+                "Compliance and completion by course (%)",
+                "column",
+                [r["title"] for r in courses],
+                [(n, v[:12]) for n, v in course_chart],
+            )
+        )
+    if trending:
+        pdf.append(_chart("Competency trend by month (%)", "line", months, trend_series))
+        pdf.append(
+            _table(
+                "Completions by month",
+                ["Month", "Completions", "Quiz attempts", "Avg score", "First try"],
+                [
+                    [
+                        _month(m["month"]),
+                        str(m["completions"]),
+                        str(m["quizAttempts"]),
+                        _pct(m["averageQuizScore"]),
+                        _pct(m["firstAttemptPassRate"]),
+                    ]
+                    for m in trends
+                ],
+                keep_together=True,
+            )
+        )
+    pdf += sections
+
+    pptx = []
+    courses = c["courses"][:15]
+    if courses:
+        pptx.append(
+            _chart(
+                "Compliance by course (%)",
+                "column",
+                [r["title"] for r in courses],
+                [(n, v[:15]) for n, v in course_chart],
+            )
+        )
+    workforce = c.get("workforce") or {}
+    positions = [r for r in workforce.get("positions", []) if r["required"]][:15]
+    if positions:
+        pptx.append(
+            _chart(
+                "Required training compliance by position (%)",
+                "column",
+                [r["name"] for r in positions],
+                [
+                    ("Compliance", [r["complianceRate"] for r in positions]),
+                    ("Completion", [r["completionRate"] for r in positions]),
+                ],
+            )
+        )
+    practical = c["practical"]
+    if practical and practical["certifications"]:
+        pptx.append(
+            _chart(
+                "Practical evaluations by status",
+                "bar",
+                ["Current", "Expiring", "Expired", "Needs practice"],
+                [
+                    (
+                        "Evaluations",
+                        [
+                            practical["current"],
+                            practical["expiring"],
+                            practical["expired"],
+                            practical["needsPractice"],
+                        ],
+                    )
+                ],
+                percent=False,
+            )
+        )
+    quizzes = k["quizzes"][:15]
+    if quizzes:
+        pptx.append(
+            _chart(
+                "Quiz performance (%)",
+                "column",
+                [r["quizTitle"] for r in quizzes],
+                [
+                    ("Average best score", [r["averageBestScore"] for r in quizzes]),
+                    ("Pass rate", [r["passRate"] for r in quizzes]),
+                    ("First-attempt pass", [r["firstAttemptPassRate"] for r in quizzes]),
+                ],
+            )
+        )
+    if trending:
+        pptx.append(
+            _chart(
+                "Completions by month",
+                "column",
+                months,
+                [("Completions", [m["completions"] for m in trends])],
+                percent=False,
+            )
+        )
+        pptx.append(_chart("Competency trend by month (%)", "line", months, trend_series))
+    pptx += sections
+
+    return {
+        "accent": accent(tenant),
+        "title": f"{name} Compliance & Competency Report",
+        "author": "Soteria Forge",
+        "heading": name,
+        "subheading": "Compliance & Competency Report",
+        "intro": f"Period {_period(data)}. Compliance as of {_day(data['generatedAt'])}.",
+        "titleLine": f"Period {_period(data)} · Compliance as of {_day(data['generatedAt'])}",
+        "footer": f"{name} · Compliance & Competency Report · {_period(data)}",
+        "slideFooter": f"{name} · {_period(data)}",
+        "tiles": [{"label": a, "value": b, "note": n} for a, b, n in kpis(data)],
+        "pdf": pdf,
+        "pptx": pptx,
+        "slideRows": SLIDE_ROWS,
+        "maxTableSlides": MAX_TABLE_SLIDES,
+    }
+
+
+def _rust(render_name: str, data: dict, tenant, logo: bytes | None) -> bytes | None:
+    """Rendered by forge_report, or None to fall back to the Python renderer."""
+    if forge_report is None:
+        return None
+    try:
+        return getattr(forge_report, render_name)(json.dumps(spec(data, tenant)), logo)
+    except forge_report.RenderError:
+        log.exception("forge_report.%s failed; using the Python renderer", render_name)
+        return None
 
 
 def to_pdf(data: dict, tenant, logo: bytes | None = None) -> bytes:
+    return _rust("report_pdf", data, tenant, logo) or python_pdf(data, tenant, logo)
+
+
+def to_pptx(data: dict, tenant, logo: bytes | None = None) -> bytes:
+    return _rust("report_pptx", data, tenant, logo) or python_pptx(data, tenant, logo)
+
+
+# --- PDF (Python fallback) ----------------------------------------------------------
+
+
+def python_pdf(data: dict, tenant, logo: bytes | None = None) -> bytes:
     from reportlab.graphics.charts.barcharts import VerticalBarChart
     from reportlab.graphics.charts.legends import Legend
     from reportlab.graphics.charts.linecharts import HorizontalLineChart
@@ -507,13 +702,10 @@ def _escape(value) -> str:
     return str(value).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-# --- PowerPoint --------------------------------------------------------------------
-
-SLIDE_ROWS = 12
-MAX_TABLE_SLIDES = 5
+# --- PowerPoint (Python fallback) --------------------------------------------------
 
 
-def to_pptx(data: dict, tenant, logo: bytes | None = None) -> bytes:
+def python_pptx(data: dict, tenant, logo: bytes | None = None) -> bytes:
     from pptx import Presentation
     from pptx.chart.data import CategoryChartData
     from pptx.dml.color import RGBColor
