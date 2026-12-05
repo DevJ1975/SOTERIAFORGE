@@ -116,7 +116,10 @@ import { VideoPlayerComponent } from './video-player.component';
         </h2>
         <div class="slide__blocks">
           @for (b of mainBlocks(); track b.id) {
-            <ng-container [ngTemplateOutlet]="blockTpl" [ngTemplateOutletContext]="{ $implicit: b }" />
+            <ng-container
+              [ngTemplateOutlet]="blockTpl"
+              [ngTemplateOutletContext]="{ $implicit: b }"
+            />
           }
           @if (!clipBlockId() && clip(); as clipSrc) {
             <div class="slide__block slide__block--media">
