@@ -32,6 +32,11 @@ urlpatterns = [
         views.AttendeePinView.as_view(),
         name="program-attendee-pin",
     ),
+    path(
+        "programs/invites/<uuid:invite_id>",
+        views.SeatInviteView.as_view(),
+        name="program-seat-invite",
+    ),
     # Superadmin scheduling.
     path("programs/admin/programs", views.AdminProgramListView.as_view(), name="admin-programs"),
     path(

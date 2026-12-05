@@ -4,6 +4,7 @@ Ports of the `inviteMember`, `deactivateMember`, `exportUserData` and `deleteUse
 Cloud Functions.
 """
 
+from django.contrib.auth import get_user_model
 from django.db import transaction
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
@@ -15,9 +16,13 @@ from rest_framework.views import APIView
 
 from apps.assessments.models import CheckAnswer, QuizAttempt
 from apps.audit.models import record
-from apps.gamification.models import ActivityDay, CrewMembership, XpEvent
+from apps.coach.models import Exchange
+from apps.engage.models import Attendance
+from apps.engage.models import Response as EngageResponse
+from apps.gamification.models import ActivityDay, BadgeAward, CrewMembership, XpEvent
 from apps.learning.models import Enrollment, LessonProgress
-from apps.programs.models import Registration, Seat
+from apps.practical.models import PracticalEvaluation
+from apps.programs.models import Registration, Seat, SeatInvite
 
 from . import services, tokens
 from .models import ASSIGNABLE_ROLES, Member, Role
@@ -180,6 +185,23 @@ def _subject(request, member_id) -> Member:
     raise PermissionDenied("You can only export your own data.")
 
 
+def _coach_pseudonyms(member: Member) -> list[str]:
+    """The member's stand-ins in the coach log, one per tenant they asked questions in."""
+    from apps.coach.views import pseudonym  # coach imports accounts; avoid a cycle
+    from apps.tenants.models import Tenant
+
+    # Superadmins can ask in any tenant, so cover every tenant the log has rows for.
+    ids = Exchange.objects.order_by().values_list("tenant_id", flat=True).distinct()
+    return [pseudonym(member, t) for t in Tenant.objects.filter(pk__in=ids)]
+
+
+def _mcp_users(member: Member):
+    """The OAuth shadow users (`mcp:<member>:<tenant>`) behind the member's MCP sign-ins."""
+    from apps.mcp.principal import USERNAME_PREFIX
+
+    return get_user_model().objects.filter(username__startswith=f"{USERNAME_PREFIX}{member.pk}:")
+
+
 class DataExportView(APIView):
     """Everything Forge holds about one member (data portability)."""
 
@@ -253,6 +275,52 @@ class DataExportView(APIView):
                     "offering__program__title", "offering__name", "created_at"
                 )
             ),
+            "programSeatInvites": list(
+                SeatInvite.objects.filter(member=member).values(
+                    "registration__company_name",
+                    "registration__offering__program__title",
+                    "registration__offering__name",
+                    "status",
+                    "created_at",
+                    "responded_at",
+                )
+            ),
+            "badgeAwards": list(
+                BadgeAward.objects.filter(member=member).values("badge__name", "awarded_at")
+            ),
+            "practicalEvaluations": list(
+                PracticalEvaluation.objects.filter(operator=member).values(
+                    "id",
+                    "truck_type",
+                    "truck_model",
+                    "site",
+                    "training_date",
+                    "evaluation_date",
+                    "skills",
+                    "result",
+                    "notes",
+                    "next_evaluation_due",
+                    "evaluator__display_name",
+                )
+            ),
+            "liveClassAttendance": list(
+                Attendance.objects.filter(member=member).values(
+                    "session_id", "first_joined_at", "last_seen_at", "seconds", "removed_at"
+                )
+            ),
+            "liveClassResponses": list(
+                EngageResponse.objects.filter(member=member).values(
+                    "activity_id", "option", "correct", "points", "answered_at"
+                )
+            ),
+            "coachQuestions": list(
+                Exchange.objects.filter(learner__in=_coach_pseudonyms(member)).values(
+                    "course_id", "question", "answer", "rating", "rating_note", "created_at"
+                )
+            ),
+            "connectedApps": list(
+                _mcp_users(member).values("username", "date_joined", "last_login")
+            ),
         }
         with transaction.atomic():
             record(
@@ -306,5 +374,10 @@ class DataErasureView(APIView):
             QuizAttempt.objects.filter(enrollment__member=member).update(responses=[])
             # The sign-up's phone is theirs; the company name and seat count stay for the class.
             Registration.objects.filter(contact=member).update(phone="")
+            # Coach questions are free text about the learner's work.
+            Exchange.objects.filter(learner__in=_coach_pseudonyms(member)).delete()
+            # MCP shadow users hold the email; deleting them also deletes their OAuth
+            # grants, access and refresh tokens (django-oauth-toolkit cascades).
+            _mcp_users(member).delete()
             record(action="data.erasure", actor=request.user, tenant=member.tenant, target=member)
         return Response(status=status.HTTP_204_NO_CONTENT)

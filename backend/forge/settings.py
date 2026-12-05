@@ -9,6 +9,8 @@ from pathlib import Path
 import dj_database_url
 from corsheaders.defaults import default_headers
 
+from forge.logs import split_handlers
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
@@ -58,6 +60,7 @@ INSTALLED_APPS = [
     "apps.coach",
     "apps.standards",
     "apps.games",
+    "apps.builder",
     "apps.reports",
     "apps.library",
     "apps.assets",
@@ -167,6 +170,7 @@ REST_FRAMEWORK = {
     "DEFAULT_THROTTLE_RATES": {
         "pin_login": os.environ.get("FORGE_PIN_LOGIN_RATE", "30/min"),
         "public_sign_up": os.environ.get("FORGE_PUBLIC_SIGN_UP_RATE", "10/hour"),
+        "tenant_lookup": os.environ.get("FORGE_TENANT_LOOKUP_RATE", "10/min"),
     },
     # Proxies in front of the API that append to X-Forwarded-For (Railway's edge: 1).
     # The client is the address that many hops back; a client-sent header can't spoof it.
@@ -406,8 +410,15 @@ X_FRAME_OPTIONS = "DENY"
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
-    "handlers": {"console": {"class": "logging.StreamHandler"}},
-    "root": {"handlers": ["console"], "level": os.environ.get("LOG_LEVEL", "INFO")},
+    "filters": {"below_warning": {"()": "forge.logs.BelowWarning"}},
+    # Info to stdout, warnings and errors to stderr (Railway shows stderr as errors).
+    "handlers": {**split_handlers(), "null": {"class": "logging.NullHandler"}},
+    "root": {"handlers": ["stdout", "stderr"], "level": os.environ.get("LOG_LEVEL", "INFO")},
+    "loggers": {
+        # Scanners probing a stale or raw host get a 400 either way; a traceback per
+        # probe only buries real errors.
+        "django.security.DisallowedHost": {"handlers": ["null"], "propagate": False},
+    },
 }
 
 if os.environ.get("SENTRY_DSN"):

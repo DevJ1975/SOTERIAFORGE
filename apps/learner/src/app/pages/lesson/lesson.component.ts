@@ -9,6 +9,7 @@ import {
   inject,
   input,
   signal,
+  untracked,
   viewChild,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -25,7 +26,9 @@ import {
 import { SfIconComponent } from '@assurance/ui';
 import { AwardOverlayComponent } from './award-overlay.component';
 import { KnowledgeCheckComponent } from './knowledge-check.component';
+import { CompletionOutbox } from '../../services/completion-outbox.service';
 import { ManagedCmi5PlayerComponent, ManagedScormPlayerComponent } from '@assurance/standards';
+import { SlidesLessonComponent } from './slides-lesson.component';
 
 const VIDEO_FILE = /\.(mp4|webm|ogg|m4v)(\?|#|$)/i;
 const HTTP_URL = /^https?:\/\//i;
@@ -43,6 +46,7 @@ const ASSET_REF = /^asset:([0-9a-f-]{36})$/i;
     ManagedCmi5PlayerComponent,
     AwardOverlayComponent,
     TutorChatComponent,
+    SlidesLessonComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -115,6 +119,13 @@ const ASSET_REF = /^asset:([0-9a-f-]{36})$/i;
                 } @else {
                   <p class="sf-sub" role="note">No video is available for this lesson yet.</p>
                 }
+              }
+              @case ('slides') {
+                <assurance-slides-lesson
+                  [lessonId]="l.id"
+                  [questions]="l.quiz?.questions ?? []"
+                  (finished)="markComplete()"
+                />
               }
               @case ('cmi5') {
                 <assurance-managed-cmi5-player
@@ -204,6 +215,10 @@ const ASSET_REF = /^asset:([0-9a-f-]{36})$/i;
               (completed)="onCompleted($event)"
             />
           </section>
+        } @else if (savedOffline()) {
+          <p class="ls__offline" role="status">
+            Saved on this device. Your completion will be sent when you're back online.
+          </p>
         } @else if (
           !l.standardsManaged && !launched() && !completion() && !l.progress?.completedAt
         ) {
@@ -353,6 +368,10 @@ const ASSET_REF = /^asset:([0-9a-f-]{36})$/i;
         font-weight: var(--sf-weight-semibold);
         margin: 0 0 var(--sf-space-3);
       }
+      .ls__offline {
+        color: var(--sf-ink-2);
+        margin: 0;
+      }
     `,
   ],
 })
@@ -366,6 +385,7 @@ export class LessonComponent {
     );
   }
   private readonly api = inject(LearningApi);
+  private readonly outbox = inject(CompletionOutbox);
   private readonly auth = inject(AuthService);
   private readonly tenantSvc = inject(TenantService);
   protected readonly tenantId = computed(() => this.tenantSvc.tenantId() ?? null);
@@ -396,6 +416,8 @@ export class LessonComponent {
   /** The award overlay shows once per completion; closing it keeps it closed. */
   readonly awardSeen = signal(false);
   readonly completeError = signal<string | null>(null);
+  /** "Mark as complete" was queued offline and is waiting to be sent. */
+  readonly savedOffline = signal(false);
   /** Signed URL for an uploaded (`asset:<id>`) video; it expires, so it is never cached. */
   readonly assetSrc = signal('');
   readonly assetPending = signal(false);
@@ -420,6 +442,8 @@ export class LessonComponent {
     this.completion.set(null);
     this.awardSeen.set(false);
     this.completeError.set(null);
+    // untracked: the effect that calls load() must not rerun when the outbox changes.
+    this.savedOffline.set(untracked(() => this.outbox.isQueued(lessonId)));
     this.assetSrc.set('');
     this.assetError.set(null);
     // Fetch lesson and outline together; the outline powers the label, Previous/Next and the
@@ -562,7 +586,9 @@ export class LessonComponent {
     this.completing.set(true);
     this.completeError.set(null);
     try {
-      this.completion.set(await this.api.complete(l.id));
+      const result = await this.outbox.complete(l.id);
+      if (result === 'queued') this.savedOffline.set(true);
+      else this.completion.set(result);
     } catch (e) {
       this.completeError.set(apiErrorMessage(e, 'Could not save your progress. Please try again.'));
     } finally {

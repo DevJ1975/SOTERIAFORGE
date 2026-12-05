@@ -25,7 +25,7 @@ export const TENANT_SCOPED_ROLES: readonly Role[] = [
 ];
 
 /** Module content delivery types. */
-export const CONTENT_TYPES = ['video', 'scorm', 'cmi5', 'quiz', 'game', 'unity'] as const;
+export const CONTENT_TYPES = ['video', 'scorm', 'cmi5', 'quiz', 'game', 'unity', 'slides'] as const;
 export type ContentType = (typeof CONTENT_TYPES)[number];
 
 /** Game engines supported by the interactive layer. */

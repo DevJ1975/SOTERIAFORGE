@@ -243,7 +243,7 @@ class RefreshSerializer(serializers.Serializer):
 class RefreshView(_Public):
     """Trade a refresh token (cookie, or body for native apps) for a new pair."""
 
-    @extend_schema(request=RefreshSerializer, responses=TokenResponseSerializer)
+    @extend_schema(request=RefreshSerializer, responses={200: TokenResponseSerializer, 409: None})
     def post(self, request):
         body = RefreshSerializer(data=request.data)
         body.is_valid(raise_exception=True)
@@ -258,8 +258,16 @@ class RefreshView(_Public):
         if not raw:
             raise exceptions.AuthenticationFailed("Signed out.")
 
-        with rls.bypass(), transaction.atomic():
-            rotated = tokens.rotate_refresh(raw)
+        try:
+            with rls.bypass(), transaction.atomic():
+                rotated = tokens.rotate_refresh(raw)
+        except tokens.Superseded:
+            # Another tab just rotated this cookie. Keep the cookie (the browser now
+            # holds the new one) and let the client retry.
+            return Response(
+                {"detail": "Session refreshed elsewhere. Retry."},
+                status=status.HTTP_409_CONFLICT,
+            )
         if rotated is None or rotated[0].status != Member.Status.ACTIVE:
             response = Response({"detail": "Signed out."}, status=status.HTTP_401_UNAUTHORIZED)
             _clear_refresh_cookie(response)

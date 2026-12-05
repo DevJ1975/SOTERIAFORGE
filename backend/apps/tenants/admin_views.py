@@ -89,11 +89,15 @@ def set_branding(actor: Member, tenant: Tenant, branding: dict) -> Tenant:
 class TenantSerializer(serializers.ModelSerializer):
     customDomain = serializers.CharField(source="custom_domain", read_only=True)
     createdAt = serializers.DateTimeField(source="created_at", read_only=True)
+    identityNumber = serializers.CharField(  # noqa: N815
+        source="identity_number", read_only=True, allow_null=True
+    )
 
     class Meta:
         model = Tenant
         fields = [
             "id",
+            "identityNumber",
             "name",
             "status",
             "plan",

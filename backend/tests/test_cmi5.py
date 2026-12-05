@@ -9,7 +9,7 @@ from rest_framework.test import APIClient
 from apps.accounts.models import Role
 from apps.learning.models import Course, Enrollment, Lesson, LessonProgress, Module
 from apps.standards.cmi5 import COMPLETED, FAILED, INITIALIZED, PASSED, TERMINATED
-from apps.standards.models import AuSession, AuStatement, Statement
+from apps.standards.models import AuSession, AuStatement, Scenario, Statement
 from apps.tenants import rls
 from apps.tenants.models import Tenant
 from conftest import client_for, make_member, sign_in
@@ -355,3 +355,19 @@ def test_assignable_units_on_any_origin_may_call_the_au_endpoints_only():
     assert "Access-Control-Allow-Origin" in preflight(f"/api/standards/cmi5/fetch/{uuid.uuid4()}/x")
     assert "Access-Control-Allow-Origin" not in preflight("/api/me")
     assert "Access-Control-Allow-Origin" not in preflight("/api/standards/packages")
+
+
+def test_staff_read_the_scenario_with_its_presentation_for_the_editor(lesson):
+    url = f"/api/standards/lessons/{lesson.pk}/scenario"
+    data = {"id": "lockout", "steps": [{"id": "a", "points": 1}]}
+    shown = {"en": {"steps": {"a": {"label": "Apply the lock"}}}}
+    Scenario.objects.create(tenant=lesson.tenant, lesson=lesson, data=data)
+    # The bare scenario stays the default shape (the Unity contract reads it).
+    assert as_("teacher").get(url).data == data
+    assert as_("teacher").get(url, {"full": "1"}).data == {"scenario": data, "presentation": None}
+    Scenario.objects.filter(lesson=lesson).update(presentation=shown)
+    assert as_("teacher").get(url, {"full": "true"}).data == {
+        "scenario": data,
+        "presentation": shown,
+    }
+    assert as_("learner").get(url, {"full": "1"}).status_code == 403
