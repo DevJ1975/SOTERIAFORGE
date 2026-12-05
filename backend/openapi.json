@@ -717,6 +717,9 @@
                             }
                         },
                         "description": ""
+                    },
+                    "409": {
+                        "description": "No response body"
                     }
                 }
             }
@@ -5141,6 +5144,56 @@
                 }
             }
         },
+        "/api/programs/invites/{invite_id}": {
+            "post": {
+                "operationId": "programs_invites_create",
+                "description": "An academy learner accepts or declines a company's offer of a seat.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "invite_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "programs"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SeatInviteAnswerRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SeatInviteAnswerRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SeatInviteAnswerRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
         "/api/programs/mine": {
             "get": {
                 "operationId": "programs_mine_retrieve",
@@ -8162,13 +8215,13 @@
                     "pin": {
                         "type": "string"
                     },
-                    "inviteLink": {
-                        "type": "string"
+                    "invited": {
+                        "type": "boolean"
+                    },
+                    "pendingConsent": {
+                        "type": "boolean"
                     }
-                },
-                "required": [
-                    "member"
-                ]
+                }
             },
             "AuLaunch": {
                 "type": "object",
@@ -13564,6 +13617,17 @@
                 ],
                 "type": "string",
                 "description": "* `1.2` - 1.2\n* `2004` - 2004"
+            },
+            "SeatInviteAnswerRequest": {
+                "type": "object",
+                "properties": {
+                    "accept": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "accept"
+                ]
             },
             "Section": {
                 "type": "object",

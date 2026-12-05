@@ -22,7 +22,7 @@ from apps.engage.models import Response as EngageResponse
 from apps.gamification.models import ActivityDay, BadgeAward, CrewMembership, XpEvent
 from apps.learning.models import CompletionRecord, Enrollment, LessonProgress
 from apps.practical.models import PracticalEvaluation
-from apps.programs.models import Registration, Seat
+from apps.programs.models import Registration, Seat, SeatInvite
 from apps.workforce.models import EmployeeProfile, PositionAssignment, TrainingAssignment
 
 from . import services, tokens
@@ -280,6 +280,16 @@ class DataExportView(APIView):
             "programSeats": list(
                 Seat.objects.filter(member=member).values(
                     "offering__program__title", "offering__name", "created_at"
+                )
+            ),
+            "programSeatInvites": list(
+                SeatInvite.objects.filter(member=member).values(
+                    "registration__company_name",
+                    "registration__offering__program__title",
+                    "registration__offering__name",
+                    "status",
+                    "created_at",
+                    "responded_at",
                 )
             ),
             "badgeAwards": list(
