@@ -110,12 +110,20 @@ describe('SortBoardComponent', () => {
     expect(el.querySelectorAll('.sb__tray .sb__card')).toHaveLength(2);
   });
 
-  it('scores the board and marks each card right or wrong', () => {
+  it('scores the board and marks each card right or wrong', async () => {
     dragTo('Forks', bucket(0));
     selectInto('Overhead guard', 0);
     el.querySelector<HTMLButtonElement>('.sb__action')?.click();
+    await new Promise((r) => setTimeout(r));
     fixture.detectChanges();
-    expect(results).toEqual([{ kind: 'sort_buckets', totalItems: 2, correctCount: 1, score: 50 }]);
+    expect(results).toHaveLength(1);
+    expect(results[0]).toMatchObject({
+      kind: 'sort_buckets',
+      totalItems: 2,
+      correctCount: 1,
+      score: 50,
+      responses: { placements: { forks: expect.any(String), guard: expect.any(String) } },
+    });
     expect(card('Forks').className).toContain('sb__card--right');
     expect(card('Overhead guard').className).toContain('sb__card--wrong');
     expect(el.querySelector('.sb__done')?.textContent).toContain('1 of 2');

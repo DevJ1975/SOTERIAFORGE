@@ -1419,6 +1419,101 @@
                 }
             }
         },
+        "/api/builder/lessons/{lesson_id}/answers": {
+            "get": {
+                "operationId": "builder_lessons_answers_list",
+                "description": "A learner answers the questions on a slide lesson's published deck.\n\nThe server grades: learners' copy of the deck has no right answers. The first answer\nto each question is kept as given and earns the question's XP if it is right; the\nlearner can try again until it is right, for no XP.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "lesson_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "builder"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/AnswerResult"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "post": {
+                "operationId": "builder_lessons_answers_create",
+                "description": "A learner answers the questions on a slide lesson's published deck.\n\nThe server grades: learners' copy of the deck has no right answers. The first answer\nto each question is kept as given and earns the question's XP if it is right; the\nlearner can try again until it is right, for no XP.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "lesson_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "builder"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AnswerRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AnswerRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AnswerRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AnswerResult"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/builder/lessons/{lesson_id}/clips": {
             "get": {
                 "operationId": "builder_lessons_clips_retrieve",
@@ -4106,6 +4201,63 @@
                 "responses": {
                     "204": {
                         "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/lessons/{lesson_id}/activity": {
+            "post": {
+                "operationId": "lessons_activity_create",
+                "description": "Grades a finished run of an activity lesson (`game`) and completes the lesson.\n\nThe learner's answers come in; the score is computed here by `forge_deck` from the\nstored config (apps/games/activity.py). The first run that passes completes the\nlesson with its score. Later runs are graded as practice and change nothing.\nEach item's right answer is returned only once the lesson is complete, so a failed\nrun below the pass mark can't be turned into a perfect one by copying the key.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "lesson_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "lessons"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ActivitySubmitRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ActivitySubmitRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ActivitySubmitRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ActivityResult"
+                                }
+                            }
+                        },
+                        "description": ""
                     }
                 }
             }
@@ -7870,6 +8022,108 @@
                     "prompt"
                 ]
             },
+            "ActivityGrade": {
+                "type": "object",
+                "properties": {
+                    "kind": {
+                        "type": "string"
+                    },
+                    "totalItems": {
+                        "type": "integer"
+                    },
+                    "correctCount": {
+                        "type": "integer"
+                    },
+                    "score": {
+                        "type": "integer",
+                        "nullable": true
+                    },
+                    "passMark": {
+                        "type": "integer",
+                        "nullable": true
+                    },
+                    "passed": {
+                        "type": "boolean"
+                    },
+                    "unsafe": {
+                        "type": "boolean"
+                    },
+                    "items": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ActivityItem"
+                        }
+                    }
+                },
+                "required": [
+                    "correctCount",
+                    "items",
+                    "kind",
+                    "passMark",
+                    "passed",
+                    "score",
+                    "totalItems",
+                    "unsafe"
+                ]
+            },
+            "ActivityItem": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "correct": {
+                        "type": "boolean"
+                    },
+                    "expected": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "feedback": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "correct",
+                    "expected",
+                    "id"
+                ]
+            },
+            "ActivityResult": {
+                "type": "object",
+                "properties": {
+                    "result": {
+                        "$ref": "#/components/schemas/ActivityGrade"
+                    },
+                    "completion": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/Completion"
+                            }
+                        ],
+                        "nullable": true
+                    }
+                },
+                "required": [
+                    "completion",
+                    "result"
+                ]
+            },
+            "ActivitySubmitRequest": {
+                "type": "object",
+                "description": "What the learner did in an activity (never a score). One of: `placements`\n{cardId: bucketId}, `verdicts` {spotId: \"ok\"|\"defect\"} with `decision`\n\"remove\"|\"proceed\", `choices` {scenarioId: choiceId}, `attempts`, `revealed`.",
+                "properties": {
+                    "responses": {
+                        "type": "object",
+                        "additionalProperties": {}
+                    }
+                },
+                "required": [
+                    "responses"
+                ]
+            },
             "AdvanceRequest": {
                 "type": "object",
                 "properties": {
@@ -8114,6 +8368,82 @@
                     "diagram",
                     "exchangeId",
                     "followUps"
+                ]
+            },
+            "AnswerRequest": {
+                "type": "object",
+                "properties": {
+                    "blockId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "^[A-Za-z0-9_-]{1,64}$"
+                    },
+                    "choiceIds": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "pattern": "^[A-Za-z0-9_-]{1,64}$"
+                        },
+                        "maxItems": 6,
+                        "minItems": 1
+                    }
+                },
+                "required": [
+                    "blockId",
+                    "choiceIds"
+                ]
+            },
+            "AnswerResult": {
+                "type": "object",
+                "properties": {
+                    "blockId": {
+                        "type": "string"
+                    },
+                    "firstCorrect": {
+                        "type": "boolean"
+                    },
+                    "solved": {
+                        "type": "boolean"
+                    },
+                    "attempts": {
+                        "type": "integer"
+                    },
+                    "xpAwarded": {
+                        "type": "integer"
+                    },
+                    "correctChoiceIds": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Empty until the question is solved."
+                    },
+                    "explain": {
+                        "type": "string"
+                    },
+                    "correct": {
+                        "type": "boolean",
+                        "description": "On a POST: whether this answer was right."
+                    },
+                    "award": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/Award"
+                            }
+                        ],
+                        "nullable": true,
+                        "description": "On a right first answer: the XP it earned."
+                    }
+                },
+                "required": [
+                    "attempts",
+                    "blockId",
+                    "correctChoiceIds",
+                    "explain",
+                    "firstCorrect",
+                    "solved",
+                    "xpAwarded"
                 ]
             },
             "Answered": {

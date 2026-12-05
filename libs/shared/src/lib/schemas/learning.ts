@@ -189,6 +189,35 @@ export const apiCheckResult = z.object({
 });
 export type ApiCheckResult = z.infer<typeof apiCheckResult>;
 
+/** One item of a graded activity (POST lessons/{id}/activity). */
+export const apiActivityItem = z.object({
+  id: z.string(),
+  correct: z.boolean(),
+  /** The right answer(s); empty until the lesson is complete. */
+  expected: z.array(z.string()),
+  feedback: z.string().optional(),
+});
+
+/** The server's grade of an activity run (forge_deck `grade_activity`). */
+export const apiActivityGrade = z.object({
+  kind: z.string(),
+  totalItems: int,
+  correctCount: int,
+  score: int.nullable(),
+  passMark: int.nullable(),
+  passed: z.boolean(),
+  unsafe: z.boolean(),
+  items: z.array(apiActivityItem),
+});
+export type ApiActivityGrade = z.infer<typeof apiActivityGrade>;
+
+export const apiActivityResult = z.object({
+  result: apiActivityGrade,
+  /** Present when this run completed the lesson (the first run that passes). */
+  completion: apiCompletion.nullable(),
+});
+export type ApiActivityResult = z.infer<typeof apiActivityResult>;
+
 export const apiAttemptResult = z.object({
   earnedPoints: int,
   totalPoints: int,
@@ -211,5 +240,7 @@ export const LEARNING_API_CONTRACT = {
   MyEnrollment: apiMyEnrollment,
   Completion: apiCompletion,
   CheckResult: apiCheckResult,
+  ActivityGrade: apiActivityGrade,
+  ActivityResult: apiActivityResult,
   AttemptResult: apiAttemptResult,
 } as const;

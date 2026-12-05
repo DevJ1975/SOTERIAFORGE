@@ -11,7 +11,8 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
-import type { Deck, Transition } from '@assurance/lms-core';
+import type { Deck, SlideAnswer, Transition } from '@assurance/lms-core';
+import type { SlideGrader } from './slide-question.component';
 import { SlideViewComponent } from './slide-view.component';
 
 /** The CSS class that animates a slide in. Reduced motion is handled in the styles. */
@@ -23,6 +24,9 @@ export function transitionClass(transition: Transition | undefined, forward: boo
 
 /**
  * Plays a deck one slide at a time: Back / Next, arrow keys, transitions, progress.
+ *
+ * A slide with questions holds Next until each is answered right; the XP the learner
+ * earned so far shows beside the slide count.
  *
  * A slide with a recorded narration clip gets a narration bar: play and pause, a
  * position slider and the script as its caption. The clip starts by itself when the
@@ -47,6 +51,9 @@ export function transitionClass(transition: Transition | undefined, forward: boo
               [reflow]="true"
               [questionLabel]="questionLabel()"
               [gameLabel]="gameLabel()"
+              [answers]="answerMap()"
+              [grader]="grader()"
+              (answered)="onAnswered($event)"
             />
           }
         </div>
@@ -136,18 +143,36 @@ export function transitionClass(transition: Transition | undefined, forward: boo
             </div>
             <span class="deck__count" aria-live="polite">
               Slide {{ index() + 1 }} of {{ slides().length }}
+              @if (xpEarned() > 0) {
+                <span class="deck__xp">⭐ {{ xpEarned() }} XP</span>
+              }
             </span>
           </div>
           @if (index() < slides().length - 1) {
-            <button type="button" class="deck__btn deck__btn--primary" (click)="go(1)">
+            <button
+              type="button"
+              class="deck__btn deck__btn--primary"
+              (click)="go(1)"
+              [disabled]="waiting()"
+              [attr.aria-describedby]="waiting() ? 'deck-wait' : null"
+            >
               Next →
             </button>
           } @else {
-            <button type="button" class="deck__btn deck__btn--primary" (click)="finished.emit()">
+            <button
+              type="button"
+              class="deck__btn deck__btn--primary"
+              (click)="finished.emit()"
+              [disabled]="waiting()"
+              [attr.aria-describedby]="waiting() ? 'deck-wait' : null"
+            >
               {{ finishLabel() }}
             </button>
           }
         </div>
+        @if (waiting()) {
+          <p id="deck-wait" class="deck__wait">Answer the question to carry on.</p>
+        }
       </div>
     } @else {
       <p>This lesson has no slides yet.</p>
@@ -313,6 +338,21 @@ export function transitionClass(transition: Transition | undefined, forward: boo
         align-items: center;
         gap: 12px;
       }
+      .deck__xp {
+        margin-left: 10px;
+        font-weight: 700;
+        color: #92400e;
+        background: #fef3c7;
+        border-radius: 999px;
+        padding: 2px 10px;
+      }
+      .deck__wait {
+        margin: 0;
+        padding: 0 20px 12px;
+        text-align: right;
+        color: #475569;
+        font-size: 0.9rem;
+      }
       .deck__count {
         flex: none;
         font-size: 12px;
@@ -437,7 +477,27 @@ export class SlideDeckPlayerComponent {
   readonly finishLabel = input('Finish');
   readonly questionLabel = input<(id: string) => string>(() => 'Question');
   readonly gameLabel = input<(id: string) => string>(() => 'Game');
+  /** The learner's answers from an earlier visit. */
+  readonly answers = input<readonly SlideAnswer[]>([]);
+  /** Grades answers (the server, for learners). None: the preview grades in the browser. */
+  readonly grader = input<SlideGrader | null>(null);
   readonly finished = output<void>();
+
+  private readonly given = signal<ReadonlyMap<string, SlideAnswer>>(new Map());
+  protected readonly answerMap = computed(() => {
+    const all = new Map(this.answers().map((a) => [a.blockId, a]));
+    for (const [id, a] of this.given()) all.set(id, a);
+    return all as ReadonlyMap<string, SlideAnswer>;
+  });
+  protected readonly xpEarned = computed(() =>
+    [...this.answerMap().values()].reduce((sum, a) => sum + a.xpAwarded, 0),
+  );
+  /** The current slide has a question not yet answered right. */
+  protected readonly waiting = computed(() => {
+    const slide = this.current();
+    const answers = this.answerMap();
+    return !!slide?.blocks.some((b) => b.type === 'question' && !answers.get(b.id)?.solved);
+  });
 
   protected readonly slides = computed(() => this.deck().slides.filter((s) => !s.hidden));
   private readonly position = signal<number | null>(null);
@@ -500,7 +560,12 @@ export class SlideDeckPlayerComponent {
     });
   }
 
+  protected onAnswered(answer: SlideAnswer): void {
+    this.given.update((m) => new Map(m).set(answer.blockId, answer));
+  }
+
   go(by: -1 | 1): void {
+    if (by > 0 && this.waiting()) return;
     const next = this.index() + by;
     if (next < 0 || next >= this.slides().length) return;
     this.forward.set(by > 0);

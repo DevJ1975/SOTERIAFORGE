@@ -24,10 +24,12 @@ import {
   type DeckStats,
   type Layout,
   type NarrationVoice,
+  type QuestionBlock,
   type Slide,
   type Tone,
   type Transition,
   addBlock,
+  addChoice,
   addSlide,
   authoringErrorMessage,
   duplicateSlide,
@@ -38,13 +40,18 @@ import {
   newBlock,
   newSlide,
   removeBlock,
+  removeChoice,
   removeSlide,
   setBackground,
+  setChoiceText,
+  setMultiple,
   setTransition,
   shrinkPicture,
+  toggleCorrect,
   updateBlock,
   updateSlide,
   MAX_BLOCKS_PER_SLIDE,
+  MAX_CHOICES,
   MAX_SLIDES,
 } from '@assurance/lms-core';
 import { SlideDeckPlayerComponent, SlideViewComponent } from '@assurance/player';
@@ -65,7 +72,8 @@ const TILES: Tile[] = [
   { type: 'picture', icon: '🖼️', label: 'Picture', hint: 'From your computer' },
   { type: 'video', icon: '▶️', label: 'Video', hint: 'Paste a Vimeo link' },
   { type: 'callout', icon: '⚠️', label: 'Warning or tip', hint: 'Make one point stand out' },
-  { type: 'check', icon: '❓', label: 'Question', hint: 'Check they understood' },
+  { type: 'question', icon: '❓', label: 'Question', hint: 'Ask it on the slide, earn XP' },
+  { type: 'check', icon: '📚', label: 'Quiz question', hint: 'One from the lesson quiz' },
   { type: 'game', icon: '🎮', label: 'Game', hint: 'One of your games' },
   { type: 'acknowledge', icon: '✅', label: 'I understand', hint: 'Learner ticks to agree' },
 ];
@@ -485,6 +493,100 @@ const MAX_CLIP_MB = 100;
                           <a routerLink="/games">Games</a> page.
                         </p>
                       }
+                    }
+                    @case ('question') {
+                      <label class="sb__label" for="sb-qp">Your question</label>
+                      <textarea
+                        id="sb-qp"
+                        rows="3"
+                        spellcheck="true"
+                        lang="en"
+                        placeholder="For example: What do you do before you open the panel?"
+                        [ngModel]="b.prompt"
+                        (ngModelChange)="patchBlock({ prompt: $event })"
+                      ></textarea>
+                      <p class="sb__label" id="sb-answers">
+                        Answers
+                        <span class="sb__soft">
+                          (tick {{ b.multiple ? 'every right one' : 'the right one' }})
+                        </span>
+                      </p>
+                      <ul class="sb__answers" aria-labelledby="sb-answers">
+                        @for (c of b.choices; track c.id; let i = $index) {
+                          <li class="sb__answer">
+                            <button
+                              type="button"
+                              class="sb__right"
+                              [attr.role]="b.multiple ? 'checkbox' : 'radio'"
+                              [attr.aria-checked]="(b.correct ?? []).includes(c.id)"
+                              [attr.aria-label]="'Answer ' + (i + 1) + ' is right'"
+                              [attr.data-testid]="'right-' + i"
+                              (click)="onToggleCorrect(c.id)"
+                            >
+                              ✓
+                            </button>
+                            <input
+                              type="text"
+                              spellcheck="true"
+                              lang="en"
+                              [attr.aria-label]="'Answer ' + (i + 1)"
+                              [attr.data-testid]="'answer-' + i"
+                              [placeholder]="'Answer ' + (i + 1)"
+                              [ngModel]="c.text"
+                              (ngModelChange)="onChoiceText(c.id, $event)"
+                            />
+                            <button
+                              type="button"
+                              class="sb__x"
+                              [attr.aria-label]="'Remove answer ' + (i + 1)"
+                              [disabled]="b.choices.length <= 2"
+                              (click)="onRemoveChoice(c.id)"
+                            >
+                              ✕
+                            </button>
+                          </li>
+                        }
+                      </ul>
+                      <button
+                        type="button"
+                        data-testid="add-answer"
+                        [disabled]="b.choices.length >= maxChoices"
+                        (click)="onAddChoice()"
+                      >
+                        + Add an answer
+                      </button>
+                      <label class="sb__check">
+                        <input
+                          type="checkbox"
+                          [ngModel]="!!b.multiple"
+                          (ngModelChange)="onMultiple($event)"
+                        />
+                        More than one answer is right
+                      </label>
+                      <label class="sb__label" for="sb-qe">
+                        Explain the answer <span class="sb__soft">(shown after they answer)</span>
+                      </label>
+                      <textarea
+                        id="sb-qe"
+                        rows="3"
+                        spellcheck="true"
+                        lang="en"
+                        [ngModel]="b.explain ?? ''"
+                        (ngModelChange)="patchBlock({ explain: $event || undefined })"
+                      ></textarea>
+                      <p class="sb__label" id="sb-xp">XP for a right first answer</p>
+                      <div class="sb__choices" role="radiogroup" aria-labelledby="sb-xp">
+                        @for (x of xpOptions; track x) {
+                          <button
+                            type="button"
+                            role="radio"
+                            [attr.aria-checked]="b.xp === x"
+                            (click)="patchBlock({ xp: x })"
+                          >
+                            {{ x === 0 ? 'No XP' : x + ' XP' }}
+                          </button>
+                        }
+                      </div>
                     }
                     @case ('acknowledge') {
                       <label class="sb__label" for="sb-ack">What the learner agrees to</label>
@@ -957,6 +1059,45 @@ const MAX_CLIP_MB = 100;
         gap: 8px;
         align-items: center;
       }
+      .sb__soft {
+        font-weight: 400;
+        color: #64748b;
+      }
+      .sb__answers {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 6px;
+      }
+      .sb__answer {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+      }
+      .sb__answer input {
+        flex: 1;
+        min-width: 0;
+      }
+      .sb__right,
+      .sb__x {
+        flex: none;
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        border-radius: 8px;
+      }
+      .sb__right {
+        color: transparent;
+        border: 2px solid #94a3b8;
+        background: #fff;
+        font-weight: 800;
+      }
+      .sb__right[aria-checked='true'] {
+        color: #fff;
+        background: #16a34a;
+        border-color: #16a34a;
+      }
       .sb__choices {
         display: flex;
         flex-wrap: wrap;
@@ -1338,6 +1479,36 @@ export class SlideBuilderComponent implements OnInit {
     const block = newBlock(type);
     this.change(addBlock(this.deck(), id, block));
     this.selectBlock(block.id);
+  }
+
+  protected readonly maxChoices = MAX_CHOICES;
+  protected readonly xpOptions = [0, 5, 10, 20, 50];
+
+  private patchQuestion(fn: (q: QuestionBlock) => QuestionBlock): void {
+    const slideId = this.slideId();
+    const block = this.block();
+    if (slideId && block?.type === 'question')
+      this.change(updateBlock(this.deck(), slideId, fn(block)));
+  }
+
+  protected onAddChoice(): void {
+    this.patchQuestion(addChoice);
+  }
+
+  protected onRemoveChoice(choiceId: string): void {
+    this.patchQuestion((q) => removeChoice(q, choiceId));
+  }
+
+  protected onChoiceText(choiceId: string, text: string): void {
+    this.patchQuestion((q) => setChoiceText(q, choiceId, text));
+  }
+
+  protected onToggleCorrect(choiceId: string): void {
+    this.patchQuestion((q) => toggleCorrect(q, choiceId));
+  }
+
+  protected onMultiple(on: boolean): void {
+    this.patchQuestion((q) => setMultiple(q, on));
   }
 
   protected patchBlock(patch: Record<string, unknown>): void {
