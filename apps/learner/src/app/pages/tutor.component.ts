@@ -14,7 +14,7 @@ import { TutorChatComponent } from '@assurance/ai-tutor';
         <a routerLink="/">← Back to Dashboard</a>
       </nav>
 
-      <h1 id="tutor-heading" class="tutor-page__title">AI Tutor</h1>
+      <h1 id="tutor-heading" class="tutor-page__title">Otis, your AI Tutor</h1>
 
       @if (tenantId() && uid()) {
         <div class="tutor-page__chat">

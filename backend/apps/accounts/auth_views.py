@@ -23,11 +23,16 @@ from apps.audit.models import record
 from apps.tenants import rls
 from apps.tenants.models import Tenant
 
-from . import guard, tokens
+from . import guard, mfa, tokens
 from .authentication import TENANT_HEADER
 from .emails import send_link_email
 from .models import Member, OneTimeToken, Role
-from .throttles import PinLoginThrottle
+from .throttles import (
+    MfaVerifyThrottle,
+    PasswordLoginThrottle,
+    PasswordResetThrottle,
+    PinLoginThrottle,
+)
 
 log = logging.getLogger(__name__)
 
@@ -38,6 +43,7 @@ PIN_PAUSED = (
     "PIN sign-in is paused for your organization after many wrong PINs. "
     "Try again in a few minutes, or sign in with email."
 )
+BAD_MFA_CODE = "That code didn't work. Sign in again if it keeps failing."
 # PIN sign-in is for learners only: a 4-digit secret is too weak to guard staff accounts.
 PIN_ROLES = frozenset({Role.LEARNER})
 
@@ -75,11 +81,21 @@ class TokenResponseSerializer(serializers.Serializer):
     device = serializers.CharField(required=False)
 
 
-def _set_refresh_cookie(response: Response, raw: str) -> None:
+class LoginResponseSerializer(serializers.Serializer):
+    """Tokens, or (for members with an authenticator) a challenge for `auth/mfa/verify`."""
+
+    access = serializers.CharField(required=False)
+    expiresIn = serializers.IntegerField(required=False)  # noqa: N815
+    refresh = serializers.CharField(required=False)
+    mfaRequired = serializers.BooleanField(required=False)  # noqa: N815
+    challenge = serializers.CharField(required=False)
+
+
+def _set_refresh_cookie(response: Response, raw: str, max_age: int) -> None:
     response.set_cookie(
         settings.AUTH_COOKIE_NAME,
         raw,
-        max_age=settings.AUTH_REFRESH_TTL,
+        max_age=max_age,
         httponly=True,
         secure=not settings.DEBUG,
         samesite=settings.AUTH_COOKIE_SAMESITE,
@@ -98,7 +114,7 @@ def _tokens_response(member: Member, refresh: str, client: str) -> Response:
     if client == "mobile":
         data["refresh"] = refresh
     response = Response(data)
-    _set_refresh_cookie(response, refresh)
+    _set_refresh_cookie(response, refresh, tokens.refresh_ttl(member))
     return response
 
 
@@ -147,7 +163,13 @@ def verify_password(
         if member.status == Member.Status.INVITED:
             member.status = Member.Status.ACTIVE
         member.save(update_fields=[*fields, "status", "updated_at"])
-        record(action="auth.login", actor=member, tenant=member.tenant, target=member)
+        if mfa.is_enabled(member):
+            # Signed in only once the second step passes (MfaVerifyView).
+            record(
+                action="auth.password.verified", actor=member, tenant=member.tenant, target=member
+            )
+        else:
+            record(action="auth.login", actor=member, tenant=member.tenant, target=member)
         return member, 0.0
 
 
@@ -230,7 +252,9 @@ def _signed_in(member: Member, request, body: dict) -> Response:
 
 
 class LoginView(_Public):
-    @extend_schema(request=LoginSerializer, responses=TokenResponseSerializer)
+    throttle_classes = [PasswordLoginThrottle]
+
+    @extend_schema(request=LoginSerializer, responses=LoginResponseSerializer)
     def post(self, request):
         body = LoginSerializer(data=request.data)
         body.is_valid(raise_exception=True)
@@ -245,7 +269,71 @@ class LoginView(_Public):
         # Locked or wrong: one answer, so a lock doesn't confirm the account exists.
         if member is None:
             raise exceptions.AuthenticationFailed(BAD_LOGIN)
+        if mfa.is_enabled(member):
+            with rls.bypass():
+                challenge = mfa.issue_challenge(member, tokens.password_fingerprint(member))
+            return Response({"mfaRequired": True, "challenge": challenge})
         return _signed_in(member, request, data)
+
+
+class MfaVerifySerializer(serializers.Serializer):
+    challenge = serializers.CharField()
+    code = serializers.CharField(max_length=32, trim_whitespace=True)
+    client = serializers.ChoiceField(choices=["web", "mobile"], default="web")
+
+
+def verify_mfa_challenge(challenge: str, code: str) -> tuple[Member | None, float]:
+    """Second sign-in step: `(member, 0)` when the code is right, `(None, seconds)`
+    while locked out, `(None, 0)` when wrong or the challenge is stale.
+
+    Wrong codes count toward the same lockout as wrong passwords. Shared by the API
+    and the MCP sign-in page.
+    """
+    payload = mfa.read_challenge(challenge)
+    if payload is None:
+        return None, 0.0
+    with rls.bypass(), transaction.atomic():
+        member = (
+            Member.objects.select_for_update(of=("self",))
+            .select_related("tenant")
+            .filter(pk=payload["m"])
+            .first()
+        )
+        if member is None or not tokens.fingerprint_matches(member, payload.get("pw", "")):
+            return None, 0.0
+        now = timezone.now()
+        if member.locked_until and member.locked_until > now:
+            return None, (member.locked_until - now).total_seconds()
+        if member.status == Member.Status.DEACTIVATED:
+            return None, 0.0
+        method = mfa.verify(member, code)
+        if method is None:
+            guard.note_failure(member, guard.PASSWORD, False, now, action="auth.mfa.failed")
+            return None, 0.0
+        member.save(update_fields=[*guard.reset_fields(member, guard.PASSWORD), "updated_at"])
+        record(action="auth.login", actor=member, tenant=member.tenant, target=member, mfa=method)
+        return member, 0.0
+
+
+class MfaVerifyView(_Public):
+    """Finish a sign-in with a code from the authenticator app or a recovery code."""
+
+    throttle_classes = [MfaVerifyThrottle]
+
+    @extend_schema(request=MfaVerifySerializer, responses=TokenResponseSerializer)
+    def post(self, request):
+        body = MfaVerifySerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        member, locked_for = verify_mfa_challenge(
+            body.validated_data["challenge"], body.validated_data["code"]
+        )
+        if locked_for:
+            raise exceptions.Throttled(
+                wait=locked_for, detail="Too many failed attempts. Try again later."
+            )
+        if member is None:
+            raise exceptions.AuthenticationFailed(BAD_MFA_CODE)
+        return _signed_in(member, request, body.validated_data)
 
 
 class PinLoginSerializer(serializers.Serializer):
@@ -323,8 +411,10 @@ class LogoutView(_Public):
     def post(self, request):
         raw = request.data.get("refresh") or request.COOKIES.get(settings.AUTH_COOKIE_NAME)
         if raw:
-            with rls.bypass():
-                tokens.revoke_by_raw(raw)
+            with rls.bypass(), transaction.atomic():
+                member = tokens.revoke_by_raw(raw)
+                if member is not None:
+                    record(action="auth.logout", actor=member, tenant=member.tenant, target=member)
         response = Response(status=status.HTTP_204_NO_CONTENT)
         _clear_refresh_cookie(response)
         return response
@@ -337,6 +427,8 @@ class PasswordResetRequestSerializer(serializers.Serializer):
 
 class PasswordResetRequestView(_Public):
     """Always answers 202, so the response never reveals which emails have accounts."""
+
+    throttle_classes = [PasswordResetThrottle]
 
     @extend_schema(request=PasswordResetRequestSerializer, responses={202: None})
     def post(self, request):
@@ -433,4 +525,19 @@ class PasswordChangeView(APIView):
             )
             refresh = tokens.issue_refresh(member)
         # Other sessions end; this one continues on a fresh pair.
+        return _tokens_response(member, refresh, "web")
+
+
+class SessionsRevokeView(APIView):
+    """Sign out every other device; this session continues on a fresh pair."""
+
+    @extend_schema(request=None, responses=TokenResponseSerializer)
+    def post(self, request):
+        member = request.user
+        with rls.bypass(), transaction.atomic():
+            tokens.revoke_all(member)
+            record(
+                action="auth.sessions.revoked", actor=member, tenant=member.tenant, target=member
+            )
+            refresh = tokens.issue_refresh(member)
         return _tokens_response(member, refresh, "web")

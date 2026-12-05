@@ -100,6 +100,8 @@ const SWATCHES = [
 
 const SAVE_DELAY_MS = 1200;
 const HISTORY_LIMIT = 100;
+/** The assets API takes files up to this size. */
+const MAX_CLIP_MB = 100;
 
 /**
  * The course builder: a tenant's staff build a narrated slide lesson. Every change is
@@ -223,6 +225,7 @@ const HISTORY_LIMIT = 100;
               <assurance-slide-view
                 [slide]="s"
                 [pictures]="pictureUrls()"
+                [clip]="clipUrls().get(s.id) ?? null"
                 [editable]="true"
                 [selectedBlockId]="blockId()"
                 [questionLabel]="questionLabel"
@@ -314,6 +317,33 @@ const HISTORY_LIMIT = 100;
                       </button>
                     }
                   </div>
+                  <h2 class="sb__h">Video from your computer</h2>
+                  <label class="sb__file">
+                    <input
+                      type="file"
+                      accept="video/mp4,video/webm,video/quicktime"
+                      data-testid="clip-file"
+                      [disabled]="clipBusy()"
+                      (change)="onClip($event)"
+                    />
+                    🎬 {{ clipUrls().has(s.id) ? 'Choose a different video' : 'Upload a video' }}
+                  </label>
+                  @if (clipBusy()) {
+                    <p class="sb__hint" role="status">Uploading your video…</p>
+                  } @else if (clipUrls().has(s.id)) {
+                    <button
+                      type="button"
+                      class="sb__link"
+                      data-testid="clip-remove"
+                      (click)="onRemoveClip()"
+                    >
+                      Remove this video
+                    </button>
+                  }
+                  <p class="sb__hint">
+                    MP4 works best, up to {{ maxClipMb }} MB. It plays in place of the slide's
+                    picture, and learners see it as soon as it's uploaded.
+                  </p>
                   <p class="sb__hint">Tip: click anything on the slide to change it.</p>
                 }
               }
@@ -671,6 +701,7 @@ const HISTORY_LIMIT = 100;
             <assurance-slide-deck-player
               [deck]="deck()"
               [pictures]="pictureUrls()"
+              [clips]="clipUrls()"
               [startAt]="visibleIndex()"
               [questionLabel]="questionLabel"
               [gameLabel]="gameLabel"
@@ -1075,6 +1106,10 @@ export class SlideBuilderComponent implements OnInit {
   protected readonly uploading = signal(false);
   protected readonly publishing = signal(false);
   protected readonly pictureUrls = signal<ReadonlyMap<string, string>>(new Map());
+  /** Slide id to a playable URL of the video uploaded for it. */
+  protected readonly clipUrls = signal<ReadonlyMap<string, string>>(new Map());
+  protected readonly clipBusy = signal(false);
+  protected readonly maxClipMb = MAX_CLIP_MB;
 
   protected readonly saveState = signal<SaveState>('saved');
   protected readonly saveError = signal<string | null>(null);
@@ -1174,6 +1209,7 @@ export class SlideBuilderComponent implements OnInit {
       this.slideId.set(draft.deck.slides[0]?.id ?? null);
       this.loaded.set(true);
       void this.loadPictures();
+      void this.loadClips();
     } catch (err) {
       this.loadError.set(authoringErrorMessage(err, 'Could not open this lesson.'));
     }
@@ -1384,6 +1420,78 @@ export class SlideBuilderComponent implements OnInit {
       );
     } finally {
       this.uploading.set(false);
+    }
+  }
+
+  /**
+   * Upload a video for the open slide. The slide has to be saved first, because the
+   * server only puts a video on a slide it knows.
+   */
+  protected async onClip(event: Event): Promise<void> {
+    const inputEl = event.target as HTMLInputElement;
+    const file = inputEl.files?.[0];
+    inputEl.value = '';
+    const slideId = this.slideId();
+    if (!file || !slideId) return;
+    if (!file.type.startsWith('video/')) {
+      this.saveError.set("That file isn't a video. Choose an MP4.");
+      return;
+    }
+    if (file.size > MAX_CLIP_MB * 1024 * 1024) {
+      this.saveError.set(`That video is bigger than ${MAX_CLIP_MB} MB. Export a smaller one.`);
+      return;
+    }
+    this.clipBusy.set(true);
+    this.saveError.set(null);
+    try {
+      if (this.saveState() !== 'saved') {
+        if (this.saveTimer) clearTimeout(this.saveTimer);
+        await this.save();
+      }
+      const asset = await this.authoring.uploadAsset(file, file.name);
+      await this.builder.setClip(this.lessonId(), slideId, asset.assetRef);
+      this.clipUrls.update((m) => new Map(m).set(slideId, URL.createObjectURL(file)));
+    } catch (err) {
+      this.saveError.set(authoringErrorMessage(err, "Couldn't add that video."));
+    } finally {
+      this.clipBusy.set(false);
+    }
+  }
+
+  protected async onRemoveClip(): Promise<void> {
+    const slideId = this.slideId();
+    if (!slideId) return;
+    this.clipBusy.set(true);
+    try {
+      await this.builder.removeClip(this.lessonId(), slideId);
+      this.clipUrls.update((m) => {
+        const next = new Map(m);
+        next.delete(slideId);
+        return next;
+      });
+    } catch (err) {
+      this.saveError.set(authoringErrorMessage(err, "Couldn't remove that video."));
+    } finally {
+      this.clipBusy.set(false);
+    }
+  }
+
+  private async loadClips(): Promise<void> {
+    try {
+      const { clips } = await this.builder.clips(this.lessonId());
+      const pairs = await Promise.all(
+        Object.entries(clips).map(async ([slideId, ref]) => {
+          try {
+            const { url } = await this.authoring.assetUrl(ref.slice('asset:'.length));
+            return [slideId, url] as const;
+          } catch {
+            return null;
+          }
+        }),
+      );
+      this.clipUrls.set(new Map(pairs.filter((p): p is readonly [string, string] => p !== null)));
+    } catch {
+      // The editor still works without the clips; they show again on the next load.
     }
   }
 

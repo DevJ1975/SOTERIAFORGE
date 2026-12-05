@@ -371,3 +371,31 @@ def test_staff_read_the_scenario_with_its_presentation_for_the_editor(lesson):
         "presentation": shown,
     }
     assert as_("learner").get(url, {"full": "1"}).status_code == 403
+
+
+def test_a_superadmin_visiting_the_tenant_can_play_and_complete_a_lesson(lesson, lakewood):
+    """A superadmin has no tenant of their own, so their member row is hidden once the
+    session's tenant is set. The simulator must still start and record for them."""
+    root = make_member(None, "root", Role.SUPERADMIN)
+    Enrollment.objects.create(tenant=lakewood, course=lesson.module.course, member=root)
+    launched = client_for(sign_in("root"), tenant="lakewood").post(
+        f"/api/standards/lessons/{lesson.pk}/cmi5/launch", HTTP_ORIGIN=APP
+    )
+    assert launched.status_code == 201, launched.data
+    fetched = fetch(launched.data)
+    assert fetched.status_code == 200, fetched.data
+    client = au(fetched.data["auth-token"])
+    for verb in (INITIALIZED, COMPLETED):
+        assert send(client, statement(launched.data, verb)).status_code == 200
+
+
+def test_a_superadmin_visiting_the_tenant_can_finish_an_ordinary_lesson(lesson, lakewood):
+    root = make_member(None, "root", Role.SUPERADMIN)
+    course = lesson.module.course
+    Enrollment.objects.create(tenant=lakewood, course=course, member=root)
+    plain = Lesson.objects.create(
+        tenant=lakewood, module=lesson.module, title="Read this", order=10, content_type="text"
+    )
+    res = client_for(sign_in("root"), tenant="lakewood").post(f"/api/lessons/{plain.pk}/complete")
+    assert res.status_code == 200, res.content
+    assert LessonProgress.objects.filter(lesson=plain, completed_at__isnull=False).exists()

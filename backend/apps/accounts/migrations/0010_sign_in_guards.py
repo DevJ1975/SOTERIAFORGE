@@ -7,7 +7,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ("accounts", "0005_pin_sign_in"),
+        ("accounts", "0009_avatar"),
         ("tenants", "0006_course_builder_module"),
     ]
 

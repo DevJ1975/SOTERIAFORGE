@@ -7,6 +7,7 @@ const testEnv: StorefrontEnvironment = {
   production: false,
   rootDomain: 'localhost',
   contactEmail: 'hello@example.test',
+  apiBaseUrl: 'https://api.example.test',
 };
 
 describe('Storefront AppComponent', () => {
@@ -29,11 +30,11 @@ describe('Storefront AppComponent', () => {
     expect(text).toContain('Catalog');
   });
 
-  it('links Request access to the configured contact address and has no sign-in', () => {
+  it('links Talk to us to the contact page and has no sign-in', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
-    const request = fixture.nativeElement.querySelector('a[href^="mailto:"]');
-    expect(request.getAttribute('href')).toContain('mailto:hello@example.test');
+    const talk = fixture.nativeElement.querySelector('a[href="/contact"]');
+    expect(talk.textContent).toContain('Talk to us');
     expect(fixture.nativeElement.textContent).not.toContain('Sign in');
   });
 });

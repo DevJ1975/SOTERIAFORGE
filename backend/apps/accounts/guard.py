@@ -55,12 +55,19 @@ def is_locked(member: Member, method: _Slot, known_device: bool, now) -> bool:
     return bool(until and until > now)
 
 
-def note_failure(member: Member, method: _Slot, known_device: bool, now) -> None:
-    """Count a wrong attempt, locking (longer each time in a row) at the threshold."""
+def note_failure(
+    member: Member, method: _Slot, known_device: bool, now, action: str = "auth.login.failed"
+) -> None:
+    """Count a wrong attempt, locking (longer each time in a row) at the threshold.
+
+    `action` names the audit entry (`auth.mfa.failed` for a wrong second-step code); a
+    lock also records `auth.lockout`.
+    """
     slot = _slot(method, known_device)
     failed = getattr(member, slot.failed) + 1
     fields = [slot.failed, "updated_at"]
-    if failed >= settings.AUTH_LOCKOUT_ATTEMPTS:
+    locked = failed >= settings.AUTH_LOCKOUT_ATTEMPTS
+    if locked:
         level = getattr(member, slot.lockouts) if slot.lockouts else 0
         seconds = settings.AUTH_LOCKOUT_SECONDS * settings.AUTH_LOCKOUT_GROWTH ** min(
             level, settings.AUTH_LOCKOUT_MAX_STEPS
@@ -74,13 +81,15 @@ def note_failure(member: Member, method: _Slot, known_device: bool, now) -> None
     setattr(member, slot.failed, failed)
     member.save(update_fields=fields)
     record(
-        action="auth.login.failed",
+        action=action,
         actor=None,
         tenant=member.tenant,
         target=member,
         via="pin" if method is PIN else "password",
         knownDevice=known_device,
     )
+    if locked:
+        record(action="auth.lockout", actor=None, tenant=member.tenant, target=member)
 
 
 def reset_fields(member: Member, method: _Slot) -> list[str]:

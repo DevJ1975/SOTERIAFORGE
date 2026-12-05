@@ -1,0 +1,51 @@
+"""Delete expired sign-in material and run the other retention jobs (SOC 2 C1.2).
+
+Run daily (Railway cron service: `python manage.py purge_expired`). Each step reports
+what it removed, so the cron log is the evidence that disposal runs.
+
+- Refresh tokens and emailed links past expiry (kept 30 days for investigations).
+- Expired Django sessions (the MCP sign-in page) and OAuth tokens.
+- Coach exchanges past COACH_LOG_RETENTION_DAYS (purge_coach_log).
+"""
+
+from datetime import timedelta
+
+from django.conf import settings
+from django.core.management import call_command
+from django.core.management.base import BaseCommand
+from django.db.models import Q
+from django.utils import timezone
+
+from apps.accounts.models import MfaFactor, OneTimeToken, RefreshToken
+from apps.tenants import rls
+
+
+class Command(BaseCommand):
+    help = "Delete expired tokens, sessions and other data past its retention period."
+
+    def add_arguments(self, parser):
+        parser.add_argument(
+            "--grace-days",
+            type=int,
+            default=settings.AUTH_EXPIRED_TOKEN_GRACE_DAYS,
+            help="Keep expired tokens this long for incident investigations.",
+        )
+
+    def handle(self, *args, grace_days: int, **options):
+        cutoff = timezone.now() - timedelta(days=max(0, grace_days))
+        with rls.bypass():
+            refresh, _ = RefreshToken.objects.filter(
+                Q(expires_at__lt=cutoff) | Q(revoked_at__lt=cutoff)
+            ).delete()
+            links, _ = OneTimeToken.objects.filter(expires_at__lt=cutoff).delete()
+            # Enrolment started but never finished.
+            stale_mfa, _ = MfaFactor.objects.filter(
+                confirmed_at__isnull=True, created_at__lt=cutoff
+            ).delete()
+        self.stdout.write(f"Deleted {refresh} refresh tokens and {links} emailed links")
+        self.stdout.write(f"Deleted {stale_mfa} unfinished authenticator enrolments")
+        call_command("clearsessions", stdout=self.stdout)
+        self.stdout.write("Cleared expired sessions")
+        call_command("cleartokens", stdout=self.stdout)
+        self.stdout.write("Cleared expired OAuth tokens")
+        call_command("purge_coach_log", stdout=self.stdout)

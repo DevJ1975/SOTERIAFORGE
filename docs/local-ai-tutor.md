@@ -3,7 +3,7 @@
 The Angular tutor and admin Knowledge Base call Django's `apps.coach`, and the
 Django API verifies identity. The local pilot uses native macOS Ollama and Postgres
 pgvector; no model training, cloud inference, or Railway configuration is
-performed.
+performed. For a hosted deployment, see [Hosted models](#hosted-models-vercel-ai-gateway).
 
 ## Local setup
 
@@ -74,6 +74,52 @@ is idempotent. Replacement is atomic: failed embedding preserves the existing
 approved source, while successful replacement removes the old chunks.
 Deletion removes its chunks. Approval/deletion audit events contain metadata,
 not course text or chat.
+
+## Hosted models (Vercel AI Gateway)
+
+Railway cannot reach a Mac's Ollama, so a hosted deployment uses an
+OpenAI-compatible API instead. Set on the API service:
+
+| Variable                    | Value                                                        |
+| --------------------------- | ------------------------------------------------------------ |
+| `COACH_ENABLED`             | `true`                                                       |
+| `COACH_PROVIDER`            | `gateway` (default `ollama`)                                 |
+| `AI_GATEWAY_API_KEY`        | A Vercel AI Gateway key (Vercel → AI Gateway → API keys)     |
+| `COACH_GATEWAY_MODEL`       | Optional. Default `alibaba/qwen-3-14b`                       |
+| `COACH_GATEWAY_EMBED_MODEL` | Optional. Default `alibaba/qwen3-embedding-0.6b` (1024 dims) |
+| `COACH_GATEWAY_URL`         | Optional. Default `https://ai-gateway.vercel.sh/v1`          |
+| `COACH_GATEWAY_ZDR`         | Optional. `true` routes only to zero-retention providers     |
+| `COACH_SLOTS`               | Optional. Answers generated at once, default 4               |
+
+The prompt, answer schema, guardrails, citation checks and logging are the same
+as the local pilot; only the transport changes. There is no fallback between
+providers: a missing key or a gateway error is a 503.
+
+**What leaves the server.** The redacted question and up to five approved
+source passages go to the gateway and its model provider. Only approve
+learner-facing material. At the time of writing the default Qwen models are
+served by DeepInfra (US) with a no-training guarantee but no zero-retention
+option, so `COACH_GATEWAY_ZDR=true` would refuse them; pick a model with a
+zero-retention provider first if a tenant requires it. Add the gateway and its
+provider to the subprocessor list.
+
+**Cost.** About $0.12 / $0.24 per million input / output tokens for
+`qwen-3-14b` and $0.01 per million for embeddings (December 2026): roughly
+$0.0005 per answer.
+
+**Switching providers re-indexes.** Vectors from different embedding models are
+never compared: each source records the model it was embedded with, and search
+only matches the current one. After switching `COACH_PROVIDER` or the embedding
+model, run once (it reuses the stored chunk text, nobody re-uploads):
+
+```sh
+python manage.py reembed_coach_sources --dry-run   # list what would change
+python manage.py reembed_coach_sources
+```
+
+**Your own model later.** Any OpenAI-compatible endpoint works: point
+`COACH_GATEWAY_URL` and `COACH_GATEWAY_MODEL` at a self-hosted vLLM/Ollama
+server or a host that serves fine-tuned Qwen models, with no code change.
 
 ## API
 

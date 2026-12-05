@@ -35,11 +35,12 @@ const transloco = () =>
 
 describe('LoginComponent', () => {
   let fixture: ComponentFixture<LoginComponent>;
-  const auth = { signInWithPassword: jest.fn() };
+  const auth = { signInWithPassword: jest.fn(), verifyMfaCode: jest.fn() };
   let returnUrl: string | null = null;
 
   beforeEach(async () => {
     auth.signInWithPassword.mockReset();
+    auth.verifyMfaCode.mockReset();
     returnUrl = null;
     await TestBed.configureTestingModule({
       imports: [LoginComponent, transloco()],
@@ -111,6 +112,33 @@ describe('LoginComponent', () => {
     fixture.detectChanges();
     const err = (fixture.nativeElement as HTMLElement).querySelector('#login-error');
     expect(err?.textContent).toContain('Invalid email or password.');
+  });
+
+  it('asks for an authenticator code when the account has one', async () => {
+    auth.signInWithPassword.mockResolvedValue('mfa-required');
+    auth.verifyMfaCode.mockResolvedValue(undefined);
+    const nav = jest.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
+    const cmp = fixture.componentInstance as unknown as {
+      email: string;
+      password: string;
+      code: string;
+      submit: () => Promise<void>;
+      submitCode: () => Promise<void>;
+    };
+    cmp.email = 'a@b.com';
+    cmp.password = 'pw';
+    await cmp.submit();
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(nav).not.toHaveBeenCalled();
+    expect(el.querySelector('label[for="login-code"]')).not.toBeNull();
+    expect(el.querySelector('#login-password')).toBeNull();
+    expect(await axe(el)).toHaveNoViolations();
+
+    cmp.code = '123456';
+    await cmp.submitCode();
+    expect(auth.verifyMfaCode).toHaveBeenCalledWith('123456');
+    expect(nav).toHaveBeenCalledWith('/');
   });
 });
 

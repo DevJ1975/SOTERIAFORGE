@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { NgTemplateOutlet } from '@angular/common';
 import { SF_ASSET_BASE_URL, SfIconComponent, type SfIconName } from './sf-icon.component';
 
 /** One destination in the icon rail (bottom tab bar on phones). */
@@ -64,7 +65,7 @@ export function initialsOf(name: string | null | undefined): string {
 @Component({
   selector: 'sf-app-shell',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, SfIconComponent],
+  imports: [NgTemplateOutlet, RouterLink, RouterLinkActive, SfIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'sf-shell',
@@ -102,8 +103,21 @@ export function initialsOf(name: string | null | undefined): string {
             </li>
           }
         </ul>
-        @if (initials()) {
-          <span class="sf-avatar sf-shell__rail-avatar" aria-hidden="true">{{ initials() }}</span>
+        @if (initials() || avatarSrc()) {
+          @if (profileLink()) {
+            <a
+              class="sf-avatar sf-shell__rail-avatar"
+              [routerLink]="profileLink()"
+              aria-label="Your profile"
+              title="Your profile"
+            >
+              <ng-container *ngTemplateOutlet="avatarFace" />
+            </a>
+          } @else {
+            <span class="sf-avatar sf-shell__rail-avatar" aria-hidden="true">
+              <ng-container *ngTemplateOutlet="avatarFace" />
+            </span>
+          }
         }
       </nav>
     }
@@ -153,10 +167,25 @@ export function initialsOf(name: string | null | undefined): string {
           }
 
           @if (userName()) {
-            <span class="sf-shell__user">
-              <span class="sf-shell__uname">{{ userName() }}</span>
-              <span class="sf-avatar" aria-hidden="true">{{ initials() }}</span>
-            </span>
+            @if (profileLink()) {
+              <a
+                class="sf-shell__user sf-shell__user--link"
+                [routerLink]="profileLink()"
+                title="Your profile"
+              >
+                <span class="sf-shell__uname">{{ userName() }}</span>
+                <span class="sf-avatar" aria-hidden="true">
+                  <ng-container *ngTemplateOutlet="avatarFace" />
+                </span>
+              </a>
+            } @else {
+              <span class="sf-shell__user">
+                <span class="sf-shell__uname">{{ userName() }}</span>
+                <span class="sf-avatar" aria-hidden="true">
+                  <ng-container *ngTemplateOutlet="avatarFace" />
+                </span>
+              </span>
+            }
           }
           <ng-content select="[sfTopbarEnd]" />
         </header>
@@ -166,6 +195,14 @@ export function initialsOf(name: string | null | undefined): string {
         <ng-content />
       </main>
     </div>
+
+    <ng-template #avatarFace>
+      @if (avatarSrc(); as src) {
+        <img class="sf-avatar__img" [src]="src" alt="" />
+      } @else {
+        {{ initials() }}
+      }
+    </ng-template>
   `,
 })
 export class SfAppShellComponent {
@@ -179,6 +216,10 @@ export class SfAppShellComponent {
   readonly crumbs = input<readonly SfCrumb[]>([]);
   /** Learner display name for the top bar; empty hides name + avatar. */
   readonly userName = input<string>('');
+  /** Profile picture URL (preset artwork or photo); `null` shows initials. */
+  readonly avatarSrc = input<string | null>(null);
+  /** Where the name/avatar link to (the learner profile); empty = not a link. */
+  readonly profileLink = input<string>('');
   /** Current streak in days; `null` hides the streak pill. */
   readonly streakDays = input<number | null>(null);
   readonly searchPlaceholder = input<string>('Search modules, labs, job aids');

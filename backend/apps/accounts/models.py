@@ -67,8 +67,13 @@ class Member(models.Model):
     device_failed_logins = models.PositiveSmallIntegerField(default=0)
     device_locked_until = models.DateTimeField(null=True, blank=True)
     display_name = models.CharField(max_length=200, blank=True, default="")
+    # Profile picture: "" (initials), "preset:<slug>" or "asset:<uuid>" (see avatars.py).
+    avatar = models.CharField(max_length=64, blank=True, default="")
     role = models.CharField(max_length=20, choices=Role, default=Role.LEARNER)
     status = models.CharField(max_length=20, choices=Status, default=Status.ACTIVE)
+    # When they ticked "send me training news and offers" (unticked by default). Only
+    # these members get the marketing tag in the CRM (apps/crm); null means no consent.
+    marketing_opt_in_at = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -205,6 +210,9 @@ class RefreshToken(models.Model):
     family = models.UUIDField(db_index=True)
     token_hash = models.CharField(max_length=64, unique=True)  # sha256 of the secret
     created_at = models.DateTimeField(auto_now_add=True)
+    # When the sign-in this family descends from happened; caps the session's
+    # absolute lifetime however often it is refreshed.
+    session_started_at = models.DateTimeField(null=True, blank=True)
     expires_at = models.DateTimeField()
     used_at = models.DateTimeField(null=True, blank=True)
     revoked_at = models.DateTimeField(null=True, blank=True)
@@ -230,3 +238,36 @@ class OneTimeToken(models.Model):
 
     def __str__(self) -> str:
         return f"{self.purpose} link for {self.member_id}"
+
+
+class MfaFactor(models.Model):
+    """A member's authenticator app (TOTP, RFC 6238). One per member.
+
+    The shared secret is encrypted at rest (`apps.accounts.mfa`). The factor only
+    counts once `confirmed_at` is set, after the member typed a code from it.
+    """
+
+    member = models.OneToOneField(
+        Member, on_delete=models.CASCADE, primary_key=True, related_name="mfa_factor"
+    )
+    secret = models.TextField()  # Fernet token of the base32 secret
+    confirmed_at = models.DateTimeField(null=True, blank=True)
+    # Highest time step accepted so far: a code can't be replayed.
+    last_step = models.BigIntegerField(default=0)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self) -> str:
+        return f"authenticator for {self.member_id}"
+
+
+class MfaRecoveryCode(models.Model):
+    """Single-use backup code for a member who lost their authenticator."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    member = models.ForeignKey(Member, on_delete=models.CASCADE, related_name="mfa_recovery_codes")
+    code_hash = models.CharField(max_length=64, unique=True)  # sha256
+    used_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self) -> str:
+        return f"recovery code for {self.member_id}"

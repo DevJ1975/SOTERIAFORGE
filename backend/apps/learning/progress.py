@@ -36,8 +36,17 @@ class Completion:
 
 
 def lock_enrollment(enrollment: Enrollment) -> Enrollment:
-    """Re-read the enrollment under a row lock. Call inside `transaction.atomic()`."""
-    return Enrollment.objects.select_for_update().get(pk=enrollment.pk)
+    """Re-read the enrollment under a row lock. Call inside `transaction.atomic()`.
+
+    Relations already loaded on `enrollment` are carried over. The learner in particular
+    can't always be read again here: a superadmin's member row belongs to no tenant, so
+    row-level security hides it once the request is scoped to the tenant they are in.
+    """
+    locked = Enrollment.objects.select_for_update().get(pk=enrollment.pk)
+    for name in ("member", "tenant", "course"):
+        if name in enrollment._state.fields_cache:
+            setattr(locked, name, enrollment._state.fields_cache[name])
+    return locked
 
 
 def course_progress(enrollment: Enrollment) -> tuple[int, int]:

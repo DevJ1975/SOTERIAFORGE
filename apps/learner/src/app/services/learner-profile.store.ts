@@ -1,6 +1,7 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { AuthService } from '@assurance/auth';
 import { type ApiScoreCard, GamificationApi } from '@assurance/lms-core';
+import { avatarSrc } from '@assurance/shared';
 
 /**
  * The signed-in learner's profile (name, streak), shared by the Forge shell (top-bar
@@ -21,6 +22,12 @@ export class LearnerProfileStore {
   readonly scoreCard = this.cardState.asReadonly();
 
   readonly displayName = computed(() => this.auth.principal()?.displayName ?? '');
+
+  /** Profile picture ("" initials, "preset:<slug>" or "photo"). */
+  readonly avatar = computed(() => this.auth.me()?.member.avatar ?? '');
+
+  /** What to draw in the avatar circle: preset artwork, the photo, or `null` for initials. */
+  readonly avatarSrc = computed(() => avatarSrc(this.avatar(), this.auth.me()?.avatarUrl));
 
   /** First name for greetings ("Good morning, Marcus."). */
   readonly firstName = computed(() => this.displayName().trim().split(/\s+/)[0] ?? '');
