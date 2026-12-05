@@ -1,9 +1,12 @@
 import { Routes } from '@angular/router';
 import { authGuard, tenantGuard, roleGuard } from '@assurance/auth';
 import {
+  AccessReviewComponent,
+  AuditLogComponent,
   ForbiddenComponent,
   ForgotPasswordComponent,
   LoginComponent,
+  SecurityComponent,
   SetPasswordComponent,
 } from '@assurance/auth-ui';
 
@@ -17,6 +20,7 @@ export const appRoutes: Routes = [
     data: { mode: 'invite' },
   },
   { path: 'forbidden', component: ForbiddenComponent },
+  { path: 'security', component: SecurityComponent, canActivate: [authGuard] },
   {
     path: '',
     canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin', 'instructor')],
@@ -116,6 +120,16 @@ export const appRoutes: Routes = [
     canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin', 'instructor')],
     loadComponent: () =>
       import('./pages/training-matrix.component').then((m) => m.TrainingMatrixComponent),
+  },
+  {
+    path: 'audit',
+    component: AuditLogComponent,
+    canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin')],
+  },
+  {
+    path: 'access-review',
+    component: AccessReviewComponent,
+    canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin')],
   },
   { path: '**', redirectTo: '' },
 ];

@@ -251,9 +251,7 @@ class FetchView(PrivateView):
             return refuse("2", "Unknown fetch URL.")
         rls.set_tenant(found.tenant_id)
         with transaction.atomic():
-            session = cmi5.with_relations(AuSession.objects.select_for_update(of=("self",))).get(
-                pk=found.pk
-            )
+            session = cmi5.lock(found)
             if session.fetch_used_at is not None:
                 return refuse("1", "This fetch URL was already used.")
             try:
@@ -268,9 +266,7 @@ class StatementsView(AuView):
     def _store(self, request, statements, statement_id=None):
         with transaction.atomic():
             lock_enrollment(request.auth.enrollment)
-            session = cmi5.with_relations(AuSession.objects.select_for_update(of=("self",))).get(
-                pk=request.auth.pk
-            )
+            session = cmi5.lock(request.auth)
             return cmi5.record(cmi5.require_live(session), statements, statement_id)
 
     def post(self, request):

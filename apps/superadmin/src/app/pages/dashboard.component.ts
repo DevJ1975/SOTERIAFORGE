@@ -75,6 +75,21 @@ export class SuperadminDashboardComponent {
       link: '/analytics',
     },
     {
+      title: 'Audit log',
+      description: 'Every tenant and platform event, with CSV export for evidence requests.',
+      link: '/audit',
+    },
+    {
+      title: 'Access review',
+      description: 'Who holds admin rights, their last sign-in and two-step status.',
+      link: '/access-review',
+    },
+    {
+      title: 'Security',
+      description: 'Your two-step sign-in and active sessions.',
+      link: '/security',
+    },
+    {
       title: 'Feature Flags',
       description: 'Toggle features per tenant or globally for staged rollouts. (Phase 1+)',
     },

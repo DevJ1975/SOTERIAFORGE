@@ -28,6 +28,10 @@ class Course(models.Model):
     tenant = models.ForeignKey("tenants.Tenant", on_delete=models.PROTECT)
     title = models.CharField(max_length=300)
     description = models.TextField(max_length=5000, blank=True, default="")
+    # The course card: a sentence or two and a picture (an uploaded image, "asset:<id>").
+    # The full description stays on the course page.
+    summary = models.CharField(max_length=300, blank=True, default="")
+    cover_ref = models.CharField(max_length=1024, blank=True, default="")
     status = models.CharField(max_length=20, choices=PublishStatus, default=PublishStatus.DRAFT)
     tags = models.JSONField(default=list, blank=True)
     # Author opt-in (MO-07): learners may download cacheable content for offline use.

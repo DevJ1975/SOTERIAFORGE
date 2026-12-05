@@ -3,6 +3,9 @@ export * from './lib/card-game.model';
 
 // Accessible (keyboard + screen-reader) DOM game renderer — the default.
 export * from './lib/accessible-card-game.component';
+export * from './lib/hotspot-inspection.component';
+export * from './lib/sort-board.component';
+export * from './lib/game-player.component';
 
 // Game engine components
 // These components are designed to be @defer-loaded by host apps.

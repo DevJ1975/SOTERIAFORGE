@@ -1,7 +1,5 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
-import { STOREFRONT_ENV } from '../environments/storefront-environment';
-import { requestAccessHref } from './core/catalog-data';
 
 @Component({
   selector: 'assurance-storefront-root',
@@ -34,7 +32,7 @@ import { requestAccessHref } from './core/catalog-data';
         aria-label="Primary"
       >
         <a routerLink="/catalog" (click)="closeMenu()">Catalog</a>
-        <a [href]="requestHref" (click)="closeMenu()">Request access</a>
+        <a routerLink="/contact" (click)="closeMenu()">Talk to us</a>
       </nav>
     </header>
     <main id="main-content" tabindex="-1">
@@ -43,6 +41,9 @@ import { requestAccessHref } from './core/catalog-data';
     <footer class="store-footer">
       <span>© {{ year }} Soteria Forge</span>
       <span>Powered by Trainovation Technologies, LLC</span>
+      <span
+        >Made with <span role="img" aria-label="love">❤️</span> in Las Vegas by Trainovations</span
+      >
       <a routerLink="/privacy">Privacy</a>
       <a routerLink="/terms">Terms</a>
     </footer>
@@ -147,8 +148,6 @@ import { requestAccessHref } from './core/catalog-data';
 })
 export class AppComponent {
   protected readonly year = new Date().getFullYear();
-
-  protected readonly requestHref = requestAccessHref(inject(STOREFRONT_ENV).contactEmail);
 
   /** Mobile nav menu visibility (only meaningful at narrow viewports). */
   protected readonly menuOpen = signal(false);

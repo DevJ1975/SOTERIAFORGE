@@ -70,6 +70,7 @@ Speed, end to end from Django (spec and JSON included), on a synthetic tenant:
 
 Build it for local tests the same way as `forge_deck`:
 `uvx maturin build --release -m forge-report-py/Cargo.toml -i ../backend/.venv/bin/python`.
+
 ## forge-matrix: training matrix rules
 
 The daily `run_training_matrix` job's decisions: when position training unlocks and is

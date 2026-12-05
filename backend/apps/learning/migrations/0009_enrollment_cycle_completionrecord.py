@@ -8,7 +8,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ("learning", "0007_alter_lesson_content_type"),
+        ("learning", "0008_course_card"),
         ("tenants", "0006_course_builder_module"),
     ]
 

@@ -46,10 +46,18 @@ class MemberSerializer(serializers.ModelSerializer):
         return str(obj.id)
 
 
+class MeMfaSerializer(serializers.Serializer):
+    enabled = serializers.BooleanField()
+    required = serializers.BooleanField()
+    enrolmentPending = serializers.BooleanField()  # noqa: N815
+    recoveryCodesLeft = serializers.IntegerField()  # noqa: N815
+
+
 class MeSerializer(serializers.Serializer):
     member = MemberSerializer()
     tenant = TenantSummarySerializer(allow_null=True)
     canAuthor = serializers.BooleanField()
+    mfa = MeMfaSerializer()
 
 
 class RoleChangeSerializer(serializers.Serializer):

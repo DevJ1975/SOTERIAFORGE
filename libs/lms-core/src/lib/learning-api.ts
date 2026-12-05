@@ -104,6 +104,15 @@ export class LearningApi {
     );
   }
 
+  /** A game (activity) a `game` lesson points at; `config` is its card-game config. */
+  game(gameId: string): Promise<{ id: string; title: string; config: Record<string, unknown> }> {
+    return firstValueFrom(
+      this.http.get<{ id: string; title: string; config: Record<string, unknown> }>(
+        this.url(`games/${gameId}`),
+      ),
+    );
+  }
+
   /** A short-lived signed URL for a tenant asset (a lesson's `asset:<id>` reference). */
   assetUrl(assetId: string): Promise<{ url: string; expiresIn: number }> {
     return firstValueFrom(

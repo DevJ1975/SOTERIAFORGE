@@ -1,0 +1,1091 @@
+{
+  "format": 1,
+  "title": "Forklift Operator: Demo",
+  "description": "A short demo of the forklift course. Learn the truck with Coach Ray in the simulator, then go deeper with narrated lessons, a drag-and-drop on the parts of the truck, a point-and-click inspection, and a knowledge quiz. A simulator course: part of formal instruction under 29 CFR 1910.178(l)(2)(ii). It does not certify an operator. Your employer trains you on the truck you will drive and evaluates you in the workplace before certifying you.",
+  "summary": "Drive the truck with Coach Ray in the simulator, then narrated lessons, two hands-on activities and a quiz.",
+  "card": "course_card.mp4",
+  "tags": ["forklift", "osha-1910.178", "simulator", "demo"],
+  "cover": "cover",
+  "voice": {
+    "provider": "elevenlabs",
+    "id": "TN1kP6pZcw9FN1fZzGwC",
+    "name": "Brandon - Warm, Calm American Narrator",
+    "model": "eleven_v4"
+  },
+  "quiz": {
+    "title": "Forklift demo knowledge quiz",
+    "passThreshold": 80,
+    "questions": [
+      {
+        "id": "q01",
+        "type": "mcq",
+        "prompt": "What does a forklift's data plate tell you?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "The date of the last inspection"
+          },
+          {
+            "id": "b",
+            "text": "The truck's rated capacity and load center",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "The name of the last operator"
+          },
+          {
+            "id": "d",
+            "text": "The tire pressure"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "The data plate gives the rated capacity and the load center. If you can't read it, the truck doesn't go to work. [29 CFR 1910.178(a)(6)]",
+          "incorrect": "The data plate gives the rated capacity and the load center. If you can't read it, the truck doesn't go to work. [29 CFR 1910.178(a)(6)]"
+        }
+      },
+      {
+        "id": "q02",
+        "type": "mcq",
+        "prompt": "What is the counterweight at the back of the truck for?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "It balances the load carried on the forks",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "It protects the operator from falling objects"
+          },
+          {
+            "id": "c",
+            "text": "It makes the truck harder to steal"
+          },
+          {
+            "id": "d",
+            "text": "It powers the hydraulics"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "A forklift is a seesaw with the front axle as the pivot. The counterweight balances the load out front. [29 CFR 1910.178(l)(3)(i)(G)]",
+          "incorrect": "A forklift is a seesaw with the front axle as the pivot. The counterweight balances the load out front. [29 CFR 1910.178(l)(3)(i)(G)]"
+        }
+      },
+      {
+        "id": "q03",
+        "type": "true_false",
+        "prompt": "If the truck tips, the seat belt keeps you inside the overhead guard instead of under it.",
+        "points": 1,
+        "options": [
+          {
+            "id": "true",
+            "text": "True",
+            "isCorrect": true
+          },
+          {
+            "id": "false",
+            "text": "False"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Belt on, every time. [OSH Act Sec. 5(a)(1); manufacturer's manual]",
+          "incorrect": "Belt on, every time. The belt keeps you inside the guard in a tip-over. [OSH Act Sec. 5(a)(1); manufacturer's manual]"
+        }
+      },
+      {
+        "id": "q04",
+        "type": "mcq",
+        "prompt": "How often must a forklift be examined?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Once a week"
+          },
+          {
+            "id": "b",
+            "text": "Only after an incident"
+          },
+          {
+            "id": "c",
+            "text": "Before it goes into service, at least daily",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Once a month"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Every truck is examined before it goes into service: at least once a day, and after every shift if it runs around the clock. [29 CFR 1910.178(q)(7)]",
+          "incorrect": "Every truck is examined before it goes into service: at least once a day, and after every shift if it runs around the clock. [29 CFR 1910.178(q)(7)]"
+        }
+      },
+      {
+        "id": "q05",
+        "type": "multi_select",
+        "prompt": "Which of these do you check with the truck off, during the walk-around? Select all that apply.",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Forks and carriage",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Lift chains and mast",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Tires and wheels",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Hydraulic hoses",
+            "isCorrect": true
+          },
+          {
+            "id": "e",
+            "text": "The radio station"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Forks, chains, tires and hoses: cracks, slack, missing chunks and leaks. [29 CFR 1910.178(q)(7)]",
+          "incorrect": "Walk around with the truck off and check the forks and carriage, the chains and mast, the tires and the hydraulic hoses. [29 CFR 1910.178(q)(7)]"
+        }
+      },
+      {
+        "id": "q06",
+        "type": "mcq",
+        "prompt": "You find a slack lift chain during your inspection. What do you do?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Drive carefully and report it at the end of the shift"
+          },
+          {
+            "id": "b",
+            "text": "Tighten it yourself"
+          },
+          {
+            "id": "c",
+            "text": "Tag the truck out and report it",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Use the truck for light loads only"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Any defect means tag it out and report it. You don't fix it yourself, and you don't drive it. [29 CFR 1910.178(p)(1)]",
+          "incorrect": "Any defect means tag it out and report it. You don't fix it yourself, and you don't drive it. [29 CFR 1910.178(p)(1)]"
+        }
+      },
+      {
+        "id": "q07",
+        "type": "mcq",
+        "prompt": "Who repairs a truck that has been taken out of service?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Whoever found the defect"
+          },
+          {
+            "id": "b",
+            "text": "An authorized person",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "The next operator"
+          },
+          {
+            "id": "d",
+            "text": "Nobody, it is scrapped"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "A truck that needs repair stays out of service until an authorized person fixes it. [29 CFR 1910.178(q)(1)]",
+          "incorrect": "A truck that needs repair stays out of service until an authorized person fixes it. [29 CFR 1910.178(q)(1)]"
+        }
+      },
+      {
+        "id": "q08",
+        "type": "mcq",
+        "prompt": "A sit-down counterbalanced forklift steers with its rear wheels. What does that mean when you turn?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "The front end swings wide"
+          },
+          {
+            "id": "b",
+            "text": "The back end swings wide",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "The truck cannot turn in an aisle"
+          },
+          {
+            "id": "d",
+            "text": "Nothing changes"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "The back end swings wide, so give the tail room. [29 CFR 1910.178(l)(3)(i)(E)]",
+          "incorrect": "The back end swings wide, so give the tail room. [29 CFR 1910.178(l)(3)(i)(E)]"
+        }
+      },
+      {
+        "id": "q09",
+        "type": "ordering",
+        "prompt": "Put the steps for leaving a truck in order.",
+        "points": 1,
+        "options": [
+          {
+            "id": "forks",
+            "text": "Lower the forks flat on the floor"
+          },
+          {
+            "id": "neutral",
+            "text": "Put the controls in neutral"
+          },
+          {
+            "id": "power",
+            "text": "Shut the power off"
+          },
+          {
+            "id": "brake",
+            "text": "Set the brake"
+          }
+        ],
+        "answerKey": ["forks", "neutral", "power", "brake"],
+        "feedback": {
+          "correct": "Forks down, neutral, power off, brake set. [29 CFR 1910.178(m)(5)]",
+          "incorrect": "Forks flat on the floor, controls in neutral, power off, brake set. [29 CFR 1910.178(m)(5)]"
+        }
+      },
+      {
+        "id": "q10",
+        "type": "matching",
+        "prompt": "Match each part to what it does.",
+        "points": 1,
+        "options": [],
+        "answerKey": [
+          "Overhead guard:Protects you from falling objects",
+          "Counterweight:Balances the load",
+          "Data plate:Gives the rated capacity",
+          "Lift chains:Raise the carriage"
+        ],
+        "feedback": {
+          "correct": "That's your truck. [29 CFR 1910.178(a)(6), (e)(1)]",
+          "incorrect": "The guard protects you, the counterweight balances the load, the plate gives the capacity and the chains raise the carriage. [29 CFR 1910.178(a)(6), (e)(1)]"
+        }
+      }
+    ]
+  },
+  "games": {
+    "parts": {
+      "title": "Forklift demo: name the parts",
+      "config": {
+        "kind": "sort_buckets",
+        "title": "Name the parts: what is each one for?",
+        "cards": [
+          {
+            "id": "forks",
+            "label": "Forks"
+          },
+          {
+            "id": "carriage",
+            "label": "Carriage"
+          },
+          {
+            "id": "mast",
+            "label": "Mast"
+          },
+          {
+            "id": "chains",
+            "label": "Lift chains"
+          },
+          {
+            "id": "guard",
+            "label": "Overhead guard"
+          },
+          {
+            "id": "belt",
+            "label": "Seat belt"
+          },
+          {
+            "id": "counterweight",
+            "label": "Counterweight"
+          },
+          {
+            "id": "plate",
+            "label": "Data plate"
+          }
+        ],
+        "buckets": [
+          {
+            "id": "lift",
+            "label": "Lifts the load",
+            "correctCardIds": ["forks", "carriage", "mast", "chains"]
+          },
+          {
+            "id": "protect",
+            "label": "Protects you",
+            "correctCardIds": ["guard", "belt"]
+          },
+          {
+            "id": "balance",
+            "label": "Keeps it balanced and within limits",
+            "correctCardIds": ["counterweight", "plate"]
+          }
+        ]
+      }
+    },
+    "inspection": {
+      "title": "Forklift demo: inspect this truck",
+      "config": {
+        "kind": "inspect_hotspots",
+        "title": "Inspect this truck before the shift",
+        "imageUrl": "picture:inspection_side",
+        "imageAlt": "A yellow sit-down forklift seen from the side, with eight numbered inspection points.",
+        "removeLabel": "Tag out and report",
+        "proceedLabel": "Begin shift",
+        "spots": [
+          {
+            "id": "forks",
+            "label": "Forks and carriage",
+            "x": 16,
+            "y": 82,
+            "finding": "Both forks are straight, with no cracks at the heels. The carriage is sound.",
+            "defect": false
+          },
+          {
+            "id": "chains",
+            "label": "Lift chains and mast",
+            "x": 36,
+            "y": 22,
+            "finding": "The right lift chain is slack and hangs lower than the left.",
+            "defect": true
+          },
+          {
+            "id": "tires",
+            "label": "Tires and wheels",
+            "x": 42,
+            "y": 76,
+            "finding": "Tread is even. No cuts or missing chunks. Lug nuts are tight.",
+            "defect": false
+          },
+          {
+            "id": "horn",
+            "label": "Horn",
+            "x": 53,
+            "y": 34,
+            "finding": "You press the horn. It sounds loud and clear.",
+            "defect": false
+          },
+          {
+            "id": "lights",
+            "label": "Lights and beacon",
+            "x": 77,
+            "y": 7,
+            "finding": "Work lights come on. The beacon flashes.",
+            "defect": false
+          },
+          {
+            "id": "hoses",
+            "label": "Hydraulic hoses",
+            "x": 37,
+            "y": 54,
+            "finding": "Fluid is dripping from a fitting at the tilt cylinder. There is a small puddle on the floor.",
+            "defect": true
+          },
+          {
+            "id": "brakes",
+            "label": "Brakes and parking brake",
+            "x": 50,
+            "y": 58,
+            "finding": "The pedal is firm. The parking brake holds the truck on the test ramp.",
+            "defect": false
+          },
+          {
+            "id": "belt",
+            "label": "Seat belt and overhead guard",
+            "x": 67,
+            "y": 44,
+            "finding": "The belt latches and holds. The overhead guard has no cracks or bends.",
+            "defect": false
+          }
+        ]
+      }
+    }
+  },
+  "modules": [
+    {
+      "title": "1. Know your truck",
+      "lessons": [
+        {
+          "type": "unity",
+          "title": "Coach Ray 01 · Know your truck",
+          "run": "ray01",
+          "minutes": 5,
+          "tags": ["29 CFR 1910.178(l)(1)-(2)", "29 CFR 1910.178(a)(6)"],
+          "xp": 30
+        },
+        {
+          "type": "slides",
+          "title": "Your truck, part by part",
+          "deck": "a",
+          "minutes": 4,
+          "tags": ["29 CFR 1910.178(a)(6)", "29 CFR 1910.178(e)(1)"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Name the parts",
+          "game": "parts",
+          "minutes": 3,
+          "tags": ["29 CFR 1910.178(l)(3)(i)"],
+          "xp": 25
+        }
+      ]
+    },
+    {
+      "title": "2. Pre-shift check",
+      "lessons": [
+        {
+          "type": "unity",
+          "title": "Coach Ray 02 · Pre-shift check",
+          "run": "ray02",
+          "minutes": 5,
+          "tags": ["29 CFR 1910.178(q)(7)", "29 CFR 1910.178(p)(1)"],
+          "xp": 30
+        },
+        {
+          "type": "slides",
+          "title": "The pre-use inspection",
+          "deck": "b",
+          "minutes": 4,
+          "tags": ["29 CFR 1910.178(q)(7)", "29 CFR 1910.178(p)(1)"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Inspect this truck",
+          "game": "inspection",
+          "minutes": 5,
+          "tags": ["29 CFR 1910.178(q)(7)"],
+          "xp": 30
+        }
+      ]
+    },
+    {
+      "title": "3. Start, stop, steer",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "Moving safely",
+          "deck": "c",
+          "minutes": 4,
+          "tags": ["29 CFR 1910.178(m)(4)", "29 CFR 1910.178(m)(5)", "29 CFR 1910.178(n)(8)"],
+          "xp": 20
+        },
+        {
+          "type": "unity",
+          "title": "Coach Ray 03 · Start, stop, steer",
+          "run": "ray03",
+          "minutes": 6,
+          "tags": ["29 CFR 1910.178(n)(6)", "29 CFR 1910.178(n)(8)", "29 CFR 1910.178(m)(5)"],
+          "xp": 30
+        },
+        {
+          "type": "quiz",
+          "title": "Forklift demo knowledge quiz",
+          "minutes": 8,
+          "tags": ["29 CFR 1910.178(l)(3)"],
+          "xp": 50
+        }
+      ]
+    }
+  ],
+  "decks": {
+    "a": [
+      {
+        "id": "a1",
+        "title": "Your truck, part by part",
+        "layout": "title",
+        "transition": "fade",
+        "background": {
+          "kind": "picture",
+          "assetRef": "picture:cover",
+          "dim": true
+        },
+        "blocks": [
+          {
+            "type": "text",
+            "id": "a1-t",
+            "text": "What you were sitting in, and why each part is there."
+          }
+        ],
+        "narration": {
+          "script": "Nice work in the truck. Now let's slow down and look at what you were sitting in, and why each part is there.",
+          "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
+        }
+      },
+      {
+        "id": "a2",
+        "title": "Mast, carriage and forks",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "a2-p",
+            "assetRef": "picture:mast_forks",
+            "alt": "The front of a yellow forklift: two steel forks on the carriage, the mast rails and the lift chains."
+          },
+          {
+            "type": "bullets",
+            "id": "a2-b",
+            "items": [
+              "The forks carry the load.",
+              "The carriage holds the forks and rides up and down the mast.",
+              "Lift chains do the pulling.",
+              "Damage to any one of them can drop the load."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "The forks carry the load. They ride on the carriage, and the carriage rides up and down the mast. Lift chains do the pulling. If any one of those is damaged, the load can come down.",
+          "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
+        }
+      },
+      {
+        "id": "a3",
+        "title": "Overhead guard and seat belt",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "a3-p",
+            "assetRef": "picture:guard_belt",
+            "alt": "An operator seen from behind in the seat of a forklift, seat belt buckled, under the steel overhead guard."
+          },
+          {
+            "type": "bullets",
+            "id": "a3-b",
+            "items": [
+              "The overhead guard protects you from falling objects.",
+              "The seat belt keeps you inside the guard if the truck tips.",
+              "Belt on, every time."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "a3-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.178(e)(1) and (m)(9): overhead guards. Seat belts: OSH Act Sec. 5(a)(1) and the manufacturer's manual."
+          }
+        ],
+        "narration": {
+          "script": "The overhead guard is there for falling objects. The seat belt keeps you inside that guard if the truck tips. Belt on, every time.",
+          "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
+        }
+      },
+      {
+        "id": "a4",
+        "title": "The counterweight",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "a4-p",
+            "assetRef": "picture:counterweight",
+            "alt": "The back of a yellow forklift showing the heavy cast counterweight and the rear steer wheels."
+          },
+          {
+            "type": "bullets",
+            "id": "a4-b",
+            "items": [
+              "A forklift is a seesaw. The front axle is the pivot.",
+              "The load sits out front. The counterweight at the back balances it.",
+              "Too much load and the back end gets light: you lose steering."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "A forklift is a seesaw. The front axle is the pivot. The load sits out front, and that heavy counterweight at the back balances it. Too much load, and the back end gets light.",
+          "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
+        }
+      },
+      {
+        "id": "a5",
+        "title": "The data plate",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "a5-p",
+            "assetRef": "picture:data_plate",
+            "alt": "A gloved finger pointing at the metal data plate on a forklift, which gives the capacity and load center."
+          },
+          {
+            "type": "bullets",
+            "id": "a5-b",
+            "items": [
+              "Find it before you drive any truck.",
+              "It gives the rated capacity and the load center.",
+              "Can't read the plate? The truck doesn't go to work."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "a5-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.178(a)(6): nameplates and markings are kept in place and legible."
+          }
+        ],
+        "narration": {
+          "script": "Before you drive any truck, find the data plate. It tells you how much this truck can lift, and at what load center. If you can't read the plate, the truck doesn't go to work.",
+          "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
+        }
+      },
+      {
+        "id": "a6",
+        "title": "Up next: name the parts",
+        "layout": "title",
+        "transition": "zoom",
+        "background": {
+          "kind": "color",
+          "color": "#0F172A"
+        },
+        "blocks": [
+          {
+            "type": "text",
+            "id": "a6-t",
+            "text": "Put each part where it belongs."
+          }
+        ],
+        "narration": {
+          "script": "That's your truck. Now see if you can put each part where it belongs.",
+          "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
+        }
+      }
+    ],
+    "b": [
+      {
+        "id": "b1",
+        "title": "The pre-use inspection",
+        "layout": "title",
+        "transition": "fade",
+        "background": {
+          "kind": "picture",
+          "assetRef": "picture:cover",
+          "dim": true
+        },
+        "blocks": [
+          {
+            "type": "text",
+            "id": "b1-t",
+            "text": "The thinking behind the checklist."
+          }
+        ],
+        "narration": {
+          "script": "You just found a defect with me in the simulator. Here is the thinking behind that checklist.",
+          "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
+        }
+      },
+      {
+        "id": "b2",
+        "title": "When you inspect",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b2-p",
+            "assetRef": "picture:inspect_when",
+            "alt": "An operator with a clipboard checklist standing in front of a parked forklift at the start of a shift."
+          },
+          {
+            "type": "bullets",
+            "id": "b2-b",
+            "items": [
+              "Before the truck goes into service.",
+              "At least once a day.",
+              "After every shift when it runs around the clock."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b2-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.178(q)(7): examine trucks before placing them in service, at least daily."
+          }
+        ],
+        "narration": {
+          "script": "Every truck is examined before it goes into service. At least once a day, and after every shift if it runs around the clock.",
+          "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
+        }
+      },
+      {
+        "id": "b3",
+        "title": "Walk around first",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b3-p",
+            "assetRef": "picture:walkaround",
+            "alt": "A gloved hand with a flashlight checking the drive tire and hydraulic hoses of a forklift."
+          },
+          {
+            "type": "bullets",
+            "id": "b3-b",
+            "items": [
+              "Truck off. Walk all the way around.",
+              "Forks and carriage: cracks, bends.",
+              "Chains and mast: slack, damage.",
+              "Tires: cuts, missing chunks.",
+              "Hydraulic hoses: leaks."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Start with the truck off, and walk around it. Forks and carriage. Chains and mast. Tires. Hydraulic hoses. You're looking for cracks, slack, missing chunks, and leaks.",
+          "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
+        }
+      },
+      {
+        "id": "b4",
+        "title": "Then in the seat",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b4-p",
+            "assetRef": "picture:in_seat",
+            "alt": "The view from a forklift operator's seat: steering wheel with horn button, control levers and parking brake."
+          },
+          {
+            "type": "bullets",
+            "id": "b4-b",
+            "items": [
+              "Horn.",
+              "Lights and beacon.",
+              "Brakes and parking brake.",
+              "Seat belt and overhead guard.",
+              "If it's supposed to work, prove it works."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Now climb on. Horn. Lights and beacon. Brakes and parking brake. Seat belt and overhead guard. If it's supposed to work, prove it works.",
+          "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
+        }
+      },
+      {
+        "id": "b5",
+        "title": "Found a defect?",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b5-p",
+            "assetRef": "picture:tagout",
+            "alt": "A red Do Not Operate tag hanging from the steering wheel of a parked forklift."
+          },
+          {
+            "type": "bullets",
+            "id": "b5-b",
+            "items": [
+              "Tag it out and report it.",
+              "You don't fix it yourself, and you don't drive it.",
+              "An authorized person repairs it before it works again."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b5-c",
+            "tone": "hazard",
+            "text": "29 CFR 1910.178(p)(1) and (q)(1): a truck in need of repair is taken out of service; repairs are made by authorized personnel."
+          }
+        ],
+        "narration": {
+          "script": "Any defect means tag it out and report it. You don't fix it yourself, and you don't drive it. An authorized person repairs it before it goes back to work.",
+          "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
+        }
+      },
+      {
+        "id": "b6",
+        "title": "Up next: inspect this truck",
+        "layout": "title",
+        "transition": "zoom",
+        "background": {
+          "kind": "color",
+          "color": "#0F172A"
+        },
+        "blocks": [
+          {
+            "type": "text",
+            "id": "b6-t",
+            "text": "Check every item, every time."
+          }
+        ],
+        "narration": {
+          "script": "Your turn. Inspect this next truck on your own. Check every item, every time.",
+          "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
+        }
+      }
+    ],
+    "c": [
+      {
+        "id": "c1",
+        "title": "Moving safely",
+        "layout": "title",
+        "transition": "fade",
+        "background": {
+          "kind": "picture",
+          "assetRef": "picture:cover",
+          "dim": true
+        },
+        "blocks": [
+          {
+            "type": "text",
+            "id": "c1-t",
+            "text": "Three things about how this truck moves."
+          }
+        ],
+        "narration": {
+          "script": "The truck checks out. Before you drive it, three things about how it moves.",
+          "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
+        }
+      },
+      {
+        "id": "c2",
+        "title": "It steers from the back",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c2-p",
+            "assetRef": "picture:rear_steer",
+            "alt": "A forklift seen from above turning in an aisle, its rear wheels turned and its back end swinging wide."
+          },
+          {
+            "type": "bullets",
+            "id": "c2-b",
+            "items": [
+              "The rear wheels steer.",
+              "The back end swings wide in a turn.",
+              "Give the tail room."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "This truck steers with its rear wheels, so the back end swings wide when you turn. Give the tail room.",
+          "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
+        }
+      },
+      {
+        "id": "c3",
+        "title": "Stay inside the truck",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c3-p",
+            "assetRef": "picture:limbs_inside",
+            "alt": "An operator driving a forklift with hands on the controls and arms and legs inside the truck."
+          },
+          {
+            "type": "bullets",
+            "id": "c3-b",
+            "items": [
+              "Arms and legs stay inside the running lines of the truck.",
+              "The frame protects what's inside it, and nothing else."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "c3-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.178(m)(4): no arms or legs between the uprights of the mast or outside the running lines of the truck."
+          }
+        ],
+        "narration": {
+          "script": "Keep your arms and legs inside the truck. The frame protects what's inside it, and nothing else.",
+          "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
+        }
+      },
+      {
+        "id": "c4",
+        "title": "Speed and looking",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c4-p",
+            "assetRef": "picture:reverse_look",
+            "alt": "An operator reversing a forklift, turned in the seat to look behind in the direction of travel."
+          },
+          {
+            "type": "bullets",
+            "id": "c4-b",
+            "items": [
+              "Keep a speed you can stop from.",
+              "Look where you're going.",
+              "In reverse, turn and look behind you the whole way."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "c4-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.178(n)(6) and (n)(8): look in the direction of travel; keep the truck under control at all times."
+          }
+        ],
+        "narration": {
+          "script": "Keep a speed you can stop from, and look where you're going. In reverse, that means turning to look behind you the whole way.",
+          "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
+        }
+      },
+      {
+        "id": "c5",
+        "title": "Parking",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c5-p",
+            "assetRef": "picture:parked",
+            "alt": "A parked forklift with its forks lowered flat on the floor and an empty seat."
+          },
+          {
+            "type": "bullets",
+            "id": "c5-b",
+            "items": [
+              "Forks flat on the floor.",
+              "Controls in neutral.",
+              "Power off. Brake set.",
+              "25 feet away or out of sight: the truck is unattended."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "c5-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.178(m)(5): an unattended truck has its load engaging means fully lowered, controls neutralized, power shut off and brakes set."
+          }
+        ],
+        "narration": {
+          "script": "When you leave a truck: forks flat on the floor, controls in neutral, power off, brake set. If you're twenty-five feet away, or you can't see it, that truck is unattended.",
+          "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
+        }
+      },
+      {
+        "id": "c6",
+        "title": "Up next: start, stop, steer",
+        "layout": "title",
+        "transition": "zoom",
+        "background": {
+          "kind": "color",
+          "color": "#0F172A"
+        },
+        "blocks": [
+          {
+            "type": "text",
+            "id": "c6-t",
+            "text": "Slow, smooth, and stop when Coach Ray tells you."
+          }
+        ],
+        "narration": {
+          "script": "Let's drive. Slow, smooth, and stop when I tell you.",
+          "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
+        }
+      }
+    ]
+  },
+  "pictures": {
+    "cover": {
+      "file": "cover.jpg"
+    },
+    "mast_forks": {
+      "file": "mast_forks.jpg"
+    },
+    "guard_belt": {
+      "file": "guard_belt.jpg"
+    },
+    "counterweight": {
+      "file": "counterweight.jpg"
+    },
+    "data_plate": {
+      "file": "data_plate.jpg"
+    },
+    "inspect_when": {
+      "file": "inspect_when.jpg"
+    },
+    "walkaround": {
+      "file": "walkaround.jpg"
+    },
+    "in_seat": {
+      "file": "in_seat.jpg"
+    },
+    "tagout": {
+      "file": "tagout.jpg"
+    },
+    "inspection_side": {
+      "file": "inspection_side.jpg"
+    },
+    "rear_steer": {
+      "file": "rear_steer.jpg"
+    },
+    "limbs_inside": {
+      "file": "limbs_inside.jpg"
+    },
+    "reverse_look": {
+      "file": "reverse_look.jpg"
+    },
+    "parked": {
+      "file": "parked.jpg"
+    }
+  },
+  "videos": {
+    "a2": "",
+    "b3": "",
+    "b4": "",
+    "c2": "",
+    "c4": "",
+    "c5": ""
+  }
+}

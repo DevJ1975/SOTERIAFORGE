@@ -23,6 +23,8 @@ import { SlideDeckPlayerComponent } from '@assurance/player';
       <assurance-slide-deck-player
         [deck]="d"
         [pictures]="pictures()"
+        [narration]="narration()"
+        [clips]="clips()"
         [questionLabel]="questionLabel"
         finishLabel="I've finished the slides"
         (finished)="finished.emit()"
@@ -46,6 +48,10 @@ export class SlidesLessonComponent {
   protected readonly deck = signal<Deck | null>(null);
   protected readonly error = signal<string | null>(null);
   protected readonly pictures = signal<ReadonlyMap<string, string>>(new Map());
+  /** Slide id to a signed URL of its recorded narration. */
+  protected readonly narration = signal<ReadonlyMap<string, string>>(new Map());
+  /** Slide id to a signed URL of the video uploaded for it. */
+  protected readonly clips = signal<ReadonlyMap<string, string>>(new Map());
   private readonly prompts = computed(() => new Map(this.questions().map((q) => [q.id, q.prompt])));
 
   protected readonly questionLabel = (id: string): string =>
@@ -58,11 +64,17 @@ export class SlidesLessonComponent {
   private async load(lessonId: string): Promise<void> {
     this.deck.set(null);
     this.error.set(null);
+    this.narration.set(new Map());
+    this.clips.set(new Map());
     try {
-      const { deck } = await this.builder.published(lessonId);
+      const { deck, narration, clips } = await this.builder.published(lessonId);
       if (lessonId !== this.lessonId()) return;
       this.deck.set(deck);
-      await this.loadPictures(deck);
+      await Promise.all([
+        this.loadPictures(deck),
+        this.slideMedia(narration ?? {}).then((m) => this.narration.set(m)),
+        this.slideMedia(clips ?? {}).then((m) => this.clips.set(m)),
+      ]);
     } catch (e) {
       this.error.set(
         e instanceof HttpErrorResponse && e.status === 404
@@ -70,6 +82,20 @@ export class SlidesLessonComponent {
           : 'Could not load the slides. Please try again.',
       );
     }
+  }
+
+  /** Signed URLs by slide id. A file that can't be fetched is skipped: the slide still shows. */
+  private async slideMedia(refs: Record<string, string>): Promise<ReadonlyMap<string, string>> {
+    const pairs = await Promise.all(
+      Object.entries(refs).map(async ([slideId, ref]) => {
+        try {
+          return [slideId, (await this.learning.assetUrl(ref.slice('asset:'.length))).url] as const;
+        } catch {
+          return null;
+        }
+      }),
+    );
+    return new Map(pairs.filter((p): p is readonly [string, string] => p !== null));
   }
 
   private async loadPictures(deck: Deck): Promise<void> {

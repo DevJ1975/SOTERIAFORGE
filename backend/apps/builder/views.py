@@ -13,18 +13,21 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from apps.accounts.permissions import TENANT_STAFF, HasTenantRole, IsActiveMember
+from apps.assets.models import Asset, parse_asset_ref
 from apps.audit.models import record
 from apps.games.models import Game
 from apps.learning.access import Conflict, acting_tenant, get_lesson
 from apps.learning.models import Lesson
 
 from . import deck as rules
-from .models import Deck, DeckVersion
+from .models import Deck, DeckVersion, SlideClip, SlideNarration
 from .serializers import (
     DraftSerializer,
     DraftWriteSerializer,
     PublishedDeckSerializer,
     PublishSerializer,
+    SlideClipsSerializer,
+    SlideClipWriteSerializer,
     VersionSerializer,
     VoiceSerializer,
 )
@@ -173,9 +176,95 @@ class PublishedDeckView(APIView):
         deck = get_object_or_404(
             Deck.objects.select_related("published"), lesson=lesson, published__isnull=False
         )
+        doc = deck.published.doc
+        slide_ids = {s.get("id") for s in doc.get("slides", [])}
+        narration = {
+            n.slide_id: f"asset:{n.asset_id}"
+            for n in SlideNarration.objects.filter(tenant=lesson.tenant, lesson=lesson)
+            if n.slide_id in slide_ids
+        }
+        clips = {
+            c.slide_id: f"asset:{c.asset_id}"
+            for c in SlideClip.objects.filter(tenant=lesson.tenant, lesson=lesson)
+            if c.slide_id in slide_ids
+        }
         return Response(
-            {"lessonId": lesson.pk, "version": deck.published.number, "deck": deck.published.doc}
+            {
+                "lessonId": lesson.pk,
+                "version": deck.published.number,
+                "deck": doc,
+                "narration": narration,
+                "clips": clips,
+            }
         )
+
+
+def clips_body(lesson: Lesson) -> dict:
+    rows = SlideClip.objects.filter(tenant=lesson.tenant, lesson=lesson)
+    return {"clips": {c.slide_id: f"asset:{c.asset_id}" for c in rows}}
+
+
+class SlideClipsView(StaffOnly, APIView):
+    """Every uploaded video clip on a lesson's slides, for the editor."""
+
+    @extend_schema(responses=SlideClipsSerializer)
+    def get(self, request, lesson_id):
+        return Response(clips_body(slides_lesson(request, lesson_id)))
+
+
+class SlideClipView(StaffOnly, APIView):
+    """Put an uploaded video on one slide, or take it off.
+
+    The file itself goes through the assets upload first. Unlike the deck, a clip is
+    not versioned: it shows on the published slide as soon as it is set.
+    """
+
+    @extend_schema(request=SlideClipWriteSerializer, responses=SlideClipsSerializer)
+    def put(self, request, lesson_id, slide_id):
+        body = SlideClipWriteSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        lesson = slides_lesson(request, lesson_id)
+        deck = Deck.objects.filter(lesson=lesson).first()
+        if deck is None or slide_id not in {s.get("id") for s in deck.draft.get("slides", [])}:
+            raise ValidationError({"slideId": ["That slide isn't in this lesson."]})
+        asset_id = parse_asset_ref(body.validated_data["assetRef"])
+        asset = Asset.objects.filter(tenant=lesson.tenant, pk=asset_id).first()
+        if asset is None:
+            raise ValidationError({"assetRef": ["Upload the video first."]})
+        if not asset.content_type.startswith("video/"):
+            raise ValidationError({"assetRef": ["That file isn't a video."]})
+        with transaction.atomic():
+            SlideClip.objects.update_or_create(
+                lesson=lesson,
+                slide_id=slide_id,
+                defaults={"tenant": lesson.tenant, "asset": asset},
+            )
+            record(
+                action="builder.clip.set",
+                actor=request.user,
+                tenant=lesson.tenant,
+                target=lesson,
+                slide=slide_id,
+                asset=str(asset.pk),
+            )
+        return Response(clips_body(lesson))
+
+    @extend_schema(responses=SlideClipsSerializer)
+    def delete(self, request, lesson_id, slide_id):
+        lesson = slides_lesson(request, lesson_id)
+        with transaction.atomic():
+            deleted, _ = SlideClip.objects.filter(
+                tenant=lesson.tenant, lesson=lesson, slide_id=slide_id
+            ).delete()
+            if deleted:
+                record(
+                    action="builder.clip.remove",
+                    actor=request.user,
+                    tenant=lesson.tenant,
+                    target=lesson,
+                    slide=slide_id,
+                )
+        return Response(clips_body(lesson))
 
 
 class VoicesView(StaffOnly, APIView):

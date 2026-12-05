@@ -51,6 +51,10 @@ import { LearnerProfileStore } from './services/learner-profile.store';
       <footer class="learner-footer" [class.learner-footer--dark]="shellMode() === 'dark'">
         <span>© {{ year }} Soteria Forge</span>
         <span>Powered by Trainovation Technologies, LLC</span>
+        <span
+          >Made with <span role="img" aria-label="love">❤️</span> in Las Vegas by
+          Trainovations</span
+        >
       </footer>
     </sf-app-shell>
   `,

@@ -57,7 +57,8 @@ def test_author_a_course_end_to_end(ana):
         {"tag": "OSHA 1910.147", "lessonCount": 1}
     ]
 
-    entries = AuditEntry.objects.order_by("created_at")
+    # Course authoring only (registering the assistant is audited too).
+    entries = AuditEntry.objects.exclude(action="oauth.client.registered").order_by("created_at")
     assert list(entries.values_list("action", flat=True)) == [
         "learning.course.created",
         "learning.module.created",
