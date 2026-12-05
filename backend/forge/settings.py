@@ -382,6 +382,13 @@ STANDARDS_S3_ACCESS_KEY = os.environ.get("STANDARDS_S3_ACCESS_KEY", "")
 STANDARDS_S3_SECRET_KEY = os.environ.get("STANDARDS_S3_SECRET_KEY", "")
 STANDARDS_S3_REGION = os.environ.get("STANDARDS_S3_REGION", "auto")
 STANDARDS_LOCAL_ROOT = os.environ.get("STANDARDS_LOCAL_ROOT", "")
+# Video processing for uploads (manage.py process_media, rust/forge-media). ffmpeg runs
+# on the CPU; FORGE_MEDIA_THREADS caps its threads (0 = ffmpeg decides).
+FORGE_MEDIA_FFMPEG = os.environ.get("FORGE_MEDIA_FFMPEG", "ffmpeg")
+FORGE_MEDIA_FFPROBE = os.environ.get("FORGE_MEDIA_FFPROBE", "ffprobe")
+FORGE_MEDIA_MAX_VIDEO_SECONDS = int(os.environ.get("FORGE_MEDIA_MAX_VIDEO_SECONDS", "900"))
+FORGE_MEDIA_VIDEO_TIMEOUT = int(os.environ.get("FORGE_MEDIA_VIDEO_TIMEOUT", "1800"))
+FORGE_MEDIA_THREADS = int(os.environ.get("FORGE_MEDIA_THREADS", "0"))
 SCORM_RUNTIME_PATH = os.environ.get("SCORM_RUNTIME_PATH") or str(
     BASE_DIR / "runtime" / "node_modules" / "scorm-again" / "dist" / "scorm-again.min.js"
 )

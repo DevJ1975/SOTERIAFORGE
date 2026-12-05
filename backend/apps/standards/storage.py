@@ -195,3 +195,19 @@ def presigned_get(key: str, *, expires: int, filename: str, content_type: str) -
     except (BotoCoreError, ClientError) as error:
         logger.error("Presigning failed: %s", type(error).__name__)
         raise StorageUnavailable() from error
+
+
+def download_to(key: str, target: Path, *, limit: int) -> None:
+    """Copy a stored object to a local file without reading it all into memory."""
+    root = local_root()
+    try:
+        if root:
+            with (root / key).open("rb") as src, target.open("wb") as out:
+                shutil.copyfileobj(src, out)
+        else:
+            client().download_file(settings.STANDARDS_S3_BUCKET, key, str(target))
+    except (OSError, BotoCoreError, ClientError) as error:
+        logger.error("Object download failed: %s", type(error).__name__)
+        raise StorageUnavailable() from error
+    if target.stat().st_size > limit:
+        raise StorageUnavailable("Stored object exceeds its allowed size.")
