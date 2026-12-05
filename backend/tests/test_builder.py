@@ -7,8 +7,8 @@ from apps.accounts.models import Role
 from apps.audit.models import AuditEntry
 from apps.builder import deck as rules
 from apps.builder.models import Deck, DeckVersion, SlideAnswer
-from apps.gamification.models import XpEvent
 from apps.games.models import Game
+from apps.gamification.models import XpEvent
 from apps.learning.models import Lesson
 from apps.tenants import rls
 from conftest import client_for, make_member, sign_in
