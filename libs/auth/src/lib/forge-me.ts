@@ -7,7 +7,11 @@ export interface ForgeMe {
     uid: string;
     tenantId: string | null;
     email: string;
+    /** Sign-in id for field employees without email (absent from older API builds). */
+    username?: string;
     displayName: string;
+    /** Profile picture: "" (initials), "preset:<slug>" or "photo" (absent from older API builds). */
+    avatar?: string;
     role: Role;
     status: 'invited' | 'active' | 'deactivated';
   };
@@ -22,6 +26,8 @@ export interface ForgeMe {
   canAuthor: boolean;
   /** Two-step sign-in state (absent from older API builds). */
   mfa?: ForgeMfaStatus;
+  /** Short-lived URL of the member's own photo when `member.avatar` is "photo". */
+  avatarUrl?: string | null;
 }
 
 export interface ForgeMfaStatus {

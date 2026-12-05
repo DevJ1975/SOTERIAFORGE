@@ -153,6 +153,21 @@ def put_stream(key: str, stream, content_type: str) -> None:
         raise StorageUnavailable() from error
 
 
+def delete(key: str) -> None:
+    """Remove one stored object (missing objects are fine)."""
+    root = local_root()
+    if root:
+        path = local_path(key)
+        if path is not None:
+            path.unlink(missing_ok=True)
+        return
+    try:
+        client().delete_object(Bucket=settings.STANDARDS_S3_BUCKET, Key=key)
+    except (BotoCoreError, ClientError) as error:
+        logger.error("Object delete failed: %s", type(error).__name__)
+        raise StorageUnavailable() from error
+
+
 def local_path(key: str) -> Path | None:
     """Filesystem path of a locally stored object (DEBUG pilot only), else None."""
     root = local_root()

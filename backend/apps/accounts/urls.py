@@ -28,7 +28,7 @@ from .mfa_views import (
     MfaSetupView,
     MfaStatusView,
 )
-from .views import MemberListView, MemberRoleView, MeView
+from .views import MemberListView, MemberRoleView, MeView, MyAvatarPhotoView, MyAvatarView
 
 urlpatterns = [
     path("auth/login", LoginView.as_view(), name="auth-login"),
@@ -50,6 +50,8 @@ urlpatterns = [
         name="auth-reset-confirm",
     ),
     path("me", MeView.as_view(), name="me"),
+    path("me/avatar", MyAvatarView.as_view(), name="me-avatar"),
+    path("me/avatar/photo", MyAvatarPhotoView.as_view(), name="me-avatar-photo"),
     path("access-review", AccessReviewView.as_view(), name="access-review"),
     path("access-review/export", AccessReviewExportView.as_view(), name="access-review-export"),
     path(
