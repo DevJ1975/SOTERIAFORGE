@@ -60,3 +60,59 @@ class DeckVersion(models.Model):
         if not self._state.adding:
             raise RuntimeError("Published deck versions are immutable")
         super().save(*args, **kwargs)
+
+
+class SlideNarration(models.Model):
+    """The recorded narration for one slide of a lesson's deck: an audio asset.
+
+    Kept beside the deck, not in it: the deck document carries the script and the voice
+    (and a published version never changes), while the recording is a file that can be
+    replaced. Learners get the clip only for slides that are in the published deck.
+    """
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    tenant = models.ForeignKey("tenants.Tenant", on_delete=models.PROTECT)
+    lesson = models.ForeignKey(
+        "learning.Lesson", on_delete=models.CASCADE, related_name="slide_narrations"
+    )
+    slide_id = models.CharField(max_length=64)
+    asset = models.ForeignKey("assets.Asset", on_delete=models.PROTECT, related_name="+")
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["lesson", "slide_id"], name="builder_narration_slide_unique"
+            )
+        ]
+
+    def __str__(self) -> str:
+        return f"Narration for {self.lesson_id} / {self.slide_id}"
+
+
+class SlideClip(models.Model):
+    """A video clip stored on the platform for one slide of a lesson's deck.
+
+    An exception to "video plays from Vimeo": short clips (a few seconds, a few MB) for a
+    demo. Like narration it is kept beside the deck; the player shows it in place of the
+    slide's picture. Learners get the clip only for slides that are in the published deck.
+    """
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    tenant = models.ForeignKey("tenants.Tenant", on_delete=models.PROTECT)
+    lesson = models.ForeignKey(
+        "learning.Lesson", on_delete=models.CASCADE, related_name="slide_clips"
+    )
+    slide_id = models.CharField(max_length=64)
+    asset = models.ForeignKey("assets.Asset", on_delete=models.PROTECT, related_name="+")
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["lesson", "slide_id"], name="builder_clip_slide_unique")
+        ]
+
+    def __str__(self) -> str:
+        return f"Clip for {self.lesson_id} / {self.slide_id}"

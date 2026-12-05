@@ -54,6 +54,12 @@ type GameKind = CardGameConfig['kind'];
         </div>
 
         <!-- flip_reveal editor -->
+        @if (configKind() === 'inspect_hotspots') {
+          <p role="note">
+            This point-and-click inspection has no editor here yet. Its picture and spots are set
+            when the course is loaded.
+          </p>
+        }
         @if (configKind() === 'flip_reveal') {
           <div class="game-editor__section">
             <h2>Flip &amp; Reveal Cards</h2>
@@ -503,6 +509,9 @@ export class GameEditorComponent {
         const cfg: ScenarioCardsConfig = { ...base, scenarios: this.scenarios() };
         return cfg;
       }
+      // No form for this kind yet: its spots are placed by the course loader or Claude.
+      case 'inspect_hotspots':
+        return base;
     }
   }
 

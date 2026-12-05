@@ -216,5 +216,20 @@ export class AdminDashboardComponent {
       description: 'Export completion, compliance, and usage reports (Phase 1+).',
       link: '/reports',
     },
+    {
+      title: 'Audit log',
+      description: 'Review sign-ins, role changes and other sensitive actions, and export them.',
+      link: '/audit',
+    },
+    {
+      title: 'Access review',
+      description: 'Check who holds staff and admin rights each quarter, and sign it off.',
+      link: '/access-review',
+    },
+    {
+      title: 'Security',
+      description: 'Two-step sign-in and your active sessions.',
+      link: '/security',
+    },
   ]);
 }

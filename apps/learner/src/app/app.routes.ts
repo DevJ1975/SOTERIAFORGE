@@ -4,6 +4,7 @@ import {
   ForbiddenComponent,
   ForgotPasswordComponent,
   LoginComponent,
+  SecurityComponent,
   SetPasswordComponent,
 } from '@assurance/auth-ui';
 import type { SfCrumb } from '@assurance/ui';
@@ -36,6 +37,12 @@ export const appRoutes: Routes = [
     data: { mode: 'invite', sfShell: 'none' },
   },
   { path: 'forbidden', component: ForbiddenComponent, data: { sfShell: 'none' } },
+  {
+    path: 'security',
+    component: SecurityComponent,
+    canActivate: [authGuard],
+    data: { crumbs: crumb('Security') },
+  },
   {
     path: '',
     pathMatch: 'full',

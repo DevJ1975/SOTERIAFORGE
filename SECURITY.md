@@ -14,6 +14,10 @@ Soteria Assurance is multi-tenant; **tenant isolation** is the central invariant
 
 - **Django-native sign-in** — email and password against `/api/auth/*`; short-lived
   access tokens with refresh, password reset by one-time emailed links.
+- **Two-step sign-in** — authenticator app (TOTP) with single-use recovery codes,
+  required for superadmins and tenant admins (`FORGE_MFA_REQUIRED_ROLES`). Until they
+  enrol, the API serves them only enrolment. Admin sessions end after 30 idle minutes
+  in the console, and after 12 idle hours / 24 hours on the API.
 - **Roles and tenant membership** live in Postgres (`Member`) and change only through
   the audited API, never by clients. A role change takes effect immediately.
 - A superadmin may act inside a tenant only via the `X-Forge-Tenant` header, and every
@@ -50,7 +54,11 @@ Soteria Assurance is multi-tenant; **tenant isolation** is the central invariant
 
 ### Auditing & compliance
 
-- Append-only **audit log** of privileged actions, server-written.
+- Append-only **audit log** of privileged and security events, server-written, with
+  source IP, user agent and request id; each entry is also logged as JSON on the
+  `forge.audit` logger for off-database retention. Admins read and export it at
+  `/audit`; quarterly access reviews are signed off at `/access-review`.
+- SOC 2 readiness: controls, policies and evidence in `docs/compliance/`.
 - **GDPR/CCPA**: member data export (self, tenant admin, superadmin) and
   erasure (superadmin + explicit confirm). See `docs/compliance.md`.
 
@@ -64,4 +72,11 @@ Soteria Assurance is multi-tenant; **tenant isolation** is the central invariant
 - [ ] Separate Railway environments per stage (dev/staging/prod).
 - [ ] Storage objects served via short-lived signed URLs; bucket not public.
 - [ ] Dependency scanning + `npm audit` / `pip-audit` in CI; Dependabot enabled.
-- [ ] SOC 2 / FedRAMP-adjacent controls reviewed for GovCon tenants.
+- [ ] `FORGE_FIELD_ENCRYPTION_KEY` set on `api` (and saved in the password manager)
+      before anyone enrols an authenticator in production.
+- [ ] `FORGE_DJANGO_ADMIN_ENABLED` unset in production (Django admin off).
+- [ ] A log drain keeps the `forge.audit` JSON lines for at least a year.
+- [ ] `FORGE_CACHE_URL` points at a shared Redis if the API runs more than one instance.
+- [ ] The `retention` cron service is deployed and its log shows a daily run.
+- [ ] SOC 2 / FedRAMP-adjacent controls reviewed for GovCon tenants
+      (`docs/compliance/controls-matrix.md`).

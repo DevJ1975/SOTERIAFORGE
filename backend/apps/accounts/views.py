@@ -7,6 +7,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from . import services
+from .mfa_views import mfa_status
 from .models import Member, Role
 from .permissions import TENANT_STAFF, HasTenantRole, IsActiveMember
 from .serializers import MemberSerializer, MeSerializer, RoleChangeSerializer
@@ -28,6 +29,7 @@ class MeView(APIView):
             "member": request.user,
             "tenant": request.tenant,
             "canAuthor": request.user.can_author,
+            "mfa": mfa_status(request.user),
         }
         return Response(MeSerializer(data).data)
 

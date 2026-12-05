@@ -4,9 +4,10 @@ import pytest
 from django.db import connection
 
 from apps.accounts.models import Role
+from apps.assets.models import Asset
 from apps.audit.models import AuditEntry
 from apps.builder import deck as rules
-from apps.builder.models import Deck, DeckVersion
+from apps.builder.models import Deck, DeckVersion, SlideClip
 from apps.games.models import Game
 from apps.learning.models import Lesson
 from apps.tenants import rls
@@ -317,3 +318,81 @@ def test_spelling_mistakes_are_warnings_not_blockers(world):
     assert spelling[0]["words"] == ["safty"]
     res = teacher.post(url(world["lesson"], "publish"), {"revision": 1}, format="json")
     assert res.status_code == 201
+
+
+# --- Uploaded video clips -------------------------------------------------------
+
+
+def video(tenant, content_type="video/mp4"):
+    return Asset.objects.create(
+        tenant=tenant,
+        key=f"{tenant.pk}/clip",
+        filename="clip.mp4",
+        content_type=content_type,
+        size=9,
+    )
+
+
+def clip_url(lesson, slide_id="s1"):
+    return url(lesson, f"clips/{slide_id}")
+
+
+def test_staff_put_an_uploaded_video_on_a_slide(world, lakewood):
+    teacher = as_("teacher")
+    save(teacher, world["lesson"], deck(slide()), 0)
+    asset = video(lakewood)
+    res = teacher.put(clip_url(world["lesson"]), {"assetRef": asset.ref}, format="json")
+    assert res.status_code == 200, res.json()
+    assert res.json() == {"clips": {"s1": asset.ref}}
+    assert teacher.get(url(world["lesson"], "clips")).json() == {"clips": {"s1": asset.ref}}
+    assert AuditEntry.objects.filter(action="builder.clip.set").count() == 1
+
+    teacher.post(url(world["lesson"], "publish"), {"revision": 1}, format="json")
+    published = as_("learner").get(url(world["lesson"], "published")).json()
+    assert published["clips"] == {"s1": asset.ref}
+
+    newer = video(lakewood)
+    teacher.put(clip_url(world["lesson"]), {"assetRef": newer.ref}, format="json")
+    assert SlideClip.objects.get().asset == newer
+
+    assert teacher.delete(clip_url(world["lesson"])).json() == {"clips": {}}
+    assert as_("learner").get(url(world["lesson"], "published")).json()["clips"] == {}
+
+
+def test_a_clip_must_be_this_tenants_video_on_a_real_slide(world, lakewood, acme):
+    teacher = as_("teacher")
+    save(teacher, world["lesson"], deck(slide()), 0)
+    put = lambda ref, sid="s1": teacher.put(  # noqa: E731
+        clip_url(world["lesson"], sid), {"assetRef": ref}, format="json"
+    )
+    assert put(video(acme).ref).status_code == 400
+    assert put(video(lakewood, "image/png").ref).status_code == 400
+    assert put("https://example.com/a.mp4").status_code == 400
+    assert put(video(lakewood).ref, "nope").status_code == 400
+    assert SlideClip.objects.count() == 0
+
+
+def test_only_staff_of_the_tenant_manage_clips(world, lakewood):
+    save(as_("teacher"), world["lesson"], deck(slide()), 0)
+    body = {"assetRef": video(lakewood).ref}
+    assert as_("learner").put(clip_url(world["lesson"]), body, format="json").status_code == 403
+    assert as_("learner").get(url(world["lesson"], "clips")).status_code == 403
+    assert as_("wile").put(clip_url(world["lesson"]), body, format="json").status_code == 404
+    assert as_("wile").delete(clip_url(world["lesson"])).status_code == 404
+
+
+def test_clip_table_has_rls_and_hides_other_tenants(world, lakewood):
+    teacher = as_("teacher")
+    save(teacher, world["lesson"], deck(slide()), 0)
+    teacher.put(clip_url(world["lesson"]), {"assetRef": video(lakewood).ref}, format="json")
+    with connection.cursor() as cur:
+        cur.execute(
+            "SELECT relrowsecurity, relforcerowsecurity FROM pg_class "
+            "WHERE relname = 'builder_slideclip'"
+        )
+        assert cur.fetchall() == [(True, True)]
+    rls.set_bypass(False)
+    rls.set_tenant("acme")
+    assert SlideClip.objects.count() == 0
+    rls.set_tenant("lakewood")
+    assert SlideClip.objects.count() == 1

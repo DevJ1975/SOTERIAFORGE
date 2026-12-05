@@ -68,6 +68,7 @@ INSTALLED_APPS = [
     "apps.practical",
     "apps.programs",
     "apps.workforce",
+    "apps.crm",
     # Before oauth2_provider so its templates (consent page) override the toolkit's.
     "apps.mcp",
     "oauth2_provider",
@@ -75,6 +76,8 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "forge.health.HealthCheckMiddleware",
+    # Request id + source address for audit entries and log lines (apps/audit/context.py).
+    "apps.audit.context.RequestContextMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "corsheaders.middleware.CorsMiddleware",
@@ -158,6 +161,19 @@ STORAGES = {
     "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},
 }
 
+# --- Cache ---------------------------------------------------------------------
+# Rate-limit counters and the audit de-duplication window. With FORGE_CACHE_URL (a
+# redis:// URL) every API instance shares them; otherwise each instance counts on its
+# own. Deliberately not REDIS_URL: the go-live plan removes that unused variable (D7).
+if os.environ.get("FORGE_CACHE_URL"):
+    CACHES = {
+        "default": {
+            "BACKEND": "django.core.cache.backends.redis.RedisCache",
+            "LOCATION": os.environ["FORGE_CACHE_URL"],
+            "KEY_PREFIX": "forge",
+        }
+    }
+
 # --- API ---------------------------------------------------------------------
 REST_FRAMEWORK = {
     # Django-issued access tokens only: no session/basic auth on the API.
@@ -171,6 +187,10 @@ REST_FRAMEWORK = {
     "DEFAULT_THROTTLE_RATES": {
         "pin_login": os.environ.get("FORGE_PIN_LOGIN_RATE", "30/min"),
         "public_sign_up": os.environ.get("FORGE_PUBLIC_SIGN_UP_RATE", "10/hour"),
+        "public_lead": os.environ.get("FORGE_PUBLIC_LEAD_RATE", "10/hour"),
+        "password_login": os.environ.get("FORGE_PASSWORD_LOGIN_RATE", "30/min"),
+        "password_reset": os.environ.get("FORGE_PASSWORD_RESET_RATE", "10/hour"),
+        "mfa_verify": os.environ.get("FORGE_MFA_VERIFY_RATE", "30/min"),
         "tenant_lookup": os.environ.get("FORGE_TENANT_LOOKUP_RATE", "10/min"),
     },
     # Proxies in front of the API that append to X-Forwarded-For (Railway's edge: 1).
@@ -234,7 +254,19 @@ if DEBUG:
 # --- Sign-in (apps/accounts/auth_views.py) ------------------------------------
 AUTH_ACCESS_TTL = int(os.environ.get("AUTH_ACCESS_TTL_SECONDS", "900"))
 AUTH_REFRESH_TTL = int(os.environ.get("AUTH_REFRESH_TTL_SECONDS", str(14 * 86400)))
+# Absolute session lifetime, however often the session is refreshed.
+AUTH_SESSION_MAX_AGE = int(os.environ.get("AUTH_SESSION_MAX_AGE_SECONDS", str(30 * 86400)))
+# Admin sessions (SOC 2 CC6.1): end after 12 idle hours and 24 hours at most.
+AUTH_PRIVILEGED_ROLES = frozenset(
+    env_list("AUTH_PRIVILEGED_ROLES") or ["superadmin", "tenant_admin"]
+)
+AUTH_PRIVILEGED_REFRESH_TTL = int(os.environ.get("AUTH_PRIVILEGED_REFRESH_TTL_SECONDS", "43200"))
+AUTH_PRIVILEGED_SESSION_MAX_AGE = int(
+    os.environ.get("AUTH_PRIVILEGED_SESSION_MAX_AGE_SECONDS", "86400")
+)
 AUTH_RESET_TTL = 3600
+# Expired tokens are kept this long for investigations, then purge_expired deletes them.
+AUTH_EXPIRED_TOKEN_GRACE_DAYS = 30
 AUTH_INVITE_TTL = 7 * 86400
 AUTH_LOCKOUT_ATTEMPTS = 5
 AUTH_LOCKOUT_SECONDS = 900
@@ -244,6 +276,16 @@ AUTH_COOKIE_NAME = "forge_refresh"
 AUTH_COOKIE_SAMESITE = os.environ.get("AUTH_COOKIE_SAMESITE", "Lax")
 # Base URL for emailed links; defaults to the member's tenant host.
 AUTH_LINK_BASE_URL = os.environ.get("AUTH_LINK_BASE_URL", "")
+# Two-step sign-in (apps/accounts/mfa.py). Roles that must enrol an authenticator app;
+# with enforcement on, the API serves them only sign-in and enrolment until they do.
+MFA_REQUIRED_ROLES = frozenset(
+    env_list("FORGE_MFA_REQUIRED_ROLES") or ["superadmin", "tenant_admin"]
+)
+MFA_ENFORCED = env_bool("FORGE_MFA_ENFORCED", True)
+# Fernet key (urlsafe base64, 32 bytes) for secrets stored in the database, such as
+# authenticator seeds. Derived from DJANGO_SECRET_KEY when unset; set it explicitly
+# in production so rotating the secret key doesn't strand enrolled authenticators.
+FIELD_ENCRYPTION_KEY = os.environ.get("FORGE_FIELD_ENCRYPTION_KEY", "")
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
     {
@@ -324,6 +366,23 @@ XAPI_ACTIVITY_BASE = os.environ.get("XAPI_ACTIVITY_BASE", "https://soteriaforge.
 XAPI_LRS_ENDPOINT = os.environ.get("XAPI_LRS_ENDPOINT", "")
 XAPI_LRS_AUTH = os.environ.get("XAPI_LRS_AUTH", "")
 
+# --- GoHighLevel CRM sync (apps/crm, docs/gohighlevel.md) ---------------------
+# Academy sign-ups, program registrations and storefront leads go to one GHL
+# sub-account through a Private Integration Token. Off unless GHL_ENABLED.
+GHL_ENABLED = env_bool("GHL_ENABLED")
+GHL_API_BASE = os.environ.get("GHL_API_BASE", "https://services.leadconnectorhq.com")
+GHL_API_VERSION = os.environ.get("GHL_API_VERSION", "2021-07-28")
+GHL_TOKEN = os.environ.get("GHL_TOKEN", "")
+GHL_LOCATION_ID = os.environ.get("GHL_LOCATION_ID", "")
+# Pipelines and their first stage. Unset: contacts and tags only, no opportunities.
+GHL_REGISTRATION_PIPELINE_ID = os.environ.get("GHL_REGISTRATION_PIPELINE_ID", "")
+GHL_REGISTRATION_STAGE_ID = os.environ.get("GHL_REGISTRATION_STAGE_ID", "")
+GHL_SALES_PIPELINE_ID = os.environ.get("GHL_SALES_PIPELINE_ID", "")
+GHL_SALES_STAGE_ID = os.environ.get("GHL_SALES_STAGE_ID", "")
+# Shared secret GHL's payment workflows send (X-Forge-Webhook-Secret). Unset: the
+# payment webhook answers 503 and nothing is granted.
+GHL_WEBHOOK_SECRET = os.environ.get("GHL_WEBHOOK_SECRET", "")
+
 # --- MCP server + OAuth 2.1 (apps/mcp, docs/forge-mcp.md) ---------------------
 # The API's public origin: the OAuth issuer, and the MCP resource is <origin>/mcp.
 PUBLIC_URL = os.environ.get("FORGE_PUBLIC_URL", "").rstrip("/") or (
@@ -401,6 +460,7 @@ FORGE_PRODUCTION_BRANCH = os.environ.get("FORGE_PRODUCTION_BRANCH", "main")
 BADGE_SIGNING_KEY = os.environ.get("BADGE_SIGNING_KEY", "").replace("\\n", "\n")
 
 # --- Security ----------------------------------------------------------------
+DJANGO_ADMIN_ENABLED = env_bool("FORGE_DJANGO_ADMIN_ENABLED", DEBUG)
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 SECURE_SSL_REDIRECT = not DEBUG
 # Health checks probe over plain HTTP inside the platform's network.
@@ -412,14 +472,25 @@ CSRF_COOKIE_SECURE = not DEBUG
 SECURE_CONTENT_TYPE_NOSNIFF = True
 X_FRAME_OPTIONS = "DENY"
 
+# JSON lines by default outside DEBUG, so the log drain can index them; LOG_FORMAT=text
+# for plain lines. Audit entries arrive on the `forge.audit` logger (apps/audit).
+LOG_FORMAT = os.environ.get("LOG_FORMAT", "text" if DEBUG else "json")
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
     "filters": {"below_warning": {"()": "forge.logs.BelowWarning"}},
+    "formatters": {
+        "json": {"()": "forge.logging.JsonFormatter"},
+        "text": {"format": "%(asctime)s %(levelname)s %(name)s %(message)s"},
+    },
     # Info to stdout, warnings and errors to stderr (Railway shows stderr as errors).
-    "handlers": {**split_handlers(), "null": {"class": "logging.NullHandler"}},
+    "handlers": {
+        **split_handlers("json" if LOG_FORMAT == "json" else "text"),
+        "null": {"class": "logging.NullHandler"},
+    },
     "root": {"handlers": ["stdout", "stderr"], "level": os.environ.get("LOG_LEVEL", "INFO")},
     "loggers": {
+        "forge.audit": {"level": "INFO"},
         # Scanners probing a stale or raw host get a 400 either way; a traceback per
         # probe only buries real errors.
         "django.security.DisallowedHost": {"handlers": ["null"], "propagate": False},
@@ -429,10 +500,13 @@ LOGGING = {
 if os.environ.get("SENTRY_DSN"):
     import sentry_sdk
 
+    from forge.sentry import before_send as sentry_before_send
+
     sentry_sdk.init(
         dsn=os.environ["SENTRY_DSN"],
         environment=os.environ.get("FORGE_ENVIRONMENT")
         or os.environ.get("RAILWAY_ENVIRONMENT_NAME", "local"),
         send_default_pii=False,  # FERPA: no learner PII in error reports
+        before_send=sentry_before_send,  # request bodies, auth headers, tokens
         traces_sample_rate=float(os.environ.get("SENTRY_TRACES_SAMPLE_RATE", "0")),
     )

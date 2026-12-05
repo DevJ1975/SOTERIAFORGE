@@ -68,17 +68,52 @@ def read_access(token: str) -> dict | None:
 
 
 def access_matches(member: Member, payload: dict) -> bool:
-    return secrets.compare_digest(payload.get("pw", ""), _password_fingerprint(member))
+    return fingerprint_matches(member, payload.get("pw", ""))
+
+
+def password_fingerprint(member: Member) -> str:
+    return _password_fingerprint(member)
+
+
+def fingerprint_matches(member: Member, fingerprint: str) -> bool:
+    return secrets.compare_digest(fingerprint, _password_fingerprint(member))
 
 
 # --- refresh -----------------------------------------------------------------
-def issue_refresh(member: Member, family: uuid.UUID | None = None) -> str:
+def is_privileged(member: Member) -> bool:
+    return member.role in settings.AUTH_PRIVILEGED_ROLES
+
+
+def refresh_ttl(member: Member) -> int:
+    """Idle limit: a session unused this long ends (shorter for admins)."""
+    return (
+        settings.AUTH_PRIVILEGED_REFRESH_TTL if is_privileged(member) else settings.AUTH_REFRESH_TTL
+    )
+
+
+def session_max_age(member: Member) -> int:
+    """Absolute limit: a session ends this long after sign-in, however active."""
+    return (
+        settings.AUTH_PRIVILEGED_SESSION_MAX_AGE
+        if is_privileged(member)
+        else settings.AUTH_SESSION_MAX_AGE
+    )
+
+
+def issue_refresh(member: Member, family: uuid.UUID | None = None, started_at=None) -> str:
     raw = secrets.token_urlsafe(48)
+    now = timezone.now()
+    started_at = started_at or now
+    expires_at = min(
+        now + timedelta(seconds=refresh_ttl(member)),
+        started_at + timedelta(seconds=session_max_age(member)),
+    )
     RefreshToken.objects.create(
         member=member,
         family=family or uuid.uuid4(),
         token_hash=_hash(raw),
-        expires_at=timezone.now() + timedelta(seconds=settings.AUTH_REFRESH_TTL),
+        session_started_at=started_at,
+        expires_at=expires_at,
     )
     return raw
 
@@ -102,11 +137,19 @@ def rotate_refresh(raw: str) -> tuple[Member, str] | None:
     if token.used_at:
         if (now - token.used_at).total_seconds() <= REUSE_GRACE_SECONDS:
             raise Superseded()
+        # A spent token came back: it leaked. End the chain and say so in the trail.
+        from apps.audit.models import record
+
         revoke_family(token.family)
+        member = token.member
+        record(action="auth.refresh.reused", actor=None, tenant=member.tenant, target=member)
         return None
     token.used_at = now
     token.save(update_fields=["used_at"])
-    return token.member, issue_refresh(token.member, token.family)
+    started_at = token.session_started_at or token.created_at
+    if started_at + timedelta(seconds=session_max_age(token.member)) <= now:
+        return None
+    return token.member, issue_refresh(token.member, token.family, started_at)
 
 
 def revoke_family(family: uuid.UUID) -> None:
@@ -115,10 +158,13 @@ def revoke_family(family: uuid.UUID) -> None:
     )
 
 
-def revoke_by_raw(raw: str) -> None:
-    token = RefreshToken.objects.filter(token_hash=_hash(raw)).first()
+def revoke_by_raw(raw: str) -> Member | None:
+    """End the sign-in this refresh token belongs to; returns its member."""
+    token = RefreshToken.objects.select_related("member").filter(token_hash=_hash(raw)).first()
     if token:
         revoke_family(token.family)
+        return token.member
+    return None
 
 
 def revoke_all(member: Member) -> None:

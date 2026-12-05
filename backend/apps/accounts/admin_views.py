@@ -17,6 +17,7 @@ from rest_framework.views import APIView
 from apps.assessments.models import CheckAnswer, QuizAttempt
 from apps.audit.models import record
 from apps.coach.models import Exchange
+from apps.crm import events as crm_events
 from apps.engage.models import Attendance
 from apps.engage.models import Response as EngageResponse
 from apps.gamification.models import ActivityDay, BadgeAward, CrewMembership, XpEvent
@@ -212,7 +213,13 @@ class DataExportView(APIView):
         enrollments = Enrollment.objects.filter(member=member)
         data = {
             "exportedAt": timezone.now().isoformat(),
-            "member": MemberSerializer(member).data | {"createdAt": member.created_at.isoformat()},
+            "member": MemberSerializer(member).data
+            | {
+                "createdAt": member.created_at.isoformat(),
+                "marketingOptInAt": member.marketing_opt_in_at.isoformat()
+                if member.marketing_opt_in_at
+                else None,
+            },
             "enrollments": list(
                 enrollments.values(
                     "id",
@@ -390,6 +397,7 @@ class DataErasureView(APIView):
             member.username = ""
             member.pin = ""
             member.status = Member.Status.DEACTIVATED
+            member.marketing_opt_in_at = None
             member.save()
             tokens.revoke_all(member)
             member.one_time_tokens.all().delete()
@@ -397,6 +405,7 @@ class DataErasureView(APIView):
             QuizAttempt.objects.filter(enrollment__member=member).update(responses=[])
             # The sign-up's phone is theirs; the company name and seat count stay for the class.
             Registration.objects.filter(contact=member).update(phone="")
+            crm_events.member_erased(member)  # and their GoHighLevel contact
             # Coach questions are free text about the learner's work.
             Exchange.objects.filter(learner__in=_coach_pseudonyms(member)).delete()
             # MCP shadow users hold the email; deleting them also deletes their OAuth
