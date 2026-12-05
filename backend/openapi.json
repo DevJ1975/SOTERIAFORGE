@@ -1419,6 +1419,144 @@
                 }
             }
         },
+        "/api/builder/lessons/{lesson_id}/clips": {
+            "get": {
+                "operationId": "builder_lessons_clips_retrieve",
+                "description": "Every uploaded video clip on a lesson's slides, for the editor.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "lesson_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "builder"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SlideClips"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/builder/lessons/{lesson_id}/clips/{slide_id}": {
+            "put": {
+                "operationId": "builder_lessons_clips_update",
+                "description": "Put an uploaded video on one slide, or take it off.\n\nThe file itself goes through the assets upload first. Unlike the deck, a clip is\nnot versioned: it shows on the published slide as soon as it is set.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "lesson_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "slide_id",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "builder"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SlideClipWriteRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SlideClipWriteRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SlideClipWriteRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SlideClips"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "builder_lessons_clips_destroy",
+                "description": "Put an uploaded video on one slide, or take it off.\n\nThe file itself goes through the assets upload first. Unlike the deck, a clip is\nnot versioned: it shows on the published slide as soon as it is set.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "lesson_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "slide_id",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "builder"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
         "/api/builder/lessons/{lesson_id}/deck": {
             "get": {
                 "operationId": "builder_lessons_deck_retrieve",
@@ -12637,9 +12775,17 @@
                             "type": "string"
                         },
                         "description": "Recorded narration by slide id: an `asset:<uuid>` audio ref."
+                    },
+                    "clips": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "string"
+                        },
+                        "description": "Stored video clip by slide id (`asset:<uuid>`), shown in place of the slide's picture."
                     }
                 },
                 "required": [
+                    "clips",
                     "deck",
                     "lessonId",
                     "narration",
@@ -13639,6 +13785,35 @@
                     "name",
                     "note",
                     "result"
+                ]
+            },
+            "SlideClipWriteRequest": {
+                "type": "object",
+                "properties": {
+                    "assetRef": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "`asset:<uuid>` of a video uploaded through the assets API.",
+                        "maxLength": 64
+                    }
+                },
+                "required": [
+                    "assetRef"
+                ]
+            },
+            "SlideClips": {
+                "type": "object",
+                "properties": {
+                    "clips": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "string"
+                        },
+                        "description": "Uploaded video clip by slide id: an `asset:<uuid>` ref."
+                    }
+                },
+                "required": [
+                    "clips"
                 ]
             },
             "Source": {

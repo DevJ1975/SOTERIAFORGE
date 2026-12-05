@@ -13,7 +13,7 @@ from django.db import connection
 from apps.assessments.models import Quiz
 from apps.assets.models import Asset
 from apps.builder import deck as rules
-from apps.builder.models import Deck, DeckVersion, SlideNarration
+from apps.builder.models import Deck, DeckVersion, SlideClip, SlideNarration
 from apps.games.models import Game
 from apps.games.validation import card_game_errors
 from apps.learning.models import Course, Lesson
@@ -68,7 +68,7 @@ def lessons(tenant) -> list[Lesson]:
 
 def test_the_course_runs_ray_then_instruction_then_ray(lakewood, source):
     out = seed(lakewood, source, "--au-url", AU, "--publish")
-    assert "9 lessons, 18 slides, 14 pictures, 18 narration clips (published)" in out
+    assert "9 lessons, 18 slides, 14 pictures, 18 narration clips, 0 videos (published)" in out
     assert "Missing" not in out and "Left out" not in out
 
     course = Course.objects.get(tenant=lakewood, title=TITLE)
@@ -165,7 +165,7 @@ def test_running_it_again_changes_nothing(lakewood, source):
 def test_without_media_or_the_simulator_it_still_loads(lakewood, source):
     shutil.rmtree(source / "media")
     out = seed(lakewood, source)
-    assert "5 lessons, 18 slides, 0 pictures, 0 narration clips (draft)" in out
+    assert "5 lessons, 18 slides, 0 pictures, 0 narration clips, 0 videos (draft)" in out
     assert "Left out: Coach Ray 01 · Know your truck (no --au-url)" in out
     assert "Inspect this truck (its picture is missing)" in out
     assert "a1.mp3" in out and "cover.jpg" in out
@@ -258,3 +258,17 @@ def test_a_slide_with_a_video_link_plays_it_in_place_of_its_picture(course_data)
     plain = resolve_deck(slides, pictures, {"a2": ""})
     a2 = next(s for s in plain["slides"] if s["id"] == "a2")
     assert [b["type"] for b in a2["blocks"] if b["type"] in ("picture", "video")] == ["picture"]
+
+
+def test_a_video_file_for_a_slide_is_stored_and_served_with_it(lakewood, source):
+    (source / "media" / "c2.mp4").write_bytes(b"\x00\x00\x00\x18ftypmp42 clip")
+    out = seed(lakewood, source, "--publish")
+    assert "1 videos" in out
+    make_member(lakewood, "learner")
+    lesson = Lesson.objects.get(tenant=lakewood, title="Moving safely")
+    body = client_for(sign_in("learner")).get(f"/api/builder/lessons/{lesson.pk}/published").json()
+    assert list(body["clips"]) == ["c2"]
+    asset = Asset.objects.get(pk=body["clips"]["c2"].removeprefix("asset:"))
+    assert asset.content_type == "video/mp4"
+    seed(lakewood, source, "--publish")
+    assert SlideClip.objects.filter(tenant=lakewood).count() == 1
