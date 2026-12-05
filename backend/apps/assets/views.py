@@ -25,6 +25,23 @@ URL_TTL_SECONDS = 900
 LOCAL_URL_SALT = "assets.local-content"
 
 
+def signed_url(request, asset: Asset, *, expires: int = URL_TTL_SECONDS, variant: str = "") -> str:
+    """A short-lived URL to read `asset` (or its thumb/poster `variant`): Django-served in
+    the DEBUG pilot, else S3."""
+    key = getattr(asset, VARIANTS[variant]) if variant else asset.key
+    if storage.local_root() is not None:  # DEBUG pilot: Django serves the file itself
+        signed = f"{asset.pk}:{variant}" if variant else str(asset.pk)
+        token = signing.dumps(signed, salt=LOCAL_URL_SALT)
+        suffix = f"&variant={variant}" if variant else ""
+        return request.build_absolute_uri(f"/api/assets/{asset.pk}/content?sig={token}{suffix}")
+    return storage.presigned_get(
+        key,
+        expires=expires,
+        filename=asset.filename if not variant else key.rsplit("/", 1)[-1],
+        content_type=asset.content_type if not variant else media.preview_type(key),
+    )
+
+
 class AssetSerializer(serializers.Serializer):
     id = serializers.UUIDField()
     assetRef = serializers.CharField()
@@ -63,7 +80,7 @@ class AssetListView(APIView):
 
     @extend_schema(responses=AssetSerializer(many=True))
     def get(self, request):
-        assets = Asset.objects.filter(tenant=acting_tenant(request))
+        assets = Asset.objects.filter(tenant=acting_tenant(request), purpose=Asset.Purpose.CONTENT)
         return Response([asset_json(a) for a in assets])
 
     @extend_schema(
@@ -116,19 +133,7 @@ class AssetUrlView(APIView):
         variant = request.query_params.get("variant", "")
         if variant and (variant not in VARIANTS or not getattr(asset, VARIANTS[variant])):
             raise Http404
-        key = getattr(asset, VARIANTS[variant]) if variant else asset.key
-        if storage.local_root() is not None:  # DEBUG pilot: Django serves the file itself
-            signed = f"{asset.pk}:{variant}" if variant else str(asset.pk)
-            token = signing.dumps(signed, salt=LOCAL_URL_SALT)
-            suffix = f"&variant={variant}" if variant else ""
-            url = request.build_absolute_uri(f"/api/assets/{asset.pk}/content?sig={token}{suffix}")
-        else:
-            url = storage.presigned_get(
-                key,
-                expires=URL_TTL_SECONDS,
-                filename=asset.filename if not variant else key.rsplit("/", 1)[-1],
-                content_type=asset.content_type if not variant else media.preview_type(key),
-            )
+        url = signed_url(request, asset, variant=variant)
         return Response({"url": url, "expiresIn": URL_TTL_SECONDS})
 
 

@@ -1,0 +1,201 @@
+# ruff: noqa: F811  (fixtures shared from test_programs are imported, then requested)
+"""GoHighLevel payments unlock Forge: a paid order seats or enrolls the buyer, retries
+don't double up, unknown prices wait for a person, and a refund takes access away."""
+
+import pytest
+from django.core import mail
+from django.core.management import call_command
+from rest_framework.test import APIClient
+
+from apps.accounts.models import Member
+from apps.audit.models import AuditEntry
+from apps.crm.models import GhlPayment, GhlProduct
+from apps.learning.models import Course, Enrollment
+from apps.programs.models import Registration, Seat
+from tests.test_programs import course, offering, program, root  # noqa: F401
+
+pytestmark = pytest.mark.django_db
+
+SECRET = "whsec-test"
+
+
+@pytest.fixture(autouse=True)
+def secret(settings):
+    settings.GHL_WEBHOOK_SECRET = SECRET
+
+
+def hook(secret=SECRET, **body):
+    data = {
+        "event": "paid",
+        "orderId": "ord-1",
+        "priceId": "price-seat",
+        "email": "pat@example.com",
+        "firstName": "Pat",
+        "lastName": "Lee",
+        "amount": "497.00",
+        **body,
+    }
+    client = APIClient()
+    headers = {"HTTP_X_FORGE_WEBHOOK_SECRET": secret} if secret is not None else {}
+    return client.post("/api/integrations/ghl/payment", data, format="json", **headers)
+
+
+@pytest.fixture
+def seat_price(offering):
+    call_command(
+        "ghl_products", "set", "price-seat", "--label", "Cohort seat", "--offering", offering["id"]
+    )
+    return GhlProduct.objects.get(ghl_price_id="price-seat")
+
+
+@pytest.fixture
+def team_price(offering):
+    call_command(
+        "ghl_products",
+        "set",
+        "price-team",
+        "--label",
+        "Team of 3",
+        "--offering",
+        offering["id"],
+        "--seats",
+        "3",
+    )
+    return GhlProduct.objects.get(ghl_price_id="price-team")
+
+
+def test_without_a_secret_configured_nothing_is_granted(settings, seat_price):
+    settings.GHL_WEBHOOK_SECRET = ""
+    assert hook().status_code == 503
+    assert not GhlPayment.objects.exists()
+
+
+@pytest.mark.parametrize("given", [None, "", "wrong"])
+def test_a_wrong_secret_is_refused(seat_price, given):
+    assert hook(secret=given).status_code == 403
+    assert not GhlPayment.objects.exists()
+
+
+def test_a_paid_seat_invites_a_new_buyer_and_seats_them(
+    seat_price, offering, django_capture_on_commit_callbacks
+):
+    with django_capture_on_commit_callbacks(execute=True):
+        res = hook()
+    assert res.status_code == 200, res.data
+    assert res.data == {"status": "applied"}
+    member = Member.objects.get(tenant_id="academy", email="pat@example.com")
+    assert member.status == Member.Status.INVITED
+    assert member.display_name == "Pat Lee"
+    registration = Registration.objects.get(contact=member)
+    assert registration.kind == "individual"
+    assert Seat.objects.filter(registration=registration, member=member).exists()
+    assert Enrollment.objects.filter(member=member).count() == 1
+    payment = GhlPayment.objects.get(order_id="ord-1")
+    assert (payment.amount_cents, payment.registration) == (49700, registration)
+    assert len(mail.outbox) == 1  # the set-your-password invite
+    assert AuditEntry.objects.filter(action="crm.payment.applied").exists()
+
+
+def test_a_retried_webhook_grants_once(seat_price):
+    assert hook().data == {"status": "applied"}
+    assert hook().data == {"status": "applied"}
+    assert Registration.objects.count() == 1
+    assert GhlPayment.objects.count() == 1
+
+
+def test_an_existing_learner_is_seated_and_told_it_is_ready(
+    seat_price, django_capture_on_commit_callbacks
+):
+    Member.objects.create(
+        tenant_id="academy", email="pat@example.com", role="learner", status="active"
+    )
+    with django_capture_on_commit_callbacks(execute=True):
+        assert hook(email="PAT@example.com").data == {"status": "applied"}
+    assert Member.objects.filter(email__iexact="pat@example.com").count() == 1
+    assert Seat.objects.count() == 1
+    assert mail.outbox[0].subject == "You're in: Cohort seat"
+
+
+def test_a_team_purchase_reserves_seats_for_the_buyer_to_fill(team_price):
+    res = hook(orderId="ord-team", priceId="price-team", quantity="1", company="Builders Inc")
+    assert res.data == {"status": "applied"}
+    buyer = Member.objects.get(email="pat@example.com")
+    assert buyer.role == "b2c_customer"
+    registration = Registration.objects.get(contact=buyer)
+    assert (registration.kind, registration.seats, registration.company_name) == (
+        "company",
+        3,
+        "Builders Inc",
+    )
+    assert not Seat.objects.exists()  # the buyer adds their people from the portal
+
+
+def test_an_unknown_price_waits_for_a_person_and_can_be_retried(offering):
+    assert hook(priceId="price-new").data == {"status": "unmatched"}
+    assert not Member.objects.filter(email="pat@example.com").exists()
+    call_command(
+        "ghl_products", "set", "price-new", "--label", "Seat", "--offering", offering["id"]
+    )
+    assert hook(priceId="price-new").data == {"status": "applied"}
+
+
+def test_a_full_class_fails_without_leaving_an_account_behind(
+    seat_price, offering, django_capture_on_commit_callbacks
+):
+    seat_price.offering.capacity = 0
+    seat_price.offering.save()
+    with django_capture_on_commit_callbacks(execute=True):
+        assert hook().data == {"status": "failed"}
+    payment = GhlPayment.objects.get()
+    assert "left" in payment.detail or "seat" in payment.detail.lower()
+    assert not Member.objects.filter(email="pat@example.com").exists()
+    assert not mail.outbox
+
+
+def test_a_refund_cancels_the_seat_and_untouched_enrollments(seat_price):
+    hook()
+    member = Member.objects.get(email="pat@example.com")
+    res = hook(event="refunded")
+    assert res.data == {"status": "revoked"}
+    assert Registration.objects.get().status == "cancelled"
+    assert not Seat.objects.exists()
+    assert not Enrollment.objects.filter(member=member).exists()
+    # A late "paid" for the same order doesn't bring access back.
+    assert hook().data == {"status": "revoked"}
+    assert not Seat.objects.exists()
+
+
+def test_a_refund_keeps_enrollments_with_progress_as_the_record(seat_price):
+    hook()
+    enrollment = Enrollment.objects.get()
+    enrollment.progress_pct = 40
+    enrollment.save()
+    hook(event="refunded")
+    assert Enrollment.objects.filter(pk=enrollment.pk).exists()
+    assert not Seat.objects.exists()
+
+
+def test_a_refund_for_an_unknown_order_is_a_no_op(seat_price):
+    assert hook(event="refunded", orderId="nope").data == {"status": "unknown order"}
+
+
+def test_a_course_price_enrolls_and_a_cancellation_unenrolls(db):
+    course = Course.objects.create(tenant_id="academy", title="Forklift", status="published")
+    call_command(
+        "ghl_products", "set", "price-sim", "--label", "ForkliftSim", "--course", str(course.pk)
+    )
+    assert hook(priceId="price-sim", orderId="sub-1").data == {"status": "applied"}
+    assert Enrollment.objects.filter(course=course).count() == 1
+    assert hook(event="cancelled", orderId="sub-1").data == {"status": "revoked"}
+    assert not Enrollment.objects.filter(course=course).exists()
+
+
+def test_snake_case_fields_and_a_name_field_work_too(seat_price):
+    res = APIClient().post(
+        "/api/integrations/ghl/payment",
+        {"order_id": "ord-9", "price_id": "price-seat", "email": "kim@example.com", "name": "Kim"},
+        format="json",
+        HTTP_X_FORGE_WEBHOOK_SECRET=SECRET,
+    )
+    assert res.data == {"status": "applied"}, res.data
+    assert Member.objects.get(email="kim@example.com").display_name == "Kim"

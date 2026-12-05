@@ -82,6 +82,7 @@ def register(
     size,
     action,
     media_fields: dict | None = None,
+    purpose=Asset.Purpose.CONTENT,
     **details,
 ) -> Asset:
     """Record a stored file as an asset of `tenant`, audited.
@@ -99,6 +100,7 @@ def register(
             size=size,
             created_by=member,
             **(media_fields or {}),
+            purpose=purpose,
         )
         record(
             action=action,

@@ -7,7 +7,7 @@ class Migration(migrations.Migration):
 
     dependencies = [
         ("accounts", "0007_session_started_at"),
-        ("assets", "0002_rls"),
+        ("assets", "0003_avatar"),
         ("tenants", "0006_course_builder_module"),
     ]
 

@@ -67,6 +67,7 @@ INSTALLED_APPS = [
     "apps.arcade",
     "apps.practical",
     "apps.programs",
+    "apps.crm",
     # Before oauth2_provider so its templates (consent page) override the toolkit's.
     "apps.mcp",
     "oauth2_provider",
@@ -185,6 +186,7 @@ REST_FRAMEWORK = {
     "DEFAULT_THROTTLE_RATES": {
         "pin_login": os.environ.get("FORGE_PIN_LOGIN_RATE", "30/min"),
         "public_sign_up": os.environ.get("FORGE_PUBLIC_SIGN_UP_RATE", "10/hour"),
+        "public_lead": os.environ.get("FORGE_PUBLIC_LEAD_RATE", "10/hour"),
         "password_login": os.environ.get("FORGE_PASSWORD_LOGIN_RATE", "30/min"),
         "password_reset": os.environ.get("FORGE_PASSWORD_RESET_RATE", "10/hour"),
         "mfa_verify": os.environ.get("FORGE_MFA_VERIFY_RATE", "30/min"),
@@ -365,6 +367,23 @@ XAPI_RECORDING_ENABLED = env_bool("XAPI_RECORDING_ENABLED")
 XAPI_ACTIVITY_BASE = os.environ.get("XAPI_ACTIVITY_BASE", "https://soteriaforge.com/xapi")
 XAPI_LRS_ENDPOINT = os.environ.get("XAPI_LRS_ENDPOINT", "")
 XAPI_LRS_AUTH = os.environ.get("XAPI_LRS_AUTH", "")
+
+# --- GoHighLevel CRM sync (apps/crm, docs/gohighlevel.md) ---------------------
+# Academy sign-ups, program registrations and storefront leads go to one GHL
+# sub-account through a Private Integration Token. Off unless GHL_ENABLED.
+GHL_ENABLED = env_bool("GHL_ENABLED")
+GHL_API_BASE = os.environ.get("GHL_API_BASE", "https://services.leadconnectorhq.com")
+GHL_API_VERSION = os.environ.get("GHL_API_VERSION", "2021-07-28")
+GHL_TOKEN = os.environ.get("GHL_TOKEN", "")
+GHL_LOCATION_ID = os.environ.get("GHL_LOCATION_ID", "")
+# Pipelines and their first stage. Unset: contacts and tags only, no opportunities.
+GHL_REGISTRATION_PIPELINE_ID = os.environ.get("GHL_REGISTRATION_PIPELINE_ID", "")
+GHL_REGISTRATION_STAGE_ID = os.environ.get("GHL_REGISTRATION_STAGE_ID", "")
+GHL_SALES_PIPELINE_ID = os.environ.get("GHL_SALES_PIPELINE_ID", "")
+GHL_SALES_STAGE_ID = os.environ.get("GHL_SALES_STAGE_ID", "")
+# Shared secret GHL's payment workflows send (X-Forge-Webhook-Secret). Unset: the
+# payment webhook answers 503 and nothing is granted.
+GHL_WEBHOOK_SECRET = os.environ.get("GHL_WEBHOOK_SECRET", "")
 
 # --- MCP server + OAuth 2.1 (apps/mcp, docs/forge-mcp.md) ---------------------
 # The API's public origin: the OAuth issuer, and the MCP resource is <origin>/mcp.

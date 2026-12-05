@@ -22,8 +22,13 @@ class Asset(models.Model):
     signed URL instead of the bucket key.
     """
 
+    class Purpose(models.TextChoices):
+        CONTENT = "content"  # lesson media, listed in the course builder
+        AVATAR = "avatar"  # a member's profile photo, never listed
+
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     tenant = models.ForeignKey("tenants.Tenant", on_delete=models.PROTECT)
+    purpose = models.CharField(max_length=10, choices=Purpose, default=Purpose.CONTENT)
     key = models.CharField(max_length=1024)
     filename = models.CharField(max_length=255)
     content_type = models.CharField(max_length=100)
