@@ -13,7 +13,16 @@ const en = {
     email: 'Email',
     password: 'Password',
     forgotPassword: 'Forgot password?',
-    errors: { invalidCredentials: 'Invalid email or password.', generic: 'Something went wrong.' },
+    signInWith: 'Sign in with',
+    usernameAndPin: 'Username & PIN',
+    username: 'Username',
+    pin: 'PIN',
+    forgotPin: 'Forgot your PIN? Ask your supervisor.',
+    errors: {
+      invalidCredentials: 'Invalid email or password.',
+      invalidPin: 'Invalid username or PIN.',
+      generic: 'Something went wrong.',
+    },
   },
 };
 
@@ -102,5 +111,93 @@ describe('LoginComponent', () => {
     fixture.detectChanges();
     const err = (fixture.nativeElement as HTMLElement).querySelector('#login-error');
     expect(err?.textContent).toContain('Invalid email or password.');
+  });
+});
+
+describe('LoginComponent with PIN sign-in', () => {
+  const auth = { signInWithPassword: jest.fn(), signInWithPin: jest.fn() };
+  let query: Record<string, string> = {};
+
+  const setup = async (pinSignIn: boolean) => {
+    await TestBed.configureTestingModule({
+      imports: [LoginComponent, transloco()],
+      providers: [
+        provideRouter([]),
+        { provide: AuthService, useValue: auth },
+        {
+          provide: ActivatedRoute,
+          useValue: {
+            snapshot: {
+              data: { pinSignIn },
+              queryParamMap: { get: (k: string) => query[k] ?? null },
+            },
+          },
+        },
+      ],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(LoginComponent);
+    fixture.detectChanges();
+    return fixture;
+  };
+
+  type Cmp = {
+    username: string;
+    pin: string;
+    setMode: (m: 'email' | 'pin') => void;
+    submit: () => Promise<void>;
+  };
+
+  beforeEach(() => {
+    auth.signInWithPassword.mockReset();
+    auth.signInWithPin.mockReset();
+    query = {};
+  });
+
+  it('hides the PIN option on apps that do not offer it', async () => {
+    const fixture = await setup(false);
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('.auth-mode')).toBeNull();
+    expect(el.querySelector('#login-username')).toBeNull();
+  });
+
+  it('switches to username and PIN, with labelled fields and no violations', async () => {
+    const fixture = await setup(true);
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('#login-username')).toBeNull();
+    (fixture.componentInstance as unknown as Cmp).setMode('pin');
+    fixture.detectChanges();
+    expect(el.querySelector('label[for="login-username"]')).not.toBeNull();
+    expect(el.querySelector('label[for="login-pin"]')).not.toBeNull();
+    expect(el.querySelector('#login-pin')?.getAttribute('inputmode')).toBe('numeric');
+    expect(el.querySelector('a[href="/forgot-password"]')).toBeNull();
+    expect(await axe(el)).toHaveNoViolations();
+  });
+
+  it('opens the PIN tab from ?mode=pin and signs in with it', async () => {
+    query = { mode: 'pin' };
+    const fixture = await setup(true);
+    auth.signInWithPin.mockResolvedValue(undefined);
+    const nav = jest.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
+    const cmp = fixture.componentInstance as unknown as Cmp;
+    cmp.username = 'e1042';
+    cmp.pin = '4826';
+    await cmp.submit();
+    expect(auth.signInWithPin).toHaveBeenCalledWith('e1042', '4826');
+    expect(auth.signInWithPassword).not.toHaveBeenCalled();
+    expect(nav).toHaveBeenCalledWith('/');
+  });
+
+  it('shows a PIN-specific error and clears the PIN on failure', async () => {
+    query = { mode: 'pin' };
+    const fixture = await setup(true);
+    auth.signInWithPin.mockRejectedValue({ code: 'auth/invalid-credential' });
+    const cmp = fixture.componentInstance as unknown as Cmp;
+    cmp.username = 'e1042';
+    cmp.pin = '0000';
+    await cmp.submit();
+    fixture.detectChanges();
+    const err = (fixture.nativeElement as HTMLElement).querySelector('#login-error');
+    expect(err?.textContent).toContain('Invalid username or PIN.');
+    expect(cmp.pin).toBe('');
   });
 });

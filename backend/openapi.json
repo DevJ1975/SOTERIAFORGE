@@ -637,7 +637,7 @@
         "/api/auth/pin": {
             "post": {
                 "operationId": "auth_pin_create",
-                "description": "Sign in to the learner portal with a username and 4-digit PIN (no email needed).",
+                "description": "Sign in to the learner portal with a username and PIN (no email needed).",
                 "tags": [
                     "auth"
                 ],
@@ -10068,6 +10068,10 @@
                             }
                         ],
                         "default": "web"
+                    },
+                    "device": {
+                        "type": "string",
+                        "maxLength": 4096
                     }
                 },
                 "required": [
@@ -10150,6 +10154,10 @@
                         "type": "boolean",
                         "readOnly": true
                     },
+                    "pinLocked": {
+                        "type": "boolean",
+                        "readOnly": true
+                    },
                     "displayName": {
                         "type": "string",
                         "readOnly": true
@@ -10176,6 +10184,7 @@
                     "email",
                     "hasPin",
                     "id",
+                    "pinLocked",
                     "role",
                     "status",
                     "tenantId",
@@ -11270,6 +11279,10 @@
                             }
                         ],
                         "default": "web"
+                    },
+                    "device": {
+                        "type": "string",
+                        "maxLength": 4096
                     }
                 },
                 "required": [
@@ -11318,11 +11331,15 @@
                     },
                     "pin": {
                         "type": "string"
+                    },
+                    "signInUrl": {
+                        "type": "string"
                     }
                 },
                 "required": [
                     "member",
-                    "pin"
+                    "pin",
+                    "signInUrl"
                 ]
             },
             "PinSetRequest": {
@@ -13239,6 +13256,9 @@
                         "type": "integer"
                     },
                     "refresh": {
+                        "type": "string"
+                    },
+                    "device": {
                         "type": "string"
                     }
                 },

@@ -15,6 +15,11 @@ def _base_url(member: Member) -> str:
     return f"https://{tenant.custom_domain or f'{tenant.id}.{settings.ROOT_DOMAIN}'}"
 
 
+def pin_sign_in_url(member: Member) -> str:
+    """The learner portal's sign-in page for `member`'s tenant, on the PIN tab."""
+    return f"{_base_url(member)}/login?mode=pin"
+
+
 def send_link_email(member: Member, purpose: str, raw_token: str) -> None:
     if not member.email:  # PIN-only field employee: nothing to send to
         return

@@ -119,9 +119,20 @@ export class AuthService {
   }
 
   async signInWithPassword(email: string, password: string): Promise<void> {
-    const res = await this.call('/api/auth/login', {
-      email,
-      password,
+    await this.signIn('/api/auth/login', { email, password });
+  }
+
+  /**
+   * Learner sign-in for field employees without email: the username and 4-digit PIN
+   * a tenant admin handed out. Scoped to the host-resolved tenant, like email sign-in.
+   */
+  async signInWithPin(username: string, pin: string): Promise<void> {
+    await this.signIn('/api/auth/pin', { username: username.trim(), pin });
+  }
+
+  private async signIn(path: string, credentials: Record<string, string>): Promise<void> {
+    const res = await this.call(path, {
+      ...credentials,
       tenant: this.tenant.tenantId() ?? '',
     });
     if (!res.ok) throw await this.failure(res, 'auth/invalid-credential');

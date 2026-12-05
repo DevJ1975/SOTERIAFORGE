@@ -100,8 +100,13 @@ In place:
 - Tenant isolation enforced at the data layer (forced Postgres row-level security,
   runtime role without BYPASSRLS) plus API permissions, with isolation tests.
 - Least-privilege roles; superadmin granted only by management command.
-- Account lockout (5 failures / 15 min), 12-character password policy, rotating
-  hashed refresh tokens in an HttpOnly cookie, access token held in memory only.
+- Account lockout per sign-in method (5 failures, then 15 min growing to 16 h for
+  repeat locks), answered like a wrong password so it doesn't reveal accounts; devices
+  a member signed in on before have their own short lock (`apps/accounts/guard.py`).
+- A per-tenant budget of failed PIN attempts that pauses PIN sign-in on new devices
+  and alerts tenant admins. Field-worker PINs are 6 digits with common ones refused.
+- 12-character password policy, rotating hashed refresh tokens in an HttpOnly cookie,
+  access token held in memory only.
 - Append-only audit trail of administrative actions.
 - Separate staging and production Railway environments.
 

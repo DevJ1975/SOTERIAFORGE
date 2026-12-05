@@ -12,7 +12,12 @@ import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
 import { TableModule } from 'primeng/table';
 import { SelectModule } from 'primeng/select';
-import { type ApiMember, MemberAdminService, adminErrorMessage } from '@assurance/tenant';
+import {
+  type ApiMember,
+  MemberAdminService,
+  type PinResult,
+  adminErrorMessage,
+} from '@assurance/tenant';
 import { type Role, ROLES } from '@assurance/shared';
 
 const INVITE_ROLES: readonly Role[] = ROLES.filter(
@@ -70,6 +75,90 @@ const INVITE_ROLES: readonly Role[] = ROLES.filter(
         }
       </div>
 
+      <!-- Field workers without email: username + PIN -->
+      <div class="members__invite">
+        <h2>Add Field Worker</h2>
+        <p class="members__hint">
+          For learners without email. They sign in on the learner portal's Username &amp; PIN tab.
+          Leave username or PIN blank to have one made up.
+        </p>
+        <div class="members__invite-form">
+          <input
+            pInputText
+            type="text"
+            placeholder="Full name"
+            [(ngModel)]="workerName"
+            aria-label="Full name"
+          />
+          <input
+            pInputText
+            type="text"
+            placeholder="Username (optional)"
+            autocapitalize="none"
+            spellcheck="false"
+            [(ngModel)]="workerUsername"
+            aria-label="Username"
+          />
+          <input
+            pInputText
+            type="text"
+            inputmode="numeric"
+            maxlength="6"
+            placeholder="6-digit PIN (optional)"
+            [(ngModel)]="workerPin"
+            aria-label="PIN"
+          />
+          <input
+            pInputText
+            type="email"
+            placeholder="Email (optional)"
+            [(ngModel)]="workerEmail"
+            aria-label="Worker email"
+          />
+          <p-button
+            label="Add worker"
+            [loading]="addingWorker()"
+            [disabled]="!workerName.trim()"
+            (onClick)="addWorker()"
+          />
+        </div>
+        @if (workerError()) {
+          <p class="members__error">{{ workerError() }}</p>
+        }
+      </div>
+
+      @if (pinResult(); as result) {
+        <div class="members__pin-result" role="status">
+          <p>
+            <strong>{{ result.member.displayName || result.member.username }}</strong> signs in
+            with:
+          </p>
+          <dl>
+            <dt>Username</dt>
+            <dd>
+              <code>{{ result.member.username }}</code>
+            </dd>
+            <dt>PIN</dt>
+            <dd>
+              <code>{{ result.pin }}</code>
+            </dd>
+            <dt>Sign in at</dt>
+            <dd>
+              <a [href]="result.signInUrl" target="_blank" rel="noopener">{{ result.signInUrl }}</a>
+            </dd>
+          </dl>
+          <p class="members__hint">
+            Hand this over now: the PIN isn't shown again. You can always reset it.
+          </p>
+          <p-button
+            label="Done"
+            severity="secondary"
+            size="small"
+            (onClick)="pinResult.set(null)"
+          />
+        </div>
+      }
+
       @if (actionError()) {
         <p class="members__error" role="alert">{{ actionError() }}</p>
       }
@@ -89,7 +178,7 @@ const INVITE_ROLES: readonly Role[] = ROLES.filter(
           <ng-template pTemplate="header">
             <tr>
               <th>Name</th>
-              <th>Email</th>
+              <th>Sign-in</th>
               <th>Role</th>
               <th>Status</th>
               <th>Actions</th>
@@ -98,7 +187,19 @@ const INVITE_ROLES: readonly Role[] = ROLES.filter(
           <ng-template pTemplate="body" let-m>
             <tr>
               <td>{{ m.displayName || '—' }}</td>
-              <td>{{ m.email }}</td>
+              <td>
+                @if (m.email) {
+                  <div>{{ m.email }}</div>
+                }
+                @if (m.hasPin) {
+                  <div class="members__pin">
+                    {{ m.username }} · PIN
+                    @if (m.pinLocked) {
+                      <span class="members__tag">PIN locked</span>
+                    }
+                  </div>
+                }
+              </td>
               <td>
                 <p-select
                   [options]="roleOptions"
@@ -124,6 +225,22 @@ const INVITE_ROLES: readonly Role[] = ROLES.filter(
                       size="small"
                       [disabled]="m.status === 'invited'"
                       (onClick)="deactivate(m)"
+                    />
+                  }
+                  @if (m.role === 'learner' && m.status !== 'deactivated') {
+                    <p-button
+                      [label]="m.hasPin ? 'Reset PIN' : 'Give PIN'"
+                      severity="secondary"
+                      size="small"
+                      (onClick)="resetPin(m)"
+                    />
+                  }
+                  @if (m.hasPin && m.email) {
+                    <p-button
+                      label="Turn off PIN"
+                      severity="secondary"
+                      size="small"
+                      (onClick)="clearPin(m)"
                     />
                   }
                   <p-button
@@ -172,7 +289,49 @@ const INVITE_ROLES: readonly Role[] = ROLES.filter(
       }
       .members__row-actions {
         display: flex;
+        flex-wrap: wrap;
         gap: 0.5rem;
+      }
+      .members__hint {
+        margin: 0.25rem 0 0;
+        color: #4b5563;
+        font-size: 0.875rem;
+      }
+      .members__pin {
+        color: #4b5563;
+        font-size: 0.875rem;
+      }
+      .members__tag {
+        margin-left: 0.25rem;
+        padding: 0 0.375rem;
+        border-radius: 0.25rem;
+        background: #fef3c7;
+        color: #92400e;
+        font-size: 0.75rem;
+        font-weight: 600;
+      }
+      .members__pin-result {
+        margin-bottom: 2rem;
+        padding: 1rem 1.25rem;
+        border: 1px solid #bbf7d0;
+        border-radius: 0.5rem;
+        background: #f0fdf4;
+      }
+      .members__pin-result dl {
+        display: grid;
+        grid-template-columns: max-content 1fr;
+        gap: 0.25rem 1rem;
+        margin: 0.5rem 0;
+      }
+      .members__pin-result dt {
+        font-weight: 600;
+      }
+      .members__pin-result dd {
+        margin: 0;
+        word-break: break-all;
+      }
+      .members__pin-result code {
+        font-size: 1.125rem;
       }
       .members__invite-link {
         margin-top: 0.75rem;
@@ -201,6 +360,15 @@ export class MembersComponent implements OnInit {
   protected readonly inviting = signal(false);
   protected readonly inviteError = signal<string | null>(null);
   protected readonly inviteLink = signal<string | null>(null);
+
+  protected workerName = '';
+  protected workerUsername = '';
+  protected workerPin = '';
+  protected workerEmail = '';
+  protected readonly addingWorker = signal(false);
+  protected readonly workerError = signal<string | null>(null);
+  /** The last PIN handed out, shown once. */
+  protected readonly pinResult = signal<PinResult | null>(null);
 
   ngOnInit(): void {
     void this.loadMembers();
@@ -239,6 +407,43 @@ export class MembersComponent implements OnInit {
     } finally {
       this.inviting.set(false);
     }
+  }
+
+  protected async addWorker(): Promise<void> {
+    if (!this.workerName.trim()) return;
+    this.addingWorker.set(true);
+    this.workerError.set(null);
+    this.pinResult.set(null);
+    try {
+      const result = await this.memberAdmin.addPinMember({
+        displayName: this.workerName.trim(),
+        username: this.workerUsername.trim() || undefined,
+        pin: this.workerPin.trim() || undefined,
+        email: this.workerEmail.trim() || undefined,
+      });
+      this.pinResult.set(result);
+      this.workerName = '';
+      this.workerUsername = '';
+      this.workerPin = '';
+      this.workerEmail = '';
+      await this.loadMembers();
+    } catch (err) {
+      this.workerError.set(adminErrorMessage(err, 'Could not add the worker'));
+    } finally {
+      this.addingWorker.set(false);
+    }
+  }
+
+  /** A new, generated PIN: ends their sessions and clears any PIN lock. */
+  protected async resetPin(member: ApiMember): Promise<void> {
+    this.pinResult.set(null);
+    await this.run(async () => {
+      this.pinResult.set(await this.memberAdmin.resetMemberPin(member.id));
+    }, 'PIN reset failed');
+  }
+
+  protected async clearPin(member: ApiMember): Promise<void> {
+    await this.run(() => this.memberAdmin.clearMemberPin(member.id), 'Could not turn off the PIN');
   }
 
   protected async changeRole(member: ApiMember, role: Role): Promise<void> {
