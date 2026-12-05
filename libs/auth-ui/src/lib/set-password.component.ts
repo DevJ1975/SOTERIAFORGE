@@ -10,7 +10,7 @@ import { AuthError, AuthService, authErrorMessageKey } from '@assurance/auth';
 import { AuthShellComponent } from './auth-shell.component';
 
 /** Minimum length the API enforces (backend AUTH_PASSWORD_VALIDATORS). */
-const MIN_LENGTH = 12;
+const MIN_LENGTH = 8;
 
 /**
  * Landing page for emailed links: `/reset-password?token=…` and

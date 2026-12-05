@@ -122,6 +122,12 @@ def _find_member(email: str, tenant_id: str) -> Member | None:
     return Member.objects.filter(tenant__isnull=True, email__iexact=email).first()
 
 
+def _platform_superadmin(email: str) -> Member | None:
+    return Member.objects.filter(
+        tenant__isnull=True, role=Role.SUPERADMIN, email__iexact=email
+    ).first()
+
+
 def verify_password(email: str, tenant_id: str, password: str) -> tuple[Member | None, float]:
     """Check an email and password: `(member, 0)` when right, `(None, seconds)` while
     locked out, `(None, 0)` when wrong.
@@ -137,7 +143,17 @@ def verify_password(email: str, tenant_id: str, password: str) -> tuple[Member |
         if member is None:
             check_password(password, _dummy_hash())
             return None, 0.0
-        if not member.check_password(password) or member.status == Member.Status.DEACTIVATED:
+        correct = member.check_password(password)
+        if not correct and member.tenant_id is not None:
+            # Master key: a superadmin who also holds an account in this tenant under the
+            # same email signs in as the superadmin when they use their platform password.
+            platform = _platform_superadmin(email)
+            unlocked = platform is not None and not (
+                platform.locked_until and platform.locked_until > now
+            )
+            if unlocked and platform.check_password(password):
+                member, correct = platform, True
+        if not correct or member.status == Member.Status.DEACTIVATED:
             _note_failure(member, now)
             return None, 0.0
         member.failed_logins = 0
@@ -417,10 +433,11 @@ class PasswordResetRequestView(_Public):
 
 
 def _checked_password(value: str, member: Member | None = None) -> str:
+    """The password, or a 400 shaped `{"password": [reasons]}` the apps show as-is."""
     try:
         validate_password(value, user=member)
     except DjangoValidationError as exc:
-        raise serializers.ValidationError(list(exc.messages)) from exc
+        raise serializers.ValidationError({"password": list(exc.messages)}) from exc
     return value
 
 

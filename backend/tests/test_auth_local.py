@@ -185,6 +185,8 @@ def test_reset_sets_the_password_and_ends_existing_sessions(learner):
         "/api/auth/password-reset/confirm", {"token": token, "password": "123"}, format="json"
     )
     assert weak.status_code == 400
+    # Keyed by field, so the apps can show the reason instead of "something went wrong".
+    assert weak.data["password"] and "too short" in " ".join(weak.data["password"])
 
     new_password = "a much better passphrase"
     ok = APIClient().post(
@@ -236,3 +238,28 @@ def test_signed_in_member_changes_their_password(learner):
     )
     assert ok.status_code == 200 and ok.data["access"]
     assert refresh(client).status_code == 401  # the earlier session ended
+
+
+def test_eight_characters_is_long_enough(learner):
+    APIClient().post(
+        "/api/auth/password-reset", {"email": "ada@example.com", "tenant": "acme"}, format="json"
+    )
+    token = _link_token()
+    short = APIClient().post(
+        "/api/auth/password-reset/confirm", {"token": token, "password": "Kp9#wq2"}, format="json"
+    )
+    assert short.status_code == 400 and "password" in short.data
+    ok = APIClient().post(
+        "/api/auth/password-reset/confirm", {"token": token, "password": "Kp9#wq2z"}, format="json"
+    )
+    assert ok.status_code == 204
+
+
+def test_a_rejected_new_password_says_why(learner):
+    client, res = login("ada@example.com", tenant="acme")
+    api = client_for(res.data["access"], tenant="acme")
+    common = api.post(
+        "/api/auth/password", {"current": PASSWORD, "password": "password123"}, format="json"
+    )
+    assert common.status_code == 400
+    assert "too common" in " ".join(common.data["password"])

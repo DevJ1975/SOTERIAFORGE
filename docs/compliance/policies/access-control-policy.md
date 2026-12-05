@@ -24,7 +24,7 @@ changes take effect on the next request and are recorded in the audit log.
 
 ## 3. Authentication
 
-- Passwords: at least 12 characters, checked against common passwords; stored only as
+- Passwords: at least 8 characters (NIST SP 800-63B minimum; `FORGE_PASSWORD_MIN_LENGTH`), checked against common passwords; stored only as
   hashes. Five wrong attempts lock the account for 15 minutes.
 - **Two-step sign-in (TOTP)** is required for superadmins and tenant admins. Until they
   enrol, the API serves them only enrolment. Recovery codes are single-use. A lost
