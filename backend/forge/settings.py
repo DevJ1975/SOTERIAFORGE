@@ -2,12 +2,14 @@
 (service variables on Railway, task-definition variables and secrets on AWS, `.env`
 locally)."""
 
+import hashlib
 import os
 import re
 from pathlib import Path
 
 import dj_database_url
 from corsheaders.defaults import default_headers
+from django.core.exceptions import ImproperlyConfigured
 
 from forge.logs import split_handlers
 
@@ -290,14 +292,41 @@ ZOOM_SDK_CLIENT_SECRET = os.environ.get("ZOOM_SDK_CLIENT_SECRET", "")
 # The Zoom user (id or email) who hosts every class meeting; "me" is the account owner.
 ZOOM_HOST_USER = os.environ.get("ZOOM_HOST_USER", "").strip() or "me"
 
-# Local AI pilot: intentionally loopback-only; Railway cannot reach a Mac's localhost.
+# Ask Forge (course tutor). COACH_PROVIDER picks where the models run:
+# - "ollama": the local pilot, loopback-only; Railway cannot reach a Mac's localhost.
+# - "gateway": an OpenAI-compatible hosted API, by default Vercel AI Gateway.
 COACH_ENABLED = env_bool("COACH_ENABLED")
+COACH_PROVIDER = os.environ.get("COACH_PROVIDER", "").strip().lower() or "ollama"
+if COACH_PROVIDER not in {"ollama", "gateway"}:
+    raise ImproperlyConfigured("COACH_PROVIDER must be 'ollama' or 'gateway'.")
 # Questions and answers are kept this long for the thumbs and the staff review queue.
 COACH_LOG_RETENTION_DAYS = int(os.environ.get("COACH_LOG_RETENTION_DAYS", "90"))
 COACH_MODEL = "qwen3:8b"
 COACH_MODEL_DIGEST = "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
 COACH_EMBED_MODEL = "qwen3-embedding:0.6b"
 COACH_EMBED_DIGEST = "ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d"
+# Hosted models (COACH_PROVIDER=gateway). Any OpenAI-compatible base URL works, so a
+# self-hosted or fine-tuned model can replace these later without a code change.
+COACH_GATEWAY_URL = (
+    os.environ.get("COACH_GATEWAY_URL", "").strip() or "https://ai-gateway.vercel.sh/v1"
+)
+COACH_GATEWAY_API_KEY = os.environ.get("AI_GATEWAY_API_KEY", "")
+COACH_GATEWAY_MODEL = os.environ.get("COACH_GATEWAY_MODEL", "").strip() or "alibaba/qwen-3-14b"
+COACH_GATEWAY_EMBED_MODEL = (
+    os.environ.get("COACH_GATEWAY_EMBED_MODEL", "").strip() or "alibaba/qwen3-embedding-0.6b"
+)
+# Ask the gateway to route only to providers that keep no copy of prompts. Off by
+# default because the default Qwen models have no such provider today (no-training only).
+COACH_GATEWAY_ZDR = env_bool("COACH_GATEWAY_ZDR")
+# How many answers may be generated at once across all web workers.
+COACH_SLOTS = 1 if COACH_PROVIDER == "ollama" else int(os.environ.get("COACH_SLOTS", "4"))
+if COACH_PROVIDER == "gateway":
+    # Vectors from different embedding models must never be compared. Sources keep the
+    # digest they were embedded with; search only matches the current one, and
+    # `manage.py reembed_coach_sources` moves existing sources across.
+    COACH_EMBED_DIGEST = hashlib.sha256(
+        f"gateway:{COACH_GATEWAY_URL}:{COACH_GATEWAY_EMBED_MODEL}".encode()
+    ).hexdigest()
 
 STANDARDS_ENABLED = env_bool("STANDARDS_ENABLED")
 STANDARDS_CONTENT_ORIGIN = os.environ.get("STANDARDS_CONTENT_ORIGIN", "")

@@ -129,8 +129,11 @@ export default defineRailway((ctx) => {
       ZOOM_SDK_CLIENT_ID: preserve(),
       ZOOM_SDK_CLIENT_SECRET: preserve(),
       ZOOM_HOST_USER: preserve(),
-      // Ask Forge only talks to a local Ollama model; off on Railway (plan D13).
-      COACH_ENABLED: 'false',
+      // Ask Forge through Vercel AI Gateway (docs/local-ai-tutor.md, hosted models).
+      // Set COACH_ENABLED=true, COACH_PROVIDER=gateway and AI_GATEWAY_API_KEY in Railway.
+      COACH_ENABLED: preserve(),
+      COACH_PROVIDER: preserve(),
+      AI_GATEWAY_API_KEY: preserve(),
     },
   });
 
