@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { CardModule } from 'primeng/card';
-import { STOREFRONT_ENV } from '../../environments/storefront-environment';
-import { PLACEHOLDER_COURSES, requestAccessHref, type CatalogCourse } from '../core/catalog-data';
+import { PLACEHOLDER_COURSES } from '../core/catalog-data';
 import { SeoService } from '../core/seo.service';
 
 // The course list is a static placeholder (see core/catalog-data.ts), so the
@@ -10,19 +10,22 @@ import { SeoService } from '../core/seo.service';
 @Component({
   selector: 'assurance-catalog',
   standalone: true,
-  imports: [CardModule],
+  imports: [CardModule, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="catalog">
       <h1>Course Catalog</h1>
       <p class="catalog__intro">
-        Courses are assigned by your organization. Request access and we will set you up.
+        Courses are assigned by your organization. Tell us what your team needs and we will set you
+        up.
       </p>
       <div class="catalog__grid">
         @for (course of courses; track course.id) {
           <p-card [header]="course.title">
             <p>{{ course.description }}</p>
-            <a class="catalog__request" [href]="href(course)">Request access</a>
+            <a class="catalog__request" routerLink="/contact" [queryParams]="{ course: course.id }"
+              >Request access</a
+            >
           </p-card>
         }
       </div>
@@ -63,8 +66,6 @@ import { SeoService } from '../core/seo.service';
   ],
 })
 export class CatalogComponent {
-  private readonly env = inject(STOREFRONT_ENV);
-
   protected readonly courses = PLACEHOLDER_COURSES;
 
   constructor() {
@@ -74,9 +75,5 @@ export class CatalogComponent {
       path: '/catalog',
       type: 'website',
     });
-  }
-
-  protected href(course: CatalogCourse): string {
-    return requestAccessHref(this.env.contactEmail, course);
   }
 }

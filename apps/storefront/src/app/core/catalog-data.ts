@@ -32,12 +32,3 @@ export const PLACEHOLDER_COURSES: readonly CatalogCourse[] = [
     description: 'Choosing, wearing and maintaining the PPE a job actually calls for.',
   },
 ];
-
-/** mailto: link asking the team for access to a course (or to the platform when omitted). */
-export function requestAccessHref(contactEmail: string, course?: CatalogCourse): string {
-  const subject = course ? `Access request: ${course.title}` : 'Access request';
-  const body = course
-    ? `Hello,\n\nI would like access to "${course.title}".\n\nName:\nOrganization:\n`
-    : 'Hello,\n\nI would like access to Soteria Forge.\n\nName:\nOrganization:\n';
-  return `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-}

@@ -3899,6 +3899,50 @@
                 }
             }
         },
+        "/api/integrations/ghl/payment": {
+            "post": {
+                "operationId": "integrations_ghl_payment_create",
+                "description": "GoHighLevel tells Forge an order was paid (grant access) or refunded (revoke it).\n\nAuthenticated by a shared secret in the `X-Forge-Webhook-Secret` header, set on the\nGHL workflow's Custom Webhook action and in `GHL_WEBHOOK_SECRET` here.",
+                "tags": [
+                    "integrations"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/GhlPaymentRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/GhlPaymentRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/GhlPaymentRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {}
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/GhlPaymentResult"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/leaderboard/crews": {
             "get": {
                 "operationId": "leaderboard_crews_retrieve",
@@ -6020,6 +6064,50 @@
                             "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/AttendeeResult"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/public/leads": {
+            "post": {
+                "operationId": "public_leads_create",
+                "description": "Someone asks about Forge for their team. Stored here, then synced to the CRM.",
+                "tags": [
+                    "public"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LeadRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LeadRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LeadRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {}
+                ],
+                "responses": {
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LeadResult"
                                 }
                             }
                         },
@@ -10137,6 +10225,15 @@
                     "truckType"
                 ]
             },
+            "EventEnum": {
+                "enum": [
+                    "paid",
+                    "refunded",
+                    "cancelled"
+                ],
+                "type": "string",
+                "description": "* `paid` - paid\n* `refunded` - refunded\n* `cancelled` - cancelled"
+            },
             "FormatEnum": {
                 "enum": [
                     "scorm12",
@@ -10237,6 +10334,87 @@
                 ],
                 "type": "string",
                 "description": "* `female` - female\n* `male` - male"
+            },
+            "GhlPaymentRequest": {
+                "type": "object",
+                "description": "What the GHL workflow's Custom Webhook action sends (field names are ours).",
+                "properties": {
+                    "event": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/EventEnum"
+                            }
+                        ],
+                        "default": "paid"
+                    },
+                    "orderId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 100
+                    },
+                    "priceId": {
+                        "type": "string",
+                        "maxLength": 64
+                    },
+                    "email": {
+                        "oneOf": [
+                            {
+                                "type": "string",
+                                "format": "email"
+                            },
+                            {
+                                "type": "string",
+                                "maxLength": 0
+                            }
+                        ]
+                    },
+                    "name": {
+                        "type": "string",
+                        "maxLength": 200
+                    },
+                    "firstName": {
+                        "type": "string",
+                        "maxLength": 100
+                    },
+                    "lastName": {
+                        "type": "string",
+                        "maxLength": 100
+                    },
+                    "company": {
+                        "type": "string",
+                        "maxLength": 200
+                    },
+                    "phone": {
+                        "type": "string",
+                        "maxLength": 40
+                    },
+                    "quantity": {
+                        "type": "string",
+                        "maxLength": 10
+                    },
+                    "amount": {
+                        "type": "string",
+                        "maxLength": 20
+                    },
+                    "amountCents": {
+                        "type": "string",
+                        "maxLength": 20
+                    }
+                },
+                "required": [
+                    "orderId"
+                ]
+            },
+            "GhlPaymentResult": {
+                "type": "object",
+                "properties": {
+                    "status": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "status"
+                ]
             },
             "HandRequest": {
                 "type": "object",
@@ -10522,6 +10700,76 @@
                     "id",
                     "origin",
                     "url"
+                ]
+            },
+            "LeadRequest": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                    },
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "minLength": 1
+                    },
+                    "company": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                    },
+                    "phone": {
+                        "type": "string",
+                        "default": "",
+                        "maxLength": 40
+                    },
+                    "teamSize": {
+                        "default": "",
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/TeamSizeEnum"
+                            },
+                            {
+                                "$ref": "#/components/schemas/BlankEnum"
+                            }
+                        ]
+                    },
+                    "message": {
+                        "type": "string",
+                        "default": "",
+                        "maxLength": 2000
+                    },
+                    "interest": {
+                        "type": "string",
+                        "default": "",
+                        "maxLength": 200
+                    },
+                    "marketingOptIn": {
+                        "type": "boolean",
+                        "default": false
+                    },
+                    "website": {
+                        "type": "string",
+                        "default": ""
+                    }
+                },
+                "required": [
+                    "company",
+                    "email",
+                    "name"
+                ]
+            },
+            "LeadResult": {
+                "type": "object",
+                "properties": {
+                    "received": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "received"
                 ]
             },
             "LessonDetail": {
@@ -12760,6 +13008,10 @@
                         "type": "boolean",
                         "default": true
                     },
+                    "marketingOptIn": {
+                        "type": "boolean",
+                        "default": false
+                    },
                     "displayName": {
                         "type": "string",
                         "minLength": 1,
@@ -13096,6 +13348,10 @@
                     "attending": {
                         "type": "boolean",
                         "default": true
+                    },
+                    "marketingOptIn": {
+                        "type": "boolean",
+                        "default": false
                     }
                 },
                 "required": [
@@ -14085,6 +14341,17 @@
                     "visibleSlides",
                     "words"
                 ]
+            },
+            "TeamSizeEnum": {
+                "enum": [
+                    "1-10",
+                    "11-50",
+                    "51-200",
+                    "201-1000",
+                    "1000+"
+                ],
+                "type": "string",
+                "description": "* `1-10` - Up To 10\n* `11-50` - Up To 50\n* `51-200` - Up To 200\n* `201-1000` - Up To 1000\n* `1000+` - Over 1000"
             },
             "Tenant": {
                 "type": "object",
