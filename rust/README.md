@@ -35,6 +35,15 @@ the browser never sends a score. The editor preview's TypeScript copy
 (`libs/games/src/lib/activity-grade.ts`) runs the same cases as the Rust tests, from
 `forge-deck/tests/fixtures/activity-grading.json`.
 
+And it grades quizzes (`assessments.Quiz`: mcq, multi-select, true/false, ordering,
+matching, fill-in): `grade_quiz` scores an attempt against the pass threshold and
+`quiz_answer_correct` marks one knowledge-check answer. Django grades with it
+(`apps/assessments/grading.py`), falling back to a Python copy while the API image is on
+a wheel without `grade_quiz`. The apps can call the same code as WebAssembly
+(`gradeQuiz`, `quizAnswerCorrect`), and `libs/shared/src/lib/util/quiz-grading.ts` is the
+TypeScript copy. All three run `forge-deck/tests/fixtures/quiz-grading.json`. Scores
+round exact halves up (23 of 40 points is 58%).
+
 | Crate             | What it is                                   | Used by                        |
 | ----------------- | -------------------------------------------- | ------------------------------ |
 | `forge-deck`      | Deck format, validation, checklist, stats    | The two crates below           |

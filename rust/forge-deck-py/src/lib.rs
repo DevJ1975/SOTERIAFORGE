@@ -89,6 +89,33 @@ fn grade_activity(py: Python<'_>, config: &str, responses: &str) -> PyResult<Str
         .map_err(raise)
 }
 
+/// grade_quiz(questions: str, responses: str, pass_threshold: int) -> str
+///
+/// Grade a learner's quiz attempt, as JSON: `earnedPoints`, `totalPoints`, `scorePct`,
+/// `passed` and `perQuestion` (`questionId`, `correct`, `awardedPoints`). `questions`
+/// is the quiz's JSON array, `responses` the learner's. Raises InvalidDeck when either
+/// is malformed.
+#[pyfunction]
+fn grade_quiz(
+    py: Python<'_>,
+    questions: &str,
+    responses: &str,
+    pass_threshold: i64,
+) -> PyResult<String> {
+    py.detach(|| forge_deck::grade_quiz_json(questions, responses, pass_threshold))
+        .map_err(raise)
+}
+
+/// quiz_answer_correct(question: str, response: str) -> bool
+///
+/// Whether one response (JSON) answers one question (JSON) correctly, for knowledge
+/// checks. Raises InvalidDeck when either is malformed.
+#[pyfunction]
+fn quiz_answer_correct(py: Python<'_>, question: &str, response: &str) -> PyResult<bool> {
+    py.detach(|| forge_deck::quiz_answer_correct_json(question, response))
+        .map_err(raise)
+}
+
 /// voices() -> str
 ///
 /// The narration voice catalog as a JSON array (id, name, gender, language, lang, style).
@@ -107,6 +134,8 @@ fn forge_deck_module(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(grade, m)?)?;
     m.add_function(wrap_pyfunction!(learner_activity, m)?)?;
     m.add_function(wrap_pyfunction!(grade_activity, m)?)?;
+    m.add_function(wrap_pyfunction!(grade_quiz, m)?)?;
+    m.add_function(wrap_pyfunction!(quiz_answer_correct, m)?)?;
     m.add("DEFAULT_VOICE", forge_deck::DEFAULT_VOICE)?;
     m.add("FORMAT_VERSION", forge_deck::FORMAT_VERSION)?;
     m.add("InvalidDeck", m.py().get_type::<InvalidDeck>())?;
