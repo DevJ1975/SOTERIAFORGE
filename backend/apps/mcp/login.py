@@ -12,7 +12,8 @@ from django.shortcuts import redirect, render
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_http_methods
 
-from apps.accounts.auth_views import BAD_LOGIN, verify_password
+from apps.accounts import mfa, tokens
+from apps.accounts.auth_views import BAD_LOGIN, BAD_MFA_CODE, verify_mfa_challenge, verify_password
 from apps.accounts.models import Member
 from apps.tenants import rls
 from apps.tenants.models import Tenant
@@ -24,17 +25,34 @@ class _SignInError(Exception):
     pass
 
 
+class _NeedsCode(Exception):
+    """Password was right; the member has an authenticator, so ask for a code."""
+
+    def __init__(self, challenge: str):
+        super().__init__("code needed")
+        self.challenge = challenge
+
+
 @require_http_methods(["GET", "POST"])
 def login_view(request: HttpRequest) -> HttpResponse:
     next_url = request.POST.get("next") or request.GET.get("next") or ""
     org = (request.POST.get("org") or request.GET.get("org") or "").strip().lower()
     email = request.POST.get("email", "").strip()
     error = ""
+    challenge = ""
     if request.method == "POST":
         try:
-            member, tenant = _sign_in(email, request.POST.get("password", ""), org)
+            if request.POST.get("challenge"):
+                member, tenant = _second_step(
+                    request.POST["challenge"], request.POST.get("code", ""), org
+                )
+            else:
+                member, tenant = _sign_in(email, request.POST.get("password", ""), org)
+        except _NeedsCode as exc:
+            challenge = exc.challenge
         except _SignInError as exc:
             error = str(exc)
+            challenge = request.POST.get("challenge", "") if error == BAD_MFA_CODE else ""
         else:
             login(request, user_for(member, tenant), backend=settings.AUTHENTICATION_BACKENDS[0])
             if not url_has_allowed_host_and_scheme(
@@ -46,7 +64,7 @@ def login_view(request: HttpRequest) -> HttpResponse:
     return render(
         request,
         "mcp/login.html",
-        {"next": next_url, "org": org, "email": email, "error": error},
+        {"next": next_url, "org": org, "email": email, "error": error, "challenge": challenge},
         status=status,
     )
 
@@ -54,11 +72,31 @@ def login_view(request: HttpRequest) -> HttpResponse:
 def _sign_in(email: str, password: str, org: str) -> tuple[Member, Tenant | None]:
     if not email or not password:
         raise _SignInError("Enter your email and password.")
-    member, locked_for = verify_password(email, org, password)
+    member, _locked = verify_password(email, org, password)
+    # Locked or wrong: one answer, so a lock doesn't confirm the account exists.
+    if member is None:
+        raise _SignInError(BAD_LOGIN)
+    with rls.bypass():
+        if mfa.is_enabled(member):
+            raise _NeedsCode(mfa.issue_challenge(member, tokens.password_fingerprint(member)))
+        if mfa.enrolment_pending(member):
+            raise _SignInError(
+                "Your role needs two-step sign-in. Set it up in Soteria Forge first, "
+                "then connect your assistant."
+            )
+    return member, _acting_tenant(member, org)
+
+
+def _second_step(challenge: str, code: str, org: str) -> tuple[Member, Tenant | None]:
+    member, locked_for = verify_mfa_challenge(challenge, code)
     if locked_for:
         raise _SignInError("Too many failed attempts. Try again later.")
     if member is None:
-        raise _SignInError(BAD_LOGIN)
+        raise _SignInError(BAD_MFA_CODE)
+    return member, _acting_tenant(member, org)
+
+
+def _acting_tenant(member: Member, org: str) -> Tenant | None:
     if member.tenant_id is not None:
         tenant = member.tenant
     elif org:  # a platform admin acting inside an organization
@@ -68,4 +106,4 @@ def _sign_in(email: str, password: str, org: str) -> tuple[Member, Tenant | None
         tenant = None
     if tenant is not None and tenant.status != Tenant.Status.ACTIVE:
         raise _SignInError("This organization isn't active.")
-    return member, tenant
+    return tenant

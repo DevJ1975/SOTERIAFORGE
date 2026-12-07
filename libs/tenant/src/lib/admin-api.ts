@@ -38,6 +38,12 @@ export interface ApiMember {
   uid: string;
   tenantId: string | null;
   email: string;
+  /** Sign-in id for field workers without email (blank when they have none). */
+  username?: string;
+  /** Whether the member can sign in with a username and PIN. */
+  hasPin?: boolean;
+  /** PIN sign-in is locked for new devices after wrong PINs; resetting the PIN clears it. */
+  pinLocked?: boolean;
   displayName: string;
   role: Role;
   status: MemberStatus;
@@ -57,6 +63,23 @@ export interface InviteMemberInput {
 export interface InviteMemberResult {
   member: ApiMember;
   inviteLink: string;
+}
+/** A field worker who signs in with a username and PIN (no email needed). */
+export interface AddPinMemberInput {
+  displayName: string;
+  /** Generated from the name when left out. */
+  username?: string;
+  /** Generated when left out. */
+  pin?: string;
+  /** Optional: lets them use password sign-in too, later. */
+  email?: string;
+}
+/** The PIN in plain text, shown to the admin once; the server keeps only its hash. */
+export interface PinResult {
+  member: ApiMember;
+  pin: string;
+  /** The worker's sign-in page: the tenant's learner portal on the PIN tab. */
+  signInUrl: string;
 }
 
 /** Tenant lifecycle (superadmin). */
@@ -121,6 +144,22 @@ export class MemberAdminService {
     return this.setMemberStatus(memberId, 'active');
   }
 
+  addPinMember(input: AddPinMemberInput): Promise<PinResult> {
+    return firstValueFrom(this.http.post<PinResult>(this.url('members/pin'), input));
+  }
+
+  /** A new PIN (generated when left out); ends their sessions and clears any PIN lock. */
+  resetMemberPin(memberId: string, pin?: string): Promise<PinResult> {
+    return firstValueFrom(
+      this.http.post<PinResult>(this.url(`members/${memberId}/pin`), pin ? { pin } : {}),
+    );
+  }
+
+  /** Turns PIN sign-in off (only for members who also have an email). */
+  clearMemberPin(memberId: string): Promise<ApiMember> {
+    return firstValueFrom(this.http.delete<ApiMember>(this.url(`members/${memberId}/pin`)));
+  }
+
   /** Everything Forge holds about one member (data portability). */
   exportMember(memberId: string): Promise<unknown> {
     return firstValueFrom(this.http.get<unknown>(this.url(`members/${memberId}/export`)));
@@ -144,6 +183,198 @@ export interface EnrollmentReportRow {
 export interface ReportScope {
   courseId?: string | null;
   cohortId?: string | null;
+}
+
+/** Scope and period for the client compliance & competency report (dates are YYYY-MM-DD). */
+export interface ClientReportScope extends ReportScope {
+  from?: string | null;
+  to?: string | null;
+}
+
+export type ClientExportKind = 'pdf' | 'pptx' | 'both';
+
+export interface ClientComplianceCounts {
+  assigned: number;
+  completed: number;
+  completedOnTime: number;
+  overdue: number;
+  dueSoon: number;
+  completionRate: number;
+  complianceRate: number;
+}
+
+export interface ClientReportSummary extends ClientComplianceCounts {
+  learners: number;
+  compliantLearners: number;
+  averageQuizScore: number | null;
+  firstAttemptPassRate: number | null;
+  knowledgeCheckFirstTryPct: number | null;
+  simulatorAverageScore: number | null;
+  practicalCurrentRate: number | null;
+}
+
+export interface ClientCourseRow extends ClientComplianceCounts {
+  courseId: string;
+  title: string;
+}
+
+export interface ClientCohortRow extends ClientComplianceCounts {
+  cohortId: string;
+  name: string;
+  learners: number;
+}
+
+export interface ClientOverdueRow {
+  memberId: string;
+  memberName: string;
+  courseTitle: string;
+  dueAt: string;
+  daysOverdue: number;
+  progressPct: number;
+}
+
+export interface ClientRegulationRow {
+  citation: string;
+  lessons: number;
+  learners: number;
+  covered: number;
+  coverageRate: number;
+}
+
+export type CertificationStatus = 'current' | 'expiring' | 'expired' | 'needs_practice';
+
+export interface ClientCertificationRow {
+  memberId: string;
+  memberName: string;
+  truckType: string;
+  site: string;
+  evaluationDate: string;
+  nextEvaluationDue: string;
+  status: CertificationStatus;
+}
+
+export interface ClientPractical {
+  operators: number;
+  current: number;
+  expiring: number;
+  expired: number;
+  needsPractice: number;
+  currentRate: number;
+  certifications: ClientCertificationRow[];
+  skills: { skillId: string; name: string; observed: number; passRate: number | null }[];
+}
+
+/** Required-training counts from the training matrix (its own states and thresholds). */
+export interface ClientMatrixCounts {
+  required: number;
+  completed: number;
+  overdue: number;
+  dueSoon: number;
+  expiring: number;
+  expired: number;
+  completionRate: number | null;
+  complianceRate: number | null;
+}
+
+export interface ClientPositionRow extends ClientMatrixCounts {
+  positionId: string;
+  name: string;
+  learners: number;
+}
+
+export interface ClientSupervisorRow extends ClientMatrixCounts {
+  supervisorId: string;
+  name: string;
+  reports: number;
+}
+
+export interface ClientQuizRow {
+  quizTitle: string;
+  learners: number;
+  attempts: number;
+  averageBestScore: number;
+  passRate: number;
+  firstAttemptPassRate: number;
+  averageAttemptsToPass: number | null;
+}
+
+export interface ClientSimulationRow {
+  lessonTitle: string;
+  runs: number;
+  learners: number;
+  averageScore: number;
+  passRate: number;
+}
+
+export type LearnerComplianceStatus = 'compliant' | 'at_risk' | 'non_compliant';
+
+export interface ClientLearnerRow {
+  memberId: string;
+  memberName: string;
+  email: string;
+  assigned: number;
+  completed: number;
+  overdue: number;
+  dueSoon: number;
+  status: LearnerComplianceStatus;
+  averageQuizScore: number | null;
+  quizzesPassed: number;
+  quizzesTaken: number;
+  firstTryPct: number | null;
+  simulatorAverage: number | null;
+}
+
+export interface ClientTrendRow {
+  month: string;
+  completions: number;
+  quizAttempts: number;
+  averageQuizScore: number | null;
+  firstAttemptPassRate: number | null;
+}
+
+/** GET /api/reports/client (backend/apps/reports/client_report.py). */
+export interface ClientReport {
+  generatedAt: string;
+  tenant: { id: string; name: string };
+  period: { from: string; to: string };
+  filters: { courseId: string | null; cohortId: string | null };
+  rules: { dueSoonDays: number; expiringDays: number };
+  summary: ClientReportSummary;
+  compliance: {
+    courses: ClientCourseRow[];
+    cohorts: ClientCohortRow[];
+    overdue: ClientOverdueRow[];
+    overdueTotal: number;
+    regulations: ClientRegulationRow[];
+    practical: ClientPractical | null;
+    /** Null when the tenant does not have the training matrix module. */
+    workforce: { positions: ClientPositionRow[]; supervisors: ClientSupervisorRow[] } | null;
+  };
+  competency: {
+    quizzes: ClientQuizRow[];
+    simulations: ClientSimulationRow[];
+    weakTopics: { lessonTitle: string; answers: number; firstTryPct: number }[];
+    learners: ClientLearnerRow[];
+  };
+  trends: ClientTrendRow[];
+}
+
+/** A downloaded export: the file and the name the server gave it. */
+export interface ReportFile {
+  blob: Blob;
+  filename: string;
+}
+
+const EXPORT_EXTENSIONS: Record<ClientExportKind, string> = {
+  pdf: 'pdf',
+  pptx: 'pptx',
+  both: 'zip',
+};
+
+/** The filename in a Content-Disposition header, else a sensible default. */
+export function attachmentName(header: string | null, kind: ClientExportKind): string {
+  const match = header ? /filename="([^"]+)"/.exec(header) : null;
+  return match ? match[1] : `client-report.${EXPORT_EXTENSIONS[kind]}`;
 }
 
 export interface AnalyticsTotals {
@@ -248,6 +479,58 @@ export class ReportsApi {
 
   atRisk(scope: ReportScope = {}): Promise<AtRiskReport> {
     return firstValueFrom(this.http.get<AtRiskReport>(this.url('at-risk'), this.scope(scope)));
+  }
+
+  private clientParams(scope: ClientReportScope): Record<string, string> {
+    const params = this.scope(scope).params;
+    if (scope.from) params['from'] = scope.from;
+    if (scope.to) params['to'] = scope.to;
+    return params;
+  }
+
+  /** The client compliance & competency report (tenant admins). */
+  client(scope: ClientReportScope = {}): Promise<ClientReport> {
+    return firstValueFrom(
+      this.http.get<ClientReport>(this.url('client'), { params: this.clientParams(scope) }),
+    );
+  }
+
+  /** The client report as a PDF, a PowerPoint deck, or both in a zip. */
+  async clientExport(kind: ClientExportKind, scope: ClientReportScope = {}): Promise<ReportFile> {
+    const response = await firstValueFrom(
+      this.http.get(this.url('client/export'), {
+        params: { ...this.clientParams(scope), kind },
+        responseType: 'blob',
+        observe: 'response',
+      }),
+    );
+    return {
+      blob: response.body ?? new Blob(),
+      filename: attachmentName(response.headers.get('Content-Disposition'), kind),
+    };
+  }
+
+  /**
+   * Every Certificate of Completion earned in the period (and course, when one is
+   * picked), one page each in a single PDF. Tenant staff only; the cohort filter
+   * doesn't apply.
+   */
+  async certificates(scope: ClientReportScope = {}): Promise<ReportFile> {
+    const params: Record<string, string> = {};
+    if (scope.from) params['from'] = scope.from;
+    if (scope.to) params['to'] = scope.to;
+    if (scope.courseId) params['courseId'] = scope.courseId;
+    const response = await firstValueFrom(
+      this.http.get(this.url('certificates'), {
+        params,
+        responseType: 'blob',
+        observe: 'response',
+      }),
+    );
+    return {
+      blob: response.body ?? new Blob(),
+      filename: attachmentName(response.headers.get('Content-Disposition'), 'pdf'),
+    };
   }
 }
 

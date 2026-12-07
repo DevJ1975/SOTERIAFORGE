@@ -3,6 +3,7 @@ import { isPlatformBrowser } from '@angular/common';
 import type { CustomClaims, Principal } from '@assurance/shared';
 import { ASSURANCE_ENV } from './assurance-environment';
 import { type ForgeMe, forgeApiUrl } from './forge-me';
+import { NATIVE_TOKEN_VAULT, type TenantChoice } from './native-session';
 import { TenantService } from './tenant.service';
 
 /**
@@ -16,6 +17,7 @@ const OFFLINE_IDB_DATABASES = [
   'assurance.quiz-outbox',
   'assurance.quiz-drafts',
   'assurance.completion-outbox',
+  'assurance.sync-queue',
   'assurance.downloads',
 ] as const;
 
@@ -49,7 +51,33 @@ export class AuthError extends Error {
 interface TokenResponse {
   access: string;
   expiresIn: number;
+  /** Only for `client: "mobile"` (the app keeps it in the Keychain). */
+  refresh?: string;
 }
+
+/** What `/api/auth/email/verify` answers when the email is in several tenants. */
+interface TenantChoiceResponse {
+  chooseTenant: true;
+  ticket: string;
+  tenants: TenantChoice[];
+}
+
+/** `verifyEmailCode` either finishes or needs the person to pick a company. */
+export type EmailCodeResult =
+  | { status: 'signed-in' }
+  | { status: 'choose'; tenants: TenantChoice[] };
+
+/** What `/api/auth/login` answers for a member with an authenticator app. */
+interface MfaChallengeResponse {
+  mfaRequired: true;
+  challenge: string;
+}
+
+/** `signInWithPassword` either finishes or needs a code (`verifyMfaCode`). */
+export type SignInResult = 'signed-in' | 'mfa-required';
+
+/** Pause before retrying a refresh another tab beat us to (API answers 409). */
+const REFRESH_RETRY_MS = 250;
 
 /**
  * Sign-in against the Forge API (Django): email + password, a short-lived access
@@ -65,8 +93,15 @@ export class AuthService {
   private readonly tenant = inject(TenantService);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly cleanups = inject(SIGN_OUT_CLEANUP, { optional: true }) ?? [];
+  /** Set in the iPhone / iPad app: refresh tokens go to the Keychain, not a cookie. */
+  private readonly vault = inject(NATIVE_TOKEN_VAULT, { optional: true });
+  private readonly clientKind: 'web' | 'mobile' = this.vault ? 'mobile' : 'web';
 
   private access: { token: string; expiresAt: number } | null = null;
+  /** Pending second sign-in step, from a correct password. */
+  private mfaChallenge: string | null = null;
+  /** Pending company pick after a right emailed code (`chooseTenant`). */
+  private tenantTicket: string | null = null;
   private refreshing: Promise<string | null> | null = null;
   /** Set after a refresh fails, so signed-out pages don't retry on every API call. */
   private signedOut = false;
@@ -115,16 +150,125 @@ export class AuthService {
     return this.restored;
   }
 
-  async signInWithPassword(email: string, password: string): Promise<void> {
-    const res = await this.call('/api/auth/login', {
-      email,
-      password,
+  async signInWithPassword(email: string, password: string): Promise<SignInResult> {
+    return this.signIn('/api/auth/login', { email, password });
+  }
+
+  /**
+   * Learner sign-in for field employees without email: the username and 4-digit PIN
+   * a tenant admin handed out. Scoped to the host-resolved tenant, like email sign-in.
+   */
+  async signInWithPin(username: string, pin: string): Promise<void> {
+    await this.signIn('/api/auth/pin', { username: username.trim(), pin });
+  }
+
+  private async signIn(path: string, credentials: Record<string, string>): Promise<SignInResult> {
+    const res = await this.call(path, {
+      ...credentials,
       tenant: this.tenant.tenantId() ?? '',
     });
     if (!res.ok) throw await this.failure(res, 'auth/invalid-credential');
-    this.store((await res.json()) as TokenResponse);
+    const body = (await res.json()) as TokenResponse | MfaChallengeResponse;
+    if ('mfaRequired' in body && body.mfaRequired) {
+      this.mfaChallenge = body.challenge;
+      return 'mfa-required';
+    }
+    await this.finishSignIn(body as TokenResponse);
+    return 'signed-in';
+  }
+
+  /** Second sign-in step: a code from the authenticator app, or a recovery code. */
+  async verifyMfaCode(code: string): Promise<void> {
+    if (!this.mfaChallenge) throw new AuthError('auth/invalid-credential', 'Sign in again.');
+    const res = await this.call('/api/auth/mfa/verify', {
+      challenge: this.mfaChallenge,
+      code: code.trim(),
+    });
+    if (!res.ok) {
+      const err = await this.failure(res, 'auth/invalid-credential');
+      throw err.status === 401 ? new AuthError('auth/invalid-mfa-code', err.message, 401) : err;
+    }
+    this.mfaChallenge = null;
+    await this.finishSignIn((await res.json()) as TokenResponse);
+  }
+
+  /**
+   * App sign-in, step 1: email a 6-digit code to a work email. The API answers the
+   * same whether or not the email has an account, so this only fails on errors.
+   */
+  async startEmailCode(email: string): Promise<void> {
+    const res = await this.call('/api/auth/email/start', { email: email.trim() });
+    if (!res.ok) throw await this.failure(res, 'auth/internal-error');
+  }
+
+  /**
+   * App sign-in, step 2: check the emailed code. Finds the tenant from the email; when
+   * the email belongs to several companies the caller shows a picker and calls
+   * `chooseTenant`.
+   */
+  async verifyEmailCode(email: string, code: string): Promise<EmailCodeResult> {
+    const res = await this.call('/api/auth/email/verify', {
+      email: email.trim(),
+      code: code.trim(),
+    });
+    if (!res.ok) {
+      const err = await this.failure(res, 'auth/invalid-credential');
+      throw err.status === 401 ? new AuthError('auth/invalid-email-code', err.message, 401) : err;
+    }
+    const body = (await res.json()) as TokenResponse | TenantChoiceResponse;
+    if ('chooseTenant' in body && body.chooseTenant) {
+      this.tenantTicket = body.ticket;
+      return { status: 'choose', tenants: body.tenants };
+    }
+    await this.finishSignIn(body as TokenResponse);
+    return { status: 'signed-in' };
+  }
+
+  /** App sign-in, step 3 (only for an email in several tenants): the company picked. */
+  async chooseTenant(tenantId: string): Promise<void> {
+    if (!this.tenantTicket) throw new AuthError('auth/invalid-credential', 'Sign in again.');
+    const res = await this.call('/api/auth/email/choose', {
+      ticket: this.tenantTicket,
+      tenant: tenantId,
+    });
+    this.tenantTicket = null;
+    if (!res.ok) throw await this.failure(res, 'auth/invalid-credential');
+    await this.finishSignIn((await res.json()) as TokenResponse);
+  }
+
+  /** Reloads `/api/me` (after enrolling, so guards see the new MFA state). */
+  async reloadMe(): Promise<void> {
     await this.loadMe();
-    if (!this.meState()) throw new AuthError('auth/user-disabled', 'Not allowed in', 403);
+  }
+
+  /** Ends every other session of this member; this one continues on a fresh pair. */
+  async signOutEverywhere(): Promise<void> {
+    const token = await this.getAccessToken();
+    if (!token || !this.env.apiBaseUrl) throw new AuthError('auth/invalid-credential');
+    const headers: Record<string, string> = {
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json',
+      'X-Forge-Client': this.clientKind,
+    };
+    const tenantId = this.tenant.tenantId();
+    if (tenantId) headers['X-Forge-Tenant'] = tenantId;
+    const res = await fetch(forgeApiUrl(this.env.apiBaseUrl, '/api/auth/sessions/revoke'), {
+      method: 'POST',
+      credentials: 'include',
+      headers,
+      body: JSON.stringify(this.vault ? { client: 'mobile' } : {}),
+    });
+    if (!res.ok) throw await this.failure(res, 'auth/internal-error');
+    await this.persist((await res.json()) as TokenResponse);
+  }
+
+  private async finishSignIn(body: TokenResponse): Promise<void> {
+    await this.persist(body);
+    await this.loadMe();
+    const me = this.meState();
+    if (!me) throw new AuthError('auth/user-disabled', 'Not allowed in', 403);
+    // In the app the tenant comes from who signed in, not from a subdomain.
+    if (this.env.native) this.tenant.setDeviceTenant(me.tenant?.id ?? me.member.tenantId ?? null);
   }
 
   /** Self-service sign-up isn't offered; members are invited. */
@@ -145,14 +289,17 @@ export class AuthService {
   async confirmPasswordReset(token: string, password: string): Promise<void> {
     const res = await this.call('/api/auth/password-reset/confirm', { token, password });
     if (res.ok) return;
-    const body = (await res.json().catch(() => ({}))) as Record<string, unknown>;
-    if (res.status === 400 && body['password']) {
+    const body = (await res.json().catch(() => ({}))) as Record<string, unknown> | unknown[];
+    // Password problems arrive as {"password": [...]}; older APIs sent a bare list.
+    const reasons = Array.isArray(body) ? body : body['password'];
+    if (res.status === 400 && reasons) {
       throw new AuthError(
         'auth/weak-password',
-        ([] as string[]).concat(body['password'] as string[]).join(' '),
+        ([] as string[]).concat(reasons as string[]).join(' '),
         400,
       );
     }
+    if (Array.isArray(body)) throw await this.failure(res, 'auth/internal-error');
     if (res.status === 400 && body['token']) {
       throw new AuthError('auth/invalid-action-code', 'This link is invalid or has expired.', 400);
     }
@@ -161,11 +308,15 @@ export class AuthService {
 
   async signOutUser(): Promise<void> {
     try {
-      if (this.isBrowser && this.env.apiBaseUrl) await this.call('/api/auth/logout', {});
+      if (this.isBrowser && this.env.apiBaseUrl) {
+        const refresh = this.vault ? await this.vault.get() : null;
+        await this.call('/api/auth/logout', refresh ? { refresh } : {});
+      }
     } catch {
       // Offline: the local session still ends below.
     }
     this.clearSession();
+    await this.forgetDevice();
     // Shared-device hygiene: purge this user's local offline data so the next
     // user cannot read it. Best-effort and never throws (FIX-10).
     await this.clearLocalOfflineData();
@@ -254,7 +405,14 @@ export class AuthService {
     // cookie on every use, so parallel refreshes would trip reuse detection).
     this.refreshing ??= (async () => {
       try {
-        const res = await this.call('/api/auth/refresh', {});
+        if (this.vault) return await this.refreshFromVault();
+        let res = await this.call('/api/auth/refresh', {});
+        if (res.status === 409) {
+          // Another tab rotated the cookie a moment ago; the browser now holds the
+          // replacement, so try once more with it instead of signing out.
+          await new Promise((resolve) => setTimeout(resolve, REFRESH_RETRY_MS));
+          res = await this.call('/api/auth/refresh', {});
+        }
         if (!res.ok) {
           this.clearSession();
           return null;
@@ -267,6 +425,41 @@ export class AuthService {
       }
     })();
     return this.refreshing;
+  }
+
+  /** App: trade the Keychain's refresh token for a new pair (one app, no tab races). */
+  private async refreshFromVault(): Promise<string | null> {
+    const refresh = await this.vault!.get();
+    if (!refresh) {
+      this.clearSession();
+      return null;
+    }
+    const res = await this.call('/api/auth/refresh', { refresh });
+    if (res.status === 401) {
+      // Revoked, expired or the account was disabled: forget it for good.
+      this.clearSession();
+      await this.forgetDevice();
+      return null;
+    }
+    if (!res.ok) return null; // server trouble: keep the saved token for next time
+    return this.persist((await res.json()) as TokenResponse);
+  }
+
+  /** Stores a token pair; in the app the refresh token goes to the Keychain. */
+  private async persist(body: TokenResponse): Promise<string> {
+    if (this.vault && body.refresh) await this.vault.set(body.refresh);
+    return this.store(body);
+  }
+
+  /** App: drop the saved refresh token and the remembered tenant. */
+  private async forgetDevice(): Promise<void> {
+    if (!this.vault) return;
+    try {
+      await this.vault.clear();
+    } catch {
+      // Keychain unavailable: the server already ended the session.
+    }
+    this.tenant.setDeviceTenant(null);
   }
 
   private async loadMe(): Promise<void> {
@@ -292,6 +485,8 @@ export class AuthService {
 
   private clearSession(): void {
     this.access = null;
+    this.mfaChallenge = null;
+    this.tenantTicket = null;
     this.signedOut = true;
     this.meState.set(null);
     this.meStatusState.set(null);
@@ -304,8 +499,8 @@ export class AuthService {
       return await fetch(forgeApiUrl(this.env.apiBaseUrl, path), {
         method: 'POST',
         credentials: 'include',
-        headers: { 'Content-Type': 'application/json', 'X-Forge-Client': 'web' },
-        body: JSON.stringify(body),
+        headers: { 'Content-Type': 'application/json', 'X-Forge-Client': this.clientKind },
+        body: JSON.stringify(this.vault ? { client: 'mobile', ...body } : body),
       });
     } catch {
       throw new AuthError('auth/network-request-failed', 'Network error.');

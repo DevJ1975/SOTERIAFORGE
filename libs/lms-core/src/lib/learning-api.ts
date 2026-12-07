@@ -2,6 +2,7 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { ASSURANCE_ENV, forgeApiUrl } from '@assurance/auth';
 import type {
+  ApiActivityResult,
   ApiAttemptResult,
   ApiCheckResult,
   ApiCompletion,
@@ -20,6 +21,8 @@ import { firstValueFrom } from 'rxjs';
  */
 
 export type {
+  ApiActivityGrade,
+  ApiActivityResult,
   ApiAttemptResult,
   ApiAward,
   ApiAwardBadge,
@@ -98,9 +101,28 @@ export class LearningApi {
     );
   }
 
+  /**
+   * Sends what the learner did in an activity lesson. The server grades it (never a
+   * score from here) and completes the lesson on the first run that passes.
+   */
+  submitActivity(lessonId: string, responses: object): Promise<ApiActivityResult> {
+    return firstValueFrom(
+      this.http.post<ApiActivityResult>(this.url(`lessons/${lessonId}/activity`), { responses }),
+    );
+  }
+
   check(lessonId: string, answer: ApiAnswer): Promise<ApiCheckResult> {
     return firstValueFrom(
       this.http.post<ApiCheckResult>(this.url(`lessons/${lessonId}/check`), answer),
+    );
+  }
+
+  /** A game (activity) a `game` lesson points at; `config` is its card-game config. */
+  game(gameId: string): Promise<{ id: string; title: string; config: Record<string, unknown> }> {
+    return firstValueFrom(
+      this.http.get<{ id: string; title: string; config: Record<string, unknown> }>(
+        this.url(`games/${gameId}`),
+      ),
     );
   }
 

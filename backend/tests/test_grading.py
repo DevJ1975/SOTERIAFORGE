@@ -1,8 +1,20 @@
-"""Port of libs/shared/src/lib/util/quiz-grading.spec.ts."""
+"""Quiz grading: forge_deck.grade_quiz (rust/forge-deck/src/quiz.rs) and its Python
+fallback, held to the shared cases in rust/forge-deck/tests/fixtures/quiz-grading.json."""
+
+import json
+from pathlib import Path
 
 import pytest
 
+from apps.assessments import grading
 from apps.assessments.grading import MalformedQuiz, grade, parse_questions, public_question
+
+FIXTURES = json.loads(
+    (
+        Path(__file__).resolve().parents[2] / "rust/forge-deck/tests/fixtures/quiz-grading.json"
+    ).read_text()
+)
+HAS_RUST = grading._rules() is not None
 
 QUESTIONS = [
     {
@@ -124,3 +136,50 @@ def test_public_question_hides_the_answers():
         {"id": "c", "text": "C"},
     ]
     assert "answerKey" not in shown and "feedback" not in shown
+
+
+def _check_case(case, grade_fn):
+    raw = FIXTURES["quizzes"][case["quiz"]]
+    if case.get("error"):
+        with pytest.raises(MalformedQuiz):
+            grade_fn(parse_questions(raw), case["responses"], case["passThreshold"])
+        return
+    result = grade_fn(parse_questions(raw), case["responses"], case["passThreshold"])
+    want = case["expect"]
+    assert result.earned_points == want["earnedPoints"]
+    assert result.total_points == want["totalPoints"]
+    assert result.score_pct == want["scorePct"]
+    assert result.passed is want["passed"]
+    assert [r.questionId for r in result.per_question if not r.correct] == want["wrong"]
+
+
+CASES = [pytest.param(c, id=c["name"]) for c in FIXTURES["cases"]]
+
+
+@pytest.mark.parametrize("case", CASES)
+def test_shared_cases_python_fallback(case):
+    _check_case(case, grading._grade_py)
+
+
+@pytest.mark.skipif(not HAS_RUST, reason="forge_deck wheel with grade_quiz not installed")
+@pytest.mark.parametrize("case", CASES)
+def test_shared_cases_rust(case):
+    _check_case(case, grade)
+
+
+@pytest.mark.skipif(not HAS_RUST, reason="forge_deck wheel with grade_quiz not installed")
+def test_rust_and_python_agree_one_question_at_a_time():
+    for case in FIXTURES["cases"]:
+        if case.get("error"):
+            continue
+        questions = parse_questions(FIXTURES["quizzes"][case["quiz"]])
+        for q in questions:
+            for r in case["responses"]:
+                if r["questionId"] == q["id"]:
+                    assert grading.is_correct(q, r) == grading._is_correct_py(q, r), case["name"]
+
+
+def test_percent_rounds_exact_halves_up():
+    assert grading.percent(23, 40) == 58
+    assert grading.percent(1, 8) == 13
+    assert grading.percent(0, 0) == 0

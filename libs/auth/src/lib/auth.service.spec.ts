@@ -130,6 +130,35 @@ describe('AuthService', () => {
     expect(auth.isAuthenticated()).toBe(false);
   });
 
+  it('signs in with a username and PIN, scoped to the host tenant', async () => {
+    replies = {
+      ...signInReplies(),
+      '/api/auth/pin': { body: { access: 'tok-1', expiresIn: 900 } },
+    };
+    const auth = service();
+    await auth.ready();
+    await auth.signInWithPin('  E1042 ', '4826');
+
+    const pin = calls.find((c) => c.url.endsWith('/api/auth/pin'))!;
+    expect(pin.init?.credentials).toBe('include');
+    expect(JSON.parse(pin.init?.body as string)).toEqual({
+      username: 'E1042',
+      pin: '4826',
+      tenant: 'acme',
+    });
+    expect(auth.isAuthenticated()).toBe(true);
+  });
+
+  it('maps a 401 from PIN sign-in to auth/invalid-credential', async () => {
+    replies = { ...signInReplies(), '/api/auth/pin': { status: 401, body: { detail: 'no' } } };
+    const auth = service();
+    await auth.ready();
+    await expect(auth.signInWithPin('e1042', '0000')).rejects.toMatchObject({
+      code: 'auth/invalid-credential',
+    });
+    expect(auth.isAuthenticated()).toBe(false);
+  });
+
   it('reports a network failure as auth/network-request-failed', async () => {
     replies = signInReplies();
     const auth = service();
@@ -157,6 +186,18 @@ describe('AuthService', () => {
       auth.getAccessToken(),
     ]);
     expect(tokens).toEqual(['tok-2', 'tok-2', 'tok-2']);
+    expect(calls.filter((c) => c.url.endsWith('/api/auth/refresh'))).toHaveLength(2);
+  });
+
+  it('retries a refresh another tab beat it to instead of signing out', async () => {
+    replies = {
+      '/api/auth/refresh': [{ status: 409 }, { body: { access: 'tok-b', expiresIn: 900 } }],
+      '/api/me': { body: ME },
+    };
+    const auth = service();
+    await auth.ready();
+    expect(auth.isAuthenticated()).toBe(true);
+    expect(await auth.getAccessToken()).toBe('tok-b');
     expect(calls.filter((c) => c.url.endsWith('/api/auth/refresh'))).toHaveLength(2);
   });
 
@@ -190,6 +231,8 @@ describe('AuthService', () => {
       '/api/auth/password-reset/confirm': [
         { status: 400, body: { password: ['This password is too short.'] } },
         { status: 400, body: { token: 'This link is invalid or has expired.' } },
+        // APIs before the fix sent the reasons as a bare list.
+        { status: 400, body: ['This password is too common.'] },
         { status: 204 },
       ],
     };
@@ -201,6 +244,10 @@ describe('AuthService', () => {
     });
     await expect(auth.confirmPasswordReset('t', 'x')).rejects.toMatchObject({
       code: 'auth/invalid-action-code',
+    });
+    await expect(auth.confirmPasswordReset('t', 'password1')).rejects.toMatchObject({
+      code: 'auth/weak-password',
+      message: 'This password is too common.',
     });
     await expect(auth.confirmPasswordReset('t', 'a long passphrase')).resolves.toBeUndefined();
   });

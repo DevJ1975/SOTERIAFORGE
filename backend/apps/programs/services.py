@@ -4,6 +4,10 @@ Callers run inside a transaction with RLS scoped to the public tenant. Errors ar
 exceptions so the views can return them as they are.
 """
 
+import logging
+
+from django.conf import settings
+from django.core.mail import send_mail
 from django.db import IntegrityError, transaction
 from django.db.models import Sum
 from django.utils import timezone
@@ -12,13 +16,16 @@ from rest_framework.exceptions import PermissionDenied, ValidationError
 from apps.accounts import services as member_services
 from apps.accounts.models import Member, Role
 from apps.audit.models import record
+from apps.crm import events as crm_events
 from apps.engage.models import Classroom
 from apps.gamification.models import Cohort, Crew, CrewMembership, Section
 from apps.learning.models import Enrollment
 from apps.tenants.library import PUBLIC_TENANT_ID
 from apps.tenants.models import Tenant
 
-from .models import Offering, Program, Registration, Seat
+from .models import Offering, Program, Registration, Seat, SeatInvite
+
+log = logging.getLogger(__name__)
 
 OPEN_CREW = "Open enrollment"
 SECTION = "Main"
@@ -158,15 +165,25 @@ def register(
         kind=kind,
         seats=seats,
     )
+    crm_events.registration_created(registration)
     if attending:
         seat(registration, contact)
     return registration
 
 
+def seats_used(registration: Registration) -> int:
+    """Seats filled in a registration, counting invites still waiting for an answer."""
+    return (
+        Seat.objects.filter(registration=registration).count()
+        + SeatInvite.objects.filter(
+            registration=registration, status=SeatInvite.Status.PENDING
+        ).count()
+    )
+
+
 def seat(registration: Registration, member: Member) -> Seat:
     """Put `member` in the registration's cohort and enroll them in the program's courses."""
-    used = Seat.objects.filter(registration=registration).count()
-    if used >= registration.seats:
+    if seats_used(registration) >= registration.seats:
         raise ValidationError("Every seat in this registration is filled.")
     offering = registration.offering
     try:
@@ -228,9 +245,11 @@ def add_attendee(
 ) -> dict:
     """A company coordinator seats one employee.
 
-    With an email the employee gets an invite to set a password (or, if they already
-    have an academy account, is seated straight away). Without one they get a
-    username and 4-digit PIN, returned here for the coordinator to hand over.
+    With an email the employee is emailed an invite to set a password and is seated
+    straight away. If that email already has an academy account, they're asked
+    instead (`SeatInvite`) and seated only once they accept. Without an email they
+    get a username and 4-digit PIN, returned here for the coordinator to hand over.
+    The coordinator never sees an invite link.
     """
     if registration.contact_id != coordinator.pk:
         raise PermissionDenied("Only the person who registered can add attendees.")
@@ -238,18 +257,25 @@ def add_attendee(
         raise ValidationError("Only company registrations have attendees to add.")
     if registration.status != Registration.Status.CONFIRMED:
         raise ValidationError("This registration was cancelled.")
-    if Seat.objects.filter(registration=registration).count() >= registration.seats:
+    if seats_used(registration) >= registration.seats:
         raise ValidationError("Every seat in this registration is filled.")
     tenant = registration.tenant
     result: dict = {}
     if email:
         member = Member.objects.filter(tenant=tenant, email__iexact=email).first()
+        if member is not None and member.pk != coordinator.pk:
+            result["member"] = member
+            result["pendingConsent"] = True
+            _invite_existing(coordinator, registration, member)
+            return result
         if member is None:
             member, raw = member_services.invite(
                 coordinator, tenant, email=email, role=Role.LEARNER, display_name=display_name
             )
             transaction.on_commit(lambda: member_services.send_invite(member, raw))
-            result["inviteLink"] = member_services.invite_link(member, raw)
+            # The link goes only to the attendee's inbox. Handing it to the
+            # coordinator would let them set the password on someone else's email.
+            result["invited"] = True
     else:
         member, raw_pin = member_services.add_pin_member(
             coordinator, tenant, display_name=display_name, username=username, pin=pin
@@ -258,3 +284,74 @@ def add_attendee(
     seat(registration, member)
     result["member"] = member
     return result
+
+
+def _invite_existing(coordinator: Member, registration: Registration, member: Member) -> None:
+    offering = registration.offering
+    if Seat.objects.filter(offering=offering, member=member).exists():
+        raise ValidationError(f"{member.label} already has a seat in this class.")
+    invite, created = SeatInvite.objects.get_or_create(
+        tenant=registration.tenant, registration=registration, member=member
+    )
+    if not created:
+        if invite.status == SeatInvite.Status.PENDING:
+            raise ValidationError(f"{member.label} hasn't answered your invite yet.")
+        invite.status, invite.responded_at = SeatInvite.Status.PENDING, None
+        invite.save(update_fields=["status", "responded_at"])
+    record(
+        action="program.seat.invited",
+        actor=coordinator,
+        tenant=registration.tenant,
+        target=member,
+        offering=str(offering.pk),
+    )
+    transaction.on_commit(lambda: _send_seat_invite(invite))
+
+
+def _send_seat_invite(invite: SeatInvite) -> None:
+    """Tell an existing academy learner a company wants to seat them; failures are logged."""
+    member, registration = invite.member, invite.registration
+    if not member.email:
+        return
+    try:
+        send_mail(
+            f"{registration.company_name} added you to a Soteria Forge class",
+            (
+                f"Hi {member.label},\n\n{registration.company_name} wants to give you a seat "
+                f"in {registration.offering.program.title} ({registration.offering.name}).\n\n"
+                "Sign in to Soteria Forge to accept or decline. You won't be added "
+                "unless you accept.\n"
+            ),
+            settings.DEFAULT_FROM_EMAIL,
+            [member.email],
+            fail_silently=False,
+        )
+    except Exception:
+        log.exception("Could not send seat invite email")
+
+
+def respond_to_invite(member: Member, invite: SeatInvite, *, accept: bool) -> Seat | None:
+    """The invited learner says yes (and takes the seat) or no."""
+    if invite.member_id != member.pk:
+        raise PermissionDenied("This invite isn't yours.")
+    if invite.status != SeatInvite.Status.PENDING:
+        raise ValidationError("You've already answered this invite.")
+    registration = (
+        Registration.objects.select_for_update()
+        .select_related("offering__program", "crew")
+        .get(pk=invite.registration_id)
+    )
+    invite.status = SeatInvite.Status.ACCEPTED if accept else SeatInvite.Status.DECLINED
+    invite.responded_at = timezone.now()
+    invite.save(update_fields=["status", "responded_at"])
+    record(
+        action="program.seat.invite.accepted" if accept else "program.seat.invite.declined",
+        actor=member,
+        tenant=registration.tenant,
+        target=invite,
+    )
+    if not accept:
+        return None
+    if registration.status != Registration.Status.CONFIRMED:
+        raise ValidationError("This registration was cancelled.")
+    return seat(registration, member)

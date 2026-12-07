@@ -10,15 +10,24 @@ from apps.learning.access import Conflict, acting_tenant
 from apps.learning.models import Lesson
 from apps.learning.views import AuthorWrites
 
+from . import activity
 from .models import Game
 from .serializers import GameSerializer
+
+
+def for_reader(request, data: dict) -> dict:
+    """Authors see the whole config; learners get it without the answer key, which only
+    the server uses to grade (apps/games/activity.py)."""
+    if not request.user.can_author:
+        data["config"] = activity.learner_config(data["config"])
+    return data
 
 
 class GameListView(AuthorWrites, APIView):
     @extend_schema(responses=GameSerializer(many=True))
     def get(self, request):
         games = Game.objects.filter(tenant=acting_tenant(request))
-        return Response(GameSerializer(games, many=True).data)
+        return Response([for_reader(request, g) for g in GameSerializer(games, many=True).data])
 
     @extend_schema(request=GameSerializer, responses={201: GameSerializer})
     def post(self, request):
@@ -38,7 +47,7 @@ class GameDetailView(AuthorWrites, APIView):
 
     @extend_schema(responses=GameSerializer)
     def get(self, request, game_id):
-        return Response(GameSerializer(self.game(request, game_id)).data)
+        return Response(for_reader(request, GameSerializer(self.game(request, game_id)).data))
 
     @extend_schema(request=GameSerializer, responses=GameSerializer)
     def patch(self, request, game_id):

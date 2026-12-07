@@ -14,9 +14,10 @@ Implemented as server-authoritative API endpoints (audit-logged):
 | Erasure              | `POST /api/members/{id}/erase {confirm: true}` | superadmin + explicit `confirm`                |
 
 **Export** returns the subject's member profile (including the PIN sign-in username
-and whether a PIN is set, never the PIN), enrollments, lesson progress,
+and whether a PIN is set, never the PIN), enrollments, lesson progress (with
+what the app synced offline: `offlineSync` receipts),
 knowledge-check answers, quiz attempts, XP, activity days, crews, public-program
-sign-ups (company name, phone, seats) and class seats, badge awards, practical
+sign-ups (company name, phone, seats), class seats and seat invites from companies, badge awards, practical
 evaluations where they were the operator (skills, result, notes, evaluator name),
 live-class attendance and answers, their coach questions and answers, and the AI apps
 connected through MCP, as JSON. It does not include Engage huddle notes (shared crew
@@ -57,29 +58,62 @@ older rows from erasure until `purge_coach_log` removes them.
 - **Public-program sign-ups** (`apps/programs` `Registration`, in the platform's
   `academy` tenant) store the contact's company name and phone number. Company
   coordinators can create learner accounts for their employees, by email invite or
-  by username and PIN.
+  by username and PIN. When the email already has an academy account, the person is
+  asked first (`SeatInvite`) and seated only if they accept; the coordinator sees
+  nothing about that account until then. Coordinators never see invite links.
+
+## Profile pictures
+
+- A member picks a preset avatar (shipped artwork, no personal data) or uploads a
+  photo of themselves. The browser crops and shrinks the photo to a 512 px JPEG;
+  the API accepts only JPEG, PNG or WebP (checked by the file's first bytes) up to
+  512 KB, and stores it as an asset (`purpose = avatar`) in the member's own tenant,
+  read through short-lived signed URLs. It never appears in the course builder's
+  file list.
+- Only the latest photo is kept: a new photo, a preset or "use my initials" deletes
+  the old one. Erasure deletes it too. The data export lists the member's `avatar`
+  choice. Changes are audited (`member.avatar.*`).
+
+## Personal data sent to GoHighLevel (CRM)
+
+When `GHL_ENABLED` is on (`apps/crm`, `docs/gohighlevel.md`), academy registrations and
+storefront "Talk to us" leads are sent to GoHighLevel, a processor: name, email,
+phone, company, the program signed up for, and a lead's team size and message. Nothing
+from the learning record is sent, and employer tenants' members never are.
+
+- **Consent**: `Member.marketing_opt_in_at` and `Lead.marketing_opt_in_at` record when
+  someone ticked the (unticked by default) marketing box. Only they get the
+  `sf-marketing-opt-in` tag. The member's consent time is in their data export.
+- **Leads** (`crm.Lead`, academy tenant) are kept in Forge too, with no retention
+  limit yet. They are not members, so export and erasure don't cover them; delete
+  the row in Django admin and the GoHighLevel contact by hand on request.
+- **Erasure** clears the member's consent, cancels their queued CRM events and queues
+  deletion of their GoHighLevel contact.
 
 ## AI coach records
 
 The coach **stores** each question and answer (`apps/coach` `Exchange`) for
 `COACH_LOG_RETENTION_DAYS` (default 90). The learner is stored as an HMAC pseudonym,
 and emails, SSNs and phone numbers are redacted from the text before it is saved.
-`manage.py purge_coach_log` deletes expired rows; it is **not yet scheduled** in any
-environment.
+`manage.py purge_coach_log` deletes expired rows; the daily `retention` cron
+(`manage.py purge_expired`, `.railway/railway.ts`) runs it.
 
 ## Data retention
 
-- Coach exchanges: 90 days via `purge_coach_log` (manual run until scheduled).
-- Everything else — xAPI statements, audit log, Engage attendance/responses/notes,
-  Django sessions and expired OAuth tokens — currently has **no retention limit and
-  no purge job**. The audit log cannot be purged by the application role at all.
+- Coach exchanges: 90 days. Expired refresh tokens, emailed links and emailed sign-in
+  codes (the mobile app's work-email sign-in; email address + hashed code): 30 days after
+  expiry. Django sessions and OAuth tokens: until expiry. All by the daily
+  `purge_expired` job.
+- xAPI statements, the audit log and Engage attendance/responses/notes have **no
+  retention limit yet**. The audit log cannot be purged by the application role at all.
 
 ## Encryption
 
 - **In transit**: TLS at the Railway and Vercel edge; the API redirects HTTP to HTTPS
   and sends HSTS (currently 1 hour).
-- **At rest**: provider-managed volume/bucket encryption. No application-level
-  field encryption. Customer-managed keys are a follow-up for compliance-sensitive
+- **At rest**: provider-managed volume/bucket encryption. Authenticator seeds are
+  also encrypted in the database (`FORGE_FIELD_ENCRYPTION_KEY`); no other
+  application-level field encryption. Customer-managed keys are a follow-up for compliance-sensitive
   tenants.
 
 ## Audit logging
@@ -98,25 +132,30 @@ In place:
 - Tenant isolation enforced at the data layer (forced Postgres row-level security,
   runtime role without BYPASSRLS) plus API permissions, with isolation tests.
 - Least-privilege roles; superadmin granted only by management command.
-- Account lockout (5 failures / 15 min), 12-character password policy, rotating
-  hashed refresh tokens in an HttpOnly cookie, access token held in memory only.
+- Account lockout per sign-in method (5 failures, then 15 min growing to 16 h for
+  repeat locks), answered like a wrong password so it doesn't reveal accounts; devices
+  a member signed in on before have their own short lock (`apps/accounts/guard.py`).
+- A per-tenant budget of failed PIN attempts that pauses PIN sign-in on new devices
+  and alerts tenant admins. Field-worker PINs are 6 digits with common ones refused.
+- 12-character password policy, rotating hashed refresh tokens in an HttpOnly cookie,
+  access token held in memory only.
 - Append-only audit trail of administrative actions.
 - Separate staging and production Railway environments.
 
 ## Known gaps
 
-Being closed by the SOC 2 / ISO 27001 readiness plan:
+The SOC 2 readiness work (December 2026) closed several: two-step sign-in for admins,
+richer audit entries with an off-database copy, an audit log viewer and export, access
+reviews, session limits, per-IP limits on every sign-in path, JSON logs, a Sentry
+scrubber and a daily retention job. What remains is tracked in
+[`compliance/controls-matrix.md`](./compliance/controls-matrix.md); in short:
 
-- No MFA and no tenant SSO (removed with Firebase).
-- Per-IP rate limits exist only on PIN sign-in and public-program sign-up, and their
-  counters are per API instance until a shared cache is configured. Password sign-in
-  and password reset have none; all sign-ins share the per-account lockout.
-- Audit entries lack source IP, user agent and request ID; no tamper-evident hash
-  chain or off-database copy; logout, token reuse, OAuth client registration and
-  Django-admin edits are not audited.
-- Operational logs are plain text, not structured; Sentry has no request-body scrubber.
-- No scheduled retention jobs (see above); erasure and export are incomplete (see above).
+- No tenant SSO (SAML/OIDC).
+- Rate-limit counters are per API instance until `FORGE_CACHE_URL` points at a shared Redis.
+- The MCP sign-in page shares the account lockout but has no per-IP limit.
+- No tamper-evident hash chain on the audit log; the JSON copy needs a log drain with
+  at least a year's retention.
+- xAPI statements and Engage attendance have no retention limit yet.
 - No field-level encryption of sensitive free text.
-- No dependency, secret or container scanning in CI; no CODEOWNERS or branch protection.
-- No documented RPO/RTO, backup schedule evidence or restore drill.
-- No written ISMS policies, incident response plan, risk register or subprocessor list.
+- No documented restore drill yet; backups schedule pending.
+- Policies in `compliance/policies/` are drafts until adopted.

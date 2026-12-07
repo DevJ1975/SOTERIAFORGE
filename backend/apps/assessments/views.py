@@ -15,7 +15,7 @@ from apps.learning.access import Conflict, acting_tenant, get_lesson, require_en
 from apps.learning.progress import Completion, complete_lesson, lock_enrollment, touch
 from apps.standards import events
 
-from .grading import MalformedQuiz, grade, is_correct, parse_questions
+from .grading import MalformedQuiz, grade, is_correct, parse_questions, percent
 from .models import CheckAnswer, Quiz, QuizAttempt
 from .serializers import (
     AttemptResultSerializer,
@@ -128,7 +128,7 @@ class LessonCheckView(APIView):
                 )
                 total = sum(q["points"] for q in questions)
                 earned = sum(q["points"] for q in questions if q["id"] in first_right)
-                score = int(earned * 100 / total + 0.5) if total else 100
+                score = percent(earned, total) if total else 100
                 completion = complete_lesson(
                     enrollment, lesson, score=score, extra_xp=earned * XP_PER_QUIZ_POINT
                 )
@@ -162,17 +162,16 @@ def idempotency_key(request) -> str | None:
     return key
 
 
-def attempt_json(attempt: QuizAttempt, max_attempts: int | None, completion) -> dict:
+def attempt_json(attempt: QuizAttempt, max_attempts: int | None, completion, used: int) -> dict:
+    """`used`: attempts spent in the attempt's cycle, this one included."""
     return {
         "earnedPoints": attempt.earned_points,
         "totalPoints": attempt.total_points,
         "scorePct": attempt.score_pct,
         "passed": attempt.passed,
         "perQuestion": attempt.per_question,
-        "attemptsUsed": attempt.number,
-        "attemptsRemaining": max(0, max_attempts - attempt.number)
-        if max_attempts is not None
-        else None,
+        "attemptsUsed": used,
+        "attemptsRemaining": max(0, max_attempts - used) if max_attempts is not None else None,
         "completion": completion.as_json() if completion else None,
     }
 
@@ -222,20 +221,32 @@ class LessonAttemptView(APIView):
                     replayed = Completion(
                         enrollment.progress_pct, enrollment.completed_at is not None, False
                     )
+                    spent = QuizAttempt.objects.filter(
+                        enrollment=enrollment,
+                        quiz=quiz,
+                        cycle=earlier.cycle,
+                        number__lte=earlier.number,
+                    ).count()
                     return Response(
                         attempt_json(
-                            earlier, quiz.max_attempts, replayed if earlier.passed else None
+                            earlier,
+                            quiz.max_attempts,
+                            replayed if earlier.passed else None,
+                            spent,
                         )
                     )
-            used = QuizAttempt.objects.filter(enrollment=enrollment, quiz=quiz).count()
+            attempts = QuizAttempt.objects.filter(enrollment=enrollment, quiz=quiz)
+            used = attempts.filter(cycle=enrollment.cycle).count()
             if quiz.max_attempts is not None and used >= quiz.max_attempts:
                 raise Conflict("No quiz attempts remaining.")
+            last = attempts.order_by("-number").values_list("number", flat=True).first() or 0
             attempt = QuizAttempt.objects.create(
                 tenant=enrollment.tenant,
                 enrollment=enrollment,
                 lesson=lesson,
                 quiz=quiz,
-                number=used + 1,
+                number=last + 1,
+                cycle=enrollment.cycle,
                 responses=responses,
                 earned_points=result.earned_points,
                 total_points=result.total_points,
@@ -266,4 +277,4 @@ class LessonAttemptView(APIView):
                 completion = None
                 touch(enrollment)
 
-        return Response(attempt_json(attempt, quiz.max_attempts, completion))
+        return Response(attempt_json(attempt, quiz.max_attempts, completion, used + 1))

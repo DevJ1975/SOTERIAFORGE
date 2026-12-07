@@ -14,21 +14,22 @@ it again (`SET app.tenant_id` per request/transaction), so a missing filter cann
 leak rows. The runtime database role is not a superuser. Superadmin analytics are
 SQL aggregates behind superadmin-only endpoints.
 
-| App (`backend/apps/`) | Main tables                                                           |
-| --------------------- | --------------------------------------------------------------------- |
-| `tenants`             | Tenant (name, branding, status, plan, custom domain)                  |
-| `accounts`            | Member (role, status, profile), one-time tokens, refresh tokens       |
-| `learning`            | Course, Module, Lesson (key points, tags), Enrollment, LessonProgress |
-| `assessments`         | Quiz, questions, attempts (first-try, server timestamp)               |
-| `games`               | Game (engine, config, assetRefs, riveAssetRef)                        |
-| `gamification`        | XpEvent, ActivityDay, Cohort, Section, Crew (badges still to come)    |
-| `coach`               | Knowledge sources, chunks (pgvector), coach turns                     |
-| `engage`              | Live sessions, polls, game rounds, attendance                         |
-| `standards`           | Package, Binding, Launch, Statement (SCORM/cmi5/xAPI)                 |
-| `assets`              | Uploaded media (S3-compatible bucket, signed URLs)                    |
-| `library`             | Platform library courses shared into tenants as drafts                |
-| `reports`             | Enrollment progress report                                            |
-| `audit`               | Append-only audit log                                                 |
+| App (`backend/apps/`) | Main tables                                                                                                                                    |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tenants`             | Tenant (name, 6-digit Tenant ID, branding, status, plan, modules)                                                                              |
+| `accounts`            | Member (role, status, profile), one-time tokens, refresh tokens                                                                                |
+| `learning`            | Course, Module, Lesson (key points, tags), Enrollment, LessonProgress                                                                          |
+| `assessments`         | Quiz, questions, attempts (first-try, server timestamp)                                                                                        |
+| `games`               | Game (engine, config, assetRefs, riveAssetRef)                                                                                                 |
+| `builder`             | Deck (draft of a `slides` lesson), DeckVersion (published, immutable), SlideAnswer (a learner's first answer and attempts on a slide question) |
+| `gamification`        | XpEvent, ActivityDay, Cohort, Section, Crew (badges still to come)                                                                             |
+| `coach`               | Knowledge sources, chunks (pgvector), coach turns                                                                                              |
+| `engage`              | Live sessions, polls, game rounds, attendance                                                                                                  |
+| `standards`           | Package, Binding, Launch, Statement (SCORM/cmi5/xAPI)                                                                                          |
+| `assets`              | Uploaded media (S3-compatible bucket, signed URLs)                                                                                             |
+| `library`             | Platform library courses shared into tenants as drafts                                                                                         |
+| `reports`             | Enrollment progress report                                                                                                                     |
+| `audit`               | Append-only audit log                                                                                                                          |
 
 The reserved tenant id `library` holds platform library content (status archived,
 hidden from `GET /api/tenants`).

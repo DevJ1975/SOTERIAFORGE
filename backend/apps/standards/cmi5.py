@@ -244,6 +244,21 @@ def with_relations(queryset):
     )
 
 
+def lock(session: AuSession) -> AuSession:
+    """The session's row re-read under a row lock, inside the caller's transaction.
+
+    `session` was loaded with its relations while row-level security was bypassed. The
+    locked read runs under the session's tenant, where a join to the learner would find
+    nothing for a superadmin (their member row belongs to no tenant), so it reads the
+    session row alone and carries the relations over.
+    """
+    locked = AuSession.objects.select_for_update().get(pk=session.pk)
+    locked.tenant = session.tenant
+    locked.enrollment = session.enrollment
+    locked.lesson = session.lesson
+    return locked
+
+
 # --- tokens --------------------------------------------------------------------
 def issue_token(session: AuSession) -> str:
     """Spend the fetch URL. The token is `base64(session:secret)`, so an AU may send

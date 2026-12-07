@@ -186,6 +186,14 @@ import { LessonFormComponent, type PickerOption } from './lesson-form.component'
                         · {{ l.estimatedMinutes }} min
                       }
                     </span>
+                    @if (l.contentType === 'slides') {
+                      <a
+                        class="course-editor__build"
+                        [routerLink]="['/courses', id(), 'lessons', l.id, 'slides']"
+                        data-testid="build-slides"
+                        >✏️ Build slides</a
+                      >
+                    }
                     <p-button
                       icon="pi pi-arrow-up"
                       severity="secondary"

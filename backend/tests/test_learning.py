@@ -94,6 +94,36 @@ def test_publishing_is_audited(lakewood, people):
     assert entry.details == {"old": "draft", "new": "published"}
 
 
+def test_a_course_card_takes_a_summary_and_an_uploaded_picture_or_video(lakewood, acme, people):
+    from apps.assets.models import Asset
+
+    course = build_course(lakewood, people["teacher"]).course
+    clip = Asset.objects.create(
+        tenant=lakewood, key="k/card.mp4", filename="card.mp4", content_type="video/mp4", size=9
+    )
+    pdf = Asset.objects.create(
+        tenant=lakewood, key="k/a.pdf", filename="a.pdf", content_type="application/pdf", size=9
+    )
+    foreign = Asset.objects.create(
+        tenant=acme, key="k/b.jpg", filename="b.jpg", content_type="image/jpeg", size=9
+    )
+    url = f"/api/courses/{course.pk}"
+    for ref in (pdf.ref, foreign.ref, "asset:nope", "https://example.com/x.jpg"):
+        assert as_("teacher").patch(url, {"coverRef": ref}, format="json").status_code == 400
+    response = as_("teacher").patch(
+        url, {"summary": "Drive the truck.", "coverRef": clip.ref}, format="json"
+    )
+    assert response.status_code == 200
+    body = as_("learner").get("/api/courses").json()
+    card = next(c for c in body if c["id"] == str(course.pk))
+    assert (card["summary"], card["coverRef"], card["coverKind"]) == (
+        "Drive the truck.",
+        clip.ref,
+        "video",
+    )
+    assert as_("teacher").patch(url, {"coverRef": ""}, format="json").json()["coverKind"] == ""
+
+
 def test_lesson_can_only_use_a_quiz_from_its_own_tenant(content, acme):
     foreign = build_course(acme, make_member(acme, "acme-teacher", Role.INSTRUCTOR)).check
     response = as_("teacher").patch(

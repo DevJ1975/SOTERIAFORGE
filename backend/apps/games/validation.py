@@ -114,11 +114,38 @@ def _scenario_cards(cfg: dict) -> list[str]:
     return errors
 
 
+def _inspect_hotspots(cfg: dict) -> list[str]:
+    errors = []
+    if not _text(cfg.get("imageUrl")):
+        errors.append("inspect_hotspots: imageUrl is required")
+    if not _text(cfg.get("imageAlt")):
+        errors.append("inspect_hotspots: imageAlt is required")
+    spots = _items(cfg.get("spots"))
+    if len(spots) < 2:
+        errors.append("inspect_hotspots: at least 2 spots are required")
+        return errors
+    for i, spot in enumerate(spots):
+        where = f"inspect_hotspots.spots[{i}]"
+        for field in ("id", "label", "finding"):
+            if not _text(spot.get(field)):
+                errors.append(f"{where}: {field} is required")
+        if not isinstance(spot.get("defect"), bool):
+            errors.append(f"{where}: defect must be true or false")
+        for axis in ("x", "y"):
+            value = spot.get(axis)
+            if not _number(value) or not 0 <= value <= 100:
+                errors.append(f"{where}: {axis} must be between 0 and 100")
+    if not _unique([s.get("id") for s in spots]):
+        errors.append("inspect_hotspots: spot ids must be unique")
+    return errors
+
+
 _RULES = {
     "flip_reveal": _flip_reveal,
     "match_pairs": _match_pairs,
     "sort_buckets": _sort_buckets,
     "scenario_cards": _scenario_cards,
+    "inspect_hotspots": _inspect_hotspots,
 }
 assert set(_RULES) == set(CARD_GAME_KINDS)
 
@@ -129,4 +156,9 @@ def card_game_errors(config: dict) -> list[str]:
     if kind not in _RULES:
         return [f"Unknown card game kind {kind!r}."]
     errors = [] if _text(config.get("title")) else [f"{kind}: title is required"]
+    mark = config.get("passMark")
+    if mark is not None and (
+        not isinstance(mark, int) or isinstance(mark, bool) or not 0 <= mark <= 100
+    ):
+        errors.append(f"{kind}: passMark must be a whole number from 0 to 100")
     return errors + _RULES[kind](config)

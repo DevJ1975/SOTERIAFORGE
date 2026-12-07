@@ -2,6 +2,7 @@ import json
 
 from rest_framework import serializers
 
+from apps.assets.models import Asset, parse_asset_ref
 from apps.gamification.models import Badge
 
 from .models import CONTENT_TYPES, Course, Enrollment, Lesson, Module, PublishStatus
@@ -20,6 +21,12 @@ class CourseSerializer(serializers.ModelSerializer):
     status = serializers.ChoiceField(choices=PublishStatus.choices, required=False)
     tags = short_labels
     availableOffline = serializers.BooleanField(source="available_offline", required=False)
+    summary = serializers.CharField(max_length=300, allow_blank=True, required=False)
+    coverRef = serializers.CharField(
+        source="cover_ref", max_length=1024, allow_blank=True, required=False
+    )
+    # "video" or "image": how the card shows its cover ("" without one).
+    coverKind = serializers.SerializerMethodField()
     createdAt = serializers.DateTimeField(source="created_at", read_only=True)
     updatedAt = serializers.DateTimeField(source="updated_at", read_only=True)
 
@@ -29,6 +36,9 @@ class CourseSerializer(serializers.ModelSerializer):
             "id",
             "title",
             "description",
+            "summary",
+            "coverRef",
+            "coverKind",
             "status",
             "tags",
             "availableOffline",
@@ -36,6 +46,33 @@ class CourseSerializer(serializers.ModelSerializer):
             "updatedAt",
         ]
         read_only_fields = ["id"]
+
+    def get_coverKind(self, course: Course) -> str:
+        asset_id = parse_asset_ref(course.cover_ref)
+        if not asset_id:
+            return ""
+        content_type = (
+            Asset.objects.filter(tenant_id=course.tenant_id, pk=asset_id)
+            .values_list("content_type", flat=True)
+            .first()
+        ) or ""
+        kind = content_type.split("/", 1)[0]
+        return kind if kind in ("image", "video") else ""
+
+    def validate_coverRef(self, value: str) -> str:
+        """Blank, or a picture or short video the acting tenant uploaded."""
+        if not value:
+            return value
+        request = self.context.get("request")
+        asset_id = parse_asset_ref(value)
+        found = (
+            Asset.objects.filter(tenant=getattr(request, "tenant", None), pk=asset_id).first()
+            if asset_id
+            else None
+        )
+        if found is None or not found.content_type.startswith(("image/", "video/")):
+            raise serializers.ValidationError("Pick an uploaded picture or video.")
+        return value
 
 
 class ModuleSerializer(serializers.ModelSerializer):
@@ -318,3 +355,34 @@ class CompletionSerializer(serializers.Serializer):
     completed = serializers.BooleanField()
     firstCompletion = serializers.BooleanField()
     award = AwardSerializer(allow_null=True)
+
+
+class ActivitySubmitSerializer(serializers.Serializer):
+    """What the learner did in an activity (never a score). One of: `placements`
+    {cardId: bucketId}, `verdicts` {spotId: "ok"|"defect"} with `decision`
+    "remove"|"proceed", `choices` {scenarioId: choiceId}, `attempts`, `revealed`."""
+
+    responses = serializers.DictField()
+
+
+class ActivityItemSerializer(serializers.Serializer):
+    id = serializers.CharField()
+    correct = serializers.BooleanField()
+    expected = serializers.ListField(child=serializers.CharField())
+    feedback = serializers.CharField(required=False)
+
+
+class ActivityGradeSerializer(serializers.Serializer):
+    kind = serializers.CharField()
+    totalItems = serializers.IntegerField()
+    correctCount = serializers.IntegerField()
+    score = serializers.IntegerField(allow_null=True)
+    passMark = serializers.IntegerField(allow_null=True)
+    passed = serializers.BooleanField()
+    unsafe = serializers.BooleanField()
+    items = ActivityItemSerializer(many=True)
+
+
+class ActivityResultSerializer(serializers.Serializer):
+    result = ActivityGradeSerializer()
+    completion = CompletionSerializer(allow_null=True)

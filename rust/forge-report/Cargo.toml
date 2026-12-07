@@ -1,0 +1,21 @@
+[package]
+name = "forge-report"
+description = "Client compliance report (PDF, PowerPoint) and completion certificates (PDF) for Soteria Forge."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+pdf-writer = "0.14"
+png = "0.18"
+miniz_oxide = "0.8"
+crc32fast = "1"
+
+[dev-dependencies]
+flate2 = "1"

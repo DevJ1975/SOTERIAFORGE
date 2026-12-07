@@ -1,3 +1,5 @@
+import uuid
+
 from django.db import IntegrityError, transaction
 from django.db.models import Prefetch
 from django.db.models.deletion import ProtectedError
@@ -12,6 +14,8 @@ from apps.accounts.permissions import TENANT_STAFF, HasTenantRole, IsActiveMembe
 from apps.assessments.grading import MalformedQuiz, parse_questions, public_question
 from apps.assessments.models import CheckAnswer, Quiz
 from apps.audit.models import record
+from apps.games import activity
+from apps.games.models import Game
 
 from .access import (
     Conflict,
@@ -32,6 +36,8 @@ from .models import (
 )
 from .progress import complete_lesson, touch
 from .serializers import (
+    ActivityResultSerializer,
+    ActivitySubmitSerializer,
     AssignResultSerializer,
     AssignSerializer,
     CompleteSerializer,
@@ -95,7 +101,7 @@ class CourseListView(AuthorWrites, APIView):
 
     @extend_schema(request=CourseSerializer, responses={201: CourseSerializer})
     def post(self, request):
-        body = CourseSerializer(data=request.data)
+        body = CourseSerializer(data=request.data, context={"request": request})
         body.is_valid(raise_exception=True)
         with transaction.atomic():
             course = body.save(tenant=acting_tenant(request), created_by=request.user)
@@ -118,7 +124,9 @@ class CourseDetailView(AuthorWrites, APIView):
     def patch(self, request, course_id):
         course = get_course(request, course_id)
         old_status = course.status
-        body = CourseSerializer(course, data=request.data, partial=True)
+        body = CourseSerializer(
+            course, data=request.data, partial=True, context={"request": request}
+        )
         body.is_valid(raise_exception=True)
         with transaction.atomic():
             course = body.save()
@@ -428,11 +436,61 @@ class LessonCompleteView(APIView):
             raise Conflict("Complete this lesson inside its player.")
         if lesson.quiz_id is not None:
             raise Conflict("Finish this lesson's quiz to complete it.")
+        if lesson.content_type == "game":
+            # The server grades activities from the learner's answers (LessonActivityView).
+            raise Conflict("Send this activity's answers to complete it.")
         enrollment = require_enrollment(request, lesson.module.course)
         body = CompleteSerializer(data=request.data)
         body.is_valid(raise_exception=True)
         result = complete_lesson(enrollment, lesson, score=body.validated_data.get("score"))
         return Response(result.as_json())
+
+
+def lesson_game_id(lesson: Lesson) -> uuid.UUID | None:
+    """The game an activity lesson points at; None for an empty or legacy reference."""
+    try:
+        return uuid.UUID(lesson.asset_ref)
+    except ValueError:
+        return None
+
+
+class LessonActivityView(APIView):
+    """Grades a finished run of an activity lesson (`game`) and completes the lesson.
+
+    The learner's answers come in; the score is computed here by `forge_deck` from the
+    stored config (apps/games/activity.py). The first run that passes completes the
+    lesson with its score. Later runs are graded as practice and change nothing.
+    Each item's right answer is returned only once the lesson is complete, so a failed
+    run below the pass mark can't be turned into a perfect one by copying the key.
+    """
+
+    @extend_schema(request=ActivitySubmitSerializer, responses=ActivityResultSerializer)
+    def post(self, request, lesson_id):
+        lesson = get_lesson(request, lesson_id)
+        if lesson.content_type != "game":
+            raise Conflict("This lesson isn't an activity.")
+        if lesson.quiz_id is not None:
+            raise Conflict("Finish this lesson's quiz to complete it.")
+        enrollment = require_enrollment(request, lesson.module.course)
+        body = ActivitySubmitSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        game_id = lesson_game_id(lesson)
+        game = Game.objects.filter(tenant=lesson.tenant, pk=game_id).first() if game_id else None
+        if game is None:
+            raise Conflict("This lesson has no activity yet.")
+        result = activity.grade(game.config, body.validated_data["responses"])
+        done_before = LessonProgress.objects.filter(
+            enrollment=enrollment, lesson=lesson, completed_at__isnull=False
+        ).exists()
+        completion = None
+        if result["passed"] and not done_before:
+            completion = complete_lesson(enrollment, lesson, score=result["score"]).as_json()
+        else:
+            touch(enrollment)
+        if not (done_before or completion):
+            for item in result["items"]:
+                item["expected"] = []
+        return Response({"result": result, "completion": completion})
 
 
 class LessonRuntimeView(APIView):

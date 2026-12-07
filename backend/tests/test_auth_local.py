@@ -1,12 +1,15 @@
 """Django-issued sign-in: login, refresh rotation, logout, lockout, reset and invites."""
 
 import re
+from datetime import timedelta
 
 import pytest
 from django.conf import settings
 from django.core import mail
+from django.utils import timezone
 from rest_framework.test import APIClient
 
+from apps.accounts import tokens
 from apps.accounts.models import Member, RefreshToken, Role
 from conftest import client_for, make_member
 
@@ -80,7 +83,10 @@ def test_lockout_after_repeated_failures(learner):
     for _ in range(settings.AUTH_LOCKOUT_ATTEMPTS):
         login("ada@example.com", "nope", tenant="acme")
     _, res = login("ada@example.com", tenant="acme")  # right password, still locked
-    assert res.status_code == 429
+    # Same answer as a wrong password: a lock doesn't confirm the account exists.
+    assert res.status_code == 401
+    learner.refresh_from_db()
+    assert learner.locked_until is not None
 
 
 def test_deactivated_member_cannot_sign_in(learner):
@@ -116,12 +122,29 @@ def test_refresh_rotates_and_reuse_revokes_the_family(learner):
     second = rotated.cookies[COOKIE].value
     assert second != first
 
-    # Replaying the spent token (as a thief would) ends the whole chain.
+    # Replaying the spent token later (as a thief would) ends the whole chain.
+    RefreshToken.objects.filter(member=learner, used_at__isnull=False).update(
+        used_at=timezone.now() - timedelta(seconds=tokens.REUSE_GRACE_SECONDS + 1)
+    )
     thief = APIClient()
     thief.cookies[COOKIE] = first
     assert refresh(thief).status_code == 401
     assert refresh(client).status_code == 401  # the legitimate newer token is revoked too
     assert not RefreshToken.objects.filter(member=learner, revoked_at__isnull=True).exists()
+
+
+def test_parallel_refresh_from_two_tabs_does_not_sign_out(learner):
+    client, res = login("ada@example.com", tenant="acme")
+    first = res.cookies[COOKIE].value
+    assert refresh(client).status_code == 200  # tab A rotates the cookie
+
+    tab_b = APIClient()  # tab B sent the same, now spent, cookie a moment later
+    tab_b.cookies[COOKIE] = first
+    late = refresh(tab_b)
+    assert late.status_code == 409
+    assert COOKIE not in late.cookies  # must not clear the browser's new cookie
+    assert refresh(client).status_code == 200  # the session lives on
+    assert RefreshToken.objects.filter(member=learner, revoked_at__isnull=True).exists()
 
 
 def test_cookie_refresh_requires_the_client_header(learner):
@@ -165,6 +188,8 @@ def test_reset_sets_the_password_and_ends_existing_sessions(learner):
         "/api/auth/password-reset/confirm", {"token": token, "password": "123"}, format="json"
     )
     assert weak.status_code == 400
+    # Keyed by field, so the apps can show the reason instead of "something went wrong".
+    assert weak.data["password"] and "too short" in " ".join(weak.data["password"])
 
     new_password = "a much better passphrase"
     ok = APIClient().post(
@@ -216,3 +241,28 @@ def test_signed_in_member_changes_their_password(learner):
     )
     assert ok.status_code == 200 and ok.data["access"]
     assert refresh(client).status_code == 401  # the earlier session ended
+
+
+def test_eight_characters_is_long_enough(learner):
+    APIClient().post(
+        "/api/auth/password-reset", {"email": "ada@example.com", "tenant": "acme"}, format="json"
+    )
+    token = _link_token()
+    short = APIClient().post(
+        "/api/auth/password-reset/confirm", {"token": token, "password": "Kp9#wq2"}, format="json"
+    )
+    assert short.status_code == 400 and "password" in short.data
+    ok = APIClient().post(
+        "/api/auth/password-reset/confirm", {"token": token, "password": "Kp9#wq2z"}, format="json"
+    )
+    assert ok.status_code == 204
+
+
+def test_a_rejected_new_password_says_why(learner):
+    client, res = login("ada@example.com", tenant="acme")
+    api = client_for(res.data["access"], tenant="acme")
+    common = api.post(
+        "/api/auth/password", {"current": PASSWORD, "password": "password123"}, format="json"
+    )
+    assert common.status_code == 400
+    assert "too common" in " ".join(common.data["password"])

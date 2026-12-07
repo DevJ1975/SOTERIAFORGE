@@ -53,13 +53,27 @@ class Member(models.Model):
     pin = models.CharField(max_length=128, blank=True, default="")
     # Django password hash. Empty means no password yet (invited).
     password = models.CharField(max_length=128, blank=True, default="")
-    # Consecutive wrong passwords; kept in Postgres because serverless instances
-    # can't share an in-memory throttle.
+    # Sign-in locks (see `guard`), kept in Postgres because API instances share no
+    # memory. Per method: consecutive wrong attempts from unknown devices, when the
+    # lock ends, and how many locks in a row (each lasts longer).
     failed_logins = models.PositiveSmallIntegerField(default=0)
     locked_until = models.DateTimeField(null=True, blank=True)
+    lockouts = models.PositiveSmallIntegerField(default=0)
+    pin_failed_logins = models.PositiveSmallIntegerField(default=0)
+    pin_locked_until = models.DateTimeField(null=True, blank=True)
+    pin_lockouts = models.PositiveSmallIntegerField(default=0)
+    # Wrong attempts from a device the member signed in on before: a short lock of its
+    # own, so a stranger's guessing can't lock them out of their own phone or kiosk.
+    device_failed_logins = models.PositiveSmallIntegerField(default=0)
+    device_locked_until = models.DateTimeField(null=True, blank=True)
     display_name = models.CharField(max_length=200, blank=True, default="")
+    # Profile picture: "" (initials), "preset:<slug>" or "asset:<uuid>" (see avatars.py).
+    avatar = models.CharField(max_length=64, blank=True, default="")
     role = models.CharField(max_length=20, choices=Role, default=Role.LEARNER)
     status = models.CharField(max_length=20, choices=Status, default=Status.ACTIVE)
+    # When they ticked "send me training news and offers" (unticked by default). Only
+    # these members get the marketing tag in the CRM (apps/crm); null means no consent.
+    marketing_opt_in_at = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -141,7 +155,20 @@ class Member(models.Model):
 
 
 USERNAME_RE = re.compile(r"[a-z0-9][a-z0-9._-]{1,62}[a-z0-9]")
-PIN_LENGTH = 4
+# New PINs are 6 digits (a million combinations); 4-digit PINs set before that keep
+# working until an admin resets them.
+PIN_LENGTH = 6
+
+# Common 6-digit choices that aren't runs: keypad shapes, pairs and well-known numbers.
+COMMON_PINS = frozenset(
+    {
+        "159753", "147258", "258369", "369258", "741852", "852963", "963852", "789456",
+        "456123", "123789", "102030", "112233", "121212", "123321", "123123", "131313",
+        "202020", "696969", "101010", "110110", "112358", "142536", "147852", "159357",
+        "246810", "321321", "520520", "654123", "666999", "777888", "999888", "007007",
+        "100100", "111000", "000111", "121314", "123654", "123465", "246802", "135790",
+    }
+)  # fmt: skip
 
 
 def pin_problem(pin: str) -> str | None:
@@ -150,9 +177,27 @@ def pin_problem(pin: str) -> str | None:
         return f"A PIN is exactly {PIN_LENGTH} digits."
     digits = [int(c) for c in pin]
     steps = {b - a for a, b in zip(digits, digits[1:], strict=False)}
-    if steps in ({0}, {1}, {-1}):
-        return "Pick a PIN that isn't a repeated or sequential run (like 1111 or 1234)."
+    repeats = pin[:2] * 3 == pin or pin[:3] * 2 == pin
+    if steps in ({0}, {1}, {-1}) or repeats or pin in COMMON_PINS:
+        return "Pick a less common PIN (not a run, a repeat, or a keypad pattern)."
     return None
+
+
+class PinFailure(models.Model):
+    """One failed PIN attempt in a tenant, for the per-tenant budget (`guard`).
+
+    Holds no username or address: only that a guess failed, and when. Rows older than
+    the budget window are deleted as new ones arrive.
+    """
+
+    tenant = models.ForeignKey(Tenant, on_delete=models.CASCADE, related_name="+")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        indexes = [models.Index(fields=["tenant", "created_at"])]
+
+    def __str__(self) -> str:
+        return f"failed PIN in {self.tenant_id} at {self.created_at:%Y-%m-%d %H:%M}"
 
 
 class RefreshToken(models.Model):
@@ -165,6 +210,9 @@ class RefreshToken(models.Model):
     family = models.UUIDField(db_index=True)
     token_hash = models.CharField(max_length=64, unique=True)  # sha256 of the secret
     created_at = models.DateTimeField(auto_now_add=True)
+    # When the sign-in this family descends from happened; caps the session's
+    # absolute lifetime however often it is refreshed.
+    session_started_at = models.DateTimeField(null=True, blank=True)
     expires_at = models.DateTimeField()
     used_at = models.DateTimeField(null=True, blank=True)
     revoked_at = models.DateTimeField(null=True, blank=True)
@@ -190,3 +238,63 @@ class OneTimeToken(models.Model):
 
     def __str__(self) -> str:
         return f"{self.purpose} link for {self.member_id}"
+
+
+class MfaFactor(models.Model):
+    """A member's authenticator app (TOTP, RFC 6238). One per member.
+
+    The shared secret is encrypted at rest (`apps.accounts.mfa`). The factor only
+    counts once `confirmed_at` is set, after the member typed a code from it.
+    """
+
+    member = models.OneToOneField(
+        Member, on_delete=models.CASCADE, primary_key=True, related_name="mfa_factor"
+    )
+    secret = models.TextField()  # Fernet token of the base32 secret
+    confirmed_at = models.DateTimeField(null=True, blank=True)
+    # Highest time step accepted so far: a code can't be replayed.
+    last_step = models.BigIntegerField(default=0)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self) -> str:
+        return f"authenticator for {self.member_id}"
+
+
+class MfaRecoveryCode(models.Model):
+    """Single-use backup code for a member who lost their authenticator."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    member = models.ForeignKey(Member, on_delete=models.CASCADE, related_name="mfa_recovery_codes")
+    code_hash = models.CharField(max_length=64, unique=True)  # sha256
+    used_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self) -> str:
+        return f"recovery code for {self.member_id}"
+
+
+class EmailSignInCode(models.Model):
+    """A 6-digit code emailed to sign in from the mobile app (`apps.accounts.email_code`).
+
+    The app asks only for a work email: the code proves the person reads that mailbox,
+    and the tenant is then found from the members that share the email. Not tenant-owned
+    (the tenant isn't known yet), so it lives outside row-level security. Only a keyed
+    hash of the code is stored.
+    """
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    email = models.EmailField(db_index=True)
+    code_hash = models.CharField(max_length=64)
+    attempts = models.PositiveSmallIntegerField(default=0)
+    created_at = models.DateTimeField(auto_now_add=True)
+    expires_at = models.DateTimeField()
+    # Set when the right code is typed; the sign-in finishes then, or after the person
+    # picks one of several tenants (`used_at`).
+    verified_at = models.DateTimeField(null=True, blank=True)
+    used_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self) -> str:
+        return f"sign-in code for {self.email}"

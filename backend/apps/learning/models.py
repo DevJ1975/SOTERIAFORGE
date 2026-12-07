@@ -12,7 +12,7 @@ from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 
 # Keep aligned with CONTENT_TYPES in libs/shared/src/lib/constants.ts.
-CONTENT_TYPES = ["video", "scorm", "cmi5", "quiz", "game", "unity"]
+CONTENT_TYPES = ["video", "scorm", "cmi5", "quiz", "game", "unity", "slides"]
 # Launched as cmi5 Assignable Units; only their xAPI statements complete them.
 AU_CONTENT_TYPES = {"cmi5", "unity"}
 
@@ -28,6 +28,10 @@ class Course(models.Model):
     tenant = models.ForeignKey("tenants.Tenant", on_delete=models.PROTECT)
     title = models.CharField(max_length=300)
     description = models.TextField(max_length=5000, blank=True, default="")
+    # The course card: a sentence or two and a picture (an uploaded image, "asset:<id>").
+    # The full description stays on the course page.
+    summary = models.CharField(max_length=300, blank=True, default="")
+    cover_ref = models.CharField(max_length=1024, blank=True, default="")
     status = models.CharField(max_length=20, choices=PublishStatus, default=PublishStatus.DRAFT)
     tags = models.JSONField(default=list, blank=True)
     # Author opt-in (MO-07): learners may download cacheable content for offline use.
@@ -72,7 +76,9 @@ class Module(models.Model):
 
 
 class Lesson(models.Model):
-    """One piece of content in a module: a video, SCORM package, game or quiz.
+    """One piece of content in a module: a video, SCORM package, game, quiz or slide deck.
+
+    A `slides` lesson is built in the course builder; its deck is `builder.Deck`.
 
     `key_points` is a list of `{"title", "body"}`; `framework_tags` holds labels
     such as "OWASP LLM01:2025". `quiz` is graded as a whole when
@@ -137,6 +143,9 @@ class Enrollment(models.Model):
     )
     completed_at = models.DateTimeField(null=True, blank=True)
     last_activity_at = models.DateTimeField(null=True, blank=True)
+    # Which pass through the course this is. A refresher (recertification) archives the
+    # finished pass in `CompletionRecord` and starts the next cycle (progress.start_new_cycle).
+    cycle = models.PositiveSmallIntegerField(default=1)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -153,6 +162,37 @@ class Enrollment(models.Model):
         return f"{self.member_id} in {self.course_id}"
 
 
+class CompletionRecord(models.Model):
+    """A finished pass through a course, kept when the enrollment starts a refresher cycle.
+
+    The enrollment then holds only the current cycle; this keeps the proof that the
+    earlier certification was earned (when, and each lesson's score).
+    """
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    tenant = models.ForeignKey("tenants.Tenant", on_delete=models.PROTECT)
+    enrollment = models.ForeignKey(
+        Enrollment, on_delete=models.PROTECT, related_name="completion_records"
+    )
+    cycle = models.PositiveSmallIntegerField()
+    completed_at = models.DateTimeField()
+    # [{"lessonId", "score", "completedAt"}] as they stood when the cycle closed.
+    lessons = models.JSONField(default=list, blank=True)
+    reason = models.CharField(max_length=40, blank=True, default="")
+    archived_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["enrollment", "cycle"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["enrollment", "cycle"], name="completion_record_cycle_unique"
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.enrollment_id} cycle {self.cycle}"
+
+
 class LessonProgress(models.Model):
     """Per-lesson state: SCORM/cmi5 runtime data, score and first completion time."""
 
@@ -162,6 +202,10 @@ class LessonProgress(models.Model):
     runtime = models.JSONField(default=dict, blank=True)
     score = models.PositiveSmallIntegerField(null=True, blank=True)
     completed_at = models.DateTimeField(null=True, blank=True)
+    # What the learner app's offline queue reported, combined by `forge_sync.merge`
+    # (rust/forge-sync): furthest percent, first completion time on the device, and
+    # where the learner left off. Times are the device's, in ms since the epoch.
+    sync_state = models.JSONField(default=dict, blank=True)
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
@@ -171,3 +215,31 @@ class LessonProgress(models.Model):
 
     def __str__(self) -> str:
         return f"{self.enrollment_id} {self.lesson_id}"
+
+
+class SyncReceipt(models.Model):
+    """One offline queue item the server has applied (`POST /api/sync/batch`).
+
+    The id comes from the device, so a resend of the same item is recognised and never
+    counts twice. `recorded_at` is when it happened by the device's clock; `received_at`
+    when it reached us. Flags (e.g. "stale") mark items an admin may want to review.
+    """
+
+    tenant = models.ForeignKey("tenants.Tenant", on_delete=models.PROTECT)
+    member = models.ForeignKey(
+        "accounts.Member", on_delete=models.CASCADE, related_name="sync_receipts"
+    )
+    item_id = models.UUIDField()
+    kind = models.CharField(max_length=20)
+    lesson = models.ForeignKey(Lesson, on_delete=models.CASCADE, related_name="+")
+    recorded_at = models.DateTimeField()
+    received_at = models.DateTimeField(auto_now_add=True)
+    flags = models.JSONField(default=list, blank=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["member", "item_id"], name="sync_receipt_unique")
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.kind} {self.item_id}"

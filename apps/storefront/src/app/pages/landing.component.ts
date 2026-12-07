@@ -1,7 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { STOREFRONT_ENV } from '../../environments/storefront-environment';
-import { requestAccessHref } from '../core/catalog-data';
 import { SeoService } from '../core/seo.service';
 
 @Component({
@@ -14,11 +12,11 @@ import { SeoService } from '../core/seo.service';
       <h1>Training that out-teaches the category</h1>
       <p>
         Video, interactive games, and an AI tutor grounded in real course content. Browse the
-        catalog and request access for your team.
+        catalog and talk to us about your team.
       </p>
       <div class="hero__actions">
         <a class="hero__cta" routerLink="/catalog">Browse the catalog</a>
-        <a class="hero__cta hero__cta--alt" [href]="requestHref">Request access</a>
+        <a class="hero__cta hero__cta--alt" routerLink="/contact">Talk to us</a>
       </div>
     </section>
   `,
@@ -80,8 +78,6 @@ import { SeoService } from '../core/seo.service';
   ],
 })
 export class LandingComponent {
-  protected readonly requestHref = requestAccessHref(inject(STOREFRONT_ENV).contactEmail);
-
   constructor() {
     // SSR-safe: SeoService uses Title/Meta + the injected DOCUMENT, so all tags
     // (title, description, OG, Twitter, canonical) are server-rendered.

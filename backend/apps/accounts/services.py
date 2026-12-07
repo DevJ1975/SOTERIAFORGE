@@ -15,9 +15,17 @@ from rest_framework.exceptions import PermissionDenied, ValidationError
 from apps.audit.models import record
 from apps.tenants.models import Tenant
 
-from . import tokens
+from . import guard, tokens
 from .emails import _base_url, send_link_email
-from .models import ASSIGNABLE_ROLES, USERNAME_RE, Member, OneTimeToken, Role, pin_problem
+from .models import (
+    ASSIGNABLE_ROLES,
+    PIN_LENGTH,
+    USERNAME_RE,
+    Member,
+    OneTimeToken,
+    Role,
+    pin_problem,
+)
 
 log = logging.getLogger(__name__)
 
@@ -111,7 +119,7 @@ def set_status(actor: Member, tenant: Tenant, target: Member, new_status: str) -
 # --- field employees: username + PIN, no email ----------------------------------
 def generate_pin() -> str:
     while True:
-        pin = f"{secrets.randbelow(10_000):04d}"
+        pin = f"{secrets.randbelow(10**PIN_LENGTH):0{PIN_LENGTH}d}"
         if pin_problem(pin) is None:
             return pin
 
@@ -196,7 +204,8 @@ def add_pin_member(
 def set_pin(
     actor: Member, tenant: Tenant, target: Member, *, pin: str | None = None, username: str = ""
 ) -> str:
-    """Give `target` a new PIN (and a username if they lack one); ends their sessions.
+    """Give `target` a new PIN (and a username if they lack one); ends their sessions
+    and clears any PIN lock.
 
     Returns the PIN in plain text for the admin to hand over.
     """
@@ -209,8 +218,7 @@ def set_pin(
             raise ValidationError({"username": ["Pick a different username."]})
     raw_pin = _checked_pin(pin)
     target.set_pin(raw_pin)
-    target.failed_logins = 0
-    target.locked_until = None
+    guard.reset_fields(target, guard.PIN)
     try:
         with transaction.atomic():
             target.save()

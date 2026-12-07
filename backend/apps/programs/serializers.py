@@ -170,6 +170,8 @@ class RegisterSerializer(serializers.Serializer):
     seats = serializers.IntegerField(min_value=1, max_value=500, default=1)
     # Company coordinators may book seats only for their employees.
     attending = serializers.BooleanField(default=True)
+    # "Send me training news and offers": unticked unless they tick it.
+    marketingOptIn = serializers.BooleanField(default=False)
 
 
 class PublicRegisterSerializer(RegisterSerializer):
@@ -189,6 +191,12 @@ class AttendeeSerializer(serializers.Serializer):
 
 
 class AttendeeResultSerializer(serializers.Serializer):
-    member = MemberSerializer()
+    member = MemberSerializer(required=False)
     pin = serializers.CharField(required=False)
-    inviteLink = serializers.CharField(required=False)
+    invited = serializers.BooleanField(required=False)
+    # The email already has an academy account: they're asked, and seated if they accept.
+    pendingConsent = serializers.BooleanField(required=False)
+
+
+class SeatInviteAnswerSerializer(serializers.Serializer):
+    accept = serializers.BooleanField()

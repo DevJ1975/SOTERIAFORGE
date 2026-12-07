@@ -22,8 +22,13 @@ class Asset(models.Model):
     signed URL instead of the bucket key.
     """
 
+    class Purpose(models.TextChoices):
+        CONTENT = "content"  # lesson media, listed in the course builder
+        AVATAR = "avatar"  # a member's profile photo, never listed
+
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     tenant = models.ForeignKey("tenants.Tenant", on_delete=models.PROTECT)
+    purpose = models.CharField(max_length=10, choices=Purpose, default=Purpose.CONTENT)
     key = models.CharField(max_length=1024)
     filename = models.CharField(max_length=255)
     content_type = models.CharField(max_length=100)
@@ -33,8 +38,37 @@ class Asset(models.Model):
     )
     created_at = models.DateTimeField(auto_now_add=True)
 
+    # Media processing (apps/assets/media.py). Pictures are processed during the
+    # upload; videos wait for `manage.py process_media`.
+    class MediaStatus(models.TextChoices):
+        NONE = "", "Not processed"
+        PENDING = "pending", "Waiting"
+        PROCESSING = "processing", "Processing"
+        READY = "ready", "Ready"
+        FAILED = "failed", "Failed"
+
+    media_status = models.CharField(
+        max_length=10, choices=MediaStatus, default=MediaStatus.NONE, blank=True
+    )
+    media_error = models.CharField(max_length=300, blank=True)
+    media_attempts = models.PositiveSmallIntegerField(default=0)
+    media_updated_at = models.DateTimeField(null=True, blank=True)
+    width = models.PositiveIntegerField(null=True, blank=True)
+    height = models.PositiveIntegerField(null=True, blank=True)
+    duration_ms = models.PositiveIntegerField(null=True, blank=True)
+    # Small preview picture (pictures and videos) and a full-size video frame.
+    thumb_key = models.CharField(max_length=1024, blank=True)
+    poster_key = models.CharField(max_length=1024, blank=True)
+
     class Meta:
         ordering = ["-created_at"]
+        indexes = [
+            models.Index(
+                fields=["media_status"],
+                name="assets_media_queue",
+                condition=models.Q(media_status__in=["pending", "processing"]),
+            )
+        ]
 
     def __str__(self) -> str:
         return self.filename

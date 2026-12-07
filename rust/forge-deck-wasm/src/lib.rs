@@ -1,0 +1,85 @@
+//! The course builder editor's copy of the deck rules, compiled to WebAssembly.
+//!
+//! The editor calls `check` after every change to keep the publish checklist live,
+//! with the same code the server runs before it stores or publishes a deck.
+//! Errors come back as JS exceptions holding a message safe to show the author.
+//!
+//! Build: `wasm-pack build rust/forge-deck-wasm --target web` (see rust/README.md).
+
+use wasm_bindgen::prelude::*;
+
+fn js(error: forge_deck::DeckError) -> JsError {
+    JsError::new(&error.to_string())
+}
+
+/// Canonical JSON of a valid deck; throws on an invalid one.
+#[wasm_bindgen]
+pub fn normalize(deck: &str) -> Result<String, JsError> {
+    forge_deck::normalize_json(deck).map_err(js)
+}
+
+/// The publish checklist as a JSON array (`severity`, `code`, `message`, `slideId`, `blockId`).
+#[wasm_bindgen]
+pub fn check(deck: &str, context: &str) -> Result<String, JsError> {
+    forge_deck::check_json(deck, context).map_err(js)
+}
+
+/// Counts and estimated length, as JSON.
+#[wasm_bindgen]
+pub fn stats(deck: &str) -> Result<String, JsError> {
+    forge_deck::stats_json(deck).map_err(js)
+}
+
+/// The deck format this build reads and writes.
+#[wasm_bindgen(js_name = formatVersion)]
+pub fn format_version() -> u32 {
+    forge_deck::FORMAT_VERSION
+}
+
+/// The narration voice catalog as JSON, for the voice picker.
+#[wasm_bindgen]
+pub fn voices() -> String {
+    forge_deck::voices_json()
+}
+
+/// The deck as learners receive it (no right answers, notes or hidden slides), as JSON.
+#[wasm_bindgen]
+pub fn learner(deck: &str) -> Result<String, JsError> {
+    forge_deck::learner_json(deck).map_err(js)
+}
+
+/// Grade an answer (JSON array of choice ids) to a question, for the editor's preview.
+#[wasm_bindgen]
+pub fn grade(deck: &str, block_id: &str, choice_ids: &str) -> Result<String, JsError> {
+    forge_deck::grade_json(deck, block_id, choice_ids).map_err(js)
+}
+
+/// An activity as learners receive it (no answer key for sort boards and inspections).
+#[wasm_bindgen(js_name = learnerActivity)]
+pub fn learner_activity(config: &str) -> Result<String, JsError> {
+    forge_deck::learner_activity(config).map_err(js)
+}
+
+/// Grade a finished run of an activity, exactly as the server does, as JSON.
+#[wasm_bindgen(js_name = gradeActivity)]
+pub fn grade_activity(config: &str, responses: &str) -> Result<String, JsError> {
+    forge_deck::grade_activity_json(config, responses).map_err(js)
+}
+
+/// Grade a quiz attempt exactly as the server does, as JSON (`earnedPoints`,
+/// `totalPoints`, `scorePct`, `passed`, `perQuestion`). `questions` must include the
+/// answer key, so call this in the editor, or on a device that was given the key.
+#[wasm_bindgen(js_name = gradeQuiz)]
+pub fn grade_quiz(
+    questions: &str,
+    responses: &str,
+    pass_threshold: i32,
+) -> Result<String, JsError> {
+    forge_deck::grade_quiz_json(questions, responses, i64::from(pass_threshold)).map_err(js)
+}
+
+/// Whether one response answers one question correctly (a knowledge check).
+#[wasm_bindgen(js_name = quizAnswerCorrect)]
+pub fn quiz_answer_correct(question: &str, response: &str) -> Result<bool, JsError> {
+    forge_deck::quiz_answer_correct_json(question, response).map_err(js)
+}

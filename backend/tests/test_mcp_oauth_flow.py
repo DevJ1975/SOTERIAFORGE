@@ -177,7 +177,8 @@ def test_sign_in_shares_the_api_lockout(client, lakewood, settings):
         sign_in_page(client, "ana", password="not it")
     member.refresh_from_db()
     assert member.locked_until is not None
-    assert b"Too many failed attempts" in sign_in_page(client, "ana").content
+    # Right password while locked: the same answer as a wrong one.
+    assert b"Invalid email or password." in sign_in_page(client, "ana").content
 
 
 def test_deactivated_members_and_suspended_orgs_cant_sign_in(client, lakewood):
@@ -193,3 +194,41 @@ def test_sign_in_never_redirects_off_site(client, lakewood):
     member_with_password(lakewood, "ana")
     response = sign_in_page(client, "ana", next_url="https://evil.example/")
     assert response.status_code == 302 and response["Location"] == "/"
+
+
+def test_sign_in_asks_for_the_authenticator_code(client, lakewood):
+    from apps.accounts import mfa
+    from apps.accounts.models import MfaFactor
+
+    member = member_with_password(lakewood, "ivy")
+    secret = mfa.begin_setup(member)
+    mfa.confirm_setup(member, mfa.code_at(secret, mfa.current_step()))
+    MfaFactor.objects.filter(member=member).update(last_step=mfa.current_step() - 2)
+
+    first = sign_in_page(client, "ivy", next_url="/after")
+    assert first.status_code == 200 and b'name="challenge"' in first.content
+    assert "_auth_user_id" not in client.session
+    challenge = first.context["challenge"]
+
+    wrong = client.post(
+        "/oauth/login/",
+        {"challenge": challenge, "code": "000000", "org": "lakewood", "next": "/after"},
+    )
+    assert wrong.status_code == 401 and b'name="challenge"' in wrong.content
+    ok = client.post(
+        "/oauth/login/",
+        {
+            "challenge": challenge,
+            "code": mfa.code_at(secret, mfa.current_step()),
+            "org": "lakewood",
+            "next": "/after",
+        },
+    )
+    assert ok.status_code == 302 and ok["Location"] == "/after"
+
+
+def test_sign_in_refuses_admins_who_must_enrol_first(client, lakewood, settings):
+    settings.MFA_ENFORCED = True
+    member_with_password(lakewood, "boss", role=Role.TENANT_ADMIN)
+    res = sign_in_page(client, "boss")
+    assert res.status_code == 401 and b"two-step sign-in" in res.content

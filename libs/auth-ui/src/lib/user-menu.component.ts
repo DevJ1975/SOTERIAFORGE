@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 import { TranslocoModule } from '@jsverse/transloco';
 import { AuthService } from '@assurance/auth';
@@ -13,11 +13,14 @@ import { AuthService } from '@assurance/auth';
 @Component({
   selector: 'assurance-user-menu',
   standalone: true,
-  imports: [ButtonModule, TranslocoModule],
+  imports: [ButtonModule, RouterLink, TranslocoModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (auth.principal(); as p) {
       @if (variant() === 'compact') {
+        <a class="sf-btn sf-btn--ghost sf-btn--sm" routerLink="/security">
+          {{ 'auth.security' | transloco }}
+        </a>
         <button
           type="button"
           class="sf-btn sf-btn--ghost sf-btn--sm"
@@ -33,6 +36,7 @@ import { AuthService } from '@assurance/auth';
             <span class="user-menu__email">{{ p.email }}</span>
             <span class="user-menu__role">{{ p.claims.role }}</span>
           </span>
+          <a class="user-menu__link" routerLink="/security">{{ 'auth.security' | transloco }}</a>
           <p-button
             [label]="'auth.signOut' | transloco"
             severity="secondary"
@@ -50,6 +54,10 @@ import { AuthService } from '@assurance/auth';
         display: inline-flex;
         align-items: center;
         gap: 0.75rem;
+      }
+      .user-menu__link {
+        font-size: 0.875rem;
+        color: inherit;
       }
       .user-menu__id {
         display: flex;

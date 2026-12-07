@@ -6,3 +6,7 @@ export * from './lib/gamification-api';
 export * from './lib/arcade-api';
 export * from './lib/gamification-admin-api';
 export * from './lib/practical-api';
+export * from './lib/builder-api';
+export * from './lib/deck-edit';
+export * from './lib/shrink-image';
+export * from './lib/profile-api';

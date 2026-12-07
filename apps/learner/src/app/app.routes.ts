@@ -1,12 +1,15 @@
 import { Routes } from '@angular/router';
 import { authGuard, tenantGuard } from '@assurance/auth';
 import {
+  EmailCodeSignInComponent,
   ForbiddenComponent,
   ForgotPasswordComponent,
   LoginComponent,
+  SecurityComponent,
   SetPasswordComponent,
 } from '@assurance/auth-ui';
 import type { SfCrumb } from '@assurance/ui';
+import { environment } from '../environments/environment';
 import { dispatchLaunchGuard } from './pages/dispatch/dispatch-launch';
 import type { LessonComponent } from './pages/lesson/lesson.component';
 
@@ -27,7 +30,14 @@ const placeholder = () =>
   import('./pages/forge-placeholder.component').then((m) => m.ForgePlaceholderPageComponent);
 
 export const appRoutes: Routes = [
-  { path: 'login', component: LoginComponent, data: { sfShell: 'none' } },
+  // The iPhone / iPad app signs in with a work email and an emailed code: there is no
+  // tenant subdomain to scope a password sign-in to. On the web, field employees
+  // without email sign in with a username and PIN.
+  {
+    path: 'login',
+    component: environment.native ? EmailCodeSignInComponent : LoginComponent,
+    data: { sfShell: 'none', pinSignIn: true },
+  },
   { path: 'forgot-password', component: ForgotPasswordComponent, data: { sfShell: 'none' } },
   { path: 'reset-password', component: SetPasswordComponent, data: { sfShell: 'none' } },
   {
@@ -36,6 +46,12 @@ export const appRoutes: Routes = [
     data: { mode: 'invite', sfShell: 'none' },
   },
   { path: 'forbidden', component: ForbiddenComponent, data: { sfShell: 'none' } },
+  {
+    path: 'security',
+    component: SecurityComponent,
+    canActivate: [authGuard],
+    data: { crumbs: crumb('Security') },
+  },
   {
     path: '',
     pathMatch: 'full',
@@ -75,10 +91,23 @@ export const appRoutes: Routes = [
     loadComponent: () => import('./pages/engage/engage.component').then((m) => m.EngageComponent),
   },
   {
+    path: 'profile',
+    canActivate: [authGuard, tenantGuard],
+    data: { crumbs: crumb('Profile') },
+    loadComponent: () => import('./pages/profile.component').then((m) => m.ProfileComponent),
+  },
+  {
     path: 'progress',
     canActivate: [authGuard, tenantGuard],
     data: { crumbs: crumb('Progress') },
     loadComponent: () => import('./pages/progress.component').then((m) => m.ProgressComponent),
+  },
+  {
+    // Supervisors: their team's required training, printable (apps/workforce).
+    path: 'my-team',
+    canActivate: [authGuard, tenantGuard],
+    data: { crumbs: crumb('My team') },
+    loadComponent: () => import('./pages/my-team.component').then((m) => m.MyTeamComponent),
   },
   {
     // The Forge Arcade: simulator cabinets, the daily challenge and cross-tenant boards.

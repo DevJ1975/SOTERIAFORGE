@@ -1,8 +1,9 @@
 from django.urls import path
 
-from . import views
+from . import sync, views
 
 urlpatterns = [
+    path("sync/batch", sync.SyncBatchView.as_view(), name="sync-batch"),
     path("courses", views.CourseListView.as_view(), name="courses"),
     path("courses/<uuid:course_id>", views.CourseDetailView.as_view(), name="course"),
     path("courses/<uuid:course_id>/modules", views.ModuleCreateView.as_view(), name="modules"),
@@ -15,6 +16,11 @@ urlpatterns = [
         "lessons/<uuid:lesson_id>/complete",
         views.LessonCompleteView.as_view(),
         name="lesson-complete",
+    ),
+    path(
+        "lessons/<uuid:lesson_id>/activity",
+        views.LessonActivityView.as_view(),
+        name="lesson-activity",
     ),
     path(
         "lessons/<uuid:lesson_id>/runtime", views.LessonRuntimeView.as_view(), name="lesson-runtime"

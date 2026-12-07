@@ -1,0 +1,373 @@
+"""Load the forklift demo course for a tenant: Coach Ray's first three lessons with
+narrated slide lessons, two activities and a quiz in between.
+
+    python manage.py seed_forklift_demo --tenant <id> \\
+        --au-url https://games.<root>/forklift/<version>/index.html [--publish]
+
+The course (`backend/data/forklift_demo/course.json`) has three sections, one for each of
+Coach Ray's first three simulator lessons:
+
+1. Coach Ray 01 (Unity) -> "Your truck, part by part" (slides) -> "Name the parts"
+   (drag and drop).
+2. Coach Ray 02 (Unity) -> "The pre-use inspection" (slides) -> "Inspect this truck"
+   (point and click).
+3. "Moving safely" (slides) -> Coach Ray 03 (Unity) -> the knowledge quiz.
+
+Media (`backend/data/forklift_demo/media`): one picture per teaching slide and one
+narration clip per slide, generated with ElevenLabs, and a short recording of the
+simulator for the course card. They are stored as tenant assets;
+a slide whose picture or clip is missing from the folder is loaded without it (the
+point-and-click inspection is left out without its picture), and the command says which
+files were missing.
+
+Without `--au-url` the three Coach Ray lessons are left out (they need the simulator's
+Forge WebGL build on its own origin), and the command says so.
+
+Idempotent: matched by tenant + title (lessons by module + title, assets by file name).
+The course is created as a draft; `--publish` publishes it. A simulator course is part of
+formal instruction only: the description says it does not certify an operator.
+"""
+
+import copy
+import json
+from pathlib import Path
+
+from django.conf import settings
+from django.core.management.base import BaseCommand, CommandError
+from django.db import transaction
+from rest_framework.exceptions import APIException, ValidationError
+
+from apps.assessments.grading import MalformedQuiz, parse_questions
+from apps.assessments.models import Quiz
+from apps.assets import service as assets
+from apps.assets.models import Asset
+from apps.builder import deck as rules
+from apps.builder.models import Deck, DeckVersion, SlideClip, SlideNarration
+from apps.games.models import Game
+from apps.games.validation import card_game_errors
+from apps.learning.models import Course, Lesson, Module, PublishStatus
+from apps.standards import storage
+from apps.tenants import rls
+from apps.tenants.models import Tenant
+
+DATA = Path(settings.BASE_DIR) / "data" / "forklift_demo"
+ASSET_PREFIX = "forklift-demo-"
+PICTURE_REF = "picture:"
+CONTENT_TYPES = {
+    ".jpg": "image/jpeg",
+    ".png": "image/png",
+    ".mp3": "audio/mpeg",
+    ".mp4": "video/mp4",
+}
+
+
+def load_course(source: Path) -> dict:
+    path = source / "course.json"
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError as err:
+        raise CommandError(f"Missing {path}.") from err
+    except json.JSONDecodeError as err:
+        raise CommandError(f"{path} is not valid JSON: {err}") from err
+
+
+def store_asset(tenant: Tenant, path: Path) -> Asset:
+    """The tenant asset for a media file: reused when already stored at this size."""
+    filename = ASSET_PREFIX + path.name
+    size = path.stat().st_size
+    existing = Asset.objects.filter(tenant=tenant, filename=filename, size=size).first()
+    if existing:
+        return existing
+    content_type = CONTENT_TYPES[path.suffix.lower()]
+    with path.open("rb") as stream:
+        asset_id, key = assets.store(tenant.pk, stream, content_type)
+    return assets.register(
+        tenant=tenant,
+        member=None,
+        asset_id=asset_id,
+        key=key,
+        filename=filename,
+        content_type=content_type,
+        size=size,
+        action="assets.asset.seeded",
+        source="seed_forklift_demo",
+    )
+
+
+def resolve_deck(
+    slides: list[dict], pictures: dict[str, str], videos: dict[str, str] | None = None
+) -> dict:
+    """The deck document: `picture:<name>` refs become asset refs. A picture that isn't
+    in the media folder is left out (its block, or the slide's background). A slide with
+    a link under `videos` plays that video in place of its picture."""
+    videos = videos or {}
+    out = []
+    for slide in copy.deepcopy(slides):
+        background = slide.get("background")
+        if background and background.get("kind") == "picture":
+            ref = pictures.get(background["assetRef"].removeprefix(PICTURE_REF))
+            if ref:
+                background["assetRef"] = ref
+            else:
+                slide["background"] = {"kind": "color", "color": "#0F172A"}
+        blocks = []
+        video = videos.get(slide["id"], "")
+        for block in slide["blocks"]:
+            if block["type"] == "picture" and video:
+                blocks.append({"type": "video", "id": f"{slide['id']}-v", "url": video})
+                video = ""
+                continue
+            if block["type"] == "picture":
+                ref = pictures.get(block["assetRef"].removeprefix(PICTURE_REF))
+                if not ref:
+                    continue
+                block["assetRef"] = ref
+            blocks.append(block)
+        slide["blocks"] = blocks
+        if not any(b["type"] in ("picture", "video") for b in blocks) and slide.get("layout") in (
+            "media_left",
+            "media_right",
+        ):
+            slide["layout"] = "content"
+        out.append(slide)
+    return {"format": rules.format_version(), "slides": out}
+
+
+def publish_deck(tenant: Tenant, lesson: Lesson, doc: dict) -> int:
+    """Save `doc` as the lesson's deck and publish it. Returns the published version."""
+    try:
+        doc = rules.normalize(doc)
+    except ValidationError as err:
+        raise CommandError(f"The deck for '{lesson.title}' is invalid: {err.detail}") from err
+    games = Game.objects.filter(tenant=tenant).values_list("id", flat=True)
+    context = {"questionIds": [], "unansweredQuestionIds": [], "gameIds": [str(g) for g in games]}
+    blockers = [i for i in rules.check(doc, context) if i["severity"] == "blocker"]
+    if blockers:
+        raise CommandError(
+            f"The deck for '{lesson.title}' can't be published: "
+            + "; ".join(b["message"] for b in blockers)
+        )
+    deck, created = Deck.objects.get_or_create(
+        lesson=lesson,
+        defaults={"tenant": tenant, "draft": doc, "format_version": doc["format"]},
+    )
+    if not created and deck.draft != doc:
+        deck.draft = doc
+        deck.format_version = doc["format"]
+        deck.revision += 1
+        deck.save()
+    digest = rules.sha256(doc)
+    if deck.published and deck.published.sha256 == digest:
+        return deck.published.number
+    last = deck.versions.order_by("-number").first()
+    version = DeckVersion.objects.create(
+        tenant=tenant,
+        deck=deck,
+        number=(last.number + 1) if last else 1,
+        doc=doc,
+        format_version=doc["format"],
+        sha256=digest,
+    )
+    deck.published = version
+    deck.save(update_fields=["published", "updated_at"])
+    return version.number
+
+
+class Command(BaseCommand):
+    help = "Load (or refresh) the forklift demo course for a tenant."
+
+    def add_arguments(self, parser):
+        parser.add_argument("--tenant", required=True, help="Tenant id (slug)")
+        parser.add_argument(
+            "--au-url",
+            default="",
+            help="The simulator's Forge WebGL build index.html, on its own origin (no query "
+            "string). Without it the Coach Ray lessons are left out.",
+        )
+        parser.add_argument(
+            "--source", default=str(DATA), help="Folder with course.json and media/"
+        )
+        parser.add_argument("--publish", action="store_true", help="Publish the course")
+
+    def handle(self, *args, tenant, au_url, source, publish, **options):
+        root = Path(source)
+        course_data = load_course(root)
+        if au_url and ("?" in au_url or not au_url.startswith(("https://", "http://"))):
+            raise CommandError("--au-url must be an absolute URL with no query string.")
+        try:
+            rules.format_version()
+        except APIException as err:
+            raise CommandError(
+                "forge_deck isn't installed here, so the slide lessons can't be built. "
+                "Build it first (rust/README.md)."
+            ) from err
+        try:
+            questions = parse_questions(course_data["quiz"]["questions"])
+        except (MalformedQuiz, KeyError) as err:
+            raise CommandError(f"The demo quiz is malformed: {err}") from err
+
+        media = root / "media"
+        missing = []
+
+        def media_file(name: str) -> Path | None:
+            path = media / name
+            if path.is_file() and path.suffix.lower() in CONTENT_TYPES:
+                return path
+            missing.append(name)
+            return None
+
+        picture_files = {
+            key: media_file(spec["file"]) for key, spec in course_data["pictures"].items()
+        }
+        clip_files = {
+            slide["id"]: media_file(f"{slide['id']}.mp3")
+            for slides in course_data["decks"].values()
+            for slide in slides
+        }
+        # Optional: a short video clip for a slide, shown in place of its picture.
+        video_files = {
+            slide["id"]: media / f"{slide['id']}.mp4"
+            for slides in course_data["decks"].values()
+            for slide in slides
+            if (media / f"{slide['id']}.mp4").is_file()
+        }
+
+        # The course card's picture: a short recording of the simulator.
+        card_file = media_file(course_data["card"]) if course_data.get("card") else None
+
+        # Files go to the bucket first: slow, and not something to hold a transaction for.
+        with rls.bypass():
+            try:
+                tenant_obj = Tenant.objects.get(pk=tenant)
+            except Tenant.DoesNotExist as err:
+                raise CommandError(f"No tenant with id '{tenant}'.") from err
+            try:
+                pictures = {
+                    key: store_asset(tenant_obj, path).ref
+                    for key, path in picture_files.items()
+                    if path
+                }
+                clips = {
+                    slide_id: store_asset(tenant_obj, path)
+                    for slide_id, path in clip_files.items()
+                    if path
+                }
+                videos = {
+                    slide_id: store_asset(tenant_obj, path)
+                    for slide_id, path in video_files.items()
+                }
+                card = store_asset(tenant_obj, card_file).ref if card_file else ""
+            except storage.StorageUnavailable as err:
+                raise CommandError(f"Asset storage is unavailable: {err.detail}") from err
+
+        with transaction.atomic(), rls.bypass():
+            quiz, _ = Quiz.objects.get_or_create(
+                tenant=tenant_obj, title=course_data["quiz"]["title"]
+            )
+            quiz.questions = questions
+            quiz.pass_threshold = course_data["quiz"]["passThreshold"]
+            quiz.max_attempts = None
+            quiz.save()
+
+            games = {}
+            for key, spec in course_data["games"].items():
+                config = copy.deepcopy(spec["config"])
+                if config.get("imageUrl", "").startswith(PICTURE_REF):
+                    ref = pictures.get(config["imageUrl"].removeprefix(PICTURE_REF))
+                    if not ref:
+                        # The inspection is clicked on its picture: no picture, no lesson.
+                        games[key] = None
+                        continue
+                    config["imageUrl"] = ref
+                errors = card_game_errors(config)
+                if errors:
+                    raise CommandError(f"Activity '{spec['title']}' is invalid: {errors[0]}")
+                game, _ = Game.objects.get_or_create(tenant=tenant_obj, title=spec["title"])
+                game.config = config
+                game.asset_refs = [config["imageUrl"]] if config.get("imageUrl") else []
+                game.save()
+                games[key] = game
+
+            course, _ = Course.objects.get_or_create(
+                tenant=tenant_obj,
+                title=course_data["title"],
+                defaults={"status": PublishStatus.DRAFT},
+            )
+            course.description = course_data["description"]
+            course.summary = course_data.get("summary", "")
+            course.cover_ref = card
+            course.tags = course_data["tags"]
+            if publish:
+                course.status = PublishStatus.PUBLISHED
+            course.save()
+
+            counts = {"lessons": 0, "slides": 0, "skipped": []}
+            for module_order, module_data in enumerate(course_data["modules"], start=1):
+                module, _ = Module.objects.get_or_create(
+                    tenant=tenant_obj, course=course, title=module_data["title"]
+                )
+                module.order = module_order
+                module.save()
+                for order, spec in enumerate(module_data["lessons"], start=1):
+                    kind = spec["type"]
+                    if kind == "unity" and not au_url:
+                        counts["skipped"].append(f"{spec['title']} (no --au-url)")
+                        continue
+                    if kind == "game" and games[spec["game"]] is None:
+                        counts["skipped"].append(f"{spec['title']} (its picture is missing)")
+                        continue
+                    lesson, _ = Lesson.objects.get_or_create(
+                        tenant=tenant_obj,
+                        module=module,
+                        title=spec["title"],
+                        defaults={"content_type": kind},
+                    )
+                    lesson.content_type = kind
+                    lesson.order = order
+                    lesson.estimated_minutes = spec["minutes"]
+                    lesson.framework_tags = spec["tags"]
+                    lesson.xp_reward = spec["xp"]
+                    lesson.external_url = f"{au_url}?run={spec['run']}" if kind == "unity" else ""
+                    lesson.asset_ref = str(games[spec["game"]].pk) if kind == "game" else ""
+                    lesson.quiz = quiz if kind == "quiz" else None
+                    if kind == "slides":
+                        slides = course_data["decks"][spec["deck"]]
+                        lesson.transcript = "\n\n".join(
+                            f"{s['title']}\n{s['narration']['script']}" for s in slides
+                        )
+                    lesson.save()
+                    if kind == "slides":
+                        publish_deck(
+                            tenant_obj,
+                            lesson,
+                            resolve_deck(slides, pictures, course_data.get("videos")),
+                        )
+                        for slide in slides:
+                            clip = clips.get(slide["id"])
+                            if clip:
+                                SlideNarration.objects.update_or_create(
+                                    lesson=lesson,
+                                    slide_id=slide["id"],
+                                    defaults={"tenant": tenant_obj, "asset": clip},
+                                )
+                            video = videos.get(slide["id"])
+                            if video:
+                                SlideClip.objects.update_or_create(
+                                    lesson=lesson,
+                                    slide_id=slide["id"],
+                                    defaults={"tenant": tenant_obj, "asset": video},
+                                )
+                        counts["slides"] += len(slides)
+                    counts["lessons"] += 1
+
+        self.stdout.write(
+            f"'{course.title}' for {tenant}: {counts['lessons']} lessons, "
+            f"{counts['slides']} slides, {len(pictures)} pictures, {len(clips)} narration "
+            f"clips, {len(videos)} videos ({course.status})"
+        )
+        if counts["skipped"]:
+            self.stdout.write(self.style.WARNING("Left out: " + ", ".join(counts["skipped"])))
+        if missing:
+            self.stdout.write(
+                self.style.WARNING(f"Missing from {media}: " + ", ".join(sorted(missing)))
+            )

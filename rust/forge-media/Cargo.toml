@@ -1,0 +1,17 @@
+[package]
+name = "forge-media"
+description = "Upload checks and media processing for Soteria Forge: file type sniffing, picture resizing, thumbnails, and video transcoding driven through ffmpeg."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "gif", "webp"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+wait-timeout = "0.2"
