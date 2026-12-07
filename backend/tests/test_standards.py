@@ -246,7 +246,7 @@ def test_content_routes_are_isolated_and_revocable(setup, settings):
     assert b"token-learner" not in response.content
     assert response["Referrer-Policy"] == "no-referrer"
     csp_sources = response["Content-Security-Policy"].replace(";", " ").split()
-    assert "https://learner.example.test" in csp_sources
+    assert csp_sources.count("https://learner.example.test") >= 1
     response = client.get(f"/launch/{token}/files/index.html")
     assert response.status_code == 200
     assert client.get(f"/launch/{token}/files/upload.zip").status_code == 404
