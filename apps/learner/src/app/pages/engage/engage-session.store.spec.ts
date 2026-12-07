@@ -131,8 +131,8 @@ describe('EngageSessionStore', () => {
     await settle();
     jest.advanceTimersByTime(HEARTBEAT_MS - STATE_POLL_MS);
     // Polls in between are skipped while one is still unanswered; answer what is open.
-    http.match(stateUrl).forEach((request) => request.flush(sessionState({ version: 3 })));
-    expect(http.match(beatUrl)).toHaveLength(1);
+    http.match({ url: stateUrl }).forEach((request) => request.flush(sessionState({ version: 3 })));
+    expect(http.match({ url: beatUrl })).toHaveLength(1);
     await settle();
   });
 
