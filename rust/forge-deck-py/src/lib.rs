@@ -124,6 +124,85 @@ fn voices() -> String {
     forge_deck::voices_json()
 }
 
+/// lesson_normalize(lesson: str) -> str
+///
+/// Parse a Forge Immersive lesson (format 2, or a format 1 deck, upgraded) and return its
+/// canonical format 2 JSON. Raises InvalidDeck.
+#[pyfunction]
+fn lesson_normalize(py: Python<'_>, lesson: &str) -> PyResult<String> {
+    py.detach(|| forge_deck::immersive::normalize_lesson_json(lesson))
+        .map_err(raise)
+}
+
+/// lesson_learner(lesson: str) -> str
+///
+/// The lesson as learners' devices receive it: no hunt targets (nor the elements they
+/// point at), sequence order, question answers, notes or hidden scenes. Raises InvalidDeck.
+#[pyfunction]
+fn lesson_learner(py: Python<'_>, lesson: &str) -> PyResult<String> {
+    py.detach(|| forge_deck::immersive::learner_lesson_json(lesson))
+        .map_err(raise)
+}
+
+/// lesson_apply_ops(lesson: str, ops: str) -> str
+///
+/// Apply a JSON array of edit ops, all or nothing, as JSON `{lesson, changedSceneIds}`.
+/// Raises InvalidDeck naming the op that failed.
+#[pyfunction]
+fn lesson_apply_ops(py: Python<'_>, lesson: &str, ops: &str) -> PyResult<String> {
+    py.detach(|| forge_deck::immersive::apply_ops_json(lesson, ops))
+        .map_err(raise)
+}
+
+/// lesson_plan(lesson: str, scene_id: str, beat_index: int) -> str
+///
+/// What is on screen at one beat, as JSON. Raises InvalidDeck.
+#[pyfunction]
+fn lesson_plan(
+    py: Python<'_>,
+    lesson: &str,
+    scene_id: &str,
+    beat_index: usize,
+) -> PyResult<String> {
+    py.detach(|| forge_deck::immersive::plan_json(lesson, scene_id, beat_index))
+        .map_err(raise)
+}
+
+/// lesson_grade_hunt(lesson: str, kit: str, beat_id: str, taps: str) -> str
+///
+/// Grade a hazard hunt from a JSON array of taps `{x, y}` (thousandths of the scene), as
+/// JSON `{passed, found, missed, wrongTaps, xp}`. Raises InvalidDeck.
+#[pyfunction]
+fn lesson_grade_hunt(
+    py: Python<'_>,
+    lesson: &str,
+    kit: &str,
+    beat_id: &str,
+    taps: &str,
+) -> PyResult<String> {
+    py.detach(|| forge_deck::immersive::grade_hunt_json(lesson, kit, beat_id, taps))
+        .map_err(raise)
+}
+
+/// lesson_check_kits(lesson: str, kits: str) -> str
+///
+/// Anchor and camera problems against a JSON array of kits, as a JSON array of messages
+/// (empty when all resolve). Raises InvalidDeck.
+#[pyfunction]
+fn lesson_check_kits(py: Python<'_>, lesson: &str, kits: &str) -> PyResult<String> {
+    py.detach(|| forge_deck::immersive::check_against_kits_json(lesson, kits))
+        .map_err(raise)
+}
+
+/// kit_normalize(kit: str) -> str
+///
+/// Parse and validate a scene kit and return its canonical JSON. Raises InvalidDeck.
+#[pyfunction]
+fn kit_normalize(py: Python<'_>, kit: &str) -> PyResult<String> {
+    py.detach(|| forge_deck::immersive::normalize_kit_json(kit))
+        .map_err(raise)
+}
+
 #[pymodule(name = "forge_deck")]
 fn forge_deck_module(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(normalize, m)?)?;
@@ -136,6 +215,17 @@ fn forge_deck_module(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(grade_activity, m)?)?;
     m.add_function(wrap_pyfunction!(grade_quiz, m)?)?;
     m.add_function(wrap_pyfunction!(quiz_answer_correct, m)?)?;
+    m.add_function(wrap_pyfunction!(lesson_normalize, m)?)?;
+    m.add_function(wrap_pyfunction!(lesson_learner, m)?)?;
+    m.add_function(wrap_pyfunction!(lesson_apply_ops, m)?)?;
+    m.add_function(wrap_pyfunction!(lesson_plan, m)?)?;
+    m.add_function(wrap_pyfunction!(lesson_grade_hunt, m)?)?;
+    m.add_function(wrap_pyfunction!(lesson_check_kits, m)?)?;
+    m.add_function(wrap_pyfunction!(kit_normalize, m)?)?;
+    m.add(
+        "LESSON_FORMAT_VERSION",
+        forge_deck::immersive::IMMERSIVE_FORMAT,
+    )?;
     m.add("DEFAULT_VOICE", forge_deck::DEFAULT_VOICE)?;
     m.add("FORMAT_VERSION", forge_deck::FORMAT_VERSION)?;
     m.add("InvalidDeck", m.py().get_type::<InvalidDeck>())?;

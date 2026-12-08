@@ -1,0 +1,106 @@
+# Forge Immersive
+
+Forge Immersive is the native side of Soteria Forge: a Mac app that is both the lesson
+studio and the live-class presenter, and an iPhone/iPad app for learners. Both run on the
+Forge API. Claude builds the same lessons through the Forge MCP.
+
+Plan (2026-12-08): the "Forge Immersive plan" doc. This file documents what is built.
+
+| Phase | Status |
+| ----- | ------ |
+| 1. Lesson format 2 in Rust (`rust/forge-deck/src/immersive`) | Built |
+| 0. Apple workspace, ForgeKit, Swift bindings, macOS CI | Next |
+| 2. Demo slice (Mac presenter, iPads follow) | Not started |
+
+## Lesson format 2
+
+One crate, `forge-deck`, owns the format. It runs on the server (`forge-deck-py`), in the
+browser (`forge-deck-wasm`) and, from phase 0, in the Swift apps. Lessons are never
+placed by pixel: elements name **anchors** and beats name **camera framings**, both
+defined once in a **scene kit**.
+
+```
+Lesson { format: 2, scenes: [Scene] }
+Scene  { id, title, stage, panel?, elements[], beats[], next[], notes, hidden, transition }
+Stage  = flat { background? }                       today's slides
+       | layered   { kitRef, ambience?, mood }      2.5D depth layers, parallax
+       | panorama  { kitRef, ambience?, mood }      360 photo
+       | video     { kitRef, ambience?, mood }      looping clip
+Element = hotspot { id, anchor, label, detail } | label { id, anchor, text }
+        | callout { id, anchor, tone, text }
+Beat   { id, camera?, move, show[], hide[], emphasis, narration?, interaction?,
+         reveal?, autoAdvanceS? }
+Interaction = hunt { prompt, targets[], decoys[], timeLimitS?, xp }
+            | sequence { prompt, steps[{id, text}], timeLimitS?, xp }
+            | inspect { prompt, hotspots[], xp }
+            | vote { prompt, options[{id, text}], timeLimitS? }
+NextRule { when: { beat, result: passed | missed | <vote option id> }, goto: sceneId }
+```
+
+The panel holds ordinary format 1 blocks (text, bullets, picture, video, callout, check,
+game, acknowledge, question), with the same rules. A format 1 deck parses as a lesson:
+each slide becomes a flat scene with a full-size panel and one beat.
+
+Ids share one space across the lesson (scenes, beats, elements, panel blocks, steps), so
+edits and the live pointer can address anything by id.
+
+Example: `rust/forge-deck/tests/fixtures/immersive/forklift-preop.lesson.json` on the kit
+`forklift-bay.kit.json` in the same folder.
+
+### Scene kits
+
+A kit has a slug (`kit:<slug>`), a kind (`layered`, `panorama`, `video`), its layers
+(uploaded pictures or a clip, each with a depth from 0 = far to 1000 = near), named
+anchors (a region) and named cameras (a centre and a zoom, 1000 = whole scene). Every
+anchor and camera has a plain description, so Claude can choose by name without seeing the
+picture. Coordinates are thousandths of the canvas (0 to 1000); panorama `x` wraps.
+`wide` always exists. `check_against_kits` lists anchors and cameras a lesson uses that
+its kit lacks.
+
+### What learners receive
+
+`learner_lesson` takes out everything that is an answer: hunt targets **and the elements
+they point at** (an element's anchor would show where the hazard is), sequence order (steps
+come in a fixed shuffle), question answers and explanations, presenter notes, hidden
+scenes. The copy is still a valid lesson. At reveal the server sends the hidden elements.
+
+### Grading (server side)
+
+- `grade_hunt`: taps are `{x, y}` in thousandths. A tap counts within the target anchor's
+  region plus 30 thousandths. A pass is every target found with no more wrong taps than
+  targets; XP drops by a share for each miss or extra wrong tap. At most 60 taps.
+- `grade_sequence`: every step once; passed when all are in place.
+- `grade_inspect`: passed when every listed hotspot was opened.
+
+### Edit operations
+
+The Mac studio and Claude edit through one API, `apply_ops(lesson, ops)`: `add_scene`,
+`update_scene`, `remove_scene`, `move_scene`, `add_element`, `update_element`,
+`remove_element`, `add_beat`, `update_beat`, `remove_beat`, `move_beat`. A list is all or
+nothing; the error names the failing edit (`Edit 2: no beat "ghost".`). Removing an
+element, beat or scene also removes what pointed at it (shows, hunt targets, reveals,
+branches). The result lists the scenes that changed, which the server will use to decide
+whether edits based on an older revision can be applied on top (phase 4).
+
+### Beat plans
+
+`plan(lesson, sceneId, beatIndex)` is what is on screen: the stage, the camera to end on
+(cameras carry over between beats; `wide` to start), the visible elements (shows and hides
+accumulate through the scene), the elements to emphasize, narration, the interaction,
+the panel, and `listFallback` (the visible elements as text for screen readers and the
+list form). Renderers draw plans and nothing else; animation between plans is theirs.
+
+### Bindings
+
+| Python (`forge_deck`) | WebAssembly | Rust |
+| --- | --- | --- |
+| `lesson_normalize` | `lessonNormalize` | `normalize_lesson_json` |
+| `lesson_learner` | `lessonLearner` | `learner_lesson_json` |
+| `lesson_apply_ops` | `lessonApplyOps` | `apply_ops_json` |
+| `lesson_plan` | `lessonPlan` | `plan_json` |
+| `lesson_grade_hunt` | (server only) | `grade_hunt_json` |
+| `lesson_check_kits` | `lessonCheckKits` | `check_against_kits_json` |
+| `kit_normalize` | `kitNormalize` | `normalize_kit_json` |
+
+These ship in the next `rust-wheels` release with the rest of `forge_deck`; nothing on the
+server calls them yet.
