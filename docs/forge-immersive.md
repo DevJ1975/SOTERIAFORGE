@@ -6,11 +6,11 @@ Forge API. Claude builds the same lessons through the Forge MCP.
 
 Plan (2026-12-08): the "Forge Immersive plan" doc. This file documents what is built.
 
-| Phase | Status |
-| ----- | ------ |
-| 1. Lesson format 2 in Rust (`rust/forge-deck/src/immersive`) | Built |
+| Phase                                                             | Status                           |
+| ----------------------------------------------------------------- | -------------------------------- |
+| 1. Lesson format 2 in Rust (`rust/forge-deck/src/immersive`)      | Built                            |
 | 0. Apple workspace, ForgeKit, Swift bindings, macOS CI (`apple/`) | Built; first compile is macOS CI |
-| 2. Demo slice (Mac presenter, iPads follow) | Not started |
+| 2. Demo slice (Mac presenter, iPads follow)                       | Not started                      |
 
 ## Lesson format 2
 
@@ -92,15 +92,15 @@ list form). Renderers draw plans and nothing else; animation between plans is th
 
 ### Bindings
 
-| Python (`forge_deck`) | WebAssembly | Rust |
-| --- | --- | --- |
-| `lesson_normalize` | `lessonNormalize` | `normalize_lesson_json` |
-| `lesson_learner` | `lessonLearner` | `learner_lesson_json` |
-| `lesson_apply_ops` | `lessonApplyOps` | `apply_ops_json` |
-| `lesson_plan` | `lessonPlan` | `plan_json` |
-| `lesson_grade_hunt` | (server only) | `grade_hunt_json` |
-| `lesson_check_kits` | `lessonCheckKits` | `check_against_kits_json` |
-| `kit_normalize` | `kitNormalize` | `normalize_kit_json` |
+| Python (`forge_deck`) | WebAssembly       | Rust                      |
+| --------------------- | ----------------- | ------------------------- |
+| `lesson_normalize`    | `lessonNormalize` | `normalize_lesson_json`   |
+| `lesson_learner`      | `lessonLearner`   | `learner_lesson_json`     |
+| `lesson_apply_ops`    | `lessonApplyOps`  | `apply_ops_json`          |
+| `lesson_plan`         | `lessonPlan`      | `plan_json`               |
+| `lesson_grade_hunt`   | (server only)     | `grade_hunt_json`         |
+| `lesson_check_kits`   | `lessonCheckKits` | `check_against_kits_json` |
+| `kit_normalize`       | `kitNormalize`    | `normalize_kit_json`      |
 
 These ship in the next `rust-wheels` release with the rest of `forge_deck`; nothing on the
 server calls them yet.

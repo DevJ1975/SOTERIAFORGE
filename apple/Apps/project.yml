@@ -6,15 +6,15 @@ name: ForgeImmersive
 options:
   bundleIdPrefix: com.soteriaforge
   deploymentTarget:
-    iOS: "17.0"
-    macOS: "14.0"
+    iOS: '17.0'
+    macOS: '14.0'
   createIntermediateGroups: true
 settings:
   base:
-    SWIFT_VERSION: "6.0"
-    MARKETING_VERSION: "0.1.0"
-    CURRENT_PROJECT_VERSION: "1"
-    DEVELOPMENT_TEAM: ""          # set to the Apple team id once the org account exists
+    SWIFT_VERSION: '6.0'
+    MARKETING_VERSION: '0.1.0'
+    CURRENT_PROJECT_VERSION: '1'
+    DEVELOPMENT_TEAM: '' # set to the Apple team id once the org account exists
 packages:
   ForgeKit:
     path: ../ForgeKit
@@ -80,4 +80,4 @@ targets:
       base:
         # Same id as the App Store listing planned for the learner app.
         PRODUCT_BUNDLE_IDENTIFIER: com.soteriaforge.learner
-        TARGETED_DEVICE_FAMILY: "1,2"
+        TARGETED_DEVICE_FAMILY: '1,2'

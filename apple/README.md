@@ -2,12 +2,12 @@
 
 Native Swift apps on the Forge API (plan and format: `docs/forge-immersive.md`).
 
-| Path | What |
-| --- | --- |
-| `ForgeKit/` | Swift package both apps share: `ForgeCore` (the Rust core: lessons, plans, edit ops, grading, sync), `ForgeAPI` (API client: bearer, `X-Forge-Tenant`, refresh on 401), `ForgeAuth` (Keychain tokens; staff email + password + MFA; learner email code; shared-iPad username + PIN) |
-| `Apps/project.yml` | XcodeGen spec for **ForgeImmersiveMac** (studio and presenter, macOS 14+) and **ForgeImmersive** (learner, iOS / iPadOS 17+, bundle `com.soteriaforge.learner`) |
-| `../rust/forge-apple/` | UniFFI bindings of `forge-deck` and `forge-sync` |
-| `../scripts/build-apple-xcframework.sh` | Builds `ForgeCoreFFI.xcframework` and the generated Swift bindings |
+| Path                                    | What                                                                                                                                                                                                                                                                                |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ForgeKit/`                             | Swift package both apps share: `ForgeCore` (the Rust core: lessons, plans, edit ops, grading, sync), `ForgeAPI` (API client: bearer, `X-Forge-Tenant`, refresh on 401), `ForgeAuth` (Keychain tokens; staff email + password + MFA; learner email code; shared-iPad username + PIN) |
+| `Apps/project.yml`                      | XcodeGen spec for **ForgeImmersiveMac** (studio and presenter, macOS 14+) and **ForgeImmersive** (learner, iOS / iPadOS 17+, bundle `com.soteriaforge.learner`)                                                                                                                     |
+| `../rust/forge-apple/`                  | UniFFI bindings of `forge-deck` and `forge-sync`                                                                                                                                                                                                                                    |
+| `../scripts/build-apple-xcframework.sh` | Builds `ForgeCoreFFI.xcframework` and the generated Swift bindings                                                                                                                                                                                                                  |
 
 ## Build on a Mac
 

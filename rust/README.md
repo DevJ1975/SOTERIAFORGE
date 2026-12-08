@@ -55,7 +55,6 @@ Build the Python module for local tests:
 then `uv pip install` the wheel. Without it the builder API answers 503 and its tests
 are skipped. Like `forge_sim`, it is not in the API image yet.
 
-
 **Forge Immersive lessons (format 2)** live in `forge-deck/src/immersive`: scenes,
 beats, scene kits, hunts/sequences/inspections/votes, the edit ops and the beat plan.
 See `docs/forge-immersive.md`; tests in `forge-deck/tests/immersive.rs`.
