@@ -12,6 +12,7 @@ targets, answers or presenter notes.
 """
 
 import json
+import logging
 
 from rest_framework.exceptions import ValidationError
 
@@ -19,6 +20,8 @@ from apps.builder import deck as rules
 from apps.builder.models import Deck, DeckVersion
 
 from .models import Session
+
+logger = logging.getLogger(__name__)
 
 
 def published_version(tenant, lesson_id) -> DeckVersion:
@@ -40,7 +43,12 @@ def _call(name: str, doc: dict) -> dict:
     try:
         return json.loads(getattr(module, name)(json.dumps(doc)))
     except module.InvalidDeck as exc:
-        raise ValidationError({"lesson": [str(exc)]}) from exc
+        # A published deck passed these rules when it was published; if it no longer
+        # does, say so without echoing the rule text, and log the detail.
+        logger.warning("Published deck can't be played live: %s", exc)
+        raise ValidationError(
+            {"lesson": ["This lesson can't be played live. Republish it and try again."]}
+        ) from None
 
 
 def full_lesson(version: DeckVersion) -> dict:
