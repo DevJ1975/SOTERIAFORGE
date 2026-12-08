@@ -136,3 +136,20 @@ holds no worker thread or database connection. An event carries only the session
 Demo data: `python manage.py seed_immersive_demo --tenant <id> --author <staff email>`
 loads the forklift pre-op lesson (`backend/data/immersive_demo`, a copy of the Rust
 fixture that CI checks) and a classroom.
+
+## Phase 2 apps
+
+- **ForgeKit** adds `ForgeLive` (live-session API, the SSE event stream with a polling
+  fallback, `LiveSession`) and `ForgeStage` (the SwiftUI scene renderer, `StageView`,
+  and the bundled forklift bay kit; CI checks it matches the Rust fixture).
+- **Mac presenter**: pick a classroom and lesson, start the class. The instructor window
+  shows what the big screen shows, the next beat, the lesson outline, notes, the join
+  code and the controls: Right / Space / Page Down next, Left / Page Up back (clickers
+  send Page Up and Page Down), B black screen, F freeze, J join code, and the device
+  mode (follow me, explore, eyes up). The student view window moves itself to the
+  external display (HDMI or AirPlay) in full screen, and back when displays change.
+- **iPad / iPhone**: join by typing the code or scanning the QR code (VisionKit; the
+  Camera app works too, through the `forgeimmersive://join` link), then follow the
+  presenter, explore in free mode, or dim when the presenter asks for eyes up.
+
+Kit art is not in yet: stages draw a mood-lit backdrop with the kit's anchors outlined.

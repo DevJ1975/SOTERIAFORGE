@@ -13,6 +13,7 @@ from rest_framework.views import APIView
 from apps.accounts.models import Member
 from apps.accounts.permissions import TENANT_STAFF, HasTenantRole, IsActiveMember
 from apps.audit.models import record
+from apps.builder.models import Deck
 from apps.gamification.awards import award_xp
 from apps.gamification.models import Cohort, CrewMembership, XpSource
 
@@ -41,6 +42,7 @@ from .serializers import (
     JoinCodeAnswerSerializer,
     JoinCodeSerializer,
     JoinSerializer,
+    LiveLessonSerializer,
     ModerateSerializer,
     PointerSerializer,
     RespondSerializer,
@@ -307,6 +309,30 @@ class PointerView(HostView):
             )
             sessions.bump(session)
         return state_of(request, session)
+
+
+class LiveLessonsView(HostView):
+    """The tenant's lessons with a published deck: what a live session can follow."""
+
+    @extend_schema(responses=LiveLessonSerializer(many=True))
+    def get(self, request):
+        decks = (
+            Deck.objects.filter(tenant=tenant_of(request), published__isnull=False)
+            .select_related("published", "lesson__module__course")
+            .order_by("lesson__module__course__title", "lesson__title")
+        )
+        return private(
+            [
+                {
+                    "lessonId": str(deck.lesson_id),
+                    "title": deck.lesson.title,
+                    "courseTitle": deck.lesson.module.course.title,
+                    "deckVersion": deck.published.number,
+                    "format": deck.published.format_version,
+                }
+                for deck in decks
+            ]
+        )
 
 
 class SessionLessonView(APIView):

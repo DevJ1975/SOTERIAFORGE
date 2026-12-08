@@ -26,8 +26,6 @@ targets:
     sources:
       - Shared
       - Mac
-      - path: ../ForgeKit/Tests/ForgeCoreTests/Fixtures
-        buildPhase: resources
     dependencies:
       - package: ForgeKit
         product: ForgeCore
@@ -35,6 +33,10 @@ targets:
         product: ForgeAPI
       - package: ForgeKit
         product: ForgeAuth
+      - package: ForgeKit
+        product: ForgeLive
+      - package: ForgeKit
+        product: ForgeStage
     info:
       path: Mac/Info.plist
       properties:
@@ -55,8 +57,6 @@ targets:
     sources:
       - Shared
       - iOS
-      - path: ../ForgeKit/Tests/ForgeCoreTests/Fixtures
-        buildPhase: resources
     dependencies:
       - package: ForgeKit
         product: ForgeCore
@@ -64,11 +64,20 @@ targets:
         product: ForgeAPI
       - package: ForgeKit
         product: ForgeAuth
+      - package: ForgeKit
+        product: ForgeLive
+      - package: ForgeKit
+        product: ForgeStage
     info:
       path: iOS/Info.plist
       properties:
         CFBundleDisplayName: Forge Immersive
         UILaunchScreen: {}
+        NSCameraUsageDescription: Scan the join code on the big screen to join your class.
+        CFBundleURLTypes:
+          - CFBundleURLName: com.soteriaforge.learner.join
+            CFBundleURLSchemes:
+              - forgeimmersive
         UISupportedInterfaceOrientations~ipad:
           - UIInterfaceOrientationPortrait
           - UIInterfaceOrientationPortraitUpsideDown

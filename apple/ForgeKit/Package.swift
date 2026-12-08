@@ -11,6 +11,8 @@ let package = Package(
         .library(name: "ForgeCore", targets: ["ForgeCore"]),
         .library(name: "ForgeAPI", targets: ["ForgeAPI"]),
         .library(name: "ForgeAuth", targets: ["ForgeAuth"]),
+        .library(name: "ForgeLive", targets: ["ForgeLive"]),
+        .library(name: "ForgeStage", targets: ["ForgeStage"]),
     ],
     targets: [
         // forge-deck and forge-sync (Rust), built by the script into an XCFramework.
@@ -19,12 +21,17 @@ let package = Package(
         .target(name: "ForgeCore", dependencies: ["ForgeCoreFFI"]),
         .target(name: "ForgeAPI"),
         .target(name: "ForgeAuth", dependencies: ["ForgeAPI"]),
+        // Live sessions: join codes, the pointer, server-sent events.
+        .target(name: "ForgeLive", dependencies: ["ForgeAPI", "ForgeCore"]),
+        // The SwiftUI scene renderer both apps draw lessons with.
+        .target(name: "ForgeStage", dependencies: ["ForgeCore"], resources: [.copy("Kits")]),
         .testTarget(
             name: "ForgeCoreTests",
             dependencies: ["ForgeCore"],
             resources: [.copy("Fixtures")]
         ),
         .testTarget(name: "ForgeAPITests", dependencies: ["ForgeAPI", "ForgeAuth"]),
+        .testTarget(name: "ForgeLiveTests", dependencies: ["ForgeLive", "ForgeStage", "ForgeCore"]),
     ],
     swiftLanguageModes: [.v6]
 )

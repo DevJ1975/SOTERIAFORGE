@@ -99,6 +99,14 @@ class SessionLessonSerializer(serializers.Serializer):
     lesson = serializers.DictField()
 
 
+class LiveLessonSerializer(serializers.Serializer):
+    lessonId = serializers.UUIDField()
+    title = serializers.CharField()
+    courseTitle = serializers.CharField()
+    deckVersion = serializers.IntegerField()
+    format = serializers.IntegerField()
+
+
 class EventsTicketSerializer(serializers.Serializer):
     ticket = serializers.CharField()
     path = serializers.CharField()

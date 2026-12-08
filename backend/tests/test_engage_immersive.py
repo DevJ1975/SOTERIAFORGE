@@ -161,6 +161,20 @@ def test_another_tenants_lesson_is_refused(world, acme):
     assert response.status_code == 400
 
 
+def test_hosts_list_the_lessons_a_session_can_follow(world):
+    rows = as_("teacher").get(f"{API}/lessons").json()
+    assert rows == [
+        {
+            "lessonId": str(world["lesson"].pk),
+            "title": "Forklift pre-op",
+            "courseTitle": world["lesson"].module.course.title,
+            "deckVersion": 1,
+            "format": 2,
+        }
+    ]
+    assert as_("ann").get(f"{API}/lessons").status_code == 403
+
+
 # --- The lesson devices download ----------------------------------------------------
 def test_hosts_get_the_full_lesson_and_learners_the_learner_copy(world):
     sid = start_lesson(world)["id"]

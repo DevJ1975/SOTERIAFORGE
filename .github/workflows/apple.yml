@@ -42,6 +42,7 @@ jobs:
         run: |
           diff -r rust/forge-deck/tests/fixtures/immersive apple/ForgeKit/Tests/ForgeCoreTests/Fixtures
           diff -r rust/forge-deck/tests/fixtures/immersive backend/data/immersive_demo
+          diff rust/forge-deck/tests/fixtures/immersive/forklift-bay.kit.json apple/ForgeKit/Sources/ForgeStage/Kits/forklift-bay.kit.json
       - name: Build the Rust core (XCFramework + Swift bindings)
         run: scripts/build-apple-xcframework.sh
       - name: ForgeKit tests (macOS)

@@ -1,33 +1,35 @@
 import SwiftUI
+import ForgeLive
 
-/// The iPhone and iPad learner app. Phase 0: work-email sign-in and the core check.
-/// Shared-iPad PIN sign-in and live classes come in phases 2 and 5.
+/// The iPhone and iPad learner app: work-email sign-in, then join a live class by its
+/// code or QR and follow it. Shared-iPad PIN sign-in comes in phase 5.
 @main
 struct ForgeImmersiveApp: App {
     @State private var model = AppModel()
+    @State private var pendingLink: URL?
 
     var body: some Scene {
         WindowGroup {
-            LearnerRootView()
+            LearnerRootView(pendingLink: $pendingLink)
                 .environment(model)
                 .task { await model.restore() }
+                .onOpenURL { url in
+                    if url.scheme == JoinLink.scheme { pendingLink = url }
+                }
         }
     }
 }
 
 struct LearnerRootView: View {
     @Environment(AppModel.self) private var model
+    @Binding var pendingLink: URL?
     @State private var email = ""
     @State private var code = ""
 
     var body: some View {
         switch model.state {
         case .signedIn(let me):
-            SignedInView(
-                name: me.member.displayName ?? "Signed in",
-                role: me.member.role,
-                organization: me.tenant?.name ?? ""
-            )
+            LearnerHomeView(me: me, pendingLink: $pendingLink)
         case .codeSent(let sentTo):
             Form {
                 Text("We emailed a 6-digit code to \(sentTo).")

@@ -92,6 +92,16 @@ public actor APIClient {
         return try JSONDecoder().decode(type, from: data)
     }
 
+    /// Send a request and return the raw answer body.
+    public func data(_ endpoint: Endpoint) async throws -> Data {
+        try await sendRaw(endpoint)
+    }
+
+    /// An absolute URL for a path the API returned (e.g. `/api/engage/events?ticket=...`).
+    public func absoluteURL(_ path: String) -> URL? {
+        URL(string: path, relativeTo: baseURL)?.absoluteURL
+    }
+
     /// Send a request whose answer is not needed (204, 202).
     public func sendIgnoringBody(_ endpoint: Endpoint) async throws {
         _ = try await sendRaw(endpoint)

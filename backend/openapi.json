@@ -3462,6 +3462,35 @@
                 }
             }
         },
+        "/api/engage/lessons": {
+            "get": {
+                "operationId": "engage_lessons_list",
+                "description": "The tenant's lessons with a published deck: what a live session can follow.",
+                "tags": [
+                    "engage"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/LiveLesson"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/engage/sessions/{session_id}/activities": {
             "post": {
                 "operationId": "engage_sessions_activities_create",
@@ -14064,6 +14093,34 @@
                 "required": [
                     "durationMinutes",
                     "startsAt",
+                    "title"
+                ]
+            },
+            "LiveLesson": {
+                "type": "object",
+                "properties": {
+                    "lessonId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "courseTitle": {
+                        "type": "string"
+                    },
+                    "deckVersion": {
+                        "type": "integer"
+                    },
+                    "format": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "courseTitle",
+                    "deckVersion",
+                    "format",
+                    "lessonId",
                     "title"
                 ]
             },

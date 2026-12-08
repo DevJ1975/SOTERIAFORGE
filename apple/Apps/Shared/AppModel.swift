@@ -2,6 +2,7 @@ import Foundation
 import Observation
 import ForgeAPI
 import ForgeAuth
+import ForgeLive
 
 /// What both apps hold: the API, sign-in, and who is signed in.
 @MainActor
@@ -26,6 +27,14 @@ final class AppModel {
         let store = KeychainTokenStore()
         auth = Auth(api: APIClient(baseURL: base, store: store), store: store)
     }
+
+    var me: Me? {
+        if case .signedIn(let me) = state { return me }
+        return nil
+    }
+
+    /// The Engage endpoints, on the signed-in client.
+    var live: LiveAPI { LiveAPI(client: auth.api) }
 
     func restore() async {
         await run { self.state = .signedIn(try await self.auth.me()) }

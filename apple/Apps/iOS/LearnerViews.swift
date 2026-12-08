@@ -1,0 +1,286 @@
+import SwiftUI
+import ForgeAPI
+import ForgeCore
+import ForgeLive
+import ForgeStage
+import VisionKit
+
+/// Signed in on an iPad or iPhone: join the class on the big screen, then follow it.
+struct LearnerHomeView: View {
+    @Environment(AppModel.self) private var app
+    let me: Me
+    /// A join link the app was opened with (a scanned QR code from the Camera app).
+    @Binding var pendingLink: URL?
+
+    @State private var code = ""
+    @State private var scanning = false
+    @State private var joining = false
+    @State private var error: String?
+    @State private var session: LiveSession?
+
+    var body: some View {
+        NavigationStack {
+            Group {
+                if let session {
+                    FollowView(session: session) { leave() }
+                } else {
+                    joinForm
+                }
+            }
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Menu {
+                        Text(me.tenant?.name ?? "")
+                        Button("Sign out") {
+                            leave()
+                            Task { await app.signOut() }
+                        }
+                    } label: {
+                        Label(me.member.displayName ?? "Account", systemImage: "person.crop.circle")
+                    }
+                }
+            }
+        }
+        .onChange(of: pendingLink, initial: true) { _, link in
+            guard let link else { return }
+            pendingLink = nil
+            join(link.absoluteString)
+        }
+    }
+
+    private var joinForm: some View {
+        VStack(spacing: 24) {
+            Spacer()
+            Image(systemName: "rectangle.on.rectangle.angled").font(.system(size: 54))
+            Text("Join your class").font(.largeTitle.bold())
+            Text("Type the code on the big screen, or scan its QR code.")
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+            TextField("ABC 123", text: $code)
+                .font(.system(size: 34, weight: .bold, design: .monospaced))
+                .multilineTextAlignment(.center)
+                .textInputAutocapitalization(.characters)
+                .autocorrectionDisabled()
+                .padding()
+                .background(.quaternary, in: RoundedRectangle(cornerRadius: 12))
+                .frame(maxWidth: 320)
+                .onSubmit { join(code) }
+            HStack(spacing: 16) {
+                Button("Join") { join(code) }
+                    .buttonStyle(.borderedProminent)
+                    .disabled(joining || code.filter { $0.isLetter || $0.isNumber }.count < 6)
+                if QRScanner.isAvailable {
+                    Button { scanning = true } label: { Label("Scan", systemImage: "qrcode.viewfinder") }
+                        .buttonStyle(.bordered)
+                }
+            }
+            .controlSize(.large)
+            if joining { ProgressView() }
+            if let error { Text(error).foregroundStyle(.red).multilineTextAlignment(.center) }
+            Spacer()
+        }
+        .padding(32)
+        .sheet(isPresented: $scanning) {
+            QRScanner { text in
+                scanning = false
+                join(text)
+            }
+            .ignoresSafeArea()
+        }
+    }
+
+    private func join(_ text: String) {
+        guard let link = JoinLink.parse(text) else {
+            error = "That isn't a Forge Immersive join code."
+            return
+        }
+        if let tenant = link.tenant, let mine = me.tenant?.id, tenant != mine {
+            error = "That code is for another organization's class."
+            return
+        }
+        joining = true
+        error = nil
+        Task {
+            defer { joining = false }
+            do {
+                let answer = try await app.live.join(code: link.code)
+                let live = LiveSession(sessionId: answer.sessionId, api: app.live)
+                await live.start()
+                if let problem = live.error {
+                    error = problem
+                } else {
+                    code = ""
+                    session = live
+                }
+            } catch {
+                self.error = error.localizedDescription
+            }
+        }
+    }
+
+    private func leave() {
+        session?.stop()
+        session = nil
+    }
+}
+
+/// Following a live class on a device. In `follow` mode the device shows the
+/// presenter's beat; in `free` mode the learner steps through the lesson on their own;
+/// in `eyesUp` the screen dims and points at the big screen.
+struct FollowView: View {
+    let session: LiveSession
+    let onLeave: () -> Void
+
+    /// Free mode only: where this learner is.
+    @State private var own: (scene: String, beat: Int)?
+
+    var body: some View {
+        VStack(spacing: 0) {
+            header
+            ZStack {
+                if let plan = shownPlan {
+                    StageView(plan: plan, audience: .device)
+                        .padding(8)
+                } else if session.ended {
+                    message("Class ended", "Thanks for taking part.", "checkmark.circle")
+                } else if session.pointer == nil {
+                    message("You're in", "The presenter hasn't started a lesson in this class.", "person.3")
+                } else {
+                    ProgressView("Getting the lesson…")
+                }
+                if mode == .eyesUp && !session.ended {
+                    eyesUp
+                }
+            }
+            if mode == .free && !session.ended { freeControls }
+        }
+        .navigationTitle(session.state?.title ?? "Class")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarLeading) {
+                Button("Leave", action: onLeave)
+            }
+        }
+        .onChange(of: mode) { _, next in
+            if next != .free { own = nil }
+        }
+        .animation(.easeInOut(duration: 0.35), value: mode)
+    }
+
+    private var mode: FollowMode { session.pointer?.followMode ?? .follow }
+
+    private var shownPlan: BeatPlan? {
+        if mode == .free, let own { return session.previewPlan(scene: own.scene, beat: own.beat) }
+        return session.plan
+    }
+
+    private var header: some View {
+        HStack {
+            if let plan = shownPlan {
+                Text(plan.sceneTitle).font(.headline)
+                Text("\(plan.beatIndex + 1) / \(plan.beatCount)").foregroundStyle(.secondary)
+            }
+            Spacer()
+            Label(session.streaming ? "Live" : "Reconnecting", systemImage: session.streaming ? "dot.radiowaves.left.and.right" : "wifi.exclamationmark")
+                .font(.caption)
+                .foregroundStyle(session.streaming ? .green : .orange)
+        }
+        .padding(.horizontal)
+        .padding(.vertical, 8)
+    }
+
+    private var freeControls: some View {
+        HStack {
+            Button { step(back: true) } label: { Label("Back", systemImage: "chevron.left") }
+            Spacer()
+            Button("Back to the class") { own = nil }
+                .disabled(own == nil)
+            Spacer()
+            Button { step(back: false) } label: { Label("Next", systemImage: "chevron.right") }
+        }
+        .padding()
+        .background(.bar)
+    }
+
+    private func step(back: Bool) {
+        guard let outline = session.outline, let pointer = session.pointer else { return }
+        let from = own ?? (scene: pointer.sceneId, beat: pointer.beatIndex)
+        let to = back ? outline.before(scene: from.scene, beat: from.beat) : outline.after(scene: from.scene, beat: from.beat)
+        if let to { own = to }
+    }
+
+    private var eyesUp: some View {
+        ZStack {
+            Rectangle().fill(.ultraThinMaterial)
+            Color.black.opacity(0.55)
+            VStack(spacing: 14) {
+                Image(systemName: "arrow.up.circle").font(.system(size: 64))
+                Text("Eyes on the big screen").font(.largeTitle.bold())
+            }
+            .foregroundStyle(.white)
+        }
+        .transition(.opacity)
+    }
+
+    private func message(_ title: String, _ detail: String, _ symbol: String) -> some View {
+        VStack(spacing: 12) {
+            Image(systemName: symbol).font(.system(size: 48))
+            Text(title).font(.title.bold())
+            Text(detail).foregroundStyle(.secondary).multilineTextAlignment(.center)
+        }
+        .padding()
+    }
+}
+
+/// The camera QR scanner (VisionKit). Not available in the simulator or on devices
+/// without a camera, where only typing the code is offered.
+@MainActor
+struct QRScanner: UIViewControllerRepresentable {
+    let found: (String) -> Void
+
+    static var isAvailable: Bool {
+        DataScannerViewController.isSupported && DataScannerViewController.isAvailable
+    }
+
+    func makeUIViewController(context: Context) -> DataScannerViewController {
+        let scanner = DataScannerViewController(
+            recognizedDataTypes: [.barcode(symbologies: [.qr])],
+            qualityLevel: .balanced,
+            recognizesMultipleItems: false,
+            isHighFrameRateTrackingEnabled: false,
+            isHighlightingEnabled: true
+        )
+        scanner.delegate = context.coordinator
+        return scanner
+    }
+
+    func updateUIViewController(_ scanner: DataScannerViewController, context: Context) {
+        if !scanner.isScanning {
+            try? scanner.startScanning()
+        }
+    }
+
+    func makeCoordinator() -> Coordinator { Coordinator(found: found) }
+
+    @MainActor
+    final class Coordinator: NSObject, DataScannerViewControllerDelegate {
+        let found: (String) -> Void
+        private var done = false
+
+        init(found: @escaping (String) -> Void) {
+            self.found = found
+        }
+
+        func dataScanner(_ dataScanner: DataScannerViewController, didAdd addedItems: [RecognizedItem], allItems: [RecognizedItem]) {
+            guard !done else { return }
+            for item in addedItems {
+                if case .barcode(let code) = item, let text = code.payloadStringValue {
+                    done = true
+                    dataScanner.stopScanning()
+                    found(text)
+                    return
+                }
+            }
+        }
+    }
+}

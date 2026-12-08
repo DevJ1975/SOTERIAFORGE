@@ -11,6 +11,7 @@ urlpatterns = [
     ),
     path("classrooms/<uuid:classroom_id>/sessions", views.SessionStartView.as_view()),
     path("join", views.JoinCodeView.as_view(), name="join-code"),
+    path("lessons", views.LiveLessonsView.as_view(), name="live-lessons"),
     path("sessions/<uuid:session_id>/state", views.SessionStateView.as_view()),
     path("sessions/<uuid:session_id>/pointer", views.PointerView.as_view()),
     path("sessions/<uuid:session_id>/lesson", views.SessionLessonView.as_view()),

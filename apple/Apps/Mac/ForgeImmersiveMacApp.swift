@@ -1,18 +1,26 @@
 import SwiftUI
 
-/// The Mac app: studio and presenter. Phase 0: staff sign-in and the core check.
-/// Phase 2 adds the instructor window and the student view for the TV or projector.
+/// The Mac app: presenter (and, from phase 6, studio). Two windows: the instructor view
+/// on the Mac, and the student view, which goes to the TV or projector (HDMI or AirPlay).
 @main
 struct ForgeImmersiveMacApp: App {
     @State private var model = AppModel()
+    @State private var presenter = PresenterModel()
 
     var body: some Scene {
         WindowGroup("Forge Immersive") {
             StaffRootView()
                 .environment(model)
-                .frame(minWidth: 720, minHeight: 480)
+                .environment(presenter)
+                .frame(minWidth: 980, minHeight: 620)
                 .task { await model.restore() }
         }
+        Window(StudentScreen.title, id: StudentScreen.windowId) {
+            StudentScreenView(tenant: model.me?.tenant?.id)
+                .environment(presenter)
+                .frame(minWidth: 640, minHeight: 360)
+        }
+        .defaultSize(width: 1280, height: 720)
     }
 }
 
@@ -26,11 +34,7 @@ struct StaffRootView: View {
     var body: some View {
         switch model.state {
         case .signedIn(let me):
-            SignedInView(
-                name: me.member.displayName ?? me.member.email ?? "Signed in",
-                role: me.member.role,
-                organization: me.tenant?.name ?? "Platform"
-            )
+            PresenterRootView(me: me)
         case .needsMFA(let challenge):
             Form {
                 Text("Enter the code from your authenticator app.")
