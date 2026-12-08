@@ -9,7 +9,7 @@ Plan (2026-12-08): the "Forge Immersive plan" doc. This file documents what is b
 | Phase | Status |
 | ----- | ------ |
 | 1. Lesson format 2 in Rust (`rust/forge-deck/src/immersive`) | Built |
-| 0. Apple workspace, ForgeKit, Swift bindings, macOS CI | Next |
+| 0. Apple workspace, ForgeKit, Swift bindings, macOS CI (`apple/`) | Built; first compile is macOS CI |
 | 2. Demo slice (Mac presenter, iPads follow) | Not started |
 
 ## Lesson format 2
