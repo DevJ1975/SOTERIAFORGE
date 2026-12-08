@@ -104,3 +104,35 @@ list form). Renderers draw plans and nothing else; animation between plans is th
 
 These ship in the next `rust-wheels` release with the rest of `forge_deck`; nothing on the
 server calls them yet.
+
+## Live sessions (Engage)
+
+A Forge Engage session can follow a published lesson. Start it with
+`POST /api/engage/classrooms/<id>/sessions` and `{"lessonId": "<lesson id>"}`; the
+lesson's published deck version is pinned to the session for its whole run.
+
+| Endpoint                                       | Who                 | What                                                                                                            |
+| ---------------------------------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `GET /api/engage/sessions/<id>/lesson`         | anyone in the class | The lesson, once, at join. Hosts get the full lesson; everyone else gets the learner copy.                      |
+| `POST /api/engage/sessions/<id>/pointer`       | host                | `{sceneId, beatIndex, followMode?}`. Moves the class.                                                           |
+| `POST /api/engage/join`                        | signed-in member    | `{code}`: the six-character code on the big screen (spaces, dashes and case ignored).                           |
+| `POST /api/engage/sessions/<id>/events-ticket` | anyone in the class | A one-minute ticket for the event stream.                                                                       |
+| `GET /api/engage/events?ticket=...`            | ticket holder       | Server-Sent Events: `ready`, then `state` on every change, keepalives every 15 s, `reconnect` after 10 minutes. |
+
+The session state (`/state`) carries `pointer`:
+`{lessonId, deckVersionId, deckVersion, sceneId, beatIndex, beatStartedAt, followMode, seq}`.
+`followMode` is `follow` (devices show the presenter's beat), `free` (devices explore the
+lesson on their own) or `eyes_up` (devices dim and point at the big screen).
+`beatStartedAt` is the server's clock and only changes when the scene or beat changes,
+so timers agree across devices. `seq` goes up on every pointer change. Hosts also get
+`joinCode` while the session is live.
+
+Events go through Postgres `LISTEN/NOTIFY` on the `forge_engage` channel. Each API
+process holds one listening connection and fans out to its streams
+(`apps/engage/events.py`); the stream is served beside Django in `forge/asgi.py` so it
+holds no worker thread or database connection. An event carries only the session id,
+`version` and `pointer`. Devices still poll `/state` as a fallback.
+
+Demo data: `python manage.py seed_immersive_demo --tenant <id> --author <staff email>`
+loads the forklift pre-op lesson (`backend/data/immersive_demo`, a copy of the Rust
+fixture that CI checks) and a classroom.

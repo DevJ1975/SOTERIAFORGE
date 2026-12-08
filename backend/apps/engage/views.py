@@ -16,7 +16,7 @@ from apps.audit.models import record
 from apps.gamification.awards import award_xp
 from apps.gamification.models import Cohort, CrewMembership, XpSource
 
-from . import media, sessions, zoom
+from . import events, immersive, media, sessions, zoom
 from .media import join_credentials
 from .models import (
     POLL_POINTS,
@@ -27,18 +27,24 @@ from .models import (
     Response,
     Session,
     default_stages,
+    new_join_code,
 )
 from .serializers import (
     ActivityCreateSerializer,
     AdvanceSerializer,
     AttendanceRowSerializer,
     ClassroomSerializer,
+    EventsTicketSerializer,
     HandSerializer,
     HeatmapSerializer,
     HuddleSerializer,
+    JoinCodeAnswerSerializer,
+    JoinCodeSerializer,
     JoinSerializer,
     ModerateSerializer,
+    PointerSerializer,
     RespondSerializer,
+    SessionLessonSerializer,
     SessionStartSerializer,
     SessionStateSerializer,
     ZoomJoinSerializer,
@@ -154,6 +160,15 @@ class ClassroomJoinView(APIView):
         return private({"provider": "livekit", **credentials, "sessionId": session_id})
 
 
+def free_join_code(tenant) -> str:
+    """A code no live session of this tenant is using (the constraint backs this up)."""
+    live = Session.objects.filter(tenant=tenant, status=Session.Status.LIVE)
+    while True:
+        code = new_join_code()
+        if not live.filter(join_code=code).exists():
+            return code
+
+
 class HostView(APIView):
     permission_classes = [IsActiveMember, HasTenantRole]
     tenant_roles = TENANT_STAFF
@@ -161,7 +176,9 @@ class HostView(APIView):
 
 def session_for(request, session_id, *, live: bool = False) -> Session:
     session = get_object_or_404(
-        Session.objects.select_related("classroom"), pk=session_id, tenant=tenant_of(request)
+        Session.objects.select_related("classroom", "deck_version__deck"),
+        pk=session_id,
+        tenant=tenant_of(request),
     )
     sessions.require_access(request, session)
     if live and session.status != Session.Status.LIVE:
@@ -184,6 +201,10 @@ class SessionStartView(HostView):
         body.is_valid(raise_exception=True)
         data = body.validated_data
         title = data.get("title") or room.title
+        version = lesson = None
+        if "lessonId" in data:
+            version = immersive.published_version(request.tenant, data["lessonId"])
+            lesson = immersive.full_lesson(version)  # checks it before anyone joins
         meeting = None
         if zoom.enabled():
             if live_session(room):
@@ -202,6 +223,10 @@ class SessionStartView(HostView):
                     zoom_meeting_number=meeting["number"] if meeting else "",
                     zoom_passcode=meeting["passcode"] if meeting else "",
                     zoom_join_url=meeting["join_url"] if meeting else "",
+                    join_code=free_join_code(request.tenant),
+                    deck_version=version,
+                    scene_id=immersive.first_scene(lesson) if lesson else "",
+                    beat_started_at=timezone.now() if lesson else None,
                 )
                 record(
                     action="engage.session.started",
@@ -243,6 +268,118 @@ class SessionAdvanceView(HostView):
             session.save(update_fields=["block", "stage", "stage_started_at"])
             sessions.bump(session)
         return state_of(request, session)
+
+
+class PointerView(HostView):
+    """Forge Immersive: move the class to a scene and beat, or change what devices do."""
+
+    @extend_schema(request=PointerSerializer, responses=SessionStateSerializer)
+    def post(self, request, session_id):
+        body = PointerSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        data = body.validated_data
+        with transaction.atomic():
+            session = session_for(request, session_id, live=True)
+            # Lock the row so two quick moves can't share a `seq`.
+            session = (
+                Session.objects.select_for_update(of=("self",))
+                .select_related("classroom", "deck_version__deck")
+                .get(pk=session.pk)
+            )
+            if session.deck_version_id is None:
+                raise Conflict("This session isn't following a lesson.")
+            lesson = immersive.full_lesson(session.deck_version)
+            immersive.check_target(lesson, data["sceneId"], data["beatIndex"])
+            moved = (data["sceneId"], data["beatIndex"]) != (session.scene_id, session.beat_index)
+            session.scene_id, session.beat_index = data["sceneId"], data["beatIndex"]
+            if moved:
+                session.beat_started_at = timezone.now()
+            session.follow_mode = data.get("followMode", session.follow_mode)
+            session.pointer_seq += 1
+            session.save(
+                update_fields=[
+                    "scene_id",
+                    "beat_index",
+                    "beat_started_at",
+                    "follow_mode",
+                    "pointer_seq",
+                ]
+            )
+            sessions.bump(session)
+        return state_of(request, session)
+
+
+class SessionLessonView(APIView):
+    """The lesson a Forge Immersive session follows, fetched once when a device joins."""
+
+    @extend_schema(responses=SessionLessonSerializer)
+    def get(self, request, session_id):
+        session = session_for(request, session_id)
+        if session.deck_version_id is None:
+            raise NotFound("This session isn't following a lesson.")
+        host = sessions.is_host(request.user)
+        version = session.deck_version
+        return private(
+            {
+                "lessonId": str(version.deck.lesson_id),
+                "deckVersionId": str(version.pk),
+                "deckVersion": version.number,
+                "full": host,
+                "lesson": immersive.lesson_for(session, host=host),
+            }
+        )
+
+
+class JoinCodeView(APIView):
+    """Join a live session by the code on the big screen (typed, or scanned as a QR)."""
+
+    @extend_schema(request=JoinCodeSerializer, responses=JoinCodeAnswerSerializer)
+    def post(self, request):
+        body = JoinCodeSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        code = "".join(ch for ch in body.validated_data["code"].upper() if ch.isalnum())
+        session = (
+            Session.objects.select_related("classroom")
+            .filter(tenant=tenant_of(request), status=Session.Status.LIVE, join_code=code)
+            .first()
+            if code
+            else None
+        )
+        if session is None:
+            raise NotFound("No live class has that code. Check the code on the big screen.")
+        sessions.require_access(request, session)
+        if Attendance.objects.filter(
+            session=session, member=request.user, removed_at__isnull=False
+        ).exists():
+            raise PermissionDenied("The host removed you from this session.")
+        return private(
+            {
+                "sessionId": str(session.pk),
+                "classroomId": str(session.classroom_id),
+                "title": session.title,
+                "hasLesson": session.deck_version_id is not None,
+            }
+        )
+
+
+class EventsTicketView(APIView):
+    """A one-minute ticket for the session's event stream (GET /api/engage/events)."""
+
+    @extend_schema(request=None, responses=EventsTicketSerializer)
+    def post(self, request, session_id):
+        session = session_for(request, session_id, live=True)
+        if Attendance.objects.filter(
+            session=session, member=request.user, removed_at__isnull=False
+        ).exists():
+            raise PermissionDenied("The host removed you from this session.")
+        ticket = events.issue_ticket(session, request.user)
+        return private(
+            {
+                "ticket": ticket,
+                "path": f"{events.EVENTS_PATH}?ticket={ticket}",
+                "expiresIn": events.TICKET_SECONDS,
+            }
+        )
 
 
 class SessionEndView(HostView):

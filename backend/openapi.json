@@ -3416,6 +3416,52 @@
                 }
             }
         },
+        "/api/engage/join": {
+            "post": {
+                "operationId": "engage_join_create",
+                "description": "Join a live session by the code on the big screen (typed, or scanned as a QR).",
+                "tags": [
+                    "engage"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/JoinCodeRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/JoinCodeRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/JoinCodeRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/JoinCodeAnswer"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/engage/sessions/{session_id}/activities": {
             "post": {
                 "operationId": "engage_sessions_activities_create",
@@ -3604,6 +3650,43 @@
                 }
             }
         },
+        "/api/engage/sessions/{session_id}/events-ticket": {
+            "post": {
+                "operationId": "engage_sessions_events_ticket_create",
+                "description": "A one-minute ticket for the session's event stream (GET /api/engage/events).",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "session_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "engage"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EventsTicket"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/engage/sessions/{session_id}/hand": {
             "post": {
                 "operationId": "engage_sessions_hand_create",
@@ -3777,6 +3860,43 @@
                 }
             }
         },
+        "/api/engage/sessions/{session_id}/lesson": {
+            "get": {
+                "operationId": "engage_sessions_lesson_retrieve",
+                "description": "The lesson a Forge Immersive session follows, fetched once when a device joins.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "session_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "engage"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SessionLesson"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/engage/sessions/{session_id}/participants/{member_id}/moderate": {
             "post": {
                 "operationId": "engage_sessions_participants_moderate_create",
@@ -3832,6 +3952,63 @@
                 "responses": {
                     "204": {
                         "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/engage/sessions/{session_id}/pointer": {
+            "post": {
+                "operationId": "engage_sessions_pointer_create",
+                "description": "Forge Immersive: move the class to a scene and beat, or change what devices do.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "session_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "engage"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PointerRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PointerRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PointerRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SessionState"
+                                }
+                            }
+                        },
+                        "description": ""
                     }
                 }
             }
@@ -12908,6 +13085,34 @@
                 "type": "string",
                 "description": "* `paid` - paid\n* `refunded` - refunded\n* `cancelled` - cancelled"
             },
+            "EventsTicket": {
+                "type": "object",
+                "properties": {
+                    "ticket": {
+                        "type": "string"
+                    },
+                    "path": {
+                        "type": "string"
+                    },
+                    "expiresIn": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "expiresIn",
+                    "path",
+                    "ticket"
+                ]
+            },
+            "FollowModeEnum": {
+                "enum": [
+                    "follow",
+                    "free",
+                    "eyes_up"
+                ],
+                "type": "string",
+                "description": "* `follow` - Follow the presenter\n* `free` - Explore freely\n* `eyes_up` - Eyes on the big screen"
+            },
             "FormatEnum": {
                 "enum": [
                     "scorm12",
@@ -13312,6 +13517,44 @@
                     "canScreenShare",
                     "provider",
                     "sessionId"
+                ]
+            },
+            "JoinCodeAnswer": {
+                "type": "object",
+                "properties": {
+                    "sessionId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "classroomId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "hasLesson": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "classroomId",
+                    "hasLesson",
+                    "sessionId",
+                    "title"
+                ]
+            },
+            "JoinCodeRequest": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 20
+                    }
+                },
+                "required": [
+                    "code"
                 ]
             },
             "KeyPoint": {
@@ -15479,6 +15722,28 @@
                     "totals"
                 ]
             },
+            "PointerRequest": {
+                "type": "object",
+                "properties": {
+                    "sceneId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64
+                    },
+                    "beatIndex": {
+                        "type": "integer",
+                        "maximum": 999,
+                        "minimum": 0,
+                        "default": 0
+                    },
+                    "followMode": {
+                        "$ref": "#/components/schemas/FollowModeEnum"
+                    }
+                },
+                "required": [
+                    "sceneId"
+                ]
+            },
             "Position": {
                 "type": "object",
                 "properties": {
@@ -16903,6 +17168,37 @@
                     "name"
                 ]
             },
+            "SessionLesson": {
+                "type": "object",
+                "description": "A Forge Immersive lesson (rust/forge-deck `immersive`). Hosts get the full lesson;\neveryone else gets the learner copy, with no hunt targets, answers or notes.",
+                "properties": {
+                    "lessonId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "deckVersionId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "deckVersion": {
+                        "type": "integer"
+                    },
+                    "full": {
+                        "type": "boolean"
+                    },
+                    "lesson": {
+                        "type": "object",
+                        "additionalProperties": {}
+                    }
+                },
+                "required": [
+                    "deckVersion",
+                    "deckVersionId",
+                    "full",
+                    "lesson",
+                    "lessonId"
+                ]
+            },
             "SessionStartRequest": {
                 "type": "object",
                 "properties": {
@@ -16921,6 +17217,10 @@
                         "items": {
                             "$ref": "#/components/schemas/StageRequest"
                         }
+                    },
+                    "lessonId": {
+                        "type": "string",
+                        "format": "uuid"
                     }
                 }
             },
@@ -16982,6 +17282,15 @@
                             "additionalProperties": {}
                         }
                     },
+                    "joinCode": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "pointer": {
+                        "type": "object",
+                        "additionalProperties": {},
+                        "nullable": true
+                    },
                     "crewMemberIds": {
                         "type": "array",
                         "items": {
@@ -16999,7 +17308,9 @@
                     "hands",
                     "huddle",
                     "id",
+                    "joinCode",
                     "me",
+                    "pointer",
                     "provider",
                     "serverTime",
                     "status",

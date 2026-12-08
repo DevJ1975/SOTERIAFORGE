@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from .models import MAX_PARTICIPANTS, Activity, Classroom
+from .models import MAX_PARTICIPANTS, Activity, Classroom, FollowMode
 
 
 class ClassroomSerializer(serializers.ModelSerializer):
@@ -67,6 +67,42 @@ class SessionStartSerializer(serializers.Serializer):
     title = serializers.CharField(max_length=120, required=False, allow_blank=True)
     blocks = serializers.IntegerField(min_value=1, max_value=8, default=4)
     stages = StageSerializer(many=True, required=False, min_length=1, max_length=8)
+    # Forge Immersive: the class follows this lesson's published deck.
+    lessonId = serializers.UUIDField(required=False)
+
+
+class PointerSerializer(serializers.Serializer):
+    sceneId = serializers.CharField(max_length=64)
+    beatIndex = serializers.IntegerField(min_value=0, max_value=999, default=0)
+    followMode = serializers.ChoiceField(choices=FollowMode.choices, required=False)
+
+
+class JoinCodeSerializer(serializers.Serializer):
+    code = serializers.CharField(max_length=20)
+
+
+class JoinCodeAnswerSerializer(serializers.Serializer):
+    sessionId = serializers.UUIDField()
+    classroomId = serializers.UUIDField()
+    title = serializers.CharField()
+    hasLesson = serializers.BooleanField()
+
+
+class SessionLessonSerializer(serializers.Serializer):
+    """A Forge Immersive lesson (rust/forge-deck `immersive`). Hosts get the full lesson;
+    everyone else gets the learner copy, with no hunt targets, answers or notes."""
+
+    lessonId = serializers.UUIDField()
+    deckVersionId = serializers.UUIDField()
+    deckVersion = serializers.IntegerField()
+    full = serializers.BooleanField()
+    lesson = serializers.DictField()
+
+
+class EventsTicketSerializer(serializers.Serializer):
+    ticket = serializers.CharField()
+    path = serializers.CharField()
+    expiresIn = serializers.IntegerField()
 
 
 class AdvanceSerializer(serializers.Serializer):
@@ -132,6 +168,8 @@ class SessionStateSerializer(serializers.Serializer):
     huddle = serializers.DictField(allow_null=True)
     me = serializers.DictField()
     hands = serializers.ListField(child=serializers.DictField())
+    joinCode = serializers.CharField(allow_null=True)
+    pointer = serializers.DictField(allow_null=True)
     crewMemberIds = serializers.ListField(child=serializers.UUIDField())
 
 

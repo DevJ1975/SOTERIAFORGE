@@ -9,6 +9,7 @@ on:
       - 'apple/**'
       - 'rust/forge-apple/**'
       - 'rust/forge-deck/**'
+      - 'backend/data/immersive_demo/**'
       - 'rust/forge-sync/**'
       - 'rust/Cargo.lock'
       - 'scripts/build-apple-xcframework.sh'
@@ -19,6 +20,7 @@ on:
       - 'apple/**'
       - 'rust/forge-apple/**'
       - 'rust/forge-deck/**'
+      - 'backend/data/immersive_demo/**'
       - 'rust/forge-sync/**'
 
 permissions:
@@ -37,7 +39,9 @@ jobs:
         with:
           toolchain: stable
       - name: Fixtures match the Rust ones
-        run: diff -r rust/forge-deck/tests/fixtures/immersive apple/ForgeKit/Tests/ForgeCoreTests/Fixtures
+        run: |
+          diff -r rust/forge-deck/tests/fixtures/immersive apple/ForgeKit/Tests/ForgeCoreTests/Fixtures
+          diff -r rust/forge-deck/tests/fixtures/immersive backend/data/immersive_demo
       - name: Build the Rust core (XCFramework + Swift bindings)
         run: scripts/build-apple-xcframework.sh
       - name: ForgeKit tests (macOS)

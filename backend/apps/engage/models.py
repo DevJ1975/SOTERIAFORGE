@@ -1,3 +1,4 @@
+import secrets
 import uuid
 
 from django.db import models
@@ -18,6 +19,15 @@ DEFAULT_STAGES = [
 
 def default_stages() -> list[dict]:
     return [dict(stage) for stage in DEFAULT_STAGES]
+
+
+# Join codes skip look-alike characters (0/O, 1/I/L) so they read well off a projector.
+JOIN_CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"
+JOIN_CODE_LENGTH = 6
+
+
+def new_join_code() -> str:
+    return "".join(secrets.choice(JOIN_CODE_ALPHABET) for _ in range(JOIN_CODE_LENGTH))
 
 
 class Classroom(models.Model):
@@ -41,6 +51,14 @@ class Classroom(models.Model):
     @property
     def room_name(self) -> str:
         return f"forge-{self.tenant_id}-{self.pk}"
+
+
+class FollowMode(models.TextChoices):
+    """What learner devices do in a Forge Immersive session."""
+
+    FOLLOW = "follow", "Follow the presenter"
+    FREE = "free", "Explore freely"
+    EYES_UP = "eyes_up", "Eyes on the big screen"
 
 
 class Session(models.Model):
@@ -73,6 +91,19 @@ class Session(models.Model):
     zoom_meeting_number = models.CharField(max_length=20, blank=True, default="")
     zoom_passcode = models.CharField(max_length=10, blank=True, default="")
     zoom_join_url = models.URLField(max_length=1024, blank=True, default="")
+    # Devices in the room type this (or scan it as a QR code) to join while it is live.
+    join_code = models.CharField(max_length=8, blank=True, default="")
+
+    # Forge Immersive: the published lesson the class follows and where it is now.
+    # `pointer_seq` goes up on every move, so a device can tell an old move from a new one.
+    deck_version = models.ForeignKey(
+        "builder.DeckVersion", null=True, blank=True, on_delete=models.PROTECT, related_name="+"
+    )
+    scene_id = models.CharField(max_length=64, blank=True, default="")
+    beat_index = models.PositiveSmallIntegerField(default=0)
+    beat_started_at = models.DateTimeField(null=True, blank=True)
+    follow_mode = models.CharField(max_length=8, choices=FollowMode, default=FollowMode.FOLLOW)
+    pointer_seq = models.PositiveIntegerField(default=0)
 
     class Meta:
         ordering = ["-started_at"]
@@ -81,7 +112,12 @@ class Session(models.Model):
                 fields=["classroom"],
                 condition=models.Q(status="live"),
                 name="one_live_session_per_classroom",
-            )
+            ),
+            models.UniqueConstraint(
+                fields=["tenant", "join_code"],
+                condition=models.Q(status="live") & ~models.Q(join_code=""),
+                name="one_live_session_per_join_code",
+            ),
         ]
 
     def __str__(self) -> str:
