@@ -35,6 +35,11 @@ public struct APIError: Error, Sendable, Equatable, LocalizedError {
     public var status: Int
     public var message: String
 
+    public init(status: Int, message: String) {
+        self.status = status
+        self.message = message
+    }
+
     public var errorDescription: String? { message }
 
     public static let signedOut = APIError(status: 401, message: "Please sign in again.")
