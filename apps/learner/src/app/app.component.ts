@@ -15,7 +15,11 @@ import { filter, map } from 'rxjs';
 import { AuthService } from '@assurance/auth';
 import { UserMenuComponent } from '@assurance/auth-ui';
 import { SfxToggleComponent } from '@assurance/sfx';
-import { AssuranceOfflineBannerComponent, SfAppShellComponent } from '@assurance/ui';
+import {
+  AssuranceOfflineBannerComponent,
+  SfAppShellComponent,
+  SfIntroSplashComponent,
+} from '@assurance/ui';
 import type { ForgeRouteData } from './app.routes';
 import { CompletionOutbox } from './services/completion-outbox.service';
 import { LearnerProfileStore } from './services/learner-profile.store';
@@ -29,9 +33,11 @@ import { LearnerProfileStore } from './services/learner-profile.store';
     AssuranceOfflineBannerComponent,
     SfxToggleComponent,
     UserMenuComponent,
+    SfIntroSplashComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
+    <sf-intro-splash />
     <sf-app-shell
       [bare]="shellMode() === 'none'"
       [variant]="shellMode() === 'dark' ? 'dark' : 'light'"
