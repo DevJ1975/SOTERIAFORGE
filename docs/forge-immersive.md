@@ -201,6 +201,12 @@ Claude uses the same path through the Forge MCP (`apps/mcp/tools/immersive.py`):
 | `forge_immersive_preview`                                                       | The beat plan the big screen draws                                      |
 | `forge_hazard_boards`, `forge_hazard_board_create`, `forge_hazard_board_update` | Hazard Boards                                                           |
 
+Watching Claude work: the Mac app's **Preview drafts** window lists lessons with a format 2
+draft (`GET /api/builder/immersive`, newest edit first) and draws the chosen draft with
+the same stage renderer as the live class. It polls `GET .../deck?since=<revision>`
+every two seconds (204 while nothing changed), reloads when the revision moves, keeps
+your scene and beat, and shows when it last updated and any publish blockers.
+
 Every write is audited with `via=mcp`. Nothing publishes: a person publishes in the Mac
 app or Forge admin. Still to come in later phases: generating narration audio and kit
 pictures from the tools, and a rendered picture preview (today's preview is the plan).

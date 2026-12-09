@@ -21,6 +21,12 @@ struct ForgeImmersiveMacApp: App {
                 .frame(minWidth: 640, minHeight: 360)
         }
         .defaultSize(width: 1280, height: 720)
+        Window(DraftPreviewWindow.title, id: DraftPreviewWindow.id) {
+            DraftPreviewRoot()
+                .environment(model)
+                .frame(minWidth: 900, minHeight: 560)
+        }
+        .defaultSize(width: 1200, height: 720)
     }
 }
 

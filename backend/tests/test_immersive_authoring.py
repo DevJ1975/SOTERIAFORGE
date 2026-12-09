@@ -338,3 +338,15 @@ def test_claude_makes_and_updates_a_hazard_board(ana, world):
         call(ana, "forge_hazard_board_create", title="Bad", categories=bad)
     )
     assert AuditEntry.objects.filter(action="engage.board.updated").count() == 1
+
+
+def test_the_mac_polls_drafts_cheaply(world):
+    teacher, body = saved(world["lesson"])
+    listed = teacher.get("/api/builder/immersive").data
+    assert [d["lessonId"] for d in listed] == [str(world["lesson"].pk)]
+    assert listed[0]["revision"] == 1 and listed[0]["publishedVersion"] is None
+    assert teacher.get(url(world["lesson"], "deck") + "?since=1").status_code == 204
+    ops(teacher, world["lesson"], 1, [retitle("intro", "New")])
+    res = teacher.get(url(world["lesson"], "deck") + "?since=1")
+    assert res.status_code == 200 and res.data["revision"] == 2
+    assert as_("learner").get("/api/builder/immersive").status_code == 403

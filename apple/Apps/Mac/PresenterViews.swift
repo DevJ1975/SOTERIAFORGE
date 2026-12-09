@@ -36,6 +36,7 @@ struct PresenterRootView: View {
 struct StartClassView: View {
     @Environment(AppModel.self) private var app
     @Environment(PresenterModel.self) private var presenter
+    @Environment(\.openWindow) private var openWindow
     @State private var classroomId: String?
     @State private var lessonId: String?
 
@@ -92,6 +93,9 @@ struct StartClassView: View {
                     .disabled(classroom == nil || lesson == nil || presenter.busy)
                 }
                 Button("Refresh") { Task { await presenter.load(app.live) } }
+                Spacer()
+                Button("Preview drafts", systemImage: "eye") { openWindow(id: DraftPreviewWindow.id) }
+                    .help("Watch a Forge Immersive draft update as Claude builds it.")
             }
             if let error = presenter.error {
                 Text(error).foregroundStyle(.red)

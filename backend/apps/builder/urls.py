@@ -3,6 +3,7 @@ from django.urls import path
 from .views import (
     AnswersView,
     DraftView,
+    ImmersiveDraftsView,
     OpsView,
     PublishedDeckView,
     PublishView,
@@ -13,6 +14,7 @@ from .views import (
 )
 
 urlpatterns = [
+    path("builder/immersive", ImmersiveDraftsView.as_view(), name="builder-immersive"),
     path("builder/voices", VoicesView.as_view(), name="builder-voices"),
     path("builder/lessons/<uuid:lesson_id>/deck", DraftView.as_view(), name="builder-draft"),
     path("builder/lessons/<uuid:lesson_id>/ops", OpsView.as_view(), name="builder-ops"),

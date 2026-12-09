@@ -39,6 +39,21 @@ final class LiveTests: XCTestCase {
         XCTAssertNil(outline.before(scene: "a", beat: 0))
     }
 
+    func testDraftsDecodeForThePreview() throws {
+        let body = #"{"lessonId":"L","revision":3,"publishedVersion":null,"deck":{"format":2,"scenes":[{"id":"a","title":"A","beats":[{"id":"a-b1"}]}]},"issues":[{"severity":"blocker","code":"kit_reference","message":"Scene a: kit kit:x isn't available.","slideId":null,"blockId":null}],"stats":{}}"#
+        let draft = try Draft(data: Data(body.utf8))
+        XCTAssertEqual(draft.revision, 3)
+        XCTAssertNil(draft.publishedVersion)
+        XCTAssertTrue(draft.isImmersive)
+        XCTAssertEqual(draft.issues, ["Scene a: kit kit:x isn't available."])
+        XCTAssertEqual(try LessonOutline(json: draft.lessonJSON).scenes.map(\.id), ["a"])
+        let slides = try Draft(data: Data(#"{"lessonId":"L","revision":1,"deck":{"format":1,"slides":[]},"issues":[]}"#.utf8))
+        XCTAssertFalse(slides.isImmersive)
+        let list = #"[{"lessonId":"L","title":"Pre-op","courseTitle":"Forklift","revision":2,"publishedVersion":1,"updatedAt":"2026-12-09T10:00:00Z"}]"#
+        let drafts = try JSONDecoder().decode([DraftLesson].self, from: Data(list.utf8))
+        XCTAssertEqual(drafts.first?.publishedVersion, 1)
+    }
+
     func testTheForkliftKitIsBundled() throws {
         let kit = try XCTUnwrap(KitLibrary.kit(for: "kit:forklift-bay"))
         XCTAssertEqual(kit.aspect, 1778)

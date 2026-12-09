@@ -56,6 +56,15 @@ class OpsWriteSerializer(serializers.Serializer):
     )
 
 
+class ImmersiveDraftSerializer(serializers.Serializer):
+    lessonId = serializers.UUIDField()
+    title = serializers.CharField()
+    courseTitle = serializers.CharField()
+    revision = serializers.IntegerField()
+    publishedVersion = serializers.IntegerField(allow_null=True)
+    updatedAt = serializers.DateTimeField()
+
+
 class OpsResultSerializer(DraftSerializer):
     changedSceneIds = serializers.ListField(child=serializers.CharField())
 

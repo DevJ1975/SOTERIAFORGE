@@ -8,7 +8,7 @@ a 404, the same as a lesson that doesn't exist.
 from django.db import transaction
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
-from drf_spectacular.utils import extend_schema
+from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -31,6 +31,7 @@ from .serializers import (
     AnswerSerializer,
     DraftSerializer,
     DraftWriteSerializer,
+    ImmersiveDraftSerializer,
     OpsResultSerializer,
     OpsWriteSerializer,
     PublishedDeckSerializer,
@@ -91,10 +92,24 @@ def draft_body(lesson: Lesson, deck: Deck | None) -> dict:
 
 
 class DraftView(StaffOnly, APIView):
-    @extend_schema(responses=DraftSerializer)
+    @extend_schema(
+        parameters=[
+            OpenApiParameter(
+                "since",
+                int,
+                required=False,
+                description="A revision you have: 204 while the draft is still at it "
+                "(cheap polling for live reload).",
+            )
+        ],
+        responses={200: DraftSerializer, 204: None},
+    )
     def get(self, request, lesson_id):
         lesson = slides_lesson(request, lesson_id)
         deck = Deck.objects.select_related("published").filter(lesson=lesson).first()
+        since = request.query_params.get("since")
+        if since is not None and since.isdigit() and int(since) == (deck.revision if deck else 0):
+            return Response(status=204)
         return Response(draft_body(lesson, deck))
 
     @extend_schema(request=DraftWriteSerializer, responses=DraftSerializer)
@@ -123,6 +138,31 @@ class DraftView(StaffOnly, APIView):
             deck.save()
         deck = Deck.objects.select_related("published").get(pk=deck.pk)
         return Response(draft_body(lesson, deck))
+
+
+class ImmersiveDraftsView(StaffOnly, APIView):
+    """Lessons with a Forge Immersive draft, newest edit first (the Mac's draft preview)."""
+
+    @extend_schema(responses=ImmersiveDraftSerializer(many=True))
+    def get(self, request):
+        decks = (
+            Deck.objects.filter(tenant=acting_tenant(request), format_version=2)
+            .select_related("published", "lesson__module__course")
+            .order_by("-updated_at")[:200]
+        )
+        return Response(
+            [
+                {
+                    "lessonId": str(deck.lesson_id),
+                    "title": deck.lesson.title,
+                    "courseTitle": deck.lesson.module.course.title,
+                    "revision": deck.revision,
+                    "publishedVersion": deck.published.number if deck.published else None,
+                    "updatedAt": deck.updated_at,
+                }
+                for deck in decks
+            ]
+        )
 
 
 class OpsView(StaffOnly, APIView):
