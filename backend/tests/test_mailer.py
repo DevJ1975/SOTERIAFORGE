@@ -362,3 +362,161 @@ def test_send_test_email_command(acme):
     assert "Sent." in out.getvalue()
     assert mail.outbox[0].subject == "Soteria Forge test email"
     assert "for Acme" in mail.outbox[0].body
+
+
+# --- GoHighLevel transport ---------------------------------------------------------
+
+
+class FakeGhl:
+    """Stands in for requests.Session against the GHL API."""
+
+    def __init__(self, replies=None):
+        self.calls = []
+        self.replies = replies or {}
+
+    def request(self, method, url, json=None, files=None, data=None, headers=None, **kwargs):
+        path = url.split("leadconnectorhq.test", 1)[1]
+        self.calls.append(
+            {"method": method, "path": path, "json": json, "files": files, "data": data}
+        )
+        status, body = self.replies.get(path, (200, {}))
+        if path == "/contacts/upsert" and path not in self.replies:
+            body = {"contact": {"id": "c-1"}}
+        if path == "/conversations/messages" and path not in self.replies:
+            body = {"conversationId": "conv-1", "messageId": "m-1", "emailMessageId": "em-1"}
+        if path == "/conversations/messages/upload" and path not in self.replies:
+            body = {"uploadedFiles": {files[0][1][0]: "https://files.ghl.test/cert.pdf"}}
+
+        class Reply:
+            status_code = status
+            content = b"x"
+            text = str(body)
+
+            def json(self):
+                return body
+
+        return Reply()
+
+    def paths(self):
+        return [call["path"] for call in self.calls]
+
+
+@pytest.fixture
+def ghl_mail(settings, monkeypatch):
+    settings.EMAIL_TRANSPORT = "ghl"
+    settings.GHL_API_BASE = "https://leadconnectorhq.test"
+    settings.GHL_TOKEN = "pit-test"
+    settings.GHL_LOCATION_ID = "loc-1"
+    settings.GHL_EMAIL_FROM = ""
+    cache.clear()
+    fake = FakeGhl()
+    from apps.crm import ghl
+
+    monkeypatch.setattr(ghl.requests, "Session", lambda: fake)
+    return fake
+
+
+def test_ghl_upserts_the_contact_then_sends_through_conversations(acme, ghl_mail):
+    member = make_member(acme, "dana", display_name="Dana")
+    send_link_email(member, OneTimeToken.Purpose.RESET, "tok123")
+    row = only_row()
+    assert row.status == OutboundEmail.Status.SENT
+    assert row.message_id == "em-1"
+    assert mail.outbox == []  # nothing went over SMTP
+    assert ghl_mail.paths() == ["/contacts/upsert", "/contacts/c-1/tags", "/conversations/messages"]
+    upsert, tags, message = (call["json"] for call in ghl_mail.calls)
+    assert upsert == {
+        "locationId": "loc-1",
+        "email": member.email.lower(),
+        "source": "Soteria Forge",
+    }
+    assert tags == {"tags": ["forge-transactional"]}
+    assert message["type"] == "Email" and message["contactId"] == "c-1"
+    assert message["emailTo"] == member.email
+    assert message["emailFrom"] == row.from_email
+    assert "tok123" in message["html"] and "tok123" in message["message"]
+
+
+def test_ghl_contact_id_is_reused_for_the_next_email(acme, ghl_mail):
+    member = make_member(acme, "dana")
+    send_link_email(member, OneTimeToken.Purpose.RESET, "a")
+    send_link_email(member, OneTimeToken.Purpose.RESET, "b")
+    assert ghl_mail.paths().count("/contacts/upsert") == 1
+    assert ghl_mail.paths().count("/conversations/messages") == 2
+
+
+def test_ghl_from_override(acme, ghl_mail, settings):
+    settings.GHL_EMAIL_FROM = "Forge <mail@send.soteriaforge.online>"
+    send_link_email(make_member(acme, "dana"), OneTimeToken.Purpose.RESET, "t")
+    assert ghl_mail.calls[-1]["json"]["emailFrom"] == "Forge <mail@send.soteriaforge.online>"
+
+
+def test_ghl_rate_limit_pauses_and_keeps_the_email(acme, ghl_mail):
+    ghl_mail.replies["/conversations/messages"] = (429, {"message": "Too many requests"})
+    send_link_email(make_member(acme, "dana"), OneTimeToken.Purpose.RESET, "t")
+    row = only_row()
+    assert row.status == OutboundEmail.Status.QUEUED and row.attempts == 0
+    assert outbox.paused_until() is not None
+
+
+def test_ghl_bad_request_is_not_retried(acme, ghl_mail):
+    ghl_mail.replies["/conversations/messages"] = (422, {"message": "contact has no email"})
+    send_link_email(make_member(acme, "dana"), OneTimeToken.Purpose.RESET, "t")
+    row = only_row()
+    assert row.status == OutboundEmail.Status.FAILED
+    assert "422" in row.last_error
+
+
+def test_ghl_token_trouble_is_retried(acme, ghl_mail):
+    ghl_mail.replies["/contacts/upsert"] = (401, {"message": "Invalid JWT"})
+    send_link_email(make_member(acme, "dana"), OneTimeToken.Purpose.RESET, "t")
+    row = only_row()
+    assert row.status == OutboundEmail.Status.QUEUED and row.attempts == 1
+    assert "GHL_TOKEN" in row.last_error
+
+
+def test_ghl_without_a_token_stays_queued(acme, ghl_mail, settings):
+    settings.GHL_TOKEN = ""
+    send_link_email(make_member(acme, "dana"), OneTimeToken.Purpose.RESET, "t")
+    assert only_row().status == OutboundEmail.Status.QUEUED
+    assert ghl_mail.calls == []
+
+
+def test_ghl_certificate_is_uploaded_and_attached(
+    acme, ghl_mail, django_capture_on_commit_callbacks
+):
+    author = make_member(acme, "author", role=Role.TENANT_ADMIN)
+    learner = make_member(acme, "dana")
+    built = build_course(acme, author)
+    enrollment = Enrollment.objects.create(tenant=acme, course=built.course, member=learner)
+    with django_capture_on_commit_callbacks(execute=True):
+        for lesson in (built.video, built.checked, built.exam):
+            complete_lesson(enrollment, lesson)
+    row = OutboundEmail.objects.get(kind="certificate")
+    assert row.status == OutboundEmail.Status.SENT
+    upload = next(
+        call for call in ghl_mail.calls if call["path"] == "/conversations/messages/upload"
+    )
+    assert upload["data"] == {"contactId": "c-1", "locationId": "loc-1"}
+    assert upload["files"][0][1][2] == "application/pdf"
+    message = ghl_mail.calls[-1]["json"]
+    assert message["attachments"] == ["https://files.ghl.test/cert.pdf"]
+
+
+def test_erasure_deletes_the_ghl_contact(db, ghl_mail):
+    from apps.mailer import ghl_transport
+
+    ghl_mail.replies["/contacts/search/duplicate?locationId=loc-1&email=dana%40x.test"] = (
+        200,
+        {"contact": {"id": "c-9"}},
+    )
+    assert ghl_transport.forget("Dana@x.test") is True
+    assert ghl_mail.calls[-1]["method"] == "DELETE"
+    assert ghl_mail.calls[-1]["path"] == "/contacts/c-9"
+
+
+def test_erasure_reports_when_ghl_is_unreachable(db, ghl_mail):
+    from apps.mailer import ghl_transport
+
+    ghl_mail.replies["/contacts/search/duplicate?locationId=loc-1&email=dana%40x.test"] = (503, {})
+    assert ghl_transport.forget("dana@x.test") is False

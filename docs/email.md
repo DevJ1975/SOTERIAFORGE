@@ -70,7 +70,53 @@ when `FORGE_DJANGO_ADMIN_ENABLED` is on): "Outgoing email". Bodies are never sho
 On the VPS these go in `deploy/vps/jobs.sh`. On Railway, add a cron service with the
 API image.
 
-## Setting it up (Jay)
+## Sending through GoHighLevel (current choice)
+
+`FORGE_EMAIL_TRANSPORT=ghl` sends every email through GoHighLevel's LC Email instead
+of SMTP, using the same GHL integration as the CRM sync (`GHL_TOKEN`,
+`GHL_LOCATION_ID`). The queue, retries, throttle and suppression list work the same.
+For each email, `apps/mailer/ghl_transport.py`:
+
+1. Upserts the recipient as a GHL contact (email only, so a name the sales team keeps
+   is not overwritten) and tags it `forge-transactional`. The contact id is cached
+   for a day.
+2. Uploads a certificate PDF, if there is one, to the conversation's attachments.
+3. Sends the HTML and plain-text parts with `POST /conversations/messages`
+   (`type: Email`). GHL's email message id is stored as the row's `message_id`.
+
+Errors: 429 pauses all sending (like an SMTP limit reply). A 400/404/413/415/422 fails
+the email for good. A 401/403 (token or scope) and anything else are retried.
+
+What changes compared with SMTP:
+
+- Every recipient, including employer tenants' learners, becomes a GHL contact, and
+  GHL keeps a copy of every email (reset links included) in that contact's
+  conversation. Keep `forge-transactional` contacts out of marketing campaigns.
+- There is no Reply-To field: replies land in the GHL conversation inbox.
+- GHL handles bounces and unsubscribes itself, so `process_email_bounces` has nothing
+  to do. A contact who is set to email DND in GHL stops getting Forge email too.
+- Erasure: `DataErasureView` deletes the person's GHL contact (found by email). If
+  GHL can't be reached, the audit entry says `ghl_contact: not deleted` and the
+  contact must be deleted in GHL by hand.
+
+Setup in GHL (Jay):
+
+1. **Sending domain.** Settings > Email Services > Dedicated Domain: add a subdomain
+   such as `mg.soteriaforge.online`, then add the DNS records GHL shows to Bluehost DNS
+   and click Verify. Mail then goes out as `no-reply@soteriaforge.online` with DKIM for
+   the subdomain, which passes DMARC (relaxed alignment). Without this, GHL sends from
+   its shared domain and resets are likelier to land in spam.
+2. **Token scopes.** Settings > Private Integrations > "Soteria Forge API": make sure
+   it has `contacts.write`, `conversations.write` and `conversations/message.write`.
+3. **Server settings:** `FORGE_EMAIL_TRANSPORT=ghl`, `GHL_TOKEN`, `GHL_LOCATION_ID`.
+   `GHL_EMAIL_FROM` only if the From address must differ from `DEFAULT_FROM_EMAIL`.
+4. Test with `manage.py send_test_email you@example.com`.
+
+LC Email is billed per email sent from the GHL wallet. Raise `FORGE_EMAIL_PER_HOUR`
+and `FORGE_EMAIL_PER_DAY` (or set 0 for no limit) when GHL is the host, since the
+Bluehost mailbox limits no longer apply.
+
+## Setting it up with SMTP (Bluehost mailbox, fallback)
 
 ### 1. Create the mailbox in Bluehost
 

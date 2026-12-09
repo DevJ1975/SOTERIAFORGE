@@ -21,8 +21,13 @@ class Command(BaseCommand):
                 org = Tenant.objects.filter(pk=tenant).first()
             if org is None:
                 raise CommandError(f"No tenant {tenant!r}.")
-        self.stdout.write(f"Mail host: {settings.MAIL_HOST_LABEL or '(none: console backend)'}")
-        self.stdout.write(f"From: {settings.DEFAULT_FROM_EMAIL}")
+        if settings.EMAIL_TRANSPORT == "ghl":
+            self.stdout.write(f"Mail host: GoHighLevel (location {settings.GHL_LOCATION_ID})")
+            self.stdout.write(f"From: {settings.GHL_EMAIL_FROM or settings.DEFAULT_FROM_EMAIL}")
+        else:
+            host = settings.MAIL_HOST_LABEL or "(none: console backend)"
+            self.stdout.write(f"Mail host: {host}")
+            self.stdout.write(f"From: {settings.DEFAULT_FROM_EMAIL}")
         email = outbox.send(
             "test", to, content.test_message(org.name if org else ""), tenant=org, urgent=True
         )
