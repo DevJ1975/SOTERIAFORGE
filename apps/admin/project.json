@@ -13,7 +13,7 @@
         "outputPath": "dist/apps/admin",
         "index": "apps/admin/src/index.html",
         "browser": "apps/admin/src/main.ts",
-        "polyfills": ["zone.js"],
+        "polyfills": ["zone.js", "libs/shared/src/zod-jitless.ts"],
         "tsConfig": "apps/admin/tsconfig.app.json",
         "assets": [
           {
@@ -31,6 +31,11 @@
       },
       "configurations": {
         "production": {
+          "optimization": {
+            "scripts": true,
+            "styles": { "minify": true, "inlineCritical": false },
+            "fonts": true
+          },
           "budgets": [
             {
               "type": "initial",
