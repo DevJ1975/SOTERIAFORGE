@@ -29,9 +29,9 @@ project and service names.
    `deploy/server-status`, compose file `compose.yaml`.
 2. Environment variables:
    - `STATUS_TOKEN`: output of `openssl rand -hex 32`. Keep it secret.
-   - `STATUS_CHECKS`: `API=https://api.forge.trainovate.ai/health;App=https://app.forge.trainovate.ai/`
+   - `STATUS_CHECKS`: `API=https://api.soteriaforge.online/health;App=https://app.soteriaforge.online/`
      (one `Name=URL` per site, separated by `;`).
-3. Give the `status` service a domain such as `https://status.forge.trainovate.ai`
+3. Give the `status` service a domain such as `https://status.soteriaforge.online`
    (port 8080). Coolify's proxy issues the certificate.
 4. Deploy. `docker compose logs status` should print `allowlist on`.
 
@@ -48,7 +48,7 @@ docker compose exec status wget -qO- --header 'Content-Type: application/json' \
 claude.ai, Settings, Connectors, Add custom connector:
 
 - Name: `Forge Server Status` (the artifact looks for this exact name)
-- URL: `https://status.forge.trainovate.ai/mcp/<STATUS_TOKEN>`
+- URL: `https://status.soteriaforge.online/mcp/<STATUS_TOKEN>`
 
 ## Tests
 

@@ -7,7 +7,7 @@
 #
 # Set these in Coolify's Environment Variables (never commit them):
 #   STATUS_TOKEN   openssl rand -hex 32   (part of the connector URL, treat like a password)
-#   STATUS_CHECKS  e.g. API=https://api.forge.trainovate.ai/health;App=https://app.forge.trainovate.ai/
+#   STATUS_CHECKS  e.g. API=https://api.soteriaforge.online/health;App=https://app.soteriaforge.online/
 #   ALLOW_CIDRS    defaults to Anthropic's outbound ranges; set empty only for testing
 services:
   socket-proxy:
