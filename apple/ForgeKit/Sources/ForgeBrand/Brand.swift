@@ -198,18 +198,23 @@ extension View {
 // MARK: - Type
 
 /// The Forge type scale. The web uses Inter; the apps use the system font (SF Pro), which
-/// sits close to Inter, at the same sizes and weights.
+/// sits close to Inter. Text sizes follow the matching iOS text styles, so they grow with
+/// the reader's Dynamic Type setting (phase 9); at the default setting they match the web
+/// sizes. The big-screen display and the score digits stay fixed.
 public enum BrandFont {
     /// 88 pt black: the big-screen display size (scaled down to fit).
     public static var display: Font { Font.system(size: 88, weight: .heavy) }
-    /// 30 pt bold: page titles.
-    public static var pageTitle: Font { Font.system(size: 30, weight: .bold) }
-    /// 20 pt semibold: section titles.
-    public static var sectionTitle: Font { Font.system(size: 20, weight: .semibold) }
-    public static var body: Font { Font.system(size: 15) }
-    public static var bodyMedium: Font { Font.system(size: 15, weight: .medium) }
-    public static var small: Font { Font.system(size: 13) }
-    public static var caption: Font { Font.system(size: 12, weight: .medium) }
+    /// 28 pt bold (`title`): page titles.
+    public static var pageTitle: Font { Font.system(.title, weight: .bold) }
+    /// 20 pt semibold (`title3`): section titles.
+    public static var sectionTitle: Font { Font.system(.title3, weight: .semibold) }
+    /// 15 pt (`subheadline`).
+    public static var body: Font { Font.system(.subheadline) }
+    public static var bodyMedium: Font { Font.system(.subheadline, weight: .medium) }
+    /// 13 pt (`footnote`).
+    public static var small: Font { Font.system(.footnote) }
+    /// 12 pt medium (`caption`).
+    public static var caption: Font { Font.system(.caption, weight: .medium) }
     /// Scores and timers: rounded digits that don't jump.
     public static func score(_ size: CGFloat) -> Font {
         .system(size: size, weight: .heavy, design: .rounded).monospacedDigit()

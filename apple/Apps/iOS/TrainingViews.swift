@@ -31,11 +31,15 @@ struct TrainingListView: View {
                             .foregroundStyle(theme.ink2)
                             .forgeCard()
                     }
-                    ForEach(enrollments) { item in
-                        NavigationLink(value: item.courseId) {
-                            EnrollmentCard(item: item)
+                    // One column on a phone (and a folded iPhone Duo); two or more when
+                    // unfolded or on an iPad.
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 300), spacing: BrandMetric.space4, alignment: .top)], spacing: BrandMetric.space4) {
+                        ForEach(enrollments) { item in
+                            NavigationLink(value: item.courseId) {
+                                EnrollmentCard(item: item)
+                            }
+                            .buttonStyle(.plain)
                         }
-                        .buttonStyle(.plain)
                     }
                 }
                 .padding(BrandMetric.space4)
@@ -300,24 +304,33 @@ struct LessonPlayerView: View {
                 }
                 if let plan = player.plan {
                     let hunting = plan.interaction?.type == .hunt && player.currentAttempt == nil && !player.queued.contains(plan.beatId)
-                    StageView(
-                        plan: plan,
-                        audience: .device,
-                        marks: hunting ? taps : [],
-                        onTap: hunting ? { tap in if taps.count < 60 { taps.append(tap) } } : nil
-                    )
-                    .padding(8)
-                    if let narration = plan.narration?.script, !narration.isEmpty {
-                        Text(narration).font(BrandFont.body).foregroundStyle(theme.ink2).padding(.horizontal)
-                    }
-                    if let interaction = plan.interaction {
-                        SelfPacedPanel(player: player, plan: plan, interaction: interaction, taps: $taps)
-                            .padding(.top, 8)
+                    // Stacked on a phone; side by side on an unfolded iPhone Duo or an iPad;
+                    // either side of the fold when half open. Answers in progress survive.
+                    AdaptiveStage(hasPanel: plan.interaction != nil || !(plan.narration?.script ?? "").isEmpty) {
+                        StageView(
+                            plan: plan,
+                            audience: .device,
+                            marks: hunting ? taps : [],
+                            onTap: hunting ? { tap in if taps.count < 60 { taps.append(tap) } } : nil
+                        )
+                        .padding(8)
+                    } panel: {
+                        VStack(alignment: .leading, spacing: 8) {
+                            if let narration = plan.narration?.script, !narration.isEmpty {
+                                Text(narration).font(BrandFont.body).foregroundStyle(theme.ink2).padding(.horizontal)
+                            }
+                            if let interaction = plan.interaction {
+                                SelfPacedPanel(player: player, plan: plan, interaction: interaction, taps: $taps)
+                            }
+                        }
+                        .padding(.vertical, 8)
                     }
                 } else if let error = player.error {
                     Text(error).foregroundStyle(theme.danger).padding()
+                    Spacer(minLength: 8)
+                } else {
+                    Spacer(minLength: 8)
                 }
-                Spacer(minLength: 8)
                 HStack {
                     Button { player.previous() } label: { Label("Back", systemImage: "chevron.left") }
                         .buttonStyle(.forgeSecondary)
@@ -442,6 +455,7 @@ struct SelfPacedPanel: View {
             Text(taps.isEmpty ? "Tap each hazard you can see on the scene." : "\(taps.count) tap\(taps.count == 1 ? "" : "s"). Tap more, or check.")
                 .font(BrandFont.small)
                 .foregroundStyle(theme.ink2)
+            HuntList(plan: plan, taps: $taps)
             HStack {
                 Button("Clear") { taps = [] }
                     .buttonStyle(.forgeSecondary)

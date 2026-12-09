@@ -100,8 +100,12 @@ targets:
           - UIInterfaceOrientationPortraitUpsideDown
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
+        # Every orientation on iPhone too: the iPhone Duo's displays may not honor a
+        # portrait-only app (Apple scales it instead), and lessons read well on their side.
         UISupportedInterfaceOrientations~iphone:
           - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
     settings:
       base:
         # Same id as the App Store listing planned for the learner app.

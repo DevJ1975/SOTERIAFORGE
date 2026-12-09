@@ -97,6 +97,7 @@ struct InteractionPanel: View {
         case .hunt:
             Text(taps.isEmpty ? "Tap each hazard you can see on the scene." : "\(taps.count) tap\(taps.count == 1 ? "" : "s"). Tap more, or send.")
                 .foregroundStyle(.secondary)
+            HuntList(plan: plan, taps: $taps)
             HStack {
                 Button("Clear") { taps = [] }.disabled(taps.isEmpty)
                 Spacer()
