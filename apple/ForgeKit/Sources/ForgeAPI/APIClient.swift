@@ -140,9 +140,16 @@ public actor APIClient {
         return (data, (response as? HTTPURLResponse)?.statusCode ?? 0)
     }
 
+    /// `path` may carry a query (`engage/sessions/1/results?beatId=b1`).
     func url(for path: String) -> URL {
         let trimmed = path.hasPrefix("/") ? String(path.dropFirst()) : path
-        return baseURL.appendingPathComponent("api").appendingPathComponent(trimmed)
+        let parts = trimmed.split(separator: "?", maxSplits: 1)
+        let url = baseURL.appendingPathComponent("api").appendingPathComponent(String(parts.first ?? ""))
+        guard parts.count == 2, var components = URLComponents(url: url, resolvingAgainstBaseURL: false) else {
+            return url
+        }
+        components.percentEncodedQuery = String(parts[1])
+        return components.url ?? url
     }
 
     private func check(_ data: Data, _ status: Int) throws -> Data {

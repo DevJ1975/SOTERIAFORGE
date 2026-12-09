@@ -11,6 +11,7 @@ import ForgeLive
 final class PresenterModel {
     var classrooms: [Classroom] = []
     var lessons: [LiveLesson] = []
+    var boards: [HazardBoardSummary] = []
     var session: LiveSession?
     var error: String?
     var busy = false
@@ -24,6 +25,24 @@ final class PresenterModel {
     private(set) var frozenPlan: BeatPlan?
     /// J: the join code and QR over the big screen.
     var showJoin = true
+    /// R: the class's answers over the big screen (always on at a reveal beat).
+    var showResults = false
+    /// Hazard Board: the big screen shows the board instead of the lesson.
+    var boardOnScreen = true
+    /// Hazard Board: back to the grid after a reveal.
+    var showBoardGrid = true
+
+    /// The Hazard Board being played, if any.
+    var board: BoardState? {
+        guard let board = session?.state?.board, board.isPlaying else { return nil }
+        return board
+    }
+
+    /// The results the big screen shows now, if any.
+    var bigScreenResults: BeatResults? {
+        guard let results = session?.results, let plan = session?.plan else { return nil }
+        return showResults || plan.reveal == results.beatId ? results : nil
+    }
 
     /// What the big screen shows now.
     var bigScreenPlan: BeatPlan? { frozen ? frozenPlan : session?.plan }
@@ -34,8 +53,10 @@ final class PresenterModel {
         do {
             async let rooms = api.classrooms()
             async let decks = api.lessons()
+            async let games = api.boards()
             classrooms = try await rooms
             lessons = try await decks
+            boards = try await games
             error = nil
         } catch {
             self.error = error.localizedDescription
@@ -78,10 +99,23 @@ final class PresenterModel {
 
     func next() async {
         showJoin = false
+        showResults = false
         await session?.next()
     }
 
+    func openClue(_ category: Int, _ index: Int) async {
+        showBoardGrid = false
+        await session?.openClue(category: category, index: index)
+    }
+
+    func startBoard(_ id: String) async {
+        showBoardGrid = true
+        boardOnScreen = true
+        await session?.startBoard(id)
+    }
+
     func previous() async {
+        showResults = false
         await session?.previous()
     }
 

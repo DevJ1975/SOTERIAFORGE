@@ -459,3 +459,15 @@ def test_the_demo_seed_publishes_the_lesson_once(lakewood):
         f"{API}/classrooms/{room.pk}/sessions", {"lessonId": str(lesson.pk)}, format="json"
     )
     assert state.status_code == 201 and state.json()["pointer"]["sceneId"] == "intro"
+
+
+def test_the_demo_seed_adds_a_hazard_board(lakewood):
+    from django.core.management import call_command
+
+    from apps.engage.models import HazardBoard
+
+    make_member(lakewood, "teacher", Role.INSTRUCTOR)
+    call_command("seed_immersive_demo", tenant="lakewood", author="teacher@example.com")
+    call_command("seed_immersive_demo", tenant="lakewood", author="teacher@example.com")
+    board = HazardBoard.objects.get(tenant=lakewood)
+    assert len(board.categories) == 3 and board.categories[0]["clues"][0]["correct"] == "b"

@@ -22,6 +22,16 @@ public final class LiveSession {
     public private(set) var ended = false
     public var error: String?
 
+    /// This device's answer to the beat on screen, this round (nil until answered).
+    public private(set) var currentAnswer: BeatAnswerResult?
+    /// Revealed answers, by beat id: what this device got right and missed.
+    public private(set) var revealedAnswers: [String: BeatAnswerResult] = [:]
+    /// Hosts: the class's answers to the beat on screen, or to the beat it reveals.
+    public private(set) var results: BeatResults?
+    /// Server clock minus this device's clock, from the last state.
+    public private(set) var clockOffset: TimeInterval = 0
+    public private(set) var submitting = false
+
     private var running: Task<Void, Never>?
 
     public init(sessionId: String, api: LiveAPI) {
@@ -55,7 +65,78 @@ public final class LiveSession {
         running = nil
     }
 
+    /// Now, by the server's clock.
+    public func serverNow() -> Date { Date().addingTimeInterval(clockOffset) }
+
+    /// When the interaction on screen closes (server clock), if it has a time limit.
+    public var deadline: Date? {
+        guard let limit = plan?.interaction?.timeLimitS, let started = ServerTime.parse(pointer?.beatStartedAt) else { return nil }
+        return started.addingTimeInterval(TimeInterval(limit))
+    }
+
+    /// Answer the interaction on screen.
+    public func submit(_ body: BeatAnswerBody) async {
+        submitting = true
+        defer { submitting = false }
+        do {
+            currentAnswer = try await api.answer(sessionId, body)
+            error = nil
+        } catch {
+            self.error = error.localizedDescription
+        }
+    }
+
+    /// Answer the open Hazard Board clue.
+    public func answerClue(_ option: String) async {
+        do {
+            apply(state: try await api.answerClue(sessionId, option: option))
+        } catch {
+            self.error = error.localizedDescription
+        }
+    }
+
     // MARK: Hosts
+
+    public func startBoard(_ board: String) async {
+        await hostAction { try await self.api.startBoard(self.sessionId, board: board) }
+    }
+
+    public func openClue(category: Int, index: Int, seconds: Int = 30) async {
+        await hostAction { try await self.api.openClue(self.sessionId, category: category, index: index, seconds: seconds) }
+    }
+
+    public func revealClue() async {
+        await hostAction { try await self.api.revealClue(self.sessionId) }
+    }
+
+    public func finishBoard() async {
+        await hostAction { try await self.api.finishBoard(self.sessionId) }
+    }
+
+    private func hostAction(_ work: @escaping () async throws -> LiveState) async {
+        do {
+            apply(state: try await work())
+            error = nil
+        } catch {
+            self.error = error.localizedDescription
+        }
+    }
+
+    /// The beat whose results the presenter wants: the one on screen if it has an
+    /// interaction, or the one it reveals.
+    public var resultsBeatId: String? {
+        guard let plan else { return nil }
+        if plan.interaction != nil { return plan.beatId }
+        return plan.reveal
+    }
+
+    public func refreshResults() async {
+        guard isHost, let beat = resultsBeatId else {
+            results = nil
+            return
+        }
+        results = try? await api.results(sessionId, beat: beat)
+    }
 
     public func move(scene: String, beat: Int, followMode: FollowMode? = nil) async {
         do {
@@ -100,13 +181,16 @@ public final class LiveSession {
     private func follow() async {
         let sessionId = self.sessionId
         let poller = Task { [weak self] in
-            var beats = 0
+            var ticks = 0
             while !Task.isCancelled {
-                try? await Task.sleep(nanoseconds: 5_000_000_000)
+                try? await Task.sleep(nanoseconds: 2_000_000_000)
                 guard let self else { return }
-                beats += 5
-                if !self.streaming { await self.refresh() }
-                if beats % 30 == 0 { try? await self.api.heartbeat(sessionId) }
+                ticks += 1
+                // Answers don't ping the room, so hosts poll what changes with them.
+                let hostWatching = self.isHost && (self.resultsBeatId != nil || self.state?.board?.clue?.isOpen == true)
+                if hostWatching || (!self.streaming && ticks % 3 == 0) { await self.refresh() }
+                if self.isHost && self.resultsBeatId != nil { await self.refreshResults() }
+                if ticks % 15 == 0 { try? await self.api.heartbeat(sessionId) }
             }
         }
         defer { poller.cancel() }
@@ -136,6 +220,9 @@ public final class LiveSession {
 
     private func apply(state fresh: LiveState) {
         if let current = state, fresh.version < current.version { return }
+        if let server = ServerTime.parse(fresh.serverTime) {
+            clockOffset = server.timeIntervalSinceNow
+        }
         state = fresh
         ended = !fresh.isLive
         if let pointer = fresh.pointer { take(pointer) }
@@ -156,5 +243,24 @@ public final class LiveSession {
         } catch {
             self.error = error.localizedDescription
         }
+        currentAnswer = nil
+        results = nil
+        Task { await afterMove() }
+    }
+
+    /// After a move: pick up an answer this device already gave (after a reconnect),
+    /// fetch what a reveal beat reveals, and the presenter's results.
+    private func afterMove() async {
+        guard let plan else { return }
+        let round = pointer?.beatStartedAt
+        if plan.interaction != nil, !isHost,
+           let mine = try? await api.myAnswer(sessionId, beat: plan.beatId),
+           ServerTime.parse(mine.answeredAt).map({ $0 >= (ServerTime.parse(round) ?? .distantPast) }) ?? false {
+            currentAnswer = mine
+        }
+        if let revealed = plan.reveal, !isHost, let mine = try? await api.myAnswer(sessionId, beat: revealed) {
+            revealedAnswers[revealed] = mine
+        }
+        await refreshResults()
     }
 }

@@ -19,12 +19,54 @@ public struct StageView: View {
     public var kit: SceneKitInfo?
     public var audience: StageAudience
     public var showsCaptions: Bool
+    /// Hunts: called with each tap, in thousandths of the scene (the camera undone).
+    public var onTap: ((Tap) -> Void)?
+    /// Taps to mark on the scene (a hunt in progress).
+    public var marks: [Tap]
 
-    public init(plan: BeatPlan, kit: SceneKitInfo? = nil, audience: StageAudience, showsCaptions: Bool = true) {
+    public init(
+        plan: BeatPlan,
+        kit: SceneKitInfo? = nil,
+        audience: StageAudience,
+        showsCaptions: Bool = true,
+        marks: [Tap] = [],
+        onTap: ((Tap) -> Void)? = nil
+    ) {
         self.plan = plan
         self.kit = kit ?? KitLibrary.kit(for: plan.stage.kitRef)
         self.audience = audience
         self.showsCaptions = showsCaptions
+        self.marks = marks
+        self.onTap = onTap
+    }
+
+    private struct Framing {
+        var scale: Double
+        var dx: Double
+        var dy: Double
+    }
+
+    private func framing(_ size: CGSize) -> Framing {
+        let camera = kit?.camera(plan.camera) ?? SceneKitInfo.Camera.wide
+        let scale = max(Double(camera.zoom), 1000) / 1000
+        return Framing(
+            scale: scale,
+            dx: (0.5 - Double(camera.x) / 1000) * size.width * scale,
+            dy: (0.5 - Double(camera.y) / 1000) * size.height * scale
+        )
+    }
+
+    /// A point on screen back to scene thousandths: undo the offset, then the zoom
+    /// (which is about the centre).
+    private func sceneTap(_ point: CGPoint, _ size: CGSize) -> Tap? {
+        guard size.width > 0, size.height > 0 else { return nil }
+        let f = framing(size)
+        let x = size.width / 2 + (point.x - f.dx - size.width / 2) / f.scale
+        let y = size.height / 2 + (point.y - f.dy - size.height / 2) / f.scale
+        let tx = Int((x / size.width * 1000).rounded())
+        let ty = Int((y / size.height * 1000).rounded())
+        guard (0...1000).contains(tx), (0...1000).contains(ty) else { return nil }
+        return Tap(x: tx, y: ty)
     }
 
     private var aspect: Double { kit?.aspectRatio ?? 16.0 / 9.0 }
@@ -40,6 +82,10 @@ public struct StageView: View {
                 overlays(size)
             }
             .frame(width: size.width, height: size.height)
+            .contentShape(Rectangle())
+            .onTapGesture(coordinateSpace: .local) { point in
+                if let onTap, let tap = sceneTap(point, size) { onTap(tap) }
+            }
             .clipShape(RoundedRectangle(cornerRadius: audience == .bigScreen ? 0 : 12))
             .position(x: geometry.size.width / 2, y: geometry.size.height / 2)
         }
@@ -57,10 +103,7 @@ public struct StageView: View {
 
     @ViewBuilder
     private func scene(_ size: CGSize) -> some View {
-        let camera = kit?.camera(plan.camera) ?? SceneKitInfo.Camera.wide
-        let scale = max(Double(camera.zoom), 1000) / 1000
-        let dx = (0.5 - Double(camera.x) / 1000) * size.width * scale
-        let dy = (0.5 - Double(camera.y) / 1000) * size.height * scale
+        let f = framing(size)
         ZStack(alignment: .topLeading) {
             backdrop
             if let kit {
@@ -80,10 +123,17 @@ public struct StageView: View {
                     .transition(.scale.combined(with: .opacity))
                 }
             }
+            ForEach(Array(marks.enumerated()), id: \.offset) { _, tap in
+                Circle()
+                    .stroke(Color.yellow, lineWidth: 3)
+                    .background(Circle().fill(Color.yellow.opacity(0.25)))
+                    .frame(width: 28 / f.scale, height: 28 / f.scale)
+                    .position(x: Double(tap.x) / 1000 * size.width, y: Double(tap.y) / 1000 * size.height)
+            }
         }
         .frame(width: size.width, height: size.height)
-        .scaleEffect(scale)
-        .offset(x: dx, y: dy)
+        .scaleEffect(f.scale)
+        .offset(x: f.dx, y: f.dy)
         .animation(cameraAnimation, value: plan.camera)
         .animation(.spring(duration: 0.4), value: plan.visible.map(\.id))
         .id(plan.sceneId)

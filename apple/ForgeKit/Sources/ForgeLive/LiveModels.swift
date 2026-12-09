@@ -44,6 +44,8 @@ public struct LiveState: Decodable, Sendable, Equatable {
     /// Hosts only, while the session is live.
     public var joinCode: String?
     public var pointer: Pointer?
+    /// The Hazard Board game, while one has been played in the session.
+    public var board: BoardState?
 
     public var isLive: Bool { status == "live" }
 }

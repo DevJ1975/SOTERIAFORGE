@@ -38,7 +38,58 @@ public struct LiveAPI: Sendable {
         try await client.sendIgnoringBody(Endpoint("POST", "engage/sessions/\(session)/heartbeat"))
     }
 
+    /// Answer the beat the class is on. The first answer of a round stands.
+    public func answer(_ session: String, _ body: BeatAnswerBody) async throws -> BeatAnswerResult {
+        try await client.send(try .post("engage/sessions/\(session)/answers", body))
+    }
+
+    /// Your answer to a beat (with what was missed, once revealed). Nil if you haven't.
+    public func myAnswer(_ session: String, beat: String) async throws -> BeatAnswerResult? {
+        do {
+            return try await client.send(.get("engage/sessions/\(session)/answers?beatId=\(query(beat))"))
+        } catch let error as APIError where error.status == 404 {
+            return nil
+        }
+    }
+
+    /// Answer the open Hazard Board clue.
+    public func answerClue(_ session: String, option: String) async throws -> LiveState {
+        struct Body: Encodable { let optionId: String }
+        return try await client.send(try .post("engage/sessions/\(session)/board/answer", Body(optionId: option)))
+    }
+
     // MARK: Hosts
+
+    /// The class's answers to a beat: counts, no names.
+    public func results(_ session: String, beat: String) async throws -> BeatResults {
+        try await client.send(.get("engage/sessions/\(session)/results?beatId=\(query(beat))"))
+    }
+
+    public func boards() async throws -> [HazardBoardSummary] {
+        try await client.send(.get("engage/boards"))
+    }
+
+    public func startBoard(_ session: String, board: String) async throws -> LiveState {
+        struct Body: Encodable { let boardId: String }
+        return try await client.send(try .post("engage/sessions/\(session)/board", Body(boardId: board)))
+    }
+
+    public func openClue(_ session: String, category: Int, index: Int, seconds: Int = 30) async throws -> LiveState {
+        struct Body: Encodable {
+            let category: Int
+            let index: Int
+            let seconds: Int
+        }
+        return try await client.send(try .post("engage/sessions/\(session)/board/clue", Body(category: category, index: index, seconds: seconds)))
+    }
+
+    public func revealClue(_ session: String) async throws -> LiveState {
+        try await client.send(Endpoint("POST", "engage/sessions/\(session)/board/reveal"))
+    }
+
+    public func finishBoard(_ session: String) async throws -> LiveState {
+        try await client.send(Endpoint("POST", "engage/sessions/\(session)/board/finish"))
+    }
 
     public func classrooms() async throws -> [Classroom] {
         try await client.send(.get("engage/classrooms"))
@@ -129,4 +180,8 @@ public struct LiveAPI: Sendable {
             continuation.onTermination = { _ in task.cancel() }
         }
     }
+}
+
+private func query(_ value: String) -> String {
+    value.addingPercentEncoding(withAllowedCharacters: .alphanumerics.union(CharacterSet(charactersIn: "-_.~"))) ?? value
 }

@@ -153,3 +153,26 @@ fixture that CI checks) and a classroom.
   presenter, explore in free mode, or dim when the presenter asks for eyes up.
 
 Kit art is not in yet: stages draw a mood-lit backdrop with the kit's anchors outlined.
+
+## Phase 3: answers on devices and Hazard Board
+
+| Endpoint                                                                | Who                 | What                                                                                                                                                                                     |
+| ----------------------------------------------------------------------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `POST /api/engage/sessions/<id>/answers`                                | anyone in the class | `{beatId, taps \| order \| opened \| optionId}` for the beat the class is on, within its time limit (plus 3 s). Graded by `forge_deck.lesson_grade`. The first answer of a round stands. |
+| `GET /api/engage/sessions/<id>/answers?beatId=`                         | anyone in the class | Your answer. Hunt misses and the right order show only once revealed.                                                                                                                    |
+| `GET /api/engage/sessions/<id>/results?beatId=`                         | host                | Counts for the latest round: answered, passed, votes per option, finds per hazard. No names.                                                                                             |
+| `GET/POST /api/engage/boards`, `GET/PUT/DELETE /api/engage/boards/<id>` | host                | Hazard Boards: up to 6 categories of up to 5 multiple-choice clues.                                                                                                                      |
+| `POST /api/engage/sessions/<id>/board`                                  | host                | `{boardId}`: start a game (the board is copied into it).                                                                                                                                 |
+| `POST .../board/clue`, `.../board/reveal`, `.../board/finish`           | host                | Open a clue `{category, index, seconds}`, reveal it, finish the game.                                                                                                                    |
+| `POST .../board/answer`                                                 | anyone in the class | `{optionId}` while the clue is open.                                                                                                                                                     |
+
+A round is one run of a beat: going back to a beat starts a new round. XP: the
+beat's XP once per beat per session (`live_beat`), and 10 XP per right Hazard Board
+answer at the reveal (`hazard_board`). A crew's board score is the average of its
+players' points, so crew size doesn't decide the game. The session state carries the
+game as `board`; devices never see a clue's right answer before the reveal.
+
+On the Mac, R shows the class's answers on the big screen (they show on their own at a
+reveal beat), and the Hazard Board section starts a game, opens clues from the grid,
+reveals and finishes. Devices answer under the scene (tap hazards on the scene itself
+for a hunt) and switch to the clue while a board clue is up.

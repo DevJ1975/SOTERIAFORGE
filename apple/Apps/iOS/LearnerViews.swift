@@ -133,14 +133,41 @@ struct FollowView: View {
 
     /// Free mode only: where this learner is.
     @State private var own: (scene: String, beat: Int)?
+    /// Hunts: this device's taps on the scene, until sent.
+    @State private var taps: [Tap] = []
 
     var body: some View {
+        if let board = session.state?.board, board.isPlaying, let clue = board.clue, !session.ended {
+            BoardClueView(session: session, board: board, clue: clue)
+                .navigationTitle(board.title)
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar { ToolbarItem(placement: .topBarLeading) { Button("Leave", action: onLeave) } }
+        } else {
+            lesson
+        }
+    }
+
+    /// Answering is for the beat the class is on, so only when following.
+    private var huntOpen: Bool {
+        mode == .follow && session.plan?.interaction?.type == .hunt && session.currentAnswer == nil
+    }
+
+    private func addTap(_ tap: Tap) {
+        if taps.count < 60 { taps.append(tap) }
+    }
+
+    private var lesson: some View {
         VStack(spacing: 0) {
             header
             ZStack {
                 if let plan = shownPlan {
-                    StageView(plan: plan, audience: .device)
-                        .padding(8)
+                    StageView(
+                        plan: plan,
+                        audience: .device,
+                        marks: huntOpen ? taps : [],
+                        onTap: huntOpen ? addTap : nil
+                    )
+                    .padding(8)
                 } else if session.ended {
                     message("Class ended", "Thanks for taking part.", "checkmark.circle")
                 } else if session.pointer == nil {
@@ -150,6 +177,14 @@ struct FollowView: View {
                 }
                 if mode == .eyesUp && !session.ended {
                     eyesUp
+                }
+            }
+            if mode == .follow, !session.ended, let plan = session.plan {
+                if let interaction = plan.interaction {
+                    InteractionPanel(session: session, plan: plan, interaction: interaction, taps: $taps)
+                        .padding(.bottom, 8)
+                } else if let revealed = plan.reveal, let mine = session.revealedAnswers[revealed] {
+                    RevealCard(answer: mine).padding(.bottom, 8)
                 }
             }
             if mode == .free && !session.ended { freeControls }

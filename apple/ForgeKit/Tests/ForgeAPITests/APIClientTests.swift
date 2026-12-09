@@ -135,4 +135,10 @@ final class APIClientTests: XCTestCase {
             XCTAssertEqual(error, .signedOut)
         }
     }
+
+    func testPathsMayCarryAQuery() async {
+        let api = client(MemoryTokenStore(nil))
+        let url = await api.url(for: "engage/sessions/s1/results?beatId=preop-b4")
+        XCTAssertEqual(url.absoluteString, "https://api.example.test/api/engage/sessions/s1/results?beatId=preop-b4")
+    }
 }

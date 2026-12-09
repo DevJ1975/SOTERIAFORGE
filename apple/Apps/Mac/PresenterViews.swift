@@ -197,6 +197,8 @@ struct InstructorView: View {
                 .keyboardShortcut("f", modifiers: [])
             Toggle("Show join code (J)", isOn: $model.showJoin)
                 .keyboardShortcut("j", modifiers: [])
+            Toggle("Show answers on the big screen (R)", isOn: $model.showResults)
+                .keyboardShortcut("r", modifiers: [])
             Picker("Devices", selection: $model.deviceMode) {
                 Text("Follow me").tag(FollowMode.follow)
                 Text("Explore").tag(FollowMode.free)
@@ -218,6 +220,12 @@ struct InstructorView: View {
 
     private var sidebar: some View {
         List {
+            if let results = session.results {
+                Section("Answers") {
+                    ResultsView(results: results)
+                }
+            }
+            hazardBoardSection
             if let code = session.state?.joinCode {
                 Section("Join") {
                     HStack(spacing: 12) {
@@ -259,6 +267,42 @@ struct InstructorView: View {
                     Section("Notes (only you see these)") {
                         Text(notes)
                     }
+                }
+            }
+        }
+    }
+
+    @ViewBuilder private var hazardBoardSection: some View {
+        @Bindable var model = presenter
+        Section("Hazard Board") {
+            if let board = presenter.board {
+                Toggle("On the big screen", isOn: $model.boardOnScreen)
+                BoardGridView(board: board) { category, index in
+                    Task { await presenter.openClue(category, index) }
+                }
+                if let clue = board.clue {
+                    ClueScreen(clue: clue, serverNow: { session.serverNow() }, showKey: true)
+                    HStack {
+                        Button("Reveal") { Task { await session.revealClue() } }
+                            .disabled(clue.isRevealed)
+                            .buttonStyle(.borderedProminent)
+                        Button("Back to the board") { model.showBoardGrid = true }
+                            .disabled(presenter.showBoardGrid)
+                    }
+                }
+                Button("Finish the game") { Task { await session.finishBoard() } }
+            } else if presenter.boards.isEmpty {
+                Text("No boards yet. Ask Claude to make one, or load the demo board.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            } else {
+                ForEach(presenter.boards) { item in
+                    Button {
+                        Task { await presenter.startBoard(item.id) }
+                    } label: {
+                        Label("Play \(item.title)", systemImage: "square.grid.3x3.fill")
+                    }
+                    .disabled(session.ended)
                 }
             }
         }

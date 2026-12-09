@@ -1,5 +1,5 @@
 """Load the Forge Immersive demo for a tenant: the forklift pre-op lesson (lesson
-format 2) published as a slide lesson, and a classroom to run it in.
+format 2) published as a slide lesson, a classroom to run it in, and a Hazard Board.
 
     python manage.py seed_immersive_demo --tenant <id> --author <email>
 
@@ -23,7 +23,8 @@ from django.db import transaction
 from apps.accounts.models import Member
 from apps.builder import deck as rules
 from apps.builder.models import Deck, DeckVersion
-from apps.engage.models import Classroom
+from apps.engage import board
+from apps.engage.models import Classroom, HazardBoard
 from apps.learning.models import Course, Lesson, Module, PublishStatus
 from apps.tenants import rls
 from apps.tenants.models import Tenant
@@ -33,6 +34,7 @@ COURSE = "Forge Immersive demo"
 MODULE = "Live classes"
 LESSON = "Forklift pre-op walkaround"
 ROOM = "Forge Immersive demo room"
+BOARD = "Forklift Hazard Board"
 
 
 class Command(BaseCommand):
@@ -87,6 +89,12 @@ class Command(BaseCommand):
                 deck.save(update_fields=["draft", "format_version", "published", "updated_at"])
             room, _ = Classroom.objects.get_or_create(
                 tenant=tenant_obj, title=ROOM, defaults={"created_by": member}
+            )
+            categories = json.loads((DATA / "forklift.board.json").read_text())
+            HazardBoard.objects.update_or_create(
+                tenant=tenant_obj,
+                title=BOARD,
+                defaults={"categories": board.normalize(categories), "created_by": member},
             )
         self.stdout.write(
             f"Lesson {lesson.pk} (version {deck.published.number}) and classroom {room.pk} "

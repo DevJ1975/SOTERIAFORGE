@@ -47,4 +47,31 @@ final class LiveTests: XCTestCase {
         XCTAssertEqual(kit.camera("nowhere"), .wide)
         XCTAssertNil(KitLibrary.kit(for: "kit:moon-base"))
     }
+
+    func testServerTimesParseWithMicroseconds() throws {
+        let date = try XCTUnwrap(ServerTime.parse("2026-12-09T17:00:01.123456+00:00"))
+        XCTAssertEqual(date.timeIntervalSince1970, 1_796_835_601.123, accuracy: 0.001)
+        XCTAssertNotNil(ServerTime.parse("2026-12-09T17:00:01+00:00"))
+        XCTAssertNil(ServerTime.parse("yesterday"))
+    }
+
+    func testAnswersAndBoardsDecode() throws {
+        let answer = #"{"beatId":"preop-b4","answeredAt":"2026-12-09T17:00:01.5+00:00","revealed":false,"result":{"kind":"hunt","passed":false,"xp":13,"found":["leak","pallet"],"wrongTaps":0,"missedCount":1}}"#
+        let decoded = try JSONDecoder().decode(BeatAnswerResult.self, from: Data(answer.utf8))
+        XCTAssertEqual(decoded.result.missedCount, 1)
+        XCTAssertNil(decoded.result.missed)
+
+        let board = #"{"id":"g","boardId":"b","title":"Forklift","status":"playing","categories":[{"title":"Pre-op","clues":[{"points":100,"used":true}]}],"clue":{"category":0,"index":0,"categoryTitle":"Pre-op","points":100,"prompt":"?","options":[{"id":"a","text":"A"},{"id":"b","text":"B"}],"opensAt":"2026-12-09T17:00:00+00:00","closesAt":"2026-12-09T17:00:30+00:00","status":"revealed","answered":2,"correctOptionId":"b","explain":"","counts":[{"optionId":"b","count":2}],"myAnswer":{"optionId":"b","correct":true,"points":100}},"teams":[{"id":"t","name":"Alpha","score":100,"players":2}],"myPoints":100,"myTeamId":"t"}"#
+        let state = try JSONDecoder().decode(BoardState.self, from: Data(board.utf8))
+        XCTAssertTrue(state.isPlaying)
+        XCTAssertEqual(state.clue?.count("b"), 2)
+        XCTAssertEqual(state.clue?.count("a"), 0)
+        XCTAssertTrue(state.clue?.isRevealed ?? false)
+    }
+
+    func testAnswerBodiesSendOneField() throws {
+        let body = try JSONEncoder().encode(BeatAnswerBody.vote("decide-b1", option: "stop"))
+        let object = try XCTUnwrap(JSONSerialization.jsonObject(with: body) as? [String: Any])
+        XCTAssertEqual(Set(object.keys), ["beatId", "optionId"])
+    }
 }

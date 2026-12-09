@@ -18,8 +18,16 @@ struct StudentScreenView: View {
     var body: some View {
         ZStack {
             Color.black
-            if let plan = presenter.bigScreenPlan {
+            if let board = presenter.board, presenter.boardOnScreen, let session = presenter.session {
+                BoardScreen(board: board, showGrid: presenter.showBoardGrid, serverNow: { session.serverNow() })
+            } else if let plan = presenter.bigScreenPlan {
                 StageView(plan: plan, audience: .bigScreen)
+                if let results = presenter.bigScreenResults, !presenter.frozen {
+                    ResultsView(results: results, large: true)
+                        .frame(maxWidth: 900)
+                        .background(.black.opacity(0.82), in: RoundedRectangle(cornerRadius: 24))
+                        .transition(.opacity)
+                }
             } else if presenter.session == nil {
                 waiting("Start a class on the Mac to show it here.")
             } else if presenter.session?.ended == true {
