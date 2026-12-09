@@ -1,0 +1,189 @@
+# Soteria Forge on one server (VPS), built and run on the box itself.
+#   cd /opt/soteriaforge && deploy/vps/deploy.sh
+# Routing and TLS go through the Coolify proxy (Traefik, docker network "coolify").
+# Settings and secrets live in deploy/vps/.env on the server (never committed);
+# deploy/vps/.env.example lists them. Runbook: deploy/vps/README.md.
+name: forge
+
+x-backend: &backend
+  image: forge-backend:latest
+  env_file: .env
+  restart: unless-stopped
+  networks: [internal]
+  depends_on:
+    db:
+      condition: service_healthy
+
+x-backend-env: &backend-env
+  DATABASE_URL: postgres://forge:${POSTGRES_PASSWORD:?}@db:5432/forge
+  DB_APP_USER: forge_app
+  DJANGO_DEBUG: 'false'
+  FORGE_ROOT_DOMAIN: ${ROOT_DOMAIN:?}
+
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: forge
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      POSTGRES_DB: forge
+    volumes: [pgdata:/var/lib/postgresql/data]
+    networks: [internal]
+    shm_size: 256mb
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U forge']
+      interval: 5s
+      retries: 30
+
+  api:
+    <<: *backend
+    build:
+      context: ../../backend
+    environment:
+      <<: *backend-env
+      PORT: '8000'
+      WEB_CONCURRENCY: '3'
+      DJANGO_ALLOWED_HOSTS: api.${ROOT_DOMAIN}
+      CSRF_TRUSTED_ORIGINS: https://api.${ROOT_DOMAIN}
+      FORGE_PUBLIC_URL: https://api.${ROOT_DOMAIN}
+    # Migrate as the database owner, refresh the RLS runtime role, then serve as that role.
+    command:
+      - sh
+      - -c
+      - >-
+        DB_USE_OWNER=1 python manage.py migrate --noinput &&
+        DB_USE_OWNER=1 python manage.py ensure_app_role &&
+        exec uvicorn forge.asgi:application --host 0.0.0.0 --port 8000
+        --workers $${WEB_CONCURRENCY:-3} --proxy-headers --forwarded-allow-ips='*'
+        --log-config forge/uvicorn_logging.json
+    networks: [internal, coolify]
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=coolify
+      - traefik.http.routers.forge-api.rule=Host(`api.${ROOT_DOMAIN}`)
+      - traefik.http.routers.forge-api.priority=100
+      - traefik.http.routers.forge-api.entrypoints=https
+      - traefik.http.routers.forge-api.tls.certresolver=letsencrypt
+      - traefik.http.services.forge-api.loadbalancer.server.port=8000
+
+  content:
+    <<: *backend
+    pull_policy: never
+    environment:
+      <<: *backend-env
+      PORT: '8000'
+      WEB_CONCURRENCY: '1'
+      DJANGO_SETTINGS_MODULE: forge.settings_content
+      DJANGO_ALLOWED_HOSTS: ${CONTENT_HOST:?}
+    networks: [internal, coolify]
+    depends_on:
+      api:
+        condition: service_healthy
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=coolify
+      - traefik.http.routers.forge-content.rule=Host(`${CONTENT_HOST}`)
+      - traefik.http.routers.forge-content.priority=100
+      - traefik.http.routers.forge-content.entrypoints=https
+      - traefik.http.routers.forge-content.tls.certresolver=letsencrypt
+      - traefik.http.services.forge-content.loadbalancer.server.port=8000
+
+  jobs:
+    <<: *backend
+    pull_policy: never
+    environment:
+      <<: *backend-env
+      # Leave CPU for the web processes while a video encodes.
+      FORGE_MEDIA_THREADS: '2'
+    command: ['sh', '/jobs.sh']
+    volumes: ['./jobs.sh:/jobs.sh:ro']
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      disable: true
+    cpus: 2
+
+  learner:
+    image: forge-learner:latest
+    build: &frontend-build
+      context: ../..
+      dockerfile: deploy/vps/frontend.Dockerfile
+      target: learner
+      args:
+        FORGE_ROOT_DOMAIN: ${ROOT_DOMAIN}
+        FORGE_API_BASE_URL: https://api.${ROOT_DOMAIN}
+        FORGE_SENTRY_DSN: ${FORGE_SENTRY_DSN:-}
+        FORGE_CONTACT_EMAIL: ${FORGE_CONTACT_EMAIL:-}
+    restart: unless-stopped
+    networks: [coolify]
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=coolify
+      # <tenant>.<root>: one label deep, lowest priority so named hosts win.
+      - traefik.http.routers.forge-learner.rule=HostRegexp(`^[a-z0-9-]+\.${ROOT_DOMAIN_RE}$$`)
+      - traefik.http.routers.forge-learner.priority=10
+      - traefik.http.routers.forge-learner.entrypoints=https
+      - traefik.http.routers.forge-learner.tls.certresolver=${WILDCARD_RESOLVER:-letsencrypt}
+      - traefik.http.routers.forge-learner.tls.domains[0].main=*.${ROOT_DOMAIN}
+      - traefik.http.services.forge-learner.loadbalancer.server.port=8080
+
+  admin:
+    image: forge-admin:latest
+    build:
+      <<: *frontend-build
+      target: admin
+    restart: unless-stopped
+    networks: [coolify]
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=coolify
+      - traefik.http.routers.forge-admin.rule=HostRegexp(`^[a-z0-9-]+\.admin\.${ROOT_DOMAIN_RE}$$`)
+      - traefik.http.routers.forge-admin.priority=50
+      - traefik.http.routers.forge-admin.entrypoints=https
+      - traefik.http.routers.forge-admin.tls.certresolver=${WILDCARD_RESOLVER:-letsencrypt}
+      - traefik.http.routers.forge-admin.tls.domains[0].main=*.admin.${ROOT_DOMAIN}
+      - traefik.http.services.forge-admin.loadbalancer.server.port=8080
+
+  superadmin:
+    image: forge-superadmin:latest
+    build:
+      <<: *frontend-build
+      target: superadmin
+    restart: unless-stopped
+    networks: [coolify]
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=coolify
+      - traefik.http.routers.forge-superadmin.rule=Host(`app.${ROOT_DOMAIN}`)
+      - traefik.http.routers.forge-superadmin.priority=100
+      - traefik.http.routers.forge-superadmin.entrypoints=https
+      - traefik.http.routers.forge-superadmin.tls.certresolver=letsencrypt
+      - traefik.http.services.forge-superadmin.loadbalancer.server.port=8080
+
+  storefront:
+    image: forge-storefront:latest
+    build:
+      <<: *frontend-build
+      target: storefront
+    restart: unless-stopped
+    environment:
+      NG_ALLOWED_HOSTS: ${ROOT_DOMAIN},www.${ROOT_DOMAIN}
+    networks: [coolify]
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=coolify
+      - traefik.http.routers.forge-storefront.rule=Host(`${ROOT_DOMAIN}`) || Host(`www.${ROOT_DOMAIN}`)
+      - traefik.http.routers.forge-storefront.priority=100
+      - traefik.http.routers.forge-storefront.entrypoints=https
+      - traefik.http.routers.forge-storefront.tls.certresolver=letsencrypt
+      - traefik.http.services.forge-storefront.loadbalancer.server.port=4000
+
+networks:
+  internal:
+  coolify:
+    external: true
+
+volumes:
+  pgdata:
