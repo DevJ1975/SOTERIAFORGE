@@ -17,6 +17,7 @@ struct ForgeImmersiveApp: App {
             LearnerRootView(pendingLink: $pendingLink)
                 .environment(model)
                 .forgeTheme(model.theme)
+                .introSplash()
                 .task {
                     push.model = model
                     await model.applyManagedTenant()
