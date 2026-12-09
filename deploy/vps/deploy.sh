@@ -22,6 +22,10 @@ fill() { # fill KEY with a generated value if it is empty
   if grep -qE "^${key}=$" "$ENV_FILE"; then
     sed -i "s|^${key}=$|${key}=${value}|" "$ENV_FILE"
     echo "[deploy] generated ${key}"
+  elif ! grep -qE "^${key}=" "$ENV_FILE"; then
+    # Settings added after the env file was first written.
+    echo "${key}=${value}" >> "$ENV_FILE"
+    echo "[deploy] generated ${key}"
   fi
 }
 fill POSTGRES_PASSWORD "$(openssl rand -hex 24)"
