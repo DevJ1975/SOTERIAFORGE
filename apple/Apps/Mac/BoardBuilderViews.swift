@@ -131,14 +131,14 @@ struct BoardBuilder: View {
         if let ref = selected, current.categories.indices.contains(ref.category),
            current.categories[ref.category].clues.indices.contains(ref.clue) {
             let clue = current.categories[ref.category].clues[ref.clue]
-            let path = \HazardBoardDoc.categories[ref.category].clues[ref.clue]
+            let path: WritableKeyPath<HazardBoardDoc, HazardBoardDoc.Clue> = \HazardBoardDoc.categories[ref.category].clues[ref.clue]
             ScrollView {
                 VStack(alignment: .leading, spacing: BrandMetric.space3) {
                     Text("\(current.categories[ref.category].title) for \(clue.points)")
                         .font(BrandFont.sectionTitle)
                         .foregroundStyle(theme.ink)
-                    Stepper("Points: \(clue.points)", value: binding(path.appending(path: \.points)), in: 50...2000, step: 50)
-                    TextField("Question", text: binding(path.appending(path: \.prompt)), axis: .vertical)
+                    Stepper("Points: \(clue.points)", value: binding(path.appending(path: \HazardBoardDoc.Clue.points)), in: 50...2000, step: 50)
+                    TextField("Question", text: binding(path.appending(path: \HazardBoardDoc.Clue.prompt)), axis: .vertical)
                         .lineLimit(2...5)
                         .textFieldStyle(.roundedBorder)
                     Text("Answers: pick the right one").font(BrandFont.caption).foregroundStyle(theme.muted)
@@ -152,7 +152,7 @@ struct BoardBuilder: View {
                             }
                             .buttonStyle(.borderless)
                             .help("The right answer")
-                            TextField("Answer \(i + 1)", text: binding(path.appending(path: \.options[i])))
+                            TextField("Answer \(i + 1)", text: binding(path.appending(path: \HazardBoardDoc.Clue.options[i])))
                                 .textFieldStyle(.roundedBorder)
                             Button("Remove", systemImage: "minus.circle") {
                                 edit { board in

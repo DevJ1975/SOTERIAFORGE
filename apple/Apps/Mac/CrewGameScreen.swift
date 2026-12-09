@@ -7,7 +7,7 @@ import ForgeLive
 struct CrewGameScreen: View {
     @Environment(\.forgeTheme) private var theme
     let game: CrewGameState
-    let serverNow: @MainActor () -> Date
+    let serverNow: () -> Date
 
     var body: some View {
         VStack(spacing: 32) {
