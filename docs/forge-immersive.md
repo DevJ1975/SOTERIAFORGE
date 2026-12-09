@@ -234,3 +234,42 @@ Both apps use the Soteria Forge design system through `ForgeKit/ForgeBrand`:
   - Stage art keeps Forge's own colors for every tenant.
 - App icons (`Apps/iOS|Mac/Assets.xcassets`): the shield on charcoal. The accent color
   is ember.
+
+## Phase 5: lessons on your own (iPhone and iPad)
+
+The learner app has two tabs: **My training** and **Join a class**. A scanned join link
+switches to Join.
+
+- **My training** lists `GET /api/enrollments/me` with progress bars and the next
+  lesson. A course (`GET /api/courses/<id>`) lists its lessons. Slide lessons play in the
+  app (format 1 decks are upgraded to format 2 by the Rust core). Other lesson types say
+  to open them in Forge on the web.
+- **The lesson player** (`ForgeLearn.LessonPlayer`) steps through scenes and beats with
+  Back and Next, using the same stage renderer as the live class. Activities (vote,
+  sequence, inspect, hunt) are answered under the scene. Next waits until the activity
+  is answered.
+- **Grading** stays on the server. `POST /api/builder/lessons/<id>/beats` grades with
+  `forge_deck.lesson_grade` and records a `BeatAttempt` per learner and beat. The first
+  answer settles the XP (`XpSource.LESSON_BEAT`). Later tries are practice. After the
+  first answer the response carries the full result, and for hunts the hidden target
+  elements (`reveal`), which the player adds to the scene so the learner sees what they
+  missed. `GET .../beats` returns earlier attempts so a lesson resumes where it was.
+  Format 1 decks answer 409 here (they keep the slide question endpoints).
+- **The last beat** completes the lesson (`POST /api/lessons/<id>/complete`).
+
+### Offline
+
+When a course has `availableOffline`, the course screen offers **Save for offline**.
+`OfflineLibrary` keeps the learner copies (no answer keys) and the course in the app's
+Application Support folder, per organization. Offline, the app shows what's saved.
+Answers and completions go into an outbox and are sent, then graded, when the
+connection comes back (on opening My training, on pull to refresh, and before sign-out).
+A queued answer lets the learner continue. Its result shows once graded.
+
+### Shared iPad
+
+The sign-in screen has **Set up a shared iPad**. It asks once for the organization's
+6-digit Tenant ID (`GET /api/tenant/lookup`) and remembers it. From then on the
+screen asks for a username and PIN (`POST /api/auth/pin`). Signing out on a shared iPad
+sends the outbox, then deletes the saved lessons and anything left in the outbox, so
+nothing is sent later under another person's sign-in.

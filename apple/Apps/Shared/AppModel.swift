@@ -3,6 +3,7 @@ import Observation
 import ForgeAPI
 import ForgeAuth
 import ForgeBrand
+import ForgeLearn
 import ForgeLive
 
 /// What both apps hold: the API, sign-in, and who is signed in.
@@ -25,6 +26,7 @@ final class AppModel {
     var state: State = .signedOut {
         didSet {
             if case .signedIn(let me) = state, me.tenant?.id != oldValue.tenantId {
+                library = OfflineLibrary(tenant: me.tenant?.id ?? "none")
                 Task { await loadBranding(tenant: me.tenant?.id) }
             } else if case .signedOut = state {
                 theme = .forge
@@ -35,6 +37,14 @@ final class AppModel {
     var theme: ForgeTheme = .forge
     var error: String?
     var busy = false
+    /// Lessons saved on this device and answers waiting to be sent, for the signed-in
+    /// organization.
+    private(set) var library = OfflineLibrary(tenant: "none")
+    /// A shared iPad's organization (set once with its 6-digit Tenant ID): the sign-in
+    /// screen then asks for username and PIN.
+    var deviceTenant: DeviceTenant? = DeviceTenant.saved {
+        didSet { DeviceTenant.save(deviceTenant) }
+    }
 
     let auth: Auth
 
@@ -52,6 +62,14 @@ final class AppModel {
     /// The Engage endpoints, on the signed-in client.
     var live: LiveAPI { LiveAPI(client: auth.api) }
 
+    /// The learner endpoints (My training, lessons on your own).
+    var learn: LearnAPI { LearnAPI(client: auth.api) }
+
+    /// Send answers and completions saved while offline. Quiet: they stay queued on failure.
+    func syncOutbox() async {
+        _ = await library.flush(using: learn)
+    }
+
     func restore() async {
         await run { self.state = .signedIn(try await self.auth.me()) }
         if case .signedIn = state {} else { error = nil }
@@ -63,6 +81,23 @@ final class AppModel {
             case .needsMFA(let challenge): self.state = .needsMFA(challenge: challenge)
             default: self.state = .signedIn(try await self.auth.me())
             }
+        }
+    }
+
+    /// Shared iPad: find the organization by its 6-digit Tenant ID and remember it.
+    func setUpDevice(number: String) async {
+        await run {
+            let found = try await self.auth.api.lookupTenant(number: number)
+            self.deviceTenant = DeviceTenant(id: found.id, name: found.name, number: number.filter(\.isNumber))
+        }
+    }
+
+    /// Shared iPad: username and PIN in the device's organization.
+    func signIn(username: String, pin: String) async {
+        guard let tenant = deviceTenant else { return }
+        await run {
+            try await self.auth.signIn(username: username, pin: pin, tenant: tenant.id)
+            self.state = .signedIn(try await self.auth.me())
         }
     }
 
@@ -115,6 +150,10 @@ final class AppModel {
     }
 
     func signOut() async {
+        // Send what's queued. On a shared iPad nothing stays behind for the next person:
+        // their answers must never go out under someone else's sign-in.
+        await syncOutbox()
+        if deviceTenant != nil { await library.clear() }
         await auth.signOut()
         state = .signedOut
     }
@@ -127,6 +166,27 @@ final class AppModel {
             try await work()
         } catch {
             self.error = error.localizedDescription
+        }
+    }
+}
+
+/// The organization a shared iPad is set up for.
+struct DeviceTenant: Codable, Equatable {
+    var id: String
+    var name: String
+    var number: String
+
+    private static let key = "forgeDeviceTenant"
+
+    static var saved: DeviceTenant? {
+        UserDefaults.standard.data(forKey: key).flatMap { try? JSONDecoder().decode(DeviceTenant.self, from: $0) }
+    }
+
+    static func save(_ value: DeviceTenant?) {
+        if let value, let data = try? JSONEncoder().encode(value) {
+            UserDefaults.standard.set(data, forKey: key)
+        } else {
+            UserDefaults.standard.removeObject(forKey: key)
         }
     }
 }

@@ -39,6 +39,8 @@ targets:
         product: ForgeStage
       - package: ForgeKit
         product: ForgeBrand
+      - package: ForgeKit
+        product: ForgeLearn
     info:
       path: Mac/Info.plist
       properties:
@@ -74,6 +76,8 @@ targets:
         product: ForgeStage
       - package: ForgeKit
         product: ForgeBrand
+      - package: ForgeKit
+        product: ForgeLearn
     info:
       path: iOS/Info.plist
       properties:

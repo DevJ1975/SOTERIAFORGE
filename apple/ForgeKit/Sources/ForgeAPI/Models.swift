@@ -80,4 +80,11 @@ extension APIClient {
         setTenant(tenant)
         return try await send(Endpoint("GET", "tenant/branding", authenticated: false))
     }
+
+    /// The organization with this 6-digit Tenant ID (`tenant/lookup`), for setting up a
+    /// shared iPad. Throws 404 for an unknown number.
+    public func lookupTenant(number: String) async throws -> TenantBranding {
+        let digits = number.filter(\.isNumber)
+        return try await send(Endpoint("GET", "tenant/lookup?number=\(digits)", authenticated: false))
+    }
 }

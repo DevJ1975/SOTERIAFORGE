@@ -12,6 +12,14 @@ public struct BeatAnswerBody: Encodable, Sendable, Equatable {
     public var opened: [String]?
     public var optionId: String?
 
+    public init(beatId: String, taps: [Tap]? = nil, order: [String]? = nil, opened: [String]? = nil, optionId: String? = nil) {
+        self.beatId = beatId
+        self.taps = taps
+        self.order = order
+        self.opened = opened
+        self.optionId = optionId
+    }
+
     public static func hunt(_ beat: String, taps: [Tap]) -> Self { Self(beatId: beat, taps: taps) }
     public static func sequence(_ beat: String, order: [String]) -> Self { Self(beatId: beat, order: order) }
     public static func inspect(_ beat: String, opened: [String]) -> Self { Self(beatId: beat, opened: opened) }
