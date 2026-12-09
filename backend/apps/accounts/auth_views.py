@@ -301,6 +301,9 @@ class MfaVerifySerializer(serializers.Serializer):
     challenge = serializers.CharField()
     code = serializers.CharField(max_length=32, trim_whitespace=True)
     client = serializers.ChoiceField(choices=["web", "mobile"], default="web")
+    # Native apps send their device token here too, so finishing a sign-in with a code
+    # adds this member to it instead of starting a new one (web: the cookie).
+    device = serializers.CharField(required=False, allow_blank=True, max_length=4096)
 
 
 def verify_mfa_challenge(challenge: str, code: str) -> tuple[Member | None, float]:

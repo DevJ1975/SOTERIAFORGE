@@ -81,7 +81,7 @@ describe('DashboardComponent – accessibility', () => {
   it('gives every Home card an <h2> under the single <h1>', () => {
     const el: HTMLElement = fixture.nativeElement;
     const cards = Array.from(el.querySelectorAll('.sf-card'));
-    expect(cards.length).toBe(6);
+    expect(cards.length).toBe(3);
     for (const card of cards) {
       expect(card.querySelector('h2')).not.toBeNull();
     }
@@ -90,7 +90,7 @@ describe('DashboardComponent – accessibility', () => {
   it('exposes course progress as a labelled progressbar', () => {
     const el: HTMLElement = fixture.nativeElement;
     const ring = el.querySelector('[role="progressbar"]') as HTMLElement;
-    expect(ring.getAttribute('aria-label')).toBe('AI Cyber Defender progress');
+    expect(ring.getAttribute('aria-label')).toBe('Course progress');
     expect(ring.getAttribute('aria-valuetext')).toContain('% complete');
   });
 
@@ -98,6 +98,6 @@ describe('DashboardComponent – accessibility', () => {
     const el: HTMLElement = fixture.nativeElement;
     const clickable = el.querySelectorAll('[click], div[role="button"], span[role="button"]');
     expect(clickable.length).toBe(0);
-    expect(el.querySelectorAll('a[href], button').length).toBeGreaterThanOrEqual(4);
+    expect(el.querySelectorAll('a[href], button').length).toBeGreaterThanOrEqual(1);
   });
 });

@@ -2,7 +2,12 @@ import { TestBed } from '@angular/core/testing';
 import { ASSURANCE_ENV, type AssuranceEnvironment } from './assurance-environment';
 import { AuthService } from './auth.service';
 import type { ForgeMe } from './forge-me';
-import { DEVICE_TENANT_KEY, NATIVE_TOKEN_VAULT, type TokenVault } from './native-session';
+import {
+  DEVICE_TENANT_KEY,
+  KNOWN_DEVICE_KEY,
+  NATIVE_TOKEN_VAULT,
+  type TokenVault,
+} from './native-session';
 import { TenantService } from './tenant.service';
 
 /** The iPhone / iPad app: Keychain refresh token, tenant found from the work email. */
@@ -192,5 +197,84 @@ describe('AuthService in the iPhone / iPad app', () => {
     });
     expect(stored).toBeNull();
     expect(tenant.tenantId()).toBeNull();
+  });
+
+  it('keeps the known-device token across sign-outs and sends it with PIN sign-ins', async () => {
+    localStorage.setItem(DEVICE_TENANT_KEY, 'acme');
+    replies = {
+      '/api/auth/refresh': { status: 401 },
+      '/api/auth/pin': [
+        { body: { access: 'tok-1', expiresIn: 900, refresh: 'r-1', device: 'dev-1' } },
+        { body: { access: 'tok-2', expiresIn: 900, refresh: 'r-2', device: 'dev-2' } },
+      ],
+      '/api/me': { body: ME },
+      '/api/auth/logout': { status: 204 },
+    };
+    const { auth, tenant } = setup();
+    await auth.ready();
+    tenant.setDeviceTenant('acme');
+
+    await auth.signInWithPin('ada', '482913');
+    expect(calls.find((c) => c.path === '/api/auth/pin')!.body['device']).toBeUndefined();
+    expect(localStorage.getItem(KNOWN_DEVICE_KEY)).toBe('dev-1');
+
+    // The next worker on the shared iPad: the device token still vouches for it.
+    await auth.signOutUser();
+    expect(localStorage.getItem(KNOWN_DEVICE_KEY)).toBe('dev-1');
+    tenant.setDeviceTenant('acme');
+    await auth.signInWithPin('sam', '193746');
+    const second = calls.filter((c) => c.path === '/api/auth/pin')[1];
+    expect(second.body).toEqual({
+      client: 'mobile',
+      username: 'sam',
+      pin: '193746',
+      tenant: 'acme',
+      device: 'dev-1',
+    });
+    expect(localStorage.getItem(KNOWN_DEVICE_KEY)).toBe('dev-2');
+  });
+
+  it('sends the known-device token with the authenticator code', async () => {
+    localStorage.setItem(KNOWN_DEVICE_KEY, 'dev-1');
+    replies = {
+      '/api/auth/refresh': { status: 401 },
+      '/api/auth/login': { body: { mfaRequired: true, challenge: 'c-1' } },
+      '/api/auth/mfa/verify': {
+        body: { access: 'tok-1', expiresIn: 900, refresh: 'r-1', device: 'dev-2' },
+      },
+      '/api/me': { body: ME },
+    };
+    const { auth } = setup();
+    await auth.ready();
+    expect(await auth.signInWithPassword('ada@acme.com', 'pw')).toBe('mfa-required');
+    expect(calls.find((c) => c.path === '/api/auth/login')!.body['device']).toBe('dev-1');
+    await auth.verifyMfaCode('123456');
+    expect(calls.find((c) => c.path === '/api/auth/mfa/verify')!.body['device']).toBe('dev-1');
+    expect(localStorage.getItem(KNOWN_DEVICE_KEY)).toBe('dev-2');
+  });
+
+  it('lets the person pick again after a company that is not theirs', async () => {
+    replies = {
+      '/api/auth/refresh': { status: 401 },
+      '/api/auth/email/verify': {
+        body: {
+          chooseTenant: true,
+          ticket: 't-1',
+          tenants: [{ id: 'acme', name: 'Acme', branding: {} }],
+        },
+      },
+      '/api/auth/email/choose': [
+        { status: 400, body: { detail: "That company isn't one of yours." } },
+        { body: { access: 'tok-1', expiresIn: 900, refresh: 'r-1' } },
+      ],
+      '/api/me': { body: ME },
+    };
+    const { auth } = setup();
+    await auth.ready();
+    await auth.verifyEmailCode('ada@acme.com', '123456');
+    await expect(auth.chooseTenant('nope')).rejects.toMatchObject({ status: 400 });
+    await auth.chooseTenant('acme');
+    expect(calls.filter((c) => c.path === '/api/auth/email/choose')[1].body['ticket']).toBe('t-1');
+    expect(auth.isAuthenticated()).toBe(true);
   });
 });

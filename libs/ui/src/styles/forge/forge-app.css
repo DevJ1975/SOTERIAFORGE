@@ -171,6 +171,11 @@ a.sf-chip::after {
   letter-spacing: 0.06em;
   color: var(--sf-muted);
   text-transform: uppercase;
+  /* Stay inside the ring: long captions end in an ellipsis. */
+  max-width: 72%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* ---------- Streak strip that fits narrow cards (14 days at 375 px) ---------- */

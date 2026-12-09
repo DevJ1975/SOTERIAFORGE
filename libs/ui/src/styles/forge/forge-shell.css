@@ -2,7 +2,11 @@
  * Soteria Forge — application shell (<sf-app-shell>).
  * Builds on the kit's .sf-rail / .sf-rail__item / .sf-topbar / .sf-avatar.
  * Desktop: 88 px rail + 64 px top bar + cream canvas.
- * ≤ 48rem: the rail becomes a bottom tab bar; the top bar keeps crumb, streak, avatar.
+ * 48–64rem (tablets, iPhone Duo unfolded): compact search, name hidden, top-bar items don't wrap.
+ * ≤ 48rem (phones, iPhone Duo folded): the rail becomes a bottom tab bar; the top bar keeps
+ * crumb, streak, avatar.
+ * Learner sets viewport-fit=cover, so the shell pads itself for notches, rounded corners and
+ * the fold hinge via env(safe-area-inset-*). Every value falls back to 0.
  */
 
 .sf-shell {
@@ -23,7 +27,9 @@
   height: 100dvh;
   min-height: 0;
   flex: none;
-  padding-bottom: 18px;
+  padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  padding-left: env(safe-area-inset-left, 0px);
+  box-sizing: content-box;
   z-index: 20;
 }
 .sf-shell__brand {
@@ -75,6 +81,14 @@
   background: var(--sf-shell-bar, var(--sf-surface));
   border-bottom-color: var(--sf-shell-line, var(--sf-line));
   color: var(--sf-shell-text, var(--sf-ink));
+  min-width: 0;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-right: max(28px, env(safe-area-inset-right, 0px));
+  height: calc(var(--sf-topbar-height) + env(safe-area-inset-top, 0px));
+}
+/* Top-bar end items (Security, Sign out, sound toggle) stay on one line. */
+.sf-shell__topbar > * {
+  white-space: nowrap;
 }
 .sf-shell__topbar-shield {
   display: none;
@@ -193,8 +207,33 @@ a.sf-shell__rail-avatar {
 
 .sf-shell__main {
   flex: 1 0 auto;
+  min-width: 0;
   padding: var(--sf-gutter);
+  padding-right: max(var(--sf-gutter), env(safe-area-inset-right, 0px));
   outline: none;
+}
+
+/* ---------- Tablets / iPhone Duo unfolded ---------- */
+@media (min-width: 48.0625rem) and (max-width: 64rem) {
+  .sf-shell__topbar {
+    gap: var(--sf-space-3);
+    padding-left: var(--sf-space-5);
+    padding-right: max(var(--sf-space-5), env(safe-area-inset-right, 0px));
+  }
+  .sf-shell__search {
+    width: min(200px, 22vw);
+  }
+  .sf-shell__uname {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+  .sf-shell__topbar .sf-btn--sm {
+    padding: 4px var(--sf-space-3);
+  }
 }
 
 /* ---------- Phones ---------- */
@@ -210,7 +249,9 @@ a.sf-shell__rail-avatar {
     flex-direction: row;
     justify-content: center;
     gap: 0;
-    padding: 0 0 env(safe-area-inset-bottom, 0);
+    padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px)
+      env(safe-area-inset-left, 0px);
+    box-sizing: border-box;
   }
   .sf-shell__brand,
   .sf-shell__rail-avatar {
@@ -249,7 +290,8 @@ a.sf-shell__rail-avatar {
   }
   .sf-shell__topbar {
     gap: var(--sf-space-3);
-    padding: 0 var(--sf-space-4);
+    padding-left: max(var(--sf-space-4), env(safe-area-inset-left, 0px));
+    padding-right: max(var(--sf-space-4), env(safe-area-inset-right, 0px));
   }
   .sf-shell__topbar-shield {
     display: block;
@@ -277,6 +319,7 @@ a.sf-shell__rail-avatar {
     white-space: nowrap;
   }
   .sf-shell__main {
+    padding-left: max(var(--sf-gutter), env(safe-area-inset-left, 0px));
     padding-bottom: calc(
       var(--sf-bottom-bar-height) + env(safe-area-inset-bottom, 0) + var(--sf-gutter)
     );

@@ -3,7 +3,7 @@ import { isPlatformBrowser } from '@angular/common';
 import type { CustomClaims, Principal } from '@assurance/shared';
 import { ASSURANCE_ENV } from './assurance-environment';
 import { type ForgeMe, forgeApiUrl } from './forge-me';
-import { NATIVE_TOKEN_VAULT, type TenantChoice } from './native-session';
+import { KNOWN_DEVICE_KEY, NATIVE_TOKEN_VAULT, type TenantChoice } from './native-session';
 import { TenantService } from './tenant.service';
 
 /**
@@ -53,6 +53,8 @@ interface TokenResponse {
   expiresIn: number;
   /** Only for `client: "mobile"` (the app keeps it in the Keychain). */
   refresh?: string;
+  /** Only for `client: "mobile"`: the known-device token to send with later sign-ins. */
+  device?: string;
 }
 
 /** What `/api/auth/email/verify` answers when the email is in several tenants. */
@@ -166,6 +168,7 @@ export class AuthService {
     const res = await this.call(path, {
       ...credentials,
       tenant: this.tenant.tenantId() ?? '',
+      ...this.knownDevice(),
     });
     if (!res.ok) throw await this.failure(res, 'auth/invalid-credential');
     const body = (await res.json()) as TokenResponse | MfaChallengeResponse;
@@ -183,6 +186,7 @@ export class AuthService {
     const res = await this.call('/api/auth/mfa/verify', {
       challenge: this.mfaChallenge,
       code: code.trim(),
+      ...this.knownDevice(),
     });
     if (!res.ok) {
       const err = await this.failure(res, 'auth/invalid-credential');
@@ -231,7 +235,8 @@ export class AuthService {
       ticket: this.tenantTicket,
       tenant: tenantId,
     });
-    this.tenantTicket = null;
+    // A company that isn't theirs (400) leaves the ticket usable for another pick.
+    if (res.status !== 400) this.tenantTicket = null;
     if (!res.ok) throw await this.failure(res, 'auth/invalid-credential');
     await this.finishSignIn((await res.json()) as TokenResponse);
   }
@@ -448,7 +453,23 @@ export class AuthService {
   /** Stores a token pair; in the app the refresh token goes to the Keychain. */
   private async persist(body: TokenResponse): Promise<string> {
     if (this.vault && body.refresh) await this.vault.set(body.refresh);
+    if (this.vault && body.device) this.deviceStorage()?.setItem(KNOWN_DEVICE_KEY, body.device);
     return this.store(body);
+  }
+
+  /** App: the known-device token for a sign-in body (browsers send the cookie). */
+  private knownDevice(): { device?: string } {
+    if (!this.vault) return {};
+    const device = this.deviceStorage()?.getItem(KNOWN_DEVICE_KEY);
+    return device ? { device } : {};
+  }
+
+  private deviceStorage(): Storage | null {
+    try {
+      return typeof localStorage === 'undefined' ? null : localStorage;
+    } catch {
+      return null; // storage blocked: sign-in still works, without the device's history
+    }
   }
 
   /** App: drop the saved refresh token and the remembered tenant. */

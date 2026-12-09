@@ -18,6 +18,32 @@ import type {
   WeekItem,
 } from './home.models';
 
+/**
+ * What Home shows before any course is under way (or when the courses can't be
+ * loaded): an honest empty state, never the design mock-up's numbers.
+ */
+export const HOME_NO_COURSE_YET: ContinueLearning = {
+  tag: 'START',
+  progressLabel: 'Course progress',
+  courseTitle: 'No course in progress',
+  subtitle: 'Courses your organization assigns you appear here. Browse the catalog to start one.',
+  percent: 0,
+  ringCaption: '',
+  resumeLabel: 'Browse courses',
+  resumeLink: '/courses',
+  timeLeft: '',
+};
+
+/** Shown on Home while the learner's courses load (no numbers until they arrive). */
+export const HOME_LOADING_CONTINUE: ContinueLearning = {
+  ...HOME_NO_COURSE_YET,
+  tag: 'CONTINUE',
+  courseTitle: 'Loading your courses…',
+  subtitle: '',
+  resumeLabel: 'Courses',
+};
+
+/** The design mock-up (forge_home.jpg). Not shown to learners. */
 export const HOME_PLACEHOLDER_CONTINUE: ContinueLearning = {
   courseTitle: 'AI Cyber Defender',
   subtitle: 'Week 5 · Secure I: the AI attack surface',
