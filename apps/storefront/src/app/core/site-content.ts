@@ -181,7 +181,7 @@ export const DEMO_LINKS: readonly DemoLink[] = [
     internal: true,
   },
   {
-    title: 'Watch the 3-minute tour',
+    title: 'Watch the 4-minute tour',
     body: 'See a course, the simulator, live classes and reports, start to finish.',
     cta: 'Play the tour',
     href: '/#tour',
