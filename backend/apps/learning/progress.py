@@ -123,6 +123,8 @@ def complete_lesson(
             )
         if course_finished:
             events.course_completed_event(enrollment)
+            finished = enrollment
+            transaction.on_commit(lambda: email_certificate(finished))
             record(
                 action="learning.course.completed",
                 actor=enrollment.member,
@@ -187,3 +189,27 @@ def start_new_cycle(enrollment: Enrollment, *, due_at=None, reason: str = "refre
             reason=reason,
         )
     return archived
+
+
+def email_certificate(enrollment: Enrollment) -> None:
+    """Email the learner their Certificate of Completion (PDF attached when sent)."""
+    from django.conf import settings
+
+    from apps.accounts.emails import _base_url
+    from apps.mailer import content, outbox
+
+    member = enrollment.member
+    if not (settings.EMAIL_CERTIFICATES and member.email):
+        return
+    completed_on = timezone.localtime(enrollment.completed_at).date().strftime("%B %-d, %Y")
+    message = content.certificate(
+        member.label, enrollment.course.title, completed_on, _base_url(member) + "/"
+    )
+    outbox.send(
+        "certificate",
+        member.email,
+        message,
+        tenant=enrollment.tenant,
+        member=member,
+        attachment={"certificate": str(enrollment.pk)},
+    )

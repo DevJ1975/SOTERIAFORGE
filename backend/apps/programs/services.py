@@ -6,20 +6,20 @@ exceptions so the views can return them as they are.
 
 import logging
 
-from django.conf import settings
-from django.core.mail import send_mail
 from django.db import IntegrityError, transaction
 from django.db.models import Sum
 from django.utils import timezone
 from rest_framework.exceptions import PermissionDenied, ValidationError
 
 from apps.accounts import services as member_services
+from apps.accounts.emails import _base_url
 from apps.accounts.models import Member, Role
 from apps.audit.models import record
 from apps.crm import events as crm_events
 from apps.engage.models import Classroom
 from apps.gamification.models import Cohort, Crew, CrewMembership, Section
 from apps.learning.models import Enrollment
+from apps.mailer import content, outbox
 from apps.tenants.library import PUBLIC_TENANT_ID
 from apps.tenants.models import Tenant
 
@@ -309,25 +309,18 @@ def _invite_existing(coordinator: Member, registration: Registration, member: Me
 
 
 def _send_seat_invite(invite: SeatInvite) -> None:
-    """Tell an existing academy learner a company wants to seat them; failures are logged."""
+    """Tell an existing academy learner a company wants to seat them (queued, retried)."""
     member, registration = invite.member, invite.registration
     if not member.email:
         return
-    try:
-        send_mail(
-            f"{registration.company_name} added you to a Soteria Forge class",
-            (
-                f"Hi {member.label},\n\n{registration.company_name} wants to give you a seat "
-                f"in {registration.offering.program.title} ({registration.offering.name}).\n\n"
-                "Sign in to Soteria Forge to accept or decline. You won't be added "
-                "unless you accept.\n"
-            ),
-            settings.DEFAULT_FROM_EMAIL,
-            [member.email],
-            fail_silently=False,
-        )
-    except Exception:
-        log.exception("Could not send seat invite email")
+    message = content.seat_invite(
+        member.label,
+        registration.company_name,
+        registration.offering.program.title,
+        registration.offering.name,
+        _base_url(member),
+    )
+    outbox.send("seat_invite", member.email, message, tenant=member.tenant, member=member)
 
 
 def respond_to_invite(member: Member, invite: SeatInvite, *, accept: bool) -> Seat | None:

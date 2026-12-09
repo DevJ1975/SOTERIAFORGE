@@ -1,0 +1,16 @@
+{% autoescape off %}{% if c.greeting_name %}Hi {{ c.greeting_name }},
+
+{% endif %}{% for p in c.paragraphs %}{{ p }}
+
+{% endfor %}{% if c.code %}    {{ c.code }}
+
+{% endif %}{% for item in c.items %}- {{ item }}
+{% endfor %}
+{% if c.action %}{{ c.action.label }}: {{ c.action.url }}
+
+{% endif %}{% for f in c.fine_print %}{{ f }}
+{% endfor %}
+--
+{% if brand.org %}Sent by Soteria Forge for {{ brand.org }}.{% else %}Sent by Soteria Forge.{% endif %}
+Questions? {{ support }}
+{% endautoescape %}

@@ -71,6 +71,7 @@ INSTALLED_APPS = [
     "apps.programs",
     "apps.workforce",
     "apps.crm",
+    "apps.mailer",
     # Before oauth2_provider so its templates (consent page) override the toolkit's.
     "apps.mcp",
     "oauth2_provider",
@@ -330,18 +331,33 @@ AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 ]
 
-# --- Email (password reset and invites) ----------------------------------------
+# --- Email -------------------------------------------------------------------------
+# Every email goes through apps.mailer (queue, retries, throttle, bounces); see
+# docs/email.md. Production sends through the Bluehost mailbox no-reply@<root> over
+# SMTP: EMAIL_BACKEND=django.core.mail.backends.smtp.EmailBackend plus EMAIL_HOST,
+# EMAIL_PORT (465 + EMAIL_USE_SSL=true, or 587 + EMAIL_USE_TLS=true), EMAIL_HOST_USER
+# (the full mailbox address) and EMAIL_HOST_PASSWORD. Unset, emails print to the log.
 _mail_backend = os.environ.get("EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend")
+# Read here, passed through MAILERS (Django refuses the old EMAIL_HOST* settings with it).
+_mail_host = os.environ.get("EMAIL_HOST", "")
+_mail_user = os.environ.get("EMAIL_HOST_USER", "")
+_mail_password = os.environ.get("EMAIL_HOST_PASSWORD", "")
+# For messages only (send_test_email).
+MAIL_HOST_LABEL = _mail_host
+_mail_ssl = env_bool("EMAIL_USE_SSL", False)
 MAILERS = {
     "default": {
         "BACKEND": _mail_backend,
         "OPTIONS": (
             {
-                "host": os.environ.get("EMAIL_HOST", ""),
-                "port": int(os.environ.get("EMAIL_PORT", "587")),
-                "username": os.environ.get("EMAIL_HOST_USER", ""),
-                "password": os.environ.get("EMAIL_HOST_PASSWORD", ""),
-                "use_tls": env_bool("EMAIL_USE_TLS", True),
+                "host": _mail_host,
+                "port": int(os.environ.get("EMAIL_PORT", "465" if _mail_ssl else "587")),
+                "username": _mail_user,
+                "password": _mail_password,
+                # Implicit TLS (465) and STARTTLS (587) can't both be on.
+                "use_ssl": _mail_ssl,
+                "use_tls": False if _mail_ssl else env_bool("EMAIL_USE_TLS", True),
+                "timeout": int(os.environ.get("EMAIL_TIMEOUT_SECONDS", "20")),
             }
             if _mail_backend.endswith("smtp.EmailBackend")
             else {}
@@ -349,6 +365,30 @@ MAILERS = {
     }
 }
 DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", f"Soteria Forge <no-reply@{ROOT_DOMAIN}>")
+# Replies go to a person, not the no-reply mailbox (support@ forwards via ImprovMX).
+EMAIL_REPLY_TO = os.environ.get("FORGE_EMAIL_REPLY_TO", f"support@{ROOT_DOMAIN}")
+EMAIL_LOGO_URL = os.environ.get(
+    "FORGE_EMAIL_LOGO_URL", f"https://app.{ROOT_DOMAIN}/assets/forge/logo/forge-shield-180.png"
+)
+# Sending limits, kept under the mail host's (Bluehost Professional Email: 200/hour and
+# 500/day per mailbox; cPanel mail: 200/hour per domain). 0 = no limit.
+EMAIL_PER_HOUR = int(os.environ.get("FORGE_EMAIL_PER_HOUR", "180"))
+EMAIL_PER_DAY = int(os.environ.get("FORGE_EMAIL_PER_DAY", "480"))
+# Reminders, digests and certificates stop this many short of a limit, so password
+# resets, invites and sign-in codes still go out on a busy hour.
+EMAIL_URGENT_RESERVE = int(os.environ.get("FORGE_EMAIL_URGENT_RESERVE", "30"))
+EMAIL_MAX_ATTEMPTS = int(os.environ.get("FORGE_EMAIL_MAX_ATTEMPTS", "8"))
+# How long to stop sending after the mail host says a limit was exceeded.
+EMAIL_LIMIT_PAUSE_MINUTES = int(os.environ.get("FORGE_EMAIL_LIMIT_PAUSE_MINUTES", "30"))
+EMAIL_LOG_RETENTION_DAYS = int(os.environ.get("FORGE_EMAIL_LOG_RETENTION_DAYS", "90"))
+# Email learners their Certificate of Completion (PDF attached) when they finish a course.
+EMAIL_CERTIFICATES = env_bool("FORGE_EMAIL_CERTIFICATES", True)
+# Bounce notices are read from the sending mailbox over IMAP (empty host = off).
+EMAIL_BOUNCE_IMAP_HOST = os.environ.get("EMAIL_BOUNCE_IMAP_HOST", "")
+EMAIL_BOUNCE_IMAP_PORT = int(os.environ.get("EMAIL_BOUNCE_IMAP_PORT", "993"))
+EMAIL_BOUNCE_IMAP_USER = os.environ.get("EMAIL_BOUNCE_IMAP_USER", _mail_user)
+EMAIL_BOUNCE_IMAP_PASSWORD = os.environ.get("EMAIL_BOUNCE_IMAP_PASSWORD", _mail_password)
+EMAIL_BOUNCE_IMAP_FOLDER = os.environ.get("EMAIL_BOUNCE_IMAP_FOLDER", "INBOX")
 
 # Browser-facing WebSocket URL and server-side HTTP API URL may differ in containers.
 LIVEKIT_URL = os.environ.get("LIVEKIT_URL", "")

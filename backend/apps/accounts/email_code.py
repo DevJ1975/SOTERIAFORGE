@@ -137,7 +137,10 @@ class EmailCodeStartView(_Public):
                 record(
                     action="auth.email_code.sent", actor=None, tenant=member.tenant, target=member
                 )
-        send_sign_in_code_email(email, code, settings.AUTH_EMAIL_CODE_TTL // 60)
+        # One organization: its branding. Several: plain Soteria Forge.
+        tenants = {m.tenant_id for m in learners}
+        tenant = learners[0].tenant if len(tenants) == 1 else None
+        send_sign_in_code_email(email, code, settings.AUTH_EMAIL_CODE_TTL // 60, tenant=tenant)
 
 
 # --- verify ----------------------------------------------------------------------

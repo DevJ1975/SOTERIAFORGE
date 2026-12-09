@@ -22,9 +22,9 @@ is authored by Claude through MCP (see `docs/forge-mcp.md`).
       (Vercel → Settings → Git). The frontends run on Railway; until then
       `vercel.json` and `backend/vercel.json` keep them from building. Then delete both
       files.
-- [ ] **Configure email** for password-reset and invite links on the API: `EMAIL_BACKEND`
-      (SMTP), `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`,
-      `DEFAULT_FROM_EMAIL`. Until then emails only print to the server log.
+- [ ] **Configure email** (Bluehost mailbox no-reply@, DNS SPF/DKIM/DMARC, SMTP settings,
+      `send_queued_email` + `process_email_bounces` crons): see docs/email.md. Until then
+      emails only print to the server log.
 - [ ] **Create the first real superadmin:**
       `manage.py grant_superadmin --email you@…` then `manage.py set_member_password --email you@…`.
 - [ ] **Decide:** keep admin's manual lesson/quiz editors alongside Claude authoring, or
