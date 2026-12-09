@@ -158,6 +158,31 @@ describe('ImmersiveLessonComponent', () => {
     expect(button(el, 'Next').disabled).toBe(false);
   });
 
+  it('lets a hunt be answered from a list of the kit places, without the scene', async () => {
+    builder.beats.mockResolvedValue([answered('preop-b3', 'inspect')]);
+    const fixture = await render();
+    let el = await toActivity(fixture);
+    button(el, 'Next').click();
+    await settle(fixture);
+    el = await toActivity(fixture);
+    const boxes = [
+      ...el.querySelectorAll('.hunt-list input[type="checkbox"]'),
+    ] as HTMLInputElement[];
+    expect(boxes.length).toBe(kit.anchors.length);
+    boxes[0].click();
+    boxes[1].click();
+    boxes[1].click();
+    await settle(fixture);
+    const r = kit.anchors[0].region;
+    builder.answerBeat.mockResolvedValue(answered('preop-b4', 'hunt'));
+    button(el, 'Check my answer').click();
+    await settle(fixture);
+    expect(builder.answerBeat).toHaveBeenCalledWith('l1', {
+      beatId: 'preop-b4',
+      taps: [{ x: Math.round(r.x + r.w / 2) % 1000, y: Math.round(r.y + r.h / 2) }],
+    });
+  });
+
   it('sends a sequence in the order the learner set', async () => {
     builder.beats.mockResolvedValue([
       answered('preop-b3', 'inspect'),

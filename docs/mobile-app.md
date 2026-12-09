@@ -1,13 +1,12 @@
-# Soteria Forge for iPhone and iPad
+# Soteria Forge for iPhone and iPad (retired Capacitor shell)
 
-The learner app (`apps/learner`) packaged as one universal iOS app with
-[Capacitor](https://capacitorjs.com) 9. Plan and phases: the "Soteria Forge mobile
-learner app" plan doc (2026-12-05). This is phase 0 + the start of phase 1:
-personal-phone sign-in with a work email.
-
-> `mobile/ios` and `mobile/android` are an older native (SwiftUI / Compose) foundation
-> slice that was never compiled. The Capacitor app replaces it; retire `mobile/` once
-> the Capacitor app is on TestFlight.
+> **Retired (2026-12-09).** The iPhone / iPad app is now the native Swift
+> **Forge Immersive** app in `apple/` (see `docs/forge-immersive.md`, `docs/app-store.md`
+> and `docs/apple-mdm.md`). The Capacitor shell (`apps/learner/ios`,
+> `capacitor.config.ts`, `learner:build:native`, `cap-sync`) and the older `mobile/`
+> SwiftUI / Compose slice were removed. The backend parts below still serve the Swift
+> app: email-code sign-in, `client: "mobile"` refresh in the body, the device tenant,
+> and `/api/sync/batch`. The tables describing the web-view build are history.
 
 ## How it works
 

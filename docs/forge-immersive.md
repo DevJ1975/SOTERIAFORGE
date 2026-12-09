@@ -402,3 +402,26 @@ server's hit test wraps around (`Region::contains`). The first 360 kit is
 `loading-dock-360` (dock door, leveler, wheel chock, chargers, eyewash, racking,
 walkway, exit). Until 360 photos ship, the stage draws the kit's anchors with a horizon
 and compass marks.
+
+## Phase 9: accessibility, iPhone Duo, store prep, retiring the old shells
+
+- **iPhone Duo** (`apple/Apps/iOS/AdaptiveStage.swift`). Layout follows size classes and
+  the space given, never the device model: folded (466 x 678 pt, compact) stacks scene
+  over panel; unfolded (669 x 951 pt, regular), iPad and phone landscape put them side
+  by side; half open, the fold's reserved region (iOS 27.1 SDK,
+  `reservedRegions(kind: .division)`, behind `FORGE_DUO_SDK`) splits scene and panel on
+  either side of the crease. The same views stay alive across fold changes, so answers,
+  taps and the live pointer carry on. CI job `forgekit-duo` builds with Xcode 27.
+- **Accessibility.** Dynamic Type (`BrandFont` uses text styles), Reduce Motion
+  (`StageView`: cuts instead of camera glides, no pulsing), and a "Choose from a list
+  instead" alternative to hazard hunts on iOS (`HuntList`, open by default with
+  VoiceOver) and on the web player. A ticked place sends a tap at its centre; the
+  list is the kit's, the same for every hunt.
+- **Store prep.** Privacy manifests, `ITSAppUsesNonExemptEncryption`, education
+  category; checklist in `docs/app-store.md`.
+- **MDM.** Managed app config `forgeTenantNumber` and `forgeAPI`
+  (`ManagedConfig`); guide in `docs/apple-mdm.md`.
+- **Retired.** `mobile/` (old SwiftUI / Compose slice), the Capacitor shell
+  (`apps/learner/ios`, `capacitor.config.ts`, `learner:build:native`, `cap-sync`,
+  `@capacitor/*`), and the `capacitor://localhost` CORS origin. Email-code sign-in,
+  the device tenant and `/api/sync/batch` stay: the Swift app uses them.

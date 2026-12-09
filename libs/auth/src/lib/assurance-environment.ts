@@ -14,7 +14,7 @@ export interface AssuranceEnvironment {
   /** Deployment name reported with errors, e.g. "staging" or "production". */
   name?: string;
   /**
-   * True in the iPhone / iPad app build (Capacitor). There is no tenant subdomain
+   * True in a web-view app build (none ships now; see native-session.ts). There is no tenant subdomain
    * there: the tenant comes from the signed-in member and is kept on the device
    * (`TenantService.setDeviceTenant`), and the refresh token lives in the Keychain
    * (`NATIVE_TOKEN_VAULT`) instead of a cookie.

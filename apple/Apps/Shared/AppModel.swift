@@ -55,7 +55,7 @@ final class AppModel {
     let auth: Auth
 
     init() {
-        let base = URL(string: UserDefaults.standard.string(forKey: "forgeAPI") ?? "https://api.soteriaforge.com")!
+        let base = URL(string: ManagedConfig.apiBase ?? UserDefaults.standard.string(forKey: "forgeAPI") ?? "https://api.soteriaforge.com")!
         let store = KeychainTokenStore()
         auth = Auth(api: APIClient(baseURL: base, store: store), store: store)
     }
@@ -88,6 +88,13 @@ final class AppModel {
             default: self.state = .signedIn(try await self.auth.me())
             }
         }
+    }
+
+    /// A device enrolled in MDM with forgeTenantNumber set: become that organization's
+    /// shared device without anyone typing the Tenant ID. A changed number re-points it.
+    func applyManagedTenant() async {
+        guard let number = ManagedConfig.tenantNumber, number != deviceTenant?.number else { return }
+        await setUpDevice(number: number)
     }
 
     /// Shared iPad: find the organization by its 6-digit Tenant ID and remember it.
@@ -208,5 +215,26 @@ struct DeviceTenant: Codable, Equatable {
         } else {
             UserDefaults.standard.removeObject(forKey: key)
         }
+    }
+}
+
+/// Managed app configuration pushed by an MDM (Jamf, Intune, Apple Business Essentials…).
+/// Keys are documented in docs/apple-mdm.md.
+enum ManagedConfig {
+    private static var values: [String: Any] {
+        UserDefaults.standard.dictionary(forKey: "com.apple.configuration.managed") ?? [:]
+    }
+
+    /// The 6-digit Tenant ID that makes this a shared device for one organization.
+    static var tenantNumber: String? {
+        let raw = (values["forgeTenantNumber"] as? String) ?? (values["forgeTenantNumber"] as? Int).map(String.init)
+        let digits = raw?.filter(\.isNumber) ?? ""
+        return digits.count == 6 ? digits : nil
+    }
+
+    /// Another Forge API, for a private deployment. HTTPS only.
+    static var apiBase: String? {
+        guard let value = values["forgeAPI"] as? String, value.hasPrefix("https://"), URL(string: value) != nil else { return nil }
+        return value
     }
 }

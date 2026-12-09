@@ -1,8 +1,9 @@
 import { InjectionToken } from '@angular/core';
 
 /**
- * Where the iPhone / iPad app keeps the refresh token: the iOS Keychain, through a
- * Capacitor plugin the app provides (apps/learner/src/app/native). A web view can't
+ * Where a web-view app shell keeps the refresh token (for example a Keychain plugin).
+ * None ships today: the Capacitor shell was retired for the native Swift apps in
+ * apple/, which keep their own tokens. Kept for any future embedded build. A web view can't
  * use the API's HttpOnly cookie across origins, so in the app the API returns the
  * refresh token in the body (`client: "mobile"`) and `AuthService` hands it here.
  *

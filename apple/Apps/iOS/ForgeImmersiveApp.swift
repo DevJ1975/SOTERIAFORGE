@@ -19,6 +19,7 @@ struct ForgeImmersiveApp: App {
                 .forgeTheme(model.theme)
                 .task {
                     push.model = model
+                    await model.applyManagedTenant()
                     await model.restore()
                 }
                 .onOpenURL { url in

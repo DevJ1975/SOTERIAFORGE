@@ -130,6 +130,19 @@ function wrap(x: number): number {
       border: 1px dashed rgba(255, 255, 255, 0.18);
       border-radius: 6px;
     }
+    .hunt-list ul {
+      list-style: none;
+      margin: 0.5rem 0 0;
+      padding: 0;
+      display: grid;
+      gap: 0.35rem;
+    }
+    .hunt-list label {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      cursor: pointer;
+    }
     .anchor small {
       position: absolute;
       left: 4px;
@@ -542,6 +555,27 @@ function wrap(x: number): number {
                       Clear marks
                     </button>
                   </div>
+                  <!-- Without the scene (screen readers, keyboards): every place in the kit,
+                       the same list for every hunt, so it gives nothing away. -->
+                  @if (kit()?.anchors?.length) {
+                    <details class="hunt-list">
+                      <summary>Choose from a list instead</summary>
+                      <ul>
+                        @for (a of kit()?.anchors ?? []; track a.name) {
+                          <li>
+                            <label>
+                              <input
+                                type="checkbox"
+                                [checked]="listed(a.region)"
+                                (change)="toggleListed(a.region)"
+                              />
+                              {{ a.description || a.name }}
+                            </label>
+                          </li>
+                        }
+                      </ul>
+                    </details>
+                  }
                 }
                 @case ('sequence') {
                   <ol class="steps">
@@ -876,6 +910,23 @@ export class ImmersiveLessonComponent {
   protected spot(el: StageElement): { x: number; y: number } | null {
     const r = this.kit()?.anchors.find((a) => a.name === el.anchor)?.region;
     return r ? { x: (r.x + r.w / 2) / 10, y: (r.y + r.h / 2) / 10 } : null;
+  }
+
+  /** The centre of a kit place, as the tap the hunt list sends for it. */
+  private centre(r: { x: number; y: number; w: number; h: number }): { x: number; y: number } {
+    return { x: Math.round(r.x + r.w / 2) % 1000, y: Math.round(r.y + r.h / 2) };
+  }
+
+  protected listed(r: { x: number; y: number; w: number; h: number }): boolean {
+    const c = this.centre(r);
+    return this.taps().some((t) => t.x === c.x && t.y === c.y);
+  }
+
+  protected toggleListed(r: { x: number; y: number; w: number; h: number }): void {
+    const c = this.centre(r);
+    this.taps.update((t) =>
+      this.listed(r) ? t.filter((p) => p.x !== c.x || p.y !== c.y) : t.length >= 60 ? t : [...t, c],
+    );
   }
 
   /** A click on the stage, back to scene thousandths (the camera undone). */

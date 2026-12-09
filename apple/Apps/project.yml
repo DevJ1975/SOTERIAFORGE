@@ -48,6 +48,8 @@ targets:
       properties:
         CFBundleDisplayName: Forge Immersive
         LSApplicationCategoryType: public.app-category.education
+        # Only HTTPS and Apple's own crypto: exempt, so no export paperwork per upload.
+        ITSAppUsesNonExemptEncryption: false
     entitlements:
       path: Mac/ForgeImmersiveMac.entitlements
       properties:
@@ -90,6 +92,8 @@ targets:
       properties:
         CFBundleDisplayName: Forge Immersive
         UILaunchScreen: {}
+        ITSAppUsesNonExemptEncryption: false
+        LSApplicationCategoryType: public.app-category.education
         NSCameraUsageDescription: Scan the join code on the big screen to join your class.
         CFBundleURLTypes:
           - CFBundleURLName: com.soteriaforge.learner.join

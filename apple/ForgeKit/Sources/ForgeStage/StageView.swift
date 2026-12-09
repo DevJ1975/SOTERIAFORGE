@@ -28,6 +28,8 @@ public struct StageView: View {
     /// Panoramas on a device: how far the learner has turned by dragging.
     @State private var dragYaw: Double = 0
     @State private var dragBase: Double?
+    /// Reduce Motion: camera moves become cuts, elements fade instead of springing.
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     public init(
         plan: BeatPlan,
@@ -168,12 +170,13 @@ public struct StageView: View {
         .scaleEffect(f.scale)
         .offset(x: f.dx, y: f.dy)
         .animation(cameraAnimation, value: plan.camera)
-        .animation(.spring(duration: 0.4), value: plan.visible.map(\.id))
+        .animation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(duration: 0.4), value: plan.visible.map(\.id))
         .id(plan.sceneId)
         .transition(.opacity)
     }
 
     private var cameraAnimation: Animation? {
+        if reduceMotion { return nil }
         switch plan.move {
         case .cut: nil
         case .drift: .easeInOut(duration: 4)
@@ -288,13 +291,15 @@ struct ElementView: View {
     var large: Bool
 
     @State private var pulsing = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         content
             .shadow(color: glowColor, radius: emphasized && emphasis != .none ? (large ? 18 : 10) : 0)
             .scaleEffect(emphasized && emphasis == .pulse && pulsing ? 1.08 : 1)
             .onAppear {
-                guard emphasized, emphasis == .pulse else { return }
+                // Reduce Motion keeps the glow but not the pulse.
+                guard emphasized, emphasis == .pulse, !reduceMotion else { return }
                 withAnimation(.easeInOut(duration: 0.8).repeatForever(autoreverses: true)) { pulsing = true }
             }
     }

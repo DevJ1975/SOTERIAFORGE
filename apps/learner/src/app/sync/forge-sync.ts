@@ -32,8 +32,7 @@ export const FORGE_SYNC_RULES = new InjectionToken<() => Promise<ForgeSyncRules>
 );
 
 /**
- * The 32-byte key that seals queued items on this device. In the iPhone / iPad app it
- * lives in the Keychain (`provideNativeApp`); in a browser in local storage.
+ * The 32-byte key that seals queued items on this device, kept in local storage.
  */
 export interface SyncKeyStore {
   key(): Promise<Uint8Array>;
