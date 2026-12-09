@@ -13,7 +13,7 @@
         "outputPath": "dist/apps/learner",
         "index": "apps/learner/src/index.html",
         "browser": "apps/learner/src/main.ts",
-        "polyfills": ["zone.js"],
+        "polyfills": ["zone.js", "libs/shared/src/zod-jitless.ts"],
         "tsConfig": "apps/learner/tsconfig.app.json",
         "assets": [
           { "glob": "**/*", "input": "apps/learner/public" },
@@ -26,6 +26,11 @@
       },
       "configurations": {
         "production": {
+          "optimization": {
+            "scripts": true,
+            "styles": { "minify": true, "inlineCritical": false },
+            "fonts": true
+          },
           "budgets": [
             {
               "type": "initial",
