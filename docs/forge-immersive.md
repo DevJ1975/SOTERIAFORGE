@@ -210,3 +210,27 @@ your scene and beat, and shows when it last updated and any publish blockers.
 Every write is audited with `via=mcp`. Nothing publishes: a person publishes in the Mac
 app or Forge admin. Still to come in later phases: generating narration audio and kit
 pictures from the tools, and a rendered picture preview (today's preview is the plan).
+
+## Branding in the apps
+
+Both apps use the Soteria Forge design system through `ForgeKit/ForgeBrand`:
+
+- `BrandToken` holds every `--sf-*` color from `libs/ui/src/styles/forge/tokens.css`.
+  `ForgeBrandTests` fails if the two drift apart.
+- After sign-in the apps fetch `GET /api/tenant/branding`. As on the web, a tenant's
+  `colors` can override any token by its CSS name (`--sf-ember`), and its logo replaces
+  the Forge shield. `ForgeTheme` carries the result through the SwiftUI environment and
+  tints every control.
+- `ForgeShield` draws the shield from `forge-shield.svg` as vector art. `BrandLockup`
+  shows the tenant logo, or the shield with "Soteria Forge Immersive".
+- Controls use `.forgePrimary` / `.forgeSecondary` buttons, `.forgeCard()` and
+  `BrandFont`, which uses the token sizes. The type is SF Pro, the system font closest
+  to the web's Inter.
+- Screens:
+  - Sign-in and learner screens: cream canvas.
+  - Instructor window: the same.
+  - TV view: charcoal background with ember and gold.
+  - Hazard Board: charcoal tiles, ember headers, gold points.
+  - Stage art keeps Forge's own colors for every tenant.
+- App icons (`Apps/iOS|Mac/Assets.xcassets`): the shield on charcoal. The accent color
+  is ember.

@@ -1,5 +1,6 @@
 import AppKit
 import SwiftUI
+import ForgeBrand
 import ForgeCore
 import ForgeLive
 import ForgeStage
@@ -13,11 +14,12 @@ enum StudentScreen {
 /// shows answers before the reveal, presenter notes, or anyone's name.
 struct StudentScreenView: View {
     @Environment(PresenterModel.self) private var presenter
+    @Environment(\.forgeTheme) private var theme
     let tenant: String?
 
     var body: some View {
         ZStack {
-            Color.black
+            theme.darkBg
             if let board = presenter.board, presenter.boardOnScreen, let session = presenter.session {
                 BoardScreen(board: board, showGrid: presenter.showBoardGrid, serverNow: { session.serverNow() })
             } else if let plan = presenter.bigScreenPlan {
@@ -25,7 +27,8 @@ struct StudentScreenView: View {
                 if let results = presenter.bigScreenResults, !presenter.frozen {
                     ResultsView(results: results, large: true)
                         .frame(maxWidth: 900)
-                        .background(.black.opacity(0.82), in: RoundedRectangle(cornerRadius: 24))
+                        .background(theme.charcoal.opacity(0.92), in: RoundedRectangle(cornerRadius: 24))
+                        .overlay(RoundedRectangle(cornerRadius: 24).stroke(theme.ember.opacity(0.5), lineWidth: 2))
                         .transition(.opacity)
                 }
             } else if presenter.session == nil {
@@ -49,11 +52,12 @@ struct StudentScreenView: View {
     }
 
     private func waiting(_ text: String) -> some View {
-        VStack(spacing: 16) {
-            Text("Forge Immersive").font(.system(size: 54, weight: .heavy))
-            Text(text).font(.title)
+        VStack(spacing: 28) {
+            BrandLockup(height: 120, onDark: true)
+            Text(text).font(.system(size: 30, weight: .medium)).foregroundStyle(theme.darkText)
         }
-        .foregroundStyle(.white)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(LinearGradient(colors: [theme.charcoal, theme.darkBg], startPoint: .top, endPoint: .bottom))
     }
 
     private func joinBanner(_ code: String) -> some View {
@@ -66,13 +70,16 @@ struct StudentScreenView: View {
                     .frame(width: 170, height: 170)
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Join on your iPad or iPhone").font(.system(size: 30, weight: .semibold))
-                    Text("Open Forge Immersive and scan, or type").font(.title2).foregroundStyle(.white.opacity(0.8))
-                    Text(spaced(code)).font(.system(size: 64, weight: .heavy, design: .monospaced))
+                    Text("Open Forge Immersive and scan, or type").font(.title2).foregroundStyle(theme.darkText)
+                    Text(spaced(code)).font(.system(size: 64, weight: .heavy, design: .monospaced)).foregroundStyle(theme.gold)
                 }
                 .foregroundStyle(.white)
             }
             .padding(28)
-            .background(.black.opacity(0.78), in: RoundedRectangle(cornerRadius: 22))
+            .background(theme.charcoal.opacity(0.94), in: RoundedRectangle(cornerRadius: 22))
+            .overlay(alignment: .top) {
+                theme.emberGradient.frame(height: 4).clipShape(Capsule()).padding(.horizontal, 22)
+            }
             .padding(.bottom, 48)
         }
         .transition(.move(edge: .bottom).combined(with: .opacity))

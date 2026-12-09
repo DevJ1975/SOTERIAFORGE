@@ -1,9 +1,12 @@
 import SwiftUI
+import ForgeBrand
 import ForgeLive
 
 /// The Hazard Board grid: categories across, points down. Played clues are dimmed.
 /// With `onPick` (the instructor window) a cell opens its clue.
 struct BoardGridView: View {
+    @Environment(\.forgeTheme) private var theme
+    private var palette: BoardPalette { BoardPalette(theme: theme) }
     let board: BoardState
     var large = false
     var onPick: ((Int, Int) -> Void)?
@@ -17,16 +20,16 @@ struct BoardGridView: View {
                         .multilineTextAlignment(.center)
                         .frame(maxWidth: .infinity, minHeight: large ? 90 : 34)
                         .padding(large ? 10 : 4)
-                        .background(BoardPalette.header, in: RoundedRectangle(cornerRadius: 8))
+                        .background(palette.header, in: RoundedRectangle(cornerRadius: 8))
                     ForEach(Array(category.clues.enumerated()), id: \.offset) { index, cell in
                         Button {
                             onPick?(ci, index)
                         } label: {
                             Text(cell.used ? "" : "\(cell.points)")
-                                .font(large ? .system(size: 48, weight: .black, design: .rounded) : .headline)
-                                .foregroundStyle(BoardPalette.points)
+                                .font(BrandFont.score(large ? 48 : 15))
+                                .foregroundStyle(palette.points)
                                 .frame(maxWidth: .infinity, minHeight: large ? 110 : 34)
-                                .background(cell.used ? BoardPalette.used : BoardPalette.cell, in: RoundedRectangle(cornerRadius: 8))
+                                .background(cell.used ? palette.used : palette.cell, in: RoundedRectangle(cornerRadius: 8))
                         }
                         .buttonStyle(.plain)
                         .disabled(onPick == nil || cell.used)
@@ -41,6 +44,8 @@ struct BoardGridView: View {
 /// A clue as the room sees it: prompt, options, the clock, and after the reveal the
 /// right answer with how the room answered (counts, never names).
 struct ClueScreen: View {
+    @Environment(\.forgeTheme) private var theme
+    private var palette: BoardPalette { BoardPalette(theme: theme) }
     let clue: BoardClue
     let serverNow: () -> Date
     var large = false
@@ -57,9 +62,8 @@ struct ClueScreen: View {
                     TimelineView(.periodic(from: .now, by: 1)) { _ in
                         let left = max(0, Int(closes.timeIntervalSince(serverNow()).rounded(.up)))
                         Text("\(left)")
-                            .font(large ? .system(size: 64, weight: .black, design: .rounded) : .title.bold())
-                            .monospacedDigit()
-                            .foregroundStyle(left <= 5 ? .red : .white)
+                            .font(BrandFont.score(large ? 64 : 24))
+                            .foregroundStyle(left <= 5 ? theme.danger : theme.gold)
                     }
                 } else if !clue.isRevealed {
                     Text("Time's up").font(large ? .largeTitle.bold() : .headline)
@@ -80,7 +84,7 @@ struct ClueScreen: View {
                         }
                     }
                     .padding(large ? 18 : 8)
-                    .background(right ? Color.green.opacity(0.75) : Color.white.opacity(0.12), in: RoundedRectangle(cornerRadius: 10))
+                    .background(right ? palette.right : palette.option, in: RoundedRectangle(cornerRadius: 10))
                 }
             }
             HStack {
@@ -94,12 +98,15 @@ struct ClueScreen: View {
         }
         .foregroundStyle(.white)
         .padding(large ? 48 : 14)
-        .background(BoardPalette.cell.opacity(0.95), in: RoundedRectangle(cornerRadius: 16))
+        .background(palette.clue, in: RoundedRectangle(cornerRadius: BrandMetric.radiusXl))
+        .overlay(RoundedRectangle(cornerRadius: BrandMetric.radiusXl).stroke(theme.ember.opacity(0.6), lineWidth: large ? 3 : 1))
     }
 }
 
 /// Crew scores, highest first.
 struct ScoreStrip: View {
+    @Environment(\.forgeTheme) private var theme
+    private var palette: BoardPalette { BoardPalette(theme: theme) }
     let teams: [BoardState.Team]
     var large = false
 
@@ -108,11 +115,11 @@ struct ScoreStrip: View {
             ForEach(teams) { team in
                 VStack(spacing: 2) {
                     Text(team.name).font(large ? .title2.bold() : .caption.bold())
-                    Text("\(team.score)").font(large ? .system(size: 40, weight: .black, design: .rounded) : .headline).monospacedDigit()
+                    Text("\(team.score)").font(BrandFont.score(large ? 40 : 15)).foregroundStyle(theme.gold)
                 }
                 .padding(.horizontal, large ? 22 : 8)
                 .padding(.vertical, large ? 10 : 4)
-                .background(BoardPalette.header, in: RoundedRectangle(cornerRadius: 10))
+                .background(palette.cell, in: RoundedRectangle(cornerRadius: 10))
             }
         }
         .foregroundStyle(.white)
@@ -121,13 +128,19 @@ struct ScoreStrip: View {
 
 /// The whole board screen for the TV or projector.
 struct BoardScreen: View {
+    @Environment(\.forgeTheme) private var theme
+    private var palette: BoardPalette { BoardPalette(theme: theme) }
     let board: BoardState
     let showGrid: Bool
     let serverNow: () -> Date
 
     var body: some View {
         VStack(spacing: 28) {
-            Text(board.title).font(.system(size: 40, weight: .heavy)).foregroundStyle(.white)
+            HStack(spacing: 18) {
+                ForgeShield().frame(height: 54)
+                Text(board.title).font(.system(size: 40, weight: .heavy)).foregroundStyle(.white)
+                Text("HAZARD BOARD").font(.system(size: 18, weight: .bold)).tracking(3).foregroundStyle(theme.ember)
+            }
             if let clue = board.clue, !showGrid {
                 ClueScreen(clue: clue, serverNow: serverNow, large: true)
             } else {
@@ -137,27 +150,32 @@ struct BoardScreen: View {
         }
         .padding(48)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(BoardPalette.background)
+        .background(palette.background)
     }
 }
 
-enum BoardPalette {
-    static var background: LinearGradient {
-        LinearGradient(
-            colors: [Color(red: 0.05, green: 0.07, blue: 0.16), Color(red: 0.02, green: 0.02, blue: 0.06)],
-            startPoint: .top,
-            endPoint: .bottom
-        )
+/// Hazard Board colors from the Forge palette (or the tenant's): charcoal board, ember
+/// headers, gold points, as on the web's dark Engage screens.
+struct BoardPalette {
+    let theme: ForgeTheme
+
+    var background: LinearGradient {
+        LinearGradient(colors: [theme.charcoal, theme.darkBg], startPoint: .top, endPoint: .bottom)
     }
-    static var header: Color { Color(red: 0.85, green: 0.35, blue: 0.08) }
-    static var cell: Color { Color(red: 0.10, green: 0.16, blue: 0.40) }
-    static var used: Color { Color(red: 0.08, green: 0.10, blue: 0.20) }
-    static var points: Color { Color(red: 1.0, green: 0.80, blue: 0.25) }
+    var header: Color { theme.ember }
+    var cell: Color { theme.charcoal3 }
+    var used: Color { theme.charcoal2 }
+    var points: Color { theme.gold }
+    var clue: Color { theme.charcoal2 }
+    var right: Color { theme.success }
+    var option: Color { theme.darkLine }
 }
 
 /// The class's answers to a beat: on the instructor's panel, and on the big screen at
 /// a reveal (or when the presenter presses R). Counts only, never names.
 struct ResultsView: View {
+    @Environment(\.forgeTheme) private var theme
+    private var palette: BoardPalette { BoardPalette(theme: theme) }
     let results: BeatResults
     var large = false
 
@@ -178,11 +196,11 @@ struct ResultsView: View {
                         Text("\(row.count)").font(large ? .title2.bold() : .callout.bold()).monospacedDigit()
                     }
                     GeometryReader { geometry in
-                        Capsule().fill(Color.orange.opacity(0.85))
+                        Capsule().fill(theme.emberGradient)
                             .frame(width: geometry.size.width * row.share)
                     }
                     .frame(height: large ? 14 : 6)
-                    .background(Capsule().fill(.white.opacity(0.12)))
+                    .background(Capsule().fill(large ? theme.darkLine : theme.line))
                 }
             }
         }

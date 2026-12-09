@@ -1,4 +1,5 @@
 import SwiftUI
+import ForgeBrand
 import ForgeAPI
 import ForgeCore
 import ForgeLive
@@ -7,6 +8,7 @@ import VisionKit
 
 /// Signed in on an iPad or iPhone: join the class on the big screen, then follow it.
 struct LearnerHomeView: View {
+    @Environment(\.forgeTheme) private var theme
     @Environment(AppModel.self) private var app
     let me: Me
     /// A join link the app was opened with (a scanned QR code from the Camera app).
@@ -51,10 +53,11 @@ struct LearnerHomeView: View {
     private var joinForm: some View {
         VStack(spacing: 24) {
             Spacer()
-            Image(systemName: "rectangle.on.rectangle.angled").font(.system(size: 54))
-            Text("Join your class").font(.largeTitle.bold())
+            BrandLockup(height: 40)
+            Text("Join your class").font(BrandFont.pageTitle).foregroundStyle(theme.ink)
             Text("Type the code on the big screen, or scan its QR code.")
-                .foregroundStyle(.secondary)
+                .font(BrandFont.body)
+                .foregroundStyle(theme.ink2)
                 .multilineTextAlignment(.center)
             TextField("ABC 123", text: $code)
                 .font(.system(size: 34, weight: .bold, design: .monospaced))
@@ -62,24 +65,27 @@ struct LearnerHomeView: View {
                 .textInputAutocapitalization(.characters)
                 .autocorrectionDisabled()
                 .padding()
-                .background(.quaternary, in: RoundedRectangle(cornerRadius: 12))
+                .background(theme.surface, in: RoundedRectangle(cornerRadius: BrandMetric.radiusMd))
+                .overlay(RoundedRectangle(cornerRadius: BrandMetric.radiusMd).stroke(theme.line, lineWidth: 1))
                 .frame(maxWidth: 320)
                 .onSubmit { join(code) }
             HStack(spacing: 16) {
                 Button("Join") { join(code) }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(.forgePrimary)
                     .disabled(joining || code.filter { $0.isLetter || $0.isNumber }.count < 6)
                 if QRScanner.isAvailable {
                     Button { scanning = true } label: { Label("Scan", systemImage: "qrcode.viewfinder") }
-                        .buttonStyle(.bordered)
+                        .buttonStyle(.forgeSecondary)
                 }
             }
             .controlSize(.large)
             if joining { ProgressView() }
-            if let error { Text(error).foregroundStyle(.red).multilineTextAlignment(.center) }
+            if let error { Text(error).font(BrandFont.small).foregroundStyle(theme.danger).multilineTextAlignment(.center) }
             Spacer()
         }
         .padding(32)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(theme.cream.ignoresSafeArea())
         .sheet(isPresented: $scanning) {
             QRScanner { text in
                 scanning = false
@@ -128,6 +134,7 @@ struct LearnerHomeView: View {
 /// presenter's beat; in `free` mode the learner steps through the lesson on their own;
 /// in `eyesUp` the screen dims and points at the big screen.
 struct FollowView: View {
+    @Environment(\.forgeTheme) private var theme
     let session: LiveSession
     let onLeave: () -> Void
 
@@ -189,6 +196,7 @@ struct FollowView: View {
             }
             if mode == .free && !session.ended { freeControls }
         }
+        .background(theme.cream.ignoresSafeArea())
         .navigationTitle(session.state?.title ?? "Class")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -212,13 +220,13 @@ struct FollowView: View {
     private var header: some View {
         HStack {
             if let plan = shownPlan {
-                Text(plan.sceneTitle).font(.headline)
-                Text("\(plan.beatIndex + 1) / \(plan.beatCount)").foregroundStyle(.secondary)
+                Text(plan.sceneTitle).font(BrandFont.bodyMedium.weight(.semibold)).foregroundStyle(theme.ink)
+                Text("\(plan.beatIndex + 1) / \(plan.beatCount)").font(BrandFont.small).foregroundStyle(theme.muted)
             }
             Spacer()
             Label(session.streaming ? "Live" : "Reconnecting", systemImage: session.streaming ? "dot.radiowaves.left.and.right" : "wifi.exclamationmark")
                 .font(.caption)
-                .foregroundStyle(session.streaming ? .green : .orange)
+                .foregroundStyle(session.streaming ? theme.success : theme.warning)
         }
         .padding(.horizontal)
         .padding(.vertical, 8)
@@ -247,9 +255,9 @@ struct FollowView: View {
     private var eyesUp: some View {
         ZStack {
             Rectangle().fill(.ultraThinMaterial)
-            Color.black.opacity(0.55)
+            theme.charcoal.opacity(0.8)
             VStack(spacing: 14) {
-                Image(systemName: "arrow.up.circle").font(.system(size: 64))
+                Image(systemName: "arrow.up.circle").font(.system(size: 64)).foregroundStyle(theme.amber)
                 Text("Eyes on the big screen").font(.largeTitle.bold())
             }
             .foregroundStyle(.white)
@@ -259,9 +267,9 @@ struct FollowView: View {
 
     private func message(_ title: String, _ detail: String, _ symbol: String) -> some View {
         VStack(spacing: 12) {
-            Image(systemName: symbol).font(.system(size: 48))
-            Text(title).font(.title.bold())
-            Text(detail).foregroundStyle(.secondary).multilineTextAlignment(.center)
+            Image(systemName: symbol).font(.system(size: 48)).foregroundStyle(theme.ember)
+            Text(title).font(BrandFont.pageTitle).foregroundStyle(theme.ink)
+            Text(detail).font(BrandFont.body).foregroundStyle(theme.ink2).multilineTextAlignment(.center)
         }
         .padding()
     }

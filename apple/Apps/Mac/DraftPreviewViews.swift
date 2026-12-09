@@ -1,4 +1,5 @@
 import SwiftUI
+import ForgeBrand
 import ForgeCore
 import ForgeLive
 import ForgeStage
@@ -73,6 +74,7 @@ struct DraftPreviewRoot: View {
 }
 
 struct DraftPreviewDetail: View {
+    @Environment(\.forgeTheme) private var theme
     let preview: DraftPreview
 
     var body: some View {
@@ -80,7 +82,7 @@ struct DraftPreviewDetail: View {
             VStack(alignment: .leading, spacing: 10) {
                 header
                 ZStack {
-                    Color.black
+                    theme.darkBg
                     if let plan = preview.plan {
                         StageView(plan: plan, audience: .presenterPreview)
                     } else {
@@ -100,7 +102,7 @@ struct DraftPreviewDetail: View {
                     }
                 }
                 if let error = preview.error {
-                    Text(error).foregroundStyle(.red)
+                    Text(error).font(BrandFont.small).foregroundStyle(theme.danger)
                 }
                 issues
             }
@@ -128,7 +130,7 @@ struct DraftPreviewDetail: View {
                         systemImage: "sparkles"
                     )
                     .font(.caption)
-                    .foregroundStyle(recent ? Color.green : Color.secondary)
+                    .foregroundStyle(recent ? theme.ember : theme.muted)
                 }
             }
         }
@@ -139,7 +141,7 @@ struct DraftPreviewDetail: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text("Fix before publishing").font(.headline)
                 ForEach(draft.issues, id: \.self) { issue in
-                    Label(issue, systemImage: "exclamationmark.triangle").foregroundStyle(.orange)
+                    Label(issue, systemImage: "exclamationmark.triangle").foregroundStyle(theme.warning)
                 }
             }
         }

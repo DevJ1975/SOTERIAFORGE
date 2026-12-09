@@ -1,4 +1,5 @@
 import SwiftUI
+import ForgeBrand
 import ForgeLive
 
 /// The iPhone and iPad learner app: work-email sign-in, then join a live class by its
@@ -12,6 +13,7 @@ struct ForgeImmersiveApp: App {
         WindowGroup {
             LearnerRootView(pendingLink: $pendingLink)
                 .environment(model)
+                .forgeTheme(model.theme)
                 .task { await model.restore() }
                 .onOpenURL { url in
                     if url.scheme == JoinLink.scheme { pendingLink = url }
@@ -31,27 +33,37 @@ struct LearnerRootView: View {
         case .signedIn(let me):
             LearnerHomeView(me: me, pendingLink: $pendingLink)
         case .codeSent(let sentTo):
-            Form {
-                Text("We emailed a 6-digit code to \(sentTo).")
-                TextField("Code", text: $code)
+            SignInScreen(title: "Check your email", subtitle: "We emailed a 6-digit code to \(sentTo).") {
+                TextField("6-digit code", text: $code)
                     .keyboardType(.numberPad)
                     .textContentType(.oneTimeCode)
+                    .font(BrandFont.score(28))
+                    .multilineTextAlignment(.center)
+                    .forgeField()
                 Button("Sign in") { Task { await model.verifyCode(email: sentTo, code: code) } }
+                    .buttonStyle(.forgePrimary)
                     .disabled(model.busy || code.count < 6)
                 errorText
             }
         case .choosingTenant(let ticket, let tenants):
-            List(tenants) { choice in
-                Button(choice.name) { Task { await model.choose(ticket: ticket, tenant: choice.id) } }
+            SignInScreen(title: "Choose your organization", subtitle: "Your email is used at more than one.") {
+                ForEach(tenants) { choice in
+                    Button(choice.name) { Task { await model.choose(ticket: ticket, tenant: choice.id) } }
+                        .buttonStyle(.forgeSecondary)
+                        .frame(maxWidth: .infinity)
+                }
+                errorText
             }
         default:
-            Form {
-                Text("Sign in with your work email").font(.title2)
+            SignInScreen(title: "Sign in", subtitle: "Use your work email. We'll send you a code.") {
                 TextField("Work email", text: $email)
                     .keyboardType(.emailAddress)
                     .textContentType(.emailAddress)
                     .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+                    .forgeField()
                 Button("Email me a code") { Task { await model.sendCode(email: email) } }
+                    .buttonStyle(.forgePrimary)
                     .disabled(model.busy || !email.contains("@"))
                 errorText
             }
@@ -60,7 +72,7 @@ struct LearnerRootView: View {
 
     @ViewBuilder private var errorText: some View {
         if let error = model.error {
-            Text(error).foregroundStyle(.red)
+            Text(error).font(BrandFont.small).foregroundStyle(model.theme.danger)
         }
     }
 }

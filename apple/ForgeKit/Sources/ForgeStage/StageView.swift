@@ -1,4 +1,5 @@
 import SwiftUI
+import ForgeBrand
 import ForgeCore
 
 /// Who is looking at the stage. The big screen gets large type and never answers; the
@@ -89,7 +90,7 @@ public struct StageView: View {
             .clipShape(RoundedRectangle(cornerRadius: audience == .bigScreen ? 0 : 12))
             .position(x: geometry.size.width / 2, y: geometry.size.height / 2)
         }
-        .background(Color.black)
+        .background(StagePalette.brand(.darkBg))
         .animation(.easeInOut(duration: 0.6), value: plan.sceneId)
     }
 
@@ -125,8 +126,8 @@ public struct StageView: View {
             }
             ForEach(Array(marks.enumerated()), id: \.offset) { _, tap in
                 Circle()
-                    .stroke(Color.yellow, lineWidth: 3)
-                    .background(Circle().fill(Color.yellow.opacity(0.25)))
+                    .stroke(StagePalette.brand(.amber), lineWidth: 3)
+                    .background(Circle().fill(StagePalette.brand(.amber).opacity(0.25)))
                     .frame(width: 28 / f.scale, height: 28 / f.scale)
                     .position(x: Double(tap.x) / 1000 * size.width, y: Double(tap.y) / 1000 * size.height)
             }
@@ -225,10 +226,13 @@ public struct StageView: View {
 }
 
 enum StagePalette {
+    /// A Forge token's default color (stage art stays Forge-branded for every tenant).
+    static func brand(_ token: BrandToken) -> Color { Color(hex: token.hex) ?? .white }
+
     static func backdrop(_ mood: Mood) -> [Color] {
         switch mood {
-        case .normal: [Color(red: 0.20, green: 0.24, blue: 0.29), Color(red: 0.11, green: 0.12, blue: 0.14)]
-        case .dim: [Color(red: 0.12, green: 0.13, blue: 0.16), Color(red: 0.05, green: 0.05, blue: 0.06)]
+        case .normal: [brand(.charcoal3), brand(.charcoal)]
+        case .dim: [brand(.charcoal2), brand(.darkInset)]
         case .bright: [Color(red: 0.45, green: 0.50, blue: 0.55), Color(red: 0.25, green: 0.27, blue: 0.30)]
         case .night: [Color(red: 0.04, green: 0.06, blue: 0.14), Color(red: 0.01, green: 0.01, blue: 0.04)]
         }
@@ -236,9 +240,9 @@ enum StagePalette {
 
     static func tone(_ tone: Tone?) -> Color {
         switch tone {
-        case .hazard: Color(red: 0.95, green: 0.33, blue: 0.20)
+        case .hazard: brand(.ember)
         case .tip: Color(red: 0.25, green: 0.65, blue: 0.95)
-        case .rule: Color(red: 0.98, green: 0.76, blue: 0.18)
+        case .rule: brand(.amber)
         case nil: Color(white: 0.85)
         }
     }
@@ -402,6 +406,6 @@ struct InteractionBanner: View {
         .foregroundStyle(.white)
         .padding(.horizontal, large ? 30 : 14)
         .padding(.vertical, large ? 16 : 8)
-        .background(Color(red: 0.95, green: 0.45, blue: 0.10).opacity(0.92), in: RoundedRectangle(cornerRadius: 12))
+        .background(StagePalette.brand(.ember).opacity(0.94), in: RoundedRectangle(cornerRadius: 12))
     }
 }

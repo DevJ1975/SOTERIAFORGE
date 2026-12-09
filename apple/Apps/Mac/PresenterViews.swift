@@ -1,4 +1,5 @@
 import SwiftUI
+import ForgeBrand
 import ForgeAPI
 import ForgeCore
 import ForgeLive
@@ -7,6 +8,7 @@ import ForgeStage
 /// Signed in on the Mac: pick a classroom and a lesson, or reopen a live class.
 struct PresenterRootView: View {
     @Environment(AppModel.self) private var app
+    @Environment(\.forgeTheme) private var theme
     @Environment(PresenterModel.self) private var presenter
     let me: Me
 
@@ -19,6 +21,9 @@ struct PresenterRootView: View {
             }
         }
         .toolbar {
+            ToolbarItem(placement: .navigation) {
+                BrandLockup(height: 22, showsProduct: false)
+            }
             ToolbarItem(placement: .automatic) {
                 Menu(me.member.displayName ?? me.member.email ?? "Account") {
                     Text(me.tenant?.name ?? "Platform")
@@ -37,6 +42,7 @@ struct StartClassView: View {
     @Environment(AppModel.self) private var app
     @Environment(PresenterModel.self) private var presenter
     @Environment(\.openWindow) private var openWindow
+    @Environment(\.forgeTheme) private var theme
     @State private var classroomId: String?
     @State private var lessonId: String?
 
@@ -44,15 +50,23 @@ struct StartClassView: View {
         let classroom = presenter.classrooms.first { $0.id == classroomId }
         let lesson = presenter.lessons.first { $0.id == lessonId }
         VStack(alignment: .leading, spacing: 18) {
-            Text("Start a live class").font(.largeTitle.bold())
+            HStack(spacing: BrandMetric.space4) {
+                ForgeShield().frame(height: 48)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Start a live class").font(BrandFont.pageTitle).foregroundStyle(theme.ink)
+                    Text("Pick a classroom and a lesson. The lesson goes on the big screen; learners join on their phones.")
+                        .font(BrandFont.body)
+                        .foregroundStyle(theme.ink2)
+                }
+            }
             HStack(alignment: .top, spacing: 24) {
                 VStack(alignment: .leading) {
-                    Text("Classroom").font(.headline)
+                    Text("Classroom").font(BrandFont.sectionTitle).foregroundStyle(theme.ink)
                     List(presenter.classrooms, selection: $classroomId) { room in
                         VStack(alignment: .leading) {
                             Text(room.title)
                             if room.liveSessionId != nil {
-                                Text("Live now").font(.caption).foregroundStyle(.green)
+                                Text("Live now").font(BrandFont.caption).foregroundStyle(theme.success)
                             } else if let cohort = room.cohortName {
                                 Text(cohort).font(.caption).foregroundStyle(.secondary)
                             }
@@ -62,7 +76,7 @@ struct StartClassView: View {
                     .frame(minHeight: 220)
                 }
                 VStack(alignment: .leading) {
-                    Text("Lesson").font(.headline)
+                    Text("Lesson").font(BrandFont.sectionTitle).foregroundStyle(theme.ink)
                     List(presenter.lessons, selection: $lessonId) { item in
                         VStack(alignment: .leading) {
                             Text(item.title)
@@ -84,24 +98,29 @@ struct StartClassView: View {
                     Button("Rejoin the live class") {
                         Task { await presenter.open(app.live, sessionId: live) }
                     }
+                    .buttonStyle(.forgePrimary)
                 } else {
                     Button("Start class") {
                         guard let classroom, let lesson else { return }
                         Task { await presenter.start(app.live, classroom: classroom, lesson: lesson) }
                     }
+                    .buttonStyle(.forgePrimary)
                     .keyboardShortcut(.defaultAction)
                     .disabled(classroom == nil || lesson == nil || presenter.busy)
                 }
                 Button("Refresh") { Task { await presenter.load(app.live) } }
+                    .buttonStyle(.forgeSecondary)
                 Spacer()
                 Button("Preview drafts", systemImage: "eye") { openWindow(id: DraftPreviewWindow.id) }
+                    .buttonStyle(.forgeSecondary)
                     .help("Watch a Forge Immersive draft update as Claude builds it.")
             }
             if let error = presenter.error {
-                Text(error).foregroundStyle(.red)
+                Text(error).font(BrandFont.small).foregroundStyle(theme.danger)
             }
         }
         .padding(28)
+        .background(theme.cream)
     }
 }
 
@@ -109,6 +128,7 @@ struct StartClassView: View {
 /// notes and the controls. The student view (StudentScreenView) is the other window.
 struct InstructorView: View {
     @Environment(PresenterModel.self) private var presenter
+    @Environment(\.forgeTheme) private var theme
     @Environment(\.openWindow) private var openWindow
     let session: LiveSession
     let tenant: String?
@@ -135,17 +155,17 @@ struct InstructorView: View {
             HStack {
                 Text("On the big screen").font(.headline)
                 if presenter.blackout { tag("BLACK", .gray) }
-                if presenter.frozen { tag("FROZEN", .blue) }
+                if presenter.frozen { tag("FROZEN", theme.amber) }
                 Spacer()
                 Label(session.streaming ? "Live link" : "Polling", systemImage: session.streaming ? "dot.radiowaves.left.and.right" : "arrow.triangle.2.circlepath")
                     .font(.caption)
-                    .foregroundStyle(session.streaming ? .green : .orange)
+                    .foregroundStyle(session.streaming ? theme.success : theme.warning)
             }
             ZStack {
                 if let plan = presenter.bigScreenPlan {
                     StageView(plan: plan, audience: .presenterPreview)
                 } else {
-                    Color.black.overlay(Text(session.ended ? "Class ended" : "Loading the lesson…").foregroundStyle(.white))
+                    theme.darkBg.overlay(Text(session.ended ? "Class ended" : "Loading the lesson…").foregroundStyle(.white))
                 }
                 if presenter.blackout {
                     Color.black.opacity(0.85).overlay(Text("Big screen is black").foregroundStyle(.white))
@@ -216,7 +236,7 @@ struct InstructorView: View {
                     .disabled(session.ended)
             }
             if let error = session.error ?? presenter.error {
-                Text(error).font(.caption).foregroundStyle(.red)
+                Text(error).font(BrandFont.caption).foregroundStyle(theme.danger)
             }
         }
         .toggleStyle(.switch)
@@ -236,7 +256,7 @@ struct InstructorView: View {
                         QRCodeView(text: JoinLink.url(code: code, tenant: tenant)?.absoluteString ?? code)
                             .frame(width: 84, height: 84)
                         VStack(alignment: .leading) {
-                            Text(spaced(code)).font(.system(size: 28, weight: .bold, design: .monospaced))
+                            Text(spaced(code)).font(.system(size: 28, weight: .bold, design: .monospaced)).foregroundStyle(theme.ember)
                             Text("Scan or type in the Forge Immersive app").font(.caption).foregroundStyle(.secondary)
                         }
                     }

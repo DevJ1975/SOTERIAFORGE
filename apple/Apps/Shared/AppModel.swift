@@ -2,6 +2,7 @@ import Foundation
 import Observation
 import ForgeAPI
 import ForgeAuth
+import ForgeBrand
 import ForgeLive
 
 /// What both apps hold: the API, sign-in, and who is signed in.
@@ -14,9 +15,24 @@ final class AppModel {
         case codeSent(email: String)
         case choosingTenant(ticket: String, tenants: [EmailVerifyAnswer.TenantChoice])
         case signedIn(Me)
+
+        var tenantId: String? {
+            if case .signedIn(let me) = self { return me.tenant?.id }
+            return nil
+        }
     }
 
-    var state: State = .signedOut
+    var state: State = .signedOut {
+        didSet {
+            if case .signedIn(let me) = state, me.tenant?.id != oldValue.tenantId {
+                Task { await loadBranding(tenant: me.tenant?.id) }
+            } else if case .signedOut = state {
+                theme = .forge
+            }
+        }
+    }
+    /// The Forge palette with the tenant's branding on top (its colors and logo).
+    var theme: ForgeTheme = .forge
     var error: String?
     var busy = false
 
@@ -77,6 +93,24 @@ final class AppModel {
         await run {
             try await self.auth.chooseTenant(ticket: ticket, tenant: tenant)
             self.state = .signedIn(try await self.auth.me())
+        }
+    }
+
+    /// The tenant's branding; Forge's own when it has none or it can't be fetched.
+    func loadBranding(tenant: String?) async {
+        guard let tenant, !tenant.isEmpty else {
+            theme = .forge
+            return
+        }
+        do {
+            let branding = try await auth.api.branding(tenant: tenant)
+            theme = ForgeTheme(
+                overrides: branding.branding?.colors ?? [:],
+                logoURL: branding.logoURL,
+                tenantName: branding.name
+            )
+        } catch {
+            theme = .forge  // branding is cosmetic: never block the app on it
         }
     }
 

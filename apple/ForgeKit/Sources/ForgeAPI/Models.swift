@@ -51,3 +51,33 @@ public struct EmailVerifyAnswer: Codable, Sendable, Equatable {
     public var ticket: String?
     public var tenants: [TenantChoice]?
 }
+
+/// `GET tenant/branding`: a tenant's name, logo and colors (public; the sign-in screen
+/// uses it too). `colors` may override any Forge design token by its CSS name
+/// (`--sf-ember`), as on the web.
+public struct TenantBranding: Codable, Sendable, Equatable {
+    public struct Branding: Codable, Sendable, Equatable {
+        public var logoUrl: String?
+        public var colors: [String: String]?
+        public var fontFamily: String?
+    }
+
+    public var id: String
+    public var name: String
+    public var branding: Branding?
+
+    public var logoURL: URL? {
+        guard let text = branding?.logoUrl, !text.isEmpty, let url = URL(string: text), url.scheme == "https" else {
+            return nil
+        }
+        return url
+    }
+}
+
+extension APIClient {
+    /// The branding of `tenant` (sets it as the client's tenant first).
+    public func branding(tenant: String) async throws -> TenantBranding {
+        setTenant(tenant)
+        return try await send(Endpoint("GET", "tenant/branding", authenticated: false))
+    }
+}

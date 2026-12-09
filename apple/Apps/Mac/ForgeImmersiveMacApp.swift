@@ -1,4 +1,5 @@
 import SwiftUI
+import ForgeBrand
 
 /// The Mac app: presenter (and, from phase 6, studio). Two windows: the instructor view
 /// on the Mac, and the student view, which goes to the TV or projector (HDMI or AirPlay).
@@ -12,18 +13,21 @@ struct ForgeImmersiveMacApp: App {
             StaffRootView()
                 .environment(model)
                 .environment(presenter)
+                .forgeTheme(model.theme)
                 .frame(minWidth: 980, minHeight: 620)
                 .task { await model.restore() }
         }
         Window(StudentScreen.title, id: StudentScreen.windowId) {
             StudentScreenView(tenant: model.me?.tenant?.id)
                 .environment(presenter)
+                .forgeTheme(model.theme)
                 .frame(minWidth: 640, minHeight: 360)
         }
         .defaultSize(width: 1280, height: 720)
         Window(DraftPreviewWindow.title, id: DraftPreviewWindow.id) {
             DraftPreviewRoot()
                 .environment(model)
+                .forgeTheme(model.theme)
                 .frame(minWidth: 900, minHeight: 560)
         }
         .defaultSize(width: 1200, height: 720)
@@ -42,35 +46,39 @@ struct StaffRootView: View {
         case .signedIn(let me):
             PresenterRootView(me: me)
         case .needsMFA(let challenge):
-            Form {
-                Text("Enter the code from your authenticator app.")
+            SignInScreen(title: "Two-step sign-in", subtitle: "Enter the code from your authenticator app.") {
                 TextField("6-digit code", text: $code)
+                    .textFieldStyle(.plain)
+                    .forgeField()
                 Button("Verify") { Task { await model.verifyMFA(challenge: challenge, code: code) } }
+                    .buttonStyle(.forgePrimary)
                     .keyboardShortcut(.defaultAction)
                     .disabled(model.busy || code.isEmpty)
                 errorText
             }
-            .padding(32)
-            .frame(maxWidth: 420)
         default:
-            Form {
-                Text("Sign in to Forge Immersive").font(.title2)
+            SignInScreen(title: "Sign in to present", subtitle: "Instructors and admins sign in with their Forge account.") {
                 TextField("Organization ID", text: $tenant)
+                    .textFieldStyle(.plain)
+                    .forgeField()
                 TextField("Work email", text: $email)
+                    .textFieldStyle(.plain)
+                    .forgeField()
                 SecureField("Password", text: $password)
+                    .textFieldStyle(.plain)
+                    .forgeField()
                 Button("Sign in") { Task { await model.signIn(email: email, password: password, tenant: tenant) } }
+                    .buttonStyle(.forgePrimary)
                     .keyboardShortcut(.defaultAction)
                     .disabled(model.busy || email.isEmpty || password.isEmpty)
                 errorText
             }
-            .padding(32)
-            .frame(maxWidth: 420)
         }
     }
 
     @ViewBuilder private var errorText: some View {
         if let error = model.error {
-            Text(error).foregroundStyle(.red)
+            Text(error).font(BrandFont.small).foregroundStyle(model.theme.danger)
         }
     }
 }
