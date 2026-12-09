@@ -11,14 +11,17 @@ import {
 import { isPlatformBrowser } from '@angular/common';
 import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
+import { SfIntroSplashComponent } from '@assurance/ui';
 import { OtisWidgetComponent } from './components/otis-widget.component';
 
 @Component({
   selector: 'assurance-storefront-root',
   standalone: true,
-  imports: [RouterOutlet, RouterLink, OtisWidgetComponent],
+  imports: [RouterOutlet, RouterLink, OtisWidgetComponent, SfIntroSplashComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
+    <!-- First visit only: returning visitors and crawlers never see it. -->
+    <sf-intro-splash frequency="once" />
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <header
       class="store-header"
