@@ -5,17 +5,17 @@ Coolify for the dashboard and its Traefik proxy for routing and TLS. The whole
 codebase lives on the server in `/opt/soteriaforge` and every image is built there:
 no GitHub Actions, no registry.
 
-| Piece | Where |
-| --- | --- |
-| Media files | `files` service (S3-compatible gateway, versitygw) at `https://files.<root>`, data in `/srv/forge-files` on this disk |
-| Postgres 17 + pgvector | `db` service, volume `forge_pgdata` (not exposed to the internet) |
-| API | `api` service, `https://api.<root>`; migrates and refreshes `forge_app` on start |
-| SCORM content origin | `content` service, `https://$CONTENT_HOST` |
-| Background jobs | `jobs` service runs `jobs.sh`: SCORM, media, CRM every 5 minutes; training matrix + retention daily 09:00 UTC |
-| Learner | `https://<tenant>.<root>` |
-| Admin | `https://<tenant>.admin.<root>` |
-| Superadmin | `https://app.<root>` |
-| Storefront | `https://<root>` and `www` |
+| Piece                  | Where                                                                                                                 |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Media files            | `files` service (S3-compatible gateway, versitygw) at `https://files.<root>`, data in `/srv/forge-files` on this disk |
+| Postgres 17 + pgvector | `db` service, volume `forge_pgdata` (not exposed to the internet)                                                     |
+| API                    | `api` service, `https://api.<root>`; migrates and refreshes `forge_app` on start                                      |
+| SCORM content origin   | `content` service, `https://$CONTENT_HOST`                                                                            |
+| Background jobs        | `jobs` service runs `jobs.sh`: SCORM, media, CRM every 5 minutes; training matrix + retention daily 09:00 UTC         |
+| Learner                | `https://<tenant>.<root>`                                                                                             |
+| Admin                  | `https://<tenant>.admin.<root>`                                                                                       |
+| Superadmin             | `https://app.<root>`                                                                                                  |
+| Storefront             | `https://<root>` and `www`                                                                                            |
 
 ## Deploy or update
 
