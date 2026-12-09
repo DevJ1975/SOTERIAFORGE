@@ -86,6 +86,14 @@
       "invalidCode": "That code didn't work. Check the latest email or ask for a new code.",
       "chooseTitle": "Which company?",
       "chooseHint": "Your email is used at more than one company. Pick the one you're training for."
+    },
+    "changePassword": {
+      "title": "Password",
+      "current": "Current password",
+      "new": "New password",
+      "hint": "At least 8 characters. Your other devices are signed out when you change it.",
+      "submit": "Change password",
+      "done": "Password changed. Other devices are signed out."
     }
   },
   "common": {

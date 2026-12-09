@@ -86,6 +86,14 @@
       "invalidCode": "Ese código no funcionó. Revisa el correo más reciente o pide un código nuevo.",
       "chooseTitle": "¿Qué empresa?",
       "chooseHint": "Tu correo se usa en más de una empresa. Elige aquella para la que te estás capacitando."
+    },
+    "changePassword": {
+      "title": "Contraseña",
+      "current": "Contraseña actual",
+      "new": "Nueva contraseña",
+      "hint": "Al menos 8 caracteres. Al cambiarla se cierra la sesión en tus otros dispositivos.",
+      "submit": "Cambiar contraseña",
+      "done": "Contraseña cambiada. Se cerró la sesión en los demás dispositivos."
     }
   },
   "common": {

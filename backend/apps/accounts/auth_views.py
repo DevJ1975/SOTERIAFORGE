@@ -527,6 +527,13 @@ class PasswordResetConfirmView(_Public):
 class PasswordChangeSerializer(serializers.Serializer):
     current = serializers.CharField(trim_whitespace=False)
     password = serializers.CharField(trim_whitespace=False)
+    # Native apps can't read the cookie: they need the new refresh token in the body,
+    # or they're signed out at the next refresh (revoke_all ended their old one).
+    client = serializers.ChoiceField(choices=["web", "mobile"], default="web")
+
+
+class SessionsRevokeSerializer(serializers.Serializer):
+    client = serializers.ChoiceField(choices=["web", "mobile"], default="web")
 
 
 class PasswordChangeView(APIView):
@@ -550,14 +557,16 @@ class PasswordChangeView(APIView):
             )
             refresh = tokens.issue_refresh(member)
         # Other sessions end; this one continues on a fresh pair.
-        return _tokens_response(member, refresh, "web")
+        return _tokens_response(member, refresh, body.validated_data["client"])
 
 
 class SessionsRevokeView(APIView):
     """Sign out every other device; this session continues on a fresh pair."""
 
-    @extend_schema(request=None, responses=TokenResponseSerializer)
+    @extend_schema(request=SessionsRevokeSerializer, responses=TokenResponseSerializer)
     def post(self, request):
+        body = SessionsRevokeSerializer(data=request.data or {})
+        body.is_valid(raise_exception=True)
         member = request.user
         with rls.bypass(), transaction.atomic():
             tokens.revoke_all(member)
@@ -565,4 +574,4 @@ class SessionsRevokeView(APIView):
                 action="auth.sessions.revoked", actor=member, tenant=member.tenant, target=member
             )
             refresh = tokens.issue_refresh(member)
-        return _tokens_response(member, refresh, "web")
+        return _tokens_response(member, refresh, body.validated_data["client"])

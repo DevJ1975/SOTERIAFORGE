@@ -171,6 +171,82 @@ def register(
     return registration
 
 
+def add_seats(
+    registration: Registration, seats: int, *, company_name: str = "", phone: str = ""
+) -> int:
+    """The registration's contact bought `seats` more places in the same class.
+
+    A confirmed registration grows by `seats`; a cancelled one (refunded earlier) is
+    reopened with `seats` places and an individual is seated again. An individual
+    registration that ends up with more than one place becomes a company registration,
+    so its contact can fill the extra places from the portal; its people stay in the
+    class's open crew. Returns the places actually added.
+    """
+    registration = (
+        Registration.objects.select_for_update().select_related("contact").get(pk=registration.pk)
+    )
+    offering = (
+        Offering.objects.select_for_update()
+        .select_related("program")
+        .get(pk=registration.offering_id)
+    )
+    if not registration_open(offering):
+        raise ValidationError("Registration for this class is closed.")
+    left = seats_left(offering)
+    if left is not None and seats > left:
+        raise ValidationError(
+            {"seats": [f"Only {left} seat{'s' if left != 1 else ''} left in this class."]}
+        )
+    reopening = registration.status == Registration.Status.CANCELLED
+    was_individual = registration.kind == Registration.Kind.INDIVIDUAL
+    if reopening:
+        registration.status = Registration.Status.CONFIRMED
+        registration.seats = seats
+    else:
+        registration.seats += seats
+    if was_individual and registration.seats > 1:
+        registration.kind = Registration.Kind.COMPANY
+        registration.company_name = (
+            company_name.strip()
+            or registration.company_name
+            or f"{registration.contact.label}'s team"
+        )[:200]
+    if phone.strip() and not registration.phone:
+        registration.phone = phone.strip()
+    registration.save()
+    record(
+        action="program.registration.reopened" if reopening else "program.registration.seats_added",
+        actor=registration.contact,
+        tenant=registration.tenant,
+        target=registration,
+        seats=seats,
+    )
+    if reopening and was_individual:
+        seat(registration, registration.contact)
+    return seats
+
+
+def remove_seats(registration: Registration, seats: int) -> int:
+    """Take back `seats` places (a refunded top-up). Places already filled stay: the
+    registration never shrinks below the seats in use. Returns places still owed back
+    because they were in use (0 when all of them came back)."""
+    registration = Registration.objects.select_for_update().get(pk=registration.pk)
+    floor = max(seats_used(registration), 1)
+    target = max(registration.seats - seats, floor)
+    shortfall = max(floor - (registration.seats - seats), 0)
+    registration.seats = target
+    registration.save(update_fields=["seats"])
+    record(
+        action="program.registration.seats_removed",
+        actor=None,
+        tenant=registration.tenant,
+        target=registration,
+        seats=seats,
+        kept_in_use=shortfall,
+    )
+    return shortfall
+
+
 def seats_used(registration: Registration) -> int:
     """Seats filled in a registration, counting invites still waiting for an answer."""
     return (
