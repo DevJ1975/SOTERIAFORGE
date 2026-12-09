@@ -43,6 +43,28 @@ class ZoomUnavailable(APIException):
     default_detail = "Zoom classrooms are unavailable right now. Please try again in a moment."
 
 
+class ZoomHostsBusy(APIException):
+    status_code = 409
+    default_detail = (
+        "Every Zoom host is already running a class. End one, or ask your administrator "
+        "to add another Zoom host user."
+    )
+
+
+def hosts() -> list[str]:
+    """The Zoom users that may host class meetings, in order of preference."""
+    return list(settings.ZOOM_HOST_USERS) or [settings.ZOOM_HOST_USER]
+
+
+def free_host(busy: set[str]) -> str:
+    """The first host user not already hosting a live class. Zoom allows one meeting
+    per host at a time; starting a second would end the first."""
+    for user in hosts():
+        if user.lower() not in busy:
+            return user
+    raise ZoomHostsBusy()
+
+
 def enabled() -> bool:
     return settings.ENGAGE_VIDEO_PROVIDER == "zoom"
 
@@ -136,11 +158,12 @@ def _passcode() -> str:
             return code
 
 
-def create_meeting(topic: str) -> dict:
-    """Create the class meeting, hosted by ZOOM_HOST_USER. Returns number, passcode, join URL."""
+def create_meeting(topic: str, host: str | None = None) -> dict:
+    """Create the class meeting, hosted by `host` (default ZOOM_HOST_USER). Returns
+    number, passcode, join URL."""
     reply = _call(
         "POST",
-        f"/users/{settings.ZOOM_HOST_USER}/meetings",
+        f"/users/{host or settings.ZOOM_HOST_USER}/meetings",
         json={
             "topic": topic[:200] or "Forge Engage class",
             "type": 2,
@@ -187,9 +210,9 @@ def end_meeting(number: str) -> None:
     raise ZoomUnavailable()
 
 
-def host_zak() -> str:
+def host_zak(host: str | None = None) -> str:
     """The host's ZAK: lets the instructor's browser start the meeting as its host."""
-    reply = _call("GET", f"/users/{settings.ZOOM_HOST_USER}/token", params={"type": "zak"})
+    reply = _call("GET", f"/users/{host or settings.ZOOM_HOST_USER}/token", params={"type": "zak"})
     if reply.status_code != 200:
         logger.warning("Zoom ZAK request failed: HTTP %s", reply.status_code)
         raise ZoomUnavailable()
