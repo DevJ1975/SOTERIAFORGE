@@ -3,6 +3,7 @@ import Foundation
 import FoundationNetworking
 #endif
 import ForgeAPI
+import ForgeCore
 import ForgeLive
 
 /// Lessons saved on the device for offline use, and the answers and completions waiting

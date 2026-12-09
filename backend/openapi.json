@@ -1584,6 +1584,35 @@
                 }
             }
         },
+        "/api/builder/kits": {
+            "get": {
+                "operationId": "builder_kits_list",
+                "description": "Every scene kit, whole (anchors with regions, cameras), for the Mac studio's\nstage and anchor pickers.",
+                "tags": [
+                    "builder"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/SceneKit"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/builder/lessons/{lesson_id}/answers": {
             "get": {
                 "operationId": "builder_lessons_answers_list",
@@ -18402,6 +18431,56 @@
                 },
                 "required": [
                     "cmi"
+                ]
+            },
+            "SceneKit": {
+                "type": "object",
+                "description": "A scene kit as stored (see docs/forge-immersive.md, Scene kits).",
+                "properties": {
+                    "slug": {
+                        "type": "string"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "kind": {
+                        "type": "string"
+                    },
+                    "aspect": {
+                        "type": "integer"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "layers": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": {}
+                        }
+                    },
+                    "anchors": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": {}
+                        }
+                    },
+                    "cameras": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": {}
+                        }
+                    }
+                },
+                "required": [
+                    "anchors",
+                    "aspect",
+                    "cameras",
+                    "kind",
+                    "slug",
+                    "title"
                 ]
             },
             "ScoreCard": {

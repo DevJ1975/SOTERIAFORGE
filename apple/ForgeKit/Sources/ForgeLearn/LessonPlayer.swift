@@ -131,7 +131,7 @@ public final class LessonPlayer {
             do {
                 try await library.enqueue(answer: body, lessonId: lessonId)
                 queued.insert(body.beatId)
-                error = nil
+                self.error = nil
             } catch {
                 self.error = error.localizedDescription
             }

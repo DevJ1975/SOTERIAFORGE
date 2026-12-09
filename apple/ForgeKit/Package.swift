@@ -15,6 +15,7 @@ let package = Package(
         .library(name: "ForgeStage", targets: ["ForgeStage"]),
         .library(name: "ForgeBrand", targets: ["ForgeBrand"]),
         .library(name: "ForgeLearn", targets: ["ForgeLearn"]),
+        .library(name: "ForgeStudio", targets: ["ForgeStudio"]),
     ],
     targets: [
         // forge-deck and forge-sync (Rust), built by the script into an XCFramework.
@@ -27,6 +28,8 @@ let package = Package(
         .target(name: "ForgeLive", dependencies: ["ForgeAPI", "ForgeCore"]),
         // Lessons taken on your own: My training, the player, offline lessons and outbox.
         .target(name: "ForgeLearn", dependencies: ["ForgeAPI", "ForgeCore", "ForgeLive"]),
+        // The Mac studio: editing lessons with edit ops, publishing, Hazard Boards.
+        .target(name: "ForgeStudio", dependencies: ["ForgeAPI", "ForgeCore", "ForgeLive", "ForgeLearn"]),
         // Soteria Forge branding: design tokens, tenant re-branding, the shield, controls.
         .target(name: "ForgeBrand"),
         // The SwiftUI scene renderer both apps draw lessons with.
@@ -39,7 +42,8 @@ let package = Package(
         .testTarget(name: "ForgeAPITests", dependencies: ["ForgeAPI", "ForgeAuth"]),
         .testTarget(name: "ForgeLiveTests", dependencies: ["ForgeLive", "ForgeStage", "ForgeCore"]),
         .testTarget(name: "ForgeBrandTests", dependencies: ["ForgeBrand"]),
-        .testTarget(name: "ForgeLearnTests", dependencies: ["ForgeLearn", "ForgeLive", "ForgeAPI"]),
+        .testTarget(name: "ForgeLearnTests", dependencies: ["ForgeLearn", "ForgeLive", "ForgeAPI", "ForgeCore"]),
+        .testTarget(name: "ForgeStudioTests", dependencies: ["ForgeStudio", "ForgeCore"]),
     ],
     swiftLanguageModes: [.v6]
 )

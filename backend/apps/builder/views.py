@@ -5,6 +5,8 @@ backs that up), so one tenant can never read or publish another tenant's deck: i
 a 404, the same as a lesson that doesn't exist.
 """
 
+import json
+
 from django.db import transaction
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
@@ -39,6 +41,7 @@ from .serializers import (
     OpsWriteSerializer,
     PublishedDeckSerializer,
     PublishSerializer,
+    SceneKitSerializer,
     SlideClipsSerializer,
     SlideClipWriteSerializer,
     VersionSerializer,
@@ -579,6 +582,17 @@ class SlideClipView(StaffOnly, APIView):
                     slide=slide_id,
                 )
         return Response(clips_body(lesson))
+
+
+class SceneKitsView(StaffOnly, APIView):
+    """Every scene kit, whole (anchors with regions, cameras), for the Mac studio's
+    stage and anchor pickers."""
+
+    @extend_schema(responses=SceneKitSerializer(many=True))
+    def get(self, request):
+        response = Response(json.loads(live_lessons.kits_json()))
+        response["Cache-Control"] = "private, max-age=300"
+        return response
 
 
 class VoicesView(StaffOnly, APIView):

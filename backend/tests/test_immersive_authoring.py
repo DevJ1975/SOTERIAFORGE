@@ -350,3 +350,12 @@ def test_the_mac_polls_drafts_cheaply(world):
     res = teacher.get(url(world["lesson"], "deck") + "?since=1")
     assert res.status_code == 200 and res.data["revision"] == 2
     assert as_("learner").get("/api/builder/immersive").status_code == 403
+
+
+def test_the_studio_reads_whole_scene_kits(world):
+    kits = as_("teacher").get("/api/builder/kits")
+    assert kits.status_code == 200
+    bay = next(k for k in kits.data if k["slug"] == "forklift-bay")
+    assert bay["anchors"] and "region" in bay["anchors"][0]
+    assert bay["cameras"] and "zoom" in bay["cameras"][0]
+    assert as_("learner").get("/api/builder/kits").status_code == 403

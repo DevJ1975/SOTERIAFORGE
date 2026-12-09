@@ -69,6 +69,14 @@ public struct Stage: Codable, Sendable, Equatable {
     public var mood: Mood?
     /// Flat stages only: a colour or picture background, as the deck format writes it.
     public var background: JSONValue?
+
+    public init(kind: Kind, kitRef: String? = nil, ambience: String? = nil, mood: Mood? = nil, background: JSONValue? = nil) {
+        self.kind = kind
+        self.kitRef = kitRef
+        self.ambience = ambience
+        self.mood = mood
+        self.background = background
+    }
 }
 
 public enum Tone: String, Codable, Sendable {
@@ -88,21 +96,46 @@ public struct Element: Codable, Sendable, Equatable, Identifiable {
     public var detail: String?
     public var text: String?
     public var tone: Tone?
+
+    public init(type: Kind, id: String, anchor: String, label: String? = nil, detail: String? = nil, text: String? = nil, tone: Tone? = nil) {
+        self.type = type
+        self.id = id
+        self.anchor = anchor
+        self.label = label
+        self.detail = detail
+        self.text = text
+        self.tone = tone
+    }
 }
 
 public struct Narration: Codable, Sendable, Equatable {
     public var script: String
     public var voice: String?
+
+    public init(script: String, voice: String? = nil) {
+        self.script = script
+        self.voice = voice
+    }
 }
 
 public struct Choice: Codable, Sendable, Equatable, Identifiable {
     public var id: String
     public var text: String
+
+    public init(id: String, text: String) {
+        self.id = id
+        self.text = text
+    }
 }
 
 public struct Step: Codable, Sendable, Equatable, Identifiable {
     public var id: String
     public var text: String
+
+    public init(id: String, text: String) {
+        self.id = id
+        self.text = text
+    }
 }
 
 /// Something the learner does in a beat.
@@ -121,6 +154,28 @@ public struct Interaction: Codable, Sendable, Equatable {
     public var options: [Choice]?
     public var timeLimitS: Int?
     public var xp: Int?
+
+    public init(
+        type: Kind,
+        prompt: String,
+        targets: [String]? = nil,
+        decoys: [String]? = nil,
+        steps: [Step]? = nil,
+        hotspots: [String]? = nil,
+        options: [Choice]? = nil,
+        timeLimitS: Int? = nil,
+        xp: Int? = nil
+    ) {
+        self.type = type
+        self.prompt = prompt
+        self.targets = targets
+        self.decoys = decoys
+        self.steps = steps
+        self.hotspots = hotspots
+        self.options = options
+        self.timeLimitS = timeLimitS
+        self.xp = xp
+    }
 }
 
 public enum CameraMove: String, Codable, Sendable {
@@ -143,6 +198,12 @@ public struct Panel: Codable, Sendable, Equatable {
     public var layout: String
     public var dock: Dock
     public var blocks: [JSONValue]
+
+    public init(layout: String, dock: Dock, blocks: [JSONValue]) {
+        self.layout = layout
+        self.dock = dock
+        self.blocks = blocks
+    }
 }
 
 /// What is on screen at one beat: renderers draw this and nothing else.

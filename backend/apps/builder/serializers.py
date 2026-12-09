@@ -56,6 +56,19 @@ class OpsWriteSerializer(serializers.Serializer):
     )
 
 
+class SceneKitSerializer(serializers.Serializer):
+    """A scene kit as stored (see docs/forge-immersive.md, Scene kits)."""
+
+    slug = serializers.CharField()
+    title = serializers.CharField()
+    kind = serializers.CharField()
+    aspect = serializers.IntegerField()
+    description = serializers.CharField(required=False)
+    layers = serializers.ListField(child=serializers.DictField(), required=False)
+    anchors = serializers.ListField(child=serializers.DictField())
+    cameras = serializers.ListField(child=serializers.DictField())
+
+
 class ImmersiveDraftSerializer(serializers.Serializer):
     lessonId = serializers.UUIDField()
     title = serializers.CharField()
