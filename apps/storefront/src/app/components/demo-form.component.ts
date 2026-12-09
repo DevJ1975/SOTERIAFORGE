@@ -41,7 +41,7 @@ type State = 'idle' | 'sending' | 'sent' | 'error';
         </p>
         <p>While you wait:</p>
         <ul class="demo-form__next">
-          <li><a routerLink="/" fragment="tour">Watch the 3-minute tour</a></li>
+          <li><a routerLink="/" fragment="tour">Watch the 4-minute tour</a></li>
           <li><a routerLink="/" fragment="immersive">See the forklift simulator</a></li>
         </ul>
       </div>

@@ -6462,7 +6462,7 @@
         "/api/public/leads": {
             "post": {
                 "operationId": "public_leads_create",
-                "description": "Someone asks about Forge for their team. Stored here, then synced to the CRM.",
+                "description": "A demo or support request from the website. Stored here, then synced to the CRM.",
                 "tags": [
                     "public"
                 ],
@@ -13420,9 +13420,25 @@
                     "url"
                 ]
             },
+            "LeadKindEnum": {
+                "enum": [
+                    "demo",
+                    "support"
+                ],
+                "type": "string",
+                "description": "* `demo` - Demo\n* `support` - Support"
+            },
             "LeadRequest": {
                 "type": "object",
                 "properties": {
+                    "kind": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/LeadKindEnum"
+                            }
+                        ],
+                        "default": "demo"
+                    },
                     "name": {
                         "type": "string",
                         "minLength": 1,
@@ -13435,7 +13451,7 @@
                     },
                     "company": {
                         "type": "string",
-                        "minLength": 1,
+                        "default": "",
                         "maxLength": 200
                     },
                     "phone": {
@@ -13474,7 +13490,6 @@
                     }
                 },
                 "required": [
-                    "company",
                     "email",
                     "name"
                 ]

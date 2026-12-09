@@ -254,3 +254,35 @@ def test_crm_tables_are_tenant_isolated(table):
             [table],
         )
         assert cur.fetchone() == (True, True)
+
+
+def test_a_support_request_is_a_tagged_note_without_a_deal(ghl):
+    res = lead(
+        kind="support",
+        company="",
+        interest="Signing in (learner)",
+        message="My PIN stopped working on the shared iPad.",
+    )
+    assert res.status_code == 201
+    assert Lead.objects.get().kind == "support"
+
+    call_command("forward_crm")
+    assert ghl.paths() == [
+        ("POST", "/contacts/upsert"),
+        ("POST", "/contacts/c-dana@builders.example/tags"),
+        ("POST", "/contacts/c-dana@builders.example/notes"),
+    ]
+    assert set(ghl.body("/contacts/c-dana@builders.example/tags")["tags"]) == {
+        "soteria-forge",
+        "sf-support",
+    }
+    note = ghl.body("/contacts/c-dana@builders.example/notes")["body"]
+    assert note.startswith("Support request")
+    assert "Topic: Signing in (learner)" in note and "shared iPad" in note
+
+
+def test_support_request_needs_a_message_and_demo_needs_a_company(ghl):
+    assert lead(kind="support", message="").status_code == 400
+    assert lead(kind="support", company="", message="Help").status_code == 201
+    assert lead(company="").status_code == 400
+    assert lead(kind="sales").status_code == 400
