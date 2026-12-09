@@ -15,7 +15,7 @@ from mcp.server.transport_security import TransportSecuritySettings
 from starlette.applications import Starlette
 
 from .principal import lookup_token
-from .tools import admin, authoring, code, courseware, media, release
+from .tools import admin, authoring, code, courseware, immersive, media, release
 
 INSTRUCTIONS = """\
 Soteria Forge is a multi-tenant safety-training platform. Every tool acts as the
@@ -40,6 +40,16 @@ Building a course (instructors, tenant admins):
 5. Practice: forge_create_game makes a card game; a lesson with content_type game
    and the game's id as asset_ref plays it.
 6. Read your work back with forge_get_course before you say it's finished.
+
+Forge Immersive lessons (instructors, tenant admins) are scene-based lessons played in
+live classes: a big screen, learners answering on their phones. Read
+forge_immersive_format and forge_scene_kits first. Make a slide lesson with
+forge_add_lesson, start it with forge_immersive_create, then build it with
+forge_immersive_edit, reading forge_immersive_outline for the current revision before
+each edit. Stage scenes on kits and name anchors and cameras, never coordinates. Check
+scenes with forge_immersive_preview. Hazard Boards (forge_hazard_board_create) are the
+live quiz-show game. Nothing here publishes: tell the user to review and publish in the
+Mac app or Forge admin.
 
 Organization tools (tenant admins) read settings and the audit log, update
 branding, and invite, re-role, deactivate and reactivate members.
@@ -92,7 +102,7 @@ def build_server() -> MCPServer:
             validate_token_resource=False,  # _verify checks the audience itself
         ),
     )
-    for tools in (courseware, authoring, media, admin, release, code):
+    for tools in (courseware, authoring, immersive, media, admin, release, code):
         tools.register(server)
     _forbid_unknown_arguments(server)
     return server

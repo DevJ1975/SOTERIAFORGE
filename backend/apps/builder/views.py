@@ -24,12 +24,15 @@ from apps.learning.models import Lesson
 from apps.learning.progress import lock_enrollment, touch
 
 from . import deck as rules
+from . import immersive
 from .models import Deck, DeckVersion, SlideAnswer, SlideClip, SlideNarration
 from .serializers import (
     AnswerResultSerializer,
     AnswerSerializer,
     DraftSerializer,
     DraftWriteSerializer,
+    OpsResultSerializer,
+    OpsWriteSerializer,
     PublishedDeckSerializer,
     PublishSerializer,
     SlideClipsSerializer,
@@ -68,15 +71,22 @@ def check_context(lesson: Lesson) -> dict:
     }
 
 
+def deck_issues(lesson: Lesson, doc: dict) -> list[dict]:
+    if immersive.is_lesson(doc):
+        return immersive.issues(doc)
+    return rules.check(doc, check_context(lesson))
+
+
 def draft_body(lesson: Lesson, deck: Deck | None) -> dict:
     doc = deck.draft if deck else rules.empty_deck()
+    lesson_format = immersive.is_lesson(doc)
     return {
         "lessonId": lesson.pk,
         "deck": doc,
         "revision": deck.revision if deck else 0,
         "publishedVersion": deck.published.number if deck and deck.published else None,
-        "issues": rules.check(doc, check_context(lesson)),
-        "stats": rules.stats(doc),
+        "issues": deck_issues(lesson, doc),
+        "stats": immersive.stats(doc) if lesson_format else rules.stats(doc),
     }
 
 
@@ -92,7 +102,8 @@ class DraftView(StaffOnly, APIView):
         body = DraftWriteSerializer(data=request.data)
         body.is_valid(raise_exception=True)
         lesson = slides_lesson(request, lesson_id)
-        doc = rules.normalize(body.validated_data["deck"])
+        raw = body.validated_data["deck"]
+        doc = immersive.normalize(raw) if immersive.is_lesson(raw) else rules.normalize(raw)
         based_on = body.validated_data["revision"]
         with transaction.atomic():
             deck = Deck.objects.select_for_update().filter(lesson=lesson).first()
@@ -108,9 +119,33 @@ class DraftView(StaffOnly, APIView):
             deck.draft = doc
             deck.format_version = doc["format"]
             deck.updated_by = request.user
+            immersive.replaced(deck)
             deck.save()
         deck = Deck.objects.select_related("published").get(pk=deck.pk)
         return Response(draft_body(lesson, deck))
+
+
+class OpsView(StaffOnly, APIView):
+    """Edit a Forge Immersive draft (format 2) with a list of ops, all or nothing.
+
+    Ops based on an older revision still apply when they touch none of the scenes changed
+    since; otherwise 409 and the client re-reads. The Mac studio and Claude both edit here.
+    """
+
+    @extend_schema(request=OpsWriteSerializer, responses=OpsResultSerializer)
+    def post(self, request, lesson_id):
+        body = OpsWriteSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        lesson = slides_lesson(request, lesson_id)
+        with transaction.atomic():
+            deck = Deck.objects.select_for_update().filter(lesson=lesson).first()
+            if deck is None:
+                raise Conflict("This lesson has no draft yet. Create one first.")
+            changed = immersive.apply_ops(
+                deck, body.validated_data["baseRevision"], body.validated_data["ops"], request.user
+            )
+        deck = Deck.objects.select_related("published").get(pk=deck.pk)
+        return Response({**draft_body(lesson, deck), "changedSceneIds": changed})
 
 
 class PublishView(StaffOnly, APIView):
@@ -125,7 +160,7 @@ class PublishView(StaffOnly, APIView):
                 raise ValidationError({"deck": ["Add a slide before publishing."]})
             if body.validated_data["revision"] != deck.revision:
                 raise Conflict("This deck changed since you checked it. Check it again first.")
-            issues = rules.check(deck.draft, check_context(lesson))
+            issues = deck_issues(lesson, deck.draft)
             blockers = [i for i in issues if i["severity"] == "blocker"]
             if blockers:
                 raise ValidationError({"issues": blockers})

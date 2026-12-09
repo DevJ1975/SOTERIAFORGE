@@ -19,6 +19,9 @@ class Deck(models.Model):
     format_version = models.PositiveSmallIntegerField()
     # Bumped on every save; a save must name the revision it was based on (409 if stale).
     revision = models.PositiveIntegerField(default=1)
+    # Lesson format 2: the revision that last changed each scene id ("*" = the whole
+    # lesson), so edits based on an older revision can go on top when they touch none.
+    scene_revisions = models.JSONField(default=dict, blank=True)
     published = models.ForeignKey(
         "builder.DeckVersion", on_delete=models.SET_NULL, null=True, blank=True, related_name="+"
     )

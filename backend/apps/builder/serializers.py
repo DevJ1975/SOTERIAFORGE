@@ -44,6 +44,22 @@ class DraftWriteSerializer(serializers.Serializer):
     )
 
 
+class OpsWriteSerializer(serializers.Serializer):
+    baseRevision = serializers.IntegerField(
+        min_value=1, help_text="The draft revision these edits were made against."
+    )
+    ops = serializers.ListField(
+        child=serializers.DictField(),
+        min_length=1,
+        max_length=200,
+        help_text="Edit ops (add_scene, update_beat, ...); see docs/forge-immersive.md.",
+    )
+
+
+class OpsResultSerializer(DraftSerializer):
+    changedSceneIds = serializers.ListField(child=serializers.CharField())
+
+
 class PublishSerializer(serializers.Serializer):
     revision = serializers.IntegerField(min_value=1)
 

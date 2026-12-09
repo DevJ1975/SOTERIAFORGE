@@ -80,7 +80,7 @@ The Mac studio and Claude edit through one API, `apply_ops(lesson, ops)`: `add_s
 nothing; the error names the failing edit (`Edit 2: no beat "ghost".`). Removing an
 element, beat or scene also removes what pointed at it (shows, hunt targets, reveals,
 branches). The result lists the scenes that changed, which the server will use to decide
-whether edits based on an older revision can be applied on top (phase 4).
+whether edits based on an older revision can be applied on top (see phase 4 below).
 
 ### Beat plans
 
@@ -176,3 +176,31 @@ On the Mac, R shows the class's answers on the big screen (they show on their ow
 reveal beat), and the Hazard Board section starts a game, opens clues from the grid,
 reveals and finishes. Devices answer under the scene (tap hazards on the scene itself
 for a hunt) and switch to the clue while a board clue is up.
+
+## Phase 4: Claude authoring
+
+Format 2 lessons live in the course builder's draft like format 1 decks (`PUT
+/api/builder/lessons/<id>/deck` takes either; publish checks kits instead of the slide
+rules). Edits go through `POST /api/builder/lessons/<id>/ops` with `{baseRevision, ops}`.
+`Deck.scene_revisions` records which revision last changed each scene (`*` for a write
+that replaced the whole lesson). Ops based on an older revision go on top when none of
+the scenes they change were changed since; otherwise 409 and nothing changes. Ops that
+fail against the current draft are a 409 when stale (re-read), a 400 naming the edit
+when not. The answer is the draft body plus `changedSceneIds`.
+
+Claude uses the same path through the Forge MCP (`apps/mcp/tools/immersive.py`):
+
+| Tool                                                                            | What it does                                                            |
+| ------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `forge_immersive_format`                                                        | Format and ops reference, plus the forklift lesson as an example        |
+| `forge_scene_kits`                                                              | Kits with anchors and cameras, each described in words; `query` filters |
+| `forge_immersive_create`                                                        | Starts a format 2 draft (one title scene) on an empty slide lesson      |
+| `forge_immersive_outline`                                                       | Scenes, elements, beats, branches, revision and publish blockers        |
+| `forge_immersive_scene`                                                         | One scene in full, answer keys and notes included                       |
+| `forge_immersive_edit`                                                          | Applies ops at a base revision (rebase or refuse)                       |
+| `forge_immersive_preview`                                                       | The beat plan the big screen draws                                      |
+| `forge_hazard_boards`, `forge_hazard_board_create`, `forge_hazard_board_update` | Hazard Boards                                                           |
+
+Every write is audited with `via=mcp`. Nothing publishes: a person publishes in the Mac
+app or Forge admin. Still to come in later phases: generating narration audio and kit
+pictures from the tools, and a rendered picture preview (today's preview is the plan).

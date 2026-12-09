@@ -1878,6 +1878,63 @@
                 }
             }
         },
+        "/api/builder/lessons/{lesson_id}/ops": {
+            "post": {
+                "operationId": "builder_lessons_ops_create",
+                "description": "Edit a Forge Immersive draft (format 2) with a list of ops, all or nothing.\n\nOps based on an older revision still apply when they touch none of the scenes changed\nsince; otherwise 409 and the client re-reads. The Mac studio and Claude both edit here.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "lesson_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "builder"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/OpsWriteRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/OpsWriteRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/OpsWriteRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OpsResult"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/builder/lessons/{lesson_id}/publish": {
             "post": {
                 "operationId": "builder_lessons_publish_create",
@@ -15959,6 +16016,72 @@
                 ],
                 "type": "string",
                 "description": "* `accept` - accept\n* `duplicate` - duplicate\n* `reject` - reject"
+            },
+            "OpsResult": {
+                "type": "object",
+                "properties": {
+                    "lessonId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "deck": {},
+                    "revision": {
+                        "type": "integer",
+                        "description": "0 until the first save."
+                    },
+                    "publishedVersion": {
+                        "type": "integer",
+                        "nullable": true
+                    },
+                    "issues": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Issue"
+                        }
+                    },
+                    "stats": {
+                        "$ref": "#/components/schemas/Stats"
+                    },
+                    "changedSceneIds": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "required": [
+                    "changedSceneIds",
+                    "deck",
+                    "issues",
+                    "lessonId",
+                    "publishedVersion",
+                    "revision",
+                    "stats"
+                ]
+            },
+            "OpsWriteRequest": {
+                "type": "object",
+                "properties": {
+                    "baseRevision": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "description": "The draft revision these edits were made against."
+                    },
+                    "ops": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": {}
+                        },
+                        "description": "Edit ops (add_scene, update_beat, ...); see docs/forge-immersive.md.",
+                        "maxItems": 200,
+                        "minItems": 1
+                    }
+                },
+                "required": [
+                    "baseRevision",
+                    "ops"
+                ]
             },
             "OptionRequest": {
                 "type": "object",
