@@ -199,3 +199,114 @@ def test_snake_case_fields_and_a_name_field_work_too(seat_price):
     )
     assert res.data == {"status": "applied"}, res.data
     assert Member.objects.get(email="kim@example.com").display_name == "Kim"
+
+
+# --- pulling orders from GHL (no workflow or webhook secret needed) --------------------
+class FakeGhl:
+    """Stands in for the GHL client: orders by payment status, and their details."""
+
+    def __init__(self):
+        self.paid, self.refunded, self.details = [], [], {}
+        self.invoices = {"paid": [], "refunded": [], "void": []}
+
+    def add_invoice(self, invoice_id, price_id="price-seat", qty=1, status="paid"):
+        self.invoices[status].append(
+            {
+                "_id": invoice_id,
+                "amountPaid": 497 * qty,
+                "contactDetails": {
+                    "email": "ops@acme.example",
+                    "name": "Avery Ops",
+                    "companyName": "Acme",
+                },
+                "invoiceItems": [{"priceId": price_id, "qty": qty, "name": "Seat"}],
+            }
+        )
+
+    def list_invoices(self, *, status, start, offset=0, limit=100):
+        rows = self.invoices.get(status, [])
+        return rows[offset : offset + limit], len(rows)
+
+    def add(self, order_id, price_id="price-seat", email="sam@example.com", qty=1):
+        self.paid.append({"_id": order_id})
+        self.details[order_id] = {
+            "_id": order_id,
+            "amount": 497,
+            "contactSnapshot": {"email": email, "firstName": "Sam", "lastName": "Ruiz"},
+            "items": [
+                {"qty": 1, "price": {"_id": "upsell"}},
+                {"qty": qty, "price": {"_id": price_id}},
+            ],
+        }
+
+    def list_orders(self, *, payment_status, start, offset=0, limit=100):
+        rows = self.paid if payment_status == "paid" else self.refunded
+        return rows[offset : offset + limit], len(rows)
+
+    def get_order(self, order_id):
+        return self.details[order_id]
+
+
+def test_order_sync_applies_paid_orders_once_and_revokes_refunds(seat_price):
+    from apps.crm import order_sync
+
+    ghl = FakeGhl()
+    ghl.add("ord-a")
+    counts = order_sync.sync(ghl)
+    assert counts["applied"] == 1
+    payment = GhlPayment.objects.get(order_id="ord-a")
+    assert payment.status == "applied"
+    assert payment.ghl_price_id == "price-seat"  # the mapped item, not the first
+    assert payment.amount_cents == 49700
+    assert Seat.objects.count() == 1
+    assert Member.objects.filter(email="sam@example.com").exists()
+
+    assert order_sync.sync(ghl)["applied"] == 0  # already applied, not fetched again
+
+    ghl.refunded.append({"_id": "ord-a"})
+    assert order_sync.sync(ghl)["revoked"] == 1
+    assert GhlPayment.objects.get(order_id="ord-a").status == "revoked"
+    assert not Seat.objects.exists()
+    assert order_sync.sync(ghl)["revoked"] == 0
+
+
+def test_order_sync_leaves_unmapped_orders_for_later(offering):
+    from apps.crm import order_sync
+
+    ghl = FakeGhl()
+    ghl.add("ord-b", price_id="price-later")
+    assert order_sync.sync(ghl)["unmatched"] == 1
+    call_command(
+        "ghl_products", "set", "price-later", "--label", "Seat", "--offering", offering["id"]
+    )
+    assert order_sync.sync(ghl)["applied"] == 1
+
+
+def test_order_sync_ignores_refunds_it_never_granted(seat_price):
+    from apps.crm import order_sync
+
+    ghl = FakeGhl()
+    ghl.refunded.append({"_id": "ord-elsewhere"})
+    assert order_sync.sync(ghl)["revoked"] == 0
+    assert not GhlPayment.objects.exists()
+
+
+def test_a_paid_invoice_seats_the_company_and_a_refund_takes_it_back(team_price):
+    from apps.crm import order_sync
+
+    ghl = FakeGhl()
+    ghl.add_invoice("inv-1", price_id="price-team")
+    # GHL also records an order for the paid invoice; it must not count twice.
+    ghl.paid.append({"_id": "ord-from-inv", "sourceType": "invoice"})
+    assert order_sync.sync(ghl)["applied"] == 1
+    payment = GhlPayment.objects.get()
+    assert payment.order_id == "invoice:inv-1"
+    assert payment.amount_cents == 49700
+    registration = Registration.objects.get()
+    assert registration.company_name == "Acme"
+    assert registration.seats == 3
+    assert order_sync.sync(ghl)["applied"] == 0
+
+    ghl.invoices["refunded"].append({"_id": "inv-1"})
+    assert order_sync.sync(ghl)["revoked"] == 1
+    assert Registration.objects.get().status == "cancelled"
