@@ -1,7 +1,30 @@
 import { test, expect } from '@playwright/test';
 
-test('renders the home page', async ({ page }) => {
-  await page.goto('/');
+test.describe('Learner App – unauthenticated smoke tests', () => {
+  test('login page has a heading, email input, password input and sign-in button', async ({
+    page,
+  }) => {
+    await page.goto('/login');
 
-  expect(await page.locator('h1').innerText()).toContain('Welcome back');
+    // Page title / heading is present
+    await expect(page).toHaveTitle(/.+/);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+
+    // Credential inputs
+    await expect(page.getByLabel(/email/i)).toBeVisible();
+    await expect(page.getByLabel(/password/i)).toBeVisible();
+
+    // Submit control (button or input[type=submit])
+    await expect(page.getByRole('button', { name: /sign.?in/i })).toBeVisible();
+  });
+
+  test('navigating to / while unauthenticated redirects to /login', async ({ page }) => {
+    await page.goto('/');
+
+    // Allow time for any client-side redirect guard to run
+    await page.waitForURL((url) => url.pathname === '/login', { timeout: 10_000 });
+
+    // The guard remembers where the learner was going.
+    expect(new URL(page.url()).searchParams.get('returnUrl')).toBe('/');
+  });
 });

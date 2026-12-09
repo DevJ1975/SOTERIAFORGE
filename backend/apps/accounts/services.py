@@ -1,0 +1,242 @@
+"""Member administration shared by the REST admin views and the MCP admin tools.
+
+Callers run inside a transaction, as a tenant admin (or superadmin) acting in `tenant`,
+and have already checked that role. Errors are DRF exceptions, which both the REST
+views and the MCP tool runner turn into a readable error.
+"""
+
+import logging
+import re
+import secrets
+
+from django.db import IntegrityError, transaction
+from rest_framework.exceptions import PermissionDenied, ValidationError
+
+from apps.audit.models import record
+from apps.tenants.models import Tenant
+
+from . import guard, tokens
+from .emails import _base_url, send_link_email
+from .models import (
+    ASSIGNABLE_ROLES,
+    PIN_LENGTH,
+    USERNAME_RE,
+    Member,
+    OneTimeToken,
+    Role,
+    pin_problem,
+)
+
+log = logging.getLogger(__name__)
+
+
+def invite(
+    actor: Member, tenant: Tenant, *, email: str, role: str, display_name: str = ""
+) -> tuple[Member, str]:
+    """Add `email` to `tenant` as an invited member; returns it and the raw invite token.
+
+    The caller sends the email (`send_invite`) once the transaction has committed.
+    """
+    if role not in ASSIGNABLE_ROLES:
+        raise ValidationError({"role": [f"Role must be one of: {', '.join(ASSIGNABLE_ROLES)}."]})
+    try:
+        with transaction.atomic():
+            member = Member.objects.create(
+                tenant=tenant,
+                email=email,
+                role=role,
+                display_name=display_name,
+                status=Member.Status.INVITED,
+            )
+    except IntegrityError as exc:
+        raise ValidationError({"email": ["This email already has an account here."]}) from exc
+    raw = tokens.issue_one_time(member, OneTimeToken.Purpose.INVITE)
+    record(action="member.invited", actor=actor, tenant=tenant, target=member, role=member.role)
+    return member, raw
+
+
+def invite_link(member: Member, raw: str) -> str:
+    return f"{_base_url(member)}/accept-invite?token={raw}"
+
+
+def send_invite(member: Member, raw: str) -> None:
+    """Email the invite link; a delivery failure is logged, not raised."""
+    try:
+        send_link_email(member, OneTimeToken.Purpose.INVITE, raw)
+    except Exception:
+        log.exception("Could not send invite email")
+
+
+def set_role(actor: Member, tenant: Tenant, target: Member, new_role: str) -> Member:
+    """Change `target`'s role (audited). Superadmin is never assignable here."""
+    if new_role not in ASSIGNABLE_ROLES:
+        raise ValidationError({"role": [f"Role must be one of: {', '.join(ASSIGNABLE_ROLES)}."]})
+    if target.pk == actor.pk:
+        raise PermissionDenied("You can't change your own role.")
+    if new_role != Role.LEARNER and not target.email:
+        # Staff sign in with a password set from an emailed link; a PIN is learners-only.
+        raise ValidationError({"role": ["Only learners can sign in without an email."]})
+    old_role = target.role
+    if old_role != new_role:
+        target.role = new_role
+        target.save(update_fields=["role", "updated_at"])
+        record(
+            action="member.role.set",
+            actor=actor,
+            tenant=tenant,
+            target=target,
+            old=old_role,
+            new=new_role,
+        )
+    return target
+
+
+def set_status(actor: Member, tenant: Tenant, target: Member, new_status: str) -> Member:
+    """Deactivate a member (ending their sessions) or reactivate them (audited)."""
+    if new_status not in (Member.Status.ACTIVE, Member.Status.DEACTIVATED):
+        raise ValidationError({"status": ["Status must be active or deactivated."]})
+    if target.pk == actor.pk:
+        raise PermissionDenied("You can't change your own status.")
+    if new_status == Member.Status.ACTIVE and not (target.password or target.pin):
+        raise ValidationError("This member hasn't accepted their invite yet.")
+    if target.status != new_status:
+        old = target.status
+        target.status = new_status
+        target.save(update_fields=["status", "updated_at"])
+        if new_status == Member.Status.DEACTIVATED:
+            tokens.revoke_all(target)
+        record(
+            action="member.status.set",
+            actor=actor,
+            tenant=tenant,
+            target=target,
+            old=old,
+            new=new_status,
+        )
+    return target
+
+
+# --- field employees: username + PIN, no email ----------------------------------
+def generate_pin() -> str:
+    while True:
+        pin = f"{secrets.randbelow(10**PIN_LENGTH):0{PIN_LENGTH}d}"
+        if pin_problem(pin) is None:
+            return pin
+
+
+def _checked_pin(pin: str | None) -> str:
+    if not pin:
+        return generate_pin()
+    problem = pin_problem(pin)
+    if problem:
+        raise ValidationError({"pin": [problem]})
+    return pin
+
+
+def suggest_username(tenant: Tenant, display_name: str) -> str:
+    """A free username from the person's name (`jordan.reyes`, then `jordan.reyes2`, ...)."""
+    base = re.sub(r"[^a-z0-9]+", ".", display_name.lower()).strip(".")[:50] or "learner"
+    if len(base) < 3:
+        base = f"{base}.user"
+    taken = set(
+        Member.objects.filter(tenant=tenant, username__startswith=base).values_list(
+            "username", flat=True
+        )
+    )
+    if base not in taken:
+        return base
+    n = 2
+    while f"{base}{n}" in taken:
+        n += 1
+    return f"{base}{n}"
+
+
+def add_pin_member(
+    actor: Member,
+    tenant: Tenant,
+    *,
+    display_name: str,
+    username: str = "",
+    pin: str | None = None,
+    email: str = "",
+) -> tuple[Member, str]:
+    """Add a learner who signs in with a username and 4-digit PIN (audited).
+
+    Returns the member and the PIN in plain text; it is shown to the admin once and
+    stored only as a hash. `pin` is generated when not given.
+    """
+    username = (username or suggest_username(tenant, display_name)).strip().lower()
+    if not USERNAME_RE.fullmatch(username):
+        raise ValidationError(
+            {"username": ["3 to 64 lowercase letters, digits, dots, dashes or underscores."]}
+        )
+    raw_pin = _checked_pin(pin)
+    member = Member(
+        tenant=tenant,
+        email=email,
+        username=username,
+        display_name=display_name,
+        role=Role.LEARNER,
+        status=Member.Status.ACTIVE,
+    )
+    member.set_pin(raw_pin)
+    try:
+        with transaction.atomic():
+            member.save()
+    except IntegrityError as exc:
+        field = (
+            "email"
+            if email and Member.objects.filter(tenant=tenant, email__iexact=email).exists()
+            else "username"
+        )
+        raise ValidationError({field: ["This is already taken in this organization."]}) from exc
+    record(
+        action="member.created",
+        actor=actor,
+        tenant=tenant,
+        target=member,
+        role=member.role,
+        via="pin",
+    )
+    return member, raw_pin
+
+
+def set_pin(
+    actor: Member, tenant: Tenant, target: Member, *, pin: str | None = None, username: str = ""
+) -> str:
+    """Give `target` a new PIN (and a username if they lack one); ends their sessions
+    and clears any PIN lock.
+
+    Returns the PIN in plain text for the admin to hand over.
+    """
+    if target.role != Role.LEARNER:
+        raise ValidationError({"pin": ["Only learners can sign in with a PIN."]})
+    if not target.username:
+        name = target.display_name or target.email.split("@")[0]
+        target.username = (username or suggest_username(tenant, name)).strip().lower()
+        if not USERNAME_RE.fullmatch(target.username):
+            raise ValidationError({"username": ["Pick a different username."]})
+    raw_pin = _checked_pin(pin)
+    target.set_pin(raw_pin)
+    guard.reset_fields(target, guard.PIN)
+    try:
+        with transaction.atomic():
+            target.save()
+    except IntegrityError as exc:
+        raise ValidationError(
+            {"username": ["This is already taken in this organization."]}
+        ) from exc
+    tokens.revoke_all(target)
+    record(action="member.pin.set", actor=actor, tenant=tenant, target=target)
+    return raw_pin
+
+
+def clear_pin(actor: Member, tenant: Tenant, target: Member) -> Member:
+    """Turn PIN sign-in off for a member who also has an email (audited)."""
+    if not target.email:
+        raise ValidationError({"pin": ["This member signs in only with a PIN."]})
+    target.pin = ""
+    target.save(update_fields=["pin", "updated_at"])
+    tokens.revoke_all(target)
+    record(action="member.pin.cleared", actor=actor, tenant=tenant, target=target)
+    return target

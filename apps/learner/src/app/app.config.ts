@@ -1,53 +1,62 @@
-import {
-  ApplicationConfig,
-  isDevMode,
-  provideBrowserGlobalErrorListeners,
-  provideZoneChangeDetection,
-} from '@angular/core';
-import { provideRouter } from '@angular/router';
+import { type ApplicationConfig, isDevMode, provideZoneChangeDetection } from '@angular/core';
+import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { provideServiceWorker } from '@angular/service-worker';
-import { Capacitor } from '@capacitor/core';
-import { Firestore } from '@angular/fire/firestore';
 import { providePrimeNG } from 'primeng/config';
-import { ForgePreset } from '@forge/ui';
-import { provideForgeFirebase } from '@forge/auth';
-import { FIRESTORE } from '@forge/data-access';
-import { OFFLINE_VIDEO_PORT } from '@forge/lms-core';
+import { definePreset } from '@primeng/themes';
+import Aura from '@primeng/themes/aura';
+import { ASSURANCE_ENV, forgeApiInterceptor, provideForgeApi } from '@assurance/auth';
+import { AUTH_BRAND_LOGO } from '@assurance/auth-ui';
+import {
+  FORGE_PRIMENG_OPTIONS,
+  FORGE_PRIMENG_TOKENS,
+  provideObservability,
+  sentryTelemetrySink,
+} from '@assurance/ui';
+import { provideForgeTransloco } from '@assurance/ui';
+import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
+import { provideTenantTheme } from '@assurance/tenant';
+import { environment } from '../environments/environment';
 import { appRoutes } from './app.routes';
-import { CapacitorOfflineVideoAdapter } from './offline/capacitor-offline-video.adapter';
+import { provideNativeApp } from './native/native-app';
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideBrowserGlobalErrorListeners(),
     provideZoneChangeDetection({ eventCoalescing: true }),
-    provideRouter(appRoutes),
+    provideRouter(appRoutes, withComponentInputBinding()),
+    // Errors go to Sentry when the build sets FORGE_SENTRY_DSN; otherwise the console.
+    provideObservability(
+      sentryTelemetrySink(
+        environment.sentryDsn
+          ? { dsn: environment.sentryDsn, environment: environment.name, app: 'learner' }
+          : null,
+      ),
+    ),
+    // Forge API (Django): the interceptor adds the access token + tenant.
+    provideHttpClient(withFetch(), withInterceptors([forgeApiInterceptor])),
+    provideForgeApi(),
+    provideForgeTransloco(),
     provideAnimationsAsync(),
+    // Soteria Forge: PrimeNG widgets read the --sf-* kit tokens (libs/ui/src/styles/forge).
     providePrimeNG({
-      ripple: true,
-      theme: { preset: ForgePreset, options: { darkModeSelector: '.forge-dark' } },
+      theme: { preset: definePreset(Aura, FORGE_PRIMENG_TOKENS), options: FORGE_PRIMENG_OPTIONS },
     }),
-    provideForgeFirebase(),
-    // Bridge AngularFire's Firestore (which is the modular firebase/firestore
-    // instance, already pointed at the emulator on localhost) to the
-    // framework-agnostic data-access token consumed by @forge/lms-core.
-    { provide: FIRESTORE, useExisting: Firestore },
-    // Capacitor-backed offline video port. The lms-core lesson renderer injects
-    // this (optionally) to download/resolve uploaded course videos for offline
-    // playback in the native app; on web it degrades to online streaming.
-    { provide: OFFLINE_VIDEO_PORT, useExisting: CapacitorOfflineVideoAdapter },
-    // Angular service worker for the production web PWA (shell prefetch + lazy
-    // static assets). It is deliberately NOT enabled inside the Capacitor native
-    // shell: a SW would compete with the WebView's own asset loading and the
-    // offline-video `convertFileSrc(...)` (capacitor://) flow, which serves files
-    // straight off the device filesystem — so we guard with
-    // `!Capacitor.isNativePlatform()`. It is also disabled in dev so live-reload
-    // and source maps aren't served from a stale cache. The ngsw config has no
-    // dataGroup for Firebase backends, so it never intercepts Firestore
-    // long-poll/listen or Storage traffic.
+    { provide: ASSURANCE_ENV, useValue: environment },
+    // Forge lockup (kit file, used as-is) above the sign-in card.
+    {
+      provide: AUTH_BRAND_LOGO,
+      useValue: {
+        src: 'assets/forge/logo/forge-lockup-horizontal-on-light.svg',
+        alt: 'Soteria Forge',
+      },
+    },
+    // The iPhone / iPad app ships its files inside the app; a service worker can't run
+    // from capacitor://localhost, so only the web build registers one.
     provideServiceWorker('ngsw-worker.js', {
-      enabled: !isDevMode() && !Capacitor.isNativePlatform(),
+      enabled: !isDevMode() && !environment.native,
       registrationStrategy: 'registerWhenStable:30000',
     }),
+    provideTenantTheme(),
+    environment.native ? provideNativeApp() : [],
   ],
 };

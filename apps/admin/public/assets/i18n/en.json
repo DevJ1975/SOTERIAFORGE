@@ -1,0 +1,90 @@
+{
+  "auth": {
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "email": "Email",
+    "password": "Password",
+    "forgotPassword": "Forgot password?",
+    "resetPassword": "Reset password",
+    "sendResetLink": "Send reset link",
+    "resetHint": "Enter your account email and we'll send you a link to reset your password.",
+    "checkEmail": "If an account exists for that email, a password reset link is on its way. Check your inbox.",
+    "backToSignIn": "Back to sign in",
+    "forbidden": {
+      "title": "Access denied",
+      "message": "You don't have permission to view this page in this tenant.",
+      "switch": "Switch account"
+    },
+    "errors": {
+      "invalidCredentials": "Invalid email or password. After several wrong tries, sign-in pauses for a while.",
+      "emailInUse": "An account with this email already exists.",
+      "weakPassword": "Password must be at least 8 characters.",
+      "invalidEmail": "Please enter a valid email address.",
+      "tooManyRequests": "Too many attempts. Please try again later.",
+      "network": "Network error. Check your connection and try again.",
+      "generic": "Something went wrong. Please try again.",
+      "invalidLink": "This link is invalid or has expired. Request a new one.",
+      "passwordsDontMatch": "The passwords don't match."
+    },
+    "chooseNewPassword": "Choose a new password",
+    "acceptInvite": "Set up your account",
+    "newPassword": "New password",
+    "confirmPassword": "Confirm password",
+    "savePassword": "Save password",
+    "passwordHint": "Use at least {{min}} characters. A short phrase is easy to remember and hard to guess.",
+    "passwordSet": "Your password is set. You can sign in now.",
+    "mfa": {
+      "codeTitle": "Two-step sign-in",
+      "codeHint": "Enter the 6-digit code from your authenticator app, or one of your recovery codes.",
+      "code": "Code",
+      "verify": "Verify",
+      "invalidCode": "That code didn't work. Check the time on your phone and try the newest code.",
+      "setupTitle": "Set up two-step sign-in",
+      "requiredNotice": "Your role requires two-step sign-in. Set it up to continue.",
+      "setupIntro": "Scan this QR code with an authenticator app such as Google Authenticator, Microsoft Authenticator or 1Password.",
+      "manualKey": "Can't scan it? Enter this key instead:",
+      "confirmHint": "Then enter the 6-digit code the app shows.",
+      "turnOn": "Turn on",
+      "start": "Set up authenticator app",
+      "enabled": "Two-step sign-in is on.",
+      "disabled": "Two-step sign-in is off.",
+      "codesLeft": "Recovery codes left: {{count}}",
+      "recoveryTitle": "Save your recovery codes",
+      "recoveryHint": "Each code works once if you lose your phone. Store them somewhere safe, like a password manager. They won't be shown again.",
+      "copyCodes": "Copy codes",
+      "copied": "Copied",
+      "done": "I've saved them",
+      "newCodes": "Get new recovery codes",
+      "newCodesHint": "Enter a current code to replace your recovery codes.",
+      "turnOff": "Turn off two-step sign-in",
+      "turnOffHint": "Enter your password and a current code.",
+      "required": "Required for your role",
+      "signOutEverywhere": "Sign out of all other devices",
+      "signedOutEverywhere": "Other devices are signed out.",
+      "sessions": "Sessions"
+    },
+    "security": "Security",
+    "idleSignedOut": "You were signed out after 30 minutes without activity."
+  },
+  "common": {
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "loading": "Loading…",
+    "save": "Save",
+    "cancel": "Cancel"
+  },
+  "nav": {
+    "courses": "Courses",
+    "leaderboard": "Leaderboard",
+    "tutor": "AI Tutor",
+    "catalog": "Catalog",
+    "account": "My learning",
+    "reports": "Reports"
+  },
+  "dashboard": {
+    "welcome": "Welcome"
+  },
+  "footer": {
+    "poweredBy": "Powered by Trainovation Technologies, LLC"
+  }
+}

@@ -1,2 +1,56 @@
-/* Global styles: Adobe Spectrum tokens + base styles shared by all apps. */
-@use '../../../libs/ui/src/lib/theme/spectrum';
+/* B2C storefront global styles. */
+@import 'primeicons/primeicons.css';
+
+/* Legacy --assurance-* names resolve to Soteria Forge kit tokens (--sf-*), loaded
+   first from libs/ui/src/styles/forge/index.css (see project.json). */
+:root {
+  --assurance-primary: var(--sf-ember);
+  --assurance-surface: var(--sf-cream);
+  --assurance-text: var(--sf-ink);
+  --assurance-font: var(--sf-font);
+  --assurance-border: var(--sf-line);
+  --assurance-text-muted: var(--sf-muted);
+  --assurance-radius: var(--sf-radius-md);
+  --assurance-color-primary: var(--sf-ember);
+  --assurance-color-surface: var(--sf-surface);
+  --assurance-color-accent: var(--sf-flame);
+  --assurance-color-text: var(--sf-ink);
+  --assurance-color-text-muted: var(--sf-muted);
+  --assurance-font-family: var(--sf-font);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  /* Fluid root font-size: scales between 320px and ~1200px viewports so the
+     whole type scale (rem-based) responds without per-element media queries. */
+  font-size: clamp(15px, 0.9rem + 0.25vw, 18px);
+  -webkit-text-size-adjust: 100%;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: var(--sf-font);
+  color: var(--assurance-text);
+  background: var(--assurance-surface);
+  /* Never allow accidental horizontal scroll at 320/375px. */
+  overflow-x: hidden;
+}
+
+/* Media never overflows its container on small screens. */
+img,
+video,
+iframe {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (max-width: 30rem) {
+  body {
+    line-height: 1.5;
+  }
+}

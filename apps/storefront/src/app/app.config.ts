@@ -1,23 +1,31 @@
+import { type ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
 import {
-  ApplicationConfig,
-  provideBrowserGlobalErrorListeners,
-  provideZoneChangeDetection,
-} from '@angular/core';
-import { provideRouter } from '@angular/router';
+  provideClientHydration,
+  withEventReplay,
+  withIncrementalHydration,
+} from '@angular/platform-browser';
+import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { providePrimeNG } from 'primeng/config';
-import { ForgePreset } from '@forge/ui';
+import Aura from '@primeng/themes/aura';
+import { provideObservability } from '@assurance/ui';
+import { provideForgeTransloco } from '@assurance/ui';
+import { provideHttpClient, withFetch } from '@angular/common/http';
+import { environment } from '../environments/environment';
+import { STOREFRONT_ENV } from '../environments/storefront-environment';
 import { appRoutes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideBrowserGlobalErrorListeners(),
     provideZoneChangeDetection({ eventCoalescing: true }),
-    provideRouter(appRoutes),
+    provideRouter(appRoutes, withComponentInputBinding()),
+    provideObservability(),
+    provideHttpClient(withFetch()),
+    provideForgeTransloco(),
+    // SSR + incremental hydration for the public/marketing surfaces.
+    provideClientHydration(withIncrementalHydration(), withEventReplay()),
     provideAnimationsAsync(),
-    providePrimeNG({
-      ripple: true,
-      theme: { preset: ForgePreset, options: { darkModeSelector: '.forge-dark' } },
-    }),
+    providePrimeNG({ theme: { preset: Aura } }),
+    { provide: STOREFRONT_ENV, useValue: environment },
   ],
 };

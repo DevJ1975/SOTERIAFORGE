@@ -1,74 +1,65 @@
 # Access Control Policy
 
-> **DRAFT — for <Company> to review/ratify; not an adopted policy.** Tailored to Soteria FORGE
-> (GCIP, Firebase, multi-tenant). Reflects current code; replace placeholders before adoption.
+> **Draft for adoption.** Not in force until the Security Owner approves it and staff
+> acknowledge it. Replace the placeholders in the footer. Reflects the platform as of
+> December 2026.
 
-## 1. Purpose and scope
+## 1. Scope
 
-Defines how access to the Soteria FORGE platform and customer data is granted, modified, reviewed,
-and revoked. Covers end-user access (learners, instructors, tenant admins, B2C customers,
-superadmins) and operator access (GCP/Firebase console, GitHub).
+Access to Soteria Forge itself (customer users and Company operators) and to the
+systems that run it: GitHub, Railway, Sentry, Google Workspace, Vercel and the domain
+registrar.
 
-## 2. Identity and authentication
+## 2. Platform roles
 
-- **End users** authenticate through Google Cloud Identity Platform (GCIP), multi-tenant; tenancy
-  is resolved from the subdomain (`libs/auth/src/lib/tenant-host.ts`,
-  `libs/auth/src/lib/firebase.providers.ts`).
-- **Sessions/claims** are represented by a verified ID token; the app parses role/tenant claims
-  through a schema (`libs/auth/src/lib/claims.ts`, `libs/auth/src/lib/principal.store.ts`).
-- **MFA:** _Planned — not yet enforced._ GCIP supports MFA; multi-factor SHALL be enforced for
-  privileged roles (superadmin, tenant_admin) once configured (remediation P1-2).
+| Role                  | Who               | Scope                                                                    |
+| --------------------- | ----------------- | ------------------------------------------------------------------------ |
+| superadmin            | Company operators | All tenants; granted only with `manage.py grant_superadmin`              |
+| tenant_admin          | Customer staff    | Their tenant: members, roles, content, reports, audit log, access review |
+| instructor            | Customer staff    | Their tenant: content, grading, cohorts                                  |
+| learner, b2c_customer | Customer users    | Their own training                                                       |
 
-## 3. Roles and least privilege
+Tenant admins can grant any role except superadmin, only in their own tenant. Role
+changes take effect on the next request and are recorded in the audit log.
 
-Roles are defined in `libs/shared/src/lib/constants.ts` (`ROLES`): `superadmin`, `tenant_admin`,
-`instructor`, `learner`, `b2c_customer`.
+## 3. Authentication
 
-- **superadmin** — platform operators; cross-tenant.
-- **tenant_admin / instructor** — authoring roles within a single tenant (`AUTHORING_ROLES`).
-- **learner / b2c_customer** — consumers.
+- Passwords: at least 8 characters (NIST SP 800-63B minimum; `FORGE_PASSWORD_MIN_LENGTH`), checked against common passwords; stored only as
+  hashes. Five wrong attempts lock the account for 15 minutes.
+- **Two-step sign-in (TOTP)** is required for superadmins and tenant admins. Until they
+  enrol, the API serves them only enrolment. Recovery codes are single-use. A lost
+  authenticator is reset by a tenant admin (for their staff) or a superadmin (for any
+  admin); the reset signs the member out everywhere and is audited.
+- Field workers may sign in with a username and 4-digit PIN; PINs are allowed only for
+  the learner role.
+- Sessions: admins are signed out after 30 minutes idle in the console, 12 idle hours
+  and 24 hours at most on the API; other members after 14 idle days and 30 days at most.
 
-Privilege rules (enforced in `apps/functions/src/lib/authz.ts`, `canManageRole`):
+## 4. Granting and removing access
 
-- superadmin may grant any role.
-- tenant_admin may grant only `instructor`, `learner`, `b2c_customer`, `tenant_admin` **within
-  their own tenant**, and **may never grant superadmin**.
-- All other roles may not manage roles.
+- **Operators**: access to GitHub, Railway and other systems is requested by the
+  person's manager, approved by the Security Owner, and limited to what the role needs.
+  MFA is required on every operator account.
+- **Customer users**: managed by their tenant admins (complementary user entity control).
+- **Removal**: operator access is removed on the last working day; a deactivated
+  member loses access at their next request.
 
-## 4. Authorization enforcement
+## 5. Access reviews
 
-- **Server-side (authoritative):** Firestore security rules (`firestore.rules`) enforce sign-in,
-  role, and tenant scope (`inTenant()`, `isAuthoring()`, `isSuperadmin()`), with deny-by-default
-  for anything unmatched. Storage is deny-by-default (`storage.rules`).
-- **Client-side (convenience):** route guards (`libs/auth/src/lib/guards.ts`) gate navigation;
-  they are not a security boundary on their own.
+- **Quarterly**: the Security Owner reviews superadmins and every tenant's admins in
+  the superadmin console's Access review page and signs off. Tenant admins are
+  encouraged to do the same for their tenant.
+- **Quarterly**: operator accounts in GitHub, Railway, Sentry, Google Workspace and
+  Vercel, with screenshots kept as evidence.
+- Anything that shouldn't be there is removed before sign-off; the notes say what changed.
 
-## 5. Provisioning and de-provisioning
+## 6. Break-glass access
 
-- **Provisioning:** access is granted by Cloud Functions only — `provisionTenant`, `inviteMember`,
-  `setUserRole` (`apps/functions/src/main.ts`). Clients can never write custom claims.
-- **De-provisioning:** setting a member's status to `deactivated` (or deleting the member doc)
-  clears that user's claims automatically via the `onMemberWritten` trigger
-  (`apps/functions/src/lib/member-claims-sync.core.ts`); reactivation rebuilds them.
-- **Operator access** (GCP/GitHub) follows joiner/mover/leaver: granted on hire, removed on
-  departure. _Document the offboarding checklist; ensure GCIP user disablement._
-
-## 6. Access reviews
-
-Privileged access (superadmins; tenant*admins) SHALL be reviewed at least quarterly. \_Current
-state: **gap** — no review process or tooling yet (remediation P2-2).*
-
-## 7. Public/anonymous access
-
-The only intentionally public data is the B2C storefront catalog
-(`/b2c/store/catalog/{productId}`, `allow read: if true` in `firestore.rules`). All other data
-requires authentication and matching tenant/role.
-
-## 8. Enforcement and exceptions
-
-Violations are handled per the Information Security Policy. Exceptions require Security Owner
-approval and a remediation date.
+The Django admin is off in production. Turning it on (`FORGE_DJANGO_ADMIN_ENABLED`)
+needs the Security Owner's approval and a reason recorded in a ticket; every edit is
+mirrored to the audit log; it is turned off again when the task is done.
 
 ---
 
-_Owner: <name>. Approved by: <name>. Effective date: <date>. Next review: <date>._
+_Owner: Security Owner (<name>). Approved by: <name>. Effective: <date>. Reviewed
+yearly; next review: <date>._

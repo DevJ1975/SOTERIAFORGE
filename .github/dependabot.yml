@@ -1,35 +1,36 @@
-# Dependabot — automated dependency & action updates (SOC 2 CC7 vuln mgmt /
-# CC8 change mgmt). Weekly cadence; grouped to keep PR noise manageable.
+# Weekly dependency and base-image updates (SOC 2 CC7.1, ISO 27001 A.8.8). Security
+# updates are raised as soon as an advisory lands, independent of this schedule.
 version: 2
 updates:
-  # npm dependencies (root workspace covers the whole Nx monorepo).
-  - package-ecosystem: 'npm'
-    directory: '/'
-    schedule:
-      interval: 'weekly'
-      day: 'monday'
-      time: '06:00'
-      timezone: 'America/New_York'
-    open-pull-requests-limit: 10
-    labels:
-      - 'dependencies'
-      - 'security'
+  - package-ecosystem: uv
+    directory: /backend
+    schedule: { interval: weekly, day: monday }
     groups:
-      # Batch low-risk minor/patch bumps into a single PR.
-      minor-and-patch:
-        update-types:
-          - 'minor'
-          - 'patch'
-
-  # GitHub Actions used by our workflows.
-  - package-ecosystem: 'github-actions'
-    directory: '/'
-    schedule:
-      interval: 'weekly'
-      day: 'monday'
-      time: '06:00'
-      timezone: 'America/New_York'
-    open-pull-requests-limit: 5
-    labels:
-      - 'ci'
-      - 'security'
+      python-minor-patch: { update-types: [minor, patch] }
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly, day: monday }
+    open-pull-requests-limit: 10
+    groups:
+      angular:
+        { patterns: ['@angular/*', '@angular-devkit/*', '@schematics/angular', 'ng-packagr'] }
+      nx: { patterns: ['nx', '@nx/*'] }
+      npm-minor-patch: { update-types: [minor, patch] }
+  - package-ecosystem: npm
+    directory: /backend/runtime
+    schedule: { interval: weekly, day: monday }
+  - package-ecosystem: cargo
+    directory: /rust
+    schedule: { interval: weekly, day: monday }
+    groups:
+      cargo-minor-patch: { update-types: [minor, patch] }
+  # Base images are pinned by digest; these bumps are how they pick up OS fixes.
+  - package-ecosystem: docker
+    directories: [/, /backend, /docker]
+    schedule: { interval: weekly, day: monday }
+  # Actions are pinned to commit SHAs; Dependabot keeps the SHA and its tag comment current.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly, day: monday }
+    groups:
+      actions: { patterns: ['*'] }

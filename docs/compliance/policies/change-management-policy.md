@@ -1,69 +1,51 @@
 # Change Management Policy
 
-> **DRAFT — for <Company> to review/ratify; not an adopted policy.** Tailored to Soteria FORGE
-> (GitHub, Nx, Firebase). Reflects current code; replace placeholders before adoption.
+> **Draft for adoption.** Not in force until the Security Owner approves it and staff
+> acknowledge it. Replace the placeholders in the footer. Reflects the platform as of
+> December 2026.
 
-## 1. Purpose and scope
+## 1. Scope
 
-Defines how changes to the Soteria FORGE codebase, security rules, infrastructure configuration,
-and Cloud Functions are proposed, reviewed, tested, approved, and released — so that changes are
-authorized, traceable, and do not regress security or availability.
+Every change to Soteria Forge's code, database schema, infrastructure (`.railway/`)
+and production configuration (Railway variables, DNS, GitHub settings).
 
-## 2. Change workflow (as implemented today)
+## 2. Standard changes
 
-1. **Branch & PR.** All changes are made on a branch and submitted as a GitHub pull request. Direct
-   commits to `main` are prohibited.
-2. **Automated checks (CI).** Every PR runs `.github/workflows/ci.yml`:
-   - `nx format:check` (Prettier),
-   - `nx affected -t lint test build` (lint, unit tests, builds),
-   - a dedicated **rules** job running emulator-backed Firestore security-rules tests
-     (`@firebase/rules-unit-testing`, `firestore.rules.spec.ts`).
-     CI runs with read-only `contents` permission.
-3. **Peer review.** At least one reviewer approves before merge.
-4. **Merge.** Only after checks pass and review is approved.
+1. Work happens on a branch and reaches `main` (production) or the integration branch
+   (staging) only through a pull request.
+2. Every pull request needs at least one approval from someone other than the author
+   (code owners per `.github/CODEOWNERS`), and passing CI and Security checks. GitHub
+   rulesets enforce this; force pushes and branch deletion are blocked.
+3. The pull request describes the change, its risk and how it was tested (template in
+   `.github/pull_request_template.md`).
+4. Railway deploys only after CI passes. Staging is checked before production.
+5. Database migrations are reviewed in the pull request and must be reversible or have
+   a written rollback plan.
 
-## 3. Mandatory rules (cross-cutting, from `ROADMAP.md` / `README.md`)
+For a one-person team, a second reviewer may be an outside contractor or advisor; if
+nobody is available, the author records a self-review checklist on the PR and the
+Security Owner reviews merged changes monthly. This is an exception (see the
+information security policy §6) to remove as the team grows.
 
-- Security rules **and** their unit tests land in the **same PR** as any new collection.
-- All Firestore I/O goes through `libs/data-access` Zod converters — no raw `setDoc`/`getDoc` in
-  apps.
-- Custom claims are written **only** by Cloud Functions.
-- Module boundaries are enforced by `@nx/enforce-module-boundaries` (`eslint.config.mjs`).
-- CI must stay green; `nx affected` gates lint/test/build on every PR.
+## 3. Emergency changes
 
-## 4. Required, not-yet-enforced controls (gaps)
+A fix needed to stop an active incident may be merged with a lighter review, but must
+still pass CI. It is reviewed after the fact within two business days and linked from
+the incident record.
 
-- **Branch protection** (require review, require status checks, block force-push to `main`) is
-  **not represented in-repo** and must be configured in GitHub and documented for audit evidence
-  (remediation P0-4).
-- **Dependency and secret scanning** in CI are **not present** (remediation P1-4).
-- A **documented release/rollback process** and **per-environment (dev/staging/prod)** config are
-  **planned** (`ROADMAP.md` Phase 8; remediation P1-7). `.firebaserc` currently targets a single
-  demo project.
+## 4. Configuration changes
 
-## 5. Releases and deployment
+Changes to production variables, DNS and GitHub or Railway security settings are made
+by the Security Owner or with their approval, recorded in a ticket, and checked in the
+quarterly settings review (`docs/compliance/runbooks/repository-settings.md`).
 
-- Builds are reproducible (`npm ci` from `package-lock.json`).
-- Deploys (Firebase Hosting + Functions per `firebase.json`) SHALL target the correct environment
-  and be tied to a tagged/approved version. _Define and document the promotion path
-  (staging → production) and a rollback runbook._
+## 5. Dependencies
 
-## 6. Emergency changes
-
-Expedited changes (e.g. an incident hotfix) still require a PR and CI, but may use an abbreviated
-review with retroactive documentation and Security Owner sign-off within one business day.
-
-## 7. Infrastructure and configuration changes
-
-Changes to `firestore.rules`, `storage.rules`, `firebase.json`, `.firebaserc`, GCP project
-settings, and CI workflows are in-scope for this policy and require the same PR + review + CI gate
-(rule files are tested by the CI rules job).
-
-## 8. Records
-
-PRs, CI results, and review approvals constitute the change record. Retain per the Data Retention
-Policy.
+Dependabot raises version and security updates weekly. High and critical advisories
+block CI; one that cannot be fixed yet may be accepted only by the risk owner in
+`.github/audit-allowlist.json`, with a reason and an expiry date.
 
 ---
 
-_Owner: <name>. Approved by: <name>. Effective date: <date>. Next review: <date>._
+_Owner: Security Owner (<name>). Approved by: <name>. Effective: <date>. Reviewed
+yearly; next review: <date>._

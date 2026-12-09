@@ -1,70 +1,45 @@
 # Business Continuity and Disaster Recovery Plan
 
-> **DRAFT — for <Company> to review/ratify; not an adopted policy.** Tailored to Soteria FORGE
-> (Firebase/GCP). **Important:** the platform currently runs against the **emulator suite** with no
-> provisioned production project and **no backups** — so most of this plan is aspirational until
-> the prerequisite infrastructure exists (remediation P0-1, P0-2). Replace placeholders before
-> adoption.
+> **Draft for adoption.** Not in force until the Security Owner approves it and staff
+> acknowledge it. Replace the placeholders in the footer. Reflects the platform as of
+> December 2026.
 
-## 1. Purpose and scope
+## 1. Targets
 
-Ensures Soteria FORGE can continue operating and recover data/services after a disruption
-(infrastructure outage, data corruption, accidental deletion, security incident). Covers Firestore
-data, GCIP identities, Firebase Hosting, Cloud Functions, and the GitHub source of truth.
+| Measure                        | Target                                         |
+| ------------------------------ | ---------------------------------------------- |
+| Recovery point objective (RPO) | 24 hours of data at most (daily backups)       |
+| Recovery time objective (RTO)  | 8 hours to restore service                     |
+| Availability goal              | 99.5% monthly, excluding announced maintenance |
 
-## 2. Current state (honest baseline)
+## 2. What we back up
 
-- **No production Firebase project** is provisioned; apps default to local emulators
-  (`.firebaserc` → demo `soteria-forge-dev`; `libs/auth/src/lib/firebase.providers.ts`).
-- **No backups or Point-in-Time Recovery** are configured.
-- **No monitoring/alerting** to detect outages.
-- Therefore RTO/RPO are currently **undefined and unmet**. This plan defines the target state.
+- **Postgres** (all customer data): Railway backups, daily, kept at least 14 days, plus
+  a weekly copy kept 3 months.
+- **Object storage** (uploaded course files): provider durability; content can be
+  re-imported from source packages.
+- **Code and infrastructure**: GitHub (the repository and `.railway/railway.ts`).
+- **Secrets**: Railway variables; the list of names (not values) is kept in
+  `docs/railway-go-live-plan.md`. `FORGE_FIELD_ENCRYPTION_KEY` and
+  `DJANGO_SECRET_KEY` are also kept in the Company password manager, because
+  authenticator seeds can't be read without them.
 
-## 3. Recovery objectives (targets — to be ratified)
+## 3. Scenarios
 
-| Tier      | Example data/service                        | Target RPO         | Target RTO      |
-| --------- | ------------------------------------------- | ------------------ | --------------- |
-| Critical  | Firestore (tenant, member, enrollment data) | ≤ 24h (PITR finer) | ≤ 4h            |
-| Critical  | GCIP identities                             | Managed by GCP     | Managed by GCP  |
-| Important | Hosting (static apps)                       | Re-deployable      | ≤ 1h (redeploy) |
-| Important | Cloud Functions                             | Re-deployable      | ≤ 1h (redeploy) |
+| Scenario                    | Response                                                                                              |
+| --------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Bad deploy                  | Roll back to the previous Railway deployment                                                          |
+| Data corruption or deletion | Restore the latest good backup to a new database, verify, switch over                                 |
+| Railway region outage       | Wait for recovery if within RTO; otherwise restore the latest backup into another region from the IaC |
+| Vendor account loss         | Recover with the vendor; MFA and recovery codes for operator accounts kept in the password manager    |
+| Key person unavailable      | A second person holds password-manager access and this plan                                           |
 
-Hosting and Functions are **rebuildable from source** (`npm ci` + `nx build` + `firebase deploy`),
-so their recovery depends mainly on the GitHub repo being intact.
+## 4. Testing
 
-## 4. Backups (target — not yet implemented)
-
-- Enable **Firestore PITR** and scheduled managed exports to a separate backup bucket with
-  retention (remediation P0-2).
-- Protect the GitHub repository (it is the source of truth for code, rules, and config); ensure
-  more than one admin and consider an offline mirror.
-- **Test restores** at least annually and record the result (a backup is unproven until restored).
-
-## 5. Continuity strategy
-
-- Rely on GCP/Firebase managed high availability for compute/storage (subservice control).
-- Keep deployments reproducible and environment config externalized (per-env projects —
-  remediation P0-1, P1-7) so the platform can be re-deployed cleanly.
-
-## 6. Disaster scenarios and response
-
-| Scenario                            | Response                                                                                        |
-| ----------------------------------- | ----------------------------------------------------------------------------------------------- |
-| Accidental data deletion/corruption | Restore via Firestore PITR/export to a point before the event; verify with rules tests.         |
-| Regional/provider outage            | Follow GCP guidance; communicate status; fail forward when the region recovers.                 |
-| Compromised credentials/security    | Invoke the Incident Response Plan; rotate secrets; restore clean data if integrity is affected. |
-| Source/CI loss                      | Restore from GitHub; rebuild and redeploy from `package-lock.json`.                             |
-
-## 7. Communications
-
-Maintain a way to inform customers of major incidents (status page / direct comms). Define contacts
-in the Incident Response Plan.
-
-## 8. Testing and maintenance
-
-This plan SHALL be tested (including a restore drill) at least annually once backups exist, and
-updated after material changes or incidents.
+A restore test at least yearly: restore the latest backup to a scratch database, run
+the isolation tests and a sign-in against it, time it against the RTO, and keep notes.
 
 ---
 
-_Owner: <name>. Approved by: <name>. Effective date: <date>. Next review: <date>._
+_Owner: Security Owner (<name>). Approved by: <name>. Effective: <date>. Reviewed
+yearly; next review: <date>._

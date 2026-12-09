@@ -1,87 +1,68 @@
 # Information Security Policy
 
-> **DRAFT — for <Company> to review/ratify; not an adopted policy.** This template is tailored to
-> the Soteria FORGE stack (Firebase/GCP, GitHub, Angular/Nx multi-tenant SaaS) and reflects the
-> _current_ state of the codebase. Replace `<Company>`, owners, and dates before adoption.
-> Soteria FORGE is not SOC 2 attested; adopting this policy is one step toward readiness.
+> **Draft for adoption.** Not in force until the Security Owner approves it and staff
+> acknowledge it. Replace the placeholders in the footer. Reflects the platform as of
+> December 2026.
 
 ## 1. Purpose and scope
 
-This policy defines how <Company> protects the confidentiality, integrity, and availability of the
-Soteria FORGE platform and customer data. It applies to all employees, contractors, and systems
-that build, operate, or access the platform (GCP/Firebase projects, the GitHub repository, and the
-four applications: `learner`, `admin`, `superadmin`, `storefront`).
+Sets how Trainovations (the Company) protects Soteria Forge and the customer data in
+it. Applies to everyone with access to the platform's code, infrastructure or
+customer data: employees, contractors and anyone acting for the Company.
 
-## 2. Roles and responsibilities
+## 2. Roles
 
-- **Security Owner (<name/role>):** owns this policy, the risk register, and the remediation
-  backlog (`docs/compliance/remediation-backlog.md`).
-- **Engineering:** implements and maintains technical controls (security rules, Cloud Functions,
-  CI).
-- **All personnel:** comply with this policy and report incidents per the Incident Response Plan.
+- **Security Owner** — accountable for this policy set, risk, incidents and the
+  compliance program. Reports to the CEO (or is the CEO in a founder-led company,
+  with an outside advisor reviewing the program yearly).
+- **Control owners** — named in the [controls matrix](../controls-matrix.md); run
+  their controls and keep the evidence.
+- **Everyone** — follows these policies and reports suspected incidents at once to
+  security@trainovations.com.
 
-## 3. Security principles (as implemented today)
+## 3. Policy set
 
-1. **Deny-by-default authorization.** Firestore and Storage rules deny everything not explicitly
-   allowed (`firestore.rules`, `storage.rules`). New collections must ship rules **and** rules
-   tests in the same PR.
-2. **Tenant isolation.** Tenant data is segregated via custom claims
-   (`request.auth.token.tenantId`) and tenant-scoped paths
-   (`libs/data-access/src/lib/collections.ts`). Cross-tenant access is denied and tested
-   (`libs/data-access/src/rules/firestore.rules.spec.ts`).
-3. **Server-only privilege.** Custom claims (`role`, `tenantId`, `entitlements`) are written
-   **only** by Cloud Functions (`apps/functions`); clients never write claims.
-4. **Validated I/O.** All Firestore reads/writes pass through Zod converters
-   (`libs/data-access/src/lib/converters.ts`); callable inputs are Zod-validated.
-5. **Least privilege.** Role-management is constrained (`apps/functions/src/lib/authz.ts`):
-   tenant_admins act only within their tenant and may never grant superadmin.
-6. **Change control.** All changes flow through PRs gated by CI (`.github/workflows/ci.yml`).
+| Policy                                                                             | Covers                                         |
+| ---------------------------------------------------------------------------------- | ---------------------------------------------- |
+| [Access control](./access-control-policy.md)                                       | Accounts, roles, MFA, reviews, offboarding     |
+| [Change management](./change-management-policy.md)                                 | Code, infrastructure and configuration changes |
+| [Incident response](./incident-response-plan.md)                                   | Detecting, handling and reporting incidents    |
+| [Business continuity and DR](./business-continuity-and-dr-plan.md)                 | Backups, restore, RPO/RTO                      |
+| [Data classification and retention](./data-retention-and-classification-policy.md) | Data levels, handling, disposal                |
+| [Vendor management](./vendor-management-policy.md)                                 | Choosing and reviewing vendors                 |
+| [Acceptable use](./acceptable-use-policy.md)                                       | Devices, accounts, data handling by staff      |
+| [Risk management](./risk-management-policy.md)                                     | Risk assessment and the register               |
 
-## 4. Data protection
+## 4. People security
 
-- **In transit:** TLS/HTTPS via Firebase Hosting / GCP managed endpoints.
-- **At rest:** Google Cloud default encryption at rest (relied upon as a subservice control).
-- **Classification & retention:** governed by the Data Retention & Classification Policy.
+- Background checks (as local law allows) before anyone gets production or customer
+  data access.
+- Security awareness training at hire and every year; the acceptable use policy is
+  signed at hire and after each change.
+- Onboarding grants only the access the role needs (access control policy §4).
+  Offboarding removes all access on the last working day, recorded on a checklist.
+- Breaches of these policies may lead to disciplinary action up to termination.
 
-## 5. Access control
+## 5. Security principles
 
-Governed by the Access Control Policy. Authentication is via GCIP; authorization via role claims
-and server-side rules.
+- **Least privilege** and **separation of tenants** in the product and in operations.
+- **Defense in depth**: API checks, Postgres row-level security, network isolation.
+- **Secure by default**: secrets only as Railway variables, never in code; private
+  storage; TLS everywhere.
+- **Evidence**: controls should leave records (audit log, CI runs, tickets) without
+  extra work.
 
-## 6. Secure development
+## 6. Exceptions
 
-- Mandatory PR review and passing CI (lint, test, build, format, and emulator-backed rules tests).
-- Module boundaries enforced by `@nx/enforce-module-boundaries` (`eslint.config.mjs`).
-- Dependencies pinned via `package-lock.json`; CI installs with `npm ci`.
-- **Planned controls (not yet in place):** dependency vulnerability scanning, secret scanning, and
-  branch protection (see remediation backlog P0-4, P1-4).
+An exception needs the Security Owner's written approval, a reason, compensating
+controls and an expiry date. Exceptions are listed in the risk register.
 
-## 7. Secrets management
+## 7. Review
 
-Server-side secrets (e.g. Stripe keys, AI provider keys) MUST be stored in Google Secret Manager /
-Functions secret parameters and never committed or shipped in client bundles. _Current state: no
-server secrets exist in the repo yet; the Stripe webhook and AI tutor proxy are not implemented._
-
-## 8. Logging and monitoring
-
-Security-relevant events SHALL be logged and monitored. _Current state: this is a **gap** —
-structured audit logging, monitoring, and alerting are not yet implemented (remediation P0-3,
-P1-1)._
-
-## 9. Vendor management
-
-Third-party/subservice providers (GCP/Firebase, Stripe, GitHub) are managed per the Vendor
-Management Policy, including annual review of their SOC 2 reports.
-
-## 10. Incident response and business continuity
-
-Governed by the Incident Response Plan and the Business Continuity & DR Plan.
-
-## 11. Exceptions and review
-
-Exceptions require Security Owner approval and a remediation date. This policy is reviewed at least
-annually and after material changes.
+The policy set is reviewed at least yearly and after major changes to the platform or
+the business.
 
 ---
 
-_Owner: <name>. Approved by: <name>. Effective date: <date>. Next review: <date>._
+_Owner: Security Owner (<name>). Approved by: <name>. Effective: <date>. Reviewed
+yearly; next review: <date>._

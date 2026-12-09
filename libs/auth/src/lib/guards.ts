@@ -1,52 +1,88 @@
-import { inject, Injector } from '@angular/core';
-import { toObservable } from '@angular/core/rxjs-interop';
-import { CanActivateFn, Router } from '@angular/router';
-import { filter, firstValueFrom } from 'rxjs';
-import { Role } from '@forge/shared';
-import { AuthStatus, PrincipalStore } from './principal.store';
-
-type Principal = InstanceType<typeof PrincipalStore>;
+import { inject } from '@angular/core';
+import { type CanActivateFn, Router, type UrlTree } from '@angular/router';
+import type { CustomClaims, Role } from '@assurance/shared';
+import { AuthService } from './auth.service';
+import { canAccessTenant, hasRole, isSuperadmin } from './claims';
+import { ForgeSession } from './forge-api';
+import type { ForgeMe } from './forge-me';
+import { TenantService } from './tenant.service';
 
 /**
- * Resolves once the auth state has settled (i.e. is no longer 'loading').
- * Kicks init() defensively in case the app hasn't done so yet — it is
- * idempotent and settles immediately when Firebase is unavailable.
+ * The role and tenant guards decide on, from Postgres via `/api/me`. A refusal
+ * there, or no session, denies.
+ *
+ * Guards are UX; the API enforces access server-side.
  */
-function settledStatus(store: Principal, injector: Injector): Promise<AuthStatus> {
-  store.init();
-  if (store.status() !== 'loading') return Promise.resolve(store.status());
-  return firstValueFrom(
-    toObservable(store.status, { injector }).pipe(filter((status) => status !== 'loading')),
-  );
+async function membership(
+  auth: AuthService,
+  session: ForgeSession,
+): Promise<{ claims: CustomClaims | null; me: ForgeMe } | null> {
+  const api = await session.settled();
+  if (api.kind !== 'member' || api.me.member.status !== 'active') return null;
+  return { claims: auth.claims(), me: api.me };
 }
 
-/** Allows signed-in users; otherwise redirects to /login with a returnUrl. */
+/** Requires an authenticated user; redirects to /login otherwise. */
 export const authGuard: CanActivateFn = async (_route, state) => {
-  const store = inject(PrincipalStore);
+  const auth = inject(AuthService);
   const router = inject(Router);
-  const injector = inject(Injector);
 
-  const status = await settledStatus(store, injector);
-  if (status === 'signedIn') return true;
+  await auth.ready();
+  if (auth.isAuthenticated()) return true;
+
   return router.createUrlTree(['/login'], { queryParams: { returnUrl: state.url } });
 };
 
 /**
- * Factory: allows signed-in users whose role is one of `roles`.
- * Superadmin always passes; everyone else is sent home.
+ * Sends a member whose role requires two-step sign-in to `/security` until they
+ * enrol (the API refuses them everything else meanwhile).
  */
-export function roleGuard(...roles: Role[]): CanActivateFn {
-  return async () => {
-    const store = inject(PrincipalStore);
-    const router = inject(Router);
-    const injector = inject(Injector);
+function enrolFirst(me: ForgeMe, router: Router, url: string): UrlTree | null {
+  if (!me.mfa?.enrolmentPending) return null;
+  return router.createUrlTree(['/security'], { queryParams: { returnUrl: url } });
+}
 
-    const status = await settledStatus(store, injector);
-    if (status === 'signedIn') {
-      if (store.isSuperadmin()) return true;
-      const role = store.role();
-      if (role !== null && roles.includes(role)) return true;
+/** Requires one of the given roles. Usage: `roleGuard('tenant_admin', 'instructor')`. */
+export function roleGuard(...roles: Role[]): CanActivateFn {
+  return async (_route, state) => {
+    const auth = inject(AuthService);
+    const session = inject(ForgeSession);
+    const router = inject(Router);
+
+    const found = await membership(auth, session);
+    const who = found?.claims ?? null;
+    if (found && who && (isSuperadmin(who) || hasRole(who, ...roles))) {
+      return enrolFirst(found.me, router, state.url) ?? true;
     }
-    return router.createUrlTree(['/']);
+    return router.createUrlTree(['/forbidden']);
   };
 }
+
+/** Platform-only guard for the superadmin console. */
+export const superadminGuard: CanActivateFn = async (_route, state) => {
+  const auth = inject(AuthService);
+  const session = inject(ForgeSession);
+  const router = inject(Router);
+  const found = await membership(auth, session);
+  if (!found || !isSuperadmin(found.claims)) return router.createUrlTree(['/forbidden']);
+  return enrolFirst(found.me, router, state.url) ?? true;
+};
+
+/**
+ * Ensures the user may act in the host-resolved tenant — the client-side half
+ * of tenant isolation (the API enforces the authoritative half).
+ */
+export const tenantGuard: CanActivateFn = async (_route, state) => {
+  const auth = inject(AuthService);
+  const session = inject(ForgeSession);
+  const tenant = inject(TenantService);
+  const router = inject(Router);
+
+  const found = await membership(auth, session);
+  const who = found?.claims ?? null;
+  const activeTenant = tenant.tenantId();
+  if (found && who && activeTenant && canAccessTenant(who, activeTenant)) {
+    return enrolFirst(found.me, router, state.url) ?? true;
+  }
+  return router.createUrlTree(['/forbidden']);
+};

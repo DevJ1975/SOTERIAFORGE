@@ -1,0 +1,1628 @@
+{
+  "format": 1,
+  "pack": "general-industry-core",
+  "version": "0.2.0",
+  "title": "General industry safety core",
+  "category": "general-industry",
+  "locale": "en",
+  "review": {
+    "status": "draft",
+    "reviewer": "",
+    "credential": "",
+    "reviewedOn": "",
+    "reviewBy": "",
+    "notes": "Drafted by Claude for SME review. Check every step, hazard, figure and citation."
+  },
+  "courses": [
+    {
+      "slug": "hazardous-energy-and-machines",
+      "title": "Hazardous energy and machines",
+      "description": "Control hazardous energy before servicing a machine, restore it to service safely, and check its guarding before you run it. General industry, 29 CFR 1910.",
+      "tags": ["29 CFR 1910.147", "29 CFR 1910.212"],
+      "modules": [
+        {
+          "slug": "lockout-tagout",
+          "title": "Lockout/tagout",
+          "label": "Module 1",
+          "lessons": [
+            {
+              "slug": "loto-apply",
+              "kind": "procedure",
+              "title": "Lock out a machine for servicing",
+              "minutes": 10,
+              "xp": 50,
+              "cite": ["29 CFR 1910.147(c)(9)", "29 CFR 1910.147(d)", "29 CFR 1910.147 Appendix A"],
+              "briefing": "A jam in the forming press needs clearing from inside the die area. In this scenario your employer has trained you and assigned you to lock out this press using its written energy control procedure. The procedure lists an electrical disconnect and a pneumatic supply valve.",
+              "steps": [
+                {
+                  "id": "prepare",
+                  "label": "Review the machine's energy control procedure for every energy source",
+                  "why": "Before shutdown you need to know the type and magnitude of each energy source, its hazards, and how to control it. [1910.147(d)(1)]"
+                },
+                {
+                  "id": "notify",
+                  "label": "Notify affected employees that the press is being locked out",
+                  "why": "Affected employees must be told before lockout devices are applied, and why. [1910.147(c)(9)]"
+                },
+                {
+                  "id": "shutdown",
+                  "label": "Shut the press down with its normal stopping procedure",
+                  "why": "An orderly shutdown avoids added hazards to anyone near the machine. [1910.147(d)(2)]"
+                },
+                {
+                  "id": "isolate",
+                  "label": "Operate every energy-isolating device listed in the procedure",
+                  "why": "The stop button is a control circuit device, not an energy-isolating device. Isolation means the disconnect and the air valve. [1910.147(b), (d)(3)]"
+                },
+                {
+                  "id": "isolate-second-source",
+                  "label": "Isolate the unlisted second energy source as well",
+                  "onlyWhen": "second-source",
+                  "why": "Every source that could energize or move the machine must be isolated, listed or not. Report the gap so the procedure gets corrected. [1910.147(d)(3)]"
+                },
+                {
+                  "id": "apply-locks",
+                  "label": "Apply your own lock and tag to each energy-isolating device",
+                  "why": "Your lock holds each device in the safe position; your tag identifies who applied it. [1910.147(d)(4)]"
+                },
+                {
+                  "id": "stored-energy",
+                  "label": "Relieve, block or restrain stored energy such as springs and raised parts",
+                  "why": "Isolation does not remove energy already stored in the machine. [1910.147(d)(5)(i)]"
+                },
+                {
+                  "id": "bleed-air",
+                  "label": "Bleed the trapped air until the gauge shows no pressure",
+                  "onlyWhen": "residual-air",
+                  "why": "Closing the supply valve leaves pressure in the lines and accumulator that can still cycle a cylinder. [1910.147(d)(5)(i)]"
+                },
+                {
+                  "id": "verify",
+                  "label": "With everyone clear, try the normal start controls, then return them to off",
+                  "why": "Verify isolation and de-energization before work starts, without putting anyone at risk if isolation has failed. [1910.147(d)(6), Appendix A]"
+                }
+              ],
+              "hazards": [
+                {
+                  "id": "stop-and-reach",
+                  "label": "Press the stop button and reach in to clear the jam",
+                  "critical": true,
+                  "feedback": "A stop button can be overridden, fail or be pressed by someone else. Isolate, lock and verify before any part of your body enters the danger zone. [1910.147(b), (d)]"
+                },
+                {
+                  "id": "guard-interlock",
+                  "label": "Open the interlocked guard door and rely on it to keep the press off",
+                  "critical": true,
+                  "feedback": "An interlock is a control circuit device, not an energy-isolating device, and it does not control stored air or gravity. Lock out the disconnect and air valve. [1910.147(b)]"
+                },
+                {
+                  "id": "skip-verify",
+                  "label": "Skip the try test: the disconnect handle is clearly in the off position",
+                  "points": 30,
+                  "feedback": "Disconnects fail and handles get mislabeled. Try the start controls with everyone clear, then return them to off. [1910.147(d)(6)]"
+                },
+                {
+                  "id": "share-lock",
+                  "label": "Work under the lock your coworker already put on the disconnect",
+                  "critical": true,
+                  "feedback": "Their lock comes off when they finish, whether or not you are clear. Each employee working on the machine puts on their own lock or uses the group lockout procedure. [1910.147(d)(4), (f)(3)]"
+                },
+                {
+                  "id": "tag-only",
+                  "label": "Hang a tag on the lockable disconnect and skip the lock",
+                  "points": 20,
+                  "feedback": "If an isolating device can accept a lock, lockout is used unless the employer can show tagout gives full employee protection. A tag alone is only a warning. [1910.147(c)(3)(ii)]"
+                }
+              ],
+              "faults": [
+                {
+                  "id": "second-source",
+                  "briefing": "Tracing the wiring, you find a second feed powering the hydraulic power unit from a separate panel. It is not listed in the procedure."
+                },
+                {
+                  "id": "residual-air",
+                  "briefing": "After you close and lock the air supply valve, the gauge on the clamp accumulator still shows pressure."
+                },
+                {
+                  "id": "as-documented",
+                  "briefing": "The energy sources you trace match the procedure: one electrical disconnect and one air supply valve.",
+                  "weight": 1
+                }
+              ],
+              "keyPoints": [
+                {
+                  "title": "Stop is not isolation",
+                  "body": "Push buttons, selector switches and interlocks are control circuit devices. Only energy-isolating devices such as a disconnect or valve, locked in position, keep a machine from starting."
+                },
+                {
+                  "title": "Stored energy stays",
+                  "body": "After isolation, relieve, block or restrain springs, air, hydraulic pressure, capacitors and raised parts. If energy can reaccumulate, keep checking until the work is done."
+                },
+                {
+                  "title": "Verify before you touch",
+                  "body": "With everyone clear, try the normal start controls, confirm nothing moves, then return the controls to off."
+                },
+                {
+                  "title": "Your employer authorizes",
+                  "body": "This practice does not make anyone an authorized employee. Only employees your employer has trained and designated perform lockout, using the machine's written procedure."
+                }
+              ]
+            },
+            {
+              "slug": "loto-restore",
+              "kind": "procedure",
+              "title": "Restore a machine to service after lockout",
+              "minutes": 8,
+              "xp": 40,
+              "cite": ["29 CFR 1910.147(e)"],
+              "briefing": "The die change on the press is finished. In this scenario you are the employee who applied the lockout, and you are now releasing the press back to production.",
+              "steps": [
+                {
+                  "id": "inspect-area",
+                  "label": "Inspect the work area and remove tools and nonessential items",
+                  "why": "Tools and parts left in the machine become projectiles or jam it on start-up. [1910.147(e)(1)]"
+                },
+                {
+                  "id": "components-intact",
+                  "label": "Confirm the machine's components are operationally intact",
+                  "why": "The machine must be in a condition to run safely before energy is restored. [1910.147(e)(1)]"
+                },
+                {
+                  "id": "reinstall-guard",
+                  "label": "Have the removed belt guard reinstalled before releasing any lock",
+                  "onlyWhen": "guard-off",
+                  "why": "A machine is not intact with a guard off. The guard goes back on while energy is still isolated. [1910.147(e)(1), 1910.219]"
+                },
+                {
+                  "id": "employees-clear",
+                  "label": "Check that all employees are safely positioned or removed",
+                  "why": "Everyone must be clear of the machine before devices come off. [1910.147(e)(2)(i)]"
+                },
+                {
+                  "id": "other-lock",
+                  "label": "Leave the missing coworker's lock in place and report it to your supervisor",
+                  "onlyWhen": "coworker-lock",
+                  "why": "Only the employee who applied a lock removes it, except under the employer's specific procedure, which includes verifying that employee is not at the facility. [1910.147(e)(3)]"
+                },
+                {
+                  "id": "remove-own-lock",
+                  "label": "Remove your own lock and tag from each energy-isolating device",
+                  "why": "Each lockout or tagout device is removed by the employee who applied it. [1910.147(e)(3)]"
+                },
+                {
+                  "id": "notify-removed",
+                  "label": "Notify affected employees that the locks are removed",
+                  "why": "Affected employees must be told after devices are removed and before the machine is started. [1910.147(e)(2)(ii)]"
+                },
+                {
+                  "id": "restore",
+                  "label": "With every lock off, restore energy and start the press following its procedure",
+                  "why": "Energy is restored only when no lock remains on any isolating device. Restart in the sequence the machine's procedure gives, watching for anything unexpected. [1910.147(e)]"
+                }
+              ],
+              "hazards": [
+                {
+                  "id": "cut-lock",
+                  "label": "Cut off the coworker's lock: they must have forgotten it",
+                  "critical": true,
+                  "feedback": "You don't know where they are; they could be inside the machine. Leave it and report it so the employer's removal procedure is followed. [1910.147(e)(3)]"
+                },
+                {
+                  "id": "no-headcount",
+                  "label": "Pull your lock without looking around the press first",
+                  "critical": true,
+                  "feedback": "Someone may still be inside or behind the machine. Check everyone is safely positioned or removed before any device comes off. [1910.147(e)(2)(i)]"
+                },
+                {
+                  "id": "leave-tools",
+                  "label": "Leave the wrenches on the bolster and grab them after the test cycle",
+                  "points": 20,
+                  "feedback": "Remove tools and nonessential items before restoring energy. [1910.147(e)(1)]"
+                },
+                {
+                  "id": "skip-notify",
+                  "label": "Start the press without telling the operators the locks are off",
+                  "points": 20,
+                  "feedback": "Notify affected employees after removal and before start-up, so no one is caught near a machine they think is locked. [1910.147(e)(2)(ii)]"
+                },
+                {
+                  "id": "remove-for-someone",
+                  "label": "Ask the operator to pull your lock while you put tools away",
+                  "points": 30,
+                  "feedback": "Your lock is your protection and your responsibility. Remove it yourself. [1910.147(e)(3)]"
+                }
+              ],
+              "faults": [
+                {
+                  "id": "coworker-lock",
+                  "briefing": "A second lock with a maintenance coworker's tag is still on the disconnect. You can't find the coworker anywhere near the press."
+                },
+                {
+                  "id": "guard-off",
+                  "briefing": "The fixed guard over the belt drive is leaning against the wall. It was removed for the job and hasn't been put back."
+                },
+                {
+                  "id": "ready",
+                  "briefing": "The job is complete, the guards are on and yours is the only lock on the press."
+                }
+              ],
+              "keyPoints": [
+                {
+                  "title": "Area, people, then locks",
+                  "body": "Inspect the machine and remove tools, check everyone is clear, then remove locks. Notify affected employees before start-up."
+                },
+                {
+                  "title": "Your lock, your hands",
+                  "body": "Only the employee who applied a lock removes it. Another person's lock comes off only through the employer's specific procedure."
+                },
+                {
+                  "title": "Guards back on first",
+                  "body": "Reinstall guards while energy is still isolated. A machine with a guard off is not ready to run."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "machine-guarding",
+          "title": "Machine guarding",
+          "label": "Module 2",
+          "lessons": [
+            {
+              "slug": "guarding-check",
+              "kind": "procedure",
+              "title": "Check machine guarding before running a machine",
+              "minutes": 8,
+              "xp": 40,
+              "cite": ["29 CFR 1910.212(a)", "29 CFR 1910.212(b)", "29 CFR 1910.219"],
+              "briefing": "You are assigned to run a drill press with a belt drive at the start of your shift. Before you start it, check its guarding.",
+              "steps": [
+                {
+                  "id": "point-of-operation",
+                  "label": "Check the point-of-operation guard is in place and adjusted",
+                  "why": "The point of operation is where the work is done on the material, and where hands get caught. [1910.212(a)(3)(ii)]"
+                },
+                {
+                  "id": "rotating-parts",
+                  "label": "Check guards over belts, pulleys and other ingoing nip points",
+                  "why": "Guards protect the operator and others from nip points, rotating parts, flying chips and sparks. Belts and pulleys are power-transmission parts with their own guarding rules. [1910.212(a)(1), 1910.219]"
+                },
+                {
+                  "id": "attached",
+                  "label": "Confirm each guard is firmly attached to the machine",
+                  "why": "Guards are affixed to the machine where possible and must not be a hazard themselves. [1910.212(a)(2)]"
+                },
+                {
+                  "id": "report-guard",
+                  "label": "Report the missing belt guard and keep the machine off until it is replaced",
+                  "onlyWhen": "missing-guard",
+                  "why": "Running with an exposed belt drive puts your hands and clothing at an ingoing nip point. [1910.219]"
+                },
+                {
+                  "id": "interlock",
+                  "label": "Test the guard interlock the way your pre-use checklist directs",
+                  "why": "An interlock that doesn't stop the machine gives no protection when the guard is opened. [1910.212(a)(1)]"
+                },
+                {
+                  "id": "report-interlock",
+                  "label": "Report the taped-over interlock and keep the machine off until it is repaired",
+                  "onlyWhen": "interlock-defeated",
+                  "why": "A defeated safeguard is a missing safeguard. Your supervisor has it repaired before the machine runs. [1910.212(a)(1)]"
+                },
+                {
+                  "id": "anchored",
+                  "label": "Check the machine is securely anchored and does not walk",
+                  "why": "Machinery designed for a fixed location must be anchored to prevent walking or moving. [1910.212(b)]"
+                },
+                {
+                  "id": "start",
+                  "label": "Start the machine only when every guarding check has passed",
+                  "why": "Every check exists to keep your body out of the danger zone while the machine runs. [1910.212(a)]"
+                }
+              ],
+              "hazards": [
+                {
+                  "id": "reach-past",
+                  "label": "Reach past the guard to brush chips away while the spindle turns",
+                  "critical": true,
+                  "feedback": "A rotating spindle catches gloves, sleeves, rings and hair. Stop the machine, then clear chips with a brush. At a drill press, gloves stay off, sleeves are rolled or fastened and long hair is tied back. [1910.212(a)(1)]"
+                },
+                {
+                  "id": "tape-interlock",
+                  "label": "Tape the interlock switch so it stops tripping",
+                  "critical": true,
+                  "feedback": "Defeating a safeguard removes the protection the standard requires. Report a nuisance interlock instead. [1910.212(a)(1)]"
+                },
+                {
+                  "id": "guard-up",
+                  "label": "Raise the chuck guard to get a better view of the work",
+                  "points": 30,
+                  "feedback": "The point-of-operation guard stays in place while the machine runs. Ask for better lighting or a clear guard. [1910.212(a)(3)(ii)]"
+                },
+                {
+                  "id": "skip-check",
+                  "label": "Skip the check: the last shift ran it without trouble",
+                  "points": 20,
+                  "feedback": "Guards get removed and interlocks get bypassed between shifts. Check before each use. [1910.212(a)]"
+                },
+                {
+                  "id": "hand-tool-instead",
+                  "label": "Use a push stick instead of the missing guard",
+                  "points": 20,
+                  "feedback": "Special hand tools supplement guarding; they never replace it. [1910.212(a)(3)(iii)]"
+                }
+              ],
+              "faults": [
+                {
+                  "id": "missing-guard",
+                  "briefing": "The cover over the belt and pulleys is missing; the belt drive is exposed."
+                },
+                {
+                  "id": "interlock-defeated",
+                  "briefing": "Someone has taped the chuck guard's interlock switch closed."
+                },
+                {
+                  "id": "all-in-place",
+                  "briefing": "At a glance every guard looks in place."
+                }
+              ],
+              "keyPoints": [
+                {
+                  "title": "Guard the danger zone",
+                  "body": "Point of operation, nip points, rotating parts, flying chips and sparks all need guarding that keeps your body out. At a turning spindle, no gloves, loose sleeves, rings or loose hair."
+                },
+                {
+                  "title": "Never defeat a safeguard",
+                  "body": "If a guard is missing or an interlock is bypassed, report it and keep the machine off."
+                },
+                {
+                  "title": "Tools supplement guards",
+                  "body": "Push sticks and hand tools help keep hands out of the danger zone but never replace a required guard."
+                }
+              ]
+            },
+            {
+              "slug": "hazardous-energy-quiz",
+              "kind": "quiz",
+              "title": "Hazardous energy and machines: knowledge check",
+              "minutes": 10,
+              "xp": 60,
+              "cite": ["29 CFR 1910.147", "29 CFR 1910.212"],
+              "passScore": 80,
+              "questions": [
+                {
+                  "prompt": "Which of these is an energy-isolating device?",
+                  "answer": "A manually operated electrical disconnect switch",
+                  "wrong": [
+                    "The machine's stop push button",
+                    "A selector switch on the control panel",
+                    "A guard door interlock"
+                  ],
+                  "why": "Push buttons, selector switches and other control circuit devices are not energy-isolating devices.",
+                  "cite": "29 CFR 1910.147(b)"
+                },
+                {
+                  "prompt": "You have applied your locks. What must happen before you start work on the machine?",
+                  "answer": "Verify that isolation and de-energization have been accomplished",
+                  "wrong": [
+                    "Tell the supervisor the job has started",
+                    "Remove the machine's guards",
+                    "Restore the air supply so tools work"
+                  ],
+                  "why": "Verification of isolation comes before work begins.",
+                  "cite": "29 CFR 1910.147(d)(6)"
+                },
+                {
+                  "prompt": "What must be done with stored or residual energy after the machine is isolated?",
+                  "answer": "Relieve, disconnect, restrain or otherwise make it safe",
+                  "wrong": [
+                    "Nothing, isolation removes it",
+                    "Note it on the tag",
+                    "Only deal with it if the machine is hydraulic"
+                  ],
+                  "why": "Stored energy such as springs, air, hydraulic pressure and capacitors must be made safe after isolation.",
+                  "cite": "29 CFR 1910.147(d)(5)(i)"
+                },
+                {
+                  "prompt": "Stored energy could reaccumulate to a hazardous level during the job. What is required?",
+                  "answer": "Continue verifying isolation until the servicing is done or the possibility no longer exists",
+                  "wrong": [
+                    "Verify once at the start",
+                    "Add a second tag",
+                    "Leave the machine running at low speed"
+                  ],
+                  "why": "Where energy can reaccumulate, verification continues.",
+                  "cite": "29 CFR 1910.147(d)(5)(ii)"
+                },
+                {
+                  "prompt": "When must affected employees be notified about a lockout?",
+                  "answer": "Before the devices are applied, and after they are removed but before start-up",
+                  "wrong": [
+                    "Only at the start of the shift",
+                    "Only if the job takes more than one shift",
+                    "Only when tagout is used instead of lockout"
+                  ],
+                  "why": "Notice goes out before application and again after removal, before the machine starts.",
+                  "cite": "29 CFR 1910.147(c)(9), (e)(2)(ii)"
+                },
+                {
+                  "prompt": "Who removes a lockout device when servicing is complete?",
+                  "answer": "The employee who applied it, unless the employer's specific removal procedure is followed",
+                  "wrong": [
+                    "Any supervisor",
+                    "The next operator on shift",
+                    "Whoever finishes the job last"
+                  ],
+                  "why": "Each device is removed by the employee who applied it; the exception requires the employer's specific procedure.",
+                  "cite": "29 CFR 1910.147(e)(3)"
+                },
+                {
+                  "prompt": "Before lockout devices are removed, what must be checked about the machine?",
+                  "answer": "Nonessential items are removed and its components are operationally intact",
+                  "wrong": [
+                    "Its paint is undamaged",
+                    "Its production count is reset",
+                    "Its manual is on the workstation"
+                  ],
+                  "why": "The work area is inspected and the machine is intact before energy is restored.",
+                  "cite": "29 CFR 1910.147(e)(1)"
+                },
+                {
+                  "prompt": "Machine guarding must protect against which of these?",
+                  "answer": "Point of operation, ingoing nip points, rotating parts, flying chips and sparks",
+                  "wrong": [
+                    "Noise only",
+                    "Only the point of operation",
+                    "Only parts that move faster than the operator can see"
+                  ],
+                  "why": "The general requirement lists these hazards to the operator and other employees.",
+                  "cite": "29 CFR 1910.212(a)(1)"
+                },
+                {
+                  "prompt": "Can a push stick or special hand tool be used in place of a required guard?",
+                  "answer": "No, it can only supplement the guarding",
+                  "wrong": [
+                    "Yes, if the operator is trained",
+                    "Yes, on machines under a certain size",
+                    "Yes, during set-up"
+                  ],
+                  "why": "Special hand tools are not in lieu of other required guarding.",
+                  "cite": "29 CFR 1910.212(a)(3)(iii)"
+                },
+                {
+                  "prompt": "Where should a machine guard be attached?",
+                  "answer": "To the machine where possible, and secured elsewhere if it can't be",
+                  "wrong": [
+                    "Anywhere nearby",
+                    "To the operator's workstation only",
+                    "Guards are hand-held"
+                  ],
+                  "why": "Guards are affixed to the machine where possible and must not be a hazard themselves.",
+                  "cite": "29 CFR 1910.212(a)(2)"
+                }
+              ]
+            },
+            {
+              "slug": "hazardous-energy-arcade",
+              "kind": "arcade-quiz",
+              "title": "Hazardous energy lightning round",
+              "minutes": 5,
+              "xp": 20,
+              "cite": ["29 CFR 1910.147", "29 CFR 1910.212"],
+              "questions": [
+                {
+                  "prompt": "Is pressing the stop button enough to reach into a machine?",
+                  "answer": "No: isolate, lock and verify first",
+                  "wrong": ["Yes, if you keep one hand on it", "Yes, for small jams"],
+                  "why": "A stop button is a control circuit device, not an energy-isolating device.",
+                  "cite": "29 CFR 1910.147(b)"
+                },
+                {
+                  "prompt": "The air valve is locked but the gauge still shows pressure. What next?",
+                  "answer": "Bleed the trapped air before work",
+                  "wrong": ["Start work, the valve is locked", "Tag the gauge"],
+                  "why": "Residual pressure is stored energy and must be relieved.",
+                  "cite": "29 CFR 1910.147(d)(5)(i)"
+                },
+                {
+                  "prompt": "You find an energy source not listed in the procedure. What do you do?",
+                  "answer": "Isolate it too and report the procedure gap",
+                  "wrong": [
+                    "Ignore it, it's not listed",
+                    "Leave it, the listed sources are already locked"
+                  ],
+                  "why": "Every source that can energize or move the machine must be isolated.",
+                  "cite": "29 CFR 1910.147(d)(3)"
+                },
+                {
+                  "prompt": "After locking out, how do you verify isolation?",
+                  "answer": "With everyone clear, try the start controls, then return them to off",
+                  "wrong": ["Look at the disconnect handle", "Ask the operator if it's off"],
+                  "why": "Verify isolation and de-energization before starting work.",
+                  "cite": "29 CFR 1910.147(d)(6)"
+                },
+                {
+                  "prompt": "A coworker's lock is still on and you can't find them. What do you do?",
+                  "answer": "Leave it and report to your supervisor",
+                  "wrong": ["Cut it off", "Ask the operator to remove it"],
+                  "why": "Only the employer's specific procedure allows removal of another employee's lock.",
+                  "cite": "29 CFR 1910.147(e)(3)"
+                },
+                {
+                  "prompt": "The interlock on a guard is taped over. What do you do?",
+                  "answer": "Report it and keep the machine off",
+                  "wrong": [
+                    "Run it carefully",
+                    "Peel off the tape and run it without telling anyone"
+                  ],
+                  "why": "A defeated safeguard gives no protection, and the supervisor needs to know it was defeated.",
+                  "cite": "29 CFR 1910.212(a)(1)"
+                },
+                {
+                  "prompt": "Can a push stick replace a missing guard?",
+                  "answer": "No, it only supplements guarding",
+                  "wrong": ["Yes", "Yes, for experienced operators"],
+                  "why": "Special hand tools are not in lieu of required guarding.",
+                  "cite": "29 CFR 1910.212(a)(3)(iii)"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "permit-required-confined-spaces",
+      "title": "Permit-required confined spaces",
+      "description": "Test the atmosphere and check the entry permit, act as the attendant, and respond to an emergency with non-entry rescue first. General industry, 29 CFR 1910.146.",
+      "tags": ["29 CFR 1910.146"],
+      "modules": [
+        {
+          "slug": "before-and-during-entry",
+          "title": "Before and during entry",
+          "label": "Module 1",
+          "lessons": [
+            {
+              "slug": "confined-space-permit-testing",
+              "kind": "procedure",
+              "title": "Check the permit and test the atmosphere before entry",
+              "minutes": 10,
+              "xp": 50,
+              "cite": [
+                "29 CFR 1910.146(d)(4)(i)",
+                "29 CFR 1910.146(d)(5)",
+                "29 CFR 1910.146(e)",
+                "29 CFR 1910.146(f)",
+                "29 CFR 1910.146 Appendix B"
+              ],
+              "briefing": "A wastewater tank needs inspection. It is a permit-required confined space. In this scenario your employer has assigned you to the entry team and asked you to test the atmosphere before entry.",
+              "steps": [
+                {
+                  "id": "review-permit",
+                  "label": "Review the entry permit: hazards, isolation and acceptable entry conditions",
+                  "why": "The permit records the hazards, the measures taken, and the conditions under which entry is acceptable. [1910.146(f)]"
+                },
+                {
+                  "id": "bump-test",
+                  "label": "Bump test the gas meter as the manufacturer directs",
+                  "why": "Your employer provides and maintains the testing equipment; you use it properly. A bump test, as the manufacturer directs, shows the sensors respond before you trust them. [1910.146(d)(4)(i)]"
+                },
+                {
+                  "id": "replace-meter",
+                  "label": "Take the failed meter out of service and use one that passes its bump test",
+                  "onlyWhen": "bump-fail",
+                  "why": "A meter that fails its bump test can read safe in a deadly atmosphere. [1910.146(d)(4)(i)]"
+                },
+                {
+                  "id": "test-oxygen",
+                  "label": "From outside the space, test for oxygen first",
+                  "why": "Test oxygen, then flammables, then toxics. Most combustible gas sensors need oxygen to read accurately. [1910.146(d)(5)(iii), Appendix B]"
+                },
+                {
+                  "id": "test-flammable",
+                  "label": "Test for flammable gases and vapors next",
+                  "why": "Flammable gas above 10% of its lower flammable limit is a hazardous atmosphere. [1910.146(b)]"
+                },
+                {
+                  "id": "test-toxic",
+                  "label": "Test for toxic contaminants such as hydrogen sulfide last",
+                  "why": "Toxics come after flammables because fire or explosion is usually the more immediate threat. [1910.146(d)(5)(iii), Appendix B]"
+                },
+                {
+                  "id": "ventilate-retest",
+                  "label": "Report the low oxygen reading, ventilate, and retest starting with oxygen",
+                  "onlyWhen": "low-oxygen",
+                  "why": "Below 19.5% oxygen is oxygen-deficient. Entry waits until a retest shows acceptable entry conditions. [1910.146(b), (d)(5)]"
+                },
+                {
+                  "id": "record",
+                  "label": "Record the results on the permit and compare them to the acceptable conditions",
+                  "why": "The permit documents the test results so the entry supervisor can decide whether entry is acceptable. [1910.146(f)]"
+                },
+                {
+                  "id": "confirm-signed",
+                  "label": "Confirm the entry supervisor has signed the permit before anyone enters",
+                  "why": "Before entry begins, the entry supervisor signs the permit to authorize entry, after checking that the tests were done and the procedures and equipment are in place. [1910.146(e)(2), (j)(2)]"
+                }
+              ],
+              "hazards": [
+                {
+                  "id": "toxic-first",
+                  "label": "Test for H2S first, since that's the known hazard here",
+                  "points": 20,
+                  "feedback": "Test oxygen first, then flammables, then toxics. A low-oxygen atmosphere can make the combustible gas sensor read wrong. [1910.146(d)(5)(iii)]"
+                },
+                {
+                  "id": "lean-in",
+                  "label": "Lean in through the manway to get the probe deeper",
+                  "critical": true,
+                  "feedback": "Putting your head into an untested space is entry into a possibly deadly atmosphere. Lower the probe from outside. [1910.146(b), (d)(5)]"
+                },
+                {
+                  "id": "skip-bump",
+                  "label": "Skip the bump test: the meter was fine yesterday",
+                  "points": 30,
+                  "feedback": "Sensors fail between uses. Bump test as the manufacturer directs before trusting the readings. [1910.146(d)(4)(i)]"
+                },
+                {
+                  "id": "enter-unsigned",
+                  "label": "Start entry while the supervisor finishes signing the permit",
+                  "critical": true,
+                  "feedback": "Entry begins only after the entry supervisor signs the permit. [1910.146(e)(2)]"
+                },
+                {
+                  "id": "top-only",
+                  "label": "Take one reading at the manway and call the whole tank good",
+                  "points": 20,
+                  "feedback": "Gases can layer. Sample at several depths so every level the entrant will reach is tested. [1910.146 Appendix B]"
+                }
+              ],
+              "faults": [
+                {
+                  "id": "bump-fail",
+                  "briefing": "The meter's H2S sensor does not alarm during the bump test."
+                },
+                {
+                  "id": "low-oxygen",
+                  "briefing": "The first oxygen reading at the bottom of the tank is below 19.5%."
+                },
+                {
+                  "id": "within-limits",
+                  "briefing": "The meter passes its bump test and the readings look within the permit's limits."
+                }
+              ],
+              "keyPoints": [
+                {
+                  "title": "Oxygen, flammables, toxics",
+                  "body": "Test in that order, from outside the space, with a calibrated direct-reading instrument."
+                },
+                {
+                  "title": "Know the limits",
+                  "body": "Below 19.5% oxygen is oxygen-deficient, above 23.5% is oxygen-enriched, and flammable gas above 10% of the LFL is a hazardous atmosphere."
+                },
+                {
+                  "title": "Signed before entry",
+                  "body": "The entry supervisor signs the permit before entry begins. This lesson does not make anyone an entrant, attendant or entry supervisor; your employer assigns those roles."
+                }
+              ]
+            },
+            {
+              "slug": "confined-space-attendant",
+              "kind": "procedure",
+              "title": "Act as the attendant for a permit space entry",
+              "minutes": 10,
+              "xp": 50,
+              "cite": ["29 CFR 1910.146(i)"],
+              "briefing": "Two entrants are going into the tank. In this scenario your employer has trained you and assigned you as the attendant on the permit.",
+              "steps": [
+                {
+                  "id": "know-hazards",
+                  "label": "Review the space's hazards and the signs of exposure on the permit",
+                  "why": "The attendant knows the hazards, their mode, signs or symptoms and consequences of exposure. [1910.146(i)(1)]"
+                },
+                {
+                  "id": "count-in",
+                  "label": "Check each entrant in and keep an accurate count",
+                  "why": "The attendant continuously maintains an accurate count of entrants and knows who is inside. [1910.146(i)(3)]"
+                },
+                {
+                  "id": "stay-outside",
+                  "label": "Stay at your post outside the space",
+                  "why": "The attendant remains outside until relieved by another attendant. [1910.146(i)(4)]"
+                },
+                {
+                  "id": "communicate",
+                  "label": "Keep in contact with the entrants",
+                  "why": "Communication lets you monitor their status and alert them to evacuate. [1910.146(i)(5)]"
+                },
+                {
+                  "id": "monitor",
+                  "label": "Watch the atmosphere readings and conditions inside and outside the space",
+                  "why": "The attendant monitors activities to decide whether it is safe for entrants to stay. [1910.146(i)(6)]"
+                },
+                {
+                  "id": "order-evacuation",
+                  "label": "Order the entrants to evacuate the space",
+                  "onlyWhen": "rising-h2s",
+                  "why": "The attendant orders evacuation when a prohibited condition is detected. [1910.146(i)(6)(i)]"
+                },
+                {
+                  "id": "warn-off",
+                  "label": "Warn the approaching worker to stay away and tell the entrants",
+                  "onlyWhen": "unauthorized",
+                  "why": "The attendant warns unauthorized persons to stay away, advises them to exit if they enter, and informs the entrants and entry supervisor. [1910.146(i)(8)]"
+                },
+                {
+                  "id": "count-out",
+                  "label": "Check each entrant out and confirm everyone is accounted for",
+                  "why": "The count isn't complete until everyone who went in is out. [1910.146(i)(3)]"
+                }
+              ],
+              "hazards": [
+                {
+                  "id": "step-in",
+                  "label": "Climb in to help an entrant who isn't answering",
+                  "critical": true,
+                  "feedback": "The attendant stays outside. Summon rescue and use the retrieval system, as the employer's rescue procedure specifies. [1910.146(i)(4), (i)(7)]"
+                },
+                {
+                  "id": "finish-task",
+                  "label": "Let the entrants finish the last task even though the H2S alarm is sounding",
+                  "critical": true,
+                  "feedback": "A prohibited condition means evacuation now, not when the task is done. [1910.146(i)(6)(i)]"
+                },
+                {
+                  "id": "fetch-tool",
+                  "label": "Leave your post to fetch a tool the entrants asked for",
+                  "points": 30,
+                  "feedback": "You remain outside the space and at your post until another attendant relieves you. [1910.146(i)(4)]"
+                },
+                {
+                  "id": "fire-watch",
+                  "label": "Agree to also watch the welding job around the corner",
+                  "points": 20,
+                  "feedback": "The attendant performs no duties that might interfere with monitoring and protecting the entrants. [1910.146(i)(10)]"
+                }
+              ],
+              "faults": [
+                {
+                  "id": "rising-h2s",
+                  "briefing": "The continuous monitor's H2S reading has been climbing and its alarm goes off."
+                },
+                {
+                  "id": "unauthorized",
+                  "briefing": "A worker from another crew walks toward the manway saying he needs to grab something inside."
+                },
+                {
+                  "id": "routine",
+                  "briefing": "The entry goes as planned; readings stay within the permit's limits."
+                }
+              ],
+              "keyPoints": [
+                {
+                  "title": "Stay outside",
+                  "body": "The attendant remains outside the space until relieved by another attendant, and takes on no other duties that interfere."
+                },
+                {
+                  "title": "Count and communicate",
+                  "body": "Know who is inside at all times and keep in contact with them."
+                },
+                {
+                  "title": "Order evacuation",
+                  "body": "Order entrants out when you detect a prohibited condition, behavioral effects of exposure, a dangerous situation outside, or you can't do your duties."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "rescue",
+          "title": "Emergency and rescue",
+          "label": "Module 2",
+          "lessons": [
+            {
+              "slug": "confined-space-non-entry-rescue",
+              "kind": "procedure",
+              "title": "Respond to a downed entrant with non-entry rescue first",
+              "minutes": 10,
+              "xp": 50,
+              "cite": ["29 CFR 1910.146(i)", "29 CFR 1910.146(k)"],
+              "briefing": "You are the attendant. The entrant in the vertical tank is wearing a full-body harness attached to a retrieval line on a winch at the manway. He stops answering and you see him slumped at the bottom.",
+              "steps": [
+                {
+                  "id": "call-out",
+                  "label": "Call out to the entrant and try to get a response",
+                  "why": "Communication is how you judge the entrant's status. [1910.146(i)(5)]"
+                },
+                {
+                  "id": "summon-rescue",
+                  "label": "Summon the rescue service named on the permit",
+                  "why": "The attendant summons rescue and other emergency services as soon as entrants may need help to escape. [1910.146(i)(7)]"
+                },
+                {
+                  "id": "evacuate-others",
+                  "label": "Order any other entrants out of the space",
+                  "why": "Whatever affected one entrant can affect the others. [1910.146(i)(6)]"
+                },
+                {
+                  "id": "winch",
+                  "label": "Begin non-entry rescue by hauling the entrant out with the winch",
+                  "why": "Retrieval systems let the attendant rescue without entering, as the employer's rescue procedure specifies. [1910.146(i)(9), (k)(3)]"
+                },
+                {
+                  "id": "stop-hauling",
+                  "label": "Stop hauling the snagged line and hold for the rescue service",
+                  "onlyWhen": "line-snag",
+                  "why": "Forcing a snagged line can injure the entrant. The rescue service is trained and equipped to enter. [1910.146(k)]"
+                },
+                {
+                  "id": "stop-coworker",
+                  "label": "Stop the coworker who is climbing in and keep him outside",
+                  "onlyWhen": "would-be-rescuer",
+                  "why": "Untrained rescuers entering after a downed entrant often become victims too. Only the rescue service enters. [1910.146(i)(8), (k)]"
+                },
+                {
+                  "id": "keep-clear",
+                  "label": "Keep everyone not on the rescue service out of the space",
+                  "why": "The attendant takes action when unauthorized persons approach or enter. [1910.146(i)(8)]"
+                },
+                {
+                  "id": "brief-rescue",
+                  "label": "Give the rescue service the permit, readings and what you saw",
+                  "why": "Rescuers need the hazards of the space. If the entrant was exposed to a substance with an SDS, it goes to the medical facility. [1910.146(k)(4)]"
+                }
+              ],
+              "hazards": [
+                {
+                  "id": "enter-to-rescue",
+                  "label": "Climb in yourself to pull him out: he's only a few feet down",
+                  "critical": true,
+                  "feedback": "Whatever dropped him can drop you. The attendant stays outside; only the rescue service enters. [1910.146(i)(4), (k)]"
+                },
+                {
+                  "id": "hold-breath",
+                  "label": "Hold your breath and reach down to grab his harness",
+                  "critical": true,
+                  "feedback": "Some atmospheres incapacitate in a breath or two. Use the winch from outside and summon rescue. [1910.146(i)(4), (k)(3)]"
+                },
+                {
+                  "id": "delay-call",
+                  "label": "Wait to call rescue until you know what happened",
+                  "points": 30,
+                  "feedback": "Summon rescue as soon as an entrant may need help to escape. Finding out comes later. [1910.146(i)(7)]"
+                },
+                {
+                  "id": "unclip",
+                  "label": "Unclip the retrieval line from the winch so you can pull by hand",
+                  "points": 30,
+                  "feedback": "The winch is the mechanical device that makes non-entry rescue possible. Keep the line on it. [1910.146(k)(3)(ii)]"
+                }
+              ],
+              "faults": [
+                {
+                  "id": "line-snag",
+                  "briefing": "Halfway up, the retrieval line stops: the entrant is caught on an internal ladder bracket."
+                },
+                {
+                  "id": "would-be-rescuer",
+                  "briefing": "A coworker runs over and starts climbing down the manway ladder to help."
+                },
+                {
+                  "id": "clear-haul",
+                  "briefing": "The retrieval line runs clear and the winch takes the load."
+                }
+              ],
+              "keyPoints": [
+                {
+                  "title": "Non-entry rescue first",
+                  "body": "Summon rescue, then use the retrieval system from outside. The attendant does not enter, unless the employer's program allows attendant rescue and the attendant is trained, equipped and relieved by another attendant first."
+                },
+                {
+                  "title": "Retrieval systems",
+                  "body": "Entrants use a chest or full-body harness with a retrieval line attached, and a mechanical device is available for vertical spaces more than 5 feet deep."
+                },
+                {
+                  "title": "Only the rescue service enters",
+                  "body": "Entry rescue is for the rescue service the employer has evaluated and arranged, not for coworkers who happen to be nearby."
+                }
+              ]
+            },
+            {
+              "slug": "confined-space-quiz",
+              "kind": "quiz",
+              "title": "Permit-required confined spaces: knowledge check",
+              "minutes": 10,
+              "xp": 60,
+              "cite": ["29 CFR 1910.146"],
+              "passScore": 80,
+              "questions": [
+                {
+                  "prompt": "In what order is a permit space atmosphere tested?",
+                  "answer": "Oxygen, then flammable gases and vapors, then toxic contaminants",
+                  "wrong": [
+                    "Toxics, then flammables, then oxygen",
+                    "Flammables, then oxygen, then toxics",
+                    "Any order, as long as all three are tested"
+                  ],
+                  "why": "The standard gives the order: oxygen, flammables, toxics.",
+                  "cite": "29 CFR 1910.146(d)(5)(iii)"
+                },
+                {
+                  "prompt": "Why is oxygen tested first?",
+                  "answer": "Many combustible gas sensors need oxygen to give reliable readings",
+                  "wrong": [
+                    "The oxygen sensor is the most expensive one",
+                    "It is listed first on the permit form",
+                    "Toxic sensors are damaged by oxygen"
+                  ],
+                  "why": "Appendix B explains that combustible gas meters are oxygen dependent.",
+                  "cite": "29 CFR 1910.146 Appendix B"
+                },
+                {
+                  "prompt": "An atmosphere is oxygen-deficient below what oxygen concentration?",
+                  "answer": "19.5%",
+                  "wrong": ["21%", "16%", "23.5%"],
+                  "why": "Oxygen below 19.5% by volume is oxygen-deficient.",
+                  "cite": "29 CFR 1910.146(b)"
+                },
+                {
+                  "prompt": "An atmosphere is oxygen-enriched above what oxygen concentration?",
+                  "answer": "23.5%",
+                  "wrong": ["21%", "19.5%", "25%"],
+                  "why": "Oxygen above 23.5% by volume is oxygen-enriched.",
+                  "cite": "29 CFR 1910.146(b)"
+                },
+                {
+                  "prompt": "Flammable gas above what level makes a hazardous atmosphere?",
+                  "answer": "10% of its lower flammable limit",
+                  "wrong": [
+                    "50% of its lower flammable limit",
+                    "100% of its lower flammable limit",
+                    "Any detectable amount"
+                  ],
+                  "why": "Flammable gas, vapor or mist in excess of 10% of its LFL is a hazardous atmosphere.",
+                  "cite": "29 CFR 1910.146(b)"
+                },
+                {
+                  "prompt": "Who signs the entry permit to authorize entry?",
+                  "answer": "The entry supervisor named on the permit",
+                  "wrong": ["The first entrant", "The attendant", "The rescue service"],
+                  "why": "Before entry begins, the entry supervisor signs the permit.",
+                  "cite": "29 CFR 1910.146(e)(2)"
+                },
+                {
+                  "prompt": "Where does the attendant stay during an entry?",
+                  "answer": "Outside the space until relieved by another attendant",
+                  "wrong": [
+                    "Inside, near the entrants",
+                    "Wherever the work needs them",
+                    "In the control room"
+                  ],
+                  "why": "The attendant remains outside the permit space during entry operations until relieved.",
+                  "cite": "29 CFR 1910.146(i)(4)"
+                },
+                {
+                  "prompt": "Which of these is a reason for the attendant to order entrants out?",
+                  "answer": "A prohibited condition is detected",
+                  "wrong": [
+                    "The entrants are behind schedule",
+                    "The shift is changing",
+                    "The supervisor is on a break"
+                  ],
+                  "why": "The attendant orders evacuation for a prohibited condition, behavioral effects of exposure, a dangerous situation outside, or when they can't perform their duties.",
+                  "cite": "29 CFR 1910.146(i)(6)"
+                },
+                {
+                  "prompt": "An entrant collapses. What may the attendant do?",
+                  "answer": "Summon rescue and perform non-entry rescue as the employer's rescue procedure specifies",
+                  "wrong": [
+                    "Enter to pull the entrant out",
+                    "Send a coworker in",
+                    "Wait for the entrant to recover"
+                  ],
+                  "why": "The attendant summons rescue and may perform non-entry rescue; they do not enter.",
+                  "cite": "29 CFR 1910.146(i)(7), (i)(9)"
+                },
+                {
+                  "prompt": "A mechanical retrieval device must be available for vertical permit spaces deeper than what?",
+                  "answer": "5 feet",
+                  "wrong": ["10 feet", "20 feet", "Only spaces with ladders"],
+                  "why": "A mechanical device is available to retrieve personnel from vertical type permit spaces more than 5 feet deep.",
+                  "cite": "29 CFR 1910.146(k)(3)(ii)"
+                }
+              ]
+            },
+            {
+              "slug": "confined-space-arcade",
+              "kind": "arcade-quiz",
+              "title": "Confined spaces lightning round",
+              "minutes": 5,
+              "xp": 20,
+              "cite": ["29 CFR 1910.146"],
+              "questions": [
+                {
+                  "prompt": "First gas to test in a permit space?",
+                  "answer": "Oxygen",
+                  "wrong": ["Hydrogen sulfide", "Carbon monoxide"],
+                  "why": "Oxygen first, then flammables, then toxics.",
+                  "cite": "29 CFR 1910.146(d)(5)(iii)"
+                },
+                {
+                  "prompt": "The meter fails its bump test. What now?",
+                  "answer": "Take it out of service and use one that passes",
+                  "wrong": ["Use it, but watch closely", "Test with it twice"],
+                  "why": "Testing equipment must be maintained and used properly; a meter that fails its bump test can't be trusted.",
+                  "cite": "29 CFR 1910.146(d)(4)(i)"
+                },
+                {
+                  "prompt": "Oxygen reads 19.0%. Is that acceptable?",
+                  "answer": "No: it is oxygen-deficient",
+                  "wrong": ["Yes, it's close to normal", "Yes, if the entry is short"],
+                  "why": "Below 19.5% oxygen is oxygen-deficient.",
+                  "cite": "29 CFR 1910.146(b)"
+                },
+                {
+                  "prompt": "The H2S alarm sounds during entry. Attendant's move?",
+                  "answer": "Order the entrants to evacuate",
+                  "wrong": ["Let them finish the task", "Turn off the alarm and retest"],
+                  "why": "A prohibited condition means evacuation.",
+                  "cite": "29 CFR 1910.146(i)(6)"
+                },
+                {
+                  "prompt": "An entrant collapses. Should the attendant go in?",
+                  "answer": "No: summon rescue and use the retrieval system",
+                  "wrong": ["Yes, if it's close", "Yes, holding their breath"],
+                  "why": "The attendant stays outside; non-entry rescue comes first.",
+                  "cite": "29 CFR 1910.146(i)(4), (i)(9)"
+                },
+                {
+                  "prompt": "Who can leave the attendant post during entry?",
+                  "answer": "Only an attendant who has been relieved by another attendant",
+                  "wrong": [
+                    "Anyone, for a short errand",
+                    "The attendant, once entrants are settled"
+                  ],
+                  "why": "The attendant remains outside until relieved by another attendant.",
+                  "cite": "29 CFR 1910.146(i)(4)"
+                },
+                {
+                  "prompt": "A worker from another crew wants to pop in. What do you do?",
+                  "answer": "Warn them to stay away and tell the entrants",
+                  "wrong": ["Let them in for a minute", "Log them on the permit afterward"],
+                  "why": "The attendant warns unauthorized persons to stay away and informs the entrants and entry supervisor.",
+                  "cite": "29 CFR 1910.146(i)(8)"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "hazard-communication-and-emergencies",
+      "title": "Hazard communication and emergencies",
+      "description": "Read a chemical's label and safety data sheet before you use it, select PPE from the hazard assessment, and decide whether and how to use a portable fire extinguisher. General industry, 29 CFR 1910.",
+      "tags": ["29 CFR 1910.1200", "29 CFR 1910.132", "29 CFR 1910.157"],
+      "modules": [
+        {
+          "slug": "chemicals-and-ppe",
+          "title": "Chemicals and PPE",
+          "label": "Module 1",
+          "lessons": [
+            {
+              "slug": "hazcom-label-sds",
+              "kind": "procedure",
+              "title": "Read the label and SDS before decanting a chemical",
+              "minutes": 10,
+              "xp": 50,
+              "cite": ["29 CFR 1910.1200(f)", "29 CFR 1910.1200(g)", "29 CFR 1910.1200(h)"],
+              "briefing": "You need to decant a degreaser from a 5-gallon drum into a smaller container for use at your bench.",
+              "steps": [
+                {
+                  "id": "identifier",
+                  "label": "Read the product identifier and confirm it is the product the job calls for",
+                  "why": "The product identifier links the label to the right safety data sheet. [1910.1200(f)]"
+                },
+                {
+                  "id": "report-label",
+                  "label": "Report the damaged label so it gets replaced, and rely on the SDS for the hazards",
+                  "onlyWhen": "torn-label",
+                  "why": "Workplace labels must be legible and prominently displayed. An unreadable label can't warn the next person who uses the drum. [1910.1200(f)(10)]"
+                },
+                {
+                  "id": "signal-pictograms",
+                  "label": "Read the signal word, pictograms and hazard and precautionary statements",
+                  "why": "\"Danger\" signals the more severe hazards and \"Warning\" the less severe; the statements say what the hazard is and how to prevent harm. [1910.1200(c), (f)]"
+                },
+                {
+                  "id": "open-sds",
+                  "label": "Find the product's SDS and read Section 2, hazard identification",
+                  "why": "The SDS gives the full hazard picture behind the label. [1910.1200(g), Appendix D]"
+                },
+                {
+                  "id": "request-sds",
+                  "label": "Ask your supervisor for the missing SDS before decanting",
+                  "onlyWhen": "no-sds",
+                  "why": "SDSs must be readily accessible to employees in their work area during each shift. [1910.1200(g)(8)]"
+                },
+                {
+                  "id": "sds-handling",
+                  "label": "Check SDS Section 7 for safe handling and incompatible materials",
+                  "why": "Section 7 covers handling and storage, including incompatibilities. [1910.1200(g), Appendix D]"
+                },
+                {
+                  "id": "sds-ppe",
+                  "label": "Check SDS Section 8 for exposure controls and PPE",
+                  "why": "Section 8 lists exposure limits, engineering controls and personal protection. [1910.1200(g), Appendix D]"
+                },
+                {
+                  "id": "don-ppe",
+                  "label": "Put on the PPE the SDS and your employer's hazard assessment call for",
+                  "why": "Protective measures are part of what your hazard communication training covers. [1910.1200(h), 1910.132(d)]"
+                },
+                {
+                  "id": "label-container",
+                  "label": "Label the smaller container as your workplace labeling system requires",
+                  "why": "Workplace containers carry the product identifier and hazard information so the next person knows what's in them. [1910.1200(f)(6)]"
+                }
+              ],
+              "hazards": [
+                {
+                  "id": "mix-leftovers",
+                  "label": "Top up the container with what's left in another cleaner bottle",
+                  "critical": true,
+                  "feedback": "Mixing chemicals can release toxic gas or heat. SDS Sections 7 and 10 list incompatible materials; never combine products. [1910.1200(g), Appendix D]"
+                },
+                {
+                  "id": "drink-bottle",
+                  "label": "Decant into an empty drink bottle with no label",
+                  "points": 30,
+                  "feedback": "Someone can mistake it for a drink. Use a proper container and label it. [1910.1200(f)]"
+                },
+                {
+                  "id": "skip-sds",
+                  "label": "Skip the SDS: you've used this degreaser before",
+                  "points": 20,
+                  "feedback": "Formulations change and so do SDSs. Check the current SDS each time you're unsure. [1910.1200(g)]"
+                },
+                {
+                  "id": "no-ppe",
+                  "label": "Pour without gloves or eye protection since it's only a little",
+                  "points": 20,
+                  "feedback": "A splash doesn't care about the volume. Wear what Section 8 and your hazard assessment specify. [1910.132(d)]"
+                }
+              ],
+              "faults": [
+                {
+                  "id": "torn-label",
+                  "briefing": "The drum's label is torn; the product identifier is readable but the pictograms and statements are mostly gone."
+                },
+                {
+                  "id": "no-sds",
+                  "briefing": "The SDS binder in your area has no sheet for this degreaser."
+                },
+                {
+                  "id": "complete",
+                  "briefing": "The drum's label is intact and the SDS is in the binder."
+                }
+              ],
+              "keyPoints": [
+                {
+                  "title": "Six label elements",
+                  "body": "Product identifier, signal word, hazard statements, pictograms, precautionary statements, and the name, U.S. address and U.S. phone number of the manufacturer, importer or other responsible party."
+                },
+                {
+                  "title": "SDS sections to know",
+                  "body": "Section 2 hazard identification, Section 4 first aid, Section 7 handling and storage, Section 8 exposure controls and PPE."
+                },
+                {
+                  "title": "Never mix, always label",
+                  "body": "Keep products separate and label every workplace container your site requires."
+                }
+              ]
+            },
+            {
+              "slug": "ppe-selection",
+              "kind": "procedure",
+              "title": "Select and check PPE from the hazard assessment",
+              "minutes": 8,
+              "xp": 40,
+              "cite": ["29 CFR 1910.132(d)", "29 CFR 1910.132(e)", "29 CFR 1910.132(f)"],
+              "briefing": "You are about to clean parts with a solvent at a wash station. Your employer has done a hazard assessment for this task.",
+              "steps": [
+                {
+                  "id": "read-assessment",
+                  "label": "Read the hazard assessment for this task",
+                  "why": "Your employer assesses the workplace for hazards and selects PPE to protect against them. [1910.132(d)(1)]"
+                },
+                {
+                  "id": "reassess",
+                  "label": "Stop and ask your supervisor to have the added task assessed",
+                  "onlyWhen": "task-changed",
+                  "why": "PPE is selected for the hazards that were assessed. A new task can bring hazards the assessment doesn't cover. [1910.132(d)(1)]"
+                },
+                {
+                  "id": "identify-ppe",
+                  "label": "Identify the PPE it specifies for your eyes, face and hands",
+                  "why": "The selection decisions are communicated to each affected employee. [1910.132(d)(1)(ii)]"
+                },
+                {
+                  "id": "fit",
+                  "label": "Choose items in a size that fits you",
+                  "why": "PPE must properly fit each affected employee. [1910.132(d)(1)(iii)]"
+                },
+                {
+                  "id": "inspect",
+                  "label": "Inspect each item for damage before use",
+                  "why": "Defective or damaged PPE shall not be used. [1910.132(e)]"
+                },
+                {
+                  "id": "replace-damaged",
+                  "label": "Replace the damaged gloves with a sound pair of the specified type",
+                  "onlyWhen": "damaged-gloves",
+                  "why": "A cracked glove lets solvent reach your skin. [1910.132(e)]"
+                },
+                {
+                  "id": "don-adjust",
+                  "label": "Put the PPE on and adjust it as you were trained",
+                  "why": "Training covers how to don, doff, adjust and wear PPE, and its limitations. [1910.132(f)(1)]"
+                }
+              ],
+              "hazards": [
+                {
+                  "id": "cotton-gloves",
+                  "label": "Use the cotton work gloves from your pocket for the solvent",
+                  "points": 20,
+                  "feedback": "Fabric gloves soak solvent against your skin. Use the glove type the assessment specifies for this chemical. [1910.132(d)(1), 1910.138]"
+                },
+                {
+                  "id": "glasses-on-head",
+                  "label": "Push your safety glasses up onto your head to see better",
+                  "points": 20,
+                  "feedback": "Eye protection only works over your eyes. Ask for better lighting or replace scratched lenses. [1910.133]"
+                },
+                {
+                  "id": "use-damaged",
+                  "label": "Use the cracked gloves for just this one batch",
+                  "points": 30,
+                  "feedback": "Defective or damaged PPE shall not be used. Replace it. [1910.132(e)]"
+                },
+                {
+                  "id": "borrow-wrong-size",
+                  "label": "Borrow a coworker's face shield that keeps slipping down",
+                  "points": 20,
+                  "feedback": "PPE that doesn't fit doesn't protect. Get one that fits you. [1910.132(d)(1)(iii)]"
+                }
+              ],
+              "faults": [
+                {
+                  "id": "task-changed",
+                  "briefing": "Your supervisor asks you to also grind a burr off the parts, which the assessment for this task doesn't mention."
+                },
+                {
+                  "id": "damaged-gloves",
+                  "briefing": "The chemical-resistant gloves at the station have a crack across one palm."
+                },
+                {
+                  "id": "as-assessed",
+                  "briefing": "The task is as assessed and the PPE at the station looks serviceable."
+                }
+              ],
+              "keyPoints": [
+                {
+                  "title": "Assessment drives selection",
+                  "body": "Your employer assesses the hazards, selects PPE, tells you what it is, and makes sure it fits."
+                },
+                {
+                  "title": "Damaged PPE is out",
+                  "body": "Inspect before each use. Defective or damaged PPE is not used."
+                },
+                {
+                  "title": "New task, new look",
+                  "body": "If the job changes, ask for the hazards to be assessed before you carry on."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "fire-response",
+          "title": "Fire response",
+          "label": "Module 2",
+          "lessons": [
+            {
+              "slug": "portable-extinguisher",
+              "kind": "procedure",
+              "title": "Decide whether to fight a small fire, then use an extinguisher",
+              "minutes": 10,
+              "xp": 50,
+              "cite": [
+                "29 CFR 1910.157(a)",
+                "29 CFR 1910.157(g)",
+                "29 CFR 1910.38",
+                "29 CFR 1910.155"
+              ],
+              "briefing": "Some employers require everyone to evacuate when a fire alarm sounds; follow your site's plan. In this scenario your site's emergency action plan expects trained employees to use portable extinguishers on incipient-stage fires. A waste bin near your workstation is burning.",
+              "steps": [
+                {
+                  "id": "alarm",
+                  "label": "Raise the alarm and make sure the fire is being reported",
+                  "why": "Others need to evacuate or respond, and help needs to be on its way whatever you decide. [1910.38]"
+                },
+                {
+                  "id": "size-up",
+                  "label": "Decide to fight it only if the fire is small and still in its incipient stage",
+                  "why": "Portable extinguishers are for fires in the incipient stage. Anything larger means evacuate. [1910.155, 1910.157(g)(1)]"
+                },
+                {
+                  "id": "exit-behind",
+                  "label": "Position yourself with a clear exit behind you",
+                  "why": "If the fire grows, you need a way out that doesn't pass the fire. [1910.157(g)(1)]"
+                },
+                {
+                  "id": "check-rating",
+                  "label": "Check the extinguisher's label shows it is rated for this class of fire",
+                  "why": "The wrong agent can spread a fire or cause a shock. [1910.157(g)(1)]"
+                },
+                {
+                  "id": "get-right-unit",
+                  "label": "Leave the water extinguisher and get one rated for electrical fires",
+                  "onlyWhen": "electrical",
+                  "why": "Water conducts electricity. Use an extinguisher rated for energized electrical equipment. [1910.157(g)(1)]"
+                },
+                {
+                  "id": "pull",
+                  "label": "Pull the pin",
+                  "why": "PASS: Pull, Aim, Squeeze, Sweep. [1910.157(g)(1)]"
+                },
+                {
+                  "id": "aim",
+                  "label": "Aim the nozzle at the base of the fire",
+                  "why": "The fuel burns at the base; spraying the flames does little. [1910.157(g)(1)]"
+                },
+                {
+                  "id": "squeeze-sweep",
+                  "label": "Squeeze the handle and sweep side to side across the base",
+                  "why": "Squeeze, then sweep to cover the whole fuel surface. When it's out, watch for re-ignition and back away facing the fire. [1910.157(g)(1)]"
+                },
+                {
+                  "id": "evacuate",
+                  "label": "Stop fighting the fire and evacuate, closing the door behind you",
+                  "onlyWhen": "fire-grows",
+                  "why": "Once a fire is beyond the incipient stage, a portable extinguisher is the wrong tool. Get out and leave it to the fire service. [1910.38, 1910.157(g)(1)]"
+                }
+              ],
+              "hazards": [
+                {
+                  "id": "fight-large",
+                  "label": "Keep fighting as the flames reach the ceiling",
+                  "critical": true,
+                  "feedback": "A fire at the ceiling is past the incipient stage. Evacuate and close the door. [1910.155, 1910.38]"
+                },
+                {
+                  "id": "dead-end",
+                  "label": "Approach from the far side so the fire is between you and the door",
+                  "critical": true,
+                  "feedback": "Always keep your exit behind you, so the fire can't cut you off. [1910.157(g)(1)]"
+                },
+                {
+                  "id": "water-on-panel",
+                  "label": "Use the water extinguisher on the burning electrical panel",
+                  "critical": true,
+                  "feedback": "Water on energized equipment can electrocute you. Use an extinguisher rated for electrical fires. [1910.157(g)(1)]"
+                },
+                {
+                  "id": "aim-flames",
+                  "label": "Aim at the tops of the flames where they look worst",
+                  "points": 20,
+                  "feedback": "Aim at the base, where the fuel is burning. [1910.157(g)(1)]"
+                },
+                {
+                  "id": "skip-alarm",
+                  "label": "Put it out first and report it afterward if you need help",
+                  "points": 30,
+                  "feedback": "Raise the alarm first so others are warned and help is coming if the fire wins. [1910.38]"
+                }
+              ],
+              "faults": [
+                {
+                  "id": "electrical",
+                  "briefing": "The fire is in an electrical panel beside the bin, and the nearest extinguisher is a water unit."
+                },
+                {
+                  "id": "fire-grows",
+                  "briefing": "As you sweep, burning material spills from the bin onto stacked cartons and the fire starts climbing them."
+                },
+                {
+                  "id": "small-bin",
+                  "briefing": "A small fire burns in the waste bin; the nearest extinguisher is rated for it."
+                }
+              ],
+              "keyPoints": [
+                {
+                  "title": "Follow your site's plan",
+                  "body": "Some employers require total evacuation and don't expect employees to fight fires. Follow your emergency action plan."
+                },
+                {
+                  "title": "Small, incipient, exit behind",
+                  "body": "Fight a fire only if it is small, still in its incipient stage, the extinguisher is rated for it, and your exit is behind you."
+                },
+                {
+                  "title": "PASS",
+                  "body": "Pull the pin, Aim at the base, Squeeze the handle, Sweep side to side. Then back away facing the fire."
+                }
+              ]
+            },
+            {
+              "slug": "hazcom-emergencies-quiz",
+              "kind": "quiz",
+              "title": "Hazard communication and emergencies: knowledge check",
+              "minutes": 10,
+              "xp": 60,
+              "cite": ["29 CFR 1910.1200", "29 CFR 1910.132", "29 CFR 1910.157"],
+              "passScore": 80,
+              "questions": [
+                {
+                  "prompt": "Which of these is a required element of a shipped container's label?",
+                  "answer": "Signal word",
+                  "wrong": ["Purchase price", "Date the drum was opened", "Supervisor's name"],
+                  "why": "Shipped labels carry a product identifier, signal word, hazard statements, pictograms, precautionary statements and the responsible party's U.S. name, address and phone number.",
+                  "cite": "29 CFR 1910.1200(f)(1)"
+                },
+                {
+                  "prompt": "Which signal word indicates the more severe hazards?",
+                  "answer": "Danger",
+                  "wrong": ["Warning", "Caution", "Notice"],
+                  "why": "\"Danger\" is used for the more severe hazards and \"Warning\" for the less severe.",
+                  "cite": "29 CFR 1910.1200(c)"
+                },
+                {
+                  "prompt": "Which SDS section covers exposure controls and personal protection?",
+                  "answer": "Section 8",
+                  "wrong": ["Section 2", "Section 4", "Section 11"],
+                  "why": "Section 8 is exposure controls/personal protection.",
+                  "cite": "29 CFR 1910.1200(g)"
+                },
+                {
+                  "prompt": "Which SDS section gives first-aid measures?",
+                  "answer": "Section 4",
+                  "wrong": ["Section 1", "Section 7", "Section 9"],
+                  "why": "Section 4 is first-aid measures.",
+                  "cite": "29 CFR 1910.1200(g)"
+                },
+                {
+                  "prompt": "When must SDSs be accessible to employees?",
+                  "answer": "Readily, in their work area, during each work shift",
+                  "wrong": [
+                    "On request within a week",
+                    "Only to supervisors",
+                    "Only during the day shift"
+                  ],
+                  "why": "SDSs must be readily accessible during each work shift to employees in their work areas.",
+                  "cite": "29 CFR 1910.1200(g)(8)"
+                },
+                {
+                  "prompt": "Who assesses the workplace for hazards that call for PPE?",
+                  "answer": "The employer",
+                  "wrong": [
+                    "Each employee for themselves",
+                    "The PPE supplier",
+                    "OSHA, before work starts"
+                  ],
+                  "why": "The employer assesses the workplace, selects PPE, communicates the selection and ensures fit.",
+                  "cite": "29 CFR 1910.132(d)(1)"
+                },
+                {
+                  "prompt": "What should you do with PPE that is damaged?",
+                  "answer": "Don't use it; get it replaced",
+                  "wrong": [
+                    "Use it until the shift ends",
+                    "Tape it and carry on",
+                    "Use it for light tasks only"
+                  ],
+                  "why": "Defective or damaged PPE shall not be used.",
+                  "cite": "29 CFR 1910.132(e)"
+                },
+                {
+                  "prompt": "Under 1910.157, may an employer choose not to have employees use portable extinguishers?",
+                  "answer": "Yes, with a written policy for total evacuation, an emergency action plan and a fire prevention plan",
+                  "wrong": [
+                    "No, every employee must be trained to fight fires",
+                    "Yes, but only in offices",
+                    "No, extinguishers must be used before evacuating"
+                  ],
+                  "why": "With a written policy of immediate and total evacuation, plans meeting 1910.38 and 1910.39, and no extinguishers available, 1910.157 does not apply unless another standard requires extinguishers. Where extinguishers are provided but not for employee use, only paragraphs (e) and (f) apply.",
+                  "cite": "29 CFR 1910.157(a), (b)(1)"
+                },
+                {
+                  "prompt": "Where employees are expected to use extinguishers, how often must they be educated on their use?",
+                  "answer": "On initial employment and at least annually after that",
+                  "wrong": ["Once, when hired", "Every five years", "Only after a fire"],
+                  "why": "The education program is provided upon initial employment and at least annually thereafter.",
+                  "cite": "29 CFR 1910.157(g)(2)"
+                },
+                {
+                  "prompt": "Which fire should a trained employee consider fighting with a portable extinguisher?",
+                  "answer": "A small, incipient fire with a clear exit behind them",
+                  "wrong": [
+                    "Any fire, if the extinguisher is full",
+                    "A fire that has reached the ceiling",
+                    "A fire between them and the only exit"
+                  ],
+                  "why": "Portable extinguishers are for incipient-stage fires; keep your exit behind you.",
+                  "cite": "29 CFR 1910.157(g)(1)"
+                }
+              ]
+            },
+            {
+              "slug": "hazcom-emergencies-arcade",
+              "kind": "arcade-quiz",
+              "title": "HazCom and emergencies lightning round",
+              "minutes": 5,
+              "xp": 20,
+              "cite": ["29 CFR 1910.1200", "29 CFR 1910.132", "29 CFR 1910.157"],
+              "questions": [
+                {
+                  "prompt": "SDS section for PPE?",
+                  "answer": "Section 8",
+                  "wrong": ["Section 2", "Section 14"],
+                  "why": "Section 8 is exposure controls/personal protection.",
+                  "cite": "29 CFR 1910.1200(g)"
+                },
+                {
+                  "prompt": "More severe signal word?",
+                  "answer": "Danger",
+                  "wrong": ["Warning", "Caution"],
+                  "why": "\"Danger\" is for the more severe hazards.",
+                  "cite": "29 CFR 1910.1200(c)"
+                },
+                {
+                  "prompt": "There's no SDS for the product. What do you do?",
+                  "answer": "Ask your supervisor for it before use",
+                  "wrong": ["Use it anyway", "Guess from the product name"],
+                  "why": "SDSs must be readily accessible during each shift.",
+                  "cite": "29 CFR 1910.1200(g)(8)"
+                },
+                {
+                  "prompt": "Your chemical gloves are cracked. What now?",
+                  "answer": "Replace them before use",
+                  "wrong": ["Use them carefully", "Wear them under cotton gloves"],
+                  "why": "Defective or damaged PPE shall not be used.",
+                  "cite": "29 CFR 1910.132(e)"
+                },
+                {
+                  "prompt": "What does PASS stand for?",
+                  "answer": "Pull, Aim, Squeeze, Sweep",
+                  "wrong": ["Point, Activate, Spray, Stop", "Pull, Alert, Spray, Shut"],
+                  "why": "Pull the pin, aim at the base, squeeze the handle, sweep side to side.",
+                  "cite": "29 CFR 1910.157(g)(1)"
+                },
+                {
+                  "prompt": "Where do you aim an extinguisher?",
+                  "answer": "At the base of the fire",
+                  "wrong": ["At the top of the flames", "At the smoke"],
+                  "why": "The fuel burns at the base.",
+                  "cite": "29 CFR 1910.157(g)(1)"
+                },
+                {
+                  "prompt": "The fire has spread up a stack of cartons. What do you do?",
+                  "answer": "Evacuate and close the door behind you",
+                  "wrong": ["Get a second extinguisher", "Keep sweeping"],
+                  "why": "A fire beyond the incipient stage is not one for a portable extinguisher.",
+                  "cite": "29 CFR 1910.155"
+                },
+                {
+                  "prompt": "Where should your exit be when using an extinguisher?",
+                  "answer": "Behind you",
+                  "wrong": ["Beyond the fire", "It doesn't matter"],
+                  "why": "Keep a clear way out that doesn't pass the fire.",
+                  "cite": "29 CFR 1910.157(g)(1)"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

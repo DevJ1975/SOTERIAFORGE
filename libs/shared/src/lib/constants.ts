@@ -1,9 +1,9 @@
 /**
- * Platform-wide constants for Soteria FORGE.
- * Keep these aligned with Firestore security rules and Cloud Functions claim-setters.
+ * Platform-wide constants for Soteria ASSURANCE.
+ * Keep these aligned with the Django role definitions (backend/apps/accounts).
  */
 
-/** Roles encoded as Firebase custom claims. */
+/** Member roles (the API issues them as claims). */
 export const ROLES = [
   'superadmin',
   'tenant_admin',
@@ -25,7 +25,7 @@ export const TENANT_SCOPED_ROLES: readonly Role[] = [
 ];
 
 /** Module content delivery types. */
-export const CONTENT_TYPES = ['video', 'scorm', 'cmi5', 'quiz', 'game', 'unity'] as const;
+export const CONTENT_TYPES = ['video', 'scorm', 'cmi5', 'quiz', 'game', 'unity', 'slides'] as const;
 export type ContentType = (typeof CONTENT_TYPES)[number];
 
 /** Game engines supported by the interactive layer. */
@@ -48,14 +48,6 @@ export type PublishStatus = (typeof PUBLISH_STATUSES)[number];
 export const LEADERBOARD_PERIODS = ['daily', 'weekly', 'allTime'] as const;
 export type LeaderboardPeriod = (typeof LEADERBOARD_PERIODS)[number];
 
-/** Live (Zoom) session delivery types. */
-export const LIVE_SESSION_TYPES = ['meeting', 'webinar'] as const;
-export type LiveSessionType = (typeof LIVE_SESSION_TYPES)[number];
-
-/** Live session lifecycle states. */
-export const LIVE_SESSION_STATUSES = ['scheduled', 'live', 'ended', 'canceled'] as const;
-export type LiveSessionStatus = (typeof LIVE_SESSION_STATUSES)[number];
-
 /** Quiz question types. */
 export const QUESTION_TYPES = [
   'mcq',
@@ -67,11 +59,30 @@ export const QUESTION_TYPES = [
 ] as const;
 export type QuestionType = (typeof QUESTION_TYPES)[number];
 
-/** The dedicated public B2C tenant id. */
-export const B2C_TENANT_ID = 'b2c';
+/**
+ * The platform's public open-enrollment tenant (individuals and companies who sign up
+ * from the storefront). The apex resolves to it. Must match PUBLIC_TENANT_ID in
+ * backend/apps/tenants/library.py, or sign-in on the apex names a tenant the API
+ * doesn't have.
+ */
+export const B2C_TENANT_ID = 'academy';
 
 /** Reserved subdomains that never resolve to a tenant. */
-export const RESERVED_SUBDOMAINS = ['www', 'app', 'admin', 'api', 'static', 'assets'] as const;
+/**
+ * Platform hosts under the root domain; never a tenant. `staging` is the staging
+ * environment's root (staging.<root>). Mirrors RESERVED_TENANT_IDS in
+ * backend/apps/tenants/admin_views.py.
+ */
+export const RESERVED_SUBDOMAINS = [
+  'www',
+  'app',
+  'admin',
+  'api',
+  'static',
+  'assets',
+  'staging',
+  'content',
+] as const;
 
 /** xAPI verbs emitted by the platform (ADL + custom). */
 export const XAPI_VERBS = {

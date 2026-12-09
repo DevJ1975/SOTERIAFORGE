@@ -1,0 +1,16 @@
+[package]
+name = "forge-sync"
+description = "Offline sync rules for the Soteria Forge learner app: queue items, duplicate checks, conflict rules and the sealed on-device envelope. No I/O."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+aes-gcm = { version = "0.10", default-features = false, features = ["aes", "alloc"] }
+base64 = "0.22"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"

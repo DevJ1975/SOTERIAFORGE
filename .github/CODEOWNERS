@@ -1,0 +1,19 @@
+# Changes to security-sensitive paths need review from a code owner once branch
+# protection requires it (SOC 2 CC8.1, ISO 27001 A.8.32). Later rules win.
+*                                   @DevJ1975
+
+/backend/apps/accounts/             @DevJ1975
+/backend/apps/audit/                @DevJ1975
+/backend/apps/tenants/              @DevJ1975
+/backend/apps/mcp/                  @DevJ1975
+/backend/forge/settings*.py         @DevJ1975
+/backend/Dockerfile                 @DevJ1975
+/libs/auth/                         @DevJ1975
+/Dockerfile                         @DevJ1975
+/docker/                            @DevJ1975
+/.railway/                          @DevJ1975
+/infra/                             @DevJ1975
+/.github/                           @DevJ1975
+/.gitleaksignore                    @DevJ1975
+/SECURITY.md                        @DevJ1975
+/docs/compliance*                   @DevJ1975

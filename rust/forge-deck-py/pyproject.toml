@@ -1,0 +1,12 @@
+[build-system]
+requires = ["maturin>=1.7,<2"]
+build-backend = "maturin"
+
+[project]
+name = "forge-deck"
+description = "Slide deck format and publish checks for the Soteria Forge course builder (Rust)."
+requires-python = ">=3.13"
+dynamic = ["version"]
+
+[tool.maturin]
+module-name = "forge_deck"

@@ -1,0 +1,9 @@
+{
+  "name": "tenant",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/tenant/src",
+  "projectType": "library",
+  "tags": ["scope:shared", "type:feature"],
+  "// targets": "to see all targets run: nx show project tenant --web",
+  "targets": {}
+}

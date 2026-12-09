@@ -1,0 +1,579 @@
+"""Soteria Forge API settings. Everything environment-specific comes from env vars
+(service variables on Railway, task-definition variables and secrets on AWS, `.env`
+locally)."""
+
+import hashlib
+import os
+import re
+from pathlib import Path
+
+import dj_database_url
+from corsheaders.defaults import default_headers
+from django.core.exceptions import ImproperlyConfigured
+
+from forge.logs import split_handlers
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+
+def env_bool(name: str, default: bool = False) -> bool:
+    return os.environ.get(name, str(default)).lower() in {"1", "true", "yes", "on"}
+
+
+def env_list(name: str, default: str = "") -> list[str]:
+    return [v.strip() for v in os.environ.get(name, default).split(",") if v.strip()]
+
+
+DEBUG = env_bool("DJANGO_DEBUG")
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "")
+if not SECRET_KEY:
+    if not DEBUG:
+        raise RuntimeError("DJANGO_SECRET_KEY must be set when DJANGO_DEBUG is off")
+    SECRET_KEY = "dev-only-insecure-key"  # noqa: S105
+
+ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1")
+# Railway sets RAILWAY_PUBLIC_DOMAIN on services with a public domain.
+if os.environ.get("RAILWAY_PUBLIC_DOMAIN"):
+    ALLOWED_HOSTS.append(os.environ["RAILWAY_PUBLIC_DOMAIN"])
+# Railway's deploy health check sends this Host header; without it /healthz is a 400.
+if os.environ.get("RAILWAY_ENVIRONMENT_NAME"):
+    ALLOWED_HOSTS.append("healthcheck.railway.app")
+# Only Django admin uses cookies/CSRF (the API authenticates with Django access tokens),
+# and it must be served over https on the same host.
+CSRF_TRUSTED_ORIGINS = env_list("CSRF_TRUSTED_ORIGINS")
+
+INSTALLED_APPS = [
+    "django.contrib.admin",
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
+    "django.contrib.staticfiles",
+    "corsheaders",
+    "rest_framework",
+    "drf_spectacular",
+    "apps.tenants",
+    "apps.accounts",
+    "apps.audit",
+    "apps.engage",
+    "apps.learning",
+    "apps.assessments",
+    "apps.gamification",
+    "apps.coach",
+    "apps.standards",
+    "apps.games",
+    "apps.builder",
+    "apps.reports",
+    "apps.library",
+    "apps.assets",
+    "apps.arcade",
+    "apps.practical",
+    "apps.programs",
+    "apps.workforce",
+    "apps.crm",
+    # Before oauth2_provider so its templates (consent page) override the toolkit's.
+    "apps.mcp",
+    "oauth2_provider",
+]
+
+MIDDLEWARE = [
+    "forge.health.HealthCheckMiddleware",
+    # Request id + source address for audit entries and log lines (apps/audit/context.py).
+    "apps.audit.context.RequestContextMiddleware",
+    "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
+    "corsheaders.middleware.CorsMiddleware",
+    "django.contrib.sessions.middleware.SessionMiddleware",
+    "django.middleware.common.CommonMiddleware",
+    "django.middleware.csrf.CsrfViewMiddleware",
+    "django.contrib.auth.middleware.AuthenticationMiddleware",
+    # After auth so Django admin staff can be recognized; see apps/tenants/rls.py.
+    "apps.tenants.rls.RlsMiddleware",
+    "django.contrib.messages.middleware.MessageMiddleware",
+    "django.middleware.clickjacking.XFrameOptionsMiddleware",
+]
+
+ROOT_URLCONF = "forge.urls"
+WSGI_APPLICATION = "forge.wsgi.application"
+ASGI_APPLICATION = "forge.asgi.application"
+
+TEMPLATES = [
+    {
+        "BACKEND": "django.template.backends.django.DjangoTemplates",
+        "DIRS": [],
+        "APP_DIRS": True,
+        "OPTIONS": {
+            "context_processors": [
+                "django.template.context_processors.request",
+                "django.contrib.auth.context_processors.auth",
+                "django.contrib.messages.context_processors.messages",
+            ]
+        },
+    }
+]
+
+# RlsMiddleware keeps the tenant in a *session* setting and resets it after each
+# request. Transaction-mode poolers (pgbouncer / Supabase port 6543) hand the same
+# server connection to different requests mid-session, which could expose one
+# tenant's rows to another. Use a direct or session-mode connection string.
+if any(m in os.environ.get("DATABASE_URL", "") for m in (":6543", "pgbouncer=true")):
+    raise RuntimeError(
+        "DATABASE_URL points at a transaction-mode pooler; row-level security needs "
+        "a direct or session-mode Postgres connection"
+    )
+DATABASES = {
+    "default": dj_database_url.config(
+        env="DATABASE_URL",
+        default="postgres://forge:forge@localhost:5433/forge",
+        conn_max_age=60,
+        conn_health_checks=True,
+    )
+}
+# AWS: an RDS-managed secret holds the owner's username/password as separate values,
+# so the connection can be given in parts instead of one DATABASE_URL.
+if not os.environ.get("DATABASE_URL") and os.environ.get("DB_HOST"):
+    DATABASES["default"].update(
+        HOST=os.environ["DB_HOST"],
+        PORT=os.environ.get("DB_PORT", "5432"),
+        NAME=os.environ.get("DB_NAME", "forge"),
+        USER=os.environ.get("DB_USER", "forge"),
+        PASSWORD=os.environ.get("DB_PASSWORD", ""),
+    )
+    DATABASES["default"].setdefault("OPTIONS", {})["sslmode"] = os.environ.get(
+        "DB_SSLMODE", "require"
+    )
+
+# The web process connects as the RLS-bound runtime role (apps/tenants/dbroles.py);
+# migrations and `ensure_app_role` run with DB_USE_OWNER=1 as the owner.
+if os.environ.get("DB_APP_PASSWORD") and not env_bool("DB_USE_OWNER"):
+    DATABASES["default"]["USER"] = os.environ.get("DB_APP_USER", "forge_app")
+    DATABASES["default"]["PASSWORD"] = os.environ["DB_APP_PASSWORD"]
+
+DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+LANGUAGE_CODE = "en-us"
+TIME_ZONE = "UTC"
+USE_I18N = True
+USE_TZ = True
+
+STATIC_URL = "static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
+STORAGES = {
+    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},
+}
+
+# --- Cache ---------------------------------------------------------------------
+# Rate-limit counters and the audit de-duplication window. With FORGE_CACHE_URL (a
+# redis:// URL) every API instance shares them; otherwise each instance counts on its
+# own. Deliberately not REDIS_URL: the go-live plan removes that unused variable (D7).
+if os.environ.get("FORGE_CACHE_URL"):
+    CACHES = {
+        "default": {
+            "BACKEND": "django.core.cache.backends.redis.RedisCache",
+            "LOCATION": os.environ["FORGE_CACHE_URL"],
+            "KEY_PREFIX": "forge",
+        }
+    }
+
+# --- API ---------------------------------------------------------------------
+REST_FRAMEWORK = {
+    # Django-issued access tokens only: no session/basic auth on the API.
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "apps.accounts.authentication.TokenAuthentication",
+    ],
+    "DEFAULT_PERMISSION_CLASSES": ["apps.accounts.permissions.IsActiveMember"],
+    "DEFAULT_SCHEMA_CLASS": "forge.schema.ForgeAutoSchema",
+    "UNAUTHENTICATED_USER": None,
+    # Per-IP limits on public endpoints (apps/accounts/throttles.py).
+    "DEFAULT_THROTTLE_RATES": {
+        "pin_login": os.environ.get("FORGE_PIN_LOGIN_RATE", "30/min"),
+        "public_sign_up": os.environ.get("FORGE_PUBLIC_SIGN_UP_RATE", "10/hour"),
+        "public_lead": os.environ.get("FORGE_PUBLIC_LEAD_RATE", "10/hour"),
+        "password_login": os.environ.get("FORGE_PASSWORD_LOGIN_RATE", "30/min"),
+        "password_reset": os.environ.get("FORGE_PASSWORD_RESET_RATE", "10/hour"),
+        "mfa_verify": os.environ.get("FORGE_MFA_VERIFY_RATE", "30/min"),
+        "tenant_lookup": os.environ.get("FORGE_TENANT_LOOKUP_RATE", "10/min"),
+        "email_code_start": os.environ.get("FORGE_EMAIL_CODE_START_RATE", "10/hour"),
+        "email_code_verify": os.environ.get("FORGE_EMAIL_CODE_VERIFY_RATE", "30/min"),
+    },
+    # Proxies in front of the API that append to X-Forwarded-For (Railway's edge: 1).
+    # The client is the address that many hops back; a client-sent header can't spoof it.
+    "NUM_PROXIES": int(os.environ.get("FORGE_TRUSTED_PROXIES", "1")),
+}
+SPECTACULAR_SETTINGS = {
+    "TITLE": "Soteria Forge API",
+    "VERSION": "0.1.0",
+    "SERVE_INCLUDE_SCHEMA": False,
+    # Separate request and response components, so a response lists every field the
+    # server always sends (the zod contract test in libs/shared relies on it).
+    "COMPONENT_SPLIT_REQUEST": True,
+    # Several models have a `status` field; name each choice set explicitly.
+    "ENUM_NAME_OVERRIDES": {
+        "TenantStatusEnum": "apps.tenants.models.Tenant.Status",
+        "MemberStatusEnum": "apps.accounts.models.Member.Status",
+        "PublishStatusEnum": "apps.learning.models.PublishStatus",
+        "CoachAgentEnum": "apps.coach.profiles.Agent.choices",
+        "RoleEnum": "apps.accounts.models.Role",
+        "AssignableRoleEnum": "apps.accounts.models.ASSIGNABLE_ROLES",
+        "BadgeKindEnum": "apps.gamification.models.Badge.Kind",
+        "CoachReviewStatusEnum": "apps.coach.models.Exchange.ReviewStatus",
+        "CoachRatingEnum": "apps.coach.models.Exchange.Rating",
+        "PracticalSkillResultEnum": "apps.practical.models.SkillResult",
+        "PracticalResultEnum": "apps.practical.models.OverallResult",
+        "ProgramKindEnum": "apps.programs.models.Program.Kind",
+        "OfferingStatusEnum": "apps.programs.models.Offering.Status",
+        "RegistrationKindEnum": "apps.programs.models.Registration.Kind",
+        "RegistrationStatusEnum": "apps.programs.models.Registration.Status",
+    },
+}
+
+# Angular apps: learner on <tenant>.<root>, superadmin on app.<root>, the storefront on
+# the apex, and admin on <tenant>.<admin root> (docs/railway-go-live-plan.md, D2). Each
+# pattern allows exactly one label under its root.
+ROOT_DOMAIN = os.environ.get("FORGE_ROOT_DOMAIN", "soteriaforge.com")
+
+# Training matrix rules engine (apps/workforce/rules.py): auto (Rust forge_matrix when
+# installed, else Python), rust, or python.
+FORGE_MATRIX_ENGINE = os.environ.get("FORGE_MATRIX_ENGINE", "auto")
+ADMIN_ROOT_DOMAIN = os.environ.get("FORGE_ADMIN_ROOT_DOMAIN", f"admin.{ROOT_DOMAIN}")
+# Platform hosts that never run our apps (SCORM content, static files, the API itself)
+# are left out: a script there must not be able to spend the refresh cookie. Keep
+# SCORM content on a separate registrable domain anyway (railway-go-live-plan D9).
+CORS_UNTRUSTED_LABELS = ("api", "content", "static", "assets", "cdn", "media", "files")
+_untrusted = "|".join(CORS_UNTRUSTED_LABELS)
+CORS_ALLOWED_ORIGIN_REGEXES = [
+    rf"^https://(?!(?:{_untrusted})\.)([a-z0-9-]+\.)?{re.escape(domain)}$"
+    for domain in (ROOT_DOMAIN, ADMIN_ROOT_DOMAIN)
+]
+CORS_ALLOWED_ORIGINS = env_list("CORS_EXTRA_ORIGINS")
+# The iPhone / iPad app (Capacitor, apps/learner/capacitor.config.ts) serves the learner
+# app from capacitor://localhost. It signs in with bearer tokens and keeps the refresh
+# token in the iOS Keychain (client "mobile"), so it never relies on the cookie.
+CORS_ALLOWED_ORIGINS += ["capacitor://localhost"]
+# Bearer token + the host-resolved tenant (apps/accounts/authentication.py), and the
+# client marker the refresh endpoint requires alongside its cookie.
+# `x-experience-api-version` is sent by cmi5 Assignable Units (apps/standards/cmi5.py).
+CORS_ALLOW_HEADERS = (
+    *default_headers,
+    "x-forge-tenant",
+    "x-forge-client",
+    "x-experience-api-version",
+)
+# The refresh token travels in an HttpOnly cookie on /api/auth/.
+CORS_ALLOW_CREDENTIALS = True
+# Report exports name their file here; the admin app reads it cross-origin.
+CORS_EXPOSE_HEADERS = ["Content-Disposition"]
+if DEBUG:
+    CORS_ALLOWED_ORIGIN_REGEXES.append(r"^http://([a-z0-9-]+\.)?localhost(:\d+)?$")
+
+# --- Sign-in (apps/accounts/auth_views.py) ------------------------------------
+AUTH_ACCESS_TTL = int(os.environ.get("AUTH_ACCESS_TTL_SECONDS", "900"))
+AUTH_REFRESH_TTL = int(os.environ.get("AUTH_REFRESH_TTL_SECONDS", str(14 * 86400)))
+# Absolute session lifetime, however often the session is refreshed.
+AUTH_SESSION_MAX_AGE = int(os.environ.get("AUTH_SESSION_MAX_AGE_SECONDS", str(30 * 86400)))
+# Admin sessions (SOC 2 CC6.1): end after 12 idle hours and 24 hours at most.
+AUTH_PRIVILEGED_ROLES = frozenset(
+    env_list("AUTH_PRIVILEGED_ROLES") or ["superadmin", "tenant_admin"]
+)
+AUTH_PRIVILEGED_REFRESH_TTL = int(os.environ.get("AUTH_PRIVILEGED_REFRESH_TTL_SECONDS", "43200"))
+AUTH_PRIVILEGED_SESSION_MAX_AGE = int(
+    os.environ.get("AUTH_PRIVILEGED_SESSION_MAX_AGE_SECONDS", "86400")
+)
+AUTH_RESET_TTL = 3600
+# Expired tokens are kept this long for investigations, then purge_expired deletes them.
+AUTH_EXPIRED_TOKEN_GRACE_DAYS = 30
+AUTH_INVITE_TTL = 7 * 86400
+AUTH_LOCKOUT_ATTEMPTS = 5
+AUTH_LOCKOUT_SECONDS = 900
+# Each lock in a row lasts this many times longer, up to MAX_STEPS growths (16 h).
+AUTH_LOCKOUT_GROWTH = 4
+AUTH_LOCKOUT_MAX_STEPS = 3
+# Per-tenant budget of failed PIN attempts in a rolling window (apps/accounts/guard.py).
+# Over it, PIN sign-in pauses for the tenant except on devices members used before.
+AUTH_PIN_TENANT_FAILURES = int(os.environ.get("FORGE_PIN_TENANT_FAILURES", "100"))
+AUTH_PIN_TENANT_WINDOW = int(os.environ.get("FORGE_PIN_TENANT_WINDOW_SECONDS", "900"))
+# Signed token naming the members who signed in on a browser or app (guard.py).
+AUTH_DEVICE_COOKIE_NAME = "forge_device"
+AUTH_DEVICE_TTL = 365 * 86400
+AUTH_COOKIE_NAME = "forge_refresh"
+# "Lax" works when the app and API share a site (*.soteriaforge.com); a frontend on
+# another site (e.g. *.vercel.app previews) needs "None" (always with Secure).
+AUTH_COOKIE_SAMESITE = os.environ.get("AUTH_COOKIE_SAMESITE", "Lax")
+# Base URL for emailed links; defaults to the member's tenant host.
+AUTH_LINK_BASE_URL = os.environ.get("AUTH_LINK_BASE_URL", "")
+# Emailed sign-in codes for the mobile app (apps/accounts/email_code.py).
+AUTH_EMAIL_CODE_TTL = int(os.environ.get("AUTH_EMAIL_CODE_TTL_SECONDS", "600"))
+AUTH_EMAIL_CODE_ATTEMPTS = 5
+# A new code for the same email is not sent more often than this.
+AUTH_EMAIL_CODE_RESEND_SECONDS = 30
+# Two-step sign-in (apps/accounts/mfa.py). Roles that must enrol an authenticator app;
+# with enforcement on, the API serves them only sign-in and enrolment until they do.
+MFA_REQUIRED_ROLES = frozenset(
+    env_list("FORGE_MFA_REQUIRED_ROLES") or ["superadmin", "tenant_admin"]
+)
+MFA_ENFORCED = env_bool("FORGE_MFA_ENFORCED", True)
+# Fernet key (urlsafe base64, 32 bytes) for secrets stored in the database, such as
+# authenticator seeds. Derived from DJANGO_SECRET_KEY when unset; set it explicitly
+# in production so rotating the secret key doesn't strand enrolled authenticators.
+FIELD_ENCRYPTION_KEY = os.environ.get("FORGE_FIELD_ENCRYPTION_KEY", "")
+# Kept in step with MIN_PASSWORD_LENGTH in libs/auth-ui set-password.component.ts.
+PASSWORD_MIN_LENGTH = int(os.environ.get("FORGE_PASSWORD_MIN_LENGTH", "8"))
+AUTH_PASSWORD_VALIDATORS = [
+    {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
+    {
+        "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator",
+        "OPTIONS": {"min_length": PASSWORD_MIN_LENGTH},
+    },
+    {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
+    {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
+]
+
+# --- Email (password reset and invites) ----------------------------------------
+_mail_backend = os.environ.get("EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend")
+MAILERS = {
+    "default": {
+        "BACKEND": _mail_backend,
+        "OPTIONS": (
+            {
+                "host": os.environ.get("EMAIL_HOST", ""),
+                "port": int(os.environ.get("EMAIL_PORT", "587")),
+                "username": os.environ.get("EMAIL_HOST_USER", ""),
+                "password": os.environ.get("EMAIL_HOST_PASSWORD", ""),
+                "use_tls": env_bool("EMAIL_USE_TLS", True),
+            }
+            if _mail_backend.endswith("smtp.EmailBackend")
+            else {}
+        ),
+    }
+}
+DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", f"Soteria Forge <no-reply@{ROOT_DOMAIN}>")
+
+# Browser-facing WebSocket URL and server-side HTTP API URL may differ in containers.
+LIVEKIT_URL = os.environ.get("LIVEKIT_URL", "")
+LIVEKIT_API_URL = os.environ.get("LIVEKIT_API_URL", LIVEKIT_URL)
+LIVEKIT_API_KEY = os.environ.get("LIVEKIT_API_KEY", "")
+LIVEKIT_API_SECRET = os.environ.get("LIVEKIT_API_SECRET", "")
+
+# Forge Engage video: "livekit" (Forge's own media server) or "zoom" (embedded Zoom
+# Meeting SDK, the instructor joins as the Zoom host). See docs/zoom-setup.md.
+ENGAGE_VIDEO_PROVIDER = os.environ.get("ENGAGE_VIDEO_PROVIDER", "livekit").strip().lower()
+if ENGAGE_VIDEO_PROVIDER not in {"livekit", "zoom"}:
+    raise RuntimeError("ENGAGE_VIDEO_PROVIDER must be 'livekit' or 'zoom'.")
+# Server-to-Server OAuth app: creates and ends meetings, fetches the host's ZAK.
+ZOOM_ACCOUNT_ID = os.environ.get("ZOOM_ACCOUNT_ID", "")
+ZOOM_S2S_CLIENT_ID = os.environ.get("ZOOM_S2S_CLIENT_ID", "")
+ZOOM_S2S_CLIENT_SECRET = os.environ.get("ZOOM_S2S_CLIENT_SECRET", "")
+# General app with the Meeting SDK enabled: signs the browser's join JWTs.
+ZOOM_SDK_CLIENT_ID = os.environ.get("ZOOM_SDK_CLIENT_ID", "")
+ZOOM_SDK_CLIENT_SECRET = os.environ.get("ZOOM_SDK_CLIENT_SECRET", "")
+# The Zoom user (id or email) who hosts every class meeting; "me" is the account owner.
+ZOOM_HOST_USER = os.environ.get("ZOOM_HOST_USER", "").strip() or "me"
+
+# Ask Forge (course tutor). COACH_PROVIDER picks where the models run:
+# - "ollama": the local pilot, loopback-only; Railway cannot reach a Mac's localhost.
+# - "gateway": an OpenAI-compatible hosted API, by default Vercel AI Gateway.
+COACH_ENABLED = env_bool("COACH_ENABLED")
+COACH_PROVIDER = os.environ.get("COACH_PROVIDER", "").strip().lower() or "ollama"
+if COACH_PROVIDER not in {"ollama", "gateway"}:
+    raise ImproperlyConfigured("COACH_PROVIDER must be 'ollama' or 'gateway'.")
+# Questions and answers are kept this long for the thumbs and the staff review queue.
+COACH_LOG_RETENTION_DAYS = int(os.environ.get("COACH_LOG_RETENTION_DAYS", "90"))
+COACH_MODEL = "qwen3:8b"
+COACH_MODEL_DIGEST = "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+COACH_EMBED_MODEL = "qwen3-embedding:0.6b"
+COACH_EMBED_DIGEST = "ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d"
+# Hosted models (COACH_PROVIDER=gateway). Any OpenAI-compatible base URL works, so a
+# self-hosted or fine-tuned model can replace these later without a code change.
+COACH_GATEWAY_URL = (
+    os.environ.get("COACH_GATEWAY_URL", "").strip() or "https://ai-gateway.vercel.sh/v1"
+)
+COACH_GATEWAY_API_KEY = os.environ.get("AI_GATEWAY_API_KEY", "")
+COACH_GATEWAY_MODEL = os.environ.get("COACH_GATEWAY_MODEL", "").strip() or "alibaba/qwen-3-14b"
+COACH_GATEWAY_EMBED_MODEL = (
+    os.environ.get("COACH_GATEWAY_EMBED_MODEL", "").strip() or "alibaba/qwen3-embedding-0.6b"
+)
+# Ask the gateway to route only to providers that keep no copy of prompts. Off by
+# default because the default Qwen models have no such provider today (no-training only).
+COACH_GATEWAY_ZDR = env_bool("COACH_GATEWAY_ZDR")
+# How many answers may be generated at once across all web workers.
+COACH_SLOTS = 1 if COACH_PROVIDER == "ollama" else int(os.environ.get("COACH_SLOTS", "4"))
+if COACH_PROVIDER == "gateway":
+    # Vectors from different embedding models must never be compared. Sources keep the
+    # digest they were embedded with; search only matches the current one, and
+    # `manage.py reembed_coach_sources` moves existing sources across.
+    COACH_EMBED_DIGEST = hashlib.sha256(
+        f"gateway:{COACH_GATEWAY_URL}:{COACH_GATEWAY_EMBED_MODEL}".encode()
+    ).hexdigest()
+
+STANDARDS_ENABLED = env_bool("STANDARDS_ENABLED")
+STANDARDS_CONTENT_ORIGIN = os.environ.get("STANDARDS_CONTENT_ORIGIN", "")
+STANDARDS_APP_ORIGINS = env_list("STANDARDS_APP_ORIGINS")
+STANDARDS_LAUNCH_TTL = 7200
+# cmi5 / Unity lessons: how long one launch may keep reporting statements.
+CMI5_SESSION_TTL = 4 * 3600
+STANDARDS_S3_ENDPOINT = os.environ.get("STANDARDS_S3_ENDPOINT", "")
+STANDARDS_S3_BUCKET = os.environ.get("STANDARDS_S3_BUCKET", "")
+STANDARDS_S3_ACCESS_KEY = os.environ.get("STANDARDS_S3_ACCESS_KEY", "")
+STANDARDS_S3_SECRET_KEY = os.environ.get("STANDARDS_S3_SECRET_KEY", "")
+STANDARDS_S3_REGION = os.environ.get("STANDARDS_S3_REGION", "auto")
+STANDARDS_LOCAL_ROOT = os.environ.get("STANDARDS_LOCAL_ROOT", "")
+# Video processing for uploads (manage.py process_media, rust/forge-media). ffmpeg runs
+# on the CPU; FORGE_MEDIA_THREADS caps its threads (0 = ffmpeg decides).
+FORGE_MEDIA_FFMPEG = os.environ.get("FORGE_MEDIA_FFMPEG", "ffmpeg")
+FORGE_MEDIA_FFPROBE = os.environ.get("FORGE_MEDIA_FFPROBE", "ffprobe")
+FORGE_MEDIA_MAX_VIDEO_SECONDS = int(os.environ.get("FORGE_MEDIA_MAX_VIDEO_SECONDS", "900"))
+FORGE_MEDIA_VIDEO_TIMEOUT = int(os.environ.get("FORGE_MEDIA_VIDEO_TIMEOUT", "1800"))
+FORGE_MEDIA_THREADS = int(os.environ.get("FORGE_MEDIA_THREADS", "0"))
+SCORM_RUNTIME_PATH = os.environ.get("SCORM_RUNTIME_PATH") or str(
+    BASE_DIR / "runtime" / "node_modules" / "scorm-again" / "dist" / "scorm-again.min.js"
+)
+XAPI_RECORDING_ENABLED = env_bool("XAPI_RECORDING_ENABLED")
+XAPI_ACTIVITY_BASE = os.environ.get("XAPI_ACTIVITY_BASE", "https://soteriaforge.com/xapi")
+XAPI_LRS_ENDPOINT = os.environ.get("XAPI_LRS_ENDPOINT", "")
+XAPI_LRS_AUTH = os.environ.get("XAPI_LRS_AUTH", "")
+
+# --- GoHighLevel CRM sync (apps/crm, docs/gohighlevel.md) ---------------------
+# Academy sign-ups, program registrations and storefront leads go to one GHL
+# sub-account through a Private Integration Token. Off unless GHL_ENABLED.
+GHL_ENABLED = env_bool("GHL_ENABLED")
+GHL_API_BASE = os.environ.get("GHL_API_BASE", "https://services.leadconnectorhq.com")
+GHL_API_VERSION = os.environ.get("GHL_API_VERSION", "2021-07-28")
+GHL_TOKEN = os.environ.get("GHL_TOKEN", "")
+GHL_LOCATION_ID = os.environ.get("GHL_LOCATION_ID", "")
+# Pipelines and their first stage. Unset: contacts and tags only, no opportunities.
+GHL_REGISTRATION_PIPELINE_ID = os.environ.get("GHL_REGISTRATION_PIPELINE_ID", "")
+GHL_REGISTRATION_STAGE_ID = os.environ.get("GHL_REGISTRATION_STAGE_ID", "")
+GHL_SALES_PIPELINE_ID = os.environ.get("GHL_SALES_PIPELINE_ID", "")
+GHL_SALES_STAGE_ID = os.environ.get("GHL_SALES_STAGE_ID", "")
+# Shared secret GHL's payment workflows send (X-Forge-Webhook-Secret). Unset: the
+# payment webhook answers 503 and nothing is granted.
+GHL_WEBHOOK_SECRET = os.environ.get("GHL_WEBHOOK_SECRET", "")
+
+# --- MCP server + OAuth 2.1 (apps/mcp, docs/forge-mcp.md) ---------------------
+# The API's public origin: the OAuth issuer, and the MCP resource is <origin>/mcp.
+PUBLIC_URL = os.environ.get("FORGE_PUBLIC_URL", "").rstrip("/") or (
+    f"https://{os.environ['RAILWAY_PUBLIC_DOMAIN']}"
+    if os.environ.get("RAILWAY_PUBLIC_DOMAIN")
+    else "http://localhost:8000"
+)
+MCP_ISSUER_URL = PUBLIC_URL
+MCP_RESOURCE_URL = f"{PUBLIC_URL}/mcp"
+# OAuth clients may only redirect to these hosts (https), or to loopback (http).
+MCP_REDIRECT_HOSTS = env_list(
+    "MCP_REDIRECT_HOSTS", "claude.ai,claude.com,chatgpt.com,chat.openai.com"
+)
+# Browser origins allowed to call /mcp directly (server-to-server calls send none).
+MCP_ALLOWED_ORIGINS = [f"https://{h}" for h in MCP_REDIRECT_HOSTS] + (
+    ["http://localhost:*", "http://127.0.0.1:*"] if DEBUG else []
+)
+# Hosts forge_import_media may fetch generated files from (https only), comma-separated.
+MCP_MEDIA_IMPORT_HOSTS = env_list("MCP_MEDIA_IMPORT_HOSTS")
+
+LOGIN_URL = "/oauth/login/"
+AUTHENTICATION_BACKENDS = ["django.contrib.auth.backends.ModelBackend"]
+MCP_SCOPE = "forge"
+OAUTH2_PROVIDER = {
+    "SCOPES": {MCP_SCOPE: "Use Soteria Forge as you, with your role in your organization"},
+    "DEFAULT_SCOPES": [MCP_SCOPE],
+    "ACCESS_TOKEN_EXPIRE_SECONDS": 60 * 60,
+    "REFRESH_TOKEN_EXPIRE_SECONDS": 30 * 24 * 60 * 60,
+    "ROTATE_REFRESH_TOKEN": True,
+    # A replayed refresh token revokes its whole family (RFC 9700 §4.14.2).
+    "REFRESH_TOKEN_REUSE_PROTECTION": True,
+    "REQUEST_APPROVAL_PROMPT": "force",
+    "PKCE_REQUIRED": True,
+    "ALLOWED_REDIRECT_URI_SCHEMES": ["https", "http"],  # http only for loopback (apps/mcp/dcr.py)
+    # RFC 9700 (OAuth security BCP): S256 only, bearer in headers only, iss in the
+    # authorization response, and access/refresh tokens stored only as hashes.
+    "COMPLIANT_BCP_RFC9700_IMPLICIT_GRANT": True,
+    "COMPLIANT_BCP_RFC9700_PASSWORD_GRANT": True,
+    "COMPLIANT_BCP_RFC9700_PKCE_METHOD": True,
+    "COMPLIANT_BCP_RFC9700_PKCE_REQUIRED": True,
+    "COMPLIANT_BCP_RFC9700_ACCESS_TOKEN_TRANSPORT": True,
+    "COMPLIANT_BCP_RFC9700_AUTHZ_RESPONSE_ISS": True,
+    "COMPLIANT_BCP_RFC9700_TOKEN_STORAGE": True,
+    "OIDC_ISS_ENDPOINT": PUBLIC_URL,
+    # ChatGPT registers with RFC 7591; Claude can also use a client ID metadata document.
+    "DCR_ENABLED": True,
+    "DCR_REGISTRATION_PERMISSION_CLASSES": ("apps.mcp.dcr.AllowlistedRedirectsDCRPermission",),
+    "CIMD_ENABLED": True,
+    "CIMD_REGISTRATION_PERMISSION_CLASSES": ("oauth2_provider.cimd.HostAllowlistCIMDPermission",),
+    "CIMD_ALLOWED_HOSTS": MCP_REDIRECT_HOSTS,
+}
+
+# W008 flags http redirect URIs; they're needed for loopback clients (RFC 8252), and
+# registration accepts http only for loopback hosts (apps/mcp/dcr.py).
+SILENCED_SYSTEM_CHECKS = [
+    "oauth2_provider.W008",
+    # HSTS stays host-only and unpreloaded until every host is confirmed HTTPS-only
+    # (docs/railway-go-live-plan.md, F12). Preload is hard to undo.
+    "security.W005",
+    "security.W021",
+]
+
+# Release and code tools (platform superadmins). Tokens are Railway service variables.
+RAILWAY_API_TOKEN = os.environ.get("RAILWAY_API_TOKEN", "")
+RAILWAY_PROJECT_ID = os.environ.get("RAILWAY_PROJECT_ID", "")  # set by Railway
+RAILWAY_SERVICE_ID = os.environ.get("RAILWAY_SERVICE_ID", "")  # set by Railway
+GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "")
+GITHUB_REPO = os.environ.get("GITHUB_REPO", "DevJ1975/SOTERIAFORGE")
+FORGE_STAGING_BRANCH = os.environ.get("FORGE_STAGING_BRANCH", "feat/angular-22-upgrade")
+FORGE_PRODUCTION_BRANCH = os.environ.get("FORGE_PRODUCTION_BRANCH", "main")
+
+# --- Open Badges 3.0 credentials (apps/gamification/credentials.py) ------------
+# Ed25519 private key, PEM (PKCS8), as a secret service variable. Without it badge
+# awards are still recorded; the signed credential is unavailable (503).
+BADGE_SIGNING_KEY = os.environ.get("BADGE_SIGNING_KEY", "").replace("\\n", "\n")
+
+# --- Security ----------------------------------------------------------------
+DJANGO_ADMIN_ENABLED = env_bool("FORGE_DJANGO_ADMIN_ENABLED", DEBUG)
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+SECURE_SSL_REDIRECT = not DEBUG
+# Health checks probe over plain HTTP inside the platform's network.
+SECURE_REDIRECT_EXEMPT = [r"^healthz$"]
+# Start short; raise to 31536000 once every API host is confirmed HTTPS-only.
+SECURE_HSTS_SECONDS = int(os.environ.get("SECURE_HSTS_SECONDS", "0" if DEBUG else "3600"))
+SESSION_COOKIE_SECURE = not DEBUG
+CSRF_COOKIE_SECURE = not DEBUG
+SECURE_CONTENT_TYPE_NOSNIFF = True
+X_FRAME_OPTIONS = "DENY"
+
+# JSON lines by default outside DEBUG, so the log drain can index them; LOG_FORMAT=text
+# for plain lines. Audit entries arrive on the `forge.audit` logger (apps/audit).
+LOG_FORMAT = os.environ.get("LOG_FORMAT", "text" if DEBUG else "json")
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "filters": {"below_warning": {"()": "forge.logs.BelowWarning"}},
+    "formatters": {
+        "json": {"()": "forge.logging.JsonFormatter"},
+        "text": {"format": "%(asctime)s %(levelname)s %(name)s %(message)s"},
+    },
+    # Info to stdout, warnings and errors to stderr (Railway shows stderr as errors).
+    "handlers": {
+        **split_handlers("json" if LOG_FORMAT == "json" else "text"),
+        "null": {"class": "logging.NullHandler"},
+    },
+    "root": {"handlers": ["stdout", "stderr"], "level": os.environ.get("LOG_LEVEL", "INFO")},
+    "loggers": {
+        "forge.audit": {"level": "INFO"},
+        # Scanners probing a stale or raw host get a 400 either way; a traceback per
+        # probe only buries real errors.
+        "django.security.DisallowedHost": {"handlers": ["null"], "propagate": False},
+    },
+}
+
+if os.environ.get("SENTRY_DSN"):
+    import sentry_sdk
+
+    from forge.sentry import before_send as sentry_before_send
+
+    sentry_sdk.init(
+        dsn=os.environ["SENTRY_DSN"],
+        environment=os.environ.get("FORGE_ENVIRONMENT")
+        or os.environ.get("RAILWAY_ENVIRONMENT_NAME", "local"),
+        send_default_pii=False,  # FERPA: no learner PII in error reports
+        before_send=sentry_before_send,  # request bodies, auth headers, tokens
+        traces_sample_rate=float(os.environ.get("SENTRY_TRACES_SAMPLE_RATE", "0")),
+    )

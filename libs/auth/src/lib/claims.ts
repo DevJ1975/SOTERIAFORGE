@@ -1,13 +1,55 @@
-import { customClaims, CustomClaims } from '@forge/shared';
+import {
+  AUTHORING_ROLES,
+  type CustomClaims,
+  type Principal,
+  type Role,
+  customClaims,
+  tryParse,
+} from '@assurance/shared';
+
+/** Parse raw token claims into a validated CustomClaims, or null. */
+export function parseClaims(raw: unknown): CustomClaims | null {
+  const result = tryParse(customClaims, raw);
+  return result.ok ? result.value : null;
+}
+
+export function isSuperadmin(claims: CustomClaims | null | undefined): boolean {
+  return claims?.role === 'superadmin';
+}
+
+export function hasRole(claims: CustomClaims | null | undefined, ...roles: Role[]): boolean {
+  return !!claims && roles.includes(claims.role);
+}
+
+export function canAuthor(claims: CustomClaims | null | undefined): boolean {
+  return !!claims && AUTHORING_ROLES.includes(claims.role);
+}
 
 /**
- * Parses raw ID-token claims into the platform's {@link CustomClaims} shape.
- *
- * Pure and side-effect free so it can be unit-tested without the Firebase SDK.
- * Any parse failure (missing role, tenant-scoped role without a tenantId,
- * malformed input) yields `null`: the user stays signed in but unprivileged.
+ * Whether the principal may act within the given tenant. Superadmin may act
+ * anywhere; everyone else only within their own tenant claim.
  */
-export function parseClaims(tokenClaims: unknown): CustomClaims | null {
-  const parsed = customClaims.safeParse(tokenClaims);
-  return parsed.success ? parsed.data : null;
+export function canAccessTenant(
+  claims: CustomClaims | null | undefined,
+  tenantId: string,
+): boolean {
+  if (!claims) return false;
+  if (claims.role === 'superadmin') return true;
+  return claims.tenantId === tenantId;
+}
+
+export function hasEntitlement(
+  claims: CustomClaims | null | undefined,
+  productId: string,
+): boolean {
+  return !!claims?.entitlements?.includes(productId);
+}
+
+export function toPrincipal(
+  uid: string,
+  email: string | undefined,
+  displayName: string | undefined,
+  claims: CustomClaims,
+): Principal {
+  return { uid, email, displayName, claims };
 }

@@ -1,0 +1,5 @@
+# Soteria Assurance storefront — allow all crawlers.
+User-agent: *
+Allow: /
+
+Sitemap: https://soteriaforge.com/sitemap.xml

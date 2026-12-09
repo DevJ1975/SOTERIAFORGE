@@ -1,85 +1,97 @@
-# Soteria FORGE
+# Soteria Assurance
 
-Production-grade, multi-tenant LMS (B2B + B2C) built on Angular 20, Nx, Firebase, and PrimeNG,
-styled end to end with the Adobe Spectrum design system.
-See [ROADMAP.md](./ROADMAP.md) for the phased delivery plan.
+Production-grade, multi-tenant Learning Management System (LMS) for the Soteria
+training ecosystem. Delivers compliance and skills training via video,
+interactive quizzes, card-game learning, and gamification, with a per-tenant RAG
+AI tutor. Serves **B2B multi-tenant** (white-labeled, isolated tenants) and a
+public **course catalog** storefront with a request-access path.
+
+## Locked architecture decisions (Phase 0)
+
+| Decision                 | Choice                                                          |
+| ------------------------ | --------------------------------------------------------------- |
+| Multi-tenancy & identity | **Django** — shared schema, tenant-scoped rows, Postgres RLS    |
+| UI component library     | **PrimeNG** (wrapped by `@assurance/ui` design system)          |
+| App layout               | **Four separate apps** — learner, admin, superadmin, storefront |
+| Tenant routing           | **Subdomain** (`acme.soteriaforge.com`); catalog on the apex    |
+
+See [`docs/adr/0001-phase0-decisions.md`](docs/adr/0001-phase0-decisions.md).
+Deferred decisions (LRS, vector store, LLM provider, video platform) carry the
+spec's recommended defaults and are revisited in their phases.
+
+## Tech stack
+
+- **Frontend:** Angular 22 (standalone, signals, new control flow, `@defer`,
+  SSR for storefront), Nx monorepo, NgRx SignalStore, PrimeNG, PWA.
+- **Backend/data:** Django 6 + DRF on Railway, Postgres (+ pgvector),
+  S3-compatible bucket for media. See `backend/`.
+- **Standards:** SCORM 1.2/2004 (`scorm-again`), xAPI, cmi5, Open Badges 3.0.
+- **AI:** course tutor on Django (pgvector retrieval), per-tenant isolated sources.
+- **Interactive:** Rive, Phaser/PixiJS, Unity WebGL via cmi5.
+- **Hosting:** Railway (Angular apps, Django API, SCORM content origin, Postgres,
+  bucket); see `docs/railway-go-live-plan.md`. AWS (`infra/aws/`) is next.
 
 ## Workspace layout
 
-| Project               | Path                | Purpose                                                                   |
-| --------------------- | ------------------- | ------------------------------------------------------------------------- |
-| `learner`             | `apps/learner`      | B2B learner portal (tenant subdomains)                                    |
-| `admin`               | `apps/admin`        | Tenant admin: members, authoring, publishing                              |
-| `superadmin`          | `apps/superadmin`   | Platform ops: tenants, global library, B2C catalog                        |
-| `storefront`          | `apps/storefront`   | Public B2C storefront (Stripe)                                            |
-| `@forge/shared`       | `libs/shared`       | Zod schemas + platform constants (single source of truth for data shapes) |
-| `@forge/auth`         | `libs/auth`         | GCIP multi-tenant auth, guards, principal store                           |
-| `@forge/data-access`  | `libs/data-access`  | Typed, Zod-validated Firestore repositories                               |
-| `@forge/ui`           | `libs/ui`           | PrimeNG theme + shared shell/layout components                            |
-| `@forge/lms-core`     | `libs/lms-core`     | Course/enrollment/progress domain services                                |
-| `@forge/standards`    | `libs/standards`    | SCORM, cmi5, xAPI runtimes (framework-agnostic)                           |
-| `@forge/games`        | `libs/games`        | Safety Arcade: Hazard Hunter (Three.js + Phaser) and PERIL! (Phaser)      |
-| `@forge/gamification` | `libs/gamification` | XP, badges (Open Badges 3.0), leaderboards                                |
-| `@forge/payments`     | `libs/payments`     | Stripe checkout + entitlements (client side)                              |
-| `@forge/ai-tutor`     | `libs/ai-tutor`     | AI tutor UI + client                                                      |
+```
+apps/        learner · admin · superadmin · storefront (SSR)
+backend/     Django API (uv, pytest, ruff)
+libs/        ui · auth · lms-core · standards · gamification
+             ai-tutor · games · player · shared
+docs/        data model, index manifest, runbooks, Unity contract, ADRs
+```
+
+Path aliases: `@assurance/<lib>` (see `tsconfig.base.json`).
 
 ## Getting started
 
-```sh
-npm install
-npm run start:learner      # or start:admin / start:superadmin / start:storefront
+```bash
+npm install                 # installs with legacy-peer-deps (see .npmrc)
+npm run start:learner       # serve the learner PWA
+npm test                    # run all unit tests (Nx)
+npm run lint                # lint all projects
 ```
 
-Useful targets:
+The only frontend setting is `FORGE_API_BASE_URL` (the Django API's public URL),
+read at image build time by `scripts/forge-env.mjs`; see `.env.example`. Local builds use
+the committed `environment*.ts` files (`http://localhost:8000` in development).
+Backend settings live in `backend/.env.example`; secrets are never committed.
 
-```sh
-npm run lint               # lint all projects
-npm test                   # unit tests for all projects
-npm run build              # build all apps
-npx nx affected -t lint test build   # only what changed
-npm run emulators          # Firebase emulator suite (requires Java)
+## Run with Docker
+
+Build and start all four frontend apps:
+
+```bash
+docker compose up --build
 ```
 
-## Conventions
+Open the learner app at `http://localhost:8080`, admin at
+`http://localhost:8081`, superadmin at `http://localhost:8082`, and the
+server-rendered storefront at `http://localhost:8083`. The learner, admin, and
+superadmin apps are served by Nginx; the storefront runs on Node.js. Stop the
+containers with `docker compose down`.
 
-- **Data shapes** live in `@forge/shared` as Zod schemas. All Firestore I/O must go through
-  the converters in `@forge/data-access` — no raw `setDoc`/`getDoc` in apps.
-- **Security rules** (`firestore.rules`, `storage.rules`) are deny-by-default. Any PR that adds
-  a collection must open it up explicitly and ship rules unit tests in the same PR.
-- **Custom claims** (`role`, `tenantId`, `entitlements`) are written only by Cloud Functions.
-- **Module boundaries** are enforced by `@nx/enforce-module-boundaries` using `scope:`/`type:`
-  tags in each `project.json` (see `eslint.config.mjs` for the dependency matrix).
-- Formatting is Prettier via `npx nx format:write`; CI runs `format:check`.
-- **Design system**: Adobe Spectrum materials and components, skinned with the Soteria
-  Forge brand (Ember `#E8551F` / Charcoal `#1B1E23`, Oswald display + Barlow Semi Condensed
-  UI type). Tokens live in `libs/ui/src/lib/theme/spectrum.scss` (`--forge-*` aliases over
-  `--sf-*` brand globals); PrimeNG is themed via `ForgePreset`
-  (`libs/ui/src/lib/theme/forge-preset.ts`). Never hardcode colors — consume the tokens.
+The frontend environment (API URL, root domain) is compiled into each Angular app during
+the image build; setting container environment variables does not override it. Pass
+`--build-arg FORGE_API_BASE_URL=... --build-arg FORGE_ROOT_DOMAIN=...` to point a build
+elsewhere; without them the committed environment files are used. The API's local
+Postgres Compose stack remains in `backend/docker-compose.yml`.
+The storefront SSR host allowlist defaults to `localhost,127.0.0.1`; set
+`NG_ALLOWED_HOSTS` in the Compose environment to a comma-separated list of
+hostnames (for example, `soteriaforge.com,*.soteriaforge.com`) when using
+different domains.
 
-## Auth & emulators (Phase 1)
+## Build roadmap
 
-There is no real Firebase project yet — the apps run against the **emulator suite**
-(`npm run emulators`; requires Java). On `localhost` the apps auto-connect to the Auth
-(:9099) and Firestore (:8080) emulators with the demo project `soteria-forge-dev`; the
-login screen offers a create-account mode there (any email/password makes a test user).
-Tenancy is resolved from the subdomain (`acme.soteriaforge.com` → tenant `acme`), with a
-`?tenant=` query override for local development. Custom claims (`role`, `tenantId`,
-`entitlements`) are set only by the Cloud Functions in `apps/functions`
-(`setUserRole`, `inviteMember`, `provisionTenant`, plus a member-claims sync trigger).
+10 phases (0–9): Foundation → Multi-tenant core → Content & delivery →
+Standards engine → Quizzes & gamification → Interactive games → AI tutor →
+Public catalog → Unity contract → Hardening. Each ships as a tested vertical slice.
 
-Security rules tests run against the emulator:
+## Security model (summary)
 
-```sh
-npm run test:rules        # or: npx firebase emulators:exec --only firestore                           #     --project demo-rules-test "npx nx test data-access --testPathPattern=rules"
-```
-
-Note: the B2C collections live under the singleton document `/b2c/store`
-(`/b2c/store/catalog/{productId}`, `/b2c/store/customers/{uid}`).
-
-## Firebase
-
-`firebase.json` defines four hosting targets (one per app), the Cloud Functions codebase
-(deployed from `dist/apps/functions`), and the emulator suite.
-`.firebaserc` maps them to hosting sites of the active project — update the project ids
-when real Firebase projects are provisioned (dev/staging/prod planned; see ROADMAP.md
-Phase 8).
+- Tenant isolation enforced authoritatively by the Django API (tenant-scoped
+  querysets plus Postgres row-level security); client guards are a convenience layer.
+- Roles and tenant membership live in Postgres and change only through the API,
+  never the client.
+- AI retrieval is **hard-filtered by tenant** — no cross-tenant leakage.
+- WCAG 2.1 AA is a compliance-grade goal.

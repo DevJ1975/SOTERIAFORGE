@@ -1,0 +1,99 @@
+# Security scanning (SOC 2 CC7.1 / CC8.1, ISO 27001 A.8.8, A.8.28). Runs on every PR,
+# on pushes to the deploy branches, and weekly so new advisories against unchanged
+# code are caught. Container image scanning and SBOMs run in ci.yml's docker job,
+# where the images are already built.
+name: Security
+
+on:
+  push:
+    branches: [main, feat/angular-22-upgrade]
+  pull_request:
+  schedule:
+    - cron: '17 6 * * 1' # Mondays 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Static analysis. Results appear under Security > Code scanning.
+  codeql:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [python, javascript-typescript, actions]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+          queries: security-extended
+      - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4
+        with:
+          category: /language:${{ matrix.language }}
+
+  # Secrets in the full git history. Reviewed false positives live in .gitleaksignore.
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - name: gitleaks
+        run: |
+          docker run --rm -v "$PWD:/repo" \
+            zricethezav/gitleaks:v8.28.0@sha256:cdbb7c955abce02001a9f6c9f602fb195b7fadc1e812065883f695d1eeaba854 \
+            git /repo --redact --no-banner --gitleaks-ignore-path /repo/.gitleaksignore
+
+  python-deps:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+        with:
+          version: '0.12.23'
+      # Audits exactly what uv.lock installs in the image (no dev dependencies).
+      - name: pip-audit
+        run: |
+          uv export --frozen --no-dev --no-hashes --no-emit-project > requirements.audit.txt
+          uvx pip-audit==2.10.1 -r requirements.audit.txt --no-deps --disable-pip --progress-spinner off
+
+  node-deps:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+      # High/critical advisories in shipped (non-dev) packages fail, unless accepted with
+      # an expiry in .github/audit-allowlist.json. The full report is printed either way.
+      - name: npm audit
+        run: |
+          npm audit --omit=dev --package-lock-only || true
+          npm audit --omit=dev --package-lock-only --json > audit.json || true
+          node scripts/audit-gate.mjs audit.json
+
+  rust-deps:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: rust
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2
+        with:
+          tool: cargo-audit
+      - run: cargo audit

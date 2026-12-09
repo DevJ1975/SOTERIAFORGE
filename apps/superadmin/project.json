@@ -2,19 +2,19 @@
   "name": "superadmin",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "projectType": "application",
-  "prefix": "app",
   "sourceRoot": "apps/superadmin/src",
-  "tags": ["scope:app", "type:app"],
+  "tags": ["scope:superadmin", "type:app"],
   "targets": {
     "build": {
-      "executor": "@angular/build:application",
+      "executor": "@angular-devkit/build-angular:application",
       "outputs": ["{options.outputPath}"],
+      "defaultConfiguration": "production",
       "options": {
         "outputPath": "dist/apps/superadmin",
+        "index": "apps/superadmin/src/index.html",
         "browser": "apps/superadmin/src/main.ts",
         "polyfills": ["zone.js"],
         "tsConfig": "apps/superadmin/tsconfig.app.json",
-        "inlineStyleLanguage": "scss",
         "assets": [
           {
             "glob": "**/*",
@@ -22,39 +22,46 @@
           },
           {
             "glob": "**/*",
-            "input": "libs/ui/src/assets/brand",
-            "output": "brand"
+            "input": "libs/ui/src/assets/forge/logo",
+            "output": "assets/forge/logo"
           }
         ],
-        "styles": ["node_modules/primeicons/primeicons.css", "apps/superadmin/src/styles.scss"],
-        "budgets": [
-          {
-            "type": "initial",
-            "maximumWarning": "800kB",
-            "maximumError": "1.5MB"
-          },
-          {
-            "type": "anyComponentStyle",
-            "maximumWarning": "8kB",
-            "maximumError": "16kB"
-          }
-        ]
+        "styles": ["libs/ui/src/styles/forge/index.css", "apps/superadmin/src/styles.scss"],
+        "scripts": []
       },
       "configurations": {
         "production": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "1mb",
+              "maximumError": "3mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "4kb",
+              "maximumError": "10kb"
+            }
+          ],
           "outputHashing": "all"
         },
         "development": {
           "optimization": false,
           "extractLicenses": false,
-          "sourceMap": true
+          "sourceMap": true,
+          "fileReplacements": [
+            {
+              "replace": "apps/superadmin/src/environments/environment.ts",
+              "with": "apps/superadmin/src/environments/environment.development.ts"
+            }
+          ]
         }
-      },
-      "defaultConfiguration": "production"
+      }
     },
     "serve": {
+      "executor": "@angular-devkit/build-angular:dev-server",
+      "defaultConfiguration": "development",
       "continuous": true,
-      "executor": "@angular/build:dev-server",
       "configurations": {
         "production": {
           "buildTarget": "superadmin:build:production"
@@ -63,32 +70,8 @@
           "buildTarget": "superadmin:build:development"
         }
       },
-      "defaultConfiguration": "development"
-    },
-    "extract-i18n": {
-      "executor": "@angular/build:extract-i18n",
-      "options": {
-        "buildTarget": "superadmin:build"
-      }
-    },
-    "lint": {
-      "executor": "@nx/eslint:lint"
-    },
-    "test": {
-      "executor": "@nx/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
-      "options": {
-        "jestConfig": "apps/superadmin/jest.config.ts"
-      }
-    },
-    "serve-static": {
-      "continuous": true,
-      "executor": "@nx/web:file-server",
-      "options": {
-        "buildTarget": "superadmin:build",
-        "port": 4200,
-        "staticFilePath": "dist/apps/superadmin/browser",
-        "spa": true
+      "readyWhen": {
+        "signal": true
       }
     }
   }

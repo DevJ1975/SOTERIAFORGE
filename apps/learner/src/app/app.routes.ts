@@ -1,62 +1,162 @@
-import { Route } from '@angular/router';
-import { authGuard, ForgeLogin } from '@forge/auth';
-import { Home } from './home';
+import { Routes } from '@angular/router';
+import { authGuard, tenantGuard } from '@assurance/auth';
+import {
+  EmailCodeSignInComponent,
+  ForbiddenComponent,
+  ForgotPasswordComponent,
+  LoginComponent,
+  SecurityComponent,
+  SetPasswordComponent,
+} from '@assurance/auth-ui';
+import type { SfCrumb } from '@assurance/ui';
+import { environment } from '../environments/environment';
+import { dispatchLaunchGuard } from './pages/dispatch/dispatch-launch';
+import type { LessonComponent } from './pages/lesson/lesson.component';
 
-export const appRoutes: Route[] = [
-  { path: '', pathMatch: 'full', component: Home },
-  // Static import: @forge/auth is already in the initial bundle (shell button,
-  // guards, Firebase providers), so lazy-loading it would be a false economy
-  // and trips the lazy-vs-static module boundary lint rule.
-  { path: 'login', component: ForgeLogin },
+/**
+ * Route `data` keys read by the Forge shell in AppComponent:
+ *  - `crumbs`:  breadcrumb trail (last = current page)
+ *  - `sfShell`: 'none' renders without rail/top bar (auth pages);
+ *               'dark' switches to the Forge Engage dark variant.
+ */
+export interface ForgeRouteData {
+  crumbs?: readonly SfCrumb[];
+  sfShell?: 'none' | 'dark';
+}
+
+const crumb = (label: string): readonly SfCrumb[] => [{ label }];
+
+const placeholder = () =>
+  import('./pages/forge-placeholder.component').then((m) => m.ForgePlaceholderPageComponent);
+
+export const appRoutes: Routes = [
+  // The iPhone / iPad app signs in with a work email and an emailed code: there is no
+  // tenant subdomain to scope a password sign-in to. On the web, field employees
+  // without email sign in with a username and PIN.
+  {
+    path: 'login',
+    component: environment.native ? EmailCodeSignInComponent : LoginComponent,
+    data: { sfShell: 'none', pinSignIn: true },
+  },
+  { path: 'forgot-password', component: ForgotPasswordComponent, data: { sfShell: 'none' } },
+  { path: 'reset-password', component: SetPasswordComponent, data: { sfShell: 'none' } },
+  {
+    path: 'accept-invite',
+    component: SetPasswordComponent,
+    data: { mode: 'invite', sfShell: 'none' },
+  },
+  { path: 'forbidden', component: ForbiddenComponent, data: { sfShell: 'none' } },
+  {
+    path: 'security',
+    component: SecurityComponent,
+    canActivate: [authGuard],
+    data: { crumbs: crumb('Security') },
+  },
+  {
+    path: '',
+    pathMatch: 'full',
+    canActivate: [authGuard, tenantGuard],
+    data: { crumbs: crumb('Home') },
+    loadComponent: () => import('./pages/dashboard.component').then((m) => m.DashboardComponent),
+  },
   {
     path: 'courses',
-    pathMatch: 'full',
-    canActivate: [authGuard],
-    loadComponent: () => import('./features/catalog/catalog').then((m) => m.Catalog),
+    canActivate: [authGuard, tenantGuard],
+    data: { crumbs: crumb('Courses') },
+    loadComponent: () => import('./pages/courses.component').then((m) => m.CoursesComponent),
   },
   {
-    path: 'courses/:courseId',
-    canActivate: [authGuard],
-    loadComponent: () => import('./features/player/player').then((m) => m.Player),
-  },
-  {
-    path: 'my-learning',
-    canActivate: [authGuard],
-    loadComponent: () => import('./features/my-learning/my-learning').then((m) => m.MyLearning),
-  },
-  {
-    path: 'certificate/:courseId',
-    canActivate: [authGuard],
+    path: 'courses/:id',
+    canActivate: [authGuard, tenantGuard],
+    data: { crumbs: [{ label: 'Courses', link: '/courses' }, { label: 'Course' }] },
     loadComponent: () =>
-      import('./features/certificate/certificate-page').then((m) => m.CertificatePage),
+      import('./pages/course-detail.component').then((m) => m.CourseDetailComponent),
   },
   {
-    path: 'live-sessions',
-    pathMatch: 'full',
-    canActivate: [authGuard],
+    path: 'courses/:courseId/lessons/:lessonId',
+    canActivate: [authGuard, tenantGuard],
+    canDeactivate: [(component: LessonComponent) => component.canLeave()],
+    data: {
+      crumbs: [{ label: 'Courses', link: '/courses' }, { label: 'Course' }, { label: 'Lesson' }],
+    },
+    loadComponent: () => import('./pages/lesson/lesson.component').then((m) => m.LessonComponent),
+  },
+  {
+    path: 'engage',
+    canActivate: [authGuard, tenantGuard],
+    data: {
+      crumbs: crumb('Engage'),
+      sfShell: 'dark',
+    },
+    loadComponent: () => import('./pages/engage/engage.component').then((m) => m.EngageComponent),
+  },
+  {
+    path: 'profile',
+    canActivate: [authGuard, tenantGuard],
+    data: { crumbs: crumb('Profile') },
+    loadComponent: () => import('./pages/profile.component').then((m) => m.ProfileComponent),
+  },
+  {
+    path: 'progress',
+    canActivate: [authGuard, tenantGuard],
+    data: { crumbs: crumb('Progress') },
+    loadComponent: () => import('./pages/progress.component').then((m) => m.ProgressComponent),
+  },
+  {
+    // Supervisors: their team's required training, printable (apps/workforce).
+    path: 'my-team',
+    canActivate: [authGuard, tenantGuard],
+    data: { crumbs: crumb('My team') },
+    loadComponent: () => import('./pages/my-team.component').then((m) => m.MyTeamComponent),
+  },
+  {
+    // The Forge Arcade: simulator cabinets, the daily challenge and cross-tenant boards.
+    path: 'arcade',
+    canActivate: [authGuard, tenantGuard],
+    data: { crumbs: crumb('Arcade') },
+    loadComponent: () => import('./pages/arcade/arcade.component').then((m) => m.ArcadeComponent),
+  },
+  {
+    path: 'analytics',
+    canActivate: [authGuard, tenantGuard],
+    data: {
+      crumbs: crumb('Analytics'),
+      title: 'Analytics',
+      description: 'Your mastery by topic and time on task.',
+      phase: 'Planned',
+      icon: 'analytics',
+    },
+    loadComponent: placeholder,
+  },
+  {
+    path: 'history',
+    canActivate: [authGuard, tenantGuard],
+    data: {
+      crumbs: crumb('History'),
+      title: 'History',
+      description: 'Everything you have completed, with certificates and transcripts.',
+      phase: 'Planned',
+      icon: 'history',
+    },
+    loadComponent: placeholder,
+  },
+  // The leaderboard is crews-only and lives on My Progress (SFG-SPC-FRG-011); the old
+  // individual ranking is gone, so keep bookmarks and the bottom-nav link working.
+  { path: 'leaderboard', redirectTo: 'progress', pathMatch: 'full' },
+  {
+    path: 'tutor',
+    canActivate: [authGuard, tenantGuard],
+    data: { crumbs: crumb('Ask Forge') },
+    loadComponent: () => import('./pages/tutor.component').then((m) => m.TutorPageComponent),
+  },
+  {
+    // A course opened from another LMS (SCORM or cmi5 export). The launch guard runs
+    // first so cmi5 launch parameters survive the redirect to sign in.
+    path: 'dispatch/:id',
+    canActivate: [dispatchLaunchGuard, authGuard, tenantGuard],
+    data: { sfShell: 'none' },
     loadComponent: () =>
-      import('./features/live-sessions/live-sessions-page').then((m) => m.LiveSessionsPage),
-  },
-  {
-    path: 'live-sessions/:sessionId/join',
-    canActivate: [authGuard],
-    loadComponent: () =>
-      import('./features/live-sessions/join-session-page').then((m) => m.JoinSessionPage),
-  },
-  {
-    path: 'downloads',
-    canActivate: [authGuard],
-    loadComponent: () => import('./features/downloads/downloads').then((m) => m.Downloads),
-  },
-  {
-    path: 'games/hazard-hunter',
-    canActivate: [authGuard],
-    loadComponent: () => import('@forge/games').then((m) => m.HazardHuntComponent),
-  },
-  {
-    path: 'games/peril',
-    canActivate: [authGuard],
-    loadComponent: () => import('@forge/games').then((m) => m.PerilComponent),
+      import('./pages/dispatch/dispatch.component').then((m) => m.DispatchComponent),
   },
   { path: '**', redirectTo: '' },
 ];
