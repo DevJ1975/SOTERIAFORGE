@@ -6,21 +6,21 @@ going to `support@soteriaforge.online`.
 
 ## What Forge sends
 
-| Kind | When | Urgent* | Code |
-|---|---|---|---|
-| `invite` | A member or tenant admin is invited | yes | `accounts/emails.py` |
-| `password_reset` | "Forgot password" | yes | `accounts/emails.py` |
-| `sign_in_code` | Mobile app sign-in with a work email (6-digit code) | yes | `accounts/emails.py` |
-| `use_password` | Code asked for a staff account (they use a password) | yes | `accounts/emails.py` |
-| `pin_paused` | Many wrong PINs in a tenant: alert to each tenant admin | yes | `accounts/guard.py` |
-| `training_due` / `_overdue` / `_expiring` / `_expired` / `_refresher` | Training matrix reminders, to the employee and/or supervisor | no | `workforce/notify.py` |
-| `training_digest` | Monday overdue digest to tenant admins | no | `workforce/notify.py` |
-| `certificate` | A learner finishes a course (Certificate of Completion PDF attached) | no | `learning/progress.py` |
-| `seat_invite` | A company offers an academy learner a seat in a class | no | `programs/services.py` |
-| `purchase_ready` | A GoHighLevel purchase was provisioned | no | `crm/payments.py` |
-| `test` | `manage.py send_test_email` | yes | `mailer/management` |
+| Kind                                                                  | When                                                                 | Urgent\* | Code                   |
+| --------------------------------------------------------------------- | -------------------------------------------------------------------- | -------- | ---------------------- |
+| `invite`                                                              | A member or tenant admin is invited                                  | yes      | `accounts/emails.py`   |
+| `password_reset`                                                      | "Forgot password"                                                    | yes      | `accounts/emails.py`   |
+| `sign_in_code`                                                        | Mobile app sign-in with a work email (6-digit code)                  | yes      | `accounts/emails.py`   |
+| `use_password`                                                        | Code asked for a staff account (they use a password)                 | yes      | `accounts/emails.py`   |
+| `pin_paused`                                                          | Many wrong PINs in a tenant: alert to each tenant admin              | yes      | `accounts/guard.py`    |
+| `training_due` / `_overdue` / `_expiring` / `_expired` / `_refresher` | Training matrix reminders, to the employee and/or supervisor         | no       | `workforce/notify.py`  |
+| `training_digest`                                                     | Monday overdue digest to tenant admins                               | no       | `workforce/notify.py`  |
+| `certificate`                                                         | A learner finishes a course (Certificate of Completion PDF attached) | no       | `learning/progress.py` |
+| `seat_invite`                                                         | A company offers an academy learner a seat in a class                | no       | `programs/services.py` |
+| `purchase_ready`                                                      | A GoHighLevel purchase was provisioned                               | no       | `crm/payments.py`      |
+| `test`                                                                | `manage.py send_test_email`                                          | yes      | `mailer/management`    |
 
-*Urgent mail may use the last `FORGE_EMAIL_URGENT_RESERVE` sends of the hour, so a
+\*Urgent mail may use the last `FORGE_EMAIL_URGENT_RESERVE` sends of the hour, so a
 password reset still goes out when reminders have used up most of the limit.
 
 Wording is in `mailer/content.py`; the layout (HTML + plain text) is
@@ -61,11 +61,11 @@ when `FORGE_DJANGO_ADMIN_ENABLED` is on): "Outgoing email". Bodies are never sho
 
 ## Cron jobs
 
-| Command | How often |
-|---|---|
-| `python manage.py send_queued_email` | every minute |
-| `python manage.py process_email_bounces` | every 15 minutes |
-| `python manage.py purge_expired` | daily (already scheduled) |
+| Command                                  | How often                 |
+| ---------------------------------------- | ------------------------- |
+| `python manage.py send_queued_email`     | every minute              |
+| `python manage.py process_email_bounces` | every 15 minutes          |
+| `python manage.py purge_expired`         | daily (already scheduled) |
 
 On the VPS these go in `deploy/vps/jobs.sh`. On Railway, add a cron service with the
 API image.
@@ -87,11 +87,11 @@ or `soteriaforge.online`), put back `mx1.improvmx.com` (priority 10) and
 Bluehost Portal > Domains > soteriaforge.online > DNS. The full list with copy-ready
 values is in the project file `go-live/email-dns-records.md`. In short:
 
-| Type | Host | Value |
-|---|---|---|
-| TXT (edit the existing SPF) | `@` | `v=spf1 include:spf.improvmx.com include:spf.titan.email ~all` |
-| TXT (DKIM) | as shown by Bluehost, ends in `._domainkey` | as shown by Bluehost (`v=DKIM1; k=rsa; p=...`) |
-| TXT (DMARC) | `_dmarc` | `v=DMARC1; p=none; rua=mailto:admin@soteriaforge.online; fo=1` |
+| Type                        | Host                                        | Value                                                          |
+| --------------------------- | ------------------------------------------- | -------------------------------------------------------------- |
+| TXT (edit the existing SPF) | `@`                                         | `v=spf1 include:spf.improvmx.com include:spf.titan.email ~all` |
+| TXT (DKIM)                  | as shown by Bluehost, ends in `._domainkey` | as shown by Bluehost (`v=DKIM1; k=rsa; p=...`)                 |
+| TXT (DMARC)                 | `_dmarc`                                    | `v=DMARC1; p=none; rua=mailto:admin@soteriaforge.online; fo=1` |
 
 - There must be **only one** SPF record. Edit the existing ImprovMX one, don't add a
   second. With **cPanel email** instead of Professional Email, use the `include:` that
