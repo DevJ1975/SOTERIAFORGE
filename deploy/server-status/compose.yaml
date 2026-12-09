@@ -1,0 +1,65 @@
+# Forge Server Status for the VPS (deploy as a Docker Compose resource in Coolify).
+#
+# Two small containers:
+#   socket-proxy  lets status read container info and nothing else (GET only, no exec,
+#                 no images, no volumes, no secrets). It is on an internal network.
+#   status        the MCP server. Coolify's proxy gives it HTTPS on STATUS_DOMAIN.
+#
+# Set these in Coolify's Environment Variables (never commit them):
+#   STATUS_TOKEN   openssl rand -hex 32   (part of the connector URL, treat like a password)
+#   STATUS_CHECKS  e.g. API=https://api.forge.trainovate.ai/health;App=https://app.forge.trainovate.ai/
+#   ALLOW_CIDRS    defaults to Anthropic's outbound ranges; set empty only for testing
+services:
+  socket-proxy:
+    image: tecnativa/docker-socket-proxy:3.4
+    restart: unless-stopped
+    environment:
+      CONTAINERS: 1
+      POST: 0
+      INFO: 0
+      IMAGES: 0
+      NETWORKS: 0
+      VOLUMES: 0
+      EXEC: 0
+      SECRETS: 0
+      SERVICES: 0
+      TASKS: 0
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks: [internal]
+    mem_limit: 48m
+    cpus: 0.25
+    read_only: true
+    tmpfs: [/run, /tmp, /var/lib/haproxy]
+
+  status:
+    build: .
+    restart: unless-stopped
+    depends_on: [socket-proxy]
+    environment:
+      STATUS_TOKEN: ${STATUS_TOKEN:?set STATUS_TOKEN}
+      STATUS_CHECKS: ${STATUS_CHECKS:-}
+      # Anthropic outbound ranges (platform.claude.com/docs/en/api/ip-addresses). Set to "" to test from elsewhere.
+      ALLOW_CIDRS: ${ALLOW_CIDRS-160.79.104.0/21 153.61.208.0/20}
+      SERVER_LABEL: ${SERVER_LABEL:-Forge VPS}
+      SERVER_PLAN: ${SERVER_PLAN:-NVMe 8 · 4 vCPU · 8 GB · 200 GB}
+      DOCKER_URL: http://socket-proxy:2375
+      HOST_PROC: /host/proc
+      HOST_ROOT: /hostfs
+      DISK_PATH: /hostfs/etc/os-release
+      SAMPLE_SECONDS: 10
+      SLOW_SECONDS: 30
+    volumes:
+      - /proc:/host/proc:ro
+      - /etc/os-release:/hostfs/etc/os-release:ro
+    networks: [internal, default]
+    expose: ["8080"]
+    mem_limit: 64m
+    cpus: 0.25
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+
+networks:
+  internal:
+    internal: true
