@@ -85,7 +85,6 @@ def fake_zoom(settings, monkeypatch):
     settings.ZOOM_SDK_CLIENT_ID = SDK_ID
     settings.ZOOM_SDK_CLIENT_SECRET = SDK_SECRET
     settings.ZOOM_HOST_USER = "host@example.com"
-    settings.ZOOM_HOST_USERS = []
     # LiveKit is deliberately not configured: Zoom mode must never need it.
     settings.LIVEKIT_URL = settings.LIVEKIT_API_KEY = settings.LIVEKIT_API_SECRET = ""
     fake = FakeZoom()
@@ -298,52 +297,6 @@ def test_a_second_start_is_refused_before_a_meeting_is_made(klass, fake_zoom):
     assert len(fake_zoom.calls("create")) == 1
 
 
-def second_room(klass):
-    room = klass["room"]
-    return Classroom.objects.create(
-        tenant=room.tenant, created_by=room.created_by, title="Room 2", cohort=room.cohort
-    )
-
-
-def test_with_one_host_a_second_class_waits_instead_of_ending_the_first(klass, fake_zoom):
-    assert start(klass).status_code == 201
-    other = second_room(klass)
-    reply = as_("teacher").post(f"{API}/classrooms/{other.pk}/sessions", {}, format="json")
-    assert reply.status_code == 409
-    assert "Zoom host" in reply.json()["detail"]
-    assert len(fake_zoom.calls("create")) == 1  # no meeting that would end the first
-
-
-def test_several_hosts_let_classes_run_at_once(klass, fake_zoom, settings):
-    settings.ZOOM_HOST_USERS = ["classes1@example.com", "classes2@example.com"]
-    first = start(klass).json()["id"]
-    other = second_room(klass)
-    second = as_("teacher").post(f"{API}/classrooms/{other.pk}/sessions", {}, format="json")
-    assert second.status_code == 201, second.content
-    paths = [r.url.path for r in fake_zoom.calls("create")]
-    assert paths == [
-        "/v2/users/classes1@example.com/meetings",
-        "/v2/users/classes2@example.com/meetings",
-    ]
-    sessions_ = {str(s.pk): s.zoom_host_user for s in Session.objects.all()}
-    assert sessions_[first] == "classes1@example.com"
-    # The instructor's ZAK comes from the session's own host.
-    zoom_payload(second.json()["id"], "teacher")
-    assert fake_zoom.calls("zak")[-1].url.path == "/v2/users/classes2@example.com/token"
-    # A third class finds both busy; ending one frees its host.
-    third_room = Classroom.objects.create(
-        tenant=other.tenant, created_by=other.created_by, title="Room 3", cohort=other.cohort
-    )
-
-    def third():
-        return as_("teacher").post(f"{API}/classrooms/{third_room.pk}/sessions", {}, format="json")
-
-    assert third().status_code == 409
-    assert as_("teacher").post(f"{API}/sessions/{first}/end").status_code == 200
-    assert third().status_code == 201
-    assert fake_zoom.calls("create")[-1].url.path == "/v2/users/classes1@example.com/meetings"
-
-
 def test_the_instructor_who_started_it_joins_as_host_with_the_zak(klass, fake_zoom):
     sid = start(klass).json()["id"]
     session = Session.objects.get(pk=sid)
@@ -439,37 +392,3 @@ def test_livekit_sessions_have_no_zoom_payload(klass, settings, monkeypatch):
     assert Session.objects.get(pk=state["id"]).zoom_meeting_number == ""
     settings.ENGAGE_VIDEO_PROVIDER = "zoom"
     assert zoom_payload(state["id"], "ann").status_code == 404
-
-
-# --- zoom_check --------------------------------------------------------------
-def test_zoom_check_passes_and_creates_no_meeting(fake_zoom, settings):
-    from io import StringIO
-
-    from django.core.management import call_command
-
-    settings.ZOOM_HOST_USERS = ["classes1@example.com", "classes2@example.com"]
-    out = StringIO()
-    call_command("zoom_check", stdout=out)
-    text = out.getvalue()
-    assert "Zoom is ready" in text and "up to 2 Zoom class(es)" in text
-    assert not fake_zoom.calls("create")
-    assert len(fake_zoom.calls("zak")) == 2
-    assert "s2s-secret" not in text and SDK_SECRET not in text
-
-
-def test_zoom_check_names_missing_variables_only(fake_zoom, settings):
-    from django.core.management import call_command
-    from django.core.management.base import CommandError
-
-    settings.ZOOM_SDK_CLIENT_SECRET = ""
-    with pytest.raises(CommandError, match="ZOOM_SDK_CLIENT_SECRET"):
-        call_command("zoom_check")
-
-
-def test_zoom_check_fails_for_a_host_zoom_refuses(fake_zoom):
-    from django.core.management import call_command
-    from django.core.management.base import CommandError
-
-    fake_zoom.fail["zak"] = 404
-    with pytest.raises(CommandError, match="host user"):
-        call_command("zoom_check")

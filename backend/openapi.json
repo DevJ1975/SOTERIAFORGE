@@ -1450,25 +1450,6 @@
                 "tags": [
                     "auth"
                 ],
-                "requestBody": {
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/SessionsRevokeRequest"
-                            }
-                        },
-                        "application/x-www-form-urlencoded": {
-                            "schema": {
-                                "$ref": "#/components/schemas/SessionsRevokeRequest"
-                            }
-                        },
-                        "multipart/form-data": {
-                            "schema": {
-                                "$ref": "#/components/schemas/SessionsRevokeRequest"
-                            }
-                        }
-                    }
-                },
                 "security": [
                     {
                         "accessToken": []
@@ -15631,14 +15612,6 @@
                     "password": {
                         "type": "string",
                         "minLength": 1
-                    },
-                    "client": {
-                        "allOf": [
-                            {
-                                "$ref": "#/components/schemas/ClientEnum"
-                            }
-                        ],
-                        "default": "web"
                     }
                 },
                 "required": [
@@ -17792,19 +17765,6 @@
                 ],
                 "type": "string",
                 "description": "* `live` - live\n* `ended` - ended"
-            },
-            "SessionsRevokeRequest": {
-                "type": "object",
-                "properties": {
-                    "client": {
-                        "allOf": [
-                            {
-                                "$ref": "#/components/schemas/ClientEnum"
-                            }
-                        ],
-                        "default": "web"
-                    }
-                }
             },
             "SettingsRequest": {
                 "type": "object",

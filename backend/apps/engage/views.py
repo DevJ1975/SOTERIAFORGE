@@ -15,7 +15,6 @@ from apps.accounts.permissions import TENANT_STAFF, HasTenantRole, IsActiveMembe
 from apps.audit.models import record
 from apps.gamification.awards import award_xp
 from apps.gamification.models import Cohort, CrewMembership, XpSource
-from apps.tenants import rls
 
 from . import media, sessions, zoom
 from .media import join_credentials
@@ -175,17 +174,6 @@ def state_of(request, session: Session) -> ApiResponse:
     return private(sessions.state(session, request.user))
 
 
-def zoom_hosts_in_use() -> set[str]:
-    """Zoom host users with a live class in any tenant (the Zoom account is shared)."""
-    with rls.bypass():
-        rows = (
-            Session.objects.filter(status=Session.Status.LIVE)
-            .exclude(zoom_meeting_number="")
-            .values_list("zoom_host_user", flat=True)
-        )
-        return {(user or settings.ZOOM_HOST_USER).lower() for user in rows}
-
-
 class SessionStartView(HostView):
     """Start a live session in a classroom. One at a time per classroom."""
 
@@ -197,12 +185,10 @@ class SessionStartView(HostView):
         data = body.validated_data
         title = data.get("title") or room.title
         meeting = None
-        host_user = ""
         if zoom.enabled():
             if live_session(room):
                 raise Conflict("A session is already live in this classroom.")
-            host_user = zoom.free_host(zoom_hosts_in_use())
-            meeting = zoom.create_meeting(title, host_user)
+            meeting = zoom.create_meeting(title)
         try:
             with transaction.atomic():
                 session = Session.objects.create(
@@ -216,7 +202,6 @@ class SessionStartView(HostView):
                     zoom_meeting_number=meeting["number"] if meeting else "",
                     zoom_passcode=meeting["passcode"] if meeting else "",
                     zoom_join_url=meeting["join_url"] if meeting else "",
-                    zoom_host_user=host_user if meeting else "",
                 )
                 record(
                     action="engage.session.started",
@@ -605,5 +590,5 @@ class ZoomJoinView(APIView):
             "role": role,
         }
         if host:
-            payload["zak"] = zoom.host_zak(session.zoom_host_user or None)
+            payload["zak"] = zoom.host_zak()
         return private(payload)
