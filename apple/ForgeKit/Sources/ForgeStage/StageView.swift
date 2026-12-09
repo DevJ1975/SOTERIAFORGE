@@ -178,9 +178,9 @@ public struct StageView: View {
     private var cameraAnimation: Animation? {
         if reduceMotion { return nil }
         switch plan.move {
-        case .cut: nil
-        case .drift: .easeInOut(duration: 4)
-        case .glide: .easeInOut(duration: 1.2)
+        case .cut: return nil
+        case .drift: return .easeInOut(duration: 4)
+        case .glide: return .easeInOut(duration: 1.2)
         }
     }
 
