@@ -10,6 +10,10 @@ x-backend: &backend
   env_file: .env
   restart: unless-stopped
   networks: [internal]
+  # Media lives on this server's disk behind an S3-compatible gateway (files service).
+  # The app reaches it by its public https name, which resolves to this box.
+  extra_hosts:
+    - files.${ROOT_DOMAIN}:host-gateway
   depends_on:
     db:
       condition: service_healthy
@@ -19,6 +23,11 @@ x-backend-env: &backend-env
   DB_APP_USER: forge_app
   DJANGO_DEBUG: 'false'
   FORGE_ROOT_DOMAIN: ${ROOT_DOMAIN:?}
+  STANDARDS_S3_ENDPOINT: https://files.${ROOT_DOMAIN}
+  STANDARDS_S3_BUCKET: forge-media
+  STANDARDS_S3_REGION: us-east-1
+  STANDARDS_S3_ACCESS_KEY: ${FILES_ACCESS_KEY:?}
+  STANDARDS_S3_SECRET_KEY: ${FILES_SECRET_KEY:?}
 
 services:
   db:
@@ -35,6 +44,31 @@ services:
       test: ['CMD-SHELL', 'pg_isready -U forge']
       interval: 5s
       retries: 30
+
+  # S3-compatible gateway over plain folders on this disk (/srv/forge-files/<bucket>/...).
+  # Uploads and SCORM packages are ordinary files there, so they back up with rsync/tar.
+  files:
+    image: versity/versitygw:v1.12.0
+    restart: unless-stopped
+    command:
+      - --access
+      - ${FILES_ACCESS_KEY:?}
+      - --secret
+      - ${FILES_SECRET_KEY:?}
+      - --port
+      - ':7070'
+      - posix
+      - /data
+    volumes: ['/srv/forge-files:/data']
+    networks: [coolify]
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=coolify
+      - traefik.http.routers.forge-files.rule=Host(`files.${ROOT_DOMAIN}`)
+      - traefik.http.routers.forge-files.priority=100
+      - traefik.http.routers.forge-files.entrypoints=https
+      - traefik.http.routers.forge-files.tls.certresolver=letsencrypt
+      - traefik.http.services.forge-files.loadbalancer.server.port=7070
 
   api:
     <<: *backend

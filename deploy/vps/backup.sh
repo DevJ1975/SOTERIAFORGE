@@ -11,6 +11,9 @@ FILE="$DIR/forge-$(date -u +%Y%m%dT%H%MZ).dump"
 docker compose exec -T db pg_dump -U forge -Fc forge > "$FILE"
 echo "[backup] $(date -u +%FT%TZ) wrote $FILE ($(du -h "$FILE" | cut -f1))"
 find "$DIR" -name 'forge-*.dump' -mtime +7 -delete
+# Media files: one rolling copy (rsync only copies what changed).
+mkdir -p "$DIR/files" && rsync -a --delete /srv/forge-files/ "$DIR/files/"
+echo "[backup] media synced to $DIR/files"
 if [ -n "$BACKUP_REMOTE" ]; then
   rclone copy "$FILE" "$BACKUP_REMOTE/" && echo "[backup] copied to $BACKUP_REMOTE"
   rclone delete --min-age 30d "$BACKUP_REMOTE/" || true

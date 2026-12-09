@@ -7,6 +7,7 @@ no GitHub Actions, no registry.
 
 | Piece | Where |
 | --- | --- |
+| Media files | `files` service (S3-compatible gateway, versitygw) at `https://files.<root>`, data in `/srv/forge-files` on this disk |
 | Postgres 17 + pgvector | `db` service, volume `forge_pgdata` (not exposed to the internet) |
 | API | `api` service, `https://api.<root>`; migrates and refreshes `forge_app` on start |
 | SCORM content origin | `content` service, `https://$CONTENT_HOST` |

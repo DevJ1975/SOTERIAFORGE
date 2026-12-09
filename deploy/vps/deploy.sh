@@ -27,6 +27,9 @@ fill() { # fill KEY with a generated value if it is empty
 fill POSTGRES_PASSWORD "$(openssl rand -hex 24)"
 fill DB_APP_PASSWORD "$(openssl rand -hex 24)"
 fill DJANGO_SECRET_KEY "$(openssl rand -hex 48)"
+fill FILES_ACCESS_KEY "forge$(openssl rand -hex 8)"
+fill FILES_SECRET_KEY "$(openssl rand -hex 24)"
+mkdir -p /srv/forge-files/forge-media
 fill FORGE_FIELD_ENCRYPTION_KEY "$(openssl rand 32 | base64 | tr "+/" "-_")"
 
 cd deploy/vps
