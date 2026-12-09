@@ -91,7 +91,9 @@ targets:
       path: iOS/Info.plist
       properties:
         CFBundleDisplayName: Forge Immersive
-        UILaunchScreen: {}
+        # Plain charcoal launch screen; the Trainovations intro (Shared/Intro) plays over it.
+        UILaunchScreen:
+          UIColorName: LaunchBackground
         ITSAppUsesNonExemptEncryption: false
         LSApplicationCategoryType: public.app-category.education
         NSCameraUsageDescription: Scan the join code on the big screen to join your class.
