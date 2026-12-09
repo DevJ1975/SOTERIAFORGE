@@ -53,11 +53,11 @@ services:
       - /proc:/host/proc:ro
       - /etc/os-release:/hostfs/etc/os-release:ro
     networks: [internal, default]
-    expose: ["8080"]
+    expose: ['8080']
     mem_limit: 64m
     cpus: 0.25
     read_only: true
-    security_opt: ["no-new-privileges:true"]
+    security_opt: ['no-new-privileges:true']
     cap_drop: [ALL]
 
 networks:
