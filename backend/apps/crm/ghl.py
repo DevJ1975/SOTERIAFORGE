@@ -142,3 +142,19 @@ class Client:
             f"/payments/orders/{order_id}",
             params={"altId": self.location, "altType": "location"},
         )
+
+    def list_invoices(self, *, status: str, start: str, offset: int = 0, limit: int = 100):
+        """One page of the location's invoices with this status issued since `start`."""
+        data = self._call(
+            "GET",
+            "/invoices/",
+            params={
+                "altId": self.location,
+                "altType": "location",
+                "status": status,
+                "startAt": start,
+                "offset": offset,
+                "limit": limit,
+            },
+        )
+        return data.get("invoices") or [], int(data.get("total") or 0)

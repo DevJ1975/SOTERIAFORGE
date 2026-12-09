@@ -207,6 +207,25 @@ class FakeGhl:
 
     def __init__(self):
         self.paid, self.refunded, self.details = [], [], {}
+        self.invoices = {"paid": [], "refunded": [], "void": []}
+
+    def add_invoice(self, invoice_id, price_id="price-seat", qty=1, status="paid"):
+        self.invoices[status].append(
+            {
+                "_id": invoice_id,
+                "amountPaid": 497 * qty,
+                "contactDetails": {
+                    "email": "ops@acme.example",
+                    "name": "Avery Ops",
+                    "companyName": "Acme",
+                },
+                "invoiceItems": [{"priceId": price_id, "qty": qty, "name": "Seat"}],
+            }
+        )
+
+    def list_invoices(self, *, status, start, offset=0, limit=100):
+        rows = self.invoices.get(status, [])
+        return rows[offset : offset + limit], len(rows)
 
     def add(self, order_id, price_id="price-seat", email="sam@example.com", qty=1):
         self.paid.append({"_id": order_id})
@@ -270,3 +289,24 @@ def test_order_sync_ignores_refunds_it_never_granted(seat_price):
     ghl.refunded.append({"_id": "ord-elsewhere"})
     assert order_sync.sync(ghl)["revoked"] == 0
     assert not GhlPayment.objects.exists()
+
+
+def test_a_paid_invoice_seats_the_company_and_a_refund_takes_it_back(team_price):
+    from apps.crm import order_sync
+
+    ghl = FakeGhl()
+    ghl.add_invoice("inv-1", price_id="price-team")
+    # GHL also records an order for the paid invoice; it must not count twice.
+    ghl.paid.append({"_id": "ord-from-inv", "sourceType": "invoice"})
+    assert order_sync.sync(ghl)["applied"] == 1
+    payment = GhlPayment.objects.get()
+    assert payment.order_id == "invoice:inv-1"
+    assert payment.amount_cents == 49700
+    registration = Registration.objects.get()
+    assert registration.company_name == "Acme"
+    assert registration.seats == 3
+    assert order_sync.sync(ghl)["applied"] == 0
+
+    ghl.invoices["refunded"].append({"_id": "inv-1"})
+    assert order_sync.sync(ghl)["revoked"] == 1
+    assert Registration.objects.get().status == "cancelled"

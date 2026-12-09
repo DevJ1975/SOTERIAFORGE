@@ -35,8 +35,8 @@ class FakeGhl:
 
     def request(self, method, url, json=None, headers=None, **kwargs):
         path = url.removeprefix("https://ghl.test")
-        if path.startswith("/payments/"):  # the order pull has its own tests
-            return FakeResponse(200, {"data": [], "totalCount": 0})
+        if path.startswith(("/payments/", "/invoices/")):  # the pull has its own tests
+            return FakeResponse(200, {"data": [], "totalCount": 0, "invoices": [], "total": 0})
         self.calls.append((method, path, json, headers))
         if self.fail_with:
             return FakeResponse(self.fail_with)

@@ -80,10 +80,17 @@ any company sign-up. A `--course` price enrolls the buyer in that course.
 **2. Turn on the order pull (recommended, no GHL workflow needed).** Put the sub-account's
 Private Integration Token in `GHL_TOKEN` and its id in `GHL_LOCATION_ID` on the API
 service (the crm-worker cron inherits them). The token needs the
-`payments/orders.readonly` scope as well as the contact ones. Every 5 minutes the
-crm-worker lists orders paid or refunded in the last 30 days and applies the new ones
+`payments/orders.readonly` and `invoices.readonly` scopes as well as the contact ones.
+Every 5 minutes the crm-worker lists orders and invoices paid, refunded or voided in the
+last 30 days and applies the new ones
 (`apps/crm/order_sync.py`). This works even with `GHL_ENABLED` off; that switch only
 controls the contact sync. The worker log shows `Order sync: applied N, unmatched N, ...`.
+
+**Invoices.** For a company paying by invoice, create the GHL invoice with a mapped
+price as a line item (or start from the "Soteria Forge" invoice templates). When the
+invoice is paid, the buyer on the invoice gets the seats like a checkout purchase; a
+refunded or voided invoice takes them back. An order GHL records for the paid invoice is
+skipped, so it never counts twice.
 
 **Optional: instant webhook.** For access within seconds instead of within 5 minutes,
 also put a long random value in `GHL_WEBHOOK_SECRET` and build two GHL workflows
