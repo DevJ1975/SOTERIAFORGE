@@ -12,6 +12,7 @@ final class PresenterModel {
     var classrooms: [Classroom] = []
     var lessons: [LiveLesson] = []
     var boards: [HazardBoardSummary] = []
+    var gameSets: [GameSetSummary] = []
     var session: LiveSession?
     var error: String?
     var busy = false
@@ -38,6 +39,12 @@ final class PresenterModel {
         return board
     }
 
+    /// The crew game being played, if any. It takes the big screen while it runs.
+    var game: CrewGameState? {
+        guard let game = session?.state?.game, game.isPlaying else { return nil }
+        return game
+    }
+
     /// The results the big screen shows now, if any.
     var bigScreenResults: BeatResults? {
         guard let results = session?.results, let plan = session?.plan else { return nil }
@@ -57,6 +64,7 @@ final class PresenterModel {
             classrooms = try await rooms
             lessons = try await decks
             boards = try await games
+            gameSets = (try? await api.gameSets()) ?? []
             error = nil
         } catch {
             self.error = error.localizedDescription

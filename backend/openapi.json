@@ -3827,6 +3827,196 @@
                 }
             }
         },
+        "/api/engage/games/sets": {
+            "get": {
+                "operationId": "engage_games_sets_list",
+                "description": "The tenant's crew game sets.",
+                "tags": [
+                    "engage"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/GameSet"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "post": {
+                "operationId": "engage_games_sets_create",
+                "description": "The tenant's crew game sets.",
+                "tags": [
+                    "engage"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/GameSetRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/GameSetRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/GameSetRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/GameSet"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/engage/games/sets/{set_id}": {
+            "get": {
+                "operationId": "engage_games_sets_retrieve",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "set_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "engage"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/GameSet"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "put": {
+                "operationId": "engage_games_sets_update",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "set_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "engage"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/GameSetRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/GameSetRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/GameSetRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/GameSet"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "engage_games_sets_destroy",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "set_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "engage"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
         "/api/engage/join": {
             "post": {
                 "operationId": "engage_join_create",
@@ -4463,6 +4653,246 @@
                             "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/EventsTicket"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/engage/sessions/{session_id}/game": {
+            "post": {
+                "operationId": "engage_sessions_game_create",
+                "description": "Start a crew game from a game set, or a Hazard Board as Tug-of-War.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "session_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "engage"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CrewGameStartRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CrewGameStartRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CrewGameStartRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SessionState"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/engage/sessions/{session_id}/game/finish": {
+            "post": {
+                "operationId": "engage_sessions_game_finish_create",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "session_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "engage"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SessionState"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/engage/sessions/{session_id}/game/move": {
+            "post": {
+                "operationId": "engage_sessions_game_move_create",
+                "description": "Answer the open round, or mark a bingo square. The first move in a slot stands.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "session_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "engage"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CrewGameMoveRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CrewGameMoveRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CrewGameMoveRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SessionState"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/engage/sessions/{session_id}/game/next": {
+            "post": {
+                "operationId": "engage_sessions_game_next_create",
+                "description": "Open the next round (Hazard Bingo: call the next hazard).",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "session_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "engage"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CrewGameRoundRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CrewGameRoundRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CrewGameRoundRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SessionState"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/engage/sessions/{session_id}/game/reveal": {
+            "post": {
+                "operationId": "engage_sessions_game_reveal_create",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "session_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "engage"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SessionState"
                                 }
                             }
                         },
@@ -13514,6 +13944,46 @@
                     "scoring"
                 ]
             },
+            "CrewGameMoveRequest": {
+                "type": "object",
+                "properties": {
+                    "optionId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 8
+                    },
+                    "cell": {
+                        "type": "integer",
+                        "maximum": 24,
+                        "minimum": 0
+                    }
+                }
+            },
+            "CrewGameRoundRequest": {
+                "type": "object",
+                "properties": {
+                    "seconds": {
+                        "type": "integer",
+                        "maximum": 120,
+                        "minimum": 5,
+                        "default": 20
+                    }
+                }
+            },
+            "CrewGameStartRequest": {
+                "type": "object",
+                "properties": {
+                    "gameSetId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "boardId": {
+                        "type": "string",
+                        "format": "uuid",
+                        "description": "Play a Hazard Board's clues as Tug-of-War."
+                    }
+                }
+            },
             "CrewMembersRequest": {
                 "type": "object",
                 "properties": {
@@ -14384,6 +14854,77 @@
                     }
                 },
                 "required": [
+                    "title"
+                ]
+            },
+            "GameSet": {
+                "type": "object",
+                "description": "A crew game's content. `spec` by kind (see docs/forge-immersive.md, Crew games):\nhazard_bingo `{items: [{id, text}], size}`, two_safe_one_not `{rounds: [{prompt,\nstatements: [3], unsafeIndex, explain}]}`, tug_of_war `{questions: [{prompt,\noptions, correctIndex}], pullToWin}`.",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "readOnly": true
+                    },
+                    "kind": {
+                        "$ref": "#/components/schemas/GameSetKindEnum"
+                    },
+                    "title": {
+                        "type": "string",
+                        "maxLength": 200
+                    },
+                    "spec": {
+                        "type": "object",
+                        "additionalProperties": {}
+                    },
+                    "rounds": {
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "updatedAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "readOnly": true
+                    }
+                },
+                "required": [
+                    "id",
+                    "kind",
+                    "rounds",
+                    "spec",
+                    "title",
+                    "updatedAt"
+                ]
+            },
+            "GameSetKindEnum": {
+                "enum": [
+                    "hazard_bingo",
+                    "two_safe_one_not",
+                    "tug_of_war"
+                ],
+                "type": "string",
+                "description": "* `hazard_bingo` - hazard_bingo\n* `two_safe_one_not` - two_safe_one_not\n* `tug_of_war` - tug_of_war"
+            },
+            "GameSetRequest": {
+                "type": "object",
+                "description": "A crew game's content. `spec` by kind (see docs/forge-immersive.md, Crew games):\nhazard_bingo `{items: [{id, text}], size}`, two_safe_one_not `{rounds: [{prompt,\nstatements: [3], unsafeIndex, explain}]}`, tug_of_war `{questions: [{prompt,\noptions, correctIndex}], pullToWin}`.",
+                "properties": {
+                    "kind": {
+                        "$ref": "#/components/schemas/GameSetKindEnum"
+                    },
+                    "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                    },
+                    "spec": {
+                        "type": "object",
+                        "additionalProperties": {}
+                    }
+                },
+                "required": [
+                    "kind",
+                    "spec",
                     "title"
                 ]
             },
@@ -18708,6 +19249,11 @@
                         "additionalProperties": {},
                         "nullable": true
                     },
+                    "game": {
+                        "type": "object",
+                        "additionalProperties": {},
+                        "nullable": true
+                    },
                     "crewMemberIds": {
                         "type": "array",
                         "items": {
@@ -18723,6 +19269,7 @@
                     "classroomId",
                     "crew",
                     "crewMemberIds",
+                    "game",
                     "hands",
                     "huddle",
                     "id",

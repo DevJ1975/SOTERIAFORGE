@@ -307,3 +307,26 @@ nothing is sent later under another person's sign-in.
 
 Still to come: narration audio and kit pictures generated from the studio, and dragging
 elements on the stage (today they pin to named anchors).
+
+## Phase 7: crew games
+
+Three group games run inside a live class. The rules live in Rust
+(`rust/forge-deck/src/games.rs`): checking a game, the rounds, each player's
+bingo card, bingo lines, speed points and the rope's position. The backend
+(`apps/engage/crew_games.py`) keeps the clock, the answers and the XP.
+
+| Game              | How it plays                                                                                                                                            | XP                 |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ |
+| Hazard Bingo      | Each player gets their own card of hazards. The presenter calls hazards; players tap them. Lines count only for called squares.                         | 10 per line, max 3 |
+| Two Safe, One Not | Three statements, one unsafe. Players pick the unsafe one before the timer runs out. Faster right answers score more.                                   | 5 per right answer |
+| Safety Tug-of-War | Two crews. Each right answer pulls the rope toward that crew, weighted per player so crew size doesn't matter. Any Hazard Board can be played this way. | 5 per right answer |
+
+- Game sets: `GET/POST /api/engage/games/sets`, `GET/PUT/DELETE /api/engage/games/sets/<id>`.
+- In a class: `POST sessions/<id>/game` (`gameSetId` or `boardId`), then `game/next`,
+  `game/reveal`, `game/finish`; learners post `game/move` (`optionId`, or `cell` for bingo).
+- The session state carries `game`. Learners never see the answer before the reveal. The big
+  screen shows counts, crew scores and the rope, never names; bingo winner names go to the
+  instructor view only.
+- Claude: `forge_crew_games`, `forge_crew_game_create`, `forge_crew_game_update`.
+- Apps: the phone shows the round, the bingo card or the rope; the Mac sidebar has a Crew games
+  section; the TV shows `CrewGameScreen`.

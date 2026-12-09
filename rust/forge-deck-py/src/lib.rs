@@ -251,6 +251,81 @@ fn kit_normalize(py: Python<'_>, kit: &str) -> PyResult<String> {
         .map_err(raise)
 }
 
+// --- Crew games (Forge Immersive phase 7) ---------------------------------------------
+
+use forge_deck::games;
+
+/// game_normalize(spec: str) -> str
+///
+/// Validate a crew game (Hazard Bingo, Two Safe One Not, Tug-of-War) and return its
+/// canonical JSON. Raises InvalidDeck with a message safe to show the author.
+#[pyfunction]
+fn game_normalize(py: Python<'_>, spec: &str) -> PyResult<String> {
+    py.detach(|| games::normalize_game_json(spec))
+        .map_err(raise)
+}
+
+/// game_problem(spec: str) -> str | None
+///
+/// Why the game would be refused, or None. A message to show the author (returned as
+/// data so it never travels through an exception).
+#[pyfunction]
+fn game_problem(spec: &str) -> Option<String> {
+    games::parse_game(spec).err().map(|e| e.to_string())
+}
+
+/// game_rounds(spec: str) -> int
+#[pyfunction]
+fn game_rounds(spec: &str) -> PyResult<usize> {
+    Ok(games::parse_game(spec).map_err(raise)?.rounds())
+}
+
+/// game_round(spec: str, index: int, with_key: bool) -> str
+///
+/// One round as JSON `{index, prompt, options: [{id, text}], correct?, explain?}`.
+#[pyfunction]
+fn game_round(spec: &str, index: usize, with_key: bool) -> PyResult<String> {
+    games::round_view_json(spec, index, with_key).map_err(raise)
+}
+
+/// game_is_correct(spec: str, index: int, option: str) -> bool
+#[pyfunction]
+fn game_is_correct(spec: &str, index: usize, option: &str) -> PyResult<bool> {
+    let spec = games::parse_game(spec).map_err(raise)?;
+    games::is_correct(&spec, index, option).map_err(raise)
+}
+
+/// game_bingo_card(spec: str, seed: int) -> list[str]
+#[pyfunction]
+fn game_bingo_card(spec: &str, seed: u64) -> PyResult<Vec<String>> {
+    let spec = games::parse_game(spec).map_err(raise)?;
+    games::bingo_card(&spec, seed).map_err(raise)
+}
+
+/// game_bingo_lines(size: int, marked: list[bool]) -> int
+#[pyfunction]
+fn game_bingo_lines(size: usize, marked: Vec<bool>) -> usize {
+    games::bingo_lines(size, &marked)
+}
+
+/// game_speed_points(base: int, window_ms: int, elapsed_ms: int) -> int
+#[pyfunction]
+fn game_speed_points(base: u32, window_ms: u64, elapsed_ms: u64) -> u32 {
+    games::speed_points(base, window_ms, elapsed_ms)
+}
+
+/// game_tug_position(a_right, a_players, b_right, b_players, pull_to_win) -> int
+#[pyfunction]
+fn game_tug_position(
+    a_right: u32,
+    a_players: u32,
+    b_right: u32,
+    b_players: u32,
+    pull_to_win: u32,
+) -> i32 {
+    games::tug_position(a_right, a_players, b_right, b_players, pull_to_win)
+}
+
 #[pymodule(name = "forge_deck")]
 fn forge_deck_module(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(normalize, m)?)?;
@@ -273,6 +348,15 @@ fn forge_deck_module(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(lesson_grade, m)?)?;
     m.add_function(wrap_pyfunction!(lesson_check_kits, m)?)?;
     m.add_function(wrap_pyfunction!(kit_normalize, m)?)?;
+    m.add_function(wrap_pyfunction!(game_normalize, m)?)?;
+    m.add_function(wrap_pyfunction!(game_problem, m)?)?;
+    m.add_function(wrap_pyfunction!(game_rounds, m)?)?;
+    m.add_function(wrap_pyfunction!(game_round, m)?)?;
+    m.add_function(wrap_pyfunction!(game_is_correct, m)?)?;
+    m.add_function(wrap_pyfunction!(game_bingo_card, m)?)?;
+    m.add_function(wrap_pyfunction!(game_bingo_lines, m)?)?;
+    m.add_function(wrap_pyfunction!(game_speed_points, m)?)?;
+    m.add_function(wrap_pyfunction!(game_tug_position, m)?)?;
     m.add(
         "LESSON_FORMAT_VERSION",
         forge_deck::immersive::IMMERSIVE_FORMAT,

@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import views
+from . import game_views, views
 
 urlpatterns = [
     path("classrooms", views.ClassroomListView.as_view(), name="classrooms"),
@@ -19,6 +19,13 @@ urlpatterns = [
     path("sessions/<uuid:session_id>/board/reveal", views.BoardRevealView.as_view()),
     path("sessions/<uuid:session_id>/board/finish", views.BoardFinishView.as_view()),
     path("sessions/<uuid:session_id>/board/answer", views.BoardAnswerView.as_view()),
+    path("games/sets", game_views.GameSetListView.as_view(), name="game-sets"),
+    path("games/sets/<uuid:set_id>", game_views.GameSetDetailView.as_view()),
+    path("sessions/<uuid:session_id>/game", game_views.CrewGameStartView.as_view()),
+    path("sessions/<uuid:session_id>/game/next", game_views.CrewGameRoundView.as_view()),
+    path("sessions/<uuid:session_id>/game/reveal", game_views.CrewGameRevealView.as_view()),
+    path("sessions/<uuid:session_id>/game/finish", game_views.CrewGameFinishView.as_view()),
+    path("sessions/<uuid:session_id>/game/move", game_views.CrewGameMoveView.as_view()),
     path("sessions/<uuid:session_id>/state", views.SessionStateView.as_view()),
     path("sessions/<uuid:session_id>/pointer", views.PointerView.as_view()),
     path("sessions/<uuid:session_id>/lesson", views.SessionLessonView.as_view()),

@@ -25,6 +25,7 @@ mod activity;
 mod answer;
 mod check;
 mod deck;
+pub mod games;
 pub mod immersive;
 mod quiz;
 mod spelling;

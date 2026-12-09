@@ -46,6 +46,8 @@ public struct LiveState: Decodable, Sendable, Equatable {
     public var pointer: Pointer?
     /// The Hazard Board game, while one has been played in the session.
     public var board: BoardState?
+    /// The crew game (Hazard Bingo, Two Safe One Not, Tug-of-War), while one is played.
+    public var game: CrewGameState?
 
     public var isLive: Bool { status == "live" }
 }

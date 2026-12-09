@@ -89,4 +89,30 @@ final class LiveTests: XCTestCase {
         let object = try XCTUnwrap(JSONSerialization.jsonObject(with: body) as? [String: Any])
         XCTAssertEqual(Set(object.keys), ["beatId", "optionId"])
     }
+
+    func testCrewGamesDecode() throws {
+        let bingo = """
+        {"id":"g1","kind":"hazard_bingo","title":"Dock bingo","status":"playing","round":1,"rounds":9,
+         "revealed":false,"roundState":null,"teams":null,"tug":null,
+         "bingo":{"size":3,"called":[{"id":"h1","text":"Leak"},{"id":"h2","text":"Spill"}],
+          "card":[{"id":"h1","text":"Leak","marked":true}],"myLines":0,"winnerCount":0,"myPlace":null,"winnerNames":null}}
+        """
+        let game = try JSONDecoder().decode(CrewGameState.self, from: Data(bingo.utf8))
+        XCTAssertEqual(game.kind, .hazardBingo)
+        XCTAssertEqual(game.bingo?.called.count, 2)
+        XCTAssertFalse(game.isLastRound)
+        let tug = """
+        {"id":"g2","kind":"tug_of_war","title":"Quick","status":"playing","round":0,"rounds":2,"revealed":true,
+         "roundState":{"index":0,"prompt":"Q","options":[{"id":"a","text":"A"},{"id":"b","text":"B"}],"correct":"a",
+          "opensAt":"2026-12-09T18:00:00.123456+00:00","closesAt":"2026-12-09T18:00:20.123456+00:00","status":"revealed",
+          "answered":3,"counts":[{"optionId":"a","count":1}],"myAnswer":{"optionId":"a","correct":true,"points":95}},
+         "bingo":null,"teams":null,"myPoints":95,
+         "tug":{"teams":[{"id":"c1","name":"Alpha","right":1,"players":2},{"id":"c2","name":"Bravo","right":0,"players":1}],
+          "position":50,"pullToWin":1}}
+        """
+        let pull = try JSONDecoder().decode(CrewGameState.self, from: Data(tug.utf8))
+        XCTAssertEqual(pull.tug?.position, 50)
+        XCTAssertEqual(pull.roundState?.count("a"), 1)
+        XCTAssertTrue(pull.roundState?.isRevealed ?? false)
+    }
 }

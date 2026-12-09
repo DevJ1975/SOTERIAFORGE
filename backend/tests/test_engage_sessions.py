@@ -415,6 +415,7 @@ def test_state_costs_the_same_number_of_queries_for_a_full_room(
         for n in range(6):
             assert respond(hunt["id"], f"m{c}{n}", "c").status_code == 200
     client = as_("m00")
-    with django_assert_max_num_queries(25):
+    # 26: one fixed lookup for a crew game in play (phase 7); the count must not grow with the room.
+    with django_assert_max_num_queries(26):
         body = client.get(f"{API}/sessions/{sid}/state").json()
     assert body["activity"]["myResult"]["classRank"] == 1 and body["crew"]["crewCount"] == 5

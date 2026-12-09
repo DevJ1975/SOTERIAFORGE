@@ -144,7 +144,12 @@ struct FollowView: View {
     @State private var taps: [Tap] = []
 
     var body: some View {
-        if let board = session.state?.board, board.isPlaying, let clue = board.clue, !session.ended {
+        if let game = session.state?.game, game.isPlaying, !session.ended {
+            CrewGamePlayView(session: session, game: game)
+                .navigationTitle(game.title)
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar { ToolbarItem(placement: .topBarLeading) { Button("Leave", action: onLeave) } }
+        } else if let board = session.state?.board, board.isPlaying, let clue = board.clue, !session.ended {
             BoardClueView(session: session, board: board, clue: clue)
                 .navigationTitle(board.title)
                 .navigationBarTitleDisplayMode(.inline)

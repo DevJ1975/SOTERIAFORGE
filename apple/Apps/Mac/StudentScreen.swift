@@ -20,7 +20,9 @@ struct StudentScreenView: View {
     var body: some View {
         ZStack {
             theme.darkBg
-            if let board = presenter.board, presenter.boardOnScreen, let session = presenter.session {
+            if let game = presenter.game, let session = presenter.session {
+                CrewGameScreen(game: game, serverNow: { session.serverNow() })
+            } else if let board = presenter.board, presenter.boardOnScreen, let session = presenter.session {
                 BoardScreen(board: board, showGrid: presenter.showBoardGrid, serverNow: { session.serverNow() })
             } else if let plan = presenter.bigScreenPlan {
                 StageView(plan: plan, audience: .bigScreen)

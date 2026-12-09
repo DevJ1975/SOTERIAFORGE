@@ -15,9 +15,9 @@ from pydantic import BaseModel, Field
 from apps.audit.models import record
 from apps.builder import immersive
 from apps.builder.models import Deck
-from apps.engage import board
+from apps.engage import board, crew_games
 from apps.engage.immersive import KITS_DIR, kits_json
-from apps.engage.models import HazardBoard
+from apps.engage.models import GameSet, HazardBoard
 from apps.engage.serializers import HazardBoardSerializer
 from apps.learning.models import Lesson
 
@@ -365,5 +365,63 @@ def register(server: MCPServer) -> None:
             item.save(update_fields=["title", "categories", "updated_at"])
             _audit(p, "engage.board.updated", item)
             return _board(item)
+
+        return await run(go)
+
+    @server.tool(
+        annotations=READ,
+        description="The organization's crew game sets for live classes (Hazard Bingo, Two "
+        "Safe One Not, Safety Tug-of-War), with their content and answers." + UNTRUSTED,
+    )
+    async def forge_crew_games() -> dict:
+        def go(p: Principal):
+            tenant = author(p)
+            return {"games": [crew_games.set_out(g) for g in GameSet.objects.filter(tenant=tenant)]}
+
+        return await run(go)
+
+    @server.tool(
+        annotations=WRITE,
+        description="Create a crew game set an instructor can play in a live class. `kind` "
+        "and `spec`: hazard_bingo `{size: 3|4|5, items: [{id, text}]}` with at least size x "
+        "size short hazards (each learner gets a different card; the instructor calls them "
+        "one by one); two_safe_one_not `{rounds: [{prompt?, statements: [three], "
+        "unsafeIndex: 0-2, explain}]}` where two statements are safe practice and one is "
+        "not; tug_of_war `{pullToWin: 1-20, questions: [{prompt, options: [2-6], "
+        "correctIndex}]}`, rapid-fire questions for two crews. Ground the content in the "
+        "course's own lessons." + NOT_LIVE,
+    )
+    async def forge_crew_game_create(
+        kind: Annotated[str, Field(pattern="^(hazard_bingo|two_safe_one_not|tug_of_war)$")],
+        title: Title,
+        spec: dict[str, Any],
+    ) -> dict:
+        def go(p: Principal):
+            tenant = author(p)
+            stored = crew_games.normalize(kind, title, spec)
+            item = GameSet.objects.create(
+                tenant=tenant, kind=kind, title=title, spec=stored, created_by=p.member
+            )
+            _audit(p, "engage.game_set.created", item)
+            return crew_games.set_out(item)
+
+        return await run(go)
+
+    @server.tool(
+        annotations=WRITE,
+        description="Replace a crew game set's title and content (same kind). Games already "
+        "played keep their own copy.",
+    )
+    async def forge_crew_game_update(game_id: Id, title: Title, spec: dict[str, Any]) -> dict:
+        def go(p: Principal):
+            tenant = author(p)
+            item = one(
+                GameSet.objects.select_for_update().filter(tenant=tenant), "game", pk=game_id
+            )
+            item.title = title
+            item.spec = crew_games.normalize(item.kind, title, spec)
+            item.save(update_fields=["title", "spec", "updated_at"])
+            _audit(p, "engage.game_set.updated", item)
+            return crew_games.set_out(item)
 
         return await run(go)

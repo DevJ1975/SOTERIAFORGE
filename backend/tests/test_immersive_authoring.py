@@ -359,3 +359,33 @@ def test_the_studio_reads_whole_scene_kits(world):
     assert bay["anchors"] and "region" in bay["anchors"][0]
     assert bay["cameras"] and "zoom" in bay["cameras"][0]
     assert as_("learner").get("/api/builder/kits").status_code == 403
+
+
+@pytest.mark.skipif(
+    rules.forge_deck is None or not hasattr(rules.forge_deck, "game_problem"),
+    reason="forge_deck wheel with crew games not installed",
+)
+def test_claude_makes_crew_games(ana, world):
+    spec = {
+        "rounds": [
+            {
+                "statements": ["Chock the wheels", "Walk under the load", "Sound the horn"],
+                "unsafeIndex": 1,
+            }
+        ]
+    }
+    made = data(
+        call(ana, "forge_crew_game_create", kind="two_safe_one_not", title="Docks", spec=spec)
+    )
+    assert made["kind"] == "two_safe_one_not" and made["rounds"] == 1
+    spec["rounds"].append({**spec["rounds"][0], "unsafeIndex": 2})
+    updated = data(
+        call(ana, "forge_crew_game_update", game_id=made["id"], title="Docks", spec=spec)
+    )
+    assert updated["rounds"] == 2
+    assert [g["id"] for g in data(call(ana, "forge_crew_games"))["games"]] == [made["id"]]
+    bad = {"rounds": [{"statements": ["a", "b"], "unsafeIndex": 0}]}
+    assert "three statements" in error(
+        call(ana, "forge_crew_game_create", kind="two_safe_one_not", title="Bad", spec=bad)
+    )
+    assert AuditEntry.objects.filter(action="engage.game_set.created").count() == 1

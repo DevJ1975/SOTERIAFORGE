@@ -226,6 +226,7 @@ class SessionStateSerializer(serializers.Serializer):
     joinCode = serializers.CharField(allow_null=True)
     pointer = serializers.DictField(allow_null=True)
     board = serializers.DictField(allow_null=True)
+    game = serializers.DictField(allow_null=True)
     crewMemberIds = serializers.ListField(child=serializers.UUIDField())
 
 
@@ -285,3 +286,41 @@ class BoardClueOpenSerializer(serializers.Serializer):
 
 class BoardAnswerSerializer(serializers.Serializer):
     optionId = serializers.CharField(max_length=8)
+
+
+# --- Crew games (Forge Immersive phase 7) -----------------------------------------------
+
+
+class GameSetSerializer(serializers.Serializer):
+    """A crew game's content. `spec` by kind (see docs/forge-immersive.md, Crew games):
+    hazard_bingo `{items: [{id, text}], size}`, two_safe_one_not `{rounds: [{prompt,
+    statements: [3], unsafeIndex, explain}]}`, tug_of_war `{questions: [{prompt,
+    options, correctIndex}], pullToWin}`."""
+
+    id = serializers.UUIDField(read_only=True)
+    kind = serializers.ChoiceField(choices=["hazard_bingo", "two_safe_one_not", "tug_of_war"])
+    title = serializers.CharField(max_length=200)
+    spec = serializers.DictField()
+    rounds = serializers.IntegerField(read_only=True)
+    updatedAt = serializers.DateTimeField(read_only=True)
+
+
+class CrewGameStartSerializer(serializers.Serializer):
+    gameSetId = serializers.UUIDField(required=False)
+    boardId = serializers.UUIDField(
+        required=False, help_text="Play a Hazard Board's clues as Tug-of-War."
+    )
+
+    def validate(self, attrs):
+        if ("gameSetId" in attrs) == ("boardId" in attrs):
+            raise serializers.ValidationError("Send gameSetId or boardId.")
+        return attrs
+
+
+class CrewGameRoundSerializer(serializers.Serializer):
+    seconds = serializers.IntegerField(min_value=5, max_value=120, default=20)
+
+
+class CrewGameMoveSerializer(serializers.Serializer):
+    optionId = serializers.CharField(max_length=8, required=False)
+    cell = serializers.IntegerField(min_value=0, max_value=24, required=False)

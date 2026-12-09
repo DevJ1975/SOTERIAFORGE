@@ -95,7 +95,33 @@ public final class LiveSession {
         }
     }
 
+    /// Answer the crew game's open round, or mark a bingo square.
+    public func gameMove(option: String? = nil, cell: Int? = nil) async {
+        do {
+            apply(state: try await api.gameMove(sessionId, option: option, cell: cell))
+            error = nil
+        } catch {
+            self.error = error.localizedDescription
+        }
+    }
+
     // MARK: Hosts
+
+    public func startGame(gameSet: String? = nil, board: String? = nil) async {
+        await hostAction { try await self.api.startGame(self.sessionId, gameSet: gameSet, board: board) }
+    }
+
+    public func nextRound(seconds: Int = 20) async {
+        await hostAction { try await self.api.nextRound(self.sessionId, seconds: seconds) }
+    }
+
+    public func revealRound() async {
+        await hostAction { try await self.api.revealRound(self.sessionId) }
+    }
+
+    public func finishGame() async {
+        await hostAction { try await self.api.finishGame(self.sessionId) }
+    }
 
     public func startBoard(_ board: String) async {
         await hostAction { try await self.api.startBoard(self.sessionId, board: board) }
@@ -187,7 +213,7 @@ public final class LiveSession {
                 guard let self else { return }
                 ticks += 1
                 // Answers don't ping the room, so hosts poll what changes with them.
-                let hostWatching = self.isHost && (self.resultsBeatId != nil || self.state?.board?.clue?.isOpen == true)
+                let hostWatching = self.isHost && (self.resultsBeatId != nil || self.state?.board?.clue?.isOpen == true || self.state?.game?.roundState?.isOpen == true || self.state?.game?.kind == .hazardBingo)
                 if hostWatching || (!self.streaming && ticks % 3 == 0) { await self.refresh() }
                 if self.isHost && self.resultsBeatId != nil { await self.refreshResults() }
                 if ticks % 15 == 0 { try? await self.api.heartbeat(sessionId) }

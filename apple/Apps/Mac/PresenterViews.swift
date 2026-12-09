@@ -251,6 +251,7 @@ struct InstructorView: View {
                     ResultsView(results: results)
                 }
             }
+            crewGameSection
             hazardBoardSection
             if let code = session.state?.joinCode {
                 Section("Join") {
@@ -334,6 +335,68 @@ struct InstructorView: View {
         }
     }
 
+    /// Crew games: start one, run its rounds, finish it. The big screen follows.
+    @ViewBuilder private var crewGameSection: some View {
+        Section("Crew games") {
+            if let game = presenter.game {
+                Text("\(game.kind.title): \(game.title)").font(BrandFont.bodyMedium)
+                switch game.kind {
+                case .hazardBingo:
+                    let called = game.bingo?.called.count ?? 0
+                    Text("\(called) of \(game.rounds) hazards called").font(.caption).foregroundStyle(.secondary)
+                    if let last = game.bingo?.called.last { Text("Last call: \(last.text)") }
+                    Button("Call the next hazard") { Task { await session.nextRound() } }
+                        .buttonStyle(.borderedProminent)
+                        .disabled(game.isLastRound)
+                    if let names = game.bingo?.winnerNames, !names.isEmpty {
+                        Text("Bingo (only you see names): " + names.prefix(5).joined(separator: ", "))
+                            .font(.caption)
+                    }
+                case .twoSafeOneNot, .tugOfWar:
+                    if let round = game.roundState {
+                        Text("Round \(round.index + 1) of \(game.rounds): \(round.answered) answered")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                        if let right = round.options.first(where: { $0.id == round.correct }) {
+                            Text((game.kind == .twoSafeOneNot ? "Unsafe: " : "Answer: ") + right.text).font(.caption)
+                        }
+                    }
+                    HStack {
+                        Button("Reveal") { Task { await session.revealRound() } }
+                            .disabled(game.roundState == nil || game.revealed)
+                        Button(game.roundState == nil ? "First round" : "Next round") {
+                            Task { await session.nextRound(seconds: game.kind == .tugOfWar ? 15 : 20) }
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .disabled(game.isLastRound || (game.roundState != nil && !game.revealed))
+                    }
+                }
+                Button("Finish the game") { Task { await session.finishGame() } }
+            } else if presenter.gameSets.isEmpty && presenter.boards.isEmpty {
+                Text("No crew games yet. Build one in Forge Studio or ask Claude.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            } else {
+                ForEach(presenter.gameSets) { item in
+                    Button {
+                        Task { await session.startGame(gameSet: item.id) }
+                    } label: {
+                        Label("\(item.kind.title): \(item.title)", systemImage: gameIcon(item.kind))
+                    }
+                    .disabled(session.ended)
+                }
+                if !presenter.boards.isEmpty {
+                    Menu("Tug-of-War from a Hazard Board") {
+                        ForEach(presenter.boards) { item in
+                            Button(item.title) { Task { await session.startGame(board: item.id) } }
+                        }
+                    }
+                    .disabled(session.ended)
+                }
+            }
+        }
+    }
+
     private func tag(_ text: String, _ color: Color) -> some View {
         Text(text).font(.caption.bold()).padding(.horizontal, 6).padding(.vertical, 2)
             .background(color.opacity(0.3), in: Capsule())
@@ -342,4 +405,12 @@ struct InstructorView: View {
 
 func spaced(_ code: String) -> String {
     code.count == 6 ? "\(code.prefix(3)) \(code.suffix(3))" : code
+}
+
+func gameIcon(_ kind: CrewGameState.Kind) -> String {
+    switch kind {
+    case .hazardBingo: "square.grid.4x3.fill"
+    case .twoSafeOneNot: "exclamationmark.triangle"
+    case .tugOfWar: "arrow.left.and.right"
+    }
 }

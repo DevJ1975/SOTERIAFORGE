@@ -339,3 +339,101 @@ class BoardAnswer(models.Model):
 
     def __str__(self) -> str:
         return f"{self.game_id}:{self.clue}:{self.member_id}"
+
+
+class GameSet(models.Model):
+    """A crew game's content, kept for reuse: Hazard Bingo's hazards, Two Safe One Not's
+    rounds or Tug-of-War's questions. `spec` is the forge-deck game JSON (with keys)."""
+
+    class Kind(models.TextChoices):
+        HAZARD_BINGO = "hazard_bingo", "Hazard Bingo"
+        TWO_SAFE_ONE_NOT = "two_safe_one_not", "Two Safe, One Not"
+        TUG_OF_WAR = "tug_of_war", "Safety Tug-of-War"
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    tenant = models.ForeignKey("tenants.Tenant", on_delete=models.PROTECT)
+    kind = models.CharField(max_length=20, choices=Kind)
+    title = models.CharField(max_length=200)
+    spec = models.JSONField()
+    created_by = models.ForeignKey("accounts.Member", on_delete=models.PROTECT, related_name="+")
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-updated_at"]
+
+    def __str__(self) -> str:
+        return self.title
+
+
+class CrewGame(models.Model):
+    """A crew game being played in a live session. One at a time per session.
+
+    `round` is the round on screen (-1 before the first). For Hazard Bingo a round is a
+    call, and `round` counts the hazards called so far (the first `round + 1` items of
+    the shuffled `calls` order). `teams` fixes Tug-of-War's two crews when it starts.
+    """
+
+    class Status(models.TextChoices):
+        PLAYING = "playing", "Playing"
+        FINISHED = "finished", "Finished"
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    tenant = models.ForeignKey("tenants.Tenant", on_delete=models.PROTECT)
+    session = models.ForeignKey(Session, on_delete=models.CASCADE, related_name="crew_games")
+    game_set = models.ForeignKey(
+        GameSet, null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
+    )
+    kind = models.CharField(max_length=20, choices=GameSet.Kind)
+    # A copy of the content as it was when the game started.
+    spec = models.JSONField()
+    status = models.CharField(max_length=10, choices=Status, default=Status.PLAYING)
+    round = models.IntegerField(default=-1)
+    round_opens_at = models.DateTimeField(null=True, blank=True)
+    round_closes_at = models.DateTimeField(null=True, blank=True)
+    revealed = models.BooleanField(default=False)
+    # Bingo: the order hazards are called in (item ids).
+    calls = models.JSONField(default=list)
+    # Tug-of-War: [{"id": crew id, "name": ...}, {...}].
+    teams = models.JSONField(default=list)
+    # Bingo: member ids in the order they got their first full line.
+    winners = models.JSONField(default=list)
+    started_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-started_at"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["session"],
+                condition=models.Q(status="playing"),
+                name="one_crew_game_per_session",
+            )
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.session_id}:{self.kind}"
+
+
+class CrewGameMove(models.Model):
+    """One member's answer to a round, or (Hazard Bingo) one marked cell: `slot` is the
+    round, or the cell. The first move in a slot stands; the server's clock decides."""
+
+    tenant = models.ForeignKey("tenants.Tenant", on_delete=models.PROTECT)
+    game = models.ForeignKey(CrewGame, on_delete=models.CASCADE, related_name="moves")
+    member = models.ForeignKey("accounts.Member", on_delete=models.PROTECT, related_name="+")
+    slot = models.PositiveSmallIntegerField()
+    option = models.CharField(max_length=40)
+    correct = models.BooleanField()
+    points = models.PositiveIntegerField(default=0)
+    answered_at = models.DateTimeField()
+
+    class Meta:
+        ordering = ["answered_at", "id"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["game", "member", "slot"], name="one_crew_game_move_per_slot"
+            )
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.game_id}:{self.slot}:{self.member_id}"

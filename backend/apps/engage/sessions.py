@@ -15,7 +15,7 @@ from rest_framework.exceptions import PermissionDenied
 from apps.accounts.permissions import TENANT_STAFF
 from apps.gamification.models import Crew, CrewMembership
 
-from . import board, events, immersive, media
+from . import board, crew_games, events, immersive, media
 from .models import Activity, Attendance, Classroom, HuddleNote, Response, Session
 
 
@@ -229,6 +229,7 @@ def state(session: Session, member) -> dict:
         "joinCode": session.join_code if host and live else None,
         "pointer": immersive.pointer(session),
         "board": board.state(board.current_game(session), member, host=host),
+        "game": crew_games.state(crew_games.current_game(session), member, host=host),
         "crewMemberIds": (
             [str(pk) for pk in crew.memberships.values_list("member_id", flat=True)] if crew else []
         ),

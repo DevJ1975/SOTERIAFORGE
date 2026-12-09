@@ -48,8 +48,9 @@ forge_add_lesson, start it with forge_immersive_create, then build it with
 forge_immersive_edit, reading forge_immersive_outline for the current revision before
 each edit. Stage scenes on kits and name anchors and cameras, never coordinates. Check
 scenes with forge_immersive_preview. Hazard Boards (forge_hazard_board_create) are the
-live quiz-show game. Nothing here publishes: tell the user to review and publish in the
-Mac app or Forge admin.
+live quiz-show game; crew games (forge_crew_game_create: Hazard Bingo, Two Safe One Not,
+Tug-of-War) are team games for the same classes. Nothing here publishes: tell the user
+to review and publish in the Mac app or Forge admin.
 
 Organization tools (tenant admins) read settings and the audit log, update
 branding, and invite, re-role, deactivate and reactivate members.
