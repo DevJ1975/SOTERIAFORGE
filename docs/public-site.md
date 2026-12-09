@@ -11,6 +11,10 @@ The storefront app is the public marketing site at www.soteriaforge.online.
   which forwards to GoHighLevel through the CRM outbox (`docs/gohighlevel.md`).
 - `/login`: Student login. Takes a company address or 6-digit Tenant ID and sends the
   learner to `https://<company>.<root domain>/login`.
+- `/support` (and `/help`): help topics for learners and admins, FAQ, contact
+  (support@soteriaforge.online) and a support request form. The form posts to
+  `/api/public/leads` with `kind: "support"`; GoHighLevel gets a contact tagged
+  `sf-support` with a note, and no sales deal.
 - `/catalog`, `/privacy`, `/terms` unchanged.
 
 ## Media
