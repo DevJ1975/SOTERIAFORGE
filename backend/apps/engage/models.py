@@ -73,6 +73,9 @@ class Session(models.Model):
     zoom_meeting_number = models.CharField(max_length=20, blank=True, default="")
     zoom_passcode = models.CharField(max_length=10, blank=True, default="")
     zoom_join_url = models.URLField(max_length=1024, blank=True, default="")
+    # The Zoom user hosting the meeting (one of ZOOM_HOST_USER). Empty on sessions made
+    # before several hosts were supported: those were hosted by the first host user.
+    zoom_host_user = models.CharField(max_length=254, blank=True, default="")
 
     class Meta:
         ordering = ["-started_at"]
