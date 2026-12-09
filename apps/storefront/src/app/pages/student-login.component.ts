@@ -19,7 +19,10 @@ const LAST_KEY = 'sf-last-company';
 /** "acme", "acme.soteriaforge.online" or "https://acme.soteriaforge.online/x" -> "acme". */
 export function companySlug(raw: string, rootDomain: string): string | null {
   let value = raw.trim().toLowerCase();
-  value = value.replace(/^https?:\/\//, '').split('/')[0].split(':')[0];
+  value = value
+    .replace(/^https?:\/\//, '')
+    .split('/')[0]
+    .split(':')[0];
   const suffix = `.${rootDomain.toLowerCase()}`;
   if (value.endsWith(suffix)) value = value.slice(0, -suffix.length);
   return /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(value) ? value : null;
@@ -42,8 +45,8 @@ export function companySlug(raw: string, rootDomain: string): string | null {
           <p class="eyebrow">Student login</p>
           <h1 class="section-title section-title--sm">Sign in to your training</h1>
           <p class="login-card__lede">
-            Your company has its own Soteria Forge site. Enter its address or your 6-digit
-            Tenant ID and we'll take you to the sign-in page.
+            Your company has its own Soteria Forge site. Enter its address or your 6-digit Tenant ID
+            and we'll take you to the sign-in page.
           </p>
           <form (submit)="$event.preventDefault(); go()">
             <label for="company">Company Forge address or Tenant ID</label>
@@ -63,21 +66,26 @@ export function companySlug(raw: string, rootDomain: string): string | null {
             @if (error()) {
               <p class="login-card__error" role="alert">{{ error() }}</p>
             }
-            <button class="site-btn site-btn--ember site-btn--lg site-btn--block" type="submit" [disabled]="busy()">
+            <button
+              class="site-btn site-btn--ember site-btn--lg site-btn--block"
+              type="submit"
+              [disabled]="busy()"
+            >
               {{ busy() ? 'Finding your company…' : 'Continue to sign in' }}
             </button>
           </form>
           <ul class="login-card__help">
             <li>
-              <strong>On a shared iPad or phone at work?</strong> Open the Soteria Forge app,
-              enter the Tenant ID, then your username and PIN.
+              <strong>On a shared iPad or phone at work?</strong> Open the Soteria Forge app, enter
+              the Tenant ID, then your username and PIN.
             </li>
             <li>
-              <strong>Don't know your company's address?</strong> Ask your supervisor or
-              training admin. It's on your welcome email too.
+              <strong>Don't know your company's address?</strong> Ask your supervisor or training
+              admin. It's on your welcome email too.
             </li>
             <li>
-              <strong>Not a learner?</strong>&ngsp;<a routerLink="/demo">Book a demo</a> to get your team started.
+              <strong>Not a learner?</strong>&ngsp;<a routerLink="/demo">Book a demo</a> to get your
+              team started.
             </li>
           </ul>
         </div>
@@ -127,10 +135,9 @@ export class StudentLoginComponent {
       this.busy.set(true);
       try {
         const res = await firstValueFrom(
-          this.http.get<{ id?: string }>(
-            `${this.env.apiBaseUrl}/api/tenant/lookup`,
-            { params: { number: raw.replace(/\D/g, '') } },
-          ),
+          this.http.get<{ id?: string }>(`${this.env.apiBaseUrl}/api/tenant/lookup`, {
+            params: { number: raw.replace(/\D/g, '') },
+          }),
         );
         slug = res.id ?? null;
       } catch {
@@ -143,7 +150,9 @@ export class StudentLoginComponent {
     } else {
       slug = companySlug(raw, this.env.rootDomain);
       if (!slug) {
-        this.error.set('That doesn’t look like a Forge address. Try just the first part, like “acme”.');
+        this.error.set(
+          'That doesn’t look like a Forge address. Try just the first part, like “acme”.',
+        );
         return;
       }
     }

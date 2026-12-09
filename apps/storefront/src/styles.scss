@@ -116,8 +116,7 @@ iframe {
   color: #e9ecf1;
 }
 .band--glow {
-  background:
-    radial-gradient(60rem 30rem at 85% 0%, rgba(220, 72, 27, 0.18), transparent 60%),
+  background: radial-gradient(60rem 30rem at 85% 0%, rgba(220, 72, 27, 0.18), transparent 60%),
     radial-gradient(40rem 30rem at 0% 100%, rgba(246, 154, 60, 0.08), transparent 60%),
     var(--site-dark);
 }
@@ -146,7 +145,13 @@ iframe {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, var(--site-dark) 0%, rgba(20, 23, 28, 0.55) 30%, rgba(20, 23, 28, 0.7) 70%, var(--site-dark) 100%);
+  background: linear-gradient(
+    180deg,
+    var(--site-dark) 0%,
+    rgba(20, 23, 28, 0.55) 30%,
+    rgba(20, 23, 28, 0.7) 70%,
+    var(--site-dark) 100%
+  );
 }
 
 .section-head {
@@ -476,7 +481,8 @@ iframe {
   position: absolute;
   inset: 0;
   z-index: -1;
-  transform: translate3d(0, calc(var(--hero-progress) * 18%), 0) scale(calc(1 + var(--hero-progress) * 0.08));
+  transform: translate3d(0, calc(var(--hero-progress) * 18%), 0)
+    scale(calc(1 + var(--hero-progress) * 0.08));
 }
 .hero__slide {
   position: absolute;
@@ -518,8 +524,12 @@ iframe {
 .hero__shade {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(90deg, rgba(20, 23, 28, 0.94) 0%, rgba(20, 23, 28, 0.72) 42%, rgba(20, 23, 28, 0.25) 100%),
+  background: linear-gradient(
+      90deg,
+      rgba(20, 23, 28, 0.94) 0%,
+      rgba(20, 23, 28, 0.72) 42%,
+      rgba(20, 23, 28, 0.25) 100%
+    ),
     linear-gradient(0deg, var(--site-dark) 0%, transparent 35%);
 }
 .hero__content {
@@ -632,7 +642,12 @@ iframe {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .hero__shade {
-    background: linear-gradient(0deg, var(--site-dark) 5%, rgba(20, 23, 28, 0.7) 50%, rgba(20, 23, 28, 0.55) 100%);
+    background: linear-gradient(
+      0deg,
+      var(--site-dark) 5%,
+      rgba(20, 23, 28, 0.7) 50%,
+      rgba(20, 23, 28, 0.55) 100%
+    );
   }
   .hero__scroll {
     display: none;
@@ -776,7 +791,9 @@ iframe {
   width: 1.2rem;
   height: 1.2rem;
   border-radius: 50%;
-  background: var(--sf-ember) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 80% no-repeat;
+  background: var(--sf-ember)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 80% no-repeat;
 }
 
 /* Framed product screens */
@@ -1059,8 +1076,7 @@ iframe {
 
 /* ---------- Otis section ---------- */
 .band--otis {
-  background:
-    radial-gradient(40rem 30rem at 25% 50%, rgba(34, 201, 224, 0.14), transparent 65%),
+  background: radial-gradient(40rem 30rem at 25% 50%, rgba(34, 201, 224, 0.14), transparent 65%),
     var(--site-dark);
 }
 .otis-stage {
@@ -1428,8 +1444,7 @@ iframe {
 .login-page {
   padding-top: calc(var(--site-header-h) + 3rem);
   min-height: 100svh;
-  background:
-    radial-gradient(50rem 30rem at 90% 10%, rgba(220, 72, 27, 0.16), transparent 60%),
+  background: radial-gradient(50rem 30rem at 90% 10%, rgba(220, 72, 27, 0.16), transparent 60%),
     var(--site-dark);
 }
 .login-split {

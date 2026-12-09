@@ -59,9 +59,8 @@ const SLIDE_MS = 6500;
           Safety training your crew will <span class="ember-text">actually finish.</span>
         </h1>
         <p class="hero__lede">
-          3D forklift simulators, immersive live classes, crew games and audit-ready reports.
-          One platform, on every screen from the training room TV to the phone in a vest
-          pocket.
+          3D forklift simulators, immersive live classes, crew games and audit-ready reports. One
+          platform, on every screen from the training room TV to the phone in a vest pocket.
         </p>
         <div class="hero__ctas">
           <a class="site-btn site-btn--ember site-btn--lg" routerLink="/demo">Book a live demo</a>
@@ -78,12 +77,18 @@ const SLIDE_MS = 6500;
         <ul class="hero__proof" aria-label="Highlights">
           @for (p of proof; track p.value) {
             <li>
-              <strong>{{ p.value }}</strong><span>{{ p.label }}</span>
+              <strong>{{ p.value }}</strong
+              ><span>{{ p.label }}</span>
             </li>
           }
         </ul>
       </div>
-      <a class="hero__scroll" routerLink="/" fragment="industries" aria-label="Scroll to learn more">
+      <a
+        class="hero__scroll"
+        routerLink="/"
+        fragment="industries"
+        aria-label="Scroll to learn more"
+      >
         <span></span>
       </a>
     </section>
@@ -150,7 +155,10 @@ export class HeroComponent {
       zone.runOutsideAngular(() => {
         const move = (e: PointerEvent) => {
           const r = root.getBoundingClientRect();
-          scene?.setPointer(((e.clientX - r.left) / r.width) * 2 - 1, -(((e.clientY - r.top) / r.height) * 2 - 1));
+          scene?.setPointer(
+            ((e.clientX - r.left) / r.width) * 2 - 1,
+            -(((e.clientY - r.top) / r.height) * 2 - 1),
+          );
         };
         let frame = 0;
         const scroll = () => {

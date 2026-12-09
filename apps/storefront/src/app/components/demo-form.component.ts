@@ -36,8 +36,8 @@ type State = 'idle' | 'sending' | 'sent' | 'error';
       <div class="demo-form demo-form--done" role="status">
         <p class="demo-form__done-title">Thanks! You're on the list.</p>
         <p>
-          We got your request and will reach out within one business day to set up your demo.
-          Your free 90-day trial starts right after it.
+          We got your request and will reach out within one business day to set up your demo. Your
+          free 90-day trial starts right after it.
         </p>
         <p>While you wait:</p>
         <ul class="demo-form__next">
@@ -79,7 +79,9 @@ type State = 'idle' | 'sending' | 'sent' | 'error';
           </div>
         </fieldset>
         <fieldset class="demo-form__topics">
-          <legend>What would you like to see? <span class="demo-form__optional">(optional)</span></legend>
+          <legend>
+            What would you like to see? <span class="demo-form__optional">(optional)</span>
+          </legend>
           <div class="chips">
             @for (topic of topics; track topic) {
               <button
@@ -113,7 +115,11 @@ type State = 'idle' | 'sending' | 'sent' | 'error';
             <a [href]="'mailto:' + env.contactEmail">{{ env.contactEmail }}</a>
           </p>
         }
-        <button type="submit" class="site-btn site-btn--ember site-btn--lg" [disabled]="state() === 'sending'">
+        <button
+          type="submit"
+          class="site-btn site-btn--ember site-btn--lg"
+          [disabled]="state() === 'sending'"
+        >
           {{ state() === 'sending' ? 'Sending…' : submitLabel() }}
         </button>
         <p class="demo-form__fine">

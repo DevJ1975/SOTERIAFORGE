@@ -51,7 +51,12 @@ function shieldShape(): THREE.Shape {
 export function createHeroScene(canvas: HTMLCanvasElement): HeroScene | null {
   let renderer: THREE.WebGLRenderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
+    renderer = new THREE.WebGLRenderer({
+      canvas,
+      alpha: true,
+      antialias: true,
+      powerPreference: 'low-power',
+    });
   } catch {
     return null;
   }
@@ -69,7 +74,11 @@ export function createHeroScene(canvas: HTMLCanvasElement): HeroScene | null {
   (grid.material as THREE.Material).transparent = true;
   (grid.material as THREE.Material).opacity = 0.55;
   scene.add(grid);
-  const laneMaterial = new THREE.LineBasicMaterial({ color: 0xdc481b, transparent: true, opacity: 0.7 });
+  const laneMaterial = new THREE.LineBasicMaterial({
+    color: 0xdc481b,
+    transparent: true,
+    opacity: 0.7,
+  });
   for (const x of [-3.2, 3.2]) {
     const lane = new THREE.BufferGeometry().setFromPoints([
       new THREE.Vector3(x, -2.19, 8),
@@ -79,7 +88,11 @@ export function createHeroScene(canvas: HTMLCanvasElement): HeroScene | null {
   }
 
   // Racking silhouettes either side: simple boxes of edges.
-  const rackMaterial = new THREE.LineBasicMaterial({ color: 0x4b5563, transparent: true, opacity: 0.35 });
+  const rackMaterial = new THREE.LineBasicMaterial({
+    color: 0x4b5563,
+    transparent: true,
+    opacity: 0.35,
+  });
   const rackGeometry = new THREE.EdgesGeometry(new THREE.BoxGeometry(1.2, 5, 3.2));
   for (let i = 0; i < 9; i++) {
     for (const side of [-1, 1]) {
@@ -106,7 +119,12 @@ export function createHeroScene(canvas: HTMLCanvasElement): HeroScene | null {
   });
   const face = new THREE.Mesh(
     new THREE.ShapeGeometry(shape, 24),
-    new THREE.MeshBasicMaterial({ color: 0xdc481b, transparent: true, opacity: 0.06, side: THREE.DoubleSide }),
+    new THREE.MeshBasicMaterial({
+      color: 0xdc481b,
+      transparent: true,
+      opacity: 0.06,
+      side: THREE.DoubleSide,
+    }),
   );
   shield.add(face, shieldLine, inner);
   shield.position.set(2.8, 0.9, -3);

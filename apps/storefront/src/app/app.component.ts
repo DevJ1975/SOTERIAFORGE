@@ -39,13 +39,24 @@ import { OtisWidgetComponent } from './components/otis-widget.component';
           <a routerLink="/" fragment="prove-it" (click)="closeMenu()">Compliance</a>
           <a routerLink="/" fragment="tour" (click)="closeMenu()">Tour</a>
           <a routerLink="/catalog" (click)="closeMenu()">Catalog</a>
-          <a routerLink="/contact" class="store-header__menu-only" (click)="closeMenu()">Talk to us</a>
+          <a routerLink="/contact" class="store-header__menu-only" (click)="closeMenu()"
+            >Talk to us</a
+          >
         </nav>
         <div class="store-header__actions">
-          <a routerLink="/login" class="site-btn site-btn--outline-light site-btn--sm store-header__student" (click)="closeMenu()">
+          <a
+            routerLink="/login"
+            class="site-btn site-btn--outline-light site-btn--sm store-header__student"
+            (click)="closeMenu()"
+          >
             <span aria-hidden="true" class="store-header__person"></span>Student login
           </a>
-          <a routerLink="/demo" class="site-btn site-btn--ember site-btn--sm store-header__demo" (click)="closeMenu()">Book a demo</a>
+          <a
+            routerLink="/demo"
+            class="site-btn site-btn--ember site-btn--sm store-header__demo"
+            (click)="closeMenu()"
+            >Book a demo</a
+          >
           <button
             type="button"
             class="store-header__toggle"
@@ -65,7 +76,11 @@ import { OtisWidgetComponent } from './components/otis-widget.component';
     <footer class="store-footer">
       <div class="site-wrap store-footer__grid">
         <div class="store-footer__brand">
-          <img src="assets/forge/logo/forge-lockup-horizontal-on-dark.svg" alt="Soteria Forge" height="30" />
+          <img
+            src="assets/forge/logo/forge-lockup-horizontal-on-dark.svg"
+            alt="Soteria Forge"
+            height="30"
+          />
           <p>Safety training your crew will actually finish.</p>
           <a routerLink="/demo" class="site-btn site-btn--ember site-btn--sm">Book a demo</a>
         </div>
@@ -90,7 +105,8 @@ import { OtisWidgetComponent } from './components/otis-widget.component';
         <span>© {{ year }} Soteria Forge</span>
         <span>Powered by Trainovation Technologies, LLC</span>
         <span
-          >Made with <span role="img" aria-label="love">❤️</span> in Las Vegas by Trainovations</span
+          >Made with <span role="img" aria-label="love">❤️</span> in Las Vegas by
+          Trainovations</span
         >
         <a routerLink="/privacy">Privacy</a>
         <a routerLink="/terms">Terms</a>

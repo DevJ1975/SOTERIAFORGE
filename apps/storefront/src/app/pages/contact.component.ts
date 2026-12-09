@@ -23,9 +23,17 @@ export { TEAM_SIZES } from '../components/demo-form.component';
           <p class="eyebrow">Book a demo · Free 90-day trial</p>
           <h1 class="section-title">See Soteria Forge on your own use case.</h1>
           <ol class="steps">
-            <li><strong>30-minute live demo.</strong> Simulator, live classes, matrix and reports, on your training.</li>
-            <li><strong>Your free 90-day trial.</strong> Full access for your team, with setup help.</li>
-            <li><strong>First course live.</strong> Import what you have or start from our safety library.</li>
+            <li>
+              <strong>30-minute live demo.</strong> Simulator, live classes, matrix and reports, on
+              your training.
+            </li>
+            <li>
+              <strong>Your free 90-day trial.</strong> Full access for your team, with setup help.
+            </li>
+            <li>
+              <strong>First course live.</strong> Import what you have or start from our safety
+              library.
+            </li>
           </ol>
         </div>
         <div class="demo-split__card" sfReveal="120">

@@ -47,13 +47,34 @@ export const OTIS_ANSWERS: readonly OtisAnswer[] = [
       'Yes. The Soteria Forge iPhone and iPad app saves lessons for offline use and syncs progress when it’s back online. Shared floor devices sign in with your company’s Tenant ID, then each worker uses a username and PIN.',
   },
   {
-    keys: ['report', 'audit', 'auditor', 'compliance', 'competency', 'pdf', 'powerpoint', 'pptx', 'certificate'],
+    keys: [
+      'report',
+      'audit',
+      'auditor',
+      'compliance',
+      'competency',
+      'pdf',
+      'powerpoint',
+      'pptx',
+      'certificate',
+    ],
     reply:
       'Admins can export a compliance and competency report as PDF or PowerPoint, broken down by position and supervisor, with quiz, simulator and knowledge-check results. Completion certificates are included.',
     link: { label: 'See reporting', href: '/#prove-it' },
   },
   {
-    keys: ['matrix', 'position', 'role', 'auto', 'enroll', 'reminder', 'due', 'recert', 'refresher', 'expire'],
+    keys: [
+      'matrix',
+      'position',
+      'role',
+      'auto',
+      'enroll',
+      'reminder',
+      'due',
+      'recert',
+      'refresher',
+      'expire',
+    ],
     reply:
       'The training matrix lists the courses each position needs. Assign someone a position and their courses enroll automatically, with reminders 7 days and 1 day before the due date and when it’s overdue. Refresher training is tracked too.',
   },
@@ -79,7 +100,18 @@ export const OTIS_ANSWERS: readonly OtisAnswer[] = [
     link: { label: 'Security details', href: '/#security' },
   },
   {
-    keys: ['trial', 'free', '90', 'ninety', 'demo', 'start', 'try', 'sign up', 'signup', 'register'],
+    keys: [
+      'trial',
+      'free',
+      '90',
+      'ninety',
+      'demo',
+      'start',
+      'try',
+      'sign up',
+      'signup',
+      'register',
+    ],
     reply:
       'Book a live demo with the form on this page. After the demo your team gets a free 90-day trial with full access and setup help. Sign-ups go through our team, so there’s nothing to install today.',
     link: { label: 'Book a demo', href: '/demo' },

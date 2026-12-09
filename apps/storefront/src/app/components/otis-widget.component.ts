@@ -17,12 +17,7 @@ import { RouterLink } from '@angular/router';
 import { firstValueFrom, timeout } from 'rxjs';
 import { OtisComponent, type OtisMood, VoiceService } from '@assurance/ai-tutor';
 import { STOREFRONT_ENV } from '../../environments/storefront-environment';
-import {
-  OTIS_CHIPS,
-  OTIS_GREETING,
-  type OtisAnswer,
-  builtInAnswer,
-} from '../core/otis-answers';
+import { OTIS_CHIPS, OTIS_GREETING, type OtisAnswer, builtInAnswer } from '../core/otis-answers';
 import { SITE } from '../core/site-content';
 import { OtisDock } from './otis-dock.service';
 
@@ -59,15 +54,28 @@ function toLink(link: OtisAnswer['link']): ChatLine['link'] {
   template: `
     @if (teaser() && !dock.isOpen()) {
       <div class="otis-teaser" role="dialog" aria-label="Otis says hi">
-        <button type="button" class="otis-teaser__close" aria-label="Dismiss" (click)="dismissTeaser()">
+        <button
+          type="button"
+          class="otis-teaser__close"
+          aria-label="Dismiss"
+          (click)="dismissTeaser()"
+        >
           ×
         </button>
         <p><strong>Hi, I'm Otis!</strong> Want a 15-second welcome tour?</p>
         <div class="otis-teaser__actions">
-          <button type="button" class="site-btn site-btn--ember site-btn--sm" (click)="hearWelcome()">
+          <button
+            type="button"
+            class="site-btn site-btn--ember site-btn--sm"
+            (click)="hearWelcome()"
+          >
             <span aria-hidden="true">▶</span> Hear Otis
           </button>
-          <button type="button" class="site-btn site-btn--ghost-dark site-btn--sm" (click)="openChat()">
+          <button
+            type="button"
+            class="site-btn site-btn--ghost-dark site-btn--sm"
+            (click)="openChat()"
+          >
             Just chat
           </button>
         </div>
@@ -156,7 +164,11 @@ function toLink(link: OtisAnswer['link']): ChatLine['link'] {
               <span aria-hidden="true">🎙</span>
             </button>
           }
-          <button type="submit" class="site-btn site-btn--ember site-btn--sm" [disabled]="!draft().trim()">
+          <button
+            type="submit"
+            class="site-btn site-btn--ember site-btn--sm"
+            [disabled]="!draft().trim()"
+          >
             Send
           </button>
         </form>
@@ -221,7 +233,8 @@ export class OtisWidgetComponent {
     };
     const teaserTimer = setTimeout(() => {
       showTeaser();
-      if (narrow && !this.teaser()) window.addEventListener('scroll', showTeaser, { passive: true });
+      if (narrow && !this.teaser())
+        window.addEventListener('scroll', showTeaser, { passive: true });
     }, 4000);
     inject(DestroyRef).onDestroy(() => {
       clearTimeout(teaserTimer);
@@ -318,10 +331,15 @@ export class OtisWidgetComponent {
         const history = this.lines()
           .slice(1)
           .slice(-8)
-          .map((l) => ({ role: l.from === 'you' ? 'user' : 'assistant', content: l.text.slice(0, 600) }));
+          .map((l) => ({
+            role: l.from === 'you' ? 'user' : 'assistant',
+            content: l.text.slice(0, 600),
+          }));
         const res = await firstValueFrom(
           this.http
-            .post<{ reply: string }>(`${this.env.apiBaseUrl}/api/public/otis`, { messages: history })
+            .post<{
+              reply: string;
+            }>(`${this.env.apiBaseUrl}/api/public/otis`, { messages: history })
             .pipe(timeout(20000)),
         );
         // Keep the helpful link from the built-in answer when the topics match.

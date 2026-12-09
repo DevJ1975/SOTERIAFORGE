@@ -82,7 +82,9 @@ import { SeoService } from '../core/seo.service';
         </div>
         <div class="center-ctas" sfReveal="150">
           <a class="site-btn site-btn--ember" routerLink="/demo">Book a live demo</a>
-          <button type="button" class="site-btn site-btn--glass" (click)="dock.open()">Ask Otis a question</button>
+          <button type="button" class="site-btn site-btn--glass" (click)="dock.open()">
+            Ask Otis a question
+          </button>
         </div>
       </div>
     </section>
@@ -104,10 +106,19 @@ import { SeoService } from '../core/seo.service';
           </div>
           <figure class="split__media" sfReveal="120">
             <div class="screen" sfTilt>
-              <div class="screen__bar" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="screen__bar" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
               <img [src]="f.image" [alt]="f.imageAlt" loading="lazy" />
             </div>
-            <img class="split__photo" sfParallax="-0.08" [src]="site + '/ppe-640.webp'" alt="" aria-hidden="true" loading="lazy" />
+            <img
+              class="split__photo"
+              sfParallax="-0.08"
+              [src]="site + '/ppe-640.webp'"
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+            />
           </figure>
         </div>
       </section>
@@ -122,14 +133,16 @@ import { SeoService } from '../core/seo.service';
             Put them on the forklift <span class="ember-text">before</span> they're on the forklift.
           </h2>
           <p class="section-lede">
-            A 3D forklift simulator that runs in the browser. Coach Ray walks the learner around
-            the truck, they run the pre-shift check, find the defect, tag it out and drive the
-            route, with every step tied to 29 CFR 1910.178.
+            A 3D forklift simulator that runs in the browser. Coach Ray walks the learner around the
+            truck, they run the pre-shift check, find the defect, tag it out and drive the route,
+            with every step tied to 29 CFR 1910.178.
           </p>
         </div>
         <div class="showcase" sfReveal="80">
           <div class="showcase__main screen screen--dark" sfTilt>
-            <div class="screen__bar" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="screen__bar" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
             <img
               [src]="product + '/sim-gameplay.webp'"
               alt="The Soteria Forge forklift simulator: Coach Ray coaching a pre-shift check in a 3D warehouse"
@@ -150,8 +163,8 @@ import { SeoService } from '../core/seo.service';
               ></video>
             </div>
             <p class="showcase__caption">
-              Real captures from Soteria Forge. Keyboard or touch controls, with a slide
-              version for anyone who can't run the sim.
+              Real captures from Soteria Forge. Keyboard or touch controls, with a slide version for
+              anyone who can't run the sim.
             </p>
             <a class="site-btn site-btn--ember" routerLink="/demo">Try it on a demo</a>
           </div>
@@ -159,7 +172,9 @@ import { SeoService } from '../core/seo.service';
         <ul class="card-grid">
           @for (c of immersiveCards; track c.title; let i = $index) {
             <li class="shot-card" [sfReveal]="i * 90">
-              <div class="shot-card__img"><img [src]="c.image" [alt]="c.imageAlt" loading="lazy" /></div>
+              <div class="shot-card__img">
+                <img [src]="c.image" [alt]="c.imageAlt" loading="lazy" />
+              </div>
               <h3>{{ c.title }}</h3>
               <p>{{ c.body }}</p>
             </li>
@@ -173,7 +188,9 @@ import { SeoService } from '../core/seo.service';
       <div class="site-wrap">
         <div class="section-head section-head--center" sfReveal>
           <p class="eyebrow">Forge Immersive · Live in the training room</p>
-          <h2 id="live-title" class="section-title">One scene on the big screen. Every phone in the game.</h2>
+          <h2 id="live-title" class="section-title">
+            One scene on the big screen. Every phone in the game.
+          </h2>
           <p class="section-lede">
             The instructor drives an immersive scene on the TV while the crew plays along on their
             phones. Nobody's staring at slides; everyone's hunting hazards.
@@ -181,9 +198,12 @@ import { SeoService } from '../core/seo.service';
         </div>
         <div class="classroom" sfReveal="80">
           <div class="classroom__photo">
-            <img sfParallax="0.06" [src]="site + '/classroom.webp'"
+            <img
+              sfParallax="0.06"
+              [src]="site + '/classroom.webp'"
               alt="A crew in hi-vis vests answering on their phones while an immersive warehouse scene plays on the training-room TV"
-              loading="lazy" />
+              loading="lazy"
+            />
           </div>
           <ol class="classroom__steps">
             @for (s of immersiveSteps; track s.title; let i = $index) {
@@ -199,16 +219,34 @@ import { SeoService } from '../core/seo.service';
         </div>
         <div class="trio">
           <figure class="trio__item" sfReveal>
-            <img [src]="site + '/presenter-640.webp'" alt="An instructor running the lesson from a laptop while the scene shows on the TV" loading="lazy" />
-            <figcaption><strong>Instructor view</strong> Notes, answers and names stay on the laptop.</figcaption>
+            <img
+              [src]="site + '/presenter-640.webp'"
+              alt="An instructor running the lesson from a laptop while the scene shows on the TV"
+              loading="lazy"
+            />
+            <figcaption>
+              <strong>Instructor view</strong> Notes, answers and names stay on the laptop.
+            </figcaption>
           </figure>
           <figure class="trio__item" sfReveal="90">
-            <img [src]="site + '/classroom-game-640.webp'" alt="Workers cheering during a Hazard Board crew game" loading="lazy" />
-            <figcaption><strong>Crew games</strong> Hazard Board and team challenges, scored live.</figcaption>
+            <img
+              [src]="site + '/classroom-game-640.webp'"
+              alt="Workers cheering during a Hazard Board crew game"
+              loading="lazy"
+            />
+            <figcaption>
+              <strong>Crew games</strong> Hazard Board and team challenges, scored live.
+            </figcaption>
           </figure>
           <figure class="trio__item" sfReveal="180">
-            <img [src]="product + '/engage-live.webp'" alt="Forge Engage live class screen with Zoom mode" loading="lazy" />
-            <figcaption><strong>Remote crews too</strong> Forge Engage runs live classes with Zoom built in.</figcaption>
+            <img
+              [src]="product + '/engage-live.webp'"
+              alt="Forge Engage live class screen with Zoom mode"
+              loading="lazy"
+            />
+            <figcaption>
+              <strong>Remote crews too</strong> Forge Engage runs live classes with Zoom built in.
+            </figcaption>
           </figure>
         </div>
       </div>
@@ -222,20 +260,29 @@ import { SeoService } from '../core/seo.service';
       <div class="site-wrap split split--reverse">
         <div class="split__text" sfReveal>
           <p class="eyebrow">Training matrix · Compliance reports</p>
-          <h2 id="prove-title" class="section-title">Audit day, <span class="ember-text">handled.</span></h2>
+          <h2 id="prove-title" class="section-title">
+            Audit day, <span class="ember-text">handled.</span>
+          </h2>
           <p class="section-lede">
             The right training for every position, on autopilot, and a report that proves it.
           </p>
           <ul class="points">
             @for (p of provePoints; track p.title) {
-              <li><strong>{{ p.title }}</strong><span>{{ p.body }}</span></li>
+              <li>
+                <strong>{{ p.title }}</strong
+                ><span>{{ p.body }}</span>
+              </li>
             }
           </ul>
           <a class="site-btn site-btn--ember" routerLink="/demo">See your report on a demo</a>
         </div>
         <figure class="split__media split__media--phone" sfReveal="120">
           <div class="screen screen--tall" sfTilt>
-            <img [src]="product + '/client-report.webp'" alt="The Soteria Forge compliance and competency report screen with PDF and PowerPoint export" loading="lazy" />
+            <img
+              [src]="product + '/client-report.webp'"
+              alt="The Soteria Forge compliance and competency report screen with PDF and PowerPoint export"
+              loading="lazy"
+            />
           </div>
         </figure>
       </div>
@@ -248,8 +295,8 @@ import { SeoService } from '../core/seo.service';
           <p class="eyebrow">iPhone and iPad app · Works offline</p>
           <h2 id="mobile-title" class="section-title">No Wi-Fi on the dock? No problem.</h2>
           <p class="section-lede">
-            Lessons save to the device and progress syncs when it's back online. Shared floor
-            iPads sign in with your company's Tenant ID, then each worker uses a username and PIN.
+            Lessons save to the device and progress syncs when it's back online. Shared floor iPads
+            sign in with your company's Tenant ID, then each worker uses a username and PIN.
           </p>
           <ul class="ticks">
             <li>Offline lessons, quizzes and activities</li>
@@ -259,9 +306,19 @@ import { SeoService } from '../core/seo.service';
           </ul>
         </div>
         <figure class="split__media device-stack" sfReveal="120">
-          <img class="device-stack__photo" sfParallax="0.06" [src]="site + '/ipad-dock.webp'" alt="Gloved hands holding an iPad with a Forge lesson on a loading dock" loading="lazy" />
+          <img
+            class="device-stack__photo"
+            sfParallax="0.06"
+            [src]="site + '/ipad-dock.webp'"
+            alt="Gloved hands holding an iPad with a Forge lesson on a loading dock"
+            loading="lazy"
+          />
           <div class="device-stack__phone">
-            <img [src]="product + '/phone-lesson.webp'" alt="A Forge lesson on a phone" loading="lazy" />
+            <img
+              [src]="product + '/phone-lesson.webp'"
+              alt="A Forge lesson on a phone"
+              loading="lazy"
+            />
           </div>
         </figure>
       </div>
@@ -276,11 +333,13 @@ import { SeoService } from '../core/seo.service';
         </div>
         <div class="split__text" sfReveal="100">
           <p class="eyebrow eyebrow--cyan">Meet Otis · AI tutor</p>
-          <h2 id="otis-title" class="section-title">A tutor who's read every one of your courses.</h2>
+          <h2 id="otis-title" class="section-title">
+            A tutor who's read every one of your courses.
+          </h2>
           <p class="section-lede">
-            Inside lessons, Otis answers learners' questions from your own approved course
-            content, shows where each answer came from, and says so when he isn't sure.
-            Learners can type or just talk to him.
+            Inside lessons, Otis answers learners' questions from your own approved course content,
+            shows where each answer came from, and says so when he isn't sure. Learners can type or
+            just talk to him.
           </p>
           <div class="otis-demo" aria-label="Example conversation">
             <p class="otis-demo__q">Can I raise the forks while I'm moving?</p>
@@ -293,7 +352,9 @@ import { SeoService } from '../core/seo.service';
             <button type="button" class="site-btn site-btn--cyan" (click)="dock.welcome()">
               <span aria-hidden="true">🔊</span> Hear Otis
             </button>
-            <button type="button" class="site-btn site-btn--glass" (click)="dock.open()">Ask Otis now</button>
+            <button type="button" class="site-btn site-btn--glass" (click)="dock.open()">
+              Ask Otis now
+            </button>
           </div>
         </div>
       </div>
@@ -305,7 +366,9 @@ import { SeoService } from '../core/seo.service';
         <div class="section-head section-head--center" sfReveal>
           <p class="eyebrow">Security</p>
           <h2 id="sec-title" class="section-title">Built to SOC 2 controls from day one.</h2>
-          <p class="section-lede">Your training records are compliance records. We treat them that way.</p>
+          <p class="section-lede">
+            Your training records are compliance records. We treat them that way.
+          </p>
         </div>
         <ul class="sec-grid">
           @for (s of securityPoints; track s.title; let i = $index) {
@@ -324,16 +387,22 @@ import { SeoService } from '../core/seo.service';
     <!-- Three ways to see it -->
     <section class="band band--ember" aria-labelledby="ways-title">
       <div class="site-wrap">
-        <h2 id="ways-title" class="section-title section-title--center" sfReveal>Three ways to see it</h2>
+        <h2 id="ways-title" class="section-title section-title--center" sfReveal>
+          Three ways to see it
+        </h2>
         <ul class="ways">
           @for (w of demoLinks; track w.title; let i = $index) {
             <li class="ways__card" [sfReveal]="i * 90">
               <h3>{{ w.title }}</h3>
               <p>{{ w.body }}</p>
               @if (w.href === '#otis') {
-                <button type="button" class="site-btn site-btn--dark" (click)="dock.welcome()">{{ w.cta }}</button>
+                <button type="button" class="site-btn site-btn--dark" (click)="dock.welcome()">
+                  {{ w.cta }}
+                </button>
               } @else if (w.href.startsWith('/#')) {
-                <a class="site-btn site-btn--dark" routerLink="/" [fragment]="w.href.slice(2)">{{ w.cta }}</a>
+                <a class="site-btn site-btn--dark" routerLink="/" [fragment]="w.href.slice(2)">{{
+                  w.cta
+                }}</a>
               } @else {
                 <a class="site-btn site-btn--dark" [routerLink]="w.href">{{ w.cta }}</a>
               }
@@ -353,9 +422,15 @@ import { SeoService } from '../core/seo.service';
           <p class="eyebrow">Book a demo · Free 90-day trial</p>
           <h2 id="book-title" class="section-title">Ready when your crew is.</h2>
           <ol class="steps">
-            <li><strong>30-minute live demo.</strong> On your training, your equipment, your crew.</li>
-            <li><strong>Your free 90-day trial.</strong> Full access for your team, with setup help.</li>
-            <li><strong>First course live.</strong> Import what you have or start from our library.</li>
+            <li>
+              <strong>30-minute live demo.</strong> On your training, your equipment, your crew.
+            </li>
+            <li>
+              <strong>Your free 90-day trial.</strong> Full access for your team, with setup help.
+            </li>
+            <li>
+              <strong>First course live.</strong> Import what you have or start from our library.
+            </li>
           </ol>
           <p class="demo-split__student">
             Already training with Forge? <a routerLink="/login">Student login →</a>
