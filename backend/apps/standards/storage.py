@@ -31,6 +31,15 @@ def local_root() -> Path | None:
     return None
 
 
+def _within(root: Path, key: str) -> Path:
+    """The path of `key` under `root`, refusing any key that would land outside it."""
+    base = os.path.normpath(root)
+    full = os.path.normpath(os.path.join(base, key))
+    if not full.startswith(base + os.sep):
+        raise ValueError("Invalid storage path")
+    return Path(full)
+
+
 def key_for(tenant_id: str, package_id, name: str) -> str:
     if (
         not name
@@ -99,7 +108,7 @@ def client():
 def put(key: str, body: bytes) -> None:
     root = local_root()
     if root:
-        target = root / key
+        target = _within(root, key)
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(body)
         return
@@ -114,7 +123,7 @@ def get(key: str, *, limit: int) -> bytes:
     root = local_root()
     if root:
         try:
-            with (root / key).open("rb") as stream:
+            with _within(root, key).open("rb") as stream:
                 body = stream.read(limit + 1)
         except OSError as error:
             logger.error("Standards local object read failed: %s", type(error).__name__)
@@ -136,7 +145,7 @@ def put_stream(key: str, stream, content_type: str) -> None:
     """Store a file-like object without reading it all into memory."""
     root = local_root()
     if root:
-        target = root / key
+        target = _within(root, key)
         target.parent.mkdir(parents=True, exist_ok=True)
         with target.open("wb") as out:
             shutil.copyfileobj(stream, out)
@@ -173,7 +182,7 @@ def local_path(key: str) -> Path | None:
     root = local_root()
     if root is None:
         return None
-    path = (root / key).resolve()
+    path = _within(root, key).resolve()
     if not path.is_relative_to(root):
         raise ValueError("Invalid storage path")
     return path
@@ -202,7 +211,7 @@ def download_to(key: str, target: Path, *, limit: int) -> None:
     root = local_root()
     try:
         if root:
-            with (root / key).open("rb") as src, target.open("wb") as out:
+            with _within(root, key).open("rb") as src, target.open("wb") as out:
                 shutil.copyfileobj(src, out)
         else:
             client().download_file(settings.STANDARDS_S3_BUCKET, key, str(target))

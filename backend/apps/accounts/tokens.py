@@ -16,6 +16,7 @@ from datetime import timedelta
 from django.conf import settings
 from django.core import signing
 from django.utils import timezone
+from django.utils.crypto import salted_hmac
 
 from .models import Member, OneTimeToken, RefreshToken
 
@@ -45,8 +46,12 @@ def _hash(raw: str) -> str:
 
 
 def _password_fingerprint(member: Member) -> str:
-    # A new password or PIN ends access tokens issued before it.
-    return _hash(member.password + member.pin)[:16]
+    # A new password or PIN ends access tokens issued before it. The inputs are
+    # already Django password hashes; a keyed HMAC (not a bare digest) keeps the
+    # fingerprint useless to anyone without SECRET_KEY.
+    return salted_hmac(
+        "forge.access.pw-fingerprint", member.password + member.pin, algorithm="sha256"
+    ).hexdigest()[:16]
 
 
 # --- access ------------------------------------------------------------------

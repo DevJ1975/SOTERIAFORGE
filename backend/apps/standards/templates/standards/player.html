@@ -70,7 +70,14 @@
       if (!message || message.launchId !== config.launchId) return;
       if (message.type === "forge.scorm.connect" && !appOrigin) {
         appOrigin = event.origin;
-        document.getElementById("sco").src = config.entry;
+        // The entry is a path under this launch; never load another origin or a
+        // javascript: URL into the lesson frame.
+        const entryUrl = new URL(config.entry, window.location.href);
+        if (entryUrl.origin !== window.location.origin) {
+          status.textContent = "This lesson's start page is not valid.";
+          return;
+        }
+        document.getElementById("sco").src = entryUrl.href;
         status.textContent = "Lesson ready. Progress is saved online.";
       } else if (message.type === "forge.scorm.ack" && pending && message.sequence === pending.sequence) {
         lastSaved = JSON.stringify(pending.cmi);
