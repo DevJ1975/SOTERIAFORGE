@@ -140,3 +140,19 @@ class SlideClipWriteSerializer(serializers.Serializer):
     assetRef = serializers.CharField(
         max_length=64, help_text="`asset:<uuid>` of a video uploaded through the assets API."
     )
+
+
+class BeatAttemptSerializer(serializers.Serializer):
+    beatId = serializers.CharField()
+    kind = serializers.CharField()
+    firstPassed = serializers.BooleanField(allow_null=True)
+    passed = serializers.BooleanField()
+    attempts = serializers.IntegerField()
+    xpAwarded = serializers.IntegerField()
+    result = serializers.DictField(help_text="The latest grade, answer key included.")
+    sceneId = serializers.CharField(allow_null=True)
+    reveal = serializers.ListField(
+        child=serializers.DictField(),
+        help_text="Elements the learner copy left out (a hunt's targets), to show now.",
+    )
+    award = serializers.DictField(allow_null=True, required=False)

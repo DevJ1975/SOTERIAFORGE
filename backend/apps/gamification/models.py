@@ -18,6 +18,7 @@ class XpSource(models.TextChoices):
     SLIDE_QUESTION = "slide_question", "Slide question right first time"
     LIVE_BEAT = "live_beat", "Activity done in a live Forge Immersive class"
     HAZARD_BOARD = "hazard_board", "Hazard Board clue answered right"
+    LESSON_BEAT = "lesson_beat", "Forge Immersive activity right first time"
 
 
 class XpEvent(models.Model):

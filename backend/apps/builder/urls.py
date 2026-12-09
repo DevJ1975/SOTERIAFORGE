@@ -4,6 +4,7 @@ from .views import (
     AnswersView,
     DraftView,
     ImmersiveDraftsView,
+    LessonBeatsView,
     OpsView,
     PublishedDeckView,
     PublishView,
@@ -17,6 +18,7 @@ urlpatterns = [
     path("builder/immersive", ImmersiveDraftsView.as_view(), name="builder-immersive"),
     path("builder/voices", VoicesView.as_view(), name="builder-voices"),
     path("builder/lessons/<uuid:lesson_id>/deck", DraftView.as_view(), name="builder-draft"),
+    path("builder/lessons/<uuid:lesson_id>/beats", LessonBeatsView.as_view(), name="builder-beats"),
     path("builder/lessons/<uuid:lesson_id>/ops", OpsView.as_view(), name="builder-ops"),
     path("builder/lessons/<uuid:lesson_id>/publish", PublishView.as_view(), name="builder-publish"),
     path(

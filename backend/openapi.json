@@ -1679,6 +1679,101 @@
                 }
             }
         },
+        "/api/builder/lessons/{lesson_id}/beats": {
+            "get": {
+                "operationId": "builder_lessons_beats_list",
+                "description": "A learner does the activities of a Forge Immersive lesson on their own.\n\nThe server grades with the published lesson's answer keys. The first answer to each\nactivity is kept and earns its XP if it passes; the learner can try again for no XP.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "lesson_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "builder"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/BeatAttempt"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "post": {
+                "operationId": "builder_lessons_beats_create",
+                "description": "A learner does the activities of a Forge Immersive lesson on their own.\n\nThe server grades with the published lesson's answer keys. The first answer to each\nactivity is kept and earns its XP if it passes; the learner can try again for no XP.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "lesson_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "builder"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BeatAnswerRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BeatAnswerRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BeatAnswerRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/BeatAttempt"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/builder/lessons/{lesson_id}/clips": {
             "get": {
                 "operationId": "builder_lessons_clips_retrieve",
@@ -11267,6 +11362,63 @@
                     "beatId",
                     "result",
                     "revealed"
+                ]
+            },
+            "BeatAttempt": {
+                "type": "object",
+                "properties": {
+                    "beatId": {
+                        "type": "string"
+                    },
+                    "kind": {
+                        "type": "string"
+                    },
+                    "firstPassed": {
+                        "type": "boolean",
+                        "nullable": true
+                    },
+                    "passed": {
+                        "type": "boolean"
+                    },
+                    "attempts": {
+                        "type": "integer"
+                    },
+                    "xpAwarded": {
+                        "type": "integer"
+                    },
+                    "result": {
+                        "type": "object",
+                        "additionalProperties": {},
+                        "description": "The latest grade, answer key included."
+                    },
+                    "sceneId": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "reveal": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": {}
+                        },
+                        "description": "Elements the learner copy left out (a hunt's targets), to show now."
+                    },
+                    "award": {
+                        "type": "object",
+                        "additionalProperties": {},
+                        "nullable": true
+                    }
+                },
+                "required": [
+                    "attempts",
+                    "beatId",
+                    "firstPassed",
+                    "kind",
+                    "passed",
+                    "result",
+                    "reveal",
+                    "sceneId",
+                    "xpAwarded"
                 ]
             },
             "BeatResults": {

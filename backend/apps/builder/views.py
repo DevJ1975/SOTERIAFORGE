@@ -16,6 +16,8 @@ from rest_framework.views import APIView
 from apps.accounts.permissions import TENANT_STAFF, HasTenantRole, IsActiveMember
 from apps.assets.models import Asset, parse_asset_ref
 from apps.audit.models import record
+from apps.engage import immersive as live_lessons
+from apps.engage.serializers import BeatAnswerSerializer
 from apps.games.models import Game
 from apps.gamification.awards import award_xp
 from apps.gamification.models import XpSource
@@ -25,10 +27,11 @@ from apps.learning.progress import lock_enrollment, touch
 
 from . import deck as rules
 from . import immersive
-from .models import Deck, DeckVersion, SlideAnswer, SlideClip, SlideNarration
+from .models import BeatAttempt, Deck, DeckVersion, SlideAnswer, SlideClip, SlideNarration
 from .serializers import (
     AnswerResultSerializer,
     AnswerSerializer,
+    BeatAttemptSerializer,
     DraftSerializer,
     DraftWriteSerializer,
     ImmersiveDraftSerializer,
@@ -257,6 +260,17 @@ class PublishedDeckView(APIView):
         deck = get_object_or_404(
             Deck.objects.select_related("published"), lesson=lesson, published__isnull=False
         )
+        if immersive.is_lesson(deck.published.doc):
+            # Forge Immersive: the learner copy (no hunt targets, order, answers or notes).
+            return Response(
+                {
+                    "lessonId": lesson.pk,
+                    "version": deck.published.number,
+                    "deck": live_lessons.learner_lesson(deck.published),
+                    "narration": {},
+                    "clips": {},
+                }
+            )
         doc = rules.learner(deck.published.doc)  # no answers, notes or hidden slides
         slide_ids = {s.get("id") for s in doc.get("slides", [])}
         narration = {
@@ -377,6 +391,124 @@ class AnswersView(APIView):
 
         result = answer_body(answer, version.doc)
         result["correct"] = correct
+        result["award"] = award.as_json() if award else None
+        return Response(result)
+
+
+def attempt_body(attempt: BeatAttempt, lesson_doc: dict) -> dict:
+    """A learner's own activity result. The XP was settled by the first answer, so the
+    answer key (what a hunt missed, the right order) is shown from then on, along with
+    the hidden elements a hunt's targets point at, so the player can reveal them."""
+    reveal = []
+    found = live_lessons.find_beat(lesson_doc, attempt.beat_id)
+    if found:
+        scene, beat = found
+        targets = set((beat.get("interaction") or {}).get("targets") or [])
+        reveal = [e for e in scene.get("elements") or [] if e.get("id") in targets]
+        reveal_scene = scene["id"]
+    else:
+        reveal_scene = None
+    return {
+        "beatId": attempt.beat_id,
+        "kind": attempt.kind,
+        "firstPassed": attempt.first_passed,
+        "passed": attempt.passed_at is not None,
+        "attempts": attempt.attempts,
+        "xpAwarded": attempt.xp_awarded,
+        "result": attempt.last_result,
+        "sceneId": reveal_scene,
+        "reveal": reveal,
+    }
+
+
+class LessonBeatsView(APIView):
+    """A learner does the activities of a Forge Immersive lesson on their own.
+
+    The server grades with the published lesson's answer keys. The first answer to each
+    activity is kept and earns its XP if it passes; the learner can try again for no XP.
+    """
+
+    permission_classes = [IsActiveMember]
+
+    def _published(self, request, lesson_id):
+        lesson = slides_lesson(request, lesson_id)
+        deck = get_object_or_404(
+            Deck.objects.select_related("published"), lesson=lesson, published__isnull=False
+        )
+        if not immersive.is_lesson(deck.published.doc):
+            raise Conflict("This lesson is a slide deck; answer its questions instead.")
+        return lesson, deck.published
+
+    @extend_schema(responses=BeatAttemptSerializer(many=True))
+    def get(self, request, lesson_id):
+        lesson, version = self._published(request, lesson_id)
+        enrollment = require_enrollment(request, lesson.module.course)
+        doc = live_lessons.full_lesson(version)
+        attempts = BeatAttempt.objects.filter(enrollment=enrollment, lesson=lesson).order_by(
+            "first_answered_at"
+        )
+        return Response([attempt_body(a, doc) for a in attempts])
+
+    @extend_schema(request=BeatAnswerSerializer, responses=BeatAttemptSerializer)
+    def post(self, request, lesson_id):
+        lesson, version = self._published(request, lesson_id)
+        enrollment = require_enrollment(request, lesson.module.course)
+        body = BeatAnswerSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        beat_id = body.validated_data["beatId"]
+        answer = {k: v for k, v in body.validated_data.items() if k != "beatId"}
+        doc = live_lessons.full_lesson(version)
+        found = live_lessons.find_beat(doc, beat_id)
+        if found is None or not found[1].get("interaction"):
+            raise ValidationError({"beatId": ["No activity with that id in this lesson."]})
+        graded = live_lessons.grade(version, beat_id, answer)
+        passed = graded.get("passed")
+
+        with transaction.atomic():
+            enrollment = lock_enrollment(enrollment)
+            now = timezone.now()
+            attempt = (
+                BeatAttempt.objects.select_for_update()
+                .filter(enrollment=enrollment, lesson=lesson, beat_id=beat_id)
+                .first()
+            )
+            award = None
+            if attempt is None:
+                attempt = BeatAttempt.objects.create(
+                    tenant=enrollment.tenant,
+                    enrollment=enrollment,
+                    lesson=lesson,
+                    beat_id=beat_id,
+                    kind=graded.get("kind", ""),
+                    version=version.number,
+                    first_answer=answer,
+                    first_result=graded,
+                    first_passed=passed,
+                    first_answered_at=now,
+                    last_result=graded,
+                    passed_at=now if passed is not False else None,
+                )
+                if passed is not False and graded.get("xp", 0) > 0:
+                    award = award_xp(
+                        tenant=enrollment.tenant,
+                        member=enrollment.member,
+                        amount=graded["xp"],
+                        source=XpSource.LESSON_BEAT,
+                        source_id=f"{lesson.pk.hex}:{beat_id}",
+                        now=now,
+                        active_day=False,
+                    )
+                    attempt.xp_awarded = award.awarded
+                    attempt.save(update_fields=["xp_awarded"])
+            else:
+                attempt.attempts += 1
+                attempt.last_result = graded
+                if passed is not False and attempt.passed_at is None:
+                    attempt.passed_at = now
+                attempt.save(update_fields=["attempts", "last_result", "passed_at"])
+            touch(enrollment)
+
+        result = attempt_body(attempt, doc)
         result["award"] = award.as_json() if award else None
         return Response(result)
 
