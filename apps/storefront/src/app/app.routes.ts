@@ -25,6 +25,11 @@ export const appRoutes: Routes = [
   },
   { path: 'student-login', redirectTo: 'login' },
   {
+    path: 'support',
+    loadComponent: () => import('./pages/support.component').then((m) => m.SupportComponent),
+  },
+  { path: 'help', redirectTo: 'support' },
+  {
     path: 'privacy',
     data: { doc: 'privacy' },
     loadComponent: () => import('./pages/legal.component').then((m) => m.LegalComponent),

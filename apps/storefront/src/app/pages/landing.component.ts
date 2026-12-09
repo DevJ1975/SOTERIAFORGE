@@ -63,7 +63,7 @@ import { SeoService } from '../core/seo.service';
       </div>
       <div class="site-wrap">
         <div class="section-head section-head--center" sfReveal>
-          <p class="eyebrow">Product tour · 3 minutes</p>
+          <p class="eyebrow">Product tour · under 4 minutes</p>
           <h2 id="tour-title" class="section-title">See the whole platform, start to finish.</h2>
           <p class="section-lede">
             A course, the forklift simulator, a live class and the reports your auditors ask for.
@@ -75,9 +75,9 @@ import { SeoService } from '../core/seo.service';
             controls
             playsinline
             preload="none"
-            [poster]="site + '/walkthrough-poster.jpg'"
-            [src]="site + '/soteria-forge-walkthrough.mp4'"
-            aria-label="Soteria Forge product walkthrough video"
+            [poster]="site + '/explainer-poster.jpg'"
+            [src]="site + '/soteria-forge-explainer.mp4'"
+            aria-label="Soteria Forge explainer video, with captions"
           ></video>
         </div>
         <div class="center-ctas" sfReveal="150">

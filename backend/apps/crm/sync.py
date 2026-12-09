@@ -100,7 +100,8 @@ def send_lead(client: Client, event: CrmEvent) -> None:
         )
     )
     _remember(event.tenant_id, CrmLink.Kind.LEAD_CONTACT, lead.pk, contact_id)
-    tags = [BRAND_TAG, "sf-lead", "sf-b2b"]
+    support = lead.kind == Lead.Kind.SUPPORT
+    tags = [BRAND_TAG, "sf-support"] if support else [BRAND_TAG, "sf-lead", "sf-b2b"]
     if lead.marketing_opt_in_at:
         tags.append(OPT_IN_TAG)
     client.add_tags(contact_id, tags)
@@ -108,18 +109,25 @@ def send_lead(client: Client, event: CrmEvent) -> None:
     # later failure doesn't post the note twice.
     earlier = _link(event.tenant_id, CrmLink.Kind.LEAD_OPPORTUNITY, lead.pk)
     if earlier is None:
-        details = [
-            f"Team size: {lead.team_size}" if lead.team_size else "",
-            f"Interested in: {lead.interest}" if lead.interest else "",
-            lead.message,
-        ]
-        client.add_note(
-            contact_id,
-            "Talk to us (Soteria Forge storefront)\n\n" + "\n".join(d for d in details if d),
-        )
+        if support:
+            title = "Support request (Soteria Forge website)"
+            details = [
+                f"Company: {lead.company}" if lead.company else "",
+                f"Topic: {lead.interest}" if lead.interest else "",
+                lead.message,
+            ]
+        else:
+            title = "Talk to us (Soteria Forge storefront)"
+            details = [
+                f"Team size: {lead.team_size}" if lead.team_size else "",
+                f"Interested in: {lead.interest}" if lead.interest else "",
+                lead.message,
+            ]
+        client.add_note(contact_id, title + "\n\n" + "\n".join(d for d in details if d))
         _remember(event.tenant_id, CrmLink.Kind.LEAD_OPPORTUNITY, lead.pk, "")
 
-    pipeline = _pipeline("SALES")
+    # Support requests are a contact, a tag and a note, never a sales deal.
+    pipeline = None if support else _pipeline("SALES")
     if pipeline is None:
         return
     size = f" ({lead.team_size})" if lead.team_size else ""
