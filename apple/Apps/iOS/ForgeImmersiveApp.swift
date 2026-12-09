@@ -32,7 +32,7 @@ struct ForgeImmersiveApp: App {
                         model.openedLink = nil
                     }
                 }
-                .onChange(of: model.me?.uid) { _, id in
+                .onChange(of: model.me?.member.uid) { _, id in
                     if id != nil { Task { await PushDelegate.requestPermission() } }
                 }
         }
