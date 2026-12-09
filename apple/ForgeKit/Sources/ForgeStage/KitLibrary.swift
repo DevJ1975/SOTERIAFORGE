@@ -15,6 +15,11 @@ public enum KitLibrary {
         return kits
     }()
 
+    /// Every kit built into the app, by title.
+    public static var all: [SceneKitInfo] {
+        bundled.values.sorted { $0.title < $1.title }
+    }
+
     /// The kit a stage names (`kit:forklift-bay`), if this build has it.
     public static func kit(for ref: String?) -> SceneKitInfo? {
         guard let ref, ref.hasPrefix("kit:") else { return nil }

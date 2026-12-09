@@ -111,6 +111,8 @@ struct StartClassView: View {
                 Button("Refresh") { Task { await presenter.load(app.live) } }
                     .buttonStyle(.forgeSecondary)
                 Spacer()
+                Button("Open studio", systemImage: "paintbrush.pointed") { openWindow(id: StudioWindow.id) }
+                    .buttonStyle(.forgeSecondary)
                 Button("Preview drafts", systemImage: "eye") { openWindow(id: DraftPreviewWindow.id) }
                     .buttonStyle(.forgeSecondary)
                     .help("Watch a Forge Immersive draft update as Claude builds it.")

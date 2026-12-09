@@ -108,12 +108,16 @@ public struct SceneKitInfo: Decodable, Sendable, Equatable {
     public var anchors: [Anchor]
     public var cameras: [Camera]
 
-    enum CodingKeys: String, CodingKey { case slug, title, aspect, description, anchors, cameras }
+    /// `layered`, `panorama` or `video` (the stage kind a scene on this kit uses).
+    public var kind: String?
+
+    enum CodingKeys: String, CodingKey { case slug, title, kind, aspect, description, anchors, cameras }
 
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         slug = try c.decode(String.self, forKey: .slug)
         title = try c.decodeIfPresent(String.self, forKey: .title) ?? slug
+        kind = try c.decodeIfPresent(String.self, forKey: .kind)
         aspect = try c.decodeIfPresent(Int.self, forKey: .aspect) ?? 1778
         description = try c.decodeIfPresent(String.self, forKey: .description)
         anchors = try c.decodeIfPresent([Anchor].self, forKey: .anchors) ?? []

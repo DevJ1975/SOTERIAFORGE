@@ -1,7 +1,7 @@
 import SwiftUI
 import ForgeBrand
 
-/// The Mac app: presenter (and, from phase 6, studio). Two windows: the instructor view
+/// The Mac app: presenter and studio. Two windows: the instructor view
 /// on the Mac, and the student view, which goes to the TV or projector (HDMI or AirPlay).
 @main
 struct ForgeImmersiveMacApp: App {
@@ -31,6 +31,14 @@ struct ForgeImmersiveMacApp: App {
                 .frame(minWidth: 900, minHeight: 560)
         }
         .defaultSize(width: 1200, height: 720)
+        Window(StudioWindow.title, id: StudioWindow.id) {
+            StudioRoot()
+                .environment(model)
+                .forgeTheme(model.theme)
+                .frame(minWidth: 1180, minHeight: 680)
+        }
+        .defaultSize(width: 1440, height: 860)
+        .keyboardShortcut("e", modifiers: [.command, .shift])
     }
 }
 

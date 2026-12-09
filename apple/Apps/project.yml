@@ -41,6 +41,8 @@ targets:
         product: ForgeBrand
       - package: ForgeKit
         product: ForgeLearn
+      - package: ForgeKit
+        product: ForgeStudio
     info:
       path: Mac/Info.plist
       properties:

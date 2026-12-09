@@ -273,3 +273,37 @@ The sign-in screen has **Set up a shared iPad**. It asks once for the organizati
 screen asks for a username and PIN (`POST /api/auth/pin`). Signing out on a shared iPad
 sends the outbox, then deletes the saved lessons and anything left in the outbox, so
 nothing is sent later under another person's sign-in.
+
+## Phase 6: the Mac studio
+
+**Open studio** (or Shift-Command-E) opens Forge Studio next to the presenter.
+
+- **Lessons:** the sidebar lists Forge Immersive drafts. **New lesson** adds a slide
+  lesson to a course module (`POST /api/modules/<id>/lessons`) and starts a draft on it
+  with one title scene.
+- **Editing:** scenes on the left (add on a scene kit, move, hide, delete), the stage in
+  the middle drawn by the same renderer as the class, the beat timeline under it, and
+  an inspector on the right:
+  - **Scene:** title, stage (a kit or a plain title scene), lighting, transition,
+    presenter notes, and branching ("if they pass / miss / vote X, go to scene Y").
+  - **Beat:** camera framing and move, which elements show or hide, emphasis,
+    narration script, auto-advance, the activity (hazard hunt, put in order, inspect,
+    vote) with its answer key, XP and time limit, and revealing an earlier answer.
+  - **Element:** hotspots, labels and callouts pinned to the kit's anchors.
+- **Saving:** every change is an edit op (`ForgeStudio.StudioOp`), the same ops Claude
+  sends through the Forge MCP. The Mac applies it at once with the Rust core, then
+  sends it to `POST .../ops` in order. Text fields save when you press Return or leave
+  them. When someone else (or Claude) changed the same scene first, the server answers 409. The studio then reloads the draft and says so. **Reload** shows Claude's edits
+  to other scenes.
+- **Publishing:** **Publish…** lists what blocks it (unknown kits, anchors or cameras)
+  and publishes the saved revision. Publishing is always a person's step.
+- **Scene kits:** `GET /api/builder/kits` returns every kit whole (anchors with regions,
+  cameras), so the stage, the anchor picker and the camera picker match the server.
+  Kits built into the app are the fallback.
+- **Hazard Boards:** the sidebar lists boards. The builder shows the board as the TV
+  does. Click a tile to write its question, answers (pick the right one), points and
+  the explanation shown at the reveal. Up to 6 categories of up to 5 clues. It saves to
+  `/api/engage/boards`, the same boards Claude makes with `forge_hazard_board_create`.
+
+Still to come: narration audio and kit pictures generated from the studio, and dragging
+elements on the stage (today they pin to named anchors).
