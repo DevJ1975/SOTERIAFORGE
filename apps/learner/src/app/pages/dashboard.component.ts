@@ -10,29 +10,21 @@ import { GamificationApi, LearningApi, type ApiBadge } from '@assurance/lms-core
 import { streakStrip } from '@assurance/gamification';
 import { LearnerProfileStore } from '../services/learner-profile.store';
 import { HomeBadgesCardComponent } from './home/badges-card.component';
-import { HomeCoachCardComponent } from './home/coach-card.component';
 import { HomeContinueCardComponent } from './home/continue-card.component';
-import { HomeLiveSessionCardComponent } from './home/live-session-card.component';
 import { HomePulseCardComponent } from './home/pulse-card.component';
-import { HomeWeekCardComponent } from './home/week-card.component';
 import {
   type ContinueLearning,
   type PulseToday,
   buildContinueLearning,
-  formatTimeWithZone,
   greetingFor,
-  isSameLocalDay,
   pickContinueEnrollment,
   badgeStatesFromApi,
   resolveBadgeStates,
 } from './home/home.models';
 import {
+  HOME_LOADING_CONTINUE,
+  HOME_NO_COURSE_YET,
   HOME_PLACEHOLDER_BADGES,
-  HOME_PLACEHOLDER_COACH,
-  HOME_PLACEHOLDER_CONTINUE,
-  HOME_PLACEHOLDER_DAY_THEME,
-  HOME_PLACEHOLDER_WEEK,
-  homePlaceholderLiveSession,
 } from './home/home.placeholders';
 
 const longDate = new Intl.DateTimeFormat('en-US', {
@@ -44,22 +36,16 @@ const longDate = new Intl.DateTimeFormat('en-US', {
 /**
  * Learner Home (Soteria Forge, forge_home.jpg).
  *
- * Real data: name, streak, 14-day strip and earned badges come from the
- * member doc via LearnerProfileStore; the Continue card comes from the
- * learning API (falls back to the placeholder when there is nothing to resume). Everything else is a typed design
- * placeholder from ./home/home.placeholders.ts until its data source exists.
+ * Real data only: name, streak, 14-day strip and earned badges come from the
+ * member doc via LearnerProfileStore; the Continue card comes from the learning API
+ * (an empty state when there is nothing to resume). The design's live-session, week
+ * and coach cards return once their data sources exist (see ./home/home.placeholders.ts):
+ * until then they would show the mock-up's made-up schedule to real learners.
  */
 @Component({
   selector: 'assurance-dashboard',
   standalone: true,
-  imports: [
-    HomeContinueCardComponent,
-    HomePulseCardComponent,
-    HomeLiveSessionCardComponent,
-    HomeWeekCardComponent,
-    HomeBadgesCardComponent,
-    HomeCoachCardComponent,
-  ],
+  imports: [HomeContinueCardComponent, HomePulseCardComponent, HomeBadgesCardComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="home__greet">
@@ -70,15 +56,11 @@ const longDate = new Intl.DateTimeFormat('en-US', {
     <div class="home__row home__row--top">
       <assurance-home-continue-card [data]="continueLearning()" />
       <assurance-home-pulse-card [streakDays]="streakDays()" [days]="strip()" [data]="pulse()" />
-      <assurance-home-live-session-card [session]="session" [now]="now" />
     </div>
 
     <div class="home__row home__row--mid">
-      <assurance-home-week-card [items]="week" />
       <assurance-home-badges-card [badges]="badges()" />
     </div>
-
-    <assurance-home-coach-card class="home__coach" [nudge]="coach" />
   `,
   styles: [
     `
@@ -98,26 +80,10 @@ const longDate = new Intl.DateTimeFormat('en-US', {
         margin-bottom: var(--sf-space-6);
       }
       .home__row--top {
-        grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
       }
       .home__row--mid {
-        grid-template-columns: minmax(0, 1.6fr) minmax(0, 2fr);
-      }
-      .home__coach {
-        max-width: 40rem;
-      }
-      @media (max-width: 80rem) {
-        .home__row--top {
-          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        }
-        .home__row--top > :first-child {
-          grid-column: 1 / -1;
-        }
-      }
-      @media (max-width: 64rem) {
-        .home__row--mid {
-          grid-template-columns: minmax(0, 1fr);
-        }
+        grid-template-columns: minmax(0, 1fr);
       }
       @media (max-width: 40rem) {
         .home__row--top {
@@ -141,17 +107,13 @@ export class DashboardComponent implements OnInit {
 
   protected readonly now = new Date();
 
-  // Typed design placeholders (see ./home/home.placeholders.ts).
-  protected readonly continueLearning = signal<ContinueLearning>(HOME_PLACEHOLDER_CONTINUE);
+  protected readonly continueLearning = signal<ContinueLearning>(HOME_LOADING_CONTINUE);
   private readonly hasRealLesson = signal(false);
   protected readonly pulse = computed<PulseToday>(() => ({
     message: this.hasRealLesson()
       ? 'Your next lesson is ready'
       : 'Enroll in a course to get started',
   }));
-  protected readonly session = homePlaceholderLiveSession(this.now);
-  protected readonly week = HOME_PLACEHOLDER_WEEK;
-  protected readonly coach = HOME_PLACEHOLDER_COACH;
 
   // Real member data.
   protected readonly greeting = computed(() => {
@@ -167,16 +129,15 @@ export class DashboardComponent implements OnInit {
   private readonly apiBadges = signal<ApiBadge[] | null>(null);
   protected readonly badges = computed(() => {
     const rows = this.apiBadges();
-    return rows ? badgeStatesFromApi(rows) : resolveBadgeStates(HOME_PLACEHOLDER_BADGES, []);
+    if (rows) return badgeStatesFromApi(rows);
+    // Until the catalog loads (or if it fails): every badge locked, none "in progress".
+    return resolveBadgeStates(
+      HOME_PLACEHOLDER_BADGES.map((b) => ({ ...b, placeholderState: 'locked' as const })),
+      [],
+    );
   });
 
-  protected readonly dateLine = computed(() => {
-    const parts = [longDate.format(this.now), HOME_PLACEHOLDER_DAY_THEME];
-    if (isSameLocalDay(this.session.startsAt, this.now)) {
-      parts.push(`Live session at ${formatTimeWithZone(this.session.startsAt)}`);
-    }
-    return parts.join(' · ');
-  });
+  protected readonly dateLine = computed(() => longDate.format(this.now));
 
   ngOnInit(): void {
     void this.profile.load();
@@ -192,16 +153,18 @@ export class DashboardComponent implements OnInit {
     }
   }
 
-  /** Real Continue card; on no enrollment or any failure the placeholder stays. */
+  /** Real Continue card; an empty state when nothing is under way or on any failure. */
   private async loadContinue(): Promise<void> {
     try {
       const pick = pickContinueEnrollment(await this.api.myEnrollments());
       if (pick) {
         this.continueLearning.set(buildContinueLearning(pick));
         this.hasRealLesson.set(true);
+        return;
       }
     } catch {
-      // Keep the placeholder so Home never breaks.
+      // Fall through to the empty state so Home never breaks.
     }
+    this.continueLearning.set(HOME_NO_COURSE_YET);
   }
 }
