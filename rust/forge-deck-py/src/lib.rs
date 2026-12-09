@@ -154,6 +154,37 @@ fn lesson_apply_ops(py: Python<'_>, lesson: &str, ops: &str) -> PyResult<String>
         .map_err(raise)
 }
 
+/// lesson_problem(lesson: str) -> str | None
+///
+/// Why the lesson (JSON text) is invalid, as a message safe to show the author, or None
+/// when it is valid. Never raises: the answer is data, not an error.
+#[pyfunction]
+fn lesson_problem(py: Python<'_>, lesson: &str) -> Option<String> {
+    py.detach(|| {
+        forge_deck::immersive::normalize_lesson_json(lesson)
+            .err()
+            .map(|e| e.to_string())
+    })
+}
+
+/// lesson_try_apply_ops(lesson: str, ops: str) -> tuple[str | None, str | None]
+///
+/// Like lesson_apply_ops, but answers `(result_json, None)` or `(None, message)` (the
+/// message is safe to show the author) instead of raising.
+#[pyfunction]
+fn lesson_try_apply_ops(
+    py: Python<'_>,
+    lesson: &str,
+    ops: &str,
+) -> (Option<String>, Option<String>) {
+    py.detach(
+        || match forge_deck::immersive::apply_ops_json(lesson, ops) {
+            Ok(json) => (Some(json), None),
+            Err(e) => (None, Some(e.to_string())),
+        },
+    )
+}
+
 /// lesson_plan(lesson: str, scene_id: str, beat_index: int) -> str
 ///
 /// What is on screen at one beat, as JSON. Raises InvalidDeck.
@@ -235,6 +266,8 @@ fn forge_deck_module(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(lesson_normalize, m)?)?;
     m.add_function(wrap_pyfunction!(lesson_learner, m)?)?;
     m.add_function(wrap_pyfunction!(lesson_apply_ops, m)?)?;
+    m.add_function(wrap_pyfunction!(lesson_problem, m)?)?;
+    m.add_function(wrap_pyfunction!(lesson_try_apply_ops, m)?)?;
     m.add_function(wrap_pyfunction!(lesson_plan, m)?)?;
     m.add_function(wrap_pyfunction!(lesson_grade_hunt, m)?)?;
     m.add_function(wrap_pyfunction!(lesson_grade, m)?)?;

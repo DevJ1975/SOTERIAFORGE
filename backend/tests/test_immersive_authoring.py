@@ -20,7 +20,7 @@ from tests.mcp_harness import call, data, error, oauth_token
 pytestmark = [
     pytest.mark.django_db,
     pytest.mark.skipif(
-        rules.forge_deck is None or not hasattr(rules.forge_deck, "lesson_apply_ops"),
+        rules.forge_deck is None or not hasattr(rules.forge_deck, "lesson_try_apply_ops"),
         reason="forge_deck wheel with Forge Immersive not installed",
     ),
 ]

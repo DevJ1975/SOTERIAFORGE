@@ -29,7 +29,7 @@ def is_lesson(doc: dict | None) -> bool:
 
 def _module():
     module = rules._module()
-    if not hasattr(module, "lesson_apply_ops"):
+    if not hasattr(module, "lesson_try_apply_ops"):
         raise rules.DeckRulesUnavailable("Forge Immersive isn't installed on this server yet.")
     return module
 
@@ -37,10 +37,11 @@ def _module():
 def normalize(doc) -> dict:
     """The canonical form of a format 2 lesson, or a 400 that says what is wrong."""
     module = _module()
-    try:
-        return json.loads(module.lesson_normalize(json.dumps(doc)))
-    except module.InvalidDeck as exc:
-        raise ValidationError({"deck": [str(exc)]}) from None
+    text = json.dumps(doc)
+    problem = module.lesson_problem(text)  # an author-facing message, returned as data
+    if problem is not None:
+        raise ValidationError({"deck": [problem]})
+    return json.loads(module.lesson_normalize(text))
 
 
 def starter(title: str) -> dict:
@@ -154,11 +155,12 @@ def outline(doc: dict) -> dict:
 
 def plan(doc: dict, scene_id: str, beat_index: int) -> dict:
     """What is on screen at one beat (the renderers draw exactly this)."""
-    module = _module()
-    try:
-        return json.loads(module.lesson_plan(json.dumps(doc), scene_id, beat_index))
-    except module.InvalidDeck as exc:
-        raise ValidationError({"beat": [str(exc)]}) from None
+    scene = next((s for s in doc.get("scenes") or [] if s.get("id") == scene_id), None)
+    if scene is None:
+        raise ValidationError({"scene": [f'No scene "{scene_id}" in this lesson.']})
+    if beat_index >= max(len(scene.get("beats") or []), 1):
+        raise ValidationError({"beat": [f"Scene {scene_id} has no beat {beat_index + 1}."]})
+    return json.loads(_module().lesson_plan(json.dumps(doc), scene_id, beat_index))
 
 
 def replaced(deck: Deck) -> None:
@@ -177,16 +179,16 @@ def apply_ops(deck: Deck, base_revision: int, ops: list[dict], member) -> list[s
     touched = deck.scene_revisions or {}
     if stale and touched.get(WHOLE, 0) > base_revision:
         raise Conflict("The whole lesson was replaced since that revision. Re-read it first.")
-    module = _module()
-    try:
-        result = json.loads(module.lesson_apply_ops(json.dumps(deck.draft), json.dumps(ops)))
-    except module.InvalidDeck as exc:
+    # The failure message comes back as data (author-facing), not as an exception.
+    applied, problem = _module().lesson_try_apply_ops(json.dumps(deck.draft), json.dumps(ops))
+    if problem is not None:
         if stale:  # most likely about something changed since; re-reading tells
             raise Conflict(
                 f"The lesson changed since revision {base_revision} and these edits no longer "
-                f"apply ({exc}). Re-read it and try again."
-            ) from None
-        raise ValidationError({"ops": [str(exc)]}) from None
+                f"apply ({problem}). Re-read it and try again."
+            )
+        raise ValidationError({"ops": [problem]})
+    result = json.loads(applied)
     changed = result["changedSceneIds"]
     if stale:
         clash = [s for s in changed if touched.get(s, 0) > base_revision]
