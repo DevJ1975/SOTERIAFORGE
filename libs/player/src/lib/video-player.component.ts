@@ -14,28 +14,28 @@ import { isPlatformBrowser } from '@angular/common';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 
 /** Detects the kind of video URL: YouTube, Vimeo, or a plain file. */
-export function detectVideoKind(url: string): 'youtube' | 'vimeo' | 'file' {
-  const youtubeRegex =
-    /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/;
-  const vimeoRegex = /(?:vimeo\.com\/(?:video\/)?)([0-9]+)/;
+// Anchored to the scheme and host, so a file URL that merely mentions YouTube or Vimeo
+// in its path or query is still treated as a file.
+const YOUTUBE_URL =
+  /^https?:\/\/(?:(?:www|m)\.)?(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/;
+const VIMEO_URL = /^https?:\/\/(?:(?:www|player)\.)?vimeo\.com\/(?:video\/)?([0-9]+)/;
 
-  if (youtubeRegex.test(url)) return 'youtube';
-  if (vimeoRegex.test(url)) return 'vimeo';
+export function detectVideoKind(url: string): 'youtube' | 'vimeo' | 'file' {
+  if (YOUTUBE_URL.test(url)) return 'youtube';
+  if (VIMEO_URL.test(url)) return 'vimeo';
   return 'file';
 }
 
 /** Converts a YouTube watch/short URL to an embed URL. */
 function toYouTubeEmbed(url: string): string {
-  const match = url.match(
-    /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/,
-  );
+  const match = url.match(YOUTUBE_URL);
   const id = match ? match[1] : '';
   return `https://www.youtube.com/embed/${id}`;
 }
 
 /** Converts a Vimeo URL to an embed URL. */
 function toVimeoEmbed(url: string): string {
-  const match = url.match(/vimeo\.com\/(?:video\/)?([0-9]+)/);
+  const match = url.match(VIMEO_URL);
   const id = match ? match[1] : '';
   return `https://player.vimeo.com/video/${id}`;
 }

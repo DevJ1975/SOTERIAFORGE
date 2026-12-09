@@ -232,9 +232,23 @@ describe('ClientReportComponent', () => {
     await create();
     fixture.componentInstance.statusFilter.set('compliant');
     fixture.detectChanges();
-    const rows = el().querySelectorAll('table:last-of-type tbody tr');
+    const tables = el().querySelectorAll('table');
+    const rows = tables[tables.length - 1].querySelectorAll('tbody tr');
     expect(rows).toHaveLength(1);
     expect(rows[0].textContent).toContain('Ada Lane');
+  });
+
+  it('puts every table in a sideways scroller so narrow phones never overflow', async () => {
+    await create();
+    const tables = Array.from(el().querySelectorAll('table'));
+    expect(tables.length).toBeGreaterThan(0);
+    for (const table of tables) {
+      const box = table.parentElement as HTMLElement;
+      expect(box.classList).toContain('cr__scroll');
+      // Keyboard users can scroll it too.
+      expect(box.getAttribute('tabindex')).toBe('0');
+      expect(box.getAttribute('aria-labelledby')).toBe(table.getAttribute('aria-labelledby'));
+    }
   });
 
   it('downloads the chosen formats with the current scope', async () => {

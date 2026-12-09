@@ -54,6 +54,8 @@ import { AuthService } from '@assurance/auth';
         display: inline-flex;
         align-items: center;
         gap: 0.75rem;
+        min-width: 0;
+        white-space: nowrap;
       }
       .user-menu__link {
         font-size: 0.875rem;
@@ -62,11 +64,21 @@ import { AuthService } from '@assurance/auth';
       .user-menu__id {
         display: flex;
         flex-direction: column;
+        min-width: 0;
+        max-width: 16rem;
         line-height: 1.1;
         text-align: right;
       }
       .user-menu__email {
         font-size: 0.8125rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      /* Phones and folded foldables (iPhone Duo ~466 px): keep Security + Sign out only. */
+      @media (max-width: 40rem) {
+        .user-menu__id {
+          display: none;
+        }
       }
       .user-menu__role {
         font-size: 0.6875rem;

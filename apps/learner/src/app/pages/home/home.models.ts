@@ -15,6 +15,10 @@ export interface ContinueLearning {
   readonly resumeLink: string;
   /** e.g. "14 min left" */
   readonly timeLeft: string;
+  /** The tag above the title; "CONTINUE" when left out. */
+  readonly tag?: string;
+  /** The ring's accessible name; "<course title> progress" when left out. */
+  readonly progressLabel?: string;
 }
 
 /** Pulse card extras (the streak itself comes from the member doc). */

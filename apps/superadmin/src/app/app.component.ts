@@ -1,13 +1,15 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { UserMenuComponent } from '@assurance/auth-ui';
+import { SfIntroSplashComponent } from '@assurance/ui';
 
 @Component({
   selector: 'assurance-superadmin-root',
   standalone: true,
-  imports: [RouterOutlet, UserMenuComponent],
+  imports: [RouterOutlet, UserMenuComponent, SfIntroSplashComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
+    <sf-intro-splash />
     <a href="#main-content" class="assurance-shell__skip">Skip to main content</a>
     <div class="assurance-shell">
       <header class="assurance-shell__header" role="banner">
@@ -39,10 +41,12 @@ import { UserMenuComponent } from '@assurance/auth-ui';
       .assurance-shell__header {
         display: flex;
         align-items: center;
+        flex-wrap: wrap;
         justify-content: space-between;
-        gap: var(--sf-space-4);
+        gap: var(--sf-space-2) var(--sf-space-4);
         min-height: var(--sf-topbar-height);
-        padding: 0 var(--sf-space-5);
+        padding: var(--sf-space-2) max(var(--sf-space-5), env(safe-area-inset-right, 0px))
+          var(--sf-space-2) max(var(--sf-space-5), env(safe-area-inset-left, 0px));
         background: var(--sf-charcoal);
         color: var(--sf-surface);
       }
@@ -57,9 +61,19 @@ import { UserMenuComponent } from '@assurance/auth-ui';
         color: var(--sf-dark-text);
         font-size: var(--sf-text-sm);
         font-weight: var(--sf-weight-semibold);
+        white-space: nowrap;
       }
       .assurance-shell__spacer {
         flex: 1 1 auto;
+      }
+      /* Phones and folded foldables: brand + tenant on one line, account actions below. */
+      @media (max-width: 30rem) {
+        .assurance-shell__brand {
+          height: 26px;
+        }
+        .assurance-shell__tenant {
+          padding-left: var(--sf-space-3);
+        }
       }
       .assurance-shell__skip {
         position: absolute;

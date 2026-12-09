@@ -65,3 +65,21 @@ pub fn learner_activity(config: &str) -> Result<String, JsError> {
 pub fn grade_activity(config: &str, responses: &str) -> Result<String, JsError> {
     forge_deck::grade_activity_json(config, responses).map_err(js)
 }
+
+/// Grade a quiz attempt exactly as the server does, as JSON (`earnedPoints`,
+/// `totalPoints`, `scorePct`, `passed`, `perQuestion`). `questions` must include the
+/// answer key, so call this in the editor, or on a device that was given the key.
+#[wasm_bindgen(js_name = gradeQuiz)]
+pub fn grade_quiz(
+    questions: &str,
+    responses: &str,
+    pass_threshold: i32,
+) -> Result<String, JsError> {
+    forge_deck::grade_quiz_json(questions, responses, i64::from(pass_threshold)).map_err(js)
+}
+
+/// Whether one response answers one question correctly (a knowledge check).
+#[wasm_bindgen(js_name = quizAnswerCorrect)]
+pub fn quiz_answer_correct(question: &str, response: &str) -> Result<bool, JsError> {
+    forge_deck::quiz_answer_correct_json(question, response).map_err(js)
+}

@@ -1,0 +1,1005 @@
+{
+  "about": "Shared quiz grading cases. rust/forge-deck/tests/quiz.rs, backend/tests/test_grading.py and libs/shared/src/lib/util/quiz-grading.spec.ts all run every case, so the Rust grader and its Python and TypeScript fallbacks can't drift apart. Cases with \"error\" are quizzes the grader refuses (the TypeScript copy doesn't validate, so it skips them).",
+  "quizzes": {
+    "basic": [
+      {
+        "id": "m",
+        "type": "mcq",
+        "prompt": "Pick A",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "A",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "B"
+          }
+        ],
+        "answerKey": []
+      },
+      {
+        "id": "ms",
+        "type": "multi_select",
+        "prompt": "Pick A and C",
+        "points": 2,
+        "options": [
+          {
+            "id": "a",
+            "text": "A",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "B"
+          },
+          {
+            "id": "c",
+            "text": "C",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": []
+      },
+      {
+        "id": "fi",
+        "type": "fill_in",
+        "prompt": "Capital of France?",
+        "points": 1,
+        "options": [],
+        "answerKey": ["Paris", "paris, france"]
+      }
+    ],
+    "ordering": [
+      {
+        "id": "o",
+        "type": "ordering",
+        "prompt": "Order the pre-use check",
+        "points": 3,
+        "options": [
+          {
+            "id": "x",
+            "text": "X"
+          },
+          {
+            "id": "y",
+            "text": "Y"
+          },
+          {
+            "id": "z",
+            "text": "Z"
+          }
+        ],
+        "answerKey": ["x", "y", "z"]
+      }
+    ],
+    "matching": [
+      {
+        "id": "mt",
+        "type": "matching",
+        "prompt": "Match the PPE",
+        "points": 2,
+        "options": [],
+        "answerKey": ["hard hat:head", "gloves:hands", "boots:feet"]
+      }
+    ],
+    "trueFalse": [
+      {
+        "id": "tf",
+        "type": "true_false",
+        "prompt": "Forks down when parked?",
+        "points": 1,
+        "options": [
+          {
+            "id": "true",
+            "text": "TRUE",
+            "isCorrect": true
+          },
+          {
+            "id": "false",
+            "text": "FALSE"
+          }
+        ],
+        "answerKey": []
+      }
+    ],
+    "rounding": [
+      {
+        "id": "big",
+        "type": "mcq",
+        "prompt": "Big",
+        "points": 23,
+        "options": [
+          {
+            "id": "a",
+            "text": "A",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "B"
+          }
+        ],
+        "answerKey": []
+      },
+      {
+        "id": "small",
+        "type": "mcq",
+        "prompt": "Small",
+        "points": 17,
+        "options": [
+          {
+            "id": "a",
+            "text": "A",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "B"
+          }
+        ],
+        "answerKey": []
+      }
+    ],
+    "eighths": [
+      {
+        "id": "one",
+        "type": "mcq",
+        "prompt": "One",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "A",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": []
+      },
+      {
+        "id": "seven",
+        "type": "mcq",
+        "prompt": "Seven",
+        "points": 7,
+        "options": [
+          {
+            "id": "a",
+            "text": "A",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": []
+      }
+    ],
+    "zeroPoints": [
+      {
+        "id": "z",
+        "type": "mcq",
+        "prompt": "Practice",
+        "points": 0,
+        "options": [
+          {
+            "id": "a",
+            "text": "A",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": []
+      }
+    ],
+    "empty": [],
+    "noRightOption": [
+      {
+        "id": "n",
+        "type": "multi_select",
+        "prompt": "Pick any that apply",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "A"
+          },
+          {
+            "id": "b",
+            "text": "B"
+          }
+        ],
+        "answerKey": []
+      }
+    ],
+    "duplicateIds": [
+      {
+        "id": "d",
+        "type": "mcq",
+        "prompt": "One",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "A",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": []
+      },
+      {
+        "id": "d",
+        "type": "mcq",
+        "prompt": "Two",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "A",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": []
+      }
+    ],
+    "unknownType": [
+      {
+        "id": "e",
+        "type": "essay",
+        "prompt": "Explain",
+        "points": 1,
+        "options": [],
+        "answerKey": []
+      }
+    ],
+    "missingId": [
+      {
+        "type": "mcq",
+        "prompt": "No id",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "A",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": []
+      }
+    ],
+    "negativePoints": [
+      {
+        "id": "neg",
+        "type": "mcq",
+        "prompt": "Neg",
+        "points": -1,
+        "options": [
+          {
+            "id": "a",
+            "text": "A",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": []
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "all right is 100 and passed",
+      "quiz": "basic",
+      "passThreshold": 70,
+      "responses": [
+        {
+          "questionId": "m",
+          "selectedOptionIds": ["a"]
+        },
+        {
+          "questionId": "ms",
+          "selectedOptionIds": ["a", "c"]
+        },
+        {
+          "questionId": "fi",
+          "text": "paris"
+        }
+      ],
+      "expect": {
+        "earnedPoints": 4,
+        "totalPoints": 4,
+        "scorePct": 100,
+        "passed": true,
+        "wrong": []
+      }
+    },
+    {
+      "name": "multi-select needs the exact set",
+      "quiz": "basic",
+      "passThreshold": 70,
+      "responses": [
+        {
+          "questionId": "m",
+          "selectedOptionIds": ["a"]
+        },
+        {
+          "questionId": "ms",
+          "selectedOptionIds": ["a"]
+        },
+        {
+          "questionId": "fi",
+          "text": "Paris"
+        }
+      ],
+      "expect": {
+        "earnedPoints": 2,
+        "totalPoints": 4,
+        "scorePct": 50,
+        "passed": false,
+        "wrong": ["ms"]
+      }
+    },
+    {
+      "name": "multi-select ignores order",
+      "quiz": "basic",
+      "passThreshold": 70,
+      "responses": [
+        {
+          "questionId": "ms",
+          "selectedOptionIds": ["c", "a"]
+        }
+      ],
+      "expect": {
+        "earnedPoints": 2,
+        "totalPoints": 4,
+        "scorePct": 50,
+        "passed": false,
+        "wrong": ["m", "fi"]
+      }
+    },
+    {
+      "name": "multi-select with an extra wrong pick is wrong",
+      "quiz": "basic",
+      "passThreshold": 0,
+      "responses": [
+        {
+          "questionId": "ms",
+          "selectedOptionIds": ["a", "b", "c"]
+        }
+      ],
+      "expect": {
+        "earnedPoints": 0,
+        "totalPoints": 4,
+        "scorePct": 0,
+        "passed": true,
+        "wrong": ["m", "ms", "fi"]
+      }
+    },
+    {
+      "name": "multi-select with a pick repeated is wrong",
+      "quiz": "basic",
+      "passThreshold": 70,
+      "responses": [
+        {
+          "questionId": "ms",
+          "selectedOptionIds": ["a", "a"]
+        }
+      ],
+      "expect": {
+        "earnedPoints": 0,
+        "totalPoints": 4,
+        "scorePct": 0,
+        "passed": false,
+        "wrong": ["m", "ms", "fi"]
+      }
+    },
+    {
+      "name": "mcq with two picks is wrong",
+      "quiz": "basic",
+      "passThreshold": 70,
+      "responses": [
+        {
+          "questionId": "m",
+          "selectedOptionIds": ["a", "b"]
+        }
+      ],
+      "expect": {
+        "earnedPoints": 0,
+        "totalPoints": 4,
+        "scorePct": 0,
+        "passed": false,
+        "wrong": ["m", "ms", "fi"]
+      }
+    },
+    {
+      "name": "mcq with the wrong pick",
+      "quiz": "basic",
+      "passThreshold": 70,
+      "responses": [
+        {
+          "questionId": "m",
+          "selectedOptionIds": ["b"]
+        }
+      ],
+      "expect": {
+        "earnedPoints": 0,
+        "totalPoints": 4,
+        "scorePct": 0,
+        "passed": false,
+        "wrong": ["m", "ms", "fi"]
+      }
+    },
+    {
+      "name": "mcq with no pick",
+      "quiz": "basic",
+      "passThreshold": 70,
+      "responses": [
+        {
+          "questionId": "m",
+          "selectedOptionIds": []
+        }
+      ],
+      "expect": {
+        "earnedPoints": 0,
+        "totalPoints": 4,
+        "scorePct": 0,
+        "passed": false,
+        "wrong": ["m", "ms", "fi"]
+      }
+    },
+    {
+      "name": "fill-in ignores case and surrounding space",
+      "quiz": "basic",
+      "passThreshold": 25,
+      "responses": [
+        {
+          "questionId": "fi",
+          "text": "  PARIS "
+        }
+      ],
+      "expect": {
+        "earnedPoints": 1,
+        "totalPoints": 4,
+        "scorePct": 25,
+        "passed": true,
+        "wrong": ["m", "ms"]
+      }
+    },
+    {
+      "name": "fill-in accepts any answer in the key",
+      "quiz": "basic",
+      "passThreshold": 25,
+      "responses": [
+        {
+          "questionId": "fi",
+          "text": "Paris, France"
+        }
+      ],
+      "expect": {
+        "earnedPoints": 1,
+        "totalPoints": 4,
+        "scorePct": 25,
+        "passed": true,
+        "wrong": ["m", "ms"]
+      }
+    },
+    {
+      "name": "fill-in with empty text is wrong",
+      "quiz": "basic",
+      "passThreshold": 0,
+      "responses": [
+        {
+          "questionId": "fi",
+          "text": ""
+        }
+      ],
+      "expect": {
+        "earnedPoints": 0,
+        "totalPoints": 4,
+        "scorePct": 0,
+        "passed": true,
+        "wrong": ["m", "ms", "fi"]
+      }
+    },
+    {
+      "name": "fill-in with no text is wrong",
+      "quiz": "basic",
+      "passThreshold": 0,
+      "responses": [
+        {
+          "questionId": "fi"
+        }
+      ],
+      "expect": {
+        "earnedPoints": 0,
+        "totalPoints": 4,
+        "scorePct": 0,
+        "passed": true,
+        "wrong": ["m", "ms", "fi"]
+      }
+    },
+    {
+      "name": "fill-in near miss is wrong",
+      "quiz": "basic",
+      "passThreshold": 0,
+      "responses": [
+        {
+          "questionId": "fi",
+          "text": "Pariss"
+        }
+      ],
+      "expect": {
+        "earnedPoints": 0,
+        "totalPoints": 4,
+        "scorePct": 0,
+        "passed": true,
+        "wrong": ["m", "ms", "fi"]
+      }
+    },
+    {
+      "name": "no responses score zero",
+      "quiz": "basic",
+      "passThreshold": 70,
+      "responses": [],
+      "expect": {
+        "earnedPoints": 0,
+        "totalPoints": 4,
+        "scorePct": 0,
+        "passed": false,
+        "wrong": ["m", "ms", "fi"]
+      }
+    },
+    {
+      "name": "one point of four fails at 70",
+      "quiz": "basic",
+      "passThreshold": 70,
+      "responses": [
+        {
+          "questionId": "m",
+          "selectedOptionIds": ["a"]
+        }
+      ],
+      "expect": {
+        "earnedPoints": 1,
+        "totalPoints": 4,
+        "scorePct": 25,
+        "passed": false,
+        "wrong": ["ms", "fi"]
+      }
+    },
+    {
+      "name": "score equal to the threshold passes",
+      "quiz": "basic",
+      "passThreshold": 75,
+      "responses": [
+        {
+          "questionId": "m",
+          "selectedOptionIds": ["a"]
+        },
+        {
+          "questionId": "ms",
+          "selectedOptionIds": ["a", "c"]
+        }
+      ],
+      "expect": {
+        "earnedPoints": 3,
+        "totalPoints": 4,
+        "scorePct": 75,
+        "passed": true,
+        "wrong": ["fi"]
+      }
+    },
+    {
+      "name": "an answer given twice: the last one counts",
+      "quiz": "basic",
+      "passThreshold": 25,
+      "responses": [
+        {
+          "questionId": "m",
+          "selectedOptionIds": ["b"]
+        },
+        {
+          "questionId": "m",
+          "selectedOptionIds": ["a"]
+        }
+      ],
+      "expect": {
+        "earnedPoints": 1,
+        "totalPoints": 4,
+        "scorePct": 25,
+        "passed": true,
+        "wrong": ["ms", "fi"]
+      }
+    },
+    {
+      "name": "answers to questions not in the quiz are ignored",
+      "quiz": "basic",
+      "passThreshold": 70,
+      "responses": [
+        {
+          "questionId": "m",
+          "selectedOptionIds": ["a"]
+        },
+        {
+          "questionId": "ms",
+          "selectedOptionIds": ["a", "c"]
+        },
+        {
+          "questionId": "fi",
+          "text": "paris"
+        },
+        {
+          "questionId": "ghost",
+          "selectedOptionIds": ["a"]
+        }
+      ],
+      "expect": {
+        "earnedPoints": 4,
+        "totalPoints": 4,
+        "scorePct": 100,
+        "passed": true,
+        "wrong": []
+      }
+    },
+    {
+      "name": "ordering in the key order",
+      "quiz": "ordering",
+      "passThreshold": 100,
+      "responses": [
+        {
+          "questionId": "o",
+          "order": ["x", "y", "z"]
+        }
+      ],
+      "expect": {
+        "earnedPoints": 3,
+        "totalPoints": 3,
+        "scorePct": 100,
+        "passed": true,
+        "wrong": []
+      }
+    },
+    {
+      "name": "ordering out of order",
+      "quiz": "ordering",
+      "passThreshold": 100,
+      "responses": [
+        {
+          "questionId": "o",
+          "order": ["y", "x", "z"]
+        }
+      ],
+      "expect": {
+        "earnedPoints": 0,
+        "totalPoints": 3,
+        "scorePct": 0,
+        "passed": false,
+        "wrong": ["o"]
+      }
+    },
+    {
+      "name": "ordering with an item missing",
+      "quiz": "ordering",
+      "passThreshold": 100,
+      "responses": [
+        {
+          "questionId": "o",
+          "order": ["x", "y"]
+        }
+      ],
+      "expect": {
+        "earnedPoints": 0,
+        "totalPoints": 3,
+        "scorePct": 0,
+        "passed": false,
+        "wrong": ["o"]
+      }
+    },
+    {
+      "name": "ordering with an extra item",
+      "quiz": "ordering",
+      "passThreshold": 100,
+      "responses": [
+        {
+          "questionId": "o",
+          "order": ["x", "y", "z", "z"]
+        }
+      ],
+      "expect": {
+        "earnedPoints": 0,
+        "totalPoints": 3,
+        "scorePct": 0,
+        "passed": false,
+        "wrong": ["o"]
+      }
+    },
+    {
+      "name": "ordering with no order",
+      "quiz": "ordering",
+      "passThreshold": 100,
+      "responses": [
+        {
+          "questionId": "o",
+          "selectedOptionIds": ["x", "y", "z"]
+        }
+      ],
+      "expect": {
+        "earnedPoints": 0,
+        "totalPoints": 3,
+        "scorePct": 0,
+        "passed": false,
+        "wrong": ["o"]
+      }
+    },
+    {
+      "name": "matching pairs in any order",
+      "quiz": "matching",
+      "passThreshold": 100,
+      "responses": [
+        {
+          "questionId": "mt",
+          "selectedOptionIds": ["boots:feet", "hard hat:head", "gloves:hands"]
+        }
+      ],
+      "expect": {
+        "earnedPoints": 2,
+        "totalPoints": 2,
+        "scorePct": 100,
+        "passed": true,
+        "wrong": []
+      }
+    },
+    {
+      "name": "matching with a pair missing",
+      "quiz": "matching",
+      "passThreshold": 100,
+      "responses": [
+        {
+          "questionId": "mt",
+          "selectedOptionIds": ["boots:feet", "hard hat:head"]
+        }
+      ],
+      "expect": {
+        "earnedPoints": 0,
+        "totalPoints": 2,
+        "scorePct": 0,
+        "passed": false,
+        "wrong": ["mt"]
+      }
+    },
+    {
+      "name": "matching with two swapped",
+      "quiz": "matching",
+      "passThreshold": 100,
+      "responses": [
+        {
+          "questionId": "mt",
+          "selectedOptionIds": ["boots:hands", "hard hat:head", "gloves:feet"]
+        }
+      ],
+      "expect": {
+        "earnedPoints": 0,
+        "totalPoints": 2,
+        "scorePct": 0,
+        "passed": false,
+        "wrong": ["mt"]
+      }
+    },
+    {
+      "name": "true/false right",
+      "quiz": "trueFalse",
+      "passThreshold": 100,
+      "responses": [
+        {
+          "questionId": "tf",
+          "selectedOptionIds": ["true"]
+        }
+      ],
+      "expect": {
+        "earnedPoints": 1,
+        "totalPoints": 1,
+        "scorePct": 100,
+        "passed": true,
+        "wrong": []
+      }
+    },
+    {
+      "name": "true/false wrong",
+      "quiz": "trueFalse",
+      "passThreshold": 100,
+      "responses": [
+        {
+          "questionId": "tf",
+          "selectedOptionIds": ["false"]
+        }
+      ],
+      "expect": {
+        "earnedPoints": 0,
+        "totalPoints": 1,
+        "scorePct": 0,
+        "passed": false,
+        "wrong": ["tf"]
+      }
+    },
+    {
+      "name": "23 of 40 points is 58 (halves round up, exactly)",
+      "quiz": "rounding",
+      "passThreshold": 58,
+      "responses": [
+        {
+          "questionId": "big",
+          "selectedOptionIds": ["a"]
+        }
+      ],
+      "expect": {
+        "earnedPoints": 23,
+        "totalPoints": 40,
+        "scorePct": 58,
+        "passed": true,
+        "wrong": ["small"]
+      }
+    },
+    {
+      "name": "17 of 40 points is 43",
+      "quiz": "rounding",
+      "passThreshold": 50,
+      "responses": [
+        {
+          "questionId": "small",
+          "selectedOptionIds": ["a"]
+        }
+      ],
+      "expect": {
+        "earnedPoints": 17,
+        "totalPoints": 40,
+        "scorePct": 43,
+        "passed": false,
+        "wrong": ["big"]
+      }
+    },
+    {
+      "name": "1 of 8 points is 13",
+      "quiz": "eighths",
+      "passThreshold": 50,
+      "responses": [
+        {
+          "questionId": "one",
+          "selectedOptionIds": ["a"]
+        }
+      ],
+      "expect": {
+        "earnedPoints": 1,
+        "totalPoints": 8,
+        "scorePct": 13,
+        "passed": false,
+        "wrong": ["seven"]
+      }
+    },
+    {
+      "name": "7 of 8 points is 88",
+      "quiz": "eighths",
+      "passThreshold": 88,
+      "responses": [
+        {
+          "questionId": "seven",
+          "selectedOptionIds": ["a"]
+        }
+      ],
+      "expect": {
+        "earnedPoints": 7,
+        "totalPoints": 8,
+        "scorePct": 88,
+        "passed": true,
+        "wrong": ["one"]
+      }
+    },
+    {
+      "name": "a quiz worth no points scores 0",
+      "quiz": "zeroPoints",
+      "passThreshold": 0,
+      "responses": [
+        {
+          "questionId": "z",
+          "selectedOptionIds": ["a"]
+        }
+      ],
+      "expect": {
+        "earnedPoints": 0,
+        "totalPoints": 0,
+        "scorePct": 0,
+        "passed": true,
+        "wrong": []
+      }
+    },
+    {
+      "name": "a quiz worth no points fails a threshold above 0",
+      "quiz": "zeroPoints",
+      "passThreshold": 1,
+      "responses": [
+        {
+          "questionId": "z",
+          "selectedOptionIds": ["a"]
+        }
+      ],
+      "expect": {
+        "earnedPoints": 0,
+        "totalPoints": 0,
+        "scorePct": 0,
+        "passed": false,
+        "wrong": []
+      }
+    },
+    {
+      "name": "a quiz with no questions",
+      "quiz": "empty",
+      "passThreshold": 0,
+      "responses": [],
+      "expect": {
+        "earnedPoints": 0,
+        "totalPoints": 0,
+        "scorePct": 0,
+        "passed": true,
+        "wrong": []
+      }
+    },
+    {
+      "name": "multi-select with no right option: picking none is right",
+      "quiz": "noRightOption",
+      "passThreshold": 100,
+      "responses": [
+        {
+          "questionId": "n",
+          "selectedOptionIds": []
+        }
+      ],
+      "expect": {
+        "earnedPoints": 1,
+        "totalPoints": 1,
+        "scorePct": 100,
+        "passed": true,
+        "wrong": []
+      }
+    },
+    {
+      "name": "multi-select with no right option: picking one is wrong",
+      "quiz": "noRightOption",
+      "passThreshold": 100,
+      "responses": [
+        {
+          "questionId": "n",
+          "selectedOptionIds": ["a"]
+        }
+      ],
+      "expect": {
+        "earnedPoints": 0,
+        "totalPoints": 1,
+        "scorePct": 0,
+        "passed": false,
+        "wrong": ["n"]
+      }
+    },
+    {
+      "name": "duplicate question ids are refused",
+      "quiz": "duplicateIds",
+      "passThreshold": 0,
+      "responses": [],
+      "error": true
+    },
+    {
+      "name": "an unknown question type is refused",
+      "quiz": "unknownType",
+      "passThreshold": 0,
+      "responses": [],
+      "error": true
+    },
+    {
+      "name": "a question with no id is refused",
+      "quiz": "missingId",
+      "passThreshold": 0,
+      "responses": [],
+      "error": true
+    },
+    {
+      "name": "negative points are refused",
+      "quiz": "negativePoints",
+      "passThreshold": 0,
+      "responses": [],
+      "error": true
+    }
+  ]
+}
