@@ -247,8 +247,9 @@ def test_content_routes_are_isolated_and_revocable(setup, settings):
     assert response.status_code == 200
     assert b"token-learner" not in response.content
     assert response["Referrer-Policy"] == "no-referrer"
-    assert "https://learner.example.test" in response["Content-Security-Policy"]
-    assert "https://native-app.soteriaforge.com" in response["Content-Security-Policy"]
+    csp_sources = response["Content-Security-Policy"].replace(";", " ").split()
+    assert csp_sources.count("https://learner.example.test") >= 1
+    assert "https://native-app.soteriaforge.com" in csp_sources
     response = client.get(f"/launch/{token}/files/index.html")
     assert response.status_code == 200
     assert client.get(f"/launch/{token}/files/upload.zip").status_code == 404

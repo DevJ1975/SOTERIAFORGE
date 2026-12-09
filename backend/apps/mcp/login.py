@@ -55,11 +55,11 @@ def login_view(request: HttpRequest) -> HttpResponse:
             challenge = request.POST.get("challenge", "") if error == BAD_MFA_CODE else ""
         else:
             login(request, user_for(member, tenant), backend=settings.AUTHENTICATION_BACKENDS[0])
-            if not url_has_allowed_host_and_scheme(
+            if url_has_allowed_host_and_scheme(
                 next_url, allowed_hosts={request.get_host()}, require_https=request.is_secure()
             ):
-                next_url = "/"
-            return redirect(next_url)
+                return redirect(next_url)
+            return redirect("/")
     status = 200 if not error else 401
     return render(
         request,
