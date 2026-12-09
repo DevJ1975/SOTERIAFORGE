@@ -14275,6 +14275,10 @@
                             }
                         ],
                         "default": "web"
+                    },
+                    "device": {
+                        "type": "string",
+                        "maxLength": 4096
                     }
                 },
                 "required": [

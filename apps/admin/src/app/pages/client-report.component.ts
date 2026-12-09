@@ -199,154 +199,164 @@ function isoDay(day: Date): string {
 
         <h2 id="cr-courses">Compliance by course</h2>
         @if (r.compliance.courses.length) {
-          <table class="cr__table" aria-labelledby="cr-courses">
-            <thead>
-              <tr>
-                <th scope="col">Course</th>
-                <th scope="col">Assigned</th>
-                <th scope="col">Completed</th>
-                <th scope="col">On time</th>
-                <th scope="col">Overdue</th>
-                <th scope="col">Due soon</th>
-                <th scope="col">Compliance</th>
-              </tr>
-            </thead>
-            <tbody>
-              @for (row of r.compliance.courses; track row.courseId) {
+          <div class="cr__scroll" tabindex="0" role="region" aria-labelledby="cr-courses">
+            <table class="cr__table" aria-labelledby="cr-courses">
+              <thead>
                 <tr>
-                  <th scope="row">{{ row.title }}</th>
-                  <td>{{ row.assigned }}</td>
-                  <td>{{ row.completed }}</td>
-                  <td>{{ row.completedOnTime }}</td>
-                  <td>{{ row.overdue }}</td>
-                  <td>{{ row.dueSoon }}</td>
-                  <td>
-                    <span class="cr__num">{{ row.complianceRate }}%</span>
-                    <span
-                      class="cr__bar"
-                      aria-hidden="true"
-                      [style.width.%]="row.complianceRate * 0.6"
-                    ></span>
-                  </td>
+                  <th scope="col">Course</th>
+                  <th scope="col">Assigned</th>
+                  <th scope="col">Completed</th>
+                  <th scope="col">On time</th>
+                  <th scope="col">Overdue</th>
+                  <th scope="col">Due soon</th>
+                  <th scope="col">Compliance</th>
                 </tr>
-              }
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                @for (row of r.compliance.courses; track row.courseId) {
+                  <tr>
+                    <th scope="row">{{ row.title }}</th>
+                    <td>{{ row.assigned }}</td>
+                    <td>{{ row.completed }}</td>
+                    <td>{{ row.completedOnTime }}</td>
+                    <td>{{ row.overdue }}</td>
+                    <td>{{ row.dueSoon }}</td>
+                    <td>
+                      <span class="cr__num">{{ row.complianceRate }}%</span>
+                      <span
+                        class="cr__bar"
+                        aria-hidden="true"
+                        [style.width.%]="row.complianceRate * 0.6"
+                      ></span>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
         } @else {
           <p>No assigned training matches these filters.</p>
         }
 
         @if (r.compliance.cohorts.length) {
           <h2 id="cr-cohorts">Compliance by cohort</h2>
-          <table class="cr__table" aria-labelledby="cr-cohorts">
-            <thead>
-              <tr>
-                <th scope="col">Cohort</th>
-                <th scope="col">Learners</th>
-                <th scope="col">Completed</th>
-                <th scope="col">Overdue</th>
-                <th scope="col">Compliance</th>
-              </tr>
-            </thead>
-            <tbody>
-              @for (row of r.compliance.cohorts; track row.cohortId) {
+          <div class="cr__scroll" tabindex="0" role="region" aria-labelledby="cr-cohorts">
+            <table class="cr__table" aria-labelledby="cr-cohorts">
+              <thead>
                 <tr>
-                  <th scope="row">{{ row.name }}</th>
-                  <td>{{ row.learners }}</td>
-                  <td>{{ row.completed }} of {{ row.assigned }}</td>
-                  <td>{{ row.overdue }}</td>
-                  <td>{{ row.complianceRate }}%</td>
+                  <th scope="col">Cohort</th>
+                  <th scope="col">Learners</th>
+                  <th scope="col">Completed</th>
+                  <th scope="col">Overdue</th>
+                  <th scope="col">Compliance</th>
                 </tr>
-              }
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                @for (row of r.compliance.cohorts; track row.cohortId) {
+                  <tr>
+                    <th scope="row">{{ row.name }}</th>
+                    <td>{{ row.learners }}</td>
+                    <td>{{ row.completed }} of {{ row.assigned }}</td>
+                    <td>{{ row.overdue }}</td>
+                    <td>{{ row.complianceRate }}%</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
         }
 
         @if (r.compliance.workforce; as workforce) {
           <h2 id="cr-positions">Required training by position</h2>
           @if (workforce.positions.length) {
-            <table class="cr__table" aria-labelledby="cr-positions">
-              <thead>
-                <tr>
-                  <th scope="col">Position</th>
-                  <th scope="col">People</th>
-                  <th scope="col">Completed</th>
-                  <th scope="col">Overdue</th>
-                  <th scope="col">Due soon</th>
-                  <th scope="col">Expired</th>
-                  <th scope="col">Compliance</th>
-                </tr>
-              </thead>
-              <tbody>
-                @for (row of workforce.positions; track row.positionId) {
+            <div class="cr__scroll" tabindex="0" role="region" aria-labelledby="cr-positions">
+              <table class="cr__table" aria-labelledby="cr-positions">
+                <thead>
                   <tr>
-                    <th scope="row">{{ row.name }}</th>
-                    <td>{{ row.learners }}</td>
-                    <td>{{ row.completed }} of {{ row.required }}</td>
-                    <td>{{ row.overdue }}</td>
-                    <td>{{ row.dueSoon }}</td>
-                    <td>{{ row.expired }}</td>
-                    <td>{{ pct(row.complianceRate) }}</td>
+                    <th scope="col">Position</th>
+                    <th scope="col">People</th>
+                    <th scope="col">Completed</th>
+                    <th scope="col">Overdue</th>
+                    <th scope="col">Due soon</th>
+                    <th scope="col">Expired</th>
+                    <th scope="col">Compliance</th>
                   </tr>
-                }
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  @for (row of workforce.positions; track row.positionId) {
+                    <tr>
+                      <th scope="row">{{ row.name }}</th>
+                      <td>{{ row.learners }}</td>
+                      <td>{{ row.completed }} of {{ row.required }}</td>
+                      <td>{{ row.overdue }}</td>
+                      <td>{{ row.dueSoon }}</td>
+                      <td>{{ row.expired }}</td>
+                      <td>{{ pct(row.complianceRate) }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
           } @else {
             <p>No one in this report holds a position with required training yet.</p>
           }
           @if (workforce.supervisors.length) {
             <h2 id="cr-supervisors">Required training by supervisor</h2>
-            <table class="cr__table" aria-labelledby="cr-supervisors">
-              <thead>
-                <tr>
-                  <th scope="col">Supervisor</th>
-                  <th scope="col">Reports</th>
-                  <th scope="col">Completed</th>
-                  <th scope="col">Overdue</th>
-                  <th scope="col">Expired</th>
-                  <th scope="col">Compliance</th>
-                </tr>
-              </thead>
-              <tbody>
-                @for (row of workforce.supervisors; track row.supervisorId) {
+            <div class="cr__scroll" tabindex="0" role="region" aria-labelledby="cr-supervisors">
+              <table class="cr__table" aria-labelledby="cr-supervisors">
+                <thead>
                   <tr>
-                    <th scope="row">{{ row.name }}</th>
-                    <td>{{ row.reports }}</td>
-                    <td>{{ row.completed }} of {{ row.required }}</td>
-                    <td>{{ row.overdue }}</td>
-                    <td>{{ row.expired }}</td>
-                    <td>{{ pct(row.complianceRate) }}</td>
+                    <th scope="col">Supervisor</th>
+                    <th scope="col">Reports</th>
+                    <th scope="col">Completed</th>
+                    <th scope="col">Overdue</th>
+                    <th scope="col">Expired</th>
+                    <th scope="col">Compliance</th>
                   </tr>
-                }
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  @for (row of workforce.supervisors; track row.supervisorId) {
+                    <tr>
+                      <th scope="row">{{ row.name }}</th>
+                      <td>{{ row.reports }}</td>
+                      <td>{{ row.completed }} of {{ row.required }}</td>
+                      <td>{{ row.overdue }}</td>
+                      <td>{{ row.expired }}</td>
+                      <td>{{ pct(row.complianceRate) }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
           }
         }
 
         <h2 id="cr-overdue">Overdue training ({{ r.compliance.overdueTotal }})</h2>
         @if (r.compliance.overdue.length) {
-          <table class="cr__table" aria-labelledby="cr-overdue">
-            <thead>
-              <tr>
-                <th scope="col">Learner</th>
-                <th scope="col">Course</th>
-                <th scope="col">Due</th>
-                <th scope="col">Days overdue</th>
-                <th scope="col">Progress</th>
-              </tr>
-            </thead>
-            <tbody>
-              @for (row of r.compliance.overdue; track row.memberId + row.courseTitle) {
+          <div class="cr__scroll" tabindex="0" role="region" aria-labelledby="cr-overdue">
+            <table class="cr__table" aria-labelledby="cr-overdue">
+              <thead>
                 <tr>
-                  <th scope="row">{{ row.memberName }}</th>
-                  <td>{{ row.courseTitle }}</td>
-                  <td>{{ row.dueAt | date: 'mediumDate' }}</td>
-                  <td>{{ row.daysOverdue }}</td>
-                  <td>{{ row.progressPct }}%</td>
+                  <th scope="col">Learner</th>
+                  <th scope="col">Course</th>
+                  <th scope="col">Due</th>
+                  <th scope="col">Days overdue</th>
+                  <th scope="col">Progress</th>
                 </tr>
-              }
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                @for (row of r.compliance.overdue; track row.memberId + row.courseTitle) {
+                  <tr>
+                    <th scope="row">{{ row.memberName }}</th>
+                    <td>{{ row.courseTitle }}</td>
+                    <td>{{ row.dueAt | date: 'mediumDate' }}</td>
+                    <td>{{ row.daysOverdue }}</td>
+                    <td>{{ row.progressPct }}%</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
         } @else {
           <p role="status">Nothing is overdue.</p>
         }
@@ -359,32 +369,34 @@ function isoDay(day: Date): string {
             {{ practical.needsPractice }} needing practice.
           </p>
           @if (practical.certifications.length) {
-            <table class="cr__table" aria-labelledby="cr-practical">
-              <thead>
-                <tr>
-                  <th scope="col">Operator</th>
-                  <th scope="col">Equipment</th>
-                  <th scope="col">Evaluated</th>
-                  <th scope="col">Next due</th>
-                  <th scope="col">Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                @for (row of practical.certifications; track row.memberId + row.truckType) {
+            <div class="cr__scroll" tabindex="0" role="region" aria-labelledby="cr-practical">
+              <table class="cr__table" aria-labelledby="cr-practical">
+                <thead>
                   <tr>
-                    <th scope="row">{{ row.memberName }}</th>
-                    <td>{{ row.truckType }}</td>
-                    <td>{{ row.evaluationDate | date: 'mediumDate' : 'UTC' }}</td>
-                    <td>{{ row.nextEvaluationDue | date: 'mediumDate' : 'UTC' }}</td>
-                    <td>
-                      <span class="cr__chip" [attr.data-status]="row.status">{{
-                        status(row.status)
-                      }}</span>
-                    </td>
+                    <th scope="col">Operator</th>
+                    <th scope="col">Equipment</th>
+                    <th scope="col">Evaluated</th>
+                    <th scope="col">Next due</th>
+                    <th scope="col">Status</th>
                   </tr>
-                }
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  @for (row of practical.certifications; track row.memberId + row.truckType) {
+                    <tr>
+                      <th scope="row">{{ row.memberName }}</th>
+                      <td>{{ row.truckType }}</td>
+                      <td>{{ row.evaluationDate | date: 'mediumDate' : 'UTC' }}</td>
+                      <td>{{ row.nextEvaluationDue | date: 'mediumDate' : 'UTC' }}</td>
+                      <td>
+                        <span class="cr__chip" [attr.data-status]="row.status">{{
+                          status(row.status)
+                        }}</span>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
             <h3>Skill pass rates</h3>
             <ul class="cr__skills">
               @for (skill of practical.skills; track skill.skillId) {
@@ -399,82 +411,88 @@ function isoDay(day: Date): string {
 
         @if (r.compliance.regulations.length) {
           <h2 id="cr-regs">Regulatory coverage</h2>
-          <table class="cr__table" aria-labelledby="cr-regs">
-            <thead>
-              <tr>
-                <th scope="col">Citation</th>
-                <th scope="col">Lessons</th>
-                <th scope="col">Learners covered</th>
-                <th scope="col">Coverage</th>
-              </tr>
-            </thead>
-            <tbody>
-              @for (row of r.compliance.regulations; track row.citation) {
+          <div class="cr__scroll" tabindex="0" role="region" aria-labelledby="cr-regs">
+            <table class="cr__table" aria-labelledby="cr-regs">
+              <thead>
                 <tr>
-                  <th scope="row">{{ row.citation }}</th>
-                  <td>{{ row.lessons }}</td>
-                  <td>{{ row.covered }} of {{ row.learners }}</td>
-                  <td>{{ row.coverageRate }}%</td>
+                  <th scope="col">Citation</th>
+                  <th scope="col">Lessons</th>
+                  <th scope="col">Learners covered</th>
+                  <th scope="col">Coverage</th>
                 </tr>
-              }
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                @for (row of r.compliance.regulations; track row.citation) {
+                  <tr>
+                    <th scope="row">{{ row.citation }}</th>
+                    <td>{{ row.lessons }}</td>
+                    <td>{{ row.covered }} of {{ row.learners }}</td>
+                    <td>{{ row.coverageRate }}%</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
         }
 
         <h2 id="cr-quizzes">Quiz performance</h2>
         @if (r.competency.quizzes.length) {
-          <table class="cr__table" aria-labelledby="cr-quizzes">
-            <thead>
-              <tr>
-                <th scope="col">Quiz</th>
-                <th scope="col">Learners</th>
-                <th scope="col">Average best</th>
-                <th scope="col">Pass rate</th>
-                <th scope="col">First try</th>
-                <th scope="col">Tries to pass</th>
-              </tr>
-            </thead>
-            <tbody>
-              @for (row of r.competency.quizzes; track row.quizTitle) {
+          <div class="cr__scroll" tabindex="0" role="region" aria-labelledby="cr-quizzes">
+            <table class="cr__table" aria-labelledby="cr-quizzes">
+              <thead>
                 <tr>
-                  <th scope="row">{{ row.quizTitle }}</th>
-                  <td>{{ row.learners }}</td>
-                  <td>{{ row.averageBestScore }}%</td>
-                  <td>{{ row.passRate }}%</td>
-                  <td>{{ row.firstAttemptPassRate }}%</td>
-                  <td>{{ row.averageAttemptsToPass ?? '—' }}</td>
+                  <th scope="col">Quiz</th>
+                  <th scope="col">Learners</th>
+                  <th scope="col">Average best</th>
+                  <th scope="col">Pass rate</th>
+                  <th scope="col">First try</th>
+                  <th scope="col">Tries to pass</th>
                 </tr>
-              }
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                @for (row of r.competency.quizzes; track row.quizTitle) {
+                  <tr>
+                    <th scope="row">{{ row.quizTitle }}</th>
+                    <td>{{ row.learners }}</td>
+                    <td>{{ row.averageBestScore }}%</td>
+                    <td>{{ row.passRate }}%</td>
+                    <td>{{ row.firstAttemptPassRate }}%</td>
+                    <td>{{ row.averageAttemptsToPass ?? '—' }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
         } @else {
           <p>No quiz attempts in this period.</p>
         }
 
         @if (r.competency.simulations.length) {
           <h2 id="cr-sims">Simulator scenarios</h2>
-          <table class="cr__table" aria-labelledby="cr-sims">
-            <thead>
-              <tr>
-                <th scope="col">Scenario</th>
-                <th scope="col">Runs</th>
-                <th scope="col">Learners</th>
-                <th scope="col">Average score</th>
-                <th scope="col">Pass rate</th>
-              </tr>
-            </thead>
-            <tbody>
-              @for (row of r.competency.simulations; track row.lessonTitle) {
+          <div class="cr__scroll" tabindex="0" role="region" aria-labelledby="cr-sims">
+            <table class="cr__table" aria-labelledby="cr-sims">
+              <thead>
                 <tr>
-                  <th scope="row">{{ row.lessonTitle }}</th>
-                  <td>{{ row.runs }}</td>
-                  <td>{{ row.learners }}</td>
-                  <td>{{ row.averageScore }}%</td>
-                  <td>{{ row.passRate }}%</td>
+                  <th scope="col">Scenario</th>
+                  <th scope="col">Runs</th>
+                  <th scope="col">Learners</th>
+                  <th scope="col">Average score</th>
+                  <th scope="col">Pass rate</th>
                 </tr>
-              }
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                @for (row of r.competency.simulations; track row.lessonTitle) {
+                  <tr>
+                    <th scope="row">{{ row.lessonTitle }}</th>
+                    <td>{{ row.runs }}</td>
+                    <td>{{ row.learners }}</td>
+                    <td>{{ row.averageScore }}%</td>
+                    <td>{{ row.passRate }}%</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
         }
 
         @if (r.competency.weakTopics.length) {
@@ -490,35 +508,37 @@ function isoDay(day: Date): string {
         }
 
         <h2 id="cr-trend">Monthly trend</h2>
-        <table class="cr__table" aria-labelledby="cr-trend">
-          <thead>
-            <tr>
-              <th scope="col">Month</th>
-              <th scope="col">Completions</th>
-              <th scope="col">Quiz attempts</th>
-              <th scope="col">Average attempt score</th>
-              <th scope="col">First-attempt pass</th>
-            </tr>
-          </thead>
-          <tbody>
-            @for (row of r.trends; track row.month) {
+        <div class="cr__scroll" tabindex="0" role="region" aria-labelledby="cr-trend">
+          <table class="cr__table" aria-labelledby="cr-trend">
+            <thead>
               <tr>
-                <th scope="row">{{ row.month | date: 'MMM y' : 'UTC' }}</th>
-                <td>
-                  <span class="cr__num">{{ row.completions }}</span>
-                  <span
-                    class="cr__bar"
-                    aria-hidden="true"
-                    [style.width.%]="share(row.completions)"
-                  ></span>
-                </td>
-                <td>{{ row.quizAttempts }}</td>
-                <td>{{ pct(row.averageQuizScore) }}</td>
-                <td>{{ pct(row.firstAttemptPassRate) }}</td>
+                <th scope="col">Month</th>
+                <th scope="col">Completions</th>
+                <th scope="col">Quiz attempts</th>
+                <th scope="col">Average attempt score</th>
+                <th scope="col">First-attempt pass</th>
               </tr>
-            }
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              @for (row of r.trends; track row.month) {
+                <tr>
+                  <th scope="row">{{ row.month | date: 'MMM y' : 'UTC' }}</th>
+                  <td>
+                    <span class="cr__num">{{ row.completions }}</span>
+                    <span
+                      class="cr__bar"
+                      aria-hidden="true"
+                      [style.width.%]="share(row.completions)"
+                    ></span>
+                  </td>
+                  <td>{{ row.quizAttempts }}</td>
+                  <td>{{ pct(row.averageQuizScore) }}</td>
+                  <td>{{ pct(row.firstAttemptPassRate) }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
 
         <h2 id="cr-roster">Learner roster</h2>
         <label class="cr__inline">
@@ -534,45 +554,47 @@ function isoDay(day: Date): string {
             <option value="compliant">Compliant</option>
           </select>
         </label>
-        <table class="cr__table" aria-labelledby="cr-roster">
-          <thead>
-            <tr>
-              <th scope="col">Learner</th>
-              <th scope="col">Status</th>
-              <th scope="col">Completed</th>
-              <th scope="col">Average quiz</th>
-              <th scope="col">Quizzes passed</th>
-              <th scope="col">First try</th>
-              <th scope="col">Simulator</th>
-            </tr>
-          </thead>
-          <tbody>
-            @for (row of roster(); track row.memberId) {
+        <div class="cr__scroll" tabindex="0" role="region" aria-labelledby="cr-roster">
+          <table class="cr__table" aria-labelledby="cr-roster">
+            <thead>
               <tr>
-                <th scope="row">
-                  {{ row.memberName }}
-                  @if (row.email && row.email !== row.memberName) {
-                    <small>{{ row.email }}</small>
-                  }
-                </th>
-                <td>
-                  <span class="cr__chip" [attr.data-status]="row.status">{{
-                    status(row.status)
-                  }}</span>
-                </td>
-                <td>{{ row.completed }} of {{ row.assigned }}</td>
-                <td>{{ pct(row.averageQuizScore) }}</td>
-                <td>{{ row.quizzesPassed }} of {{ row.quizzesTaken }}</td>
-                <td>{{ pct(row.firstTryPct) }}</td>
-                <td>{{ pct(row.simulatorAverage) }}</td>
+                <th scope="col">Learner</th>
+                <th scope="col">Status</th>
+                <th scope="col">Completed</th>
+                <th scope="col">Average quiz</th>
+                <th scope="col">Quizzes passed</th>
+                <th scope="col">First try</th>
+                <th scope="col">Simulator</th>
               </tr>
-            } @empty {
-              <tr>
-                <td colspan="7">No learners match.</td>
-              </tr>
-            }
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              @for (row of roster(); track row.memberId) {
+                <tr>
+                  <th scope="row">
+                    {{ row.memberName }}
+                    @if (row.email && row.email !== row.memberName) {
+                      <small>{{ row.email }}</small>
+                    }
+                  </th>
+                  <td>
+                    <span class="cr__chip" [attr.data-status]="row.status">{{
+                      status(row.status)
+                    }}</span>
+                  </td>
+                  <td>{{ row.completed }} of {{ row.assigned }}</td>
+                  <td>{{ pct(row.averageQuizScore) }}</td>
+                  <td>{{ row.quizzesPassed }} of {{ row.quizzesTaken }}</td>
+                  <td>{{ pct(row.firstTryPct) }}</td>
+                  <td>{{ pct(row.simulatorAverage) }}</td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="7">No learners match.</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
       }
     </section>
   `,
@@ -647,6 +669,11 @@ function isoDay(day: Date): string {
       }
       .cr__bad {
         color: #b42318;
+      }
+      .cr__scroll {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        max-width: 100%;
       }
       .cr__table {
         width: 100%;

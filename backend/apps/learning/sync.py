@@ -9,7 +9,8 @@ duplicate and how records combine:
 1. `forge_sync.plan_batch` decides each item: accept, duplicate (already received, or
    repeated in the batch) or reject (malformed, clock far ahead...).
 2. Each accepted item is checked against what the learner may do here (the lesson is
-   in their tenant and course, a completion isn't for a quiz or player-graded lesson),
+   in their tenant and course, a completion isn't for a quiz, an activity or a
+   player-graded lesson),
    then applied and recorded as a `SyncReceipt`, all in one savepoint per item.
 3. `forge_sync.merge` folds it into `LessonProgress.sync_state`; a first completion
    goes through `complete_lesson`, exactly like "Mark as complete" online, so XP and
@@ -104,6 +105,10 @@ def _apply(request, item: dict, flags: list[str]) -> None:
             raise _NotAllowed("This lesson completes inside its player.")
         if lesson.quiz_id is not None:
             raise _NotAllowed("This lesson completes when its quiz is graded.")
+        if lesson.content_type == "game":
+            # Activities are graded on the server from the learner's answers
+            # (LessonActivityView); a queued "complete" would skip the grading.
+            raise _NotAllowed("This activity completes when its answers are graded.")
 
     recorded_at = datetime.fromtimestamp(item["recordedAt"] / 1000, tz=UTC)
     SyncReceipt.objects.create(

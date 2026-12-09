@@ -134,12 +134,29 @@ describe('DashboardComponent (Forge Home)', () => {
     warn.mockRestore();
   });
 
-  it('renders the Continue card with a progress ring and a Resume action', async () => {
+  it('shows an honest empty state, not mock-up numbers, before any course starts', async () => {
     await settle();
     const card = el.querySelector('assurance-home-continue-card') as HTMLElement;
-    expect(card.querySelector('sf-progress-ring')?.getAttribute('aria-valuenow')).toBe('56');
-    const resume = card.querySelector('a.sf-btn--primary') as HTMLAnchorElement;
-    expect(resume.textContent).toContain('Resume Module 5.1');
+    expect(card.querySelector('sf-progress-ring')?.getAttribute('aria-valuenow')).toBe('0');
+    expect(card.textContent).toContain('No course in progress');
+    expect(card.textContent).not.toContain('AI Cyber Defender');
+    const browse = card.querySelector('a.sf-btn--primary') as HTMLAnchorElement;
+    expect(browse.textContent).toContain('Browse courses');
+    expect(browse.getAttribute('href')).toBe('/courses');
+  });
+
+  it('never shows the design mock-up schedule, live session or coach nudge', async () => {
+    await settle();
+    for (const sel of [
+      'assurance-home-live-session-card',
+      'assurance-home-week-card',
+      'assurance-home-coach-card',
+    ]) {
+      expect(el.querySelector(sel)).toBeNull();
+    }
+    expect(el.textContent).not.toContain('Lab Day');
+    expect(el.textContent).not.toContain('Crew Alpha');
+    expect(el.textContent).not.toContain('Knowledge check 4');
   });
 
   function enrollment(over: Record<string, unknown>) {
@@ -208,28 +225,12 @@ describe('DashboardComponent (Forge Home)', () => {
     expect(card.textContent).toContain('9 min left');
   });
 
-  it('keeps the placeholder and does not claim a lesson is ready when the request fails', async () => {
+  it('shows the empty state and does not claim a lesson is ready when the request fails', async () => {
     mockApi.myEnrollments.mockRejectedValue(new Error('boom'));
     await settle();
     const card = el.querySelector('assurance-home-continue-card') as HTMLElement;
-    expect(card.textContent).toContain('AI Cyber Defender');
+    expect(card.textContent).toContain('No course in progress');
     expect(el.querySelector('assurance-home-pulse-card')?.textContent).not.toContain('ready');
-  });
-
-  it('renders Next live session with crew check-in', async () => {
-    await settle();
-    const card = el.querySelector('assurance-home-live-session-card') as HTMLElement;
-    expect(card.textContent).toContain('Lab Day · Forge Engage');
-    expect(card.textContent).toContain('Today, 6:00');
-    expect(card.textContent).toContain('Crew Alpha · 5 checked in');
-  });
-
-  it('gives every This-week state a word, not colour alone', async () => {
-    await settle();
-    const rows = Array.from(el.querySelectorAll('assurance-home-week-card li'));
-    expect(rows.length).toBe(5);
-    const words = rows.map((r) => r.querySelector('.sf-visually-hidden')?.textContent?.trim());
-    expect(words).toEqual(['Done:', 'Done:', 'Today:', 'Upcoming:', 'Upcoming:']);
   });
 
   it('shows the mission badges, each with a state word', async () => {
@@ -241,7 +242,7 @@ describe('DashboardComponent (Forge Home)', () => {
       m.textContent?.trim(),
     );
     expect(metas).not.toContain('Earned');
-    expect(metas).toContain('In progress');
+    expect(metas).not.toContain('In progress');
     expect(metas).toContain('Locked');
   });
 
@@ -272,20 +273,6 @@ describe('DashboardComponent (Forge Home)', () => {
     );
     expect(metas).toContain('Earned');
     expect(metas).toContain('In progress');
-  });
-
-  it('shows the AI coach sources and lets the learner defer the nudge', async () => {
-    await settle();
-    const card = el.querySelector('assurance-home-coach-card') as HTMLElement;
-    expect(card.textContent).toContain('never grades');
-    expect(card.querySelector('.hk__sources')?.textContent).toContain('Knowledge check 4');
-    const later = Array.from(card.querySelectorAll('button')).find((b) =>
-      b.textContent?.includes('Later'),
-    ) as HTMLButtonElement;
-    later.click();
-    fixture.detectChanges();
-    expect(card.querySelector('.hk__sources')).toBeNull();
-    expect(card.textContent).toContain('Ask Forge any time');
   });
 
   it('uses kit icons, never emoji', async () => {

@@ -14,11 +14,11 @@ import type { ContinueLearning } from './home.models';
     <sf-progress-ring
       [value]="data().percent"
       [caption]="data().ringCaption"
-      [label]="data().courseTitle + ' progress'"
+      [label]="data().progressLabel ?? data().courseTitle + ' progress'"
       [size]="ringSize()"
     />
     <div class="hc__body">
-      <span class="sf-tag sf-tag--ember">CONTINUE</span>
+      <span class="sf-tag sf-tag--ember">{{ data().tag ?? 'CONTINUE' }}</span>
       <h2 class="sf-h2 hc__title">{{ data().courseTitle }}</h2>
       <p class="sf-sub hc__sub">{{ data().subtitle }}</p>
       <div class="hc__actions">

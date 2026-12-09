@@ -86,13 +86,19 @@ def complete_lesson(
         first = progress.completed_at is None
         if first:
             progress.completed_at = now
-        if score is not None:
+        if score is not None and (first or progress.score is None or score > progress.score):
+            # A later pass (a quiz retake, a replayed completion) never lowers the score
+            # already on record: the learner keeps their best.
             progress.score = score
         progress.save()
 
         total, done = course_progress(enrollment)
-        enrollment.progress_pct = min(100, int(done * 100 / total + 0.5))  # Math.round
-        course_finished = enrollment.progress_pct == 100 and enrollment.completed_at is None
+        all_done = done >= total
+        # Math.round, except that 100 means every place is done: 199 of 200 rounds to
+        # 100 but must not finish the course (or issue its certificate).
+        pct = int(done * 100 / total + 0.5)
+        enrollment.progress_pct = 100 if all_done else min(99, pct)
+        course_finished = all_done and enrollment.completed_at is None
         if course_finished:
             enrollment.completed_at = now
         enrollment.last_activity_at = now
