@@ -169,6 +169,10 @@ class GhlPayment(models.Model):
         related_name="+",
     )
     quantity = models.PositiveIntegerField(default=1)
+    # Places this order added to `registration`. A repeat purchase tops up the buyer's
+    # existing registration, so a refund takes back only these. 0 on orders recorded
+    # before repeats were handled: read as product.seats * quantity.
+    seats_granted = models.PositiveIntegerField(default=0)
     amount_cents = models.PositiveIntegerField(default=0)
     status = models.CharField(max_length=10, choices=Status)
     detail = models.CharField(max_length=300, blank=True, default="")

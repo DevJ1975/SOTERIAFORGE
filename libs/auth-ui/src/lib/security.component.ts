@@ -6,7 +6,13 @@ import { firstValueFrom } from 'rxjs';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
 import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
-import { ASSURANCE_ENV, AuthService, authErrorMessageKey, forgeApiUrl } from '@assurance/auth';
+import {
+  ASSURANCE_ENV,
+  AuthError,
+  AuthService,
+  authErrorMessageKey,
+  forgeApiUrl,
+} from '@assurance/auth';
 
 interface MfaSetup {
   secret: string;
@@ -147,6 +153,37 @@ interface MfaSetup {
       </div>
 
       @if (!mfa()?.enrolmentPending) {
+        <h2>{{ 'auth.changePassword.title' | transloco }}</h2>
+        <form class="security__form" (ngSubmit)="changePassword()" novalidate>
+          <label for="pw-current">{{ 'auth.changePassword.current' | transloco }}</label>
+          <input
+            pInputText
+            id="pw-current"
+            name="pwCurrent"
+            type="password"
+            autocomplete="current-password"
+            [(ngModel)]="pwCurrent"
+            [disabled]="busy()"
+          />
+          <label for="pw-new">{{ 'auth.changePassword.new' | transloco }}</label>
+          <input
+            pInputText
+            id="pw-new"
+            name="pwNew"
+            type="password"
+            autocomplete="new-password"
+            minlength="8"
+            [(ngModel)]="pwNew"
+            [disabled]="busy()"
+          />
+          <p class="security__muted">{{ 'auth.changePassword.hint' | transloco }}</p>
+          <p-button
+            type="submit"
+            [label]="'auth.changePassword.submit' | transloco"
+            [disabled]="busy() || !pwCurrent || pwNew.length < 8"
+          />
+        </form>
+
         <h2>{{ 'auth.mfa.sessions' | transloco }}</h2>
         <p-button
           severity="secondary"
@@ -229,6 +266,8 @@ export class SecurityComponent {
   protected newCodesCode = '';
   protected offPassword = '';
   protected offCode = '';
+  protected pwCurrent = '';
+  protected pwNew = '';
 
   protected async start(): Promise<void> {
     await this.run(async () => {
@@ -279,6 +318,15 @@ export class SecurityComponent {
     });
   }
 
+  protected async changePassword(): Promise<void> {
+    await this.run(async () => {
+      await this.auth.changePassword(this.pwCurrent, this.pwNew);
+      this.pwCurrent = '';
+      this.pwNew = '';
+      this.notice.set(this.transloco.translate('auth.changePassword.done'));
+    });
+  }
+
   protected async copy(codes: string[]): Promise<void> {
     try {
       await navigator.clipboard.writeText(codes.join('\n'));
@@ -313,6 +361,9 @@ export class SecurityComponent {
   }
 
   private message(err: unknown): string {
+    if (err instanceof AuthError && err.status === 400 && err.message !== err.code) {
+      return err.message;
+    }
     if (err instanceof HttpErrorResponse && err.status === 400) {
       const body = (err.error ?? {}) as Record<string, unknown>;
       const first = Object.values(body).flat()[0];

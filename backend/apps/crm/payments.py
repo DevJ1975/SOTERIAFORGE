@@ -68,9 +68,12 @@ def paid(order: Order) -> GhlPayment:
         with transaction.atomic():
             member, is_new = _buyer(order, product, payment.quantity)
             payment.member = member
-            payment.registration = _grant(product, member, order, payment.quantity)
+            payment.registration, payment.seats_granted = _grant(
+                product, member, order, payment.quantity, payment
+            )
     except ValidationError as exc:
         payment.member = payment.registration = None
+        payment.seats_granted = 0
         return _finish(payment, GhlPayment.Status.FAILED, _text(exc))
     if not is_new:
         transaction.on_commit(lambda: _send_ready_email(member, product))
@@ -96,12 +99,26 @@ def revoked(order_id: str, reason: str = "refund") -> GhlPayment | None:
             _finish(payment, GhlPayment.Status.REVOKED, f"{reason} before access was granted")
         return payment
     product = payment.product
+    others = GhlPayment.objects.filter(
+        tenant_id=PUBLIC_TENANT_ID, status=GhlPayment.Status.APPLIED
+    ).exclude(pk=payment.pk)
     if payment.registration is not None:
-        _cancel_registration(payment.registration)
+        if others.filter(registration=payment.registration).exists():
+            # Another paid order still holds this registration: take back only this
+            # order's places.
+            in_use = programs.remove_seats(payment.registration, _seats_granted(payment))
+            if in_use:
+                reason = f"{reason}; {in_use} refunded place(s) still filled, remove by hand"
+        else:
+            _cancel_registration(payment.registration)
     elif product is not None and product.course_id and payment.member_id:
-        _drop_untouched(
-            Enrollment.objects.filter(course_id=product.course_id, member_id=payment.member_id)
-        )
+        still_paid = others.filter(
+            member_id=payment.member_id, product__course_id=product.course_id
+        ).exists()
+        if not still_paid:
+            _drop_untouched(
+                Enrollment.objects.filter(course_id=product.course_id, member_id=payment.member_id)
+            )
     return _finish(payment, GhlPayment.Status.REVOKED, reason)
 
 
@@ -152,19 +169,36 @@ def _buyer(order: Order, product: GhlProduct, quantity: int) -> tuple[Member, bo
     return member, True
 
 
-def _grant(product: GhlProduct, member: Member, order: Order, quantity: int) -> Registration | None:
+def _grant(
+    product: GhlProduct, member: Member, order: Order, quantity: int, payment: GhlPayment
+) -> tuple[Registration | None, int]:
+    """Give `member` what the order bought. Returns the registration it went to and the
+    places this order added there.
+
+    A repeat purchase (same buyer, same class) doesn't fail on "already registered":
+    it tops up the buyer's registration (or reopens it after an earlier refund), so a
+    second seat, a bigger team or a re-purchase after a refund all just work.
+    """
     if product.course_id:
         Enrollment.objects.get_or_create(
             tenant_id=PUBLIC_TENANT_ID, course_id=product.course_id, member=member
         )
-        return None
+        return None, 0
     seats = product.seats * quantity
+    existing = (
+        Registration.objects.select_for_update()
+        .filter(offering=product.offering, contact=member)
+        .first()
+    )
+    if existing is not None:
+        return existing, _repeat(existing, seats, order, payment)
     if seats == 1:
-        return programs.register(
+        registration = programs.register(
             product.offering, member, kind=Registration.Kind.INDIVIDUAL, phone=order.phone
         )
+        return registration, 1
     # A team purchase: the buyer fills the seats from the portal, as for any company.
-    return programs.register(
+    registration = programs.register(
         product.offering,
         member,
         kind=Registration.Kind.COMPANY,
@@ -173,6 +207,32 @@ def _grant(product: GhlProduct, member: Member, order: Order, quantity: int) -> 
         seats=seats,
         attending=False,
     )
+    return registration, seats
+
+
+def _repeat(registration: Registration, seats: int, order: Order, payment: GhlPayment) -> int:
+    """The buyer already has a registration for this class. Returns places added."""
+    paid_for = (
+        GhlPayment.objects.filter(registration=registration, status=GhlPayment.Status.APPLIED)
+        .exclude(pk=payment.pk)
+        .exists()
+    )
+    if registration.status == Registration.Status.CONFIRMED and not paid_for:
+        # Registered without paying (e.g. signed up in the portal first): this order pays
+        # for it, growing it only if the order bought more places than it holds.
+        extra = max(seats - registration.seats, 0)
+        if extra:
+            programs.add_seats(registration, extra, company_name=order.company, phone=order.phone)
+        return extra
+    # Another paid order already covers it (top-up), or it was refunded (reopen).
+    return programs.add_seats(registration, seats, company_name=order.company, phone=order.phone)
+
+
+def _seats_granted(payment: GhlPayment) -> int:
+    if payment.seats_granted:
+        return payment.seats_granted
+    product = payment.product
+    return (product.seats if product else 1) * max(payment.quantity, 1)
 
 
 def _cancel_registration(registration: Registration) -> None:
