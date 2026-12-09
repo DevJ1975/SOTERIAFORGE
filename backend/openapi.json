@@ -6558,6 +6558,50 @@
                 }
             }
         },
+        "/api/public/otis": {
+            "post": {
+                "operationId": "public_otis_create",
+                "description": "A website visitor asks Otis about Soteria Forge.",
+                "tags": [
+                    "public"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/OtisAskRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/OtisAskRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/OtisAskRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {}
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OtisReply"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/public/programs": {
             "get": {
                 "operationId": "public_programs_list",
@@ -14755,6 +14799,40 @@
                     "label"
                 ]
             },
+            "OtisAskRequest": {
+                "type": "object",
+                "properties": {
+                    "messages": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/TurnRequest"
+                        }
+                    },
+                    "voice": {
+                        "type": "boolean",
+                        "default": false,
+                        "description": "Also return the reply as speech."
+                    }
+                },
+                "required": [
+                    "messages"
+                ]
+            },
+            "OtisReply": {
+                "type": "object",
+                "properties": {
+                    "reply": {
+                        "type": "string"
+                    },
+                    "audio": {
+                        "type": "string",
+                        "description": "The reply in Otis's voice, as a data:audio/mpeg URL."
+                    }
+                },
+                "required": [
+                    "reply"
+                ]
+            },
             "PackImportRequest": {
                 "type": "object",
                 "properties": {
@@ -17911,6 +17989,31 @@
                 ],
                 "type": "string",
                 "description": "* `counterbalance_sit_down` - Counterbalance sit-down\n* `stand_up_reach` - Stand-up reach\n* `order_picker` - Order picker\n* `powered_pallet_jack` - Pallet jack (powered)\n* `rough_terrain` - Rough terrain\n* `other` - Other"
+            },
+            "TurnRequest": {
+                "type": "object",
+                "properties": {
+                    "role": {
+                        "$ref": "#/components/schemas/TurnRoleEnum"
+                    },
+                    "content": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 600
+                    }
+                },
+                "required": [
+                    "content",
+                    "role"
+                ]
+            },
+            "TurnRoleEnum": {
+                "enum": [
+                    "user",
+                    "assistant"
+                ],
+                "type": "string",
+                "description": "* `user` - user\n* `assistant` - assistant"
             },
             "VerifyRequestRequest": {
                 "type": "object",
