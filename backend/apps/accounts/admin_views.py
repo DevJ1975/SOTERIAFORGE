@@ -22,8 +22,10 @@ from apps.engage.models import Attendance
 from apps.engage.models import Response as EngageResponse
 from apps.gamification.models import ActivityDay, BadgeAward, CrewMembership, XpEvent
 from apps.learning.models import CompletionRecord, Enrollment, LessonProgress, SyncReceipt
+from apps.mailer.models import OutboundEmail
 from apps.practical.models import PracticalEvaluation
 from apps.programs.models import Registration, Seat, SeatInvite
+from apps.tenants import rls
 from apps.workforce.models import EmployeeProfile, PositionAssignment, TrainingAssignment
 
 from . import avatars, services, tokens
@@ -419,6 +421,9 @@ class DataErasureView(APIView):
             member.save()
             tokens.revoke_all(member)
             member.one_time_tokens.all().delete()
+            # The outgoing email log holds their address and email subjects.
+            with rls.bypass():
+                OutboundEmail.objects.filter(member=member).delete()
             CheckAnswer.objects.filter(enrollment__member=member).update(first_response={})
             QuizAttempt.objects.filter(enrollment__member=member).update(responses=[])
             # The sign-up's phone is theirs; the company name and seat count stay for the class.
