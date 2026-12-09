@@ -5,7 +5,16 @@ uses the same hosted model as the course tutor (COACH_PROVIDER=gateway) but none
 tenant's content: the only knowledge it gets is the product summary below. It is off
 unless OTIS_PUBLIC_ENABLED is set, and the website falls back to built-in answers when
 it is off or busy. Nothing a visitor types is stored or logged.
+
+When the visitor has Otis's voice on and OTIS_VOICE_API_KEY is set, the answer also comes
+back as speech in the Otis voice (ElevenLabs, OTIS_VOICE_ID). Only Otis's own reply is
+ever spoken, so the endpoint can't be used as a general text-to-speech service.
 """
+
+import base64
+import http.client
+import json
+import logging
 
 from django.conf import settings
 from drf_spectacular.utils import extend_schema
@@ -20,6 +29,10 @@ from . import provider
 MAX_TURNS = 8
 MAX_CHARS = 600
 MAX_REPLY_CHARS = 1500
+MAX_AUDIO_BYTES = 2_000_000
+VOICE_HOST = "api.elevenlabs.io"
+
+log = logging.getLogger(__name__)
 
 PRODUCT_FACTS = """\
 You are Otis (Operational Task Intelligence for Safety), the friendly robot guide on the
@@ -73,6 +86,7 @@ class TurnSerializer(serializers.Serializer):
 
 class OtisAskSerializer(serializers.Serializer):
     messages = TurnSerializer(many=True, min_length=1, max_length=MAX_TURNS)
+    voice = serializers.BooleanField(default=False, help_text="Also return the reply as speech.")
 
     def validate_messages(self, value):
         if value[-1]["role"] != "user":
@@ -82,6 +96,45 @@ class OtisAskSerializer(serializers.Serializer):
 
 class OtisReplySerializer(serializers.Serializer):
     reply = serializers.CharField()
+    audio = serializers.CharField(
+        required=False, help_text="The reply in Otis's voice, as a data:audio/mpeg URL."
+    )
+
+
+def _voice_connection() -> http.client.HTTPSConnection:
+    return http.client.HTTPSConnection(VOICE_HOST, 443, timeout=15)
+
+
+def _speak(text: str) -> str | None:
+    """Otis's reply as an MP3 data URL, or None when the voice is off or unavailable."""
+    if not settings.OTIS_VOICE_API_KEY:
+        return None
+    conn = _voice_connection()
+    try:
+        conn.request(
+            "POST",
+            f"/v1/text-to-speech/{settings.OTIS_VOICE_ID}?output_format=mp3_22050_32",
+            body=json.dumps({"text": text, "model_id": settings.OTIS_VOICE_MODEL}),
+            headers={
+                "xi-api-key": settings.OTIS_VOICE_API_KEY,
+                "Content-Type": "application/json",
+                "Accept": "audio/mpeg",
+            },
+        )
+        response = conn.getresponse()
+        if response.status != 200:
+            log.warning("otis voice: HTTP %s", response.status)
+            return None
+        raw = response.read(MAX_AUDIO_BYTES + 1)
+        if not raw or len(raw) > MAX_AUDIO_BYTES:
+            log.warning("otis voice: empty or oversized audio")
+            return None
+        return "data:audio/mpeg;base64," + base64.b64encode(raw).decode()
+    except (OSError, http.client.HTTPException):
+        log.warning("otis voice: connection failure")
+        return None
+    finally:
+        conn.close()
 
 
 def _payload(turns: list[dict]) -> dict:
@@ -126,4 +179,9 @@ class PublicOtisView(APIView):
             provider.fail("invalid site guide response")
         if not isinstance(reply, str) or not reply.strip():
             provider.fail("empty site guide response")
-        return Response({"reply": reply.strip()[:MAX_REPLY_CHARS]})
+        answer = {"reply": reply.strip()[:MAX_REPLY_CHARS]}
+        if body.validated_data["voice"]:
+            audio = _speak(answer["reply"])
+            if audio:
+                answer["audio"] = audio
+        return Response(answer)

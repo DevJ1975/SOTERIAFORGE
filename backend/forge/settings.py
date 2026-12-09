@@ -409,6 +409,11 @@ if COACH_PROVIDER == "gateway":
 
 # Otis on the public website (apps/coach/site_guide.py). Needs COACH_PROVIDER=gateway.
 OTIS_PUBLIC_ENABLED = env_bool("OTIS_PUBLIC_ENABLED")
+# Otis's spoken answers on the website (ElevenLabs). Off while the key is empty. The
+# default voice is "Otis (SoteriaOS)", the Otis voice used across Soteria products.
+OTIS_VOICE_API_KEY = os.environ.get("OTIS_VOICE_API_KEY", "")
+OTIS_VOICE_ID = os.environ.get("OTIS_VOICE_ID", "GcBJF9PZXmF5livgmIHw")
+OTIS_VOICE_MODEL = os.environ.get("OTIS_VOICE_MODEL", "eleven_flash_v2_5")
 
 STANDARDS_ENABLED = env_bool("STANDARDS_ENABLED")
 STANDARDS_CONTENT_ORIGIN = os.environ.get("STANDARDS_CONTENT_ORIGIN", "")

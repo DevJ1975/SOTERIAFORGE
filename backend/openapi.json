@@ -14807,6 +14807,11 @@
                         "items": {
                             "$ref": "#/components/schemas/TurnRequest"
                         }
+                    },
+                    "voice": {
+                        "type": "boolean",
+                        "default": false,
+                        "description": "Also return the reply as speech."
                     }
                 },
                 "required": [
@@ -14818,6 +14823,10 @@
                 "properties": {
                     "reply": {
                         "type": "string"
+                    },
+                    "audio": {
+                        "type": "string",
+                        "description": "The reply in Otis's voice, as a data:audio/mpeg URL."
                     }
                 },
                 "required": [

@@ -17,7 +17,13 @@ import { RouterLink } from '@angular/router';
 import { firstValueFrom, timeout } from 'rxjs';
 import { OtisComponent, type OtisMood, VoiceService } from '@assurance/ai-tutor';
 import { STOREFRONT_ENV } from '../../environments/storefront-environment';
-import { OTIS_CHIPS, OTIS_GREETING, type OtisAnswer, builtInAnswer } from '../core/otis-answers';
+import {
+  OTIS_CHIPS,
+  OTIS_GREETING,
+  OTIS_GREETING_AUDIO,
+  type OtisAnswer,
+  builtInAnswer,
+} from '../core/otis-answers';
 import { SITE } from '../core/site-content';
 import { OtisDock } from './otis-dock.service';
 
@@ -32,6 +38,11 @@ const VOICE_KEY = 'sf-otis-voice';
 export const WELCOME_TRANSCRIPT =
   "Hey there, welcome to Soteria Forge! I'm Otis, your safety training sidekick. Look around: forklift simulators, live classes, crew games, and audit-ready reports, all in one place. Got a question? Just ask me. And when you're ready, book a demo and your crew gets ninety days free.";
 
+/** URL of a recorded Otis-voice clip. */
+function clip(name: string | undefined): string | undefined {
+  return name ? `${SITE}/otis/${name}.mp3` : undefined;
+}
+
 function toLink(link: OtisAnswer['link']): ChatLine['link'] {
   if (!link) return undefined;
   const [path, fragment] = link.href.split('#');
@@ -40,9 +51,10 @@ function toLink(link: OtisAnswer['link']): ChatLine['link'] {
 
 /**
  * Otis, the site's AI guide: a floating launcher, a one-time "say hi" teaser, and a chat
- * panel. He speaks a recorded welcome (ElevenLabs voice) when a visitor asks for it, and
- * reads answers aloud with the browser's voice unless muted. Answers come from the Forge
- * API (`/api/public/otis`) and fall back to built-in answers when that is off or busy.
+ * panel. He only ever speaks in the Otis voice ("Otis (SoteriaOS)" on ElevenLabs): the
+ * welcome, greeting and built-in answers are recorded clips, and live answers from the
+ * Forge API (`/api/public/otis`) come back with audio when the server's voice key is set.
+ * Built-in answers are used when the API is off or busy. Visitors can mute him.
  * Never plays sound without a click.
  */
 @Component({
@@ -218,6 +230,7 @@ export class OtisWidgetComponent {
   private readonly log = viewChild<ElementRef<HTMLElement>>('log');
   private readonly input = viewChild<ElementRef<HTMLInputElement>>('input');
   private audio: HTMLAudioElement | null = null;
+  private greeted = false;
 
   constructor() {
     if (!this.browser) return;
@@ -265,6 +278,9 @@ export class OtisWidgetComponent {
   protected openChat(): void {
     this.dismissTeaser();
     this.dock.open();
+    // The first time the panel opens, Otis says hello (a click, so audio may play).
+    if (!this.greeted && this.voiceOn()) this.playClip(clip(OTIS_GREETING_AUDIO));
+    this.greeted = true;
   }
 
   protected hearWelcome(): void {
@@ -322,10 +338,12 @@ export class OtisWidgetComponent {
     this.lines.update((l) => [...l, { from: 'you', text: question }]);
     this.thinking.set(true);
     let line: ChatLine;
+    let sound: string | undefined;
     const local = builtInAnswer(question);
     if (builtIn || !this.live()) {
       await new Promise((r) => setTimeout(r, 450));
       line = { from: 'otis', text: local.reply, link: toLink(local.link) };
+      sound = clip(local.audio);
     } else {
       try {
         const history = this.lines()
@@ -337,21 +355,26 @@ export class OtisWidgetComponent {
           }));
         const res = await firstValueFrom(
           this.http
-            .post<{
-              reply: string;
-            }>(`${this.env.apiBaseUrl}/api/public/otis`, { messages: history })
+            .post<{ reply: string; audio?: string }>(`${this.env.apiBaseUrl}/api/public/otis`, {
+              messages: history,
+              voice: this.voiceOn(),
+            })
             .pipe(timeout(20000)),
         );
         // Keep the helpful link from the built-in answer when the topics match.
         line = { from: 'otis', text: res.reply, link: toLink(local.link) };
+        // Only the server's Otis-voice audio is played, so Otis never speaks in a
+        // different (browser) voice.
+        sound = res.audio?.startsWith('data:audio/mpeg;base64,') ? res.audio : undefined;
       } catch {
         this.live.set(false);
         line = { from: 'otis', text: local.reply, link: toLink(local.link) };
+        sound = clip(local.audio);
       }
     }
     this.thinking.set(false);
     this.lines.update((l) => [...l, line]);
-    if (this.voiceOn()) this.voice.speak(line.text);
+    if (this.voiceOn() && sound) this.playClip(sound);
   }
 
   private playWelcome(): void {
@@ -365,7 +388,14 @@ export class OtisWidgetComponent {
       this.voiceOn.set(true);
       this.write(VOICE_KEY, 'on');
     }
-    const audio = new Audio(`${SITE}/otis-welcome.mp3`);
+    this.playClip(`${SITE}/otis-welcome.mp3`);
+  }
+
+  /** Play a clip in the Otis voice, replacing whatever he was saying. */
+  private playClip(src: string | undefined): void {
+    if (!this.browser || !src) return;
+    this.stopAudio();
+    const audio = new Audio(src);
     this.audio = audio;
     audio.onended = () => this.playing.set(false);
     audio.onerror = () => this.playing.set(false);

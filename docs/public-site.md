@@ -22,12 +22,18 @@ product screens in `assets/site/product/` are real captures.
 
 ## Otis
 
-The floating Otis widget plays a recorded welcome (only after a click) and answers
-questions. With `OTIS_PUBLIC_ENABLED=true`, `COACH_PROVIDER=gateway` and the gateway
-key on the API, answers come from `POST /api/public/otis` (product facts prompt in
-`backend/apps/coach/site_guide.py`, 40 requests/hour per IP). Without it, the widget
-uses built-in answers from `core/otis-answers.ts`. Spoken replies use the browser's
-speech voice; visitors can mute.
+Otis only ever speaks in the Otis voice, "Otis (SoteriaOS)" on ElevenLabs
+(voice id `GcBJF9PZXmF5livgmIHw`). The welcome, greeting and every built-in answer are
+recorded clips in `assets/site/otis-welcome.mp3` and `assets/site/otis/`. Sound only plays
+after a click, and visitors can mute him.
+
+With `OTIS_PUBLIC_ENABLED=true`, `COACH_PROVIDER=gateway` and the gateway key on the API,
+answers come from `POST /api/public/otis` (product facts prompt in
+`backend/apps/coach/site_guide.py`, 40 requests/hour per IP). When `OTIS_VOICE_API_KEY`
+(an ElevenLabs key with text-to-speech) is also set, each live answer comes back with
+audio in the Otis voice. Without the API, the widget uses the built-in answers in
+`core/otis-answers.ts`. If you change a built-in answer's text, re-record its clip with
+the same voice.
 
 ## Build
 
