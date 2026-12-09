@@ -3,6 +3,7 @@
 import smtplib
 from datetime import timedelta
 from io import StringIO
+from urllib.parse import urlencode
 
 import pytest
 from django.core import mail
@@ -374,8 +375,12 @@ class FakeGhl:
         self.calls = []
         self.replies = replies or {}
 
-    def request(self, method, url, json=None, files=None, data=None, headers=None, **kwargs):
+    def request(
+        self, method, url, json=None, params=None, files=None, data=None, headers=None, **kw
+    ):
         path = url.split("leadconnectorhq.test", 1)[1]
+        if params:
+            path += "?" + urlencode(params)
         self.calls.append(
             {"method": method, "path": path, "json": json, "files": files, "data": data}
         )

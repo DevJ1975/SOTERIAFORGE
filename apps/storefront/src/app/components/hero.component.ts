@@ -65,7 +65,7 @@ const SLIDE_MS = 6500;
         <div class="hero__ctas">
           <a class="site-btn site-btn--ember site-btn--lg" routerLink="/demo">Book a live demo</a>
           <a class="site-btn site-btn--glass site-btn--lg" routerLink="/" fragment="tour">
-            <span aria-hidden="true">▶</span> Watch the 3-min tour
+            <span aria-hidden="true">▶</span> Watch the 4-min tour
           </a>
         </div>
         <p class="hero__trust">

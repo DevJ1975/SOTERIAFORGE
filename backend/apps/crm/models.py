@@ -11,7 +11,11 @@ from django.db import models
 
 
 class Lead(models.Model):
-    """Someone who asked about Forge on the storefront's "Talk to us" form."""
+    """Someone who wrote in on the public website: a demo request or a support request."""
+
+    class Kind(models.TextChoices):
+        DEMO = "demo"
+        SUPPORT = "support"
 
     class TeamSize(models.TextChoices):
         UP_TO_10 = "1-10"
@@ -22,6 +26,7 @@ class Lead(models.Model):
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     tenant = models.ForeignKey("tenants.Tenant", on_delete=models.PROTECT)
+    kind = models.CharField(max_length=10, choices=Kind, default=Kind.DEMO)
     name = models.CharField(max_length=200)
     email = models.EmailField()
     company = models.CharField(max_length=200)

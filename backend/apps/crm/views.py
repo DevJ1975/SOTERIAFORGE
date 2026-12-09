@@ -25,9 +25,11 @@ class PublicLeadThrottle(AnonRateThrottle):
 
 
 class LeadSerializer(serializers.Serializer):
+    kind = serializers.ChoiceField(choices=Lead.Kind.choices, default=Lead.Kind.DEMO)
     name = serializers.CharField(max_length=200)
     email = serializers.EmailField()
-    company = serializers.CharField(max_length=200)
+    # Required for a demo request; a learner asking for help may not know it.
+    company = serializers.CharField(max_length=200, required=False, allow_blank=True, default="")
     phone = serializers.CharField(max_length=40, required=False, allow_blank=True, default="")
     teamSize = serializers.ChoiceField(
         choices=Lead.TeamSize.choices, required=False, allow_blank=True, default=""
@@ -38,13 +40,20 @@ class LeadSerializer(serializers.Serializer):
     # Honeypot: hidden from people, so only bots fill it in.
     website = serializers.CharField(required=False, allow_blank=True, default="")
 
+    def validate(self, data):
+        if data["kind"] == Lead.Kind.DEMO and not data["company"].strip():
+            raise serializers.ValidationError({"company": "Tell us your company."})
+        if data["kind"] == Lead.Kind.SUPPORT and not data["message"].strip():
+            raise serializers.ValidationError({"message": "Tell us what you need help with."})
+        return data
+
 
 class LeadResultSerializer(serializers.Serializer):
     received = serializers.BooleanField()
 
 
 class PublicLeadView(APIView):
-    """Someone asks about Forge for their team. Stored here, then synced to the CRM."""
+    """A demo or support request from the website. Stored here, then synced to the CRM."""
 
     authentication_classes = []
     permission_classes = [AllowAny]
@@ -62,6 +71,7 @@ class PublicLeadView(APIView):
         with transaction.atomic():
             lead = Lead.objects.create(
                 tenant_id=PUBLIC_TENANT_ID,
+                kind=data["kind"],
                 name=data["name"].strip(),
                 email=data["email"],
                 company=data["company"].strip(),

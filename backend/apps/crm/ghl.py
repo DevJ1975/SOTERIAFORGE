@@ -5,7 +5,6 @@ https://marketplace.gohighlevel.com/docs/ (API version pinned by `GHL_API_VERSIO
 """
 
 from dataclasses import dataclass
-from urllib.parse import urlencode
 
 import requests
 from django.conf import settings
@@ -40,15 +39,23 @@ class Client:
         self.location = settings.GHL_LOCATION_ID
 
     def _call(
-        self, method: str, path: str, body: dict | None = None, *, files=None, data=None
+        self,
+        method: str,
+        path: str,
+        body: dict | None = None,
+        params: dict | None = None,
+        *,
+        files=None,
+        data=None,
     ) -> dict:
         try:
             response = self.session.request(
                 method,
                 f"{self.base}{path}",
                 json=body,
-                files=files,
-                data=data,
+                params=params,
+                # Only for uploads, so the test doubles of plain calls stay simple.
+                **({"files": files, "data": data} if files else {}),
                 headers={
                     "Authorization": f"Bearer {settings.GHL_TOKEN}",
                     "Version": settings.GHL_API_VERSION,
@@ -128,8 +135,8 @@ class Client:
         """The id of the contact with this email, or "" when there is none."""
         data = self._call(
             "GET",
-            "/contacts/search/duplicate?"
-            + urlencode({"locationId": self.location, "email": email}),
+            "/contacts/search/duplicate",
+            params={"locationId": self.location, "email": email},
         )
         contact = data.get("contact") or {}
         return str(contact.get("id") or "")
@@ -185,3 +192,42 @@ class Client:
         except GhlError as error:
             if error.status not in (404, 410):  # already gone is done
                 raise
+
+    def list_orders(self, *, payment_status: str, start: str, offset: int = 0, limit: int = 100):
+        """One page of the location's orders with this payment status since `start`."""
+        data = self._call(
+            "GET",
+            "/payments/orders",
+            params={
+                "altId": self.location,
+                "altType": "location",
+                "paymentStatus": payment_status,
+                "startAt": start,
+                "offset": offset,
+                "limit": limit,
+            },
+        )
+        return data.get("data") or [], int(data.get("totalCount") or 0)
+
+    def get_order(self, order_id: str) -> dict:
+        return self._call(
+            "GET",
+            f"/payments/orders/{order_id}",
+            params={"altId": self.location, "altType": "location"},
+        )
+
+    def list_invoices(self, *, status: str, start: str, offset: int = 0, limit: int = 100):
+        """One page of the location's invoices with this status issued since `start`."""
+        data = self._call(
+            "GET",
+            "/invoices/",
+            params={
+                "altId": self.location,
+                "altType": "location",
+                "status": status,
+                "startAt": start,
+                "offset": offset,
+                "limit": limit,
+            },
+        )
+        return data.get("invoices") or [], int(data.get("total") or 0)
