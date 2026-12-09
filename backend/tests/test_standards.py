@@ -119,6 +119,8 @@ def test_import_attach_launch_resume_complete_and_idempotent_outbox(setup):
     launch_id = response.data["id"]
     assert response["Cache-Control"] == "no-store"
     assert response.data["url"].startswith("https://content.example.test/launch/")
+    # The iPhone/iPad app hosts the player under its own origin (phase 8).
+    assert response.data["nativeOrigin"] == "https://native-app.soteriaforge.com"
     assert commit(launch_id).status_code == 200
     progress = LessonProgress.objects.get(lesson=lesson)
     assert progress.completed_at is None
@@ -247,6 +249,7 @@ def test_content_routes_are_isolated_and_revocable(setup, settings):
     assert response["Referrer-Policy"] == "no-referrer"
     csp_sources = response["Content-Security-Policy"].replace(";", " ").split()
     assert csp_sources.count("https://learner.example.test") >= 1
+    assert "https://native-app.soteriaforge.com" in csp_sources
     response = client.get(f"/launch/{token}/files/index.html")
     assert response.status_code == 200
     assert client.get(f"/launch/{token}/files/upload.zip").status_code == 404

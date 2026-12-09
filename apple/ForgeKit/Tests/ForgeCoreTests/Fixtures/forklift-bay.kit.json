@@ -1,0 +1,87 @@
+{
+  "slug": "forklift-bay",
+  "title": "Forklift bay",
+  "kind": "layered",
+  "aspect": 1778,
+  "description": "A warehouse forklift bay in dim light: a counterbalance forklift parked centre right, racking with a leaning pallet stack on the left, a painted pedestrian aisle running past the forks, concrete floor.",
+  "layers": [
+    { "id": "back", "assetRef": "asset:00000000-0000-4000-8000-000000000001", "depth": 0 },
+    { "id": "racking", "assetRef": "asset:00000000-0000-4000-8000-000000000002", "depth": 350 },
+    { "id": "truck", "assetRef": "asset:00000000-0000-4000-8000-000000000003", "depth": 700 },
+    { "id": "front", "assetRef": "asset:00000000-0000-4000-8000-000000000004", "depth": 1000 }
+  ],
+  "anchors": [
+    {
+      "name": "forks",
+      "region": { "x": 560, "y": 640, "w": 220, "h": 120 },
+      "description": "The two forks, tips to heels",
+      "layer": "truck"
+    },
+    {
+      "name": "mast",
+      "region": { "x": 600, "y": 200, "w": 120, "h": 420 },
+      "description": "The mast, chains and lift cylinder",
+      "layer": "truck"
+    },
+    {
+      "name": "tires",
+      "region": { "x": 520, "y": 770, "w": 330, "h": 100 },
+      "description": "Front and rear tires",
+      "layer": "truck"
+    },
+    {
+      "name": "overhead-guard",
+      "region": { "x": 560, "y": 150, "w": 260, "h": 60 },
+      "description": "The overhead guard above the seat",
+      "layer": "truck"
+    },
+    {
+      "name": "data-plate",
+      "region": { "x": 760, "y": 520, "w": 50, "h": 50 },
+      "description": "The capacity data plate beside the seat",
+      "layer": "truck"
+    },
+    {
+      "name": "floor-left",
+      "region": { "x": 80, "y": 800, "w": 240, "h": 150 },
+      "description": "Floor in front of the racking, where fluid would pool",
+      "layer": "front"
+    },
+    {
+      "name": "pallet-stack",
+      "region": { "x": 150, "y": 330, "w": 200, "h": 330 },
+      "description": "A tall pallet stack on the racking, leaning out",
+      "layer": "racking"
+    },
+    {
+      "name": "aisle",
+      "region": { "x": 380, "y": 560, "w": 140, "h": 340 },
+      "description": "The painted pedestrian aisle past the forks",
+      "layer": "front"
+    }
+  ],
+  "cameras": [
+    { "name": "forks", "x": 670, "y": 700, "zoom": 2200, "description": "Close on the forks" },
+    {
+      "name": "mast",
+      "x": 660,
+      "y": 420,
+      "zoom": 1800,
+      "description": "The mast from base to top"
+    },
+    {
+      "name": "floor-left",
+      "x": 200,
+      "y": 860,
+      "zoom": 2400,
+      "description": "Low and close on the floor by the racking"
+    },
+    {
+      "name": "racking",
+      "x": 250,
+      "y": 500,
+      "zoom": 1700,
+      "description": "The racking and the pallet stack"
+    }
+  ]
+}

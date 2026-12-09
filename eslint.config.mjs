@@ -15,6 +15,7 @@ export default [
       // Capacitor's copy of the built app inside the iOS project (gitignored).
       '**/ios/App/App/public',
       'apps/learner/src/app/sync/wasm/**',
+      'apps/learner/src/app/pages/lesson/immersive/wasm/**',
     ],
   },
   {

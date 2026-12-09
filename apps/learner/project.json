@@ -16,9 +16,20 @@
         "polyfills": ["zone.js"],
         "tsConfig": "apps/learner/tsconfig.app.json",
         "assets": [
-          { "glob": "**/*", "input": "apps/learner/public" },
-          { "glob": "**/*", "input": "libs/ui/src/assets/forge", "output": "assets/forge" },
-          { "glob": "*.mp3", "input": "libs/sfx/assets", "output": "assets/sfx" }
+          {
+            "glob": "**/*",
+            "input": "apps/learner/public"
+          },
+          {
+            "glob": "**/*",
+            "input": "libs/ui/src/assets/forge",
+            "output": "assets/forge"
+          },
+          {
+            "glob": "*.mp3",
+            "input": "libs/sfx/assets",
+            "output": "assets/sfx"
+          }
         ],
         "styles": ["libs/ui/src/styles/forge/index.css", "apps/learner/src/styles.scss"],
         "scripts": [],
@@ -42,29 +53,6 @@
           "namedChunks": true,
           "serviceWorker": "apps/learner/ngsw-config.json"
         },
-        "native": {
-          "budgets": [
-            {
-              "type": "initial",
-              "maximumWarning": "1mb",
-              "maximumError": "3mb"
-            },
-            {
-              "type": "anyComponentStyle",
-              "maximumWarning": "4kb",
-              "maximumError": "10kb"
-            }
-          ],
-          "outputHashing": "all",
-          "namedChunks": true,
-          "outputPath": "dist/apps/learner-native",
-          "fileReplacements": [
-            {
-              "replace": "apps/learner/src/environments/environment.ts",
-              "with": "apps/learner/src/environments/environment.native.ts"
-            }
-          ]
-        },
         "development": {
           "optimization": false,
           "extractLicenses": false,
@@ -78,13 +66,6 @@
         }
       }
     },
-    "cap-sync": {
-      "executor": "nx:run-commands",
-      "options": {
-        "commands": ["npx nx run learner:build:native", "cd apps/learner && npx cap sync ios"],
-        "parallel": false
-      }
-    },
     "serve": {
       "executor": "@angular-devkit/build-angular:dev-server",
       "defaultConfiguration": "development",
@@ -92,9 +73,6 @@
       "configurations": {
         "production": {
           "buildTarget": "learner:build:production"
-        },
-        "native": {
-          "buildTarget": "learner:build:native"
         },
         "development": {
           "buildTarget": "learner:build:development"

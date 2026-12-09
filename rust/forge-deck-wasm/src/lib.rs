@@ -83,3 +83,45 @@ pub fn grade_quiz(
 pub fn quiz_answer_correct(question: &str, response: &str) -> Result<bool, JsError> {
     forge_deck::quiz_answer_correct_json(question, response).map_err(js)
 }
+
+/// The Forge Immersive lesson format this build writes.
+#[wasm_bindgen(js_name = lessonFormatVersion)]
+pub fn lesson_format_version() -> u32 {
+    forge_deck::immersive::IMMERSIVE_FORMAT
+}
+
+/// Canonical format 2 JSON of a lesson (a format 1 deck is upgraded); throws if invalid.
+#[wasm_bindgen(js_name = lessonNormalize)]
+pub fn lesson_normalize(lesson: &str) -> Result<String, JsError> {
+    forge_deck::immersive::normalize_lesson_json(lesson).map_err(js)
+}
+
+/// Apply a JSON array of edit ops, all or nothing: JSON `{lesson, changedSceneIds}`.
+#[wasm_bindgen(js_name = lessonApplyOps)]
+pub fn lesson_apply_ops(lesson: &str, ops: &str) -> Result<String, JsError> {
+    forge_deck::immersive::apply_ops_json(lesson, ops).map_err(js)
+}
+
+/// What is on screen at one beat of one scene, as JSON.
+#[wasm_bindgen(js_name = lessonPlan)]
+pub fn lesson_plan(lesson: &str, scene_id: &str, beat_index: usize) -> Result<String, JsError> {
+    forge_deck::immersive::plan_json(lesson, scene_id, beat_index).map_err(js)
+}
+
+/// The lesson as learners receive it, as JSON.
+#[wasm_bindgen(js_name = lessonLearner)]
+pub fn lesson_learner(lesson: &str) -> Result<String, JsError> {
+    forge_deck::immersive::learner_lesson_json(lesson).map_err(js)
+}
+
+/// Canonical JSON of a valid scene kit; throws on an invalid one.
+#[wasm_bindgen(js_name = kitNormalize)]
+pub fn kit_normalize(kit: &str) -> Result<String, JsError> {
+    forge_deck::immersive::normalize_kit_json(kit).map_err(js)
+}
+
+/// Anchor and camera problems against a JSON array of kits, as a JSON array.
+#[wasm_bindgen(js_name = lessonCheckKits)]
+pub fn lesson_check_kits(lesson: &str, kits: &str) -> Result<String, JsError> {
+    forge_deck::immersive::check_against_kits_json(lesson, kits).map_err(js)
+}

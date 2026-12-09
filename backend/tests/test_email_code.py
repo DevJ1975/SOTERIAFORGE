@@ -170,11 +170,3 @@ def test_the_code_is_never_stored_in_clear(lakewood):
     code = _code_from_mail()
     row = EmailSignInCode.objects.get()
     assert code not in row.code_hash
-
-
-def test_the_app_origin_may_call_the_api(lakewood):
-    res = client_for().options(
-        "/api/auth/email/start",
-        headers={"origin": "capacitor://localhost", "access-control-request-method": "POST"},
-    )
-    assert res["access-control-allow-origin"] == "capacitor://localhost"

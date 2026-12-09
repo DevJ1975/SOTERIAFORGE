@@ -1,4 +1,0 @@
-<resources>
-    <!-- Base theme; Compose drives the actual look via MaterialTheme. -->
-    <style name="Theme.SoteriaAssurance" parent="android:Theme.Material.Light.NoActionBar" />
-</resources>

@@ -16,6 +16,7 @@ from apps.assessments.models import CheckAnswer, Quiz
 from apps.audit.models import record
 from apps.games import activity
 from apps.games.models import Game
+from apps.notify import push
 
 from .access import (
     Conflict,
@@ -335,13 +336,14 @@ class AssignView(APIView):
             for member in members:
                 try:
                     with transaction.atomic():
-                        Enrollment.objects.create(
+                        enrollment = Enrollment.objects.create(
                             tenant=course.tenant,
                             course=course,
                             member=member,
                             assigned_by=request.user,
                             due_at=body.validated_data.get("dueAt"),
                         )
+                        push.training_assigned(enrollment)
                     assigned += 1
                 except IntegrityError:
                     skipped += 1

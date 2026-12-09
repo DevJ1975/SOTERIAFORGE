@@ -1,0 +1,77 @@
+{
+  "slug": "loading-dock-360",
+  "title": "Loading dock (360)",
+  "kind": "panorama",
+  "aspect": 1778,
+  "description": "Standing on a loading dock, looking around: the dock door and leveler to the north, a trailer at the door, a forklift charging station to the east, pallet racking behind, and the pedestrian walkway and exit to the west.",
+  "layers": [
+    { "id": "photo", "assetRef": "asset:00000000-0000-4000-8000-000000000010", "depth": 0 }
+  ],
+  "anchors": [
+    {
+      "name": "dock-door",
+      "region": { "x": 940, "y": 330, "w": 120, "h": 260 },
+      "description": "The dock door, straight ahead (it spans north)"
+    },
+    {
+      "name": "dock-leveler",
+      "region": { "x": 950, "y": 640, "w": 100, "h": 120 },
+      "description": "The dock leveler plate at the foot of the door"
+    },
+    {
+      "name": "wheel-chock",
+      "region": { "x": 60, "y": 700, "w": 50, "h": 60 },
+      "description": "Where the trailer's wheel chock should be"
+    },
+    {
+      "name": "charging-station",
+      "region": { "x": 230, "y": 420, "w": 110, "h": 200 },
+      "description": "Forklift battery charging station, east wall"
+    },
+    {
+      "name": "eyewash",
+      "region": { "x": 350, "y": 380, "w": 50, "h": 120 },
+      "description": "Eyewash station beside the chargers"
+    },
+    {
+      "name": "racking",
+      "region": { "x": 450, "y": 250, "w": 160, "h": 400 },
+      "description": "Pallet racking, behind you (south)"
+    },
+    {
+      "name": "walkway",
+      "region": { "x": 680, "y": 620, "w": 140, "h": 200 },
+      "description": "Painted pedestrian walkway, west"
+    },
+    {
+      "name": "exit",
+      "region": { "x": 780, "y": 330, "w": 60, "h": 180 },
+      "description": "Emergency exit door, west"
+    }
+  ],
+  "cameras": [
+    { "name": "wide", "x": 0, "y": 500, "zoom": 1000, "description": "Facing the dock door" },
+    {
+      "name": "door",
+      "x": 0,
+      "y": 520,
+      "zoom": 1600,
+      "description": "Close on the dock door and leveler"
+    },
+    {
+      "name": "chargers",
+      "x": 290,
+      "y": 500,
+      "zoom": 1400,
+      "description": "The charging station and eyewash"
+    },
+    {
+      "name": "racking",
+      "x": 530,
+      "y": 450,
+      "zoom": 1200,
+      "description": "Turned round to the racking"
+    },
+    { "name": "walkway", "x": 740, "y": 560, "zoom": 1300, "description": "The walkway and exit" }
+  ]
+}

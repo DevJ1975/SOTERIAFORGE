@@ -1,0 +1,7 @@
+# Built by scripts/build-apple-xcframework.sh (macOS) and in CI; never committed.
+ForgeKit/Frameworks/
+ForgeKit/Sources/ForgeCore/Generated/
+ForgeKit/.build/
+ForgeKit/.swiftpm/
+Apps/*.xcodeproj
+DerivedData/

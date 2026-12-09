@@ -250,11 +250,9 @@ def test_extra_origins_and_csrf_origins_are_lists():
             "CSRF_TRUSTED_ORIGINS": "https://api.soteriaforge.com",
         }
     )
-    # The iPhone / iPad app's origin is always allowed after the extra ones.
     assert s["CORS_ORIGINS"] == [
         "https://preview.example.app",
         "https://lms.example.edu",
-        "capacitor://localhost",
     ]
     assert s["CSRF_TRUSTED_ORIGINS"] == ["https://api.soteriaforge.com"]
 

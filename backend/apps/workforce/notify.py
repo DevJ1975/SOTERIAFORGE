@@ -20,6 +20,7 @@ from django.db import IntegrityError, transaction
 
 from apps.accounts.emails import _base_url
 from apps.accounts.models import Member, Role
+from apps.notify import push
 
 from . import rules, services
 from .models import (
@@ -49,6 +50,7 @@ def _deliver(tenant_id, recipient: Member, kind: str, key: str, subject: str, bo
             send_mail(
                 subject, body, settings.DEFAULT_FROM_EMAIL, [recipient.email], fail_silently=False
             )
+            push.training_due(tenant_id, recipient, key=key, subject=subject)
         return True
     except IntegrityError:  # already sent
         return False

@@ -1,0 +1,109 @@
+name: apple
+
+# Forge Immersive (Mac, iPhone, iPad): builds the Rust core for Apple platforms, runs the
+# ForgeKit tests on macOS and the iOS simulator, and builds both apps without signing.
+# TestFlight uploads need the Apple organization account and its secrets (apple/README.md).
+on:
+  pull_request:
+    paths:
+      - 'apple/**'
+      - 'rust/forge-apple/**'
+      - 'rust/forge-deck/**'
+      - 'backend/data/immersive_demo/**'
+      - 'rust/forge-sync/**'
+      - 'rust/Cargo.lock'
+      - 'scripts/build-apple-xcframework.sh'
+      - '.github/workflows/apple.yml'
+  push:
+    branches: [feat/angular-22-upgrade]
+    paths:
+      - 'apple/**'
+      - 'rust/forge-apple/**'
+      - 'rust/forge-deck/**'
+      - 'backend/data/immersive_demo/**'
+      - 'rust/forge-sync/**'
+
+permissions:
+  contents: read
+
+jobs:
+  forgekit:
+    runs-on: macos-15
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash # -eo pipefail, so `| tail` doesn't hide a failure
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          toolchain: stable
+      - name: Fixtures match the Rust ones
+        run: |
+          diff -r rust/forge-deck/tests/fixtures/immersive apple/ForgeKit/Tests/ForgeCoreTests/Fixtures
+          diff -r -x forklift.board.json rust/forge-deck/tests/fixtures/immersive backend/data/immersive_demo
+          for kit in rust/forge-deck/tests/fixtures/immersive/*.kit.json; do
+            diff "$kit" "apple/ForgeKit/Sources/ForgeStage/Kits/$(basename "$kit")"
+          done
+      - name: Build the Rust core (XCFramework + Swift bindings)
+        run: scripts/build-apple-xcframework.sh
+      - name: ForgeKit tests (macOS)
+        run: swift test --package-path apple/ForgeKit
+      - name: ForgeKit tests (iOS simulator)
+        working-directory: apple/ForgeKit
+        run: |
+          ipad=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for r, v in d.items() if 'iOS' in r for x in v if 'iPad' in x['name']))")
+          xcodebuild test -scheme ForgeKit-Package -destination "id=$ipad" \
+            CODE_SIGNING_ALLOWED=NO > "$RUNNER_TEMP/ipad.log" 2>&1 \
+            || { grep -E "error:|failed" "$RUNNER_TEMP/ipad.log" | head -80; tail -40 "$RUNNER_TEMP/ipad.log"; exit 1; }
+          tail -20 "$RUNNER_TEMP/ipad.log"
+      - name: Generate the Xcode project
+        run: |
+          brew install xcodegen
+          xcodegen --spec apple/Apps/project.yml
+      - name: Build the Mac app
+        run: |
+          xcodebuild build -project apple/Apps/ForgeImmersive.xcodeproj -scheme ForgeImmersiveMac \
+            -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO > "$RUNNER_TEMP/mac.log" 2>&1 \
+            || { grep -E "error:" "$RUNNER_TEMP/mac.log" | sort -u | head -80; tail -40 "$RUNNER_TEMP/mac.log"; exit 1; }
+          tail -5 "$RUNNER_TEMP/mac.log"
+      - name: Build the iPhone / iPad app
+        run: |
+          xcodebuild build -project apple/Apps/ForgeImmersive.xcodeproj -scheme ForgeImmersive \
+            -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO > "$RUNNER_TEMP/ios.log" 2>&1 \
+            || { grep -E "error:" "$RUNNER_TEMP/ios.log" | sort -u | head -80; tail -40 "$RUNNER_TEMP/ios.log"; exit 1; }
+          tail -5 "$RUNNER_TEMP/ios.log"
+
+  # The iPhone Duo (iOS 27.1 SDK): fold-aware layouts compile only with Xcode 27.1 or
+  # later (FORGE_DUO_SDK). The job above keeps the iOS 17 floor honest on Xcode 16.
+  forgekit-duo:
+    runs-on: xcode-27
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          toolchain: stable
+      - name: Use the newest Xcode 27
+        run: |
+          xcode=$(ls -d /Applications/Xcode_27*.app | sort -V | tail -1)
+          echo "Using $xcode"
+          sudo xcode-select -s "$xcode/Contents/Developer"
+          xcodebuild -version
+          xcodebuild -showsdks | grep -i iphonesimulator
+      - name: Build the Rust core (XCFramework + Swift bindings)
+        run: scripts/build-apple-xcframework.sh
+      - name: Generate the Xcode project
+        run: |
+          brew install xcodegen
+          xcodegen --spec apple/Apps/project.yml
+      - name: Build the iPhone / iPad app with the iPhone Duo SDK
+        run: |
+          xcodebuild build -project apple/Apps/ForgeImmersive.xcodeproj -scheme ForgeImmersive \
+            -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO \
+            'SWIFT_ACTIVE_COMPILATION_CONDITIONS=$(inherited) FORGE_DUO_SDK' > "$RUNNER_TEMP/duo.log" 2>&1 \
+            || { grep -E "error:" "$RUNNER_TEMP/duo.log" | sort -u | head -80; tail -40 "$RUNNER_TEMP/duo.log"; exit 1; }
+          tail -5 "$RUNNER_TEMP/duo.log"

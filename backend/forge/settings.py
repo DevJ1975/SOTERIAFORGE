@@ -71,6 +71,7 @@ INSTALLED_APPS = [
     "apps.programs",
     "apps.workforce",
     "apps.crm",
+    "apps.notify",
     # Before oauth2_provider so its templates (consent page) override the toolkit's.
     "apps.mcp",
     "oauth2_provider",
@@ -247,10 +248,8 @@ CORS_ALLOWED_ORIGIN_REGEXES = [
     for domain in (ROOT_DOMAIN, ADMIN_ROOT_DOMAIN)
 ]
 CORS_ALLOWED_ORIGINS = env_list("CORS_EXTRA_ORIGINS")
-# The iPhone / iPad app (Capacitor, apps/learner/capacitor.config.ts) serves the learner
-# app from capacitor://localhost. It signs in with bearer tokens and keeps the refresh
-# token in the iOS Keychain (client "mobile"), so it never relies on the cookie.
-CORS_ALLOWED_ORIGINS += ["capacitor://localhost"]
+# The native Forge Immersive apps (apple/) call the API directly, so they need no CORS
+# origin. The old Capacitor shell's capacitor://localhost was retired with it.
 # Bearer token + the host-resolved tenant (apps/accounts/authentication.py), and the
 # client marker the refresh endpoint requires alongside its cookie.
 # `x-experience-api-version` is sent by cmi5 Assignable Units (apps/standards/cmi5.py).
@@ -370,6 +369,14 @@ ZOOM_SDK_CLIENT_SECRET = os.environ.get("ZOOM_SDK_CLIENT_SECRET", "")
 # The Zoom user (id or email) who hosts every class meeting; "me" is the account owner.
 ZOOM_HOST_USER = os.environ.get("ZOOM_HOST_USER", "").strip() or "me"
 
+# Push notifications to the Forge Immersive apps (docs/forge-immersive.md, "Phase 8"): an APNs
+# auth key (.p8) from the Apple Developer account. Off (messages skipped) until all are set.
+APNS_KEY_ID = os.environ.get("APNS_KEY_ID", "")
+APNS_TEAM_ID = os.environ.get("APNS_TEAM_ID", "")
+APNS_KEY = os.environ.get("APNS_KEY", "").replace("\\n", "\n")
+# Send right after the commit from a background thread; `send_push` (cron) catches up.
+PUSH_SEND_ON_COMMIT = env_bool("PUSH_SEND_ON_COMMIT", True)
+
 # Ask Forge (course tutor). COACH_PROVIDER picks where the models run:
 # - "ollama": the local pilot, loopback-only; Railway cannot reach a Mac's localhost.
 # - "gateway": an OpenAI-compatible hosted API, by default Vercel AI Gateway.
@@ -409,6 +416,11 @@ if COACH_PROVIDER == "gateway":
 STANDARDS_ENABLED = env_bool("STANDARDS_ENABLED")
 STANDARDS_CONTENT_ORIGIN = os.environ.get("STANDARDS_CONTENT_ORIGIN", "")
 STANDARDS_APP_ORIGINS = env_list("STANDARDS_APP_ORIGINS")
+# The iPhone and iPad app hosts SCORM lessons in a page it serves itself under this origin
+# (never fetched over the network), so the SCORM player accepts it like the web apps.
+STANDARDS_NATIVE_ORIGIN = os.environ.get(
+    "STANDARDS_NATIVE_ORIGIN", "https://native-app.soteriaforge.com"
+).rstrip("/")
 STANDARDS_LAUNCH_TTL = 7200
 # cmi5 / Unity lessons: how long one launch may keep reporting statements.
 CMI5_SESSION_TTL = 4 * 3600

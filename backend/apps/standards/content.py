@@ -15,8 +15,14 @@ from .storage import get, key_for
 logger = logging.getLogger(__name__)
 
 
+def app_origins() -> list[str]:
+    """Who may frame and talk to the SCORM player: the web apps and the iPhone/iPad app."""
+    native = [settings.STANDARDS_NATIVE_ORIGIN] if settings.STANDARDS_NATIVE_ORIGIN else []
+    return [*settings.STANDARDS_APP_ORIGINS, *native]
+
+
 def headers(response):
-    ancestors = " ".join(settings.STANDARDS_APP_ORIGINS)
+    ancestors = " ".join(app_origins())
     response["Content-Security-Policy"] = (
         f"frame-ancestors 'self' {ancestors}; default-src 'self'; "
         "script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; "
@@ -52,7 +58,7 @@ def player(request, token):
         "version": launch.binding.package.scorm_version,
         "runtime": launch.runtime,
         "entry": f"files/{launch.binding.package.launch_path}",
-        "origins": settings.STANDARDS_APP_ORIGINS,
+        "origins": app_origins(),
         "learnerId": str(launch.enrollment.member_id),
     }
     return headers(render(request, "standards/player.html", {"config": payload}))

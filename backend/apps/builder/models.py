@@ -19,6 +19,9 @@ class Deck(models.Model):
     format_version = models.PositiveSmallIntegerField()
     # Bumped on every save; a save must name the revision it was based on (409 if stale).
     revision = models.PositiveIntegerField(default=1)
+    # Lesson format 2: the revision that last changed each scene id ("*" = the whole
+    # lesson), so edits based on an older revision can go on top when they touch none.
+    scene_revisions = models.JSONField(default=dict, blank=True)
     published = models.ForeignKey(
         "builder.DeckVersion", on_delete=models.SET_NULL, null=True, blank=True, related_name="+"
     )
@@ -150,3 +153,40 @@ class SlideClip(models.Model):
 
     def __str__(self) -> str:
         return f"Clip for {self.lesson_id} / {self.slide_id}"
+
+
+class BeatAttempt(models.Model):
+    """A learner's answers to one activity (hunt, sequence, inspect, vote) in a Forge
+    Immersive lesson taken on their own (not in a live class).
+
+    Like `SlideAnswer`: the first answer is kept as given and decides the XP; later
+    answers count `attempts`, keep the latest result, and set `passed_at` once one passes.
+    """
+
+    tenant = models.ForeignKey("tenants.Tenant", on_delete=models.PROTECT)
+    enrollment = models.ForeignKey(
+        "learning.Enrollment", on_delete=models.PROTECT, related_name="+"
+    )
+    lesson = models.ForeignKey("learning.Lesson", on_delete=models.PROTECT, related_name="+")
+    beat_id = models.CharField(max_length=64)
+    kind = models.CharField(max_length=16)
+    version = models.PositiveIntegerField()
+    first_answer = models.JSONField()
+    first_result = models.JSONField()
+    # None for a vote (nothing to get right).
+    first_passed = models.BooleanField(null=True)
+    first_answered_at = models.DateTimeField()
+    last_result = models.JSONField()
+    attempts = models.PositiveIntegerField(default=1)
+    passed_at = models.DateTimeField(null=True, blank=True)
+    xp_awarded = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["enrollment", "lesson", "beat_id"], name="builder_beat_attempt_unique"
+            )
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.beat_id} by {self.enrollment_id}"

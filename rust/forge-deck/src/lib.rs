@@ -11,6 +11,8 @@
 //! - [`stats`] counts what the deck costs to narrate and how long it takes to read.
 //! - [`grade_activity`] grades a learner's run of an activity (a `Game` card game), and
 //!   [`learner_activity`] takes its answer key out before a learner gets it.
+//! - [`immersive`] is deck format 2, the Forge Immersive lessons: scenes, beats, scene
+//!   kits, interactions, the edit operations and the beat plan.
 //! - [`grade_quiz`] grades a learner's attempt at a quiz (`assessments.Quiz`), the one
 //!   grader the server and the apps share.
 //!
@@ -23,6 +25,8 @@ mod activity;
 mod answer;
 mod check;
 mod deck;
+pub mod games;
+pub mod immersive;
 mod quiz;
 mod spelling;
 mod video;

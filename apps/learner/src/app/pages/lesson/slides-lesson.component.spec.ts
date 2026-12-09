@@ -18,8 +18,8 @@ describe('SlidesLessonComponent', () => {
     const fixture = TestBed.createComponent(SlidesLessonComponent);
     fixture.componentRef.setInput('lessonId', 'l1');
     fixture.detectChanges();
-    // The deck, then its picture URLs, arrive one after the other.
-    for (let i = 0; i < 3; i++) {
+    // The deck, then its answers, then its picture URLs, arrive one after the other.
+    for (let i = 0; i < 4; i++) {
       await fixture.whenStable();
       fixture.detectChanges();
     }

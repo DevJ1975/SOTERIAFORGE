@@ -1555,6 +1555,64 @@
                 }
             }
         },
+        "/api/builder/immersive": {
+            "get": {
+                "operationId": "builder_immersive_list",
+                "description": "Lessons with a Forge Immersive draft, newest edit first (the Mac's draft preview).",
+                "tags": [
+                    "builder"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/ImmersiveDraft"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/builder/kits": {
+            "get": {
+                "operationId": "builder_kits_list",
+                "description": "Every scene kit, whole (anchors with regions, cameras), for the Mac studio's\nstage and anchor pickers.",
+                "tags": [
+                    "builder"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/SceneKit"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/builder/lessons/{lesson_id}/answers": {
             "get": {
                 "operationId": "builder_lessons_answers_list",
@@ -1642,6 +1700,101 @@
                             "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/AnswerResult"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/builder/lessons/{lesson_id}/beats": {
+            "get": {
+                "operationId": "builder_lessons_beats_list",
+                "description": "A learner does the activities of a Forge Immersive lesson on their own.\n\nThe server grades with the published lesson's answer keys. The first answer to each\nactivity is kept and earns its XP if it passes; the learner can try again for no XP.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "lesson_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "builder"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/BeatAttempt"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "post": {
+                "operationId": "builder_lessons_beats_create",
+                "description": "A learner does the activities of a Forge Immersive lesson on their own.\n\nThe server grades with the published lesson's answer keys. The first answer to each\nactivity is kept and earns its XP if it passes; the learner can try again for no XP.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "lesson_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "builder"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BeatAnswerRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BeatAnswerRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BeatAnswerRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/BeatAttempt"
                                 }
                             }
                         },
@@ -1800,6 +1953,14 @@
                             "format": "uuid"
                         },
                         "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "since",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A revision you have: 204 while the draft is still at it (cheap polling for live reload)."
                     }
                 ],
                 "tags": [
@@ -1820,6 +1981,9 @@
                             }
                         },
                         "description": ""
+                    },
+                    "204": {
+                        "description": "No response body"
                     }
                 }
             },
@@ -1870,6 +2034,63 @@
                             "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/Draft"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/builder/lessons/{lesson_id}/ops": {
+            "post": {
+                "operationId": "builder_lessons_ops_create",
+                "description": "Edit a Forge Immersive draft (format 2) with a list of ops, all or nothing.\n\nOps based on an older revision still apply when they touch none of the scenes changed\nsince; otherwise 409 and the client re-reads. The Mac studio and Claude both edit here.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "lesson_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "builder"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/OpsWriteRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/OpsWriteRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/OpsWriteRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OpsResult"
                                 }
                             }
                         },
@@ -3253,6 +3474,196 @@
                 }
             }
         },
+        "/api/engage/boards": {
+            "get": {
+                "operationId": "engage_boards_list",
+                "description": "The tenant's Hazard Boards (staff build them here, in the Mac app, or with Claude).",
+                "tags": [
+                    "engage"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/HazardBoard"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "post": {
+                "operationId": "engage_boards_create",
+                "description": "The tenant's Hazard Boards (staff build them here, in the Mac app, or with Claude).",
+                "tags": [
+                    "engage"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/HazardBoardRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/HazardBoardRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/HazardBoardRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HazardBoard"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/engage/boards/{board_id}": {
+            "get": {
+                "operationId": "engage_boards_retrieve",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "board_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "engage"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HazardBoard"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "put": {
+                "operationId": "engage_boards_update",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "board_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "engage"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/HazardBoardRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/HazardBoardRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/HazardBoardRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HazardBoard"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "engage_boards_destroy",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "board_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "engage"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
         "/api/engage/classrooms": {
             "get": {
                 "operationId": "engage_classrooms_list",
@@ -3416,6 +3827,271 @@
                 }
             }
         },
+        "/api/engage/games/sets": {
+            "get": {
+                "operationId": "engage_games_sets_list",
+                "description": "The tenant's crew game sets.",
+                "tags": [
+                    "engage"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/GameSet"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "post": {
+                "operationId": "engage_games_sets_create",
+                "description": "The tenant's crew game sets.",
+                "tags": [
+                    "engage"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/GameSetRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/GameSetRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/GameSetRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/GameSet"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/engage/games/sets/{set_id}": {
+            "get": {
+                "operationId": "engage_games_sets_retrieve",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "set_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "engage"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/GameSet"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "put": {
+                "operationId": "engage_games_sets_update",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "set_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "engage"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/GameSetRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/GameSetRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/GameSetRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/GameSet"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "engage_games_sets_destroy",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "set_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "engage"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/engage/join": {
+            "post": {
+                "operationId": "engage_join_create",
+                "description": "Join a live session by the code on the big screen (typed, or scanned as a QR).",
+                "tags": [
+                    "engage"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/JoinCodeRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/JoinCodeRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/JoinCodeRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/JoinCodeAnswer"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/engage/lessons": {
+            "get": {
+                "operationId": "engage_lessons_list",
+                "description": "The tenant's lessons with a published deck: what a live session can follow.",
+                "tags": [
+                    "engage"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/LiveLesson"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/engage/sessions/{session_id}/activities": {
             "post": {
                 "operationId": "engage_sessions_activities_create",
@@ -3529,6 +4205,106 @@
                 }
             }
         },
+        "/api/engage/sessions/{session_id}/answers": {
+            "get": {
+                "operationId": "engage_sessions_answers_retrieve",
+                "description": "Forge Immersive: answer the interaction on the beat the class is on (POST), or\nread your answer to a beat (GET ?beatId=). Graded on the server; the first answer\nof a round stands.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "beatId",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "session_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "engage"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/BeatAnswerResult"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "post": {
+                "operationId": "engage_sessions_answers_create",
+                "description": "Forge Immersive: answer the interaction on the beat the class is on (POST), or\nread your answer to a beat (GET ?beatId=). Graded on the server; the first answer\nof a round stands.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "session_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "engage"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BeatAnswerRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BeatAnswerRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BeatAnswerRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/BeatAnswerResult"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/engage/sessions/{session_id}/attendance": {
             "get": {
                 "operationId": "engage_sessions_attendance_list",
@@ -3568,9 +4344,530 @@
                 }
             }
         },
+        "/api/engage/sessions/{session_id}/board": {
+            "post": {
+                "operationId": "engage_sessions_board_create",
+                "description": "Start a Hazard Board in the session (a game already playing finishes first).",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "session_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "engage"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BoardStartRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BoardStartRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BoardStartRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SessionState"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/engage/sessions/{session_id}/board/answer": {
+            "post": {
+                "operationId": "engage_sessions_board_answer_create",
+                "description": "Answer the open clue. The first answer stands; the server's clock decides.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "session_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "engage"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BoardAnswerRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BoardAnswerRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BoardAnswerRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SessionState"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/engage/sessions/{session_id}/board/clue": {
+            "post": {
+                "operationId": "engage_sessions_board_clue_create",
+                "description": "Open a clue: everyone has `seconds` to answer.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "session_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "engage"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BoardClueOpenRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BoardClueOpenRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BoardClueOpenRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SessionState"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/engage/sessions/{session_id}/board/finish": {
+            "post": {
+                "operationId": "engage_sessions_board_finish_create",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "session_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "engage"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SessionState"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/engage/sessions/{session_id}/board/reveal": {
+            "post": {
+                "operationId": "engage_sessions_board_reveal_create",
+                "description": "Show the right answer (and close the clue if time is still running).",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "session_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "engage"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SessionState"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/engage/sessions/{session_id}/end": {
             "post": {
                 "operationId": "engage_sessions_end_create",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "session_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "engage"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SessionState"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/engage/sessions/{session_id}/events-ticket": {
+            "post": {
+                "operationId": "engage_sessions_events_ticket_create",
+                "description": "A one-minute ticket for the session's event stream (GET /api/engage/events).",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "session_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "engage"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EventsTicket"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/engage/sessions/{session_id}/game": {
+            "post": {
+                "operationId": "engage_sessions_game_create",
+                "description": "Start a crew game from a game set, or a Hazard Board as Tug-of-War.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "session_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "engage"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CrewGameStartRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CrewGameStartRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CrewGameStartRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SessionState"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/engage/sessions/{session_id}/game/finish": {
+            "post": {
+                "operationId": "engage_sessions_game_finish_create",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "session_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "engage"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SessionState"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/engage/sessions/{session_id}/game/move": {
+            "post": {
+                "operationId": "engage_sessions_game_move_create",
+                "description": "Answer the open round, or mark a bingo square. The first move in a slot stands.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "session_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "engage"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CrewGameMoveRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CrewGameMoveRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CrewGameMoveRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SessionState"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/engage/sessions/{session_id}/game/next": {
+            "post": {
+                "operationId": "engage_sessions_game_next_create",
+                "description": "Open the next round (Hazard Bingo: call the next hazard).",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "session_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "engage"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CrewGameRoundRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CrewGameRoundRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CrewGameRoundRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SessionState"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/engage/sessions/{session_id}/game/reveal": {
+            "post": {
+                "operationId": "engage_sessions_game_reveal_create",
                 "parameters": [
                     {
                         "in": "path",
@@ -3777,6 +5074,43 @@
                 }
             }
         },
+        "/api/engage/sessions/{session_id}/lesson": {
+            "get": {
+                "operationId": "engage_sessions_lesson_retrieve",
+                "description": "The lesson a Forge Immersive session follows, fetched once when a device joins.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "session_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "engage"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SessionLesson"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/engage/sessions/{session_id}/participants/{member_id}/moderate": {
             "post": {
                 "operationId": "engage_sessions_participants_moderate_create",
@@ -3832,6 +5166,108 @@
                 "responses": {
                     "204": {
                         "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/engage/sessions/{session_id}/pointer": {
+            "post": {
+                "operationId": "engage_sessions_pointer_create",
+                "description": "Forge Immersive: move the class to a scene and beat, or change what devices do.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "session_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "engage"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PointerRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PointerRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PointerRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SessionState"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/engage/sessions/{session_id}/results": {
+            "get": {
+                "operationId": "engage_sessions_results_retrieve",
+                "description": "The class's answers to a beat (counts, no names): the presenter's live panel and\nwhat the big screen shows at the reveal.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "beatId",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "session_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "engage"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/BeatResults"
+                                }
+                            }
+                        },
+                        "description": ""
                     }
                 }
             }
@@ -5565,6 +7001,62 @@
                             }
                         },
                         "description": ""
+                    }
+                }
+            }
+        },
+        "/api/notify/devices": {
+            "post": {
+                "operationId": "notify_devices_create",
+                "description": "The app registers its push token after sign-in, and drops it on sign-out.",
+                "tags": [
+                    "notify"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PushDeviceRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PushDeviceRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PushDeviceRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "notify_devices_destroy",
+                "description": "The app registers its push token after sign-in, and drops it on sign-out.",
+                "tags": [
+                    "notify"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
                     }
                 }
             }
@@ -10319,9 +11811,361 @@
                     "name"
                 ]
             },
+            "BeatAnswerRequest": {
+                "type": "object",
+                "description": "An answer to the current beat. Send the field the interaction needs: `taps` for a\nhunt, `order` for a sequence, `opened` for an inspection, `optionId` for a vote.",
+                "properties": {
+                    "beatId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64
+                    },
+                    "taps": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/TapRequest"
+                        }
+                    },
+                    "order": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 64
+                        },
+                        "maxItems": 30
+                    },
+                    "opened": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 64
+                        },
+                        "maxItems": 60
+                    },
+                    "optionId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64
+                    }
+                },
+                "required": [
+                    "beatId"
+                ]
+            },
+            "BeatAnswerResult": {
+                "type": "object",
+                "properties": {
+                    "beatId": {
+                        "type": "string"
+                    },
+                    "answeredAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "revealed": {
+                        "type": "boolean"
+                    },
+                    "result": {
+                        "type": "object",
+                        "additionalProperties": {}
+                    }
+                },
+                "required": [
+                    "answeredAt",
+                    "beatId",
+                    "result",
+                    "revealed"
+                ]
+            },
+            "BeatAttempt": {
+                "type": "object",
+                "properties": {
+                    "beatId": {
+                        "type": "string"
+                    },
+                    "kind": {
+                        "type": "string"
+                    },
+                    "firstPassed": {
+                        "type": "boolean",
+                        "nullable": true
+                    },
+                    "passed": {
+                        "type": "boolean"
+                    },
+                    "attempts": {
+                        "type": "integer"
+                    },
+                    "xpAwarded": {
+                        "type": "integer"
+                    },
+                    "result": {
+                        "type": "object",
+                        "additionalProperties": {},
+                        "description": "The latest grade, answer key included."
+                    },
+                    "sceneId": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "reveal": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": {}
+                        },
+                        "description": "Elements the learner copy left out (a hunt's targets), to show now."
+                    },
+                    "award": {
+                        "type": "object",
+                        "additionalProperties": {},
+                        "nullable": true
+                    }
+                },
+                "required": [
+                    "attempts",
+                    "beatId",
+                    "firstPassed",
+                    "kind",
+                    "passed",
+                    "result",
+                    "reveal",
+                    "sceneId",
+                    "xpAwarded"
+                ]
+            },
+            "BeatResults": {
+                "type": "object",
+                "properties": {
+                    "beatId": {
+                        "type": "string"
+                    },
+                    "kind": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "prompt": {
+                        "type": "string"
+                    },
+                    "answered": {
+                        "type": "integer"
+                    },
+                    "present": {
+                        "type": "integer"
+                    },
+                    "passed": {
+                        "type": "integer"
+                    },
+                    "averageXp": {
+                        "type": "number",
+                        "format": "double"
+                    },
+                    "options": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": {}
+                        }
+                    },
+                    "targets": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": {}
+                        }
+                    },
+                    "steps": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": {}
+                        }
+                    },
+                    "averageInPlace": {
+                        "type": "number",
+                        "format": "double"
+                    }
+                },
+                "required": [
+                    "answered",
+                    "averageXp",
+                    "beatId",
+                    "kind",
+                    "passed",
+                    "present",
+                    "prompt"
+                ]
+            },
             "BlankEnum": {
                 "enum": [
                     ""
+                ]
+            },
+            "BoardAnswerRequest": {
+                "type": "object",
+                "properties": {
+                    "optionId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 8
+                    }
+                },
+                "required": [
+                    "optionId"
+                ]
+            },
+            "BoardCategory": {
+                "type": "object",
+                "properties": {
+                    "title": {
+                        "type": "string",
+                        "maxLength": 60
+                    },
+                    "clues": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/BoardClue"
+                        }
+                    }
+                },
+                "required": [
+                    "clues",
+                    "title"
+                ]
+            },
+            "BoardCategoryRequest": {
+                "type": "object",
+                "properties": {
+                    "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 60
+                    },
+                    "clues": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/BoardClueRequest"
+                        }
+                    }
+                },
+                "required": [
+                    "clues",
+                    "title"
+                ]
+            },
+            "BoardClue": {
+                "type": "object",
+                "properties": {
+                    "points": {
+                        "type": "integer",
+                        "maximum": 2000,
+                        "minimum": 50
+                    },
+                    "prompt": {
+                        "type": "string",
+                        "maxLength": 300
+                    },
+                    "options": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "maxLength": 120
+                        },
+                        "maxItems": 6,
+                        "minItems": 2
+                    },
+                    "correctIndex": {
+                        "type": "integer",
+                        "minimum": 0
+                    },
+                    "explain": {
+                        "type": "string",
+                        "default": "",
+                        "maxLength": 300
+                    }
+                },
+                "required": [
+                    "correctIndex",
+                    "options",
+                    "points",
+                    "prompt"
+                ]
+            },
+            "BoardClueOpenRequest": {
+                "type": "object",
+                "properties": {
+                    "category": {
+                        "type": "integer",
+                        "minimum": 0
+                    },
+                    "index": {
+                        "type": "integer",
+                        "minimum": 0
+                    },
+                    "seconds": {
+                        "type": "integer",
+                        "maximum": 120,
+                        "minimum": 5,
+                        "default": 30
+                    }
+                },
+                "required": [
+                    "category",
+                    "index"
+                ]
+            },
+            "BoardClueRequest": {
+                "type": "object",
+                "properties": {
+                    "points": {
+                        "type": "integer",
+                        "maximum": 2000,
+                        "minimum": 50
+                    },
+                    "prompt": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 300
+                    },
+                    "options": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120
+                        },
+                        "maxItems": 6,
+                        "minItems": 2
+                    },
+                    "correctIndex": {
+                        "type": "integer",
+                        "minimum": 0
+                    },
+                    "explain": {
+                        "type": "string",
+                        "default": "",
+                        "maxLength": 300
+                    }
+                },
+                "required": [
+                    "correctIndex",
+                    "options",
+                    "points",
+                    "prompt"
+                ]
+            },
+            "BoardStartRequest": {
+                "type": "object",
+                "properties": {
+                    "boardId": {
+                        "type": "string",
+                        "format": "uuid"
+                    }
+                },
+                "required": [
+                    "boardId"
                 ]
             },
             "Branding": {
@@ -12156,6 +14000,46 @@
                     "scoring"
                 ]
             },
+            "CrewGameMoveRequest": {
+                "type": "object",
+                "properties": {
+                    "optionId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 8
+                    },
+                    "cell": {
+                        "type": "integer",
+                        "maximum": 24,
+                        "minimum": 0
+                    }
+                }
+            },
+            "CrewGameRoundRequest": {
+                "type": "object",
+                "properties": {
+                    "seconds": {
+                        "type": "integer",
+                        "maximum": 120,
+                        "minimum": 5,
+                        "default": 20
+                    }
+                }
+            },
+            "CrewGameStartRequest": {
+                "type": "object",
+                "properties": {
+                    "gameSetId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "boardId": {
+                        "type": "string",
+                        "format": "uuid",
+                        "description": "Play a Hazard Board's clues as Tug-of-War."
+                    }
+                }
+            },
             "CrewMembersRequest": {
                 "type": "object",
                 "properties": {
@@ -12734,6 +14618,14 @@
                     "progressPct"
                 ]
             },
+            "EnvironmentEnum": {
+                "enum": [
+                    "production",
+                    "sandbox"
+                ],
+                "type": "string",
+                "description": "* `production` - Production\n* `sandbox` - Sandbox"
+            },
             "ErasureRequest": {
                 "type": "object",
                 "properties": {
@@ -12908,6 +14800,34 @@
                 "type": "string",
                 "description": "* `paid` - paid\n* `refunded` - refunded\n* `cancelled` - cancelled"
             },
+            "EventsTicket": {
+                "type": "object",
+                "properties": {
+                    "ticket": {
+                        "type": "string"
+                    },
+                    "path": {
+                        "type": "string"
+                    },
+                    "expiresIn": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "expiresIn",
+                    "path",
+                    "ticket"
+                ]
+            },
+            "FollowModeEnum": {
+                "enum": [
+                    "follow",
+                    "free",
+                    "eyes_up"
+                ],
+                "type": "string",
+                "description": "* `follow` - Follow the presenter\n* `free` - Explore freely\n* `eyes_up` - Eyes on the big screen"
+            },
             "FormatEnum": {
                 "enum": [
                     "scorm12",
@@ -12998,6 +14918,77 @@
                     }
                 },
                 "required": [
+                    "title"
+                ]
+            },
+            "GameSet": {
+                "type": "object",
+                "description": "A crew game's content. `spec` by kind (see docs/forge-immersive.md, Crew games):\nhazard_bingo `{items: [{id, text}], size}`, two_safe_one_not `{rounds: [{prompt,\nstatements: [3], unsafeIndex, explain}]}`, tug_of_war `{questions: [{prompt,\noptions, correctIndex}], pullToWin}`.",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "readOnly": true
+                    },
+                    "kind": {
+                        "$ref": "#/components/schemas/GameSetKindEnum"
+                    },
+                    "title": {
+                        "type": "string",
+                        "maxLength": 200
+                    },
+                    "spec": {
+                        "type": "object",
+                        "additionalProperties": {}
+                    },
+                    "rounds": {
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "updatedAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "readOnly": true
+                    }
+                },
+                "required": [
+                    "id",
+                    "kind",
+                    "rounds",
+                    "spec",
+                    "title",
+                    "updatedAt"
+                ]
+            },
+            "GameSetKindEnum": {
+                "enum": [
+                    "hazard_bingo",
+                    "two_safe_one_not",
+                    "tug_of_war"
+                ],
+                "type": "string",
+                "description": "* `hazard_bingo` - hazard_bingo\n* `two_safe_one_not` - two_safe_one_not\n* `tug_of_war` - tug_of_war"
+            },
+            "GameSetRequest": {
+                "type": "object",
+                "description": "A crew game's content. `spec` by kind (see docs/forge-immersive.md, Crew games):\nhazard_bingo `{items: [{id, text}], size}`, two_safe_one_not `{rounds: [{prompt,\nstatements: [3], unsafeIndex, explain}]}`, tug_of_war `{questions: [{prompt,\noptions, correctIndex}], pullToWin}`.",
+                "properties": {
+                    "kind": {
+                        "$ref": "#/components/schemas/GameSetKindEnum"
+                    },
+                    "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                    },
+                    "spec": {
+                        "type": "object",
+                        "additionalProperties": {}
+                    }
+                },
+                "required": [
+                    "kind",
+                    "spec",
                     "title"
                 ]
             },
@@ -13101,6 +15092,59 @@
                     "raised"
                 ]
             },
+            "HazardBoard": {
+                "type": "object",
+                "description": "A Hazard Board in its editable form. `categories` across, clues down.",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "readOnly": true
+                    },
+                    "title": {
+                        "type": "string",
+                        "maxLength": 120
+                    },
+                    "categories": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/BoardCategory"
+                        }
+                    },
+                    "updatedAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "readOnly": true
+                    }
+                },
+                "required": [
+                    "categories",
+                    "id",
+                    "title",
+                    "updatedAt"
+                ]
+            },
+            "HazardBoardRequest": {
+                "type": "object",
+                "description": "A Hazard Board in its editable form. `categories` across, clues down.",
+                "properties": {
+                    "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                    },
+                    "categories": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/BoardCategoryRequest"
+                        }
+                    }
+                },
+                "required": [
+                    "categories",
+                    "title"
+                ]
+            },
             "Heatmap": {
                 "type": "object",
                 "properties": {
@@ -13134,6 +15178,40 @@
                 },
                 "required": [
                     "text"
+                ]
+            },
+            "ImmersiveDraft": {
+                "type": "object",
+                "properties": {
+                    "lessonId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "courseTitle": {
+                        "type": "string"
+                    },
+                    "revision": {
+                        "type": "integer"
+                    },
+                    "publishedVersion": {
+                        "type": "integer",
+                        "nullable": true
+                    },
+                    "updatedAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                },
+                "required": [
+                    "courseTitle",
+                    "lessonId",
+                    "publishedVersion",
+                    "revision",
+                    "title",
+                    "updatedAt"
                 ]
             },
             "IngestRequest": {
@@ -13314,6 +15392,44 @@
                     "sessionId"
                 ]
             },
+            "JoinCodeAnswer": {
+                "type": "object",
+                "properties": {
+                    "sessionId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "classroomId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "hasLesson": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "classroomId",
+                    "hasLesson",
+                    "sessionId",
+                    "title"
+                ]
+            },
+            "JoinCodeRequest": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 20
+                    }
+                },
+                "required": [
+                    "code"
+                ]
+            },
             "KeyPoint": {
                 "type": "object",
                 "properties": {
@@ -13367,11 +15483,16 @@
                     "expiresAt": {
                         "type": "string",
                         "format": "date-time"
+                    },
+                    "nativeOrigin": {
+                        "type": "string",
+                        "description": "The origin the iPhone/iPad app hosts the player page under."
                     }
                 },
                 "required": [
                     "expiresAt",
                     "id",
+                    "nativeOrigin",
                     "origin",
                     "url"
                 ]
@@ -13821,6 +15942,34 @@
                 "required": [
                     "durationMinutes",
                     "startsAt",
+                    "title"
+                ]
+            },
+            "LiveLesson": {
+                "type": "object",
+                "properties": {
+                    "lessonId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "courseTitle": {
+                        "type": "string"
+                    },
+                    "deckVersion": {
+                        "type": "integer"
+                    },
+                    "format": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "courseTitle",
+                    "deckVersion",
+                    "format",
+                    "lessonId",
                     "title"
                 ]
             },
@@ -14733,6 +16882,72 @@
                 "type": "string",
                 "description": "* `accept` - accept\n* `duplicate` - duplicate\n* `reject` - reject"
             },
+            "OpsResult": {
+                "type": "object",
+                "properties": {
+                    "lessonId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "deck": {},
+                    "revision": {
+                        "type": "integer",
+                        "description": "0 until the first save."
+                    },
+                    "publishedVersion": {
+                        "type": "integer",
+                        "nullable": true
+                    },
+                    "issues": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Issue"
+                        }
+                    },
+                    "stats": {
+                        "$ref": "#/components/schemas/Stats"
+                    },
+                    "changedSceneIds": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "required": [
+                    "changedSceneIds",
+                    "deck",
+                    "issues",
+                    "lessonId",
+                    "publishedVersion",
+                    "revision",
+                    "stats"
+                ]
+            },
+            "OpsWriteRequest": {
+                "type": "object",
+                "properties": {
+                    "baseRevision": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "description": "The draft revision these edits were made against."
+                    },
+                    "ops": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": {}
+                        },
+                        "description": "Edit ops (add_scene, update_beat, ...); see docs/forge-immersive.md.",
+                        "maxItems": 200,
+                        "minItems": 1
+                    }
+                },
+                "required": [
+                    "baseRevision",
+                    "ops"
+                ]
+            },
             "OptionRequest": {
                 "type": "object",
                 "properties": {
@@ -15479,6 +17694,28 @@
                     "totals"
                 ]
             },
+            "PointerRequest": {
+                "type": "object",
+                "properties": {
+                    "sceneId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64
+                    },
+                    "beatIndex": {
+                        "type": "integer",
+                        "maximum": 999,
+                        "minimum": 0,
+                        "default": 0
+                    },
+                    "followMode": {
+                        "$ref": "#/components/schemas/FollowModeEnum"
+                    }
+                },
+                "required": [
+                    "sceneId"
+                ]
+            },
             "Position": {
                 "type": "object",
                 "properties": {
@@ -16090,6 +18327,14 @@
                             "type": "string"
                         },
                         "description": "Stored video clip by slide id (`asset:<uuid>`), shown in place of the slide's picture."
+                    },
+                    "kits": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": {}
+                        },
+                        "description": "Forge Immersive lessons only: the scene kits its scenes use."
                     }
                 },
                 "required": [
@@ -16098,6 +18343,34 @@
                     "lessonId",
                     "narration",
                     "version"
+                ]
+            },
+            "PushDeviceRequest": {
+                "type": "object",
+                "properties": {
+                    "token": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "The APNs device token, hex.",
+                        "pattern": "^[0-9a-fA-F]{32,200}$"
+                    },
+                    "environment": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/EnvironmentEnum"
+                            }
+                        ],
+                        "default": "production"
+                    },
+                    "bundleId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "^[A-Za-z0-9.\\-]{3,120}$"
+                    }
+                },
+                "required": [
+                    "bundleId",
+                    "token"
                 ]
             },
             "QuestionRequest": {
@@ -16806,6 +19079,56 @@
                     "cmi"
                 ]
             },
+            "SceneKit": {
+                "type": "object",
+                "description": "A scene kit as stored (see docs/forge-immersive.md, Scene kits).",
+                "properties": {
+                    "slug": {
+                        "type": "string"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "kind": {
+                        "type": "string"
+                    },
+                    "aspect": {
+                        "type": "integer"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "layers": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": {}
+                        }
+                    },
+                    "anchors": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": {}
+                        }
+                    },
+                    "cameras": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": {}
+                        }
+                    }
+                },
+                "required": [
+                    "anchors",
+                    "aspect",
+                    "cameras",
+                    "kind",
+                    "slug",
+                    "title"
+                ]
+            },
             "ScoreCard": {
                 "type": "object",
                 "properties": {
@@ -16903,6 +19226,37 @@
                     "name"
                 ]
             },
+            "SessionLesson": {
+                "type": "object",
+                "description": "A Forge Immersive lesson (rust/forge-deck `immersive`). Hosts get the full lesson;\neveryone else gets the learner copy, with no hunt targets, answers or notes.",
+                "properties": {
+                    "lessonId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "deckVersionId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "deckVersion": {
+                        "type": "integer"
+                    },
+                    "full": {
+                        "type": "boolean"
+                    },
+                    "lesson": {
+                        "type": "object",
+                        "additionalProperties": {}
+                    }
+                },
+                "required": [
+                    "deckVersion",
+                    "deckVersionId",
+                    "full",
+                    "lesson",
+                    "lessonId"
+                ]
+            },
             "SessionStartRequest": {
                 "type": "object",
                 "properties": {
@@ -16921,6 +19275,10 @@
                         "items": {
                             "$ref": "#/components/schemas/StageRequest"
                         }
+                    },
+                    "lessonId": {
+                        "type": "string",
+                        "format": "uuid"
                     }
                 }
             },
@@ -16982,6 +19340,25 @@
                             "additionalProperties": {}
                         }
                     },
+                    "joinCode": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "pointer": {
+                        "type": "object",
+                        "additionalProperties": {},
+                        "nullable": true
+                    },
+                    "board": {
+                        "type": "object",
+                        "additionalProperties": {},
+                        "nullable": true
+                    },
+                    "game": {
+                        "type": "object",
+                        "additionalProperties": {},
+                        "nullable": true
+                    },
                     "crewMemberIds": {
                         "type": "array",
                         "items": {
@@ -16993,13 +19370,17 @@
                 "required": [
                     "activity",
                     "block",
+                    "board",
                     "classroomId",
                     "crew",
                     "crewMemberIds",
+                    "game",
                     "hands",
                     "huddle",
                     "id",
+                    "joinCode",
                     "me",
+                    "pointer",
                     "provider",
                     "serverTime",
                     "status",
@@ -17487,6 +19868,25 @@
                     "reopened",
                     "scheduled",
                     "withdrawn"
+                ]
+            },
+            "TapRequest": {
+                "type": "object",
+                "properties": {
+                    "x": {
+                        "type": "integer",
+                        "maximum": 1000,
+                        "minimum": 0
+                    },
+                    "y": {
+                        "type": "integer",
+                        "maximum": 1000,
+                        "minimum": 0
+                    }
+                },
+                "required": [
+                    "x",
+                    "y"
                 ]
             },
             "TeamItem": {

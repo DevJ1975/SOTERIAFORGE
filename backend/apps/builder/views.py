@@ -5,10 +5,12 @@ backs that up), so one tenant can never read or publish another tenant's deck: i
 a 404, the same as a lesson that doesn't exist.
 """
 
+import json
+
 from django.db import transaction
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
-from drf_spectacular.utils import extend_schema
+from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -16,6 +18,8 @@ from rest_framework.views import APIView
 from apps.accounts.permissions import TENANT_STAFF, HasTenantRole, IsActiveMember
 from apps.assets.models import Asset, parse_asset_ref
 from apps.audit.models import record
+from apps.engage import immersive as live_lessons
+from apps.engage.serializers import BeatAnswerSerializer
 from apps.games.models import Game
 from apps.gamification.awards import award_xp
 from apps.gamification.models import XpSource
@@ -24,14 +28,20 @@ from apps.learning.models import Lesson
 from apps.learning.progress import lock_enrollment, touch
 
 from . import deck as rules
-from .models import Deck, DeckVersion, SlideAnswer, SlideClip, SlideNarration
+from . import immersive
+from .models import BeatAttempt, Deck, DeckVersion, SlideAnswer, SlideClip, SlideNarration
 from .serializers import (
     AnswerResultSerializer,
     AnswerSerializer,
+    BeatAttemptSerializer,
     DraftSerializer,
     DraftWriteSerializer,
+    ImmersiveDraftSerializer,
+    OpsResultSerializer,
+    OpsWriteSerializer,
     PublishedDeckSerializer,
     PublishSerializer,
+    SceneKitSerializer,
     SlideClipsSerializer,
     SlideClipWriteSerializer,
     VersionSerializer,
@@ -68,23 +78,44 @@ def check_context(lesson: Lesson) -> dict:
     }
 
 
+def deck_issues(lesson: Lesson, doc: dict) -> list[dict]:
+    if immersive.is_lesson(doc):
+        return immersive.issues(doc)
+    return rules.check(doc, check_context(lesson))
+
+
 def draft_body(lesson: Lesson, deck: Deck | None) -> dict:
     doc = deck.draft if deck else rules.empty_deck()
+    lesson_format = immersive.is_lesson(doc)
     return {
         "lessonId": lesson.pk,
         "deck": doc,
         "revision": deck.revision if deck else 0,
         "publishedVersion": deck.published.number if deck and deck.published else None,
-        "issues": rules.check(doc, check_context(lesson)),
-        "stats": rules.stats(doc),
+        "issues": deck_issues(lesson, doc),
+        "stats": immersive.stats(doc) if lesson_format else rules.stats(doc),
     }
 
 
 class DraftView(StaffOnly, APIView):
-    @extend_schema(responses=DraftSerializer)
+    @extend_schema(
+        parameters=[
+            OpenApiParameter(
+                "since",
+                int,
+                required=False,
+                description="A revision you have: 204 while the draft is still at it "
+                "(cheap polling for live reload).",
+            )
+        ],
+        responses={200: DraftSerializer, 204: None},
+    )
     def get(self, request, lesson_id):
         lesson = slides_lesson(request, lesson_id)
         deck = Deck.objects.select_related("published").filter(lesson=lesson).first()
+        since = request.query_params.get("since")
+        if since is not None and since.isdigit() and int(since) == (deck.revision if deck else 0):
+            return Response(status=204)
         return Response(draft_body(lesson, deck))
 
     @extend_schema(request=DraftWriteSerializer, responses=DraftSerializer)
@@ -92,7 +123,8 @@ class DraftView(StaffOnly, APIView):
         body = DraftWriteSerializer(data=request.data)
         body.is_valid(raise_exception=True)
         lesson = slides_lesson(request, lesson_id)
-        doc = rules.normalize(body.validated_data["deck"])
+        raw = body.validated_data["deck"]
+        doc = immersive.normalize(raw) if immersive.is_lesson(raw) else rules.normalize(raw)
         based_on = body.validated_data["revision"]
         with transaction.atomic():
             deck = Deck.objects.select_for_update().filter(lesson=lesson).first()
@@ -108,9 +140,58 @@ class DraftView(StaffOnly, APIView):
             deck.draft = doc
             deck.format_version = doc["format"]
             deck.updated_by = request.user
+            immersive.replaced(deck)
             deck.save()
         deck = Deck.objects.select_related("published").get(pk=deck.pk)
         return Response(draft_body(lesson, deck))
+
+
+class ImmersiveDraftsView(StaffOnly, APIView):
+    """Lessons with a Forge Immersive draft, newest edit first (the Mac's draft preview)."""
+
+    @extend_schema(responses=ImmersiveDraftSerializer(many=True))
+    def get(self, request):
+        decks = (
+            Deck.objects.filter(tenant=acting_tenant(request), format_version=2)
+            .select_related("published", "lesson__module__course")
+            .order_by("-updated_at")[:200]
+        )
+        return Response(
+            [
+                {
+                    "lessonId": str(deck.lesson_id),
+                    "title": deck.lesson.title,
+                    "courseTitle": deck.lesson.module.course.title,
+                    "revision": deck.revision,
+                    "publishedVersion": deck.published.number if deck.published else None,
+                    "updatedAt": deck.updated_at,
+                }
+                for deck in decks
+            ]
+        )
+
+
+class OpsView(StaffOnly, APIView):
+    """Edit a Forge Immersive draft (format 2) with a list of ops, all or nothing.
+
+    Ops based on an older revision still apply when they touch none of the scenes changed
+    since; otherwise 409 and the client re-reads. The Mac studio and Claude both edit here.
+    """
+
+    @extend_schema(request=OpsWriteSerializer, responses=OpsResultSerializer)
+    def post(self, request, lesson_id):
+        body = OpsWriteSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        lesson = slides_lesson(request, lesson_id)
+        with transaction.atomic():
+            deck = Deck.objects.select_for_update().filter(lesson=lesson).first()
+            if deck is None:
+                raise Conflict("This lesson has no draft yet. Create one first.")
+            changed = immersive.apply_ops(
+                deck, body.validated_data["baseRevision"], body.validated_data["ops"], request.user
+            )
+        deck = Deck.objects.select_related("published").get(pk=deck.pk)
+        return Response({**draft_body(lesson, deck), "changedSceneIds": changed})
 
 
 class PublishView(StaffOnly, APIView):
@@ -125,7 +206,7 @@ class PublishView(StaffOnly, APIView):
                 raise ValidationError({"deck": ["Add a slide before publishing."]})
             if body.validated_data["revision"] != deck.revision:
                 raise Conflict("This deck changed since you checked it. Check it again first.")
-            issues = rules.check(deck.draft, check_context(lesson))
+            issues = deck_issues(lesson, deck.draft)
             blockers = [i for i in issues if i["severity"] == "blocker"]
             if blockers:
                 raise ValidationError({"issues": blockers})
@@ -182,6 +263,19 @@ class PublishedDeckView(APIView):
         deck = get_object_or_404(
             Deck.objects.select_related("published"), lesson=lesson, published__isnull=False
         )
+        if immersive.is_lesson(deck.published.doc):
+            # Forge Immersive: the learner copy (no hunt targets, order, answers or notes).
+            learner = live_lessons.learner_lesson(deck.published)
+            return Response(
+                {
+                    "lessonId": lesson.pk,
+                    "version": deck.published.number,
+                    "deck": learner,
+                    "narration": {},
+                    "clips": {},
+                    "kits": live_lessons.kits_for(learner),
+                }
+            )
         doc = rules.learner(deck.published.doc)  # no answers, notes or hidden slides
         slide_ids = {s.get("id") for s in doc.get("slides", [])}
         narration = {
@@ -306,6 +400,124 @@ class AnswersView(APIView):
         return Response(result)
 
 
+def attempt_body(attempt: BeatAttempt, lesson_doc: dict) -> dict:
+    """A learner's own activity result. The XP was settled by the first answer, so the
+    answer key (what a hunt missed, the right order) is shown from then on, along with
+    the hidden elements a hunt's targets point at, so the player can reveal them."""
+    reveal = []
+    found = live_lessons.find_beat(lesson_doc, attempt.beat_id)
+    if found:
+        scene, beat = found
+        targets = set((beat.get("interaction") or {}).get("targets") or [])
+        reveal = [e for e in scene.get("elements") or [] if e.get("id") in targets]
+        reveal_scene = scene["id"]
+    else:
+        reveal_scene = None
+    return {
+        "beatId": attempt.beat_id,
+        "kind": attempt.kind,
+        "firstPassed": attempt.first_passed,
+        "passed": attempt.passed_at is not None,
+        "attempts": attempt.attempts,
+        "xpAwarded": attempt.xp_awarded,
+        "result": attempt.last_result,
+        "sceneId": reveal_scene,
+        "reveal": reveal,
+    }
+
+
+class LessonBeatsView(APIView):
+    """A learner does the activities of a Forge Immersive lesson on their own.
+
+    The server grades with the published lesson's answer keys. The first answer to each
+    activity is kept and earns its XP if it passes; the learner can try again for no XP.
+    """
+
+    permission_classes = [IsActiveMember]
+
+    def _published(self, request, lesson_id):
+        lesson = slides_lesson(request, lesson_id)
+        deck = get_object_or_404(
+            Deck.objects.select_related("published"), lesson=lesson, published__isnull=False
+        )
+        if not immersive.is_lesson(deck.published.doc):
+            raise Conflict("This lesson is a slide deck; answer its questions instead.")
+        return lesson, deck.published
+
+    @extend_schema(responses=BeatAttemptSerializer(many=True))
+    def get(self, request, lesson_id):
+        lesson, version = self._published(request, lesson_id)
+        enrollment = require_enrollment(request, lesson.module.course)
+        doc = live_lessons.full_lesson(version)
+        attempts = BeatAttempt.objects.filter(enrollment=enrollment, lesson=lesson).order_by(
+            "first_answered_at"
+        )
+        return Response([attempt_body(a, doc) for a in attempts])
+
+    @extend_schema(request=BeatAnswerSerializer, responses=BeatAttemptSerializer)
+    def post(self, request, lesson_id):
+        lesson, version = self._published(request, lesson_id)
+        enrollment = require_enrollment(request, lesson.module.course)
+        body = BeatAnswerSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        beat_id = body.validated_data["beatId"]
+        answer = {k: v for k, v in body.validated_data.items() if k != "beatId"}
+        doc = live_lessons.full_lesson(version)
+        found = live_lessons.find_beat(doc, beat_id)
+        if found is None or not found[1].get("interaction"):
+            raise ValidationError({"beatId": ["No activity with that id in this lesson."]})
+        graded = live_lessons.grade(version, beat_id, answer)
+        passed = graded.get("passed")
+
+        with transaction.atomic():
+            enrollment = lock_enrollment(enrollment)
+            now = timezone.now()
+            attempt = (
+                BeatAttempt.objects.select_for_update()
+                .filter(enrollment=enrollment, lesson=lesson, beat_id=beat_id)
+                .first()
+            )
+            award = None
+            if attempt is None:
+                attempt = BeatAttempt.objects.create(
+                    tenant=enrollment.tenant,
+                    enrollment=enrollment,
+                    lesson=lesson,
+                    beat_id=beat_id,
+                    kind=graded.get("kind", ""),
+                    version=version.number,
+                    first_answer=answer,
+                    first_result=graded,
+                    first_passed=passed,
+                    first_answered_at=now,
+                    last_result=graded,
+                    passed_at=now if passed is not False else None,
+                )
+                if passed is not False and graded.get("xp", 0) > 0:
+                    award = award_xp(
+                        tenant=enrollment.tenant,
+                        member=enrollment.member,
+                        amount=graded["xp"],
+                        source=XpSource.LESSON_BEAT,
+                        source_id=f"{lesson.pk.hex}:{beat_id}",
+                        now=now,
+                        active_day=False,
+                    )
+                    attempt.xp_awarded = award.awarded
+                    attempt.save(update_fields=["xp_awarded"])
+            else:
+                attempt.attempts += 1
+                attempt.last_result = graded
+                if passed is not False and attempt.passed_at is None:
+                    attempt.passed_at = now
+                attempt.save(update_fields=["attempts", "last_result", "passed_at"])
+            touch(enrollment)
+
+        result = attempt_body(attempt, doc)
+        result["award"] = award.as_json() if award else None
+        return Response(result)
+
+
 def clips_body(lesson: Lesson) -> dict:
     rows = SlideClip.objects.filter(tenant=lesson.tenant, lesson=lesson)
     return {"clips": {c.slide_id: f"asset:{c.asset_id}" for c in rows}}
@@ -372,6 +584,17 @@ class SlideClipView(StaffOnly, APIView):
                     slide=slide_id,
                 )
         return Response(clips_body(lesson))
+
+
+class SceneKitsView(StaffOnly, APIView):
+    """Every scene kit, whole (anchors with regions, cameras), for the Mac studio's
+    stage and anchor pickers."""
+
+    @extend_schema(responses=SceneKitSerializer(many=True))
+    def get(self, request):
+        response = Response(json.loads(live_lessons.kits_json()))
+        response["Cache-Control"] = "private, max-age=300"
+        return response
 
 
 class VoicesView(StaffOnly, APIView):

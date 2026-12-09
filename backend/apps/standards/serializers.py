@@ -43,6 +43,9 @@ class LaunchSerializer(serializers.Serializer):
     url = serializers.URLField()
     origin = serializers.URLField()
     expiresAt = serializers.DateTimeField()
+    nativeOrigin = serializers.CharField(
+        help_text="The origin the iPhone/iPad app hosts the player page under."
+    )
 
 
 class CommitResultSerializer(serializers.Serializer):
