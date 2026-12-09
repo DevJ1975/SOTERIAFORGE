@@ -21,7 +21,7 @@ public struct StageView: View {
     public var audience: StageAudience
     public var showsCaptions: Bool
     /// Hunts: called with each tap, in thousandths of the scene (the camera undone).
-    public var onTap: ((Tap) -> Void)?
+    public var onTap: (@MainActor (Tap) -> Void)?
     /// Taps to mark on the scene (a hunt in progress).
     public var marks: [Tap]
 
@@ -31,7 +31,7 @@ public struct StageView: View {
         audience: StageAudience,
         showsCaptions: Bool = true,
         marks: [Tap] = [],
-        onTap: ((Tap) -> Void)? = nil
+        onTap: (@MainActor (Tap) -> Void)? = nil
     ) {
         self.plan = plan
         self.kit = kit ?? KitLibrary.kit(for: plan.stage.kitRef)

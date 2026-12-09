@@ -52,7 +52,9 @@ jobs:
         run: |
           ipad=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for r, v in d.items() if 'iOS' in r for x in v if 'iPad' in x['name']))")
           xcodebuild test -scheme ForgeKit-Package -destination "id=$ipad" \
-            CODE_SIGNING_ALLOWED=NO | tail -40
+            CODE_SIGNING_ALLOWED=NO > "$RUNNER_TEMP/ipad.log" 2>&1 \
+            || { grep -E "error:|failed" "$RUNNER_TEMP/ipad.log" | head -80; tail -40 "$RUNNER_TEMP/ipad.log"; exit 1; }
+          tail -20 "$RUNNER_TEMP/ipad.log"
       - name: Generate the Xcode project
         run: |
           brew install xcodegen
@@ -60,8 +62,12 @@ jobs:
       - name: Build the Mac app
         run: |
           xcodebuild build -project apple/Apps/ForgeImmersive.xcodeproj -scheme ForgeImmersiveMac \
-            -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO | tail -40
+            -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO > "$RUNNER_TEMP/mac.log" 2>&1 \
+            || { grep -E "error:" "$RUNNER_TEMP/mac.log" | sort -u | head -80; tail -40 "$RUNNER_TEMP/mac.log"; exit 1; }
+          tail -5 "$RUNNER_TEMP/mac.log"
       - name: Build the iPhone / iPad app
         run: |
           xcodebuild build -project apple/Apps/ForgeImmersive.xcodeproj -scheme ForgeImmersive \
-            -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO | tail -40
+            -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO > "$RUNNER_TEMP/ios.log" 2>&1 \
+            || { grep -E "error:" "$RUNNER_TEMP/ios.log" | sort -u | head -80; tail -40 "$RUNNER_TEMP/ios.log"; exit 1; }
+          tail -5 "$RUNNER_TEMP/ios.log"
