@@ -77,6 +77,53 @@ class PointerSerializer(serializers.Serializer):
     followMode = serializers.ChoiceField(choices=FollowMode.choices, required=False)
 
 
+class TapSerializer(serializers.Serializer):
+    x = serializers.IntegerField(min_value=0, max_value=1000)
+    y = serializers.IntegerField(min_value=0, max_value=1000)
+
+
+class BeatAnswerSerializer(serializers.Serializer):
+    """An answer to the current beat. Send the field the interaction needs: `taps` for a
+    hunt, `order` for a sequence, `opened` for an inspection, `optionId` for a vote."""
+
+    beatId = serializers.CharField(max_length=64)
+    taps = TapSerializer(many=True, required=False, max_length=60)
+    order = serializers.ListField(
+        child=serializers.CharField(max_length=64), required=False, max_length=30
+    )
+    opened = serializers.ListField(
+        child=serializers.CharField(max_length=64), required=False, max_length=60
+    )
+    optionId = serializers.CharField(max_length=64, required=False)
+
+    def validate(self, attrs):
+        given = [k for k in ("taps", "order", "opened", "optionId") if k in attrs]
+        if len(given) != 1:
+            raise serializers.ValidationError("Send exactly one of taps, order, opened, optionId.")
+        return attrs
+
+
+class BeatAnswerResultSerializer(serializers.Serializer):
+    beatId = serializers.CharField()
+    answeredAt = serializers.DateTimeField()
+    revealed = serializers.BooleanField()
+    result = serializers.DictField()
+
+
+class BeatResultsSerializer(serializers.Serializer):
+    beatId = serializers.CharField()
+    kind = serializers.CharField(allow_null=True)
+    prompt = serializers.CharField()
+    answered = serializers.IntegerField()
+    present = serializers.IntegerField()
+    passed = serializers.IntegerField()
+    averageXp = serializers.FloatField()
+    options = serializers.ListField(child=serializers.DictField(), required=False)
+    targets = serializers.ListField(child=serializers.DictField(), required=False)
+    steps = serializers.ListField(child=serializers.DictField(), required=False)
+    averageInPlace = serializers.FloatField(required=False)
+
+
 class JoinCodeSerializer(serializers.Serializer):
     code = serializers.CharField(max_length=20)
 
@@ -178,6 +225,7 @@ class SessionStateSerializer(serializers.Serializer):
     hands = serializers.ListField(child=serializers.DictField())
     joinCode = serializers.CharField(allow_null=True)
     pointer = serializers.DictField(allow_null=True)
+    board = serializers.DictField(allow_null=True)
     crewMemberIds = serializers.ListField(child=serializers.UUIDField())
 
 
@@ -194,3 +242,46 @@ class AttendanceRowSerializer(serializers.Serializer):
 class HeatmapSerializer(serializers.Serializer):
     activities = serializers.ListField(child=serializers.DictField())
     crews = serializers.ListField(child=serializers.DictField())
+
+
+class BoardClueSerializer(serializers.Serializer):
+    points = serializers.IntegerField(min_value=50, max_value=2000)
+    prompt = serializers.CharField(max_length=300)
+    options = serializers.ListField(
+        child=serializers.CharField(max_length=120), min_length=2, max_length=6
+    )
+    correctIndex = serializers.IntegerField(min_value=0)
+    explain = serializers.CharField(max_length=300, required=False, allow_blank=True, default="")
+
+    def validate(self, attrs):
+        if attrs["correctIndex"] >= len(attrs["options"]):
+            raise serializers.ValidationError({"correctIndex": ["Pick one of the options."]})
+        return attrs
+
+
+class BoardCategorySerializer(serializers.Serializer):
+    title = serializers.CharField(max_length=60)
+    clues = BoardClueSerializer(many=True, min_length=1, max_length=5)
+
+
+class HazardBoardSerializer(serializers.Serializer):
+    """A Hazard Board in its editable form. `categories` across, clues down."""
+
+    id = serializers.UUIDField(read_only=True)
+    title = serializers.CharField(max_length=120)
+    categories = BoardCategorySerializer(many=True, min_length=1, max_length=6)
+    updatedAt = serializers.DateTimeField(read_only=True)
+
+
+class BoardStartSerializer(serializers.Serializer):
+    boardId = serializers.UUIDField()
+
+
+class BoardClueOpenSerializer(serializers.Serializer):
+    category = serializers.IntegerField(min_value=0)
+    index = serializers.IntegerField(min_value=0)
+    seconds = serializers.IntegerField(min_value=5, max_value=120, default=30)
+
+
+class BoardAnswerSerializer(serializers.Serializer):
+    optionId = serializers.CharField(max_length=8)

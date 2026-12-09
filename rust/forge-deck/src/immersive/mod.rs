@@ -37,8 +37,8 @@ use crate::{
 };
 
 pub use grade::{
-    grade_hunt, grade_hunt_json, grade_inspect, grade_sequence, HuntGrade, InteractionResult,
-    SequenceGrade, Tap,
+    grade_answer, grade_answer_json, grade_hunt, grade_hunt_json, grade_inspect, grade_sequence,
+    Answer, Graded, HuntGrade, InteractionResult, SequenceGrade, Tap,
 };
 pub use kit::{
     normalize_kit_json, parse_kit, Anchor, Camera, KitKind, Region, SceneKit, MAX_ANCHORS,

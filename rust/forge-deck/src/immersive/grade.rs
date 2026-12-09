@@ -222,3 +222,141 @@ fn fnv(text: &str) -> u64 {
         (h ^ u64::from(b)).wrapping_mul(0x0100_0000_01b3)
     })
 }
+
+/// One device's answer to a beat, as the server receives it. Which field is set depends
+/// on the beat's interaction.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct Answer {
+    #[serde(default)]
+    pub taps: Option<Vec<Tap>>,
+    #[serde(default)]
+    pub order: Option<Vec<String>>,
+    #[serde(default)]
+    pub opened: Option<Vec<String>>,
+    #[serde(default)]
+    pub option_id: Option<String>,
+}
+
+/// The grade of any interaction, in one shape for storage and for the device.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Graded {
+    /// The interaction type (`hunt`, `sequence`, `inspect`, `vote`).
+    pub kind: &'static str,
+    /// Null for votes: there is no right answer.
+    pub passed: Option<bool>,
+    pub xp: u32,
+    /// Hunts: targets hit and missed. Sequences: the right order. Votes: the option.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub found: Option<Vec<String>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub missed: Option<Vec<String>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub wrong_taps: Option<usize>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub in_place: Option<usize>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub correct_order: Option<Vec<String>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub option_id: Option<String>,
+}
+
+fn missing(what: &str) -> DeckError {
+    DeckError::Invalid(format!("This beat needs {what} in the answer."))
+}
+
+/// Grade an answer to whatever interaction the beat has. `kits` are the scene kits the
+/// server knows; a hunt needs its scene's kit among them.
+pub fn grade_answer(
+    lesson: &Lesson,
+    kits: &[SceneKit],
+    beat_id: &str,
+    answer: &Answer,
+) -> Result<Graded, DeckError> {
+    let (scene, ix) = find_beat(lesson, beat_id)?;
+    let blank = |kind| Graded {
+        kind,
+        passed: None,
+        xp: 0,
+        found: None,
+        missed: None,
+        wrong_taps: None,
+        in_place: None,
+        correct_order: None,
+        option_id: None,
+    };
+    match ix {
+        Interaction::Hunt { .. } => {
+            let taps = answer.taps.as_deref().ok_or_else(|| missing("taps"))?;
+            let kit = kits
+                .iter()
+                .find(|k| scene.stage.kit_ref() == Some(format!("kit:{}", k.slug).as_str()))
+                .ok_or_else(|| DeckError::Invalid("This scene's kit isn't available.".into()))?;
+            let g = grade_hunt(lesson, kit, beat_id, taps)?;
+            Ok(Graded {
+                passed: Some(g.passed),
+                xp: g.xp,
+                found: Some(g.found),
+                missed: Some(g.missed),
+                wrong_taps: Some(g.wrong_taps),
+                ..blank("hunt")
+            })
+        }
+        Interaction::Sequence { .. } => {
+            let order = answer.order.as_deref().ok_or_else(|| missing("an order"))?;
+            let g = grade_sequence(lesson, beat_id, order)?;
+            Ok(Graded {
+                passed: Some(g.passed),
+                xp: g.xp,
+                in_place: Some(g.in_place),
+                correct_order: Some(g.correct_order),
+                ..blank("sequence")
+            })
+        }
+        Interaction::Inspect { .. } => {
+            let opened = answer
+                .opened
+                .as_deref()
+                .ok_or_else(|| missing("the opened hotspots"))?;
+            let g = grade_inspect(lesson, beat_id, opened)?;
+            Ok(Graded {
+                passed: Some(g.passed),
+                xp: g.xp,
+                ..blank("inspect")
+            })
+        }
+        Interaction::Vote { options, .. } => {
+            let choice = answer
+                .option_id
+                .as_ref()
+                .ok_or_else(|| missing("an option"))?;
+            if !options.iter().any(|o| &o.id == choice) {
+                return Err(DeckError::Invalid("That isn't one of the options.".into()));
+            }
+            Ok(Graded {
+                option_id: Some(choice.clone()),
+                ..blank("vote")
+            })
+        }
+    }
+}
+
+/// [`grade_answer`] over JSON text: the lesson, a JSON array of kits, and the answer.
+pub fn grade_answer_json(
+    lesson: &str,
+    kits: &str,
+    beat_id: &str,
+    answer: &str,
+) -> Result<String, DeckError> {
+    let lesson = parse_lesson(lesson)?;
+    let raw: Vec<serde_json::Value> = serde_json::from_str(kits)
+        .map_err(|e| DeckError::Malformed(format!("The kits are wrong: {e}")))?;
+    let kits = raw
+        .iter()
+        .map(|k| parse_kit(&k.to_string()))
+        .collect::<Result<Vec<_>, _>>()?;
+    let answer: Answer = serde_json::from_str(answer)
+        .map_err(|e| DeckError::Malformed(format!("The answer is wrong: {e}")))?;
+    to_json(&grade_answer(&lesson, &kits, beat_id, &answer)?)
+}

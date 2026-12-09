@@ -184,6 +184,23 @@ fn lesson_grade_hunt(
         .map_err(raise)
 }
 
+/// lesson_grade(lesson: str, kits: str, beat_id: str, answer: str) -> str
+///
+/// Grade a device's answer to a beat's interaction (hunt, sequence, inspect or vote).
+/// `kits` is a JSON array of scene kits; `answer` is `{taps|order|opened|optionId}`.
+/// Returns JSON `{kind, passed, xp, ...}`. Raises InvalidDeck.
+#[pyfunction]
+fn lesson_grade(
+    py: Python<'_>,
+    lesson: &str,
+    kits: &str,
+    beat_id: &str,
+    answer: &str,
+) -> PyResult<String> {
+    py.detach(|| forge_deck::immersive::grade_answer_json(lesson, kits, beat_id, answer))
+        .map_err(raise)
+}
+
 /// lesson_check_kits(lesson: str, kits: str) -> str
 ///
 /// Anchor and camera problems against a JSON array of kits, as a JSON array of messages
@@ -220,6 +237,7 @@ fn forge_deck_module(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(lesson_apply_ops, m)?)?;
     m.add_function(wrap_pyfunction!(lesson_plan, m)?)?;
     m.add_function(wrap_pyfunction!(lesson_grade_hunt, m)?)?;
+    m.add_function(wrap_pyfunction!(lesson_grade, m)?)?;
     m.add_function(wrap_pyfunction!(lesson_check_kits, m)?)?;
     m.add_function(wrap_pyfunction!(kit_normalize, m)?)?;
     m.add(

@@ -3253,6 +3253,196 @@
                 }
             }
         },
+        "/api/engage/boards": {
+            "get": {
+                "operationId": "engage_boards_list",
+                "description": "The tenant's Hazard Boards (staff build them here, in the Mac app, or with Claude).",
+                "tags": [
+                    "engage"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/HazardBoard"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "post": {
+                "operationId": "engage_boards_create",
+                "description": "The tenant's Hazard Boards (staff build them here, in the Mac app, or with Claude).",
+                "tags": [
+                    "engage"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/HazardBoardRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/HazardBoardRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/HazardBoardRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HazardBoard"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/engage/boards/{board_id}": {
+            "get": {
+                "operationId": "engage_boards_retrieve",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "board_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "engage"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HazardBoard"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "put": {
+                "operationId": "engage_boards_update",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "board_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "engage"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/HazardBoardRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/HazardBoardRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/HazardBoardRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HazardBoard"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "engage_boards_destroy",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "board_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "engage"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
         "/api/engage/classrooms": {
             "get": {
                 "operationId": "engage_classrooms_list",
@@ -3604,6 +3794,106 @@
                 }
             }
         },
+        "/api/engage/sessions/{session_id}/answers": {
+            "get": {
+                "operationId": "engage_sessions_answers_retrieve",
+                "description": "Forge Immersive: answer the interaction on the beat the class is on (POST), or\nread your answer to a beat (GET ?beatId=). Graded on the server; the first answer\nof a round stands.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "beatId",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "session_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "engage"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/BeatAnswerResult"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "post": {
+                "operationId": "engage_sessions_answers_create",
+                "description": "Forge Immersive: answer the interaction on the beat the class is on (POST), or\nread your answer to a beat (GET ?beatId=). Graded on the server; the first answer\nof a round stands.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "session_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "engage"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BeatAnswerRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BeatAnswerRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BeatAnswerRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/BeatAnswerResult"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/engage/sessions/{session_id}/attendance": {
             "get": {
                 "operationId": "engage_sessions_attendance_list",
@@ -3635,6 +3925,250 @@
                                     "items": {
                                         "$ref": "#/components/schemas/AttendanceRow"
                                     }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/engage/sessions/{session_id}/board": {
+            "post": {
+                "operationId": "engage_sessions_board_create",
+                "description": "Start a Hazard Board in the session (a game already playing finishes first).",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "session_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "engage"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BoardStartRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BoardStartRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BoardStartRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SessionState"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/engage/sessions/{session_id}/board/answer": {
+            "post": {
+                "operationId": "engage_sessions_board_answer_create",
+                "description": "Answer the open clue. The first answer stands; the server's clock decides.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "session_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "engage"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BoardAnswerRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BoardAnswerRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BoardAnswerRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SessionState"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/engage/sessions/{session_id}/board/clue": {
+            "post": {
+                "operationId": "engage_sessions_board_clue_create",
+                "description": "Open a clue: everyone has `seconds` to answer.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "session_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "engage"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BoardClueOpenRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BoardClueOpenRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BoardClueOpenRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SessionState"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/engage/sessions/{session_id}/board/finish": {
+            "post": {
+                "operationId": "engage_sessions_board_finish_create",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "session_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "engage"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SessionState"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/engage/sessions/{session_id}/board/reveal": {
+            "post": {
+                "operationId": "engage_sessions_board_reveal_create",
+                "description": "Show the right answer (and close the clue if time is still running).",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "session_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "engage"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SessionState"
                                 }
                             }
                         },
@@ -4034,6 +4568,51 @@
                             "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/SessionState"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/engage/sessions/{session_id}/results": {
+            "get": {
+                "operationId": "engage_sessions_results_retrieve",
+                "description": "The class's answers to a beat (counts, no names): the presenter's live panel and\nwhat the big screen shows at the reveal.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "beatId",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "session_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "engage"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/BeatResults"
                                 }
                             }
                         },
@@ -10525,9 +11104,304 @@
                     "name"
                 ]
             },
+            "BeatAnswerRequest": {
+                "type": "object",
+                "description": "An answer to the current beat. Send the field the interaction needs: `taps` for a\nhunt, `order` for a sequence, `opened` for an inspection, `optionId` for a vote.",
+                "properties": {
+                    "beatId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64
+                    },
+                    "taps": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/TapRequest"
+                        }
+                    },
+                    "order": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 64
+                        },
+                        "maxItems": 30
+                    },
+                    "opened": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 64
+                        },
+                        "maxItems": 60
+                    },
+                    "optionId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64
+                    }
+                },
+                "required": [
+                    "beatId"
+                ]
+            },
+            "BeatAnswerResult": {
+                "type": "object",
+                "properties": {
+                    "beatId": {
+                        "type": "string"
+                    },
+                    "answeredAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "revealed": {
+                        "type": "boolean"
+                    },
+                    "result": {
+                        "type": "object",
+                        "additionalProperties": {}
+                    }
+                },
+                "required": [
+                    "answeredAt",
+                    "beatId",
+                    "result",
+                    "revealed"
+                ]
+            },
+            "BeatResults": {
+                "type": "object",
+                "properties": {
+                    "beatId": {
+                        "type": "string"
+                    },
+                    "kind": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "prompt": {
+                        "type": "string"
+                    },
+                    "answered": {
+                        "type": "integer"
+                    },
+                    "present": {
+                        "type": "integer"
+                    },
+                    "passed": {
+                        "type": "integer"
+                    },
+                    "averageXp": {
+                        "type": "number",
+                        "format": "double"
+                    },
+                    "options": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": {}
+                        }
+                    },
+                    "targets": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": {}
+                        }
+                    },
+                    "steps": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": {}
+                        }
+                    },
+                    "averageInPlace": {
+                        "type": "number",
+                        "format": "double"
+                    }
+                },
+                "required": [
+                    "answered",
+                    "averageXp",
+                    "beatId",
+                    "kind",
+                    "passed",
+                    "present",
+                    "prompt"
+                ]
+            },
             "BlankEnum": {
                 "enum": [
                     ""
+                ]
+            },
+            "BoardAnswerRequest": {
+                "type": "object",
+                "properties": {
+                    "optionId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 8
+                    }
+                },
+                "required": [
+                    "optionId"
+                ]
+            },
+            "BoardCategory": {
+                "type": "object",
+                "properties": {
+                    "title": {
+                        "type": "string",
+                        "maxLength": 60
+                    },
+                    "clues": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/BoardClue"
+                        }
+                    }
+                },
+                "required": [
+                    "clues",
+                    "title"
+                ]
+            },
+            "BoardCategoryRequest": {
+                "type": "object",
+                "properties": {
+                    "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 60
+                    },
+                    "clues": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/BoardClueRequest"
+                        }
+                    }
+                },
+                "required": [
+                    "clues",
+                    "title"
+                ]
+            },
+            "BoardClue": {
+                "type": "object",
+                "properties": {
+                    "points": {
+                        "type": "integer",
+                        "maximum": 2000,
+                        "minimum": 50
+                    },
+                    "prompt": {
+                        "type": "string",
+                        "maxLength": 300
+                    },
+                    "options": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "maxLength": 120
+                        },
+                        "maxItems": 6,
+                        "minItems": 2
+                    },
+                    "correctIndex": {
+                        "type": "integer",
+                        "minimum": 0
+                    },
+                    "explain": {
+                        "type": "string",
+                        "default": "",
+                        "maxLength": 300
+                    }
+                },
+                "required": [
+                    "correctIndex",
+                    "options",
+                    "points",
+                    "prompt"
+                ]
+            },
+            "BoardClueOpenRequest": {
+                "type": "object",
+                "properties": {
+                    "category": {
+                        "type": "integer",
+                        "minimum": 0
+                    },
+                    "index": {
+                        "type": "integer",
+                        "minimum": 0
+                    },
+                    "seconds": {
+                        "type": "integer",
+                        "maximum": 120,
+                        "minimum": 5,
+                        "default": 30
+                    }
+                },
+                "required": [
+                    "category",
+                    "index"
+                ]
+            },
+            "BoardClueRequest": {
+                "type": "object",
+                "properties": {
+                    "points": {
+                        "type": "integer",
+                        "maximum": 2000,
+                        "minimum": 50
+                    },
+                    "prompt": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 300
+                    },
+                    "options": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120
+                        },
+                        "maxItems": 6,
+                        "minItems": 2
+                    },
+                    "correctIndex": {
+                        "type": "integer",
+                        "minimum": 0
+                    },
+                    "explain": {
+                        "type": "string",
+                        "default": "",
+                        "maxLength": 300
+                    }
+                },
+                "required": [
+                    "correctIndex",
+                    "options",
+                    "points",
+                    "prompt"
+                ]
+            },
+            "BoardStartRequest": {
+                "type": "object",
+                "properties": {
+                    "boardId": {
+                        "type": "string",
+                        "format": "uuid"
+                    }
+                },
+                "required": [
+                    "boardId"
                 ]
             },
             "Branding": {
@@ -13333,6 +14207,59 @@
                 },
                 "required": [
                     "raised"
+                ]
+            },
+            "HazardBoard": {
+                "type": "object",
+                "description": "A Hazard Board in its editable form. `categories` across, clues down.",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "readOnly": true
+                    },
+                    "title": {
+                        "type": "string",
+                        "maxLength": 120
+                    },
+                    "categories": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/BoardCategory"
+                        }
+                    },
+                    "updatedAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "readOnly": true
+                    }
+                },
+                "required": [
+                    "categories",
+                    "id",
+                    "title",
+                    "updatedAt"
+                ]
+            },
+            "HazardBoardRequest": {
+                "type": "object",
+                "description": "A Hazard Board in its editable form. `categories` across, clues down.",
+                "properties": {
+                    "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                    },
+                    "categories": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/BoardCategoryRequest"
+                        }
+                    }
+                },
+                "required": [
+                    "categories",
+                    "title"
                 ]
             },
             "Heatmap": {
@@ -17348,6 +18275,11 @@
                         "additionalProperties": {},
                         "nullable": true
                     },
+                    "board": {
+                        "type": "object",
+                        "additionalProperties": {},
+                        "nullable": true
+                    },
                     "crewMemberIds": {
                         "type": "array",
                         "items": {
@@ -17359,6 +18291,7 @@
                 "required": [
                     "activity",
                     "block",
+                    "board",
                     "classroomId",
                     "crew",
                     "crewMemberIds",
@@ -17855,6 +18788,25 @@
                     "reopened",
                     "scheduled",
                     "withdrawn"
+                ]
+            },
+            "TapRequest": {
+                "type": "object",
+                "properties": {
+                    "x": {
+                        "type": "integer",
+                        "maximum": 1000,
+                        "minimum": 0
+                    },
+                    "y": {
+                        "type": "integer",
+                        "maximum": 1000,
+                        "minimum": 0
+                    }
+                },
+                "required": [
+                    "x",
+                    "y"
                 ]
             },
             "TeamItem": {

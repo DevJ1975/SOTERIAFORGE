@@ -13,7 +13,12 @@ targets, answers or presenter notes.
 
 import json
 import logging
+from datetime import timedelta
+from functools import cache
+from pathlib import Path
 
+from django.conf import settings
+from django.utils import timezone
 from rest_framework.exceptions import ValidationError
 
 from apps.builder import deck as rules
@@ -97,3 +102,131 @@ def pointer(session: Session) -> dict | None:
 def lesson_for(session: Session, *, host: bool) -> dict:
     version = session.deck_version
     return full_lesson(version) if host else learner_lesson(version)
+
+
+# --- Scene kits --------------------------------------------------------------------
+# Kits the server knows, for grading hunts. Phase 2-3 ship the demo kit; the kit library
+# (phase 6) adds tenant and stock kits.
+KITS_DIR = Path(settings.BASE_DIR) / "data" / "immersive_demo"
+
+
+@cache
+def kits_json() -> str:
+    kits = [json.loads(p.read_text()) for p in sorted(KITS_DIR.glob("*.kit.json"))]
+    return json.dumps(kits)
+
+
+# --- Answering beats --------------------------------------------------------------
+# A device's clock and the network add a little: answers this late still count.
+GRACE_SECONDS = 3
+
+
+def current_beat(lesson: dict, session: Session) -> tuple[dict, dict] | None:
+    """The scene and beat the pointer is on, or None."""
+    for scene in lesson.get("scenes", []):
+        if scene["id"] == session.scene_id:
+            beats = scene.get("beats") or []
+            if session.beat_index < len(beats):
+                return scene, beats[session.beat_index]
+    return None
+
+
+def find_beat(lesson: dict, beat_id: str) -> tuple[dict, dict] | None:
+    for scene in lesson.get("scenes", []):
+        for beat in scene.get("beats") or []:
+            if beat["id"] == beat_id:
+                return scene, beat
+    return None
+
+
+def deadline(session: Session, interaction: dict):
+    limit = interaction.get("timeLimitS")
+    if not limit or session.beat_started_at is None:
+        return None
+    return session.beat_started_at + timedelta(seconds=limit)
+
+
+def is_open(session: Session, interaction: dict, now=None) -> bool:
+    ends = deadline(session, interaction)
+    now = now or timezone.now()
+    return ends is None or now <= ends + timedelta(seconds=GRACE_SECONDS)
+
+
+def grade(version, beat_id: str, answer: dict) -> dict:
+    """The grade of one answer (`forge_deck.lesson_grade`), or a 400 that says why."""
+    module = rules._module()
+    if not hasattr(module, "lesson_grade"):
+        raise rules.DeckRulesUnavailable("Forge Immersive isn't installed on this server yet.")
+    try:
+        return json.loads(
+            module.lesson_grade(json.dumps(version.doc), kits_json(), beat_id, json.dumps(answer))
+        )
+    except module.InvalidDeck as exc:
+        logger.info("Live answer refused for beat %s: %s", beat_id, exc)
+        raise ValidationError(
+            {"answer": ["That answer doesn't fit this activity. Update the app and try again."]}
+        ) from None
+
+
+def private_result(result: dict, *, revealed: bool) -> dict:
+    """What a learner sees of their grade. Hunt targets missed are answers: until the
+    reveal, only how many."""
+    shown = dict(result)
+    if not revealed and shown.get("kind") == "hunt":
+        shown["missedCount"] = len(shown.pop("missed", []) or [])
+    if not revealed and shown.get("kind") == "sequence":
+        shown.pop("correctOrder", None)
+    return shown
+
+
+def results(session: Session, lesson: dict, beat_id: str) -> dict:
+    """The class's answers to one beat, for the presenter and the big-screen reveal.
+    Counts only: no names. The latest round of the beat."""
+    from .models import Attendance, BeatAnswer
+
+    found = find_beat(lesson, beat_id)
+    if found is None:
+        raise ValidationError({"beatId": ["That beat isn't in this lesson."]})
+    _, beat = found
+    interaction = beat.get("interaction") or {}
+    answers = BeatAnswer.objects.filter(session=session, beat_id=beat_id)
+    latest = answers.order_by("-round_started_at").values_list("round_started_at", flat=True)
+    round_at = latest.first()
+    rows = list(answers.filter(round_started_at=round_at)) if round_at else []
+    kind = interaction.get("type")
+    out = {
+        "beatId": beat_id,
+        "kind": kind,
+        "prompt": interaction.get("prompt", ""),
+        "answered": len(rows),
+        "present": Attendance.objects.filter(session=session, removed_at__isnull=True).count(),
+        "passed": sum(1 for r in rows if r.passed),
+        "averageXp": round(sum(r.xp for r in rows) / len(rows), 1) if rows else 0,
+    }
+    if kind == "vote":
+        counts = {o["id"]: 0 for o in interaction.get("options", [])}
+        for r in rows:
+            option = r.result.get("optionId")
+            if option in counts:
+                counts[option] += 1
+        out["options"] = [
+            {"id": o["id"], "text": o["text"], "count": counts[o["id"]]}
+            for o in interaction.get("options", [])
+        ]
+    elif kind == "hunt":
+        scene, _ = found
+        labels = {e["id"]: e.get("text") or e.get("label") or e["id"] for e in scene["elements"]}
+        out["targets"] = [
+            {
+                "id": target,
+                "text": labels.get(target, target),
+                "found": sum(1 for r in rows if target in (r.result.get("found") or [])),
+            }
+            for target in interaction.get("targets", [])
+        ]
+    elif kind == "sequence":
+        out["steps"] = interaction.get("steps", [])
+        out["averageInPlace"] = (
+            round(sum(r.result.get("inPlace", 0) for r in rows) / len(rows), 1) if rows else 0
+        )
+    return out

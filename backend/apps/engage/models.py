@@ -221,3 +221,121 @@ class Attendance(models.Model):
 
     def __str__(self) -> str:
         return f"{self.session_id}:{self.member_id}"
+
+
+class BeatAnswer(models.Model):
+    """One device's answer to a beat's interaction in a live Forge Immersive class.
+
+    Graded on the server (`forge_deck.lesson_grade`); `result` is the grade. A beat can
+    be run more than once in a session (the presenter goes back): each run is a round,
+    named by the pointer's `beat_started_at`. The first answer of a round stands.
+    """
+
+    tenant = models.ForeignKey("tenants.Tenant", on_delete=models.PROTECT)
+    session = models.ForeignKey(Session, on_delete=models.CASCADE, related_name="beat_answers")
+    member = models.ForeignKey("accounts.Member", on_delete=models.PROTECT, related_name="+")
+    scene_id = models.CharField(max_length=64)
+    beat_id = models.CharField(max_length=64)
+    round_started_at = models.DateTimeField()
+    kind = models.CharField(max_length=10)
+    answer = models.JSONField()
+    result = models.JSONField()
+    passed = models.BooleanField(null=True)  # null for votes
+    xp = models.PositiveSmallIntegerField(default=0)
+    answered_at = models.DateTimeField()
+
+    class Meta:
+        ordering = ["answered_at", "id"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["session", "member", "beat_id", "round_started_at"],
+                name="one_beat_answer_per_round",
+            )
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.session_id}:{self.beat_id}:{self.member_id}"
+
+
+class HazardBoard(models.Model):
+    """A quiz-show board: categories across, clues of rising points down.
+
+    `categories` is `[{"title": ..., "clues": [{"points": 100, "prompt": ...,
+    "options": [{"id": "a", "text": ...}], "correct": "a", "explain": ...}]}]`. The
+    correct option never reaches a device before the clue is revealed.
+    """
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    tenant = models.ForeignKey("tenants.Tenant", on_delete=models.PROTECT)
+    title = models.CharField(max_length=120)
+    categories = models.JSONField()
+    created_by = models.ForeignKey("accounts.Member", on_delete=models.PROTECT, related_name="+")
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-updated_at"]
+
+    def __str__(self) -> str:
+        return self.title
+
+
+class BoardGame(models.Model):
+    """A Hazard Board being played in a live session. One game at a time per session.
+
+    `clue` is the clue on screen: `{"category": 0, "index": 2, "opensAt": iso,
+    "closesAt": iso, "revealed": false}`, or null between clues. `used` lists the
+    clues already played as "category:index".
+    """
+
+    class Status(models.TextChoices):
+        PLAYING = "playing", "Playing"
+        FINISHED = "finished", "Finished"
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    tenant = models.ForeignKey("tenants.Tenant", on_delete=models.PROTECT)
+    session = models.ForeignKey(Session, on_delete=models.CASCADE, related_name="board_games")
+    board = models.ForeignKey(HazardBoard, on_delete=models.PROTECT, related_name="+")
+    # A copy of the board as it was when the game started: edits don't change a game.
+    categories = models.JSONField()
+    status = models.CharField(max_length=10, choices=Status, default=Status.PLAYING)
+    clue = models.JSONField(null=True, blank=True)
+    used = models.JSONField(default=list)
+    started_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-started_at"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["session"],
+                condition=models.Q(status="playing"),
+                name="one_board_game_per_session",
+            )
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.session_id}:{self.board_id}"
+
+
+class BoardAnswer(models.Model):
+    """One member's answer to one clue. The server's receipt time is the answer time."""
+
+    tenant = models.ForeignKey("tenants.Tenant", on_delete=models.PROTECT)
+    game = models.ForeignKey(BoardGame, on_delete=models.CASCADE, related_name="answers")
+    member = models.ForeignKey("accounts.Member", on_delete=models.PROTECT, related_name="+")
+    clue = models.CharField(max_length=8)  # "category:index"
+    option = models.CharField(max_length=8)
+    correct = models.BooleanField()
+    points = models.PositiveIntegerField(default=0)
+    answered_at = models.DateTimeField()
+
+    class Meta:
+        ordering = ["answered_at", "id"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["game", "member", "clue"], name="one_board_answer_per_clue"
+            )
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.game_id}:{self.clue}:{self.member_id}"

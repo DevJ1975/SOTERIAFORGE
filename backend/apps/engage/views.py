@@ -5,7 +5,7 @@ from django.conf import settings
 from django.db import IntegrityError, transaction
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
-from drf_spectacular.utils import extend_schema
+from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework.exceptions import APIException, NotFound, PermissionDenied, ValidationError
 from rest_framework.response import Response as ApiResponse
 from rest_framework.views import APIView
@@ -17,13 +17,16 @@ from apps.builder.models import Deck
 from apps.gamification.awards import award_xp
 from apps.gamification.models import Cohort, CrewMembership, XpSource
 
-from . import events, immersive, media, sessions, zoom
+from . import board, events, immersive, media, sessions, zoom
 from .media import join_credentials
 from .models import (
     POLL_POINTS,
     Activity,
     Attendance,
+    BeatAnswer,
+    BoardGame,
     Classroom,
+    HazardBoard,
     HuddleNote,
     Response,
     Session,
@@ -34,9 +37,16 @@ from .serializers import (
     ActivityCreateSerializer,
     AdvanceSerializer,
     AttendanceRowSerializer,
+    BeatAnswerResultSerializer,
+    BeatAnswerSerializer,
+    BeatResultsSerializer,
+    BoardAnswerSerializer,
+    BoardClueOpenSerializer,
+    BoardStartSerializer,
     ClassroomSerializer,
     EventsTicketSerializer,
     HandSerializer,
+    HazardBoardSerializer,
     HeatmapSerializer,
     HuddleSerializer,
     JoinCodeAnswerSerializer,
@@ -354,6 +364,135 @@ class SessionLessonView(APIView):
                 "lesson": immersive.lesson_for(session, host=host),
             }
         )
+
+
+class BeatAnswerView(APIView):
+    """Forge Immersive: answer the interaction on the beat the class is on (POST), or
+    read your answer to a beat (GET ?beatId=). Graded on the server; the first answer
+    of a round stands."""
+
+    @extend_schema(request=BeatAnswerSerializer, responses=BeatAnswerResultSerializer)
+    def post(self, request, session_id):
+        body = BeatAnswerSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        data = dict(body.validated_data)
+        beat_id = data.pop("beatId")
+        with transaction.atomic():
+            session = session_for(request, session_id, live=True)
+            if session.deck_version_id is None:
+                raise Conflict("This session isn't following a lesson.")
+            if Attendance.objects.filter(
+                session=session, member=request.user, removed_at__isnull=False
+            ).exists():
+                raise PermissionDenied("The host removed you from this session.")
+            lesson = immersive.full_lesson(session.deck_version)
+            here = immersive.current_beat(lesson, session)
+            if here is None or here[1]["id"] != beat_id:
+                raise Conflict("The class has moved on from that activity.")
+            scene, beat = here
+            interaction = beat.get("interaction")
+            if not interaction:
+                raise Conflict("There's nothing to answer on this beat.")
+            now = timezone.now()
+            existing = BeatAnswer.objects.filter(
+                session=session,
+                member=request.user,
+                beat_id=beat_id,
+                round_started_at=session.beat_started_at,
+            ).first()
+            if existing is None:
+                if not immersive.is_open(session, interaction, now):
+                    raise Conflict("Time's up for this activity.")
+                answer = {k: v for k, v in data.items() if v is not None}
+                result = immersive.grade(session.deck_version, beat_id, answer)
+                try:
+                    with transaction.atomic():
+                        existing = BeatAnswer.objects.create(
+                            tenant=request.tenant,
+                            session=session,
+                            member=request.user,
+                            scene_id=scene["id"],
+                            beat_id=beat_id,
+                            round_started_at=session.beat_started_at,
+                            kind=result["kind"],
+                            answer=answer,
+                            result=result,
+                            passed=result.get("passed"),
+                            xp=result.get("xp", 0),
+                            answered_at=now,
+                        )
+                except IntegrityError:  # a double submit: the first answer stands
+                    existing = BeatAnswer.objects.get(
+                        session=session,
+                        member=request.user,
+                        beat_id=beat_id,
+                        round_started_at=session.beat_started_at,
+                    )
+                else:
+                    if existing.xp:
+                        award_xp(
+                            tenant=request.tenant,
+                            member=request.user,
+                            amount=existing.xp,
+                            source=XpSource.LIVE_BEAT,
+                            source_id=f"{session.pk.hex}:{beat_id}",
+                            now=now,
+                            active_day=False,
+                        )
+        return private(answer_payload(existing, revealed=False))
+
+    @extend_schema(
+        parameters=[OpenApiParameter("beatId", str, required=True)],
+        responses=BeatAnswerResultSerializer,
+    )
+    def get(self, request, session_id):
+        session = session_for(request, session_id)
+        beat_id = request.query_params.get("beatId", "")
+        mine = (
+            BeatAnswer.objects.filter(session=session, member=request.user, beat_id=beat_id)
+            .order_by("-round_started_at")
+            .first()
+        )
+        if mine is None:
+            raise NotFound("You haven't answered that activity.")
+        return private(answer_payload(mine, revealed=revealed(session, beat_id)))
+
+
+def revealed(session: Session, beat_id: str) -> bool:
+    """A beat's answers are revealed once the class reaches a beat that reveals it, or
+    the session ends."""
+    if session.status != Session.Status.LIVE:
+        return True
+    if session.deck_version_id is None:
+        return False
+    lesson = immersive.full_lesson(session.deck_version)
+    here = immersive.current_beat(lesson, session)
+    return bool(here and here[1].get("reveal") == beat_id)
+
+
+def answer_payload(row: BeatAnswer, *, revealed: bool) -> dict:
+    return {
+        "beatId": row.beat_id,
+        "answeredAt": row.answered_at.isoformat(),
+        "revealed": revealed,
+        "result": immersive.private_result(row.result, revealed=revealed),
+    }
+
+
+class BeatResultsView(HostView):
+    """The class's answers to a beat (counts, no names): the presenter's live panel and
+    what the big screen shows at the reveal."""
+
+    @extend_schema(
+        parameters=[OpenApiParameter("beatId", str, required=True)],
+        responses=BeatResultsSerializer,
+    )
+    def get(self, request, session_id):
+        session = session_for(request, session_id)
+        if session.deck_version_id is None:
+            raise NotFound("This session isn't following a lesson.")
+        lesson = immersive.full_lesson(session.deck_version)
+        return private(immersive.results(session, lesson, request.query_params.get("beatId", "")))
 
 
 class JoinCodeView(APIView):
@@ -755,3 +894,197 @@ class ZoomJoinView(APIView):
         if host:
             payload["zak"] = zoom.host_zak()
         return private(payload)
+
+
+# --- Hazard Board -------------------------------------------------------------------
+def board_out(item: HazardBoard) -> dict:
+    return {
+        "id": str(item.pk),
+        "title": item.title,
+        "categories": board.as_input(item.categories),
+        "updatedAt": item.updated_at.isoformat(),
+    }
+
+
+class BoardListView(HostView):
+    """The tenant's Hazard Boards (staff build them here, in the Mac app, or with Claude)."""
+
+    @extend_schema(responses=HazardBoardSerializer(many=True))
+    def get(self, request):
+        boards = HazardBoard.objects.filter(tenant=tenant_of(request))
+        return private([board_out(b) for b in boards])
+
+    @extend_schema(request=HazardBoardSerializer, responses={201: HazardBoardSerializer})
+    def post(self, request):
+        body = HazardBoardSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        with transaction.atomic():
+            item = HazardBoard.objects.create(
+                tenant=tenant_of(request),
+                title=body.validated_data["title"],
+                categories=board.normalize(body.validated_data["categories"]),
+                created_by=request.user,
+            )
+            record(
+                action="engage.board.created",
+                actor=request.user,
+                tenant=request.tenant,
+                target=item,
+            )
+        return private(board_out(item), status=201)
+
+
+class BoardDetailView(HostView):
+    def _get(self, request, board_id) -> HazardBoard:
+        return get_object_or_404(HazardBoard, pk=board_id, tenant=tenant_of(request))
+
+    @extend_schema(responses=HazardBoardSerializer)
+    def get(self, request, board_id):
+        return private(board_out(self._get(request, board_id)))
+
+    @extend_schema(request=HazardBoardSerializer, responses=HazardBoardSerializer)
+    def put(self, request, board_id):
+        item = self._get(request, board_id)
+        body = HazardBoardSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        item.title = body.validated_data["title"]
+        item.categories = board.normalize(body.validated_data["categories"])
+        item.save(update_fields=["title", "categories", "updated_at"])
+        return private(board_out(item))
+
+    @extend_schema(request=None, responses={204: None})
+    def delete(self, request, board_id):
+        item = self._get(request, board_id)
+        if BoardGame.objects.filter(board=item).exists():
+            raise Conflict("This board has been played; it stays for the records.")
+        item.delete()
+        return private(status=204)
+
+
+def playing(session: Session) -> BoardGame:
+    game = board.current_game(session)
+    if game is None or game.status != BoardGame.Status.PLAYING:
+        raise Conflict("No Hazard Board is being played in this session.")
+    return game
+
+
+class BoardStartView(HostView):
+    """Start a Hazard Board in the session (a game already playing finishes first)."""
+
+    @extend_schema(request=BoardStartSerializer, responses=SessionStateSerializer)
+    def post(self, request, session_id):
+        body = BoardStartSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        with transaction.atomic():
+            session = session_for(request, session_id, live=True)
+            item = get_object_or_404(
+                HazardBoard, pk=body.validated_data["boardId"], tenant=request.tenant
+            )
+            BoardGame.objects.filter(session=session, status=BoardGame.Status.PLAYING).update(
+                status=BoardGame.Status.FINISHED
+            )
+            BoardGame.objects.create(
+                tenant=request.tenant, session=session, board=item, categories=item.categories
+            )
+            sessions.bump(session)
+        return state_of(request, session)
+
+
+class BoardClueView(HostView):
+    """Open a clue: everyone has `seconds` to answer."""
+
+    @extend_schema(request=BoardClueOpenSerializer, responses=SessionStateSerializer)
+    def post(self, request, session_id):
+        body = BoardClueOpenSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        data = body.validated_data
+        with transaction.atomic():
+            session = session_for(request, session_id, live=True)
+            game = BoardGame.objects.select_for_update().get(pk=playing(session).pk)
+            if board.clue_at(game, data["category"], data["index"]) is None:
+                raise ValidationError({"index": ["That clue isn't on the board."]})
+            if board.clue_key(data["category"], data["index"]) in game.used:
+                raise Conflict("That clue has been played.")
+            if board.is_open(game):
+                raise Conflict("Reveal the open clue first.")
+            board.open_clue(game, data["category"], data["index"], data["seconds"])
+            game.save(update_fields=["clue", "used"])
+            sessions.bump(session)
+        return state_of(request, session)
+
+
+class BoardRevealView(HostView):
+    """Show the right answer (and close the clue if time is still running)."""
+
+    @extend_schema(request=None, responses=SessionStateSerializer)
+    def post(self, request, session_id):
+        with transaction.atomic():
+            session = session_for(request, session_id, live=True)
+            game = BoardGame.objects.select_for_update().get(pk=playing(session).pk)
+            if not game.clue:
+                raise Conflict("Open a clue first.")
+            game.clue = {**game.clue, "revealed": True}
+            game.save(update_fields=["clue"])
+            right = list(
+                game.answers.filter(
+                    clue=board.clue_key(game.clue["category"], game.clue["index"]), correct=True
+                )
+            )
+            for answer in right:
+                award_xp(
+                    tenant=request.tenant,
+                    member=answer.member,
+                    amount=board.XP_PER_RIGHT_ANSWER,
+                    source=XpSource.HAZARD_BOARD,
+                    source_id=f"{game.pk.hex}:{answer.clue}",
+                    active_day=False,
+                )
+            sessions.bump(session)
+        return state_of(request, session)
+
+
+class BoardFinishView(HostView):
+    @extend_schema(request=None, responses=SessionStateSerializer)
+    def post(self, request, session_id):
+        with transaction.atomic():
+            session = session_for(request, session_id, live=True)
+            game = playing(session)
+            game.status = BoardGame.Status.FINISHED
+            game.clue = None
+            game.save(update_fields=["status", "clue"])
+            sessions.bump(session)
+        return state_of(request, session)
+
+
+class BoardAnswerView(APIView):
+    """Answer the open clue. The first answer stands; the server's clock decides."""
+
+    @extend_schema(request=BoardAnswerSerializer, responses=SessionStateSerializer)
+    def post(self, request, session_id):
+        body = BoardAnswerSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        option = body.validated_data["optionId"]
+        with transaction.atomic():
+            session = session_for(request, session_id, live=True)
+            if Attendance.objects.filter(
+                session=session, member=request.user, removed_at__isnull=False
+            ).exists():
+                raise PermissionDenied("The host removed you from this session.")
+            game = playing(session)
+            now = timezone.now()
+            if not game.clue:
+                raise Conflict("No clue is open.")
+            clue = board.clue_at(game, game.clue["category"], game.clue["index"])
+            if option not in {o["id"] for o in clue["options"]}:
+                raise ValidationError({"optionId": ["That is not one of the options."]})
+            key = board.clue_key(game.clue["category"], game.clue["index"])
+            if not game.answers.filter(member=request.user, clue=key).exists():
+                if not board.is_open(game, now):
+                    raise Conflict("Time's up for this clue.")
+                try:
+                    with transaction.atomic():
+                        board.record_answer(game, request.user, request.tenant, option, now)
+                except IntegrityError:
+                    pass  # a double submit: the first answer stands
+                sessions.bump(session, ping=False)
+        return state_of(request, session)

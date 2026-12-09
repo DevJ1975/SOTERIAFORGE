@@ -442,3 +442,50 @@ fn element_text_feeds_the_list_form() {
     };
     assert_eq!(e.text(), "Forks");
 }
+
+#[test]
+fn any_answer_grades_through_one_entry_point() {
+    use forge_deck::immersive::grade_answer_json;
+    let kits = format!("[{KIT}]");
+    let grade = |beat: &str, answer: &str| -> serde_json::Value {
+        serde_json::from_str(&grade_answer_json(LESSON, &kits, beat, answer).unwrap()).unwrap()
+    };
+    let kit = parse_kit(KIT).unwrap();
+    let (x, y) = kit.anchor("aisle").unwrap().region.center();
+    let hunt = grade("preop-b4", &format!(r#"{{"taps":[{{"x":{x},"y":{y}}}]}}"#));
+    assert_eq!(hunt["kind"], "hunt");
+    assert_eq!(hunt["passed"], false);
+    assert_eq!(hunt["found"], serde_json::json!(["pedestrian"]));
+
+    let order = grade(
+        "order-b1",
+        r#"{"order":["st-walk","st-seat","st-horn","st-brakes","st-record"]}"#,
+    );
+    assert_eq!(
+        (order["passed"].as_bool(), order["xp"].as_u64()),
+        (Some(true), Some(15))
+    );
+
+    let inspect = grade("preop-b3", r#"{"opened":["hs-forks"]}"#);
+    assert_eq!(inspect["passed"], false);
+
+    let vote = grade("decide-b1", r#"{"optionId":"stop"}"#);
+    assert_eq!(vote["kind"], "vote");
+    assert!(vote["passed"].is_null());
+
+    for (beat, answer) in [
+        ("decide-b1", r#"{"optionId":"fly"}"#),
+        ("preop-b4", r#"{"order":["x"]}"#),
+        ("intro-b1", r#"{"optionId":"go"}"#),
+        ("preop-b4", r#"{"taps":[],"extra":1}"#),
+    ] {
+        assert!(
+            grade_answer_json(LESSON, &kits, beat, answer).is_err(),
+            "{beat} {answer}"
+        );
+    }
+    assert!(
+        grade_answer_json(LESSON, "[]", "preop-b4", r#"{"taps":[]}"#).is_err(),
+        "no kit"
+    );
+}
