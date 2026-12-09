@@ -22,6 +22,7 @@ from apps.engage.models import Attendance
 from apps.engage.models import Response as EngageResponse
 from apps.gamification.models import ActivityDay, BadgeAward, CrewMembership, XpEvent
 from apps.learning.models import CompletionRecord, Enrollment, LessonProgress, SyncReceipt
+from apps.mailer import ghl_transport
 from apps.mailer.models import OutboundEmail
 from apps.practical.models import PracticalEvaluation
 from apps.programs.models import Registration, Seat, SeatInvite
@@ -409,6 +410,9 @@ class DataErasureView(APIView):
             member = get_object_or_404(Member.objects.select_for_update(), pk=member_id)
             if member.pk == request.user.pk:
                 raise PermissionDenied("You can't erase your own account.")
+            # With GHL email, every recipient is a GHL contact holding copies of
+            # their emails; delete it while we still know the address.
+            ghl_forgotten = ghl_transport.forget(member.email) if member.email else True
             member.email = f"erased+{member.pk}@deleted.invalid"
             member.display_name = "Deleted user"
             member.password = ""
@@ -434,5 +438,11 @@ class DataErasureView(APIView):
             # MCP shadow users hold the email; deleting them also deletes their OAuth
             # grants, access and refresh tokens (django-oauth-toolkit cascades).
             _mcp_users(member).delete()
-            record(action="data.erasure", actor=request.user, tenant=member.tenant, target=member)
+            record(
+                action="data.erasure",
+                actor=request.user,
+                tenant=member.tenant,
+                target=member,
+                **({} if ghl_forgotten else {"ghl_contact": "not deleted, delete it in GHL"}),
+            )
         return Response(status=status.HTTP_204_NO_CONTENT)

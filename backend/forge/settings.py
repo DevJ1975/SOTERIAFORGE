@@ -341,6 +341,11 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 # --- Email -------------------------------------------------------------------------
+# FORGE_EMAIL_TRANSPORT: "smtp" (below) or "ghl" (GoHighLevel LC Email through the
+# GHL_TOKEN / GHL_LOCATION_ID integration; every recipient becomes a GHL contact).
+EMAIL_TRANSPORT = os.environ.get("FORGE_EMAIL_TRANSPORT", "smtp").strip().lower()
+if EMAIL_TRANSPORT not in ("smtp", "ghl"):
+    raise ImproperlyConfigured("FORGE_EMAIL_TRANSPORT must be smtp or ghl")
 # Every email goes through apps.mailer (queue, retries, throttle, bounces); see
 # docs/email.md. Production sends through the Bluehost mailbox no-reply@<root> over
 # SMTP: EMAIL_BACKEND=django.core.mail.backends.smtp.EmailBackend plus EMAIL_HOST,
@@ -374,6 +379,11 @@ MAILERS = {
     }
 }
 DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", f"Soteria Forge <no-reply@{ROOT_DOMAIN}>")
+# GHL sends "from" this instead of DEFAULT_FROM_EMAIL when set; the address must be on
+# a sending domain verified in GHL (Settings > Email Services).
+GHL_EMAIL_FROM = os.environ.get("GHL_EMAIL_FROM", "")
+# Tag on contacts GHL creates for Forge email, to keep them out of marketing lists.
+GHL_EMAIL_CONTACT_TAG = os.environ.get("GHL_EMAIL_CONTACT_TAG", "forge-transactional")
 # Replies go to a person, not the no-reply mailbox (support@ forwards via ImprovMX).
 EMAIL_REPLY_TO = os.environ.get("FORGE_EMAIL_REPLY_TO", f"support@{ROOT_DOMAIN}")
 EMAIL_LOGO_URL = os.environ.get(

@@ -12,6 +12,8 @@
   password resets, invites and sign-in codes still go out on a busy hour.
 - Addresses on the do-not-send list (`EmailSuppression`) are never sent to.
 - A "limit exceeded" answer from the mail host pauses all sending for a while.
+- FORGE_EMAIL_TRANSPORT picks the mail host: "smtp" (Django's mail backend, e.g. a
+  Bluehost mailbox) or "ghl" (GoHighLevel LC Email, see ghl_transport.py).
 """
 
 import logging
@@ -195,6 +197,12 @@ def deliver_due(batch: int = 100) -> tuple[int, int]:
 
 
 def _transmit(email: OutboundEmail) -> str:
+    if settings.EMAIL_TRANSPORT == "ghl":
+        from . import ghl_transport
+
+        return ghl_transport.transmit(
+            email, _attachments(email), throttled=Throttled, permanent=Permanent
+        )
     _, from_address = parseaddr(email.from_email)
     domain = from_address.rpartition("@")[2] or None
     message_id = make_msgid(domain=domain)
