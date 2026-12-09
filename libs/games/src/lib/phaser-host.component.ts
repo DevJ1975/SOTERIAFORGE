@@ -150,6 +150,10 @@ export class PhaserHostComponent implements OnDestroy {
       height: container.clientHeight || 480,
       backgroundColor: '#1a1a2e',
       scene: [SceneClass],
+      // Keep the board inside its box when the window changes size (rotating a
+      // phone, folding/unfolding a foldable such as iPhone Duo).
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
+      scale: { mode: Phaser.Scale?.FIT ?? 3, autoCenter: Phaser.Scale?.CENTER_BOTH ?? 1 },
       // Disable audio context to avoid jsdom issues in test environments
       audio: { noAudio: true },
     });

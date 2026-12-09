@@ -132,10 +132,29 @@ export class RiveCharacterComponent implements OnDestroy {
       // Fit the animation to the canvas
       fit: RiveMod.Fit?.Cover ?? 'cover',
       alignment: RiveMod.Alignment?.Center ?? 'center',
+      onLoad: () => this.resizeSurface(),
     });
+    // Redraw at the new size after rotation or folding/unfolding a foldable.
+    if (typeof ResizeObserver === 'function') {
+      this.resizeObserver = new ResizeObserver(() => this.resizeSurface());
+      this.resizeObserver.observe(canvas);
+    }
+  }
+
+  private resizeObserver: ResizeObserver | null = null;
+
+  private resizeSurface(): void {
+    try {
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
+      this.riveInstance?.resizeDrawingSurfaceToCanvas?.();
+    } catch {
+      // Defensive: older Rive builds may not expose it
+    }
   }
 
   private cleanup(): void {
+    this.resizeObserver?.disconnect();
+    this.resizeObserver = null;
     if (this.riveInstance) {
       try {
         // eslint-disable-next-line @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
