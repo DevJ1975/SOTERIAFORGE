@@ -443,6 +443,10 @@ ZOOM_SDK_CLIENT_ID = os.environ.get("ZOOM_SDK_CLIENT_ID", "")
 ZOOM_SDK_CLIENT_SECRET = os.environ.get("ZOOM_SDK_CLIENT_SECRET", "")
 # The Zoom user (id or email) who hosts every class meeting; "me" is the account owner.
 ZOOM_HOST_USER = os.environ.get("ZOOM_HOST_USER", "").strip() or "me"
+# Optional: several host users (comma separated) so classes can run at the same time.
+# Zoom lets a user host one meeting at a time; each new session takes a free one.
+# Unset (empty) means just ZOOM_HOST_USER.
+ZOOM_HOST_USERS = env_list("ZOOM_HOST_USERS")
 
 # Ask Forge (course tutor). COACH_PROVIDER picks where the models run:
 # - "ollama": the local pilot, loopback-only; Railway cannot reach a Mac's localhost.

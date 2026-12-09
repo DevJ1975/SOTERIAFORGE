@@ -66,7 +66,7 @@ for this account only; neither is published to the Zoom App Marketplace.
    - Copy the **Client ID** and **Client Secret** shown under **App Credentials**. (On
      older apps these are labelled "SDK Key" and "SDK Secret"; they are the same thing.)
    - OAuth redirect URL: Zoom requires one; enter your Forge site, for example
-     `https://forge.trainovate.ai/engage`. Forge never uses it.
+     `https://app.soteriaforge.online/engage`. Forge never uses it.
 3. **Features > Embed**: turn on **Meeting SDK**. Leave the other features off.
 4. **Scopes**: none are needed for the Meeting SDK join itself.
 5. Do **not** submit the app for publishing. An unpublished Meeting SDK app can join
@@ -75,15 +75,16 @@ for this account only; neither is published to the Zoom App Marketplace.
 
 ## 3. Which value goes where
 
-| Environment variable     | Value                                                           | Secret               |
-| ------------------------ | --------------------------------------------------------------- | -------------------- |
-| `ENGAGE_VIDEO_PROVIDER`  | `zoom`                                                          | no                   |
-| `ZOOM_ACCOUNT_ID`        | Server-to-Server app: Account ID                                | no, but keep private |
-| `ZOOM_S2S_CLIENT_ID`     | Server-to-Server app: Client ID                                 | no, but keep private |
-| `ZOOM_S2S_CLIENT_SECRET` | Server-to-Server app: Client Secret                             | **yes**              |
-| `ZOOM_SDK_CLIENT_ID`     | General app: Client ID (SDK key). Sent to browsers as `sdkKey`. | no                   |
-| `ZOOM_SDK_CLIENT_SECRET` | General app: Client Secret (SDK secret)                         | **yes**              |
-| `ZOOM_HOST_USER`         | Email (or Zoom user id) of the user who hosts the classes       | no                   |
+| Environment variable     | Value                                                                                             | Secret               |
+| ------------------------ | ------------------------------------------------------------------------------------------------- | -------------------- |
+| `ENGAGE_VIDEO_PROVIDER`  | `zoom`                                                                                            | no                   |
+| `ZOOM_ACCOUNT_ID`        | Server-to-Server app: Account ID                                                                  | no, but keep private |
+| `ZOOM_S2S_CLIENT_ID`     | Server-to-Server app: Client ID                                                                   | no, but keep private |
+| `ZOOM_S2S_CLIENT_SECRET` | Server-to-Server app: Client Secret                                                               | **yes**              |
+| `ZOOM_SDK_CLIENT_ID`     | General app: Client ID (SDK key). Sent to browsers as `sdkKey`.                                   | no                   |
+| `ZOOM_SDK_CLIENT_SECRET` | General app: Client Secret (SDK secret)                                                           | **yes**              |
+| `ZOOM_HOST_USER`         | Email (or Zoom user id) of the user who hosts the classes                                         | no                   |
+| `ZOOM_HOST_USERS`        | Optional. Several host users, comma separated, so classes can run at the same time (see "Limits") | no                   |
 
 `ZOOM_HOST_USER` defaults to `me`. For a Server-to-Server app `me` means the user who
 created the app, which is often not the user you want hosting classes, so set it.
@@ -119,6 +120,10 @@ pbpaste | railway variable set ZOOM_SDK_CLIENT_SECRET --stdin --service api --en
 (Copy the second secret before running the second line.) Clear the clipboard after.
 On Linux use `xclip -o -selection clipboard` or `wl-paste` in place of `pbpaste`.
 
+For **production** (soteriaforge.online) run the same lines with
+`--service api-prod --environment production`. (When the API moves to the VPS, put the
+same names in its environment file instead.)
+
 Then deploy the `api` service once (for example from the Railway dashboard) so it picks
 the variables up. `ENGAGE_VIDEO_PROVIDER` is validated at startup: any value other than
 `livekit` or `zoom` stops the API from booting, so a typo is caught by the health check
@@ -128,6 +133,16 @@ To go back to LiveKit, set `ENGAGE_VIDEO_PROVIDER` to `livekit` (the Zoom values
 stay). Sessions already running on Zoom keep running on Zoom until they end.
 
 ## 5. Check it works
+
+First, from the API service's shell (Railway: the service's **Shell** tab), run:
+
+```sh
+python manage.py zoom_check
+```
+
+It confirms every variable is set (it prints names, never values), that Zoom accepts
+the Server-to-Server credentials, that each host user's ZAK can be read and that a join
+signature can be made. It creates no meeting. Fix anything it reports, then:
 
 1. As an instructor, open **Engage**, join a classroom and **Start session**. The API
    creates the Zoom meeting; the video area loads Zoom and you join as host (the Zoom
@@ -171,9 +186,13 @@ For the host, that link only keeps host controls when opened while signed in to 
 
 ## Limits and trade-offs
 
-- **One host user, one class at a time.** Zoom allows a user to host one meeting at a
-  time. Two Zoom classes at once need two host users; this version uses one
-  (`ZOOM_HOST_USER`), so the second class's host would be refused or would end the first.
+- **One class per host user at a time.** Zoom allows a user to host one meeting at a
+  time. With one host user (`ZOOM_HOST_USER`), a second class started while one is live
+  is refused with "Every Zoom host is already running a class" instead of ending the
+  first. To run classes side by side, list several dedicated users in `ZOOM_HOST_USERS`
+  (each needs a licensed seat); each new session takes the first one not hosting a live
+  class, across all tenants. Two instructors pressing Start in the same instant could
+  still pick the same host; rare, and the second would see Zoom's own error.
 - **No cross-origin isolation.** The page is served without COOP/COEP headers (see
   `docker/nginx.conf`): they would break LMS framing and cross-origin assets. The Zoom web
   SDK then runs without SharedArrayBuffer: no 720p sending, a smaller gallery view, no
@@ -182,6 +201,6 @@ For the host, that link only keeps host controls when opened while signed in to 
   Zoom class is joined, never in the initial bundle, and is left out of the service
   worker's prefetch.
 - **Network.** Browsers reach `*.zoom.us` and `source.zoom.us` directly; nothing is
-  proxied. There is no CSP today; if one is added, allow those origins (see
-  `docker/nginx.conf`).
+  proxied. The web apps' enforced Content Security Policy allows those origins for
+  scripts, styles, fonts, workers and connections (`docker/nginx.conf`, `docs/csp.md`).
 - **Data.** Learner display names and email addresses are given to Zoom when they join.
