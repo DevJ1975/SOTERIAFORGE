@@ -43,6 +43,9 @@ def test_learners_get_the_copy_without_answer_keys(world, published):
     hunt = next(b for s in deck["scenes"] for b in s["beats"] if b["id"] == "preop-b4")
     assert hunt["interaction"]["targets"] == []
     element_ids = {e["id"] for s in deck["scenes"] for e in s.get("elements") or []}
+    # The web player has no kit library: the kits the scenes use come along.
+    assert [k["slug"] for k in res.data["kits"]] == ["forklift-bay"]
+    assert res.data["kits"][0]["anchors"]
     assert "leak" not in element_ids
 
 

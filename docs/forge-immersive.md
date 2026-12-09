@@ -330,3 +330,14 @@ bingo card, bingo lines, speed points and the rope's position. The backend
 - Claude: `forge_crew_games`, `forge_crew_game_create`, `forge_crew_game_update`.
 - Apps: the phone shows the round, the bingo card or the rope; the Mac sidebar has a Crew games
   section; the TV shows `CrewGameScreen`.
+
+### The web player
+
+Format 2 lessons also play in the learner web app
+(`apps/learner/src/app/pages/lesson/immersive/`). The beat plans come from the same Rust
+core, compiled to WebAssembly by `scripts/build-forge-deck-wasm.sh` (the glue and the
+`.wasm` file are committed, like forge-sync's). The file is about 1.9 MB (570 KB
+gzipped) and loads only when a format 2 lesson opens. The published lesson
+(`GET /api/builder/lessons/<id>/published`) now carries the `kits` its scenes use, since
+the web has no kit library. Activities are answered through `builder/lessons/<id>/beats`,
+exactly as on iPhone and iPad.

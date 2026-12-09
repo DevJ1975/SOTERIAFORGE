@@ -18258,6 +18258,14 @@
                             "type": "string"
                         },
                         "description": "Stored video clip by slide id (`asset:<uuid>`), shown in place of the slide's picture."
+                    },
+                    "kits": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": {}
+                        },
+                        "description": "Forge Immersive lessons only: the scene kits its scenes use."
                     }
                 },
                 "required": [

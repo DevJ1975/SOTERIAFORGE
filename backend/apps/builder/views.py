@@ -265,13 +265,15 @@ class PublishedDeckView(APIView):
         )
         if immersive.is_lesson(deck.published.doc):
             # Forge Immersive: the learner copy (no hunt targets, order, answers or notes).
+            learner = live_lessons.learner_lesson(deck.published)
             return Response(
                 {
                     "lessonId": lesson.pk,
                     "version": deck.published.number,
-                    "deck": live_lessons.learner_lesson(deck.published),
+                    "deck": learner,
                     "narration": {},
                     "clips": {},
+                    "kits": live_lessons.kits_for(learner),
                 }
             )
         doc = rules.learner(deck.published.doc)  # no answers, notes or hidden slides

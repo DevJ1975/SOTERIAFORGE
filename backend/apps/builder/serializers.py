@@ -106,6 +106,11 @@ class PublishedDeckSerializer(serializers.Serializer):
         help_text="Stored video clip by slide id (`asset:<uuid>`), shown in place of the "
         "slide's picture.",
     )
+    kits = serializers.ListField(
+        child=serializers.DictField(),
+        required=False,
+        help_text="Forge Immersive lessons only: the scene kits its scenes use.",
+    )
 
 
 class VoiceSerializer(serializers.Serializer):

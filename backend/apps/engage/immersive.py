@@ -116,6 +116,14 @@ def kits_json() -> str:
     return json.dumps(kits)
 
 
+def kits_for(lesson: dict) -> list[dict]:
+    """The kits a lesson's scenes use (anchors and cameras), for players that don't
+    bundle the kit library: the web player."""
+    used = {(scene.get("stage") or {}).get("kitRef") for scene in lesson.get("scenes") or []}
+    used = {ref.removeprefix("kit:") for ref in used if ref}
+    return [kit for kit in json.loads(kits_json()) if kit.get("slug") in used]
+
+
 # --- Answering beats --------------------------------------------------------------
 # A device's clock and the network add a little: answers this late still count.
 GRACE_SECONDS = 3
