@@ -9,7 +9,7 @@ equivalent, confirm a DPA is in place, and note any change in what it receives.
 | Railway            | Hosting: API, database, storage, web apps   | All customer data                              | US       | ☐                    | ☐          |
 | GitHub (Microsoft) | Source code, CI                             | Code only; no customer data                    | US       | ☐                    | ☐          |
 | Sentry             | Error monitoring                            | Error context; PII and request bodies scrubbed | US       | ☐                    | ☐          |
-| Google Workspace   | Email sending (password reset, invites)     | Member email addresses, names                  | US       | ☐                    | ☐          |
+| Bluehost (Newfold) | Email sending: resets, invites, reminders, certificates (SMTP mailbox) | Member email addresses, names, course titles, certificate PDFs | US       | ☐                    | ☐          |
 | None today (coach) | AI tutor runs on a self-hosted Ollama model | Nothing leaves the Company's own hardware      | n/a      | n/a                  | n/a        |
 | Zoom               | Live classes (Forge Engage)                 | Display names of attendees                     | US       | ☐                    | ☐          |
 | LiveKit            | Live classes (Forge Engage)                 | Display names, audio/video streams             | TBD      | ☐                    | ☐          |

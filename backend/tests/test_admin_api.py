@@ -100,7 +100,11 @@ def test_tenant_admin_cannot_export_another_tenant(people, acme):
 
 
 def test_erasure_is_superadmin_only_and_needs_confirmation(people, superadmin):
+    from apps.mailer import content, outbox
+    from apps.mailer.models import OutboundEmail
+
     learner = people["learner"]
+    outbox.send("test", learner.email, content.test_message(""), member=learner)
     url = f"/api/members/{learner.pk}/erase"
     assert as_("jamil").post(url, {"confirm": True}, format="json").status_code == 403
     assert root().post(url, {"confirm": False}, format="json").status_code == 400
@@ -110,6 +114,7 @@ def test_erasure_is_superadmin_only_and_needs_confirmation(people, superadmin):
     assert learner.display_name == "Deleted user" and learner.password == ""
     assert learner.email.endswith("@deleted.invalid")
     assert learner.status == Member.Status.DEACTIVATED
+    assert not OutboundEmail.objects.filter(member=learner).exists()  # their email log
     assert AuditEntry.objects.filter(action="data.erasure").exists()
 
 

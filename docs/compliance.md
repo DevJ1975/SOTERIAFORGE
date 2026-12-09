@@ -104,6 +104,10 @@ and emails, SSNs and phone numbers are redacted from the text before it is saved
   codes (the mobile app's work-email sign-in; email address + hashed code): 30 days after
   expiry. Django sessions and OAuth tokens: until expiry. All by the daily
   `purge_expired` job.
+- Outgoing email log (`mailer.OutboundEmail`: address, subject, status): bodies are
+  blanked once sent or given up on; rows deleted after 90 days by `purge_expired`, and
+  at once on erasure. The do-not-send list (`mailer.EmailSuppression`) keeps bounced
+  addresses until removed by hand.
 - xAPI statements, the audit log and Engage attendance/responses/notes have **no
   retention limit yet**. The audit log cannot be purged by the application role at all.
 
