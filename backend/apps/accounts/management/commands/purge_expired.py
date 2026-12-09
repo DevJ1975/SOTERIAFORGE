@@ -7,6 +7,7 @@ what it removed, so the cron log is the evidence that disposal runs.
   for investigations).
 - Expired Django sessions (the MCP sign-in page) and OAuth tokens.
 - Coach exchanges past COACH_LOG_RETENTION_DAYS (purge_coach_log).
+- Outgoing email log rows past EMAIL_LOG_RETENTION_DAYS (bodies are already gone).
 """
 
 from datetime import timedelta
@@ -18,6 +19,7 @@ from django.db.models import Q
 from django.utils import timezone
 
 from apps.accounts.models import EmailSignInCode, MfaFactor, OneTimeToken, RefreshToken
+from apps.mailer.models import OutboundEmail
 from apps.tenants import rls
 
 
@@ -44,6 +46,14 @@ class Command(BaseCommand):
             stale_mfa, _ = MfaFactor.objects.filter(
                 confirmed_at__isnull=True, created_at__lt=cutoff
             ).delete()
+            mail_cutoff = timezone.now() - timedelta(days=settings.EMAIL_LOG_RETENTION_DAYS)
+            # Queued rows stay until they are sent or given up on.
+            emails, _ = (
+                OutboundEmail.objects.filter(created_at__lt=mail_cutoff)
+                .exclude(status=OutboundEmail.Status.QUEUED)
+                .delete()
+            )
+        self.stdout.write(f"Deleted {emails} outgoing email log rows")
         self.stdout.write(f"Deleted {refresh} refresh tokens and {links} emailed links")
         self.stdout.write(f"Deleted {codes} emailed sign-in codes")
         self.stdout.write(f"Deleted {stale_mfa} unfinished authenticator enrolments")

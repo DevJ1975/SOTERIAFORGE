@@ -1,0 +1,140 @@
+# Outgoing email
+
+Forge sends every email through one queue (`backend/apps/mailer`). Production sends
+through a **Bluehost mailbox over SMTP**: `no-reply@soteriaforge.online`, with replies
+going to `support@soteriaforge.online`.
+
+## What Forge sends
+
+| Kind | When | Urgent* | Code |
+|---|---|---|---|
+| `invite` | A member or tenant admin is invited | yes | `accounts/emails.py` |
+| `password_reset` | "Forgot password" | yes | `accounts/emails.py` |
+| `sign_in_code` | Mobile app sign-in with a work email (6-digit code) | yes | `accounts/emails.py` |
+| `use_password` | Code asked for a staff account (they use a password) | yes | `accounts/emails.py` |
+| `pin_paused` | Many wrong PINs in a tenant: alert to each tenant admin | yes | `accounts/guard.py` |
+| `training_due` / `_overdue` / `_expiring` / `_expired` / `_refresher` | Training matrix reminders, to the employee and/or supervisor | no | `workforce/notify.py` |
+| `training_digest` | Monday overdue digest to tenant admins | no | `workforce/notify.py` |
+| `certificate` | A learner finishes a course (Certificate of Completion PDF attached) | no | `learning/progress.py` |
+| `seat_invite` | A company offers an academy learner a seat in a class | no | `programs/services.py` |
+| `purchase_ready` | A GoHighLevel purchase was provisioned | no | `crm/payments.py` |
+| `test` | `manage.py send_test_email` | yes | `mailer/management` |
+
+*Urgent mail may use the last `FORGE_EMAIL_URGENT_RESERVE` sends of the hour, so a
+password reset still goes out when reminders have used up most of the limit.
+
+Wording is in `mailer/content.py`; the layout (HTML + plain text) is
+`mailer/templates/mailer/email.{html,txt}`.
+
+## Tenant branding
+
+Each email uses the tenant's branding (admin app > Branding), falling back to Soteria
+Forge's own:
+
+- **Sender name**: `branding.emailFromName`, else "<Tenant name> via Soteria Forge".
+  The address is always `no-reply@<root domain>` so SPF/DKIM/DMARC pass.
+- **Logo**: `branding.logoUrl` (https only), else the Forge shield.
+- **Button and top bar color**: `branding.colors["--assurance-color-primary"]` (hex only),
+  else Forge ember `#DC481B`.
+
+## How sending works
+
+1. `outbox.send(...)` stores an `OutboundEmail` row and tries to send it straight away.
+2. If the mail host is down, refuses the login, or times out, the row stays `queued`
+   and `manage.py send_queued_email` retries it with backoff (1, 2, 4 ... minutes, up to
+   6 hours apart), `FORGE_EMAIL_MAX_ATTEMPTS` times (default 8), then marks it `failed`.
+3. **Sending limits.** Bluehost caps outgoing mail (Professional Email: 200 per hour and
+   500 per day per mailbox; cPanel mail: 200 per hour per domain). Forge stays under
+   `FORGE_EMAIL_PER_HOUR` (180) and `FORGE_EMAIL_PER_DAY` (480). Anything over waits in the
+   queue and goes out the next hour. If Bluehost still answers "exceeded the max emails",
+   Forge pauses all sending for `FORGE_EMAIL_LIMIT_PAUSE_MINUTES` (30).
+4. Bodies can hold a sign-in link or code, so they are blanked once an email is sent or
+   given up on. Log rows are deleted after `FORGE_EMAIL_LOG_RETENTION_DAYS` (90) by
+   `purge_expired`.
+5. **Bounces.** Bluehost has no bounce webhooks. `manage.py process_email_bounces`
+   reads new messages in the sending mailbox over IMAP and puts hard-bounced addresses
+   (5.x.x) and spam complaints on the do-not-send list (`EmailSuppression`). Forge never
+   emails a listed address again; delete the row in Django admin to undo that.
+
+Superadmins can see the queue and the do-not-send list in Django admin (`/admin/`,
+when `FORGE_DJANGO_ADMIN_ENABLED` is on): "Outgoing email". Bodies are never shown there.
+
+## Cron jobs
+
+| Command | How often |
+|---|---|
+| `python manage.py send_queued_email` | every minute |
+| `python manage.py process_email_bounces` | every 15 minutes |
+| `python manage.py purge_expired` | daily (already scheduled) |
+
+On the VPS these go in `deploy/vps/jobs.sh`. On Railway, add a cron service with the
+API image.
+
+## Setting it up (Jay)
+
+### 1. Create the mailbox in Bluehost
+
+Bluehost Portal > Email > create `no-reply@soteriaforge.online` (Professional Email, or
+cPanel email if the plan has it). Pick a long password and keep it in your password
+manager. **Do not change the MX records** if Bluehost offers to: admin@ and support@
+keep arriving through ImprovMX (see "Trade-off" below). Afterwards, check the DNS tab:
+if Bluehost replaced the MX records with its own (`mx1.titan.email` / `mx2.titan.email`
+or `soteriaforge.online`), put back `mx1.improvmx.com` (priority 10) and
+`mx2.improvmx.com` (priority 20) and delete Bluehost's.
+
+### 2. DNS records in Bluehost
+
+Bluehost Portal > Domains > soteriaforge.online > DNS. The full list with copy-ready
+values is in the project file `go-live/email-dns-records.md`. In short:
+
+| Type | Host | Value |
+|---|---|---|
+| TXT (edit the existing SPF) | `@` | `v=spf1 include:spf.improvmx.com include:spf.titan.email ~all` |
+| TXT (DKIM) | as shown by Bluehost, ends in `._domainkey` | as shown by Bluehost (`v=DKIM1; k=rsa; p=...`) |
+| TXT (DMARC) | `_dmarc` | `v=DMARC1; p=none; rua=mailto:admin@soteriaforge.online; fo=1` |
+
+- There must be **only one** SPF record. Edit the existing ImprovMX one, don't add a
+  second. With **cPanel email** instead of Professional Email, use the `include:` that
+  cPanel > Email Deliverability suggests in place of `include:spf.titan.email`.
+- DKIM: Professional Email > Email Reputation > Add DKIM record shows the host name and
+  value; cPanel > Email Deliverability shows them for cPanel mail. Then click Verify.
+- DMARC: start with `p=none` (report only). After two to four weeks of clean reports
+  (they arrive at admin@), change it to `p=quarantine`.
+
+### 3. Server settings
+
+On the VPS run `deploy/vps/set-secret.sh` for the password (it never goes in chat):
+
+```
+EMAIL_BACKEND=django.core.mail.backends.smtp.EmailBackend
+EMAIL_HOST=smtp.titan.email           # cPanel mail: mail.soteriaforge.online
+EMAIL_PORT=465
+EMAIL_USE_SSL=true
+EMAIL_HOST_USER=no-reply@soteriaforge.online
+EMAIL_HOST_PASSWORD=<set-secret.sh>
+DEFAULT_FROM_EMAIL=Soteria Forge <no-reply@soteriaforge.online>
+FORGE_EMAIL_REPLY_TO=support@soteriaforge.online
+# Bounce processing (same mailbox; user/password default to the SMTP ones):
+EMAIL_BOUNCE_IMAP_HOST=imap.titan.email   # cPanel mail: mail.soteriaforge.online
+```
+
+Then check it: `python manage.py send_test_email you@yourdomain.com --tenant <tenant-id>`.
+It prints "Sent." or the mail host's error.
+
+Railway note: Railway only allows outbound SMTP on the Pro plan and above. On the Hobby
+plan the send times out; the VPS has no such block.
+
+### Trade-off: keeping ImprovMX for incoming mail
+
+admin@ and support@ arrive through ImprovMX, so the MX records point there, not at
+Bluehost. Sending through Bluehost works without its MX records. The catch is bounces:
+a remote server returns a bounce to `no-reply@soteriaforge.online`, which goes to
+ImprovMX, not the Bluehost mailbox. So `process_email_bounces` only sees bounces that
+Bluehost's own server writes back to the mailbox. If Forge ever needs full bounce
+handling, move MX to Bluehost and recreate admin@ and support@ as forwarders there,
+then drop ImprovMX.
+
+## Local development
+
+With no `EMAIL_BACKEND`, emails print to the API log (console backend), still through
+the queue. Tests use Django's in-memory outbox.
