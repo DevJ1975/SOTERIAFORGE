@@ -42,12 +42,14 @@ deploy/vps/deploy.sh
 
 ## TLS
 
-Named hosts (api, app, apex, www, content) get Let's Encrypt certificates through the
-HTTP challenge as soon as their DNS points at the server. Tenant hosts
-(`*.<root>`, `*.admin.<root>`) need wildcard certificates, which need the DNS
-challenge: add a `dns` resolver to the Coolify proxy (Servers > Proxy) using the
-Vercel provider (`VERCEL_API_TOKEN`, `VERCEL_TEAM_ID`), then set
-`WILDCARD_RESOLVER=dns` in `.env` and redeploy.
+Every host gets its own Let's Encrypt certificate through the HTTP challenge as soon
+as its DNS points at the server. The domain's DNS is at Bluehost, which has no API for
+the DNS challenge, so there are no wildcard certificates. Routing still uses wildcard
+rules, and `tenant-certs.sh` (cron, every 5 minutes) writes one router per tenant into
+the Coolify proxy's dynamic config so each `<tenant>.<root>` and
+`<tenant>.admin.<root>` gets a certificate within minutes of the tenant being created.
+It also redirects http to https. DNS needs wildcard A records for `*.<root>` and
+`*.admin.<root>`.
 
 ## Backups
 

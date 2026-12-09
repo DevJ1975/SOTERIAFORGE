@@ -121,12 +121,12 @@ services:
     labels:
       - traefik.enable=true
       - traefik.docker.network=coolify
-      # <tenant>.<root>: one label deep, lowest priority so named hosts win.
+      # <tenant>.<root>: one label deep, lowest priority so named hosts win. Certificates
+      # come from the per-tenant routers tenant-certs.sh writes (HTTP challenge).
       - traefik.http.routers.forge-learner.rule=HostRegexp(`^[a-z0-9-]+\.${ROOT_DOMAIN_RE}$$`)
       - traefik.http.routers.forge-learner.priority=10
       - traefik.http.routers.forge-learner.entrypoints=https
-      - traefik.http.routers.forge-learner.tls.certresolver=${WILDCARD_RESOLVER:-letsencrypt}
-      - traefik.http.routers.forge-learner.tls.domains[0].main=*.${ROOT_DOMAIN}
+      - traefik.http.routers.forge-learner.tls=true
       - traefik.http.services.forge-learner.loadbalancer.server.port=8080
 
   admin:
@@ -142,8 +142,7 @@ services:
       - traefik.http.routers.forge-admin.rule=HostRegexp(`^[a-z0-9-]+\.admin\.${ROOT_DOMAIN_RE}$$`)
       - traefik.http.routers.forge-admin.priority=50
       - traefik.http.routers.forge-admin.entrypoints=https
-      - traefik.http.routers.forge-admin.tls.certresolver=${WILDCARD_RESOLVER:-letsencrypt}
-      - traefik.http.routers.forge-admin.tls.domains[0].main=*.admin.${ROOT_DOMAIN}
+      - traefik.http.routers.forge-admin.tls=true
       - traefik.http.services.forge-admin.loadbalancer.server.port=8080
 
   superadmin:
