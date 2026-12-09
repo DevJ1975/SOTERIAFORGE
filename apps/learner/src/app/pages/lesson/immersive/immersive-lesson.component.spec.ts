@@ -196,4 +196,58 @@ describe('ImmersiveLessonComponent', () => {
     );
     expect(el.querySelector('.result')?.textContent).toContain('+15 XP');
   });
+
+  it('turns a panorama by dragging and maps taps the short way round', async () => {
+    // The same lesson, with the walk-around on a 360 kit facing just east of north.
+    const deck = JSON.parse(JSON.stringify(lesson));
+    deck.scenes[1].stage = { kind: 'panorama', kitRef: 'kit:bay-360', mood: 'normal' };
+    const pano = {
+      ...kit,
+      slug: 'bay-360',
+      kind: 'panorama',
+      cameras: [{ name: 'wide', x: 50, y: 500, zoom: 1000 }],
+    };
+    builder.beats.mockResolvedValue([answered('preop-b3', 'inspect')]);
+    TestBed.configureTestingModule({
+      imports: [ImmersiveLessonComponent],
+      providers: [
+        { provide: BuilderApi, useValue: builder },
+        { provide: LESSON_RULES, useValue: () => Promise.resolve(rules) },
+      ],
+    });
+    const fixture = TestBed.createComponent(ImmersiveLessonComponent);
+    fixture.componentRef.setInput('lessonId', 'l1');
+    fixture.componentRef.setInput('published', { ...published, deck, kits: [pano] });
+    fixture.detectChanges();
+    await settle(fixture);
+    let el = await toActivity(fixture);
+    button(el, 'Next').click();
+    await settle(fixture);
+    el = await toActivity(fixture);
+    expect(el.querySelector('.pano')).not.toBeNull();
+    // Anchors far round the back (about 600 to 800 of 1000) are out of view.
+    expect(el.querySelectorAll('.pano .anchor').length).toBeLessThan(pano.anchors.length);
+
+    const stage = el.querySelector('[data-testid="stage"]') as HTMLElement;
+    stage.getBoundingClientRect = () => ({ left: 0, top: 0, width: 1000, height: 562 }) as DOMRect;
+    // The left edge is 45 degrees left of 50: past north, at 925.
+    stage.dispatchEvent(new MouseEvent('click', { clientX: 0, clientY: 281, bubbles: true }));
+    await settle(fixture);
+    builder.answerBeat.mockResolvedValue(answered('preop-b4', 'hunt'));
+    button(el, 'Check my answer').click();
+    await settle(fixture);
+    expect(builder.answerBeat.mock.calls[0][1]).toEqual({
+      beatId: 'preop-b4',
+      taps: [{ x: 925, y: 500 }],
+    });
+
+    // Dragging 300 px right turns the view 75 left: from 50 round to 975.
+    const before = el.querySelector('.horizon') !== null;
+    stage.dispatchEvent(new MouseEvent('pointerdown', { clientX: 500, bubbles: true }));
+    stage.dispatchEvent(new MouseEvent('pointermove', { clientX: 800, bubbles: true }));
+    stage.dispatchEvent(new MouseEvent('pointerup', { bubbles: true }));
+    await settle(fixture);
+    expect(before).toBe(true);
+    expect((fixture.componentInstance as unknown as { yaw(): number }).yaw()).toBeCloseTo(975, 5);
+  });
 });

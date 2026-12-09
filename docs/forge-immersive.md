@@ -341,3 +341,64 @@ gzipped) and loads only when a format 2 lesson opens. The published lesson
 (`GET /api/builder/lessons/<id>/published`) now carries the `kits` its scenes use, since
 the web has no kit library. Activities are answered through `builder/lessons/<id>/beats`,
 exactly as on iPhone and iPad.
+
+## Phase 8: push, packages, Zoom and panoramas
+
+### Push notifications
+
+The iPhone/iPad app sends its Apple push token after sign-in (`POST /api/notify/devices`)
+and drops it on sign-out (`DELETE`, same body), so a shared iPad never gets the last
+person's messages. The server (`apps/notify`) tells learners about:
+
+| When                                                       | Message                  | A tap opens                  |
+| ---------------------------------------------------------- | ------------------------ | ---------------------------- |
+| Training is assigned (by an admin or the matrix)           | "New training"           | My training                  |
+| A training reminder email goes out (`run_training_matrix`) | the email's subject      | My training                  |
+| A class starts in a classroom with a cohort                | "Your class is starting" | Join a class, code filled in |
+
+Messages go to an outbox (`PushMessage`, one per member and key, so re-runs send
+nothing twice). They are sent right after the commit from a background thread, and
+`python manage.py send_push` (add it as a Railway cron every 5 minutes) retries anything
+left, with backoff. A token Apple calls dead is switched off.
+
+**To switch it on**, in the Apple Developer account: Certificates, Identifiers & Profiles,
+Keys, add a key with Apple Push Notifications service, download the `.p8` file, then
+set on the API service:
+
+- `APNS_KEY_ID`: the key's 10-character id
+- `APNS_TEAM_ID`: the team id
+- `APNS_KEY`: the `.p8` file's text (newlines may be written as `\n`)
+
+Until then messages are marked skipped. The app id `com.soteriaforge.learner` needs the
+Push Notifications capability (the app's entitlements already ask for it).
+
+### SCORM, cmi5 and Unity lessons in the app
+
+These lessons now open in the iPhone/iPad app instead of sending learners to the web.
+They need a connection; nothing is kept on the device (the web view stores nothing).
+
+- **SCORM:** the app hosts the SCORM player page under `STANDARDS_NATIVE_ORIGIN`
+  (default `https://native-app.soteriaforge.com`, never fetched; the launch response
+  carries it as `nativeOrigin`). The player treats that origin like the web apps, and
+  the app saves each commit through `standards/launches/<id>/commit`, then acks it.
+- **cmi5 and Unity:** the app opens the AU with the cmi5 launch parameters. The content
+  reports to the LRS on its own, as on the web.
+
+### Zoom
+
+When a class runs on Zoom (`ENGAGE_VIDEO_PROVIDER=zoom`, docs/zoom-setup.md), the Mac
+presenter and the learner app show **Open Zoom**. It opens the Zoom app on the class
+meeting (the presenter as host, with the host key; learners as attendees), or the
+meeting in a browser when Zoom isn't installed. The lesson, answers and games stay in
+Forge Immersive.
+
+### 360 panoramas
+
+A `panorama` kit is a full turn: `x` is the direction (0 to 1000 is 360 degrees) and `y`
+is up and down. The screen shows a quarter turn at zoom 1000; cameras say which way to
+face. On a phone, tablet or the web, learners drag to look around, and the next beat's
+camera turns them back. Hunts work the same way: taps are sent in kit units and the
+server's hit test wraps around (`Region::contains`). The first 360 kit is
+`loading-dock-360` (dock door, leveler, wheel chock, chargers, eyewash, racking,
+walkway, exit). Until 360 photos ship, the stage draws the kit's anchors with a horizon
+and compass marks.

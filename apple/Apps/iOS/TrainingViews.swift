@@ -124,6 +124,7 @@ struct CourseDetailView: View {
     @State private var downloading = false
     @State private var error: String?
     @State private var playing: CourseOutline.LessonSummary?
+    @State private var package: CourseOutline.LessonSummary?
 
     var body: some View {
         List {
@@ -163,20 +164,31 @@ struct CourseDetailView: View {
         .fullScreenCover(item: $playing, onDismiss: { Task { await load() } }) { lesson in
             LessonPlayerView(lesson: lesson)
         }
+        .fullScreenCover(item: $package, onDismiss: { Task { await load() } }) { lesson in
+            if let kind = PackageKind(contentType: lesson.contentType) {
+                PackagePlayerView(lesson: lesson, kind: kind)
+            }
+        }
         .task { await load() }
     }
 
     private func lessonRow(_ lesson: CourseOutline.LessonSummary) -> some View {
-        Button {
-            if lesson.playsInApp { playing = lesson }
+        let kind = PackageKind(contentType: lesson.contentType)
+        let opens = lesson.playsInApp || kind != nil
+        return Button {
+            if lesson.playsInApp {
+                playing = lesson
+            } else if kind != nil {
+                package = lesson
+            }
         } label: {
             HStack(spacing: BrandMetric.space3) {
-                Image(systemName: lesson.completed == true ? "checkmark.circle.fill" : (lesson.playsInApp ? "play.circle" : "globe"))
+                Image(systemName: lesson.completed == true ? "checkmark.circle.fill" : (opens ? "play.circle" : "globe"))
                     .font(.title3)
                     .foregroundStyle(lesson.completed == true ? theme.success : theme.ember)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(lesson.title).font(BrandFont.bodyMedium).foregroundStyle(theme.ink)
-                    Text(lesson.playsInApp ? minutes(lesson) : "Open this lesson in Forge on the web")
+                    Text(opens ? subtitle(lesson, kind) : "Open this lesson in Forge on the web")
                         .font(BrandFont.caption)
                         .foregroundStyle(theme.muted)
                 }
@@ -186,7 +198,15 @@ struct CourseDetailView: View {
                 }
             }
         }
-        .disabled(!lesson.playsInApp)
+        .disabled(!opens)
+    }
+
+    private func subtitle(_ lesson: CourseOutline.LessonSummary, _ kind: PackageKind?) -> String {
+        switch kind {
+        case .unity: "Simulator · needs a connection"
+        case .scorm, .cmi5: "Interactive lesson · needs a connection"
+        case nil: minutes(lesson)
+        }
     }
 
     private func minutes(_ lesson: CourseOutline.LessonSummary) -> String {

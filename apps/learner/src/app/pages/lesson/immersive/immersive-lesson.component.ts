@@ -18,10 +18,17 @@ import {
   type SceneKit,
   type StageElement,
 } from '@assurance/lms-core';
+import { NgTemplateOutlet } from '@angular/common';
 import { LESSON_RULES, type LessonRules } from './lesson-rules';
 import { LessonOutline, type Spot } from './outline';
 
 const WIDE = { x: 500, y: 500, zoom: 1000 };
+/** A panorama shows a quarter turn (90 degrees) at zoom 1000. */
+const QUARTER_TURN = 250;
+
+function wrap(x: number): number {
+  return ((x % 1000) + 1000) % 1000;
+}
 
 /**
  * A Forge Immersive lesson (format 2) on the web: the same scenes, beats and activities
@@ -34,6 +41,7 @@ const WIDE = { x: 500, y: 500, zoom: 1000 };
 @Component({
   selector: 'assurance-immersive-lesson',
   standalone: true,
+  imports: [NgTemplateOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
     :host {
@@ -99,6 +107,23 @@ const WIDE = { x: 500, y: 500, zoom: 1000 };
     }
     .mood-night {
       background: linear-gradient(#0a0f24, #02020a);
+    }
+    .pano {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      touch-action: pan-y;
+    }
+    .stage.panning {
+      cursor: grab;
+      touch-action: pan-y;
+    }
+    .horizon {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.12);
     }
     .anchor {
       position: absolute;
@@ -348,72 +373,89 @@ const WIDE = { x: 500, y: 500, zoom: 1000 };
           class="stage"
           [class.hunting]="hunting()"
           [style.aspect-ratio]="aspect()"
+          [class.panning]="pano()"
           (click)="tapStage($event)"
+          (pointerdown)="dragStart($event)"
+          (pointermove)="dragMove($event)"
+          (pointerup)="dragEnd()"
+          (pointercancel)="dragEnd()"
           data-testid="stage"
         >
-          <div
-            class="scene"
-            [class.cut]="p.move === 'cut'"
-            [class.drift]="p.move === 'drift'"
-            [style.transform]="framing()"
-          >
-            <div class="backdrop" [class]="'backdrop mood-' + (p.stage.mood ?? 'normal')"></div>
-            @for (a of kit()?.anchors ?? []; track a.name) {
-              <div
-                class="anchor"
-                [style.left.%]="a.region.x / 10"
-                [style.top.%]="a.region.y / 10"
-                [style.width.%]="a.region.w / 10"
-                [style.height.%]="a.region.h / 10"
-                aria-hidden="true"
-              >
-                @if (a.description) {
-                  <small>{{ a.description }}</small>
+          @if (pano()) {
+            <div class="pano" [class]="'pano mood-' + (p.stage.mood ?? 'normal')">
+              <span class="horizon" [style.top.%]="horizon()"></span>
+              @for (a of kit()?.anchors ?? []; track a.name) {
+                @if (panoPoint(a.region.x + a.region.w / 2, a.region.y + a.region.h / 2); as at) {
+                  <div
+                    class="anchor"
+                    [style.left.%]="at.x"
+                    [style.top.%]="at.y"
+                    [style.width.%]="(a.region.w * panoScale()) / 2.5"
+                    [style.height.%]="(a.region.h / 10) * panoScale()"
+                    style="transform: translate(-50%, -50%)"
+                    aria-hidden="true"
+                  ></div>
                 }
-              </div>
-            }
-            @for (el of p.visible; track el.id) {
-              @if (spot(el); as at) {
+              }
+              @for (el of p.visible; track el.id) {
+                @if (panoSpot(el); as at) {
+                  <div
+                    class="el"
+                    [class.em]="p.emphasized.includes(el.id) && p.emphasis !== 'none'"
+                    [class.pulse]="p.emphasis === 'pulse'"
+                    [style.left.%]="at.x"
+                    [style.top.%]="at.y"
+                  >
+                    <ng-container *ngTemplateOutlet="element; context: { $implicit: el }" />
+                  </div>
+                }
+              }
+              @for (t of taps(); track $index) {
+                @if (panoPoint(t.x, t.y); as at) {
+                  <span class="mark" [style.left.%]="at.x" [style.top.%]="at.y"></span>
+                }
+              }
+            </div>
+          } @else {
+            <div
+              class="scene"
+              [class.cut]="p.move === 'cut'"
+              [class.drift]="p.move === 'drift'"
+              [style.transform]="framing()"
+            >
+              <div class="backdrop" [class]="'backdrop mood-' + (p.stage.mood ?? 'normal')"></div>
+              @for (a of kit()?.anchors ?? []; track a.name) {
                 <div
-                  class="el"
-                  [class.em]="p.emphasized.includes(el.id) && p.emphasis !== 'none'"
-                  [class.pulse]="p.emphasis === 'pulse'"
-                  [style.left.%]="at.x"
-                  [style.top.%]="at.y"
+                  class="anchor"
+                  [style.left.%]="a.region.x / 10"
+                  [style.top.%]="a.region.y / 10"
+                  [style.width.%]="a.region.w / 10"
+                  [style.height.%]="a.region.h / 10"
+                  aria-hidden="true"
                 >
-                  @switch (el.type) {
-                    @case ('hotspot') {
-                      <button
-                        type="button"
-                        class="hotspot"
-                        [class.can-open]="inspecting()"
-                        [class.opened]="opened().includes(el.id)"
-                        [disabled]="!inspecting()"
-                        (click)="open(el, $event)"
-                        [attr.aria-label]="el.label ?? el.id"
-                      >
-                        <i></i>
-                        @if (el.label) {
-                          <span>{{ el.label }}</span>
-                        }
-                      </button>
-                    }
-                    @case ('label') {
-                      <span class="label">{{ el.text ?? el.label }}</span>
-                    }
-                    @default {
-                      <div class="callout" [class]="'callout tone-' + (el.tone ?? 'none')">
-                        {{ el.text ?? el.label }}
-                      </div>
-                    }
+                  @if (a.description) {
+                    <small>{{ a.description }}</small>
                   }
                 </div>
               }
-            }
-            @for (t of taps(); track $index) {
-              <span class="mark" [style.left.%]="t.x / 10" [style.top.%]="t.y / 10"></span>
-            }
-          </div>
+              @for (el of p.visible; track el.id) {
+                @if (spot(el); as at) {
+                  <div
+                    class="el"
+                    [class.em]="p.emphasized.includes(el.id) && p.emphasis !== 'none'"
+                    [class.pulse]="p.emphasis === 'pulse'"
+                    [style.left.%]="at.x"
+                    [style.top.%]="at.y"
+                  >
+                    <ng-container *ngTemplateOutlet="element; context: { $implicit: el }" />
+                  </div>
+                }
+              }
+              @for (t of taps(); track $index) {
+                <span class="mark" [style.left.%]="t.x / 10" [style.top.%]="t.y / 10"></span>
+              }
+            </div>
+          }
 
           @if (p.panel?.blocks?.length) {
             <div
@@ -600,6 +642,35 @@ const WIDE = { x: 500, y: 500, zoom: 1000 };
     } @else if (!error()) {
       <p class="sf-sub">Loading the lesson…</p>
     }
+
+    <ng-template #element let-el>
+      @switch (el.type) {
+        @case ('hotspot') {
+          <button
+            type="button"
+            class="hotspot"
+            [class.can-open]="inspecting()"
+            [class.opened]="opened().includes(el.id)"
+            [disabled]="!inspecting()"
+            (click)="open(el, $event)"
+            [attr.aria-label]="el.label ?? el.id"
+          >
+            <i></i>
+            @if (el.label) {
+              <span>{{ el.label }}</span>
+            }
+          </button>
+        }
+        @case ('label') {
+          <span class="label">{{ el.text ?? el.label }}</span>
+        }
+        @default {
+          <div class="callout" [class]="'callout tone-' + (el.tone ?? 'none')">
+            {{ el.text ?? el.label }}
+          </div>
+        }
+      }
+    </ng-template>
   `,
 })
 export class ImmersiveLessonComponent {
@@ -664,6 +735,62 @@ export class ImmersiveLessonComponent {
     return `translate(${dx}%, ${dy}%) scale(${s})`;
   });
 
+  // --- Panoramas: x is yaw (1000 = a full turn), a quarter turn fills the stage. ------
+  protected readonly dragYaw = signal(0);
+  private drag: { x: number; yaw: number; width: number; moved: boolean } | null = null;
+  private suppressClick = false;
+
+  protected readonly pano = computed(() => this.plan()?.stage.kind === 'panorama');
+
+  private readonly panoCamera = computed(() => {
+    const name = this.plan()?.camera;
+    return this.kit()?.cameras.find((c) => c.name === name) ?? WIDE;
+  });
+
+  protected readonly panoScale = computed(() => Math.max(this.panoCamera().zoom, 1000) / 1000);
+
+  protected readonly horizon = computed(
+    () => 50 + ((500 - this.panoCamera().y) / 10) * this.panoScale(),
+  );
+
+  private readonly yaw = computed(() => wrap(this.panoCamera().x + this.dragYaw()));
+
+  /** A kit point as a percentage of the stage, the short way round; null when behind. */
+  protected panoPoint(x: number, y: number): { x: number; y: number } | null {
+    const s = this.panoScale();
+    let dx = x - this.yaw();
+    dx -= 1000 * Math.round(dx / 1000);
+    const at = {
+      x: 50 + (dx * 100 * s) / QUARTER_TURN,
+      y: 50 + ((y - this.panoCamera().y) / 10) * s,
+    };
+    return at.x < -20 || at.x > 120 ? null : at;
+  }
+
+  protected panoSpot(el: StageElement): { x: number; y: number } | null {
+    const r = this.kit()?.anchors.find((a) => a.name === el.anchor)?.region;
+    return r ? this.panoPoint(r.x + r.w / 2, r.y + r.h / 2) : null;
+  }
+
+  protected dragStart(event: PointerEvent): void {
+    if (!this.pano()) return;
+    const box = (event.currentTarget as HTMLElement).getBoundingClientRect();
+    this.drag = { x: event.clientX, yaw: this.dragYaw(), width: box.width || 1, moved: false };
+  }
+
+  protected dragMove(event: PointerEvent): void {
+    const d = this.drag;
+    if (!d) return;
+    const dx = event.clientX - d.x;
+    if (Math.abs(dx) > 8) d.moved = true;
+    if (d.moved) this.dragYaw.set(d.yaw - (dx / d.width) * (QUARTER_TURN / this.panoScale()));
+  }
+
+  protected dragEnd(): void {
+    if (this.drag?.moved) this.suppressClick = true;
+    this.drag = null;
+  }
+
   protected readonly attempt = computed(() => {
     const id = this.plan()?.beatId;
     return id ? (this.attempts().get(id) ?? null) : null;
@@ -727,6 +854,7 @@ export class ImmersiveLessonComponent {
     this.opened.set([]);
     this.detail.set(null);
     this.retrying.set(false);
+    this.dragYaw.set(0);
     const i = this.plan()?.interaction;
     this.order.set(i?.type === 'sequence' ? i.steps.map((s) => s.id) : []);
   }
@@ -752,9 +880,22 @@ export class ImmersiveLessonComponent {
 
   /** A click on the stage, back to scene thousandths (the camera undone). */
   protected tapStage(event: MouseEvent): void {
+    if (this.suppressClick) {
+      this.suppressClick = false;
+      return;
+    }
     if (!this.hunting()) return;
     const box = (event.currentTarget as HTMLElement).getBoundingClientRect();
     if (!box.width || !box.height) return;
+    if (this.pano()) {
+      const s = this.panoScale();
+      const px = (event.clientX - box.left) / box.width - 0.5;
+      const py = (event.clientY - box.top) / box.height - 0.5;
+      const x = Math.round(wrap(this.yaw() + (px * QUARTER_TURN) / s)) % 1000;
+      const y = Math.round(this.panoCamera().y + (py * 1000) / s);
+      if (y >= 0 && y <= 1000) this.taps.update((t) => (t.length >= 60 ? t : [...t, { x, y }]));
+      return;
+    }
     const name = this.plan()?.camera;
     const cam = this.kit()?.cameras.find((c) => c.name === name) ?? WIDE;
     const s = Math.max(cam.zoom, 1000) / 1000;

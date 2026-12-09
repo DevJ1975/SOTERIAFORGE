@@ -115,4 +115,29 @@ final class LiveTests: XCTestCase {
         XCTAssertEqual(pull.roundState?.count("a"), 1)
         XCTAssertTrue(pull.roundState?.isRevealed ?? false)
     }
+
+    func testZoomOpensTheAppAsHostOrAttendee() throws {
+        let host = ZoomJoin(meetingNumber: "812 3456 7890", passcode: "x1", joinUrl: "https://zoom.us/j/81234567890", userName: "Pat", role: 1, zak: "zak-token")
+        let hostURL = try XCTUnwrap(host.appURL(scheme: "zoommtg")).absoluteString
+        XCTAssertTrue(hostURL.hasPrefix("zoommtg://zoom.us/start?"))
+        XCTAssertTrue(hostURL.contains("confno=81234567890") && hostURL.contains("zak=zak-token"))
+        let learner = ZoomJoin(meetingNumber: "81234567890", passcode: "x1", joinUrl: "https://zoom.us/j/81234567890", userName: "Sam", role: 0, zak: nil)
+        let learnerURL = try XCTUnwrap(learner.appURL(scheme: "zoomus")).absoluteString
+        XCTAssertTrue(learnerURL.hasPrefix("zoomus://zoom.us/join?"))
+        XCTAssertTrue(learnerURL.contains("pwd=x1") && !learnerURL.contains("zak"))
+        XCTAssertEqual(learner.webURL?.host, "zoom.us")
+    }
+
+    func testPanoramasWrapAroundAndTapsComeBackInKitUnits() throws {
+        let camera = SceneKitInfo.Camera(name: "door", x: 100, y: 500, zoom: 1000)
+        let p = PanoramaProjection(camera: camera, size: CGSize(width: 400, height: 225))
+        XCTAssertEqual(p.point(x: 100, y: 500), CGPoint(x: 200, y: 112.5))
+        // 950 is just behind-left of 100 the short way round, not far to the right.
+        XCTAssertEqual(p.point(x: 950, y: 500).x, -40, accuracy: 0.001)
+        XCTAssertEqual(p.tap(CGPoint(x: 200, y: 112.5)), Tap(x: 100, y: 500))
+        XCTAssertEqual(p.tap(CGPoint(x: 0, y: 112.5)), Tap(x: 975, y: 500))
+        // Dragging turns the view; the yaw stays within one turn.
+        let turned = PanoramaProjection(camera: camera, dragYaw: -200, size: p.size)
+        XCTAssertEqual(turned.yaw, 900)
+    }
 }

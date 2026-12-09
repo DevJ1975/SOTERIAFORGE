@@ -7005,6 +7005,62 @@
                 }
             }
         },
+        "/api/notify/devices": {
+            "post": {
+                "operationId": "notify_devices_create",
+                "description": "The app registers its push token after sign-in, and drops it on sign-out.",
+                "tags": [
+                    "notify"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PushDeviceRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PushDeviceRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PushDeviceRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "notify_devices_destroy",
+                "description": "The app registers its push token after sign-in, and drops it on sign-out.",
+                "tags": [
+                    "notify"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
         "/api/platform/analytics": {
             "get": {
                 "operationId": "platform_analytics_retrieve",
@@ -14562,6 +14618,14 @@
                     "progressPct"
                 ]
             },
+            "EnvironmentEnum": {
+                "enum": [
+                    "production",
+                    "sandbox"
+                ],
+                "type": "string",
+                "description": "* `production` - Production\n* `sandbox` - Sandbox"
+            },
             "ErasureRequest": {
                 "type": "object",
                 "properties": {
@@ -15419,11 +15483,16 @@
                     "expiresAt": {
                         "type": "string",
                         "format": "date-time"
+                    },
+                    "nativeOrigin": {
+                        "type": "string",
+                        "description": "The origin the iPhone/iPad app hosts the player page under."
                     }
                 },
                 "required": [
                     "expiresAt",
                     "id",
+                    "nativeOrigin",
                     "origin",
                     "url"
                 ]
@@ -18274,6 +18343,34 @@
                     "lessonId",
                     "narration",
                     "version"
+                ]
+            },
+            "PushDeviceRequest": {
+                "type": "object",
+                "properties": {
+                    "token": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "The APNs device token, hex.",
+                        "pattern": "^[0-9a-fA-F]{32,200}$"
+                    },
+                    "environment": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/EnvironmentEnum"
+                            }
+                        ],
+                        "default": "production"
+                    },
+                    "bundleId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "^[A-Za-z0-9.\\-]{3,120}$"
+                    }
+                },
+                "required": [
+                    "bundleId",
+                    "token"
                 ]
             },
             "QuestionRequest": {

@@ -25,6 +25,10 @@ public struct StageView: View {
     /// Taps to mark on the scene (a hunt in progress).
     public var marks: [Tap]
 
+    /// Panoramas on a device: how far the learner has turned by dragging.
+    @State private var dragYaw: Double = 0
+    @State private var dragBase: Double?
+
     public init(
         plan: BeatPlan,
         kit: SceneKitInfo? = nil,
@@ -72,26 +76,54 @@ public struct StageView: View {
 
     private var aspect: Double { kit?.aspectRatio ?? 16.0 / 9.0 }
 
+    private var isPanorama: Bool { plan.stage.kind == .panorama }
+
+    private func projection(_ size: CGSize) -> PanoramaProjection {
+        PanoramaProjection(camera: kit?.camera(plan.camera) ?? .wide, dragYaw: dragYaw, size: size)
+    }
+
+    /// Drag to look around a panorama; the next beat's camera turns it back.
+    private func lookAround(_ size: CGSize) -> some Gesture {
+        DragGesture(minimumDistance: 12)
+            .onChanged { value in
+                let base = dragBase ?? dragYaw
+                dragBase = base
+                let perUnit = max(projection(size).pointsPerUnit, 0.01)
+                dragYaw = base - value.translation.width / perUnit
+            }
+            .onEnded { _ in dragBase = nil }
+    }
+
     public var body: some View {
         GeometryReader { geometry in
             let size = fitted(geometry.size)
             ZStack {
-                scene(size)
-                    .frame(width: size.width, height: size.height)
-                    .clipped()
+                if isPanorama {
+                    PanoramaScene(plan: plan, kit: kit, projection: projection(size), audience: audience, marks: marks)
+                } else {
+                    scene(size)
+                        .frame(width: size.width, height: size.height)
+                        .clipped()
+                }
                 moodOverlay
                 overlays(size)
             }
             .frame(width: size.width, height: size.height)
             .contentShape(Rectangle())
             .onTapGesture(coordinateSpace: .local) { point in
-                if let onTap, let tap = sceneTap(point, size) { onTap(tap) }
+                let tap = isPanorama ? projection(size).tap(point) : sceneTap(point, size)
+                if let onTap, let tap { onTap(tap) }
             }
+            .gesture(lookAround(size), including: isPanorama && audience == .device ? .all : .subviews)
             .clipShape(RoundedRectangle(cornerRadius: audience == .bigScreen ? 0 : 12))
             .position(x: geometry.size.width / 2, y: geometry.size.height / 2)
         }
         .background(StagePalette.brand(.darkBg))
         .animation(.easeInOut(duration: 0.6), value: plan.sceneId)
+        .onChange(of: plan.beatId) { _, _ in
+            dragYaw = 0
+            dragBase = nil
+        }
     }
 
     private func fitted(_ available: CGSize) -> CGSize {

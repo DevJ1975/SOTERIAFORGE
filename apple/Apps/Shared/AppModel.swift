@@ -28,6 +28,7 @@ final class AppModel {
             if case .signedIn(let me) = state, me.tenant?.id != oldValue.tenantId {
                 library = OfflineLibrary(tenant: me.tenant?.id ?? "none")
                 Task { await loadBranding(tenant: me.tenant?.id) }
+                Task { await registerPush() }
             } else if case .signedOut = state {
                 theme = .forge
             }
@@ -45,6 +46,11 @@ final class AppModel {
     var deviceTenant: DeviceTenant? = DeviceTenant.saved {
         didSet { DeviceTenant.save(deviceTenant) }
     }
+
+    /// This install's APNs token, once Apple hands it over (iPhone and iPad).
+    private(set) var pushToken: String?
+    /// A notification tapped or a link opened, for the screens to act on.
+    var openedLink: AppLink?
 
     let auth: Auth
 
@@ -149,7 +155,21 @@ final class AppModel {
         }
     }
 
+    /// Apple gave this install a push token: tell the server who it belongs to.
+    func setPushToken(_ token: String) async {
+        pushToken = token
+        await registerPush()
+    }
+
+    private func registerPush() async {
+        guard case .signedIn = state, let pushToken, let bundle = Bundle.main.bundleIdentifier else { return }
+        // Best effort: a missed registration only means no notifications until next launch.
+        try? await learn.registerPush(token: pushToken, bundleId: bundle)
+    }
+
     func signOut() async {
+        // The next person on a shared iPad mustn't get this person's notifications.
+        if let pushToken { try? await learn.unregisterPush(token: pushToken) }
         // Send what's queued. On a shared iPad nothing stays behind for the next person:
         // their answers must never go out under someone else's sign-in.
         await syncOutbox()

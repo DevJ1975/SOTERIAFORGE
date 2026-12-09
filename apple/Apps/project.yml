@@ -80,6 +80,11 @@ targets:
         product: ForgeBrand
       - package: ForgeKit
         product: ForgeLearn
+    entitlements:
+      path: iOS/ForgeImmersive.entitlements
+      properties:
+        # Push notifications; Xcode switches this to production for App Store builds.
+        aps-environment: development
     info:
       path: iOS/Info.plist
       properties:

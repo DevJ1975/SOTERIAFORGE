@@ -38,6 +38,8 @@ public struct LiveState: Decodable, Sendable, Equatable {
     public var classroomId: String
     public var title: String
     public var status: String
+    /// The class video: `livekit` (Forge's own) or `zoom`.
+    public var provider: String?
     public var version: Int
     public var serverTime: String
     public var me: Me
@@ -50,6 +52,7 @@ public struct LiveState: Decodable, Sendable, Equatable {
     public var game: CrewGameState?
 
     public var isLive: Bool { status == "live" }
+    public var usesZoom: Bool { provider == "zoom" }
 }
 
 /// `GET sessions/<id>/lesson`. `lessonJSON` goes straight to the Rust core.

@@ -1,12 +1,14 @@
 import SwiftUI
 import ForgeAPI
 import ForgeBrand
+import ForgeLearn
 import ForgeLive
 
 /// The iPhone and iPad learner app: work-email sign-in (or username and PIN on a shared
 /// iPad), then My training (lessons on your own, offline too) and Join a class.
 @main
 struct ForgeImmersiveApp: App {
+    @UIApplicationDelegateAdaptor(PushDelegate.self) private var push
     @State private var model = AppModel()
     @State private var pendingLink: URL?
 
@@ -15,9 +17,22 @@ struct ForgeImmersiveApp: App {
             LearnerRootView(pendingLink: $pendingLink)
                 .environment(model)
                 .forgeTheme(model.theme)
-                .task { await model.restore() }
+                .task {
+                    push.model = model
+                    await model.restore()
+                }
                 .onOpenURL { url in
-                    if url.scheme == JoinLink.scheme { pendingLink = url }
+                    if let link = AppLink(url) { model.openedLink = link }
+                }
+                .onChange(of: model.openedLink) { _, link in
+                    // A class to join goes to Join a class; training stays on My training.
+                    if case .join(let url) = link {
+                        pendingLink = url
+                        model.openedLink = nil
+                    }
+                }
+                .onChange(of: model.me?.uid) { _, id in
+                    if id != nil { Task { await PushDelegate.requestPermission() } }
                 }
         }
     }
@@ -157,6 +172,7 @@ struct LearnerRootView: View {
 struct LearnerTabs: View {
     enum Tab: Hashable { case training, join }
 
+    @Environment(AppModel.self) private var model
     let me: Me
     @Binding var pendingLink: URL?
     @State private var tab: Tab = .training
@@ -172,6 +188,12 @@ struct LearnerTabs: View {
         }
         .onChange(of: pendingLink, initial: true) { _, link in
             if link != nil { tab = .join }
+        }
+        .onChange(of: model.openedLink, initial: true) { _, link in
+            if case .training = link {
+                tab = .training
+                model.openedLink = nil
+            }
         }
     }
 }

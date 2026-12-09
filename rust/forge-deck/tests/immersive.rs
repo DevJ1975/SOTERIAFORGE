@@ -489,3 +489,28 @@ fn any_answer_grades_through_one_entry_point() {
         "no kit"
     );
 }
+
+// --- Panoramas (phase 8) ---------------------------------------------------------------
+const DOCK: &str = include_str!("fixtures/immersive/loading-dock-360.kit.json");
+
+#[test]
+fn the_360_dock_kit_is_valid_and_its_door_spans_north() {
+    let kit = parse_kit(DOCK).expect("panorama kit parses");
+    let door = kit.anchor("dock-door").expect("door anchor").region;
+    // 940 + 120 runs past 1000: allowed only because a panorama wraps.
+    assert!(door.x + door.w > 1000);
+    // A tap just east of north (x 20) and one just west (x 960) both hit the door.
+    assert!(door.contains(20, 400, 0, true));
+    assert!(door.contains(960, 400, 0, true));
+    assert!(!door.contains(20, 400, 0, false));
+    // The same region on a flat kit is rejected.
+    let flat = DOCK.replacen("\"panorama\"", "\"layered\"", 1).replacen(
+        "\"layers\": [",
+        "\"layers\": [{ \"id\": \"back\", \"assetRef\": \"asset:00000000-0000-4000-8000-000000000011\", \"depth\": 0 },",
+        1,
+    );
+    assert!(parse_kit(&flat)
+        .unwrap_err()
+        .to_string()
+        .contains("dock-door"));
+}

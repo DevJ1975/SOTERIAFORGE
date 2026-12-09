@@ -159,6 +159,7 @@ struct InstructorView: View {
                 if presenter.blackout { tag("BLACK", .gray) }
                 if presenter.frozen { tag("FROZEN", theme.amber) }
                 Spacer()
+                ZoomButton(session: session).controlSize(.small)
                 Label(session.streaming ? "Live link" : "Polling", systemImage: session.streaming ? "dot.radiowaves.left.and.right" : "arrow.triangle.2.circlepath")
                     .font(.caption)
                     .foregroundStyle(session.streaming ? theme.success : theme.warning)

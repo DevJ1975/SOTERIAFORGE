@@ -208,6 +208,9 @@ struct FollowView: View {
             ToolbarItem(placement: .topBarLeading) {
                 Button("Leave", action: onLeave)
             }
+            ToolbarItem(placement: .topBarTrailing) {
+                ZoomButton(session: session)
+            }
         }
         .onChange(of: mode) { _, next in
             if next != .free { own = nil }

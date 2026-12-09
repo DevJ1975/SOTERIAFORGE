@@ -16,3 +16,5 @@ SECURE_SSL_REDIRECT = False
 PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
 # Most tests act as staff without an authenticator; the MFA tests turn this on.
 MFA_ENFORCED = False
+# Push: tests send with `push.send_due()` themselves, never from a background thread.
+PUSH_SEND_ON_COMMIT = False

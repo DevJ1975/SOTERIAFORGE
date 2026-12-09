@@ -223,6 +223,7 @@ class LaunchView(PrivateView):
                 "origin": origin,
                 "url": f"{origin}/launch/{token}/",
                 "expiresAt": launch.expires_at.isoformat(),
+                "nativeOrigin": settings.STANDARDS_NATIVE_ORIGIN,
             },
             status=201,
         )

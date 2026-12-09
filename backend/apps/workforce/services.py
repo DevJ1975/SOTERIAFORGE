@@ -22,6 +22,7 @@ from django.utils import timezone
 from apps.accounts.models import Member
 from apps.learning.models import Enrollment, LessonProgress, PublishStatus
 from apps.learning.progress import start_new_cycle
+from apps.notify import push
 
 from . import rules
 from .models import PositionAssignment, PositionRequirement, TrainingAssignment
@@ -98,6 +99,7 @@ def _enroll(training: TrainingAssignment, assigned_by: Member | None) -> None:
                     assigned_by=assigned_by,
                     due_at=end_of_day(training.due_on) if training.due_on else None,
                 )
+                push.training_assigned(enrollment)
                 created = True
         except IntegrityError:  # enrolled concurrently
             enrollment = Enrollment.objects.get(course=course, member=training.member)

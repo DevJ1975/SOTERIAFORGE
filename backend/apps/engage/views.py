@@ -16,6 +16,7 @@ from apps.audit.models import record
 from apps.builder.models import Deck
 from apps.gamification.awards import award_xp
 from apps.gamification.models import Cohort, CrewMembership, XpSource
+from apps.notify import push
 
 from . import board, events, immersive, media, sessions, zoom
 from .media import join_credentials
@@ -249,6 +250,12 @@ class SessionStartView(HostView):
                 if not meeting:
                     room_name, sid = room.room_name, session.pk
                     transaction.on_commit(lambda: media.notify(room_name, sid, 1))
+                if room.cohort_id:
+                    # Tell the class on their phones (the host is already here).
+                    members = Member.objects.filter(
+                        crew_memberships__cohort_id=room.cohort_id, status=Member.Status.ACTIVE
+                    ).exclude(pk=request.user.pk)
+                    push.class_started(session, members.distinct())
         except IntegrityError:
             # Lost a race with another start: the meeting made for this one is not needed.
             if meeting:
