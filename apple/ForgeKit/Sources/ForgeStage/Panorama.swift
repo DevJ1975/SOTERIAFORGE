@@ -24,30 +24,29 @@ public struct PanoramaProjection: Sendable, Equatable {
     }
 
     /// Screen points per thousandth of a turn.
-    public var pointsPerUnit: Double { size.width * scale / Self.quarterTurn }
+    public var pointsPerUnit: Double { Double(size.width) * scale / Self.quarterTurn }
 
     /// A kit point on screen. `x` may fall off either edge (behind the viewer).
     public func point(x: Double, y: Double) -> CGPoint {
         var dx = x - yaw
         dx -= 1000 * (dx / 1000).rounded()  // the short way round: -500..<500
-        return CGPoint(
-            x: size.width / 2 + dx * pointsPerUnit,
-            y: size.height / 2 + (y - pitch) / 1000 * size.height * scale
-        )
+        let w = Double(size.width), h = Double(size.height)
+        return CGPoint(x: w / 2 + dx * pointsPerUnit, y: h / 2 + (y - pitch) / 1000 * h * scale)
     }
 
     /// A tap on screen back to kit thousandths.
     public func tap(_ point: CGPoint) -> Tap? {
         guard size.width > 0, size.height > 0 else { return nil }
-        let x = Self.wrap(yaw + (point.x - size.width / 2) / pointsPerUnit)
-        let y = pitch + (point.y - size.height / 2) / (size.height * scale) * 1000
+        let w = Double(size.width), h = Double(size.height)
+        let x = Self.wrap(yaw + (Double(point.x) - w / 2) / pointsPerUnit)
+        let y = pitch + (Double(point.y) - h / 2) / (h * scale) * 1000
         guard (0...1000).contains(y) else { return nil }
         return Tap(x: Int(x.rounded()) % 1000, y: Int(y.rounded()))
     }
 
     /// Whether something at this screen x is in view (with a margin for its label).
     public func visible(_ point: CGPoint, margin: Double = 120) -> Bool {
-        point.x > -margin && point.x < size.width + margin
+        Double(point.x) > -margin && Double(point.x) < Double(size.width) + margin
     }
 
     public static func wrap(_ x: Double) -> Double {
@@ -95,7 +94,7 @@ struct PanoramaScene: View {
                         RoundedRectangle(cornerRadius: 6)
                             .strokeBorder(style: StrokeStyle(lineWidth: 1, dash: [4, 4]))
                             .foregroundStyle(.white.opacity(0.18))
-                            .frame(width: Double(r.w) * p.pointsPerUnit, height: Double(r.h) / 1000 * p.size.height * p.scale)
+                            .frame(width: Double(r.w) * p.pointsPerUnit, height: Double(r.h) / 1000 * Double(p.size.height) * p.scale)
                             .position(at)
                     }
                 }
