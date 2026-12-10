@@ -22,6 +22,8 @@ x-backend-env: &backend-env
   DATABASE_URL: postgres://forge:${POSTGRES_PASSWORD:?}@db:5432/forge
   DB_APP_USER: forge_app
   DJANGO_DEBUG: 'false'
+  # Tags Sentry reports (SENTRY_DSN in .env) so beta errors are easy to filter.
+  FORGE_ENVIRONMENT: ${FORGE_ENVIRONMENT:-production}
   FORGE_ROOT_DOMAIN: ${ROOT_DOMAIN:?}
   FORGE_PUBLIC_URL: https://api.${ROOT_DOMAIN}
   STANDARDS_S3_ENDPOINT: https://files.${ROOT_DOMAIN}
@@ -149,6 +151,7 @@ services:
         FORGE_ROOT_DOMAIN: ${ROOT_DOMAIN}
         FORGE_API_BASE_URL: https://api.${ROOT_DOMAIN}
         FORGE_SENTRY_DSN: ${FORGE_SENTRY_DSN:-}
+        FORGE_ENVIRONMENT: ${FORGE_ENVIRONMENT:-production}
         FORGE_CONTACT_EMAIL: ${FORGE_CONTACT_EMAIL:-}
     restart: unless-stopped
     networks: [coolify]

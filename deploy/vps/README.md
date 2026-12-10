@@ -54,12 +54,145 @@ It also redirects http to https. DNS needs wildcard A records for `*.<root>` and
 
 ## Backups
 
-`backup.sh` dumps the database nightly to `/var/backups/forge` (7 days) and copies it
-off the box with rclone when `BACKUP_REMOTE` is set. Restore:
+Nightly at 07:30 UTC `backup.sh` (cron file `/etc/cron.d/forge-backup`):
+
+| What                                  | On this server (`/var/backups/forge`) | Off this server (encrypted, Backblaze B2)        |
+| ------------------------------------- | ------------------------------------- | ------------------------------------------------ |
+| Database dump (`pg_dump -Fc`)         | 7 days                                | every night for 35 days, plus the 1st of each month for 13 months |
+| `.env` + Coolify proxy routes         | 7 days                                | 35 days                                          |
+| Media (`/srv/forge-files`)            | one rolling copy                      | mirror; changed or deleted files kept 30 days    |
+
+Everything is encrypted on this server before it leaves (rclone `crypt`: contents and
+file names), so Backblaze only ever holds unreadable data. B2 deletes only *hide*
+files and the bucket lifecycle rule removes them 30 days later, so nothing on this box
+can wipe the history at once. Every Sunday at 09:15 UTC `restore-test.sh` downloads the
+newest dump, restores it into a throwaway Postgres container (never the live one) and
+checks it. Both jobs ping a heartbeat (see Monitoring), so a missed night, a failed
+copy, a failed restore test or a disk over 85% full sends an alert. Log:
+`/var/log/forge-backup.log`.
+
+### Set up off-server backups (once, about 15 minutes)
+
+1. **Backblaze account.** Sign up at backblaze.com, choose **B2 Cloud Storage**. The
+   first 10 GB are free, then about $7 per TB per month.
+2. **Bucket.** B2 Cloud Storage > Buckets > Create a Bucket. Name: something unique
+   such as `soteriaforge-backups-<random>`. Files in bucket: **Private**. Default
+   encryption: **Enable** (extra layer; ours is already encrypted). Object Lock: off.
+3. **Lifecycle.** On the bucket, Lifecycle Settings > **Keep only the last version of
+   the file** (this removes hidden files after 1 day by default; choose *Use custom
+   lifecycle rules* and set *days till hide → delete* to **30** to keep a month).
+4. **Key.** Application Keys > Add a New Application Key. Name `forge-vps`. Allow
+   access to: **only this bucket**. Type of access: **Read and Write**. Leave the rest.
+   Copy the **keyID** and **applicationKey** (shown once).
+5. **On the server:**
+
+   ```sh
+   cd /opt/soteriaforge
+   deploy/vps/set-secret.sh BACKUP_B2_KEY_ID      # paste keyID
+   deploy/vps/set-secret.sh BACKUP_B2_APP_KEY     # paste applicationKey
+   deploy/vps/backup-setup.sh <bucket-name>
+   deploy/vps/backup.sh                            # first run, watch it finish
+   ```
+
+   `backup-setup.sh` installs rclone, makes the encryption password and salt, checks it
+   can write and read back an encrypted file, installs the cron jobs and prints the two
+   encryption values **once**. Put them, with the B2 keyID, applicationKey and bucket
+   name, in a password manager item called "Forge backup keys". Without them the
+   off-server copy cannot be opened if this server is lost.
+
+### Restore
+
+One bad table or a mistake, on the same server (newest local dump):
 
 ```sh
-docker compose -f deploy/vps/compose.yaml exec -T db pg_restore -U forge -d forge --clean --if-exists < file.dump
+cd /opt/soteriaforge/deploy/vps
+ls -t /var/backups/forge/forge-*.dump | head
+docker compose exec -T db pg_restore -U forge -d forge --clean --if-exists < /var/backups/forge/<file>.dump
 ```
+
+### Restore after losing the server
+
+1. New Ubuntu server, harden it and install Docker + Coolify as before, clone the repo
+   to `/opt/soteriaforge`.
+2. Create `deploy/vps/.env` holding only the five values from the password manager
+   (`BACKUP_B2_KEY_ID`, `BACKUP_B2_APP_KEY`, `BACKUP_B2_BUCKET`,
+   `BACKUP_CRYPT_PASSWORD`, `BACKUP_CRYPT_SALT`), then run `deploy/vps/offsite-fetch.sh`.
+   It downloads the newest dump, settings and media to `/var/restore/forge`.
+3. `tar -xzf /var/restore/forge/config-*.tar.gz -C /` puts back the old `.env` (same
+   secrets and encryption keys) and proxy routes. Copy media back:
+   `rsync -a /var/restore/forge/files/ /srv/forge-files/`.
+4. Start only the database, restore, then deploy:
+
+   ```sh
+   cd /opt/soteriaforge/deploy/vps && docker compose up -d db
+   docker compose exec -T db pg_restore -U forge -d forge --clean --if-exists < /var/restore/forge/forge-*.dump
+   cd ../.. && deploy/vps/deploy.sh
+   ```
+
+5. Point the Bluehost DNS records at the new server's IP and re-run
+   `backup-setup.sh <bucket>` to put the cron jobs back.
+
+## Monitoring and alerts
+
+Two free services, each watching from outside this server so they still alert when
+it is off:
+
+| Service                    | Watches                                                                  | Free tier (Dec 2026)                                      |
+| -------------------------- | ------------------------------------------------------------------------ | --------------------------------------------------------- |
+| Better Stack Uptime        | the sites answering (every 3 minutes) and certificates; heartbeats from backups, the restore test and the jobs loop | 10 monitors, 10 heartbeats, commercial use allowed        |
+| Sentry                     | errors in the API, jobs and all four web apps, with stack traces          | Developer plan: 1 user, 5,000 errors a month              |
+
+### Better Stack (uptime + heartbeats)
+
+Sign up at betterstack.com (Uptime). Install the **Better Stack** phone app and sign
+in so alerts arrive as push notifications as well as email. Create these monitors
+(Monitors > Create monitor, check every 3 minutes, alert by email + push):
+
+| Monitor           | URL                                                    | Alert when                         |
+| ----------------- | ------------------------------------------------------ | ---------------------------------- |
+| Website           | `https://www.<root>`                                   | URL becomes unavailable            |
+| API + database    | `https://api.<root>/healthz`                           | URL doesn't contain keyword `true` |
+| Platform admin    | `https://app.<root>`                                   | URL becomes unavailable            |
+| Learner app       | `https://<first tenant>.<root>`                        | URL becomes unavailable            |
+| Admin app         | `https://<first tenant>.admin.<root>`                  | URL becomes unavailable            |
+| Course content    | `https://content.<root>/healthz`                       | URL doesn't contain keyword `true` |
+| Media files       | `files.<root>` port 443                                | TCP port unreachable               |
+
+Turn on **SSL certificate expiration** (14 days) and **Domain expiration** alerts on the
+Website monitor. Then Heartbeats > Create heartbeat, three times:
+
+| Heartbeat        | Expect a ping every | Grace    | Put its URL in `.env` as |
+| ---------------- | ------------------- | -------- | ------------------------ |
+| Nightly backup   | 1 day               | 3 hours  | `BACKUP_HEARTBEAT_URL`   |
+| Restore test     | 7 days              | 6 hours  | `RESTORE_HEARTBEAT_URL`  |
+| Background jobs  | 5 minutes           | 10 min   | `JOBS_HEARTBEAT_URL`     |
+
+```sh
+deploy/vps/set-secret.sh BACKUP_HEARTBEAT_URL
+deploy/vps/set-secret.sh RESTORE_HEARTBEAT_URL
+deploy/vps/set-secret.sh JOBS_HEARTBEAT_URL
+docker compose -f deploy/vps/compose.yaml up -d jobs   # jobs picks up its URL
+```
+
+The backup scripts call `<url>/fail` on any error, which alerts at once instead of
+waiting for the grace period. Text messages and phone calls need a paid Better Stack
+plan; the push notification from the app does the same job for the beta.
+
+### Sentry (errors)
+
+Sign up at sentry.io (Developer plan, free). Create two projects:
+
+1. **Platform: Django**, name `forge-api`. Copy its DSN, then
+   `deploy/vps/set-secret.sh SENTRY_DSN`. Covers the API, content origin and jobs.
+2. **Platform: Browser JavaScript**, name `forge-web`. Copy its DSN, then
+   `deploy/vps/set-secret.sh FORGE_SENTRY_DSN`. Covers learner, admin, superadmin and
+   storefront (each event is tagged with its app). This DSN is built into the public
+   web bundles, which is how Sentry is designed to work: it can only send errors.
+
+Run `deploy/vps/deploy.sh` so the web apps are rebuilt with the DSN. In each project,
+Alerts > the default *"Alert me on high priority issues"* rule emails you; add the
+Sentry phone app for push. No learner names, emails or tokens are sent
+(`backend/forge/sentry.py` scrubs requests; the browser sink sends no user data).
 
 ## Server hardening (done once)
 

@@ -79,3 +79,25 @@ test('rejects a malformed Sentry DSN', () => {
     /FORGE_SENTRY_DSN/,
   );
 });
+
+test('storefront carries the Sentry DSN and environment name when set', () => {
+  const result = environmentFile('storefront', {
+    FORGE_ROOT_DOMAIN: 'soteriaforge.online',
+    FORGE_SENTRY_DSN: 'https://abc123@o1.ingest.us.sentry.io/456',
+    FORGE_ENVIRONMENT: 'production',
+  });
+  const env = parse(result.contents);
+  assert.equal(env.sentryDsn, 'https://abc123@o1.ingest.us.sentry.io/456');
+  assert.equal(env.name, 'production');
+});
+
+test('storefront rejects a malformed Sentry DSN', () => {
+  assert.throws(
+    () =>
+      environmentFile('storefront', {
+        FORGE_ROOT_DOMAIN: 'soteriaforge.online',
+        FORGE_SENTRY_DSN: 'not-a-dsn',
+      }),
+    /FORGE_SENTRY_DSN/,
+  );
+});
