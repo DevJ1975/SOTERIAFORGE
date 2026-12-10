@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, InjectionToken, inject, input } from '@angular/core';
-import { ASSURANCE_ENV } from '@assurance/auth';
+import { LegalLinksComponent } from './legal-links.component';
 
 /**
  * Optional brand lockup shown above the auth card. Apps that ship the Soteria
@@ -31,6 +31,7 @@ export const AUTH_BRAND_LOGO = new InjectionToken<AuthBrandLogo | null>('AUTH_BR
 @Component({
   selector: 'assurance-auth-shell',
   standalone: true,
+  imports: [LegalLinksComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="auth-shell">
@@ -41,12 +42,7 @@ export const AUTH_BRAND_LOGO = new InjectionToken<AuthBrandLogo | null>('AUTH_BR
         <h1 id="auth-heading" class="auth-shell__title">{{ title() }}</h1>
         <ng-content />
       </div>
-      @if (legalBase; as base) {
-        <nav class="auth-shell__legal" aria-label="Legal">
-          <a [href]="base + '/privacy'">Privacy</a>
-          <a [href]="base + '/terms'">Terms</a>
-        </nav>
-      }
+      <div class="auth-shell__legal"><sf-legal-links /></div>
     </section>
   `,
   styles: [
@@ -86,11 +82,6 @@ export const AUTH_BRAND_LOGO = new InjectionToken<AuthBrandLogo | null>('AUTH_BR
         color: var(--sf-ink, var(--assurance-color-text, #111827));
       }
       .auth-shell__legal {
-        display: flex;
-        gap: var(--sf-space-4, 1rem);
-        font-size: var(--sf-text-sm, 0.875rem);
-      }
-      .auth-shell__legal a {
         color: var(--sf-ink-muted, #4b5563);
       }
       @media (max-width: 30rem) {
@@ -109,11 +100,4 @@ export class AuthShellComponent {
   /** Page heading (rendered as the single <h1>). */
   readonly title = input.required<string>();
   protected readonly logo = inject(AUTH_BRAND_LOGO);
-  /** The public site that hosts the privacy policy and terms (the storefront). */
-  protected readonly legalBase = legalBase(inject(ASSURANCE_ENV, { optional: true })?.rootDomain);
-}
-
-function legalBase(rootDomain: string | undefined): string | null {
-  if (!rootDomain || rootDomain === 'localhost') return null;
-  return `https://${rootDomain}`;
 }

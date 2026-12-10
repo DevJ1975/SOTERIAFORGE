@@ -1,13 +1,13 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { TenantService } from '@assurance/auth';
-import { UserMenuComponent } from '@assurance/auth-ui';
+import { LegalLinksComponent, UserMenuComponent } from '@assurance/auth-ui';
 import { SfIntroSplashComponent } from '@assurance/ui';
 
 @Component({
   selector: 'assurance-admin-root',
   standalone: true,
-  imports: [RouterOutlet, UserMenuComponent, SfIntroSplashComponent],
+  imports: [RouterOutlet, UserMenuComponent, LegalLinksComponent, SfIntroSplashComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sf-intro-splash />
@@ -36,6 +36,7 @@ import { SfIntroSplashComponent } from '@assurance/ui';
           >Made with <span role="img" aria-label="love">❤️</span> in Las Vegas by
           Trainovations</span
         >
+        <sf-legal-links />
       </footer>
     </div>
   `,

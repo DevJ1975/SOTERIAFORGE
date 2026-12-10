@@ -39,5 +39,16 @@ export const appRoutes: Routes = [
     data: { doc: 'terms' },
     loadComponent: () => import('./pages/legal.component').then((m) => m.LegalComponent),
   },
+  {
+    path: 'dpa',
+    data: { doc: 'dpa' },
+    loadComponent: () => import('./pages/legal.component').then((m) => m.LegalComponent),
+  },
+  {
+    path: 'subprocessors',
+    data: { doc: 'subprocessors' },
+    loadComponent: () => import('./pages/legal.component').then((m) => m.LegalComponent),
+  },
+  { path: 'legal', redirectTo: 'terms' },
   { path: '**', redirectTo: '' },
 ];

@@ -116,6 +116,8 @@ import { OtisWidgetComponent } from './components/otis-widget.component';
         >
         <a routerLink="/privacy">Privacy</a>
         <a routerLink="/terms">Terms</a>
+        <a routerLink="/dpa">DPA</a>
+        <a routerLink="/subprocessors">Subprocessors</a>
       </div>
       <p class="site-wrap store-footer__note">
         Photography on this site is AI-generated for Soteria Forge. Product screens are real.

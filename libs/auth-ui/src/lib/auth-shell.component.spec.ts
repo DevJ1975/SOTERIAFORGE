@@ -37,14 +37,19 @@ describe('AuthShellComponent', () => {
     expect(await axe(el)).toHaveNoViolations();
   });
 
-  it('links the privacy policy and terms on the platform site', async () => {
+  it('links the terms, privacy policy, DPA and subprocessors on the platform site', async () => {
     TestBed.configureTestingModule({
       imports: [AuthShellComponent],
       providers: [{ provide: ASSURANCE_ENV, useValue: { rootDomain: 'soteriaforge.com' } }],
     });
     const el = render();
     const links = Array.from(el.querySelectorAll('nav a')).map((a) => a.getAttribute('href'));
-    expect(links).toEqual(['https://soteriaforge.com/privacy', 'https://soteriaforge.com/terms']);
+    expect(links).toEqual([
+      'https://soteriaforge.com/terms',
+      'https://soteriaforge.com/privacy',
+      'https://soteriaforge.com/dpa',
+      'https://soteriaforge.com/subprocessors',
+    ]);
     expect(await axe(el)).toHaveNoViolations();
   });
 
