@@ -31,7 +31,13 @@
       "invalidLink": "This link is invalid or has expired. Request a new one.",
       "passwordsDontMatch": "The passwords don't match.",
       "invalidPin": "Invalid username or PIN. After several wrong tries, sign-in pauses for a while.",
-      "pinPaused": "PIN sign-in is paused for your organization after many wrong PINs. Try again in a few minutes, or ask your supervisor."
+      "pinPaused": "PIN sign-in is paused for your organization after many wrong PINs. Try again in a few minutes, or ask your supervisor.",
+      "ssoRequired": "Your organization signs in with its company account. Use the company sign-in button.",
+      "ssoFailed": "Company sign-in didn't work. Try again, or ask your administrator to check the sign-in settings.",
+      "ssoNotAllowed": "That account isn't from your organization. Sign in with your work account.",
+      "ssoNoAccount": "You don't have a Soteria Forge account yet. Ask your administrator to add you.",
+      "ssoDeactivated": "Your account is switched off. Ask your administrator.",
+      "ssoExpired": "That sign-in took too long. Try again."
     },
     "chooseNewPassword": "Choose a new password",
     "acceptInvite": "Set up your account",
@@ -86,6 +92,12 @@
       "invalidCode": "That code didn't work. Check the latest email or ask for a new code.",
       "chooseTitle": "Which company?",
       "chooseHint": "Your email is used at more than one company. Pick the one you're training for."
+    },
+    "sso": {
+      "or": "or",
+      "continueWith": "Continue with {{name}}",
+      "signingIn": "Signing you in…",
+      "required": "Your organization signs in with its company account."
     }
   },
   "common": {

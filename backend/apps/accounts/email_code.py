@@ -35,12 +35,17 @@ from rest_framework import exceptions, serializers, status
 from rest_framework.response import Response
 
 from apps.audit.models import record
+from apps.identity.policy import sso_required_for
 from apps.tenants import rls
 from apps.tenants.models import Tenant
 
 from . import tokens
 from .auth_views import TokenResponseSerializer, _Public, _tokens_response
-from .emails import send_sign_in_code_email, send_use_password_email
+from .emails import (
+    send_sign_in_code_email,
+    send_use_company_sign_in_email,
+    send_use_password_email,
+)
 from .models import EmailSignInCode, Member, Role
 from .throttles import EmailCodeStartThrottle, EmailCodeVerifyThrottle
 
@@ -120,6 +125,11 @@ class EmailCodeStartView(_Public):
             learners = [m for m in members if m.role in CODE_ROLES]
             if not learners:
                 send_use_password_email(email)
+                return
+            # Organizations that require company sign-in don't get codes either.
+            learners = [m for m in learners if not sso_required_for(m)]
+            if not learners:
+                send_use_company_sign_in_email(email)
                 return
             latest = EmailSignInCode.objects.filter(email=email, used_at__isnull=True).first()
             resend = timedelta(seconds=settings.AUTH_EMAIL_CODE_RESEND_SECONDS)
@@ -203,7 +213,9 @@ class EmailCodeVerifyView(_Public):
         if row is None:
             raise exceptions.AuthenticationFailed(BAD_CODE)
         with rls.bypass(), transaction.atomic():
-            learners = [m for m in _members_for(email) if m.role in CODE_ROLES]
+            learners = [
+                m for m in _members_for(email) if m.role in CODE_ROLES and not sso_required_for(m)
+            ]
             if not learners:
                 EmailSignInCode.objects.filter(pk=row.pk).update(used_at=timezone.now())
                 raise exceptions.AuthenticationFailed(BAD_CODE)
@@ -252,7 +264,7 @@ class EmailCodeChooseView(_Public):
                 .filter(tenant_id=body.validated_data["tenant"].strip(), role__in=CODE_ROLES)
                 .first()
             )
-            if member is None:
+            if member is None or sso_required_for(member):
                 # Checked before the ticket is spent, so a wrong pick can be retried.
                 return Response(
                     {"detail": "That company isn't one of yours."},

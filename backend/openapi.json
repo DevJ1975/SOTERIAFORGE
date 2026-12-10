@@ -1347,6 +1347,124 @@
                 }
             }
         },
+        "/api/auth/sso/{provider_id}/start": {
+            "get": {
+                "operationId": "auth_sso_start_retrieve",
+                "description": "Send the browser to the company's identity provider.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "loginHint",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "origin",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "provider_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "returnUrl",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "tags": [
+                    "auth"
+                ],
+                "security": [
+                    {}
+                ],
+                "responses": {
+                    "302": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/auth/sso/exchange": {
+            "post": {
+                "operationId": "auth_sso_exchange_create",
+                "description": "Trade the one-time hand-off code for a session (or the authenticator step).",
+                "tags": [
+                    "auth"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ExchangeRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ExchangeRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ExchangeRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {}
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LoginResponse"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/auth/sso/providers": {
+            "get": {
+                "operationId": "auth_sso_providers_retrieve",
+                "description": "The company sign-in buttons for the tenant named by `X-Forge-Tenant`.",
+                "tags": [
+                    "auth"
+                ],
+                "security": [
+                    {}
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Providers"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/badges": {
             "get": {
                 "operationId": "badges_list",
@@ -4126,6 +4244,396 @@
                 "responses": {
                     "204": {
                         "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/identity/import": {
+            "post": {
+                "operationId": "identity_import_create",
+                "tags": [
+                    "identity"
+                ],
+                "requestBody": {
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ImportRequestRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ImportRequestRequest"
+                            }
+                        },
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ImportRequestRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ImportResult"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/identity/import/template": {
+            "get": {
+                "operationId": "identity_import_template_retrieve",
+                "tags": [
+                    "identity"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "text/csv": {
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/identity/providers": {
+            "get": {
+                "operationId": "identity_providers_list",
+                "tags": [
+                    "identity"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Provider"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "post": {
+                "operationId": "identity_providers_create",
+                "tags": [
+                    "identity"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ProviderRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ProviderRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ProviderRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Provider"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/identity/providers/{provider_id}": {
+            "put": {
+                "operationId": "identity_providers_update",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "provider_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "identity"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ProviderRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ProviderRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ProviderRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Provider"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "identity_providers_destroy",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "provider_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "identity"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/identity/scim-tokens": {
+            "get": {
+                "operationId": "identity_scim_tokens_list",
+                "tags": [
+                    "identity"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/ScimToken"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "post": {
+                "operationId": "identity_scim_tokens_create",
+                "tags": [
+                    "identity"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ScimTokenRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ScimTokenRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ScimTokenRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ScimToken"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/identity/scim-tokens/{token_id}": {
+            "delete": {
+                "operationId": "identity_scim_tokens_destroy",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "token_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "identity"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/identity/settings": {
+            "get": {
+                "operationId": "identity_settings_retrieve",
+                "tags": [
+                    "identity"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DirectorySettings"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "put": {
+                "operationId": "identity_settings_update",
+                "tags": [
+                    "identity"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DirectorySettingsRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DirectorySettingsRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DirectorySettingsRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DirectorySettings"
+                                }
+                            }
+                        },
+                        "description": ""
                     }
                 }
             }
@@ -10144,11 +10652,35 @@
                     "file"
                 ]
             },
+            "AvatarPresetPresetEnum": {
+                "enum": [
+                    "crew-lead",
+                    "welder",
+                    "lineman",
+                    "forklift-operator",
+                    "safety-lead",
+                    "mechanic",
+                    "electrician",
+                    "hazmat-tech",
+                    "miner",
+                    "ironworker",
+                    "gear-works",
+                    "hazard-sign",
+                    "forklift",
+                    "crane-hook",
+                    "hard-hat",
+                    "wrench-shield",
+                    "high-voltage",
+                    "fire-extinguisher"
+                ],
+                "type": "string",
+                "description": "* `crew-lead` - crew-lead\n* `welder` - welder\n* `lineman` - lineman\n* `forklift-operator` - forklift-operator\n* `safety-lead` - safety-lead\n* `mechanic` - mechanic\n* `electrician` - electrician\n* `hazmat-tech` - hazmat-tech\n* `miner` - miner\n* `ironworker` - ironworker\n* `gear-works` - gear-works\n* `hazard-sign` - hazard-sign\n* `forklift` - forklift\n* `crane-hook` - crane-hook\n* `hard-hat` - hard-hat\n* `wrench-shield` - wrench-shield\n* `high-voltage` - high-voltage\n* `fire-extinguisher` - fire-extinguisher"
+            },
             "AvatarPresetRequest": {
                 "type": "object",
                 "properties": {
                     "preset": {
-                        "$ref": "#/components/schemas/PresetEnum"
+                        "$ref": "#/components/schemas/AvatarPresetPresetEnum"
                     }
                 },
                 "required": [
@@ -12273,6 +12805,67 @@
                     "totalXp"
                 ]
             },
+            "DefaultRoleEnum": {
+                "enum": [
+                    "learner",
+                    "instructor"
+                ],
+                "type": "string",
+                "description": "* `learner` - learner\n* `instructor` - instructor"
+            },
+            "DirectorySettings": {
+                "type": "object",
+                "properties": {
+                    "ssoRequired": {
+                        "type": "boolean"
+                    },
+                    "defaultRole": {
+                        "$ref": "#/components/schemas/DefaultRoleEnum"
+                    },
+                    "scimSendInvites": {
+                        "type": "boolean"
+                    },
+                    "oidcRedirectUri": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "samlAcsUrl": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "scimBaseUrl": {
+                        "type": "string",
+                        "readOnly": true
+                    }
+                },
+                "required": [
+                    "defaultRole",
+                    "oidcRedirectUri",
+                    "samlAcsUrl",
+                    "scimBaseUrl",
+                    "scimSendInvites",
+                    "ssoRequired"
+                ]
+            },
+            "DirectorySettingsRequest": {
+                "type": "object",
+                "properties": {
+                    "ssoRequired": {
+                        "type": "boolean"
+                    },
+                    "defaultRole": {
+                        "$ref": "#/components/schemas/DefaultRoleEnum"
+                    },
+                    "scimSendInvites": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "defaultRole",
+                    "scimSendInvites",
+                    "ssoRequired"
+                ]
+            },
             "DisableRequest": {
                 "type": "object",
                 "properties": {
@@ -12952,6 +13545,31 @@
                 "type": "string",
                 "description": "* `paid` - paid\n* `refunded` - refunded\n* `cancelled` - cancelled"
             },
+            "ExchangeRequest": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                    },
+                    "client": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/ClientEnum"
+                            }
+                        ],
+                        "default": "web"
+                    },
+                    "device": {
+                        "type": "string",
+                        "maxLength": 4096
+                    }
+                },
+                "required": [
+                    "code"
+                ]
+            },
             "FormatEnum": {
                 "enum": [
                     "scorm12",
@@ -13178,6 +13796,121 @@
                 },
                 "required": [
                     "text"
+                ]
+            },
+            "ImportRequestRequest": {
+                "type": "object",
+                "properties": {
+                    "file": {
+                        "type": "string",
+                        "format": "binary"
+                    },
+                    "csv": {
+                        "type": "string",
+                        "maxLength": 2097152
+                    },
+                    "dryRun": {
+                        "type": "boolean",
+                        "default": true
+                    },
+                    "sendInvites": {
+                        "type": "boolean",
+                        "default": false
+                    },
+                    "deactivateMissing": {
+                        "type": "boolean",
+                        "default": false
+                    }
+                }
+            },
+            "ImportResult": {
+                "type": "object",
+                "properties": {
+                    "dryRun": {
+                        "type": "boolean"
+                    },
+                    "created": {
+                        "type": "integer"
+                    },
+                    "updated": {
+                        "type": "integer"
+                    },
+                    "unchanged": {
+                        "type": "integer"
+                    },
+                    "deactivated": {
+                        "type": "integer"
+                    },
+                    "errors": {
+                        "type": "integer"
+                    },
+                    "unknownColumns": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "rows": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ImportRow"
+                        }
+                    }
+                },
+                "required": [
+                    "created",
+                    "deactivated",
+                    "dryRun",
+                    "errors",
+                    "rows",
+                    "unchanged",
+                    "unknownColumns",
+                    "updated"
+                ]
+            },
+            "ImportRow": {
+                "type": "object",
+                "properties": {
+                    "row": {
+                        "type": "integer"
+                    },
+                    "action": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "email": {
+                        "type": "string"
+                    },
+                    "username": {
+                        "type": "string"
+                    },
+                    "errors": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "warnings": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "pin": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "action",
+                    "email",
+                    "errors",
+                    "name",
+                    "pin",
+                    "row",
+                    "username",
+                    "warnings"
                 ]
             },
             "IngestRequest": {
@@ -15689,30 +16422,6 @@
                 "type": "string",
                 "description": "* `pass` - Pass\n* `needs_practice` - Needs practice\n* `not_observed` - Not observed"
             },
-            "PresetEnum": {
-                "enum": [
-                    "crew-lead",
-                    "welder",
-                    "lineman",
-                    "forklift-operator",
-                    "safety-lead",
-                    "mechanic",
-                    "electrician",
-                    "hazmat-tech",
-                    "miner",
-                    "ironworker",
-                    "gear-works",
-                    "hazard-sign",
-                    "forklift",
-                    "crane-hook",
-                    "hard-hat",
-                    "wrench-shield",
-                    "high-voltage",
-                    "fire-extinguisher"
-                ],
-                "type": "string",
-                "description": "* `crew-lead` - crew-lead\n* `welder` - welder\n* `lineman` - lineman\n* `forklift-operator` - forklift-operator\n* `safety-lead` - safety-lead\n* `mechanic` - mechanic\n* `electrician` - electrician\n* `hazmat-tech` - hazmat-tech\n* `miner` - miner\n* `ironworker` - ironworker\n* `gear-works` - gear-works\n* `hazard-sign` - hazard-sign\n* `forklift` - forklift\n* `crane-hook` - crane-hook\n* `hard-hat` - hard-hat\n* `wrench-shield` - wrench-shield\n* `high-voltage` - high-voltage\n* `fire-extinguisher` - fire-extinguisher"
-            },
             "ProfileRequest": {
                 "type": "object",
                 "properties": {
@@ -15858,6 +16567,108 @@
                 "type": "string",
                 "description": "* `course` - Course\n* `webinar` - Webinar"
             },
+            "Provider": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "readOnly": true
+                    },
+                    "name": {
+                        "type": "string",
+                        "maxLength": 80
+                    },
+                    "kind": {
+                        "$ref": "#/components/schemas/ProviderKindEnum"
+                    },
+                    "preset": {
+                        "$ref": "#/components/schemas/ProviderPresetEnum"
+                    },
+                    "enabled": {
+                        "type": "boolean",
+                        "default": true
+                    },
+                    "issuer": {
+                        "type": "string",
+                        "maxLength": 400
+                    },
+                    "clientId": {
+                        "type": "string",
+                        "maxLength": 400
+                    },
+                    "hasClientSecret": {
+                        "type": "boolean",
+                        "readOnly": true
+                    },
+                    "idpEntityId": {
+                        "type": "string",
+                        "maxLength": 400
+                    },
+                    "idpSsoUrl": {
+                        "type": "string",
+                        "maxLength": 400
+                    },
+                    "idpCertificate": {
+                        "type": "string",
+                        "maxLength": 20000
+                    },
+                    "emailDomains": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "maxLength": 253
+                        }
+                    },
+                    "autoCreate": {
+                        "type": "boolean",
+                        "default": true
+                    },
+                    "samlEntityId": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "samlMetadataUrl": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "linkedMembers": {
+                        "type": "integer",
+                        "readOnly": true
+                    }
+                },
+                "required": [
+                    "emailDomains",
+                    "hasClientSecret",
+                    "id",
+                    "kind",
+                    "linkedMembers",
+                    "name",
+                    "preset",
+                    "samlEntityId",
+                    "samlMetadataUrl"
+                ]
+            },
+            "ProviderButton": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "preset": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "id",
+                    "name",
+                    "preset"
+                ]
+            },
             "ProviderEnum": {
                 "enum": [
                     "livekit",
@@ -15865,6 +16676,105 @@
                 ],
                 "type": "string",
                 "description": "* `livekit` - livekit\n* `zoom` - zoom"
+            },
+            "ProviderKindEnum": {
+                "enum": [
+                    "oidc",
+                    "saml"
+                ],
+                "type": "string",
+                "description": "* `oidc` - OpenID Connect\n* `saml` - SAML 2.0"
+            },
+            "ProviderPresetEnum": {
+                "enum": [
+                    "microsoft",
+                    "google",
+                    "okta",
+                    "other"
+                ],
+                "type": "string",
+                "description": "* `microsoft` - Microsoft Entra ID\n* `google` - Google Workspace\n* `okta` - Okta\n* `other` - Other"
+            },
+            "ProviderRequest": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                    },
+                    "kind": {
+                        "$ref": "#/components/schemas/ProviderKindEnum"
+                    },
+                    "preset": {
+                        "$ref": "#/components/schemas/ProviderPresetEnum"
+                    },
+                    "enabled": {
+                        "type": "boolean",
+                        "default": true
+                    },
+                    "issuer": {
+                        "type": "string",
+                        "maxLength": 400
+                    },
+                    "clientId": {
+                        "type": "string",
+                        "maxLength": 400
+                    },
+                    "clientSecret": {
+                        "type": "string",
+                        "writeOnly": true,
+                        "maxLength": 2000
+                    },
+                    "idpEntityId": {
+                        "type": "string",
+                        "maxLength": 400
+                    },
+                    "idpSsoUrl": {
+                        "type": "string",
+                        "maxLength": 400
+                    },
+                    "idpCertificate": {
+                        "type": "string",
+                        "maxLength": 20000
+                    },
+                    "emailDomains": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 253
+                        }
+                    },
+                    "autoCreate": {
+                        "type": "boolean",
+                        "default": true
+                    }
+                },
+                "required": [
+                    "emailDomains",
+                    "kind",
+                    "name",
+                    "preset"
+                ]
+            },
+            "Providers": {
+                "type": "object",
+                "properties": {
+                    "providers": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ProviderButton"
+                        }
+                    },
+                    "required": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "providers",
+                    "required"
+                ]
             },
             "ProvisionRequest": {
                 "type": "object",
@@ -16902,6 +17812,55 @@
                 "required": [
                     "cmi"
                 ]
+            },
+            "ScimToken": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "readOnly": true
+                    },
+                    "label": {
+                        "type": "string",
+                        "maxLength": 80
+                    },
+                    "prefix": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "readOnly": true
+                    },
+                    "lastUsedAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "readOnly": true,
+                        "nullable": true
+                    },
+                    "token": {
+                        "type": "string",
+                        "readOnly": true
+                    }
+                },
+                "required": [
+                    "createdAt",
+                    "id",
+                    "lastUsedAt",
+                    "prefix",
+                    "token"
+                ]
+            },
+            "ScimTokenRequest": {
+                "type": "object",
+                "properties": {
+                    "label": {
+                        "type": "string",
+                        "maxLength": 80
+                    }
+                }
             },
             "ScoreCard": {
                 "type": "object",

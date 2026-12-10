@@ -31,7 +31,13 @@
       "invalidLink": "Este enlace no es válido o ha caducado. Solicita uno nuevo.",
       "passwordsDontMatch": "Las contraseñas no coinciden.",
       "invalidPin": "Usuario o PIN no válidos. Tras varios intentos fallidos, el inicio de sesión se pausa un tiempo.",
-      "pinPaused": "El inicio de sesión con PIN está en pausa en tu organización tras muchos PIN incorrectos. Inténtalo en unos minutos o pregunta a tu supervisor."
+      "pinPaused": "El inicio de sesión con PIN está en pausa en tu organización tras muchos PIN incorrectos. Inténtalo en unos minutos o pregunta a tu supervisor.",
+      "ssoRequired": "Tu organización inicia sesión con su cuenta corporativa. Usa el botón de inicio de sesión de la empresa.",
+      "ssoFailed": "El inicio de sesión corporativo no funcionó. Inténtalo de nuevo o pide a tu administrador que revise la configuración.",
+      "ssoNotAllowed": "Esa cuenta no es de tu organización. Inicia sesión con tu cuenta de trabajo.",
+      "ssoNoAccount": "Todavía no tienes una cuenta de Soteria Forge. Pide a tu administrador que te agregue.",
+      "ssoDeactivated": "Tu cuenta está desactivada. Habla con tu administrador.",
+      "ssoExpired": "El inicio de sesión tardó demasiado. Inténtalo de nuevo."
     },
     "chooseNewPassword": "Elige una nueva contraseña",
     "acceptInvite": "Configura tu cuenta",
@@ -86,6 +92,12 @@
       "invalidCode": "Ese código no funcionó. Revisa el correo más reciente o pide un código nuevo.",
       "chooseTitle": "¿Qué empresa?",
       "chooseHint": "Tu correo se usa en más de una empresa. Elige aquella para la que te estás capacitando."
+    },
+    "sso": {
+      "or": "o",
+      "continueWith": "Continuar con {{name}}",
+      "signingIn": "Iniciando sesión…",
+      "required": "Tu organización inicia sesión con su cuenta corporativa."
     }
   },
   "common": {

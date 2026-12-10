@@ -130,6 +130,60 @@ describe('AuthService', () => {
     expect(auth.isAuthenticated()).toBe(false);
   });
 
+  it('lists company sign-in buttons for the host tenant', async () => {
+    replies = {
+      ...signInReplies(),
+      '/api/auth/sso/providers': {
+        body: { providers: [{ id: 'p1', name: 'Acme', preset: 'microsoft' }], required: true },
+      },
+    };
+    const auth = service();
+    await auth.ready();
+    const options = await auth.ssoProviders();
+    expect(options.providers[0].name).toBe('Acme');
+    expect(options.required).toBe(true);
+    const call = calls.find((c) => c.url.endsWith('/api/auth/sso/providers'))!;
+    expect(call.init?.headers).toMatchObject({ 'X-Forge-Tenant': 'acme' });
+  });
+
+  it('builds the company sign-in start URL and keeps only local return paths', () => {
+    replies = signInReplies();
+    const auth = service();
+    const url = new URL(auth.ssoStartUrl('p1', 'https://acme.soteriaforge.com', '/courses'));
+    expect(url.pathname).toBe('/api/auth/sso/p1/start');
+    expect(url.searchParams.get('origin')).toBe('https://acme.soteriaforge.com');
+    expect(url.searchParams.get('returnUrl')).toBe('/courses');
+    const evil = new URL(auth.ssoStartUrl('p1', 'https://acme.soteriaforge.com', '//evil.test'));
+    expect(evil.searchParams.get('returnUrl')).toBeNull();
+  });
+
+  it('finishes a company sign-in with the one-time code', async () => {
+    replies = {
+      ...signInReplies(),
+      '/api/auth/sso/exchange': { body: { access: 'tok-sso', expiresIn: 900 } },
+    };
+    const auth = service();
+    await auth.ready();
+    expect(await auth.finishSso('code-1')).toBe('signed-in');
+    const call = calls.find((c) => c.url.endsWith('/api/auth/sso/exchange'))!;
+    expect(JSON.parse(call.init?.body as string)).toEqual({ code: 'code-1' });
+    expect(await auth.getAccessToken()).toBe('tok-sso');
+  });
+
+  it('reports an expired company sign-in and a required one', async () => {
+    replies = {
+      ...signInReplies(),
+      '/api/auth/sso/exchange': { status: 401, body: { detail: 'expired' } },
+      '/api/auth/login': { status: 403, body: { detail: 'Use SSO', code: 'sso_required' } },
+    };
+    const auth = service();
+    await auth.ready();
+    await expect(auth.finishSso('old')).rejects.toMatchObject({ code: 'auth/sso-expired' });
+    await expect(auth.signInWithPassword('a@b.co', 'x')).rejects.toMatchObject({
+      code: 'auth/sso-required',
+    });
+  });
+
   it('signs in with a username and PIN, scoped to the host tenant', async () => {
     replies = {
       ...signInReplies(),

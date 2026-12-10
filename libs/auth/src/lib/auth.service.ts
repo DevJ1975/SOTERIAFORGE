@@ -78,6 +78,33 @@ interface MfaChallengeResponse {
 /** `signInWithPassword` either finishes or needs a code (`verifyMfaCode`). */
 export type SignInResult = 'signed-in' | 'mfa-required';
 
+/** A company sign-in button (`GET /api/auth/sso/providers`). */
+export interface SsoProvider {
+  id: string;
+  name: string;
+  preset: 'microsoft' | 'google' | 'okta' | 'other';
+}
+
+/** The tenant's company sign-in options; `required` means passwords are off for most members. */
+export interface SsoOptions {
+  providers: SsoProvider[];
+  required: boolean;
+}
+
+/** `?sso_error=` codes the API sends back to `/login` after a failed company sign-in. */
+const SSO_ERRORS: Record<string, string> = {
+  not_allowed: 'auth/sso-not-allowed',
+  no_account: 'auth/sso-no-account',
+  deactivated: 'auth/sso-deactivated',
+  unavailable: 'auth/sso-failed',
+  failed: 'auth/sso-failed',
+};
+
+/** The `AuthError` for a `?sso_error=` code on the sign-in page. */
+export function ssoError(code: string): AuthError {
+  return new AuthError(SSO_ERRORS[code] ?? 'auth/sso-failed', code);
+}
+
 /** Pause before retrying a refresh another tab beat us to (API answers 409). */
 const REFRESH_RETRY_MS = 250;
 
@@ -171,6 +198,55 @@ export class AuthService {
       ...this.knownDevice(),
     });
     if (!res.ok) throw await this.failure(res, 'auth/invalid-credential');
+    const body = (await res.json()) as TokenResponse | MfaChallengeResponse;
+    if ('mfaRequired' in body && body.mfaRequired) {
+      this.mfaChallenge = body.challenge;
+      return 'mfa-required';
+    }
+    await this.finishSignIn(body as TokenResponse);
+    return 'signed-in';
+  }
+
+  /**
+   * Company sign-in buttons for this tenant (Microsoft, Google, Okta...). Empty when the
+   * tenant has none, the API is unreachable, or there is no tenant (e.g. the app).
+   */
+  async ssoProviders(): Promise<SsoOptions> {
+    const none: SsoOptions = { providers: [], required: false };
+    const tenantId = this.tenant.tenantId();
+    if (!tenantId || !this.env.apiBaseUrl || !this.isBrowser || this.vault) return none;
+    try {
+      const res = await fetch(forgeApiUrl(this.env.apiBaseUrl, '/api/auth/sso/providers'), {
+        headers: { 'X-Forge-Tenant': tenantId },
+      });
+      return res.ok ? ((await res.json()) as SsoOptions) : none;
+    } catch {
+      return none;
+    }
+  }
+
+  /**
+   * Where a company sign-in button goes: the API redirects on to the provider, which
+   * sends the browser back to this app's `/login?sso=<one-time code>`.
+   */
+  ssoStartUrl(providerId: string, origin: string, returnUrl?: string | null): string {
+    const params = new URLSearchParams({ origin });
+    if (returnUrl && returnUrl.startsWith('/') && !returnUrl.startsWith('//')) {
+      params.set('returnUrl', returnUrl);
+    }
+    return forgeApiUrl(
+      this.env.apiBaseUrl ?? '',
+      `/api/auth/sso/${encodeURIComponent(providerId)}/start?${params.toString()}`,
+    );
+  }
+
+  /** Finish a company sign-in with the one-time code the API put on `/login?sso=`. */
+  async finishSso(code: string): Promise<SignInResult> {
+    const res = await this.call('/api/auth/sso/exchange', { code, ...this.knownDevice() });
+    if (!res.ok) {
+      const err = await this.failure(res, 'auth/sso-failed');
+      throw err.status === 401 ? new AuthError('auth/sso-expired', err.message, 401) : err;
+    }
     const body = (await res.json()) as TokenResponse | MfaChallengeResponse;
     if ('mfaRequired' in body && body.mfaRequired) {
       this.mfaChallenge = body.challenge;
@@ -531,7 +607,10 @@ export class AuthService {
   private async failure(res: Response, fallback: string): Promise<AuthError> {
     if (res.status === 429)
       return new AuthError('auth/too-many-requests', 'Too many attempts.', 429);
-    const body = (await res.json().catch(() => ({}))) as { detail?: string };
+    const body = (await res.json().catch(() => ({}))) as { detail?: string; code?: string };
+    if (body.code === 'sso_required') {
+      return new AuthError('auth/sso-required', body.detail ?? 'sso_required', res.status);
+    }
     const code = res.status === 401 ? 'auth/invalid-credential' : fallback;
     return new AuthError(code, body.detail ?? code, res.status);
   }

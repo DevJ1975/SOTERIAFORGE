@@ -248,3 +248,36 @@ def members_holding(position) -> list[Member]:
 def sync_position(position, *, actor: Member | None = None) -> None:
     for member in members_holding(position):
         sync_member(member, actor=actor)
+
+
+def set_positions(
+    tenant, member: Member, wanted: dict, *, actor: Member | None, today: date
+) -> None:
+    """Make `member` hold exactly the positions in `wanted` ({position id: start date}).
+
+    Positions no longer wanted end today (history stays; a future start is dropped).
+    The caller checked the positions belong to `tenant`, and runs `sync_member` after.
+    """
+    current = {
+        pa.position_id: pa
+        for pa in PositionAssignment.objects.filter(member=member).exclude(ends_on__lte=today)
+    }
+    for position_id, pa in current.items():
+        if position_id not in wanted:
+            if pa.starts_on > today:
+                pa.delete()
+            else:
+                pa.ends_on = today
+                pa.save(update_fields=["ends_on"])
+        elif pa.starts_on != wanted[position_id]:
+            pa.starts_on = wanted[position_id]
+            pa.save(update_fields=["starts_on"])
+    for position_id, starts_on in wanted.items():
+        if position_id not in current:
+            PositionAssignment.objects.create(
+                tenant=tenant,
+                member=member,
+                position_id=position_id,
+                starts_on=starts_on,
+                assigned_by=actor,
+            )

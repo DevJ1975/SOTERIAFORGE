@@ -24,7 +24,13 @@
       "network": "Network error. Check your connection and try again.",
       "generic": "Something went wrong. Please try again.",
       "invalidLink": "This link is invalid or has expired. Request a new one.",
-      "passwordsDontMatch": "The passwords don't match."
+      "passwordsDontMatch": "The passwords don't match.",
+      "ssoRequired": "Your organization signs in with its company account. Use the company sign-in button.",
+      "ssoFailed": "Company sign-in didn't work. Try again, or ask your administrator to check the sign-in settings.",
+      "ssoNotAllowed": "That account isn't from your organization. Sign in with your work account.",
+      "ssoNoAccount": "You don't have a Soteria Forge account yet. Ask your administrator to add you.",
+      "ssoDeactivated": "Your account is switched off. Ask your administrator.",
+      "ssoExpired": "That sign-in took too long. Try again."
     },
     "chooseNewPassword": "Choose a new password",
     "acceptInvite": "Set up your account",
@@ -64,7 +70,14 @@
       "sessions": "Sessions"
     },
     "security": "Security",
-    "idleSignedOut": "You were signed out after 30 minutes without activity."
+    "idleSignedOut": "You were signed out after 30 minutes without activity.",
+    "sso": {
+      "or": "or",
+      "continueWith": "Continue with {{name}}",
+      "signingIn": "Signing you in…",
+      "required": "Your organization signs in with its company account."
+    },
+    "signInWith": "Sign in with"
   },
   "common": {
     "signIn": "Sign in",

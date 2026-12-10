@@ -144,6 +144,12 @@ export class AdminDashboardComponent {
       link: '/members',
     },
     {
+      title: 'Sign-in & HR import',
+      description:
+        'Company sign-in with Microsoft, Google or Okta, automatic sync from your directory, and employee CSV import.',
+      link: '/sign-in',
+    },
+    {
       title: 'Courses',
       description: 'Create and assign courses to learners (Phase 1+).',
       link: '/courses',

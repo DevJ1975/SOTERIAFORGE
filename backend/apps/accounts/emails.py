@@ -73,3 +73,21 @@ def send_use_password_email(email: str) -> None:
         [email],
         fail_silently=False,
     )
+
+
+def send_use_company_sign_in_email(email: str) -> None:
+    """Sent instead of a code when the organization requires its company sign-in."""
+    body = (
+        "Someone asked for a Soteria Forge sign-in code for this email.\n\n"
+        "Your organization signs in to Soteria Forge with its company account "
+        "(Microsoft, Google or similar). Open your organization's Soteria Forge page "
+        "and choose the company sign-in button.\n\n"
+        "If you didn't ask for this, you can ignore this email.\n"
+    )
+    send_mail(
+        "Sign in to Soteria Forge with your company account",
+        body,
+        settings.DEFAULT_FROM_EMAIL,
+        [email],
+        fail_silently=False,
+    )

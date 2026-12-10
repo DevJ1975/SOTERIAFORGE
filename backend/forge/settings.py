@@ -71,6 +71,7 @@ INSTALLED_APPS = [
     "apps.programs",
     "apps.workforce",
     "apps.crm",
+    "apps.identity",
     # Before oauth2_provider so its templates (consent page) override the toolkit's.
     "apps.mcp",
     "oauth2_provider",
@@ -197,6 +198,8 @@ REST_FRAMEWORK = {
         "tenant_lookup": os.environ.get("FORGE_TENANT_LOOKUP_RATE", "10/min"),
         "email_code_start": os.environ.get("FORGE_EMAIL_CODE_START_RATE", "10/hour"),
         "email_code_verify": os.environ.get("FORGE_EMAIL_CODE_VERIFY_RATE", "30/min"),
+        "sso_start": os.environ.get("FORGE_SSO_START_RATE", "30/min"),
+        "sso_exchange": os.environ.get("FORGE_SSO_EXCHANGE_RATE", "30/min"),
     },
     # Proxies in front of the API that append to X-Forwarded-For (Railway's edge: 1).
     # The client is the address that many hops back; a client-sent header can't spoof it.

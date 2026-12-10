@@ -27,6 +27,18 @@ export function authErrorMessageKey(err: unknown): string {
       return 'auth.emailCode.invalidCode';
     case 'auth/invalid-action-code':
       return 'auth.errors.invalidLink';
+    case 'auth/sso-required':
+      return 'auth.errors.ssoRequired';
+    case 'auth/sso-failed':
+      return 'auth.errors.ssoFailed';
+    case 'auth/sso-not-allowed':
+      return 'auth.errors.ssoNotAllowed';
+    case 'auth/sso-no-account':
+      return 'auth.errors.ssoNoAccount';
+    case 'auth/sso-deactivated':
+      return 'auth.errors.ssoDeactivated';
+    case 'auth/sso-expired':
+      return 'auth.errors.ssoExpired';
     default:
       return 'auth.errors.generic';
   }

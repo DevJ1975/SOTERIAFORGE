@@ -20,6 +20,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from apps.audit.models import record
+from apps.identity.policy import SSO_REQUIRED_MESSAGE, SsoRequired, sso_required_for
 from apps.tenants import rls
 from apps.tenants.models import Tenant
 
@@ -180,6 +181,10 @@ def verify_password(
         if not correct or member.status == Member.Status.DEACTIVATED:
             guard.note_failure(member, guard.PASSWORD, known, now)
             return None, 0.0
+        if sso_required_for(member):
+            # Right password, but this organization signs in with its company account.
+            # Checked only after the password, so it reveals nothing to a guesser.
+            raise SsoRequired
         fields = guard.reset_fields(member, guard.PASSWORD)
         if member.status == Member.Status.INVITED:
             member.status = Member.Status.ACTIVE
@@ -281,12 +286,18 @@ class LoginView(_Public):
         body.is_valid(raise_exception=True)
         data = body.validated_data
         tenant_id = (data.get("tenant") or request.META.get(TENANT_HEADER, "")).strip()
-        member, _locked = verify_password(
-            data["email"],
-            tenant_id,
-            data["password"],
-            tokens.read_device(_device(request, data)),
-        )
+        try:
+            member, _locked = verify_password(
+                data["email"],
+                tenant_id,
+                data["password"],
+                tokens.read_device(_device(request, data)),
+            )
+        except SsoRequired:
+            return Response(
+                {"detail": SSO_REQUIRED_MESSAGE, "code": "sso_required"},
+                status=status.HTTP_403_FORBIDDEN,
+            )
         # Locked or wrong: one answer, so a lock doesn't confirm the account exists.
         if member is None:
             raise exceptions.AuthenticationFailed(BAD_LOGIN)
