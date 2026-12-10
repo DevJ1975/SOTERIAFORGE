@@ -152,4 +152,11 @@ pub struct Certificate {
     /// Optional line at the foot of the page, e.g. a verification address.
     #[serde(default)]
     pub verify: Option<String>,
+    /// Already formatted end of validity, e.g. "05 December 2028". Shown in the footer
+    /// in place of "Issued by" (the issuer is already at the top of the page).
+    #[serde(default)]
+    pub expires_on: Option<String>,
+    /// A URL drawn as a QR code at the bottom right: the public verification page.
+    #[serde(default)]
+    pub qr: Option<String>,
 }

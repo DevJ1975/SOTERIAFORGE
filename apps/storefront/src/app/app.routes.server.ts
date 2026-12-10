@@ -1,8 +1,14 @@
 import { RenderMode, type ServerRoute } from '@angular/ssr';
 import { HELP_ARTICLES } from './core/help-articles';
 
-/** Every public page is prerendered, help articles included (one page per article and language). */
+/**
+ * How each page is served. Every public page is prerendered at build time, help
+ * articles included (one page per article and language), except a certificate
+ * check: its code is in the URL (from the certificate's QR code), so the page
+ * renders in the browser and asks the API there.
+ */
 export const serverRoutes: ServerRoute[] = [
+  { path: 'verify/:code', renderMode: RenderMode.Client },
   {
     path: 'support/help/es/:slug',
     renderMode: RenderMode.Prerender,

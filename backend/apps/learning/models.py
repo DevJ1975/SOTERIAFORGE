@@ -36,6 +36,9 @@ class Course(models.Model):
     tags = models.JSONField(default=list, blank=True)
     # Author opt-in (MO-07): learners may download cacheable content for offline use.
     available_offline = models.BooleanField(default=False)
+    # How long a completion certificate stays current, e.g. 36 for a three-year forklift
+    # certification. Blank: certificates never expire. See apps/learning/certificates.py.
+    valid_for_months = models.PositiveSmallIntegerField(null=True, blank=True)
     # Provenance (apps/library/packs.py): the content pack entry this course came from,
     # kept on library copies so a tenant can see when the library has a newer version.
     content_key = models.CharField(max_length=200, blank=True, default="", db_index=True)
@@ -191,6 +194,48 @@ class CompletionRecord(models.Model):
 
     def __str__(self) -> str:
         return f"{self.enrollment_id} cycle {self.cycle}"
+
+
+class IssuedCertificate(models.Model):
+    """A Certificate of Completion as issued: one per finished pass (enrollment cycle).
+
+    `code` is printed on the certificate and in its QR code; anyone with it can check the
+    certificate on the public verification page (apps/learning/certificates.py). The
+    name, course and dates are kept as issued, so a later rename doesn't change what a
+    printed certificate is checked against.
+    """
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    tenant = models.ForeignKey("tenants.Tenant", on_delete=models.PROTECT)
+    enrollment = models.ForeignKey(
+        Enrollment, on_delete=models.PROTECT, related_name="certificates"
+    )
+    cycle = models.PositiveSmallIntegerField()
+    # 12 characters from an unambiguous alphabet, shown as XXXX-XXXX-XXXX.
+    code = models.CharField(max_length=12, unique=True)
+    recipient = models.CharField(max_length=300)
+    course_title = models.CharField(max_length=300)
+    completed_at = models.DateTimeField()
+    # Null: never expires.
+    expires_on = models.DateField(null=True, blank=True, db_index=True)
+    revoked_at = models.DateTimeField(null=True, blank=True)
+    revoked_reason = models.CharField(max_length=300, blank=True, default="")
+    # The smallest reminder threshold (days before expiry) already sent; 0 = the
+    # "expired" notice. Null: none yet. See apps/learning/expiry.py.
+    reminded_days = models.SmallIntegerField(null=True, blank=True)
+    issued_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-completed_at"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["enrollment", "cycle"], name="issued_certificate_cycle_unique"
+            ),
+        ]
+        indexes = [models.Index(fields=["tenant", "expires_on"])]
+
+    def __str__(self) -> str:
+        return f"{self.code} ({self.course_title})"
 
 
 class LessonProgress(models.Model):

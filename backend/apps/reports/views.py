@@ -9,12 +9,16 @@ from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import serializers
 from rest_framework.exceptions import PermissionDenied, ValidationError
+from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
+from rest_framework.throttling import AnonRateThrottle
 from rest_framework.views import APIView
 
 from apps.accounts.models import Member, Role
 from apps.accounts.permissions import TENANT_STAFF, HasTenantRole, IsActiveMember
 from apps.audit.models import record
+from apps.learning import certificates as issued_certificates
+from apps.learning import expiry
 from apps.learning.access import acting_tenant
 from apps.learning.models import Enrollment
 from apps.tenants import rls
@@ -641,3 +645,100 @@ class CertificateBatchView(APIView):
             courseId=course_id or "",
         )
         return _pdf(body, certificates.filename(tenant, rows))
+
+
+# --- certificate checks and expiry ------------------------------------------------
+class PublicVerifyThrottle(AnonRateThrottle):
+    scope = "public_verify"
+
+
+class CertificateCheckSerializer(serializers.Serializer):
+    status = serializers.ChoiceField(choices=["current", "expired", "revoked", "renewed"])
+    code = serializers.CharField()
+    recipient = serializers.CharField()
+    course = serializers.CharField()
+    issuer = serializers.CharField()
+    completedOn = serializers.DateField()
+    expiresOn = serializers.DateField(allow_null=True)
+    renewedUntil = serializers.DateField(allow_null=True)
+
+
+class PublicCertificateCheckView(APIView):
+    """Anyone with a certificate's code (from its QR code) can see whether it is real and
+    current: the learner's name, the course, the issuer and the dates. Nothing else."""
+
+    authentication_classes = []
+    permission_classes = [AllowAny]
+    throttle_classes = [PublicVerifyThrottle]
+
+    @extend_schema(operation_id="public_certificate_check", responses=CertificateCheckSerializer)
+    def get(self, request, code):
+        found = issued_certificates.check(code)
+        if found is None:
+            raise Http404
+        cert = found.certificate
+        response = Response(
+            {
+                "status": found.status,
+                "code": issued_certificates.display_code(cert.code),
+                "recipient": cert.recipient,
+                "course": cert.course_title,
+                "issuer": found.issuer,
+                "completedOn": timezone.localtime(cert.completed_at).date(),
+                "expiresOn": cert.expires_on,
+                "renewedUntil": found.renewed_until,
+            }
+        )
+        response["Cache-Control"] = "no-store"
+        response["X-Robots-Tag"] = "noindex"
+        return response
+
+
+class ExpiringCertificateSerializer(serializers.Serializer):
+    code = serializers.CharField()
+    enrollmentId = serializers.UUIDField()
+    memberId = serializers.UUIDField()
+    recipient = serializers.CharField()
+    course = serializers.CharField()
+    completedOn = serializers.DateField()
+    expiresOn = serializers.DateField()
+    daysLeft = serializers.IntegerField()
+    verifyUrl = serializers.CharField()
+
+
+class ExpiringCertificatesView(APIView):
+    """Certificates expiring within `days` (default 90, max 730) or already expired."""
+
+    permission_classes = [IsActiveMember, HasTenantRole]
+    tenant_roles = TENANT_STAFF
+
+    @extend_schema(
+        operation_id="reports_certificates_expiring",
+        parameters=[OpenApiParameter("days", OpenApiTypes.INT, required=False)],
+        responses=ExpiringCertificateSerializer(many=True),
+    )
+    def get(self, request):
+        tenant = acting_tenant(request)
+        try:
+            days = int(request.query_params.get("days", 90))
+        except ValueError:
+            raise ValidationError({"days": "A whole number of days."}) from None
+        days = max(0, min(days, 730))
+        today = timezone.localdate()
+        rows = expiry.expiring(tenant, today, days)
+        return Response(
+            [
+                {
+                    "code": issued_certificates.display_code(c.code),
+                    "enrollmentId": c.enrollment_id,
+                    "memberId": c.enrollment.member_id,
+                    "recipient": c.recipient,
+                    "course": c.course_title,
+                    "completedOn": timezone.localtime(c.completed_at).date(),
+                    "expiresOn": c.expires_on,
+                    "daysLeft": (c.expires_on - today).days,
+                    "verifyUrl": issued_certificates.verify_url(c.code),
+                }
+                for c in rows
+            ]
+        )

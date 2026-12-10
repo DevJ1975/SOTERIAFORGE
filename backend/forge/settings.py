@@ -192,6 +192,7 @@ REST_FRAMEWORK = {
         "public_sign_up": os.environ.get("FORGE_PUBLIC_SIGN_UP_RATE", "10/hour"),
         "public_lead": os.environ.get("FORGE_PUBLIC_LEAD_RATE", "10/hour"),
         "public_otis": os.environ.get("FORGE_PUBLIC_OTIS_RATE", "40/hour"),
+        "public_verify": os.environ.get("FORGE_PUBLIC_VERIFY_RATE", "60/hour"),
         "password_login": os.environ.get("FORGE_PASSWORD_LOGIN_RATE", "30/min"),
         "password_reset": os.environ.get("FORGE_PASSWORD_RESET_RATE", "10/hour"),
         "mfa_verify": os.environ.get("FORGE_MFA_VERIFY_RATE", "30/min"),
@@ -402,6 +403,19 @@ EMAIL_LIMIT_PAUSE_MINUTES = int(os.environ.get("FORGE_EMAIL_LIMIT_PAUSE_MINUTES"
 EMAIL_LOG_RETENTION_DAYS = int(os.environ.get("FORGE_EMAIL_LOG_RETENTION_DAYS", "90"))
 # Email learners their Certificate of Completion (PDF attached) when they finish a course.
 EMAIL_CERTIFICATES = env_bool("FORGE_EMAIL_CERTIFICATES", True)
+# Public page a certificate's QR code opens (the storefront's /verify/<code> page).
+CERTIFICATE_VERIFY_URL = os.environ.get(
+    "FORGE_CERTIFICATE_VERIFY_URL", f"https://{ROOT_DOMAIN}/verify"
+).rstrip("/")
+# Days before a certificate expires that the learner and tenant admins are reminded.
+CERTIFICATE_REMIND_DAYS = sorted(
+    {
+        int(d)
+        for d in os.environ.get("FORGE_CERTIFICATE_REMIND_DAYS", "90,60,30").split(",")
+        if d.strip().isdigit() and int(d) > 0
+    },
+    reverse=True,
+)
 # Bounce notices are read from the sending mailbox over IMAP (empty host = off).
 EMAIL_BOUNCE_IMAP_HOST = os.environ.get("EMAIL_BOUNCE_IMAP_HOST", "")
 EMAIL_BOUNCE_IMAP_PORT = int(os.environ.get("EMAIL_BOUNCE_IMAP_PORT", "993"))

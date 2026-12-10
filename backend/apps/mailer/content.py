@@ -160,18 +160,82 @@ def pin_paused(name: str, failures: int, minutes: int) -> Content:
     )
 
 
-def certificate(name: str, course: str, completed_on: str, link: str) -> Content:
+def certificate(
+    name: str,
+    course: str,
+    completed_on: str,
+    link: str,
+    *,
+    expires_on: str = "",
+    code: str = "",
+    verify_link: str = "",
+) -> Content:
+    paragraphs = [
+        f'Well done. You finished "{course}" on {completed_on}.',
+        "Your Certificate of Completion is attached as a PDF. Keep it for your "
+        "records or show it to your supervisor.",
+    ]
+    if expires_on:
+        paragraphs.append(
+            f"It is valid until {expires_on}. We'll remind you before then so you can "
+            "take the refresher in time."
+        )
+    fine_print = ()
+    if code and verify_link:
+        fine_print = (
+            f"Anyone can check your certificate is real and current by scanning its QR "
+            f"code or entering code {code} at {verify_link}",
+        )
     return Content(
         subject=f"Your certificate: {course}",
         heading="Course complete",
         greeting_name=name,
-        paragraphs=(
-            f'Well done. You finished "{course}" on {completed_on}.',
-            "Your Certificate of Completion is attached as a PDF. Keep it for your "
-            "records or show it to your supervisor.",
-        ),
+        paragraphs=tuple(paragraphs),
         action=Action("Open Soteria Forge", link),
+        fine_print=fine_print,
         preheader=f"Your Certificate of Completion for {course} is attached.",
+    )
+
+
+def certificate_expiring(name: str, course: str, expires_on: str, days: int, link: str) -> Content:
+    if days <= 0:
+        subject = f"Your certificate has expired: {course}"
+        line = (
+            f'Your certificate for "{course}" expired on {expires_on}. Take the refresher '
+            "to be certified again, and check with your supervisor before doing that work."
+        )
+    else:
+        subject = f"Your certificate expires in {days} days: {course}"
+        line = (
+            f'Your certificate for "{course}" is valid until {expires_on}. Plan your '
+            "refresher now so you stay certified."
+        )
+    return Content(
+        subject=subject,
+        heading="Certificate expired" if days <= 0 else "Certificate expiring soon",
+        greeting_name=name,
+        paragraphs=(line,),
+        action=Action("Open Soteria Forge", link),
+        preheader=line[:120],
+    )
+
+
+def certificate_expiry_digest(name: str, items: list[str], link: str) -> Content:
+    count = len(items)
+    return Content(
+        subject=f"Certifications expiring soon ({count})",
+        heading="Certifications expiring soon",
+        greeting_name=name,
+        paragraphs=(
+            f"{count} certification(s) in your organization reached a reminder point today:",
+        ),
+        items=tuple(items),
+        action=Action("See expiring certifications", link),
+        fine_print=(
+            "Learners with an email address were reminded too. Assign the refresher "
+            "course so they can renew in time.",
+        ),
+        preheader=f"{count} certification(s) expire soon or have expired.",
     )
 
 

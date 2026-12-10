@@ -29,7 +29,7 @@ export interface NewCourseInput {
 
 /** Editable course fields. Status changes go through {@link AuthoringApi.setCourseStatus}. */
 export type CourseUpdate = Partial<
-  Pick<ApiCourse, 'title' | 'description' | 'tags' | 'availableOffline'>
+  Pick<ApiCourse, 'title' | 'description' | 'tags' | 'availableOffline' | 'validForMonths'>
 >;
 
 export interface ApiModule {

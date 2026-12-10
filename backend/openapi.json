@@ -6647,6 +6647,40 @@
                 }
             }
         },
+        "/api/public/certificates/{code}": {
+            "get": {
+                "operationId": "public_certificate_check",
+                "description": "Anyone with a certificate's code (from its QR code) can see whether it is real and\ncurrent: the learner's name, the course, the issuer and the dates. Nothing else.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "code",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "public"
+                ],
+                "security": [
+                    {}
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CertificateCheck"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/public/leads": {
             "post": {
                 "operationId": "public_leads_create",
@@ -7181,6 +7215,44 @@
                                 "schema": {
                                     "type": "string",
                                     "format": "binary"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/reports/certificates/expiring": {
+            "get": {
+                "operationId": "reports_certificates_expiring",
+                "description": "Certificates expiring within `days` (default 90, max 730) or already expired.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "days",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "tags": [
+                    "reports"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/ExpiringCertificate"
+                                    }
                                 }
                             }
                         },
@@ -10624,6 +10696,60 @@
                     }
                 }
             },
+            "CertificateCheck": {
+                "type": "object",
+                "properties": {
+                    "status": {
+                        "$ref": "#/components/schemas/CertificateCheckStatusEnum"
+                    },
+                    "code": {
+                        "type": "string"
+                    },
+                    "recipient": {
+                        "type": "string"
+                    },
+                    "course": {
+                        "type": "string"
+                    },
+                    "issuer": {
+                        "type": "string"
+                    },
+                    "completedOn": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "expiresOn": {
+                        "type": "string",
+                        "format": "date",
+                        "nullable": true
+                    },
+                    "renewedUntil": {
+                        "type": "string",
+                        "format": "date",
+                        "nullable": true
+                    }
+                },
+                "required": [
+                    "code",
+                    "completedOn",
+                    "course",
+                    "expiresOn",
+                    "issuer",
+                    "recipient",
+                    "renewedUntil",
+                    "status"
+                ]
+            },
+            "CertificateCheckStatusEnum": {
+                "enum": [
+                    "current",
+                    "expired",
+                    "revoked",
+                    "renewed"
+                ],
+                "type": "string",
+                "description": "* `current` - current\n* `expired` - expired\n* `revoked` - revoked\n* `renewed` - renewed"
+            },
             "CheckAnswerRequest": {
                 "type": "object",
                 "description": "One knowledge-check answer: `{questionId, selectedOptionIds | text | order}`.",
@@ -12159,6 +12285,12 @@
                     "availableOffline": {
                         "type": "boolean"
                     },
+                    "validForMonths": {
+                        "type": "integer",
+                        "maximum": 120,
+                        "minimum": 1,
+                        "nullable": true
+                    },
                     "createdAt": {
                         "type": "string",
                         "format": "date-time",
@@ -12181,7 +12313,8 @@
                     "summary",
                     "tags",
                     "title",
-                    "updatedAt"
+                    "updatedAt",
+                    "validForMonths"
                 ]
             },
             "CourseOffline": {
@@ -12353,6 +12486,12 @@
                     "availableOffline": {
                         "type": "boolean"
                     },
+                    "validForMonths": {
+                        "type": "integer",
+                        "maximum": 120,
+                        "minimum": 1,
+                        "nullable": true
+                    },
                     "createdAt": {
                         "type": "string",
                         "format": "date-time",
@@ -12391,7 +12530,8 @@
                     "summary",
                     "tags",
                     "title",
-                    "updatedAt"
+                    "updatedAt",
+                    "validForMonths"
                 ]
             },
             "CourseRef": {
@@ -12444,6 +12584,12 @@
                     },
                     "availableOffline": {
                         "type": "boolean"
+                    },
+                    "validForMonths": {
+                        "type": "integer",
+                        "maximum": 120,
+                        "minimum": 1,
+                        "nullable": true
                     }
                 },
                 "required": [
@@ -13315,6 +13461,53 @@
                 ],
                 "type": "string",
                 "description": "* `paid` - paid\n* `refunded` - refunded\n* `cancelled` - cancelled"
+            },
+            "ExpiringCertificate": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string"
+                    },
+                    "enrollmentId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "memberId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "recipient": {
+                        "type": "string"
+                    },
+                    "course": {
+                        "type": "string"
+                    },
+                    "completedOn": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "expiresOn": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "daysLeft": {
+                        "type": "integer"
+                    },
+                    "verifyUrl": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "code",
+                    "completedOn",
+                    "course",
+                    "daysLeft",
+                    "enrollmentId",
+                    "expiresOn",
+                    "memberId",
+                    "recipient",
+                    "verifyUrl"
+                ]
             },
             "FormatEnum": {
                 "enum": [
@@ -15537,6 +15730,12 @@
                     },
                     "availableOffline": {
                         "type": "boolean"
+                    },
+                    "validForMonths": {
+                        "type": "integer",
+                        "maximum": 120,
+                        "minimum": 1,
+                        "nullable": true
                     }
                 }
             },
