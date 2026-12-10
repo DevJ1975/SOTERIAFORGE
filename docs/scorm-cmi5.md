@@ -133,19 +133,55 @@ No live Railway resources are created by this implementation.
    testing. Admin configuration flags indicate values are present, **not** that
    connectivity or compatibility has been proven.
 
+## Your own LRS (tenant admins)
+
+A tenant admin can send the organization's training records to the company's own
+Learning Record Store: admin console → **Send records to your LMS (xAPI)** (`/lrs`,
+API `GET/PUT/DELETE /api/standards/lrs`, `POST /api/standards/lrs/check`,
+`POST /api/standards/lrs/retry`). They enter the LRS's xAPI base URL and the key and
+secret it issued (HTTP Basic, as SCORM Cloud, Watershed, Veracity, Learning Locker
+and Yet Analytics hand out).
+
+- **Recording follows the connection.** While a tenant has an enabled connection its
+  events are queued even with `XAPI_RECORDING_ENABLED` off. Only events from then on
+  are sent; there is no backfill of earlier history.
+- **Delivery.** `forward_xapi` sends a tenant's statements to its own LRS when it has
+  one, and every other tenant's to the platform `XAPI_LRS_ENDPOINT`. It no longer
+  fails when there is no platform LRS but some tenant has its own.
+- **Secret.** Stored Fernet-encrypted (`FORGE_FIELD_ENCRYPTION_KEY`, as for MFA) and
+  never returned. Changing the address needs the secret typed again, so a stored
+  secret can't be pointed at another host.
+- **Address checks (SSRF).** https only, a host name (not an IP), no credentials,
+  query or fragment. Every address the name resolves to must be public, and the
+  connection goes to that checked address with TLS/SNI and `Host` still using the
+  name. Redirects are refused and response bodies are never read (`apps/standards/lrs.py`).
+- **Test.** Saving (and **Test again**) runs `GET {base}/statements?limit=1` with the
+  credentials: it proves address, TLS and key/secret and writes nothing. Rate limited
+  per admin (`FORGE_LRS_CHECK_RATE`, default 30/hour).
+- **Learner identity.** Default `account`: the pseudonymous member id, as before.
+  An admin may choose `email`: the member's sign-in email as `mbox`, so their LMS
+  can match its people; PIN-only members without an email are still sent by account.
+  Statements from simulators and games are restated the same way.
+- **Status.** The page shows sent / waiting / failing counts and the latest error, and
+  **Send failed records again** makes every undelivered statement due now.
+- All saves, removals and retries are in the audit log (`standards.lrs.*`).
+
 ## Existing external LRS
 
-With recording on, these events each queue one xAPI statement in the same
-transaction as the progress they describe:
+With recording on (platform-wide, or for a tenant with its own LRS), these events
+each queue one xAPI statement in the same transaction as the progress they describe:
 
 | Event                            | Verb                 | Object                                                                                        |
 | -------------------------------- | -------------------- | --------------------------------------------------------------------------------------------- |
-| A lesson is completed (any type) | `completed`          | `…/lessons/{id}`                                                                              |
+| First activity in a course pass  | `attempted`          | `…/courses/{id}`                                                                              |
+| A lesson is completed (any type) | `completed`          | `…/lessons/{id}`, the course is the parent                                                    |
 | A graded quiz attempt            | `passed` or `failed` | `…/quizzes/{id}`, with the score and attempt number; the lesson is the parent                 |
 | A course is completed            | `completed`          | `…/courses/{id}`                                                                              |
 | A cmi5 / Unity lesson reports    | whatever it sent     | as stamped by the server; its own `completed` is dropped because the lesson's is already sent |
 
-Each event has a key, so a retried request queues nothing twice. Browser telemetry
+Activities carry their title (`definition.name`). Each event has a key, so a retried
+request queues nothing twice; a refresher pass (enrollment cycle 2+) has its own
+keys and a `…/extensions/cycle` context extension, so a recertification is sent again. Browser telemetry
 and single knowledge-check answers are not exported. There is no IndexedDB/offline
 replay of these server events.
 

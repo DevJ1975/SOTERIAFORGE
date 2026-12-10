@@ -80,6 +80,10 @@ def complete_lesson(
     with transaction.atomic():
         enrollment = lock_enrollment(enrollment)
         now = timezone.now()
+        if enrollment.progress_pct == 0 and enrollment.completed_at is None:
+            # The first progress in this pass, e.g. an offline completion replayed
+            # before any lesson was opened online. Queued once per pass.
+            events.course_started_event(enrollment)
         progress, _ = LessonProgress.objects.get_or_create(
             enrollment=enrollment, lesson=lesson, defaults={"tenant_id": enrollment.tenant_id}
         )
@@ -134,6 +138,10 @@ def complete_lesson(
 
 
 def touch(enrollment: Enrollment) -> None:
+    """Note activity in the course. Activity before any progress starts the pass (an
+    xAPI `attempted`, queued once per pass when an LRS is connected)."""
+    if enrollment.progress_pct == 0 and enrollment.completed_at is None:
+        events.course_started_event(enrollment)
     Enrollment.objects.filter(pk=enrollment.pk).update(
         last_activity_at=timezone.now(), updated_at=timezone.now()
     )

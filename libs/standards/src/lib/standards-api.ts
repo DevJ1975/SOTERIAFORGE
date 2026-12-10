@@ -109,6 +109,42 @@ export interface StandardsConfiguration {
   lrsConfigured: boolean;
 }
 
+/** Delivery of this tenant's queued xAPI statements (backend `lrs_views._delivery`). */
+export interface LrsDelivery {
+  pending: number;
+  failing: number;
+  delivered: number;
+  lastDeliveredAt: string | null;
+  oldestPendingAt: string | null;
+  lastError: string;
+}
+
+/** The tenant's own LRS. The secret is write-only: only `hasSecret` comes back. */
+export interface LrsSettings {
+  connected: boolean;
+  endpoint: string;
+  key: string;
+  hasSecret: boolean;
+  enabled: boolean;
+  identifyBy: LrsIdentifyBy;
+  lastCheck: { ok: boolean | null; message: string; checkedAt: string | null };
+  delivery: LrsDelivery;
+  /** What Forge sends while connected, in plain words. */
+  events: string[];
+}
+
+/** `account`: the Forge account id only. `email`: the work email, so the LMS can match people. */
+export type LrsIdentifyBy = 'account' | 'email';
+
+export interface LrsInput {
+  endpoint: string;
+  key: string;
+  /** Blank keeps the stored secret while the address stays the same. */
+  secret: string;
+  enabled: boolean;
+  identifyBy: LrsIdentifyBy;
+}
+
 export type DispatchFormat = 'scorm12' | 'cmi5';
 
 /** A course exported as a thin package another LMS imports (backend `Dispatch`). */
@@ -245,6 +281,31 @@ export class StandardsApi {
 
   configuration(): Promise<StandardsConfiguration> {
     return firstValueFrom(this.http.get<StandardsConfiguration>(this.url('configuration')));
+  }
+
+  // --- The tenant's own LRS (tenant admins) ---------------------------------
+
+  lrs(): Promise<LrsSettings> {
+    return firstValueFrom(this.http.get<LrsSettings>(this.url('lrs')));
+  }
+
+  /** Saves and, while enabled, tests the connection (up to ~25 s against a slow LRS). */
+  saveLrs(input: LrsInput): Promise<LrsSettings> {
+    return firstValueFrom(this.http.put<LrsSettings>(this.url('lrs'), input).pipe(timeout(45_000)));
+  }
+
+  checkLrs(): Promise<LrsSettings> {
+    return firstValueFrom(
+      this.http.post<LrsSettings>(this.url('lrs/check'), {}).pipe(timeout(45_000)),
+    );
+  }
+
+  retryLrs(): Promise<LrsSettings> {
+    return firstValueFrom(this.http.post<LrsSettings>(this.url('lrs/retry'), {}));
+  }
+
+  disconnectLrs(): Promise<void> {
+    return firstValueFrom(this.http.delete<void>(this.url('lrs')));
   }
 
   // --- LMS export packages ("dispatches") ---------------------------------

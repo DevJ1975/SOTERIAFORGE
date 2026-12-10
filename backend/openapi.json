@@ -7833,6 +7833,145 @@
                 }
             }
         },
+        "/api/standards/lrs": {
+            "get": {
+                "operationId": "standards_lrs_retrieve",
+                "description": "The tenant's own LRS. Tenant admins only.",
+                "tags": [
+                    "standards"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LrsSettings"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "put": {
+                "operationId": "standards_lrs_update",
+                "description": "The tenant's own LRS. Tenant admins only.",
+                "tags": [
+                    "standards"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LrsInputRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LrsInputRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LrsInputRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LrsSettings"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "standards_lrs_destroy",
+                "description": "The tenant's own LRS. Tenant admins only.",
+                "tags": [
+                    "standards"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/standards/lrs/check": {
+            "post": {
+                "operationId": "standards_lrs_check_create",
+                "description": "Test the saved connection again (reads one statement; writes nothing).",
+                "tags": [
+                    "standards"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LrsSettings"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/standards/lrs/retry": {
+            "post": {
+                "operationId": "standards_lrs_retry_create",
+                "description": "Send failed statements again on the next delivery run.",
+                "tags": [
+                    "standards"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LrsSettings"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/standards/packages": {
             "get": {
                 "operationId": "standards_packages_list",
@@ -13180,6 +13319,14 @@
                     "text"
                 ]
             },
+            "IdentifyByEnum": {
+                "enum": [
+                    "account",
+                    "email"
+                ],
+                "type": "string",
+                "description": "* `account` - Account\n* `email` - Email"
+            },
             "IngestRequest": {
                 "type": "object",
                 "properties": {
@@ -13936,6 +14083,144 @@
                         "type": "string"
                     }
                 }
+            },
+            "LrsCheck": {
+                "type": "object",
+                "properties": {
+                    "ok": {
+                        "type": "boolean",
+                        "nullable": true
+                    },
+                    "message": {
+                        "type": "string"
+                    },
+                    "checkedAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    }
+                },
+                "required": [
+                    "checkedAt",
+                    "message",
+                    "ok"
+                ]
+            },
+            "LrsDelivery": {
+                "type": "object",
+                "properties": {
+                    "pending": {
+                        "type": "integer"
+                    },
+                    "failing": {
+                        "type": "integer"
+                    },
+                    "delivered": {
+                        "type": "integer"
+                    },
+                    "lastDeliveredAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    },
+                    "oldestPendingAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    },
+                    "lastError": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "delivered",
+                    "failing",
+                    "lastDeliveredAt",
+                    "lastError",
+                    "oldestPendingAt",
+                    "pending"
+                ]
+            },
+            "LrsInputRequest": {
+                "type": "object",
+                "properties": {
+                    "endpoint": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 500
+                    },
+                    "key": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 300
+                    },
+                    "secret": {
+                        "type": "string",
+                        "maxLength": 1000
+                    },
+                    "enabled": {
+                        "type": "boolean",
+                        "default": true
+                    },
+                    "identifyBy": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/IdentifyByEnum"
+                            }
+                        ],
+                        "default": "account"
+                    }
+                },
+                "required": [
+                    "endpoint",
+                    "key"
+                ]
+            },
+            "LrsSettings": {
+                "type": "object",
+                "properties": {
+                    "connected": {
+                        "type": "boolean"
+                    },
+                    "endpoint": {
+                        "type": "string"
+                    },
+                    "key": {
+                        "type": "string"
+                    },
+                    "hasSecret": {
+                        "type": "boolean"
+                    },
+                    "enabled": {
+                        "type": "boolean"
+                    },
+                    "identifyBy": {
+                        "$ref": "#/components/schemas/IdentifyByEnum"
+                    },
+                    "lastCheck": {
+                        "$ref": "#/components/schemas/LrsCheck"
+                    },
+                    "delivery": {
+                        "$ref": "#/components/schemas/LrsDelivery"
+                    },
+                    "events": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "required": [
+                    "connected",
+                    "delivery",
+                    "enabled",
+                    "endpoint",
+                    "events",
+                    "hasSecret",
+                    "identifyBy",
+                    "key",
+                    "lastCheck"
+                ]
             },
             "MatchingColumns": {
                 "type": "object",
