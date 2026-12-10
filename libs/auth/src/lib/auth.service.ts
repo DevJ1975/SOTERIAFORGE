@@ -19,6 +19,8 @@ const OFFLINE_IDB_DATABASES = [
   'assurance.completion-outbox',
   'assurance.sync-queue',
   'assurance.downloads',
+  // Learner pages kept for offline courses (apps/learner offline-api.interceptor).
+  'assurance.offline-courses',
 ] as const;
 
 /** Cache Storage bucket used for downloaded offline content (see `download.service`). */

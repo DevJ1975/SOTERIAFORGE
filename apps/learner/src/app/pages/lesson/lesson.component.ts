@@ -522,7 +522,9 @@ export class LessonComponent {
     if (lessonRes.status === 'rejected') {
       this.outline.set(outlineRes.status === 'fulfilled' ? outlineRes.value : null);
       this.error.set(
-        apiErrorMessage(lessonRes.reason, 'Could not load this lesson. Please try again.'),
+        typeof navigator !== 'undefined' && navigator.onLine === false
+          ? "You're offline and this lesson isn't saved on this device. It needs a connection."
+          : apiErrorMessage(lessonRes.reason, 'Could not load this lesson. Please try again.'),
       );
       this.loading.set(false);
       return;

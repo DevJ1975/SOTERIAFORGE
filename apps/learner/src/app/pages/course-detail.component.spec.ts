@@ -4,7 +4,36 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { AuthService, TenantService } from '@assurance/auth';
 import { TutorService, CoachApi } from '@assurance/ai-tutor';
 import { LearningApi, type ApiCourseOutline } from '@assurance/lms-core';
+import { signal } from '@angular/core';
 import { CourseDetailComponent } from './course-detail.component';
+import {
+  OfflineCourses,
+  type OfflineCourse,
+  type OfflineCourseState,
+} from '../offline/offline-courses.service';
+
+const IDLE: OfflineCourseState = {
+  phase: 'idle',
+  doneFiles: 0,
+  totalFiles: 0,
+  doneBytes: 0,
+  totalBytes: 0,
+  report: null,
+  message: null,
+};
+
+function fakeOffline() {
+  const states = signal<Record<string, OfflineCourseState>>({});
+  const saved = signal<Record<string, OfflineCourse>>({});
+  return {
+    states,
+    saved,
+    state: (id: string) => states()[id] ?? IDLE,
+    load: jest.fn(async () => undefined),
+    prepare: jest.fn(),
+    remove: jest.fn(async () => undefined),
+  };
+}
 
 function outline(overrides: Partial<ApiCourseOutline> = {}): ApiCourseOutline {
   return {
@@ -69,6 +98,7 @@ async function flush(): Promise<void> {
 describe('CourseDetailComponent', () => {
   let fixture: ComponentFixture<CourseDetailComponent>;
   const api = { course: jest.fn(), enroll: jest.fn() };
+  let offline: ReturnType<typeof fakeOffline>;
 
   async function render(): Promise<HTMLElement> {
     fixture = TestBed.createComponent(CourseDetailComponent);
@@ -81,11 +111,13 @@ describe('CourseDetailComponent', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
+    offline = fakeOffline();
     TestBed.configureTestingModule({
       imports: [CourseDetailComponent],
       providers: [
         provideRouter([]),
         { provide: LearningApi, useValue: api },
+        { provide: OfflineCourses, useValue: offline },
         { provide: AuthService, useValue: { principal: () => null } },
         { provide: TenantService, useValue: { tenantId: () => null } },
         { provide: TutorService, useValue: {} },
@@ -151,5 +183,93 @@ describe('CourseDetailComponent', () => {
     await flush();
     fixture.detectChanges();
     expect(el.textContent).toContain('Intro to Safety');
+  });
+  it('saves the course for offline use when it opens', async () => {
+    api.course.mockResolvedValue(outline());
+    await render();
+    expect(offline.load).toHaveBeenCalled();
+    expect(offline.prepare).toHaveBeenCalledWith('c1');
+  });
+
+  it('shows download progress and which lessons need a connection', async () => {
+    api.course.mockResolvedValue(outline());
+    const el = await render();
+    offline.states.set({
+      c1: {
+        phase: 'downloading',
+        doneFiles: 1,
+        totalFiles: 3,
+        doneBytes: 25 * 1024 ** 2,
+        totalBytes: 100 * 1024 ** 2,
+        message: null,
+        report: {
+          courseId: 'c1',
+          title: 'Intro to Safety',
+          status: 'published',
+          offlineReady: false,
+          lessonCount: 2,
+          fullLessons: 1,
+          partialLessons: 0,
+          onlineLessons: 1,
+          answersNeedConnection: true,
+          fileCount: 3,
+          totalBytes: 100 * 1024 ** 2,
+          assets: [],
+          lessons: [
+            {
+              lessonId: 'l1',
+              title: 'Hazards',
+              contentType: 'video',
+              availability: 'full',
+              reasons: [],
+              answersNeedConnection: true,
+              assetRefs: [],
+            },
+            {
+              lessonId: 'l2',
+              title: 'PPE',
+              contentType: 'scorm',
+              availability: 'none',
+              reasons: ['package'],
+              answersNeedConnection: false,
+              assetRefs: [],
+            },
+          ],
+        },
+      },
+    });
+    fixture.detectChanges();
+    const text = el.textContent ?? '';
+    expect(text).toContain('Saving for offline');
+    expect(text).toContain('1 of 3 files');
+    expect(el.querySelector('.cd__bar')?.getAttribute('aria-valuenow')).toBe('25');
+    expect(text).toContain('Needs connection: SCORM package');
+    const tags = Array.from(el.querySelectorAll('.cd__needs-net')).map((t) => t.textContent);
+    expect(tags).toHaveLength(1);
+  });
+
+  it('says when the course is ready offline and can remove it', async () => {
+    api.course.mockResolvedValue(outline());
+    const el = await render();
+    offline.states.set({
+      c1: { ...IDLE, phase: 'saved', totalFiles: 2, doneFiles: 2, totalBytes: 48 * 1024 ** 2 },
+    });
+    offline.saved.set({ c1: { courseId: 'c1' } as OfflineCourse });
+    fixture.detectChanges();
+    expect(el.textContent).toContain('Ready offline');
+    expect(el.textContent).toContain('2 files (48 MB) on this device');
+    const remove = Array.from(el.querySelectorAll('button')).find((b) =>
+      b.textContent?.includes('Remove from this device'),
+    );
+    remove!.click();
+    expect(offline.remove).toHaveBeenCalledWith('c1');
+  });
+
+  it('says saving is paused with no connection', async () => {
+    api.course.mockResolvedValue(outline());
+    const el = await render();
+    offline.states.set({ c1: { ...IDLE, phase: 'waiting' } });
+    fixture.detectChanges();
+    expect(el.textContent).toContain("Saving continues when you're back online");
   });
 });

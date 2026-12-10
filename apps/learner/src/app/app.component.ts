@@ -23,6 +23,7 @@ import {
 import type { ForgeRouteData } from './app.routes';
 import { CompletionOutbox } from './services/completion-outbox.service';
 import { LearnerProfileStore } from './services/learner-profile.store';
+import { OfflineCourses } from './offline/offline-courses.service';
 
 @Component({
   selector: 'assurance-learner-root',
@@ -119,9 +120,12 @@ export class AppComponent {
 
     // Load the learner's member doc (name + streak for the top bar) once signed
     // in; drop it on sign-out so a shared device never shows the last learner.
+    // Assigned courses are saved for offline use in the background (browser only).
+    const offline = isPlatformBrowser(inject(PLATFORM_ID)) ? inject(OfflineCourses) : null;
     effect(() => {
       if (this.auth.principal()) {
         void this.profile.load();
+        void offline?.autoSave();
       } else {
         this.profile.reset();
       }
