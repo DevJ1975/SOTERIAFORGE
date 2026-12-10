@@ -33,6 +33,12 @@ export function environmentFile(app, env) {
   const file = `apps/${app}/src/environments/environment.ts`;
   const rootDomain = clean(env.FORGE_ROOT_DOMAIN) ?? DEFAULT_ROOT;
 
+  const sentryDsn = clean(env.FORGE_SENTRY_DSN);
+  if (sentryDsn && !/^https:\/\/[^@/\s]+@[^/\s]+\/\d+$/.test(sentryDsn)) {
+    throw new Error('FORGE_SENTRY_DSN must look like https://<key>@<host>/<project id>');
+  }
+  const name = clean(env.FORGE_ENVIRONMENT);
+
   if (app === 'storefront') {
     if (!clean(env.FORGE_ROOT_DOMAIN)) return null;
     const environment = {
@@ -40,6 +46,9 @@ export function environmentFile(app, env) {
       rootDomain,
       contactEmail: clean(env.FORGE_CONTACT_EMAIL) ?? DEFAULT_CONTACT,
       apiBaseUrl: apiOrigin(clean(env.FORGE_API_BASE_URL) ?? `https://api.${rootDomain}`),
+      // A Sentry DSN is public by design: it can only submit events.
+      ...(sentryDsn ? { sentryDsn } : {}),
+      ...(name ? { name } : {}),
     };
     return {
       file,
@@ -55,11 +64,6 @@ export function environmentFile(app, env) {
   if (!/^https?:\/\//.test(apiBaseUrl)) {
     throw new Error(`FORGE_API_BASE_URL must start with https:// (got "${apiBaseUrl}")`);
   }
-  const sentryDsn = clean(env.FORGE_SENTRY_DSN);
-  if (sentryDsn && !/^https:\/\/[^@/\s]+@[^/\s]+\/\d+$/.test(sentryDsn)) {
-    throw new Error('FORGE_SENTRY_DSN must look like https://<key>@<host>/<project id>');
-  }
-  const name = clean(env.FORGE_ENVIRONMENT);
   const environment = {
     production: true,
     apiBaseUrl: apiOrigin(apiBaseUrl),

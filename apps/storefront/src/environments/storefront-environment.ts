@@ -9,6 +9,10 @@ export interface StorefrontEnvironment {
   contactEmail: string;
   /** Forge API origin, no trailing slash. The "Talk to us" form posts leads here. */
   apiBaseUrl: string;
+  /** Public Sentry DSN for page errors; unset keeps errors in the console. */
+  sentryDsn?: string;
+  /** Environment name sent with error reports, e.g. "production". */
+  name?: string;
 }
 
 export const STOREFRONT_ENV = new InjectionToken<StorefrontEnvironment>('STOREFRONT_ENV');
