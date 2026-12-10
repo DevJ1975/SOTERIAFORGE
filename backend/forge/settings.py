@@ -200,6 +200,8 @@ REST_FRAMEWORK = {
         "tenant_lookup": os.environ.get("FORGE_TENANT_LOOKUP_RATE", "10/min"),
         "email_code_start": os.environ.get("FORGE_EMAIL_CODE_START_RATE", "10/hour"),
         "email_code_verify": os.environ.get("FORGE_EMAIL_CODE_VERIFY_RATE", "30/min"),
+        # A tenant admin's "test connection" to their own LRS makes an outbound request.
+        "lrs_check": os.environ.get("FORGE_LRS_CHECK_RATE", "30/hour"),
     },
     # Proxies in front of the API that append to X-Forwarded-For (Railway's edge: 1).
     # The client is the address that many hops back; a client-sent header can't spoof it.

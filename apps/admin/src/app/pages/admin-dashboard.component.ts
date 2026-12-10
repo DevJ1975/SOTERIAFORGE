@@ -218,6 +218,12 @@ export class AdminDashboardComponent {
       link: '/standards',
     },
     {
+      title: 'Send records to your LMS (xAPI)',
+      description:
+        "Connect your company's Learning Record Store and Forge sends starts, completions, quiz scores and simulator results to it.",
+      link: '/lrs',
+    },
+    {
       title: 'Reports',
       description: 'Export completion, compliance, and usage reports (Phase 1+).',
       link: '/reports',
