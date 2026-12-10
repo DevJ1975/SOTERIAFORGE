@@ -11,7 +11,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { STOREFRONT_ENV } from '../../environments/storefront-environment';
-import { PRODUCT } from '../core/site-content';
+import { SITE } from '../core/site-content';
 import { SeoService } from '../core/seo.service';
 
 const LAST_KEY = 'sf-last-company';
@@ -39,66 +39,58 @@ export function companySlug(raw: string, rootDomain: string): string | null {
   imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section class="band band--dark login-page">
-      <div class="site-wrap login-split">
-        <div class="login-card">
-          <p class="eyebrow">Student login</p>
-          <h1 class="section-title section-title--sm">Sign in to your training</h1>
-          <p class="login-card__lede">
-            Your company has its own Soteria Forge site. Enter its address or your 6-digit Tenant ID
-            and we'll take you to the sign-in page.
-          </p>
-          <form (submit)="$event.preventDefault(); go()">
-            <label for="company">Company Forge address or Tenant ID</label>
-            <div class="login-card__field">
-              <input
-                id="company"
-                [value]="value()"
-                (input)="value.set($any($event.target).value)"
-                autocomplete="organization"
-                autocapitalize="off"
-                spellcheck="false"
-                placeholder="acme  or  482917"
-                required
-              />
-              <span class="login-card__suffix" aria-hidden="true">.{{ env.rootDomain }}</span>
-            </div>
-            @if (error()) {
-              <p class="login-card__error" role="alert">{{ error() }}</p>
-            }
-            <button
-              class="site-btn site-btn--ember site-btn--lg site-btn--block"
-              type="submit"
-              [disabled]="busy()"
-            >
-              {{ busy() ? 'Finding your company…' : 'Continue to sign in' }}
-            </button>
-          </form>
-          <ul class="login-card__help">
-            <li>
-              <strong>On a shared iPad or phone at work?</strong> Open the Soteria Forge app, enter
-              the Tenant ID, then your username and PIN.
-            </li>
-            <li>
-              <strong>Don't know your company's address?</strong> Ask your supervisor or training
-              admin. It's on your welcome email too.
-            </li>
-            <li>
-              <strong>Not a learner?</strong>&ngsp;<a routerLink="/demo">Book a demo</a> to get your
-              team started.
-            </li>
-          </ul>
-        </div>
-        <figure class="login-shot" aria-hidden="true">
-          <img [src]="product + '/pin-signin.webp'" alt="" loading="lazy" />
-        </figure>
+    <section class="login-page" aria-labelledby="login-title">
+      <div class="login-page__bg" aria-hidden="true">
+        <img [src]="site + '/forklift-operator.webp'" alt="" />
       </div>
+      <div class="login-panel">
+        <img class="login-panel__mark" src="assets/forge/logo/forge-shield.svg" alt="" />
+        <h1 id="login-title" class="login-panel__title">Student login</h1>
+        <p class="login-panel__lede">
+          Enter your company's Forge address or 6&#8209;digit Tenant ID.
+        </p>
+        <form (submit)="$event.preventDefault(); go()" novalidate>
+          <label class="sr-only" for="company">Company Forge address or Tenant ID</label>
+          <div class="login-panel__field" [class.is-invalid]="!!error()">
+            <input
+              id="company"
+              [value]="value()"
+              (input)="value.set($any($event.target).value); error.set('')"
+              autocomplete="organization"
+              autocapitalize="off"
+              spellcheck="false"
+              placeholder="acme or 482917"
+              [attr.aria-describedby]="error() ? 'company-error' : null"
+              required
+            />
+            <span class="login-panel__suffix" aria-hidden="true">.{{ env.rootDomain }}</span>
+          </div>
+          @if (error()) {
+            <p id="company-error" class="login-panel__error" role="alert">{{ error() }}</p>
+          }
+          <button
+            class="site-btn site-btn--ember site-btn--lg site-btn--block"
+            type="submit"
+            [disabled]="busy()"
+          >
+            {{ busy() ? 'Finding your company…' : 'Continue' }}
+          </button>
+        </form>
+        <p class="login-panel__hint">
+          You'll sign in on your company's own Forge site with your email, or your username and PIN.
+        </p>
+        <div class="login-panel__more">
+          <a routerLink="/support" fragment="faq">Can't find your company?</a>
+          <a routerLink="/support">Get help</a>
+        </div>
+      </div>
+      <p class="login-page__foot">Not a learner yet? <a routerLink="/demo">Book a demo</a></p>
     </section>
   `,
 })
 export class StudentLoginComponent {
   protected readonly env = inject(STOREFRONT_ENV);
-  protected readonly product = PRODUCT;
+  protected readonly site = SITE;
   private readonly http = inject(HttpClient);
   private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
 
