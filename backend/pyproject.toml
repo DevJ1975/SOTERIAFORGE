@@ -28,6 +28,7 @@ dependencies = [
   "cryptography~=50.0",
   "segno~=1.6",
   "redis~=7.0",
+  "signxml~=5.4",
 ]
 
 [dependency-groups]

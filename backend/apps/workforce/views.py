@@ -511,30 +511,7 @@ class EmployeeDetailView(StaffView):
         )
         if found != set(wanted):
             raise ValidationError({"positions": ["Some positions aren't in this organization."]})
-        current = {
-            pa.position_id: pa
-            for pa in PositionAssignment.objects.filter(member=member).exclude(ends_on__lte=today)
-        }
-        for position_id, pa in current.items():
-            if position_id not in wanted:
-                # Ended today: history stays, and a future start is simply dropped.
-                if pa.starts_on > today:
-                    pa.delete()
-                else:
-                    pa.ends_on = today
-                    pa.save(update_fields=["ends_on"])
-            elif pa.starts_on != wanted[position_id]:
-                pa.starts_on = wanted[position_id]
-                pa.save(update_fields=["starts_on"])
-        for position_id, starts_on in wanted.items():
-            if position_id not in current:
-                PositionAssignment.objects.create(
-                    tenant=request.tenant,
-                    member=member,
-                    position_id=position_id,
-                    starts_on=starts_on,
-                    assigned_by=request.user,
-                )
+        services.set_positions(request.tenant, member, wanted, actor=request.user, today=today)
 
 
 class ComplianceView(StaffView):

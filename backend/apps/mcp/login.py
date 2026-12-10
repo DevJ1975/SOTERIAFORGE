@@ -15,6 +15,7 @@ from django.views.decorators.http import require_http_methods
 from apps.accounts import mfa, tokens
 from apps.accounts.auth_views import BAD_LOGIN, BAD_MFA_CODE, verify_mfa_challenge, verify_password
 from apps.accounts.models import Member
+from apps.identity.policy import SSO_REQUIRED_MESSAGE, SsoRequired
 from apps.tenants import rls
 from apps.tenants.models import Tenant
 
@@ -72,7 +73,10 @@ def login_view(request: HttpRequest) -> HttpResponse:
 def _sign_in(email: str, password: str, org: str) -> tuple[Member, Tenant | None]:
     if not email or not password:
         raise _SignInError("Enter your email and password.")
-    member, _locked = verify_password(email, org, password)
+    try:
+        member, _locked = verify_password(email, org, password)
+    except SsoRequired as exc:
+        raise _SignInError(SSO_REQUIRED_MESSAGE) from exc
     # Locked or wrong: one answer, so a lock doesn't confirm the account exists.
     if member is None:
         raise _SignInError(BAD_LOGIN)

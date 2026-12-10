@@ -400,6 +400,7 @@ dependencies = [
     { name = "requests" },
     { name = "segno" },
     { name = "sentry-sdk", extra = ["django"] },
+    { name = "signxml" },
     { name = "uvicorn" },
     { name = "whitenoise" },
 ]
@@ -435,6 +436,7 @@ requires-dist = [
     { name = "requests", specifier = "~=2.32" },
     { name = "segno", specifier = "~=1.6" },
     { name = "sentry-sdk", extras = ["django"], specifier = "~=2.43" },
+    { name = "signxml", specifier = "~=5.4" },
     { name = "uvicorn", specifier = "~=0.38" },
     { name = "whitenoise", specifier = "~=6.11" },
 ]
@@ -1221,6 +1223,20 @@ wheels = [
 [package.optional-dependencies]
 django = [
     { name = "django" },
+]
+
+[[package]]
+name = "signxml"
+version = "5.4.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "certifi" },
+    { name = "cryptography" },
+    { name = "lxml" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/ef/d7/a475e7a66653875218664885c8ee6c3d0896a9e6ddba8702d392be460667/signxml-5.4.0.tar.gz", hash = "sha256:ea2cd064d6f8b512e7d9420b61f585eae1f411bb5fba4e909c4d67806c3aa704", size = 1741510, upload-time = "2026-12-03T06:21:58.336Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/0b/23/66949ba0250d266e6630a08e9b83e9a48f21cffd56560ccf7189ed46c990/signxml-5.4.0-py3-none-any.whl", hash = "sha256:eca5899fb1cb9ef3abbf606746168b6103f9f945faac34349ecb1fb1b6c10e64", size = 70382, upload-time = "2026-12-03T06:21:56.411Z" },
 ]
 
 [[package]]

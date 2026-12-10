@@ -122,6 +122,12 @@ export const appRoutes: Routes = [
       import('./pages/training-matrix.component').then((m) => m.TrainingMatrixComponent),
   },
   {
+    path: 'sign-in',
+    canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin')],
+    loadComponent: () =>
+      import('./pages/sign-in-directory.component').then((m) => m.SignInDirectoryComponent),
+  },
+  {
     path: 'audit',
     component: AuditLogComponent,
     canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin')],

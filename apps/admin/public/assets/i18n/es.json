@@ -24,7 +24,13 @@
       "network": "Error de red. Comprueba tu conexión e inténtalo de nuevo.",
       "generic": "Algo salió mal. Inténtalo de nuevo.",
       "invalidLink": "Este enlace no es válido o ha caducado. Solicita uno nuevo.",
-      "passwordsDontMatch": "Las contraseñas no coinciden."
+      "passwordsDontMatch": "Las contraseñas no coinciden.",
+      "ssoRequired": "Tu organización inicia sesión con su cuenta corporativa. Usa el botón de inicio de sesión de la empresa.",
+      "ssoFailed": "El inicio de sesión corporativo no funcionó. Inténtalo de nuevo o pide a tu administrador que revise la configuración.",
+      "ssoNotAllowed": "Esa cuenta no es de tu organización. Inicia sesión con tu cuenta de trabajo.",
+      "ssoNoAccount": "Todavía no tienes una cuenta de Soteria Forge. Pide a tu administrador que te agregue.",
+      "ssoDeactivated": "Tu cuenta está desactivada. Habla con tu administrador.",
+      "ssoExpired": "El inicio de sesión tardó demasiado. Inténtalo de nuevo."
     },
     "chooseNewPassword": "Elige una nueva contraseña",
     "acceptInvite": "Configura tu cuenta",
@@ -64,7 +70,14 @@
       "sessions": "Sesiones"
     },
     "security": "Seguridad",
-    "idleSignedOut": "Se cerró tu sesión tras 30 minutos sin actividad."
+    "idleSignedOut": "Se cerró tu sesión tras 30 minutos sin actividad.",
+    "sso": {
+      "or": "o",
+      "continueWith": "Continuar con {{name}}",
+      "signingIn": "Iniciando sesión…",
+      "required": "Tu organización inicia sesión con su cuenta corporativa."
+    },
+    "signInWith": "Iniciar sesión con"
   },
   "common": {
     "signIn": "Iniciar sesión",

@@ -1,10 +1,11 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, PLATFORM_ID, inject, signal } from '@angular/core';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
 import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
-import { AuthService, authErrorMessageKey } from '@assurance/auth';
+import { AuthService, type SsoOptions, authErrorMessageKey, ssoError } from '@assurance/auth';
 import { AuthShellComponent } from './auth-shell.component';
 
 /**
@@ -17,6 +18,10 @@ import { AuthShellComponent } from './auth-shell.component';
  * Routes that set `data: { pinSignIn: true }` (the learner portal) also offer
  * "Username & PIN" for field employees without email. `?mode=pin` opens that tab
  * directly, so a shared kiosk can bookmark it.
+ *
+ * Tenants with company sign-in (Microsoft Entra ID, Google Workspace, Okta, SAML) get
+ * "Continue with ..." buttons above the email form. The provider sends the browser back
+ * here with `?sso=<one-time code>`, which this page trades for a session.
  */
 /** PIN sign-in has its own wording for these (a 429 there is the tenant-wide pause). */
 const PIN_ERRORS: Record<string, string> = {
@@ -40,7 +45,11 @@ const PIN_ERRORS: Record<string, string> = {
     <assurance-auth-shell
       [title]="(step() === 'code' ? 'auth.mfa.codeTitle' : 'auth.signIn') | transloco"
     >
-      @if (step() === 'code') {
+      @if (step() === 'sso') {
+        <p class="auth-form__hint" role="status" aria-live="polite">
+          {{ 'auth.sso.signingIn' | transloco }}
+        </p>
+      } @else if (step() === 'code') {
         <form class="auth-form" (ngSubmit)="submitCode()" novalidate>
           <p class="auth-form__hint">{{ 'auth.mfa.codeHint' | transloco }}</p>
           <div class="auth-form__field">
@@ -100,6 +109,27 @@ const PIN_ERRORS: Record<string, string> = {
               {{ 'auth.usernameAndPin' | transloco }}
             </button>
           </div>
+        }
+
+        @if (mode() === 'email' && sso().providers.length) {
+          <div class="auth-sso" role="group" [attr.aria-label]="'auth.signInWith' | transloco">
+            @for (provider of sso().providers; track provider.id) {
+              <a
+                class="auth-sso__button"
+                [attr.data-preset]="provider.preset"
+                [href]="ssoUrl(provider.id)"
+                (click)="leavingForSso()"
+              >
+                {{ 'auth.sso.continueWith' | transloco: { name: provider.name } }}
+              </a>
+            }
+          </div>
+          @if (sso().required) {
+            <p class="auth-form__hint">{{ 'auth.sso.required' | transloco }}</p>
+          }
+          <p class="auth-sso__or" aria-hidden="true">
+            <span>{{ 'auth.sso.or' | transloco }}</span>
+          </p>
         }
 
         <form class="auth-form" (ngSubmit)="submit()" novalidate>
@@ -229,6 +259,44 @@ const PIN_ERRORS: Record<string, string> = {
         color: var(--sf-danger, #b00020);
         font-size: 0.875rem;
       }
+      .auth-sso {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        margin-bottom: 0.25rem;
+      }
+      .auth-sso__button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0 1rem;
+        border: 1px solid var(--sf-border, rgba(0, 0, 0, 0.2));
+        border-radius: 0.5rem;
+        background: var(--sf-surface, #fff);
+        color: inherit;
+        font-weight: 600;
+        font-size: 0.9375rem;
+        text-decoration: none;
+      }
+      .auth-sso__button:hover,
+      .auth-sso__button:focus-visible {
+        border-color: var(--sf-ember, #e8590c);
+      }
+      .auth-sso__or {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin: 0.5rem 0;
+        font-size: 0.8125rem;
+        color: var(--sf-text-muted, #666);
+      }
+      .auth-sso__or::before,
+      .auth-sso__or::after {
+        content: '';
+        flex: 1;
+        border-top: 1px solid var(--sf-border, rgba(0, 0, 0, 0.15));
+      }
       .auth-mode {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -283,6 +351,8 @@ export class LoginComponent {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly transloco = inject(TranslocoService);
+  private readonly document = inject(DOCUMENT);
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   /** Whether this app offers username + PIN sign-in (learner portal only). */
   protected readonly pinSignIn = this.route.snapshot.data?.['pinSignIn'] === true;
@@ -298,10 +368,54 @@ export class LoginComponent {
   protected code = '';
   /** Arrived here after the idle sign-out (`provideIdleSignOut`). */
   protected readonly idle = this.route.snapshot.queryParamMap?.get('reason') === 'idle';
-  /** `password` first; `code` when the account has an authenticator app. */
-  protected readonly step = signal<'password' | 'code'>('password');
+  /** `password` first; `code` when the account has an authenticator app; `sso` while a
+   * company sign-in finishes. */
+  protected readonly step = signal<'password' | 'code' | 'sso'>('password');
   protected readonly loading = signal(false);
   protected readonly error = signal<string | null>(null);
+  /** Company sign-in buttons for this tenant. */
+  protected readonly sso = signal<SsoOptions>({ providers: [], required: false });
+
+  constructor() {
+    if (!this.isBrowser) return;
+    const query = this.route.snapshot.queryParamMap;
+    const code = query?.get('sso');
+    const failed = query?.get('sso_error');
+    if (code) {
+      void this.finishSso(code);
+    } else if (failed) {
+      this.error.set(this.transloco.translate(authErrorMessageKey(ssoError(failed))));
+    }
+    void this.auth.ssoProviders().then((options) => this.sso.set(options));
+  }
+
+  protected ssoUrl(providerId: string): string {
+    const origin = this.document.location?.origin ?? '';
+    return this.auth.ssoStartUrl(
+      providerId,
+      origin,
+      this.route.snapshot.queryParamMap?.get('returnUrl'),
+    );
+  }
+
+  protected leavingForSso(): void {
+    this.error.set(null);
+  }
+
+  private async finishSso(code: string): Promise<void> {
+    this.step.set('sso');
+    try {
+      const result = await this.auth.finishSso(code);
+      if (result === 'mfa-required') {
+        this.step.set('code');
+        return;
+      }
+      await this.continue();
+    } catch (err) {
+      this.step.set('password');
+      this.error.set(this.transloco.translate(authErrorMessageKey(err)));
+    }
+  }
 
   protected setMode(mode: 'email' | 'pin'): void {
     this.mode.set(mode);

@@ -18,7 +18,9 @@ const en = {
     username: 'Username',
     pin: 'PIN',
     forgotPin: 'Forgot your PIN? Ask your supervisor.',
+    sso: { or: 'or', continueWith: 'Continue with {{name}}', signingIn: 'Signing you in…' },
     errors: {
+      ssoNotAllowed: 'That account is not from your organization.',
       invalidCredentials: 'Invalid email or password.',
       invalidPin: 'Invalid username or PIN.',
       generic: 'Something went wrong.',
@@ -35,12 +37,21 @@ const transloco = () =>
 
 describe('LoginComponent', () => {
   let fixture: ComponentFixture<LoginComponent>;
-  const auth = { signInWithPassword: jest.fn(), verifyMfaCode: jest.fn() };
+  const auth = {
+    signInWithPassword: jest.fn(),
+    verifyMfaCode: jest.fn(),
+    ssoProviders: jest.fn(),
+    ssoStartUrl: jest.fn(),
+    finishSso: jest.fn(),
+  };
   let returnUrl: string | null = null;
 
   beforeEach(async () => {
     auth.signInWithPassword.mockReset();
     auth.verifyMfaCode.mockReset();
+    auth.ssoProviders.mockReset().mockResolvedValue({ providers: [], required: false });
+    auth.ssoStartUrl.mockReset().mockReturnValue('https://api.test/api/auth/sso/p1/start');
+    auth.finishSso.mockReset();
     returnUrl = null;
     await TestBed.configureTestingModule({
       imports: [LoginComponent, transloco()],
@@ -143,7 +154,11 @@ describe('LoginComponent', () => {
 });
 
 describe('LoginComponent with PIN sign-in', () => {
-  const auth = { signInWithPassword: jest.fn(), signInWithPin: jest.fn() };
+  const auth = {
+    signInWithPassword: jest.fn(),
+    signInWithPin: jest.fn(),
+    ssoProviders: jest.fn().mockResolvedValue({ providers: [], required: false }),
+  };
   let query: Record<string, string> = {};
 
   const setup = async (pinSignIn: boolean) => {
@@ -227,5 +242,75 @@ describe('LoginComponent with PIN sign-in', () => {
     const err = (fixture.nativeElement as HTMLElement).querySelector('#login-error');
     expect(err?.textContent).toContain('Invalid username or PIN.');
     expect(cmp.pin).toBe('');
+  });
+});
+
+describe('LoginComponent with company sign-in', () => {
+  const auth = {
+    signInWithPassword: jest.fn(),
+    verifyMfaCode: jest.fn(),
+    ssoProviders: jest.fn(),
+    ssoStartUrl: jest.fn(),
+    finishSso: jest.fn(),
+  };
+  let query: Record<string, string> = {};
+
+  const setup = async () => {
+    await TestBed.configureTestingModule({
+      imports: [LoginComponent, transloco()],
+      providers: [
+        provideRouter([]),
+        { provide: AuthService, useValue: auth },
+        {
+          provide: ActivatedRoute,
+          useValue: { snapshot: { queryParamMap: { get: (k: string) => query[k] ?? null } } },
+        },
+      ],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(LoginComponent);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    return fixture;
+  };
+
+  beforeEach(() => {
+    for (const fn of Object.values(auth)) fn.mockReset();
+    auth.ssoProviders.mockResolvedValue({
+      providers: [{ id: 'p1', name: 'Acme Microsoft', preset: 'microsoft' }],
+      required: false,
+    });
+    auth.ssoStartUrl.mockReturnValue('https://api.test/api/auth/sso/p1/start?origin=x');
+    query = {};
+  });
+
+  it('shows a labelled button per provider that starts the company sign-in', async () => {
+    query = { returnUrl: '/courses' };
+    const fixture = await setup();
+    const link = (fixture.nativeElement as HTMLElement).querySelector(
+      'a.auth-sso__button',
+    ) as HTMLAnchorElement;
+    expect(link.textContent?.trim()).toBe('Continue with Acme Microsoft');
+    expect(link.getAttribute('href')).toBe('https://api.test/api/auth/sso/p1/start?origin=x');
+    expect(auth.ssoStartUrl).toHaveBeenCalledWith('p1', expect.any(String), '/courses');
+    expect(await axe(fixture.nativeElement)).toHaveNoViolations();
+  });
+
+  it('finishes the sign-in from ?sso= and goes to returnUrl', async () => {
+    query = { sso: 'one-time', returnUrl: '/courses' };
+    auth.finishSso.mockResolvedValue('signed-in');
+    const nav = jest.spyOn(Router.prototype, 'navigateByUrl').mockResolvedValue(true);
+    await setup();
+    expect(auth.finishSso).toHaveBeenCalledWith('one-time');
+    expect(nav).toHaveBeenCalledWith('/courses');
+    nav.mockRestore();
+  });
+
+  it('explains a refused company sign-in from ?sso_error=', async () => {
+    query = { sso_error: 'not_allowed' };
+    const fixture = await setup();
+    expect(
+      (fixture.nativeElement as HTMLElement).querySelector('[role="alert"]')?.textContent,
+    ).toContain('not from your organization');
   });
 });
