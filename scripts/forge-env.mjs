@@ -37,7 +37,7 @@ export function environmentFile(app, env) {
     const environment = {
       production: true,
       rootDomain,
-      contactEmail: clean(env.FORGE_CONTACT_EMAIL) ?? `support@${rootDomain}`,
+      contactEmail: clean(env.FORGE_CONTACT_EMAIL) ?? `sales@${rootDomain}`,
       apiBaseUrl: apiOrigin(clean(env.FORGE_API_BASE_URL) ?? `https://api.${rootDomain}`),
     };
     return {
