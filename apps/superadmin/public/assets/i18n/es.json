@@ -64,7 +64,12 @@
       "sessions": "Sesiones"
     },
     "security": "Seguridad",
-    "idleSignedOut": "Se cerró tu sesión tras 30 minutos sin actividad."
+    "idleSignedOut": "Se cerró tu sesión tras 30 minutos sin actividad.",
+    "door": {
+      "checking": "Un momento…",
+      "notFound": "Página no encontrada.",
+      "audited": "Acceso privado. Cada intento queda registrado."
+    }
   },
   "common": {
     "signIn": "Iniciar sesión",

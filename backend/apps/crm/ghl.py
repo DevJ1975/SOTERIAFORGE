@@ -33,12 +33,15 @@ class Client:
         self.base = settings.GHL_API_BASE.rstrip("/")
         self.location = settings.GHL_LOCATION_ID
 
-    def _call(self, method: str, path: str, body: dict | None = None) -> dict:
+    def _call(
+        self, method: str, path: str, body: dict | None = None, params: dict | None = None
+    ) -> dict:
         try:
             response = self.session.request(
                 method,
                 f"{self.base}{path}",
                 json=body,
+                params=params,
                 headers={
                     "Authorization": f"Bearer {settings.GHL_TOKEN}",
                     "Version": settings.GHL_API_VERSION,
@@ -116,3 +119,42 @@ class Client:
         except GhlError as error:
             if error.status not in (404, 410):  # already gone is done
                 raise
+
+    def list_orders(self, *, payment_status: str, start: str, offset: int = 0, limit: int = 100):
+        """One page of the location's orders with this payment status since `start`."""
+        data = self._call(
+            "GET",
+            "/payments/orders",
+            params={
+                "altId": self.location,
+                "altType": "location",
+                "paymentStatus": payment_status,
+                "startAt": start,
+                "offset": offset,
+                "limit": limit,
+            },
+        )
+        return data.get("data") or [], int(data.get("totalCount") or 0)
+
+    def get_order(self, order_id: str) -> dict:
+        return self._call(
+            "GET",
+            f"/payments/orders/{order_id}",
+            params={"altId": self.location, "altType": "location"},
+        )
+
+    def list_invoices(self, *, status: str, start: str, offset: int = 0, limit: int = 100):
+        """One page of the location's invoices with this status issued since `start`."""
+        data = self._call(
+            "GET",
+            "/invoices/",
+            params={
+                "altId": self.location,
+                "altType": "location",
+                "status": status,
+                "startAt": start,
+                "offset": offset,
+                "limit": limit,
+            },
+        )
+        return data.get("invoices") or [], int(data.get("total") or 0)

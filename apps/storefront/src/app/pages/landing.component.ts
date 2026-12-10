@@ -14,6 +14,9 @@ import {
   PRODUCT,
   PROVE_POINTS,
   SECURITY_POINTS,
+  SERVICE_PACKAGES,
+  SERVICE_STEPS,
+  SERVICES_TRUST,
   SITE,
 } from '../core/site-content';
 import { SeoService } from '../core/seo.service';
@@ -384,6 +387,56 @@ import { SeoService } from '../core/seo.service';
       </div>
     </section>
 
+    <!-- Implementation and Enablement Services -->
+    <section class="band band--dark band--photo" id="services" aria-labelledby="services-title">
+      <div class="band__bg" aria-hidden="true">
+        <img sfParallax="0.12" [src]="site + '/manufacturing.webp'" alt="" loading="lazy" />
+      </div>
+      <div class="site-wrap">
+        <div class="section-head" sfReveal>
+          <p class="eyebrow">Implementation and Enablement Services</p>
+          <h2 id="services-title" class="section-title">
+            We don't just hand you software. <span class="ember-text">We make it work.</span>
+          </h2>
+          <p class="section-lede">
+            Anyone can buy a training app. Our team comes on site, finds the gaps, builds the
+            training with ADDIE, sets Forge up, teaches it in your classroom and proves the results.
+            The industry calls it tech-enabled services: software plus the people who make it stick.
+          </p>
+          <p class="svc-trust"><span aria-hidden="true">✓</span>{{ servicesTrust }}</p>
+        </div>
+        <ol class="svc-steps">
+          @for (s of serviceSteps; track s.phase; let i = $index) {
+            <li class="svc-step" [sfReveal]="i * 80">
+              <span class="svc-step__letter" aria-hidden="true">{{ s.letter }}</span>
+              <p class="svc-step__phase">{{ s.phase }}</p>
+              <h3>{{ s.title }}</h3>
+              <p>{{ s.body }}</p>
+            </li>
+          }
+        </ol>
+        <ul class="svc-packs">
+          @for (p of servicePackages; track p.name; let i = $index) {
+            <li class="svc-pack" [sfReveal]="i * 90">
+              <h3>{{ p.name }}</h3>
+              <p class="svc-pack__who">{{ p.who }}</p>
+              <ul class="ticks">
+                @for (pt of p.points; track pt) {
+                  <li>{{ pt }}</li>
+                }
+              </ul>
+            </li>
+          }
+        </ul>
+        <div class="center-ctas" sfReveal="150">
+          <a class="site-btn site-btn--ember" routerLink="/demo">Book a discovery call</a>
+          <button type="button" class="site-btn site-btn--glass" (click)="dock.open()">
+            Ask Otis a question
+          </button>
+        </div>
+      </div>
+    </section>
+
     <!-- Three ways to see it -->
     <section class="band band--ember" aria-labelledby="ways-title">
       <div class="site-wrap">
@@ -455,6 +508,9 @@ export class LandingComponent {
   protected readonly provePoints = PROVE_POINTS;
   protected readonly securityPoints = SECURITY_POINTS;
   protected readonly demoLinks = DEMO_LINKS;
+  protected readonly serviceSteps = SERVICE_STEPS;
+  protected readonly servicePackages = SERVICE_PACKAGES;
+  protected readonly servicesTrust = SERVICES_TRUST;
 
   constructor() {
     inject(SeoService).setSeo({

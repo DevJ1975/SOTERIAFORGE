@@ -64,7 +64,12 @@
       "sessions": "Sessions"
     },
     "security": "Security",
-    "idleSignedOut": "You were signed out after 30 minutes without activity."
+    "idleSignedOut": "You were signed out after 30 minutes without activity.",
+    "door": {
+      "checking": "One moment…",
+      "notFound": "Page not found.",
+      "audited": "Private sign-in. Every attempt is recorded."
+    }
   },
   "common": {
     "signIn": "Sign in",

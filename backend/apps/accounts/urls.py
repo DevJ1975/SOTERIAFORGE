@@ -20,6 +20,7 @@ from .auth_views import (
     RefreshView,
     SessionsRevokeView,
 )
+from .door import DoorCheckView, DoorLoginView
 from .email_code import EmailCodeChooseView, EmailCodeStartView, EmailCodeVerifyView
 from .mfa_views import (
     MemberMfaResetView,
@@ -37,6 +38,8 @@ urlpatterns = [
     path("auth/email/start", EmailCodeStartView.as_view(), name="auth-email-start"),
     path("auth/email/verify", EmailCodeVerifyView.as_view(), name="auth-email-verify"),
     path("auth/email/choose", EmailCodeChooseView.as_view(), name="auth-email-choose"),
+    path("auth/door/check", DoorCheckView.as_view(), name="auth-door-check"),
+    path("auth/door/login", DoorLoginView.as_view(), name="auth-door-login"),
     path("auth/mfa/verify", MfaVerifyView.as_view(), name="auth-mfa-verify"),
     path("auth/mfa", MfaStatusView.as_view(), name="auth-mfa"),
     path("auth/mfa/setup", MfaSetupView.as_view(), name="auth-mfa-setup"),

@@ -35,6 +35,8 @@ fill FILES_ACCESS_KEY "forge$(openssl rand -hex 8)"
 fill FILES_SECRET_KEY "$(openssl rand -hex 24)"
 mkdir -p /srv/forge-files/forge-media
 fill FORGE_FIELD_ENCRYPTION_KEY "$(openssl rand 32 | base64 | tr "+/" "-_")"
+# Private superadmin sign-in page: https://app.<root>/door#<this key> (apps/accounts/door.py).
+fill FORGE_SUPERADMIN_DOOR_KEY "$(openssl rand -hex 24)"
 
 cd deploy/vps
 export DOCKER_BUILDKIT=1
