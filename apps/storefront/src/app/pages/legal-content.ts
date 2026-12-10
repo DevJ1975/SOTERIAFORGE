@@ -48,6 +48,12 @@ export const SUBPROCESSORS: readonly {
     location: 'United States',
   },
   {
+    name: 'Backblaze, Inc. (B2)',
+    purpose: 'Off-site copies of our backups, encrypted before they leave our server',
+    data: 'Encrypted backups of all customer data; Backblaze does not hold the key',
+    location: 'United States',
+  },
+  {
     name: 'Railway Corporation',
     purpose: 'Application hosting while we finish moving to our own server',
     data: 'All customer data',
@@ -178,7 +184,7 @@ export const PRIVACY_POLICY: LegalDoc = {
           'Training records: while your organization uses Soteria Forge and as its record-keeping duties require. When an organization leaves, we delete its data 30 days after the end of its contract, after offering an export.',
           'AI tutor conversations: 90 days.',
           'Demo, contact and support requests: as long as we have a business relationship with you, or until you ask us to delete them.',
-          'Backups: daily backups for 14 days and weekly backups for 3 months, then they expire.',
+          'Backups: daily backups for 35 days and monthly backups for 13 months, encrypted and stored on our server and off-site, then they expire.',
           'Server logs: 30 days, or 90 days for security events.',
         ],
       ],
@@ -391,7 +397,7 @@ export const DATA_PROCESSING_AGREEMENT: LegalDoc = {
     {
       heading: '9. Return and deletion',
       body: [
-        'Administrators can export customer data at any time. When the agreement ends, we keep customer personal data for 30 days so the customer can export it, then delete it from live systems. Copies in backups expire within 3 months. We may keep data longer only where the law requires it, and then only for that purpose.',
+        'Administrators can export customer data at any time. When the agreement ends, we keep customer personal data for 30 days so the customer can export it, then delete it from live systems. Copies in encrypted backups expire within 13 months. We may keep data longer only where the law requires it, and then only for that purpose.',
       ],
     },
     {
@@ -429,7 +435,7 @@ export const DATA_PROCESSING_AGREEMENT: LegalDoc = {
           'Multi-factor authentication required for administrators; idle sign-out, session limits and "sign out everywhere".',
           'Tamper-resistant audit log of administrative actions, and periodic access reviews with recorded sign-off.',
           'Hardened servers: key-only remote access, firewall, automatic security updates and intrusion blocking.',
-          'Daily backups kept 14 days and weekly backups kept 3 months; documented business-continuity and disaster-recovery plan.',
+          'Encrypted daily backups kept 35 days and monthly backups kept 13 months, with an off-site copy and a weekly automated restore test; documented business-continuity and disaster-recovery plan.',
           'Error reports scrubbed of names, emails and request bodies; AI tutor logs pseudonymized and deleted after 90 days.',
           'Written security policies covering access control, change management, incident response, vendor management and data retention, reviewed at least yearly.',
         ],

@@ -57,7 +57,7 @@ Soteria Forge is hosted in the United States. If you use it from outside the Uni
 - Training records: while your organization uses Soteria Forge and as its record-keeping duties require. When an organization leaves, we delete its data 30 days after the end of its contract, after offering an export.
 - AI tutor conversations: 90 days.
 - Demo, contact and support requests: as long as we have a business relationship with you, or until you ask us to delete them.
-- Backups: daily backups for 14 days and weekly backups for 3 months, then they expire.
+- Backups: daily backups for 35 days and monthly backups for 13 months, encrypted and stored on our server and off-site, then they expire.
 - Server logs: 30 days, or 90 days for security events.
 
 ## Your rights

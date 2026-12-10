@@ -9,6 +9,7 @@ _Last updated 2026-12-10_
 These companies help us run Soteria Forge and may process personal data for our customers. Each is bound by data-protection terms. We give customers at least 30 days’ notice before adding or replacing one.
 
 - Newfold Digital, Inc. (Bluehost): Server hosting: application, database, file storage and backups. Data: All customer data. Location: United States.
+- Backblaze, Inc. (B2): Off-site copies of our backups, encrypted before they leave our server. Data: Encrypted backups of all customer data; Backblaze does not hold the key. Location: United States.
 - Railway Corporation: Application hosting while we finish moving to our own server. Data: All customer data. Location: United States.
 - HighLevel, Inc. (GoHighLevel): Customer relationship management for demo, contact and support requests, purchases, and sending account emails. Data: Name, email, phone and company of people who contact us or buy; name and email of people we email. Location: United States.
 - Stripe, Inc.: Card payments for purchases made through our checkout. Data: Buyer name, email, billing details and card data (we never see full card numbers). Location: United States.

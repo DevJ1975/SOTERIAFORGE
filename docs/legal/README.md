@@ -33,8 +33,10 @@ These are assumptions written into the drafts. Please confirm or change them.
    reference with Irish law (DPA 11). Decide whether this is needed for a US-only
    beta, or should move to a separate signed addendum.
 8. **Breach notice.** 72 hours to customers (DPA 8). Matches the incident response plan.
-9. **Deletion.** 30-day export window, then deletion; backups expire within 3 months
-   (DPA 9), matching the retention policy.
+9. **Deletion.** 30-day export window, then deletion; encrypted backups expire within
+   13 months (DPA 9), matching PR 82's schedule (daily 35 days, monthly 13 months).
+   The retention policy doc still says 14 days / 3 months: update it, or shorten the
+   monthly backups if buyers push back.
 10. **Audits** (DPA 10): questionnaire + policies + future SOC 2 report; on-site audit
     only if those are not enough. We say "built to SOC 2 controls", never "certified".
 11. **Children.** Not directed at under-16s. If any customer trains minors (e.g.
@@ -57,4 +59,5 @@ These are assumptions written into the drafts. Please confirm or change them.
   unconfirmed.
 - Remove Railway from the subprocessor list once the VPS cutover is done (30 days'
   notice is not needed for removing one).
-- When off-server backups are added, add that storage provider to both lists first.
+- Backblaze B2 (PR 82 off-site backups) is already listed. If PR 82 does not ship,
+  remove it and restore the old backup wording.

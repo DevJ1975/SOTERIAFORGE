@@ -38,7 +38,7 @@ We will notify the customer without undue delay, and within 72 hours, after beco
 
 ## 9. Return and deletion
 
-Administrators can export customer data at any time. When the agreement ends, we keep customer personal data for 30 days so the customer can export it, then delete it from live systems. Copies in backups expire within 3 months. We may keep data longer only where the law requires it, and then only for that purpose.
+Administrators can export customer data at any time. When the agreement ends, we keep customer personal data for 30 days so the customer can export it, then delete it from live systems. Copies in encrypted backups expire within 13 months. We may keep data longer only where the law requires it, and then only for that purpose.
 
 ## 10. Audits
 
@@ -65,7 +65,7 @@ Customer personal data is stored and processed in the United States. Where data-
 - Multi-factor authentication required for administrators; idle sign-out, session limits and "sign out everywhere".
 - Tamper-resistant audit log of administrative actions, and periodic access reviews with recorded sign-off.
 - Hardened servers: key-only remote access, firewall, automatic security updates and intrusion blocking.
-- Daily backups kept 14 days and weekly backups kept 3 months; documented business-continuity and disaster-recovery plan.
+- Encrypted daily backups kept 35 days and monthly backups kept 13 months, with an off-site copy and a weekly automated restore test; documented business-continuity and disaster-recovery plan.
 - Error reports scrubbed of names, emails and request bodies; AI tutor logs pseudonymized and deleted after 90 days.
 - Written security policies covering access control, change management, incident response, vendor management and data retention, reviewed at least yearly.
 

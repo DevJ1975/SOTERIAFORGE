@@ -7,6 +7,8 @@ equivalent, confirm a DPA is in place, and note any change in what it receives.
 | Vendor                            | Purpose                                                 | Data it receives                                                  | Location | SOC 2 report on file | DPA signed |
 | --------------------------------- | ------------------------------------------------------- | ----------------------------------------------------------------- | -------- | -------------------- | ---------- |
 | Newfold Digital (Bluehost) VPS    | Hosting: API, database, file storage, backups           | All customer data                                                 | US       | ☐                    | ☐          |
+| Backblaze B2                      | Off-site backups (PR 82), rclone crypt before upload    | Encrypted backups only; key stays with us                         | US       | ☐                    | ☐          |
+| Better Stack                      | Uptime monitors and heartbeats (PR 82)                  | No personal data (URLs and heartbeat pings)                       | US/EU    | ☐                    | ☐          |
 | Railway                           | Hosting until the VPS cutover is finished               | All customer data                                                 | US       | ☐                    | ☐          |
 | HighLevel (GoHighLevel)           | CRM for leads/support, purchases, transactional email   | Lead contact details; name + email of every member we email       | US       | ☐                    | ☐          |
 | Stripe (via GoHighLevel checkout) | Card payments                                           | Buyer name, email, billing and card data                          | US       | ☐                    | ☐          |
@@ -23,5 +25,5 @@ equivalent, confirm a DPA is in place, and note any change in what it receives.
 The public list lives at `/subprocessors` on the storefront (`SUBPROCESSORS` in
 apps/storefront/src/app/pages/legal-content.ts). Change both in the same pull request,
 and give customers 30 days' notice before adding or replacing one (DPA section 6).
-LiveKit, GitHub and the Google SMTP fallback are left off the public list because they
+LiveKit, Better Stack, GitHub and the Google SMTP fallback are left off the public list because they
 receive no customer personal data today; add them if that changes.
