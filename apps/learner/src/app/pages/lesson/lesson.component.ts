@@ -272,7 +272,11 @@ const GAME_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 
         @if (completion()?.award; as award) {
           @if (!awardSeen()) {
-            <assurance-award-overlay [award]="award" (closed)="awardSeen.set(true)" />
+            <assurance-award-overlay
+              [award]="award"
+              [courseCompleted]="!!completion()?.completed"
+              (closed)="awardSeen.set(true)"
+            />
           }
         }
 

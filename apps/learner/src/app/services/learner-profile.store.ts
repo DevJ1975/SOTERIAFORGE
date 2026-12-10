@@ -2,6 +2,7 @@ import { Injectable, computed, inject, signal } from '@angular/core';
 import { AuthService } from '@assurance/auth';
 import { type ApiScoreCard, GamificationApi } from '@assurance/lms-core';
 import { avatarSrc } from '@assurance/shared';
+import { SfAvatarFx } from '@assurance/ui';
 
 /**
  * The signed-in learner's profile (name, streak), shared by the Forge shell (top-bar
@@ -13,6 +14,7 @@ import { avatarSrc } from '@assurance/shared';
 export class LearnerProfileStore {
   private readonly auth = inject(AuthService);
   private readonly gamification = inject(GamificationApi);
+  private readonly fx = inject(SfAvatarFx);
 
   private readonly cardState = signal<ApiScoreCard | null>(null);
   private inflight: Promise<ApiScoreCard | null> | null = null;
@@ -28,6 +30,17 @@ export class LearnerProfileStore {
 
   /** What to draw in the avatar circle: preset artwork, the photo, or `null` for initials. */
   readonly avatarSrc = computed(() => avatarSrc(this.avatar(), this.auth.me()?.avatarUrl));
+
+  /**
+   * The same picture for the places one avatar shows on its own (top bar, rail,
+   * profile, award screen): preset artwork with its idle loop, unless the device asks
+   * for reduced motion.
+   */
+  readonly liveAvatarSrc = computed(() =>
+    avatarSrc(this.avatar(), this.auth.me()?.avatarUrl, undefined, {
+      live: !this.fx.reducedMotion(),
+    }),
+  );
 
   /** First name for greetings ("Good morning, Marcus."). */
   readonly firstName = computed(() => this.displayName().trim().split(/\s+/)[0] ?? '');
