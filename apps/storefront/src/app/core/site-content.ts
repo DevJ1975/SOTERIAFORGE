@@ -200,30 +200,39 @@ export const DEMO_LINKS: readonly DemoLink[] = [
 export const SERVICES_TRUST =
   'Delivered by certified safety professionals, workforce training professionals and human resource professionals.';
 
-export const SERVICE_STEPS: readonly { letter: string; phase: string; title: string; body: string }[] = [
+export const SERVICE_STEPS: readonly {
+  letter: string;
+  phase: string;
+  title: string;
+  body: string;
+}[] = [
   {
     letter: 'A',
     phase: 'Analyze',
     title: 'Discovery on your floor',
-    body: 'We walk the site, interview your people and map the skills gaps and compliance needs by position.',
+    body:
+      'We walk the site, interview your people and map the skills gaps and compliance needs by position.',
   },
   {
     letter: 'D',
     phase: 'Design',
     title: 'A plan you sign off',
-    body: 'A training matrix for every position and a course plan built around how your crew really works.',
+    body:
+      'A training matrix for every position and a course plan built around how your crew really works.',
   },
   {
     letter: 'D',
     phase: 'Develop',
     title: 'Built on your equipment',
-    body: 'Forge courses and immersive scenarios made from your procedures, your machines and your sites.',
+    body:
+      'Forge courses and immersive scenarios made from your procedures, your machines and your sites.',
   },
   {
     letter: 'I',
     phase: 'Implement',
     title: 'Set up and taught',
-    body: 'Forge branded and live, your courses brought in, classes taught in your room and your trainers trained.',
+    body:
+      'Forge branded and live, your courses brought in, classes taught in your room and your trainers trained.',
   },
   {
     letter: 'E',
@@ -233,11 +242,20 @@ export const SERVICE_STEPS: readonly { letter: string; phase: string; title: str
   },
 ];
 
-export const SERVICE_PACKAGES: readonly { name: string; who: string; points: readonly string[] }[] = [
+export const SERVICE_PACKAGES: readonly {
+  name: string;
+  who: string;
+  points: readonly string[];
+}[] = [
   {
     name: 'Forge Ready',
     who: 'One site, starting fresh',
-    points: ['Discovery Sprint', 'Forge set up and branded', 'Two classroom days', 'A year of Forge'],
+    points: [
+      'Discovery Sprint',
+      'Forge set up and branded',
+      'Two classroom days',
+      'A year of Forge',
+    ],
   },
   {
     name: 'Forge Program',
