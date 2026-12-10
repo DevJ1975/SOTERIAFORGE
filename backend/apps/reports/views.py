@@ -255,14 +255,16 @@ class PlatformAnalyticsView(APIView):
                     "completionRate": _rate(e.get("completed", 0), e.get("total", 0)),
                 }
             )
+        # Sales demo tenants (manage.py seed_showcase) are listed but not counted.
+        counted = [r for r in rows if r["plan"] != "demo"]
         totals = {
-            key: sum(r[key] for r in rows)
+            key: sum(r[key] for r in counted)
             for key in ("members", "learners", "enrollments", "completions")
         }
         return Response(
             {
                 "totals": {
-                    "tenants": len(rows),
+                    "tenants": len(counted),
                     **totals,
                     "completionRate": _rate(totals["completions"], totals["enrollments"]),
                 },
