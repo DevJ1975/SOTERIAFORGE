@@ -1,7 +1,7 @@
 #!/bin/sh
 # Background jobs for the single-server deploy (replaces Railway cron services).
 # Every minute: outgoing email queue (send_queued_email).
-# Every 5 minutes: SCORM imports, video/media processing, GoHighLevel sync.
+# Every 5 minutes: SCORM imports, video/media processing, GoHighLevel and xAPI forwarding.
 # Every 15 minutes: email bounces over IMAP (process_email_bounces).
 # Daily at 09:00 UTC: training matrix, then retention purge (SOC 2 C1.2 evidence in the log).
 # A command this code version does not have yet is skipped.
@@ -17,6 +17,7 @@ while true; do
     run process_scorm
     run process_media
     run forward_crm
+    run forward_xapi
   fi
   if [ $((tick % 15)) -eq 0 ]; then
     run process_email_bounces
