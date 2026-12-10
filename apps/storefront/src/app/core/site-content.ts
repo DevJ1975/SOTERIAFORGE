@@ -195,3 +195,86 @@ export const DEMO_LINKS: readonly DemoLink[] = [
     internal: true,
   },
 ];
+
+/** Implementation and Enablement Services: the people who set Forge up, teach it and prove it worked. */
+export const SERVICES_TRUST =
+  'Delivered by certified safety professionals, workforce training professionals and human resource professionals.';
+
+export interface ServiceStep {
+  letter: string;
+  phase: string;
+  title: string;
+  body: string;
+}
+
+export const SERVICE_STEPS: readonly ServiceStep[] = [
+  {
+    letter: 'A',
+    phase: 'Analyze',
+    title: 'Discovery on your floor',
+    body: 'We walk the site, talk with your people and map skills gaps by position.',
+  },
+  {
+    letter: 'D',
+    phase: 'Design',
+    title: 'A plan you sign off',
+    body: 'A training matrix for every position and a course plan built around your crew.',
+  },
+  {
+    letter: 'D',
+    phase: 'Develop',
+    title: 'Built on your equipment',
+    body: 'Forge courses and immersive scenarios made from your procedures and machines.',
+  },
+  {
+    letter: 'I',
+    phase: 'Implement',
+    title: 'Set up and taught',
+    body: 'Forge set up and branded, classes taught in your room, your trainers trained.',
+  },
+  {
+    letter: 'E',
+    phase: 'Evaluate',
+    title: 'Proof it worked',
+    body: 'Outcomes reports, audit-ready records and content refreshes that keep it working.',
+  },
+];
+
+export interface ServicePackage {
+  name: string;
+  who: string;
+  points: readonly string[];
+}
+
+export const SERVICE_PACKAGES: readonly ServicePackage[] = [
+  {
+    name: 'Forge Ready',
+    who: 'One site, starting fresh',
+    points: [
+      'Discovery Sprint',
+      'Forge set up and branded',
+      'Two classroom days',
+      'A year of Forge',
+    ],
+  },
+  {
+    name: 'Forge Program',
+    who: 'A skills gap on your own equipment',
+    points: [
+      'Discovery and ADDIE design',
+      'Custom courses and an immersive scenario',
+      'Classroom delivery and train-the-trainer',
+      'Quarterly outcomes reports',
+    ],
+  },
+  {
+    name: 'Workforce Pathway',
+    who: 'Workforce boards, colleges and funded programs',
+    points: [
+      'Priced per learner, in cohorts',
+      'Forge and simulator seats',
+      'Classroom days and badges',
+      'Outcomes report for the funder',
+    ],
+  },
+];

@@ -40,6 +40,7 @@ import { OtisWidgetComponent } from './components/otis-widget.component';
           <a routerLink="/" fragment="immersive" (click)="closeMenu()">Immersive</a>
           <a routerLink="/" fragment="immersive-live" (click)="closeMenu()">Live classes</a>
           <a routerLink="/" fragment="prove-it" (click)="closeMenu()">Compliance</a>
+          <a routerLink="/" fragment="services" (click)="closeMenu()">Services</a>
           <a routerLink="/" fragment="tour" (click)="closeMenu()">Tour</a>
           <a routerLink="/catalog" (click)="closeMenu()">Catalog</a>
           <a routerLink="/support" (click)="closeMenu()">Support</a>

@@ -2066,3 +2066,119 @@ main > assurance-legal {
     opacity: 1;
   }
 }
+
+/* ---------- Implementation and Enablement Services ---------- */
+.svc-trust {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--sf-flame);
+  border-radius: 999px;
+  background: rgba(246, 154, 60, 0.12);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #fff;
+}
+.svc-trust span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: var(--sf-ember);
+  font-size: 0.8rem;
+}
+.svc-steps {
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+  counter-reset: none;
+}
+.svc-step {
+  position: relative;
+  padding: 1.25rem 1.1rem 1.35rem;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 4px solid var(--sf-ember);
+  backdrop-filter: blur(6px);
+}
+.svc-step__letter {
+  display: block;
+  font-size: 2.4rem;
+  font-weight: 800;
+  line-height: 1;
+  background: linear-gradient(90deg, var(--sf-ember), var(--sf-flame));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.svc-step__phase {
+  margin: 0.35rem 0 0.15rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sf-flame);
+}
+.svc-step h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+  color: #fff;
+}
+.svc-step p:last-child {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #b8bfca;
+}
+.svc-packs {
+  list-style: none;
+  margin: 0 0 2rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.svc-pack {
+  padding: 1.4rem 1.35rem;
+  border-radius: 18px;
+  background: var(--sf-cream);
+  color: var(--sf-ink);
+}
+.svc-pack h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+.svc-pack__who {
+  margin: 0.2rem 0 0.8rem;
+  font-size: 0.9rem;
+  color: var(--sf-ink-2);
+}
+.svc-pack .ticks {
+  margin: 0;
+}
+@media (max-width: 64rem) {
+  .svc-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 52rem) {
+  .svc-packs {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 40rem) {
+  .svc-steps {
+    grid-template-columns: 1fr;
+  }
+  .svc-trust {
+    border-radius: 14px;
+  }
+}
