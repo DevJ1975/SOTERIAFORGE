@@ -56,14 +56,14 @@ It also redirects http to https. DNS needs wildcard A records for `*.<root>` and
 
 Nightly at 07:30 UTC `backup.sh` (cron file `/etc/cron.d/forge-backup`):
 
-| What                                  | On this server (`/var/backups/forge`) | Off this server (encrypted, Backblaze B2)        |
-| ------------------------------------- | ------------------------------------- | ------------------------------------------------ |
-| Database dump (`pg_dump -Fc`)         | 7 days                                | every night for 35 days, plus the 1st of each month for 13 months |
-| `.env` + Coolify proxy routes         | 7 days                                | 35 days                                          |
-| Media (`/srv/forge-files`)            | one rolling copy                      | mirror; changed or deleted files kept 30 days    |
+| What                          | On this server (`/var/backups/forge`) | Off this server (encrypted, Backblaze B2)                         |
+| ----------------------------- | ------------------------------------- | ----------------------------------------------------------------- |
+| Database dump (`pg_dump -Fc`) | 7 days                                | every night for 35 days, plus the 1st of each month for 13 months |
+| `.env` + Coolify proxy routes | 7 days                                | 35 days                                                           |
+| Media (`/srv/forge-files`)    | one rolling copy                      | mirror; changed or deleted files kept 30 days                     |
 
 Everything is encrypted on this server before it leaves (rclone `crypt`: contents and
-file names), so Backblaze only ever holds unreadable data. B2 deletes only *hide*
+file names), so Backblaze only ever holds unreadable data. B2 deletes only _hide_
 files and the bucket lifecycle rule removes them 30 days later, so nothing on this box
 can wipe the history at once. Every Sunday at 09:15 UTC `restore-test.sh` downloads the
 newest dump, restores it into a throwaway Postgres container (never the live one) and
@@ -79,8 +79,8 @@ copy, a failed restore test or a disk over 85% full sends an alert. Log:
    such as `soteriaforge-backups-<random>`. Files in bucket: **Private**. Default
    encryption: **Enable** (extra layer; ours is already encrypted). Object Lock: off.
 3. **Lifecycle.** On the bucket, Lifecycle Settings > **Keep only the last version of
-   the file** (this removes hidden files after 1 day by default; choose *Use custom
-   lifecycle rules* and set *days till hide → delete* to **30** to keep a month).
+   the file** (this removes hidden files after 1 day by default; choose _Use custom
+   lifecycle rules_ and set _days till hide → delete_ to **30** to keep a month).
 4. **Key.** Application Keys > Add a New Application Key. Name `forge-vps`. Allow
    access to: **only this bucket**. Type of access: **Read and Write**. Leave the rest.
    Copy the **keyID** and **applicationKey** (shown once).
@@ -137,10 +137,10 @@ docker compose exec -T db pg_restore -U forge -d forge --clean --if-exists < /va
 Two free services, each watching from outside this server so they still alert when
 it is off:
 
-| Service                    | Watches                                                                  | Free tier (Dec 2026)                                      |
-| -------------------------- | ------------------------------------------------------------------------ | --------------------------------------------------------- |
-| Better Stack Uptime        | the sites answering (every 3 minutes) and certificates; heartbeats from backups, the restore test and the jobs loop | 10 monitors, 10 heartbeats, commercial use allowed        |
-| Sentry                     | errors in the API, jobs and all four web apps, with stack traces          | Developer plan: 1 user, 5,000 errors a month              |
+| Service             | Watches                                                                                                             | Free tier (Dec 2026)                               |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| Better Stack Uptime | the sites answering (every 3 minutes) and certificates; heartbeats from backups, the restore test and the jobs loop | 10 monitors, 10 heartbeats, commercial use allowed |
+| Sentry              | errors in the API, jobs and all four web apps, with stack traces                                                    | Developer plan: 1 user, 5,000 errors a month       |
 
 ### Better Stack (uptime + heartbeats)
 
@@ -148,24 +148,24 @@ Sign up at betterstack.com (Uptime). Install the **Better Stack** phone app and 
 in so alerts arrive as push notifications as well as email. Create these monitors
 (Monitors > Create monitor, check every 3 minutes, alert by email + push):
 
-| Monitor           | URL                                                    | Alert when                         |
-| ----------------- | ------------------------------------------------------ | ---------------------------------- |
-| Website           | `https://www.<root>`                                   | URL becomes unavailable            |
-| API + database    | `https://api.<root>/healthz`                           | URL doesn't contain keyword `true` |
-| Platform admin    | `https://app.<root>`                                   | URL becomes unavailable            |
-| Learner app       | `https://<first tenant>.<root>`                        | URL becomes unavailable            |
-| Admin app         | `https://<first tenant>.admin.<root>`                  | URL becomes unavailable            |
-| Course content    | `https://content.<root>/healthz`                       | URL doesn't contain keyword `true` |
-| Media files       | `files.<root>` port 443                                | TCP port unreachable               |
+| Monitor        | URL                                   | Alert when                         |
+| -------------- | ------------------------------------- | ---------------------------------- |
+| Website        | `https://www.<root>`                  | URL becomes unavailable            |
+| API + database | `https://api.<root>/healthz`          | URL doesn't contain keyword `true` |
+| Platform admin | `https://app.<root>`                  | URL becomes unavailable            |
+| Learner app    | `https://<first tenant>.<root>`       | URL becomes unavailable            |
+| Admin app      | `https://<first tenant>.admin.<root>` | URL becomes unavailable            |
+| Course content | `https://content.<root>/healthz`      | URL doesn't contain keyword `true` |
+| Media files    | `files.<root>` port 443               | TCP port unreachable               |
 
 Turn on **SSL certificate expiration** (14 days) and **Domain expiration** alerts on the
 Website monitor. Then Heartbeats > Create heartbeat, three times:
 
-| Heartbeat        | Expect a ping every | Grace    | Put its URL in `.env` as |
-| ---------------- | ------------------- | -------- | ------------------------ |
-| Nightly backup   | 1 day               | 3 hours  | `BACKUP_HEARTBEAT_URL`   |
-| Restore test     | 7 days              | 6 hours  | `RESTORE_HEARTBEAT_URL`  |
-| Background jobs  | 5 minutes           | 10 min   | `JOBS_HEARTBEAT_URL`     |
+| Heartbeat       | Expect a ping every | Grace   | Put its URL in `.env` as |
+| --------------- | ------------------- | ------- | ------------------------ |
+| Nightly backup  | 1 day               | 3 hours | `BACKUP_HEARTBEAT_URL`   |
+| Restore test    | 7 days              | 6 hours | `RESTORE_HEARTBEAT_URL`  |
+| Background jobs | 5 minutes           | 10 min  | `JOBS_HEARTBEAT_URL`     |
 
 ```sh
 deploy/vps/set-secret.sh BACKUP_HEARTBEAT_URL
@@ -190,7 +190,7 @@ Sign up at sentry.io (Developer plan, free). Create two projects:
    web bundles, which is how Sentry is designed to work: it can only send errors.
 
 Run `deploy/vps/deploy.sh` so the web apps are rebuilt with the DSN. In each project,
-Alerts > the default *"Alert me on high priority issues"* rule emails you; add the
+Alerts > the default _"Alert me on high priority issues"_ rule emails you; add the
 Sentry phone app for push. No learner names, emails or tokens are sent
 (`backend/forge/sentry.py` scrubs requests; the browser sink sends no user data).
 
