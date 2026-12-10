@@ -23,6 +23,7 @@ x-backend-env: &backend-env
   DB_APP_USER: forge_app
   DJANGO_DEBUG: 'false'
   FORGE_ROOT_DOMAIN: ${ROOT_DOMAIN:?}
+  FORGE_PUBLIC_URL: https://api.${ROOT_DOMAIN}
   STANDARDS_S3_ENDPOINT: https://files.${ROOT_DOMAIN}
   STANDARDS_S3_BUCKET: forge-media
   STANDARDS_S3_REGION: us-east-1
@@ -80,7 +81,6 @@ services:
       WEB_CONCURRENCY: '3'
       DJANGO_ALLOWED_HOSTS: api.${ROOT_DOMAIN}
       CSRF_TRUSTED_ORIGINS: https://api.${ROOT_DOMAIN}
-      FORGE_PUBLIC_URL: https://api.${ROOT_DOMAIN}
     # Migrate as the database owner, refresh the RLS runtime role, then serve as that role.
     command:
       - sh
