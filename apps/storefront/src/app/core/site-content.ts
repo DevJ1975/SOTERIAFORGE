@@ -195,3 +195,68 @@ export const DEMO_LINKS: readonly DemoLink[] = [
     internal: true,
   },
 ];
+
+/** Implementation and Enablement Services: the people who set Forge up, teach it and prove it worked. */
+export const SERVICES_TRUST =
+  'Delivered by certified safety professionals, workforce training professionals and human resource professionals.';
+
+export const SERVICE_STEPS: readonly { letter: string; phase: string; title: string; body: string }[] = [
+  {
+    letter: 'A',
+    phase: 'Analyze',
+    title: 'Discovery on your floor',
+    body: 'We walk the site, interview your people and map the skills gaps and compliance needs by position.',
+  },
+  {
+    letter: 'D',
+    phase: 'Design',
+    title: 'A plan you sign off',
+    body: 'A training matrix for every position and a course plan built around how your crew really works.',
+  },
+  {
+    letter: 'D',
+    phase: 'Develop',
+    title: 'Built on your equipment',
+    body: 'Forge courses and immersive scenarios made from your procedures, your machines and your sites.',
+  },
+  {
+    letter: 'I',
+    phase: 'Implement',
+    title: 'Set up and taught',
+    body: 'Forge branded and live, your courses brought in, classes taught in your room and your trainers trained.',
+  },
+  {
+    letter: 'E',
+    phase: 'Evaluate',
+    title: 'Proof it worked',
+    body: 'Outcomes reports, audit-ready records and content refreshes, so the results hold up.',
+  },
+];
+
+export const SERVICE_PACKAGES: readonly { name: string; who: string; points: readonly string[] }[] = [
+  {
+    name: 'Forge Ready',
+    who: 'One site, starting fresh',
+    points: ['Discovery Sprint', 'Forge set up and branded', 'Two classroom days', 'A year of Forge'],
+  },
+  {
+    name: 'Forge Program',
+    who: 'A skills gap on your own equipment',
+    points: [
+      'Discovery and ADDIE design',
+      'Custom courses and an immersive scenario',
+      'Classroom delivery and train-the-trainer',
+      'Quarterly outcomes reports',
+    ],
+  },
+  {
+    name: 'Workforce Pathway',
+    who: 'Workforce boards, colleges and funded programs',
+    points: [
+      'Priced per learner, in cohorts',
+      'Forge and simulator seats',
+      'Classroom days and badges',
+      'Outcomes report for the funder',
+    ],
+  },
+];
