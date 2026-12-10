@@ -4,13 +4,49 @@ import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { ASSURANCE_ENV, AuthService, TenantService } from '@assurance/auth';
 import { UserMenuComponent } from '@assurance/auth-ui';
-import { SfFirstRunTourComponent, SfIntroSplashComponent, sfHelpCenterUrl } from '@assurance/ui';
+import {
+  SfFirstRunTourComponent,
+  SfIntroSplashComponent,
+  SfSectionNavComponent,
+  sfHelpCenterUrl,
+  type SfSectionLink,
+} from '@assurance/ui';
 import { ADMIN_TOUR } from './first-run-tour';
+
+/** Admin console sections, in the order of the dashboard tiles. */
+export const ADMIN_SECTIONS: readonly SfSectionLink[] = [
+  { label: 'Home', link: '/', exact: true },
+  { label: 'Members', link: '/members' },
+  { label: 'Courses', link: '/courses' },
+  { label: 'Quizzes', link: '/quizzes' },
+  { label: 'Games', link: '/games' },
+  { label: 'Practical', link: '/practical' },
+  { label: 'Training matrix', link: '/training-matrix' },
+  { label: 'Cohorts', link: '/cohorts' },
+  { label: 'Badges', link: '/badges' },
+  { label: 'Arcade', link: '/arcade' },
+  { label: 'Knowledge', link: '/knowledge' },
+  { label: 'Coach review', link: '/coach-review' },
+  { label: 'Analytics', link: '/analytics' },
+  { label: 'Client report', link: '/client-report' },
+  { label: 'SCORM', link: '/standards' },
+  { label: 'LRS', link: '/lrs' },
+  { label: 'Reports', link: '/reports' },
+  { label: 'Branding', link: '/branding' },
+  { label: 'Audit log', link: '/audit' },
+  { label: 'Access review', link: '/access-review' },
+];
 
 @Component({
   selector: 'assurance-admin-root',
   standalone: true,
-  imports: [RouterOutlet, UserMenuComponent, SfIntroSplashComponent, SfFirstRunTourComponent],
+  imports: [
+    RouterOutlet,
+    UserMenuComponent,
+    SfIntroSplashComponent,
+    SfFirstRunTourComponent,
+    SfSectionNavComponent,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sf-intro-splash />
@@ -37,6 +73,9 @@ import { ADMIN_TOUR } from './first-run-tour';
         <span class="assurance-shell__spacer"></span>
         <assurance-user-menu redirectTo="/login" />
       </header>
+      @if (auth.principal()) {
+        <sf-section-nav [items]="sections" label="Admin sections" />
+      }
       <main id="main-content" tabindex="-1">
         <router-outlet />
       </main>
@@ -89,13 +128,22 @@ import { ADMIN_TOUR } from './first-run-tour';
       .assurance-shell__spacer {
         flex: 1 1 auto;
       }
-      /* Phones and folded foldables: brand + tenant on one line, account actions below. */
+      /* Phones and iPhone Duo folded: brand, console name and the Account menu on one line. */
       @media (max-width: 30rem) {
+        .assurance-shell__header {
+          flex-wrap: nowrap;
+          gap: var(--sf-space-3);
+          padding-left: max(var(--sf-space-4), env(safe-area-inset-left, 0px));
+          padding-right: max(var(--sf-space-3), env(safe-area-inset-right, 0px));
+        }
         .assurance-shell__brand {
           height: 26px;
         }
         .assurance-shell__tenant {
           padding-left: var(--sf-space-3);
+          min-width: 0;
+          overflow: hidden;
+          text-overflow: ellipsis;
         }
       }
       .assurance-shell__skip {
@@ -142,8 +190,9 @@ import { ADMIN_TOUR } from './first-run-tour';
   ],
 })
 export class AppComponent {
-  protected readonly tenant = inject(TenantService);
   protected readonly auth = inject(AuthService);
+  protected readonly sections = ADMIN_SECTIONS;
+  protected readonly tenant = inject(TenantService);
   protected readonly tourSteps = ADMIN_TOUR;
   /** Public help center on the marketing site (www.<root domain>). */
   protected readonly helpHref = sfHelpCenterUrl(inject(ASSURANCE_ENV).rootDomain);

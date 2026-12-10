@@ -391,10 +391,11 @@ const GAME_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
         outline: 3px solid rgba(220, 72, 27, 0.45);
         outline-offset: 4px;
       }
+      /* Sits above the phone tab bar and the home indicator (iPhone Duo folded). */
       .ls__otis {
         position: fixed;
-        right: 1rem;
-        bottom: 1rem;
+        right: max(1rem, env(safe-area-inset-right, 0px));
+        bottom: calc(1rem + var(--sf-shell-bottom-inset, env(safe-area-inset-bottom, 0px)));
         z-index: 40;
         display: flex;
         flex-direction: column;
@@ -403,7 +404,7 @@ const GAME_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
       }
       .ls__otis-panel {
         width: min(26rem, calc(100vw - 2rem));
-        height: min(38rem, calc(100dvh - 8rem));
+        height: min(38rem, calc(100dvh - 8rem - var(--sf-shell-bottom-inset, 0px)));
         overflow: hidden;
         border-radius: 1rem;
         background: var(--sf-surface, #fff);

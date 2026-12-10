@@ -1,12 +1,23 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { AuthService } from '@assurance/auth';
 import { RouterOutlet } from '@angular/router';
 import { UserMenuComponent } from '@assurance/auth-ui';
-import { SfIntroSplashComponent } from '@assurance/ui';
+import { SfIntroSplashComponent, SfSectionNavComponent, type SfSectionLink } from '@assurance/ui';
+
+/** Platform console sections, in the order of the dashboard tiles. */
+export const PLATFORM_SECTIONS: readonly SfSectionLink[] = [
+  { label: 'Home', link: '/', exact: true },
+  { label: 'Tenants', link: '/tenants' },
+  { label: 'Course library', link: '/library' },
+  { label: 'Analytics', link: '/analytics' },
+  { label: 'Audit log', link: '/audit' },
+  { label: 'Access review', link: '/access-review' },
+];
 
 @Component({
   selector: 'assurance-superadmin-root',
   standalone: true,
-  imports: [RouterOutlet, UserMenuComponent, SfIntroSplashComponent],
+  imports: [RouterOutlet, UserMenuComponent, SfIntroSplashComponent, SfSectionNavComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sf-intro-splash />
@@ -23,6 +34,9 @@ import { SfIntroSplashComponent } from '@assurance/ui';
         <span class="assurance-shell__spacer"></span>
         <assurance-user-menu redirectTo="/login" />
       </header>
+      @if (auth.principal()) {
+        <sf-section-nav [items]="sections" label="Platform sections" />
+      }
       <main id="main-content" tabindex="-1">
         <router-outlet />
       </main>
@@ -66,13 +80,22 @@ import { SfIntroSplashComponent } from '@assurance/ui';
       .assurance-shell__spacer {
         flex: 1 1 auto;
       }
-      /* Phones and folded foldables: brand + tenant on one line, account actions below. */
+      /* Phones and iPhone Duo folded: brand, console name and the Account menu on one line. */
       @media (max-width: 30rem) {
+        .assurance-shell__header {
+          flex-wrap: nowrap;
+          gap: var(--sf-space-3);
+          padding-left: max(var(--sf-space-4), env(safe-area-inset-left, 0px));
+          padding-right: max(var(--sf-space-3), env(safe-area-inset-right, 0px));
+        }
         .assurance-shell__brand {
           height: 26px;
         }
         .assurance-shell__tenant {
           padding-left: var(--sf-space-3);
+          min-width: 0;
+          overflow: hidden;
+          text-overflow: ellipsis;
         }
       }
       .assurance-shell__skip {
@@ -102,5 +125,7 @@ import { SfIntroSplashComponent } from '@assurance/ui';
   ],
 })
 export class AppComponent {
+  protected readonly auth = inject(AuthService);
+  protected readonly sections = PLATFORM_SECTIONS;
   protected readonly year = new Date().getFullYear();
 }

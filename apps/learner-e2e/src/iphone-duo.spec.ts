@@ -4,9 +4,9 @@ import { expect, test, type Page } from '@playwright/test';
  * iPhone Duo (Apple's foldable) layout checks: folded and unfolded, both orientations,
  * plus folding and unfolding while a page is open.
  *
- * Apple has not published the screen sizes, so these are CSS-pixel estimates of the
- * Safari viewport (toolbars already taken off the height). Folded is a narrow phone,
- * unfolded is a small landscape tablet that sits between our phone and desktop layouts.
+ * Sizes are Apple's published screens in CSS points (apple.com/iphone-duo/specs, both at 3x):
+ * cover screen 1398×2034 px = 466×678, inner screen 1878×2670 px = 626×890. Folded is a narrow
+ * phone; unfolded is a small tablet that sits between our phone and desktop layouts.
  *
  * The login checks run everywhere. The signed-in checks need the real stack, like
  * learner-journey.spec.ts:
@@ -152,6 +152,57 @@ test.describe('iPhone Duo: signed-in learner', () => {
     await expectNoSidewaysScroll(page);
   });
 
+  test('folded: the page title has room, and Security and Sign out sit in the Account menu', async ({
+    page,
+  }) => {
+    await page.setViewportSize(DUO.folded);
+    await signIn(page);
+    await page.goto('/courses');
+    await expect(page.getByRole('button', { name: 'Sign out' })).toBeHidden();
+    await page.locator('summary[aria-label="Account menu"]').click();
+    await expect(page.getByRole('link', { name: 'Security' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Sign out' })).toBeVisible();
+    // Only the current crumb shows, and it is not covered by anything.
+    const crumb = page.locator('.sf-shell__crumbs [aria-current="page"]');
+    await expect(crumb).toBeVisible();
+    const box = await crumb.boundingBox();
+    expect(box?.width ?? 0).toBeGreaterThan(30);
+  });
+
+  test('folded and turned sideways: a side rail instead of the bottom bar', async ({ page }) => {
+    await page.setViewportSize(DUO['folded, sideways']);
+    await signIn(page);
+    const rail = await page.locator('.sf-shell__rail').boundingBox();
+    expect(rail?.x).toBe(0);
+    expect(rail?.width ?? 999).toBeLessThan(80);
+    expect(rail?.height ?? 0).toBeGreaterThanOrEqual(DUO['folded, sideways'].height - 1);
+    await expectNoSidewaysScroll(page);
+  });
+
+  test('unfolded and sideways: the whole side rail fits on screen', async ({ page }) => {
+    await page.setViewportSize(DUO.unfolded);
+    await signIn(page);
+    const fits = await page
+      .locator('.sf-shell__rail')
+      .evaluate(
+        (el) =>
+          el.scrollHeight <= el.clientHeight + 1 &&
+          el.getBoundingClientRect().bottom <= innerHeight + 1,
+      );
+    expect(fits).toBe(true);
+  });
+
+  test('the tutor question box stays above the folded tab bar', async ({ page }) => {
+    await page.setViewportSize(DUO.folded);
+    await signIn(page);
+    await page.goto('/tutor');
+    const ask = page.getByPlaceholder(/ask otis/i);
+    await expect(ask).toBeVisible();
+    const askBox = await ask.boundingBox();
+    const bar = await page.locator('.sf-shell__rail').boundingBox();
+    expect((askBox?.y ?? 0) + (askBox?.height ?? 0)).toBeLessThanOrEqual(bar?.y ?? 0);
+  });
+
   test('the Resume button keeps a long lesson title inside the button', async ({ page }) => {
     await page.setViewportSize(DUO.unfolded);
     await signIn(page);
@@ -210,7 +261,15 @@ for (const { app, base, email, pages } of others) {
           await page.waitForLoadState('networkidle');
           await expectNoSidewaysScroll(page);
           if (email) {
-            await expect(page.getByRole('button', { name: 'Sign out' })).toBeInViewport();
+            // Folded: Sign out lives in the Account menu. Wider: it is in the header.
+            const signOut = page.getByRole('button', { name: 'Sign out' });
+            if (viewport.width <= 480) {
+              await expect(page.locator('summary[aria-label="Account menu"]')).toBeInViewport();
+            } else {
+              await expect(signOut).toBeInViewport();
+            }
+            // Every section is one tap away from every page.
+            await expect(page.locator('sf-section-nav nav')).toBeVisible();
           }
         }
       });

@@ -77,6 +77,26 @@ import {
         color: #a9b1bd;
       }
 
+      /* Agent + course pickers: side by side when there is room, stacked on a folded phone. */
+      .tutor-chat__pickers {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 0.75rem;
+        margin-top: 0.75rem;
+      }
+      .tutor-chat__picker {
+        display: flex;
+        flex: 1 1 13rem;
+        flex-direction: column;
+        gap: 0.25rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+      }
+      .tutor-chat__select {
+        height: 44px;
+        font-weight: 400;
+      }
+
       .tutor-chat__messages {
         flex: 1;
         overflow-y: auto;
@@ -299,41 +319,45 @@ import {
           <p class="tutor-chat__otis-status">{{ otisStatus() }}</p>
         </div>
       </div>
-      <label>
-        Agent
-        <select
-          aria-label="Tutor agent"
-          [ngModel]="selectedAgent()"
-          (ngModelChange)="selectedAgent.set($event)"
-        >
-          <option value="general">Otis, course tutor</option>
-          @for (profile of profiles(); track profile.id) {
-            @if (profile.id !== 'general') {
-              <option [value]="profile.id">{{ profile.title }}</option>
-            }
-          }
-        </select>
-      </label>
-      @if (profileError()) {
-        <p role="alert">{{ profileError() }}</p>
-      }
-      @if (!courseId()) {
-        <label>
-          Course
+      <div class="tutor-chat__pickers">
+        <label class="tutor-chat__picker">
+          <span>Agent</span>
           <select
-            aria-label="Tutor course"
-            [ngModel]="selectedCourse()"
-            (ngModelChange)="selectedCourse.set($event)"
+            class="sf-input tutor-chat__select"
+            aria-label="Tutor agent"
+            [ngModel]="selectedAgent()"
+            (ngModelChange)="selectedAgent.set($event)"
           >
-            <option value="">Select an enrolled course</option>
-            @for (course of courses(); track course.id) {
-              <option [value]="course.id">{{ course.title }}</option>
+            <option value="general">Otis, course tutor</option>
+            @for (profile of profiles(); track profile.id) {
+              @if (profile.id !== 'general') {
+                <option [value]="profile.id">{{ profile.title }}</option>
+              }
             }
           </select>
         </label>
-        @if (courseError()) {
-          <p role="alert">{{ courseError() }}</p>
+        @if (!courseId()) {
+          <label class="tutor-chat__picker">
+            <span>Course</span>
+            <select
+              class="sf-input tutor-chat__select"
+              aria-label="Tutor course"
+              [ngModel]="selectedCourse()"
+              (ngModelChange)="selectedCourse.set($event)"
+            >
+              <option value="">Select an enrolled course</option>
+              @for (course of courses(); track course.id) {
+                <option [value]="course.id">{{ course.title }}</option>
+              }
+            </select>
+          </label>
         }
+      </div>
+      @if (profileError()) {
+        <p role="alert">{{ profileError() }}</p>
+      }
+      @if (!courseId() && courseError()) {
+        <p role="alert">{{ courseError() }}</p>
       }
       <p>Answers use approved course sources. No chat history is saved to the server.</p>
       @if (selectedAgent() !== 'general') {

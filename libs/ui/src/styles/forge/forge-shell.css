@@ -5,11 +5,17 @@
  * 48–64rem (tablets, iPhone Duo unfolded): compact search, name hidden, top-bar items don't wrap.
  * ≤ 48rem (phones, iPhone Duo folded): the rail becomes a bottom tab bar; the top bar keeps
  * crumb, streak, avatar.
+ * ≤ 30rem tall in landscape (iPhone Duo folded and turned sideways, ~678×466): the bottom bar
+ * would eat a third of the height, so it goes back to a slim side rail.
  * Learner sets viewport-fit=cover, so the shell pads itself for notches, rounded corners and
  * the fold hinge via env(safe-area-inset-*). Every value falls back to 0.
+ *
+ * --sf-shell-bottom-inset is how much of the bottom edge the shell covers (the tab bar plus the
+ * home indicator). Floating buttons and full-height pages inside the shell subtract it.
  */
 
 .sf-shell {
+  --sf-shell-bottom-inset: 0px;
   display: flex;
   min-height: 100dvh;
   background: var(--sf-shell-canvas, var(--sf-cream));
@@ -27,10 +33,19 @@
   height: 100dvh;
   min-height: 0;
   flex: none;
+  width: calc(var(--sf-rail-width) + env(safe-area-inset-left, 0px));
   padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
   padding-left: env(safe-area-inset-left, 0px);
-  box-sizing: content-box;
+  /* Border-box so the padding stays inside 100dvh; the old content-box rail was taller than
+     the screen and cut the avatar off on short screens (iPhone Duo unfolded, sideways). */
+  box-sizing: border-box;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
   z-index: 20;
+}
+.sf-shell__rail::-webkit-scrollbar {
+  display: none;
 }
 .sf-shell__brand {
   display: flex;
@@ -405,9 +420,29 @@ a.sf-shell__rail-avatar {
   }
 }
 
+/* Short screens with the side rail (iPhone Duo unfolded and turned sideways, ~890×626):
+   smaller rail buttons so every destination and the avatar fit without scrolling. */
+@media (min-width: 48.0625rem) and (max-height: 44rem) {
+  .sf-shell__rail {
+    padding-top: 10px;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  }
+  .sf-shell__brand {
+    height: 44px;
+    margin-bottom: var(--sf-space-1);
+  }
+  .sf-shell__nav {
+    gap: 4px;
+  }
+  .sf-shell__nav .sf-rail__item {
+    height: 44px;
+  }
+}
+
 /* ---------- Phones ---------- */
 @media (max-width: 48rem) {
   .sf-shell {
+    --sf-shell-bottom-inset: calc(var(--sf-bottom-bar-height) + env(safe-area-inset-bottom, 0px));
     flex-direction: column;
   }
   .sf-shell__rail {
@@ -469,6 +504,22 @@ a.sf-shell__rail-avatar {
   .sf-shell__search {
     display: none;
   }
+  /* Only the current page fits next to the account controls; earlier crumbs overlapped it. */
+  .sf-shell__crumbs {
+    flex: 1 1 auto;
+    overflow: hidden;
+  }
+  .sf-shell__crumbs li:not(:last-child) {
+    display: none;
+  }
+  .sf-shell__crumbs li:last-child::before {
+    content: none;
+  }
+  .sf-shell__crumbs li:last-child,
+  .sf-shell__crumbs li:last-child > * {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
   .sf-shell__streak {
     margin-left: auto;
     padding: 0 10px;
@@ -494,6 +545,53 @@ a.sf-shell__rail-avatar {
     );
   }
   .sf-shell--bare .sf-shell__main {
+    padding-bottom: var(--sf-gutter);
+  }
+}
+
+/* ---------- Phones turned sideways (iPhone Duo folded, landscape) ---------- */
+@media (max-width: 48rem) and (max-height: 30rem) and (orientation: landscape) {
+  .sf-shell {
+    --sf-shell-bottom-inset: 0px;
+    flex-direction: row;
+  }
+  .sf-shell__rail {
+    position: sticky;
+    inset: auto;
+    top: 0;
+    width: calc(64px + env(safe-area-inset-left, 0px));
+    height: 100dvh;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 4px;
+    padding: 8px 0 calc(8px + env(safe-area-inset-bottom, 0px)) env(safe-area-inset-left, 0px);
+  }
+  .sf-shell__nav {
+    flex-direction: column;
+    width: auto;
+    gap: 4px;
+  }
+  .sf-shell__nav li {
+    flex: none;
+  }
+  .sf-shell__nav .sf-rail__item {
+    width: 48px;
+    max-width: none;
+    height: 44px;
+    gap: 0;
+    border-radius: var(--sf-radius-lg);
+  }
+  .sf-shell__nav .sf-rail__item[aria-current='page'] {
+    background: var(--sf-charcoal-3);
+    box-shadow: inset 3px 0 0 var(--sf-ember);
+  }
+  .sf-shell__tab-label {
+    display: none;
+  }
+  .sf-shell__topbar {
+    height: calc(52px + env(safe-area-inset-top, 0px));
+  }
+  .sf-shell__main {
     padding-bottom: var(--sf-gutter);
   }
 }

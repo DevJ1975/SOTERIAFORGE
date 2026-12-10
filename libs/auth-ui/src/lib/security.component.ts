@@ -196,6 +196,20 @@ interface MfaSetup {
   `,
   styles: [
     `
+      /* Admin and platform consoles give routed pages no padding; the learner shell does.
+         Keep these pages off the screen edge (iPhone Duo folded) without doubling up. */
+      :host {
+        display: block;
+        max-width: 72rem;
+        margin: 2rem auto;
+        padding: 0 max(1rem, env(safe-area-inset-right, 0px)) 0
+          max(1rem, env(safe-area-inset-left, 0px));
+      }
+      :host-context(.sf-shell__main) {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+      }
       .security {
         max-width: 40rem;
         display: flex;
