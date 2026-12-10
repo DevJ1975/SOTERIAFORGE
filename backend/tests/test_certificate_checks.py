@@ -262,3 +262,19 @@ def test_course_valid_for_months_is_editable(setup):
         admin.patch(url, {"validForMonths": None}, format="json").json()["validForMonths"] is None
     )
     assert admin.patch(url, {"validForMonths": 0}, format="json").status_code == 400
+
+
+def test_erasure_withdraws_certificates_and_export_lists_them(setup, lakewood):
+    from apps.accounts.models import Member as M
+
+    cert = issued.issue(setup.done)
+    root = M.objects.create(email="root@example.com", role=Role.SUPERADMIN, tenant=None)
+    as_root = client_for(sign_in("root"))
+    exported = as_root.get(f"/api/members/{setup.ada.pk}/export")
+    assert exported.status_code == 200
+    assert any(c["code"] == cert.code for c in exported.json()["certificates"])
+    response = as_root.post(f"/api/members/{setup.ada.pk}/erase", {"confirm": True}, format="json")
+    assert response.status_code == 204, response.content
+    body = check(cert.code).json()
+    assert body["status"] == "revoked" and body["recipient"] == "Deleted user"
+    assert root.pk
