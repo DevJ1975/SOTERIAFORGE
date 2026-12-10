@@ -21,6 +21,10 @@ class CourseSerializer(serializers.ModelSerializer):
     status = serializers.ChoiceField(choices=PublishStatus.choices, required=False)
     tags = short_labels
     availableOffline = serializers.BooleanField(source="available_offline", required=False)
+    # Months a completion certificate stays current (null: never expires).
+    validForMonths = serializers.IntegerField(
+        source="valid_for_months", required=False, allow_null=True, min_value=1, max_value=120
+    )
     summary = serializers.CharField(max_length=300, allow_blank=True, required=False)
     coverRef = serializers.CharField(
         source="cover_ref", max_length=1024, allow_blank=True, required=False
@@ -42,6 +46,7 @@ class CourseSerializer(serializers.ModelSerializer):
             "status",
             "tags",
             "availableOffline",
+            "validForMonths",
             "createdAt",
             "updatedAt",
         ]

@@ -30,6 +30,14 @@ export const appRoutes: Routes = [
   },
   { path: 'help', redirectTo: 'support' },
   {
+    path: 'verify',
+    loadComponent: () => import('./pages/verify.component').then((m) => m.VerifyComponent),
+  },
+  {
+    path: 'verify/:code',
+    loadComponent: () => import('./pages/verify.component').then((m) => m.VerifyComponent),
+  },
+  {
     path: 'privacy',
     data: { doc: 'privacy' },
     loadComponent: () => import('./pages/legal.component').then((m) => m.LegalComponent),

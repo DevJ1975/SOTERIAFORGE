@@ -2,6 +2,7 @@
 
 use crate::image::Logo;
 use crate::pdf::{self, Align, Pen, Rgb, GREY, INK, RULE};
+use crate::qr;
 use crate::spec::{Certificate, Certificates};
 use crate::text::{encode, fit, wrap, Font};
 
@@ -9,6 +10,10 @@ const PAGE_W: f32 = 792.0;
 const PAGE_H: f32 = 612.0;
 const CENTER: f32 = PAGE_W / 2.0;
 const TEXT_W: f32 = 600.0;
+// The verification QR code: bottom right, inside the inner rule, left of the corner mark.
+const QR_SIZE: f32 = 72.0;
+const QR_X: f32 = PAGE_W - 30.0 - 38.0 - QR_SIZE;
+const QR_Y: f32 = 50.0;
 
 pub fn render(spec: &Certificates, logo: Option<&Logo>) -> Vec<u8> {
     let accent = Rgb::parse(&spec.accent, Rgb::hex(0x1F4E79));
@@ -157,16 +162,42 @@ fn page(spec: &Certificates, cert: &Certificate, accent: Rgb, logo: Option<&Logo
         );
     }
 
-    // Footer: three labelled values over short rules.
+    // Footer: three labelled values over short rules. With a QR code the columns move
+    // left to make room for it at the bottom right (clear of the corner mark).
+    let has_qr = cert
+        .qr
+        .as_deref()
+        .filter(|q| !q.is_empty())
+        .is_some_and(|q| qr::draw(&mut pen, q, QR_X, QR_Y, QR_SIZE, INK));
+    if has_qr {
+        pen.text_spaced(
+            QR_X + QR_SIZE / 2.0,
+            QR_Y - 10.0,
+            Font::Helvetica,
+            6.5,
+            GREY,
+            Align::Center,
+            b"SCAN TO VERIFY",
+            1.0,
+        );
+    }
+    let (middle, col_w, gap) = if has_qr {
+        ((30.0 + QR_X) / 2.0, 170.0, 20.0)
+    } else {
+        (CENTER, 200.0, 30.0)
+    };
     let base = 92.0;
-    let col_w = 200.0;
+    let second = match cert.expires_on.as_deref().filter(|e| !e.is_empty()) {
+        Some(expires) => ("VALID UNTIL", expires),
+        None => ("ISSUED BY", spec.issuer.as_str()),
+    };
     let columns = [
         ("DATE OF COMPLETION", cert.completed_on.as_str()),
-        ("ISSUED BY", spec.issuer.as_str()),
+        second,
         ("CERTIFICATE ID", cert.certificate_id.as_str()),
     ];
     for (i, (label, value)) in columns.iter().enumerate() {
-        let cx = CENTER + (i as f32 - 1.0) * (col_w + 30.0);
+        let cx = middle + (i as f32 - 1.0) * (col_w + gap);
         pen.line(
             cx - col_w / 2.0,
             base + 22.0,
@@ -195,9 +226,14 @@ fn page(spec: &Certificates, cert: &Certificate, accent: Rgb, logo: Option<&Logo
         );
     }
     if let Some(verify) = cert.verify.as_deref().filter(|v| !v.is_empty()) {
-        let verify = fit(&encode(verify), Font::Helvetica, 7.5, TEXT_W);
+        let room = if has_qr {
+            2.0 * (middle - 40.0)
+        } else {
+            TEXT_W
+        };
+        let verify = fit(&encode(verify), Font::Helvetica, 7.5, room);
         pen.text_encoded(
-            CENTER,
+            middle,
             48.0,
             Font::Helvetica,
             7.5,

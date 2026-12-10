@@ -14,6 +14,7 @@ const course = (id: string, title: string): ApiCourse => ({
   status: 'published',
   tags: [],
   availableOffline: false,
+  validForMonths: null,
   createdAt: '2026-01-01T00:00:00Z',
   updatedAt: '2026-01-01T00:00:00Z',
 });

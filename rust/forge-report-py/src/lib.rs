@@ -49,6 +49,7 @@ fn forge_report_module(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(report_pptx, m)?)?;
     m.add_function(wrap_pyfunction!(certificates_pdf, m)?)?;
     m.add("SPEC_VERSION", forge_report::SPEC_VERSION)?;
+    m.add("CERTIFICATE_SPEC", forge_report::CERTIFICATE_SPEC)?;
     m.add("RenderError", m.py().get_type::<RenderError>())?;
     Ok(())
 }

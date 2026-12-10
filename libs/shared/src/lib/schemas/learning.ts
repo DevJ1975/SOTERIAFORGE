@@ -26,6 +26,8 @@ export const apiCourse = z.object({
   status: z.enum(PUBLISH_STATUSES),
   tags: z.array(z.string()),
   availableOffline: z.boolean(),
+  /** Months a completion certificate stays current; null: it never expires. */
+  validForMonths: int.nullable(),
   createdAt: dateTime,
   updatedAt: dateTime,
 });

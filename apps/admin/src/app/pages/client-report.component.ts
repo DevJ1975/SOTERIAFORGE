@@ -23,6 +23,7 @@ import {
   type CertificationStatus,
   type ClientExportKind,
   type ClientReport,
+  type ExpiringCertificate,
   type LearnerComplianceStatus,
 } from '@assurance/tenant';
 
@@ -361,6 +362,51 @@ function isoDay(day: Date): string {
           <p role="status">Nothing is overdue.</p>
         }
 
+        <h2 id="expiring">Expiring certifications ({{ expiring().length }})</h2>
+        <p class="cr__hint">
+          Certificates that expire in the next 90 days or have expired. Learners and admins get
+          reminders 90, 60 and 30 days before. Set how long certificates last in each course's
+          settings.
+        </p>
+        @if (expiringError()) {
+          <p class="cr__error" role="alert">{{ expiringError() }}</p>
+        } @else if (expiring().length) {
+          <div class="cr__scroll" tabindex="0" role="region" aria-labelledby="expiring">
+            <table class="cr__table" aria-labelledby="expiring">
+              <thead>
+                <tr>
+                  <th scope="col">Learner</th>
+                  <th scope="col">Course</th>
+                  <th scope="col">Expires</th>
+                  <th scope="col">Days left</th>
+                  <th scope="col">Certificate</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (row of expiring(); track row.code) {
+                  <tr>
+                    <th scope="row">{{ row.recipient }}</th>
+                    <td>{{ row.course }}</td>
+                    <td>{{ row.expiresOn | date: 'mediumDate' : 'UTC' }}</td>
+                    <td>
+                      <span
+                        class="cr__chip"
+                        [attr.data-status]="row.daysLeft < 0 ? 'expired' : 'expiring'"
+                        >{{ row.daysLeft < 0 ? 'Expired' : row.daysLeft }}</span
+                      >
+                    </td>
+                    <td>
+                      <a [href]="row.verifyUrl" target="_blank" rel="noopener">{{ row.code }}</a>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        } @else {
+          <p role="status">No certificates expire in the next 90 days.</p>
+        }
+
         @if (r.compliance.practical; as practical) {
           <h2 id="cr-practical">Practical evaluations</h2>
           <p>
@@ -600,6 +646,10 @@ function isoDay(day: Date): string {
   `,
   styles: [
     `
+      .cr__hint {
+        color: #475467;
+        margin: 0 0 0.75rem;
+      }
       .cr {
         max-width: 72rem;
         margin: 2rem auto;
@@ -764,6 +814,8 @@ export class ClientReportComponent implements OnInit {
   readonly error = signal('');
   readonly exportError = signal('');
   readonly statusFilter = signal<LearnerComplianceStatus | ''>('');
+  readonly expiring = signal<ExpiringCertificate[]>([]);
+  readonly expiringError = signal('');
   private request = 0;
 
   protected readonly roster = computed(() => {
@@ -778,6 +830,18 @@ export class ClientReportComponent implements OnInit {
   ngOnInit(): void {
     void this.loadFilters();
     void this.load();
+    void this.loadExpiring();
+  }
+
+  /** Certificates expiring in the next 90 days (or expired); independent of the period. */
+  protected async loadExpiring(): Promise<void> {
+    if (!isPlatformBrowser(this.platformId)) return;
+    try {
+      this.expiring.set(await this.reports.expiringCertificates(90));
+      this.expiringError.set('');
+    } catch (err) {
+      this.expiringError.set(adminErrorMessage(err, 'Could not load expiring certifications.'));
+    }
   }
 
   protected kind(): ClientExportKind | null {

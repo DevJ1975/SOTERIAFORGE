@@ -261,7 +261,8 @@ def _attachments(email: OutboundEmail):
     if enrollment is None:
         return []
     tenant = enrollment.tenant
-    pdf = certificates.render(tenant, [enrollment], logo.for_tenant(tenant))
+    with rls.bypass():  # reads (or issues) the certificate's check code
+        pdf = certificates.render(tenant, [enrollment], logo.for_tenant(tenant))
     return [(certificates.filename(tenant, [enrollment]), pdf, "application/pdf")]
 
 

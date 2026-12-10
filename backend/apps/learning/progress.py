@@ -122,6 +122,9 @@ def complete_lesson(
                 score=score,
             )
         if course_finished:
+            from . import certificates
+
+            certificates.issue(enrollment)
             events.course_completed_event(enrollment)
             finished = enrollment
             transaction.on_commit(lambda: email_certificate(finished))
@@ -201,9 +204,21 @@ def email_certificate(enrollment: Enrollment) -> None:
     member = enrollment.member
     if not (settings.EMAIL_CERTIFICATES and member.email):
         return
+    from . import certificates
+
     completed_on = timezone.localtime(enrollment.completed_at).date().strftime("%B %-d, %Y")
+    from apps.tenants import rls
+
+    with rls.bypass():  # runs after commit, sometimes outside a tenant's request
+        cert = certificates.issue(enrollment)
     message = content.certificate(
-        member.label, enrollment.course.title, completed_on, _base_url(member) + "/"
+        member.label,
+        enrollment.course.title,
+        completed_on,
+        _base_url(member) + "/",
+        expires_on=cert.expires_on.strftime("%B %-d, %Y") if cert and cert.expires_on else "",
+        code=certificates.display_code(cert.code) if cert else "",
+        verify_link=certificates.verify_url(),
     )
     outbox.send(
         "certificate",

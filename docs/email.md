@@ -16,6 +16,8 @@ going to `support@soteriaforge.online`.
 | `training_due` / `_overdue` / `_expiring` / `_expired` / `_refresher` | Training matrix reminders, to the employee and/or supervisor         | no       | `workforce/notify.py`  |
 | `training_digest`                                                     | Monday overdue digest to tenant admins                               | no       | `workforce/notify.py`  |
 | `certificate`                                                         | A learner finishes a course (Certificate of Completion PDF attached) | no       | `learning/progress.py` |
+| `certificate_expiring` / `_expired`                                   | 90/60/30 days before a certificate expires, and once after           | no       | `learning/expiry.py`   |
+| `certificate_expiry_digest`                                           | Daily list for tenant admins of certificates that hit a reminder     | no       | `learning/expiry.py`   |
 | `seat_invite`                                                         | A company offers an academy learner a seat in a class                | no       | `programs/services.py` |
 | `purchase_ready`                                                      | A GoHighLevel purchase was provisioned                               | no       | `crm/payments.py`      |
 | `test`                                                                | `manage.py send_test_email`                                          | yes      | `mailer/management`    |
@@ -61,11 +63,12 @@ when `FORGE_DJANGO_ADMIN_ENABLED` is on): "Outgoing email". Bodies are never sho
 
 ## Cron jobs
 
-| Command                                  | How often                 |
-| ---------------------------------------- | ------------------------- |
-| `python manage.py send_queued_email`     | every minute              |
-| `python manage.py process_email_bounces` | every 15 minutes          |
-| `python manage.py purge_expired`         | daily (already scheduled) |
+| Command                                       | How often                 |
+| --------------------------------------------- | ------------------------- |
+| `python manage.py send_queued_email`          | every minute              |
+| `python manage.py process_email_bounces`      | every 15 minutes          |
+| `python manage.py purge_expired`              | daily (already scheduled) |
+| `python manage.py send_certificate_reminders` | daily                     |
 
 On the VPS these go in `deploy/vps/jobs.sh`. On Railway, add a cron service with the
 API image.
