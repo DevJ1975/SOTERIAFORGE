@@ -67,6 +67,11 @@ FAMILY_ATTRIBUTES = (
 class SamlError(Exception):
     """The response can't be trusted; the message is safe to show an admin."""
 
+    def __init__(self, message: str):
+        super().__init__(message)
+        # Always one of our own fixed sentences, never a library's text.
+        self.message = message
+
 
 def entity_id(provider: IdentityProvider) -> str:
     return f"{settings.PUBLIC_URL}/api/auth/sso/saml/{provider.id}"

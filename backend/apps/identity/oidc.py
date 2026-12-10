@@ -29,6 +29,11 @@ ALGORITHMS = ["RS256", "RS384", "RS512", "ES256", "ES384", "PS256"]
 class OidcError(Exception):
     """The provider's answer can't be trusted; the message is safe to show an admin."""
 
+    def __init__(self, message: str):
+        super().__init__(message)
+        # Always one of our own fixed sentences, never a library's text.
+        self.message = message
+
 
 def callback_url() -> str:
     return f"{settings.PUBLIC_URL}/api/auth/sso/oidc/callback"

@@ -191,11 +191,17 @@ def user_json(request, member: Member) -> dict:
     return body
 
 
-FILTER = re.compile(r'^\s*([\w.:\[\]" ]+?)\s+eq\s+"((?:[^"\\]|\\.)*)"\s*$', re.IGNORECASE)
+# The attribute has no spaces outside its [...] part, so no two parts can match
+# the same characters (keeps the match linear on hostile input).
+FILTER = re.compile(
+    r'^\s*([\w.:]+(?:\[[^\]]*\])?(?:\.\w+)?)\s+eq\s+"((?:[^"\\]|\\.)*)"\s*$', re.IGNORECASE
+)
+MAX_FILTER = 512
 
 
 def _filtered(queryset, expression: str):
-    match = FILTER.match(expression or "")
+    expression = expression or ""
+    match = FILTER.match(expression) if len(expression) <= MAX_FILTER else None
     if not match:
         raise exceptions.ValidationError("Only 'attribute eq \"value\"' filters are supported.")
     attribute = match.group(1).replace(" ", "").lower()

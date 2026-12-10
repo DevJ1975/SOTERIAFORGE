@@ -200,7 +200,7 @@ def _apply_provider(provider: IdentityProvider, data: dict) -> None:
         try:
             oidc.discover(issuer)
         except oidc.OidcError as exc:
-            raise ValidationError({"issuer": [str(exc)]}) from exc
+            raise ValidationError({"issuer": [exc.message]}) from exc
     else:
         sso_url = (data.get("idpSsoUrl") or "").strip()
         if not sso_url.startswith("https://"):
@@ -211,7 +211,7 @@ def _apply_provider(provider: IdentityProvider, data: dict) -> None:
         try:
             certificate = saml.normalize_certificate(data.get("idpCertificate") or "")
         except saml.SamlError as exc:
-            raise ValidationError({"idpCertificate": [str(exc)]}) from exc
+            raise ValidationError({"idpCertificate": [exc.message]}) from exc
         if not certificate:
             raise ValidationError({"idpCertificate": ["Paste the signing certificate."]})
         provider.idp_sso_url, provider.idp_entity_id = sso_url, entity

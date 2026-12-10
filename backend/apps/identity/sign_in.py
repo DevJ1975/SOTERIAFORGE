@@ -26,6 +26,7 @@ from django.conf import settings
 from django.db import IntegrityError, transaction
 from django.http import HttpResponse, HttpResponseRedirect
 from django.utils import timezone
+from django.utils.http import url_has_allowed_host_and_scheme
 from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import exceptions, serializers
 from rest_framework.response import Response
@@ -77,6 +78,12 @@ def _back_to_app(return_to: str, **params) -> HttpResponseRedirect:
     query = parsed.query
     extra = urlencode(params)
     url = f"{parsed.scheme}://{parsed.netloc}{parsed.path}?{query + '&' if query else ''}{extra}"
+    # return_to was built from a checked origin; check again so a stored value can
+    # never send anyone (or a hand-off code) to another site.
+    origin = f"{parsed.scheme}://{parsed.netloc}"
+    hosts = {parsed.netloc} if allowed_origin(origin) else set()
+    if not url_has_allowed_host_and_scheme(url, allowed_hosts=hosts):
+        raise exceptions.PermissionDenied("That app address isn't allowed.")
     return HttpResponseRedirect(url)
 
 
