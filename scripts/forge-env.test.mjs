@@ -45,7 +45,7 @@ test('storefront needs the root domain and keeps its own type', () => {
   assert.deepEqual(parse(result.contents), {
     production: true,
     rootDomain: 'staging.soteriaforge.com',
-    contactEmail: 'support@staging.soteriaforge.com',
+    contactEmail: 'sales@staging.soteriaforge.com',
     apiBaseUrl: 'https://api.staging.soteriaforge.com',
   });
 });
