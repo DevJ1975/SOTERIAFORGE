@@ -43,7 +43,7 @@ import { LearnerProfileStore } from './services/learner-profile.store';
       [variant]="shellMode() === 'dark' ? 'dark' : 'light'"
       [crumbs]="routeData().crumbs ?? []"
       [userName]="profile.displayName()"
-      [avatarSrc]="profile.avatarSrc()"
+      [avatarSrc]="profile.liveAvatarSrc()"
       profileLink="/profile"
       [streakDays]="profile.streakDays()"
       (search)="onSearch($event)"

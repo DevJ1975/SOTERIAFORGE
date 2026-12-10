@@ -78,9 +78,11 @@ describe('ProfileComponent', () => {
     expect(reloadMe).toHaveBeenCalled();
     const welder = radios().find((r) => r.textContent?.includes('Welder'))!;
     expect(welder.getAttribute('aria-checked')).toBe('true');
+    // The big picture animates; the picker grid stays still.
     expect(el().querySelector<HTMLImageElement>('.pf__big img')?.getAttribute('src')).toBe(
-      'assets/avatars/welder.svg',
+      'assets/avatars/live/welder.svg',
     );
+    expect(welder.querySelector('img')?.getAttribute('src')).toBe('assets/avatars/welder.svg');
     expect(status()).toBe('Welder is your new picture.');
   });
 
