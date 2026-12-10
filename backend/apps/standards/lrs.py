@@ -31,8 +31,35 @@ TIMEOUT = httpx.Timeout(20.0, connect=5.0)
 TRANSPORT: httpx.BaseTransport | None = None
 
 
+# What the admin is told, by reason. Fixed text: nothing from an exception reaches a
+# response (CodeQL py/stack-trace-exposure).
+MESSAGES = {
+    "invalid": "That isn't a valid web address.",
+    "scheme": "The LRS address must start with https://.",
+    "parts": (
+        "Enter the address without a user name, password, ? or #. "
+        "Put the key and secret in their own fields."
+    ),
+    "ip": "Use the LRS's host name, not an IP address.",
+    "host": "Use the LRS's full public host name.",
+    "dns": "The LRS host name couldn't be found. Check the address.",
+    "private": "The LRS host isn't a public address, so Forge can't send to it.",
+}
+
+
 class Refused(ValueError):
-    """The endpoint can't be used; the message is safe to show the admin."""
+    """The endpoint can't be used; `code` is a key of MESSAGES."""
+
+    def __init__(self, code: str):
+        super().__init__(code)
+        self.code = code
+
+
+def describe(error: Refused) -> str:
+    for code, message in MESSAGES.items():
+        if code == error.code:
+            return message
+    return MESSAGES["invalid"]
 
 
 @dataclass(frozen=True)
@@ -48,23 +75,20 @@ def parse_endpoint(raw: str) -> Target:
         parts = urlsplit(raw.strip())
         port = parts.port
     except ValueError:
-        raise Refused("That isn't a valid web address.") from None
+        raise Refused("invalid") from None
     host = (parts.hostname or "").lower().rstrip(".")
     if parts.scheme != "https" or not host:
-        raise Refused("The LRS address must start with https://.")
+        raise Refused("scheme")
     if parts.username or parts.password or parts.query or parts.fragment:
-        raise Refused(
-            "Enter the address without a user name, password, ? or #. "
-            "Put the key and secret in their own fields."
-        )
+        raise Refused("parts")
     try:
         ipaddress.ip_address(host)
     except ValueError:
         pass
     else:
-        raise Refused("Use the LRS's host name, not an IP address.")
+        raise Refused("ip")
     if "." not in host:
-        raise Refused("Use the LRS's full public host name.")
+        raise Refused("host")
     path = parts.path.rstrip("/")
     if path.endswith("/statements"):
         # People often paste the statements resource; the base is one level up.
@@ -83,10 +107,10 @@ def public_address(host: str, port: int) -> str:
     try:
         infos = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
     except OSError:
-        raise Refused(f"{host} couldn't be found. Check the address.") from None
+        raise Refused("dns") from None
     addresses = [ipaddress.ip_address(info[4][0]) for info in infos]
     if not addresses or not all(a.is_global for a in addresses):
-        raise Refused(f"{host} isn't a public address, so Forge can't send to it.")
+        raise Refused("private")
     return str(addresses[0])
 
 
@@ -129,7 +153,7 @@ def check(endpoint: str, key: str, secret: str) -> tuple[bool, str]:
             target, "GET", "statements", basic_auth(key, secret), params={"limit": "1"}
         )
     except Refused as error:
-        return False, str(error)
+        return False, describe(error)
     except httpx.HTTPError as error:
         return False, f"Couldn't reach the LRS ({type(error).__name__})."
     if status == 200:
@@ -158,7 +182,7 @@ def deliver(connection, statement) -> str:
             content=json.dumps(statement.payload, allow_nan=False).encode(),
         )
     except Refused as error:
-        return f"LRS refused: {error}"[:200]
+        return f"LRS refused: {describe(error)}"[:200]
     except httpx.HTTPError as error:
         return f"LRS transport: {type(error).__name__}"
     except Exception as error:  # e.g. a secret written under a key that was rotated away

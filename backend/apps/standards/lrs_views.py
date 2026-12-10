@@ -153,7 +153,7 @@ class LrsView(PrivateView):
         try:
             endpoint = lrs.normalized(data["endpoint"])
         except lrs.Refused as error:
-            raise serializers.ValidationError({"endpoint": [str(error)]}) from None
+            raise serializers.ValidationError({"endpoint": [lrs.describe(error)]}) from None
         key = data["key"].strip()
         secret = data.get("secret", "").strip()
         if not key:
