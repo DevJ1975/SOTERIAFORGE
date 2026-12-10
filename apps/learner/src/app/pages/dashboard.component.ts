@@ -67,6 +67,10 @@ const longDate = new Intl.DateTimeFormat('en-US', {
       :host {
         display: block;
         max-width: 90rem;
+        /* Columns follow the room Home actually gets, not the screen: beside the side rail on
+           an iPhone Duo turned sideways (folded or open) two columns squeezed the Resume
+           button onto three lines. */
+        container-type: inline-size;
       }
       .home__greet {
         margin-bottom: 28px;
@@ -85,10 +89,12 @@ const longDate = new Intl.DateTimeFormat('en-US', {
       .home__row--mid {
         grid-template-columns: minmax(0, 1fr);
       }
-      @media (max-width: 40rem) {
+      @container (max-width: 52rem) {
         .home__row--top {
           grid-template-columns: minmax(0, 1fr);
         }
+      }
+      @media (max-width: 40rem) {
         .home__row {
           gap: var(--sf-space-4);
           margin-bottom: var(--sf-space-4);

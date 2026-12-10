@@ -140,27 +140,27 @@ export class AdminDashboardComponent {
   protected readonly sections = signal<AdminSection[]>([
     {
       title: 'Members',
-      description: 'Manage tenant members, roles, and invitations (Phase 1+).',
+      description: 'Manage tenant members, roles, and invitations.',
       link: '/members',
     },
     {
       title: 'Courses',
-      description: 'Create and assign courses to learners (Phase 1+).',
+      description: 'Create and assign courses to learners.',
       link: '/courses',
     },
     {
       title: 'Branding',
-      description: 'Customize tenant colours, logos, and domain (Phase 1+).',
+      description: 'Customize tenant colours, logos, and domain.',
       link: '/branding',
     },
     {
       title: 'Quizzes',
-      description: 'Build and manage quizzes for courses (Phase 4).',
+      description: 'Build and manage quizzes for courses.',
       link: '/quizzes',
     },
     {
       title: 'Games',
-      description: 'Create and configure no-code card games for courses (Phase 5).',
+      description: 'Create and configure no-code card games for courses.',
       link: '/games',
     },
     {
@@ -192,7 +192,7 @@ export class AdminDashboardComponent {
     },
     {
       title: 'AI Knowledge Base',
-      description: 'Upload documents for AI-powered Q&A (Phase 1+).',
+      description: 'Upload documents for AI-powered Q&A.',
       link: '/knowledge',
     },
     {
@@ -219,7 +219,7 @@ export class AdminDashboardComponent {
     },
     {
       title: 'Reports',
-      description: 'Export completion, compliance, and usage reports (Phase 1+).',
+      description: 'Export completion, compliance, and usage reports.',
       link: '/reports',
     },
     {

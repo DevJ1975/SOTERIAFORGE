@@ -22,6 +22,7 @@ export * from './lib/forge/sf-badge.component';
 export * from './lib/forge/sf-streak-strip.component';
 export * from './lib/forge/forge-preset';
 export * from './lib/forge/sf-intro-splash.component';
+export * from './lib/forge/sf-section-nav.component';
 
 // Components
 export * from './lib/components/assurance-button/assurance-button.component';

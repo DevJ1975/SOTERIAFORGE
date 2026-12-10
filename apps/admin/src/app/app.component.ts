@@ -1,13 +1,36 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { TenantService } from '@assurance/auth';
+import { AuthService, TenantService } from '@assurance/auth';
 import { UserMenuComponent } from '@assurance/auth-ui';
-import { SfIntroSplashComponent } from '@assurance/ui';
+import { SfIntroSplashComponent, SfSectionNavComponent, type SfSectionLink } from '@assurance/ui';
+
+/** Admin console sections, in the order of the dashboard tiles. */
+export const ADMIN_SECTIONS: readonly SfSectionLink[] = [
+  { label: 'Home', link: '/', exact: true },
+  { label: 'Members', link: '/members' },
+  { label: 'Courses', link: '/courses' },
+  { label: 'Quizzes', link: '/quizzes' },
+  { label: 'Games', link: '/games' },
+  { label: 'Practical', link: '/practical' },
+  { label: 'Training matrix', link: '/training-matrix' },
+  { label: 'Cohorts', link: '/cohorts' },
+  { label: 'Badges', link: '/badges' },
+  { label: 'Arcade', link: '/arcade' },
+  { label: 'Knowledge', link: '/knowledge' },
+  { label: 'Coach review', link: '/coach-review' },
+  { label: 'Analytics', link: '/analytics' },
+  { label: 'Client report', link: '/client-report' },
+  { label: 'SCORM', link: '/standards' },
+  { label: 'Reports', link: '/reports' },
+  { label: 'Branding', link: '/branding' },
+  { label: 'Audit log', link: '/audit' },
+  { label: 'Access review', link: '/access-review' },
+];
 
 @Component({
   selector: 'assurance-admin-root',
   standalone: true,
-  imports: [RouterOutlet, UserMenuComponent, SfIntroSplashComponent],
+  imports: [RouterOutlet, UserMenuComponent, SfIntroSplashComponent, SfSectionNavComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sf-intro-splash />
@@ -26,6 +49,9 @@ import { SfIntroSplashComponent } from '@assurance/ui';
         <span class="assurance-shell__spacer"></span>
         <assurance-user-menu redirectTo="/login" />
       </header>
+      @if (auth.principal()) {
+        <sf-section-nav [items]="sections" label="Admin sections" />
+      }
       <main id="main-content" tabindex="-1">
         <router-outlet />
       </main>
@@ -70,13 +96,22 @@ import { SfIntroSplashComponent } from '@assurance/ui';
       .assurance-shell__spacer {
         flex: 1 1 auto;
       }
-      /* Phones and folded foldables: brand + tenant on one line, account actions below. */
+      /* Phones and iPhone Duo folded: brand, console name and the Account menu on one line. */
       @media (max-width: 30rem) {
+        .assurance-shell__header {
+          flex-wrap: nowrap;
+          gap: var(--sf-space-3);
+          padding-left: max(var(--sf-space-4), env(safe-area-inset-left, 0px));
+          padding-right: max(var(--sf-space-3), env(safe-area-inset-right, 0px));
+        }
         .assurance-shell__brand {
           height: 26px;
         }
         .assurance-shell__tenant {
           padding-left: var(--sf-space-3);
+          min-width: 0;
+          overflow: hidden;
+          text-overflow: ellipsis;
         }
       }
       .assurance-shell__skip {
@@ -106,6 +141,8 @@ import { SfIntroSplashComponent } from '@assurance/ui';
   ],
 })
 export class AppComponent {
+  protected readonly auth = inject(AuthService);
+  protected readonly sections = ADMIN_SECTIONS;
   protected readonly tenant = inject(TenantService);
   protected readonly year = new Date().getFullYear();
 }
