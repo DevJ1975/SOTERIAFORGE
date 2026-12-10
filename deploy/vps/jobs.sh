@@ -3,7 +3,7 @@
 # Every minute: outgoing email queue (send_queued_email).
 # Every 5 minutes: SCORM imports, video/media processing, GoHighLevel and xAPI forwarding.
 # Every 15 minutes: email bounces over IMAP (process_email_bounces).
-# Daily at 09:00 UTC: training matrix, then retention purge (SOC 2 C1.2 evidence in the log).
+# Daily at 09:00 UTC: training matrix, certificate reminders, then retention purge (SOC 2 C1.2 evidence in the log).
 # A command this code version does not have yet is skipped.
 set -u
 has() { python manage.py help "$1" >/dev/null 2>&1; }
@@ -26,6 +26,7 @@ while true; do
   if [ "$(date -u +%H)" -ge 9 ] && [ "$last_daily" != "$today" ]; then
     echo "[jobs] $(date -u +%FT%TZ) daily run"
     run run_training_matrix
+    run send_certificate_reminders
     run purge_expired
     last_daily="$today"
   fi
