@@ -28,10 +28,12 @@ append-only), so when the dates have aged too far, seed a fresh tenant under a n
 (`--tenant demo2`) and suspend the old one.
 """
 
+import csv
 import random
 import secrets
 from datetime import UTC, datetime, timedelta
 
+from django.conf import settings
 from django.core.management import call_command
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
@@ -141,6 +143,11 @@ class Command(BaseCommand):
             help="Leave the classroom packages for the scheduled SCORM worker",
         )
         parser.add_argument(
+            "--logins-csv",
+            default="",
+            help="Also write every new password or PIN to this CSV file (for a sign-in sheet)",
+        )
+        parser.add_argument(
             "--reset-passwords",
             action="store_true",
             help="Give every demo account a new password (or PIN) and print them",
@@ -155,6 +162,8 @@ class Command(BaseCommand):
         tenant_obj = self._tenant(tenant)
         with transaction.atomic(), rls.bypass():
             people = self._people(tenant_obj, options["reset_passwords"])
+        # Shown now, before the slow course loading: the passwords are already saved.
+        self._print_logins(tenant_obj, people, options["logins_csv"])
 
         call_command(
             "seed_forklift_demo", tenant=tenant, au_url=au_url, publish=True, stdout=self.stdout
@@ -182,7 +191,6 @@ class Command(BaseCommand):
                 f"{len(courses)} courses, history written for {written} enrollments."
             )
         )
-        self._print_logins(tenant_obj, people)
 
     # --- tenant -------------------------------------------------------------------------
     def _tenant(self, tenant_id: str) -> Tenant:
@@ -238,7 +246,7 @@ class Command(BaseCommand):
                 else:
                     secret = new_password()
                     member.set_password(secret)
-                self.secrets.append((spec["key"], spec.get("login", ""), email or username, secret))
+                self.secrets.append((spec, member, email or username, secret))
             member.save()
             people[spec["key"]] = member
         return people
@@ -555,18 +563,55 @@ class Command(BaseCommand):
                 )
 
     # --- output -------------------------------------------------------------------------
-    def _print_logins(self, tenant: Tenant, people: dict) -> None:
+    def _print_logins(self, tenant: Tenant, people: dict, csv_path: str = "") -> None:
         if not self.secrets:
             self.stdout.write("Passwords unchanged (run with --reset-passwords to issue new ones).")
             return
         self.stdout.write(f"\nSign-in details for tenant '{tenant.pk}' (shown once):")
-        for _key, label, login, secret in self.secrets:
-            if not label:
+        for spec, _member, login, secret in self.secrets:
+            if not spec.get("login"):
                 continue
             kind = "PIN" if "@" not in login else "password"
-            self.stdout.write(f"  {label:50} {login:38} {kind}: {secret}")
-        others = [s for s in self.secrets if not s[1]]
-        if others:
+            self.stdout.write(f"  {spec['login']:50} {login:38} {kind}: {secret}")
+        others = [s for s in self.secrets if not s[0].get("login")]
+        if others and not csv_path:
             self.stdout.write(
-                f"  ({len(others)} other demo people got random passwords nobody needs.)"
+                f"  ({len(others)} other demo people got random passwords; --logins-csv lists all.)"
             )
+        if csv_path:
+            self._write_csv(tenant, csv_path)
+
+    def _write_csv(self, tenant: Tenant, path: str) -> None:
+        root = settings.ROOT_DOMAIN
+        positions = {p["code"]: p["name"] for p in showcase.POSITIONS}
+        with open(path, "w", newline="", encoding="utf-8") as handle:
+            writer = csv.writer(handle)
+            writer.writerow(
+                [
+                    "Name",
+                    "Role",
+                    "Position",
+                    "Demo use",
+                    "Sign in at",
+                    "Email or username",
+                    "Password or PIN",
+                    "Kind",
+                ]
+            )
+            for spec, member, login, secret in self.secrets:
+                staff = member.role in (Role.TENANT_ADMIN, Role.INSTRUCTOR)
+                host = f"{tenant.pk}.admin.{root}" if staff else f"{tenant.pk}.{root}"
+                url = f"https://{host}/login" + ("?mode=pin" if member.username else "")
+                writer.writerow(
+                    [
+                        member.display_name,
+                        member.get_role_display(),
+                        positions.get(spec.get("position"), ""),
+                        spec.get("login", ""),
+                        url,
+                        login,
+                        secret,
+                        "PIN" if member.username else "Password",
+                    ]
+                )
+        self.stdout.write(f"Wrote {len(self.secrets)} sign-ins to {path}.")

@@ -91,10 +91,15 @@ def test_builds_a_demo_tenant_with_history(bucket):
     assert client.get("/api/workforce/matrix").status_code == 200
 
 
-def test_reset_passwords_issues_new_ones(bucket):
+def test_reset_passwords_issues_new_ones(bucket, tmp_path):
     seed()
     admin = Member.objects.get(email="dana.whitfield@granitepeak.example")
-    out = seed("--reset-passwords")
+    sheet = tmp_path / "logins.csv"
+    out = seed("--reset-passwords", "--logins-csv", str(sheet))
+    rows = sheet.read_text(encoding="utf-8").splitlines()
+    assert len(rows) == 1 + len(showcase.STAFF) + len(showcase.LEARNERS)
+    assert any("demo.admin." in row and "Dana Whitfield" in row for row in rows)
+    assert any("login?mode=pin" in row and "tj.wallace" in row for row in rows)
     secret = out.split("dana.whitfield@granitepeak.example")[1].split("password:")[1].split()[0]
     admin.refresh_from_db()
     assert admin.check_password(secret)
