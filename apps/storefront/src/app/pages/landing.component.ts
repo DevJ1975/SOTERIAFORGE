@@ -4,6 +4,7 @@ import { OtisComponent } from '@assurance/ai-tutor';
 import { DemoFormComponent } from '../components/demo-form.component';
 import { HeroComponent } from '../components/hero.component';
 import { ParallaxDirective, RevealDirective, TiltDirective } from '../components/motion.directives';
+import { ROADMAP_FEATURE, ROADMAP_GAMES, ROADMAP_ITEMS } from '../core/roadmap-content';
 import { OtisDock } from '../components/otis-dock.service';
 import {
   BUILD_FEATURES,
@@ -363,6 +364,79 @@ import { SeoService } from '../core/seo.service';
       </div>
     </section>
 
+    <!-- Coming next: upcoming courses, sims and apps -->
+    <section class="band band--dark band--glow" id="coming-next" aria-labelledby="next-title">
+      <div class="site-wrap">
+        <div class="section-head section-head--center" sfReveal>
+          <p class="eyebrow">In the workshop · Coming next</p>
+          <h2 id="next-title" class="section-title">New sims and courses on the way.</h2>
+          <p class="section-lede">
+            Here’s what our team is building right now. Customers get early access as each one
+            lands.
+          </p>
+        </div>
+        <article class="next-feature" sfReveal="80">
+          <div class="next-feature__img">
+            <img
+              [src]="feature.image"
+              [attr.srcset]="feature.imageSmall + ' 640w, ' + feature.image + ' 1280w'"
+              sizes="(max-width: 52rem) 100vw, 50vw"
+              [alt]="feature.imageAlt"
+              loading="lazy"
+            />
+          </div>
+          <div class="next-feature__body">
+            <p class="next-tag">
+              <span>{{ feature.kind }}</span
+              ><span class="next-status">{{ feature.status }}</span>
+            </p>
+            <h3>{{ feature.title }}</h3>
+            <p>{{ feature.body }}</p>
+            <ul class="ticks">
+              @for (pt of feature.points; track pt) {
+                <li>{{ pt }}</li>
+              }
+            </ul>
+          </div>
+        </article>
+        <ul class="next-grid">
+          @for (item of roadmap; track item.title; let i = $index) {
+            <li class="next-card" [sfReveal]="i * 90">
+              <div class="next-card__img">
+                <img
+                  [src]="item.imageSmall"
+                  [attr.srcset]="item.imageSmall + ' 640w, ' + item.image + ' 1280w'"
+                  sizes="(max-width: 40rem) 100vw, (max-width: 64rem) 50vw, 25vw"
+                  [alt]="item.imageAlt"
+                  loading="lazy"
+                />
+                <span class="next-status next-status--float">{{ item.status }}</span>
+              </div>
+              <p class="next-tag">
+                <span>{{ item.kind }}</span>
+              </p>
+              <h3>{{ item.title }}</h3>
+              <p>{{ item.body }}</p>
+            </li>
+          }
+        </ul>
+        <div class="next-games" sfReveal>
+          <p><strong>New crew games for live classes:</strong></p>
+          <ul>
+            @for (g of games; track g) {
+              <li>{{ g }}</li>
+            }
+          </ul>
+        </div>
+        <div class="center-ctas" sfReveal="120">
+          <a class="site-btn site-btn--ember" routerLink="/demo">Get early access</a>
+          <button type="button" class="site-btn site-btn--glass" (click)="dock.open()">
+            Ask Otis what’s coming
+          </button>
+        </div>
+      </div>
+    </section>
+
     <!-- Security -->
     <section class="band band--cream" id="security" aria-labelledby="sec-title">
       <div class="site-wrap">
@@ -507,6 +581,9 @@ export class LandingComponent {
   protected readonly immersiveSteps = IMMERSIVE_STEPS;
   protected readonly provePoints = PROVE_POINTS;
   protected readonly securityPoints = SECURITY_POINTS;
+  protected readonly feature = ROADMAP_FEATURE;
+  protected readonly roadmap = ROADMAP_ITEMS;
+  protected readonly games = ROADMAP_GAMES;
   protected readonly demoLinks = DEMO_LINKS;
   protected readonly serviceSteps = SERVICE_STEPS;
   protected readonly servicePackages = SERVICE_PACKAGES;
