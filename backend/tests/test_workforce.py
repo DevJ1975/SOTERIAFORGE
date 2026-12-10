@@ -285,8 +285,10 @@ def test_employee_reminded_before_due_and_supervisor_copied_when_overdue(org):
 
     mail.outbox.clear()
     run_on(due + timedelta(days=1))
-    assert sorted(m.to[0] for m in mail.outbox) == ["boss@example.com", "worker@example.com"]
-    assert "Overdue" in mail.outbox[0].subject
+    # On a Monday the admins' weekly digest goes out too; it is tested on its own.
+    notices = [m for m in mail.outbox if m.to != ["admin@example.com"]]
+    assert sorted(m.to[0] for m in notices) == ["boss@example.com", "worker@example.com"]
+    assert all("Overdue" in m.subject for m in notices)
 
 
 def test_no_email_employee_routes_everything_to_supervisor(org, lakewood):
