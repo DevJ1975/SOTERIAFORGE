@@ -200,53 +200,53 @@ export const DEMO_LINKS: readonly DemoLink[] = [
 export const SERVICES_TRUST =
   'Delivered by certified safety professionals, workforce training professionals and human resource professionals.';
 
-export const SERVICE_STEPS: readonly {
+export interface ServiceStep {
   letter: string;
   phase: string;
   title: string;
   body: string;
-}[] = [
+}
+
+export const SERVICE_STEPS: readonly ServiceStep[] = [
   {
     letter: 'A',
     phase: 'Analyze',
     title: 'Discovery on your floor',
-    body:
-      'We walk the site, interview your people and map the skills gaps and compliance needs by position.',
+    body: 'We walk the site, talk with your people and map skills gaps by position.',
   },
   {
     letter: 'D',
     phase: 'Design',
     title: 'A plan you sign off',
-    body:
-      'A training matrix for every position and a course plan built around how your crew really works.',
+    body: 'A training matrix for every position and a course plan built around your crew.',
   },
   {
     letter: 'D',
     phase: 'Develop',
     title: 'Built on your equipment',
-    body:
-      'Forge courses and immersive scenarios made from your procedures, your machines and your sites.',
+    body: 'Forge courses and immersive scenarios made from your procedures and machines.',
   },
   {
     letter: 'I',
     phase: 'Implement',
     title: 'Set up and taught',
-    body:
-      'Forge branded and live, your courses brought in, classes taught in your room and your trainers trained.',
+    body: 'Forge set up and branded, classes taught in your room, your trainers trained.',
   },
   {
     letter: 'E',
     phase: 'Evaluate',
     title: 'Proof it worked',
-    body: 'Outcomes reports, audit-ready records and content refreshes, so the results hold up.',
+    body: 'Outcomes reports, audit-ready records and content refreshes that keep it working.',
   },
 ];
 
-export const SERVICE_PACKAGES: readonly {
+export interface ServicePackage {
   name: string;
   who: string;
   points: readonly string[];
-}[] = [
+}
+
+export const SERVICE_PACKAGES: readonly ServicePackage[] = [
   {
     name: 'Forge Ready',
     who: 'One site, starting fresh',
