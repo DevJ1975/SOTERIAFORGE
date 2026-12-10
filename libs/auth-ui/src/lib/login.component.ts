@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
@@ -17,6 +17,11 @@ import { AuthShellComponent } from './auth-shell.component';
  * Routes that set `data: { pinSignIn: true }` (the learner portal) also offer
  * "Username & PIN" for field employees without email. `?mode=pin` opens that tab
  * directly, so a shared kiosk can bookmark it.
+ *
+ * Routes that set `data: { superadminDoor: true }` (the superadmin console's private
+ * `/door#<key>` page) read the key from the URL fragment, which browsers never send
+ * to a server, ask the API whether it is right, and show "page not found" unless it
+ * is. The key only shows the form: the password and authenticator code still apply.
  */
 /** PIN sign-in has its own wording for these (a 429 there is the tenant-wide pause). */
 const PIN_ERRORS: Record<string, string> = {
@@ -75,6 +80,12 @@ const PIN_ERRORS: Record<string, string> = {
         <button type="button" class="auth-form__link auth-form__link--button" (click)="restart()">
           {{ 'auth.backToSignIn' | transloco }}
         </button>
+      } @else if (door && doorState() !== 'open') {
+        <p class="auth-form__hint" role="status">
+          {{
+            (doorState() === 'checking' ? 'auth.door.checking' : 'auth.door.notFound') | transloco
+          }}
+        </p>
       } @else {
         @if (idle) {
           <p class="auth-form__hint" role="status">{{ 'auth.idleSignedOut' | transloco }}</p>
@@ -194,6 +205,10 @@ const PIN_ERRORS: Record<string, string> = {
 
         @if (mode() === 'pin') {
           <p class="auth-form__hint auth-form__hint--below">{{ 'auth.forgotPin' | transloco }}</p>
+        } @else if (door) {
+          <p class="auth-form__hint auth-form__hint--below">
+            {{ 'auth.door.audited' | transloco }}
+          </p>
         } @else {
           <a class="auth-form__link" routerLink="/forgot-password">
             {{ 'auth.forgotPassword' | transloco }}
@@ -278,7 +293,7 @@ const PIN_ERRORS: Record<string, string> = {
     `,
   ],
 })
-export class LoginComponent {
+export class LoginComponent implements OnInit {
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
@@ -289,6 +304,13 @@ export class LoginComponent {
 
   protected readonly mode = signal<'email' | 'pin'>(
     this.pinSignIn && this.route.snapshot.queryParamMap.get('mode') === 'pin' ? 'pin' : 'email',
+  );
+
+  /** The private superadmin page (`/door#<key>`). */
+  protected readonly door = this.route.snapshot.data?.['superadminDoor'] === true;
+  private readonly doorKey = this.door ? (this.route.snapshot.fragment ?? '').trim() : '';
+  protected readonly doorState = signal<'checking' | 'open' | 'closed'>(
+    this.door ? 'checking' : 'open',
   );
 
   protected email = '';
@@ -302,6 +324,19 @@ export class LoginComponent {
   protected readonly step = signal<'password' | 'code'>('password');
   protected readonly loading = signal(false);
   protected readonly error = signal<string | null>(null);
+
+  async ngOnInit(): Promise<void> {
+    if (!this.door) return;
+    if (!this.doorKey) {
+      this.doorState.set('closed');
+      return;
+    }
+    try {
+      this.doorState.set((await this.auth.checkSuperadminDoor(this.doorKey)) ? 'open' : 'closed');
+    } catch {
+      this.doorState.set('closed');
+    }
+  }
 
   protected setMode(mode: 'email' | 'pin'): void {
     this.mode.set(mode);
@@ -325,7 +360,9 @@ export class LoginComponent {
         await this.continue();
         return;
       }
-      const result = await this.auth.signInWithPassword(this.email, this.password);
+      const result = this.door
+        ? await this.auth.signInThroughDoor(this.doorKey, this.email, this.password)
+        : await this.auth.signInWithPassword(this.email, this.password);
       if (result === 'mfa-required') {
         this.password = '';
         this.step.set('code');

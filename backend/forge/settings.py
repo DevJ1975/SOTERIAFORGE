@@ -194,6 +194,7 @@ REST_FRAMEWORK = {
         "password_login": os.environ.get("FORGE_PASSWORD_LOGIN_RATE", "30/min"),
         "password_reset": os.environ.get("FORGE_PASSWORD_RESET_RATE", "10/hour"),
         "mfa_verify": os.environ.get("FORGE_MFA_VERIFY_RATE", "30/min"),
+        "superadmin_door": os.environ.get("FORGE_SUPERADMIN_DOOR_RATE", "10/hour"),
         "tenant_lookup": os.environ.get("FORGE_TENANT_LOOKUP_RATE", "10/min"),
         "email_code_start": os.environ.get("FORGE_EMAIL_CODE_START_RATE", "10/hour"),
         "email_code_verify": os.environ.get("FORGE_EMAIL_CODE_VERIFY_RATE", "30/min"),
@@ -318,6 +319,11 @@ MFA_ENFORCED = env_bool("FORGE_MFA_ENFORCED", True)
 # authenticator seeds. Derived from DJANGO_SECRET_KEY when unset; set it explicitly
 # in production so rotating the secret key doesn't strand enrolled authenticators.
 FIELD_ENCRYPTION_KEY = os.environ.get("FORGE_FIELD_ENCRYPTION_KEY", "")
+# The private superadmin sign-in page (apps/accounts/door.py), reached at
+# https://app.<root>/door#<key>. Empty turns it off. The key only shows the page:
+# the superadmin's password and authenticator code are still needed.
+SUPERADMIN_DOOR_KEY = os.environ.get("FORGE_SUPERADMIN_DOOR_KEY", "").strip()
+SUPERADMIN_DOOR_MIN_KEY_LENGTH = 32
 # Kept in step with MIN_PASSWORD_LENGTH in libs/auth-ui set-password.component.ts.
 PASSWORD_MIN_LENGTH = int(os.environ.get("FORGE_PASSWORD_MIN_LENGTH", "8"))
 AUTH_PASSWORD_VALIDATORS = [
