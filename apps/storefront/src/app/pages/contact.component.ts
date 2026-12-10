@@ -53,7 +53,7 @@ export class ContactComponent {
     inject(SeoService).setSeo({
       title: 'Book a demo — Soteria Forge',
       description:
-        'Book a live demo of Soteria Forge. Your team gets a free 90-day trial after the demo.',
+        'Book a 30-minute live demo of Soteria Forge safety training on your own use case. Your team gets a free 90-day trial after the demo, no credit card.',
       path: '/demo',
       type: 'website',
     });

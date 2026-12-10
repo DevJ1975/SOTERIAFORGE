@@ -2342,3 +2342,20 @@ main > assurance-legal {
     grid-template-columns: 1fr;
   }
 }
+
+/* Touch screens (phones, iPhone Duo folded and open, tablets): every link and button in
+   lists gets a 44px tap target, per Apple's guidance. */
+@media (pointer: coarse) {
+  .store-footer__col {
+    gap: 0;
+  }
+  .store-footer__col a,
+  .store-footer__base a,
+  .login-panel__more a,
+  .link-btn,
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}

@@ -590,12 +590,52 @@ export class LandingComponent {
   protected readonly servicesTrust = SERVICES_TRUST;
 
   constructor() {
-    inject(SeoService).setSeo({
-      title: 'Soteria Forge — Safety training your crew will actually finish',
+    const seo = inject(SeoService);
+    const o = seo.origin;
+    seo.setSeo({
+      title: 'Soteria Forge — Safety training software with 3D forklift simulators',
       description:
-        '3D forklift simulators, immersive live classes, crew games, a training matrix and audit-ready reports for industrial teams. Book a demo and get a free 90-day trial.',
+        'Safety training software with 3D forklift simulators, immersive live classes, crew games, an AI tutor and audit-ready OSHA reports. Free 90-day trial.',
       path: '/',
       type: 'website',
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'SoftwareApplication',
+            '@id': `${o}/#product`,
+            name: 'Soteria Forge',
+            applicationCategory: 'EducationalApplication',
+            applicationSubCategory: 'Workplace safety training',
+            operatingSystem: 'Web, iOS, iPadOS, macOS',
+            url: `${o}/`,
+            image: `${o}/assets/site/og-image.jpg`,
+            description:
+              'Safety training platform for warehouses, manufacturing, forklift fleets and construction: 3D forklift simulator, Forge Immersive live classes, crew games, the Otis AI tutor, a position-based training matrix and PDF/PowerPoint compliance reports.',
+            featureList: [
+              '3D forklift simulator in the browser',
+              'Forge Immersive live classes on the training-room TV',
+              'Crew games such as Hazard Board',
+              'Otis AI tutor that answers from your own courses',
+              'Training matrix by position with due-date reminders',
+              'Compliance and competency reports as PDF or PowerPoint',
+              'Offline iPhone and iPad app',
+            ],
+            publisher: { '@id': `${o}/#organization` },
+          },
+          {
+            '@type': 'VideoObject',
+            name: 'Soteria Forge product tour',
+            description:
+              'A tour of Soteria Forge: courses, the forklift simulator, Forge Immersive live classes and compliance reports.',
+            thumbnailUrl: `${o}/assets/site/explainer-poster.jpg`,
+            contentUrl: `${o}/assets/site/soteria-forge-explainer.mp4`,
+            uploadDate: '2026-12-09',
+            duration: 'PT3M45S',
+            publisher: { '@id': `${o}/#organization` },
+          },
+        ],
+      },
     });
   }
 }
