@@ -14,7 +14,6 @@ import { writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 const DEFAULT_ROOT = 'soteriaforge.com';
-const DEFAULT_CONTACT = 'hello@soteriaforge.com';
 
 const clean = (value) => (value?.trim() ? value.trim() : undefined);
 
@@ -38,7 +37,7 @@ export function environmentFile(app, env) {
     const environment = {
       production: true,
       rootDomain,
-      contactEmail: clean(env.FORGE_CONTACT_EMAIL) ?? DEFAULT_CONTACT,
+      contactEmail: clean(env.FORGE_CONTACT_EMAIL) ?? `support@${rootDomain}`,
       apiBaseUrl: apiOrigin(clean(env.FORGE_API_BASE_URL) ?? `https://api.${rootDomain}`),
     };
     return {
