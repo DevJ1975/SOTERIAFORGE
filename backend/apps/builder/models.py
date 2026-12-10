@@ -113,11 +113,14 @@ class SlideAnswer(models.Model):
     attempts = models.PositiveIntegerField(default=1)
     solved_at = models.DateTimeField(null=True, blank=True)
     xp_awarded = models.PositiveIntegerField(default=0)
+    # The enrollment's cycle: a refresher retake answers every slide question afresh.
+    cycle = models.PositiveSmallIntegerField(default=1)
 
     class Meta:
         constraints = [
             models.UniqueConstraint(
-                fields=["enrollment", "lesson", "block_id"], name="builder_slide_answer_unique"
+                fields=["enrollment", "lesson", "block_id", "cycle"],
+                name="builder_slide_answer_cycle_unique",
             )
         ]
 

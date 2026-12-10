@@ -57,15 +57,53 @@ def _deliver(tenant_id, recipient: Member, kind: str, key: str, subject: str, bo
         return False
 
 
-def _refresher_sent(suffix: str) -> bool:
-    return TrainingNotice.objects.filter(key__endswith=f":refresher:{suffix}").exists()
+def _notice_base(training: TrainingAssignment, kind: str, suffix: str) -> str:
+    """The part of a notice key every recipient's copy shares: employee, course, event."""
+    return f"{training.member_id}:{training.course_id}:{kind}:{suffix}"
+
+
+def _refresher_sent(training: TrainingAssignment):
+    """Has this employee's refresher notice for this course and cycle gone out (to them or
+    their supervisor)? Matching the whole `<member>:<course>:refresher:<suffix>` tail
+    keeps one employee's notice from counting for another with the same date and cycle."""
+
+    def sent(suffix: str) -> bool:
+        tail = _notice_base(training, "refresher", suffix)
+        return TrainingNotice.objects.filter(
+            tenant_id=training.tenant_id, key__endswith=f":{tail}"
+        ).exists()
+
+    return sent
 
 
 def _event(
     training: TrainingAssignment, today: date, remind_days: list[int]
 ) -> tuple[str, str] | None:
     """(kind, dedupe suffix) of the reminder due today for this training, if any."""
-    return rules.reminder(training, today, remind_days, _refresher_sent)
+    return rules.reminder(training, today, remind_days, _refresher_sent(training))
+
+
+def _most_urgent_first(trainings, today: date) -> list[TrainingAssignment]:
+    """Several positions can require the same course with different dates; the most
+    urgent requirement decides the one notice the employee gets for it."""
+    rows = list(trainings)
+    order = rules.states(rows, today)
+    return [
+        t
+        for _, t in sorted(
+            zip(order, rows, strict=True),
+            key=lambda p: (
+                rules.SEVERITY.index(p[0]),
+                p[1].effective_due_on or date.max,
+                str(p[1].pk),
+            ),
+        )
+    ]
+
+
+# Who the daily job looks after: everyone but deactivated members. Invited members (a new
+# hire who hasn't signed in yet) still get their training unlocked and their reminders.
+NOTIFIABLE = (Member.Status.ACTIVE, Member.Status.INVITED)
 
 
 def _wording(kind: str, training: TrainingAssignment, employee: Member, *, to_supervisor: bool):
@@ -136,11 +174,11 @@ def send_reminders(tenant, today: date) -> int:
     trainings = (
         TrainingAssignment.objects.filter(tenant=tenant, status=TrainingAssignment.Status.ACTIVE)
         .select_related("enrollment", "course", "member")
-        .filter(member__status=Member.Status.ACTIVE)
+        .filter(member__status__in=NOTIFIABLE)
     )
     # One email per (employee, course): several positions may require the same course.
     seen: set[tuple] = set()
-    for training in trainings:
+    for training in _most_urgent_first(trainings, today):
         if (training.member_id, training.course_id) in seen:
             continue
         event = _event(training, today, remind_days)
@@ -149,7 +187,7 @@ def send_reminders(tenant, today: date) -> int:
         seen.add((training.member_id, training.course_id))
         kind, suffix = event
         employee = training.member
-        base = f"{training.member_id}:{training.course_id}:{kind}:{suffix}"
+        base = _notice_base(training, kind, suffix)
         link = _base_url(employee) + "/"
 
         profile = profiles.get(employee.pk)
@@ -186,7 +224,7 @@ def _admin_digest(tenant, today: date) -> int:
     trainings = (
         TrainingAssignment.objects.filter(tenant=tenant, status=TrainingAssignment.Status.ACTIVE)
         .select_related("enrollment", "course", "member")
-        .filter(member__status=Member.Status.ACTIVE)
+        .filter(member__status__in=NOTIFIABLE)
     )
     for t in trainings:
         if (

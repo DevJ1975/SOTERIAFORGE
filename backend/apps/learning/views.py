@@ -203,7 +203,9 @@ def lesson_detail(lesson: Lesson, enrollment: Enrollment | None) -> dict:
     quiz = None
     if lesson.quiz is not None:
         answers = (
-            CheckAnswer.objects.filter(enrollment=enrollment, lesson=lesson) if enrollment else []
+            CheckAnswer.objects.filter(enrollment=enrollment, lesson=lesson, cycle=enrollment.cycle)
+            if enrollment
+            else []
         )
         try:
             questions = [public_question(q) for q in parse_questions(lesson.quiz.questions)]
