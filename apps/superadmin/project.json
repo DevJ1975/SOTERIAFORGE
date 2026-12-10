@@ -24,6 +24,11 @@
             "glob": "**/*",
             "input": "libs/ui/src/assets/forge/logo",
             "output": "assets/forge/logo"
+          },
+          {
+            "glob": "**/*",
+            "input": "libs/ui/src/assets/forge/intro",
+            "output": "assets/forge/intro"
           }
         ],
         "styles": ["libs/ui/src/styles/forge/index.css", "apps/superadmin/src/styles.scss"],

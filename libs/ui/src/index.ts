@@ -21,6 +21,7 @@ export * from './lib/forge/sf-progress-ring.component';
 export * from './lib/forge/sf-badge.component';
 export * from './lib/forge/sf-streak-strip.component';
 export * from './lib/forge/forge-preset';
+export * from './lib/forge/sf-intro-splash.component';
 
 // Components
 export * from './lib/components/assurance-button/assurance-button.component';

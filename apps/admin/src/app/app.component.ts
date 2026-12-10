@@ -2,13 +2,15 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { TenantService } from '@assurance/auth';
 import { UserMenuComponent } from '@assurance/auth-ui';
+import { SfIntroSplashComponent } from '@assurance/ui';
 
 @Component({
   selector: 'assurance-admin-root',
   standalone: true,
-  imports: [RouterOutlet, UserMenuComponent],
+  imports: [RouterOutlet, UserMenuComponent, SfIntroSplashComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
+    <sf-intro-splash />
     <a href="#main-content" class="assurance-shell__skip">Skip to main content</a>
     <div class="assurance-shell">
       <header class="assurance-shell__header" role="banner">
