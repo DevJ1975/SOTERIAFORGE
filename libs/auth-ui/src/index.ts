@@ -8,3 +8,4 @@ export * from './lib/forbidden.component';
 export * from './lib/security.component';
 export * from './lib/audit-log.component';
 export * from './lib/access-review.component';
+export * from './lib/legal-links.component';

@@ -4,16 +4,24 @@ Vendors that store or process customer data on the Company's behalf. Review each
 least once a year (see the vendor management policy): collect its SOC 2 report or
 equivalent, confirm a DPA is in place, and note any change in what it receives.
 
-| Vendor             | Purpose                                     | Data it receives                               | Location | SOC 2 report on file | DPA signed |
-| ------------------ | ------------------------------------------- | ---------------------------------------------- | -------- | -------------------- | ---------- |
-| Railway            | Hosting: API, database, storage, web apps   | All customer data                              | US       | ☐                    | ☐          |
-| GitHub (Microsoft) | Source code, CI                             | Code only; no customer data                    | US       | ☐                    | ☐          |
-| Sentry             | Error monitoring                            | Error context; PII and request bodies scrubbed | US       | ☐                    | ☐          |
-| Google Workspace   | Email sending (password reset, invites)     | Member email addresses, names                  | US       | ☐                    | ☐          |
-| None today (coach) | AI tutor runs on a self-hosted Ollama model | Nothing leaves the Company's own hardware      | n/a      | n/a                  | n/a        |
-| Zoom               | Live classes (Forge Engage)                 | Display names of attendees                     | US       | ☐                    | ☐          |
-| LiveKit            | Live classes (Forge Engage)                 | Display names, audio/video streams             | TBD      | ☐                    | ☐          |
-| GoHighLevel        | Sales CRM (storefront leads)                | Contact details from the storefront form       | US       | ☐                    | ☐          |
+| Vendor                            | Purpose                                                 | Data it receives                                                  | Location | SOC 2 report on file | DPA signed |
+| --------------------------------- | ------------------------------------------------------- | ----------------------------------------------------------------- | -------- | -------------------- | ---------- |
+| Newfold Digital (Bluehost) VPS    | Hosting: API, database, file storage, backups           | All customer data                                                 | US       | ☐                    | ☐          |
+| Railway                           | Hosting until the VPS cutover is finished               | All customer data                                                 | US       | ☐                    | ☐          |
+| HighLevel (GoHighLevel)           | CRM for leads/support, purchases, transactional email   | Lead contact details; name + email of every member we email       | US       | ☐                    | ☐          |
+| Stripe (via GoHighLevel checkout) | Card payments                                           | Buyer name, email, billing and card data                          | US       | ☐                    | ☐          |
+| Vercel AI Gateway                 | Routes AI tutor and website Otis questions to the model | Question, retrieved course text, recent turns; no names or emails | US       | ☐                    | ☐          |
+| DeepInfra (via Vercel)            | Runs alibaba/qwen-3-14b for the tutor                   | Same as Vercel AI Gateway; prompt training disallowed team-wide   | US       | ☐                    | ☐          |
+| ElevenLabs                        | Otis voice on the public site                           | Text of Otis's replies only                                       | US       | ☐                    | ☐          |
+| Zoom                              | Live classes (Forge Engage)                             | Attendee display names, audio/video                               | US       | ☐                    | ☐          |
+| LiveKit                           | Live classes (Forge Engage), if used instead of Zoom    | Display names, audio/video streams                                | TBD      | ☐                    | ☐          |
+| Sentry                            | Error monitoring                                        | Error context; PII and request bodies scrubbed                    | US       | ☐                    | ☐          |
+| ImprovMX                          | Forwards support@, sales@, admin@ to Jay                | Content of inbound email                                          | Confirm  | ☐                    | ☐          |
+| GitHub (Microsoft)                | Source code                                             | Code only; no customer data                                       | US       | ☐                    | ☐          |
+| Google Workspace                  | SMTP fallback only (FORGE_EMAIL_TRANSPORT=smtp)         | Member email addresses, names                                     | US       | ☐                    | ☐          |
 
-If the coach moves to a hosted model provider, add it here before go-live. Keep this list in sync with the public subprocessor page once one exists, and give
-customers notice before adding one.
+The public list lives at `/subprocessors` on the storefront (`SUBPROCESSORS` in
+apps/storefront/src/app/pages/legal-content.ts). Change both in the same pull request,
+and give customers 30 days' notice before adding or replacing one (DPA section 6).
+LiveKit, GitHub and the Google SMTP fallback are left off the public list because they
+receive no customer personal data today; add them if that changes.

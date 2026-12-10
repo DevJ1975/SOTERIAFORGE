@@ -13,7 +13,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { type ActivatedRouteSnapshot, NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { AuthService } from '@assurance/auth';
-import { UserMenuComponent } from '@assurance/auth-ui';
+import { LegalLinksComponent, UserMenuComponent } from '@assurance/auth-ui';
 import { SfxToggleComponent } from '@assurance/sfx';
 import {
   AssuranceOfflineBannerComponent,
@@ -33,6 +33,7 @@ import { LearnerProfileStore } from './services/learner-profile.store';
     AssuranceOfflineBannerComponent,
     SfxToggleComponent,
     UserMenuComponent,
+    LegalLinksComponent,
     SfIntroSplashComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -63,6 +64,7 @@ import { LearnerProfileStore } from './services/learner-profile.store';
           >Made with <span role="img" aria-label="love">❤️</span> in Las Vegas by
           Trainovations</span
         >
+        <sf-legal-links />
       </footer>
     </sf-app-shell>
   `,
