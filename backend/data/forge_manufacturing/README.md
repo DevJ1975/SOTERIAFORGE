@@ -24,3 +24,8 @@ On the server (Coolify terminal, API container):
 
     python manage.py seed_forge_manufacturing --tenant <tenant id> \
         --player-url "$FORGE_PLAYER_URL"
+
+Media (2026-12-11): pictures are ElevenLabs gpt-image-2.5-sunburst renders (one take each) and
+narration is Coach Ray, the forklift sim's voice (ElevenLabs "Nick", `1S5D8qkOhodSWhgvRavU`,
+model `eleven_v4`). Both live in the ElevenLabs flow "Forge Manufacturing L07 Lockout/Tagout
+media"; regenerate a single file there rather than the whole set.

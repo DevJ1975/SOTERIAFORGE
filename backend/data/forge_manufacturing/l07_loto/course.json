@@ -16,8 +16,8 @@
  "cover": "cover",
  "voice": {
   "provider": "elevenlabs",
-  "id": "TN1kP6pZcw9FN1fZzGwC",
-  "name": "Brandon - Warm, Calm American Narrator",
+  "id": "1S5D8qkOhodSWhgvRavU",
+  "name": "Coach Ray (Nick - Warm, Smooth & Powerful)",
   "model": "eleven_v4"
  },
  "review": {
@@ -112,7 +112,7 @@
     ],
     "narration": {
      "script": "Luis has worked the case packer for two years. A box jams at the infeed. He hits the stop button, reaches in, and starts pulling the box free. At the far end of the line, a coworker sees the conveyor stopped, thinks it tripped, and presses start. The stop button was never lockout. This lesson is about the few minutes that keep that from happening.",
-     "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
+     "voice": "eleven:1S5D8qkOhodSWhgvRavU"
     },
     "background": {
      "kind": "picture",
@@ -148,7 +148,7 @@
     ],
     "narration": {
      "script": "Hazardous energy is anything that can make a machine move, start, or release something while you're working on it. Electricity is the one everyone thinks of. But a machine can also hurt you with air pressure, hydraulic pressure, gravity, springs, and heat.",
-     "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
+     "voice": "eleven:1S5D8qkOhodSWhgvRavU"
     },
     "notes": "Point to each source on the demo conveyor photo. Ask the room which ones their own line has."
    },
@@ -182,7 +182,7 @@
     ],
     "narration": {
      "script": "Some energy comes in from outside: the power feed, the air line, the hydraulic pump. Shut the valve or the disconnect and it stops coming. But some energy stays inside the machine after you shut it off. Air trapped in a cylinder. A raised ram. A compressed spring. A flywheel still turning. That stored energy is what catches people.",
-     "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
+     "voice": "eleven:1S5D8qkOhodSWhgvRavU"
     }
    },
    {
@@ -208,7 +208,7 @@
     ],
     "narration": {
      "script": "Lockout and tagout is one of the standards OSHA cites most in general industry, year after year. And being caught in or struck by equipment and objects is the top cause of work deaths in manufacturing. Many of these injuries happen during a quick fix: a jam, an adjustment, a cleanup.",
-     "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
+     "voice": "eleven:1S5D8qkOhodSWhgvRavU"
     },
     "notes": "Use the plant's own numbers here if the Site Profile has them."
    },
@@ -226,7 +226,7 @@
     ],
     "narration": {
      "script": "Let's see if you can spot it. Sort each picture: is that energy coming in from outside, or stored inside the machine?",
-     "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
+     "voice": "eleven:1S5D8qkOhodSWhgvRavU"
     },
     "background": {
      "kind": "color",
@@ -249,7 +249,7 @@
     ],
     "narration": {
      "script": "An authorized employee locks out a machine with a written procedure for that machine. Every procedure follows the same six steps. You may never be the one holding the lock, but you need to recognize every step, so you know when a machine is safe and when it is not.",
-     "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
+     "voice": "eleven:1S5D8qkOhodSWhgvRavU"
     },
     "background": {
      "kind": "color",
@@ -286,7 +286,7 @@
     ],
     "narration": {
      "script": "Step one: prepare. Read the machine's energy control procedure and know every energy source on it. Then tell the affected employees, the people who run the machine or work around it, that it is being locked out, and why.",
-     "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
+     "voice": "eleven:1S5D8qkOhodSWhgvRavU"
     },
     "notes": "If the Site Profile has a machine procedure, show it here instead of the demo card."
    },
@@ -313,7 +313,7 @@
     ],
     "narration": {
      "script": "Step two: shut the machine down the normal way, with its own stop controls. An orderly shutdown keeps parts from moving unexpectedly and protects the people nearby.",
-     "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
+     "voice": "eleven:1S5D8qkOhodSWhgvRavU"
     }
    },
    {
@@ -346,7 +346,7 @@
     ],
     "narration": {
      "script": "Step three: isolate. Open the disconnect, close the air valve, shut off the hydraulic supply. Every source on the procedure, and any source you find that isn't on it. A stop button, a selector switch, or a guard interlock is a control. It is not an isolating device.",
-     "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
+     "voice": "eleven:1S5D8qkOhodSWhgvRavU"
     }
    },
    {
@@ -379,7 +379,7 @@
     ],
     "narration": {
      "script": "Step four: put your own lock and tag on each isolating device. Your lock holds it in the off position. Your tag says who you are. One person, one lock, one key. If a crew is working on the machine, every person puts on their own lock, often on a group hasp.",
-     "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
+     "voice": "eleven:1S5D8qkOhodSWhgvRavU"
     },
     "notes": "Show a real lock, hasp and tag. Pass them around if you can."
    },
@@ -407,7 +407,7 @@
     ],
     "narration": {
      "script": "Step five: deal with the energy that's still inside. Bleed the air until the gauge reads zero. Block or lower raised parts. Release or restrain springs. Let moving parts stop and hot parts cool.",
-     "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
+     "voice": "eleven:1S5D8qkOhodSWhgvRavU"
     }
    },
    {
@@ -440,7 +440,7 @@
     ],
     "narration": {
      "script": "Step six: verify. With everyone clear, try the normal start controls. Nothing should move. Then put the controls back to off. Only now is the machine at zero energy. Skip this step and you're trusting a handle, a label and your memory.",
-     "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
+     "voice": "eleven:1S5D8qkOhodSWhgvRavU"
     },
     "notes": "Ask: why return the controls to off after the try? Answer: so the machine doesn't start when the lock comes off."
    }
@@ -476,7 +476,7 @@
     ],
     "narration": {
      "script": "There are three roles. Authorized employees lock out machines to service them. Affected employees run the machine or work in the area. They're told about the lockout and never touch the locks. Everyone else, other employees, must leave locked-out equipment alone and never try to restart it.",
-     "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
+     "voice": "eleven:1S5D8qkOhodSWhgvRavU"
     }
    },
    {
@@ -509,7 +509,7 @@
     ],
     "narration": {
      "script": "A lock comes off only by the person who put it on. Not a supervisor, not a coworker, not because the shift is over. If the owner has gone home, there is a special procedure: the employer confirms they're not on site, tries to reach them, and makes sure they're told before their next shift. Until then, the lock stays.",
-     "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
+     "voice": "eleven:1S5D8qkOhodSWhgvRavU"
     }
    },
    {
@@ -542,7 +542,7 @@
     ],
     "narration": {
      "script": "When the work is done, the authorized employee checks that tools are out and guards are back on, makes sure everyone is clear, removes their own lock, and tells the affected employees the machine is going back into service.",
-     "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
+     "voice": "eleven:1S5D8qkOhodSWhgvRavU"
     }
    },
    {
@@ -559,7 +559,7 @@
     ],
     "narration": {
      "script": "Now it's your turn. In Lockout Breakout, you'll lock out the case packing conveyor yourself. Take your time. There's no clock. Find every source, and prove it's at zero.",
-     "voice": "eleven:TN1kP6pZcw9FN1fZzGwC"
+     "voice": "eleven:1S5D8qkOhodSWhgvRavU"
     },
     "background": {
      "kind": "color",
