@@ -10,12 +10,12 @@ If you leave a field blank, learners see a safe generic line instead, such as
 
 ## Who can do this
 
-| Role | Can see the page | Can save |
-| --- | --- | --- |
-| Tenant admin | Yes | Yes |
-| Instructor | Yes | No (Save shows an error) |
-| Superadmin | Yes, for any tenant | Yes |
-| Learner | No | No |
+| Role         | Can see the page    | Can save                 |
+| ------------ | ------------------- | ------------------------ |
+| Tenant admin | Yes                 | Yes                      |
+| Instructor   | Yes                 | No (Save shows an error) |
+| Superadmin   | Yes, for any tenant | Yes                      |
+| Learner      | No                  | No                       |
 
 ## Fill in your site profile
 
@@ -30,15 +30,15 @@ Each field holds up to 200 characters. Extra spaces and line breaks are tidied u
 
 ## The fields
 
-| Field | Used in | Example |
-| --- | --- | --- |
-| How to report a hazard or near miss | L1 OSHA, L14 Safety programs | Use the Forge app's report button, or tell your lead. |
-| Safety contact | L14 Safety programs | Maria Lopez, EHS manager, ext. 214 |
-| Emergency number | L3 Exits and fire, L4 Electrical, L12 HazMat | Dial 911, then call the guard shack at ext. 5000 |
-| Evacuation assembly point | L3 Exits and fire | North parking lot, by the flagpole |
-| Where to find safety data sheets | L6 HazCom | The SDS binder in the maintenance office |
-| Spill kit locations | L12 HazMat and dust | Yellow cabinets by docks 2 and 6 |
-| Confined space rescue call | L13 Confined spaces | Radio channel 1, then ext. 5911 |
+| Field                               | Used in                                      | Example                                               |
+| ----------------------------------- | -------------------------------------------- | ----------------------------------------------------- |
+| How to report a hazard or near miss | L1 OSHA, L14 Safety programs                 | Use the Forge app's report button, or tell your lead. |
+| Safety contact                      | L14 Safety programs                          | Maria Lopez, EHS manager, ext. 214                    |
+| Emergency number                    | L3 Exits and fire, L4 Electrical, L12 HazMat | Dial 911, then call the guard shack at ext. 5000      |
+| Evacuation assembly point           | L3 Exits and fire                            | North parking lot, by the flagpole                    |
+| Where to find safety data sheets    | L6 HazCom                                    | The SDS binder in the maintenance office              |
+| Spill kit locations                 | L12 HazMat and dust                          | Yellow cabinets by docks 2 and 6                      |
+| Confined space rescue call          | L13 Confined spaces                          | Radio channel 1, then ext. 5911                       |
 
 ## Check it worked
 
