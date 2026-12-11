@@ -1,4 +1,4 @@
-import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse, type HttpEvent } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { ASSURANCE_ENV, forgeApiUrl } from '@assurance/auth';
 import type {
@@ -7,12 +7,14 @@ import type {
   ApiCheckResult,
   ApiCompletion,
   ApiCourse,
+  ApiCourseOffline,
+  ApiCourseOfflineSummary,
   ApiCourseOutline,
   ApiEnrollment,
   ApiLesson,
   ApiMyEnrollment,
 } from '@assurance/shared';
-import { firstValueFrom } from 'rxjs';
+import { type Observable, firstValueFrom } from 'rxjs';
 
 /*
  * Forge API learning endpoints (backend/apps/learning, backend/apps/assessments).
@@ -29,10 +31,15 @@ export type {
   ApiCheckResult,
   ApiCompletion,
   ApiCourse,
+  ApiCourseOffline,
+  ApiCourseOfflineSummary,
   ApiCourseOutline,
   ApiEnrollment,
   ApiLesson,
   ApiLessonQuiz,
+  ApiOfflineAsset,
+  ApiOfflineLesson,
+  OfflineReason,
   ApiLessonSummary,
   ApiModuleOutline,
   ApiMyEnrollment,
@@ -124,6 +131,28 @@ export class LearningApi {
         this.url(`games/${gameId}`),
       ),
     );
+  }
+
+  /** What of a course plays with no connection, and the files to keep for it. */
+  courseOffline(courseId: string): Promise<ApiCourseOffline> {
+    return firstValueFrom(this.http.get<ApiCourseOffline>(this.url(`courses/${courseId}/offline`)));
+  }
+
+  /** Staff: every course's offline readiness (admin Courses page). */
+  coursesOffline(): Promise<ApiCourseOfflineSummary[]> {
+    return firstValueFrom(this.http.get<ApiCourseOfflineSummary[]>(this.url('courses/offline')));
+  }
+
+  /**
+   * A tenant asset's bytes through the API, with download progress events, so the app
+   * can keep the file on the device for offline lessons.
+   */
+  assetFile(assetId: string): Observable<HttpEvent<Blob>> {
+    return this.http.get(this.url(`assets/${encodeURIComponent(assetId)}/file`), {
+      responseType: 'blob',
+      observe: 'events',
+      reportProgress: true,
+    });
   }
 
   /** A short-lived signed URL for a tenant asset (a lesson's `asset:<id>` reference). */

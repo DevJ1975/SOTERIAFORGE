@@ -18,6 +18,8 @@ import {
   type ContentType,
 } from '@assurance/lms-core';
 import { SfIconComponent, SfProgressRingComponent } from '@assurance/ui';
+import { OfflineCourses } from '../offline/offline-courses.service';
+import { formatBytes, offlineLessonTag } from '../offline/offline-labels';
 
 const CONTENT_TYPE_LABELS: Record<ContentType, string> = {
   video: 'Video',
@@ -72,6 +74,56 @@ const CONTENT_TYPE_LABELS: Record<ContentType, string> = {
           </div>
         </header>
 
+        <section
+          class="sf-card cd__offline"
+          [class.cd__offline--ready]="offline().phase === 'saved'"
+          aria-labelledby="cd-offline-h"
+        >
+          <div class="cd__offline-body">
+            <h2 class="cd__offline-title" id="cd-offline-h">
+              @if (offline().phase === 'saved') {
+                <sf-icon name="check" size="sm" />
+              }
+              {{ offlineTitle() }}
+            </h2>
+            <p class="sf-sub cd__offline-text" role="status" aria-live="polite">
+              {{ offlineText() }}
+            </p>
+            @if (offline().phase === 'downloading') {
+              <div
+                class="cd__bar"
+                role="progressbar"
+                aria-label="Saving for offline"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                [attr.aria-valuenow]="offlinePct()"
+              >
+                <span [style.width.%]="offlinePct()"></span>
+              </div>
+            }
+          </div>
+          <div class="cd__offline-actions">
+            @if (canRetry()) {
+              <button
+                type="button"
+                class="sf-btn sf-btn--secondary sf-btn--sm"
+                (click)="saveOffline()"
+              >
+                {{ offline().phase === 'idle' ? 'Save for offline' : 'Try again' }}
+              </button>
+            }
+            @if (isSaved()) {
+              <button
+                type="button"
+                class="sf-btn sf-btn--ghost sf-btn--sm"
+                (click)="removeOffline()"
+              >
+                Remove from this device
+              </button>
+            }
+          </div>
+        </section>
+
         @if (c.modules.length === 0) {
           <p class="sf-sub">No lessons have been added to this course yet.</p>
         }
@@ -106,6 +158,9 @@ const CONTENT_TYPE_LABELS: Record<ContentType, string> = {
                         }
                         @if (lesson.hasQuiz) {
                           <span class="sf-tag sf-tag--ember">Knowledge check</span>
+                        }
+                        @if (lessonOfflineTag(lesson.id); as tag) {
+                          <span class="sf-tag cd__needs-net">{{ tag }}</span>
                         }
                         @for (tag of lesson.frameworkTags; track tag) {
                           <span class="sf-tag sf-tag--navy">{{ tag }}</span>
@@ -227,6 +282,62 @@ const CONTENT_TYPE_LABELS: Record<ContentType, string> = {
         flex: none;
         font-size: 0.8125rem;
       }
+      .cd__offline {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: var(--sf-space-3, 0.75rem) var(--sf-space-4, 1rem);
+      }
+      .cd__offline--ready {
+        border-color: #9fd8bf;
+      }
+      .cd__offline-body {
+        flex: 1 1 16rem;
+        min-width: 0;
+        display: grid;
+        gap: var(--sf-space-1, 0.25rem);
+      }
+      .cd__offline-title {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin: 0;
+        font-size: 1rem;
+        font-weight: 700;
+      }
+      .cd__offline--ready .cd__offline-title {
+        color: #157a52;
+      }
+      .cd__offline-text {
+        margin: 0;
+      }
+      .cd__bar {
+        height: 8px;
+        border-radius: 999px;
+        background: var(--sf-muted-bg, #eef0f3);
+        overflow: hidden;
+      }
+      .cd__bar > span {
+        display: block;
+        height: 100%;
+        background: var(--sf-ember, #dc481b);
+        transition: width 0.3s ease;
+      }
+      .cd__offline-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--sf-space-2, 0.5rem);
+      }
+      .cd__offline-actions .sf-btn {
+        min-height: 44px;
+      }
+      .cd__needs-net {
+        white-space: normal;
+        height: auto;
+        min-height: 26px;
+        background: #fff4e0;
+        color: #8a5200;
+      }
       .cd__tutor-summary {
         cursor: pointer;
         min-height: 44px;
@@ -281,6 +392,81 @@ export class CourseDetailComponent implements OnInit {
     void this.load();
   }
 
+  private readonly offlineSvc = inject(OfflineCourses);
+  /** This course's offline state (saved files, download progress, the API's report). */
+  protected readonly offline = computed(() => {
+    const id = this.id();
+    return this.offlineSvc.states()[id] ?? this.offlineSvc.state(id);
+  });
+  private readonly offlineLessons = computed(
+    () => new Map((this.offline().report?.lessons ?? []).map((l) => [l.lessonId, l])),
+  );
+  protected readonly offlinePct = computed(() => {
+    const s = this.offline();
+    return s.totalBytes > 0 ? Math.min(100, Math.round((s.doneBytes / s.totalBytes) * 100)) : 0;
+  });
+  protected readonly isSaved = computed(() => !!this.offlineSvc.saved()[this.id()]);
+  protected readonly canRetry = computed(() =>
+    ['idle', 'error', 'no-space', 'waiting'].includes(this.offline().phase),
+  );
+  private readonly needsConnection = computed(
+    () => (this.offline().report?.lessons ?? []).filter((l) => l.availability !== 'full').length,
+  );
+
+  protected readonly offlineTitle = computed(() => {
+    switch (this.offline().phase) {
+      case 'saved':
+        return this.needsConnection() ? 'Saved for offline' : 'Ready offline';
+      case 'checking':
+        return 'Checking offline content…';
+      case 'downloading':
+        return 'Saving for offline…';
+      case 'waiting':
+        return 'Offline save paused';
+      case 'no-space':
+        return 'Not enough space';
+      case 'error':
+        return 'Offline save incomplete';
+      default:
+        return 'Offline';
+    }
+  });
+
+  protected readonly offlineText = computed(() => {
+    const s = this.offline();
+    const n = this.needsConnection();
+    const needs = n ? ` ${n} ${n === 1 ? 'lesson needs' : 'lessons need'} a connection.` : '';
+    switch (s.phase) {
+      case 'saved':
+        return s.totalFiles
+          ? `${s.totalFiles} ${s.totalFiles === 1 ? 'file' : 'files'} (${formatBytes(s.totalBytes)}) on this device. Videos and slides play with no signal.${needs}`
+          : `This course has no videos or pictures to download.${needs}`;
+      case 'checking':
+        return 'Looking for videos and pictures to keep on this device.';
+      case 'downloading':
+        return `${s.doneFiles} of ${s.totalFiles} files · ${formatBytes(s.doneBytes)} of ${formatBytes(s.totalBytes)}`;
+      case 'waiting':
+        return "No connection. Saving continues when you're back online.";
+      case 'no-space':
+      case 'error':
+        return s.message ?? 'Something went wrong.';
+      default:
+        return 'Save this course to watch its videos without a connection.';
+    }
+  });
+
+  protected lessonOfflineTag(lessonId: string): string | null {
+    return offlineLessonTag(this.offlineLessons().get(lessonId));
+  }
+
+  protected saveOffline(): void {
+    this.offlineSvc.prepare(this.id());
+  }
+
+  protected removeOffline(): void {
+    void this.offlineSvc.remove(this.id());
+  }
+
   protected typeLabel(lesson: ApiLessonSummary): string {
     return CONTENT_TYPE_LABELS[lesson.contentType] ?? lesson.contentType;
   }
@@ -297,6 +483,8 @@ export class CourseDetailComponent implements OnInit {
         outline = await this.api.course(courseId);
       }
       this.course.set(outline);
+      // Opening a course saves it for offline use (files already kept are skipped).
+      void this.offlineSvc.load().then(() => this.offlineSvc.prepare(courseId));
     } catch (err) {
       this.course.set(null);
       this.error.set(apiErrorMessage(err, 'The course could not be loaded. Please try again.'));

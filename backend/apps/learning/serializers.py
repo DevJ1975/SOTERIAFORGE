@@ -386,3 +386,63 @@ class ActivityGradeSerializer(serializers.Serializer):
 class ActivityResultSerializer(serializers.Serializer):
     result = ActivityGradeSerializer()
     completion = CompletionSerializer(allow_null=True)
+
+
+OFFLINE_REASONS = [
+    "vimeo",
+    "youtube",
+    "link",
+    "package",
+    "simulation",
+    "quiz",
+    "game",
+    "not_published",
+]
+OFFLINE_AVAILABILITY = ["full", "partial", "none"]
+
+
+class OfflineLessonSerializer(serializers.Serializer):
+    lessonId = serializers.UUIDField()
+    title = serializers.CharField()
+    contentType = serializers.CharField()
+    availability = serializers.ChoiceField(
+        choices=OFFLINE_AVAILABILITY,
+        help_text="full: plays with no connection. partial: plays, but some slides stream a "
+        "video or hold a game. none: needs a connection to open.",
+    )
+    reasons = serializers.ListField(
+        child=serializers.ChoiceField(choices=OFFLINE_REASONS),
+        help_text="What needs a connection: vimeo, youtube, link (another site), package "
+        "(SCORM), simulation, quiz, game, not_published.",
+    )
+    answersNeedConnection = serializers.BooleanField(
+        help_text="Knowledge check, slide questions or games: answered online (server-graded)."
+    )
+    assetRefs = serializers.ListField(child=serializers.CharField())
+
+
+class OfflineAssetSerializer(serializers.Serializer):
+    ref = serializers.CharField()
+    size = serializers.IntegerField()
+    contentType = serializers.CharField()
+
+
+class CourseOfflineSummarySerializer(serializers.Serializer):
+    courseId = serializers.UUIDField()
+    title = serializers.CharField()
+    status = serializers.CharField()
+    offlineReady = serializers.BooleanField(
+        help_text="Every lesson plays with no connection (answers aside)."
+    )
+    lessonCount = serializers.IntegerField()
+    fullLessons = serializers.IntegerField()
+    partialLessons = serializers.IntegerField()
+    onlineLessons = serializers.IntegerField()
+    answersNeedConnection = serializers.BooleanField()
+    fileCount = serializers.IntegerField()
+    totalBytes = serializers.IntegerField()
+    lessons = OfflineLessonSerializer(many=True)
+
+
+class CourseOfflineSerializer(CourseOfflineSummarySerializer):
+    assets = OfflineAssetSerializer(many=True)

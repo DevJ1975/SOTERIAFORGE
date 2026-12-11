@@ -495,6 +495,44 @@
                 }
             }
         },
+        "/api/assets/{asset_id}/file": {
+            "get": {
+                "operationId": "assets_file_retrieve",
+                "description": "The file itself, through the API, so the learner app can keep a copy on the device\nfor offline lessons (signed storage URLs are on another host the app can't read from\nscript). Any active member of the tenant, like `.../url`; lesson content only.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "asset_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "assets"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/octet-stream": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "binary"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/assets/{asset_id}/url": {
             "get": {
                 "operationId": "assets_url_retrieve",
@@ -3007,6 +3045,72 @@
                             "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/Module"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/courses/{course_id}/offline": {
+            "get": {
+                "operationId": "courses_offline_retrieve",
+                "description": "What of a course plays with no connection, and the files the app keeps for it.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "course_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "courses"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CourseOffline"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/courses/offline": {
+            "get": {
+                "operationId": "courses_offline_list",
+                "description": "Admin: which of the tenant's courses are fully offline-ready, and what isn't.",
+                "tags": [
+                    "courses"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/CourseOfflineSummary"
+                                    }
                                 }
                             }
                         },
@@ -12080,6 +12184,133 @@
                     "updatedAt"
                 ]
             },
+            "CourseOffline": {
+                "type": "object",
+                "properties": {
+                    "courseId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string"
+                    },
+                    "offlineReady": {
+                        "type": "boolean",
+                        "description": "Every lesson plays with no connection (answers aside)."
+                    },
+                    "lessonCount": {
+                        "type": "integer"
+                    },
+                    "fullLessons": {
+                        "type": "integer"
+                    },
+                    "partialLessons": {
+                        "type": "integer"
+                    },
+                    "onlineLessons": {
+                        "type": "integer"
+                    },
+                    "answersNeedConnection": {
+                        "type": "boolean"
+                    },
+                    "fileCount": {
+                        "type": "integer"
+                    },
+                    "totalBytes": {
+                        "type": "integer"
+                    },
+                    "lessons": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/OfflineLesson"
+                        }
+                    },
+                    "assets": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/OfflineAsset"
+                        }
+                    }
+                },
+                "required": [
+                    "answersNeedConnection",
+                    "assets",
+                    "courseId",
+                    "fileCount",
+                    "fullLessons",
+                    "lessonCount",
+                    "lessons",
+                    "offlineReady",
+                    "onlineLessons",
+                    "partialLessons",
+                    "status",
+                    "title",
+                    "totalBytes"
+                ]
+            },
+            "CourseOfflineSummary": {
+                "type": "object",
+                "properties": {
+                    "courseId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string"
+                    },
+                    "offlineReady": {
+                        "type": "boolean",
+                        "description": "Every lesson plays with no connection (answers aside)."
+                    },
+                    "lessonCount": {
+                        "type": "integer"
+                    },
+                    "fullLessons": {
+                        "type": "integer"
+                    },
+                    "partialLessons": {
+                        "type": "integer"
+                    },
+                    "onlineLessons": {
+                        "type": "integer"
+                    },
+                    "answersNeedConnection": {
+                        "type": "boolean"
+                    },
+                    "fileCount": {
+                        "type": "integer"
+                    },
+                    "totalBytes": {
+                        "type": "integer"
+                    },
+                    "lessons": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/OfflineLesson"
+                        }
+                    }
+                },
+                "required": [
+                    "answersNeedConnection",
+                    "courseId",
+                    "fileCount",
+                    "fullLessons",
+                    "lessonCount",
+                    "lessons",
+                    "offlineReady",
+                    "onlineLessons",
+                    "partialLessons",
+                    "status",
+                    "title",
+                    "totalBytes"
+                ]
+            },
             "CourseOutline": {
                 "type": "object",
                 "properties": {
@@ -14892,6 +15123,97 @@
                     "name",
                     "startsOn"
                 ]
+            },
+            "OfflineAsset": {
+                "type": "object",
+                "properties": {
+                    "ref": {
+                        "type": "string"
+                    },
+                    "size": {
+                        "type": "integer"
+                    },
+                    "contentType": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "contentType",
+                    "ref",
+                    "size"
+                ]
+            },
+            "OfflineAvailabilityEnum": {
+                "enum": [
+                    "full",
+                    "partial",
+                    "none"
+                ],
+                "type": "string",
+                "description": "* `full` - full\n* `partial` - partial\n* `none` - none"
+            },
+            "OfflineLesson": {
+                "type": "object",
+                "properties": {
+                    "lessonId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "contentType": {
+                        "type": "string"
+                    },
+                    "availability": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/OfflineAvailabilityEnum"
+                            }
+                        ],
+                        "description": "full: plays with no connection. partial: plays, but some slides stream a video or hold a game. none: needs a connection to open.\n\n* `full` - full\n* `partial` - partial\n* `none` - none"
+                    },
+                    "reasons": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/OfflineReasonEnum"
+                        },
+                        "description": "What needs a connection: vimeo, youtube, link (another site), package (SCORM), simulation, quiz, game, not_published."
+                    },
+                    "answersNeedConnection": {
+                        "type": "boolean",
+                        "description": "Knowledge check, slide questions or games: answered online (server-graded)."
+                    },
+                    "assetRefs": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "required": [
+                    "answersNeedConnection",
+                    "assetRefs",
+                    "availability",
+                    "contentType",
+                    "lessonId",
+                    "reasons",
+                    "title"
+                ]
+            },
+            "OfflineReasonEnum": {
+                "enum": [
+                    "vimeo",
+                    "youtube",
+                    "link",
+                    "package",
+                    "simulation",
+                    "quiz",
+                    "game",
+                    "not_published"
+                ],
+                "type": "string",
+                "description": "* `vimeo` - vimeo\n* `youtube` - youtube\n* `link` - link\n* `package` - package\n* `simulation` - simulation\n* `quiz` - quiz\n* `game` - game\n* `not_published` - not_published"
             },
             "OfflineSyncResult": {
                 "type": "object",

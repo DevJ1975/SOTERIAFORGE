@@ -233,6 +233,59 @@ export const apiAttemptResult = z.object({
 export type ApiAttemptResult = z.infer<typeof apiAttemptResult>;
 
 /** Response schema → OpenAPI component it must match (checked by the contract spec). */
+/** What needs a connection in a lesson (`GET /api/courses/{id}/offline`). */
+export const OFFLINE_REASONS = [
+  'vimeo',
+  'youtube',
+  'link',
+  'package',
+  'simulation',
+  'quiz',
+  'game',
+  'not_published',
+] as const;
+export type OfflineReason = (typeof OFFLINE_REASONS)[number];
+
+export const apiOfflineLesson = z.object({
+  lessonId: uuid,
+  title: z.string(),
+  contentType: z.string(),
+  /** full: plays offline. partial: plays, some slides stream. none: needs a connection. */
+  availability: z.enum(['full', 'partial', 'none']),
+  reasons: z.array(z.enum(OFFLINE_REASONS)),
+  answersNeedConnection: z.boolean(),
+  assetRefs: z.array(z.string()),
+});
+export type ApiOfflineLesson = z.infer<typeof apiOfflineLesson>;
+
+export const apiOfflineAsset = z.object({
+  ref: z.string(),
+  size: int,
+  contentType: z.string(),
+});
+export type ApiOfflineAsset = z.infer<typeof apiOfflineAsset>;
+
+export const apiCourseOfflineSummary = z.object({
+  courseId: uuid,
+  title: z.string(),
+  status: z.string(),
+  offlineReady: z.boolean(),
+  lessonCount: int,
+  fullLessons: int,
+  partialLessons: int,
+  onlineLessons: int,
+  answersNeedConnection: z.boolean(),
+  fileCount: int,
+  totalBytes: int,
+  lessons: z.array(apiOfflineLesson),
+});
+export type ApiCourseOfflineSummary = z.infer<typeof apiCourseOfflineSummary>;
+
+export const apiCourseOffline = apiCourseOfflineSummary.extend({
+  assets: z.array(apiOfflineAsset),
+});
+export type ApiCourseOffline = z.infer<typeof apiCourseOffline>;
+
 export const LEARNING_API_CONTRACT = {
   Course: apiCourse,
   CourseOutline: apiCourseOutline,
@@ -243,4 +296,6 @@ export const LEARNING_API_CONTRACT = {
   ActivityGrade: apiActivityGrade,
   ActivityResult: apiActivityResult,
   AttemptResult: apiAttemptResult,
+  CourseOfflineSummary: apiCourseOfflineSummary,
+  CourseOffline: apiCourseOffline,
 } as const;

@@ -5,6 +5,7 @@ import type { QuizQuestion } from '@assurance/shared';
 import { firstValueFrom } from 'rxjs';
 import {
   type ApiCourse,
+  type ApiCourseOfflineSummary,
   type ApiCourseOutline,
   type ApiLesson,
   type ContentType,
@@ -169,6 +170,11 @@ export class AuthoringApi {
 
   courses(): Promise<ApiCourse[]> {
     return firstValueFrom(this.http.get<ApiCourse[]>(this.url('courses')));
+  }
+
+  /** Which courses play fully offline on learner devices, and which lessons need a connection. */
+  coursesOffline(): Promise<ApiCourseOfflineSummary[]> {
+    return firstValueFrom(this.http.get<ApiCourseOfflineSummary[]>(this.url('courses/offline')));
   }
 
   /** The course with its modules and lesson summaries, in learner order. */
