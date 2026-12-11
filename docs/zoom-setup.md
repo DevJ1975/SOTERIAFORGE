@@ -22,11 +22,12 @@ for this account only; neither is published to the Zoom App Marketplace.
 
 - A Zoom account on a paid plan (Pro or higher) with permission to build apps
   (account owner or admin, or a role with the "Server-to-Server OAuth app" privilege).
-- The Zoom user who will host every class meeting. One user hosts all classes; use a
-  dedicated user such as `classes@yourdomain`, so instructors do not need Zoom accounts.
-  Two classes at once need two hosts in Zoom's rules: with one host user, run one Zoom
-  class at a time (see "Limits").
-- In that user's Zoom settings (web portal, Settings > Meeting), make sure these are
+- The Zoom user(s) who will host the class meetings. Instructors do not need Zoom
+  accounts: Forge starts each meeting as one of these host users. Zoom lets a user host
+  one meeting at a time, so each host user runs one live class at a time. Use dedicated
+  licensed users such as `classes1@yourdomain`, `classes2@yourdomain`, one per class you
+  want to run at the same moment (see "Limits").
+- In each host user's Zoom settings (web portal, Settings > Meeting), make sure these are
   **off**, or learners (who join with their Forge name, not a Zoom account) are refused:
   - "Only authenticated users can join meetings"
   - "Only authenticated users can join meetings from Web client"
@@ -66,7 +67,7 @@ for this account only; neither is published to the Zoom App Marketplace.
    - Copy the **Client ID** and **Client Secret** shown under **App Credentials**. (On
      older apps these are labelled "SDK Key" and "SDK Secret"; they are the same thing.)
    - OAuth redirect URL: Zoom requires one; enter your Forge site, for example
-     `https://forge.trainovate.ai/engage`. Forge never uses it.
+     `https://app.soteriaforge.online/engage`. Forge never uses it.
 3. **Features > Embed**: turn on **Meeting SDK**. Leave the other features off.
 4. **Scopes**: none are needed for the Meeting SDK join itself.
 5. Do **not** submit the app for publishing. An unpublished Meeting SDK app can join
@@ -83,16 +84,38 @@ for this account only; neither is published to the Zoom App Marketplace.
 | `ZOOM_S2S_CLIENT_SECRET` | Server-to-Server app: Client Secret                             | **yes**              |
 | `ZOOM_SDK_CLIENT_ID`     | General app: Client ID (SDK key). Sent to browsers as `sdkKey`. | no                   |
 | `ZOOM_SDK_CLIENT_SECRET` | General app: Client Secret (SDK secret)                         | **yes**              |
-| `ZOOM_HOST_USER`         | Email (or Zoom user id) of the user who hosts the classes       | no                   |
+| `ZOOM_HOST_USER`         | Email(s) of the host user(s), comma separated for several       | no                   |
 
 `ZOOM_HOST_USER` defaults to `me`. For a Server-to-Server app `me` means the user who
-created the app, which is often not the user you want hosting classes, so set it.
+created the app, which is often not the user you want hosting classes, so set it. List
+several hosts comma separated (`classes1@yourdomain,classes2@yourdomain`): each new class
+gets the first host that is not already running one, across every organisation on the
+platform. When all are busy, the instructor is told to end another class first.
 
 All of these go on the **`api` service** (Django). The learner web app needs nothing:
 it gets everything it needs from the API at join time. Never put any of these in the
 learner or admin app's environment.
 
-## 4. Set the variables on Railway (staging)
+## 4. Set the variables
+
+Production runs on `soteriaforge.online`. Set the values wherever the API runs; never
+paste them into chat, email or tickets.
+
+**On your own server (VPS, `deploy/vps`).** SSH in, then for each name run the helper,
+which asks for the value without showing it or keeping it in shell history:
+
+```sh
+cd /opt/soteriaforge
+for name in ENGAGE_VIDEO_PROVIDER ZOOM_ACCOUNT_ID ZOOM_S2S_CLIENT_ID ZOOM_S2S_CLIENT_SECRET \
+            ZOOM_SDK_CLIENT_ID ZOOM_SDK_CLIENT_SECRET ZOOM_HOST_USER; do
+  deploy/vps/set-secret.sh "$name"
+done
+deploy/vps/deploy.sh
+```
+
+**On Railway.** Open the project, the environment (`production` uses the `api-prod`
+service, `staging` the `api` service), **Variables**, and add each name and value with
+**New Variable**; then deploy the service. Or with the Railway CLI:
 
 Run these from a machine where the Railway CLI is logged in and linked to the project.
 Each value is read from standard input, so it does not land in your shell history or
@@ -128,6 +151,18 @@ To go back to LiveKit, set `ENGAGE_VIDEO_PROVIDER` to `livekit` (the Zoom values
 stay). Sessions already running on Zoom keep running on Zoom until they end.
 
 ## 5. Check it works
+
+First check the settings from the API's shell. It prints which values are set (never
+the values), whether Zoom accepts the Server-to-Server credentials, and whether each host
+user's ZAK can be read; `--test-meeting` also creates a meeting and ends it:
+
+```sh
+python manage.py zoom_check --test-meeting
+# VPS:     docker compose -f deploy/vps/compose.yaml exec api python manage.py zoom_check --test-meeting
+# Railway: railway ssh --service api-prod -- python manage.py zoom_check --test-meeting
+```
+
+Then try a class:
 
 1. As an instructor, open **Engage**, join a classroom and **Start session**. The API
    creates the Zoom meeting; the video area loads Zoom and you join as host (the Zoom
@@ -171,9 +206,9 @@ For the host, that link only keeps host controls when opened while signed in to 
 
 ## Limits and trade-offs
 
-- **One host user, one class at a time.** Zoom allows a user to host one meeting at a
-  time. Two Zoom classes at once need two host users; this version uses one
-  (`ZOOM_HOST_USER`), so the second class's host would be refused or would end the first.
+- **One class per host user.** Zoom allows a user to host one meeting at a time, so the
+  number of Zoom classes that can run at once (platform-wide) is the number of host users
+  in `ZOOM_HOST_USER`. Each host user needs a Zoom license.
 - **No cross-origin isolation.** The page is served without COOP/COEP headers (see
   `docker/nginx.conf`): they would break LMS framing and cross-origin assets. The Zoom web
   SDK then runs without SharedArrayBuffer: no 720p sending, a smaller gallery view, no

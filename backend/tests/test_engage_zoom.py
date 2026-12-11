@@ -134,6 +134,7 @@ def test_create_meeting_asks_for_a_locked_down_meeting_for_the_host(fake_zoom):
         "number": "81234567890",
         "passcode": code,
         "join_url": "https://us06web.zoom.us/j/81234567890?pwd=encrypted",
+        "host": "host@example.com",
     }
 
 
@@ -392,3 +393,116 @@ def test_livekit_sessions_have_no_zoom_payload(klass, settings, monkeypatch):
     assert Session.objects.get(pk=state["id"]).zoom_meeting_number == ""
     settings.ENGAGE_VIDEO_PROVIDER = "zoom"
     assert zoom_payload(state["id"], "ann").status_code == 404
+
+
+# --- Several host users: one live class per host ------------------------------
+def second_room(klass):
+    room = klass["room"]
+    return Classroom.objects.create(
+        tenant=room.tenant, created_by=room.created_by, title="Room B", cohort=room.cohort
+    )
+
+
+def start_in(room, uid="teacher"):
+    return as_(uid).post(f"{API}/classrooms/{room.pk}/sessions", {}, format="json")
+
+
+def test_host_users_are_read_from_a_comma_separated_list(settings):
+    settings.ZOOM_HOST_USER = " a@x.com, b@x.com ,,A@x.com "
+    assert zoom.host_users() == ["a@x.com", "b@x.com"]
+    settings.ZOOM_HOST_USER = ""
+    assert zoom.host_users() == ["me"]
+
+
+def test_pick_host_skips_busy_hosts_case_insensitively(settings):
+    settings.ZOOM_HOST_USER = "a@x.com,b@x.com"
+    assert zoom.pick_host(set()) == "a@x.com"
+    assert zoom.pick_host({"A@X.com"}) == "b@x.com"
+    with pytest.raises(zoom.ZoomHostsBusy) as raised:
+        zoom.pick_host({"a@x.com", "b@x.com"})
+    assert raised.value.status_code == 409
+
+
+def test_two_classes_at_once_get_two_hosts(klass, fake_zoom, settings):
+    settings.ZOOM_HOST_USER = "host@example.com,host2@example.com"
+    first = start(klass).json()["id"]
+    second = start_in(second_room(klass)).json()["id"]
+    assert [c.url.path for c in fake_zoom.calls("create")] == [
+        "/v2/users/host@example.com/meetings",
+        "/v2/users/host2@example.com/meetings",
+    ]
+    assert Session.objects.get(pk=first).zoom_host_user == "host@example.com"
+    assert Session.objects.get(pk=second).zoom_host_user == "host2@example.com"
+    # Each instructor gets the ZAK of their own meeting's host.
+    zoom_payload(second, "teacher")
+    assert fake_zoom.calls("zak")[-1].url.path == "/v2/users/host2@example.com/token"
+
+
+def test_when_every_host_is_busy_the_start_is_refused_before_a_meeting_is_made(klass, fake_zoom):
+    assert start(klass).status_code == 201
+    reply = start_in(second_room(klass))
+    assert reply.status_code == 409
+    assert "Zoom host" in reply.json()["detail"]
+    assert len(fake_zoom.calls("create")) == 1
+    assert Session.objects.count() == 1
+
+
+def test_a_host_is_free_again_once_its_class_ends(klass, fake_zoom):
+    sid = start(klass).json()["id"]
+    assert as_("teacher").post(f"{API}/sessions/{sid}/end").status_code == 200
+    assert start_in(second_room(klass)).status_code == 201
+
+
+def test_hosts_busy_in_another_tenant_count(klass, fake_zoom, acme, settings):
+    """Host users are platform-wide: another organisation's live class holds its host."""
+    settings.ZOOM_HOST_USER = "host@example.com,host2@example.com"
+    other = make_member(acme, "acme-teacher", Role.INSTRUCTOR)
+    room = Classroom.objects.create(tenant=acme, created_by=other, title="Acme room")
+    assert start_in(room, "acme-teacher").status_code == 201
+    assert start(klass).status_code == 201
+    assert Session.objects.get(classroom=klass["room"]).zoom_host_user == "host2@example.com"
+
+
+def test_sessions_from_before_several_hosts_hold_the_first_host(klass, fake_zoom, settings):
+    sid = start(klass).json()["id"]
+    Session.objects.filter(pk=sid).update(zoom_host_user="")
+    settings.ZOOM_HOST_USER = "host@example.com,host2@example.com"
+    assert start_in(second_room(klass)).status_code == 201
+    assert fake_zoom.calls("create")[-1].url.path == "/v2/users/host2@example.com/meetings"
+    zoom_payload(sid, "teacher")
+    assert fake_zoom.calls("zak")[-1].url.path == "/v2/users/host@example.com/token"
+
+
+# --- manage.py zoom_check ----------------------------------------------------
+def run_check(*args):
+    from io import StringIO
+
+    from django.core.management import call_command
+
+    out = StringIO()
+    call_command("zoom_check", *args, stdout=out)
+    return out.getvalue()
+
+
+def test_zoom_check_passes_and_prints_no_secrets(fake_zoom):
+    text = run_check("--test-meeting")
+    assert "Zoom is ready" in text and "FAIL" not in text
+    assert "s2s-secret" not in text and SDK_SECRET not in text and "host-zak-token" not in text
+    assert len(fake_zoom.calls("create")) == 1 and len(fake_zoom.calls("end")) == 1
+
+
+def test_zoom_check_names_missing_settings(fake_zoom, settings):
+    from django.core.management.base import CommandError
+
+    settings.ZOOM_SDK_CLIENT_SECRET = ""
+    with pytest.raises(CommandError):
+        run_check()
+    assert fake_zoom.requests == []
+
+
+def test_zoom_check_fails_on_refused_credentials(fake_zoom):
+    from django.core.management.base import CommandError
+
+    fake_zoom.fail["token"] = 400
+    with pytest.raises(CommandError):
+        run_check()
