@@ -150,6 +150,10 @@ class BadgeRule(models.TextChoices):
     STREAK_DAYS = "streak_days", "Pulse streak (days)"
     LEVEL = "level", "Level reached"
     XP_TOTAL = "xp_total", "Total XP"
+    ARCADE_GAMES = "arcade_games", "Arcade cabinets played (ranked)"
+    ARCADE_CLEAN = "arcade_clean", "Arcade clean runs (different cabinets)"
+    ARCADE_BEST_SCORE = "arcade_best_score", "Arcade best score"
+    ARCADE_DAILIES = "arcade_dailies", "Arcade daily challenges played"
     MANUAL = "manual", "Instructor sign-off"
 
 

@@ -86,6 +86,8 @@ export interface AuArcadeResult {
   clean?: boolean;
   points?: number;
   cleanBonus?: number;
+  /** Badges this run earned (arcade badges, or any other rule it reached). */
+  badges?: { id: string; key: string; name: string; icon: string; kind: string }[];
 }
 
 export interface StandardsCommit {

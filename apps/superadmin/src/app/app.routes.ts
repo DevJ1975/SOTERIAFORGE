@@ -104,5 +104,16 @@ export const appRoutes: Routes = [
     canActivate: [authGuard, superadminGuard],
     data: { platform: true },
   },
+  {
+    // In-app wiki: step-by-step guides with screenshots and FAQs (EN/ES).
+    path: 'wiki',
+    canActivate: [authGuard, superadminGuard],
+    loadComponent: () => import('./pages/wiki.page').then((m) => m.WikiPageComponent),
+  },
+  {
+    path: 'wiki/:slug',
+    canActivate: [authGuard, superadminGuard],
+    loadComponent: () => import('./pages/wiki.page').then((m) => m.WikiPageComponent),
+  },
   { path: '**', redirectTo: '' },
 ];

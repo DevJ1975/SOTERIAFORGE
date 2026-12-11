@@ -7,6 +7,7 @@ import { SfIntroSplashComponent, SfSectionNavComponent, type SfSectionLink } fro
 /** Platform console sections, in the order of the dashboard tiles. */
 export const PLATFORM_SECTIONS: readonly SfSectionLink[] = [
   { label: 'Home', link: '/', exact: true },
+  { label: 'Wiki & FAQ', link: '/wiki' },
   { label: 'Tenants', link: '/tenants' },
   { label: 'Invite people', link: '/invites' },
   { label: 'Course library', link: '/library' },
