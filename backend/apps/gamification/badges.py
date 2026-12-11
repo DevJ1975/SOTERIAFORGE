@@ -8,9 +8,10 @@ that earned it, never from a counter.
 from datetime import UTC
 
 from django.db import IntegrityError, transaction
-from django.db.models import Count
+from django.db.models import Count, Max, Q
 from django.utils import timezone
 
+from apps.arcade.models import ArcadeBest
 from apps.assessments.models import QuizAttempt
 from apps.audit.models import record
 from apps.learning.models import Enrollment, LessonProgress
@@ -87,10 +88,111 @@ DEFAULT_BADGES = [
     ),
 ]
 
+# Added December 2026: longer learning goals and the Forge Arcade. Kept as their own list
+# so migration gamification 0007 can give existing tenants exactly these.
+EXPANSION_BADGES = [
+    (
+        "journeyman",
+        "Journeyman",
+        "badge-hardhat",
+        "mission",
+        "lessons_completed",
+        10,
+        "Complete 10 lessons.",
+    ),
+    (
+        "foreman",
+        "Foreman",
+        "badge-crane",
+        "mission",
+        "lessons_completed",
+        25,
+        "Complete 25 lessons.",
+    ),
+    (
+        "inspector",
+        "Inspector",
+        "badge-clipboard",
+        "mission",
+        "quizzes_passed",
+        10,
+        "Pass 10 graded quizzes.",
+    ),
+    ("iron-week", "Iron Week", "flame", "mission", "streak_days", 7, "Keep a 7-day Pulse streak."),
+    (
+        "steel-month",
+        "Steel Month",
+        "badge-flame-shield",
+        "mission",
+        "streak_days",
+        30,
+        "Keep a 30-day Pulse streak.",
+    ),
+    ("veteran", "Veteran", "badge-chevrons", "mission", "level", 5, "Reach level 5."),
+    ("master-hand", "Master Hand", "badge-star-ring", "mission", "level", 10, "Reach level 10."),
+    (
+        "certified-crew",
+        "Triple Certified",
+        "badge-stack",
+        "mission",
+        "course_completed",
+        3,
+        "Finish 3 courses.",
+    ),
+    ("1k-club", "1K Club", "badge-gear", "mission", "xp_total", 1000, "Earn 1,000 XP."),
+    (
+        "first-quarter",
+        "First Quarter",
+        "badge-joystick",
+        "mission",
+        "arcade_games",
+        1,
+        "Finish a ranked run in the Forge Arcade.",
+    ),
+    (
+        "cabinet-crawler",
+        "Cabinet Crawler",
+        "badge-cabinet",
+        "mission",
+        "arcade_games",
+        5,
+        "Play ranked runs on 5 different arcade cabinets.",
+    ),
+    (
+        "clean-sweep",
+        "Clean Sweep",
+        "badge-sparkle-check",
+        "mission",
+        "arcade_clean",
+        3,
+        "Pass 3 different arcade cabinets with zero mistakes.",
+    ),
+    (
+        "bullseye",
+        "Bullseye",
+        "badge-target",
+        "mission",
+        "arcade_best_score",
+        100,
+        "Score a perfect 100 on any arcade cabinet.",
+    ),
+    (
+        "daily-driver",
+        "Daily Driver",
+        "badge-calendar-bolt",
+        "mission",
+        "arcade_dailies",
+        5,
+        "Play 5 arcade daily challenges.",
+    ),
+]
+
+STARTER_CATALOG = DEFAULT_BADGES + EXPANSION_BADGES
+
 
 def ensure_default_badges(tenant) -> None:
     """Create the starter catalog for `tenant`; existing badges are left alone."""
-    for order, (key, name, icon, kind, rule, target, text) in enumerate(DEFAULT_BADGES):
+    for order, (key, name, icon, kind, rule, target, text) in enumerate(STARTER_CATALOG):
         Badge.objects.get_or_create(
             tenant=tenant,
             key=key,
@@ -123,6 +225,27 @@ def measures(member, now=None) -> dict[str, int]:
         BadgeRule.STREAK_DAYS: streak_for(member, now.astimezone(UTC).date()),
         BadgeRule.LEVEL: level_from_xp(xp),
         BadgeRule.XP_TOTAL: xp,
+        **arcade_measures(member),
+    }
+
+
+def arcade_measures(member) -> dict[str, int]:
+    """Arcade numbers, from the member's per-game bests in every season (one query).
+
+    Only ranked runs make a best, so practice games and practice runs never count. A
+    daily challenge has its own season ("d2026-12-11"), so each daily played is one row.
+    """
+    row = ArcadeBest.objects.filter(member=member).aggregate(
+        games=Count("game", distinct=True),
+        clean=Count("game", filter=Q(clean=True, passed=True), distinct=True),
+        best=Max("score"),
+        dailies=Count("id", filter=Q(season__startswith="d")),
+    )
+    return {
+        BadgeRule.ARCADE_GAMES: row["games"] or 0,
+        BadgeRule.ARCADE_CLEAN: row["clean"] or 0,
+        BadgeRule.ARCADE_BEST_SCORE: row["best"] or 0,
+        BadgeRule.ARCADE_DAILIES: row["dailies"] or 0,
     }
 
 

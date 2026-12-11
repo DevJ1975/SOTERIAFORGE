@@ -18777,10 +18777,14 @@
                     "streak_days",
                     "level",
                     "xp_total",
+                    "arcade_games",
+                    "arcade_clean",
+                    "arcade_best_score",
+                    "arcade_dailies",
                     "manual"
                 ],
                 "type": "string",
-                "description": "* `lessons_completed` - Lessons completed\n* `course_completed` - Courses completed\n* `quizzes_passed` - Graded quizzes passed\n* `streak_days` - Pulse streak (days)\n* `level` - Level reached\n* `xp_total` - Total XP\n* `manual` - Instructor sign-off"
+                "description": "* `lessons_completed` - Lessons completed\n* `course_completed` - Courses completed\n* `quizzes_passed` - Graded quizzes passed\n* `streak_days` - Pulse streak (days)\n* `level` - Level reached\n* `xp_total` - Total XP\n* `arcade_games` - Arcade cabinets played (ranked)\n* `arcade_clean` - Arcade clean runs (different cabinets)\n* `arcade_best_score` - Arcade best score\n* `arcade_dailies` - Arcade daily challenges played\n* `manual` - Instructor sign-off"
             },
             "RuntimeRequest": {
                 "type": "object",

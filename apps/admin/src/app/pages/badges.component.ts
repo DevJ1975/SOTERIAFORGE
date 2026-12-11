@@ -14,6 +14,7 @@ import {
   gamificationAdminErrorMessage,
 } from '@assurance/lms-core';
 import { type ApiMember, MemberAdminService } from '@assurance/tenant';
+import { SF_ICON_NAMES, SfIconComponent, type SfIconName } from '@assurance/ui';
 
 const ICONS = [
   'badge-recruit',
@@ -21,6 +22,20 @@ const ICONS = [
   'badge-analyst',
   'badge-shield',
   'badge-shield-check',
+  'badge-hardhat',
+  'badge-crane',
+  'badge-clipboard',
+  'badge-flame-shield',
+  'badge-chevrons',
+  'badge-star-ring',
+  'badge-stack',
+  'badge-gear',
+  'badge-joystick',
+  'badge-cabinet',
+  'badge-sparkle-check',
+  'badge-target',
+  'badge-calendar-bolt',
+  'flame',
   'users-crew',
 ] as const;
 
@@ -36,6 +51,10 @@ const RULE_OPTIONS: { label: string; value: BadgeRule }[] = [
   { label: 'Pulse streak (days)', value: 'streak_days' },
   { label: 'Level reached', value: 'level' },
   { label: 'Total XP', value: 'xp_total' },
+  { label: 'Arcade: cabinets played (ranked)', value: 'arcade_games' },
+  { label: 'Arcade: clean runs on different cabinets', value: 'arcade_clean' },
+  { label: 'Arcade: best score on any cabinet', value: 'arcade_best_score' },
+  { label: 'Arcade: daily challenges played', value: 'arcade_dailies' },
   { label: 'Instructor sign-off (manual)', value: 'manual' },
 ];
 
@@ -58,7 +77,7 @@ function emptyForm(): BadgeInput {
 @Component({
   selector: 'assurance-admin-badges',
   standalone: true,
-  imports: [FormsModule, ButtonModule, InputTextModule, TableModule, SelectModule],
+  imports: [FormsModule, ButtonModule, InputTextModule, TableModule, SelectModule, SfIconComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="badges">
@@ -91,6 +110,7 @@ function emptyForm(): BadgeInput {
           />
         </div>
         <div class="badges__form-row">
+          <sf-icon class="badges__icon" [name]="iconFor(form.icon)" label="Icon preview" />
           <p-select
             [options]="iconOptions"
             [(ngModel)]="form.icon"
@@ -217,6 +237,7 @@ function emptyForm(): BadgeInput {
           <ng-template pTemplate="body" let-b>
             <tr>
               <td>
+                <sf-icon class="badges__icon" [name]="iconFor(b.icon)" size="sm" />
                 {{ b.name }}
                 <span class="badges__key">{{ b.key }}</span>
               </td>
@@ -340,6 +361,11 @@ function emptyForm(): BadgeInput {
         gap: 0.5rem;
         align-items: center;
       }
+      .badges__icon {
+        color: #b45309;
+        vertical-align: middle;
+        margin-right: 0.375rem;
+      }
       .badges__key {
         color: #6b7280;
         font-size: 0.8125rem;
@@ -358,6 +384,13 @@ export class BadgesComponent implements OnInit {
   private readonly memberAdmin = inject(MemberAdminService);
 
   protected readonly iconOptions = ICON_OPTIONS;
+
+  /** The kit icon for a badge; names the kit doesn't know show the plain shield. */
+  protected iconFor(name: string): SfIconName {
+    return (SF_ICON_NAMES as readonly string[]).includes(name)
+      ? (name as SfIconName)
+      : 'badge-shield';
+  }
   protected readonly kindOptions = KIND_OPTIONS;
   protected readonly ruleOptions = RULE_OPTIONS;
 

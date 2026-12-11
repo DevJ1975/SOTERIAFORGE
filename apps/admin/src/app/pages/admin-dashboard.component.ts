@@ -139,6 +139,12 @@ export class AdminDashboardComponent {
 
   protected readonly sections = signal<AdminSection[]>([
     {
+      title: 'Wiki & FAQ',
+      description:
+        'Step-by-step guides with pictures for every page here, and answers to common questions. English and Spanish.',
+      link: '/wiki',
+    },
+    {
       title: 'Members',
       description: 'Manage tenant members, roles, and invitations.',
       link: '/members',
