@@ -4,6 +4,7 @@ Run once a day (e.g. a Railway cron service: `python manage.py run_training_matr
 Safe to re-run: enrollments are idempotent and each reminder is sent once.
 """
 
+import logging
 from datetime import date
 
 from django.core.management.base import BaseCommand
@@ -16,6 +17,8 @@ from apps.workforce import notify, services
 from apps.workforce.models import PositionAssignment
 
 MODULE = "training_matrix"
+
+logger = logging.getLogger(__name__)
 
 
 class Command(BaseCommand):
@@ -42,11 +45,18 @@ class Command(BaseCommand):
                     .values_list("member_id", flat=True)
                     .distinct()
                 )
-                for member in Member.objects.filter(pk__in=ids, status=Member.Status.ACTIVE):
-                    enrolled += services.sync_member(member, today=today).enrolled
+                members = Member.objects.filter(pk__in=ids, status__in=notify.NOTIFIABLE)
+                for member in members:
+                    # One employee's bad data mustn't hold back everyone else's training.
+                    try:
+                        enrolled += services.sync_member(member, today=today).enrolled
+                    except Exception as exc:
+                        logger.exception("training matrix sync failed for %s", member.pk)
+                        self.stderr.write(f"{tenant.pk}: member {member.pk}: {exc!r}")
                 if not opts["no_email"]:
                     sent = notify.send_reminders(tenant, today)
             except Exception as exc:  # one tenant's trouble mustn't stop the others
+                logger.exception("training matrix run failed for tenant %s", tenant.pk)
                 self.stderr.write(f"{tenant.pk}: {exc!r}")
             finally:
                 rls.set_tenant(None)
