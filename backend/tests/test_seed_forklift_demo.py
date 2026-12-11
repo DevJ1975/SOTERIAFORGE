@@ -2,6 +2,7 @@
 
 import json
 import shutil
+import uuid
 from io import StringIO
 from pathlib import Path
 
@@ -10,13 +11,17 @@ from django.conf import settings as django_settings
 from django.core.management import CommandError, call_command
 from django.db import connection
 
+from apps.arcade.models import ArcadeGame
 from apps.assessments.models import Quiz
 from apps.assets.models import Asset
 from apps.builder import deck as rules
 from apps.builder.models import Deck, DeckVersion, SlideClip, SlideNarration
+from apps.games import sim
 from apps.games.models import Game
 from apps.games.validation import card_game_errors
-from apps.learning.models import Course, Lesson
+from apps.learning.models import Course, Enrollment, Lesson
+from apps.standards.cmi5 import INITIALIZED, PASSED
+from apps.standards.models import AuSession, Scenario
 from conftest import client_for, make_member, sign_in
 
 pytestmark = [
@@ -281,3 +286,134 @@ def test_the_course_card_has_a_short_summary_and_a_recording_of_the_simulator(la
     assert course.summary and len(course.summary) < len(course.description)
     card = Asset.objects.get(pk=course.cover_ref.removeprefix("asset:"))
     assert (card.tenant_id, card.content_type) == (lakewood.pk, "video/mp4")
+
+
+# --- a simulator lesson as an arcade cabinet ------------------------------------------
+FIRE_KEY = "fire/pass-check"
+FIRE_SCENARIO = {
+    "id": "fire.check",
+    "format": 2,
+    "passScore": 70,
+    "steps": [
+        {"id": "alarm", "points": 0, "required": False},
+        {"id": "fire-a", "points": 0, "required": True},
+        {"id": "fire-b", "points": 0, "required": True},
+    ],
+    "deductions": [
+        {"id": "wrong_agent", "points": 10, "critical": False},
+        {"id": "dangerous_agent", "points": 0, "critical": True},
+    ],
+}
+APP = "https://learner.example.test"
+LOG = "https://soteriaforge.com/xapi/extensions/action-log"
+
+
+def with_cabinet(source: Path, *, review=None, **arcade) -> Path:
+    """Make Coach Ray 01 a scored lesson and an arcade cabinet."""
+    course = json.loads((source / "course.json").read_text(encoding="utf-8"))
+    spec = course["modules"][0]["lessons"][0]
+    assert spec["type"] == "unity"
+    spec |= {
+        "key": FIRE_KEY,
+        "scenario": "check.scenario.json",
+        "arcade": {"category": "general-industry", **arcade},
+    }
+    if review:
+        course["review"] = review
+    (source / "course.json").write_text(json.dumps(course), encoding="utf-8")
+    (source / "check.scenario.json").write_text(json.dumps(FIRE_SCENARIO), encoding="utf-8")
+    return source
+
+
+@pytest.mark.skipif(sim.forge_sim is None, reason="forge_sim wheel not installed")
+def test_a_scored_lesson_becomes_a_practice_arcade_cabinet(lakewood, source, settings):
+    settings.STANDARDS_APP_ORIGINS = [APP]
+    out = seed(lakewood, with_cabinet(source), "--au-url", AU, "--publish")
+    assert f"Arcade: {FIRE_KEY} (practice until a reviewer signs it off)" in out
+
+    lesson = Lesson.objects.get(tenant=lakewood, content_key=FIRE_KEY)
+    assert lesson.external_url == f"{AU}?run=ray01"
+    assert Scenario.objects.get(lesson=lesson).data == FIRE_SCENARIO
+    game = ArcadeGame.objects.get(pk=FIRE_KEY)
+    assert (game.category, game.kind, game.ranked) == ("general-industry", "procedure", False)
+    assert game.title == "Coach Ray 01 · Know your truck"
+
+    # Running it again changes nothing.
+    seed(lakewood, source, "--au-url", AU, "--publish")
+    assert Scenario.objects.filter(lesson__content_key=FIRE_KEY).count() == 1
+    assert ArcadeGame.objects.count() == 1
+
+    # The learner sees the cabinet and plays it: the server replays the log.
+    member = make_member(lakewood, "player")
+    Enrollment.objects.create(tenant=lakewood, course=lesson.module.course, member=member)
+    client = client_for(sign_in("player"))
+    games = client.get("/api/arcade/games").data["games"]
+    assert [(g["key"], g["lessonId"], g["enrolled"]) for g in games] == [
+        (FIRE_KEY, str(lesson.pk), True)
+    ]
+    launched = client.post(
+        f"/api/standards/lessons/{lesson.pk}/cmi5/launch", {}, format="json", HTTP_ORIGIN=APP
+    ).data
+    token = client_for().post(launched["fetch"]).data["auth-token"]
+    au = client_for()
+    au.credentials(HTTP_AUTHORIZATION=f"Bearer {token}", HTTP_X_EXPERIENCE_API_VERSION="1.0.3")
+    data = au.get("/api/standards/xapi/activities/state", {"stateId": "LMS.LaunchData"}).data
+    assert json.loads(data["launchParameters"])["scenario"] == FIRE_SCENARIO
+
+    def say(verb, **extra):
+        body = {
+            "id": str(uuid.uuid4()),
+            "actor": {"account": {"homePage": "https://x", "name": "x"}},
+            "verb": {"id": verb},
+            "object": {"id": launched["activityId"]},
+            **extra,
+        }
+        assert au.post("/api/standards/xapi/statements", body, format="json").status_code == 200
+
+    say(INITIALIZED)
+    steps = ["alarm", "fire-a", "wrong_agent", "fire-b"]
+    say(
+        PASSED,
+        result={"extensions": {LOG: [{"t": 3000 * i, "step": s} for i, s in enumerate(steps, 1)]}},
+    )
+    session = AuSession.objects.get(pk=launched["id"])
+    assert (session.success, session.score) == (True, 90)
+    assert session.arcade == {"ranked": False, "reason": "practice game"}
+
+
+@pytest.mark.skipif(sim.forge_sim is None, reason="forge_sim wheel not installed")
+def test_a_signed_off_course_ranks_its_cabinet(lakewood, source):
+    review = {
+        "status": "approved",
+        "reviewer": "A. Reviewer",
+        "credential": "CSP",
+        "reviewedOn": "2026-12-11",
+    }
+    out = seed(lakewood, with_cabinet(source, review=review), "--au-url", AU)
+    assert f"Arcade: {FIRE_KEY} (ranked)" in out
+    assert ArcadeGame.objects.get(pk=FIRE_KEY).ranked
+
+
+@pytest.mark.parametrize(
+    ("change", "message"),
+    [
+        (lambda spec: spec.pop("key"), "needs a content key"),
+        (lambda spec: spec.pop("scenario"), "an arcade lesson needs a scenario"),
+        (lambda spec: spec["arcade"].update(category="fire"), "arcade category"),
+        (lambda spec: spec.update(scenario="nope.json"), "Missing"),
+    ],
+)
+def test_a_cabinet_must_be_complete(lakewood, source, change, message):
+    with_cabinet(source)
+    course = json.loads((source / "course.json").read_text(encoding="utf-8"))
+    change(course["modules"][0]["lessons"][0])
+    (source / "course.json").write_text(json.dumps(course), encoding="utf-8")
+    with pytest.raises(CommandError, match=message):
+        seed(lakewood, source, "--au-url", AU)
+    assert not ArcadeGame.objects.exists()
+
+
+def test_without_the_simulator_no_cabinet_is_registered(lakewood, source):
+    out = seed(lakewood, with_cabinet(source))
+    assert "Arcade" not in out
+    assert not ArcadeGame.objects.exists()
