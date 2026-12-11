@@ -2448,3 +2448,10 @@ main > assurance-legal {
     border-radius: 14px;
   }
 }
+
+/* Fields still missing after a submit attempt. */
+.demo-form input.ng-invalid.ng-touched,
+.demo-form textarea.ng-invalid.ng-touched {
+  border-color: #b42318;
+  box-shadow: 0 0 0 3px rgba(180, 35, 24, 0.12);
+}

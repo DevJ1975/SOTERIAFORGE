@@ -1,10 +1,21 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { ChangeDetectionStrategy, Component, OnInit, inject, input, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  OnInit,
+  PLATFORM_ID,
+  inject,
+  input,
+  signal,
+} from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { STOREFRONT_ENV } from '../../environments/storefront-environment';
 import { PLACEHOLDER_COURSES } from '../core/catalog-data';
+import { missingFields, rescueTyped, typedValues } from '../core/form-rescue';
 
 export const TEAM_SIZES = ['1-10', '11-50', '51-200', '201-1000', '1000+'] as const;
 export const DEMO_TOPICS = [
@@ -134,6 +145,9 @@ export class DemoFormComponent implements OnInit {
   protected readonly env = inject(STOREFRONT_ENV);
   private readonly http = inject(HttpClient);
   private readonly fb = inject(NonNullableFormBuilder);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  /** Anything typed before hydration (see form-rescue.ts). */
+  private readonly early = isPlatformBrowser(inject(PLATFORM_ID)) ? typedValues(this.host) : {};
 
   /** A catalog course id, when the visitor came from a course card. */
   readonly course = input<string>();
@@ -161,6 +175,7 @@ export class DemoFormComponent implements OnInit {
     if (course) {
       this.form.controls.message.setValue(`We're interested in "${course.title}".`);
     }
+    rescueTyped(this.form, this.early);
   }
 
   protected toggle(topic: string): void {
@@ -168,9 +183,15 @@ export class DemoFormComponent implements OnInit {
   }
 
   protected async submit(): Promise<void> {
+    rescueTyped(this.form, typedValues(this.host));
     if (this.form.invalid) {
       this.form.markAllAsTouched();
-      this.error.set('Please fill in your name, a valid work email and your company. Or email');
+      const missing = missingFields(this.form, {
+        name: 'your name',
+        email: 'a valid work email',
+        company: 'your company',
+      });
+      this.error.set(`Please add ${missing}. Or email`);
       this.state.set('error');
       return;
     }

@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { STOREFRONT_ENV } from '../../environments/storefront-environment';
 import { SeoService } from '../core/seo.service';
 import {
   LEGAL_DRAFT,
@@ -11,6 +10,7 @@ import {
 } from './legal-content';
 
 /** `/privacy` and `/terms`: which one comes from the route's `data.doc`. */
+import { SUPPORT_EMAIL } from '../core/support-content';
 @Component({
   selector: 'assurance-legal',
   standalone: true,
@@ -77,7 +77,8 @@ export class LegalComponent {
     inject(ActivatedRoute).snapshot.data['doc'] === 'terms' ? TERMS_OF_SERVICE : PRIVACY_POLICY;
   protected readonly draft = LEGAL_DRAFT;
   protected readonly updated = LEGAL_UPDATED;
-  protected readonly contactEmail = inject(STOREFRONT_ENV).contactEmail;
+  /** Privacy and terms questions go to support, not sales. */
+  protected readonly contactEmail = SUPPORT_EMAIL;
 
   constructor() {
     inject(SeoService).setSeo({

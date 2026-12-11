@@ -1,8 +1,18 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  OnInit,
+  PLATFORM_ID,
+  inject,
+  signal,
+} from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { firstValueFrom } from 'rxjs';
 import { STOREFRONT_ENV } from '../../environments/storefront-environment';
+import { missingFields, rescueTyped, typedValues } from '../core/form-rescue';
 import { SUPPORT_EMAIL, SUPPORT_ROLES, SUPPORT_TOPICS } from '../core/support-content';
 
 type State = 'idle' | 'sending' | 'sent' | 'error';
@@ -109,10 +119,13 @@ type State = 'idle' | 'sending' | 'sent' | 'error';
     }
   `,
 })
-export class SupportFormComponent {
+export class SupportFormComponent implements OnInit {
   private readonly env = inject(STOREFRONT_ENV);
   private readonly http = inject(HttpClient);
   private readonly fb = inject(NonNullableFormBuilder);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  /** Anything typed before hydration (see form-rescue.ts). */
+  private readonly early = isPlatformBrowser(inject(PLATFORM_ID)) ? typedValues(this.host) : {};
 
   protected readonly email = SUPPORT_EMAIL;
   protected readonly roles = SUPPORT_ROLES;
@@ -131,10 +144,20 @@ export class SupportFormComponent {
     website: [''],
   });
 
+  ngOnInit(): void {
+    rescueTyped(this.form, this.early);
+  }
+
   protected async submit(): Promise<void> {
+    rescueTyped(this.form, typedValues(this.host));
     if (this.form.invalid) {
       this.form.markAllAsTouched();
-      this.error.set('Please add your name, a valid email and what you need help with. Or email');
+      const missing = missingFields(this.form, {
+        name: 'your name',
+        email: 'a valid email',
+        message: 'what you need help with',
+      });
+      this.error.set(`Please add ${missing}. Or email`);
       this.state.set('error');
       return;
     }
