@@ -196,16 +196,16 @@
             "type": "bullets",
             "id": "a4-b",
             "items": [
-              "Lockout/tagout is in OSHA's national top 10 every year.",
+              "Lockout/tagout is one of OSHA's most-cited standards.",
               "Many injuries happen during a quick fix: a jam, an adjustment, a cleanup."
             ]
           }
         ],
         "narration": {
-          "script": "Lockout and tagout is one of the standards OSHA cites most in general industry, year after year. And being caught in or struck by equipment and objects is the top cause of work deaths in manufacturing. Many of these injuries happen during a quick fix: a jam, an adjustment, a cleanup.",
+          "script": "Lockout is one of the standards OSHA cites most often, and machines catching or crushing people during a quick fix is one of the most common ways workers in manufacturing are badly hurt. Many of these injuries happen during a quick fix: a jam, an adjustment, a cleanup.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
         },
-        "notes": "Use the plant's own numbers here if the Site Profile has them."
+        "notes": "Ask the room for a near miss on their own line. Don't put plant injury counts on the screen."
       },
       {
         "id": "a5",
@@ -329,7 +329,7 @@
             "items": [
               "Disconnects, valves and blocks isolate energy.",
               "Buttons, switches and interlocks do not.",
-              "Find a source that isn't listed? Isolate it and report it."
+              "Source not on the procedure? Lock it out and stop the job until the procedure is fixed."
             ]
           },
           {
@@ -340,7 +340,7 @@
           }
         ],
         "narration": {
-          "script": "Step three: isolate. Open the disconnect, close the air valve, shut off the hydraulic supply. Every source on the procedure, and any source you find that isn't on it. A stop button, a selector switch, or a guard interlock is a control. It is not an isolating device.",
+          "script": "Step three: isolate. Open the disconnect, close the air valve, shut off the hydraulic supply. Every source on the procedure. If you find a source that isn't on it, lock it out too, and stop the job until the procedure is corrected. A procedure that's missing one source can be missing more. A stop button, a selector switch, or a guard interlock is a control. It is not an isolating device.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
         }
       },
@@ -423,6 +423,8 @@
             "items": [
               "Everyone clear.",
               "Try the start controls. Nothing moves.",
+              "Gauges at zero. Raised parts down or blocked.",
+              "Electrical parts: a qualified person tests for voltage.",
               "Return the controls to off."
             ]
           },
@@ -434,7 +436,7 @@
           }
         ],
         "narration": {
-          "script": "Step six: verify. With everyone clear, try the normal start controls. Nothing should move. Then put the controls back to off. Only now is the machine at zero energy. Skip this step and you're trusting a handle, a label and your memory.",
+          "script": "Step six: verify. With everyone clear, try the normal start controls. Nothing should move. Check that every gauge reads zero and anything raised is down or blocked. Then put the controls back to off. If the job involves electrical parts, a qualified person tests for voltage before anyone touches them. Skip this step and you're trusting a handle, a label and your memory.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
         },
         "notes": "Ask: why return the controls to off after the try? Answer: so the machine doesn't start when the lock comes off."
@@ -675,7 +677,7 @@
               },
               {
                 "id": "c",
-                "text": "Keep your hands out and call an authorized employee to lock it out, or use the plant's approved jam-clearing tool and method.",
+                "text": "Keep your hands out and call an authorized employee to lock it out, or use the plant's approved jam-clearing tool from outside the guard.",
                 "isCorrect": true,
                 "feedback": "Right. Clearing a jam inside the danger zone is servicing, and needs lockout by an authorized employee unless the plant has an approved alternative method for that task. [1910.147(a)(2)(ii)]"
               }
@@ -857,9 +859,9 @@
               },
               {
                 "id": "isolate-unlisted",
-                "label": "Isolate the second feed you traced to the infeed motor, and report the gap in the procedure",
+                "label": "Lock out the second feed you traced to the infeed motor, and stop the job until the procedure is corrected",
                 "onlyWhen": "unlisted-feed",
-                "why": "Every source that can move the machine gets isolated, listed or not, and the procedure gets corrected. [1910.147(d)(3), (c)(4)]"
+                "why": "Every source that can move the machine gets isolated, listed or not. A procedure that's missing one source can be missing more, so work waits until it's checked and corrected. [1910.147(d)(3), (c)(4)]"
               },
               {
                 "id": "apply-locks",
@@ -886,7 +888,7 @@
               },
               {
                 "id": "verify",
-                "label": "With everyone clear, try the normal start controls, then return them to off",
+                "label": "With everyone clear, try the normal start controls, check that every gauge reads zero, then return the controls to off",
                 "after": ["bleed-air"],
                 "why": "Verification proves the machine is at zero energy before anyone reaches in. Returning the controls to off keeps it from starting when the locks come off. [1910.147(d)(6), Appendix A]"
               }
@@ -955,7 +957,7 @@
               },
               {
                 "title": "Prove it",
-                "body": "Try the start controls with everyone clear, then return them to off."
+                "body": "Try the start controls with everyone clear, check that the gauges read zero, then return the controls to off. Electrical parts get a voltage test by a qualified person."
               }
             ]
           }

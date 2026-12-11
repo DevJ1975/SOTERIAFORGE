@@ -5,7 +5,7 @@
   "category": "general-industry",
   "assetPrefix": "forge-mfg-l06-",
   "title": "Forge Manufacturing · Lesson 6: Hazard Communication",
-  "description": "Lesson 6 of Forge Manufacturing: your right to know, unlabeled containers, the six parts of a GHS label, the nine pictograms, secondary container labels, finding answers on the 16-section safety data sheet, storage and mixing, small spills, exposure routes, and the 2024 update to the standard.",
+  "description": "Lesson 6 of Forge Manufacturing: your right to know, unlabeled containers, the six parts of a GHS label, the eight pictograms, secondary container labels, finding answers on the 16-section safety data sheet, storage and mixing, small spills, exposure routes, and the 2024 update to the standard.",
   "summary": "Read the label before you pour, label every container, never mix without a procedure, and find what you need on the SDS fast.",
   "tags": ["forge-manufacturing", "GI.HAZCOM", "29-cfr-1910-1200"],
   "cover": "cover",
@@ -228,12 +228,12 @@
               "Skull and crossbones: acutely toxic.",
               "Exclamation mark: irritant, less severe.",
               "Health hazard: cancer, lung and organ damage.",
-              "Environment: harms aquatic life."
+              "Environment (not required by OSHA): harms aquatic life."
             ]
           }
         ],
         "narration": {
-          "script": "There are nine pictograms, and each one tells you a type of hazard. The flame means it burns. The flame over a circle means an oxidizer that feeds a fire. The exploding bomb means explosive. The corrosion symbol means it eats skin, eyes or metal. The gas cylinder means gas under pressure. The skull and crossbones means it can kill in small amounts. The exclamation mark means irritant or less severe harm. The health hazard, a person with a starburst on the chest, means long-term harm like cancer or breathing problems. And the environment symbol means it harms fish and wildlife.",
+          "script": "OSHA uses eight pictograms, and each one tells you a type of hazard. The flame means it burns. The flame over a circle means an oxidizer that feeds a fire. The exploding bomb means explosive. The corrosion symbol means it eats skin, eyes or metal. The gas cylinder means gas under pressure. The skull and crossbones means it can kill in small amounts. The exclamation mark means irritant or less severe harm. The health hazard, a person with a starburst on the chest, means long-term harm like cancer or breathing problems. You may also see a ninth, the environment symbol, which means it harms fish and wildlife. OSHA doesn't require it.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
         },
         "background": {
@@ -704,7 +704,7 @@
                 "id": "b",
                 "text": "Don't mix them. Check the SDS, use one product as directed, and ask your lead if it still won't clean.",
                 "isCorrect": true,
-                "feedback": "Right. Section 7 lists what doesn't go together. When in doubt, ask before you pour."
+                "feedback": "Right. Section 10 lists what it reacts with, and Section 7 lists what it can't be stored with. When in doubt, ask before you pour."
               },
               {
                 "id": "c",
