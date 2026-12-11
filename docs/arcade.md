@@ -9,6 +9,16 @@ Every simulator lesson is an arcade cabinet with seasonal high-score boards, a d
 challenge, and a league between employers. It is built so that the fun parts never reward
 the unsafe thing, and nobody is ranked who did not choose to be.
 
+## Where cabinets come from
+
+- **Content packs** (`import_content_pack`): every `procedure` and `arcade-quiz` lesson.
+- **Seeded simulator courses** (`seed_forklift_demo --source <folder>`): a `unity` lesson
+  that names a `key`, a forge-sim `scenario` file in the folder and an `arcade` category.
+  The Coach Ray fire extinguisher course does this for its **Fire check**
+  (`fire/pass-check`, from `PassTrainer/Forge` in DevJ1975/ForkliftSim). It is ranked only
+  when the course.json carries an approved `review`, the same gate as a pack; until then it
+  plays as practice.
+
 ## What counts
 
 A run reaches a board only if **all** of these hold (`apps/arcade/scoring.py`):
