@@ -73,6 +73,7 @@ INSTALLED_APPS = [
     "apps.crm",
     "apps.mailer",
     "apps.support",
+    "apps.errorlog",
     # Before oauth2_provider so its templates (consent page) override the toolkit's.
     "apps.mcp",
     "oauth2_provider",
@@ -398,6 +399,10 @@ SUPPORT_NOTIFY_EMAILS = [
 # Also email each tenant's own admins about their tenant's tickets (they can always
 # see and answer them in the admin app).
 SUPPORT_NOTIFY_TENANT_ADMINS = env_bool("FORGE_SUPPORT_NOTIFY_TENANT_ADMINS")
+
+# --- Error log (apps/errorlog) -----------------------------------------------------
+# Server errors and app crashes, kept per tenant; purge_expired deletes older entries.
+ERROR_LOG_RETENTION_DAYS = int(os.environ.get("FORGE_ERROR_LOG_RETENTION_DAYS", "90"))
 DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", f"Soteria Forge <no-reply@{ROOT_DOMAIN}>")
 # GHL sends "from" this instead of DEFAULT_FROM_EMAIL when set; the address must be on
 # a sending domain verified in GHL (Settings > Email Services).

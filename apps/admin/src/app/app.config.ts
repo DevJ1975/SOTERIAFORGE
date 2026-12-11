@@ -14,6 +14,7 @@ import {
   FORGE_PRIMENG_OPTIONS,
   FORGE_PRIMENG_TOKENS,
   provideForgeTransloco,
+  provideForgeErrorLog,
   provideObservability,
   sentryTelemetrySink,
 } from '@assurance/ui';
@@ -33,6 +34,8 @@ export const appConfig: ApplicationConfig = {
           : null,
       ),
     ),
+    // Crashes also go to Forge's own per-tenant error log (apps/errorlog).
+    provideForgeErrorLog('admin', environment.apiBaseUrl),
     // Forge API (Django): the interceptor adds the access token + tenant.
     provideHttpClient(withFetch(), withInterceptors([forgeApiInterceptor])),
     provideForgeApi(),

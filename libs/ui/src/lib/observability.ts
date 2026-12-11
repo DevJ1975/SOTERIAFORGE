@@ -21,6 +21,12 @@ export interface TelemetrySink {
 
 export const TELEMETRY_SINK = new InjectionToken<TelemetrySink>('TELEMETRY_SINK');
 
+/**
+ * Optional second destination for uncaught errors: Forge's own per-tenant error log
+ * (libs/tenant `provideForgeErrorLog`). Called next to the telemetry sink.
+ */
+export const ERROR_LOG_REPORTER = new InjectionToken<TelemetrySink>('ERROR_LOG_REPORTER');
+
 /** Default sink — structured console output; replaced in production. */
 export class ConsoleTelemetrySink implements TelemetrySink {
   captureError(error: unknown, context?: Record<string, unknown>): void {
@@ -35,9 +41,15 @@ export class ConsoleTelemetrySink implements TelemetrySink {
 @Injectable()
 export class AssuranceErrorHandler implements ErrorHandler {
   private readonly sink = inject(TELEMETRY_SINK);
+  private readonly errorLog = inject(ERROR_LOG_REPORTER, { optional: true });
 
   handleError(error: unknown): void {
     this.sink.captureError(error);
+    try {
+      this.errorLog?.captureError(error);
+    } catch {
+      // Reporting an error must never throw another one.
+    }
     if (isDevMode()) console.error(error);
   }
 }

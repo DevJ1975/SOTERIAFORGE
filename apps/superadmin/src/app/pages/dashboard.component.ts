@@ -80,6 +80,11 @@ export class SuperadminDashboardComponent {
       link: '/support',
     },
     {
+      title: 'Error log',
+      description: 'Server errors and app crashes from every organization, with tracebacks.',
+      link: '/errors',
+    },
+    {
       title: 'Audit log',
       description: 'Every tenant and platform event, with CSV export for evidence requests.',
       link: '/audit',

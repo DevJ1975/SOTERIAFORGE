@@ -30,6 +30,7 @@ urlpatterns = [
     path("api/", include("apps.workforce.urls")),
     path("api/", include("apps.crm.urls")),
     path("api/", include("apps.support.urls")),
+    path("api/", include("apps.errorlog.urls")),
     path("api/", include("apps.audit.urls")),
     # OAuth 2.1 for the MCP endpoint; /mcp itself is routed in forge/asgi.py.
     path("", include("apps.mcp.urls")),

@@ -235,6 +235,12 @@ export class AdminDashboardComponent {
       link: '/support',
     },
     {
+      title: 'Error log',
+      description:
+        'See every error your people ran into in Forge (server problems and app crashes), newest first.',
+      link: '/errors',
+    },
+    {
       title: 'Audit log',
       description: 'Review sign-ins, role changes and other sensitive actions, and export them.',
       link: '/audit',

@@ -21,6 +21,7 @@ import { AUTH_BRAND_LOGO } from '@assurance/auth-ui';
 import {
   FORGE_PRIMENG_OPTIONS,
   FORGE_PRIMENG_TOKENS,
+  provideForgeErrorLog,
   provideObservability,
   sentryTelemetrySink,
 } from '@assurance/ui';
@@ -45,6 +46,8 @@ export const appConfig: ApplicationConfig = {
           : null,
       ),
     ),
+    // Crashes also go to Forge's own per-tenant error log (apps/errorlog).
+    provideForgeErrorLog('learner', environment.apiBaseUrl),
     // Forge API (Django): the interceptor adds the access token + tenant. The offline one
     // goes first: saved course files and pages answer when the API can't be reached.
     provideHttpClient(withFetch(), withInterceptors([offlineApiInterceptor, forgeApiInterceptor])),
