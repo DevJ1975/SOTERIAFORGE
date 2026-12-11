@@ -84,8 +84,9 @@ describe('ArcadeComponent', () => {
   };
   const el = () => fixture.nativeElement as HTMLElement;
   const text = () => el().textContent ?? '';
+  // Buttons on the page itself, not in the featured-cabinets carousel.
   const button = (label: string) =>
-    Array.from(el().querySelectorAll('button')).find((b) =>
+    Array.from(el().querySelectorAll('button:not(.car button)')).find((b) =>
       b.textContent?.trim().startsWith(label),
     );
 
@@ -246,5 +247,12 @@ describe('ArcadeComponent', () => {
     });
     await render();
     expect(el().querySelector('[role="alert"]')?.textContent).toContain('unavailable');
+  });
+
+  it('runs the featured-cabinets carousel above the cabinets', async () => {
+    await render();
+    const carousel = el().querySelector('assurance-arcade-carousel');
+    expect(carousel).not.toBeNull();
+    expect(carousel?.querySelectorAll('.car__slide').length).toBeGreaterThan(0);
   });
 });

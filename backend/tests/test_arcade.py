@@ -339,3 +339,33 @@ def test_an_erased_member_leaves_every_board(world):
     cache.clear()
     assert board("bo", f"games/{KEY}/board")["top"] == []
     assert not ArcadeProfile.objects.filter(member=ana).exists()
+
+
+def test_a_first_ranked_run_earns_the_first_quarter_badge_once(world):
+    from apps.gamification.badges import ensure_default_badges
+    from apps.gamification.models import BadgeAward
+
+    ensure_default_badges(world["lakewood"])
+    learner(world["lakewood"], "ana", name="Ana Rigby")
+    status, _ = play(world["lakewood"], "ana")
+    earned = {b["key"] for b in status["arcade"]["badges"]}
+    assert "first-quarter" in earned
+    # A perfect run also scores 100 and is clean.
+    assert "bullseye" in earned
+    status, _ = play(world["lakewood"], "ana")
+    assert status["arcade"]["badges"] == []
+    assert BadgeAward.objects.filter(badge__key="first-quarter").count() == 1
+
+
+def test_practice_runs_earn_no_arcade_badges(world):
+    from apps.gamification.badges import ensure_default_badges
+    from apps.gamification.models import BadgeAward
+
+    ensure_default_badges(world["lakewood"])
+    learner(world["lakewood"], "ana", name="Ana Rigby")
+    scenario = lesson_in(world["lakewood"]).sim_scenario
+    scenario.data = {**scenario.data, "passScore": 10}
+    scenario.save()
+    status, _ = play(world["lakewood"], "ana")
+    assert status["arcade"]["ranked"] is False
+    assert not BadgeAward.objects.filter(badge__rule__startswith="arcade_").exists()

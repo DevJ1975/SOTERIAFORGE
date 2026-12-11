@@ -120,7 +120,7 @@ tenants only in `boards.py`, inside `rls.bypass()`, read-only, selecting public 
 
 - Admin app screen for `/api/arcade/settings` (the API and tests exist).
 - The lesson debrief does not yet show the session's `arcade` block.
-- Season archive page and arcade badges ("clean run", "first-try clean").
+- Season archive page. (Arcade badges shipped: see docs/arcade-carousel-and-badges.md.)
 - Spanish strings in the packs (the format and player support locales today).
 - A non-Unity alternative path for every simulator lesson, and an audited waiver
   (forklift plan §3.5).
