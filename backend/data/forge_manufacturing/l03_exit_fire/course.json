@@ -72,7 +72,7 @@
           {
             "type": "text",
             "id": "a1-t",
-            "text": "The alarm means go. Every time."
+            "text": "The alarm means act now. Every time."
           }
         ],
         "narration": {
@@ -226,7 +226,7 @@
             "items": [
               "Pull the station, shout, call it in.",
               "Know your plant's alarm signals.",
-              "Alarm means go, not wait and see.",
+              "Alarm means act on your plan now. Don't wait and see.",
               "Emergency number: {{site.emergency_number}}."
             ]
           },
@@ -682,7 +682,7 @@
                 "id": "b",
                 "text": "Stop work, take your route out, and go to the assembly point.",
                 "isCorrect": true,
-                "feedback": "Right. Treat every alarm as real. If it's a test, the plan will say so before it sounds."
+                "feedback": "Right. Treat every alarm as real. Unless you were told ahead of time that it's a test, it's real."
               },
               {
                 "id": "c",

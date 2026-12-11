@@ -540,6 +540,14 @@
             "finding": "Hi-vis vest on and closed. Fine."
           },
           {
+            "id": "gloves",
+            "label": "Gloves",
+            "x": 37,
+            "y": 54,
+            "defect": true,
+            "finding": "Knit gloves at a bench grinder. The wheel can catch a glove and pull your hand in. Gloves come off at the grinder unless your plant's grinder rule names a snug glove for it."
+          },
+          {
             "id": "boots",
             "label": "Safety-toe boots",
             "x": 46,
@@ -616,11 +624,11 @@
             "id": "crane",
             "question": {
               "id": "crane-q",
-              "label": "Under an overhead crane"
+              "label": "Working in a bay where the overhead crane runs"
             },
             "answer": {
               "id": "crane-a",
-              "label": "Hard hat"
+              "label": "Hard hat, and never stand under the load"
             }
           }
         ]

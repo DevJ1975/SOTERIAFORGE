@@ -367,7 +367,7 @@
           }
         ],
         "narration": {
-          "script": "Start close to home. Tell your supervisor, use your plant's reporting system or the Forge app, or bring it to the safety committee. Most hazards get fixed right there. If they don't, you can contact OSHA: online, or by calling one eight hundred, three two one, O S H A. In an emergency, call nine one one first.",
+          "script": "Start close to home. Tell your supervisor, use your plant's reporting system or the Forge app, or bring it to the safety committee. That's usually the fastest way to get it fixed. If it still isn't fixed, you can contact OSHA: online, or by calling one eight hundred, three two one, O S H A. In an emergency, call nine one one first.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
         },
         "notes": "Show the plant's own reporting path from the Site Profile here."
@@ -599,7 +599,7 @@
       {
         "id": "k1",
         "type": "mcq",
-        "prompt": "There's no OSHA standard for working near the plant's hot ovens. Does your employer still have to protect you from heat?",
+        "prompt": "There's no federal OSHA standard for working near the plant's hot ovens. Does your employer still have to protect you from heat?",
         "points": 1,
         "options": [
           {
