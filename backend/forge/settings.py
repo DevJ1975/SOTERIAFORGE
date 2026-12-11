@@ -424,6 +424,8 @@ OTIS_VOICE_MODEL = os.environ.get("OTIS_VOICE_MODEL", "eleven_flash_v2_5")
 STANDARDS_ENABLED = env_bool("STANDARDS_ENABLED")
 STANDARDS_CONTENT_ORIGIN = os.environ.get("STANDARDS_CONTENT_ORIGIN", "")
 STANDARDS_APP_ORIGINS = env_list("STANDARDS_APP_ORIGINS")
+# Also allow each tenant's own learner/admin sites for its launches (apps/standards/origins.py).
+STANDARDS_TENANT_ORIGINS = env_bool("STANDARDS_TENANT_ORIGINS", True)
 STANDARDS_LAUNCH_TTL = 7200
 # cmi5 / Unity lessons: how long one launch may keep reporting statements.
 CMI5_SESSION_TTL = 4 * 3600
