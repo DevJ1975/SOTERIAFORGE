@@ -85,6 +85,13 @@ export const appRoutes: Routes = [
     loadComponent: () => import('./pages/standards.component').then((m) => m.StandardsComponent),
   },
   {
+    // Certificates, wallet cards, badges and who hears about completions.
+    path: 'completion-delivery',
+    canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin')],
+    loadComponent: () =>
+      import('./pages/completion-delivery.component').then((m) => m.CompletionDeliveryComponent),
+  },
+  {
     path: 'lrs',
     canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin')],
     loadComponent: () => import('./pages/lrs.component').then((m) => m.LrsComponent),

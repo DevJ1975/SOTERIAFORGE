@@ -212,6 +212,8 @@ REST_FRAMEWORK = {
         "email_code_verify": os.environ.get("FORGE_EMAIL_CODE_VERIFY_RATE", "30/min"),
         # A tenant admin's "test connection" to their own LRS makes an outbound request.
         "lrs_check": os.environ.get("FORGE_LRS_CHECK_RATE", "30/hour"),
+        "public_badge": os.environ.get("FORGE_PUBLIC_BADGE_RATE", "600/hour"),
+        "webhook_check": os.environ.get("FORGE_WEBHOOK_CHECK_RATE", "30/hour"),
     },
     # Proxies in front of the API that append to X-Forwarded-For (Railway's edge: 1).
     # The client is the address that many hops back; a client-sent header can't spoof it.
@@ -431,6 +433,17 @@ EMAIL_CERTIFICATES = env_bool("FORGE_EMAIL_CERTIFICATES", True)
 CERTIFICATE_VERIFY_URL = os.environ.get(
     "FORGE_CERTIFICATE_VERIFY_URL", f"https://{ROOT_DOMAIN}/verify"
 ).rstrip("/")
+# Certificate, wallet card and badge look: "forge" (Forge brand, docs/completion-delivery.md)
+# or "classic" (the older plain frame, drawn by Rust forge_report when installed).
+CERTIFICATE_DESIGN = os.environ.get("FORGE_CERTIFICATE_DESIGN", "forge").strip().lower()
+# The signature printed on every certificate and wallet card: a PNG (transparent or
+# white background) and the name and title line under it. No file: a blank signing line.
+CERTIFICATE_SIGNATURE_FILE = os.environ.get(
+    "FORGE_CERTIFICATE_SIGNATURE_FILE",
+    str(BASE_DIR / "apps" / "reports" / "assets" / "forge" / "signature.png"),
+)
+CERTIFICATE_SIGNER_NAME = os.environ.get("FORGE_CERTIFICATE_SIGNER_NAME", "").strip()
+CERTIFICATE_SIGNER_TITLE = os.environ.get("FORGE_CERTIFICATE_SIGNER_TITLE", "").strip()
 # Days before a certificate expires that the learner and tenant admins are reminded.
 CERTIFICATE_REMIND_DAYS = sorted(
     {

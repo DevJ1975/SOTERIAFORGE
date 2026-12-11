@@ -12,6 +12,7 @@ import json
 import logging
 import re
 
+from django.conf import settings
 from django.utils import timezone
 
 from apps.learning import certificates as issued
@@ -33,39 +34,74 @@ def _completed_on(enrollment) -> str:
     return _day(timezone.localtime(enrollment.completed_at).date())
 
 
-def entry(enrollment, cert=None) -> dict:
+def _short(value) -> str:
+    return value.strftime("%b %-d, %Y")
+
+
+def course_details(course) -> str:
+    """ "14 lessons · 10.5 hours": what the course was, from its published lessons."""
+    from django.db.models import Count, Sum
+
+    from apps.learning.models import Lesson
+
+    found = Lesson.objects.filter(module__course=course, alternative_for__isnull=True).aggregate(
+        n=Count("id"), minutes=Sum("estimated_minutes")
+    )
+    parts = []
+    if found["n"]:
+        parts.append(f"{found['n']} lesson{'s' if found['n'] != 1 else ''}")
+    if found["minutes"]:
+        hours = round(found["minutes"] / 60, 1)
+        parts.append(f"{hours:g} hour{'s' if hours != 1 else ''}")
+    return " · ".join(parts)
+
+
+def entry(enrollment, cert=None, details: str = "") -> dict:
     """One certificate (select_related member, course). `cert` is its IssuedCertificate."""
+    note = (getattr(enrollment.course, "certificate_note", "") or "").strip()
     if cert is None:
         return {
             "recipient": enrollment.member.label,
             "course": enrollment.course.title,
             "completedOn": _completed_on(enrollment),
             "certificateId": str(enrollment.pk),
+            "details": details,
+            "note": note,
         }
     shown = issued.display_code(cert.code)
+    completed = timezone.localtime(cert.completed_at).date()
+    short_url = issued.verify_url().split("://", 1)[-1]
     item = {
         "recipient": cert.recipient,
         "course": cert.course_title,
-        "completedOn": _day(timezone.localtime(cert.completed_at).date()),
+        "completedOn": _day(completed),
+        "completedShort": _short(completed),
         "certificateId": shown,
-        "verify": f"Check this certificate at {issued.verify_url().split('://', 1)[-1]}"
-        f" with code {shown}, or scan the QR code.",
+        "verify": f"Check this certificate at {short_url} with code {shown}, or scan the QR code.",
+        "verifyShort": short_url,
         "qr": issued.verify_url(cert.code),
+        "details": details,
+        "note": note,
     }
     if cert.expires_on:
         item["expiresOn"] = _day(cert.expires_on)
+        item["expiresShort"] = _short(cert.expires_on)
     return item
 
 
 def spec(tenant, enrollments) -> dict:
     found = issued.issue_many(enrollments)
+    details = {}
+    for e in enrollments:
+        if e.course_id not in details:
+            details[e.course_id] = course_details(e.course)
     return {
         "accent": accent(tenant),
         "title": f"{tenant.name} {HEADING}",
         "author": "Soteria Forge",
         "issuer": tenant.name,
         "heading": HEADING,
-        "certificates": [entry(e, found.get(e.pk)) for e in enrollments],
+        "certificates": [entry(e, found.get(e.pk), details[e.course_id]) for e in enrollments],
     }
 
 
@@ -79,8 +115,23 @@ def filename(tenant, enrollments) -> str:
     return f"{slug(tenant.pk)}-certificates-{timezone.localdate()}.pdf"
 
 
+def forge_design() -> bool:
+    return settings.CERTIFICATE_DESIGN != "classic"
+
+
+# Fields only the Forge design reads; the Rust spec denies unknown fields.
+FORGE_ONLY = ("details", "note", "verifyShort", "completedShort", "expiresShort")
+
+
 def render(tenant, enrollments, logo: bytes | None = None) -> bytes:
     document = spec(tenant, enrollments)
+    if forge_design():
+        from . import forge_design as design
+
+        return design.certificate_pdf(document, logo)
+    for cert in document["certificates"]:
+        for key in FORGE_ONLY:
+            cert.pop(key, None)
     # An older wheel refuses the QR and expiry fields (its spec denies unknown fields).
     if forge_report is not None and getattr(forge_report, "CERTIFICATE_SPEC", 1) >= 2:
         try:
@@ -88,6 +139,17 @@ def render(tenant, enrollments, logo: bytes | None = None) -> bytes:
         except forge_report.RenderError:
             log.exception("forge_report.certificates_pdf failed; using reportlab")
     return python_pdf(document, logo)
+
+
+def render_card(tenant, enrollments) -> bytes:
+    """The wallet card(s): two pages each, front then back, at credit-card size."""
+    from . import forge_design as design
+
+    return design.card_pdf(spec(tenant, enrollments))
+
+
+def card_filename(tenant, enrollments) -> str:
+    return filename(tenant, enrollments).replace("certificate", "completion-card", 1)
 
 
 def python_pdf(document: dict, logo: bytes | None = None) -> bytes:

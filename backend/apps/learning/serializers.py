@@ -25,6 +25,10 @@ class CourseSerializer(serializers.ModelSerializer):
     validForMonths = serializers.IntegerField(
         source="valid_for_months", required=False, allow_null=True, min_value=1, max_value=120
     )
+    # Extra line on the certificate, above the standard "not a DOL/OSHA card" disclaimer.
+    certificateNote = serializers.CharField(
+        source="certificate_note", max_length=300, allow_blank=True, required=False
+    )
     summary = serializers.CharField(max_length=300, allow_blank=True, required=False)
     coverRef = serializers.CharField(
         source="cover_ref", max_length=1024, allow_blank=True, required=False
@@ -47,6 +51,7 @@ class CourseSerializer(serializers.ModelSerializer):
             "tags",
             "availableOffline",
             "validForMonths",
+            "certificateNote",
             "createdAt",
             "updatedAt",
         ]

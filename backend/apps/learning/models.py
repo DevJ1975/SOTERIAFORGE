@@ -39,6 +39,9 @@ class Course(models.Model):
     # How long a completion certificate stays current, e.g. 36 for a three-year forklift
     # certification. Blank: certificates never expire. See apps/learning/certificates.py.
     valid_for_months = models.PositiveSmallIntegerField(null=True, blank=True)
+    # An extra line printed above the standard disclaimer on the certificate, e.g. what
+    # outside standard the course covers. See docs/completion-delivery.md.
+    certificate_note = models.CharField(max_length=300, blank=True, default="")
     # Provenance (apps/library/packs.py): the content pack entry this course came from,
     # kept on library copies so a tenant can see when the library has a newer version.
     content_key = models.CharField(max_length=200, blank=True, default="", db_index=True)
@@ -288,3 +291,86 @@ class SyncReceipt(models.Model):
 
     def __str__(self) -> str:
         return f"{self.kind} {self.item_id}"
+
+
+class CompletionSettings(models.Model):
+    """What happens when someone in this tenant finishes a course, beyond issuing the
+    certificate (docs/completion-delivery.md). One row per tenant, made on first save;
+    a tenant without one gets the defaults below."""
+
+    class HrMode(models.TextChoices):
+        OFF = "off"
+        EACH = "each"  # one email per completion
+        DAILY = "daily"  # one digest a day of yesterday's completions
+
+    tenant = models.OneToOneField(
+        "tenants.Tenant", on_delete=models.CASCADE, primary_key=True, related_name="+"
+    )
+    # Email the learner's supervisor (workforce.EmployeeProfile.supervisor).
+    notify_supervisor = models.BooleanField(default=True)
+    # HR addresses, comma separated; nothing is sent while empty.
+    hr_emails = models.CharField(max_length=1000, blank=True, default="")
+    hr_mode = models.CharField(max_length=8, choices=HrMode, default=HrMode.EACH)
+    # Attach the wallet card PDF to the learner's certificate email.
+    attach_wallet_card = models.BooleanField(default=True)
+    # Show learners an "Add to LinkedIn" button (they choose; Forge never posts).
+    linkedin_enabled = models.BooleanField(default=True)
+    # The company's LinkedIn page id, so the certification links to its page.
+    linkedin_organization_id = models.CharField(max_length=20, blank=True, default="")
+    # POST each completion as JSON to another system (LMS, HRIS); HMAC-signed.
+    webhook_url = models.URLField(max_length=500, blank=True, default="")
+    # Fernet token (apps.accounts.mfa.encrypt) of the signing secret.
+    webhook_secret = models.TextField(blank=True, default="")
+    updated_by = models.ForeignKey(
+        "accounts.Member", on_delete=models.SET_NULL, null=True, blank=True, related_name="+"
+    )
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self) -> str:
+        return f"completion settings for {self.tenant_id}"
+
+    def hr_addresses(self) -> list[str]:
+        seen, found = set(), []
+        for raw in self.hr_emails.replace(";", ",").split(","):
+            address = raw.strip().lower()
+            if address and address not in seen:
+                seen.add(address)
+                found.append(address)
+        return found
+
+
+class CompletionDelivery(models.Model):
+    """What was done for one issued certificate: who was told, and the webhook's state.
+
+    Made when the certificate is issued for a finished course. The daily HR digest
+    reads rows with `hr_notified_at` empty; `send_completion_webhooks` retries rows
+    whose webhook is pending."""
+
+    class Webhook(models.TextChoices):
+        OFF = "off"  # no webhook set up when the course was finished
+        PENDING = "pending"
+        SENT = "sent"
+        FAILED = "failed"  # gave up after MAX attempts
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    tenant = models.ForeignKey("tenants.Tenant", on_delete=models.PROTECT)
+    certificate = models.OneToOneField(
+        IssuedCertificate, on_delete=models.CASCADE, related_name="delivery"
+    )
+    learner_emailed_at = models.DateTimeField(null=True, blank=True)
+    supervisor_notified_at = models.DateTimeField(null=True, blank=True)
+    hr_notified_at = models.DateTimeField(null=True, blank=True)
+    matrix_updated_at = models.DateTimeField(null=True, blank=True)
+    # Required training the completion satisfied (workforce TrainingAssignment ids).
+    matrix_assignments = models.JSONField(default=list, blank=True)
+    webhook_status = models.CharField(max_length=8, choices=Webhook, default=Webhook.OFF)
+    webhook_attempts = models.PositiveSmallIntegerField(default=0)
+    webhook_next_at = models.DateTimeField(null=True, blank=True)
+    webhook_error = models.CharField(max_length=200, blank=True, default="")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        indexes = [models.Index(fields=["webhook_status", "webhook_next_at"])]
+
+    def __str__(self) -> str:
+        return f"delivery of {self.certificate_id}"

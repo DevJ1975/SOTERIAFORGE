@@ -385,7 +385,12 @@ class FakeGhl:
         if path == "/conversations/messages" and path not in self.replies:
             body = {"conversationId": "conv-1", "messageId": "m-1", "emailMessageId": "em-1"}
         if path == "/conversations/messages/upload" and path not in self.replies:
-            body = {"uploadedFiles": {files[0][1][0]: "https://files.ghl.test/cert.pdf"}}
+            names = ["cert", "card", "extra"]
+            body = {
+                "uploadedFiles": {
+                    f[1][0]: f"https://files.ghl.test/{names[i]}.pdf" for i, f in enumerate(files)
+                }
+            }
 
         class Reply:
             status_code = status
@@ -499,8 +504,13 @@ def test_ghl_certificate_is_uploaded_and_attached(
     )
     assert upload["data"] == {"contactId": "c-1", "locationId": "loc-1"}
     assert upload["files"][0][1][2] == "application/pdf"
+    # The certificate, then the wallet card (CompletionSettings.attach_wallet_card).
+    assert [f[1][0] for f in upload["files"]][1].startswith("completion-card-")
     message = ghl_mail.calls[-1]["json"]
-    assert message["attachments"] == ["https://files.ghl.test/cert.pdf"]
+    assert message["attachments"] == [
+        "https://files.ghl.test/cert.pdf",
+        "https://files.ghl.test/card.pdf",
+    ]
 
 
 def test_erasure_deletes_the_ghl_contact(db, ghl_mail):

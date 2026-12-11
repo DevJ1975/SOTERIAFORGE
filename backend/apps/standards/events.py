@@ -137,21 +137,33 @@ def completed_event(enrollment, lesson, score: int | None) -> None:
     )
 
 
-def course_completed_event(enrollment) -> None:
+def course_completed_event(enrollment, certificate=None) -> None:
+    """`completed` on the course; carries the certificate's check code, check page and
+    expiry so the customer's LMS can show and verify the credential."""
     identify_by = destination(enrollment.tenant_id)
     if identify_by is None:
         return
-    _queue(
-        enrollment.tenant_id,
-        f"course-completed:{enrollment.pk}{_cycle(enrollment)}",
-        _statement(
-            enrollment,
-            "completed",
-            _course(enrollment),
-            {"completion": True},
-            identify_by=identify_by,
-        ),
+    statement = _statement(
+        enrollment,
+        "completed",
+        _course(enrollment),
+        {"completion": True},
+        identify_by=identify_by,
     )
+    if certificate is not None:
+        from apps.learning import certificates
+
+        namespace = _namespace()
+        extensions = {
+            f"{namespace}/extensions/certificate-code": certificates.display_code(certificate.code),
+            f"{namespace}/extensions/certificate-url": certificates.verify_url(certificate.code),
+        }
+        if certificate.expires_on:
+            extensions[f"{namespace}/extensions/certificate-expires"] = (
+                certificate.expires_on.isoformat()
+            )
+        statement["result"]["extensions"] = extensions
+    _queue(enrollment.tenant_id, f"course-completed:{enrollment.pk}{_cycle(enrollment)}", statement)
 
 
 def course_started_event(enrollment) -> None:

@@ -6803,6 +6803,41 @@
                 }
             }
         },
+        "/api/public/certificates/{code}/badge.svg": {
+            "get": {
+                "operationId": "public_certificate_badge",
+                "description": "The certificate's digital badge as SVG. It shows only what /verify shows (course,\nyear, state), and greys out when the certificate is expired, revoked or renewed.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "code",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "public"
+                ],
+                "security": [
+                    {}
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "image/svg+xml": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "binary"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/public/leads": {
             "post": {
                 "operationId": "public_leads_create",
@@ -7254,6 +7289,44 @@
                 }
             }
         },
+        "/api/reports/cards/{enrollment_id}": {
+            "get": {
+                "operationId": "reports_card_retrieve",
+                "description": "The wallet card for one finished enrollment: a two-page PDF (front, back) at\ncredit-card size. Learners get their own; tenant staff anyone's in the tenant.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "enrollment_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "reports"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/pdf": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "binary"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/reports/certificates": {
             "get": {
                 "operationId": "reports_certificates_batch",
@@ -7513,6 +7586,100 @@
                 }
             }
         },
+        "/api/reports/completion-settings": {
+            "get": {
+                "operationId": "reports_completion_settings",
+                "tags": [
+                    "reports"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CompletionSettingsOut"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "put": {
+                "operationId": "reports_completion_settings_update",
+                "tags": [
+                    "reports"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CompletionSettingsRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CompletionSettingsRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CompletionSettingsRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CompletionSettingsOut"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/reports/completion-settings/test": {
+            "post": {
+                "operationId": "reports_completion_webhook_test",
+                "description": "POST a sample `test` event to the saved webhook address. Writes nothing.",
+                "tags": [
+                    "reports"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/WebhookTest"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/reports/enrollments": {
             "get": {
                 "operationId": "reports_enrollments_list",
@@ -7542,6 +7709,35 @@
                                     "type": "array",
                                     "items": {
                                         "$ref": "#/components/schemas/EnrollmentRow"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/reports/my-certificates": {
+            "get": {
+                "operationId": "reports_my_certificates",
+                "description": "Every certificate the signed-in learner holds in this tenant, newest first. Only\nthe latest pass of each course is listed (older ones show as renewed on /verify).",
+                "tags": [
+                    "reports"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/MyCertificate"
                                     }
                                 }
                             }
@@ -12709,6 +12905,128 @@
                     "progressPct"
                 ]
             },
+            "CompletionSettingsOut": {
+                "type": "object",
+                "properties": {
+                    "notifySupervisor": {
+                        "type": "boolean"
+                    },
+                    "hrEmails": {
+                        "type": "string",
+                        "maxLength": 1000
+                    },
+                    "hrMode": {
+                        "$ref": "#/components/schemas/HrModeEnum"
+                    },
+                    "attachWalletCard": {
+                        "type": "boolean"
+                    },
+                    "linkedinEnabled": {
+                        "type": "boolean"
+                    },
+                    "linkedinOrganizationId": {
+                        "oneOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 20,
+                                "pattern": "^\\d{0,20}$"
+                            },
+                            {
+                                "type": "string",
+                                "maxLength": 0
+                            }
+                        ]
+                    },
+                    "webhookUrl": {
+                        "type": "string",
+                        "maxLength": 500
+                    },
+                    "webhookSecretSet": {
+                        "type": "boolean"
+                    },
+                    "webhookPending": {
+                        "type": "integer"
+                    },
+                    "webhookFailed": {
+                        "type": "integer"
+                    },
+                    "webhookLastError": {
+                        "type": "string"
+                    },
+                    "lrsConnected": {
+                        "type": "boolean"
+                    },
+                    "signatureReady": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "attachWalletCard",
+                    "hrEmails",
+                    "hrMode",
+                    "linkedinEnabled",
+                    "linkedinOrganizationId",
+                    "lrsConnected",
+                    "notifySupervisor",
+                    "signatureReady",
+                    "webhookFailed",
+                    "webhookLastError",
+                    "webhookPending",
+                    "webhookSecretSet",
+                    "webhookUrl"
+                ]
+            },
+            "CompletionSettingsRequest": {
+                "type": "object",
+                "properties": {
+                    "notifySupervisor": {
+                        "type": "boolean"
+                    },
+                    "hrEmails": {
+                        "type": "string",
+                        "maxLength": 1000
+                    },
+                    "hrMode": {
+                        "$ref": "#/components/schemas/HrModeEnum"
+                    },
+                    "attachWalletCard": {
+                        "type": "boolean"
+                    },
+                    "linkedinEnabled": {
+                        "type": "boolean"
+                    },
+                    "linkedinOrganizationId": {
+                        "oneOf": [
+                            {
+                                "type": "string",
+                                "maxLength": 20,
+                                "pattern": "^\\d{0,20}$"
+                            },
+                            {
+                                "type": "string",
+                                "maxLength": 0
+                            }
+                        ]
+                    },
+                    "webhookUrl": {
+                        "type": "string",
+                        "maxLength": 500
+                    },
+                    "webhookSecret": {
+                        "type": "string",
+                        "writeOnly": true
+                    }
+                },
+                "required": [
+                    "attachWalletCard",
+                    "hrEmails",
+                    "hrMode",
+                    "linkedinEnabled",
+                    "linkedinOrganizationId",
+                    "notifySupervisor",
+                    "webhookUrl"
+                ]
+            },
             "Compliance": {
                 "type": "object",
                 "properties": {
@@ -12877,6 +13195,10 @@
                         "minimum": 1,
                         "nullable": true
                     },
+                    "certificateNote": {
+                        "type": "string",
+                        "maxLength": 300
+                    },
                     "createdAt": {
                         "type": "string",
                         "format": "date-time",
@@ -12890,6 +13212,7 @@
                 },
                 "required": [
                     "availableOffline",
+                    "certificateNote",
                     "coverKind",
                     "coverRef",
                     "createdAt",
@@ -13078,6 +13401,10 @@
                         "minimum": 1,
                         "nullable": true
                     },
+                    "certificateNote": {
+                        "type": "string",
+                        "maxLength": 300
+                    },
                     "createdAt": {
                         "type": "string",
                         "format": "date-time",
@@ -13105,6 +13432,7 @@
                 },
                 "required": [
                     "availableOffline",
+                    "certificateNote",
                     "coverKind",
                     "coverRef",
                     "createdAt",
@@ -13176,6 +13504,10 @@
                         "maximum": 120,
                         "minimum": 1,
                         "nullable": true
+                    },
+                    "certificateNote": {
+                        "type": "string",
+                        "maxLength": 300
                     }
                 },
                 "required": [
@@ -14345,6 +14677,15 @@
                     "activities",
                     "crews"
                 ]
+            },
+            "HrModeEnum": {
+                "enum": [
+                    "off",
+                    "each",
+                    "daily"
+                ],
+                "type": "string",
+                "description": "* `off` - Off\n* `each` - Each\n* `daily` - Daily"
             },
             "HuddleRequest": {
                 "type": "object",
@@ -15802,6 +16143,65 @@
                 "type": "string",
                 "description": "* `courses` - courses\n* `virtual_classroom` - virtual_classroom\n* `gamification` - gamification\n* `arcade` - arcade\n* `games` - games\n* `ai_coach` - ai_coach\n* `course_builder` - course_builder\n* `practical` - practical\n* `training_matrix` - training_matrix"
             },
+            "MyCertificate": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string"
+                    },
+                    "enrollmentId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "course": {
+                        "type": "string"
+                    },
+                    "completedOn": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "expiresOn": {
+                        "type": "string",
+                        "format": "date",
+                        "nullable": true
+                    },
+                    "status": {
+                        "type": "string"
+                    },
+                    "badgeState": {
+                        "type": "string"
+                    },
+                    "certificateUrl": {
+                        "type": "string"
+                    },
+                    "cardUrl": {
+                        "type": "string"
+                    },
+                    "badgeUrl": {
+                        "type": "string"
+                    },
+                    "verifyUrl": {
+                        "type": "string"
+                    },
+                    "linkedinUrl": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "badgeState",
+                    "badgeUrl",
+                    "cardUrl",
+                    "certificateUrl",
+                    "code",
+                    "completedOn",
+                    "course",
+                    "enrollmentId",
+                    "expiresOn",
+                    "linkedinUrl",
+                    "status",
+                    "verifyUrl"
+                ]
+            },
             "MyCrew": {
                 "type": "object",
                 "properties": {
@@ -16511,6 +16911,10 @@
                         "maximum": 120,
                         "minimum": 1,
                         "nullable": true
+                    },
+                    "certificateNote": {
+                        "type": "string",
+                        "maxLength": 300
                     }
                 }
             },
@@ -19681,6 +20085,21 @@
                 "required": [
                     "memberId",
                     "reason"
+                ]
+            },
+            "WebhookTest": {
+                "type": "object",
+                "properties": {
+                    "ok": {
+                        "type": "boolean"
+                    },
+                    "message": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "message",
+                    "ok"
                 ]
             },
             "ZoomJoin": {

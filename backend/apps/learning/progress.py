@@ -128,10 +128,11 @@ def complete_lesson(
         if course_finished:
             from . import certificates
 
-            certificates.issue(enrollment)
-            events.course_completed_event(enrollment)
+            cert = certificates.issue(enrollment)
+            events.course_completed_event(enrollment, cert)
             finished = enrollment
-            transaction.on_commit(lambda: email_certificate(finished))
+            # Certificate email, skills matrix, supervisor, HR, webhook (delivery.py).
+            transaction.on_commit(lambda: deliver_completion(finished))
             record(
                 action="learning.course.completed",
                 actor=enrollment.member,
@@ -202,37 +203,13 @@ def start_new_cycle(enrollment: Enrollment, *, due_at=None, reason: str = "refre
     return archived
 
 
-def email_certificate(enrollment: Enrollment) -> None:
-    """Email the learner their Certificate of Completion (PDF attached when sent)."""
-    from django.conf import settings
+def deliver_completion(enrollment: Enrollment) -> None:
+    """Everything after a finished course: see apps/learning/delivery.py."""
+    from . import delivery
 
-    from apps.accounts.emails import _base_url
-    from apps.mailer import content, outbox
+    try:
+        delivery.deliver(enrollment)
+    except Exception:  # never let a delivery problem surface to the learner
+        import logging
 
-    member = enrollment.member
-    if not (settings.EMAIL_CERTIFICATES and member.email):
-        return
-    from . import certificates
-
-    completed_on = timezone.localtime(enrollment.completed_at).date().strftime("%B %-d, %Y")
-    from apps.tenants import rls
-
-    with rls.bypass():  # runs after commit, sometimes outside a tenant's request
-        cert = certificates.issue(enrollment)
-    message = content.certificate(
-        member.label,
-        enrollment.course.title,
-        completed_on,
-        _base_url(member) + "/",
-        expires_on=cert.expires_on.strftime("%B %-d, %Y") if cert and cert.expires_on else "",
-        code=certificates.display_code(cert.code) if cert else "",
-        verify_link=certificates.verify_url(),
-    )
-    outbox.send(
-        "certificate",
-        member.email,
-        message,
-        tenant=enrollment.tenant,
-        member=member,
-        attachment={"certificate": str(enrollment.pk)},
-    )
+        logging.getLogger(__name__).exception("Completion delivery failed for %s", enrollment.pk)
