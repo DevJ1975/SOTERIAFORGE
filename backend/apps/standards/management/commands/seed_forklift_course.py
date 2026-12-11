@@ -16,6 +16,11 @@ all written by the simulator (ForkliftSim > Forge > Export course data):
 `course.json` (modules), `forge-course.json` (Ray lessons, quiz) and
 `forge-scenarios/<run>.scenario.json`.
 
+Every scored lesson is also a Forge Arcade cabinet (docs/arcade.md), category
+`equipment`, content key `forklift/<run>`. Cabinets play as practice until
+`forge-course.json` carries an approved `review` (status approved, reviewer, credential,
+reviewedOn), the same gate as a content pack.
+
 Idempotent: matched by tenant + title (lessons by module + title). Courses are created as
 drafts; `--publish` publishes them. The simulator is part of formal instruction only:
 the course descriptions say it does not certify an operator.
@@ -28,10 +33,12 @@ from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 from rest_framework.exceptions import APIException, ValidationError
 
+from apps.arcade import registry
 from apps.assessments.grading import MalformedQuiz, parse_questions
 from apps.assessments.models import Quiz
 from apps.games import sim
 from apps.learning.models import Course, Lesson, Module, PublishStatus
+from apps.library.packs import review_approved
 from apps.standards.models import Scenario
 from apps.tenants import rls
 from apps.tenants.models import Tenant
@@ -52,6 +59,16 @@ DESCRIPTIONS = {
     "full four-leg Simulator Skills Check." + DOES_NOT_CERTIFY,
 }
 OPTION_IDS = "abcdefgh"
+ARCADE_CATEGORY = "equipment"
+SEED_PACK = "seed"  # ArcadeGame.pack for cabinets a seed command loads, not a content pack
+ARCADE_TITLES = {
+    "skills-wh": "Skills Check: Warehouse",
+    "skills": "Skills Check: Warehouse, Yard and Rail",
+}
+
+
+def content_key(run: str) -> str:
+    return f"forklift/{run}"
 
 
 def _title(caps: str) -> str:
@@ -147,6 +164,7 @@ class Command(BaseCommand):
         total = len(questions)
         pass_pct = round(extra["quiz"]["passMark"] * 100 / total) if total else 80
 
+        ranked = review_approved(extra.get("review"))
         scenarios = {}
         for run in [f"m{n:02d}" for n in modules] + ["skills", "skills-wh"]:
             data = _read(root / "forge-scenarios" / f"{run}.scenario.json")
@@ -258,6 +276,7 @@ class Command(BaseCommand):
                 ],
             }
             counts = {}
+            cabinets = set()
             for course_title, sections in plan.items():
                 course, _ = Course.objects.get_or_create(
                     tenant=tenant_obj, title=course_title, defaults={"status": PublishStatus.DRAFT}
@@ -277,6 +296,8 @@ class Command(BaseCommand):
                     for spec in specs:
                         spec = dict(spec)
                         run = spec.pop("run")
+                        if run:
+                            spec["content_key"] = content_key(run)
                         lesson, _ = Lesson.objects.get_or_create(
                             tenant=tenant_obj,
                             module=module,
@@ -291,8 +312,23 @@ class Command(BaseCommand):
                                 lesson=lesson,
                                 defaults={"tenant": tenant_obj, "data": scenarios[run]},
                             )
+                            registry.register(
+                                key=lesson.content_key,
+                                title=ARCADE_TITLES.get(run, lesson.title),
+                                category=ARCADE_CATEGORY,
+                                kind="procedure",
+                                ranked=ranked,
+                                scenario=scenarios[run],
+                                pack=SEED_PACK,
+                                version=str(extra.get("version", "")),
+                            )
+                            cabinets.add(lesson.content_key)
                         lessons += 1
                 counts[course_title] = (course.status, lessons)
 
         for title, (status, lessons) in counts.items():
             self.stdout.write(f"'{title}' for {tenant}: {lessons} lessons ({status})")
+        self.stdout.write(
+            f"Arcade: {len(cabinets)} forklift cabinets "
+            f"({'ranked' if ranked else 'practice until a reviewer signs them off'})"
+        )

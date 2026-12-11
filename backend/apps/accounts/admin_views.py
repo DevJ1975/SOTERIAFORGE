@@ -441,6 +441,7 @@ class DataErasureView(APIView):
             member.marketing_opt_in_at = None
             member.save()
             tokens.revoke_all(member)
+            _leave_arcade(member)
             member.one_time_tokens.all().delete()
             # The outgoing email log holds their address and email subjects.
             with rls.bypass():
@@ -469,3 +470,14 @@ class DataErasureView(APIView):
                 **({} if ghl_forgotten else {"ghl_contact": "not deleted, delete it in GHL"}),
             )
         return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+def _leave_arcade(member) -> None:
+    """An erased member is taken off every arcade board (their name was on them)."""
+    from apps.arcade import scoring
+    from apps.arcade.models import ArcadeProfile
+    from apps.tenants import rls
+
+    with rls.bypass():  # a superadmin erases a member of any tenant
+        ArcadeProfile.objects.filter(member=member).delete()
+        scoring.refresh_visibility(member)

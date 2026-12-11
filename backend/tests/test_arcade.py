@@ -59,13 +59,14 @@ def world(lakewood, acme, settings):
     return {"lakewood": lakewood, "acme": acme}
 
 
-def learner(tenant, uid, *, handle=None):
-    member = make_member(tenant, uid)
+def learner(tenant, uid, *, name=None):
+    """A member enrolled in the pack course; with `name`, one who joined the boards."""
+    member = make_member(tenant, uid, display_name=name or f"{uid.title()} Tester")
     course = Course.objects.get(tenant=tenant, content_key="test-pack/falls")
     Enrollment.objects.create(tenant=tenant, course=course, member=member)
-    if handle:
+    if name:
         response = client_for(sign_in(uid)).put(
-            "/api/arcade/me", {"handle": handle, "confirmAdult": True}, format="json"
+            "/api/arcade/me", {"confirmAdult": True}, format="json"
         )
         assert response.status_code == 200, response.data
     return member
@@ -142,28 +143,28 @@ def test_launch_data_carries_the_presentation_and_the_seeded_fault(world):
 
 
 def test_boards_rank_score_then_fewer_mistakes_across_tenants(world):
-    learner(world["lakewood"], "ana", handle="Rigger")
-    learner(world["acme"], "bo", handle="Spotter")
-    learner(world["acme"], "cy")  # no handle: counts for the league, never shown
+    learner(world["lakewood"], "ana", name="Ana Rigby")
+    learner(world["acme"], "bo", name="Bo Spotts")
+    learner(world["acme"], "cy")  # not joined: counts for the league, never shown
     play(world["lakewood"], "ana", mistakes=["skip"])  # 80
     play(world["acme"], "bo")  # 100, clean
     play(world["acme"], "cy")
     top = board("ana", f"games/{KEY}/board")["top"]
     assert [(r["handle"], r["score"], r["rank"]) for r in top] == [
-        ("Spotter", 100, 1),
-        ("Rigger", 80, 2),
+        ("B. Spotts", 100, 1),
+        ("A. Rigby", 80, 2),
     ]
     assert top[0]["crew"] == "Anonymous crew"  # acme hasn't chosen to show its name
     assert "member" not in json.dumps(top) and "@" not in json.dumps(top)
     me = board("ana", f"games/{KEY}/board")["me"]
     assert (me["rank"], me["of"], me["mistakes"]) == (2, 2, 1)
     standings = board("bo", "standings")
-    assert [r["handle"] for r in standings["top"]] == ["Spotter", "Rigger"]
+    assert [r["handle"] for r in standings["top"]] == ["B. Spotts", "A. Rigby"]
     assert standings["me"]["points"] == 120
 
 
 def test_only_the_first_three_ranked_attempts_count_each_season(world):
-    learner(world["lakewood"], "ana", handle="Rigger")
+    learner(world["lakewood"], "ana", name="Ana Rigby")
     for _ in range(3):
         status, _ = play(world["lakewood"], "ana", mistakes=["skip"])
     assert status["arcade"]["attemptsLeft"] == 0
@@ -178,7 +179,7 @@ def test_only_the_first_three_ranked_attempts_count_each_season(world):
 
 
 def test_a_critical_mistake_fails_and_earns_no_points(world):
-    learner(world["lakewood"], "ana", handle="Rigger")
+    learner(world["lakewood"], "ana", name="Ana Rigby")
     status, _ = play(world["lakewood"], "ana", mistakes=["rebar"])
     assert status["success"] is False
     assert status["arcade"]["points"] == 0
@@ -186,7 +187,7 @@ def test_a_critical_mistake_fails_and_earns_no_points(world):
 
 
 def test_an_implausible_run_is_not_ranked_and_is_audited(world):
-    learner(world["lakewood"], "ana", handle="Rigger")
+    learner(world["lakewood"], "ana", name="Ana Rigby")
     status, _ = play(world["lakewood"], "ana", seconds=0, gap=4000)  # 12+ s log, 0 s session
     assert status["success"] is True  # the lesson result stands
     assert status["arcade"] == {"ranked": False, "reason": "log is longer than the session"}
@@ -195,7 +196,7 @@ def test_an_implausible_run_is_not_ranked_and_is_audited(world):
 
 
 def test_a_tenant_edited_scenario_does_not_rank(world):
-    learner(world["lakewood"], "ana", handle="Rigger")
+    learner(world["lakewood"], "ana", name="Ana Rigby")
     scenario = lesson_in(world["lakewood"]).sim_scenario
     scenario.data = {**scenario.data, "passScore": 10}
     scenario.save()
@@ -204,8 +205,8 @@ def test_a_tenant_edited_scenario_does_not_rank(world):
 
 
 def test_the_daily_challenge_gives_everyone_the_same_run_and_one_ranked_attempt(world):
-    learner(world["lakewood"], "ana", handle="Rigger")
-    learner(world["acme"], "bo", handle="Spotter")
+    learner(world["lakewood"], "ana", name="Ana Rigby")
+    learner(world["acme"], "bo", name="Bo Spotts")
     daily = board("ana", "daily")
     assert daily["game"]["key"] == KEY  # the only ranked game
     _, first = play(world["lakewood"], "ana", body={"challenge": "daily"})
@@ -229,33 +230,32 @@ def test_the_daily_challenge_gives_everyone_the_same_run_and_one_ranked_attempt(
 
 
 def test_arcade_quizzes_are_practice_only(world):
-    learner(world["lakewood"], "ana", handle="Rigger")
+    learner(world["lakewood"], "ana", name="Ana Rigby")
     assert ArcadeGame.objects.get(pk="test-pack/falls-arcade").ranked is False
     games = {g["key"]: g for g in board("ana", "games")["games"]}
     assert games["test-pack/falls-arcade"]["ranked"] is False
     assert games[KEY]["enrolled"] is True and games[KEY]["lessonId"]
 
 
-def test_handles_are_the_members_choice_and_leaving_clears_the_boards(world):
-    learner(world["lakewood"], "ana", handle="Rigger")
+def test_names_are_shown_only_by_the_members_choice_and_leaving_clears_the_boards(world):
+    learner(world["lakewood"], "ana", name="Ana Rigby")
     ana = client_for(sign_in("ana"))
-    for bad in ("ab", "Lakewood_1", "ana_rigs", "admin_x", "Sh1tcrew"):
-        response = ana.put("/api/arcade/me", {"handle": bad, "confirmAdult": True}, format="json")
-        assert response.status_code == 400, bad
-    assert (
-        ana.put(
-            "/api/arcade/me", {"handle": "Topside", "confirmAdult": False}, format="json"
-        ).status_code
-        == 400
-    )
+    me = ana.get("/api/arcade/me").data
+    assert (me["name"], me["joined"], me["handle"]) == ("A. Rigby", True, "A. Rigby")
+    assert ana.put("/api/arcade/me", {"confirmAdult": False}, format="json").status_code == 400
     learner(world["acme"], "bo")
-    taken = client_for(sign_in("bo")).put(
-        "/api/arcade/me", {"handle": "rigger", "confirmAdult": True}, format="json"
+    assert client_for(sign_in("bo")).get("/api/arcade/me").data["joined"] is False
+    nameless = make_member(world["acme"], "nameless")
+    assert nameless.display_name == ""
+    refused = client_for(sign_in("nameless")).put(
+        "/api/arcade/me", {"confirmAdult": True}, format="json"
     )
-    assert taken.status_code == 400
+    assert refused.status_code == 400 and "name" in refused.data
 
     play(world["lakewood"], "ana")
-    assert board("ana", f"games/{KEY}/board")["top"][0]["handle"] == "Rigger"
+    top = board("ana", f"games/{KEY}/board")["top"]
+    assert top[0]["handle"] == "A. Rigby"
+    assert "Ana" not in json.dumps(top), "first initial only"
     assert ana.delete("/api/arcade/me").status_code == 204
     cache.clear()  # boards are cached for 20 seconds
     assert board("ana", f"games/{KEY}/board")["top"] == []
@@ -265,7 +265,7 @@ def test_handles_are_the_members_choice_and_leaving_clears_the_boards(world):
 
 
 def test_a_tenant_that_turns_off_individual_boards_hides_its_members(world):
-    learner(world["lakewood"], "ana", handle="Rigger")
+    learner(world["lakewood"], "ana", name="Ana Rigby")
     make_member(world["lakewood"], "boss", Role.TENANT_ADMIN)
     play(world["lakewood"], "ana")
     assert (
@@ -278,7 +278,7 @@ def test_a_tenant_that_turns_off_individual_boards_hides_its_members(world):
     )
     assert response.status_code == 200
     assert not ArcadeBest.objects.filter(visible=True).exists()
-    assert ArcadeProfile.objects.filter(handle="Rigger").exists()  # their choice is kept
+    assert ArcadeProfile.objects.filter(member__email="ana@example.com").exists()  # kept
 
 
 def test_the_league_lists_only_tenants_with_enough_players(world):
@@ -302,7 +302,7 @@ def test_the_league_lists_only_tenants_with_enough_players(world):
 def test_board_reads_cost_the_same_number_of_queries_however_many_play(world):
     def players(start, count):
         for n in range(start, start + count):
-            learner(world["acme"], f"p{n:02d}", handle=f"Player{n:02d}")
+            learner(world["acme"], f"p{n:02d}", name=f"Player Number{n:02d}")
             play(world["acme"], f"p{n:02d}", mistakes=["skip"] * (n % 3))
 
     def cost(path):
@@ -325,3 +325,17 @@ def test_board_reads_cost_the_same_number_of_queries_however_many_play(world):
     board_data = large[0][0]
     assert len(board_data["top"]) == 10
     assert board_data["me"]["rank"] == 1
+
+
+def test_an_erased_member_leaves_every_board(world):
+    ana = learner(world["lakewood"], "ana", name="Ana Rigby")
+    play(world["lakewood"], "ana")
+    learner(world["acme"], "bo")
+    assert board("bo", f"games/{KEY}/board")["top"][0]["handle"] == "A. Rigby"
+    response = client_for(sign_in("root")).post(
+        f"/api/members/{ana.pk}/erase", {"confirm": True}, format="json"
+    )
+    assert response.status_code == 204, response.data
+    cache.clear()
+    assert board("bo", f"games/{KEY}/board")["top"] == []
+    assert not ArcadeProfile.objects.filter(member=ana).exists()

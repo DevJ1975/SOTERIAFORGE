@@ -24,6 +24,8 @@ const game = (over: Partial<ApiArcadeGame>): ApiArcadeGame => ({
 });
 
 const profile = (over: Partial<ApiArcadeProfile> = {}): ApiArcadeProfile => ({
+  name: 'A. Rigby',
+  joined: false,
   handle: null,
   onBoards: false,
   tenantAllowsBoards: true,
@@ -37,7 +39,7 @@ const board: ApiGameBoard = {
   top: [
     {
       rank: 1,
-      handle: 'Spotter',
+      handle: 'B. Spotts',
       crew: 'Anonymous crew',
       score: 100,
       mistakes: 0,
@@ -46,7 +48,7 @@ const board: ApiGameBoard = {
     },
     {
       rank: 2,
-      handle: 'Rigger',
+      handle: 'A. Rigby',
       crew: 'Acme Builders',
       score: 80,
       mistakes: 1,
@@ -129,7 +131,14 @@ describe('ArcadeComponent', () => {
     api.standings.mockResolvedValue({
       season: '2026-11',
       top: [
-        { rank: 1, handle: 'Spotter', crew: 'Anonymous crew', points: 240, cleanRuns: 2, games: 2 },
+        {
+          rank: 1,
+          handle: 'B. Spotts',
+          crew: 'Anonymous crew',
+          points: 240,
+          cleanRuns: 2,
+          games: 2,
+        },
       ],
       me: null,
     });
@@ -175,13 +184,13 @@ describe('ArcadeComponent', () => {
     expect(el().querySelectorAll('.arc__cab')).toHaveLength(2);
   });
 
-  it('opens a game board with handles and crews, never names', async () => {
+  it('opens a game board with initials, last names and crews', async () => {
     await render();
     button('High scores')?.click();
     await settle();
     expect(api.board).toHaveBeenCalledWith('construction-core/pfas');
     const lines = Array.from(el().querySelectorAll('.arc__line')).map((l) => l.textContent);
-    expect(lines[0]).toContain('Spotter');
+    expect(lines[0]).toContain('B. Spotts');
     expect(lines[1]).toContain('Acme Builders');
     expect(text()).toContain('Your best: 080 · 1 mistakes · 2nd place');
   });
@@ -194,36 +203,41 @@ describe('ArcadeComponent', () => {
     expect(text()).toContain('Your crew needs 3 more players to appear.');
   });
 
-  it('joins the boards only with an adult confirmation, and shows server errors', async () => {
+  it('joins the boards as first initial and last name, only with an adult confirmation', async () => {
     await render();
-    const submit = button('Join the boards') as HTMLButtonElement;
+    expect(text()).toContain("You'd appear as A. Rigby");
+    const submit = button('Show me as A. Rigby') as HTMLButtonElement;
     expect(submit.disabled).toBe(true);
     // An async throw (not Promise.reject) so the rejection is handled where it is created.
     api.join.mockImplementationOnce(async () => {
-      throw new HttpErrorResponse({ status: 400, error: { handle: ['That handle is taken.'] } });
+      throw new HttpErrorResponse({ status: 400, error: { name: ['Ask your admin.'] } });
     });
-    const input = el().querySelector('input[name="handle"]') as HTMLInputElement;
-    input.value = 'Rigger';
-    input.dispatchEvent(new Event('input'));
     const adult = el().querySelector('input[name="adult"]') as HTMLInputElement;
     adult.click();
     await settle();
     submit.click();
     await settle();
-    expect(api.join).toHaveBeenCalledWith('Rigger', true);
-    expect(text()).toContain('That handle is taken.');
+    expect(api.join).toHaveBeenCalledWith(true);
+    expect(text()).toContain('Ask your admin.');
 
-    api.join.mockResolvedValueOnce(profile({ handle: 'Rigger', onBoards: true }));
+    api.join.mockResolvedValueOnce(profile({ joined: true, handle: 'A. Rigby', onBoards: true }));
     submit.click();
     await settle();
-    expect(text()).toContain('On the boards as Rigger');
+    expect(text()).toContain('On the boards as A. Rigby');
+  });
+
+  it('asks for a name before a nameless member can join', async () => {
+    api.profile.mockResolvedValue(profile({ name: '' }));
+    await render();
+    expect(text()).toContain('Your profile has no first and last name yet');
+    expect(el().querySelector('input[name="adult"]')).toBeNull();
   });
 
   it('respects an organization that keeps boards off', async () => {
     api.profile.mockResolvedValue(profile({ tenantAllowsBoards: false }));
     await render();
     expect(text()).toContain("Your organization hasn't turned on public boards");
-    expect(el().querySelector('input[name="handle"]')).toBeNull();
+    expect(el().querySelector('input[name="adult"]')).toBeNull();
   });
 
   it('says so when the arcade is unavailable', async () => {

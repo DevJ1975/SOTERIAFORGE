@@ -27,6 +27,7 @@ from .models import (
     LeagueStanding,
     TenantArcade,
 )
+from .names import board_name
 
 log = logging.getLogger(__name__)
 
@@ -53,12 +54,13 @@ def implausible(session, outcome: dict, actions: list[dict], now) -> str | None:
 
 
 def _visibility(member, tenant_id) -> tuple[str, bool, bool]:
-    """(handle, on public boards, counts for the league)."""
+    """(name shown, on public boards, counts for the league). Shown only when the tenant
+    allows individuals on boards and the member chose to be on them, as "J. Lee"."""
     settings_row = TenantArcade.objects.filter(tenant_id=tenant_id).first()
-    profile = ArcadeProfile.objects.filter(member=member).first()
+    joined = ArcadeProfile.objects.filter(member=member).exists()
     individuals = bool(settings_row and settings_row.individuals)
-    handle = profile.handle if profile and individuals else ""
-    return handle, bool(handle), bool(settings_row and settings_row.league)
+    name = board_name(member.display_name) if joined and individuals else ""
+    return name, bool(name), bool(settings_row and settings_row.league)
 
 
 def _better(score: int, mistakes: int, best: ArcadeBest) -> bool:
