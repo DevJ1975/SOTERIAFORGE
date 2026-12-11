@@ -7,19 +7,13 @@ from pathlib import Path
 import pytest
 
 from apps.accounts.models import Role
-from apps.games import activity
 from apps.games.models import Game
 from apps.learning.models import Lesson, LessonProgress
 from conftest import client_for, make_member, sign_in
 from tests.content import build_course
 
-pytestmark = [
-    pytest.mark.django_db,
-    pytest.mark.skipif(
-        activity.forge_deck is None or not hasattr(activity.forge_deck, "grade_activity"),
-        reason="forge_deck wheel with activity grading not installed",
-    ),
-]
+# Runs with the forge_deck wheel or, without one, the Python copy of its rules.
+pytestmark = pytest.mark.django_db
 
 FIXTURES = json.loads(
     (

@@ -383,8 +383,8 @@
           {
             "id": "chains",
             "label": "Lift chains and mast",
-            "x": 36,
-            "y": 22,
+            "x": 38,
+            "y": 24,
             "finding": "The right lift chain is slack and hangs lower than the left.",
             "defect": true
           },
@@ -407,16 +407,16 @@
           {
             "id": "lights",
             "label": "Lights and beacon",
-            "x": 77,
-            "y": 7,
+            "x": 47,
+            "y": 19,
             "finding": "Work lights come on. The beacon flashes.",
             "defect": false
           },
           {
             "id": "hoses",
             "label": "Hydraulic hoses",
-            "x": 37,
-            "y": 54,
+            "x": 38,
+            "y": 53,
             "finding": "Fluid is dripping from a fitting at the tilt cylinder. There is a small puddle on the floor.",
             "defect": true
           },
