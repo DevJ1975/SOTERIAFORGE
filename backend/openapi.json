@@ -9077,6 +9077,102 @@
                 }
             }
         },
+        "/api/tenants/{tenant_id}/site-profile": {
+            "get": {
+                "operationId": "tenants_site_profile_list",
+                "description": "A tenant's site profile: the plant facts courses fill in (`{{site.<slot>}}`).\n\nRead by the tenant's staff (admins and instructors), written by its admins; a\nsuperadmin can do both for any tenant.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "tenant_id",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "tenants"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/SiteProfileSlot"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "put": {
+                "operationId": "tenants_site_profile_update",
+                "description": "A tenant's site profile: the plant facts courses fill in (`{{site.<slot>}}`).\n\nRead by the tenant's staff (admins and instructors), written by its admins; a\nsuperadmin can do both for any tenant.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "tenant_id",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "tenants"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SiteProfileUpdateRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SiteProfileUpdateRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SiteProfileUpdateRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/SiteProfileSlot"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/workforce/compliance": {
             "get": {
                 "operationId": "workforce_compliance_retrieve",
@@ -18607,6 +18703,48 @@
                     "credential",
                     "jwt",
                     "verifyUrl"
+                ]
+            },
+            "SiteProfileSlot": {
+                "type": "object",
+                "properties": {
+                    "key": {
+                        "type": "string"
+                    },
+                    "label": {
+                        "type": "string"
+                    },
+                    "default": {
+                        "type": "string"
+                    },
+                    "hint": {
+                        "type": "string"
+                    },
+                    "value": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "default",
+                    "hint",
+                    "key",
+                    "label",
+                    "value"
+                ]
+            },
+            "SiteProfileUpdateRequest": {
+                "type": "object",
+                "properties": {
+                    "values": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "string",
+                            "maxLength": 400
+                        }
+                    }
+                },
+                "required": [
+                    "values"
                 ]
             },
             "SkillDefinition": {
