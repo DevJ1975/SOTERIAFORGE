@@ -1,0 +1,685 @@
+{
+  "format": 1,
+  "key": "forge-manufacturing",
+  "version": "2026.12.1",
+  "title": "Forge Manufacturing",
+  "industry": "manufacturing",
+  "description": "Safety training for manufacturing plants: the 14 Forge Manufacturing lessons, the forklift course, and the position templates that say which courses each job needs.",
+  "review": {
+    "status": "draft",
+    "reviewer": "",
+    "credential": "",
+    "reviewedOn": "",
+    "notes": "Plan approved by Jay 2026-12-11. Every citation, due window and refresher is a draft for Jay's technical review (OSHA #501 trainer) before clients rely on it."
+  },
+  "courses": [
+    {
+      "key": "site-orientation",
+      "title": "Site orientation (your own)",
+      "status": "tenant",
+      "cite": "Employer's safety program; 29 CFR 1910.38(e) (emergency action plan review)",
+      "onboarding": true,
+      "dueWithinDays": 1,
+      "note": "Your plant's own orientation: map, exits, rally point, rules. Link a course you built in the course builder."
+    },
+    {
+      "key": "forge-manufacturing/l01-osha",
+      "title": "Forge Manufacturing · Lesson 1: Introduction to OSHA",
+      "status": "available",
+      "cite": "OSHA Outreach General Industry mandatory topic; OSH Act Section 11(c)",
+      "onboarding": true,
+      "dueWithinDays": 7
+    },
+    {
+      "key": "forge-manufacturing/l02-walking-surfaces",
+      "title": "Forge Manufacturing · Lesson 2: Walking-Working Surfaces and Fall Protection",
+      "status": "available",
+      "cite": "29 CFR 1910.22, 1910.30",
+      "onboarding": true,
+      "dueWithinDays": 7
+    },
+    {
+      "key": "forge-manufacturing/l03-exit-fire",
+      "title": "Forge Manufacturing · Lesson 3: Exit Routes, Emergency Plans and Fire",
+      "status": "available",
+      "cite": "29 CFR 1910.38(e), 1910.39(d)",
+      "onboarding": true,
+      "dueWithinDays": 7
+    },
+    {
+      "key": "forge-manufacturing/l04-electrical",
+      "title": "Forge Manufacturing · Lesson 4: Electrical Safety",
+      "status": "available",
+      "cite": "29 CFR 1910.332(b)(2), 1910.333",
+      "dueWithinDays": 30
+    },
+    {
+      "key": "forge-manufacturing/l05-ppe",
+      "title": "Forge Manufacturing · Lesson 5: Personal Protective Equipment",
+      "status": "available",
+      "cite": "29 CFR 1910.132(f)",
+      "onboarding": true,
+      "dueWithinDays": 7
+    },
+    {
+      "key": "forge-manufacturing/l06-hazcom",
+      "title": "Forge Manufacturing · Lesson 6: Hazard Communication",
+      "status": "available",
+      "cite": "29 CFR 1910.1200(h)",
+      "onboarding": true,
+      "dueWithinDays": 7
+    },
+    {
+      "key": "forge-manufacturing/l07-loto",
+      "title": "Forge Manufacturing · Lesson 7: Lockout/Tagout",
+      "titles": ["Forge Manufacturing · Lesson 7: Lockout/Tagout (prototype)"],
+      "status": "available",
+      "cite": "29 CFR 1910.147(c)(7)(i)(B), (C) (affected and other employees)",
+      "onboarding": true,
+      "dueWithinDays": 7
+    },
+    {
+      "key": "forge-manufacturing/l08-machine-guarding",
+      "title": "Forge Manufacturing · Lesson 8: Machine Guarding",
+      "status": "available",
+      "cite": "29 CFR 1910.212",
+      "dueWithinDays": 30
+    },
+    {
+      "key": "forge-manufacturing/l09-pit",
+      "title": "Forge Manufacturing · Lesson 9: Powered Industrial Trucks",
+      "status": "available",
+      "cite": "29 CFR 1910.178 (pedestrian awareness; operators also need the forklift course)",
+      "dueWithinDays": 30
+    },
+    {
+      "key": "forge-manufacturing/l10-materials-handling",
+      "title": "Forge Manufacturing · Lesson 10: Materials Handling",
+      "status": "available",
+      "cite": "29 CFR 1910.176",
+      "dueWithinDays": 30
+    },
+    {
+      "key": "forge-manufacturing/l11-ergonomics",
+      "title": "Forge Manufacturing · Lesson 11: Ergonomics",
+      "status": "available",
+      "cite": "OSH Act Section 5(a)(1) (general duty clause)",
+      "dueWithinDays": 30
+    },
+    {
+      "key": "forge-manufacturing/l12-hazmat-dust",
+      "title": "Forge Manufacturing · Lesson 12: HazMat and Combustible Dust",
+      "status": "available",
+      "cite": "29 CFR 1910.1200(h); OSHA Combustible Dust NEP (CPL 03-00-008)",
+      "dueWithinDays": 30
+    },
+    {
+      "key": "forge-manufacturing/l13-confined-spaces",
+      "title": "Forge Manufacturing · Lesson 13: Permit-Required Confined Spaces",
+      "status": "available",
+      "cite": "29 CFR 1910.146(c)(2) (awareness of permit spaces)",
+      "dueWithinDays": 30
+    },
+    {
+      "key": "forge-manufacturing/l14-safety-programs",
+      "title": "Forge Manufacturing · Lesson 14: Safety Programs and Speaking Up",
+      "status": "available",
+      "cite": "OSH Act Section 11(c); 29 CFR 1904.35",
+      "onboarding": true,
+      "dueWithinDays": 7
+    },
+    {
+      "key": "forge-manufacturing/final-exam",
+      "title": "Forge Manufacturing · Final Exam",
+      "status": "available",
+      "cite": "Course completion (all 14 lessons)",
+      "dueWithinDays": 90
+    },
+    {
+      "key": "forklift/classroom",
+      "title": "Forklift Operator: Classroom (Warehouse)",
+      "status": "available",
+      "cite": "29 CFR 1910.178(l)(1), (l)(3) formal instruction",
+      "onboarding": true,
+      "dueWithinDays": 14,
+      "refresherMonths": 36,
+      "note": "Before anyone drives. The employer still does the hands-on evaluation (Practical evaluations) and certifies the operator, 1910.178(l)(2), (l)(6)."
+    },
+    {
+      "key": "forklift/warehouse",
+      "title": "Forklift Operator: Warehouse",
+      "status": "available",
+      "cite": "29 CFR 1910.178(l)(2)(ii) practical training (simulator practice)",
+      "onboarding": true,
+      "dueWithinDays": 14,
+      "refresherMonths": 36
+    },
+    {
+      "key": "forklift/yard-rail",
+      "title": "Forklift Operator: Yard and Rail",
+      "status": "available",
+      "cite": "29 CFR 1910.178(l)(3)(ii) workplace-related topics, 1910.178(k), (m)",
+      "dueWithinDays": 30,
+      "refresherMonths": 36
+    },
+    {
+      "key": "forge-manufacturing/electrical-qualified-nfpa70e",
+      "title": "Electrical Safety and Arc Flash for Qualified Workers (NFPA 70E)",
+      "status": "planned",
+      "tier": 1,
+      "cite": "29 CFR 1910.332(b)(3), 1910.333, 1910.335, 1910.137; NFPA 70E (2024) 110.6",
+      "onboarding": true,
+      "dueWithinDays": 14,
+      "refresherMonths": 36,
+      "note": "First gap course (Jay, 2026-12-11). NFPA 70E: retrain at least every 3 years."
+    },
+    {
+      "key": "forge-manufacturing/electrical-emergency-response",
+      "title": "Electrical Emergency Response: Release from Contact, CPR and AED",
+      "status": "planned",
+      "tier": 1,
+      "cite": "NFPA 70E (2024) 110.6(C); 29 CFR 1910.332(b)(3) note",
+      "dueWithinDays": 30,
+      "refresherMonths": 12,
+      "note": "NFPA 70E: yearly for employees exposed to shock. The CPR and AED part is hands-on (outside provider)."
+    },
+    {
+      "key": "forge-manufacturing/loto-authorized",
+      "title": "Lockout/Tagout: Authorized Employee",
+      "status": "planned",
+      "tier": 1,
+      "cite": "29 CFR 1910.147(c)(7)(i)(A), (c)(7)(iii), (c)(6)",
+      "onboarding": true,
+      "dueWithinDays": 14,
+      "note": "Retrain when jobs, machines or the procedure change, or the annual periodic inspection finds gaps, 1910.147(c)(7)(iii)."
+    },
+    {
+      "key": "forge-manufacturing/electrical-unqualified",
+      "title": "Electrical Safe Work Practices for Unqualified Workers",
+      "status": "planned",
+      "tier": 1,
+      "cite": "29 CFR 1910.332(b)(2), 1910.333(c)",
+      "dueWithinDays": 30
+    },
+    {
+      "key": "forge-manufacturing/hearing-conservation",
+      "title": "Hearing Conservation",
+      "status": "planned",
+      "tier": 1,
+      "cite": "29 CFR 1910.95(k)",
+      "onboarding": true,
+      "dueWithinDays": 14,
+      "refresherMonths": 12
+    },
+    {
+      "key": "forge-manufacturing/respiratory-protection",
+      "title": "Respiratory Protection",
+      "status": "planned",
+      "tier": 1,
+      "cite": "29 CFR 1910.134(k)",
+      "onboarding": true,
+      "dueWithinDays": 14,
+      "refresherMonths": 12,
+      "note": "Before first use. Medical evaluation and fit test are separate, 1910.134(e), (f)."
+    },
+    {
+      "key": "forge-manufacturing/supervisor",
+      "title": "General Industry: Manufacturing Supervisor",
+      "status": "planned",
+      "tier": 1,
+      "cite": "29 CFR 1904 (recordkeeping), 1910.147(c)(7), 1910.178(l)(2)(iii)",
+      "dueWithinDays": 90
+    },
+    {
+      "key": "forge-manufacturing/hot-work-welding",
+      "title": "Hot Work and Welding Safety",
+      "status": "planned",
+      "tier": 2,
+      "cite": "29 CFR 1910.252(a)(2)(iii), 1910.253, 1910.254",
+      "onboarding": true,
+      "dueWithinDays": 14
+    },
+    {
+      "key": "forge-manufacturing/welding-fumes",
+      "title": "Welding Fumes and Hexavalent Chromium",
+      "status": "planned",
+      "tier": 2,
+      "cite": "29 CFR 1910.1026(l), 1910.1200(h)",
+      "dueWithinDays": 30
+    },
+    {
+      "key": "forge-manufacturing/cranes-rigging",
+      "title": "Overhead Cranes, Hoists and Rigging",
+      "status": "planned",
+      "tier": 2,
+      "cite": "29 CFR 1910.179(b)(8), 1910.184",
+      "onboarding": true,
+      "dueWithinDays": 14,
+      "refresherMonths": 36,
+      "note": "A draft exists in content/packs/equipment-sims.json (unreviewed)."
+    },
+    {
+      "key": "forge-manufacturing/confined-space-entry",
+      "title": "Confined Space Entrant, Attendant and Entry Supervisor",
+      "status": "planned",
+      "tier": 2,
+      "cite": "29 CFR 1910.146(g), (h), (i), (j)",
+      "onboarding": true,
+      "dueWithinDays": 14
+    },
+    {
+      "key": "forge-manufacturing/bloodborne-pathogens",
+      "title": "Bloodborne Pathogens",
+      "status": "planned",
+      "tier": 2,
+      "cite": "29 CFR 1910.1030(g)(2)",
+      "onboarding": true,
+      "dueWithinDays": 10,
+      "refresherMonths": 12
+    },
+    {
+      "key": "forge-manufacturing/hand-power-tools",
+      "title": "Hand and Power Tools and Abrasive Grinders",
+      "status": "planned",
+      "tier": 2,
+      "cite": "29 CFR 1910.242, 1910.243, 1910.215",
+      "dueWithinDays": 30
+    },
+    {
+      "key": "forge-manufacturing/power-presses",
+      "title": "Mechanical Power Press Operator Safety",
+      "status": "planned",
+      "tier": 2,
+      "cite": "29 CFR 1910.217(e)(3), (f)(2)",
+      "onboarding": true,
+      "dueWithinDays": 14
+    },
+    {
+      "key": "forge-manufacturing/aerial-lifts",
+      "title": "Aerial and Scissor Lift Operator",
+      "status": "planned",
+      "tier": 2,
+      "cite": "29 CFR 1910.67(c)(2)(ii); ANSI A92.22 and A92.24",
+      "onboarding": true,
+      "dueWithinDays": 14,
+      "refresherMonths": 36,
+      "note": "A draft exists in content/packs/equipment-sims.json (unreviewed)."
+    },
+    {
+      "key": "forge-manufacturing/dock-trailer",
+      "title": "Dock and Trailer Safety",
+      "status": "planned",
+      "tier": 3,
+      "cite": "29 CFR 1910.178(k), (m)(7)",
+      "dueWithinDays": 30
+    },
+    {
+      "key": "forge-manufacturing/conveyor-safety",
+      "title": "Conveyor Safety",
+      "status": "planned",
+      "tier": 3,
+      "cite": "29 CFR 1910.212; ASME B20.1",
+      "dueWithinDays": 30
+    },
+    {
+      "key": "forge-manufacturing/ladders-fall-protection",
+      "title": "Ladders and Fall Protection User",
+      "status": "planned",
+      "tier": 3,
+      "cite": "29 CFR 1910.30(a), (b), 1910.23",
+      "dueWithinDays": 30
+    },
+    {
+      "key": "forge-manufacturing/hazwoper-awareness",
+      "title": "HAZWOPER First Responder Awareness",
+      "status": "planned",
+      "tier": 3,
+      "cite": "29 CFR 1910.120(q)(6)(i), (q)(8)",
+      "dueWithinDays": 30,
+      "refresherMonths": 12
+    },
+    {
+      "key": "forge-manufacturing/chemical-washdown",
+      "title": "Chemical Handling and Washdown Safety",
+      "status": "planned",
+      "tier": 3,
+      "cite": "29 CFR 1910.1200(h), 1910.132(f), 1910.22",
+      "dueWithinDays": 30
+    },
+    {
+      "key": "forge-manufacturing/visitor-floor-safety",
+      "title": "Plant Floor Safety for Office Staff and Visitors",
+      "status": "planned",
+      "tier": 3,
+      "cite": "Employer's safety program; 29 CFR 1910.38(e)",
+      "onboarding": true,
+      "dueWithinDays": 1
+    },
+    {
+      "key": "forge-manufacturing/leading-safe-work",
+      "title": "Leading Safe Work: Pre-shift Talks, Stop Work and Near Misses",
+      "status": "planned",
+      "tier": 3,
+      "cite": "OSHA Recommended Practices for Safety and Health Programs (2016)",
+      "dueWithinDays": 60
+    },
+    {
+      "key": "forge-manufacturing/safety-committee",
+      "title": "Safety Committee Basics",
+      "status": "planned",
+      "tier": 3,
+      "cite": "State rules where they apply (e.g. WAC 296-800-130, OAR 437-001-0765)",
+      "dueWithinDays": 60
+    },
+    {
+      "key": "forge-manufacturing/heat-illness",
+      "title": "Heat Illness Prevention",
+      "status": "planned",
+      "tier": 3,
+      "cite": "OSH Act Section 5(a)(1); state heat rules (federal rule proposed, not final)",
+      "dueWithinDays": 30,
+      "refresherMonths": 12,
+      "note": "Recommended, not required federally. Not in any template by default."
+    },
+    {
+      "key": "fire/extinguisher-pass",
+      "title": "Fire Extinguisher Use (PASS Trainer)",
+      "status": "planned",
+      "tier": 2,
+      "cite": "29 CFR 1910.157(g)(1), (g)(2)",
+      "onboarding": true,
+      "dueWithinDays": 14,
+      "refresherMonths": 12,
+      "note": "The Unity PASS trainer is built; it still needs wrapping as a Forge course."
+    },
+    {
+      "key": "first-aid-cpr",
+      "title": "First Aid, CPR and AED (hands-on, outside provider)",
+      "status": "external",
+      "cite": "29 CFR 1910.151(b)",
+      "onboarding": true,
+      "dueWithinDays": 30,
+      "refresherMonths": 24,
+      "note": "Hands-on class from an outside provider (Red Cross, AHA). Link your own course or record."
+    }
+  ],
+  "groups": {
+    "floor-core": [
+      "site-orientation",
+      "forge-manufacturing/l01-osha",
+      "forge-manufacturing/l02-walking-surfaces",
+      "forge-manufacturing/l03-exit-fire",
+      "forge-manufacturing/l05-ppe",
+      "forge-manufacturing/l06-hazcom",
+      "forge-manufacturing/l07-loto",
+      "forge-manufacturing/l14-safety-programs"
+    ]
+  },
+  "positions": [
+    {
+      "key": "production-associate",
+      "name": "Production Associate",
+      "kind": "position",
+      "titles": "General laborer, assembler, packer, line worker",
+      "include": ["floor-core"],
+      "courses": [
+        "forge-manufacturing/l08-machine-guarding",
+        "forge-manufacturing/l10-materials-handling",
+        "forge-manufacturing/l11-ergonomics"
+      ]
+    },
+    {
+      "key": "machine-operator",
+      "name": "Machine Operator",
+      "kind": "position",
+      "titles": "CNC, press, injection molding, packaging machine operator",
+      "include": ["floor-core"],
+      "courses": [
+        "forge-manufacturing/l08-machine-guarding",
+        "forge-manufacturing/l04-electrical",
+        "forge-manufacturing/l11-ergonomics",
+        "forge-manufacturing/hand-power-tools",
+        {
+          "course": "forge-manufacturing/l12-hazmat-dust",
+          "condition": "Only if your site has combustible dust or hazardous materials at the machine."
+        },
+        {
+          "course": "forge-manufacturing/power-presses",
+          "condition": "Only for mechanical power press operators."
+        }
+      ]
+    },
+    {
+      "key": "material-handler",
+      "name": "Material Handler",
+      "kind": "position",
+      "titles": "Warehouse associate, stocker, picker (no truck)",
+      "include": ["floor-core"],
+      "courses": [
+        "forge-manufacturing/l09-pit",
+        "forge-manufacturing/l10-materials-handling",
+        "forge-manufacturing/l11-ergonomics",
+        "forge-manufacturing/conveyor-safety"
+      ]
+    },
+    {
+      "key": "forklift-operator",
+      "name": "Forklift Operator",
+      "kind": "position",
+      "titles": "Forklift, reach truck, powered pallet jack, order picker",
+      "description": "Also needs a hands-on evaluation in Practical evaluations before the employer certifies them.",
+      "include": ["floor-core"],
+      "courses": [
+        "forge-manufacturing/l09-pit",
+        "forge-manufacturing/l10-materials-handling",
+        "forklift/classroom",
+        "forklift/warehouse",
+        {
+          "course": "forklift/yard-rail",
+          "condition": "Only if operators drive outdoors, load trailers or cross rail."
+        },
+        "forge-manufacturing/dock-trailer"
+      ]
+    },
+    {
+      "key": "shipping-receiving",
+      "name": "Shipping and Receiving",
+      "kind": "position",
+      "titles": "Dock worker, receiver, shipping clerk",
+      "include": ["floor-core"],
+      "courses": [
+        "forge-manufacturing/l09-pit",
+        "forge-manufacturing/l10-materials-handling",
+        "forge-manufacturing/l11-ergonomics",
+        "forge-manufacturing/dock-trailer"
+      ]
+    },
+    {
+      "key": "maintenance-technician",
+      "name": "Maintenance Technician",
+      "kind": "position",
+      "titles": "Mechanic, millwright, industrial maintenance",
+      "description": "Usually also holds the LOTO Authorized Employee add-on.",
+      "include": ["floor-core"],
+      "courses": [
+        "forge-manufacturing/l04-electrical",
+        "forge-manufacturing/l08-machine-guarding",
+        "forge-manufacturing/l12-hazmat-dust",
+        "forge-manufacturing/l13-confined-spaces",
+        "forge-manufacturing/loto-authorized",
+        "forge-manufacturing/electrical-unqualified",
+        "forge-manufacturing/ladders-fall-protection",
+        "forge-manufacturing/hand-power-tools"
+      ]
+    },
+    {
+      "key": "industrial-electrician",
+      "name": "Industrial Electrician",
+      "kind": "position",
+      "titles": "Electrical maintenance, controls technician (qualified person)",
+      "include": ["floor-core"],
+      "courses": [
+        "forge-manufacturing/l04-electrical",
+        "forge-manufacturing/l08-machine-guarding",
+        "forge-manufacturing/loto-authorized",
+        "forge-manufacturing/electrical-qualified-nfpa70e",
+        "forge-manufacturing/electrical-emergency-response",
+        "forge-manufacturing/ladders-fall-protection"
+      ]
+    },
+    {
+      "key": "welder-fabricator",
+      "name": "Welder / Fabricator",
+      "kind": "position",
+      "titles": "MIG, TIG and stick welder, fitter, fabricator",
+      "include": ["floor-core"],
+      "courses": [
+        "forge-manufacturing/l12-hazmat-dust",
+        "forge-manufacturing/hot-work-welding",
+        "forge-manufacturing/hand-power-tools",
+        {
+          "course": "forge-manufacturing/welding-fumes",
+          "condition": "Only for welding or cutting stainless steel or other chromium alloys."
+        }
+      ]
+    },
+    {
+      "key": "quality-inspector",
+      "name": "Quality Inspector",
+      "kind": "position",
+      "titles": "QC technician, auditor, lab technician on the floor",
+      "include": ["floor-core"],
+      "courses": [
+        "forge-manufacturing/l08-machine-guarding",
+        "forge-manufacturing/l10-materials-handling",
+        "forge-manufacturing/l11-ergonomics"
+      ]
+    },
+    {
+      "key": "sanitation-crew",
+      "name": "Sanitation Crew",
+      "kind": "position",
+      "titles": "Sanitation, janitorial, washdown",
+      "description": "In food plants, sanitation often also holds the LOTO Authorized Employee add-on.",
+      "include": ["floor-core"],
+      "courses": [
+        "forge-manufacturing/l12-hazmat-dust",
+        "forge-manufacturing/l13-confined-spaces",
+        "forge-manufacturing/chemical-washdown"
+      ]
+    },
+    {
+      "key": "team-lead",
+      "name": "Team Lead",
+      "kind": "position",
+      "titles": "Line lead, lead hand, working lead",
+      "include": ["floor-core"],
+      "courses": [
+        "forge-manufacturing/l08-machine-guarding",
+        "forge-manufacturing/l10-materials-handling",
+        "forge-manufacturing/l11-ergonomics",
+        "forge-manufacturing/leading-safe-work"
+      ]
+    },
+    {
+      "key": "production-supervisor",
+      "name": "Production Supervisor",
+      "kind": "position",
+      "titles": "Shift supervisor, area manager",
+      "include": ["floor-core"],
+      "courses": [
+        "forge-manufacturing/l04-electrical",
+        "forge-manufacturing/l08-machine-guarding",
+        "forge-manufacturing/l09-pit",
+        "forge-manufacturing/l10-materials-handling",
+        "forge-manufacturing/l11-ergonomics",
+        "forge-manufacturing/l12-hazmat-dust",
+        "forge-manufacturing/l13-confined-spaces",
+        "forge-manufacturing/final-exam",
+        "forge-manufacturing/supervisor"
+      ]
+    },
+    {
+      "key": "office-visitor",
+      "name": "Office Staff on the Floor",
+      "kind": "position",
+      "titles": "Office staff, engineers, visitors who walk the plant",
+      "courses": [
+        "site-orientation",
+        "forge-manufacturing/l03-exit-fire",
+        "forge-manufacturing/l14-safety-programs",
+        "forge-manufacturing/visitor-floor-safety"
+      ]
+    },
+    {
+      "key": "loto-authorized",
+      "name": "LOTO Authorized Employee",
+      "kind": "duty",
+      "titles": "Anyone who locks out: maintenance, some operators, sanitation",
+      "courses": ["forge-manufacturing/loto-authorized"]
+    },
+    {
+      "key": "first-aid-responder",
+      "name": "First Aid / CPR Responder",
+      "kind": "duty",
+      "titles": "Designated first aid responders",
+      "courses": ["first-aid-cpr", "forge-manufacturing/bloodborne-pathogens"]
+    },
+    {
+      "key": "confined-space-team",
+      "name": "Confined Space Entrant / Attendant / Entry Supervisor",
+      "kind": "duty",
+      "titles": "Only people who enter, attend or supervise permit space entry",
+      "courses": ["forge-manufacturing/l13-confined-spaces", "forge-manufacturing/confined-space-entry"]
+    },
+    {
+      "key": "crane-rigging",
+      "name": "Overhead Crane and Rigging",
+      "kind": "duty",
+      "titles": "Designated crane and hoist operators, riggers",
+      "courses": ["forge-manufacturing/cranes-rigging"]
+    },
+    {
+      "key": "aerial-lift",
+      "name": "Aerial / Scissor Lift Operator",
+      "kind": "duty",
+      "titles": "People who use boom or scissor lifts",
+      "courses": ["forge-manufacturing/l02-walking-surfaces", "forge-manufacturing/aerial-lifts"]
+    },
+    {
+      "key": "respirator-user",
+      "name": "Respirator User",
+      "kind": "duty",
+      "titles": "People in the respiratory protection program",
+      "courses": ["forge-manufacturing/respiratory-protection"]
+    },
+    {
+      "key": "hearing-conservation",
+      "name": "Hearing Conservation (85 dBA+ areas)",
+      "kind": "duty",
+      "titles": "Employees at or above the 85 dBA action level",
+      "courses": ["forge-manufacturing/hearing-conservation"]
+    },
+    {
+      "key": "spill-responder",
+      "name": "Spill / Emergency Responder",
+      "kind": "duty",
+      "titles": "Designated spill and emergency responders",
+      "courses": ["forge-manufacturing/hazwoper-awareness"]
+    },
+    {
+      "key": "extinguisher-user",
+      "name": "Fire Extinguisher User",
+      "kind": "duty",
+      "titles": "Where employees are expected to use portable extinguishers",
+      "courses": ["fire/extinguisher-pass"]
+    },
+    {
+      "key": "safety-committee",
+      "name": "Safety Committee Member",
+      "kind": "duty",
+      "titles": "Members of the site safety committee",
+      "courses": ["forge-manufacturing/l14-safety-programs", "forge-manufacturing/safety-committee"]
+    }
+  ]
+}

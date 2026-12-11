@@ -232,6 +232,13 @@ def test_all_loads_every_lesson_and_the_final_exam(lakewood, tmp_path, settings)
         )
     )
     assert len(titles) == 15 and "Forge Manufacturing · Final Exam" in titles
+    # Every course carries its stable key, which the Training track role blueprints match.
+    keys = set(
+        Course.objects.filter(tenant=lakewood, title__startswith="Forge Manufacturing").values_list(
+            "content_key", flat=True
+        )
+    )
+    assert len(keys) == 15 and "forge-manufacturing/l07-loto" in keys
     exam = Lesson.objects.get(
         tenant=lakewood, module__course__title="Forge Manufacturing · Final Exam"
     )

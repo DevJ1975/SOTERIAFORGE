@@ -13,7 +13,7 @@ from django.utils import timezone
 from apps.accounts.models import Member
 from apps.tenants import rls
 from apps.tenants.models import Tenant
-from apps.workforce import notify, services
+from apps.workforce import notify, services, templates
 from apps.workforce.models import PositionAssignment
 
 MODULE = "training_matrix"
@@ -40,6 +40,13 @@ class Command(BaseCommand):
             enrolled = sent = 0
             rls.set_tenant(tenant.pk)
             try:
+                # Template courses that have arrived since (shared from the library or
+                # seeded) become real requirements before anyone is synced.
+                try:
+                    templates.resolve_pending(tenant)
+                except Exception as exc:
+                    logger.exception("pending template requirements failed for %s", tenant.pk)
+                    self.stderr.write(f"{tenant.pk}: pending requirements: {exc!r}")
                 ids = (
                     PositionAssignment.objects.filter(tenant=tenant)
                     .values_list("member_id", flat=True)

@@ -8,6 +8,7 @@ from datetime import date, timedelta
 
 from django.db import transaction
 from django.db.models import Count, Q
+from django.http import Http404
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from drf_spectacular.utils import extend_schema
@@ -22,12 +23,13 @@ from apps.audit.models import record
 from apps.learning.access import Conflict
 from apps.learning.models import Course, PublishStatus
 
-from . import services
+from . import services, templates
 from .models import (
     EmployeeProfile,
     MatrixSettings,
     NoticeRoute,
     NotifyPolicy,
+    PendingRequirement,
     Position,
     PositionAssignment,
     PositionRequirement,
@@ -52,10 +54,24 @@ class StaffView(APIView):
 
 class PositionSerializer(serializers.ModelSerializer):
     holders = serializers.IntegerField(source="holder_count", read_only=True, default=0)
+    templateModule = serializers.CharField(source="template_module", read_only=True)
+    templateKey = serializers.CharField(source="template_key", read_only=True)
+    templateVersion = serializers.CharField(source="template_version", read_only=True)
 
     class Meta:
         model = Position
-        fields = ["id", "name", "code", "description", "active", "holders"]
+        fields = [
+            "id",
+            "name",
+            "code",
+            "description",
+            "active",
+            "kind",
+            "holders",
+            "templateModule",
+            "templateKey",
+            "templateVersion",
+        ]
         read_only_fields = ["id"]
 
 
@@ -81,18 +97,45 @@ class RequirementSerializer(serializers.ModelSerializer):
             "startOffsetDays",
             "dueWithinDays",
             "refresherMonths",
+            "cite",
         ]
+        extra_kwargs = {"cite": {"required": False, "max_length": 300}}
 
 
 class MatrixCourseSerializer(serializers.Serializer):
     id = serializers.UUIDField()
     title = serializers.CharField()
+    # `draft` only for a course a position requires before it is published.
+    status = serializers.CharField(required=False)
+
+
+class PendingSerializer(serializers.ModelSerializer):
+    positionId = serializers.UUIDField(source="position_id", read_only=True)
+    courseKey = serializers.CharField(source="course_key", read_only=True)
+    dueWithinDays = serializers.IntegerField(source="due_within_days", read_only=True)
+    refresherMonths = serializers.IntegerField(source="refresher_months", read_only=True)
+
+    class Meta:
+        model = PendingRequirement
+        fields = [
+            "id",
+            "positionId",
+            "courseKey",
+            "title",
+            "reason",
+            "cite",
+            "note",
+            "onboarding",
+            "dueWithinDays",
+            "refresherMonths",
+        ]
 
 
 class MatrixSerializer(serializers.Serializer):
     positions = PositionSerializer(many=True)
     courses = MatrixCourseSerializer(many=True)
     requirements = RequirementSerializer(many=True)
+    pending = PendingSerializer(many=True)
 
 
 class PositionHoldingSerializer(serializers.Serializer):
@@ -261,18 +304,21 @@ def _training_json(member: Member, today: date) -> list[dict]:
 # ---------------------------------------------------------------- views
 
 
+def _positions_with_holders(tenant):
+    """The tenant's positions, each with how many people hold it today."""
+    return Position.objects.filter(tenant=tenant).annotate(
+        holder_count=Count(
+            "holders__member",
+            filter=Q(holders__ends_on__isnull=True) | Q(holders__ends_on__gt=timezone.localdate()),
+            distinct=True,
+        )
+    )
+
+
 class PositionListView(StaffView):
     @extend_schema(responses=PositionSerializer(many=True))
     def get(self, request):
-        positions = Position.objects.filter(tenant=request.tenant).annotate(
-            holder_count=Count(
-                "holders__member",
-                filter=Q(holders__ends_on__isnull=True)
-                | Q(holders__ends_on__gt=timezone.localdate()),
-                distinct=True,
-            )
-        )
-        return Response(PositionSerializer(positions, many=True).data)
+        return Response(PositionSerializer(_positions_with_holders(request.tenant), many=True).data)
 
     @extend_schema(request=PositionSerializer, responses={201: PositionSerializer})
     def post(self, request):
@@ -341,16 +387,22 @@ class MatrixView(StaffView):
 
     @extend_schema(responses=MatrixSerializer)
     def get(self, request):
-        positions = Position.objects.filter(tenant=request.tenant)
-        courses = Course.objects.filter(
-            tenant=request.tenant, status=PublishStatus.PUBLISHED
-        ).order_by("title")
+        # Holder counts too: the grid shows "N people" under each position.
+        positions = _positions_with_holders(request.tenant)
         reqs = PositionRequirement.objects.filter(tenant=request.tenant)
+        # Published courses, plus drafts a position already requires (from a template);
+        # their holders are enrolled once the course is published.
+        required_ids = reqs.values_list("course_id", flat=True)
+        courses = Course.objects.filter(
+            Q(status=PublishStatus.PUBLISHED) | Q(pk__in=required_ids), tenant=request.tenant
+        ).order_by("title")
+        pending = PendingRequirement.objects.filter(tenant=request.tenant)
         return Response(
             {
                 "positions": PositionSerializer(positions, many=True).data,
-                "courses": [{"id": c.pk, "title": c.title} for c in courses],
+                "courses": [{"id": c.pk, "title": c.title, "status": c.status} for c in courses],
                 "requirements": RequirementSerializer(reqs, many=True).data,
+                "pending": PendingSerializer(pending, many=True).data,
             }
         )
 
@@ -774,3 +826,102 @@ class RetakeView(StaffView):
                 }
             ).data
         )
+
+
+# ---------------------------------------------------------------- position templates
+
+
+class TemplateApplySerializer(serializers.Serializer):
+    class Choice(serializers.Serializer):
+        key = serializers.CharField(max_length=80)
+        # Course keys to add; omitted means the template's default courses.
+        courses = serializers.ListField(
+            child=serializers.CharField(max_length=200), required=False, max_length=200
+        )
+
+    positions = Choice(many=True, allow_empty=False, max_length=100)
+
+
+class PendingLinkSerializer(serializers.Serializer):
+    courseId = serializers.UUIDField()
+
+
+def _module(key: str) -> templates.TrainingModule:
+    module = templates.get_module(key)
+    if module is None:
+        raise Http404("No such training module.")
+    return module
+
+
+class TemplateModuleListView(StaffView):
+    """Training modules with position templates (Forge Manufacturing, ...)."""
+
+    def get(self, request):
+        return Response(
+            [templates.summary(request.tenant, m) for m in templates.modules().values()]
+        )
+
+
+class TemplateModuleView(StaffView):
+    """One module's templates as they would apply in this tenant (read only)."""
+
+    def get(self, request, module_key):
+        return Response(templates.preview(request.tenant, _module(module_key)))
+
+
+class TemplateApplyView(StaffView):
+    """Create (or add to) positions from templates. Never removes anything."""
+
+    @extend_schema(request=TemplateApplySerializer)
+    def post(self, request, module_key):
+        module = _module(module_key)
+        body = TemplateApplySerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        choices: dict = {}
+        for c in body.validated_data["positions"]:
+            if c["key"] in choices:
+                raise ValidationError({"positions": ["A template is listed twice."]})
+            choices[c["key"]] = c.get("courses")
+        try:
+            result = templates.apply(request.tenant, module, choices, actor=request.user)
+        except templates.TemplateError as exc:
+            raise ValidationError({"positions": [str(exc)]}) from exc
+        return Response(
+            {
+                "result": result.as_json(),
+                "module": templates.preview(request.tenant, module),
+            }
+        )
+
+
+class PendingView(StaffView):
+    """Point a pending template requirement at one of the tenant's courses (POST), or
+    drop it (DELETE)."""
+
+    def _pending(self, request, pending_id) -> PendingRequirement:
+        return get_object_or_404(PendingRequirement, pk=pending_id, tenant=request.tenant)
+
+    @extend_schema(request=PendingLinkSerializer, responses=RequirementSerializer)
+    def post(self, request, pending_id):
+        pending = self._pending(request, pending_id)
+        body = PendingLinkSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        course = get_object_or_404(
+            Course, pk=body.validated_data["courseId"], tenant=request.tenant
+        )
+        req = templates.link_pending(pending, course, actor=request.user)
+        return Response(RequirementSerializer(req).data)
+
+    @extend_schema(responses={204: None})
+    def delete(self, request, pending_id):
+        pending = self._pending(request, pending_id)
+        with transaction.atomic():
+            record(
+                action="workforce.pending.removed",
+                actor=request.user,
+                tenant=request.tenant,
+                target=pending.position,
+                courseKey=pending.course_key,
+            )
+            pending.delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)

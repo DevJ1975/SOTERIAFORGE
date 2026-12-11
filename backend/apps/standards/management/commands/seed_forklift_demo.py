@@ -426,6 +426,8 @@ class Command(BaseCommand):
             course.summary = course_data.get("summary", "")
             course.cover_ref = card
             course.tags = course_data["tags"]
+            # Stable identity for training module position templates (apps/workforce).
+            course.content_key = course_data.get("courseKey", course.content_key)
             if publish:
                 course.status = PublishStatus.PUBLISHED
             course.save()

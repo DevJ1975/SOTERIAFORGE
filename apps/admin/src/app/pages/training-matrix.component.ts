@@ -12,6 +12,7 @@ import { FormsModule } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
 import { SelectModule } from 'primeng/select';
+import { RoleBlueprintsComponent } from './role-blueprints.component';
 import {
   type Compliance,
   type Employee,
@@ -19,18 +20,20 @@ import {
   type Matrix,
   type MatrixSettings,
   type NoticeRoute,
+  type PendingRequirement,
   type PositionHolding,
   type Requirement,
   type RequirementRules,
   type TeamReport,
   type TrainingState,
+  PENDING_REASON_LABELS,
   TRAINING_STATE_LABELS,
   TeamReportComponent,
   WorkforceService,
   adminErrorMessage,
 } from '@assurance/tenant';
 
-type Tab = 'matrix' | 'employees' | 'compliance' | 'print' | 'settings';
+type Tab = 'matrix' | 'blueprints' | 'employees' | 'compliance' | 'print' | 'settings';
 
 const ROUTE_OPTIONS: { label: string; value: NoticeRoute }[] = [
   { label: 'Automatic (employee, or supervisor if no email)', value: 'auto' },
@@ -58,6 +61,7 @@ function today(): string {
     InputTextModule,
     SelectModule,
     TeamReportComponent,
+    RoleBlueprintsComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -90,6 +94,14 @@ function today(): string {
           Tick a box to make a course required for a position. Everyone in that position gets it
           right away, and new hires get it when you give them the position.
         </p>
+        <p class="tm__help">
+          New here?
+          <button type="button" class="tm__link" (click)="open('blueprints')">
+            Start from a role blueprint
+          </button>
+          to set up common jobs (Machine Operator, Forklift Operator, Maintenance Technician...)
+          with their courses already picked.
+        </p>
         <div class="tm__add">
           <input
             pInputText
@@ -114,7 +126,12 @@ function today(): string {
                   <th class="tm__corner">Position</th>
                   @for (c of m.courses; track c.id) {
                     <th class="tm__course">
-                      <span>{{ c.title }}</span>
+                      <span>
+                        {{ c.title }}
+                        @if (c.status && c.status !== 'published') {
+                          <em>(not published)</em>
+                        }
+                      </span>
                     </th>
                   }
                 </tr>
@@ -124,6 +141,9 @@ function today(): string {
                   <tr [class.inactive]="!p.active">
                     <th class="tm__pos">
                       {{ p.name }}
+                      @if (p.kind === 'duty') {
+                        <span class="tm__tag">Add-on</span>
+                      }
                       <small>{{ p.holders }} {{ p.holders === 1 ? 'person' : 'people' }}</small>
                     </th>
                     @for (c of m.courses; track c.id) {
@@ -166,9 +186,60 @@ function today(): string {
             </table>
           </div>
 
+          @if (m.pending.length) {
+            <h2 class="tm__sub">Waiting for a course</h2>
+            <p class="tm__help">
+              These come from role blueprints. "Coming soon" courses join the position on their own
+              when Soteria releases them. For your own or outside training, link one of your
+              courses.
+            </p>
+            <ul class="tm__pending">
+              @for (pd of m.pending; track pd.id) {
+                <li>
+                  <div>
+                    <strong>{{ positionName(pd.positionId) }}</strong> · {{ pd.title }}
+                    <span class="tm__tag tm__tag--{{ pd.reason }}">{{ reasonLabel(pd) }}</span>
+                    @if (pd.cite) {
+                      <small>Why: {{ pd.cite }}</small>
+                    }
+                  </div>
+                  <div class="tm__pending-actions">
+                    @if (pd.reason === 'tenant' || pd.reason === 'external') {
+                      <p-select
+                        [options]="courseOptions()"
+                        [(ngModel)]="linkChoice[pd.id]"
+                        optionLabel="label"
+                        optionValue="value"
+                        [filter]="true"
+                        placeholder="Pick your course"
+                        [attr.aria-label]="'Course for ' + pd.title"
+                      />
+                      <p-button
+                        size="small"
+                        label="Link"
+                        [disabled]="!linkChoice[pd.id]"
+                        (onClick)="linkPending(pd)"
+                      />
+                    }
+                    <p-button
+                      size="small"
+                      severity="secondary"
+                      [text]="true"
+                      label="Remove"
+                      (onClick)="removePending(pd)"
+                    />
+                  </div>
+                </li>
+              }
+            </ul>
+          }
+
           @if (editing(); as e) {
             <div class="tm__panel">
               <h2>{{ positionName(e.positionId) }} · {{ courseTitle(e.courseId) }}</h2>
+              @if (req(e.positionId, e.courseId)?.cite; as cite) {
+                <p class="tm__help">Why it's required: {{ cite }}</p>
+              }
               <label class="tm__check">
                 <input type="checkbox" [(ngModel)]="rules.onboarding" /> Onboarding course
               </label>
@@ -260,6 +331,10 @@ function today(): string {
             }
           </ul>
         }
+      }
+
+      @if (tab() === 'blueprints') {
+        <assurance-admin-role-blueprints (changed)="loadMatrix()" />
       }
 
       <!-- Employees -->
@@ -562,6 +637,60 @@ function today(): string {
   `,
   styles: [
     `
+      .tm__link {
+        border: 0;
+        background: none;
+        padding: 0;
+        color: #c2410c;
+        font-weight: 600;
+        text-decoration: underline;
+        cursor: pointer;
+      }
+      .tm__tag {
+        display: inline-block;
+        font-size: 0.7rem;
+        font-weight: 600;
+        border-radius: 999px;
+        padding: 0.05rem 0.45rem;
+        margin-left: 0.3rem;
+        background: #e0f2fe;
+        color: #075985;
+        vertical-align: middle;
+      }
+      .tm__tag--planned,
+      .tm__tag--missing {
+        background: #ffedd5;
+        color: #9a3412;
+      }
+      .tm__tag--tenant,
+      .tm__tag--external {
+        background: #fef9c3;
+        color: #854d0e;
+      }
+      .tm__pending {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 1rem;
+      }
+      .tm__pending li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        padding: 0.5rem 0;
+        border-bottom: 1px solid #f1f5f9;
+      }
+      .tm__pending small {
+        display: block;
+        color: #64748b;
+      }
+      .tm__pending-actions {
+        display: flex;
+        gap: 0.4rem;
+        align-items: center;
+        flex-wrap: wrap;
+      }
       .tm {
         max-width: 90rem;
         margin: 2rem auto;
@@ -793,6 +922,7 @@ export class TrainingMatrixComponent implements OnInit {
 
   protected readonly tabs: { key: Tab; label: string }[] = [
     { key: 'matrix', label: 'Matrix' },
+    { key: 'blueprints', label: 'Role blueprints' },
     { key: 'employees', label: 'Employees' },
     { key: 'compliance', label: 'Who is behind' },
     { key: 'print', label: 'Supervisor print-outs' },
@@ -840,6 +970,11 @@ export class TrainingMatrixComponent implements OnInit {
       .filter((p) => p.active)
       .map((p) => ({ label: p.name, value: p.id })),
   );
+  protected readonly courseOptions = computed(() =>
+    (this.matrix()?.courses ?? []).map((c) => ({ label: c.title, value: c.id })),
+  );
+  /** The course picked to link to each pending requirement. */
+  protected linkChoice: Record<string, string | null> = {};
   protected readonly supervisorOptions = computed(() =>
     this.employees()
       .filter((e) => e.status !== 'deactivated')
@@ -881,11 +1016,33 @@ export class TrainingMatrixComponent implements OnInit {
     };
   }
 
-  private async loadMatrix(): Promise<void> {
+  protected async loadMatrix(): Promise<void> {
     await this.guard(
       async () => this.matrix.set(await this.api.matrix()),
       'Could not load the matrix',
     );
+  }
+
+  protected reasonLabel(p: PendingRequirement): string {
+    return PENDING_REASON_LABELS[p.reason];
+  }
+
+  protected async linkPending(p: PendingRequirement): Promise<void> {
+    const courseId = this.linkChoice[p.id];
+    if (!courseId) return;
+    await this.guard(async () => {
+      await this.api.linkPending(p.id, courseId);
+      delete this.linkChoice[p.id];
+      this.notice.set(`${p.title} is now required for ${this.positionName(p.positionId)}.`);
+      await this.loadMatrix();
+    }, 'Could not link the course');
+  }
+
+  protected async removePending(p: PendingRequirement): Promise<void> {
+    await this.guard(async () => {
+      await this.api.removePending(p.id);
+      await this.loadMatrix();
+    }, 'Could not remove it');
   }
 
   protected req(positionId: string, courseId: string): Requirement | undefined {

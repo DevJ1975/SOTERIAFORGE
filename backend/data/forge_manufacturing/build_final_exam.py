@@ -77,6 +77,7 @@ def build() -> dict:
     return {
         "format": 1,
         "pack": "forge-manufacturing",
+        "courseKey": "forge-manufacturing/final-exam",
         "version": "0.1.0",
         "category": "general-industry",
         "assetPrefix": "forge-mfg-exam-",

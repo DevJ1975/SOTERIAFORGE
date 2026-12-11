@@ -23,13 +23,21 @@ export type TrainingState =
 export type NoticeRoute = 'auto' | 'employee' | 'supervisor' | 'both';
 export type NotifyPolicy = 'always' | 'overdue' | 'never';
 
+export type PositionKind = 'position' | 'duty';
+
 export interface Position {
   id: string;
   name: string;
   code: string;
   description: string;
   active: boolean;
+  /** A job someone is hired into, or a duty add-on worn on top of one. */
+  kind: PositionKind;
   holders: number;
+  /** Set when the position came from a Training track role blueprint. */
+  templateModule: string;
+  templateKey: string;
+  templateVersion: string;
 }
 
 export interface Requirement {
@@ -39,19 +47,130 @@ export interface Requirement {
   startOffsetDays: number;
   dueWithinDays: number | null;
   refresherMonths: number | null;
+  /** Why it is required (an OSHA standard), from the role blueprint. */
+  cite?: string;
 }
 
-export type RequirementRules = Omit<Requirement, 'positionId' | 'courseId'>;
+export type RequirementRules = Omit<Requirement, 'positionId' | 'courseId' | 'cite'>;
 
 export interface MatrixCourse {
   id: string;
   title: string;
+  /** `draft` for a required course that is not published yet. */
+  status?: string;
+}
+
+/** Why a blueprint course is not a real requirement yet. */
+export type PendingReason = 'planned' | 'missing' | 'tenant' | 'external';
+
+export const PENDING_REASON_LABELS: Record<PendingReason, string> = {
+  planned: 'Coming soon',
+  missing: 'Not in your library yet',
+  tenant: 'Link your own course',
+  external: 'Outside training',
+};
+
+/** A blueprint course the organization has no course for yet. */
+export interface PendingRequirement {
+  id: string;
+  positionId: string;
+  courseKey: string;
+  title: string;
+  reason: PendingReason;
+  cite: string;
+  note: string;
+  onboarding: boolean;
+  dueWithinDays: number | null;
+  refresherMonths: number | null;
 }
 
 export interface Matrix {
   positions: Position[];
   courses: MatrixCourse[];
   requirements: Requirement[];
+  pending: PendingRequirement[];
+}
+
+/** A Training track (Forge Manufacturing): a course library with role blueprints. */
+export interface TrackSummary {
+  key: string;
+  version: string;
+  title: string;
+  industry: string;
+  description: string;
+  reviewStatus: string;
+  positions: number;
+  duties: number;
+  applied: number;
+  outdated: number;
+  gaps: number;
+}
+
+export interface BlueprintCourse {
+  courseKey: string;
+  title: string;
+  courseId: string | null;
+  courseStatus: string | null;
+  /** `ready`: the organization has the course; otherwise why not. */
+  availability: 'ready' | PendingReason;
+  cite: string;
+  note: string;
+  /** Applies only to some sites; starts unticked. */
+  condition: string;
+  defaultOn: boolean;
+  onboarding: boolean;
+  startOffsetDays: number;
+  dueWithinDays: number | null;
+  refresherMonths: number | null;
+  /** Already required (or pending) in the organization's position. */
+  inPosition: boolean;
+  /** Added to the blueprint since the position was set up from it. */
+  isNew: boolean;
+}
+
+export interface Blueprint {
+  key: string;
+  name: string;
+  kind: PositionKind;
+  titles: string;
+  description: string;
+  positionId: string | null;
+  positionName: string | null;
+  applied: boolean;
+  outdated: boolean;
+  requirements: BlueprintCourse[];
+}
+
+export interface TrackGap {
+  courseKey: string;
+  title: string;
+  tier: number | null;
+  cite: string;
+  note: string;
+  positions: string[];
+}
+
+export interface Track
+  extends Omit<TrackSummary, 'positions' | 'duties' | 'applied' | 'outdated' | 'gaps'> {
+  positions: Blueprint[];
+  gaps: TrackGap[];
+}
+
+export interface BlueprintChoice {
+  key: string;
+  /** Course keys to add; omitted means the blueprint's default courses. */
+  courses?: string[];
+}
+
+export interface ApplyResult {
+  result: {
+    created: string[];
+    linked: string[];
+    updated: string[];
+    requirementsAdded: number;
+    pendingAdded: number;
+  };
+  module: Track;
 }
 
 export interface PositionHolding {
@@ -241,5 +360,34 @@ export class WorkforceService {
 
   saveSettings(settings: MatrixSettings): Promise<MatrixSettings> {
     return firstValueFrom(this.http.put<MatrixSettings>(this.url('settings'), settings));
+  }
+
+  // --- Training tracks and role blueprints ---------------------------------
+
+  tracks(): Promise<TrackSummary[]> {
+    return firstValueFrom(this.http.get<TrackSummary[]>(this.url('templates')));
+  }
+
+  track(key: string): Promise<Track> {
+    return firstValueFrom(this.http.get<Track>(this.url(`templates/${encodeURIComponent(key)}`)));
+  }
+
+  applyBlueprints(key: string, positions: BlueprintChoice[]): Promise<ApplyResult> {
+    return firstValueFrom(
+      this.http.post<ApplyResult>(this.url(`templates/${encodeURIComponent(key)}/apply`), {
+        positions,
+      }),
+    );
+  }
+
+  /** Point a pending blueprint course at one of the organization's own courses. */
+  linkPending(pendingId: string, courseId: string): Promise<Requirement> {
+    return firstValueFrom(
+      this.http.post<Requirement>(this.url(`pending/${pendingId}`), { courseId }),
+    );
+  }
+
+  removePending(pendingId: string): Promise<unknown> {
+    return firstValueFrom(this.http.delete(this.url(`pending/${pendingId}`)));
   }
 }
