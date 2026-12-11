@@ -38,6 +38,7 @@ from apps.learning.progress import complete_lesson, touch
 
 from . import events
 from .models import AuSession, AuStatement
+from .origins import app_origins
 
 # Paths an AU calls from its own origin (see apps.py for the CORS rule).
 AU_PATHS = ("/api/standards/xapi/", "/api/standards/cmi5/fetch/")
@@ -118,7 +119,7 @@ def au_url_for(lesson, request) -> str:
     own = {
         request.build_absolute_uri("/").rstrip("/"),
         request.headers.get("Origin", ""),
-        *settings.STANDARDS_APP_ORIGINS,
+        *app_origins(request.tenant.pk if request.tenant else None),
     }
     if origin in own:
         raise Conflict("Host this content on its own origin, not on the app or API.")

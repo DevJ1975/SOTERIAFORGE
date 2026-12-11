@@ -157,6 +157,25 @@ export class AuthService {
   }
 
   /**
+   * Whether `key` opens the private superadmin sign-in page (`/door#<key>`).
+   * False for a wrong key or when the page is turned off; throws when rate limited.
+   */
+  async checkSuperadminDoor(key: string): Promise<boolean> {
+    const res = await this.call('/api/auth/door/check', { key });
+    if (res.status === 204) return true;
+    if (res.status === 404) return false;
+    throw await this.failure(res, 'auth/unavailable');
+  }
+
+  /**
+   * Sign in a platform superadmin through the private page. Same answers as
+   * `signInWithPassword`, including the authenticator step.
+   */
+  async signInThroughDoor(key: string, email: string, password: string): Promise<SignInResult> {
+    return this.signIn('/api/auth/door/login', { key, email, password });
+  }
+
+  /**
    * Learner sign-in for field employees without email: the username and 4-digit PIN
    * a tenant admin handed out. Scoped to the host-resolved tenant, like email sign-in.
    */

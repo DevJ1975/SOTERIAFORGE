@@ -53,3 +53,9 @@ class EmailCodeStartThrottle(AnonRateThrottle):
 
 class EmailCodeVerifyThrottle(AnonRateThrottle):
     scope = "email_code_verify"
+
+
+class SuperadminDoorThrottle(AnonRateThrottle):
+    """The private superadmin sign-in page: far stricter than the public sign-in."""
+
+    scope = "superadmin_door"

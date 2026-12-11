@@ -285,7 +285,7 @@ def test_employee_reminded_before_due_and_supervisor_copied_when_overdue(org):
 
     mail.outbox.clear()
     run_on(due + timedelta(days=1))
-    # When that day is a Monday the admins' weekly digest goes out too; leave it out here.
+    # When that day is a Monday the admins' weekly digest goes out too; leave it aside.
     notices = [m for m in mail.outbox if not m.subject.startswith("Overdue training this week")]
     assert sorted(m.to[0] for m in notices) == ["boss@example.com", "worker@example.com"]
     assert "Overdue" in notices[0].subject
