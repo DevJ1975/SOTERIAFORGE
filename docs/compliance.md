@@ -129,6 +129,13 @@ export/erasure, content and grading actions, release tools) append to the audit 
 the model refuses update/delete, a Postgres trigger blocks UPDATE/DELETE, and the
 runtime role `forge_app` has no UPDATE/DELETE/TRUNCATE grant on the table.
 
+The XP ledger and practical evaluations are write-once the same way (trigger, and no
+DELETE grant on XP). The one exception is a sales demo tenant (plan `demo`, made only by
+`manage.py seed_showcase`, holding made-up people): the superadmin "Reset demo" button
+clears its history through `forge_demo_purge(tenant)`, a SECURITY DEFINER function that
+refuses any other tenant, and the triggers allow the delete only inside it. The API
+refuses to switch a tenant to the `demo` plan. Each reset is audited (`tenant.demo.reset`).
+
 ## Posture toward SOC 2 / ISO 27001 / FedRAMP (GovCon)
 
 In place:
