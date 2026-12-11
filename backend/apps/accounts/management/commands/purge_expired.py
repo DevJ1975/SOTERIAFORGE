@@ -8,6 +8,7 @@ what it removed, so the cron log is the evidence that disposal runs.
 - Expired Django sessions (the MCP sign-in page) and OAuth tokens.
 - Coach exchanges past COACH_LOG_RETENTION_DAYS (purge_coach_log).
 - Outgoing email log rows past EMAIL_LOG_RETENTION_DAYS (bodies are already gone).
+- Error log entries past ERROR_LOG_RETENTION_DAYS.
 """
 
 from datetime import timedelta
@@ -19,6 +20,7 @@ from django.db.models import Q
 from django.utils import timezone
 
 from apps.accounts.models import EmailSignInCode, MfaFactor, OneTimeToken, RefreshToken
+from apps.errorlog.models import ErrorEvent
 from apps.mailer.models import OutboundEmail
 from apps.tenants import rls
 
@@ -62,3 +64,7 @@ class Command(BaseCommand):
         call_command("cleartokens", stdout=self.stdout)
         self.stdout.write("Cleared expired OAuth tokens")
         call_command("purge_coach_log", stdout=self.stdout)
+        error_cutoff = timezone.now() - timedelta(days=max(1, settings.ERROR_LOG_RETENTION_DAYS))
+        with rls.bypass():
+            errors, _ = ErrorEvent.objects.filter(occurred_at__lt=error_cutoff).delete()
+        self.stdout.write(f"Deleted {errors} error log entries")

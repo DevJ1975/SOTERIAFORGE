@@ -4145,6 +4145,109 @@
                 }
             }
         },
+        "/api/errors": {
+            "get": {
+                "operationId": "errors_list",
+                "tags": [
+                    "errors"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/errors/{id}": {
+            "get": {
+                "operationId": "errors_retrieve",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "errors"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/errors/report": {
+            "post": {
+                "operationId": "errors_report_create",
+                "description": "A web app reports an uncaught error. Signed-out pages may report too.",
+                "tags": [
+                    "errors"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ReportRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ReportRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ReportRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    },
+                    {}
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
         "/api/games": {
             "get": {
                 "operationId": "games_list",
@@ -17816,6 +17919,39 @@
                 ],
                 "type": "string",
                 "description": "* `open` - Open\n* `in_progress` - Working on it\n* `waiting` - Waiting on you\n* `resolved` - Resolved\n* `closed` - Closed"
+            },
+            "ReportRequest": {
+                "type": "object",
+                "properties": {
+                    "app": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 20
+                    },
+                    "errorType": {
+                        "type": "string",
+                        "maxLength": 120
+                    },
+                    "message": {
+                        "type": "string",
+                        "maxLength": 2000
+                    },
+                    "stack": {
+                        "type": "string",
+                        "maxLength": 20000
+                    },
+                    "path": {
+                        "type": "string",
+                        "maxLength": 2000
+                    },
+                    "release": {
+                        "type": "string",
+                        "maxLength": 60
+                    }
+                },
+                "required": [
+                    "app"
+                ]
             },
             "Requirement": {
                 "type": "object",

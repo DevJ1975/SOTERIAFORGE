@@ -148,6 +148,13 @@ export const appRoutes: Routes = [
       import('./pages/support/support-lib.pages').then((m) => m.SupportThreadComponent),
   },
   {
+    // Error log (apps/errorlog): server errors and app crashes, kept per tenant.
+    path: 'errors',
+    canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin')],
+    loadComponent: () =>
+      import('./pages/support/support-lib.pages').then((m) => m.ErrorLogComponent),
+  },
+  {
     path: 'audit',
     component: AuditLogComponent,
     canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin')],

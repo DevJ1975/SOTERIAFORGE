@@ -8,3 +8,5 @@ export * from './lib/support-thread.component';
 export * from './lib/support-inbox.component';
 export * from './lib/support-guide-content';
 export * from './lib/support-guide.component';
+export * from './lib/error-log-api';
+export * from './lib/error-log.component';
