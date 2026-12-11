@@ -7,11 +7,11 @@ from pathlib import Path
 
 import pytest
 from django.conf import settings as django_settings
-from django.core.management import call_command
+from django.core.management import CommandError, call_command
 
 from apps.assessments.grading import parse_questions
 from apps.builder import deck as rules
-from apps.builder.models import Deck
+from apps.builder.models import Deck, SlideNarration
 from apps.games import sim
 from apps.games.models import Game
 from apps.games.validation import card_game_errors
@@ -237,3 +237,44 @@ def test_all_loads_every_lesson_and_the_final_exam(lakewood, tmp_path, settings)
     )
     assert exam.content_type == "quiz" and len(exam.quiz.questions) == 50
     assert exam.quiz.pass_threshold == 80
+
+
+def test_a_translated_copy_loads_as_its_own_linked_course(lakewood, source, course_data):
+    """--lang es-MX loads i18n/es-MX/ beside the English course and links the two."""
+    local = source / "i18n" / "es-MX"
+    (local / "media").mkdir(parents=True)
+    spanish = json.loads(json.dumps(course_data))
+    spanish["title"] = "Forge Manufactura · Lección 7: Bloqueo y etiquetado (prototipo)"
+    spanish["quiz"]["title"] = "Lección 7: examen"
+    for spec in spanish["games"].values():
+        spec["title"] = f"{spec['title']} (es-MX)"
+    (local / "course.json").write_text(json.dumps(spanish), encoding="utf-8")
+    slide_ids = [s["id"] for slides in course_data["decks"].values() for s in slides]
+    for slide_id in slide_ids[:-1]:  # the last clip is not recorded yet
+        (local / "media" / f"{slide_id}.mp3").write_bytes(b"ID3 es clip " + slide_id.encode())
+
+    with pytest.raises(CommandError, match="Load the English course"):
+        seed(lakewood, source, "--player-url", PLAYER, "--lang", "es-MX")
+
+    seed(lakewood, source, "--player-url", PLAYER)
+    out = seed(lakewood, source, "--player-url", PLAYER, "--lang", "es")
+    english = Course.objects.get(tenant=lakewood, title=TITLE)
+    copy = Course.objects.get(tenant=lakewood, title=spanish["title"])
+    assert (english.language, english.translation_of) == ("en", None)
+    assert (copy.language, copy.translation_of) == ("es-MX", english)
+    assert f"{slide_ids[-1]}.mp3" in out  # reported missing, never English audio
+    narrations = SlideNarration.objects.filter(lesson__module__course=copy)
+    assert narrations.count() == len(slide_ids) - 1
+    assert all(
+        n.asset.filename.startswith(f"{course_data['assetPrefix']}es-MX-") for n in narrations
+    )
+    # Its own lesson keys are tagged with the language (procedure lessons keep their pack
+    # key, which is matched within the course and names the content the player loads).
+    spec_keys = {
+        spec["key"]
+        for module in course_data["modules"]
+        for spec in module["lessons"]
+        if spec.get("key") and spec["type"] != "procedure"
+    }
+    keys = set(Lesson.objects.filter(module__course=copy).values_list("content_key", flat=True))
+    assert {f"{k}@es-MX" for k in spec_keys} <= keys

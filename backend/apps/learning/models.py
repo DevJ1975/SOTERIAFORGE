@@ -11,6 +11,8 @@ import uuid
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 
+from .languages import DEFAULT_LANGUAGE, LANGUAGE_CHOICES
+
 # Keep aligned with CONTENT_TYPES in libs/shared/src/lib/constants.ts.
 CONTENT_TYPES = ["video", "scorm", "cmi5", "quiz", "game", "unity", "slides"]
 # Launched as cmi5 Assignable Units; only their xAPI statements complete them.
@@ -43,6 +45,17 @@ class Course(models.Model):
     # kept on library copies so a tenant can see when the library has a newer version.
     content_key = models.CharField(max_length=200, blank=True, default="", db_index=True)
     content_version = models.CharField(max_length=40, blank=True, default="")
+    # The language the course is taught in (apps/learning/languages.py). A translated copy
+    # points at its English course in `translation_of`; the training matrix treats every
+    # copy as the same requirement and enrolls each learner in their own language.
+    language = models.CharField(max_length=10, choices=LANGUAGE_CHOICES, default=DEFAULT_LANGUAGE)
+    translation_of = models.ForeignKey(
+        "self",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="translations",
+    )
     created_by = models.ForeignKey(
         "accounts.Member", on_delete=models.PROTECT, null=True, blank=True, related_name="+"
     )
