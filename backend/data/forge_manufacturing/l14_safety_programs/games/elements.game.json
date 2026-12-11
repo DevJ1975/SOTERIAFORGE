@@ -1,0 +1,33 @@
+{
+  "id": "l14_safety_programs.elements",
+  "format": 3,
+  "passScore": 80,
+  "parTimeMs": 40000,
+  "minDurationMs": 4000,
+  "game": {
+    "template": "switchboard",
+    "sockets": ["lead-a", "part-a", "find-a", "train-a", "eval-a"],
+    "calls": [
+      {
+        "id": "lead",
+        "to": "lead-a"
+      },
+      {
+        "id": "part",
+        "to": "part-a"
+      },
+      {
+        "id": "find",
+        "to": "find-a"
+      },
+      {
+        "id": "train",
+        "to": "train-a"
+      },
+      {
+        "id": "eval",
+        "to": "eval-a"
+      }
+    ]
+  }
+}

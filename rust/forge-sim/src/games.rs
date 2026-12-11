@@ -163,7 +163,9 @@ pub struct Beat {
 
 /// Do a procedure's steps in an order that respects what each depends on. Some runs
 /// start as an inherited job: last shift did part of it and got one step wrong, which
-/// the learner must flag before redoing it. Log: `do:<step>`, `flag:<step>`.
+/// the learner must flag before redoing it. Traps are the unsafe moves offered beside the
+/// steps (a critical one fails the run). Conditions change which steps the job needs.
+/// Log: `do:<step or trap>`, `flag:<step>`.
 #[derive(Debug, Clone, Deserialize, Serialize, PartialEq, Eq)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct Bench {
@@ -173,6 +175,35 @@ pub struct Bench {
     pub inherited: Vec<Inherited>,
     /// A critical step missed or done out of order caps the score here. Below passScore.
     pub critical_cap: u32,
+    /// Unsafe moves offered beside the steps. Each one taken costs a point.
+    #[serde(default)]
+    pub traps: Vec<Trap>,
+    /// What the learner finds on the job (an unlisted feed, a charged accumulator). The
+    /// seed picks one; steps with `onlyWhen` are needed only under their condition.
+    #[serde(default)]
+    pub conditions: Vec<Condition>,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, PartialEq, Eq)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct Trap {
+    pub id: String,
+    /// Taking it fails the run.
+    #[serde(default)]
+    pub critical: bool,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize, PartialEq, Eq)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct Condition {
+    pub id: String,
+    /// How likely against the others, 1 to 1000.
+    #[serde(default = "one")]
+    pub weight: u32,
+}
+
+fn one() -> u32 {
+    1
 }
 
 #[derive(Debug, Clone, Deserialize, Serialize, PartialEq, Eq)]
@@ -183,6 +214,9 @@ pub struct BenchStep {
     pub after: Vec<String>,
     #[serde(default)]
     pub critical: bool,
+    /// Needed only when the seed picks this condition; otherwise out of play.
+    #[serde(default)]
+    pub only_when: Option<String>,
 }
 
 #[derive(Debug, Clone, Deserialize, Serialize, PartialEq, Eq)]
@@ -208,6 +242,8 @@ pub struct Plan {
     pub waves: Vec<Vec<String>>,
     /// Procedure Bench: the inherited job in play, if any.
     pub inherited: Option<String>,
+    /// Procedure Bench: the condition in play, if the bench has any.
+    pub condition: Option<String>,
 }
 
 #[derive(Debug, Clone, Copy, Serialize, PartialEq, Eq)]
@@ -389,7 +425,29 @@ impl ShiftCall {
 impl Bench {
     fn validate(&self, pass_score: u32) -> Result<(), SimError> {
         let bad = |why: String| Err(SimError::BadScenario(why));
-        let ids = unique(self.steps.iter().map(|s| s.id.as_str()), "step")?;
+        let ids = unique(
+            self.steps
+                .iter()
+                .map(|s| s.id.as_str())
+                .chain(self.traps.iter().map(|t| t.id.as_str())),
+            "step or trap",
+        )?;
+        let conditions = unique(self.conditions.iter().map(|c| c.id.as_str()), "condition")?;
+        for c in &self.conditions {
+            if c.weight == 0 || c.weight > 1000 {
+                return bad(format!("condition {:?} needs a weight of 1 to 1000", c.id));
+            }
+        }
+        for step in &self.steps {
+            if let Some(c) = &step.only_when {
+                if !conditions.contains(c.as_str()) {
+                    return bad(format!(
+                        "step {:?} is only for unknown condition {c:?}",
+                        step.id
+                    ));
+                }
+            }
+        }
         if self.steps.is_empty() {
             return bad("needs at least one step".into());
         }
@@ -433,7 +491,12 @@ impl Bench {
             "inherited job",
         )?;
         for job in &self.inherited {
-            if !ids.contains(job.wrong.as_str()) || job.done.contains(&job.wrong) {
+            let is_step = |id: &str| {
+                self.steps
+                    .iter()
+                    .any(|s| s.id == id && s.only_when.is_none())
+            };
+            if !is_step(&job.wrong) || job.done.contains(&job.wrong) {
                 return bad(format!(
                     "inherited job {:?} needs a wrong step that isn't in done",
                     job.id
@@ -488,6 +551,7 @@ pub fn plan(game: &Game, seed: u64) -> Result<Plan, SimError> {
         order: vec![],
         waves: vec![],
         inherited: None,
+        condition: None,
     };
     match &game.game {
         Rules::HazardHunt(_) => {}
@@ -517,6 +581,18 @@ pub fn plan(game: &Game, seed: u64) -> Result<Plan, SimError> {
                 // One draw over jobs plus a fresh start, so a fresh job is always possible.
                 let pick = usize::try_from(rng.below(b.inherited.len() as u64 + 1)).unwrap_or(0);
                 out.inherited = b.inherited.get(pick).map(|j| j.id.clone());
+            }
+            // Drawn after the inherited job, from the same generator.
+            if !b.conditions.is_empty() {
+                let total: u64 = b.conditions.iter().map(|c| u64::from(c.weight)).sum();
+                let mut pick = rng.below(total);
+                for c in &b.conditions {
+                    if pick < u64::from(c.weight) {
+                        out.condition = Some(c.id.clone());
+                        break;
+                    }
+                    pick -= u64::from(c.weight);
+                }
             }
         }
     }
@@ -625,7 +701,11 @@ pub fn replay(game: &Game, seed: u64, actions: &[Action]) -> Result<Outcome, Sim
     Ok(Outcome {
         rules_version: RULES_VERSION,
         scenario_id: game.id.clone(),
-        fault_id: plan.inherited.clone(),
+        // The starting conditions the seed chose, joined, for the debrief and the record.
+        fault_id: match (&plan.inherited, &plan.condition) {
+            (Some(a), Some(b)) => Some(format!("{a}+{b}")),
+            (a, b) => a.clone().or_else(|| b.clone()),
+        },
         earned_points: tally.earned,
         total_points: tally.total,
         penalty_points: 0,
@@ -959,10 +1039,25 @@ fn bench(b: &Bench, plan: &Plan, actions: &[Action], tally: &mut Tally) -> Resul
     for (index, action) in actions.iter().enumerate() {
         let (verb, args) = parts(action);
         let id = args.first().map(String::as_str).unwrap_or_default();
+        if let Some(trap) = b.traps.iter().find(|t| t.id == id) {
+            if verb != "do" || args.len() != 1 {
+                return bad_log(index, format!("{id:?} is a trap: only do:{id}"));
+            }
+            penalty += 1;
+            tally.wrong(index, action.t, &trap.id, trap.critical);
+            continue;
+        }
         let Some(step) = b.steps.iter().find(|s| s.id == id) else {
             return bad_log(index, format!("no step {id:?}"));
         };
+        let in_play = step.only_when.is_none() || step.only_when == plan.condition;
         match verb.as_str() {
+            "do" if !in_play => {
+                expect(&args, 1, index, "do")?;
+                // A step this job doesn't need: wasted effort, a point.
+                penalty += 1;
+                tally.wrong(index, action.t, &step.id, false);
+            }
             "flag" => {
                 expect(&args, 1, index, "flag")?;
                 if job.is_some_and(|j| j.wrong == step.id) {
@@ -1007,6 +1102,9 @@ fn bench(b: &Bench, plan: &Plan, actions: &[Action], tally: &mut Tally) -> Resul
     for step in &b.steps {
         if pre_done.contains(step.id.as_str()) {
             continue; // last shift's work isn't the learner's to score
+        }
+        if step.only_when.is_some() && step.only_when != plan.condition {
+            continue; // not needed on this job
         }
         let ok = done.contains(step.id.as_str());
         tally.total += 1;

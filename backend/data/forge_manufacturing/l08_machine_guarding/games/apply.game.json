@@ -1,0 +1,22 @@
+{
+  "id": "l08_machine_guarding.apply",
+  "format": 3,
+  "passScore": 100,
+  "parTimeMs": 60000,
+  "minDurationMs": 1600,
+  "game": {
+    "template": "shift_call",
+    "beats": [
+      {
+        "id": "zip",
+        "choices": ["a", "b", "c"],
+        "correct": "b"
+      },
+      {
+        "id": "chips",
+        "choices": ["a", "b", "c"],
+        "correct": "b"
+      }
+    ]
+  }
+}

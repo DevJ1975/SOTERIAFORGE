@@ -1,0 +1,36 @@
+{
+  "id": "l12_hazmat_dust.hunt",
+  "format": 3,
+  "passScore": 80,
+  "parTimeMs": 90000,
+  "minDurationMs": 4800,
+  "game": {
+    "template": "hazard_hunt",
+    "reasons": ["airgun", "beam", "floor", "gascan"],
+    "tags": 5,
+    "spots": [
+      {
+        "id": "airgun",
+        "reason": "airgun"
+      },
+      {
+        "id": "beam",
+        "reason": "beam"
+      },
+      {
+        "id": "floor",
+        "reason": "floor"
+      },
+      {
+        "id": "gascan",
+        "reason": "gascan"
+      },
+      {
+        "id": "vacuum"
+      },
+      {
+        "id": "cabinet"
+      }
+    ]
+  }
+}

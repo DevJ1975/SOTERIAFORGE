@@ -578,3 +578,79 @@ fn older_formats_still_replay_without_a_game_block() {
     assert_eq!(out["score"], 100);
     assert!(out.get("game").is_none());
 }
+
+// ------------------------------------------------------------- Procedure Bench traps + conditions
+
+fn breakout() -> Value {
+    json!({
+        "id": "l07.breakout", "format": 3, "passScore": 80,
+        "game": {
+            "template": "procedure_bench", "criticalCap": 60,
+            "steps": [
+                {"id": "notify"},
+                {"id": "isolate", "after": ["notify"], "critical": true},
+                {"id": "isolate-unlisted", "onlyWhen": "unlisted-feed", "critical": true},
+                {"id": "lock", "after": ["isolate"], "critical": true},
+                {"id": "verify", "after": ["lock"], "critical": true}
+            ],
+            "traps": [{"id": "stop-and-reach", "critical": true}, {"id": "skip-notify"}],
+            "conditions": [{"id": "unlisted-feed"}, {"id": "as-documented", "weight": 2}]
+        }
+    })
+}
+
+fn seed_with(condition: &str) -> u64 {
+    (0..200)
+        .find(|s| plan(&breakout(), *s)["condition"] == condition)
+        .unwrap()
+}
+
+#[test]
+fn bench_condition_decides_which_steps_are_needed() {
+    let seed = seed_with("unlisted-feed");
+    let short = [
+        (0, "do:notify"),
+        (1, "do:isolate"),
+        (2, "do:lock"),
+        (3, "do:verify"),
+    ];
+    let out = run(&breakout(), seed, &short);
+    assert_eq!(out["passed"], false);
+    assert_eq!(out["score"], 60); // 4 of 5 is 80, capped for the missed critical step
+    assert_eq!(out["faultId"], "unlisted-feed");
+
+    let full = [
+        (0, "do:notify"),
+        (1, "do:isolate"),
+        (2, "do:isolate-unlisted"),
+        (3, "do:lock"),
+        (4, "do:verify"),
+    ];
+    assert_eq!(run(&breakout(), seed, &full)["score"], 100);
+
+    let other = seed_with("as-documented");
+    assert_eq!(run(&breakout(), other, &short)["score"], 100);
+    // Doing a step the job doesn't need costs a point.
+    assert_eq!(run(&breakout(), other, &full)["score"], 75);
+}
+
+#[test]
+fn bench_a_critical_trap_fails_and_a_minor_one_costs_a_point() {
+    let seed = seed_with("as-documented");
+    let clean = [
+        (0, "do:notify"),
+        (1, "do:isolate"),
+        (2, "do:lock"),
+        (3, "do:verify"),
+    ];
+    let mut minor = vec![(0, "do:skip-notify")];
+    minor.extend(clean.iter().map(|(t, s)| (t + 1, *s)));
+    let out = run(&breakout(), seed, &minor);
+    assert_eq!(out["score"], 75);
+    assert!(out["critical"].is_null());
+
+    let out = run(&breakout(), seed, &[(0, "do:stop-and-reach")]);
+    assert_eq!(out["critical"], "stop-and-reach");
+    assert_eq!(out["passed"], false);
+    assert!(run_err(&breakout(), &[(0, "flag:stop-and-reach")]).contains("trap"));
+}

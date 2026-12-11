@@ -1,0 +1,22 @@
+{
+  "id": "l03_exit_fire.apply",
+  "format": 3,
+  "passScore": 100,
+  "parTimeMs": 60000,
+  "minDurationMs": 1600,
+  "game": {
+    "template": "shift_call",
+    "beats": [
+      {
+        "id": "drill",
+        "choices": ["a", "b", "c"],
+        "correct": "b"
+      },
+      {
+        "id": "phone",
+        "choices": ["a", "b", "c"],
+        "correct": "b"
+      }
+    ]
+  }
+}

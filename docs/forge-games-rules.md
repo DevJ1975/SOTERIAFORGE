@@ -37,9 +37,19 @@ together and has no rulebook of its own.
 | Conveyor Sort   | `conveyor_sort`   | `sort:<item>:<bin>`, `hold:<item>`, `miss:<item>`              | 1 point per item in the right bin. Items arrive in waves (1 to 5). Up to `holdSlots` items can wait in the hold bay past their wave.                                               |
 | Switchboard     | `switchboard`     | `patch:<call>:<socket>`, `drop:<call>`                         | 1 point per call patched to the right socket. Sockets stay open after use, so the last calls can't be answered by elimination.                                                     |
 | Shift Call      | `shift_call`      | `start:<beat>`, `stop:<beat>`, `answer:<beat>:<choice>:<hats>` | 1 point per right call. The learner bets 1 to 3 hard hats: won if right, lost if wrong. A STOP inside the beat's `stopWindow` earns one more hat. Hats are arcade points only.     |
-| Procedure Bench | `procedure_bench` | `do:<step>`, `flag:<step>`                                     | 1 point per step done after the steps it depends on. A step done too early costs 1 and can be redone. A critical step missed or done out of order caps the score at `criticalCap`. |
+| Procedure Bench | `procedure_bench` | `do:<step or trap>`, `flag:<step>`                             | 1 point per step done after the steps it depends on. A step done too early costs 1 and can be redone. A critical step missed or done out of order caps the score at `criticalCap`. |
 
-### Procedure Bench inherited jobs
+### Procedure Bench traps, conditions and inherited jobs
+
+**Traps** are the unsafe moves offered beside the real steps, like "press stop and reach
+in". Taking one costs a point. Taking a critical trap fails the run.
+
+**Conditions** are what the learner finds on the job, like a second feed that isn't in
+the written procedure. The seed picks one condition (weighted), and a step marked
+`onlyWhen` is needed only under its condition. Doing a step the job doesn't need costs
+a point. A step can't wait on a conditional step unless both share the condition.
+
+**Inherited jobs:**
 
 A Procedure Bench game can list `inherited` jobs. When the seed picks one, the run
 starts with last shift's work half done and one step done wrong. The learner must
