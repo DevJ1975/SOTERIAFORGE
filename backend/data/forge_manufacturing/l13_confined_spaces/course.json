@@ -500,7 +500,7 @@
         "kind": "inspect_hotspots",
         "title": "Tap each thing you see. Flag what could kill someone, and leave what's right.",
         "imageUrl": "picture:space_scan",
-        "imageAlt": "An open vault manhole with no barricade, a running gas generator beside it, a worker leaning in alone, a blank red sign and a gas meter.",
+        "imageAlt": "An open vault manhole with no barricade, a running gas generator beside it, a worker leaning in alone, a danger sign and a gas meter.",
         "removeLabel": "Flag it",
         "proceedLabel": "It's fine",
         "passMark": 80,
@@ -510,8 +510,8 @@
             "label": "Red sign on the post",
             "x": 9,
             "y": 16,
-            "defect": true,
-            "finding": "The sign has no words on it. A permit space is posted with a danger sign that says what it is and to stay out. Report it. [1910.146(c)(2)]"
+            "defect": false,
+            "finding": "Right. The space is posted: danger, permit-required confined space, do not enter. The sign does its job. The problem is the worker who went past it. [1910.146(c)(2)]"
           },
           {
             "id": "generator",
