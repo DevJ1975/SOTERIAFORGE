@@ -418,6 +418,7 @@ class DataErasureView(APIView):
             member.marketing_opt_in_at = None
             member.save()
             tokens.revoke_all(member)
+            _leave_arcade(member)
             member.one_time_tokens.all().delete()
             CheckAnswer.objects.filter(enrollment__member=member).update(first_response={})
             QuizAttempt.objects.filter(enrollment__member=member).update(responses=[])
@@ -431,3 +432,14 @@ class DataErasureView(APIView):
             _mcp_users(member).delete()
             record(action="data.erasure", actor=request.user, tenant=member.tenant, target=member)
         return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+def _leave_arcade(member) -> None:
+    """An erased member is taken off every arcade board (their name was on them)."""
+    from apps.arcade import scoring
+    from apps.arcade.models import ArcadeProfile
+    from apps.tenants import rls
+
+    with rls.bypass():  # a superadmin erases a member of any tenant
+        ArcadeProfile.objects.filter(member=member).delete()
+        scoring.refresh_visibility(member)

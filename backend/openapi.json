@@ -248,7 +248,7 @@
         "/api/arcade/me": {
             "get": {
                 "operationId": "arcade_me_retrieve",
-                "description": "The member's own arcade identity. Joining is their choice alone; leaving takes\nthem off every board at once (`?erase=1` also deletes their arcade results).",
+                "description": "The member's own place on the cross-company boards, shown as \"J. Lee\" (first\ninitial and last name). Joining is their choice alone; leaving takes them off every\nboard at once (`?erase=1` also deletes their arcade results).",
                 "tags": [
                     "arcade"
                 ],
@@ -273,7 +273,7 @@
             },
             "put": {
                 "operationId": "arcade_me_update",
-                "description": "The member's own arcade identity. Joining is their choice alone; leaving takes\nthem off every board at once (`?erase=1` also deletes their arcade results).",
+                "description": "The member's own place on the cross-company boards, shown as \"J. Lee\" (first\ninitial and last name). Joining is their choice alone; leaving takes them off every\nboard at once (`?erase=1` also deletes their arcade results).",
                 "tags": [
                     "arcade"
                 ],
@@ -318,7 +318,7 @@
             },
             "delete": {
                 "operationId": "arcade_me_destroy",
-                "description": "The member's own arcade identity. Joining is their choice alone; leaving takes\nthem off every board at once (`?erase=1` also deletes their arcade results).",
+                "description": "The member's own place on the cross-company boards, shown as \"J. Lee\" (first\ninitial and last name). Joining is their choice alone; leaving takes them off every\nboard at once (`?erase=1` also deletes their arcade results).",
                 "tags": [
                     "arcade"
                 ],
@@ -15849,18 +15849,12 @@
             "ProfileRequest": {
                 "type": "object",
                 "properties": {
-                    "handle": {
-                        "type": "string",
-                        "minLength": 1,
-                        "maxLength": 16
-                    },
                     "confirmAdult": {
                         "type": "boolean"
                     }
                 },
                 "required": [
-                    "confirmAdult",
-                    "handle"
+                    "confirmAdult"
                 ]
             },
             "ProgramAdmin": {
