@@ -1,6 +1,6 @@
 """Load the Forklift Simulator courses for a tenant, from the simulator's own files.
 
-    python manage.py seed_forklift_course --tenant <id> --source <ForkliftSim>/Classroom \\
+    python manage.py seed_forklift_course --tenant <id> [--source <ForkliftSim>/Classroom] \\
         --au-url https://games.<root>/forklift/<version>/index.html [--publish]
 
 Plan: docs/forklift-sim-plan.md (sections 3 and 4). Two courses:
@@ -29,6 +29,7 @@ the course descriptions say it does not certify an operator.
 import json
 from pathlib import Path
 
+from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 from rest_framework.exceptions import APIException, ValidationError
@@ -43,6 +44,9 @@ from apps.standards.models import Scenario
 from apps.tenants import rls
 from apps.tenants.models import Tenant
 
+# A copy of the simulator's export (ForkliftSim > Forge > Export course data, 2026-11-27),
+# so the server can load the courses without the simulator's files.
+DATA = Path(settings.BASE_DIR) / "data" / "forklift_course"
 WAREHOUSE = "Forklift Operator: Warehouse"
 YARD = "Forklift Operator: Yard and Rail"
 QUIZ_TITLE = "Forklift knowledge quiz"
@@ -142,7 +146,10 @@ class Command(BaseCommand):
     def add_arguments(self, parser):
         parser.add_argument("--tenant", required=True, help="Tenant id (slug)")
         parser.add_argument(
-            "--source", required=True, help="The simulator's Classroom folder (exported files)"
+            "--source",
+            default=str(DATA),
+            help="The simulator's Classroom folder (exported files). Default: the copy in "
+            "backend/data/forklift_course.",
         )
         parser.add_argument(
             "--au-url",
