@@ -19,7 +19,13 @@ from django.core.management.base import BaseCommand
 from django.db.models import Q
 from django.utils import timezone
 
-from apps.accounts.models import EmailSignInCode, MfaFactor, OneTimeToken, RefreshToken
+from apps.accounts.models import (
+    EmailSignInCode,
+    HeadsetCode,
+    MfaFactor,
+    OneTimeToken,
+    RefreshToken,
+)
 from apps.errorlog.models import ErrorEvent
 from apps.mailer.models import OutboundEmail
 from apps.tenants import rls
@@ -44,6 +50,7 @@ class Command(BaseCommand):
             ).delete()
             links, _ = OneTimeToken.objects.filter(expires_at__lt=cutoff).delete()
             codes, _ = EmailSignInCode.objects.filter(expires_at__lt=cutoff).delete()
+            headset_codes, _ = HeadsetCode.objects.filter(expires_at__lt=cutoff).delete()
             # Enrolment started but never finished.
             stale_mfa, _ = MfaFactor.objects.filter(
                 confirmed_at__isnull=True, created_at__lt=cutoff
@@ -58,6 +65,7 @@ class Command(BaseCommand):
         self.stdout.write(f"Deleted {emails} outgoing email log rows")
         self.stdout.write(f"Deleted {refresh} refresh tokens and {links} emailed links")
         self.stdout.write(f"Deleted {codes} emailed sign-in codes")
+        self.stdout.write(f"Deleted {headset_codes} VR headset sign-in codes")
         self.stdout.write(f"Deleted {stale_mfa} unfinished authenticator enrolments")
         call_command("clearsessions", stdout=self.stdout)
         self.stdout.write("Cleared expired sessions")
