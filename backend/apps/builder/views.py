@@ -22,6 +22,7 @@ from apps.gamification.models import XpSource
 from apps.learning.access import Conflict, acting_tenant, get_lesson, require_enrollment
 from apps.learning.models import Lesson
 from apps.learning.progress import lock_enrollment, touch
+from apps.tenants import site_profile
 
 from . import deck as rules
 from .models import Deck, DeckVersion, SlideAnswer, SlideClip, SlideNarration
@@ -183,6 +184,8 @@ class PublishedDeckView(APIView):
             Deck.objects.select_related("published"), lesson=lesson, published__isnull=False
         )
         doc = rules.learner(deck.published.doc)  # no answers, notes or hidden slides
+        # Generic courses name plant facts as {{site.<slot>}}: fill in this tenant's.
+        doc = site_profile.fill(doc, lesson.tenant.site_profile)
         slide_ids = {s.get("id") for s in doc.get("slides", [])}
         narration = {
             n.slide_id: f"asset:{n.asset_id}"

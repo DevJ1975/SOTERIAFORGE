@@ -399,7 +399,8 @@
               "About 6 in 10 deaths: would-be rescuers.",
               "If it dropped them, it will drop you.",
               "Don't go in.",
-              "Call rescue."
+              "Call rescue.",
+              "Rescue call: {{site.rescue_number}}."
             ]
           }
         ],

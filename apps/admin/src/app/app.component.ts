@@ -33,6 +33,7 @@ export const ADMIN_SECTIONS: readonly SfSectionLink[] = [
   { label: 'LRS', link: '/lrs' },
   { label: 'Reports', link: '/reports' },
   { label: 'Branding', link: '/branding' },
+  { label: 'Site profile', link: '/site-profile' },
   { label: 'Audit log', link: '/audit' },
   { label: 'Access review', link: '/access-review' },
 ];

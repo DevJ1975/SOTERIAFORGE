@@ -403,7 +403,8 @@
             "items": [
               "Know where it is.",
               "Pads, socks, gloves, goggles, bags.",
-              "Used it? Get it restocked."
+              "Used it? Get it restocked.",
+              "Spill kits here: {{site.spill_kit}}."
             ]
           }
         ],
@@ -431,7 +432,8 @@
               "Big, unknown, spreading or fuming? Leave.",
               "Warn others and get out.",
               "Call the emergency number.",
-              "Trained responders handle it."
+              "Trained responders handle it.",
+              "Emergency number: {{site.emergency_number}}."
             ]
           },
           {

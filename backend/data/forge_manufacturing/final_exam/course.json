@@ -1,0 +1,1594 @@
+{
+  "format": 1,
+  "pack": "forge-manufacturing",
+  "version": "0.1.0",
+  "category": "general-industry",
+  "assetPrefix": "forge-mfg-exam-",
+  "title": "Forge Manufacturing · Final Exam",
+  "description": "The Forge Manufacturing final exam: 50 questions across all 14 lessons (30 from the six mandatory lessons, 20 from the eight electives). Pass mark 80%. Built from the lesson exam banks by build_final_exam.py.",
+  "summary": "50 questions across all 14 lessons. Score 80% or better to pass.",
+  "tags": ["GI", "final-exam"],
+  "review": {
+    "status": "draft",
+    "reviewer": "",
+    "credential": "",
+    "reviewedOn": "",
+    "notes": "Drawn from the lesson exam banks, which are drafts for Jay's technical review."
+  },
+  "objectives": [
+    "GI.OSHA.1",
+    "GI.OSHA.2",
+    "GI.OSHA.3",
+    "GI.OSHA.4",
+    "GI.OSHA.1",
+    "GI.WWS.1",
+    "GI.WWS.2",
+    "GI.WWS.3",
+    "GI.WWS.4",
+    "GI.WWS.1",
+    "GI.FIRE.1",
+    "GI.FIRE.2",
+    "GI.FIRE.3",
+    "GI.FIRE.4",
+    "GI.FIRE.1",
+    "GI.ELEC.1",
+    "GI.ELEC.2",
+    "GI.ELEC.3",
+    "GI.ELEC.4",
+    "GI.ELEC.1",
+    "GI.PPE.1",
+    "GI.PPE.2",
+    "GI.PPE.3",
+    "GI.PPE.4",
+    "GI.PPE.1",
+    "GI.HAZCOM.1",
+    "GI.HAZCOM.2",
+    "GI.HAZCOM.3",
+    "GI.HAZCOM.4",
+    "GI.HAZCOM.1",
+    "GI.LOTO.1",
+    "GI.LOTO.2",
+    "GI.LOTO.3",
+    "GI.GUARD.1",
+    "GI.GUARD.2",
+    "GI.GUARD.3",
+    "GI.PIT.1",
+    "GI.PIT.2",
+    "GI.PIT.3",
+    "GI.MH.1",
+    "GI.MH.2",
+    "GI.MH.3",
+    "GI.ERGO.1",
+    "GI.ERGO.2",
+    "GI.HAZMAT.1",
+    "GI.HAZMAT.2",
+    "GI.PRCS.1",
+    "GI.PRCS.2",
+    "GI.PROG.1",
+    "GI.PROG.2"
+  ],
+  "pictures": {},
+  "videos": {},
+  "decks": {},
+  "games": {},
+  "quiz": {
+    "title": "Forge Manufacturing · Final Exam",
+    "passThreshold": 80,
+    "questions": [
+      {
+        "id": "osha-01",
+        "type": "mcq",
+        "prompt": "What does the General Duty Clause, Section 5(a)(1) of the OSH Act, require of employers?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Keep the workplace free of recognized hazards likely to cause death or serious harm",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Train every worker once a year on every OSHA standard"
+          },
+          {
+            "id": "c",
+            "text": "Pay for workers' personal tools"
+          },
+          {
+            "id": "d",
+            "text": "Post the OSHA 300 log all year"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "When no specific standard covers a hazard, the General Duty Clause still requires employers to protect workers from recognized serious hazards. [OSH Act Sec. 5(a)(1)]",
+          "incorrect": "When no specific standard covers a hazard, the General Duty Clause still requires employers to protect workers from recognized serious hazards. [OSH Act Sec. 5(a)(1)]"
+        }
+      },
+      {
+        "id": "osha-04",
+        "type": "mcq",
+        "prompt": "Your safety training was given in words you could not follow. What does OSHA expect?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing, as long as you signed the roster"
+          },
+          {
+            "id": "b",
+            "text": "Training must be in a language and vocabulary you understand",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Training only has to be in English"
+          },
+          {
+            "id": "d",
+            "text": "You must find your own class"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "OSHA expects training to be given in a language and vocabulary workers understand. Ask for it again; that is your right.",
+          "incorrect": "OSHA expects training to be given in a language and vocabulary workers understand. Ask for it again; that is your right."
+        }
+      },
+      {
+        "id": "osha-08",
+        "type": "mcq",
+        "prompt": "You file a complaint asking OSHA to inspect a serious hazard. What can you ask OSHA to do?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Fine your supervisor directly"
+          },
+          {
+            "id": "b",
+            "text": "Shut the plant down that day"
+          },
+          {
+            "id": "c",
+            "text": "Keep your name from your employer",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Give you paid time off"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "You can ask OSHA not to tell your employer who filed the complaint. [OSH Act Sec. 8(f)(1)]",
+          "incorrect": "You can ask OSHA not to tell your employer who filed the complaint. [OSH Act Sec. 8(f)(1)]"
+        }
+      },
+      {
+        "id": "osha-11",
+        "type": "mcq",
+        "prompt": "After reporting an injury, your shift is moved to nights as punishment. How long do you have to file a whistleblower complaint with OSHA?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "7 days"
+          },
+          {
+            "id": "b",
+            "text": "1 year"
+          },
+          {
+            "id": "c",
+            "text": "There is no deadline"
+          },
+          {
+            "id": "d",
+            "text": "30 days",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Section 11(c) complaints must be filed within 30 days of the retaliation. [OSH Act Sec. 11(c)]",
+          "incorrect": "Section 11(c) complaints must be filed within 30 days of the retaliation. [OSH Act Sec. 11(c)]"
+        }
+      },
+      {
+        "id": "osha-02",
+        "type": "mcq",
+        "prompt": "Under Section 5(b) of the OSH Act, what is the worker's duty?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Follow the safety and health rules that apply to their own actions",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Inspect the plant for OSHA"
+          },
+          {
+            "id": "c",
+            "text": "Buy their own PPE"
+          },
+          {
+            "id": "d",
+            "text": "Keep the OSHA 300 log"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Section 5(b) says each employee must comply with the safety and health standards and rules that apply to their own actions. [OSH Act Sec. 5(b)]",
+          "incorrect": "Section 5(b) says each employee must comply with the safety and health standards and rules that apply to their own actions. [OSH Act Sec. 5(b)]"
+        }
+      },
+      {
+        "id": "wws-01",
+        "type": "mcq",
+        "prompt": "Which of these is a trip hazard OSHA expects to be kept off walking surfaces?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "A painted aisle line"
+          },
+          {
+            "id": "b",
+            "text": "An air hose stretched across a walkway",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "A mounted fire extinguisher"
+          },
+          {
+            "id": "d",
+            "text": "A guard post at a rack end"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Walking-working surfaces are kept free of hazards like hoses, cords, spills and things sticking out. [1910.22(a)(3)]",
+          "incorrect": "Walking-working surfaces are kept free of hazards like hoses, cords, spills and things sticking out. [1910.22(a)(3)]"
+        }
+      },
+      {
+        "id": "wws-04",
+        "type": "mcq",
+        "prompt": "In general industry, at what height does an unprotected side or edge require fall protection?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "6 feet"
+          },
+          {
+            "id": "b",
+            "text": "10 feet"
+          },
+          {
+            "id": "c",
+            "text": "4 feet",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "2 feet"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "4 feet or more above a lower level. (6 feet is the construction rule.) [1910.28(b)(1)]",
+          "incorrect": "4 feet or more above a lower level. (6 feet is the construction rule.) [1910.28(b)(1)]"
+        }
+      },
+      {
+        "id": "wws-08",
+        "type": "mcq",
+        "prompt": "When must a portable ladder be inspected?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Once a year"
+          },
+          {
+            "id": "b",
+            "text": "Only when it looks damaged"
+          },
+          {
+            "id": "c",
+            "text": "Only by a supervisor"
+          },
+          {
+            "id": "d",
+            "text": "Before initial use in each work shift",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Ladders are inspected before initial use in each work shift, and more often as needed. [1910.23(b)(9)]",
+          "incorrect": "Ladders are inspected before initial use in each work shift, and more often as needed. [1910.23(b)(9)]"
+        }
+      },
+      {
+        "id": "wws-12",
+        "type": "mcq",
+        "prompt": "At the end of your shift, what is the best housekeeping habit?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Coil cords and hoses, bin scrap and wrap, and leave the aisle clear",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Stack scrap in the aisle for pickup"
+          },
+          {
+            "id": "c",
+            "text": "Push trash under the machine"
+          },
+          {
+            "id": "d",
+            "text": "Leave hoses out for the next shift"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Clean, orderly surfaces and clear marked aisles prevent slips, trips and falls. [1910.22(a), 1910.176(a)]",
+          "incorrect": "Clean, orderly surfaces and clear marked aisles prevent slips, trips and falls. [1910.22(a), 1910.176(a)]"
+        }
+      },
+      {
+        "id": "wws-02",
+        "type": "mcq",
+        "prompt": "Coolant is leaking onto the floor next to a machine. What is the best first step?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Walk around it and keep working"
+          },
+          {
+            "id": "b",
+            "text": "Block it off, clean it up and report the leak",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Cover it with cardboard"
+          },
+          {
+            "id": "d",
+            "text": "Wait for the cleaning crew at shift end"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Spills are cleaned up or blocked off right away, and the leak is reported so it gets fixed. [1910.22(a)(2)]",
+          "incorrect": "Spills are cleaned up or blocked off right away, and the leak is reported so it gets fixed. [1910.22(a)(2)]"
+        }
+      },
+      {
+        "id": "fire-01",
+        "type": "mcq",
+        "prompt": "How must an exit door open from the inside?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Only with a badge"
+          },
+          {
+            "id": "b",
+            "text": "With a key kept by the supervisor"
+          },
+          {
+            "id": "c",
+            "text": "Without a key, tool or special knowledge",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Only during the day shift"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Exit doors open from the inside with no key, tool or special knowledge. [1910.36(d)(1)]",
+          "incorrect": "Exit doors open from the inside with no key, tool or special knowledge. [1910.36(d)(1)]"
+        }
+      },
+      {
+        "id": "fire-04",
+        "type": "mcq",
+        "prompt": "When must an emergency action plan be in writing?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Always, for every employer"
+          },
+          {
+            "id": "b",
+            "text": "Only for chemical plants"
+          },
+          {
+            "id": "c",
+            "text": "Only after a fire"
+          },
+          {
+            "id": "d",
+            "text": "When the employer has more than 10 employees",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Employers with more than 10 employees keep the plan in writing; smaller ones may tell it to workers. [1910.38(b)]",
+          "incorrect": "Employers with more than 10 employees keep the plan in writing; smaller ones may tell it to workers. [1910.38(b)]"
+        }
+      },
+      {
+        "id": "fire-07",
+        "type": "mcq",
+        "prompt": "An energized electric motor catches fire. What class of fire is it?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Class C",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Class B"
+          },
+          {
+            "id": "c",
+            "text": "Class A"
+          },
+          {
+            "id": "d",
+            "text": "Class D"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Energized electrical equipment is Class C. Never use water on it.",
+          "incorrect": "Energized electrical equipment is Class C. Never use water on it."
+        }
+      },
+      {
+        "id": "fire-11",
+        "type": "mcq",
+        "prompt": "Where do oily rags belong?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "In the regular trash"
+          },
+          {
+            "id": "b",
+            "text": "In a metal can with a self-closing lid, emptied daily",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "On the workbench until shift end"
+          },
+          {
+            "id": "d",
+            "text": "In a cardboard box"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Oily rags can heat up and ignite on their own. Use a self-closing metal can.",
+          "incorrect": "Oily rags can heat up and ignite on their own. Use a self-closing metal can."
+        }
+      },
+      {
+        "id": "fire-02",
+        "type": "mcq",
+        "prompt": "What is the minimum width of an exit route?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "18 inches"
+          },
+          {
+            "id": "b",
+            "text": "36 inches"
+          },
+          {
+            "id": "c",
+            "text": "28 inches",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "44 inches"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Exit routes must be at least 28 inches wide at all points. [1910.36(g)(2)]",
+          "incorrect": "Exit routes must be at least 28 inches wide at all points. [1910.36(g)(2)]"
+        }
+      },
+      {
+        "id": "elec-01",
+        "type": "mcq",
+        "prompt": "Before using a portable cord and plug tool, when must you inspect the cord?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Only if a supervisor asks"
+          },
+          {
+            "id": "b",
+            "text": "Once a year"
+          },
+          {
+            "id": "c",
+            "text": "Only when it stops working"
+          },
+          {
+            "id": "d",
+            "text": "Before use on each shift",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Portable cord and plug equipment is visually inspected before use on any shift. [1910.334(a)(2)(ii)]",
+          "incorrect": "Portable cord and plug equipment is visually inspected before use on any shift. [1910.334(a)(2)(ii)]"
+        }
+      },
+      {
+        "id": "elec-04",
+        "type": "mcq",
+        "prompt": "Who may work on or near exposed energized parts?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Only a qualified person trained for that work",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Any operator on the line"
+          },
+          {
+            "id": "c",
+            "text": "Anyone who has watched it done"
+          },
+          {
+            "id": "d",
+            "text": "Anyone with gloves"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Only qualified persons, trained in the skills and clearances, work on or near exposed energized parts. [1910.332, 1910.333(c)(2)]",
+          "incorrect": "Only qualified persons, trained in the skills and clearances, work on or near exposed energized parts. [1910.332, 1910.333(c)(2)]"
+        }
+      },
+      {
+        "id": "elec-07",
+        "type": "mcq",
+        "prompt": "How much working space must be kept clear in front of an electrical panel?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "At least 1 foot"
+          },
+          {
+            "id": "b",
+            "text": "At least 3 feet deep and 30 inches wide",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "At least 10 feet"
+          },
+          {
+            "id": "d",
+            "text": "None if the door is closed"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Keep at least 3 feet of depth and 30 inches of width clear, with no storage. [1910.303(g)(1)]",
+          "incorrect": "Keep at least 3 feet of depth and 30 inches of width clear, with no storage. [1910.303(g)(1)]"
+        }
+      },
+      {
+        "id": "elec-10",
+        "type": "mcq",
+        "prompt": "Which ladder should you use near exposed electrical parts?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Aluminum"
+          },
+          {
+            "id": "b",
+            "text": "Any metal ladder"
+          },
+          {
+            "id": "c",
+            "text": "Fiberglass with nonconductive side rails",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Whatever is closest"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Portable ladders used near exposed energized parts need nonconductive side rails. [1910.333(c)(7)]",
+          "incorrect": "Portable ladders used near exposed energized parts need nonconductive side rails. [1910.333(c)(7)]"
+        }
+      },
+      {
+        "id": "elec-02",
+        "type": "mcq",
+        "prompt": "You find an extension cord with tape over a cut in the jacket. What do you do?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Use it carefully"
+          },
+          {
+            "id": "b",
+            "text": "Use it only in dry areas"
+          },
+          {
+            "id": "c",
+            "text": "Add more tape"
+          },
+          {
+            "id": "d",
+            "text": "Tag it out of service and report it",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Defective or damaged cords are removed from service until repaired and tested. [1910.334(a)(2)(ii)]",
+          "incorrect": "Defective or damaged cords are removed from service until repaired and tested. [1910.334(a)(2)(ii)]"
+        }
+      },
+      {
+        "id": "ppe-01",
+        "type": "mcq",
+        "prompt": "In the hierarchy of controls, which comes first?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Eliminating the hazard",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Administrative controls"
+          },
+          {
+            "id": "c",
+            "text": "PPE"
+          },
+          {
+            "id": "d",
+            "text": "Warning signs"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Eliminate the hazard first. PPE is the last line of defense.",
+          "incorrect": "Eliminate the hazard first. PPE is the last line of defense."
+        }
+      },
+      {
+        "id": "ppe-04",
+        "type": "mcq",
+        "prompt": "What must the employer do before choosing PPE?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Buy the cheapest option"
+          },
+          {
+            "id": "b",
+            "text": "Assess the workplace for hazards and certify it in writing",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Let each worker decide"
+          },
+          {
+            "id": "d",
+            "text": "Wait for an injury"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "The employer assesses hazards, selects PPE and certifies the assessment in writing. [1910.132(d)]",
+          "incorrect": "The employer assesses hazards, selects PPE and certifies the assessment in writing. [1910.132(d)]"
+        }
+      },
+      {
+        "id": "ppe-08",
+        "type": "mcq",
+        "prompt": "What do you do before each use of a tight-fitting respirator?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing"
+          },
+          {
+            "id": "b",
+            "text": "A medical exam"
+          },
+          {
+            "id": "c",
+            "text": "A user seal check",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "A full fit test"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Do a user seal check every time you put it on. [1910.134(g)(1)(iii)]",
+          "incorrect": "Do a user seal check every time you put it on. [1910.134(g)(1)(iii)]"
+        }
+      },
+      {
+        "id": "ppe-10",
+        "type": "mcq",
+        "prompt": "What topics must PPE training cover?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Only where to pick it up"
+          },
+          {
+            "id": "b",
+            "text": "Only how to throw it away"
+          },
+          {
+            "id": "c",
+            "text": "Only its price"
+          },
+          {
+            "id": "d",
+            "text": "When and what PPE is needed, how to wear and adjust it, its limits, and its care",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Training covers when, what, how to don, doff, adjust and wear, limits, and care and useful life. [1910.132(f)(1)]",
+          "incorrect": "Training covers when, what, how to don, doff, adjust and wear, limits, and care and useful life. [1910.132(f)(1)]"
+        }
+      },
+      {
+        "id": "ppe-02",
+        "type": "mcq",
+        "prompt": "Which of these is an engineering control?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "A machine guard",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Earplugs"
+          },
+          {
+            "id": "c",
+            "text": "Job rotation"
+          },
+          {
+            "id": "d",
+            "text": "Safety glasses"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Guards, ventilation and barriers are engineering controls. They work without relying on the worker.",
+          "incorrect": "Guards, ventilation and barriers are engineering controls. They work without relying on the worker."
+        }
+      },
+      {
+        "id": "hcs-01",
+        "type": "mcq",
+        "prompt": "Which of these is one of the required elements on a shipped chemical label?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "The price"
+          },
+          {
+            "id": "b",
+            "text": "A signal word",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "The plant manager's name"
+          },
+          {
+            "id": "d",
+            "text": "The expiration of the warranty"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Shipped labels include product identifier, signal word, hazard and precautionary statements, pictograms and supplier info. [1910.1200(f)(1)]",
+          "incorrect": "Shipped labels include product identifier, signal word, hazard and precautionary statements, pictograms and supplier info. [1910.1200(f)(1)]"
+        }
+      },
+      {
+        "id": "hcs-06",
+        "type": "mcq",
+        "prompt": "How many sections does a safety data sheet have?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "4"
+          },
+          {
+            "id": "b",
+            "text": "12"
+          },
+          {
+            "id": "c",
+            "text": "16",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "8"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "SDS follow a fixed 16-section format. [1910.1200(g)(2)]",
+          "incorrect": "SDS follow a fixed 16-section format. [1910.1200(g)(2)]"
+        }
+      },
+      {
+        "id": "hcs-09",
+        "type": "mcq",
+        "prompt": "When must your employer train you on the hazardous chemicals in your work area?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Only after an incident"
+          },
+          {
+            "id": "b",
+            "text": "Within a year"
+          },
+          {
+            "id": "c",
+            "text": "Only if you ask"
+          },
+          {
+            "id": "d",
+            "text": "At your initial assignment and when a new hazard is introduced",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Training happens at initial assignment and whenever a new chemical hazard is introduced. [1910.1200(h)(1)]",
+          "incorrect": "Training happens at initial assignment and whenever a new chemical hazard is introduced. [1910.1200(h)(1)]"
+        }
+      },
+      {
+        "id": "hcs-12",
+        "type": "mcq",
+        "prompt": "Which change did OSHA's 2024 update to the Hazard Communication standard include?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Labeling provisions for very small containers",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "It ended worker training"
+          },
+          {
+            "id": "c",
+            "text": "It eliminated safety data sheets"
+          },
+          {
+            "id": "d",
+            "text": "It removed labels entirely"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "The 2024 update added provisions for small containers and for containers released for shipment, among others.",
+          "incorrect": "The 2024 update added provisions for small containers and for containers released for shipment, among others."
+        }
+      },
+      {
+        "id": "hcs-02",
+        "type": "mcq",
+        "prompt": "What does the signal word Warning mean compared to Danger?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "It's more severe"
+          },
+          {
+            "id": "b",
+            "text": "It's less severe",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "It's the same"
+          },
+          {
+            "id": "d",
+            "text": "It means the chemical is safe"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Danger is for the more severe hazards; Warning is for the less severe.",
+          "incorrect": "Danger is for the more severe hazards; Warning is for the less severe."
+        }
+      },
+      {
+        "id": "loto-01",
+        "type": "mcq",
+        "prompt": "A hydraulic press ram is raised when the press is shut off and locked out. What else must happen before anyone reaches under it?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing; the power is locked out"
+          },
+          {
+            "id": "b",
+            "text": "Put a tag on the ram"
+          },
+          {
+            "id": "c",
+            "text": "Lower the ram or block it so it can't fall",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Turn off the work lights"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "A raised ram is stored gravity energy. Lower it or block it before anyone reaches under. [29 CFR 1910.147(d)(5)(i)]",
+          "incorrect": "A raised ram is stored gravity energy. Lower it or block it before anyone reaches under. [29 CFR 1910.147(d)(5)(i)]"
+        }
+      },
+      {
+        "id": "loto-04",
+        "type": "mcq",
+        "prompt": "Which step comes right after applying locks and tags?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Shut the machine down"
+          },
+          {
+            "id": "b",
+            "text": "Verify by trying the start controls"
+          },
+          {
+            "id": "c",
+            "text": "Notify affected employees"
+          },
+          {
+            "id": "d",
+            "text": "Release or block stored energy",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "After locks and tags go on, stored energy is released or blocked, then isolation is verified. [29 CFR 1910.147(d)(4)-(d)(6)]",
+          "incorrect": "After locks and tags go on, stored energy is released or blocked, then isolation is verified. [29 CFR 1910.147(d)(4)-(d)(6)]"
+        }
+      },
+      {
+        "id": "loto-07",
+        "type": "mcq",
+        "prompt": "You run the case packer. Maintenance locks it out to replace a belt. What is your role?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Affected employee",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Other employee"
+          },
+          {
+            "id": "c",
+            "text": "Entry supervisor"
+          },
+          {
+            "id": "d",
+            "text": "Authorized employee"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "An operator of the machine being serviced is an affected employee: notified, hands off. [29 CFR 1910.147(b)]",
+          "incorrect": "An operator of the machine being serviced is an affected employee: notified, hands off. [29 CFR 1910.147(b)]"
+        }
+      },
+      {
+        "id": "guard-01",
+        "type": "mcq",
+        "prompt": "Which is an example of a point of operation?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "A motor's power cord"
+          },
+          {
+            "id": "b",
+            "text": "The die area of a punch press",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "The machine's paint"
+          },
+          {
+            "id": "d",
+            "text": "The on/off sign"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "The point of operation is where work is performed on the material. [1910.212(a)(3)]",
+          "incorrect": "The point of operation is where work is performed on the material. [1910.212(a)(3)]"
+        }
+      },
+      {
+        "id": "guard-04",
+        "type": "mcq",
+        "prompt": "What makes a fixed guard different from an interlocked guard?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "It's optional"
+          },
+          {
+            "id": "b",
+            "text": "It's made of glass"
+          },
+          {
+            "id": "c",
+            "text": "It's bolted on and needs a tool to remove",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "It stops the machine when opened"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Fixed guards are a permanent part of the machine; interlocked guards stop the machine when opened.",
+          "incorrect": "Fixed guards are a permanent part of the machine; interlocked guards stop the machine when opened."
+        }
+      },
+      {
+        "id": "guard-07",
+        "type": "mcq",
+        "prompt": "A coworker zip-ties a guard interlock to speed up the line. What should you do?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Do the same"
+          },
+          {
+            "id": "b",
+            "text": "Ignore it"
+          },
+          {
+            "id": "c",
+            "text": "Remove the guard entirely"
+          },
+          {
+            "id": "d",
+            "text": "Report it so it's fixed, and don't run the machine bypassed",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Never bypass a guard. Report it so the problem gets fixed properly.",
+          "incorrect": "Never bypass a guard. Report it so the problem gets fixed properly."
+        }
+      },
+      {
+        "id": "pit-01",
+        "type": "mcq",
+        "prompt": "Why does the rear of a forklift swing wide when it turns?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "It steers with the rear wheels",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "The forks are heavy"
+          },
+          {
+            "id": "c",
+            "text": "The tires are soft"
+          },
+          {
+            "id": "d",
+            "text": "It's driven too slowly"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Forklifts steer from the back, so the counterweight swings out on turns.",
+          "incorrect": "Forklifts steer from the back, so the counterweight swings out on turns."
+        }
+      },
+      {
+        "id": "pit-05",
+        "type": "mcq",
+        "prompt": "How often must a forklift be examined before use?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Weekly"
+          },
+          {
+            "id": "b",
+            "text": "At least daily, and after each shift if used around the clock",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Monthly"
+          },
+          {
+            "id": "d",
+            "text": "Only when it breaks"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Trucks are examined before being placed in service, at least daily. [1910.178(q)(7)]",
+          "incorrect": "Trucks are examined before being placed in service, at least daily. [1910.178(q)(7)]"
+        }
+      },
+      {
+        "id": "pit-09",
+        "type": "mcq",
+        "prompt": "Who may operate a forklift at work?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Anyone with a driver's license"
+          },
+          {
+            "id": "b",
+            "text": "Anyone who watched a video"
+          },
+          {
+            "id": "c",
+            "text": "Only workers trained and evaluated on that truck in that workplace",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Any supervisor"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Operators must complete training and an evaluation before operating. [1910.178(l)]",
+          "incorrect": "Operators must complete training and an evaluation before operating. [1910.178(l)]"
+        }
+      },
+      {
+        "id": "mh-01",
+        "type": "mcq",
+        "prompt": "Materials stored in tiers must be:",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Stored only on the floor"
+          },
+          {
+            "id": "b",
+            "text": "Stacked as high as the ceiling allows"
+          },
+          {
+            "id": "c",
+            "text": "Kept loose so they're easy to grab"
+          },
+          {
+            "id": "d",
+            "text": "Stacked, blocked or interlocked and limited in height so they're stable",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Tiered storage is stacked, blocked or interlocked and limited in height. [1910.176(b)]",
+          "incorrect": "Tiered storage is stacked, blocked or interlocked and limited in height. [1910.176(b)]"
+        }
+      },
+      {
+        "id": "mh-04",
+        "type": "mcq",
+        "prompt": "Where do you find out how much a rack level can hold?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "The posted load rating plaque",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "There's no limit"
+          },
+          {
+            "id": "c",
+            "text": "Ask the forklift driver"
+          },
+          {
+            "id": "d",
+            "text": "Guess from the beam size"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Racks carry a posted load rating. Never exceed it.",
+          "incorrect": "Racks carry a posted load rating. Never exceed it."
+        }
+      },
+      {
+        "id": "mh-07",
+        "type": "mcq",
+        "prompt": "A conveyor jams. What's the right way to clear it?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Reach in while it runs"
+          },
+          {
+            "id": "b",
+            "text": "Stop it and lock it out first",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Climb on the belt"
+          },
+          {
+            "id": "d",
+            "text": "Kick the rollers"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Stop the conveyor and lock it out before clearing a jam.",
+          "incorrect": "Stop the conveyor and lock it out before clearing a jam."
+        }
+      },
+      {
+        "id": "ergo-01",
+        "type": "mcq",
+        "prompt": "What is an MSD?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "A machine guard"
+          },
+          {
+            "id": "b",
+            "text": "A type of chemical"
+          },
+          {
+            "id": "c",
+            "text": "An injury to muscles, tendons, nerves or joints",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "A safety data sheet"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Musculoskeletal disorders affect muscles, tendons, nerves and joints.",
+          "incorrect": "Musculoskeletal disorders affect muscles, tendons, nerves and joints."
+        }
+      },
+      {
+        "id": "ergo-05",
+        "type": "mcq",
+        "prompt": "At about what height should most standing hand work be done?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Above the head"
+          },
+          {
+            "id": "b",
+            "text": "Knee height"
+          },
+          {
+            "id": "c",
+            "text": "Eye height"
+          },
+          {
+            "id": "d",
+            "text": "Elbow height",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Around elbow height keeps the body in its strongest position.",
+          "incorrect": "Around elbow height keeps the body in its strongest position."
+        }
+      },
+      {
+        "id": "hazmat-01",
+        "type": "mcq",
+        "prompt": "The dust explosion pentagon adds which two elements to the fire triangle?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Dispersion and confinement",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Water and wind"
+          },
+          {
+            "id": "c",
+            "text": "Light and noise"
+          },
+          {
+            "id": "d",
+            "text": "Time and pressure"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Fuel, oxygen, ignition, dispersion and confinement.",
+          "incorrect": "Fuel, oxygen, ignition, dispersion and confinement."
+        }
+      },
+      {
+        "id": "hazmat-05",
+        "type": "mcq",
+        "prompt": "What actually burns when a flammable liquid catches fire?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "The container"
+          },
+          {
+            "id": "b",
+            "text": "The vapor",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "The liquid only"
+          },
+          {
+            "id": "d",
+            "text": "The label"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Flammable liquids give off vapor, and the vapor burns.",
+          "incorrect": "Flammable liquids give off vapor, and the vapor burns."
+        }
+      },
+      {
+        "id": "prcs-01",
+        "type": "mcq",
+        "prompt": "Which three things make a space a confined space?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Locked, posted and small"
+          },
+          {
+            "id": "b",
+            "text": "Dark, cold and wet"
+          },
+          {
+            "id": "c",
+            "text": "Big enough to enter and work in, limited entry and exit, not designed for continuous occupancy",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Indoors, underground and old"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "All three must be true. [1910.146(b)]",
+          "incorrect": "All three must be true. [1910.146(b)]"
+        }
+      },
+      {
+        "id": "prcs-05",
+        "type": "mcq",
+        "prompt": "What is the acceptable oxygen range for entry?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Any amount"
+          },
+          {
+            "id": "b",
+            "text": "10% to 15%"
+          },
+          {
+            "id": "c",
+            "text": "25% to 30%"
+          },
+          {
+            "id": "d",
+            "text": "19.5% to 23.5%",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Below 19.5% or above 23.5% is a hazardous atmosphere. [1910.146(b)]",
+          "incorrect": "Below 19.5% or above 23.5% is a hazardous atmosphere. [1910.146(b)]"
+        }
+      },
+      {
+        "id": "prog-01",
+        "type": "mcq",
+        "prompt": "Which of these is a core piece of a safety program?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Worker participation",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "A thicker binder"
+          },
+          {
+            "id": "c",
+            "text": "Fewer inspections"
+          },
+          {
+            "id": "d",
+            "text": "Keeping reports secret"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "OSHA's recommended practices include leadership, participation, hazard finding and fixing, training, and evaluation.",
+          "incorrect": "OSHA's recommended practices include leadership, participation, hazard finding and fixing, training, and evaluation."
+        }
+      },
+      {
+        "id": "prog-05",
+        "type": "mcq",
+        "prompt": "What is a near miss?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "A recordable injury"
+          },
+          {
+            "id": "b",
+            "text": "An event that could have hurt someone but didn't",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "A late delivery"
+          },
+          {
+            "id": "d",
+            "text": "A missed training"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Near misses point at hazards before anyone is hurt.",
+          "incorrect": "Near misses point at hazards before anyone is hurt."
+        }
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Final exam",
+      "lessons": [
+        {
+          "type": "quiz",
+          "title": "Forge Manufacturing · Final Exam",
+          "minutes": 45,
+          "tags": ["GI"],
+          "xp": 200
+        }
+      ]
+    }
+  ]
+}

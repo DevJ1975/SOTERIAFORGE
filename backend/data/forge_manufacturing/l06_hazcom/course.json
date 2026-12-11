@@ -328,7 +328,8 @@
             "items": [
               "Know where the SDS are kept.",
               "Practice finding one fast.",
-              "Available every shift, no permission needed."
+              "Available every shift, no permission needed.",
+              "Your SDSs: {{site.sds_location}}."
             ]
           }
         ],

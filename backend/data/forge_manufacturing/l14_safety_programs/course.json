@@ -250,7 +250,8 @@
               "Near misses, hazards, injuries.",
               "Right away, however small.",
               "Plant system, supervisor, or the Forge app.",
-              "What, where, what could have happened."
+              "What, where, what could have happened.",
+              "At your site: {{site.report_method}}."
             ]
           },
           {
@@ -317,7 +318,8 @@
               "See it unsafe? Stop the job.",
               "Tell them and your supervisor.",
               "Fix it, then restart.",
-              "Know your plant's policy."
+              "Know your plant's policy.",
+              "Safety contact: {{site.safety_contact}}."
             ]
           },
           {

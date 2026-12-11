@@ -38,6 +38,12 @@ export const appRoutes: Routes = [
     loadComponent: () => import('./pages/branding.component').then((m) => m.BrandingComponent),
   },
   {
+    path: 'site-profile',
+    canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin', 'instructor')],
+    loadComponent: () =>
+      import('./pages/site-profile.component').then((m) => m.SiteProfileComponent),
+  },
+  {
     path: 'courses',
     canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin', 'instructor')],
     loadChildren: () => import('./courses.routes').then((m) => m.courseRoutes),
