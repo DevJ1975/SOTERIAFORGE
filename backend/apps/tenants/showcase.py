@@ -18,6 +18,7 @@ FORKLIFT = "forklift"  # seed_forklift_demo: Coach Ray, slides, activities, quiz
 CLASSROOM = "classroom"  # seed_forklift_classroom: instructor-led SCORM course
 HAZCOM = "hazcom"
 LOTO = "loto"
+SPRINT = "sprint"  # the short, gamified one for showing XP, levels and badges
 
 POSITIONS = [
     {
@@ -29,19 +30,28 @@ POSITIONS = [
             (HAZCOM, True, 0, 7, 12),
             (FORKLIFT, True, 0, 14, 36),
             (CLASSROOM, False, 7, 30, 36),
+            (SPRINT, False, 0, 14, None),
         ],
     },
     {
         "code": "WHA",
         "name": "Warehouse Associate",
         "description": "Picking, packing and staging on the warehouse floor.",
-        "requires": [(HAZCOM, True, 0, 7, 12), (LOTO, False, 0, 30, 12)],
+        "requires": [
+            (HAZCOM, True, 0, 7, 12),
+            (LOTO, False, 0, 30, 12),
+            (SPRINT, False, 0, 14, None),
+        ],
     },
     {
         "code": "MNT",
         "name": "Maintenance Technician",
         "description": "Conveyors, dock levelers and battery room upkeep.",
-        "requires": [(LOTO, True, 0, 7, 12), (HAZCOM, True, 0, 7, 12)],
+        "requires": [
+            (LOTO, True, 0, 7, 12),
+            (HAZCOM, True, 0, 7, 12),
+            (SPRINT, False, 0, 14, None),
+        ],
     },
     {
         "code": "SUP",
@@ -122,7 +132,7 @@ LEARNERS = [
         "position": "FLO",
         "supervisor": "marcus",
         "hired_days_ago": 75,
-        "story": {HAZCOM: "done", FORKLIFT: "done", CLASSROOM: "done"},
+        "story": {HAZCOM: "done", FORKLIFT: "done", CLASSROOM: "done", SPRINT: "recent"},
         "quiz": {FORKLIFT: [90]},
         "practical": "pass",
     },
@@ -146,7 +156,7 @@ LEARNERS = [
         "position": "FLO",
         "supervisor": "marcus",
         "hired_days_ago": 48,
-        "story": {HAZCOM: "done", FORKLIFT: 8},
+        "story": {HAZCOM: "done", FORKLIFT: 8, SPRINT: "recent"},
         "quiz": {FORKLIFT: [60]},
     },
     {
@@ -167,7 +177,7 @@ LEARNERS = [
         "position": "FLO",
         "supervisor": "marcus",
         "hired_days_ago": 120,
-        "story": {HAZCOM: "done", FORKLIFT: "done", CLASSROOM: "done"},
+        "story": {HAZCOM: "done", FORKLIFT: "done", CLASSROOM: "done", SPRINT: "recent"},
         "quiz": {FORKLIFT: [100], HAZCOM: [100]},
         "practical": "pass",
     },
@@ -189,7 +199,7 @@ LEARNERS = [
         "position": "WHA",
         "supervisor": "marcus",
         "hired_days_ago": 95,
-        "story": {HAZCOM: "done", LOTO: "done"},
+        "story": {HAZCOM: "done", LOTO: "done", SPRINT: "recent"},
         "quiz": {HAZCOM: [80], LOTO: [100]},
     },
     {
@@ -210,7 +220,7 @@ LEARNERS = [
         "position": "MNT",
         "supervisor": "priya",
         "hired_days_ago": 210,
-        "story": {LOTO: "done", HAZCOM: "done"},
+        "story": {LOTO: "done", HAZCOM: "done", SPRINT: "recent"},
         "quiz": {LOTO: [60, 100], HAZCOM: [100]},
     },
     {
@@ -558,6 +568,216 @@ COURSES = {
                             True,
                             "Stored energy includes gravity, springs, hydraulics and air "
                             "pressure, not just electricity. [29 CFR 1910.147(b)]",
+                        ),
+                    ],
+                },
+            }
+        ],
+    },
+    SPRINT: {
+        "title": "Safety Sprint: 5-Minute Challenge",
+        "summary": "Three quick rounds. Earn XP, level up and grab a badge.",
+        "description": (
+            "A short, game-style refresher on everyday warehouse calls: spills, blocked "
+            "exits, damaged cords, near misses and safety sign colors. Three quick rounds, "
+            "about five minutes. Each round pays XP, and finishing the course earns a badge."
+        ),
+        "tags": ["Gamified", "Refresher", "General safety"],
+        "modules": [
+            {
+                "title": "1. The challenge",
+                "games": [
+                    {
+                        "title": "Round 1: Quick calls",
+                        "minutes": 2,
+                        "xp": 100,
+                        "tags": ["29 CFR 1910.22", "29 CFR 1910.37"],
+                        "config": {
+                            "kind": "scenario_cards",
+                            "title": "Quick calls: what do you do?",
+                            "passMark": 60,
+                            "showImmediateFeedback": True,
+                            "scenarios": [
+                                {
+                                    "id": "spill",
+                                    "prompt": "There's a puddle of hydraulic oil in a busy aisle.",
+                                    "choices": [
+                                        {
+                                            "id": "a",
+                                            "text": "Step around it and keep going",
+                                            "isCorrect": False,
+                                            "feedback": "The next person might not see it.",
+                                        },
+                                        {
+                                            "id": "b",
+                                            "text": "Guard it, warn people and report it",
+                                            "isCorrect": True,
+                                            "feedback": "Right: floors are kept clean and dry. "
+                                            "[29 CFR 1910.22(a)]",
+                                        },
+                                        {
+                                            "id": "c",
+                                            "text": "Cover it with cardboard",
+                                            "isCorrect": False,
+                                            "feedback": "Cardboard hides it and slides.",
+                                        },
+                                    ],
+                                },
+                                {
+                                    "id": "exit",
+                                    "prompt": "Pallets are parked in front of a fire exit.",
+                                    "choices": [
+                                        {
+                                            "id": "a",
+                                            "text": "Leave them, it's only for the shift",
+                                            "isCorrect": False,
+                                            "feedback": "A fire doesn't wait for the shift to end.",
+                                        },
+                                        {
+                                            "id": "b",
+                                            "text": "Get them moved now and tell your supervisor",
+                                            "isCorrect": True,
+                                            "feedback": "Exit routes stay clear at all times. "
+                                            "[29 CFR 1910.37(a)(3)]",
+                                        },
+                                    ],
+                                },
+                                {
+                                    "id": "cord",
+                                    "prompt": "An extension cord has a cut with copper showing.",
+                                    "choices": [
+                                        {
+                                            "id": "a",
+                                            "text": "Wrap it with tape and use it",
+                                            "isCorrect": False,
+                                            "feedback": "A taped cord is still a damaged cord.",
+                                        },
+                                        {
+                                            "id": "b",
+                                            "text": "Unplug it, tag it out and report it",
+                                            "isCorrect": True,
+                                            "feedback": "Damaged cords come out of service. "
+                                            "[29 CFR 1910.334(a)(2)]",
+                                        },
+                                    ],
+                                },
+                                {
+                                    "id": "conveyor",
+                                    "prompt": "A coworker reaches toward a running conveyor to "
+                                    "clear a jammed box.",
+                                    "choices": [
+                                        {
+                                            "id": "a",
+                                            "text": "Tell them to stop: jams are cleared with it "
+                                            "shut down and locked out",
+                                            "isCorrect": True,
+                                            "feedback": "Hands stay out of running machines. "
+                                            "[29 CFR 1910.147]",
+                                        },
+                                        {
+                                            "id": "b",
+                                            "text": "Hold the box steady for them",
+                                            "isCorrect": False,
+                                            "feedback": "Now two people are at risk.",
+                                        },
+                                    ],
+                                },
+                                {
+                                    "id": "nearmiss",
+                                    "prompt": "A carton falls off a rack and lands where you "
+                                    "were standing a second ago. Nobody is hurt.",
+                                    "choices": [
+                                        {
+                                            "id": "a",
+                                            "text": "Shrug it off, nobody got hurt",
+                                            "isCorrect": False,
+                                            "feedback": "Next time someone may be standing there.",
+                                        },
+                                        {
+                                            "id": "b",
+                                            "text": "Report the near miss",
+                                            "isCorrect": True,
+                                            "feedback": "Near misses are free lessons.",
+                                        },
+                                    ],
+                                },
+                            ],
+                        },
+                    },
+                    {
+                        "title": "Round 2: Match the sign",
+                        "minutes": 2,
+                        "xp": 100,
+                        "tags": ["ANSI Z535.2"],
+                        "config": {
+                            "kind": "match_pairs",
+                            "title": "Match each signal word to its color",
+                            "shuffle": True,
+                            "pairs": [
+                                {
+                                    "id": "danger",
+                                    "question": {"id": "danger-q", "label": "DANGER"},
+                                    "answer": {"id": "danger-a", "label": "Red"},
+                                },
+                                {
+                                    "id": "warning",
+                                    "question": {"id": "warning-q", "label": "WARNING"},
+                                    "answer": {"id": "warning-a", "label": "Orange"},
+                                },
+                                {
+                                    "id": "caution",
+                                    "question": {"id": "caution-q", "label": "CAUTION"},
+                                    "answer": {"id": "caution-a", "label": "Yellow"},
+                                },
+                                {
+                                    "id": "notice",
+                                    "question": {"id": "notice-q", "label": "NOTICE"},
+                                    "answer": {"id": "notice-a", "label": "Blue"},
+                                },
+                                {
+                                    "id": "safety",
+                                    "question": {"id": "safety-q", "label": "Safety instructions"},
+                                    "answer": {"id": "safety-a", "label": "Green"},
+                                },
+                            ],
+                        },
+                    },
+                ],
+                "quiz": {
+                    "title": "Round 3: Lightning round",
+                    "pass": 75,
+                    "xp": 60,
+                    "questions": [
+                        _mcq(
+                            "sq1",
+                            "What color is the header on a DANGER sign?",
+                            ["Yellow", "Red", "Blue", "Green"],
+                            1,
+                            "DANGER signs use a red header. [ANSI Z535.2]",
+                        ),
+                        _tf(
+                            "sq2",
+                            "A near miss where nobody was hurt should still be reported.",
+                            True,
+                            "Reporting near misses fixes hazards before someone gets hurt.",
+                        ),
+                        _mcq(
+                            "sq3",
+                            "Exit routes must be kept...",
+                            [
+                                "Clear when the building is busy",
+                                "Free and unobstructed at all times",
+                                "Locked after hours",
+                                "Clear only during drills",
+                            ],
+                            1,
+                            "Exit routes stay free and unobstructed. [29 CFR 1910.37(a)(3)]",
+                        ),
+                        _tf(
+                            "sq4",
+                            "It's OK to clear a conveyor jam while it runs if you're quick.",
+                            False,
+                            "Shut it down and lock it out first. [29 CFR 1910.147]",
                         ),
                     ],
                 },

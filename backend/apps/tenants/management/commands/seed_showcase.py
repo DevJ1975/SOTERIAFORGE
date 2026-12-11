@@ -44,6 +44,8 @@ from apps.accounts.services import generate_pin
 from apps.assessments.grading import grade, parse_questions
 from apps.assessments.models import Quiz, QuizAttempt
 from apps.builder import deck as rules
+from apps.games.models import Game
+from apps.games.validation import card_game_errors
 from apps.gamification import badges
 from apps.gamification.awards import XP_PER_QUIZ_POINT, award_lesson
 from apps.gamification.badges import ensure_default_badges
@@ -278,28 +280,58 @@ class Command(BaseCommand):
             )
             module.order = module_order
             module.save()
-            deck = module_spec["slides"]
-            slides_lesson, _ = Lesson.objects.get_or_create(
-                tenant=tenant,
-                module=module,
-                title=deck["title"],
-                defaults={"content_type": "slides"},
-            )
-            slides_lesson.content_type = "slides"
-            slides_lesson.order = 1
-            slides_lesson.estimated_minutes = deck["minutes"]
-            slides_lesson.xp_reward = deck["xp"]
-            slides_lesson.framework_tags = deck["tags"]
-            slides_lesson.transcript = "\n\n".join(
-                s["title"]
-                + "\n"
-                + "\n".join(b.get("text", "") or "\n".join(b.get("items", [])) for b in s["blocks"])
-                for s in deck["slides"]
-            )
-            slides_lesson.save()
-            publish_deck(
-                tenant, slides_lesson, {"format": rules.format_version(), "slides": deck["slides"]}
-            )
+            order = 0
+            deck = module_spec.get("slides")
+            if deck:
+                order += 1
+                slides_lesson, _ = Lesson.objects.get_or_create(
+                    tenant=tenant,
+                    module=module,
+                    title=deck["title"],
+                    defaults={"content_type": "slides"},
+                )
+                slides_lesson.content_type = "slides"
+                slides_lesson.order = order
+                slides_lesson.estimated_minutes = deck["minutes"]
+                slides_lesson.xp_reward = deck["xp"]
+                slides_lesson.framework_tags = deck["tags"]
+                slides_lesson.transcript = "\n\n".join(
+                    s["title"]
+                    + "\n"
+                    + "\n".join(
+                        b.get("text", "") or "\n".join(b.get("items", [])) for b in s["blocks"]
+                    )
+                    for s in deck["slides"]
+                )
+                slides_lesson.save()
+                publish_deck(
+                    tenant,
+                    slides_lesson,
+                    {"format": rules.format_version(), "slides": deck["slides"]},
+                )
+
+            for game_spec in module_spec.get("games", []):
+                order += 1
+                errors = card_game_errors(game_spec["config"])
+                if errors:
+                    raise CommandError(f"Activity '{game_spec['title']}' is invalid: {errors[0]}")
+                game, _ = Game.objects.get_or_create(tenant=tenant, title=game_spec["title"])
+                game.config = game_spec["config"]
+                game.asset_refs = []
+                game.save()
+                game_lesson, _ = Lesson.objects.get_or_create(
+                    tenant=tenant,
+                    module=module,
+                    title=game_spec["title"],
+                    defaults={"content_type": "game"},
+                )
+                game_lesson.content_type = "game"
+                game_lesson.order = order
+                game_lesson.asset_ref = str(game.pk)
+                game_lesson.estimated_minutes = game_spec["minutes"]
+                game_lesson.xp_reward = game_spec["xp"]
+                game_lesson.framework_tags = game_spec.get("tags", [])
+                game_lesson.save()
 
             quiz_spec = module_spec["quiz"]
             quiz, _ = Quiz.objects.get_or_create(tenant=tenant, title=quiz_spec["title"])
@@ -314,10 +346,10 @@ class Command(BaseCommand):
                 defaults={"content_type": "quiz"},
             )
             quiz_lesson.content_type = "quiz"
-            quiz_lesson.order = 2
+            quiz_lesson.order = order + 1
             quiz_lesson.quiz = quiz
             quiz_lesson.estimated_minutes = 3
-            quiz_lesson.xp_reward = 20
+            quiz_lesson.xp_reward = quiz_spec.get("xp", 20)
             quiz_lesson.save()
         return course
 
@@ -409,7 +441,8 @@ class Command(BaseCommand):
     def _course_history(self, enrollment: Enrollment, spec: dict, course_key: str) -> None:
         lessons = self._lessons(enrollment.course)
         state = spec.get("story", {}).get(course_key, 0)
-        done = len(lessons) if state == "done" else min(int(state), len(lessons))
+        recent = state == "recent"
+        done = len(lessons) if state in ("done", "recent") else min(int(state), len(lessons))
         scores = list(spec.get("quiz", {}).get(course_key, []))
 
         start = enrollment.created_at
@@ -418,15 +451,21 @@ class Command(BaseCommand):
             # Long-serving staff show their latest round, inside the refresher window.
             start = self.now - timedelta(days=min(hired, HISTORY_DAYS)) + timedelta(hours=2)
         latest = self.now - timedelta(hours=20)
+        if recent:
+            # Finished in the last few days: this week's crew leaderboard has movement.
+            start = self.now - timedelta(days=self.rng.randint(2, 6))
         # A finished course took a few days; one in progress runs up to yesterday.
         span = latest - start
         if state == "done":
             span = min(span, timedelta(days=2 + len(lessons) // 2))
+        if recent:
+            span = timedelta(hours=1)
         steps = max(1, done + (1 if scores and done < len(lessons) else 0))
 
         def when(i: int) -> datetime:
             at = start + span * (i + 1) / (steps + 1)
-            at = at.replace(hour=13 + self.rng.randint(0, 4), minute=self.rng.randint(0, 59))
+            if not recent:
+                at = at.replace(hour=13 + self.rng.randint(0, 4), minute=self.rng.randint(0, 59))
             return min(at, latest)
 
         last_at = None
