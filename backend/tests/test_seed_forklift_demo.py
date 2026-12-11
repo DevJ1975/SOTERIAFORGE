@@ -417,3 +417,40 @@ def test_without_the_simulator_no_cabinet_is_registered(lakewood, source):
     out = seed(lakewood, with_cabinet(source))
     assert "Arcade" not in out
     assert not ArcadeGame.objects.exists()
+
+
+def with_headset_version(source: Path, run_for="ray01") -> Path:
+    """Add a VR headset version of Coach Ray 01 that stands in for it."""
+    course = json.loads((source / "course.json").read_text(encoding="utf-8"))
+    lessons_ = course["modules"][0]["lessons"]
+    web = lessons_[0]
+    lessons_.insert(
+        1,
+        {
+            **{k: web[k] for k in ("type", "minutes", "tags", "xp")},
+            "title": "Coach Ray 01 (VR headset)",
+            "run": "ray01",
+            "key": "forklift-vr/ray01",
+            "page": "quest.html",
+            "alternativeFor": run_for,
+        },
+    )
+    (source / "course.json").write_text(json.dumps(course), encoding="utf-8")
+    return source
+
+
+def test_a_headset_version_stands_in_for_its_browser_lesson(lakewood, source):
+    seed(lakewood, with_headset_version(source), "--au-url", AU)
+    vr = Lesson.objects.get(tenant=lakewood, content_key="forklift-vr/ray01")
+    web = Lesson.objects.get(tenant=lakewood, title="Coach Ray 01 · Know your truck")
+    assert vr.external_url == "https://games.example.test/forklift/1.5.5/quest.html?run=ray01"
+    assert vr.alternative_for_id == web.pk
+    assert web.alternative_for_id is None
+    # Running it again changes nothing.
+    seed(lakewood, source, "--au-url", AU)
+    assert Lesson.objects.get(pk=vr.pk).alternative_for_id == web.pk
+
+
+def test_a_headset_version_must_name_a_lesson_it_stands_in_for(lakewood, source):
+    with pytest.raises(CommandError, match="no lesson with run 'nope'"):
+        seed(lakewood, with_headset_version(source, run_for="nope"), "--au-url", AU)

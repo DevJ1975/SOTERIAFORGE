@@ -110,6 +110,14 @@ export const appRoutes: Routes = [
     loadComponent: () => import('./pages/my-team.component').then((m) => m.MyTeamComponent),
   },
   {
+    // Link a VR headset: type the code the Meta Quest app shows (docs/quest-headset.md).
+    path: 'headset',
+    canActivate: [authGuard, tenantGuard],
+    data: { crumbs: crumb('VR headset') },
+    loadComponent: () =>
+      import('./pages/headset/headset-link.component').then((m) => m.HeadsetLinkComponent),
+  },
+  {
     // The Forge Arcade: simulator cabinets, the daily challenge and cross-tenant boards.
     path: 'arcade',
     canActivate: [authGuard, tenantGuard],

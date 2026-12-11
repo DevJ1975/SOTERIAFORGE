@@ -102,6 +102,22 @@ namespace SoteriaForge.Core
         }
 
         /// <summary>
+        /// Start a lesson from a launch URL the game got itself, for a native build with
+        /// no page around it (a VR headset app that asked Forge to launch the lesson,
+        /// docs/quest-headset.md). Any earlier session in this object is left behind.
+        /// </summary>
+        public bool Launch(string url)
+        {
+            if (!Cmi5LaunchParams.TryParse(url, out var launch))
+            {
+                Debug.LogWarning("[Forge] Launch refused: no cmi5 launch parameters in the URL.");
+                return false;
+            }
+            Begin(url, launch);
+            return true;
+        }
+
+        /// <summary>
         /// Start a new attempt in this page with a fresh launch from the course. Refused
         /// unless it is the same content (same page, only the launch parameters differ).
         /// </summary>

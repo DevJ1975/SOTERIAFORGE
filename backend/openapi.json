@@ -929,6 +929,133 @@
                 }
             }
         },
+        "/api/auth/headset/approve": {
+            "post": {
+                "operationId": "auth_headset_approve_create",
+                "description": "The signed-in learner types the code the headset shows.",
+                "tags": [
+                    "auth"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ApproveRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ApproveRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ApproveRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "No response body"
+                    },
+                    "404": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/auth/headset/start": {
+            "post": {
+                "operationId": "auth_headset_start_create",
+                "tags": [
+                    "auth"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/StartRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/StartRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/StartRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {}
+                ],
+                "responses": {
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/StartResponse"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/auth/headset/token": {
+            "post": {
+                "operationId": "auth_headset_token_create",
+                "description": "202 while waiting for the learner, 200 with tokens once, then 400.",
+                "tags": [
+                    "auth"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/TokenRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/TokenRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/TokenRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {}
+                ],
+                "responses": {
+                    "200": {
+                        "description": "No response body"
+                    },
+                    "202": {
+                        "description": "No response body"
+                    },
+                    "400": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
         "/api/auth/login": {
             "post": {
                 "operationId": "auth_login_create",
@@ -7897,6 +8024,35 @@
                 }
             }
         },
+        "/api/standards/headset/lessons": {
+            "get": {
+                "operationId": "standards_headset_lessons_retrieve",
+                "description": "The VR lessons a signed-in headset may start (docs/quest-headset.md).\n\nA headset app is one piece of content (`?app=fire`): its lessons are the Unity lessons\nwhose content key starts with `<app>-vr/`, in published courses the learner is\nenrolled in. The headset launches one with the normal `lessons/<id>/cmi5/launch`\nand plays it as a cmi5 Assignable Unit, so results, the server's replay and the\narcade work exactly as for the browser build.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "app",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "standards"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
         "/api/standards/launches/{launch_id}/commit": {
             "post": {
                 "operationId": "standards_launches_commit_create",
@@ -10262,6 +10418,19 @@
                 "required": [
                     "firstCorrect",
                     "solved"
+                ]
+            },
+            "ApproveRequest": {
+                "type": "object",
+                "properties": {
+                    "userCode": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 20
+                    }
+                },
+                "required": [
+                    "userCode"
                 ]
             },
             "Asset": {
@@ -18841,6 +19010,43 @@
                     "minutes"
                 ]
             },
+            "StartRequest": {
+                "type": "object",
+                "properties": {
+                    "label": {
+                        "type": "string",
+                        "default": "",
+                        "maxLength": 80
+                    }
+                }
+            },
+            "StartResponse": {
+                "type": "object",
+                "properties": {
+                    "deviceCode": {
+                        "type": "string"
+                    },
+                    "userCode": {
+                        "type": "string"
+                    },
+                    "verifyUrl": {
+                        "type": "string"
+                    },
+                    "expiresIn": {
+                        "type": "integer"
+                    },
+                    "interval": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "deviceCode",
+                    "expiresIn",
+                    "interval",
+                    "userCode",
+                    "verifyUrl"
+                ]
+            },
             "StateEnum": {
                 "enum": [
                     "earned",
@@ -19317,6 +19523,19 @@
                     "modules",
                     "name",
                     "status"
+                ]
+            },
+            "TokenRequest": {
+                "type": "object",
+                "properties": {
+                    "deviceCode": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                    }
+                },
+                "required": [
+                    "deviceCode"
                 ]
             },
             "TokenResponse": {

@@ -8,6 +8,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
+import { RouterLink } from '@angular/router';
 import { AuthService } from '@assurance/auth';
 import {
   NotAPicture,
@@ -29,7 +30,7 @@ const PHOTO_ACCEPT = 'image/jpeg,image/png,image/webp,image/gif';
 @Component({
   selector: 'assurance-profile-page',
   standalone: true,
-  imports: [SfIconComponent],
+  imports: [SfIconComponent, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <h1 class="sf-h1">Your profile</h1>
@@ -88,6 +89,15 @@ const PHOTO_ACCEPT = 'image/jpeg,image/png,image/webp,image/gif';
     <p class="pf__status" [class.pf__status--error]="!!error()" role="status" aria-live="polite">
       {{ error() || status() }}
     </p>
+
+    <section class="sf-card pf__group" aria-labelledby="pf-headset">
+      <h2 class="sf-h3" id="pf-headset">VR headset</h2>
+      <p class="pf__hint">
+        Do the fire extinguisher trainer on a Meta Quest. Sign the headset in with the code it
+        shows.
+      </p>
+      <a class="sf-btn sf-btn--ghost sf-btn--sm" routerLink="/headset">Link a headset</a>
+    </section>
 
     @for (group of groups; track group.kind) {
       <section class="sf-card pf__group" [attr.aria-labelledby]="'pf-' + group.kind">
