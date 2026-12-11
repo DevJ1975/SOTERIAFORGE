@@ -1,0 +1,178 @@
+{
+  "id": "forklift.m02",
+  "format": 2,
+  "passScore": 0,
+  "steps": [
+    {
+      "id": "start",
+      "points": 0,
+      "required": true
+    },
+    {
+      "id": "deliver-1",
+      "points": 0,
+      "required": true,
+      "after": [
+        "start"
+      ]
+    },
+    {
+      "id": "deliver-2",
+      "points": 0,
+      "required": true,
+      "after": [
+        "deliver-1"
+      ]
+    },
+    {
+      "id": "deliver-3",
+      "points": 0,
+      "required": true,
+      "after": [
+        "deliver-2"
+      ]
+    },
+    {
+      "id": "shutdown",
+      "points": 0,
+      "required": true,
+      "after": [
+        "deliver-3"
+      ]
+    }
+  ],
+  "deductions": [
+    {
+      "id": "no_horn",
+      "points": 10,
+      "critical": false
+    },
+    {
+      "id": "raised_travel",
+      "points": 10,
+      "critical": false
+    },
+    {
+      "id": "hard_turn_raised",
+      "points": 10,
+      "critical": false
+    },
+    {
+      "id": "speeding",
+      "points": 10,
+      "critical": false
+    },
+    {
+      "id": "lights_off",
+      "points": 10,
+      "critical": false
+    },
+    {
+      "id": "blind_forward",
+      "points": 10,
+      "critical": false
+    },
+    {
+      "id": "rail_square",
+      "points": 10,
+      "critical": false
+    },
+    {
+      "id": "yard_truck_pull_out",
+      "points": 10,
+      "critical": false
+    },
+    {
+      "id": "over_capacity",
+      "points": 10,
+      "critical": false
+    },
+    {
+      "id": "inspection_incomplete",
+      "points": 5,
+      "critical": false
+    },
+    {
+      "id": "tagged_good_truck",
+      "points": 5,
+      "critical": false
+    },
+    {
+      "id": "struck_object",
+      "points": 5,
+      "critical": false
+    },
+    {
+      "id": "seat_belt_off",
+      "points": 10,
+      "critical": false
+    },
+    {
+      "id": "shutdown_missed",
+      "points": 5,
+      "critical": false
+    },
+    {
+      "id": "near_pass_pedestrian",
+      "points": 10,
+      "critical": false
+    },
+    {
+      "id": "trailer_unchecked",
+      "points": 10,
+      "critical": false
+    },
+    {
+      "id": "struck_pedestrian",
+      "points": 0,
+      "critical": true
+    },
+    {
+      "id": "tip_over_turn",
+      "points": 0,
+      "critical": true
+    },
+    {
+      "id": "tip_over_climb",
+      "points": 0,
+      "critical": true
+    },
+    {
+      "id": "known_defect",
+      "points": 0,
+      "critical": true
+    },
+    {
+      "id": "missed_defect",
+      "points": 0,
+      "critical": true
+    },
+    {
+      "id": "red_light_trailer",
+      "points": 0,
+      "critical": true
+    },
+    {
+      "id": "unhooked_trailer",
+      "points": 0,
+      "critical": true
+    },
+    {
+      "id": "dock_edge",
+      "points": 0,
+      "critical": true
+    },
+    {
+      "id": "hit_by_yard_truck",
+      "points": 0,
+      "critical": true
+    },
+    {
+      "id": "time_up",
+      "points": 0,
+      "critical": false
+    }
+  ],
+  "maxDeductions": 3,
+  "minDurationMs": 30000
+}

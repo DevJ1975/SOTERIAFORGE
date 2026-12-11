@@ -178,3 +178,10 @@ def test_a_reviewed_export_ranks_its_cabinets(lakewood, source):
     (source / "forge-course.json").write_text(json.dumps(extra))
     seed(source)
     assert set(ArcadeGame.objects.values_list("ranked", flat=True)) == {True}
+
+
+def test_the_bundled_export_loads_as_seventeen_cabinets(lakewood):
+    """backend/data/forklift_course is the simulator's own export: it must stay loadable."""
+    call_command("seed_forklift_course", tenant="lakewood", au_url=AU, publish=True)
+    assert ArcadeGame.objects.filter(category="equipment").count() == 17
+    assert Lesson.objects.filter(module__course__title__startswith="Forklift Operator").count() > 17
