@@ -77,6 +77,26 @@ namespace SoteriaForge.EditorTools
             }
         }
 
+        /// <summary>
+        /// BuildPipeline.BuildPlayer with the VERSION file stepped aside: the WebGL C++ compiler runs in the
+        /// project folder and, on macOS (file names ignore case), resolves #include &lt;version&gt; to it.
+        /// The forklift sim's BuildTools does the same.
+        /// </summary>
+        private static UnityEditor.Build.Reporting.BuildReport Build(BuildPlayerOptions options)
+        {
+            const string hold = "VERSION.build-hold";
+            var moved = false;
+            if (File.Exists("VERSION") && !File.Exists(hold)) { File.Move("VERSION", hold); moved = true; }
+            try
+            {
+                return BuildPipeline.BuildPlayer(options);
+            }
+            finally
+            {
+                if (moved) File.Move(hold, "VERSION");
+            }
+        }
+
         /// <summary>A small version label in the corner of a scene (added once).</summary>
         private static void EnsureVersionLabel(string scenePath)
         {
@@ -94,7 +114,7 @@ namespace SoteriaForge.EditorTools
             StampVersion("lockout-drill");
             // Hosts that cannot send Content-Encoding headers still load the build.
             PlayerSettings.WebGL.decompressionFallback = true;
-            var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+            var report = Build(new BuildPlayerOptions
             {
                 scenes = new[] { DrillScene },
                 locationPathName = "Builds/WebGL",
@@ -137,7 +157,7 @@ namespace SoteriaForge.EditorTools
             StampVersion("forge-player");
             PlayerSettings.WebGL.decompressionFallback = true;
             PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Brotli;
-            var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+            var report = Build(new BuildPlayerOptions
             {
                 scenes = new[] { PlayerScene },
                 locationPathName = "Builds/WebGL-Player",

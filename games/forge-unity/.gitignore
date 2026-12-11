@@ -31,3 +31,4 @@ test-results*.xml
 # Written by ForgeBuild.StampVersion on every build (docs/versioning.md)
 /Assets/Resources/forge-build.txt*
 /Assets/Resources/forge-app.txt*
+/VERSION.build-hold

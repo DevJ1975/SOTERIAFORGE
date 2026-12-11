@@ -56,9 +56,14 @@ Changing a lesson's content does not need a new build, and a new build does not 
    a trainer understands.
 4. Commit both together: `git commit -m "fire-trainer 1.4.1: <what changed>"`.
 5. Build as usual (each build stamps the version and build number itself):
+
    - Forklift sim: Unity menu, or `-executeMethod BuildTools.BuildForgeWebGL` (WarehouseBuilder reads `VERSION`).
    - Fire trainer: `-executeMethod BuildTools.BuildWebGL` (web) or PassTrainer > Quest > 2. Build (Quest).
    - forge-unity: `-executeMethod SoteriaForge.EditorTools.ForgeBuild.BuildWebGL` / `BuildPlayerWebGL`.
+
+   Each build script moves `VERSION` aside while Unity compiles (macOS matches it to the C++ `<version>`
+   header) and puts it back after; if a build crashes, rename `VERSION.build-hold` back to `VERSION`.
+
 6. Check the version on the title screen of the new build before publishing it.
 7. Publish the build, then tag the commit: `git tag fire-trainer-v1.4.1 && git push origin fire-trainer-v1.4.1`.
 8. Changed Soteria Forge Core itself? Bump `package.json` **and** `ForgeVersion.CoreVersion`, add an entry to
