@@ -23,6 +23,7 @@ are about the platform, not the demo story.
 
 from __future__ import annotations
 
+import logging
 import random
 from datetime import UTC
 
@@ -40,6 +41,8 @@ from apps.learning.models import Course, PublishStatus
 from . import rls, showcase
 from .models import DEMO_PLAN, DemoBaseline, Tenant
 from .modules import default_modules
+
+log = logging.getLogger(__name__)
 
 # What people did, child tables first. Deleted for the demo tenant on every reset.
 ACTIVITY_MODELS = [
@@ -184,7 +187,11 @@ def _clear_activity(tenant: Tenant) -> int:
             with transaction.atomic():
                 deleted, _ = model.objects.filter(tenant=tenant).delete()
         except (ProtectedError, IntegrityError) as exc:
-            raise ValidationError(f"Couldn't clear {label} for the demo: {exc}") from exc
+            log.exception("Demo reset couldn't clear %s for %s", label, tenant.pk)
+            raise ValidationError(
+                "The reset couldn't clear some demo records; nothing was changed. "
+                "The server log has the detail."
+            ) from exc
         cleared += deleted
     return cleared
 
