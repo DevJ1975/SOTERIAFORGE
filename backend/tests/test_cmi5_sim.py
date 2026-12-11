@@ -12,6 +12,7 @@ import pytest
 
 from apps.audit.models import AuditEntry
 from apps.games import sim
+from apps.gamification.models import XpEvent
 from apps.learning.models import LessonProgress
 from apps.standards.cmi5 import COMPLETED, FAILED, INITIALIZED, PASSED
 from apps.standards.models import AuSession, AuStatement, Scenario
@@ -106,6 +107,9 @@ def test_a_replayed_pass_completes_the_lesson_with_the_servers_score(sim_lesson)
     session = as_("learner").get(f"/api/standards/cmi5/sessions/{launched['id']}").data
     assert (session["success"], session["score"]) == (True, 80)
     assert session["completion"]["firstCompletion"] is True
+    # 80 reaches the 70 milestone: its XP is paid once and shown with the completion.
+    assert session["completion"]["milestoneXp"] == 10
+    assert XpEvent.objects.filter(source="game_milestone").count() == 1
     outcome = AuSession.objects.get(pk=launched["id"]).outcome
     assert outcome["violations"][0]["step"] == "shutdown"
     replay = AuStatement.objects.get(verb=PASSED).payload["result"]["extensions"][REPLAY]
@@ -122,6 +126,7 @@ def test_a_tampered_score_is_discarded_and_audited(sim_lesson):
     assert completed(sim_lesson) is None
     session = as_("learner").get(f"/api/standards/cmi5/sessions/{launched['id']}").data
     assert (session["success"], session["score"], session["completion"]) == (False, 60, None)
+    assert not XpEvent.objects.filter(source="game_milestone").exists()
     # The stored statement says what happened, not what was claimed.
     stored = AuStatement.objects.get(statement_id=forged["id"])
     assert stored.verb == FAILED and stored.payload["verb"]["id"] == FAILED

@@ -197,6 +197,16 @@ class CompleteSerializer(serializers.Serializer):
     score = serializers.IntegerField(min_value=0, max_value=100, required=False)
 
 
+class SeatTimeSerializer(serializers.Serializer):
+    """A player heartbeat: seconds the lesson was open and in view since the last one."""
+
+    seconds = serializers.IntegerField(min_value=1, max_value=600)
+
+
+class SeatTimeResultSerializer(serializers.Serializer):
+    secondsSpent = serializers.IntegerField()
+
+
 class RuntimeSerializer(serializers.Serializer):
     """SCORM/cmi5 runtime state for one lesson (bookmark, suspend data, ...)."""
 
