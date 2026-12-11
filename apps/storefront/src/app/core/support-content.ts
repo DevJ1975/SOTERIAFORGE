@@ -1,4 +1,5 @@
-/** Content for the public Support page. Keep answers true to the product. */
+/** Content for the public Help and FAQ page. Keep answers true to the product.
+ * Support requests are tickets inside the learner portal (apps/support), not a form here. */
 
 export const SUPPORT_EMAIL = 'support@soteriaforge.online';
 
@@ -111,19 +112,7 @@ export const SUPPORT_FAQ: readonly Faq[] = [
     a: 'Book a live demo. After the demo your team gets a free 90-day trial with full access and setup help.',
   },
   {
-    q: 'How fast will support reply?',
-    a: 'We answer support requests within one business day, usually sooner. For anything urgent on the floor, include your company name and a phone number.',
+    q: 'How do I get help from support?',
+    a: 'Sign in to your company’s Forge site and open Support in the menu. Start a ticket there: it gets a number that begins with your company’s Tenant ID, and every reply stays on the ticket. Can’t sign in? Ask your supervisor or training admin, or email support with your Tenant ID.',
   },
 ];
-
-export const SUPPORT_TOPICS = [
-  'Signing in',
-  'A lesson or the simulator',
-  'iPhone or iPad app',
-  'Live class or Zoom',
-  'Reports or certificates',
-  'Billing or my plan',
-  'Something else',
-] as const;
-
-export const SUPPORT_ROLES = ['Learner', 'Supervisor or instructor', 'Training admin'] as const;

@@ -127,6 +127,27 @@ export const appRoutes: Routes = [
       import('./pages/training-matrix.component').then((m) => m.TrainingMatrixComponent),
   },
   {
+    // Support tickets from learners (apps/support): inbox, how-to guide, one ticket.
+    path: 'support',
+    canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin')],
+    loadComponent: () =>
+      import('./pages/support/support-lib.pages').then((m) => m.SupportInboxComponent),
+  },
+  {
+    path: 'support/guide',
+    canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin')],
+    data: { audience: 'staff', backLabel: 'Support tickets' },
+    loadComponent: () =>
+      import('./pages/support/support-lib.pages').then((m) => m.SupportGuideComponent),
+  },
+  {
+    path: 'support/:number',
+    canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin')],
+    data: { backLabel: 'Support tickets' },
+    loadComponent: () =>
+      import('./pages/support/support-lib.pages').then((m) => m.SupportThreadComponent),
+  },
+  {
     path: 'audit',
     component: AuditLogComponent,
     canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin')],

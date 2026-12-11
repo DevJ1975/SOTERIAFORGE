@@ -75,6 +75,11 @@ export class SuperadminDashboardComponent {
       link: '/analytics',
     },
     {
+      title: 'Support tickets',
+      description: 'Learner tickets from every organization: answer them and track each to done.',
+      link: '/support',
+    },
+    {
       title: 'Audit log',
       description: 'Every tenant and platform event, with CSV export for evidence requests.',
       link: '/audit',
