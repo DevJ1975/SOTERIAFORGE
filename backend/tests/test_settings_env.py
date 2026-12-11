@@ -34,6 +34,7 @@ CLEARED = {
     "DB_APP_USER",
     "DB_APP_PASSWORD",
     "DB_USE_OWNER",
+    "DB_CONN_MAX_AGE",
     "FORGE_PUBLIC_URL",
     "FORGE_ROOT_DOMAIN",
     "FORGE_ADMIN_ROOT_DOMAIN",
@@ -62,6 +63,8 @@ print(json.dumps({
     "ALLOWED_HOSTS": s.ALLOWED_HOSTS,
     "DB": {k: db.get(k) for k in ("HOST", "PORT", "NAME", "USER", "PASSWORD")},
     "DB_OPTIONS": db.get("OPTIONS", {}),
+    "CONN_MAX_AGE": db.get("CONN_MAX_AGE"),
+    "CONN_HEALTH_CHECKS": db.get("CONN_HEALTH_CHECKS"),
     "PUBLIC_URL": s.PUBLIC_URL,
     "MCP_RESOURCE_URL": s.MCP_RESOURCE_URL,
     "CORS_REGEXES": s.CORS_ALLOWED_ORIGIN_REGEXES,
@@ -106,6 +109,20 @@ def load(env: dict[str, str]) -> dict:
 
 def matches(regexes: list[str], origin: str) -> bool:
     return any(re.match(r, origin) for r in regexes)
+
+
+def test_connections_close_after_each_request_by_default():
+    # Under ASGI each sync view runs in a fresh thread; a persistent connection would
+    # stay open in that thread and exhaust Postgres (VPS outage 2026-12-11).
+    loaded = load(PRODUCTION)
+    assert loaded["CONN_MAX_AGE"] == 0
+    assert loaded["CONN_HEALTH_CHECKS"] is False
+
+
+def test_persistent_connections_only_when_asked():
+    loaded = load({**PRODUCTION, "DB_CONN_MAX_AGE": "60"})
+    assert loaded["CONN_MAX_AGE"] == 60
+    assert loaded["CONN_HEALTH_CHECKS"] is True
 
 
 def test_secret_key_is_required_with_debug_off():
