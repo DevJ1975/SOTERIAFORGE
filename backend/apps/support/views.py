@@ -161,7 +161,7 @@ class MyTicketsView(APIView):
     def get_throttles(self):
         return [TicketThrottle()] if self.request.method == "POST" else []
 
-    @extend_schema(responses=OpenApiTypes.OBJECT)
+    @extend_schema(operation_id="support_tickets_list", responses=OpenApiTypes.OBJECT)
     def get(self, request):
         tickets = (
             Ticket.objects.filter(requester=request.user)

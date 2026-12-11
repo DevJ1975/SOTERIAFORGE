@@ -8079,7 +8079,7 @@
         },
         "/api/support/tickets": {
             "get": {
-                "operationId": "support_tickets_retrieve",
+                "operationId": "support_tickets_list",
                 "tags": [
                     "support"
                 ],
@@ -8149,7 +8149,7 @@
         },
         "/api/support/tickets/{number}": {
             "get": {
-                "operationId": "support_tickets_retrieve_2",
+                "operationId": "support_tickets_retrieve",
                 "description": "One ticket with its conversation. Opening it marks staff replies as read.",
                 "parameters": [
                     {
