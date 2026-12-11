@@ -53,6 +53,7 @@ Never edit `games/*.game.json` or `games/manifest.json`; `build_games.py` regene
    and exam answer. Record the reviewer in the file's `review` block (`status`, `reviewer`,
    `credential`, `reviewedOn`).
 5. Record Ray's lines with the language's Ray voice (ElevenLabs, `language_code` set).
+   Mexican Spanish Ray = "Kadavi" (voice id `7DjUUzW7cLU7MpcphGek`, model `eleven_v4`), chosen by Jay 2026-12-11.
 6. Load it, after the English course is loaded:
 
    ```
