@@ -6,8 +6,8 @@
   "minDurationMs": 5600,
   "game": {
     "template": "hazard_hunt",
-    "reasons": ["cord", "puddle", "jack", "wrap"],
-    "tags": 5,
+    "reasons": ["cord", "puddle", "jack", "wrap", "extinguisher"],
+    "tags": 6,
     "spots": [
       {
         "id": "cord",
@@ -26,7 +26,8 @@
         "reason": "wrap"
       },
       {
-        "id": "extinguisher"
+        "id": "extinguisher",
+        "reason": "extinguisher"
       },
       {
         "id": "post"

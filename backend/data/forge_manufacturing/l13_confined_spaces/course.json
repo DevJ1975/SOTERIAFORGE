@@ -396,7 +396,7 @@
             "type": "bullets",
             "id": "c1-b",
             "items": [
-              "About 6 in 10 deaths: would-be rescuers.",
+              "About 6 in 10 deaths: would-be rescuers (NIOSH).",
               "If it dropped them, it will drop you.",
               "Don't go in.",
               "Call rescue.",
@@ -511,7 +511,7 @@
             "x": 9,
             "y": 16,
             "defect": false,
-            "finding": "A posted sign marks the space. Posted means stay out unless you're trained, authorized and on a permit. Keep it."
+            "finding": "Right. The space is posted: danger, permit-required confined space, do not enter. The sign does its job. The problem is the worker who went past it. [1910.146(c)(2)]"
           },
           {
             "id": "generator",
@@ -542,8 +542,8 @@
             "label": "Yellow gas meter",
             "x": 94,
             "y": 54,
-            "defect": false,
-            "finding": "A multi-gas meter. The right tool for testing the air from outside before anyone goes in. Fine, as long as someone uses it."
+            "defect": true,
+            "finding": "The meter is sitting in its case while a worker already has his head inside. A meter only protects you if the air is tested from outside, before anyone leans in. Testing comes first."
           }
         ]
       }

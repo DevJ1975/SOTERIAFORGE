@@ -27,13 +27,7 @@ HERE = Path(__file__).resolve().parent
 
 # Games whose answer keys the CSP content review (2026-12-11) flagged as MUST FIX.
 # They are built so the library is complete, but marked held until the fix lands.
-HELD = {
-    ("l02_walking_surfaces", "hunt"): "Picture shows a boxed-in extinguisher the key calls fine.",
-    ("l12_hazmat_dust", "hunt"): "Sparking grinder has no spot; unrated shop vac is keyed fine.",
-    ("l13_confined_spaces", "hunt"): "Blank sign and unused gas meter are keyed fine.",
-    ("l05_ppe", "pick"): "Pair 'under an overhead crane -> hard hat' needs rewording.",
-    ("l07_loto", "breakout"): "Verify step overclaims zero energy (add gauges, voltage test).",
-}
+HELD: dict[tuple[str, str], str] = {}
 
 # Items that fail the run when answered wrong: (lesson, game) -> ids.
 CRITICAL: dict[tuple[str, str], set[str]] = {

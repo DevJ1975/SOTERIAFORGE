@@ -1973,7 +1973,8 @@
             "cord",
             "puddle",
             "jack",
-            "wrap"
+            "wrap",
+            "extinguisher"
           ],
           "spots": [
             {
@@ -1993,7 +1994,8 @@
               "reason": "wrap"
             },
             {
-              "id": "extinguisher"
+              "id": "extinguisher",
+              "reason": "extinguisher"
             },
             {
               "id": "post"
@@ -2002,7 +2004,7 @@
               "id": "lines"
             }
           ],
-          "tags": 5,
+          "tags": 6,
           "template": "hazard_hunt"
         },
         "id": "l02_walking_surfaces.hunt",
@@ -2026,6 +2028,10 @@
         {
           "step": "tag:wrap:wrap",
           "t": 6000
+        },
+        {
+          "step": "tag:extinguisher:extinguisher",
+          "t": 7500
         }
       ],
       "name": "l02_walking_surfaces.hunt seed 1",
@@ -2060,6 +2066,7 @@
             "verdict": "correct"
           },
           {
+            "chose": "extinguisher",
             "critical": false,
             "id": "extinguisher",
             "verdict": "correct"
@@ -2099,7 +2106,8 @@
             "cord",
             "puddle",
             "jack",
-            "wrap"
+            "wrap",
+            "extinguisher"
           ],
           "spots": [
             {
@@ -2119,7 +2127,8 @@
               "reason": "wrap"
             },
             {
-              "id": "extinguisher"
+              "id": "extinguisher",
+              "reason": "extinguisher"
             },
             {
               "id": "post"
@@ -2128,7 +2137,7 @@
               "id": "lines"
             }
           ],
-          "tags": 5,
+          "tags": 6,
           "template": "hazard_hunt"
         },
         "id": "l02_walking_surfaces.hunt",
@@ -2150,13 +2159,17 @@
           "t": 2100
         },
         {
-          "step": "tag:extinguisher:cord",
+          "step": "tag:extinguisher:extinguisher",
           "t": 2800
+        },
+        {
+          "step": "tag:post:cord",
+          "t": 3500
         }
       ],
       "name": "l02_walking_surfaces.hunt seed 1 messy",
       "outcome": {
-        "arcadePoints": 380,
+        "arcadePoints": 500,
         "critical": null,
         "faultId": null,
         "hats": 0,
@@ -2185,15 +2198,16 @@
             "verdict": "partial"
           },
           {
-            "chose": "cord",
+            "chose": "extinguisher",
             "critical": false,
             "id": "extinguisher",
-            "verdict": "wrong"
+            "verdict": "correct"
           },
           {
+            "chose": "cord",
             "critical": false,
             "id": "post",
-            "verdict": "correct"
+            "verdict": "wrong"
           },
           {
             "critical": false,
@@ -2204,7 +2218,7 @@
         "missedRequired": [],
         "mistakes": 1,
         "passed": false,
-        "score": 38,
+        "score": 50,
         "timeBonus": 0,
         "tooFast": true
       },
@@ -2225,7 +2239,8 @@
             "cord",
             "puddle",
             "jack",
-            "wrap"
+            "wrap",
+            "extinguisher"
           ],
           "spots": [
             {
@@ -2245,7 +2260,8 @@
               "reason": "wrap"
             },
             {
-              "id": "extinguisher"
+              "id": "extinguisher",
+              "reason": "extinguisher"
             },
             {
               "id": "post"
@@ -2254,7 +2270,7 @@
               "id": "lines"
             }
           ],
-          "tags": 5,
+          "tags": 6,
           "template": "hazard_hunt"
         },
         "id": "l02_walking_surfaces.hunt",
@@ -2278,6 +2294,10 @@
         {
           "step": "tag:wrap:wrap",
           "t": 6000
+        },
+        {
+          "step": "tag:extinguisher:extinguisher",
+          "t": 7500
         }
       ],
       "name": "l02_walking_surfaces.hunt seed 42",
@@ -2312,6 +2332,7 @@
             "verdict": "correct"
           },
           {
+            "chose": "extinguisher",
             "critical": false,
             "id": "extinguisher",
             "verdict": "correct"
@@ -2351,7 +2372,8 @@
             "cord",
             "puddle",
             "jack",
-            "wrap"
+            "wrap",
+            "extinguisher"
           ],
           "spots": [
             {
@@ -2371,7 +2393,8 @@
               "reason": "wrap"
             },
             {
-              "id": "extinguisher"
+              "id": "extinguisher",
+              "reason": "extinguisher"
             },
             {
               "id": "post"
@@ -2380,7 +2403,7 @@
               "id": "lines"
             }
           ],
-          "tags": 5,
+          "tags": 6,
           "template": "hazard_hunt"
         },
         "id": "l02_walking_surfaces.hunt",
@@ -2402,13 +2425,17 @@
           "t": 2100
         },
         {
-          "step": "tag:extinguisher:cord",
+          "step": "tag:extinguisher:extinguisher",
           "t": 2800
+        },
+        {
+          "step": "tag:post:cord",
+          "t": 3500
         }
       ],
       "name": "l02_walking_surfaces.hunt seed 42 messy",
       "outcome": {
-        "arcadePoints": 380,
+        "arcadePoints": 500,
         "critical": null,
         "faultId": null,
         "hats": 0,
@@ -2437,15 +2464,16 @@
             "verdict": "partial"
           },
           {
-            "chose": "cord",
+            "chose": "extinguisher",
             "critical": false,
             "id": "extinguisher",
-            "verdict": "wrong"
+            "verdict": "correct"
           },
           {
+            "chose": "cord",
             "critical": false,
             "id": "post",
-            "verdict": "correct"
+            "verdict": "wrong"
           },
           {
             "critical": false,
@@ -2456,7 +2484,7 @@
         "missedRequired": [],
         "mistakes": 1,
         "passed": false,
-        "score": 38,
+        "score": 50,
         "timeBonus": 0,
         "tooFast": true
       },
@@ -2477,7 +2505,8 @@
             "cord",
             "puddle",
             "jack",
-            "wrap"
+            "wrap",
+            "extinguisher"
           ],
           "spots": [
             {
@@ -2497,7 +2526,8 @@
               "reason": "wrap"
             },
             {
-              "id": "extinguisher"
+              "id": "extinguisher",
+              "reason": "extinguisher"
             },
             {
               "id": "post"
@@ -2506,7 +2536,7 @@
               "id": "lines"
             }
           ],
-          "tags": 5,
+          "tags": 6,
           "template": "hazard_hunt"
         },
         "id": "l02_walking_surfaces.hunt",
@@ -2530,6 +2560,10 @@
         {
           "step": "tag:wrap:wrap",
           "t": 6000
+        },
+        {
+          "step": "tag:extinguisher:extinguisher",
+          "t": 7500
         }
       ],
       "name": "l02_walking_surfaces.hunt seed 7777",
@@ -2564,6 +2598,7 @@
             "verdict": "correct"
           },
           {
+            "chose": "extinguisher",
             "critical": false,
             "id": "extinguisher",
             "verdict": "correct"
@@ -2603,7 +2638,8 @@
             "cord",
             "puddle",
             "jack",
-            "wrap"
+            "wrap",
+            "extinguisher"
           ],
           "spots": [
             {
@@ -2623,7 +2659,8 @@
               "reason": "wrap"
             },
             {
-              "id": "extinguisher"
+              "id": "extinguisher",
+              "reason": "extinguisher"
             },
             {
               "id": "post"
@@ -2632,7 +2669,7 @@
               "id": "lines"
             }
           ],
-          "tags": 5,
+          "tags": 6,
           "template": "hazard_hunt"
         },
         "id": "l02_walking_surfaces.hunt",
@@ -2654,13 +2691,17 @@
           "t": 2100
         },
         {
-          "step": "tag:extinguisher:cord",
+          "step": "tag:extinguisher:extinguisher",
           "t": 2800
+        },
+        {
+          "step": "tag:post:cord",
+          "t": 3500
         }
       ],
       "name": "l02_walking_surfaces.hunt seed 7777 messy",
       "outcome": {
-        "arcadePoints": 380,
+        "arcadePoints": 500,
         "critical": null,
         "faultId": null,
         "hats": 0,
@@ -2689,15 +2730,16 @@
             "verdict": "partial"
           },
           {
-            "chose": "cord",
+            "chose": "extinguisher",
             "critical": false,
             "id": "extinguisher",
-            "verdict": "wrong"
+            "verdict": "correct"
           },
           {
+            "chose": "cord",
             "critical": false,
             "id": "post",
-            "verdict": "correct"
+            "verdict": "wrong"
           },
           {
             "critical": false,
@@ -2708,7 +2750,7 @@
         "missedRequired": [],
         "mistakes": 1,
         "passed": false,
-        "score": 38,
+        "score": 50,
         "timeBonus": 0,
         "tooFast": true
       },
@@ -10545,7 +10587,8 @@
           "reasons": [
             "glasses",
             "face",
-            "plugs"
+            "plugs",
+            "gloves"
           ],
           "spots": [
             {
@@ -10564,15 +10607,19 @@
               "id": "vest"
             },
             {
+              "id": "gloves",
+              "reason": "gloves"
+            },
+            {
               "id": "boots"
             }
           ],
-          "tags": 4,
+          "tags": 5,
           "template": "hazard_hunt"
         },
         "id": "l05_ppe.hunt",
-        "minDurationMs": 4000,
-        "parTimeMs": 75000,
+        "minDurationMs": 4800,
+        "parTimeMs": 90000,
         "passScore": 80
       },
       "log": [
@@ -10587,6 +10634,10 @@
         {
           "step": "tag:plugs:plugs",
           "t": 4500
+        },
+        {
+          "step": "tag:gloves:gloves",
+          "t": 6000
         }
       ],
       "name": "l05_ppe.hunt seed 1",
@@ -10620,6 +10671,12 @@
             "verdict": "correct"
           },
           {
+            "chose": "gloves",
+            "critical": false,
+            "id": "gloves",
+            "verdict": "correct"
+          },
+          {
             "critical": false,
             "id": "boots",
             "verdict": "correct"
@@ -10648,7 +10705,8 @@
           "reasons": [
             "glasses",
             "face",
-            "plugs"
+            "plugs",
+            "gloves"
           ],
           "spots": [
             {
@@ -10667,15 +10725,19 @@
               "id": "vest"
             },
             {
+              "id": "gloves",
+              "reason": "gloves"
+            },
+            {
               "id": "boots"
             }
           ],
-          "tags": 4,
+          "tags": 5,
           "template": "hazard_hunt"
         },
         "id": "l05_ppe.hunt",
-        "minDurationMs": 4000,
-        "parTimeMs": 75000,
+        "minDurationMs": 4800,
+        "parTimeMs": 90000,
         "passScore": 80
       },
       "log": [
@@ -10688,13 +10750,17 @@
           "t": 1400
         },
         {
-          "step": "tag:vest:glasses",
+          "step": "tag:gloves:glasses",
           "t": 2100
+        },
+        {
+          "step": "tag:vest:glasses",
+          "t": 2800
         }
       ],
       "name": "l05_ppe.hunt seed 1 messy",
       "outcome": {
-        "arcadePoints": 330,
+        "arcadePoints": 380,
         "critical": null,
         "faultId": null,
         "hats": 0,
@@ -10723,6 +10789,12 @@
             "verdict": "wrong"
           },
           {
+            "chose": "glasses",
+            "critical": false,
+            "id": "gloves",
+            "verdict": "partial"
+          },
+          {
             "critical": false,
             "id": "boots",
             "verdict": "correct"
@@ -10731,7 +10803,7 @@
         "missedRequired": [],
         "mistakes": 1,
         "passed": false,
-        "score": 33,
+        "score": 38,
         "timeBonus": 0,
         "tooFast": true
       },
@@ -10751,7 +10823,8 @@
           "reasons": [
             "glasses",
             "face",
-            "plugs"
+            "plugs",
+            "gloves"
           ],
           "spots": [
             {
@@ -10770,15 +10843,19 @@
               "id": "vest"
             },
             {
+              "id": "gloves",
+              "reason": "gloves"
+            },
+            {
               "id": "boots"
             }
           ],
-          "tags": 4,
+          "tags": 5,
           "template": "hazard_hunt"
         },
         "id": "l05_ppe.hunt",
-        "minDurationMs": 4000,
-        "parTimeMs": 75000,
+        "minDurationMs": 4800,
+        "parTimeMs": 90000,
         "passScore": 80
       },
       "log": [
@@ -10793,6 +10870,10 @@
         {
           "step": "tag:plugs:plugs",
           "t": 4500
+        },
+        {
+          "step": "tag:gloves:gloves",
+          "t": 6000
         }
       ],
       "name": "l05_ppe.hunt seed 42",
@@ -10826,6 +10907,12 @@
             "verdict": "correct"
           },
           {
+            "chose": "gloves",
+            "critical": false,
+            "id": "gloves",
+            "verdict": "correct"
+          },
+          {
             "critical": false,
             "id": "boots",
             "verdict": "correct"
@@ -10854,7 +10941,8 @@
           "reasons": [
             "glasses",
             "face",
-            "plugs"
+            "plugs",
+            "gloves"
           ],
           "spots": [
             {
@@ -10873,15 +10961,19 @@
               "id": "vest"
             },
             {
+              "id": "gloves",
+              "reason": "gloves"
+            },
+            {
               "id": "boots"
             }
           ],
-          "tags": 4,
+          "tags": 5,
           "template": "hazard_hunt"
         },
         "id": "l05_ppe.hunt",
-        "minDurationMs": 4000,
-        "parTimeMs": 75000,
+        "minDurationMs": 4800,
+        "parTimeMs": 90000,
         "passScore": 80
       },
       "log": [
@@ -10894,13 +10986,17 @@
           "t": 1400
         },
         {
-          "step": "tag:vest:glasses",
+          "step": "tag:gloves:glasses",
           "t": 2100
+        },
+        {
+          "step": "tag:vest:glasses",
+          "t": 2800
         }
       ],
       "name": "l05_ppe.hunt seed 42 messy",
       "outcome": {
-        "arcadePoints": 330,
+        "arcadePoints": 380,
         "critical": null,
         "faultId": null,
         "hats": 0,
@@ -10929,6 +11025,12 @@
             "verdict": "wrong"
           },
           {
+            "chose": "glasses",
+            "critical": false,
+            "id": "gloves",
+            "verdict": "partial"
+          },
+          {
             "critical": false,
             "id": "boots",
             "verdict": "correct"
@@ -10937,7 +11039,7 @@
         "missedRequired": [],
         "mistakes": 1,
         "passed": false,
-        "score": 33,
+        "score": 38,
         "timeBonus": 0,
         "tooFast": true
       },
@@ -10957,7 +11059,8 @@
           "reasons": [
             "glasses",
             "face",
-            "plugs"
+            "plugs",
+            "gloves"
           ],
           "spots": [
             {
@@ -10976,15 +11079,19 @@
               "id": "vest"
             },
             {
+              "id": "gloves",
+              "reason": "gloves"
+            },
+            {
               "id": "boots"
             }
           ],
-          "tags": 4,
+          "tags": 5,
           "template": "hazard_hunt"
         },
         "id": "l05_ppe.hunt",
-        "minDurationMs": 4000,
-        "parTimeMs": 75000,
+        "minDurationMs": 4800,
+        "parTimeMs": 90000,
         "passScore": 80
       },
       "log": [
@@ -10999,6 +11106,10 @@
         {
           "step": "tag:plugs:plugs",
           "t": 4500
+        },
+        {
+          "step": "tag:gloves:gloves",
+          "t": 6000
         }
       ],
       "name": "l05_ppe.hunt seed 7777",
@@ -11032,6 +11143,12 @@
             "verdict": "correct"
           },
           {
+            "chose": "gloves",
+            "critical": false,
+            "id": "gloves",
+            "verdict": "correct"
+          },
+          {
             "critical": false,
             "id": "boots",
             "verdict": "correct"
@@ -11060,7 +11177,8 @@
           "reasons": [
             "glasses",
             "face",
-            "plugs"
+            "plugs",
+            "gloves"
           ],
           "spots": [
             {
@@ -11079,15 +11197,19 @@
               "id": "vest"
             },
             {
+              "id": "gloves",
+              "reason": "gloves"
+            },
+            {
               "id": "boots"
             }
           ],
-          "tags": 4,
+          "tags": 5,
           "template": "hazard_hunt"
         },
         "id": "l05_ppe.hunt",
-        "minDurationMs": 4000,
-        "parTimeMs": 75000,
+        "minDurationMs": 4800,
+        "parTimeMs": 90000,
         "passScore": 80
       },
       "log": [
@@ -11100,13 +11222,17 @@
           "t": 1400
         },
         {
-          "step": "tag:vest:glasses",
+          "step": "tag:gloves:glasses",
           "t": 2100
+        },
+        {
+          "step": "tag:vest:glasses",
+          "t": 2800
         }
       ],
       "name": "l05_ppe.hunt seed 7777 messy",
       "outcome": {
-        "arcadePoints": 330,
+        "arcadePoints": 380,
         "critical": null,
         "faultId": null,
         "hats": 0,
@@ -11135,6 +11261,12 @@
             "verdict": "wrong"
           },
           {
+            "chose": "glasses",
+            "critical": false,
+            "id": "gloves",
+            "verdict": "partial"
+          },
+          {
             "critical": false,
             "id": "boots",
             "verdict": "correct"
@@ -11143,7 +11275,7 @@
         "missedRequired": [],
         "mistakes": 1,
         "passed": false,
-        "score": 33,
+        "score": 38,
         "timeBonus": 0,
         "tooFast": true
       },
@@ -31721,7 +31853,9 @@
             "airgun",
             "beam",
             "floor",
-            "gascan"
+            "gascan",
+            "grinder",
+            "vacuum"
           ],
           "spots": [
             {
@@ -31741,18 +31875,23 @@
               "reason": "gascan"
             },
             {
-              "id": "vacuum"
+              "id": "grinder",
+              "reason": "grinder"
+            },
+            {
+              "id": "vacuum",
+              "reason": "vacuum"
             },
             {
               "id": "cabinet"
             }
           ],
-          "tags": 5,
+          "tags": 7,
           "template": "hazard_hunt"
         },
         "id": "l12_hazmat_dust.hunt",
-        "minDurationMs": 4800,
-        "parTimeMs": 90000,
+        "minDurationMs": 5600,
+        "parTimeMs": 105000,
         "passScore": 80
       },
       "log": [
@@ -31771,6 +31910,14 @@
         {
           "step": "tag:gascan:gascan",
           "t": 6000
+        },
+        {
+          "step": "tag:grinder:grinder",
+          "t": 7500
+        },
+        {
+          "step": "tag:vacuum:vacuum",
+          "t": 9000
         }
       ],
       "name": "l12_hazmat_dust.hunt seed 1",
@@ -31805,6 +31952,13 @@
             "verdict": "correct"
           },
           {
+            "chose": "grinder",
+            "critical": false,
+            "id": "grinder",
+            "verdict": "correct"
+          },
+          {
+            "chose": "vacuum",
             "critical": false,
             "id": "vacuum",
             "verdict": "correct"
@@ -31839,7 +31993,9 @@
             "airgun",
             "beam",
             "floor",
-            "gascan"
+            "gascan",
+            "grinder",
+            "vacuum"
           ],
           "spots": [
             {
@@ -31859,18 +32015,23 @@
               "reason": "gascan"
             },
             {
-              "id": "vacuum"
+              "id": "grinder",
+              "reason": "grinder"
+            },
+            {
+              "id": "vacuum",
+              "reason": "vacuum"
             },
             {
               "id": "cabinet"
             }
           ],
-          "tags": 5,
+          "tags": 7,
           "template": "hazard_hunt"
         },
         "id": "l12_hazmat_dust.hunt",
-        "minDurationMs": 4800,
-        "parTimeMs": 90000,
+        "minDurationMs": 5600,
+        "parTimeMs": 105000,
         "passScore": 80
       },
       "log": [
@@ -31887,13 +32048,21 @@
           "t": 2100
         },
         {
-          "step": "tag:vacuum:airgun",
+          "step": "tag:grinder:grinder",
           "t": 2800
+        },
+        {
+          "step": "tag:vacuum:vacuum",
+          "t": 3500
+        },
+        {
+          "step": "tag:cabinet:airgun",
+          "t": 4200
         }
       ],
       "name": "l12_hazmat_dust.hunt seed 1 messy",
       "outcome": {
-        "arcadePoints": 380,
+        "arcadePoints": 580,
         "critical": null,
         "faultId": null,
         "hats": 0,
@@ -31922,21 +32091,28 @@
             "verdict": "partial"
           },
           {
-            "chose": "airgun",
+            "chose": "grinder",
             "critical": false,
-            "id": "vacuum",
-            "verdict": "wrong"
+            "id": "grinder",
+            "verdict": "correct"
           },
           {
+            "chose": "vacuum",
+            "critical": false,
+            "id": "vacuum",
+            "verdict": "correct"
+          },
+          {
+            "chose": "airgun",
             "critical": false,
             "id": "cabinet",
-            "verdict": "correct"
+            "verdict": "wrong"
           }
         ],
         "missedRequired": [],
         "mistakes": 1,
         "passed": false,
-        "score": 38,
+        "score": 58,
         "timeBonus": 0,
         "tooFast": true
       },
@@ -31957,7 +32133,9 @@
             "airgun",
             "beam",
             "floor",
-            "gascan"
+            "gascan",
+            "grinder",
+            "vacuum"
           ],
           "spots": [
             {
@@ -31977,18 +32155,23 @@
               "reason": "gascan"
             },
             {
-              "id": "vacuum"
+              "id": "grinder",
+              "reason": "grinder"
+            },
+            {
+              "id": "vacuum",
+              "reason": "vacuum"
             },
             {
               "id": "cabinet"
             }
           ],
-          "tags": 5,
+          "tags": 7,
           "template": "hazard_hunt"
         },
         "id": "l12_hazmat_dust.hunt",
-        "minDurationMs": 4800,
-        "parTimeMs": 90000,
+        "minDurationMs": 5600,
+        "parTimeMs": 105000,
         "passScore": 80
       },
       "log": [
@@ -32007,6 +32190,14 @@
         {
           "step": "tag:gascan:gascan",
           "t": 6000
+        },
+        {
+          "step": "tag:grinder:grinder",
+          "t": 7500
+        },
+        {
+          "step": "tag:vacuum:vacuum",
+          "t": 9000
         }
       ],
       "name": "l12_hazmat_dust.hunt seed 42",
@@ -32041,6 +32232,13 @@
             "verdict": "correct"
           },
           {
+            "chose": "grinder",
+            "critical": false,
+            "id": "grinder",
+            "verdict": "correct"
+          },
+          {
+            "chose": "vacuum",
             "critical": false,
             "id": "vacuum",
             "verdict": "correct"
@@ -32075,7 +32273,9 @@
             "airgun",
             "beam",
             "floor",
-            "gascan"
+            "gascan",
+            "grinder",
+            "vacuum"
           ],
           "spots": [
             {
@@ -32095,18 +32295,23 @@
               "reason": "gascan"
             },
             {
-              "id": "vacuum"
+              "id": "grinder",
+              "reason": "grinder"
+            },
+            {
+              "id": "vacuum",
+              "reason": "vacuum"
             },
             {
               "id": "cabinet"
             }
           ],
-          "tags": 5,
+          "tags": 7,
           "template": "hazard_hunt"
         },
         "id": "l12_hazmat_dust.hunt",
-        "minDurationMs": 4800,
-        "parTimeMs": 90000,
+        "minDurationMs": 5600,
+        "parTimeMs": 105000,
         "passScore": 80
       },
       "log": [
@@ -32123,13 +32328,21 @@
           "t": 2100
         },
         {
-          "step": "tag:vacuum:airgun",
+          "step": "tag:grinder:grinder",
           "t": 2800
+        },
+        {
+          "step": "tag:vacuum:vacuum",
+          "t": 3500
+        },
+        {
+          "step": "tag:cabinet:airgun",
+          "t": 4200
         }
       ],
       "name": "l12_hazmat_dust.hunt seed 42 messy",
       "outcome": {
-        "arcadePoints": 380,
+        "arcadePoints": 580,
         "critical": null,
         "faultId": null,
         "hats": 0,
@@ -32158,21 +32371,28 @@
             "verdict": "partial"
           },
           {
-            "chose": "airgun",
+            "chose": "grinder",
             "critical": false,
-            "id": "vacuum",
-            "verdict": "wrong"
+            "id": "grinder",
+            "verdict": "correct"
           },
           {
+            "chose": "vacuum",
+            "critical": false,
+            "id": "vacuum",
+            "verdict": "correct"
+          },
+          {
+            "chose": "airgun",
             "critical": false,
             "id": "cabinet",
-            "verdict": "correct"
+            "verdict": "wrong"
           }
         ],
         "missedRequired": [],
         "mistakes": 1,
         "passed": false,
-        "score": 38,
+        "score": 58,
         "timeBonus": 0,
         "tooFast": true
       },
@@ -32193,7 +32413,9 @@
             "airgun",
             "beam",
             "floor",
-            "gascan"
+            "gascan",
+            "grinder",
+            "vacuum"
           ],
           "spots": [
             {
@@ -32213,18 +32435,23 @@
               "reason": "gascan"
             },
             {
-              "id": "vacuum"
+              "id": "grinder",
+              "reason": "grinder"
+            },
+            {
+              "id": "vacuum",
+              "reason": "vacuum"
             },
             {
               "id": "cabinet"
             }
           ],
-          "tags": 5,
+          "tags": 7,
           "template": "hazard_hunt"
         },
         "id": "l12_hazmat_dust.hunt",
-        "minDurationMs": 4800,
-        "parTimeMs": 90000,
+        "minDurationMs": 5600,
+        "parTimeMs": 105000,
         "passScore": 80
       },
       "log": [
@@ -32243,6 +32470,14 @@
         {
           "step": "tag:gascan:gascan",
           "t": 6000
+        },
+        {
+          "step": "tag:grinder:grinder",
+          "t": 7500
+        },
+        {
+          "step": "tag:vacuum:vacuum",
+          "t": 9000
         }
       ],
       "name": "l12_hazmat_dust.hunt seed 7777",
@@ -32277,6 +32512,13 @@
             "verdict": "correct"
           },
           {
+            "chose": "grinder",
+            "critical": false,
+            "id": "grinder",
+            "verdict": "correct"
+          },
+          {
+            "chose": "vacuum",
             "critical": false,
             "id": "vacuum",
             "verdict": "correct"
@@ -32311,7 +32553,9 @@
             "airgun",
             "beam",
             "floor",
-            "gascan"
+            "gascan",
+            "grinder",
+            "vacuum"
           ],
           "spots": [
             {
@@ -32331,18 +32575,23 @@
               "reason": "gascan"
             },
             {
-              "id": "vacuum"
+              "id": "grinder",
+              "reason": "grinder"
+            },
+            {
+              "id": "vacuum",
+              "reason": "vacuum"
             },
             {
               "id": "cabinet"
             }
           ],
-          "tags": 5,
+          "tags": 7,
           "template": "hazard_hunt"
         },
         "id": "l12_hazmat_dust.hunt",
-        "minDurationMs": 4800,
-        "parTimeMs": 90000,
+        "minDurationMs": 5600,
+        "parTimeMs": 105000,
         "passScore": 80
       },
       "log": [
@@ -32359,13 +32608,21 @@
           "t": 2100
         },
         {
-          "step": "tag:vacuum:airgun",
+          "step": "tag:grinder:grinder",
           "t": 2800
+        },
+        {
+          "step": "tag:vacuum:vacuum",
+          "t": 3500
+        },
+        {
+          "step": "tag:cabinet:airgun",
+          "t": 4200
         }
       ],
       "name": "l12_hazmat_dust.hunt seed 7777 messy",
       "outcome": {
-        "arcadePoints": 380,
+        "arcadePoints": 580,
         "critical": null,
         "faultId": null,
         "hats": 0,
@@ -32394,21 +32651,28 @@
             "verdict": "partial"
           },
           {
-            "chose": "airgun",
+            "chose": "grinder",
             "critical": false,
-            "id": "vacuum",
-            "verdict": "wrong"
+            "id": "grinder",
+            "verdict": "correct"
           },
           {
+            "chose": "vacuum",
+            "critical": false,
+            "id": "vacuum",
+            "verdict": "correct"
+          },
+          {
+            "chose": "airgun",
             "critical": false,
             "id": "cabinet",
-            "verdict": "correct"
+            "verdict": "wrong"
           }
         ],
         "missedRequired": [],
         "mistakes": 1,
         "passed": false,
-        "score": 38,
+        "score": 58,
         "timeBonus": 0,
         "tooFast": true
       },
@@ -34848,7 +35112,8 @@
           "reasons": [
             "generator",
             "opening",
-            "worker"
+            "worker",
+            "meter"
           ],
           "spots": [
             {
@@ -34867,10 +35132,11 @@
               "reason": "worker"
             },
             {
-              "id": "meter"
+              "id": "meter",
+              "reason": "meter"
             }
           ],
-          "tags": 4,
+          "tags": 5,
           "template": "hazard_hunt"
         },
         "id": "l13_confined_spaces.hunt",
@@ -34890,6 +35156,10 @@
         {
           "step": "tag:worker:worker",
           "t": 4500
+        },
+        {
+          "step": "tag:meter:meter",
+          "t": 6000
         }
       ],
       "name": "l13_confined_spaces.hunt seed 1",
@@ -34923,6 +35193,7 @@
             "verdict": "correct"
           },
           {
+            "chose": "meter",
             "critical": false,
             "id": "meter",
             "verdict": "correct"
@@ -34951,7 +35222,8 @@
           "reasons": [
             "generator",
             "opening",
-            "worker"
+            "worker",
+            "meter"
           ],
           "spots": [
             {
@@ -34970,10 +35242,11 @@
               "reason": "worker"
             },
             {
-              "id": "meter"
+              "id": "meter",
+              "reason": "meter"
             }
           ],
-          "tags": 4,
+          "tags": 5,
           "template": "hazard_hunt"
         },
         "id": "l13_confined_spaces.hunt",
@@ -34991,13 +35264,17 @@
           "t": 1400
         },
         {
-          "step": "tag:sign:generator",
+          "step": "tag:meter:generator",
           "t": 2100
+        },
+        {
+          "step": "tag:sign:generator",
+          "t": 2800
         }
       ],
       "name": "l13_confined_spaces.hunt seed 1 messy",
       "outcome": {
-        "arcadePoints": 330,
+        "arcadePoints": 380,
         "critical": null,
         "faultId": null,
         "hats": 0,
@@ -35026,15 +35303,16 @@
             "verdict": "correct"
           },
           {
+            "chose": "generator",
             "critical": false,
             "id": "meter",
-            "verdict": "correct"
+            "verdict": "partial"
           }
         ],
         "missedRequired": [],
         "mistakes": 1,
         "passed": false,
-        "score": 33,
+        "score": 38,
         "timeBonus": 0,
         "tooFast": true
       },
@@ -35054,7 +35332,8 @@
           "reasons": [
             "generator",
             "opening",
-            "worker"
+            "worker",
+            "meter"
           ],
           "spots": [
             {
@@ -35073,10 +35352,11 @@
               "reason": "worker"
             },
             {
-              "id": "meter"
+              "id": "meter",
+              "reason": "meter"
             }
           ],
-          "tags": 4,
+          "tags": 5,
           "template": "hazard_hunt"
         },
         "id": "l13_confined_spaces.hunt",
@@ -35096,6 +35376,10 @@
         {
           "step": "tag:worker:worker",
           "t": 4500
+        },
+        {
+          "step": "tag:meter:meter",
+          "t": 6000
         }
       ],
       "name": "l13_confined_spaces.hunt seed 42",
@@ -35129,6 +35413,7 @@
             "verdict": "correct"
           },
           {
+            "chose": "meter",
             "critical": false,
             "id": "meter",
             "verdict": "correct"
@@ -35157,7 +35442,8 @@
           "reasons": [
             "generator",
             "opening",
-            "worker"
+            "worker",
+            "meter"
           ],
           "spots": [
             {
@@ -35176,10 +35462,11 @@
               "reason": "worker"
             },
             {
-              "id": "meter"
+              "id": "meter",
+              "reason": "meter"
             }
           ],
-          "tags": 4,
+          "tags": 5,
           "template": "hazard_hunt"
         },
         "id": "l13_confined_spaces.hunt",
@@ -35197,13 +35484,17 @@
           "t": 1400
         },
         {
-          "step": "tag:sign:generator",
+          "step": "tag:meter:generator",
           "t": 2100
+        },
+        {
+          "step": "tag:sign:generator",
+          "t": 2800
         }
       ],
       "name": "l13_confined_spaces.hunt seed 42 messy",
       "outcome": {
-        "arcadePoints": 330,
+        "arcadePoints": 380,
         "critical": null,
         "faultId": null,
         "hats": 0,
@@ -35232,15 +35523,16 @@
             "verdict": "correct"
           },
           {
+            "chose": "generator",
             "critical": false,
             "id": "meter",
-            "verdict": "correct"
+            "verdict": "partial"
           }
         ],
         "missedRequired": [],
         "mistakes": 1,
         "passed": false,
-        "score": 33,
+        "score": 38,
         "timeBonus": 0,
         "tooFast": true
       },
@@ -35260,7 +35552,8 @@
           "reasons": [
             "generator",
             "opening",
-            "worker"
+            "worker",
+            "meter"
           ],
           "spots": [
             {
@@ -35279,10 +35572,11 @@
               "reason": "worker"
             },
             {
-              "id": "meter"
+              "id": "meter",
+              "reason": "meter"
             }
           ],
-          "tags": 4,
+          "tags": 5,
           "template": "hazard_hunt"
         },
         "id": "l13_confined_spaces.hunt",
@@ -35302,6 +35596,10 @@
         {
           "step": "tag:worker:worker",
           "t": 4500
+        },
+        {
+          "step": "tag:meter:meter",
+          "t": 6000
         }
       ],
       "name": "l13_confined_spaces.hunt seed 7777",
@@ -35335,6 +35633,7 @@
             "verdict": "correct"
           },
           {
+            "chose": "meter",
             "critical": false,
             "id": "meter",
             "verdict": "correct"
@@ -35363,7 +35662,8 @@
           "reasons": [
             "generator",
             "opening",
-            "worker"
+            "worker",
+            "meter"
           ],
           "spots": [
             {
@@ -35382,10 +35682,11 @@
               "reason": "worker"
             },
             {
-              "id": "meter"
+              "id": "meter",
+              "reason": "meter"
             }
           ],
-          "tags": 4,
+          "tags": 5,
           "template": "hazard_hunt"
         },
         "id": "l13_confined_spaces.hunt",
@@ -35403,13 +35704,17 @@
           "t": 1400
         },
         {
-          "step": "tag:sign:generator",
+          "step": "tag:meter:generator",
           "t": 2100
+        },
+        {
+          "step": "tag:sign:generator",
+          "t": 2800
         }
       ],
       "name": "l13_confined_spaces.hunt seed 7777 messy",
       "outcome": {
-        "arcadePoints": 330,
+        "arcadePoints": 380,
         "critical": null,
         "faultId": null,
         "hats": 0,
@@ -35438,15 +35743,16 @@
             "verdict": "correct"
           },
           {
+            "chose": "generator",
             "critical": false,
             "id": "meter",
-            "verdict": "correct"
+            "verdict": "partial"
           }
         ],
         "missedRequired": [],
         "mistakes": 1,
         "passed": false,
-        "score": 33,
+        "score": 38,
         "timeBonus": 0,
         "tooFast": true
       },
@@ -38497,6 +38803,7 @@
         "format": 3,
         "game": {
           "reasons": [
+            "reporter",
             "puddle",
             "stack",
             "machine"
@@ -38506,7 +38813,8 @@
               "id": "board"
             },
             {
-              "id": "reporter"
+              "id": "reporter",
+              "reason": "reporter"
             },
             {
               "id": "puddle",
@@ -38521,7 +38829,7 @@
               "reason": "machine"
             }
           ],
-          "tags": 4,
+          "tags": 5,
           "template": "hazard_hunt"
         },
         "id": "l14_safety_programs.hunt",
@@ -38531,16 +38839,20 @@
       },
       "log": [
         {
-          "step": "tag:puddle:puddle",
+          "step": "tag:reporter:reporter",
           "t": 1500
         },
         {
-          "step": "tag:stack:stack",
+          "step": "tag:puddle:puddle",
           "t": 3000
         },
         {
-          "step": "tag:machine:machine",
+          "step": "tag:stack:stack",
           "t": 4500
+        },
+        {
+          "step": "tag:machine:machine",
+          "t": 6000
         }
       ],
       "name": "l14_safety_programs.hunt seed 1",
@@ -38556,6 +38868,7 @@
             "verdict": "correct"
           },
           {
+            "chose": "reporter",
             "critical": false,
             "id": "reporter",
             "verdict": "correct"
@@ -38600,6 +38913,7 @@
         "format": 3,
         "game": {
           "reasons": [
+            "reporter",
             "puddle",
             "stack",
             "machine"
@@ -38609,7 +38923,8 @@
               "id": "board"
             },
             {
-              "id": "reporter"
+              "id": "reporter",
+              "reason": "reporter"
             },
             {
               "id": "puddle",
@@ -38624,7 +38939,7 @@
               "reason": "machine"
             }
           ],
-          "tags": 4,
+          "tags": 5,
           "template": "hazard_hunt"
         },
         "id": "l14_safety_programs.hunt",
@@ -38634,58 +38949,63 @@
       },
       "log": [
         {
-          "step": "tag:puddle:stack",
+          "step": "tag:reporter:puddle",
           "t": 700
         },
         {
-          "step": "tag:machine:machine",
+          "step": "tag:stack:stack",
           "t": 1400
         },
         {
-          "step": "tag:board:puddle",
+          "step": "tag:machine:reporter",
           "t": 2100
+        },
+        {
+          "step": "tag:board:reporter",
+          "t": 2800
         }
       ],
       "name": "l14_safety_programs.hunt seed 1 messy",
       "outcome": {
-        "arcadePoints": 330,
+        "arcadePoints": 380,
         "critical": null,
         "faultId": null,
         "hats": 0,
         "items": [
           {
-            "chose": "puddle",
+            "chose": "reporter",
             "critical": false,
             "id": "board",
             "verdict": "wrong"
           },
           {
+            "chose": "puddle",
             "critical": false,
             "id": "reporter",
-            "verdict": "correct"
-          },
-          {
-            "chose": "stack",
-            "critical": false,
-            "id": "puddle",
             "verdict": "partial"
           },
           {
             "critical": false,
-            "id": "stack",
+            "id": "puddle",
             "verdict": "missed"
           },
           {
-            "chose": "machine",
+            "chose": "stack",
+            "critical": false,
+            "id": "stack",
+            "verdict": "correct"
+          },
+          {
+            "chose": "reporter",
             "critical": false,
             "id": "machine",
-            "verdict": "correct"
+            "verdict": "partial"
           }
         ],
         "missedRequired": [],
         "mistakes": 1,
         "passed": false,
-        "score": 33,
+        "score": 38,
         "timeBonus": 0,
         "tooFast": true
       },
@@ -38703,6 +39023,7 @@
         "format": 3,
         "game": {
           "reasons": [
+            "reporter",
             "puddle",
             "stack",
             "machine"
@@ -38712,7 +39033,8 @@
               "id": "board"
             },
             {
-              "id": "reporter"
+              "id": "reporter",
+              "reason": "reporter"
             },
             {
               "id": "puddle",
@@ -38727,7 +39049,7 @@
               "reason": "machine"
             }
           ],
-          "tags": 4,
+          "tags": 5,
           "template": "hazard_hunt"
         },
         "id": "l14_safety_programs.hunt",
@@ -38737,16 +39059,20 @@
       },
       "log": [
         {
-          "step": "tag:puddle:puddle",
+          "step": "tag:reporter:reporter",
           "t": 1500
         },
         {
-          "step": "tag:stack:stack",
+          "step": "tag:puddle:puddle",
           "t": 3000
         },
         {
-          "step": "tag:machine:machine",
+          "step": "tag:stack:stack",
           "t": 4500
+        },
+        {
+          "step": "tag:machine:machine",
+          "t": 6000
         }
       ],
       "name": "l14_safety_programs.hunt seed 42",
@@ -38762,6 +39088,7 @@
             "verdict": "correct"
           },
           {
+            "chose": "reporter",
             "critical": false,
             "id": "reporter",
             "verdict": "correct"
@@ -38806,6 +39133,7 @@
         "format": 3,
         "game": {
           "reasons": [
+            "reporter",
             "puddle",
             "stack",
             "machine"
@@ -38815,7 +39143,8 @@
               "id": "board"
             },
             {
-              "id": "reporter"
+              "id": "reporter",
+              "reason": "reporter"
             },
             {
               "id": "puddle",
@@ -38830,7 +39159,7 @@
               "reason": "machine"
             }
           ],
-          "tags": 4,
+          "tags": 5,
           "template": "hazard_hunt"
         },
         "id": "l14_safety_programs.hunt",
@@ -38840,58 +39169,63 @@
       },
       "log": [
         {
-          "step": "tag:puddle:stack",
+          "step": "tag:reporter:puddle",
           "t": 700
         },
         {
-          "step": "tag:machine:machine",
+          "step": "tag:stack:stack",
           "t": 1400
         },
         {
-          "step": "tag:board:puddle",
+          "step": "tag:machine:reporter",
           "t": 2100
+        },
+        {
+          "step": "tag:board:reporter",
+          "t": 2800
         }
       ],
       "name": "l14_safety_programs.hunt seed 42 messy",
       "outcome": {
-        "arcadePoints": 330,
+        "arcadePoints": 380,
         "critical": null,
         "faultId": null,
         "hats": 0,
         "items": [
           {
-            "chose": "puddle",
+            "chose": "reporter",
             "critical": false,
             "id": "board",
             "verdict": "wrong"
           },
           {
+            "chose": "puddle",
             "critical": false,
             "id": "reporter",
-            "verdict": "correct"
-          },
-          {
-            "chose": "stack",
-            "critical": false,
-            "id": "puddle",
             "verdict": "partial"
           },
           {
             "critical": false,
-            "id": "stack",
+            "id": "puddle",
             "verdict": "missed"
           },
           {
-            "chose": "machine",
+            "chose": "stack",
+            "critical": false,
+            "id": "stack",
+            "verdict": "correct"
+          },
+          {
+            "chose": "reporter",
             "critical": false,
             "id": "machine",
-            "verdict": "correct"
+            "verdict": "partial"
           }
         ],
         "missedRequired": [],
         "mistakes": 1,
         "passed": false,
-        "score": 33,
+        "score": 38,
         "timeBonus": 0,
         "tooFast": true
       },
@@ -38909,6 +39243,7 @@
         "format": 3,
         "game": {
           "reasons": [
+            "reporter",
             "puddle",
             "stack",
             "machine"
@@ -38918,7 +39253,8 @@
               "id": "board"
             },
             {
-              "id": "reporter"
+              "id": "reporter",
+              "reason": "reporter"
             },
             {
               "id": "puddle",
@@ -38933,7 +39269,7 @@
               "reason": "machine"
             }
           ],
-          "tags": 4,
+          "tags": 5,
           "template": "hazard_hunt"
         },
         "id": "l14_safety_programs.hunt",
@@ -38943,16 +39279,20 @@
       },
       "log": [
         {
-          "step": "tag:puddle:puddle",
+          "step": "tag:reporter:reporter",
           "t": 1500
         },
         {
-          "step": "tag:stack:stack",
+          "step": "tag:puddle:puddle",
           "t": 3000
         },
         {
-          "step": "tag:machine:machine",
+          "step": "tag:stack:stack",
           "t": 4500
+        },
+        {
+          "step": "tag:machine:machine",
+          "t": 6000
         }
       ],
       "name": "l14_safety_programs.hunt seed 7777",
@@ -38968,6 +39308,7 @@
             "verdict": "correct"
           },
           {
+            "chose": "reporter",
             "critical": false,
             "id": "reporter",
             "verdict": "correct"
@@ -39012,6 +39353,7 @@
         "format": 3,
         "game": {
           "reasons": [
+            "reporter",
             "puddle",
             "stack",
             "machine"
@@ -39021,7 +39363,8 @@
               "id": "board"
             },
             {
-              "id": "reporter"
+              "id": "reporter",
+              "reason": "reporter"
             },
             {
               "id": "puddle",
@@ -39036,7 +39379,7 @@
               "reason": "machine"
             }
           ],
-          "tags": 4,
+          "tags": 5,
           "template": "hazard_hunt"
         },
         "id": "l14_safety_programs.hunt",
@@ -39046,58 +39389,63 @@
       },
       "log": [
         {
-          "step": "tag:puddle:stack",
+          "step": "tag:reporter:puddle",
           "t": 700
         },
         {
-          "step": "tag:machine:machine",
+          "step": "tag:stack:stack",
           "t": 1400
         },
         {
-          "step": "tag:board:puddle",
+          "step": "tag:machine:reporter",
           "t": 2100
+        },
+        {
+          "step": "tag:board:reporter",
+          "t": 2800
         }
       ],
       "name": "l14_safety_programs.hunt seed 7777 messy",
       "outcome": {
-        "arcadePoints": 330,
+        "arcadePoints": 380,
         "critical": null,
         "faultId": null,
         "hats": 0,
         "items": [
           {
-            "chose": "puddle",
+            "chose": "reporter",
             "critical": false,
             "id": "board",
             "verdict": "wrong"
           },
           {
+            "chose": "puddle",
             "critical": false,
             "id": "reporter",
-            "verdict": "correct"
-          },
-          {
-            "chose": "stack",
-            "critical": false,
-            "id": "puddle",
             "verdict": "partial"
           },
           {
             "critical": false,
-            "id": "stack",
+            "id": "puddle",
             "verdict": "missed"
           },
           {
-            "chose": "machine",
+            "chose": "stack",
+            "critical": false,
+            "id": "stack",
+            "verdict": "correct"
+          },
+          {
+            "chose": "reporter",
             "critical": false,
             "id": "machine",
-            "verdict": "correct"
+            "verdict": "partial"
           }
         ],
         "missedRequired": [],
         "mistakes": 1,
         "passed": false,
-        "score": 33,
+        "score": 38,
         "timeBonus": 0,
         "tooFast": true
       },

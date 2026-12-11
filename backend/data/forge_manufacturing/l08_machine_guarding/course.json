@@ -354,13 +354,13 @@
             "items": [
               "No loose sleeves or clothing.",
               "No jewelry. Hair tied up.",
-              "Follow the procedure on gloves.",
+              "No gloves at a turning spindle, chuck or bit.",
               "Clear chips with a brush or hook."
             ]
           }
         ],
         "narration": {
-          "script": "Around rotating parts, what you wear matters. Sleeves rolled or buttoned, no loose clothing, no rings, bracelets or necklaces, and long hair tied up and tucked in. Gloves can get caught by spindles and chucks, so follow the machine's procedure on gloves. And never reach in to clear chips by hand. Use a brush, a hook or the machine's chip conveyor.",
+          "script": "Around rotating parts, what you wear matters. Sleeves rolled or buttoned, no loose clothing, no rings, bracelets or necklaces, and long hair tied up and tucked in. Spindles, chucks and bits grab gloves too. At a drill press, lathe or mill, gloves come off before you start it, and they stay off until it has stopped. And never reach in to clear chips by hand. Use a brush, a hook or the machine's chip conveyor.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
         }
       }
@@ -460,7 +460,7 @@
           }
         ],
         "narration": {
-          "script": "That machinist reached into a spinning spindle with a loose glove on. A brush, a stopped spindle, and the right gloves rule would have saved his fingers. Know where the machine bites, keep the guards on, and never reach in. Now try two calls from the floor.",
+          "script": "That machinist reached into a spinning spindle with a loose glove on. A brush, a stopped spindle, and bare hands at the machine would have saved his fingers. Know where the machine bites, keep the guards on, and never reach in. Now try two calls from the floor.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
         },
         "background": {
@@ -496,7 +496,7 @@
             "x": 28,
             "y": 14,
             "defect": true,
-            "finding": "No tongue guard and no eye shield. The top of the wheel is exposed if it shatters. Set the tongue guard within 1/4 inch and put the shield back. [1910.215(b)(9)]"
+            "finding": "No tongue guard and no eye shield. The top of the wheel is exposed if it shatters. Set the tongue guard within 1/4 inch. [1910.215(b)(9)] Put the eye shield back too, and wear safety glasses either way. [1910.133]"
           },
           {
             "id": "shield_right",
@@ -828,8 +828,8 @@
         ],
         "answerKey": [],
         "feedback": {
-          "correct": "Opening an interlocked guard stops the machine.",
-          "incorrect": "Interlocks stop the machine when the guard opens."
+          "correct": "Opening an interlocked guard stops the machine. Parts can keep coasting, so wait for everything to stop. Going inside to fix or clean? Lock it out.",
+          "incorrect": "Interlocks stop the machine when the guard opens. Parts can keep coasting, so wait for everything to stop. Going inside to fix or clean? Lock it out."
         }
       },
       {

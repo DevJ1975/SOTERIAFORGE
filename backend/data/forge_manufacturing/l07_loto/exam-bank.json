@@ -87,7 +87,7 @@
         },
         {
           "id": "d",
-          "text": "Isolate and lock it too, and report that the procedure is missing it",
+          "text": "Isolate and lock it too, and stop the job until the procedure is corrected",
           "isCorrect": true
         }
       ],
@@ -300,7 +300,7 @@
         },
         {
           "id": "c",
-          "text": "Put on your own lock before you start",
+          "text": "Put on your own lock and verify zero energy yourself before you start",
           "isCorrect": true
         },
         {
@@ -335,7 +335,7 @@
         },
         {
           "id": "d",
-          "text": "The supervisor, using the plant's written lock-removal procedure",
+          "text": "The person the plant's lock-removal procedure names, following every step",
           "isCorrect": true
         }
       ],

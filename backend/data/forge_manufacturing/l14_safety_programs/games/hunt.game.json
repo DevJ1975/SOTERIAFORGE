@@ -6,14 +6,15 @@
   "minDurationMs": 4000,
   "game": {
     "template": "hazard_hunt",
-    "reasons": ["puddle", "stack", "machine"],
-    "tags": 4,
+    "reasons": ["reporter", "puddle", "stack", "machine"],
+    "tags": 5,
     "spots": [
       {
         "id": "board"
       },
       {
-        "id": "reporter"
+        "id": "reporter",
+        "reason": "reporter"
       },
       {
         "id": "puddle",

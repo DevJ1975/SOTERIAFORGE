@@ -23,8 +23,7 @@
       "file": "l02_walking_surfaces/games/hunt.game.json",
       "template": "hazard_hunt",
       "title": "Lesson 2: aisle hazard hunt",
-      "status": "held",
-      "heldFor": "Picture shows a boxed-in extinguisher the key calls fine."
+      "status": "ready"
     },
     {
       "lesson": "l02_walking_surfaces",
@@ -120,8 +119,7 @@
       "file": "l05_ppe/games/pick.game.json",
       "template": "switchboard",
       "title": "Lesson 5: pick the right PPE",
-      "status": "held",
-      "heldFor": "Pair 'under an overhead crane -> hard hat' needs rewording."
+      "status": "ready"
     },
     {
       "lesson": "l05_ppe",
@@ -193,8 +191,7 @@
       "file": "l07_loto/games/breakout.game.json",
       "template": "procedure_bench",
       "title": "Lockout Breakout: lock out the case packer",
-      "status": "held",
-      "heldFor": "Verify step overclaims zero energy (add gauges, voltage test)."
+      "status": "ready"
     },
     {
       "lesson": "l08_machine_guarding",
@@ -330,8 +327,7 @@
       "file": "l12_hazmat_dust/games/hunt.game.json",
       "template": "hazard_hunt",
       "title": "Lesson 12: scan the shop",
-      "status": "held",
-      "heldFor": "Sparking grinder has no spot; unrated shop vac is keyed fine."
+      "status": "ready"
     },
     {
       "lesson": "l12_hazmat_dust",
@@ -363,8 +359,7 @@
       "file": "l13_confined_spaces/games/hunt.game.json",
       "template": "hazard_hunt",
       "title": "Lesson 13: scan the vault",
-      "status": "held",
-      "heldFor": "Blank sign and unused gas meter are keyed fine."
+      "status": "ready"
     },
     {
       "lesson": "l13_confined_spaces",
