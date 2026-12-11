@@ -21,7 +21,7 @@ no GitHub Actions, no registry.
 
 ```sh
 ssh root@<server>
-cd /opt/soteriaforge && deploy/vps/deploy.sh            # latest main
+cd /opt/soteriaforge && deploy/vps/deploy.sh            # latest main (VPS branch until PR 63 merges)
 deploy/vps/deploy.sh origin/some-branch                  # or any ref
 ```
 

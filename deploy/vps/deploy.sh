@@ -1,14 +1,32 @@
 #!/usr/bin/env bash
 # Build and (re)start Soteria Forge on this server. Safe to run again at any time.
-#   cd /opt/soteriaforge && deploy/vps/deploy.sh [git-ref]   (default: origin/main)
+#   cd /opt/soteriaforge && deploy/vps/deploy.sh [git-ref]
+# Default ref: origin/main once it carries deploy/vps, until then the VPS branch.
 # Builds one image at a time so the box stays responsive; the old containers keep
 # serving until the new images are ready.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
-REF="${1:-origin/main}"
+VPS_BRANCH=origin/claude/project-thread-3pq2dp
 ENV_FILE=deploy/vps/.env
 
 git fetch --quiet origin
+if [ -n "${1:-}" ]; then
+  REF="$1"
+elif git cat-file -e origin/main:deploy/vps/compose.yaml 2>/dev/null; then
+  REF=origin/main
+else
+  REF="$VPS_BRANCH"
+fi
+# Never check out code that has no deploy/vps: compose would fall back to the dev stack.
+if ! git cat-file -e "$REF:deploy/vps/compose.yaml" 2>/dev/null; then
+  echo "[deploy] $REF has no deploy/vps; use $VPS_BRANCH (or a branch that merged it)" >&2
+  exit 1
+fi
+# A running database with no env file means the secrets were lost: new ones would lock it out.
+if [ ! -f "$ENV_FILE" ] && docker volume inspect forge_pgdata >/dev/null 2>&1; then
+  echo "[deploy] $ENV_FILE is missing but the database volume exists; restore it before deploying" >&2
+  exit 1
+fi
 git checkout --quiet --detach "$REF"
 echo "[deploy] at $(git log -1 --format='%h %s')"
 
