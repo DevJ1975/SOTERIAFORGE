@@ -19,7 +19,6 @@ Sign in to the platform console. Choose **Invite people** in the menu, or the **
 button next to an organization on the **Tenants** page. The demo organization also has a
 **Reset demo** button there.
 
-
 ## 2. Pick the organization, then fill in the person
 
 1. **Organization**: pick from the list. Demo organizations say "· demo".
@@ -32,7 +31,6 @@ button next to an organization on the **Tenants** page. The demo organization al
 4. **Also email the invite**: leave it ticked. While email isn't set up on the server,
    the note under it says so and nothing is sent; you'll copy the link instead.
 5. Choose **Create invite**.
-
 
 ## 3. Inviting someone to try the demo (Demo tester)
 
@@ -47,7 +45,6 @@ A demo tester:
 - doesn't have to set up an authenticator app (the demo holds only made-up people);
 - can't sign in after their days run out. You can end it sooner with **End access**.
 
-
 ## 4. Copy the link and send it
 
 After **Create invite** you get:
@@ -61,9 +58,7 @@ Paste it into a text, iMessage, Teams, or your own email. Admins and demo tester
 at the organization's admin address (for the demo: `demo.admin.soteriaforge.online`);
 learners at the learner address (`demo.soteriaforge.online`). The message says which.
 
-
 The same works for any organization and role, for example a learner at a customer:
-
 
 ## 5. People who haven't accepted yet
 
@@ -87,7 +82,6 @@ Tenants page) is **Reset the demo**.
 2. Type `demo` in the box. This is so a reset is never one stray tap.
 3. Choose **Reset demo**. It takes a few seconds.
 
-
 What a reset does:
 
 - **Clears what people did**: progress, quiz attempts, XP, badges, streaks, practical
@@ -105,7 +99,6 @@ What a reset does:
 Kept as they are: support tickets, the error log, the email log and the audit trail (the
 reset itself is in the audit log as "tenant.demo.reset").
 
-
 Only a demo organization (plan "demo") can be reset. The database itself refuses to wipe
 history for any other organization, and a customer organization can't be switched to the
 "demo" plan.
@@ -113,8 +106,6 @@ history for any other organization, and a customer organization can't be switche
 ## On iPhone Duo
 
 The page is one column when folded, and the buttons are full width.
-
-
 
 ## For developers
 
