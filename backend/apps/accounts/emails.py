@@ -25,9 +25,10 @@ def pin_sign_in_url(member: Member) -> str:
     return f"{_base_url(member)}/login?mode=pin"
 
 
-def send_link_email(member: Member, purpose: str, raw_token: str) -> None:
+def send_link_email(member: Member, purpose: str, raw_token: str):
+    """Queue the link email; returns the queued OutboundEmail (None: no address)."""
     if not member.email:  # PIN-only field employee: nothing to send to
-        return
+        return None
     invite = purpose == OneTimeToken.Purpose.INVITE
     path = "accept-invite" if invite else "reset-password"
     link = f"{_base_url(member)}/{path}?token={raw_token}"
@@ -36,7 +37,9 @@ def send_link_email(member: Member, purpose: str, raw_token: str) -> None:
         message, kind = content.invite(member.label, org, link), "invite"
     else:
         message, kind = content.password_reset(member.label, link), "password_reset"
-    outbox.send(kind, member.email, message, tenant=member.tenant, member=member, urgent=True)
+    return outbox.send(
+        kind, member.email, message, tenant=member.tenant, member=member, urgent=True
+    )
 
 
 def send_sign_in_code_email(email: str, code: str, minutes: int, tenant=None) -> None:

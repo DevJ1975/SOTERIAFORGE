@@ -9077,6 +9077,232 @@
                 }
             }
         },
+        "/api/tenants/{tenant_id}/demo-reset": {
+            "post": {
+                "operationId": "tenants_demo_reset_create",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "tenant_id",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "tenants"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DemoResetRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DemoResetRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DemoResetRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DemoResetResult"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/tenants/{tenant_id}/invites": {
+            "get": {
+                "operationId": "tenants_invites_retrieve",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "tenant_id",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "tenants"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InviteList"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "post": {
+                "operationId": "tenants_invites_create",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "tenant_id",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "tenants"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SuperInviteRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SuperInviteRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SuperInviteRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InviteLink"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/tenants/{tenant_id}/invites/{member_id}": {
+            "delete": {
+                "operationId": "tenants_invites_destroy",
+                "description": "Take back an unaccepted invite (deleted) or end a demo tester's access.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "member_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "tenant_id",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "tenants"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/tenants/{tenant_id}/invites/{member_id}/link": {
+            "post": {
+                "operationId": "tenants_invites_link_create",
+                "description": "A new invite link for someone who hasn't accepted yet (the old one stops).",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "member_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "tenant_id",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "tenants"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InviteLink"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/tenants/{tenant_id}/site-profile": {
             "get": {
                 "operationId": "tenants_site_profile_list",
@@ -9794,6 +10020,16 @@
     },
     "components": {
         "schemas": {
+            "AccessDaysEnum": {
+                "enum": [
+                    3,
+                    7,
+                    14,
+                    30
+                ],
+                "type": "integer",
+                "description": "* `3` - 3\n* `7` - 7\n* `14` - 14\n* `30` - 30"
+            },
             "AccessReview": {
                 "type": "object",
                 "properties": {
@@ -13355,6 +13591,61 @@
                     "totalXp"
                 ]
             },
+            "DemoResetRequest": {
+                "type": "object",
+                "properties": {
+                    "confirm": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "keepTesters": {
+                        "type": "boolean",
+                        "default": true
+                    }
+                },
+                "required": [
+                    "confirm"
+                ]
+            },
+            "DemoResetResult": {
+                "type": "object",
+                "properties": {
+                    "resetAt": {
+                        "type": "string"
+                    },
+                    "people": {
+                        "type": "integer"
+                    },
+                    "passwordsRestored": {
+                        "type": "integer"
+                    },
+                    "peopleRemoved": {
+                        "type": "integer"
+                    },
+                    "peopleDeactivated": {
+                        "type": "integer"
+                    },
+                    "hiddenCourses": {
+                        "type": "integer"
+                    },
+                    "enrollmentsWithHistory": {
+                        "type": "integer"
+                    },
+                    "cleared": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "cleared",
+                    "enrollmentsWithHistory",
+                    "hiddenCourses",
+                    "passwordsRestored",
+                    "people",
+                    "peopleDeactivated",
+                    "peopleRemoved",
+                    "resetAt"
+                ]
+            },
             "DisableRequest": {
                 "type": "object",
                 "properties": {
@@ -14444,6 +14735,68 @@
                     "ok"
                 ]
             },
+            "InviteLink": {
+                "type": "object",
+                "properties": {
+                    "member": {
+                        "$ref": "#/components/schemas/InviteRow"
+                    },
+                    "inviteLink": {
+                        "type": "string"
+                    },
+                    "signInUrl": {
+                        "type": "string"
+                    },
+                    "email": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "email",
+                    "inviteLink",
+                    "member",
+                    "signInUrl"
+                ]
+            },
+            "InviteList": {
+                "type": "object",
+                "properties": {
+                    "tenantId": {
+                        "type": "string"
+                    },
+                    "isDemo": {
+                        "type": "boolean"
+                    },
+                    "roles": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "emailDelivers": {
+                        "type": "boolean"
+                    },
+                    "lastResetAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    },
+                    "invites": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/InviteRow"
+                        }
+                    }
+                },
+                "required": [
+                    "emailDelivers",
+                    "invites",
+                    "isDemo",
+                    "lastResetAt",
+                    "roles",
+                    "tenantId"
+                ]
+            },
             "InviteRequest": {
                 "type": "object",
                 "properties": {
@@ -14478,6 +14831,102 @@
                 "required": [
                     "inviteLink",
                     "member"
+                ]
+            },
+            "InviteRow": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "readOnly": true
+                    },
+                    "uid": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "tenantId": {
+                        "type": "string",
+                        "readOnly": true,
+                        "nullable": true
+                    },
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "readOnly": true
+                    },
+                    "username": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "hasPin": {
+                        "type": "boolean",
+                        "readOnly": true
+                    },
+                    "pinLocked": {
+                        "type": "boolean",
+                        "readOnly": true
+                    },
+                    "displayName": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "avatar": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "role": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/RoleEnum"
+                            }
+                        ],
+                        "readOnly": true
+                    },
+                    "status": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/MemberStatusEnum"
+                            }
+                        ],
+                        "readOnly": true
+                    },
+                    "demoTester": {
+                        "type": "boolean",
+                        "readOnly": true
+                    },
+                    "accessExpiresAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "readOnly": true,
+                        "nullable": true
+                    },
+                    "signInUrl": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "invitedAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "readOnly": true
+                    }
+                },
+                "required": [
+                    "accessExpiresAt",
+                    "avatar",
+                    "demoTester",
+                    "displayName",
+                    "email",
+                    "hasPin",
+                    "id",
+                    "invitedAt",
+                    "pinLocked",
+                    "role",
+                    "signInUrl",
+                    "status",
+                    "tenantId",
+                    "uid",
+                    "username"
                 ]
             },
             "Issue": {
@@ -15507,10 +15956,22 @@
                             }
                         ],
                         "readOnly": true
+                    },
+                    "demoTester": {
+                        "type": "boolean",
+                        "readOnly": true
+                    },
+                    "accessExpiresAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "readOnly": true,
+                        "nullable": true
                     }
                 },
                 "required": [
+                    "accessExpiresAt",
                     "avatar",
+                    "demoTester",
                     "displayName",
                     "email",
                     "hasPin",
@@ -19072,6 +19533,49 @@
                     "visibleSlides",
                     "words"
                 ]
+            },
+            "SuperInviteRequest": {
+                "type": "object",
+                "properties": {
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "minLength": 1
+                    },
+                    "displayName": {
+                        "type": "string",
+                        "maxLength": 200
+                    },
+                    "role": {
+                        "$ref": "#/components/schemas/SuperInviteRoleEnum"
+                    },
+                    "sendEmail": {
+                        "type": "boolean",
+                        "default": true
+                    },
+                    "accessDays": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/AccessDaysEnum"
+                            }
+                        ],
+                        "default": 14
+                    }
+                },
+                "required": [
+                    "email",
+                    "role"
+                ]
+            },
+            "SuperInviteRoleEnum": {
+                "enum": [
+                    "tenant_admin",
+                    "instructor",
+                    "learner",
+                    "demo_tester"
+                ],
+                "type": "string",
+                "description": "* `tenant_admin` - tenant_admin\n* `instructor` - instructor\n* `learner` - learner\n* `demo_tester` - demo_tester"
             },
             "SyncBatchRequest": {
                 "type": "object",
