@@ -42,6 +42,12 @@ import { HELP_GROUPS, SUPPORT_EMAIL, SUPPORT_FAQ } from '../core/support-content
             </a>
           </li>
           <li>
+            <a routerLink="/support/help" class="support-quick__card">
+              <strong>Help center</strong>
+              <span>Step-by-step guides in English and Spanish.</span>
+            </a>
+          </li>
+          <li>
             <a [href]="'mailto:' + email" class="support-quick__card">
               <strong>Email us</strong>
               <span>{{ email }}</span>
@@ -56,6 +62,11 @@ import { HELP_GROUPS, SUPPORT_EMAIL, SUPPORT_FAQ } from '../core/support-content
         <div class="section-head" sfReveal>
           <p class="eyebrow">Help topics</p>
           <h2 class="section-title section-title--sm">Find your answer fast.</h2>
+          <p class="section-lede">
+            Need the full steps? The <a routerLink="/support/help">help center</a> has how-to guides
+            for learners, admins and instructors, also
+            <a routerLink="/support/help/es" lang="es">en español</a>.
+          </p>
         </div>
         <div class="help-groups">
           @for (group of groups; track group.id) {

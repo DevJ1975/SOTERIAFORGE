@@ -12,15 +12,18 @@ import { isPlatformBrowser } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { type ActivatedRouteSnapshot, NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
-import { AuthService } from '@assurance/auth';
+import { ASSURANCE_ENV, AuthService } from '@assurance/auth';
 import { UserMenuComponent } from '@assurance/auth-ui';
 import { SfxToggleComponent } from '@assurance/sfx';
 import {
   AssuranceOfflineBannerComponent,
   SfAppShellComponent,
+  SfFirstRunTourComponent,
   SfIntroSplashComponent,
+  sfHelpCenterUrl,
 } from '@assurance/ui';
 import type { ForgeRouteData } from './app.routes';
+import { LEARNER_TOUR } from './first-run-tour';
 import { CompletionOutbox } from './services/completion-outbox.service';
 import { LearnerProfileStore } from './services/learner-profile.store';
 
@@ -34,10 +37,19 @@ import { LearnerProfileStore } from './services/learner-profile.store';
     SfxToggleComponent,
     UserMenuComponent,
     SfIntroSplashComponent,
+    SfFirstRunTourComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <sf-intro-splash />
+    <sf-first-run-tour
+      #tour
+      tourId="learner"
+      [steps]="tourSteps"
+      [userKey]="shellMode() === 'none' ? null : (auth.principal()?.uid ?? null)"
+      [enabled]="onHome()"
+      [helpHref]="helpHref"
+    />
     <sf-app-shell
       [bare]="shellMode() === 'none'"
       [variant]="shellMode() === 'dark' ? 'dark' : 'light'"
@@ -58,6 +70,12 @@ import { LearnerProfileStore } from './services/learner-profile.store';
 
       <footer class="learner-footer" [class.learner-footer--dark]="shellMode() === 'dark'">
         <span>© {{ year }} Soteria Forge</span>
+        @if (auth.principal()) {
+          <span class="learner-footer__help">
+            <a [href]="helpHref" target="_blank" rel="noopener">Help center</a>
+            <button type="button" (click)="tour.start()">Take the tour</button>
+          </span>
+        }
         <span>Powered by Trainovation Technologies, LLC</span>
         <span
           >Made with <span role="img" aria-label="love">❤️</span> in Las Vegas by
@@ -79,6 +97,23 @@ import { LearnerProfileStore } from './services/learner-profile.store';
         color: var(--sf-ink-2);
         font-size: var(--sf-text-xs);
       }
+      .learner-footer__help {
+        display: inline-flex;
+        gap: var(--sf-space-3);
+      }
+      .learner-footer__help a,
+      .learner-footer__help button {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: inherit;
+        font: inherit;
+        text-decoration: underline;
+        cursor: pointer;
+      }
       .learner-footer--dark {
         border-top-color: var(--sf-dark-line);
         color: var(--sf-dark-text);
@@ -88,7 +123,10 @@ import { LearnerProfileStore } from './services/learner-profile.store';
 })
 export class AppComponent {
   private readonly router = inject(Router);
-  private readonly auth = inject(AuthService);
+  protected readonly auth = inject(AuthService);
+  protected readonly tourSteps = LEARNER_TOUR;
+  /** Public help center on the marketing site (www.<root domain>). */
+  protected readonly helpHref = sfHelpCenterUrl(inject(ASSURANCE_ENV).rootDomain);
   protected readonly profile = inject(LearnerProfileStore);
   protected readonly year = new Date().getFullYear();
 
@@ -99,6 +137,15 @@ export class AppComponent {
       map(() => this.deepestData()),
     ),
     { initialValue: {} as ForgeRouteData },
+  );
+
+  /** The first-login tour starts on Home only, once the page has loaded. */
+  protected readonly onHome = toSignal(
+    this.router.events.pipe(
+      filter((e): e is NavigationEnd => e instanceof NavigationEnd),
+      map((e) => e.urlAfterRedirects.split(/[?#]/)[0] === '/'),
+    ),
+    { initialValue: false },
   );
 
   /** 'none' (auth pages), 'dark' (Engage) or 'light'. */

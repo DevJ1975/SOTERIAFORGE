@@ -28,7 +28,28 @@ export const appRoutes: Routes = [
     path: 'support',
     loadComponent: () => import('./pages/support.component').then((m) => m.SupportComponent),
   },
-  { path: 'help', redirectTo: 'support' },
+  {
+    path: 'support/help',
+    loadComponent: () => import('./pages/help-center.component').then((m) => m.HelpCenterComponent),
+  },
+  {
+    path: 'support/help/es',
+    data: { lang: 'es' },
+    loadComponent: () => import('./pages/help-center.component').then((m) => m.HelpCenterComponent),
+  },
+  {
+    path: 'support/help/es/:slug',
+    data: { lang: 'es' },
+    loadComponent: () =>
+      import('./pages/help-article.component').then((m) => m.HelpArticleComponent),
+  },
+  {
+    path: 'support/help/:slug',
+    loadComponent: () =>
+      import('./pages/help-article.component').then((m) => m.HelpArticleComponent),
+  },
+  { path: 'help', redirectTo: 'support/help' },
+  { path: 'ayuda', redirectTo: 'support/help/es' },
   {
     path: 'privacy',
     data: { doc: 'privacy' },
