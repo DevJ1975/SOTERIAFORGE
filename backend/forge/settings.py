@@ -123,12 +123,20 @@ if any(m in os.environ.get("DATABASE_URL", "") for m in (":6543", "pgbouncer=tru
         "DATABASE_URL points at a transaction-mode pooler; row-level security needs "
         "a direct or session-mode Postgres connection"
     )
+# The API runs under ASGI (uvicorn), where Django runs each sync view in a fresh
+# executor thread. A persistent connection (CONN_MAX_AGE > 0) stays open in that
+# thread's local storage after the request, so idle connections pile up until
+# Postgres refuses new ones ("remaining connection slots are reserved", seen on the
+# VPS 2026-12-11 with 87 idle forge_app connections). Django's docs say to disable
+# persistent connections in async mode, so close each connection at the end of the
+# request by default. DB_CONN_MAX_AGE can raise it for a purely sync (WSGI) process.
+DB_CONN_MAX_AGE = int(os.environ.get("DB_CONN_MAX_AGE", "0"))
 DATABASES = {
     "default": dj_database_url.config(
         env="DATABASE_URL",
         default="postgres://forge:forge@localhost:5433/forge",
-        conn_max_age=60,
-        conn_health_checks=True,
+        conn_max_age=DB_CONN_MAX_AGE,
+        conn_health_checks=DB_CONN_MAX_AGE > 0,
     )
 }
 # AWS: an RDS-managed secret holds the owner's username/password as separate values,
