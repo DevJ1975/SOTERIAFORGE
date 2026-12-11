@@ -1,0 +1,106 @@
+.sinbox {
+  max-width: 64rem;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+}
+.sinbox__bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+}
+.sinbox h1 {
+  margin: 0;
+}
+.sinbox__guide {
+  min-height: 44px;
+  line-height: 44px;
+  font-weight: 600;
+}
+.sinbox__lede {
+  color: var(--sf-ink-2, #555);
+}
+.sinbox__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: end;
+  margin: 1rem 0;
+}
+.sinbox__filters label {
+  display: grid;
+  gap: 0.25rem;
+  font-size: var(--sf-text-sm, 0.875rem);
+}
+.sinbox__q {
+  flex: 1 1 14rem;
+}
+.sinbox__filters select,
+.sinbox__filters input {
+  min-height: 44px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 0.75rem;
+  border: 1.5px solid var(--sf-line, #e5e0d6);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 16px;
+  background: var(--sf-surface, #fff);
+}
+.sinbox__filters .sf-btn {
+  min-height: 44px;
+}
+.sinbox__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+.sinbox__row {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr;
+  gap: 0.25rem 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--sf-line, #e5e0d6);
+  border-radius: 12px;
+  background: var(--sf-surface, #fff);
+  color: inherit;
+  text-decoration: none;
+}
+.sinbox__row:hover,
+.sinbox__row:focus-visible {
+  border-color: var(--sf-ember, #dc481b);
+}
+.sinbox__num {
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: var(--sf-text-sm, 0.875rem);
+}
+.sinbox__subject {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.sinbox__urgent {
+  color: var(--sf-danger, #b00020);
+}
+.sinbox__meta {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  align-items: center;
+  font-size: var(--sf-text-xs, 0.75rem);
+  color: var(--sf-ink-2, #555);
+}
+.sinbox__error {
+  color: var(--sf-danger, #b00020);
+}
+@media (max-width: 36rem) {
+  .sinbox__row {
+    grid-template-columns: 1fr;
+  }
+  .sinbox__meta {
+    grid-column: 1;
+  }
+}

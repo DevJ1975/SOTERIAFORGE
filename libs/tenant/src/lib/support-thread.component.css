@@ -1,0 +1,133 @@
+.sthread {
+  max-width: 48rem;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+}
+.sthread__back {
+  display: inline-block;
+  min-height: 44px;
+  line-height: 44px;
+  color: var(--sf-ember-on-soft, #a3330f);
+  text-decoration: none;
+  font-weight: 600;
+}
+.sthread__number {
+  margin: 0;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: var(--sf-text-sm, 0.875rem);
+  color: var(--sf-ink-2, #555);
+}
+.sthread h1 {
+  margin: 0.25rem 0 0.5rem;
+  font-size: clamp(1.25rem, 4vw, 1.75rem);
+  overflow-wrap: anywhere;
+}
+.sthread__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  margin: 0;
+  font-size: var(--sf-text-sm, 0.875rem);
+  color: var(--sf-ink-2, #555);
+}
+.sthread__urgent {
+  color: var(--sf-danger, #b00020);
+  font-weight: 600;
+}
+.sthread__help,
+.sthread__who,
+.sthread__device {
+  margin: 0.75rem 0 0;
+  overflow-wrap: anywhere;
+}
+.sthread__device {
+  font-size: var(--sf-text-xs, 0.75rem);
+  color: var(--sf-ink-2, #555);
+}
+.sthread__msgs {
+  list-style: none;
+  margin: 1.5rem 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+.smsg {
+  max-width: 85%;
+  padding: 0.75rem 1rem;
+  border-radius: 14px;
+  background: var(--sf-surface, #fff);
+  border: 1px solid var(--sf-line, #e5e0d6);
+}
+.smsg--staff {
+  justify-self: end;
+  background: var(--sf-ember-soft, #fde4da);
+  border-color: transparent;
+}
+.smsg--event {
+  justify-self: center;
+  max-width: 100%;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.smsg__who {
+  margin: 0 0 0.25rem;
+  font-size: var(--sf-text-xs, 0.75rem);
+  color: var(--sf-ink-2, #555);
+}
+.smsg__body {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.smsg__status {
+  margin: 0.25rem 0 0;
+  font-size: var(--sf-text-xs, 0.75rem);
+  font-style: italic;
+  color: var(--sf-ink-2, #555);
+}
+.sthread__reply {
+  display: grid;
+  gap: 0.5rem;
+}
+.sthread__reply label {
+  font-weight: 600;
+}
+.sthread__reply textarea,
+.sthread__reply select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.75rem;
+  border: 1.5px solid var(--sf-line, #e5e0d6);
+  border-radius: 12px;
+  font: inherit;
+  font-size: 16px;
+  background: var(--sf-surface, #fff);
+}
+.sthread__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: end;
+}
+.sthread__status {
+  display: grid;
+  gap: 0.25rem;
+  font-weight: 400 !important;
+  flex: 1 1 12rem;
+}
+.sthread__actions .sf-btn {
+  min-height: 44px;
+}
+.sthread__error {
+  color: var(--sf-danger, #b00020);
+}
+@media (max-width: 30rem) {
+  .smsg {
+    max-width: 95%;
+  }
+  .sthread__actions .sf-btn {
+    flex: 1 1 100%;
+  }
+}
