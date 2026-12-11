@@ -524,6 +524,7 @@ function isoDay(day: Date): string {
                   <th scope="col">Learners</th>
                   <th scope="col">Average score</th>
                   <th scope="col">Pass rate</th>
+                  <th scope="col">Game versions</th>
                 </tr>
               </thead>
               <tbody>
@@ -534,6 +535,7 @@ function isoDay(day: Date): string {
                     <td>{{ row.learners }}</td>
                     <td>{{ row.averageScore }}%</td>
                     <td>{{ row.passRate }}%</td>
+                    <td>{{ versions(row.appVersions) }}</td>
                   </tr>
                 }
               </tbody>
@@ -968,6 +970,12 @@ export class ClientReportComponent implements OnInit {
     link.download = filename;
     link.click();
     URL.revokeObjectURL(url);
+  }
+
+  /** "1.4.0 (12), 1.3.0 (3)": which game versions the runs were played on. */
+  protected versions(rows: { version: string; runs: number }[] | undefined): string {
+    if (!rows?.length) return '—';
+    return rows.map((v) => `${v.version ? 'v' + v.version : 'unknown'} (${v.runs})`).join(', ');
   }
 
   protected pct(value: number | null): string {

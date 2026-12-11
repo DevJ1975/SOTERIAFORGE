@@ -62,3 +62,13 @@ A WebGL build tells its host it can start a new attempt without reloading
 posts a fresh launch of the same lesson as `{type: 'forge:relaunch', url}`. `ForgeLesson`
 accepts it only from the parent window, and only for the same page and `run`. It starts
 a new session and raises `Relaunched`, where the game resets its run.
+
+## Version numbers
+
+Every statement carries the build's id and version in
+`context.extensions["https://soteriaforge.com/xapi/extensions/app-version"]`:
+`{ "app": "fire-trainer", "version": "1.4.0", "build": "212", "core": "0.2.0" }`. Forge keeps it on
+the cmi5 session and the arcade best score. `ForgeVersion` reads the Player settings (Product Name,
+Version) and `Resources/forge-build.txt` / `forge-app.txt` when the build script writes them; call
+`ForgeVersion.Set("my-game")` to name the game yourself, and show `ForgeVersion.Label` on the title
+or results screen (or add a `ForgeVersionLabel`). How to release a version: `docs/versioning.md`.

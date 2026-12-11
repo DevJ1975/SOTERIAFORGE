@@ -89,6 +89,35 @@ def action_log_extension() -> str:
     return f"{namespace()}/extensions/action-log"
 
 
+def app_version_extension() -> str:
+    """`context.extensions` key every Forge build sends: which game and which build.
+
+    The value is `{"app": "fire-trainer", "version": "1.4.0", "build": "212"}`; only
+    `version` is required. The session keeps the first one it sees (a build cannot change
+    mid-run), so admins and the arcade can tell which version a learner played.
+    """
+    return f"{namespace()}/extensions/app-version"
+
+
+APP_FIELDS = (("app", "app_id", 80), ("version", "app_version", 40), ("build", "app_build", 40))
+
+
+def note_app_version(session: AuSession, statement: dict) -> None:
+    """Copy the statement's app-version extension onto the session, once."""
+    if session.app_version:
+        return
+    context = statement.get("context")
+    extensions = context.get("extensions") if isinstance(context, dict) else None
+    value = extensions.get(app_version_extension()) if isinstance(extensions, dict) else None
+    if isinstance(value, str):
+        value = {"version": value}
+    if not isinstance(value, dict) or not str(value.get("version") or "").strip():
+        return
+    for key, field, limit in APP_FIELDS:
+        raw = value.get(key)
+        setattr(session, field, str(raw).strip()[:limit] if raw is not None else "")
+
+
 def replay_extension() -> str:
     """`result.extensions` key the server adds: what its replay of the log found."""
     return f"{namespace()}/extensions/replay"
@@ -546,6 +575,7 @@ def record(session: AuSession, statements: list, statement_id: str | None = None
             continue
         if session.statement_count >= MAX_SESSION_STATEMENTS:
             raise TooManyStatements()
+        note_app_version(session, statement)  # before the verdict, so the arcade sees it
         stored = _apply_verb(session, verb, statement, now)
         stamped = _stamp(session, stored, parsed_id, now)
         row = AuStatement(

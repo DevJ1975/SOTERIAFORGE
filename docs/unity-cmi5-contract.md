@@ -144,6 +144,13 @@ or `assetRef` field — this becomes the `auUrl` passed to the server. To roll
 back to a previous build, repoint `externalUrl`/`assetRef` to the previous
 version's URL; no backend migration is required.
 
+Every build also says which version it is: each statement carries
+`context.extensions["https://soteriaforge.com/xapi/extensions/app-version"]` =
+`{ "app": "fire-trainer", "version": "1.4.0", "build": "212" }` (only `version` is
+required; a plain string counts as the version). The server keeps the first value
+on the session (`app` in the session status) and on the arcade best score. The
+scheme and how to release a version: [versioning.md](./versioning.md).
+
 ## 7. Developer checklist
 
 - [ ] WebGL build loads inside a sandboxed iframe (`allow-scripts allow-same-origin`).
@@ -151,6 +158,7 @@ version's URL; no backend migration is required.
 - [ ] Performs the `fetch` token exchange (one `POST`) before sending statements.
 - [ ] Sends `X-Experience-API-Version: 1.0.3` on every xAPI request.
 - [ ] Emits `initialized` → … → `completed` (+ `passed`/`failed` with score).
+- [ ] Sends the app-version extension and shows its version on the title or results screen.
 - [ ] Simulator lessons: sends the action log with `passed` / `failed`.
 - [ ] Handles pause/resume and reports a final statement on unload.
 - [ ] Verified end-to-end against the Assurance LRS in staging.

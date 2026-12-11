@@ -303,6 +303,8 @@ export interface ClientSimulationRow {
   runs: number;
   learners: number;
   averageScore: number;
+  /** Runs per game version, newest first ("" = a build that sent no version). */
+  appVersions?: { version: string; runs: number }[];
   passRate: number;
 }
 

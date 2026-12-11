@@ -34,10 +34,64 @@ namespace SoteriaForge.EditorTools
             Debug.Log("[Forge] Drill scene created: " + DrillScene);
         }
 
+        /// <summary>
+        /// Version stamp for a build: Player settings Version = the VERSION file next to
+        /// Assets, and Resources/forge-app.txt + forge-build.txt hold the build's id and its
+        /// build number (the git commit count), which ForgeVersion reads at run time and
+        /// sends to Forge with every statement. See docs/versioning.md.
+        /// </summary>
+        public static void StampVersion(string app)
+        {
+            var version = File.Exists("VERSION") ? File.ReadAllText("VERSION").Trim() : "0.0.0";
+            PlayerSettings.bundleVersion = version;
+            var build = GitCommitCount();
+            if (build > 0) PlayerSettings.Android.bundleVersionCode = build;
+            Directory.CreateDirectory("Assets/Resources");
+            File.WriteAllText("Assets/Resources/forge-app.txt", app);
+            File.WriteAllText("Assets/Resources/forge-build.txt", build > 0 ? build.ToString() : "");
+            AssetDatabase.Refresh();
+            Debug.Log($"[Forge] {app} v{version} build {build}");
+        }
+
+        private static int GitCommitCount()
+        {
+            try
+            {
+                var git = new System.Diagnostics.Process
+                {
+                    StartInfo = new System.Diagnostics.ProcessStartInfo("git", "rev-list --count HEAD")
+                    {
+                        RedirectStandardOutput = true,
+                        UseShellExecute = false,
+                        CreateNoWindow = true,
+                    },
+                };
+                git.Start();
+                var output = git.StandardOutput.ReadToEnd().Trim();
+                git.WaitForExit();
+                return int.TryParse(output, out var count) ? count : 0;
+            }
+            catch (System.Exception)
+            {
+                return 0;
+            }
+        }
+
+        /// <summary>A small version label in the corner of a scene (added once).</summary>
+        private static void EnsureVersionLabel(string scenePath)
+        {
+            var scene = EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
+            if (Object.FindFirstObjectByType<ForgeVersionLabel>() != null) return;
+            new GameObject("Forge Version", typeof(ForgeVersionLabel));
+            EditorSceneManager.SaveScene(scene);
+        }
+
         [MenuItem("Soteria Forge/Build WebGL")]
         public static void BuildWebGL()
         {
             if (!File.Exists(DrillScene)) CreateDrillScene();
+            EnsureVersionLabel(DrillScene);
+            StampVersion("lockout-drill");
             // Hosts that cannot send Content-Encoding headers still load the build.
             PlayerSettings.WebGL.decompressionFallback = true;
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
@@ -80,6 +134,7 @@ namespace SoteriaForge.EditorTools
         public static void BuildPlayerWebGL()
         {
             if (!File.Exists(PlayerScene)) CreatePlayerScene();
+            StampVersion("forge-player");
             PlayerSettings.WebGL.decompressionFallback = true;
             PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Brotli;
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions

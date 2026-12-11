@@ -36,6 +36,7 @@ pytestmark = pytest.mark.django_db
 APP = "https://learner.example.test"
 KEY = "test-pack/harness-check"
 LOG = "https://soteriaforge.com/xapi/extensions/action-log"
+APP_VERSION = "https://soteriaforge.com/xapi/extensions/app-version"
 
 
 @pytest.fixture(autouse=True)
@@ -76,7 +77,7 @@ def lesson_in(tenant):
     return Lesson.objects.get(tenant=tenant, content_key=KEY)
 
 
-def play(tenant, uid, *, mistakes=(), body=None, seconds=60, gap=3000):
+def play(tenant, uid, *, mistakes=(), body=None, seconds=60, gap=3000, version=None):
     """Launch, read the launch data, and send a verdict with a log of the right steps
     (plus any `mistakes`), as the data-driven player would."""
     client = client_for(sign_in(uid))
@@ -93,12 +94,10 @@ def play(tenant, uid, *, mistakes=(), body=None, seconds=60, gap=3000):
     au.credentials(HTTP_AUTHORIZATION=f"Bearer {token}", HTTP_X_EXPERIENCE_API_VERSION="1.0.3")
     data = au.get("/api/standards/xapi/activities/state", {"stateId": "LMS.LaunchData"}).data
     params = json.loads(data["launchParameters"])
-    assert (
-        au.post(
-            "/api/standards/xapi/statements", statement(launched, INITIALIZED), format="json"
-        ).status_code
-        == 200
-    )
+    first = statement(launched, INITIALIZED)
+    if version:
+        first["context"] = {"extensions": {APP_VERSION: {"app": "harness", "version": version}}}
+    assert au.post("/api/standards/xapi/statements", first, format="json").status_code == 200
     # The run took `seconds` on the server's clock.
     AuSession.objects.filter(pk=launched["id"]).update(
         initialized_at=AuSession.objects.get(pk=launched["id"]).initialized_at
@@ -161,6 +160,16 @@ def test_boards_rank_score_then_fewer_mistakes_across_tenants(world):
     standings = board("bo", "standings")
     assert [r["handle"] for r in standings["top"]] == ["B. Spotts", "A. Rigby"]
     assert standings["me"]["points"] == 120
+
+
+def test_the_best_run_remembers_the_game_version_it_was_played_on(world):
+    learner(world["lakewood"], "ana", name="Ana Lee")
+    play(world["lakewood"], "ana", mistakes=["skip"], version="1.3.0")
+    best = ArcadeBest.objects.get(member__email="ana@example.com")
+    assert best.app_version == "1.3.0"
+    play(world["lakewood"], "ana", version="1.4.0")  # a better run on a newer build
+    best.refresh_from_db()
+    assert best.app_version == "1.4.0"
 
 
 def test_only_the_first_three_ranked_attempts_count_each_season(world):

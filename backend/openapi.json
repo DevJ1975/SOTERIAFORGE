@@ -10872,10 +10872,14 @@
                     },
                     "arcade": {
                         "nullable": true
+                    },
+                    "app": {
+                        "nullable": true
                     }
                 },
                 "required": [
                     "active",
+                    "app",
                     "arcade",
                     "completed",
                     "completion",
