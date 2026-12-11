@@ -1,0 +1,378 @@
+{
+  "lesson": "GI.HAZMAT",
+  "status": "draft for Jay's review",
+  "items": [
+    {
+      "id": "hazmat-01",
+      "objective": "GI.HAZMAT.1",
+      "type": "mcq",
+      "prompt": "The dust explosion pentagon adds which two elements to the fire triangle?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Dispersion and confinement",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Water and wind"
+        },
+        {
+          "id": "c",
+          "text": "Light and noise"
+        },
+        {
+          "id": "d",
+          "text": "Time and pressure"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Fuel, oxygen, ignition, dispersion and confinement.",
+        "incorrect": "Fuel, oxygen, ignition, dispersion and confinement."
+      }
+    },
+    {
+      "id": "hazmat-02",
+      "objective": "GI.HAZMAT.1",
+      "type": "mcq",
+      "prompt": "What usually makes a secondary dust explosion so destructive?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "The sprinklers"
+        },
+        {
+          "id": "b",
+          "text": "Dust that had settled on beams and ledges gets shaken into the air",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Rain"
+        },
+        {
+          "id": "d",
+          "text": "Too much cleaning"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "A first blast shakes settled dust into a cloud that fuels a bigger second explosion.",
+        "incorrect": "A first blast shakes settled dust into a cloud that fuels a bigger second explosion."
+      }
+    },
+    {
+      "id": "hazmat-03",
+      "objective": "GI.HAZMAT.1",
+      "type": "mcq",
+      "prompt": "Which of these dusts can explode?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Only gunpowder"
+        },
+        {
+          "id": "b",
+          "text": "Only coal dust"
+        },
+        {
+          "id": "c",
+          "text": "Wood, sugar, plastic and aluminum dust",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "None"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Many organic, plastic and metal dusts are combustible.",
+        "incorrect": "Many organic, plastic and metal dusts are combustible."
+      }
+    },
+    {
+      "id": "hazmat-04",
+      "objective": "GI.HAZMAT.1",
+      "type": "mcq",
+      "prompt": "What's the best way to clean combustible dust?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Blow it off with compressed air"
+        },
+        {
+          "id": "b",
+          "text": "Leave it until it's thick"
+        },
+        {
+          "id": "c",
+          "text": "Shake the beams"
+        },
+        {
+          "id": "d",
+          "text": "Use an approved vacuum",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Vacuuming doesn't create a dust cloud. Blowing does.",
+        "incorrect": "Vacuuming doesn't create a dust cloud. Blowing does."
+      }
+    },
+    {
+      "id": "hazmat-05",
+      "objective": "GI.HAZMAT.2",
+      "type": "mcq",
+      "prompt": "What actually burns when a flammable liquid catches fire?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "The vapor",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "The container"
+        },
+        {
+          "id": "c",
+          "text": "The liquid only"
+        },
+        {
+          "id": "d",
+          "text": "The label"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Flammable liquids give off vapor, and the vapor burns.",
+        "incorrect": "Flammable liquids give off vapor, and the vapor burns."
+      }
+    },
+    {
+      "id": "hazmat-06",
+      "objective": "GI.HAZMAT.2",
+      "type": "mcq",
+      "prompt": "What's the most a flammable storage cabinet may hold of the most flammable liquids?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "10 gallons"
+        },
+        {
+          "id": "b",
+          "text": "60 gallons",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "500 gallons"
+        },
+        {
+          "id": "d",
+          "text": "No limit"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "No more than 60 gallons of Category 1, 2 or 3 flammable liquids in a cabinet. [1910.106(d)(3)]",
+        "incorrect": "No more than 60 gallons of Category 1, 2 or 3 flammable liquids in a cabinet. [1910.106(d)(3)]"
+      }
+    },
+    {
+      "id": "hazmat-07",
+      "objective": "GI.HAZMAT.2",
+      "type": "mcq",
+      "prompt": "Why bond and ground when pouring a flammable liquid from a drum?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "To keep it cold"
+        },
+        {
+          "id": "b",
+          "text": "To pour faster"
+        },
+        {
+          "id": "c",
+          "text": "To prevent a static spark",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "To measure it"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Bonding and grounding prevent static sparks. [1910.106(e)(6)(ii)]",
+        "incorrect": "Bonding and grounding prevent static sparks. [1910.106(e)(6)(ii)]"
+      }
+    },
+    {
+      "id": "hazmat-08",
+      "objective": "GI.HAZMAT.2",
+      "type": "mcq",
+      "prompt": "Which container is right for gasoline at a workstation?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "An open bucket"
+        },
+        {
+          "id": "b",
+          "text": "A coffee can"
+        },
+        {
+          "id": "c",
+          "text": "A drink bottle"
+        },
+        {
+          "id": "d",
+          "text": "An approved, closed safety can",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Use approved safety cans and keep them closed.",
+        "incorrect": "Use approved safety cans and keep them closed."
+      }
+    },
+    {
+      "id": "hazmat-09",
+      "objective": "GI.HAZMAT.3",
+      "type": "mcq",
+      "prompt": "Which SDS section tells you how to clean up a spill?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Section 6",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Section 2"
+        },
+        {
+          "id": "c",
+          "text": "Section 11"
+        },
+        {
+          "id": "d",
+          "text": "Section 16"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Section 6 is accidental release measures. Section 8 is protection.",
+        "incorrect": "Section 6 is accidental release measures. Section 8 is protection."
+      }
+    },
+    {
+      "id": "hazmat-10",
+      "objective": "GI.HAZMAT.3",
+      "type": "mcq",
+      "prompt": "A small spill of a cleaner you use every day, and you're trained. What do you do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Walk away"
+        },
+        {
+          "id": "b",
+          "text": "Put on the SDS protection, contain it, absorb it and dispose of it properly",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Hose it into the drain"
+        },
+        {
+          "id": "d",
+          "text": "Cover it with cardboard"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Small, known spills can be cleaned up by trained workers using the SDS.",
+        "incorrect": "Small, known spills can be cleaned up by trained workers using the SDS."
+      }
+    },
+    {
+      "id": "hazmat-11",
+      "objective": "GI.HAZMAT.3",
+      "type": "mcq",
+      "prompt": "A large, unknown chemical is leaking and giving off fumes. What do you do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Clean it up with pads"
+        },
+        {
+          "id": "b",
+          "text": "Smell it to identify it"
+        },
+        {
+          "id": "c",
+          "text": "Warn others, get out and call the emergency number",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Wait"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Large or unknown releases are handled by trained emergency responders. [1910.120(q)]",
+        "incorrect": "Large or unknown releases are handled by trained emergency responders. [1910.120(q)]"
+      }
+    },
+    {
+      "id": "hazmat-12",
+      "objective": "GI.HAZMAT.3",
+      "type": "mcq",
+      "prompt": "After you use the spill kit, what should you do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing"
+        },
+        {
+          "id": "b",
+          "text": "Hide it"
+        },
+        {
+          "id": "c",
+          "text": "Throw it away"
+        },
+        {
+          "id": "d",
+          "text": "Make sure it gets restocked",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "A used kit must be refilled so it's ready next time.",
+        "incorrect": "A used kit must be refilled so it's ready next time."
+      }
+    }
+  ]
+}
