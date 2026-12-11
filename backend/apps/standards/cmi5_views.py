@@ -6,6 +6,7 @@
 """
 
 import json
+from urllib.parse import parse_qs, urlsplit
 
 from django.db import transaction
 from django.shortcuts import get_object_or_404
@@ -19,7 +20,13 @@ from rest_framework.response import Response
 from apps.audit.models import record as audit
 from apps.games import sim
 from apps.learning.access import Conflict, acting_tenant, get_lesson, require_enrollment
-from apps.learning.models import AU_CONTENT_TYPES, Enrollment, Lesson, PublishStatus
+from apps.learning.models import (
+    AU_CONTENT_TYPES,
+    Enrollment,
+    Lesson,
+    LessonProgress,
+    PublishStatus,
+)
 from apps.learning.progress import complete_lesson, lock_enrollment
 from apps.library import presentation
 from apps.tenants import rls
@@ -102,6 +109,66 @@ class AuSessionView(PrivateView):
                 **dict(zip(("events", "verdict"), cmi5.debrief_for(session), strict=True)),
             }
         )
+
+
+class HeadsetLessonsView(PrivateView):
+    """The VR lessons a signed-in headset may start (docs/quest-headset.md).
+
+    A headset app is one piece of content (`?app=fire`): its lessons are the Unity lessons
+    whose content key starts with `<app>-vr/`, in published courses the learner is
+    enrolled in. The headset launches one with the normal `lessons/<id>/cmi5/launch`
+    and plays it as a cmi5 Assignable Unit, so results, the server's replay and the
+    arcade work exactly as for the browser build.
+    """
+
+    @extend_schema(
+        parameters=[OpenApiParameter("app", OpenApiTypes.STR, required=True)],
+        responses={200: None},
+    )
+    def get(self, request):
+        app = (request.query_params.get("app") or "").strip().lower()
+        if not app or not app.replace("-", "").isalnum() or len(app) > 40:
+            raise ValidationError({"app": "Name the headset app, for example ?app=fire."})
+        tenant = acting_tenant(request)
+        enrollments = {
+            e.course_id: e for e in Enrollment.objects.filter(tenant=tenant, member=request.user)
+        }
+        lessons = (
+            Lesson.objects.select_related("module__course")
+            .filter(
+                tenant=tenant,
+                module__course_id__in=list(enrollments),
+                module__course__status=PublishStatus.PUBLISHED,
+                content_type__in=AU_CONTENT_TYPES,
+                content_key__startswith=f"{app}-vr/",
+            )
+            .order_by("module__course__title", "module__order", "order")
+        )
+        done = set(
+            LessonProgress.objects.filter(
+                enrollment__in=list(enrollments.values()),
+                lesson__in=list(lessons),
+                completed_at__isnull=False,
+            ).values_list("lesson_id", flat=True)
+        )
+        rows = []
+        for lesson in lessons:
+            url = lesson.external_url or lesson.asset_ref
+            run = parse_qs(urlsplit(url).query).get("run", [""])[0]
+            rows.append(
+                {
+                    "id": str(lesson.pk),
+                    "title": lesson.title,
+                    "course": lesson.module.course.title,
+                    "courseId": str(lesson.module.course_id),
+                    "run": run,
+                    "key": lesson.content_key,
+                    "scored": hasattr(lesson, "sim_scenario"),
+                    "minutes": lesson.estimated_minutes,
+                    "completed": lesson.pk in done,
+                }
+            )
+        return Response({"lessons": rows, "member": request.user.label})
 
 
 # --- course staff ------------------------------------------------------------------

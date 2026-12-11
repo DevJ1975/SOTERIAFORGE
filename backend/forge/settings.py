@@ -212,6 +212,11 @@ REST_FRAMEWORK = {
         "email_code_verify": os.environ.get("FORGE_EMAIL_CODE_VERIFY_RATE", "30/min"),
         # A tenant admin's "test connection" to their own LRS makes an outbound request.
         "lrs_check": os.environ.get("FORGE_LRS_CHECK_RATE", "30/hour"),
+        # Linking a VR headset (apps/accounts/headset.py): asking for codes, polling for
+        # the learner's approval, and typing codes into the app.
+        "headset_start": os.environ.get("FORGE_HEADSET_START_RATE", "30/hour"),
+        "headset_poll": os.environ.get("FORGE_HEADSET_POLL_RATE", "120/min"),
+        "headset_approve": os.environ.get("FORGE_HEADSET_APPROVE_RATE", "20/hour"),
     },
     # Proxies in front of the API that append to X-Forwarded-For (Railway's edge: 1).
     # The client is the address that many hops back; a client-sent header can't spoof it.
@@ -322,6 +327,12 @@ AUTH_COOKIE_SAMESITE = os.environ.get("AUTH_COOKIE_SAMESITE", "Lax")
 # Base URL for emailed links; defaults to the member's tenant host.
 AUTH_LINK_BASE_URL = os.environ.get("AUTH_LINK_BASE_URL", "")
 # Emailed sign-in codes for the mobile app (apps/accounts/email_code.py).
+# VR headset sign-in codes (apps/accounts/headset.py): how long a code shown in the
+# headset lasts, how often the headset may ask whether it was approved, and the page
+# the headset tells the learner to open (empty: it says "your Forge app, Profile").
+HEADSET_CODE_TTL = int(os.environ.get("FORGE_HEADSET_CODE_TTL_SECONDS", "600"))
+HEADSET_POLL_INTERVAL = int(os.environ.get("FORGE_HEADSET_POLL_SECONDS", "5"))
+HEADSET_VERIFY_URL = os.environ.get("FORGE_HEADSET_VERIFY_URL", "")
 AUTH_EMAIL_CODE_TTL = int(os.environ.get("AUTH_EMAIL_CODE_TTL_SECONDS", "600"))
 AUTH_EMAIL_CODE_ATTEMPTS = 5
 # A new code for the same email is not sent more often than this.

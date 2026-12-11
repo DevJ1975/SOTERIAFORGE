@@ -22,6 +22,7 @@ from .auth_views import (
 )
 from .door import DoorCheckView, DoorLoginView
 from .email_code import EmailCodeChooseView, EmailCodeStartView, EmailCodeVerifyView
+from .headset import HeadsetApproveView, HeadsetStartView, HeadsetTokenView
 from .mfa_views import (
     MemberMfaResetView,
     MfaConfirmView,
@@ -40,6 +41,9 @@ urlpatterns = [
     path("auth/email/choose", EmailCodeChooseView.as_view(), name="auth-email-choose"),
     path("auth/door/check", DoorCheckView.as_view(), name="auth-door-check"),
     path("auth/door/login", DoorLoginView.as_view(), name="auth-door-login"),
+    path("auth/headset/start", HeadsetStartView.as_view(), name="auth-headset-start"),
+    path("auth/headset/token", HeadsetTokenView.as_view(), name="auth-headset-token"),
+    path("auth/headset/approve", HeadsetApproveView.as_view(), name="auth-headset-approve"),
     path("auth/mfa/verify", MfaVerifyView.as_view(), name="auth-mfa-verify"),
     path("auth/mfa", MfaStatusView.as_view(), name="auth-mfa"),
     path("auth/mfa/setup", MfaSetupView.as_view(), name="auth-mfa-setup"),

@@ -35,6 +35,15 @@ arcade. It is ranked only when the course carries an approved `review` (status a
 reviewer, credential, reviewedOn), the same gate as a content pack; otherwise it plays as
 practice.
 
+A headset (VR) version of a simulator lesson is another Unity lesson with `alternativeFor`
+naming the `run` of the browser lesson it stands in for, and `page` naming the page
+beside the browser build that opens instead (it tells a browser learner to use the
+headset app). Doing either one completes that place in the course. Its content key
+starts with `<app>-vr/`, which is how the headset app finds it (docs/quest-headset.md):
+
+    {"type": "unity", "title": "Fire check (VR headset)", "run": "check",
+     "key": "fire-vr/pass-check", "page": "quest.html", "alternativeFor": "check", ...}
+
 Idempotent: matched by tenant + title (lessons by module + title, assets by file name).
 The course is created as a draft; `--publish` publishes it. A simulator course is part of
 formal instruction only: the description says it does not certify an operator.
@@ -43,6 +52,7 @@ formal instruction only: the description says it does not certify an operator.
 import copy
 import json
 from pathlib import Path
+from urllib.parse import urljoin
 
 from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
@@ -364,6 +374,7 @@ class Command(BaseCommand):
             course.save()
 
             counts = {"lessons": 0, "slides": 0, "skipped": [], "arcade": []}
+            by_run, alternatives = {}, []
             for module_order, module_data in enumerate(course_data["modules"], start=1):
                 module, _ = Module.objects.get_or_create(
                     tenant=tenant_obj, course=course, title=module_data["title"]
@@ -389,7 +400,12 @@ class Command(BaseCommand):
                     lesson.estimated_minutes = spec["minutes"]
                     lesson.framework_tags = spec["tags"]
                     lesson.xp_reward = spec["xp"]
-                    lesson.external_url = f"{au_url}?run={spec['run']}" if kind == "unity" else ""
+                    page = (
+                        urljoin(au_url, spec["page"])
+                        if kind == "unity" and spec.get("page")
+                        else au_url
+                    )
+                    lesson.external_url = f"{page}?run={spec['run']}" if kind == "unity" else ""
                     lesson.asset_ref = str(games[spec["game"]].pk) if kind == "game" else ""
                     lesson.quiz = quiz if kind == "quiz" else None
                     lesson.content_key = spec.get("key", lesson.content_key)
@@ -440,7 +456,21 @@ class Command(BaseCommand):
                             counts["arcade"].append(lesson.content_key)
                     elif kind == "unity":
                         Scenario.objects.filter(lesson=lesson).delete()
+                    if kind == "unity" and spec.get("alternativeFor"):
+                        alternatives.append((lesson, spec["alternativeFor"]))
+                    elif kind == "unity":
+                        by_run[spec["run"]] = lesson
                     counts["lessons"] += 1
+
+            for lesson, run in alternatives:
+                target = by_run.get(run)
+                if target is None:
+                    raise CommandError(
+                        f"'{lesson.title}': no lesson with run '{run}' to stand in for."
+                    )
+                if lesson.alternative_for_id != target.pk:
+                    lesson.alternative_for = target
+                    lesson.save(update_fields=["alternative_for", "updated_at"])
 
         self.stdout.write(
             f"'{course.title}' for {tenant}: {counts['lessons']} lessons, "

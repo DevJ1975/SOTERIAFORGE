@@ -298,3 +298,34 @@ class EmailSignInCode(models.Model):
 
     def __str__(self) -> str:
         return f"sign-in code for {self.email}"
+
+
+class HeadsetCode(models.Model):
+    """Signing a VR headset in to Forge with a short code (`apps.accounts.headset`).
+
+    A headset has no keyboard worth typing a password on. It asks for a code, shows the
+    short `user_code`, and polls with the long `device` secret; the learner types the
+    short code into the Forge app where they are already signed in. Not tenant-owned
+    until approved (the tenant isn't known yet), so it lives outside row-level security
+    like `EmailSignInCode`. Only hashes of the device secret are stored.
+    """
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    user_code = models.CharField(max_length=9, db_index=True)
+    device_hash = models.CharField(max_length=64, unique=True)
+    label = models.CharField(max_length=80, blank=True, default="")
+    member = models.ForeignKey(
+        Member, on_delete=models.CASCADE, null=True, blank=True, related_name="+"
+    )
+    # The tenant the approving member was acting in (a superadmin visiting a tenant).
+    tenant_id_at_approval = models.CharField(max_length=64, blank=True, default="")
+    created_at = models.DateTimeField(auto_now_add=True)
+    expires_at = models.DateTimeField()
+    approved_at = models.DateTimeField(null=True, blank=True)
+    used_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self) -> str:
+        return f"headset code {self.user_code}"

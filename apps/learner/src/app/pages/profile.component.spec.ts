@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
+import { provideRouter } from '@angular/router';
 import { AuthService, type ForgeMe } from '@assurance/auth';
 import { GamificationApi, ProfileApi } from '@assurance/lms-core';
 import { AVATAR_PRESETS } from '@assurance/shared';
@@ -46,6 +47,7 @@ describe('ProfileComponent', () => {
     await TestBed.configureTestingModule({
       imports: [ProfileComponent],
       providers: [
+        provideRouter([]),
         {
           provide: AuthService,
           useValue: {
