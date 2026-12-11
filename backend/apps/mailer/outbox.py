@@ -263,7 +263,13 @@ def _attachments(email: OutboundEmail):
     tenant = enrollment.tenant
     with rls.bypass():  # reads (or issues) the certificate's check code
         pdf = certificates.render(tenant, [enrollment], logo.for_tenant(tenant))
-    return [(certificates.filename(tenant, [enrollment]), pdf, "application/pdf")]
+        files = [(certificates.filename(tenant, [enrollment]), pdf, "application/pdf")]
+        if (email.attachment or {}).get("card") and certificates.forge_design():
+            card = certificates.render_card(tenant, [enrollment])
+            files.append(
+                (certificates.card_filename(tenant, [enrollment]), card, "application/pdf")
+            )
+    return files
 
 
 def _describe(error: Exception) -> str:

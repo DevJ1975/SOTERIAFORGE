@@ -169,11 +169,23 @@ def certificate(
     expires_on: str = "",
     code: str = "",
     verify_link: str = "",
+    with_card: bool = False,
+    linkedin: bool = False,
 ) -> Content:
+    attached = (
+        "Your Certificate of Completion and a wallet card are attached as PDFs."
+        if with_card
+        else "Your Certificate of Completion is attached as a PDF."
+    )
     paragraphs = [
         f'Well done. You finished "{course}" on {completed_on}.',
-        "Your Certificate of Completion is attached as a PDF. Keep it for your "
-        "records or show it to your supervisor.",
+        f"{attached} Keep it for your records or show it to your supervisor.",
+        "Your digital badge is on the My certificates page"
+        + (
+            ", where you can also add the certification to your LinkedIn profile."
+            if linkedin
+            else "."
+        ),
     ]
     if expires_on:
         paragraphs.append(
@@ -191,7 +203,7 @@ def certificate(
         heading="Course complete",
         greeting_name=name,
         paragraphs=tuple(paragraphs),
-        action=Action("Open Soteria Forge", link),
+        action=Action("See my certificates", link),
         fine_print=fine_print,
         preheader=f"Your Certificate of Completion for {course} is attached.",
     )
@@ -247,4 +259,59 @@ def test_message(org: str) -> Content:
             f"This is a test email from Soteria Forge{f' for {org}' if org else ''}.",
             "If you can read it, outgoing email is set up correctly.",
         ),
+    )
+
+
+def completion_notice(
+    name: str,
+    learner: str,
+    course: str,
+    completed_on: str,
+    *,
+    code: str,
+    verify_link: str,
+    expires_on: str = "",
+    matrix_line: str = "",
+    link: str = "",
+    role: str = "supervisor",
+) -> Content:
+    """To a supervisor or HR: someone finished a course."""
+    paragraphs = [f'{learner} finished "{course}" on {completed_on}.']
+    if expires_on:
+        paragraphs.append(f"The certificate is valid until {expires_on}.")
+    if matrix_line:
+        paragraphs.append(matrix_line)
+    why = (
+        "You get this because you're listed as their supervisor."
+        if role == "supervisor"
+        else "You get this because your address is on this organization's HR list."
+    )
+    return Content(
+        subject=f"{learner} completed {course}",
+        heading="Training completed",
+        greeting_name=name,
+        paragraphs=tuple(paragraphs),
+        action=Action("Open the training matrix", link) if link else None,
+        fine_print=(
+            f"Check the certificate at {verify_link} with code {code}.",
+            why,
+        ),
+        preheader=f"{learner} completed {course}.",
+    )
+
+
+def completion_digest(items: list[str], day: str, link: str = "") -> Content:
+    """To HR, once a day: everyone who finished a course on `day`."""
+    count = len(items)
+    return Content(
+        subject=f"Training completed on {day} ({count})",
+        heading="Training completed",
+        paragraphs=(f"{count} course completion(s) on {day}:",),
+        items=tuple(items),
+        action=Action("Open the training matrix", link) if link else None,
+        fine_print=(
+            "Each certificate can be checked on the verify page with the code shown.",
+            "You get this because your address is on this organization's HR list.",
+        ),
+        preheader=f"{count} course completion(s) on {day}.",
     )

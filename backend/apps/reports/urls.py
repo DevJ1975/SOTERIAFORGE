@@ -1,5 +1,12 @@
 from django.urls import path
 
+from .completion_views import (
+    CardView,
+    CompletionSettingsView,
+    CompletionWebhookTestView,
+    MyCertificatesView,
+    PublicBadgeView,
+)
 from .views import (
     AtRiskView,
     CertificateBatchView,
@@ -23,6 +30,23 @@ urlpatterns = [
         "reports/certificates/expiring",
         ExpiringCertificatesView.as_view(),
         name="report-certificates-expiring",
+    ),
+    path("reports/my-certificates", MyCertificatesView.as_view(), name="report-my-certificates"),
+    path("reports/cards/<uuid:enrollment_id>", CardView.as_view(), name="report-card"),
+    path(
+        "reports/completion-settings",
+        CompletionSettingsView.as_view(),
+        name="report-completion-settings",
+    ),
+    path(
+        "reports/completion-settings/test",
+        CompletionWebhookTestView.as_view(),
+        name="report-completion-webhook-test",
+    ),
+    path(
+        "public/certificates/<str:code>/badge.svg",
+        PublicBadgeView.as_view(),
+        name="public-certificate-badge",
     ),
     path(
         "public/certificates/<str:code>",

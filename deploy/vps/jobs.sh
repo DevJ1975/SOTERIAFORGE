@@ -1,9 +1,10 @@
 #!/bin/sh
 # Background jobs for the single-server deploy (replaces Railway cron services).
 # Every minute: outgoing email queue (send_queued_email).
-# Every 5 minutes: SCORM imports, video/media processing, GoHighLevel and xAPI forwarding.
+# Every 5 minutes: SCORM imports, video/media processing, GoHighLevel and xAPI forwarding,
+# course-completion webhooks.
 # Every 15 minutes: email bounces over IMAP (process_email_bounces).
-# Daily at 09:00 UTC: training matrix, certificate reminders, then retention purge (SOC 2 C1.2 evidence in the log).
+# Daily at 09:00 UTC: training matrix, certificate reminders, HR completion digest, then retention purge (SOC 2 C1.2 evidence in the log).
 # A command this code version does not have yet is skipped.
 # Every 5 minutes it also pings JOBS_HEARTBEAT_URL (when set), so an alarm goes off if
 # this loop stops (container down, stuck job, server off).
@@ -25,6 +26,7 @@ while true; do
     run process_media
     run forward_crm
     run forward_xapi
+    run send_completion_webhooks
     heartbeat
   fi
   if [ $((tick % 15)) -eq 0 ]; then
@@ -35,6 +37,7 @@ while true; do
     echo "[jobs] $(date -u +%FT%TZ) daily run"
     run run_training_matrix
     run send_certificate_reminders
+    run send_completion_digest
     run purge_expired
     last_daily="$today"
   fi

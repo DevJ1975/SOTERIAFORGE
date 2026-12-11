@@ -90,4 +90,4 @@ def test_both_renderers_make_one_page_per_certificate(setup, monkeypatch, rust):
     reader = pypdf.PdfReader(io.BytesIO(pdf))
     assert len(reader.pages) == 3
     text = reader.pages[0].extract_text()
-    assert "Ada Lovelace" in text and "Certificate of Completion" in text
+    assert "Ada Lovelace" in text and "certificate of completion" in text.lower()

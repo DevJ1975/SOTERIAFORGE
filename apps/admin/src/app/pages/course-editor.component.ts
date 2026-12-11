@@ -117,10 +117,28 @@ import { LessonFormComponent, type PickerOption } from './lesson-form.component'
             admins are reminded 90, 60 and 30 days before a certificate expires. Leave blank if
             certificates never expire. Changes apply to certificates issued from now on.
           </p>
+          <label class="course-editor__checkbox-label" for="certificate-note">
+            Line on the certificate
+          </label>
+          <input
+            pInputText
+            id="certificate-note"
+            type="text"
+            maxlength="300"
+            class="course-editor__note"
+            [(ngModel)]="certificateNote"
+            placeholder="e.g. Covers topics aligned with OSHA 10-hour General Industry training."
+            [disabled]="savingValidity()"
+            (change)="saveCertificateNote()"
+          />
+          <p class="course-editor__hint">
+            Optional. Printed above the standard line that says the certificate is not a DOL or OSHA
+            Outreach card.
+          </p>
           @if (saveValidityError()) {
             <p class="course-editor__error">{{ saveValidityError() }}</p>
           } @else if (validitySaved()) {
-            <p class="course-editor__assign-result" role="status">Certificate validity saved.</p>
+            <p class="course-editor__assign-result" role="status">Certificate settings saved.</p>
           }
         </div>
 
@@ -384,6 +402,10 @@ import { LessonFormComponent, type PickerOption } from './lesson-form.component'
       .course-editor__months {
         width: 6rem;
       }
+      .course-editor__note {
+        width: 100%;
+        max-width: 40rem;
+      }
       .course-editor__checkbox-label {
         display: flex;
         flex-wrap: wrap;
@@ -515,6 +537,7 @@ export class CourseEditorComponent implements OnInit {
 
   // Certificate validity in months (null: never expires).
   protected validForMonths: number | null = null;
+  protected certificateNote = '';
   protected readonly savingValidity = signal(false);
   protected readonly saveValidityError = signal<string | null>(null);
   protected readonly validitySaved = signal(false);
@@ -574,6 +597,7 @@ export class CourseEditorComponent implements OnInit {
       this.course.set(c);
       this.availableOffline = c.availableOffline;
       this.validForMonths = c.validForMonths ?? null;
+      this.certificateNote = c.certificateNote ?? '';
     } catch (err) {
       this.loadError.set(authoringErrorMessage(err, 'Failed to load course'));
       return;
@@ -756,6 +780,27 @@ export class CourseEditorComponent implements OnInit {
     } catch (err) {
       this.validForMonths = current.validForMonths ?? null;
       this.saveValidityError.set(authoringErrorMessage(err, 'Failed to save certificate validity'));
+    } finally {
+      this.savingValidity.set(false);
+    }
+  }
+
+  /** Persist the extra line printed on this course's certificates. */
+  protected async saveCertificateNote(): Promise<void> {
+    const current = this.course();
+    if (!current) return;
+    const note = (this.certificateNote ?? '').trim().slice(0, 300);
+    this.savingValidity.set(true);
+    this.saveValidityError.set(null);
+    this.validitySaved.set(false);
+    try {
+      await this.api.updateCourse(current.id, { certificateNote: note });
+      this.course.set({ ...current, certificateNote: note });
+      this.certificateNote = note;
+      this.validitySaved.set(true);
+    } catch (err) {
+      this.certificateNote = current.certificateNote ?? '';
+      this.saveValidityError.set(authoringErrorMessage(err, 'Failed to save the certificate line'));
     } finally {
       this.savingValidity.set(false);
     }

@@ -28,6 +28,8 @@ export const apiCourse = z.object({
   availableOffline: z.boolean(),
   /** Months a completion certificate stays current; null: it never expires. */
   validForMonths: int.nullable(),
+  /** Extra line printed on the certificate above the standard disclaimer ("" for none). */
+  certificateNote: z.string(),
   createdAt: dateTime,
   updatedAt: dateTime,
 });

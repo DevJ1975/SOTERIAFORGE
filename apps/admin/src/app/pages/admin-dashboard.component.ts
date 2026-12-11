@@ -224,6 +224,12 @@ export class AdminDashboardComponent {
       link: '/standards',
     },
     {
+      title: 'Certificates and completion notices',
+      description:
+        'Wallet cards, badges and LinkedIn for learners; who hears when someone finishes a course (supervisor, HR, your LMS).',
+      link: '/completion-delivery',
+    },
+    {
       title: 'Send records to your LMS (xAPI)',
       description:
         "Connect your company's Learning Record Store and Forge sends starts, completions, quiz scores and simulator results to it.",

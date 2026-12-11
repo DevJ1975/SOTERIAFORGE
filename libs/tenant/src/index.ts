@@ -10,6 +10,7 @@ export * from './lib/support-guide-content';
 export * from './lib/support-guide.component';
 export * from './lib/error-log-api';
 export * from './lib/error-log.component';
+export * from './lib/completion-api';
 export * from './lib/wiki-types';
 export * from './lib/wiki.component';
 export * from './lib/admin-wiki-content';

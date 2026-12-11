@@ -162,16 +162,12 @@ export const appRoutes: Routes = [
     loadComponent: placeholder,
   },
   {
+    // My certificates: certificate, wallet card, badge, LinkedIn (docs/completion-delivery.md).
     path: 'history',
     canActivate: [authGuard, tenantGuard],
-    data: {
-      crumbs: crumb('History'),
-      title: 'History',
-      description: 'Everything you have completed, with certificates and transcripts.',
-      phase: 'Planned',
-      icon: 'history',
-    },
-    loadComponent: placeholder,
+    data: { crumbs: crumb('Certificates') },
+    loadComponent: () =>
+      import('./pages/certificates.component').then((m) => m.CertificatesComponent),
   },
   // The leaderboard is crews-only and lives on My Progress (SFG-SPC-FRG-011); the old
   // individual ranking is gone, so keep bookmarks and the bottom-nav link working.

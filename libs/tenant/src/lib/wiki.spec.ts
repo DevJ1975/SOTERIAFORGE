@@ -119,8 +119,26 @@ describe('WikiComponent', () => {
   });
 
   it('marks unfinished features instead of guessing', () => {
-    const el = render('certificate-delivery');
+    const fixture = TestBed.createComponent(WikiComponent);
+    const article = ADMIN_WIKI.articles[0];
+    const coming = {
+      ...article,
+      slug: 'not-ready',
+      status: 'coming' as const,
+      en: { ...article.en, steps: [] },
+      es: { ...article.es, steps: [] },
+    };
+    fixture.componentRef.setInput('book', { ...ADMIN_WIKI, articles: [coming] });
+    fixture.componentRef.setInput('slug', 'not-ready');
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
     expect(el.querySelector('.wiki__coming')).not.toBeNull();
     expect(el.querySelectorAll('.wiki__step').length).toBe(0);
+  });
+
+  it('shows the completion delivery guide', () => {
+    const el = render('certificate-delivery');
+    expect(el.querySelector('.wiki__coming')).toBeNull();
+    expect(el.querySelectorAll('.wiki__step').length).toBe(4);
   });
 });

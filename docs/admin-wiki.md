@@ -605,9 +605,28 @@ Click Export CSV to send an auditor exactly what you see.
 
 ### Certificate and completion emails
 
-_How certificates reach learners and admins when a course is finished._
+_Choose who hears about each finished course: the learner, their supervisor, HR, and your LMS or HR system._ Page: `/completion-delivery`.
 
-> Coming soon: the guide is added when the feature ships.
+**1. Open Completion delivery**
+
+On the admin Home page, open Certificates and completion notices. When someone finishes a course, Forge issues a certificate, a wallet card and a digital badge, and updates the training matrix. This page sets who is told.
+
+![The Completion delivery settings page](../libs/tenant/src/assets/wiki/admin/completion-delivery.png)
+
+**2. The learner**
+
+Learners with an email address always get their certificate PDF. Tick "Attach the wallet card PDF too" to add the credit-card size card. Tick the LinkedIn box to show an "Add to LinkedIn" button on My certificates; LinkedIn opens its own form and the learner decides whether to save it. Forge never posts for anyone.
+
+**3. Supervisor and HR**
+
+Tick "Email the supervisor" to tell the supervisor set in the training matrix. Type up to 10 HR addresses, then pick one email per completion, one summary each morning, or no HR email. Press Save.
+
+**4. Your LMS or HR system**
+
+If your LMS takes xAPI, connect your LRS: completions go there with the certificate code. For any other system, add an https webhook address and a secret; Forge sends each completion as signed JSON and retries. Full details: [completion-delivery.md](completion-delivery.md).
+
+- The wallet card is a Soteria Forge completion card, not a DOL or OSHA Outreach card.
+- Each notice is sent once per certificate, so a retry never sends doubles.
 
 #### Questions
 

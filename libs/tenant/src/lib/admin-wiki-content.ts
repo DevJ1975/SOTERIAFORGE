@@ -1526,17 +1526,105 @@ const ARTICLES: readonly WikiArticle[] = [
   {
     slug: 'certificate-delivery',
     category: 'reports',
-    status: 'coming',
-    keywords: ['certificate', 'email', 'completion', 'certificado', 'correo'],
+    route: '/completion-delivery',
+    keywords: [
+      'certificate',
+      'email',
+      'completion',
+      'wallet card',
+      'badge',
+      'supervisor',
+      'HR',
+      'webhook',
+      'LinkedIn',
+      'certificado',
+      'correo',
+      'tarjeta',
+      'insignia',
+      'supervisor',
+      'recursos humanos',
+    ],
     en: {
       title: 'Certificate and completion emails',
-      summary: 'How certificates reach learners and admins when a course is finished.',
-      steps: [],
+      summary:
+        'Choose who hears about each finished course: the learner, their supervisor, HR, and your LMS or HR system.',
+      steps: [
+        {
+          title: '1. Open Completion delivery',
+          text: [
+            'On the admin Home page, open Certificates and completion notices.',
+            'When someone finishes a course, Forge issues a certificate, a wallet card and a digital badge, and updates the training matrix. This page sets who is told.',
+          ],
+          shot: 'completion-delivery.png',
+          alt: 'The Completion delivery settings page',
+        },
+        {
+          title: '2. The learner',
+          text: [
+            'Learners with an email address always get their certificate PDF. Tick "Attach the wallet card PDF too" to add the credit-card size card.',
+            'Tick the LinkedIn box to show an "Add to LinkedIn" button on My certificates. LinkedIn opens its own form; the learner decides whether to save it. Forge never posts for anyone.',
+          ],
+        },
+        {
+          title: '3. Supervisor and HR',
+          text: [
+            'Tick "Email the supervisor" to tell the supervisor set in the training matrix, with how much of the person’s required training is done.',
+            'Type up to 10 HR addresses, then pick one email per completion, one summary each morning, or no HR email. Press Save.',
+          ],
+        },
+        {
+          title: '4. Your LMS or HR system',
+          text: [
+            'If your LMS takes xAPI, connect your LRS (LRS page): completions go there with the certificate code.',
+            'For any other system, add an https webhook address and a secret. Forge sends each completion as signed JSON and retries if your system is down. Use "Send a test webhook" to check it.',
+          ],
+        },
+      ],
+      tips: [
+        'The wallet card is a Soteria Forge completion card, not a DOL or OSHA Outreach card.',
+        'Each notice is sent once per certificate, so a retry never sends doubles.',
+      ],
     },
     es: {
       title: 'Correos de certificado y de curso terminado',
-      summary: 'Cómo llegan los certificados a alumnos y administradores al terminar un curso.',
-      steps: [],
+      summary:
+        'Elige quién se entera de cada curso terminado: el alumno, su supervisor, Recursos Humanos y tu LMS o sistema de RR. HH.',
+      steps: [
+        {
+          title: '1. Abre Completion delivery',
+          text: [
+            'En la página de inicio del administrador, abre "Certificates and completion notices".',
+            'Cuando alguien termina un curso, Forge emite un certificado, una tarjeta de bolsillo y una insignia digital, y actualiza la matriz de capacitación. Esta página define a quién se avisa.',
+          ],
+          shot: 'completion-delivery.png',
+          alt: 'La página de ajustes Completion delivery',
+        },
+        {
+          title: '2. El alumno',
+          text: [
+            'Los alumnos con correo siempre reciben su certificado en PDF. Marca "Attach the wallet card PDF too" para agregar la tarjeta tamaño tarjeta de crédito.',
+            'Marca la casilla de LinkedIn para mostrar un botón "Add to LinkedIn" en My certificates. LinkedIn abre su propio formulario y el alumno decide si lo guarda. Forge nunca publica por nadie.',
+          ],
+        },
+        {
+          title: '3. Supervisor y Recursos Humanos',
+          text: [
+            'Marca "Email the supervisor" para avisar al supervisor definido en la matriz de capacitación, con cuánto de la capacitación requerida lleva la persona.',
+            'Escribe hasta 10 correos de RR. HH. y elige un correo por curso terminado, un resumen cada mañana o ningún correo. Pulsa Save.',
+          ],
+        },
+        {
+          title: '4. Tu LMS o sistema de RR. HH.',
+          text: [
+            'Si tu LMS acepta xAPI, conecta tu LRS (página LRS): los cursos terminados llegan con el código del certificado.',
+            'Para cualquier otro sistema, agrega una dirección webhook https y un secreto. Forge envía cada curso terminado como JSON firmado y reintenta si tu sistema no responde. Usa "Send a test webhook" para probarlo.',
+          ],
+        },
+      ],
+      tips: [
+        'La tarjeta de bolsillo es una tarjeta de curso terminado de Soteria Forge, no una tarjeta del DOL ni de OSHA Outreach.',
+        'Cada aviso se envía una sola vez por certificado, así que un reintento nunca manda duplicados.',
+      ],
     },
   },
 
