@@ -2,9 +2,11 @@ import {
   ChangeDetectionStrategy,
   Component,
   OnInit,
+  ElementRef,
   computed,
   inject,
   signal,
+  viewChild,
 } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
@@ -20,6 +22,7 @@ import {
   type ArcadeCategory,
 } from '@assurance/lms-core';
 import { SfIconComponent } from '@assurance/ui';
+import { ArcadeCarouselComponent } from './arcade-carousel.component';
 
 const CATEGORIES: readonly { id: ArcadeCategory | 'all'; label: string }[] = [
   { id: 'all', label: 'All cabinets' },
@@ -45,7 +48,7 @@ type Board = 'game' | 'season' | 'league';
 @Component({
   selector: 'assurance-arcade-page',
   standalone: true,
-  imports: [FormsModule, RouterLink, SfIconComponent],
+  imports: [FormsModule, RouterLink, SfIconComponent, ArcadeCarouselComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="arc">
@@ -60,6 +63,10 @@ type Board = 'game' | 'season' | 'league';
 
       @if (error()) {
         <p class="arc__panel arc__error" role="alert">{{ error() }}</p>
+      }
+
+      @if (games(); as all) {
+        <assurance-arcade-carousel [games]="all" (board)="openBoard($event)" />
       }
 
       @if (daily(); as d) {
@@ -158,7 +165,7 @@ type Board = 'game' | 'season' | 'league';
         }
       </section>
 
-      <section class="arc__panel" aria-labelledby="arc-boards">
+      <section class="arc__panel" aria-labelledby="arc-boards" #boards>
         <div class="arc__row">
           <h2 class="arc__h2" id="arc-boards">High scores · {{ season() }}</h2>
           <div class="arc__tabs" role="group" aria-label="Board">
@@ -341,6 +348,9 @@ type Board = 'game' | 'season' | 'league';
         border-radius: var(--sf-radius-lg, 16px);
         padding: var(--sf-space-6, 24px);
         display: grid;
+        /* One column that can shrink: otherwise a wide child (a board row, the
+           carousel) stretches the track past the page on an unfolded iPhone Duo. */
+        grid-template-columns: minmax(0, 1fr);
         gap: var(--sf-space-6, 24px);
       }
       .arc__marquee {
@@ -598,6 +608,7 @@ type Board = 'game' | 'season' | 'league';
 })
 export class ArcadeComponent implements OnInit {
   private readonly api = inject(ArcadeApi);
+  private readonly boards = viewChild<ElementRef<HTMLElement>>('boards');
 
   protected readonly categories = CATEGORIES;
   protected readonly category = signal<ArcadeCategory | 'all'>('all');
@@ -658,6 +669,8 @@ export class ArcadeComponent implements OnInit {
       this.gameBoard.set(await this.api.board(game.key));
       this.boardTitle.set(game.title);
       this.boardTab.set('game');
+      // From the carousel or a cabinet card, bring the board into view.
+      this.boards()?.nativeElement.scrollIntoView?.({ block: 'start' });
     } catch (err) {
       this.error.set(this.message(err, 'That board is unavailable right now.'));
     }

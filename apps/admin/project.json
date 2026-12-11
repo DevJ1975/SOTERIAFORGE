@@ -34,6 +34,11 @@
             "glob": "**/*",
             "input": "libs/ui/src/assets/forge/intro",
             "output": "assets/forge/intro"
+          },
+          {
+            "glob": "*.svg",
+            "input": "libs/ui/src/assets/forge/icons",
+            "output": "assets/forge/icons"
           }
         ],
         "styles": ["libs/ui/src/styles/forge/index.css", "apps/admin/src/styles.scss"],

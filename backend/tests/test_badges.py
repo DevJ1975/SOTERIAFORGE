@@ -1,5 +1,7 @@
 """Mission badges: automatic rules on completion, instructor sign-off, isolation."""
 
+import uuid
+
 import pytest
 
 from apps.accounts.models import Role
@@ -43,17 +45,17 @@ def by_key(rows):
     return {r["key"]: r for r in rows}
 
 
-def test_the_starter_catalog_has_eight_badges_and_credentials_are_manual(lakewood):
+def test_the_starter_catalog_has_22_badges_and_credentials_are_manual(lakewood):
     ensure_default_badges(lakewood)
     ensure_default_badges(lakewood)  # idempotent
-    assert Badge.objects.filter(tenant=lakewood).count() == 8
+    assert Badge.objects.filter(tenant=lakewood).count() == 22
     credential = Badge.objects.get(tenant=lakewood, kind="credential")
     assert credential.rule == "manual"
 
 
 def test_a_new_member_sees_every_badge_locked(content, learner):
     rows = by_key(learner.get("/api/me/badges").json())
-    assert len(rows) == 8
+    assert len(rows) == 22
     assert {r["state"] for r in rows.values()} == {"locked"}
     assert rows["operator"]["progress"] == {"current": 0, "target": 5}
     assert rows["crew-lead"]["progress"] is None
@@ -161,4 +163,57 @@ def test_tenants_cannot_see_or_edit_each_others_badges(content, acme):
     )
     assert teacher.delete(f"/api/badges/{theirs.pk}").status_code == 404
     assert {r["key"] for r in teacher.get("/api/badges").json()}.isdisjoint(set()) is True
-    assert len(teacher.get("/api/badges").json()) == 8
+    assert len(teacher.get("/api/badges").json()) == 22
+
+
+def test_arcade_measures_count_cabinets_clean_runs_best_score_and_dailies(lakewood):
+    from django.utils import timezone
+
+    from apps.arcade.models import ArcadeBest, ArcadeGame
+    from apps.gamification.badges import arcade_measures, evaluate
+
+    ensure_default_badges(lakewood)
+    member = make_member(lakewood, "player")
+    games = [
+        ArcadeGame.objects.create(
+            key=f"pack/g{i}", title=f"G{i}", category="equipment", kind="procedure", ranked=True
+        )
+        for i in range(5)
+    ]
+    now = timezone.now()
+
+    def best(game, season, score, clean):
+        ArcadeBest.objects.create(
+            game=game,
+            season=season,
+            member=member,
+            tenant=lakewood,
+            ranked_attempts=1,
+            score=score,
+            clean=clean,
+            passed=True,
+            achieved_at=now,
+            session_id=uuid.uuid4(),
+        )
+
+    for i, game in enumerate(games):
+        best(game, "2026-12", 70 + i, clean=i < 3)
+    # The same cabinet in another season, and as daily challenges, is not a new cabinet.
+    best(games[0], "2026-11", 100, clean=True)
+    for day in range(1, 6):
+        best(games[1], f"d2026-12-0{day}", 60, clean=False)
+    assert arcade_measures(member) == {
+        "arcade_games": 5,
+        "arcade_clean": 3,
+        "arcade_best_score": 100,
+        "arcade_dailies": 5,
+    }
+    keys = {b.key for b in evaluate(tenant=lakewood, member=member)}
+    assert {"first-quarter", "cabinet-crawler", "clean-sweep", "bullseye", "daily-driver"} <= keys
+
+
+def test_arcade_badges_show_progress_before_they_are_earned(content, learner):
+    rows = by_key(learner.get("/api/me/badges").json())
+    assert rows["cabinet-crawler"]["progress"] == {"current": 0, "target": 5}
+    assert rows["bullseye"]["state"] == "locked"
+    assert rows["journeyman"]["icon"] == "badge-hardhat"

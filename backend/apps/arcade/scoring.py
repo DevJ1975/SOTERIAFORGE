@@ -166,6 +166,7 @@ def _record(session, outcome, actions):
             now=now,
         )
     return {
+        "badges": _badges_earned(session.tenant, member, now),
         "ranked": True,
         "season": season,
         "attempt": best.ranked_attempts,
@@ -176,6 +177,26 @@ def _record(session, outcome, actions):
         "points": best.points(),
         "cleanBonus": CLEAN_BONUS if best.clean else 0,
     }
+
+
+def _badges_earned(tenant, member, now) -> list[dict]:
+    """Award the arcade badges (and any other rule) this run reached, for the debrief.
+
+    A failure here never loses the run: it is logged and the badges wait for the next
+    completion or run, which evaluates again.
+    """
+    from apps.gamification import badges
+
+    try:
+        with transaction.atomic():
+            earned = badges.evaluate(tenant=tenant, member=member, now=now)
+    except DatabaseError:
+        log.exception("arcade: could not evaluate badges for member %s", member.pk)
+        return []
+    return [
+        {"id": str(b.pk), "key": b.key, "name": b.name, "icon": b.icon, "kind": b.kind}
+        for b in earned
+    ]
 
 
 def _add_to_standing(
