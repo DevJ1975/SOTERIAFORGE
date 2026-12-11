@@ -1,0 +1,378 @@
+{
+  "lesson": "GI.GUARD",
+  "status": "draft for Jay's review",
+  "items": [
+    {
+      "id": "guard-01",
+      "objective": "GI.GUARD.1",
+      "type": "mcq",
+      "prompt": "Which is an example of a point of operation?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "The die area of a punch press",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "A motor's power cord"
+        },
+        {
+          "id": "c",
+          "text": "The machine's paint"
+        },
+        {
+          "id": "d",
+          "text": "The on/off sign"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "The point of operation is where work is performed on the material. [1910.212(a)(3)]",
+        "incorrect": "The point of operation is where work is performed on the material. [1910.212(a)(3)]"
+      }
+    },
+    {
+      "id": "guard-02",
+      "objective": "GI.GUARD.1",
+      "type": "mcq",
+      "prompt": "What is an in-running nip point?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A sharp edge on sheet metal"
+        },
+        {
+          "id": "b",
+          "text": "Where two parts move together and can pull you in, like a belt onto a pulley",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "A loose bolt"
+        },
+        {
+          "id": "d",
+          "text": "An emergency stop"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Nip points pull fingers, clothing and hair into the pinch.",
+        "incorrect": "Nip points pull fingers, clothing and hair into the pinch."
+      }
+    },
+    {
+      "id": "guard-03",
+      "objective": "GI.GUARD.1",
+      "type": "mcq",
+      "prompt": "Which is a power transmission part that needs guarding?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A tool tray"
+        },
+        {
+          "id": "b",
+          "text": "A work light"
+        },
+        {
+          "id": "c",
+          "text": "A shaft coupling",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "A floor mat"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Shafts, couplings, belts, pulleys, chains and gears are power transmission parts. [1910.219]",
+        "incorrect": "Shafts, couplings, belts, pulleys, chains and gears are power transmission parts. [1910.219]"
+      }
+    },
+    {
+      "id": "guard-04",
+      "objective": "GI.GUARD.2",
+      "type": "mcq",
+      "prompt": "What makes a fixed guard different from an interlocked guard?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "It's optional"
+        },
+        {
+          "id": "b",
+          "text": "It's made of glass"
+        },
+        {
+          "id": "c",
+          "text": "It stops the machine when opened"
+        },
+        {
+          "id": "d",
+          "text": "It's bolted on and needs a tool to remove",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Fixed guards are a permanent part of the machine; interlocked guards stop the machine when opened.",
+        "incorrect": "Fixed guards are a permanent part of the machine; interlocked guards stop the machine when opened."
+      }
+    },
+    {
+      "id": "guard-05",
+      "objective": "GI.GUARD.2",
+      "type": "mcq",
+      "prompt": "What does a light curtain do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Stops the machine when something breaks the beam",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Lights up the work area"
+        },
+        {
+          "id": "c",
+          "text": "Warms the operator"
+        },
+        {
+          "id": "d",
+          "text": "Signals the end of a shift"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Breaking the light curtain's beam stops the hazardous motion.",
+        "incorrect": "Breaking the light curtain's beam stops the hazardous motion."
+      }
+    },
+    {
+      "id": "guard-06",
+      "objective": "GI.GUARD.2",
+      "type": "mcq",
+      "prompt": "Which statement about guards is true?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A guard may create a new hazard if it's faster"
+        },
+        {
+          "id": "b",
+          "text": "A guard must not create a hazard of its own",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "You should be able to reach through a guard"
+        },
+        {
+          "id": "d",
+          "text": "Guards are only for new machines"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Guards are affixed to the machine and must not themselves create a hazard. [1910.212(a)(2)]",
+        "incorrect": "Guards are affixed to the machine and must not themselves create a hazard. [1910.212(a)(2)]"
+      }
+    },
+    {
+      "id": "guard-07",
+      "objective": "GI.GUARD.3",
+      "type": "mcq",
+      "prompt": "A coworker zip-ties a guard interlock to speed up the line. What should you do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Do the same"
+        },
+        {
+          "id": "b",
+          "text": "Ignore it"
+        },
+        {
+          "id": "c",
+          "text": "Report it so it's fixed, and don't run the machine bypassed",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Remove the guard entirely"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Never bypass a guard. Report it so the problem gets fixed properly.",
+        "incorrect": "Never bypass a guard. Report it so the problem gets fixed properly."
+      }
+    },
+    {
+      "id": "guard-08",
+      "objective": "GI.GUARD.3",
+      "type": "mcq",
+      "prompt": "You need to reach past a guard to clear a jam that requires going into the danger zone. What comes first?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Turn the speed down"
+        },
+        {
+          "id": "b",
+          "text": "Wear thicker gloves"
+        },
+        {
+          "id": "c",
+          "text": "Ask a coworker to watch the switch"
+        },
+        {
+          "id": "d",
+          "text": "Lock out the machine",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Going past a guard for service, cleaning or jams means lockout first. [1910.147]",
+        "incorrect": "Going past a guard for service, cleaning or jams means lockout first. [1910.147]"
+      }
+    },
+    {
+      "id": "guard-09",
+      "objective": "GI.GUARD.3",
+      "type": "mcq",
+      "prompt": "Before you start a machine, what quick check should you do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Check that guards are on and interlocks work",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Check the weather"
+        },
+        {
+          "id": "c",
+          "text": "Check the paint"
+        },
+        {
+          "id": "d",
+          "text": "Nothing"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "A quick pre-start look: guards on, interlocks working, nothing in the danger zone.",
+        "incorrect": "A quick pre-start look: guards on, interlocks working, nothing in the danger zone."
+      }
+    },
+    {
+      "id": "guard-10",
+      "objective": "GI.GUARD.4",
+      "type": "mcq",
+      "prompt": "How close must a bench grinder's work rest be to the wheel?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "1/2 inch"
+        },
+        {
+          "id": "b",
+          "text": "1/8 inch or less",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "1/4 inch"
+        },
+        {
+          "id": "d",
+          "text": "1 inch"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Work rests are adjusted closely, with a maximum opening of 1/8 inch. [1910.215(a)(4)]",
+        "incorrect": "Work rests are adjusted closely, with a maximum opening of 1/8 inch. [1910.215(a)(4)]"
+      }
+    },
+    {
+      "id": "guard-11",
+      "objective": "GI.GUARD.4",
+      "type": "mcq",
+      "prompt": "How close must a bench grinder's tongue guard (top guard) be to the wheel?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "2 inches"
+        },
+        {
+          "id": "b",
+          "text": "1 inch"
+        },
+        {
+          "id": "c",
+          "text": "1/4 inch or less",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "It can be removed"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "The adjustable tongue guard is kept within 1/4 inch of the wheel. [1910.215(b)(9)]",
+        "incorrect": "The adjustable tongue guard is kept within 1/4 inch of the wheel. [1910.215(b)(9)]"
+      }
+    },
+    {
+      "id": "guard-12",
+      "objective": "GI.GUARD.4",
+      "type": "mcq",
+      "prompt": "Compressed air used for cleaning must be reduced to less than what pressure?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "10 psi"
+        },
+        {
+          "id": "b",
+          "text": "100 psi"
+        },
+        {
+          "id": "c",
+          "text": "60 psi"
+        },
+        {
+          "id": "d",
+          "text": "30 psi, with chip guarding and PPE",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Cleaning air is under 30 psi, with effective chip guarding and PPE. [1910.242(b)]",
+        "incorrect": "Cleaning air is under 30 psi, with effective chip guarding and PPE. [1910.242(b)]"
+      }
+    }
+  ]
+}
