@@ -1,0 +1,954 @@
+{
+  "format": 1,
+  "pack": "forge-manufacturing",
+  "version": "0.1.0",
+  "category": "general-industry",
+  "assetPrefix": "forge-mfg-l09-",
+  "title": "Forge Manufacturing · Lesson 9: Powered Industrial Trucks",
+  "description": "Lesson 9 of Forge Manufacturing: working safely around forklifts. Why trucks are different, eye contact, blind spots and rear swing, walkways and mirrors, no riders, docks and trailers, the daily pre-shift check, parking, tag-outs, and why only trained and evaluated operators drive. Awareness only: it does not qualify anyone to operate.",
+  "summary": "Share the floor with forklifts: eyes up, use walkways, stay out of the swing, and wait for the operator's nod.",
+  "tags": ["forge-manufacturing", "GI.PIT", "29-cfr-1910-178"],
+  "cover": "cover",
+  "voice": {
+    "provider": "elevenlabs",
+    "id": "1S5D8qkOhodSWhgvRavU",
+    "name": "Coach Ray (Nick - Warm, Smooth & Powerful)",
+    "model": "eleven_v4"
+  },
+  "review": {
+    "status": "draft",
+    "reviewer": "",
+    "credential": "",
+    "reviewedOn": "",
+    "notes": "Drafted by Claude for Jay's technical review."
+  },
+  "pictures": {
+    "cover": {
+      "file": "cover.jpg"
+    },
+    "hook_pedestrian": {
+      "file": "hook_pedestrian.jpg"
+    },
+    "aisle_scan": {
+      "file": "aisle_scan.jpg"
+    },
+    "eye_contact": {
+      "file": "eye_contact.jpg"
+    },
+    "blind_spot": {
+      "file": "blind_spot.jpg"
+    },
+    "rear_swing": {
+      "file": "rear_swing.jpg"
+    },
+    "dock_edge": {
+      "file": "dock_edge.jpg"
+    },
+    "pre_shift": {
+      "file": "pre_shift.jpg"
+    },
+    "mirror": {
+      "file": "mirror.jpg"
+    },
+    "walkway": {
+      "file": "walkway.jpg"
+    },
+    "certified": {
+      "file": "certified.jpg"
+    },
+    "parked": {
+      "file": "parked.jpg"
+    },
+    "tagged_out": {
+      "file": "tagged_out.jpg"
+    }
+  },
+  "videos": {},
+  "decks": {
+    "a": [
+      {
+        "id": "a1",
+        "title": "Behind the rack",
+        "layout": "title",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "a1-t",
+            "text": "Forklifts don't stop like cars, and they steer from the back."
+          }
+        ],
+        "narration": {
+          "script": "Distribution center, night shift. A picker stepped out from the end of a tall rack, head down, reading his pick list. A forklift was turning the corner right there. The operator was watching his forks, and the back of the truck swung wide. The counterweight caught the picker and pinned his leg against the upright. Nobody was speeding. Nobody saw anybody. This lesson is about sharing the floor with powered trucks, and coming home on two good legs.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "background": {
+          "kind": "picture",
+          "assetRef": "picture:hook_pedestrian",
+          "dim": true
+        },
+        "notes": "Coach Ray's story is fictional. Ask: where in our building do people and trucks cross, and where are the blind corners?"
+      },
+      {
+        "id": "a2",
+        "title": "Why trucks are different",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "a2-p",
+            "assetRef": "picture:rear_swing",
+            "alt": "An overhead view of a forklift turning, its counterweight swinging wide toward the rack."
+          },
+          {
+            "type": "bullets",
+            "id": "a2-b",
+            "items": [
+              "Heavy: most weight in the counterweight.",
+              "Rear-wheel steering: the back swings out.",
+              "Load and mast block the view.",
+              "Needs room to stop."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "A loaded forklift can weigh as much as three cars, and much of that is the counterweight in the back. It steers with the rear wheels, so the back end swings out when it turns. The load and the mast block the operator's view. And on a hard floor it takes real distance to stop. That's why pedestrians have to do their part.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "a3",
+        "title": "Make eye contact",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "a3-p",
+            "assetRef": "picture:eye_contact",
+            "alt": "A worker at a crosswalk raising a hand to a stopped forklift operator, who nods back."
+          },
+          {
+            "type": "bullets",
+            "id": "a3-b",
+            "items": [
+              "Stop, look, make eye contact.",
+              "Wait for the nod.",
+              "Can't see their eyes? They can't see you.",
+              "No earbuds, no phone in truck aisles."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "The single best habit around trucks: before you cross in front of or behind one, stop and make eye contact with the operator. Wait for a nod or a wave. If you can't see their eyes, they can't see you. Earbuds out and phone away when you're walking where trucks run.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "a4",
+        "title": "Up next: scan the floor",
+        "layout": "title",
+        "transition": "zoom",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "a4-t",
+            "text": "What would you stop?"
+          }
+        ],
+        "narration": {
+          "script": "Here's an intersection in the demo plant's warehouse. Tap each thing you see. Flag what's unsafe, and leave what's right.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      }
+    ],
+    "b": [
+      {
+        "id": "b1",
+        "title": "Blind spots",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b1-p",
+            "assetRef": "picture:blind_spot",
+            "alt": "A forklift operator driving in reverse, looking back over their shoulder because a tall load blocks the front view."
+          },
+          {
+            "type": "bullets",
+            "id": "b1-b",
+            "items": [
+              "Blind behind, beside the mast, and in front of tall loads.",
+              "Load blocks the view: drive in reverse.",
+              "Slow down and sound the horn at cross aisles.",
+              "Hear a horn? Stop and look."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b1-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.178(n)(4)."
+          }
+        ],
+        "narration": {
+          "script": "Operators have big blind spots: behind the truck, beside the mast, and in front of a tall load. When a load blocks the view forward, the operator has to drive in reverse with the load trailing. Operators slow down and sound the horn at cross aisles and blind corners. Walkers, when you hear a horn, stop and look.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "b2",
+        "title": "Watch the rear swing",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b2-p",
+            "assetRef": "picture:hook_pedestrian",
+            "alt": "A forklift turning the end of a rack, its counterweight swinging toward a worker stepping out."
+          },
+          {
+            "type": "bullets",
+            "id": "b2-b",
+            "items": [
+              "The back end swings out on turns.",
+              "Don't stand beside a working truck.",
+              "Wide berth at rack ends and corners."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Because the truck steers from the back, the counterweight swings out on every turn, farther than most people expect. Never stand next to a forklift that's working, and never walk close behind one. Give it a wide berth, especially at rack ends and corners.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "b3",
+        "title": "Walkways, mirrors and crossings",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b3-p",
+            "assetRef": "picture:mirror",
+            "alt": "A convex mirror at a warehouse corner showing a forklift coming around the rack, with a crosswalk on the floor."
+          },
+          {
+            "type": "bullets",
+            "id": "b3-b",
+            "items": [
+              "Stay in marked walkways and crosswalks.",
+              "Check the mirror before stepping out.",
+              "Never stand or walk under raised forks."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b3-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.176(a) and 1910.178(m)(2)."
+          }
+        ],
+        "narration": {
+          "script": "Use the marked walkways and crosswalks. Aisles where trucks run have to be kept clear and marked. Convex mirrors at blind corners let you and the operator see around the rack. Check the mirror before you step out. And never walk under raised forks or a raised load, loaded or empty.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "b4",
+        "title": "No riders, and no one in front of a fixed object",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b4-p",
+            "assetRef": "picture:aisle_scan",
+            "alt": "A warehouse intersection where a person stands on the forks of a parked forklift."
+          },
+          {
+            "type": "bullets",
+            "id": "b4-b",
+            "items": [
+              "Only the operator rides.",
+              "Never ride the forks or a pallet.",
+              "People lifted only on an approved platform.",
+              "Never drive at someone pinned against a fixed object."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b4-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.178(m)(1) and (m)(3)."
+          }
+        ],
+        "narration": {
+          "script": "Only the operator rides, and only in the seat or on the platform made for it. Never ride on the forks or a pallet, and never use a forklift to lift a person unless it's an approved work platform made for that truck. Operators never drive toward someone standing in front of a bench, wall, or other fixed object. There's nowhere for that person to go.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "b5",
+        "title": "Docks and trailers",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b5-p",
+            "assetRef": "picture:dock_edge",
+            "alt": "A trailer at a dock with wheel chocks and a vehicle restraint set, dock plate in place."
+          },
+          {
+            "type": "bullets",
+            "id": "b5-b",
+            "items": [
+              "Trailer brakes set and wheels chocked or restrained.",
+              "Dock plate secure and rated.",
+              "Stay back from dock edges.",
+              "Never jump from a dock."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b5-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.178(k)(1)."
+          }
+        ],
+        "narration": {
+          "script": "Docks are where trucks fall. Before a forklift goes into a trailer, the trailer's brakes are set and the wheels are chocked, or a dock lock holds it. The dock plate has to be secure and rated for the load. Painted dock edges mean stay back. Never jump from a dock or stand between a trailer and the dock.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "b6",
+        "title": "The pre-shift check",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b6-p",
+            "assetRef": "picture:pre_shift",
+            "alt": "An operator crouching beside a forklift with a checklist, inspecting a fork and tire."
+          },
+          {
+            "type": "bullets",
+            "id": "b6-b",
+            "items": [
+              "Checked before use, at least daily.",
+              "Every shift if it runs around the clock.",
+              "Defect found: out of service until fixed.",
+              "Leaking or tagged truck? Stay clear, report it."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b6-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.178(q)(7)."
+          }
+        ],
+        "narration": {
+          "script": "Every truck gets examined before it's used, at least daily, and after every shift if it runs around the clock. The operator checks forks, chains, tires, brakes, steering, horn, lights, and looks for leaks. If anything's wrong, the truck is tagged out of service until it's fixed. As a walker, if you see a truck leaking, smoking or tagged, stay clear and tell a supervisor.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      }
+    ],
+    "c": [
+      {
+        "id": "c1",
+        "title": "Only trained operators drive",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c1-p",
+            "assetRef": "picture:certified",
+            "alt": "A trainer with a clipboard evaluating a trainee driving a forklift through a cone course."
+          },
+          {
+            "type": "bullets",
+            "id": "c1-b",
+            "items": [
+              "Trained and evaluated before driving.",
+              "Specific to the truck type and the workplace.",
+              "Re-evaluated at least every 3 years.",
+              "This lesson is awareness, not operator training."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "c1-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.178(l)."
+          }
+        ],
+        "narration": {
+          "script": "Nobody runs a forklift until they've been trained and evaluated on that type of truck, in this workplace. That means classroom, hands-on practice, and a trainer watching you drive. Evaluations happen at least every three years, and sooner after a near miss or an incident. This lesson does not qualify you to operate. It teaches you to work safely around trucks.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "c2",
+        "title": "Parked right",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c2-p",
+            "assetRef": "picture:parked",
+            "alt": "A forklift parked in its spot with forks flat on the floor and the operator walking away with the key."
+          },
+          {
+            "type": "bullets",
+            "id": "c2-b",
+            "items": [
+              "Forks fully lowered.",
+              "Controls neutral, power off, brakes set.",
+              "Never block exits or fire equipment.",
+              "Forks left up? Report it."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "c2-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.178(m)(5)."
+          }
+        ],
+        "narration": {
+          "script": "When an operator leaves a truck, the forks go all the way down, controls in neutral, power off, and brakes set. On a slope the wheels get blocked. Trucks don't get parked in front of exits, fire extinguishers, or electrical panels. If you see forks left up in the air, tell someone.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "c3",
+        "title": "Tagged out means tagged out",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c3-p",
+            "assetRef": "picture:tagged_out",
+            "alt": "A forklift with a red do-not-operate tag on the steering wheel and fluid under the mast."
+          },
+          {
+            "type": "bullets",
+            "id": "c3-b",
+            "items": [
+              "Tag on it: nobody drives it.",
+              "Never remove someone else's tag.",
+              "Leaks, soft brakes, odd noise: out of service."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "A truck with a do-not-operate tag stays parked until it's repaired and released. Don't move it, don't take the tag, and don't let anyone talk you into a quick run. If a truck is leaking, the brakes feel soft, or something sounds wrong, it comes out of service.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "c4",
+        "title": "Back to the rack",
+        "layout": "title",
+        "transition": "zoom",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "c4-t",
+            "text": "Eyes up. Wait for the nod. Stay out of the swing."
+          }
+        ],
+        "narration": {
+          "script": "That picker stepped out with his head down, and the operator never saw him. A stop at the rack end, a look in the mirror, and eye contact would have kept him out of the swing. Share the floor: eyes up, walkways, and wait for the nod. Now try two calls from the floor.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "background": {
+          "kind": "picture",
+          "assetRef": "picture:walkway",
+          "dim": true
+        }
+      }
+    ]
+  },
+  "games": {
+    "hunt": {
+      "title": "Lesson 9: scan the intersection",
+      "config": {
+        "kind": "inspect_hotspots",
+        "title": "Tap each thing you see. Flag what's unsafe, and leave what's right.",
+        "imageUrl": "picture:aisle_scan",
+        "imageAlt": "A warehouse intersection with a walkway, a worker on a phone in the truck lane, a forklift carrying a load high, a person on parked forks, and a convex mirror.",
+        "removeLabel": "Flag it",
+        "proceedLabel": "It's fine",
+        "passMark": 80,
+        "spots": [
+          {
+            "id": "phone",
+            "label": "Worker in the truck lane",
+            "x": 20,
+            "y": 55,
+            "defect": true,
+            "finding": "Walking in the forklift lane, eyes on a phone, earbuds in. Use the walkway, phone away, earbuds out, and make eye contact with operators."
+          },
+          {
+            "id": "high_load",
+            "label": "Load carried high",
+            "x": 44,
+            "y": 14,
+            "defect": true,
+            "finding": "The load is raised near the top of the mast while traveling. That makes the truck unstable and anyone below is at risk. Loads travel low, and nobody walks under a raised load. [1910.178(m)(2)]"
+          },
+          {
+            "id": "rider",
+            "label": "Person on the raised forks",
+            "x": 79,
+            "y": 32,
+            "defect": true,
+            "finding": "Someone is standing on the forks to reach the rack. Only the operator rides, and people are lifted only on an approved work platform. [1910.178(m)(3)]"
+          },
+          {
+            "id": "mirror",
+            "label": "Convex mirror",
+            "x": 93,
+            "y": 15,
+            "defect": false,
+            "finding": "Mirror at the rack corner so walkers and operators can see around it. Check it before you step out. Fine."
+          },
+          {
+            "id": "walkway",
+            "label": "Green walkway",
+            "x": 6,
+            "y": 78,
+            "defect": false,
+            "finding": "Marked pedestrian walkway, separated from the truck lane. This is where walkers belong. Fine."
+          }
+        ]
+      }
+    },
+    "rules": {
+      "title": "Lesson 9: rule and reason",
+      "config": {
+        "kind": "match_pairs",
+        "title": "Match each rule to why it matters.",
+        "passMark": 80,
+        "pairs": [
+          {
+            "id": "eye",
+            "question": {
+              "id": "eye-q",
+              "label": "Make eye contact first"
+            },
+            "answer": {
+              "id": "eye-a",
+              "label": "If you can't see their eyes, they can't see you"
+            }
+          },
+          {
+            "id": "swing",
+            "question": {
+              "id": "swing-q",
+              "label": "Stay wide of turning trucks"
+            },
+            "answer": {
+              "id": "swing-a",
+              "label": "The counterweight swings out"
+            }
+          },
+          {
+            "id": "rev",
+            "question": {
+              "id": "rev-q",
+              "label": "Drive in reverse with a tall load"
+            },
+            "answer": {
+              "id": "rev-a",
+              "label": "The load blocks the forward view"
+            }
+          },
+          {
+            "id": "chock",
+            "question": {
+              "id": "chock-q",
+              "label": "Chock or restrain the trailer"
+            },
+            "answer": {
+              "id": "chock-a",
+              "label": "So it can't creep away from the dock"
+            }
+          },
+          {
+            "id": "forks",
+            "question": {
+              "id": "forks-q",
+              "label": "Lower the forks when parked"
+            },
+            "answer": {
+              "id": "forks-a",
+              "label": "Raised forks are a trip and strike hazard"
+            }
+          }
+        ]
+      }
+    },
+    "dodont": {
+      "title": "Lesson 9: do or don't",
+      "config": {
+        "kind": "sort_buckets",
+        "title": "Around powered trucks: do it, or don't?",
+        "passMark": 75,
+        "cards": [
+          {
+            "id": "walkway",
+            "label": "Use the marked walkway"
+          },
+          {
+            "id": "mirror",
+            "label": "Check the mirror at a blind corner"
+          },
+          {
+            "id": "nod",
+            "label": "Wait for the operator's nod"
+          },
+          {
+            "id": "horn",
+            "label": "Stop when you hear a horn"
+          },
+          {
+            "id": "ride",
+            "label": "Ride on the forks to the next aisle"
+          },
+          {
+            "id": "under",
+            "label": "Walk under raised forks"
+          },
+          {
+            "id": "phone",
+            "label": "Text while crossing a truck aisle"
+          },
+          {
+            "id": "jump",
+            "label": "Jump down from the dock"
+          }
+        ],
+        "buckets": [
+          {
+            "id": "do",
+            "label": "Do it",
+            "correctCardIds": ["walkway", "mirror", "nod", "horn"]
+          },
+          {
+            "id": "dont",
+            "label": "Don't",
+            "correctCardIds": ["ride", "under", "phone", "jump"]
+          }
+        ]
+      }
+    },
+    "apply": {
+      "title": "Lesson 9: two calls on the floor",
+      "config": {
+        "kind": "scenario_cards",
+        "title": "Two calls on the floor. What do you do?",
+        "passMark": 100,
+        "scenarios": [
+          {
+            "id": "move",
+            "prompt": "A forklift is blocking the pallet you need. The operator is on break. A lead says, 'Keys are in it. Just scoot it over, it's easy.' You've never been trained on a forklift.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Move it a few feet, slowly.",
+                "isCorrect": false,
+                "feedback": "Only trained and evaluated operators drive a truck, even for a few feet. [1910.178(l)]"
+              },
+              {
+                "id": "b",
+                "text": "Don't drive it. Find a trained operator or wait.",
+                "isCorrect": true,
+                "feedback": "Right. A few feet is all it takes to hit someone. Get a trained operator."
+              },
+              {
+                "id": "c",
+                "text": "Push it by hand in neutral.",
+                "isCorrect": false,
+                "feedback": "Don't move it at all. Find a trained operator."
+              }
+            ]
+          },
+          {
+            "id": "cross",
+            "prompt": "You need to cross the main aisle. A forklift is coming toward the crossing with a tall load, and you can't see the operator's face.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Hurry across before it gets there.",
+                "isCorrect": false,
+                "feedback": "The operator may not see you behind that load. Never race a truck."
+              },
+              {
+                "id": "b",
+                "text": "Stop, wait for it to pass or stop, and get eye contact before crossing.",
+                "isCorrect": true,
+                "feedback": "Right. No eye contact, no crossing."
+              },
+              {
+                "id": "c",
+                "text": "Wave your arms and keep walking.",
+                "isCorrect": false,
+                "feedback": "Waving doesn't mean they saw you. Stop and wait for the nod."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "quiz": {
+    "title": "Lesson 9: Powered Industrial Trucks check",
+    "passThreshold": 80,
+    "questions": [
+      {
+        "id": "k1",
+        "type": "mcq",
+        "prompt": "Before crossing in front of a forklift, what should you do?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Walk fast"
+          },
+          {
+            "id": "b",
+            "text": "Stop and make eye contact with the operator",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Wave and keep going"
+          },
+          {
+            "id": "d",
+            "text": "Shout"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Stop and get eye contact before you cross.",
+          "incorrect": "If you can't see their eyes, they can't see you. Stop and wait for the nod."
+        }
+      },
+      {
+        "id": "k2",
+        "type": "mcq",
+        "prompt": "Why does the back of a forklift swing out when it turns?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "It steers with the rear wheels",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "The forks are too long"
+          },
+          {
+            "id": "c",
+            "text": "The floor is slick"
+          },
+          {
+            "id": "d",
+            "text": "It doesn't"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Rear-wheel steering swings the counterweight out.",
+          "incorrect": "Forklifts steer with the rear wheels, so the back end swings wide."
+        }
+      },
+      {
+        "id": "k3",
+        "type": "mcq",
+        "prompt": "How often must a forklift be examined for defects?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Once a month"
+          },
+          {
+            "id": "b",
+            "text": "Before use, at least daily, and each shift if run around the clock",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Once a year"
+          },
+          {
+            "id": "d",
+            "text": "Only after a crash"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Before use, at least daily, and every shift if it runs around the clock.",
+          "incorrect": "Trucks are examined before use, at least daily. [1910.178(q)(7)]"
+        }
+      },
+      {
+        "id": "k4",
+        "type": "mcq",
+        "prompt": "Who may operate a forklift?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Anyone with a driver's license"
+          },
+          {
+            "id": "b",
+            "text": "Anyone who finished this lesson"
+          },
+          {
+            "id": "c",
+            "text": "Only people trained and evaluated on that truck type",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Supervisors only"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Only trained and evaluated operators.",
+          "incorrect": "Operators must be trained and evaluated before driving. [1910.178(l)]"
+        }
+      },
+      {
+        "id": "k5",
+        "type": "mcq",
+        "prompt": "A coworker offers you a ride on the forks to the next aisle. What do you do?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Hop on and hold tight"
+          },
+          {
+            "id": "b",
+            "text": "Ride only if the forks are low"
+          },
+          {
+            "id": "c",
+            "text": "Decline. Only the operator rides.",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Ride on a pallet instead"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Decline. Only the operator rides.",
+          "incorrect": "No riders on forks or pallets. [1910.178(m)(3)]"
+        }
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Lesson 9 · Powered Industrial Trucks",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "Behind the rack: why trucks are different",
+          "deck": "a",
+          "minutes": 5,
+          "tags": ["GI.PIT.1"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Scan the intersection",
+          "game": "hunt",
+          "minutes": 4,
+          "tags": ["GI.PIT.1"],
+          "xp": 25
+        },
+        {
+          "type": "slides",
+          "title": "Blind spots, walkways, docks and the pre-shift check",
+          "deck": "b",
+          "minutes": 11,
+          "tags": [
+            "GI.PIT.1",
+            "GI.PIT.2",
+            "29 CFR 1910.178(k)",
+            "29 CFR 1910.178(m)",
+            "29 CFR 1910.178(n)",
+            "29 CFR 1910.178(q)"
+          ],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Do or don't",
+          "game": "dodont",
+          "minutes": 3,
+          "tags": ["GI.PIT.1"],
+          "xp": 25
+        },
+        {
+          "type": "game",
+          "title": "Rule and reason",
+          "game": "rules",
+          "minutes": 3,
+          "tags": ["GI.PIT.1", "GI.PIT.2"],
+          "xp": 25
+        },
+        {
+          "type": "slides",
+          "title": "Trained operators, parking and tag-outs",
+          "deck": "c",
+          "minutes": 4,
+          "tags": ["GI.PIT.3", "29 CFR 1910.178(l)"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Two calls on the floor",
+          "game": "apply",
+          "minutes": 4,
+          "tags": ["GI.PIT.3"],
+          "xp": 25
+        },
+        {
+          "type": "quiz",
+          "title": "Lesson 9: Powered Industrial Trucks check",
+          "minutes": 4,
+          "tags": ["GI.PIT"],
+          "xp": 50
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,378 @@
+{
+  "lesson": "GI.ERGO",
+  "status": "draft for Jay's review",
+  "items": [
+    {
+      "id": "ergo-01",
+      "objective": "GI.ERGO.1",
+      "type": "mcq",
+      "prompt": "What is an MSD?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "An injury to muscles, tendons, nerves or joints",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "A type of chemical"
+        },
+        {
+          "id": "c",
+          "text": "A machine guard"
+        },
+        {
+          "id": "d",
+          "text": "A safety data sheet"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Musculoskeletal disorders affect muscles, tendons, nerves and joints.",
+        "incorrect": "Musculoskeletal disorders affect muscles, tendons, nerves and joints."
+      }
+    },
+    {
+      "id": "ergo-02",
+      "objective": "GI.ERGO.1",
+      "type": "mcq",
+      "prompt": "Which is NOT one of the five ergonomic risk factors?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Force"
+        },
+        {
+          "id": "b",
+          "text": "Hair color",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Repetition"
+        },
+        {
+          "id": "d",
+          "text": "Vibration"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "The five are force, repetition, awkward posture, vibration and contact stress.",
+        "incorrect": "The five are force, repetition, awkward posture, vibration and contact stress."
+      }
+    },
+    {
+      "id": "ergo-03",
+      "objective": "GI.ERGO.1",
+      "type": "mcq",
+      "prompt": "Working with your hands above your shoulders all shift is an example of:",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Contact stress"
+        },
+        {
+          "id": "b",
+          "text": "Vibration"
+        },
+        {
+          "id": "c",
+          "text": "Awkward posture",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Force only"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Overhead reaching is an awkward posture.",
+        "incorrect": "Overhead reaching is an awkward posture."
+      }
+    },
+    {
+      "id": "ergo-04",
+      "objective": "GI.ERGO.1",
+      "type": "mcq",
+      "prompt": "Hours on an impact wrench or grinder expose you to:",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Repetition only"
+        },
+        {
+          "id": "b",
+          "text": "Contact stress only"
+        },
+        {
+          "id": "c",
+          "text": "Nothing"
+        },
+        {
+          "id": "d",
+          "text": "Vibration",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Vibrating tools can damage the nerves and blood vessels in the hands over time.",
+        "incorrect": "Vibrating tools can damage the nerves and blood vessels in the hands over time."
+      }
+    },
+    {
+      "id": "ergo-05",
+      "objective": "GI.ERGO.2",
+      "type": "mcq",
+      "prompt": "At about what height should most standing hand work be done?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Elbow height",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Knee height"
+        },
+        {
+          "id": "c",
+          "text": "Eye height"
+        },
+        {
+          "id": "d",
+          "text": "Above the head"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Around elbow height keeps the body in its strongest position.",
+        "incorrect": "Around elbow height keeps the body in its strongest position."
+      }
+    },
+    {
+      "id": "ergo-06",
+      "objective": "GI.ERGO.2",
+      "type": "mcq",
+      "prompt": "What does a tool balancer do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Makes the tool spin faster"
+        },
+        {
+          "id": "b",
+          "text": "Holds the tool's weight so your hand doesn't",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Measures torque"
+        },
+        {
+          "id": "d",
+          "text": "Locks out the tool"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Balancers take the weight of the tool off your hand and arm.",
+        "incorrect": "Balancers take the weight of the tool off your hand and arm."
+      }
+    },
+    {
+      "id": "ergo-07",
+      "objective": "GI.ERGO.2",
+      "type": "mcq",
+      "prompt": "Which fix changes the job instead of the person?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Telling workers to toughen up"
+        },
+        {
+          "id": "b",
+          "text": "Longer shifts"
+        },
+        {
+          "id": "c",
+          "text": "A lift table that brings boxes to waist height",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Faster line speed"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "The best fixes change the work: lift tables, adjustable benches, balancers, better tools.",
+        "incorrect": "The best fixes change the work: lift tables, adjustable benches, balancers, better tools."
+      }
+    },
+    {
+      "id": "ergo-08",
+      "objective": "GI.ERGO.2",
+      "type": "mcq",
+      "prompt": "A sharp bench edge presses into your forearm all day. What's the fix?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Ignore it"
+        },
+        {
+          "id": "b",
+          "text": "Press harder"
+        },
+        {
+          "id": "c",
+          "text": "Wear a watch"
+        },
+        {
+          "id": "d",
+          "text": "Pad or round the edge",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Padding or rounding edges reduces contact stress.",
+        "incorrect": "Padding or rounding edges reduces contact stress."
+      }
+    },
+    {
+      "id": "ergo-09",
+      "objective": "GI.ERGO.3",
+      "type": "mcq",
+      "prompt": "Which is an early warning sign of an MSD?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Tingling or numbness in your fingers",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Feeling hungry"
+        },
+        {
+          "id": "c",
+          "text": "Being thirsty"
+        },
+        {
+          "id": "d",
+          "text": "Good grip strength"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Tingling, numbness, aching and weakness are early signs. Report them.",
+        "incorrect": "Tingling, numbness, aching and weakness are early signs. Report them."
+      }
+    },
+    {
+      "id": "ergo-10",
+      "objective": "GI.ERGO.3",
+      "type": "mcq",
+      "prompt": "When should you report aches or tingling from your job?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Only if you need surgery"
+        },
+        {
+          "id": "b",
+          "text": "Early, while it's easy to fix",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Never"
+        },
+        {
+          "id": "d",
+          "text": "At your yearly review"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Early reporting means simpler fixes and better outcomes.",
+        "incorrect": "Early reporting means simpler fixes and better outcomes."
+      }
+    },
+    {
+      "id": "ergo-11",
+      "objective": "GI.ERGO.3",
+      "type": "mcq",
+      "prompt": "Can your employer punish you for reporting a work-related injury?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, if it's minor"
+        },
+        {
+          "id": "b",
+          "text": "Yes, if it slows production"
+        },
+        {
+          "id": "c",
+          "text": "No. You have the right to report without retaliation.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Only during probation"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Employees have the right to report injuries and illnesses without retaliation. [1904.35]",
+        "incorrect": "Employees have the right to report injuries and illnesses without retaliation. [1904.35]"
+      }
+    },
+    {
+      "id": "ergo-12",
+      "objective": "GI.ERGO.3",
+      "type": "mcq",
+      "prompt": "OSHA has no specific ergonomics standard. Which still covers ergonomic hazards?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing"
+        },
+        {
+          "id": "b",
+          "text": "The fire code"
+        },
+        {
+          "id": "c",
+          "text": "Only state law"
+        },
+        {
+          "id": "d",
+          "text": "The General Duty Clause",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "The General Duty Clause requires a workplace free of recognized serious hazards. [OSH Act 5(a)(1)]",
+        "incorrect": "The General Duty Clause requires a workplace free of recognized serious hazards. [OSH Act 5(a)(1)]"
+      }
+    }
+  ]
+}

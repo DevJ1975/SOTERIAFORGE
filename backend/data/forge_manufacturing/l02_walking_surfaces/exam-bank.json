@@ -1,0 +1,378 @@
+{
+  "lesson": "GI.WWS",
+  "status": "draft for Jay's review",
+  "items": [
+    {
+      "id": "wws-01",
+      "objective": "GI.WWS.1",
+      "type": "mcq",
+      "prompt": "Which of these is a trip hazard OSHA expects to be kept off walking surfaces?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "An air hose stretched across a walkway",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "A painted aisle line"
+        },
+        {
+          "id": "c",
+          "text": "A mounted fire extinguisher"
+        },
+        {
+          "id": "d",
+          "text": "A guard post at a rack end"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Walking-working surfaces are kept free of hazards like hoses, cords, spills and things sticking out. [1910.22(a)(3)]",
+        "incorrect": "Walking-working surfaces are kept free of hazards like hoses, cords, spills and things sticking out. [1910.22(a)(3)]"
+      }
+    },
+    {
+      "id": "wws-02",
+      "objective": "GI.WWS.1",
+      "type": "mcq",
+      "prompt": "Coolant is leaking onto the floor next to a machine. What is the best first step?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Walk around it and keep working"
+        },
+        {
+          "id": "b",
+          "text": "Block it off, clean it up and report the leak",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Cover it with cardboard"
+        },
+        {
+          "id": "d",
+          "text": "Wait for the cleaning crew at shift end"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Spills are cleaned up or blocked off right away, and the leak is reported so it gets fixed. [1910.22(a)(2)]",
+        "incorrect": "Spills are cleaned up or blocked off right away, and the leak is reported so it gets fixed. [1910.22(a)(2)]"
+      }
+    },
+    {
+      "id": "wws-03",
+      "objective": "GI.WWS.1",
+      "type": "mcq",
+      "prompt": "How often must walking-working surfaces be inspected?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Once a year"
+        },
+        {
+          "id": "b",
+          "text": "Only after an injury"
+        },
+        {
+          "id": "c",
+          "text": "Regularly and as needed, with hazards corrected before use",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Only when OSHA visits"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Surfaces are inspected regularly and as needed, and hazards are fixed or guarded before anyone uses them. [1910.22(d)]",
+        "incorrect": "Surfaces are inspected regularly and as needed, and hazards are fixed or guarded before anyone uses them. [1910.22(d)]"
+      }
+    },
+    {
+      "id": "wws-04",
+      "objective": "GI.WWS.2",
+      "type": "mcq",
+      "prompt": "In general industry, at what height does an unprotected side or edge require fall protection?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "6 feet"
+        },
+        {
+          "id": "b",
+          "text": "10 feet"
+        },
+        {
+          "id": "c",
+          "text": "2 feet"
+        },
+        {
+          "id": "d",
+          "text": "4 feet",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "4 feet or more above a lower level. (6 feet is the construction rule.) [1910.28(b)(1)]",
+        "incorrect": "4 feet or more above a lower level. (6 feet is the construction rule.) [1910.28(b)(1)]"
+      }
+    },
+    {
+      "id": "wws-05",
+      "objective": "GI.WWS.2",
+      "type": "mcq",
+      "prompt": "Which is a fall protection option for an open edge 4 feet or more up?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A guardrail system",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "A warning sign"
+        },
+        {
+          "id": "c",
+          "text": "A coworker watching you"
+        },
+        {
+          "id": "d",
+          "text": "Working faster"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Guardrails, safety nets or personal fall protection systems protect open edges. [1910.28(b)(1)]",
+        "incorrect": "Guardrails, safety nets or personal fall protection systems protect open edges. [1910.28(b)(1)]"
+      }
+    },
+    {
+      "id": "wws-06",
+      "objective": "GI.WWS.2",
+      "type": "mcq",
+      "prompt": "A maintenance crew needs to remove a floor pit cover. What has to happen first?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing; they will be quick"
+        },
+        {
+          "id": "b",
+          "text": "Guard the opening with a guardrail or barrier before the cover comes off",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Put a cone next to the pit after"
+        },
+        {
+          "id": "d",
+          "text": "Tell the next shift about it"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Floor holes are covered or guarded. When the cover comes off, guarding goes up first. [1910.28(b)(3)]",
+        "incorrect": "Floor holes are covered or guarded. When the cover comes off, guarding goes up first. [1910.28(b)(3)]"
+      }
+    },
+    {
+      "id": "wws-07",
+      "objective": "GI.WWS.2",
+      "type": "mcq",
+      "prompt": "What is the height of a guardrail's top rail?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "36 inches"
+        },
+        {
+          "id": "b",
+          "text": "48 inches"
+        },
+        {
+          "id": "c",
+          "text": "42 inches, plus or minus 3 inches",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "30 inches"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "42 inches, plus or minus 3, with a midrail or screens below. [1910.29(b)(1)]",
+        "incorrect": "42 inches, plus or minus 3, with a midrail or screens below. [1910.29(b)(1)]"
+      }
+    },
+    {
+      "id": "wws-08",
+      "objective": "GI.WWS.3",
+      "type": "mcq",
+      "prompt": "When must a portable ladder be inspected?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Once a year"
+        },
+        {
+          "id": "b",
+          "text": "Only when it looks damaged"
+        },
+        {
+          "id": "c",
+          "text": "Only by a supervisor"
+        },
+        {
+          "id": "d",
+          "text": "Before initial use in each work shift",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Ladders are inspected before initial use in each work shift, and more often as needed. [1910.23(b)(9)]",
+        "incorrect": "Ladders are inspected before initial use in each work shift, and more often as needed. [1910.23(b)(9)]"
+      }
+    },
+    {
+      "id": "wws-09",
+      "objective": "GI.WWS.3",
+      "type": "mcq",
+      "prompt": "A step ladder's spreader bar won't lock. What do you do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Tag it out of service and get another ladder",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Use it closed and leaned against the wall"
+        },
+        {
+          "id": "c",
+          "text": "Hold the spreader with your knee while you work"
+        },
+        {
+          "id": "d",
+          "text": "Use it if the job is short"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "A ladder with a defect is tagged and removed from service until repaired. [1910.23(b)(10)]",
+        "incorrect": "A ladder with a defect is tagged and removed from service until repaired. [1910.23(b)(10)]"
+      }
+    },
+    {
+      "id": "wws-10",
+      "objective": "GI.WWS.3",
+      "type": "mcq",
+      "prompt": "You need to reach 12 feet up. Which set-up is right for an extension ladder?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Base about 1 foot out, so it's nearly vertical"
+        },
+        {
+          "id": "b",
+          "text": "Base about 3 feet out, rails extending at least 3 feet above the landing, top secured",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Base 8 feet out for stability"
+        },
+        {
+          "id": "d",
+          "text": "Standing on the top rung"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Use the 4 to 1 rule (about 3 feet out for 12 feet), with rails 3 feet above the landing and the top secured.",
+        "incorrect": "Use the 4 to 1 rule (about 3 feet out for 12 feet), with rails 3 feet above the landing and the top secured."
+      }
+    },
+    {
+      "id": "wws-11",
+      "objective": "GI.WWS.3",
+      "type": "mcq",
+      "prompt": "Which is NOT a safe ladder practice?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Facing the ladder when climbing"
+        },
+        {
+          "id": "b",
+          "text": "Keeping a hand on the ladder while climbing"
+        },
+        {
+          "id": "c",
+          "text": "Carrying a heavy toolbox in one hand while climbing",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Using a tool pouch"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Don't carry anything that could make you lose your balance. Face the ladder and hold on. [1910.23(b)(11)-(13)]",
+        "incorrect": "Don't carry anything that could make you lose your balance. Face the ladder and hold on. [1910.23(b)(11)-(13)]"
+      }
+    },
+    {
+      "id": "wws-12",
+      "objective": "GI.WWS.4",
+      "type": "mcq",
+      "prompt": "At the end of your shift, what is the best housekeeping habit?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Leave hoses out for the next shift"
+        },
+        {
+          "id": "b",
+          "text": "Stack scrap in the aisle for pickup"
+        },
+        {
+          "id": "c",
+          "text": "Push trash under the machine"
+        },
+        {
+          "id": "d",
+          "text": "Coil cords and hoses, bin scrap and wrap, and leave the aisle clear",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Clean, orderly surfaces and clear marked aisles prevent slips, trips and falls. [1910.22(a), 1910.176(a)]",
+        "incorrect": "Clean, orderly surfaces and clear marked aisles prevent slips, trips and falls. [1910.22(a), 1910.176(a)]"
+      }
+    }
+  ]
+}

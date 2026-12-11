@@ -1,0 +1,380 @@
+{
+  "lesson": "GI.LOTO",
+  "status": "draft for Jay's review",
+  "items": [
+    {
+      "id": "loto-01",
+      "objective": "GI.LOTO.1",
+      "type": "mcq",
+      "prompt": "A hydraulic press ram is raised when the press is shut off and locked out. What else must happen before anyone reaches under it?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing; the power is locked out"
+        },
+        {
+          "id": "b",
+          "text": "Lower the ram or block it so it can't fall",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Put a tag on the ram"
+        },
+        {
+          "id": "d",
+          "text": "Turn off the work lights"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "A raised ram is stored gravity energy. Lower it or block it before anyone reaches under. [29 CFR 1910.147(d)(5)(i)]",
+        "incorrect": "A raised ram is stored gravity energy. Lower it or block it before anyone reaches under. [29 CFR 1910.147(d)(5)(i)]"
+      }
+    },
+    {
+      "id": "loto-02",
+      "objective": "GI.LOTO.1",
+      "type": "multi_select",
+      "prompt": "Which of these are stored energy that can stay in a machine after it is shut down? Select all that apply.",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Air trapped in a cylinder",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "A compressed spring",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "A flywheel still turning",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "The light on the control panel"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Trapped air, springs and moving flywheels all hold energy after shutdown. [29 CFR 1910.147(d)(5)]",
+        "incorrect": "Trapped air, springs and moving flywheels all hold energy after shutdown. [29 CFR 1910.147(d)(5)]"
+      }
+    },
+    {
+      "id": "loto-03",
+      "objective": "GI.LOTO.1",
+      "type": "mcq",
+      "prompt": "[Photo: conveyor with a disconnect, an air valve and a second electrical panel labeled for the hydraulic unit] The procedure lists the disconnect and the air valve. What about the second panel?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Ignore it; it isn't on the procedure"
+        },
+        {
+          "id": "b",
+          "text": "Tag it only"
+        },
+        {
+          "id": "c",
+          "text": "Ask the operator to watch it"
+        },
+        {
+          "id": "d",
+          "text": "Isolate and lock it too, and report that the procedure is missing it",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Every source that can energize the machine is isolated, listed or not, and the gap is reported. [29 CFR 1910.147(d)(3)]",
+        "incorrect": "Every source that can energize the machine is isolated, listed or not, and the gap is reported. [29 CFR 1910.147(d)(3)]"
+      }
+    },
+    {
+      "id": "loto-04",
+      "objective": "GI.LOTO.2",
+      "type": "mcq",
+      "prompt": "Which step comes right after applying locks and tags?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Release or block stored energy",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Verify by trying the start controls"
+        },
+        {
+          "id": "c",
+          "text": "Notify affected employees"
+        },
+        {
+          "id": "d",
+          "text": "Shut the machine down"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "After locks and tags go on, stored energy is released or blocked, then isolation is verified. [29 CFR 1910.147(d)(4)-(d)(6)]",
+        "incorrect": "After locks and tags go on, stored energy is released or blocked, then isolation is verified. [29 CFR 1910.147(d)(4)-(d)(6)]"
+      }
+    },
+    {
+      "id": "loto-05",
+      "objective": "GI.LOTO.2",
+      "type": "mcq",
+      "prompt": "Why does the authorized employee try the start button after locking out?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "To test that the button works"
+        },
+        {
+          "id": "b",
+          "text": "To prove the machine can't start before anyone reaches in",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "To reset the machine"
+        },
+        {
+          "id": "d",
+          "text": "It's optional if the handle is off"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Verification proves isolation worked. Handles fail and labels can be wrong. [29 CFR 1910.147(d)(6)]",
+        "incorrect": "Verification proves isolation worked. Handles fail and labels can be wrong. [29 CFR 1910.147(d)(6)]"
+      }
+    },
+    {
+      "id": "loto-06",
+      "objective": "GI.LOTO.2",
+      "type": "mcq",
+      "prompt": "After the try-start, what must happen to the start controls?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Leave them in the run position"
+        },
+        {
+          "id": "b",
+          "text": "Remove them"
+        },
+        {
+          "id": "c",
+          "text": "Return them to off or neutral",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Tape over them"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Controls go back to off so the machine doesn't start when the lock comes off. [29 CFR 1910.147 Appendix A]",
+        "incorrect": "Controls go back to off so the machine doesn't start when the lock comes off. [29 CFR 1910.147 Appendix A]"
+      }
+    },
+    {
+      "id": "loto-07",
+      "objective": "GI.LOTO.3",
+      "type": "mcq",
+      "prompt": "You run the case packer. Maintenance locks it out to replace a belt. What is your role?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Authorized employee"
+        },
+        {
+          "id": "b",
+          "text": "Other employee"
+        },
+        {
+          "id": "c",
+          "text": "Entry supervisor"
+        },
+        {
+          "id": "d",
+          "text": "Affected employee",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "An operator of the machine being serviced is an affected employee: notified, hands off. [29 CFR 1910.147(b)]",
+        "incorrect": "An operator of the machine being serviced is an affected employee: notified, hands off. [29 CFR 1910.147(b)]"
+      }
+    },
+    {
+      "id": "loto-08",
+      "objective": "GI.LOTO.3",
+      "type": "mcq",
+      "prompt": "A forklift driver passing by sees a locked-out conveyor. What may they do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Leave it alone and never try to restart it",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Remove the lock if they need the aisle"
+        },
+        {
+          "id": "c",
+          "text": "Restart it if the tag is old"
+        },
+        {
+          "id": "d",
+          "text": "Move the lock to another valve"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Other employees leave locked-out equipment alone and never try to restart it. [29 CFR 1910.147(c)(7)(i)(C)]",
+        "incorrect": "Other employees leave locked-out equipment alone and never try to restart it. [29 CFR 1910.147(c)(7)(i)(C)]"
+      }
+    },
+    {
+      "id": "loto-09",
+      "objective": "GI.LOTO.3",
+      "type": "mcq",
+      "prompt": "Who may apply a lockout device to service a machine?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Any worker in the area"
+        },
+        {
+          "id": "b",
+          "text": "Only an authorized employee trained for it",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Only a supervisor"
+        },
+        {
+          "id": "d",
+          "text": "The machine operator, always"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Only authorized employees, trained in the procedure, lock out to service equipment. [29 CFR 1910.147(b), (c)(7)(i)(A)]",
+        "incorrect": "Only authorized employees, trained in the procedure, lock out to service equipment. [29 CFR 1910.147(b), (c)(7)(i)(A)]"
+      }
+    },
+    {
+      "id": "loto-10",
+      "objective": "GI.LOTO.4",
+      "type": "mcq",
+      "prompt": "Your coworker's lock is on the disconnect and they're on break. You need to finish a quick job. What do you do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Work under their lock"
+        },
+        {
+          "id": "b",
+          "text": "Use their key from the board"
+        },
+        {
+          "id": "c",
+          "text": "Put on your own lock before you start",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Wait for the tag to expire"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Their lock protects only them. Each person working on the machine adds their own lock. [29 CFR 1910.147(d)(4), (f)(3)]",
+        "incorrect": "Their lock protects only them. Each person working on the machine adds their own lock. [29 CFR 1910.147(d)(4), (f)(3)]"
+      }
+    },
+    {
+      "id": "loto-11",
+      "objective": "GI.LOTO.4",
+      "type": "mcq",
+      "prompt": "A lock was left on and its owner has gone home. Who removes it?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "The next shift's operator"
+        },
+        {
+          "id": "b",
+          "text": "Anyone with bolt cutters"
+        },
+        {
+          "id": "c",
+          "text": "Nobody; the machine is scrapped"
+        },
+        {
+          "id": "d",
+          "text": "The supervisor, using the plant's written lock-removal procedure",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Only the employer's specific removal procedure, with every check, can take off a lock whose owner is gone. [29 CFR 1910.147(e)(3)]",
+        "incorrect": "Only the employer's specific removal procedure, with every check, can take off a lock whose owner is gone. [29 CFR 1910.147(e)(3)]"
+      }
+    },
+    {
+      "id": "loto-12",
+      "objective": "GI.LOTO.4",
+      "type": "mcq",
+      "prompt": "Why is a lock only removed by the person who put it on?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Only that person knows they and their tools are clear of the machine",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "It's company tradition"
+        },
+        {
+          "id": "c",
+          "text": "Locks are expensive"
+        },
+        {
+          "id": "d",
+          "text": "Tags don't work at night"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Only the person who applied the lock knows they are clear of the danger zone. [29 CFR 1910.147(e)(3)]",
+        "incorrect": "Only the person who applied the lock knows they are clear of the danger zone. [29 CFR 1910.147(e)(3)]"
+      }
+    }
+  ]
+}

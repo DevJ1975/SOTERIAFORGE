@@ -1,0 +1,378 @@
+{
+  "lesson": "GI.PRCS",
+  "status": "draft for Jay's review",
+  "items": [
+    {
+      "id": "prcs-01",
+      "objective": "GI.PRCS.1",
+      "type": "mcq",
+      "prompt": "Which three things make a space a confined space?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Big enough to enter and work in, limited entry and exit, not designed for continuous occupancy",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Dark, cold and wet"
+        },
+        {
+          "id": "c",
+          "text": "Locked, posted and small"
+        },
+        {
+          "id": "d",
+          "text": "Indoors, underground and old"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "All three must be true. [1910.146(b)]",
+        "incorrect": "All three must be true. [1910.146(b)]"
+      }
+    },
+    {
+      "id": "prcs-02",
+      "objective": "GI.PRCS.1",
+      "type": "mcq",
+      "prompt": "Which of these is most likely a confined space?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A break room"
+        },
+        {
+          "id": "b",
+          "text": "A storage silo",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "A loading dock"
+        },
+        {
+          "id": "d",
+          "text": "A parking lot"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Silos, tanks, vaults, pits and hoppers are common confined spaces.",
+        "incorrect": "Silos, tanks, vaults, pits and hoppers are common confined spaces."
+      }
+    },
+    {
+      "id": "prcs-03",
+      "objective": "GI.PRCS.1",
+      "type": "mcq",
+      "prompt": "What turns a confined space into a permit-required confined space?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "It is painted red"
+        },
+        {
+          "id": "b",
+          "text": "It is over 10 feet deep"
+        },
+        {
+          "id": "c",
+          "text": "It has, or could have, a serious hazard such as bad air or engulfment",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "It is outdoors"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "A hazardous atmosphere, engulfment, a trapping shape or another serious hazard. [1910.146(b)]",
+        "incorrect": "A hazardous atmosphere, engulfment, a trapping shape or another serious hazard. [1910.146(b)]"
+      }
+    },
+    {
+      "id": "prcs-04",
+      "objective": "GI.PRCS.1",
+      "type": "mcq",
+      "prompt": "What is engulfment?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A gas test"
+        },
+        {
+          "id": "b",
+          "text": "A type of ventilation"
+        },
+        {
+          "id": "c",
+          "text": "A permit form"
+        },
+        {
+          "id": "d",
+          "text": "Being surrounded and buried by grain, sand or liquid",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Loose material can bury and suffocate a worker.",
+        "incorrect": "Loose material can bury and suffocate a worker."
+      }
+    },
+    {
+      "id": "prcs-05",
+      "objective": "GI.PRCS.2",
+      "type": "mcq",
+      "prompt": "What is the acceptable oxygen range for entry?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "19.5% to 23.5%",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "10% to 15%"
+        },
+        {
+          "id": "c",
+          "text": "25% to 30%"
+        },
+        {
+          "id": "d",
+          "text": "Any amount"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Below 19.5% or above 23.5% is a hazardous atmosphere. [1910.146(b)]",
+        "incorrect": "Below 19.5% or above 23.5% is a hazardous atmosphere. [1910.146(b)]"
+      }
+    },
+    {
+      "id": "prcs-06",
+      "objective": "GI.PRCS.2",
+      "type": "mcq",
+      "prompt": "In what order is the air tested before entry?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Toxic, then flammable, then oxygen"
+        },
+        {
+          "id": "b",
+          "text": "Oxygen, then flammable, then toxic",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Flammable only"
+        },
+        {
+          "id": "d",
+          "text": "Whatever is easiest"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Oxygen first, then combustible gases and vapors, then toxics. [1910.146(d)(5)]",
+        "incorrect": "Oxygen first, then combustible gases and vapors, then toxics. [1910.146(d)(5)]"
+      }
+    },
+    {
+      "id": "prcs-07",
+      "objective": "GI.PRCS.2",
+      "type": "mcq",
+      "prompt": "Who stays outside the space the whole time and never goes in?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "The entrant"
+        },
+        {
+          "id": "b",
+          "text": "The rescuer"
+        },
+        {
+          "id": "c",
+          "text": "The attendant",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "The visitor"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "The attendant monitors from outside and summons rescue. [1910.146(i)]",
+        "incorrect": "The attendant monitors from outside and summons rescue. [1910.146(i)]"
+      }
+    },
+    {
+      "id": "prcs-08",
+      "objective": "GI.PRCS.2",
+      "type": "mcq",
+      "prompt": "Who signs the permit to authorize entry?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "The entrant"
+        },
+        {
+          "id": "b",
+          "text": "The attendant's friend"
+        },
+        {
+          "id": "c",
+          "text": "Any coworker"
+        },
+        {
+          "id": "d",
+          "text": "The entry supervisor",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "The entry supervisor checks conditions and signs the permit. [1910.146(j)]",
+        "incorrect": "The entry supervisor checks conditions and signs the permit. [1910.146(j)]"
+      }
+    },
+    {
+      "id": "prcs-09",
+      "objective": "GI.PRCS.3",
+      "type": "mcq",
+      "prompt": "A coworker is slumped at the bottom of a tank. What do you do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Stay out, call rescue and keep others out",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Go in after him"
+        },
+        {
+          "id": "c",
+          "text": "Hold your breath and go in"
+        },
+        {
+          "id": "d",
+          "text": "Wait to see if he wakes up"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Would-be rescuers make up a large share of confined space deaths. Call rescue.",
+        "incorrect": "Would-be rescuers make up a large share of confined space deaths. Call rescue."
+      }
+    },
+    {
+      "id": "prcs-10",
+      "objective": "GI.PRCS.3",
+      "type": "mcq",
+      "prompt": "About what share of confined space deaths did NIOSH find were would-be rescuers?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Almost none"
+        },
+        {
+          "id": "b",
+          "text": "About 6 in 10",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Exactly 1 in 100"
+        },
+        {
+          "id": "d",
+          "text": "All of them"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "NIOSH research found about 60% of confined space deaths were would-be rescuers.",
+        "incorrect": "NIOSH research found about 60% of confined space deaths were would-be rescuers."
+      }
+    },
+    {
+      "id": "prcs-11",
+      "objective": "GI.PRCS.3",
+      "type": "mcq",
+      "prompt": "You see a sign: Danger, permit-required confined space, do not enter. You aren't trained for entry. What do you do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Go in with a buddy"
+        },
+        {
+          "id": "b",
+          "text": "Go in quickly"
+        },
+        {
+          "id": "c",
+          "text": "Stay out, including your head and arms",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Reach in only"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Posted means stay out. Leaning in counts as entry. [1910.146(c)(2)]",
+        "incorrect": "Posted means stay out. Leaning in counts as entry. [1910.146(c)(2)]"
+      }
+    },
+    {
+      "id": "prcs-12",
+      "objective": "GI.PRCS.3",
+      "type": "mcq",
+      "prompt": "Does this awareness lesson qualify you to enter a permit space?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes"
+        },
+        {
+          "id": "b",
+          "text": "Only on weekends"
+        },
+        {
+          "id": "c",
+          "text": "Only with gloves"
+        },
+        {
+          "id": "d",
+          "text": "No, entry roles need their own training",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Entrants, attendants, supervisors and rescuers each need role training. [1910.146(g)]",
+        "incorrect": "Entrants, attendants, supervisors and rescuers each need role training. [1910.146(g)]"
+      }
+    }
+  ]
+}

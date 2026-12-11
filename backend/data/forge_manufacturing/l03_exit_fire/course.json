@@ -1,0 +1,947 @@
+{
+  "format": 1,
+  "pack": "forge-manufacturing",
+  "version": "0.1.0",
+  "category": "general-industry",
+  "assetPrefix": "forge-mfg-l03-",
+  "title": "Forge Manufacturing · Lesson 3: Exit Routes, Emergency Plans and Fire",
+  "description": "Lesson 3 of Forge Manufacturing: compliant exit routes and common violations, the emergency action plan, alarms, evacuation and headcount, fire classes, PASS and when not to fight a fire, extinguisher upkeep, fire prevention and hot work.",
+  "summary": "Know two ways out, what the alarm means, and when to use an extinguisher or just get out.",
+  "tags": ["forge-manufacturing", "GI.FIRE", "29-cfr-1910-subpart-e", "29-cfr-1910-157"],
+  "cover": "cover",
+  "voice": {
+    "provider": "elevenlabs",
+    "id": "1S5D8qkOhodSWhgvRavU",
+    "name": "Coach Ray (Nick - Warm, Smooth & Powerful)",
+    "model": "eleven_v4"
+  },
+  "review": {
+    "status": "draft",
+    "reviewer": "",
+    "credential": "",
+    "reviewedOn": "",
+    "notes": "Drafted by Claude for Jay's technical review."
+  },
+  "pictures": {
+    "cover": {
+      "file": "cover.jpg"
+    },
+    "hook_alarm": {
+      "file": "hook_alarm.jpg"
+    },
+    "exit_corridor": {
+      "file": "exit_corridor.jpg"
+    },
+    "evac_map": {
+      "file": "evac_map.jpg"
+    },
+    "assembly": {
+      "file": "assembly.jpg"
+    },
+    "exit_sign": {
+      "file": "exit_sign.jpg"
+    },
+    "extinguishers": {
+      "file": "extinguishers.jpg"
+    },
+    "pass": {
+      "file": "pass.jpg"
+    },
+    "get_out": {
+      "file": "get_out.jpg"
+    },
+    "hot_work": {
+      "file": "hot_work.jpg"
+    },
+    "flammables": {
+      "file": "flammables.jpg"
+    },
+    "pull_station": {
+      "file": "pull_station.jpg"
+    }
+  },
+  "videos": {},
+  "decks": {
+    "a": [
+      {
+        "id": "a1",
+        "title": "Just another drill",
+        "layout": "title",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "a1-t",
+            "text": "The alarm means go. Every time."
+          }
+        ],
+        "narration": {
+          "script": "Night shift, years back. The alarm went off around two in the morning. Half the crew kept their lines running, figured it was another drill. Then the smoke came across the ceiling from the dust collector. One guy ran back to his locker for his keys and his phone. He made it out, coughing, the last one through the door. Nobody had told us the alarm meant now, every time. This lesson is about getting everybody out.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "background": {
+          "kind": "picture",
+          "assetRef": "picture:hook_alarm",
+          "dim": true
+        },
+        "notes": "Coach Ray's story is fictional. Ask: what does our alarm sound like, and where is your assembly point? If people don't know, that's the first fix."
+      },
+      {
+        "id": "a2",
+        "title": "What an exit route is",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "a2-p",
+            "assetRef": "picture:exit_sign",
+            "alt": "A lit green exit sign above a steel exit door with a push bar and nothing in front of it."
+          },
+          {
+            "type": "bullets",
+            "id": "a2-b",
+            "items": [
+              "Exit access, exit, exit discharge.",
+              "Usually at least two routes, far apart.",
+              "At least 28 inches wide the whole way."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "a2-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.36(b) and 1910.36(g)."
+          }
+        ],
+        "narration": {
+          "script": "An exit route is the whole path from where you're working to a safe place outside. It has three parts: the way to the exit, the exit itself, and the way out from the exit to the outside. Most workplaces need at least two exit routes, far enough apart that one fire can't block both. And an exit route has to be at least twenty-eight inches wide all the way.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "a3",
+        "title": "Clear, unlocked, marked",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "a3-p",
+            "assetRef": "picture:exit_corridor",
+            "alt": "A plant corridor with pallets partly blocking the path and a chained exit door at the end."
+          },
+          {
+            "type": "bullets",
+            "id": "a3-b",
+            "items": [
+              "Clear at all times.",
+              "Opens from inside: no key, tool or special knowledge.",
+              "Marked and lit. Not-an-exit doors marked too."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "a3-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.36(d) and 1910.37(a)(3), (b)."
+          }
+        ],
+        "narration": {
+          "script": "Exit routes are kept clear of anything that could block them, at all times. Exit doors open from the inside without a key, a tool, or special know-how. No chains, no padlocks, no stacked pallets. Exits are marked with a lit exit sign, and a door that could be mistaken for an exit, but isn't, is marked Not an Exit.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "a4",
+        "title": "Up next: walk the route",
+        "layout": "title",
+        "transition": "zoom",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "a4-t",
+            "text": "Would this route get you out?"
+          }
+        ],
+        "narration": {
+          "script": "Here's an exit corridor in the demo plant. Tap everything that would slow you down or stop you in a fire, and leave what's right.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      }
+    ],
+    "b": [
+      {
+        "id": "b1",
+        "title": "The emergency action plan",
+        "layout": "title",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "bullets",
+            "id": "b1-b",
+            "items": [
+              "How to report an emergency.",
+              "Evacuation routes and assignments.",
+              "Who shuts down critical operations.",
+              "How everyone is accounted for.",
+              "Who to contact for more information."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b1-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.38(c) and (f)."
+          }
+        ],
+        "narration": {
+          "script": "Your plant's emergency action plan says what happens when something goes wrong: fire, chemical release, severe weather. It covers how to report an emergency, how to evacuate and which route you take, who stays to shut down critical equipment, how everyone gets counted, and who to call. If your employer has more than ten people, the plan is written down. You get walked through it when you start, and whenever your job or the plan changes.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      },
+      {
+        "id": "b2",
+        "title": "Sound the alarm",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b2-p",
+            "assetRef": "picture:pull_station",
+            "alt": "A worker pulling a red manual fire alarm station on a factory wall while others turn toward the exits."
+          },
+          {
+            "type": "bullets",
+            "id": "b2-b",
+            "items": [
+              "Pull the station, shout, call it in.",
+              "Know your plant's alarm signals.",
+              "Alarm means go, not wait and see."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b2-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.38(d) and 1910.165."
+          }
+        ],
+        "narration": {
+          "script": "If you find a fire, warn people. Pull the nearest pull station, shout, and call it in the way your plant's plan says. Plants have to use an alarm that everyone can recognize, and different emergencies can have different signals. Know what yours sound like. And when you hear one, you don't wait to see if it's real.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "b3",
+        "title": "Get out and get counted",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b3-p",
+            "assetRef": "picture:assembly",
+            "alt": "A crew gathered at an outdoor assembly point while a supervisor does a headcount."
+          },
+          {
+            "type": "bullets",
+            "id": "b3-b",
+            "items": [
+              "Know your route and a second one.",
+              "Never go back for belongings.",
+              "Close doors behind you.",
+              "Check in at the assembly point."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "When you evacuate, stop work, shut down only if it's your assigned job, and leave by the nearest safe route on the map. Don't go back for anything. Not your phone, not your keys, not your lunch. Close doors behind you if you can. Go straight to your assembly point and check in, so nobody goes back into a burning building looking for you.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "b4",
+        "title": "Fire classes",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b4-p",
+            "assetRef": "picture:extinguishers",
+            "alt": "Four portable extinguishers in a row: water, dry chemical, carbon dioxide and wet chemical."
+          },
+          {
+            "type": "bullets",
+            "id": "b4-b",
+            "items": [
+              "A: wood, paper, cardboard, cloth, plastic.",
+              "B: flammable liquids and gases.",
+              "C: energized electrical equipment.",
+              "D: combustible metals.",
+              "K: cooking oils and fats."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Fires are sorted by what's burning. Class A is ordinary stuff: wood, paper, cardboard, cloth, plastic. Class B is flammable liquids and gases, like solvents, fuel and paint. Class C is anything electrical that's still energized. Class D is combustible metals, like magnesium or aluminum dust. And Class K is cooking oils and fats. Most plant extinguishers are ABC, but the wrong one can make a fire worse.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "b5",
+        "title": "PASS",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b5-p",
+            "assetRef": "picture:pass",
+            "alt": "A trainee aiming an extinguisher at the base of a small fire in a training pan, with an instructor beside them."
+          },
+          {
+            "type": "bullets",
+            "id": "b5-b",
+            "items": [
+              "Pull the pin.",
+              "Aim at the base.",
+              "Squeeze the handle.",
+              "Sweep side to side.",
+              "Exit at your back. Small fires only."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "If you're trained and it's safe, use PASS. Pull the pin. Aim low, at the base of the fire, not the flames. Squeeze the handle. Sweep side to side until it's out. Start about eight feet back, keep your exit behind you, and watch for flare-ups. A portable extinguisher runs out in well under half a minute, so it's for small fires only.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "b6",
+        "title": "Fight or get out",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b6-p",
+            "assetRef": "picture:get_out",
+            "alt": "Two workers moving low toward a lit exit as smoke banks down from the ceiling."
+          },
+          {
+            "type": "bullets",
+            "id": "b6-b",
+            "items": [
+              "Trained, alarm raised, small fire, right extinguisher, clear exit: maybe.",
+              "Any doubt: get out.",
+              "Smoke: stay low and go."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Here's the call. Fight it only if you're trained, the alarm has been raised, the fire is small and not spreading, you have the right extinguisher, and your way out is clear behind you. If any one of those isn't true, get out. If the room is filling with smoke, get low and go. There's no shame in leaving. Buildings get rebuilt.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      }
+    ],
+    "c": [
+      {
+        "id": "c1",
+        "title": "Extinguishers have to work",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c1-p",
+            "assetRef": "picture:evac_map",
+            "alt": "A wall-mounted extinguisher, pull station and evacuation map in a plant hallway."
+          },
+          {
+            "type": "bullets",
+            "id": "c1-b",
+            "items": [
+              "Monthly visual check, annual maintenance.",
+              "Gauge in the green, pin and seal on, no damage.",
+              "Mounted, visible, not blocked.",
+              "Trained at hire and yearly if you're expected to use one."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "c1-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.157(e) and (g)."
+          }
+        ],
+        "narration": {
+          "script": "Portable extinguishers get a visual check every month and full maintenance every year. Check the gauge in the green, the pin and seal in place, no damage, and nothing blocking it. If your plant expects you to use extinguishers, you get trained when you start and at least once a year after that. If it doesn't, your job is to evacuate.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "c2",
+        "title": "Keep fuel and fire apart",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c2-p",
+            "assetRef": "picture:flammables",
+            "alt": "A yellow flammable liquids cabinet beside a red oily-waste can, with a worker dropping in a rag."
+          },
+          {
+            "type": "bullets",
+            "id": "c2-b",
+            "items": [
+              "Flammables: approved containers and cabinets, lids on.",
+              "Oily rags: self-closing metal can.",
+              "No dust, scrap or cardboard near heat.",
+              "Report hot, frayed or burning smells."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "c2-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.39 fire prevention plans."
+          }
+        ],
+        "narration": {
+          "script": "Most plant fires start where fuel meets a spark. Keep flammable liquids in approved containers and cabinets, with lids closed. Oily rags go in a metal can with a self-closing lid, emptied every day. Don't let dust, scrap or cardboard pile up near heat. And report hot bearings, frayed wiring, or anything that smells like it's burning.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "c3",
+        "title": "Hot work",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c3-p",
+            "assetRef": "picture:hot_work",
+            "alt": "A welder at work with a welding blanket over nearby materials and a fire watch holding an extinguisher."
+          },
+          {
+            "type": "bullets",
+            "id": "c3-b",
+            "items": [
+              "Permit before you start.",
+              "Move or cover combustibles.",
+              "Fire watch with an extinguisher.",
+              "Watch at least 30 minutes after."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "c3-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.252(a)."
+          }
+        ],
+        "narration": {
+          "script": "Welding, cutting and grinding throw sparks a long way. Before hot work, get the permit, move or cover anything that can burn, and post a fire watch with an extinguisher. The fire watch stays at least half an hour after the work stops, because smoldering fires show up late.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "c4",
+        "title": "Back to that night",
+        "layout": "title",
+        "transition": "zoom",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "c4-t",
+            "text": "Two ways out. One assembly point. Never go back."
+          }
+        ],
+        "narration": {
+          "script": "If that crew had known the alarm meant now, every time, we'd all have been outside before the smoke came. Know your two ways out, know your assembly point, and don't go back. Now try two calls from the floor.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      }
+    ]
+  },
+  "games": {
+    "hunt": {
+      "title": "Lesson 3: walk the exit route",
+      "config": {
+        "kind": "inspect_hotspots",
+        "title": "Tap each spot. Fix and report what would stop you getting out, and leave what's right.",
+        "imageUrl": "picture:exit_corridor",
+        "imageAlt": "A plant exit corridor with a pull station, pallets in the path, a chained exit door, an unlit exit sign, a mounted extinguisher and a side door.",
+        "removeLabel": "Fix or report",
+        "proceedLabel": "It's fine",
+        "passMark": 80,
+        "spots": [
+          {
+            "id": "pull",
+            "label": "Fire alarm pull station",
+            "x": 9,
+            "y": 40,
+            "defect": false,
+            "finding": "Mounted, red and easy to reach. Fine."
+          },
+          {
+            "id": "pallets",
+            "label": "Pallet stack",
+            "x": 38,
+            "y": 66,
+            "defect": true,
+            "finding": "Pallets narrow the exit route. Routes stay clear of anything that blocks or narrows them. Move them. [1910.37(a)(3)]"
+          },
+          {
+            "id": "chain",
+            "label": "Exit door",
+            "x": 55,
+            "y": 42,
+            "defect": true,
+            "finding": "Chained and padlocked. Exit doors must open from the inside without a key or tool. Report it now. [1910.36(d)(1)]"
+          },
+          {
+            "id": "sign",
+            "label": "Sign over the door",
+            "x": 55,
+            "y": 12,
+            "defect": true,
+            "finding": "The sign above the exit is dark. Exit signs must be lit and readable. Report it. [1910.37(b)(6)]"
+          },
+          {
+            "id": "ext",
+            "label": "Fire extinguisher",
+            "x": 91,
+            "y": 36,
+            "defect": false,
+            "finding": "Mounted, visible and nothing blocking it. Fine."
+          },
+          {
+            "id": "floor",
+            "label": "Corridor floor",
+            "x": 72,
+            "y": 80,
+            "defect": false,
+            "finding": "Clean and dry. Fine."
+          }
+        ]
+      }
+    },
+    "classes": {
+      "title": "Lesson 3: match the fire class",
+      "config": {
+        "kind": "match_pairs",
+        "title": "Match each fire class to what's burning.",
+        "passMark": 80,
+        "pairs": [
+          {
+            "id": "a",
+            "question": {
+              "id": "a-q",
+              "label": "Class A"
+            },
+            "answer": {
+              "id": "a-a",
+              "label": "Cardboard, pallets, rags"
+            }
+          },
+          {
+            "id": "b",
+            "question": {
+              "id": "b-q",
+              "label": "Class B"
+            },
+            "answer": {
+              "id": "b-a",
+              "label": "Solvent, fuel, paint"
+            }
+          },
+          {
+            "id": "c",
+            "question": {
+              "id": "c-q",
+              "label": "Class C"
+            },
+            "answer": {
+              "id": "c-a",
+              "label": "A motor that is still energized"
+            }
+          },
+          {
+            "id": "d",
+            "question": {
+              "id": "d-q",
+              "label": "Class D"
+            },
+            "answer": {
+              "id": "d-a",
+              "label": "Magnesium shavings"
+            }
+          },
+          {
+            "id": "k",
+            "question": {
+              "id": "k-q",
+              "label": "Class K"
+            },
+            "answer": {
+              "id": "k-a",
+              "label": "Cooking oil in the break room fryer"
+            }
+          }
+        ]
+      }
+    },
+    "fight": {
+      "title": "Lesson 3: fight or get out",
+      "config": {
+        "kind": "sort_buckets",
+        "title": "You're trained on extinguishers. Fight it, or get out?",
+        "passMark": 75,
+        "cards": [
+          {
+            "id": "small",
+            "label": "Trash can fire just started, alarm pulled, ABC extinguisher in hand, exit behind you"
+          },
+          {
+            "id": "wall",
+            "label": "Fire climbing the wall toward the ceiling"
+          },
+          {
+            "id": "smoke",
+            "label": "Smoke is filling the room"
+          },
+          {
+            "id": "unknown",
+            "label": "You can't tell what's burning"
+          },
+          {
+            "id": "blocked",
+            "label": "The fire is between you and the only exit"
+          },
+          {
+            "id": "rag",
+            "label": "Small rag fire on a bench, alarm raised, right extinguisher, clear way out"
+          },
+          {
+            "id": "water",
+            "label": "Electrical panel fire and the only extinguisher is water"
+          }
+        ],
+        "buckets": [
+          {
+            "id": "fight",
+            "label": "Fight it (trained, small, safe)",
+            "correctCardIds": ["small", "rag"]
+          },
+          {
+            "id": "out",
+            "label": "Get out and let the alarm work",
+            "correctCardIds": ["wall", "smoke", "unknown", "blocked", "water"]
+          }
+        ]
+      }
+    },
+    "apply": {
+      "title": "Lesson 3: two calls on the floor",
+      "config": {
+        "kind": "scenario_cards",
+        "title": "Two calls on the floor. What do you do?",
+        "passMark": 100,
+        "scenarios": [
+          {
+            "id": "drill",
+            "prompt": "The fire alarm goes off mid-shift. Your lead says, 'It's probably the monthly test, keep running till we hear otherwise.' You don't see smoke.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Keep running. The lead knows best.",
+                "isCorrect": false,
+                "feedback": "An alarm means evacuate unless your plan says otherwise. Waiting to see smoke costs the time you need to get out."
+              },
+              {
+                "id": "b",
+                "text": "Stop work, take your route out, and go to the assembly point.",
+                "isCorrect": true,
+                "feedback": "Right. Treat every alarm as real. If it's a test, the plan will say so before it sounds."
+              },
+              {
+                "id": "c",
+                "text": "Walk over to the alarm panel to see what tripped.",
+                "isCorrect": false,
+                "feedback": "Leave by your route and check in. The responders figure out what tripped."
+              }
+            ]
+          },
+          {
+            "id": "phone",
+            "prompt": "You're outside at the assembly point. You realize your phone and car keys are still in your locker, about 50 feet inside the door. There's no smoke at that end.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Run in fast and grab them. It's close.",
+                "isCorrect": false,
+                "feedback": "Never go back in. Conditions change in seconds, and nobody knows you're inside."
+              },
+              {
+                "id": "b",
+                "text": "Stay at the assembly point and tell the person doing the headcount you're out.",
+                "isCorrect": true,
+                "feedback": "Right. Things can be replaced. Checking in keeps anyone from going in after you."
+              },
+              {
+                "id": "c",
+                "text": "Ask a coworker to go in for you.",
+                "isCorrect": false,
+                "feedback": "Nobody goes back in for belongings. Stay out and check in."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "quiz": {
+    "title": "Lesson 3: Exit Routes, Emergency Plans and Fire check",
+    "passThreshold": 80,
+    "questions": [
+      {
+        "id": "k1",
+        "type": "mcq",
+        "prompt": "On night shift, an exit door is chained to stop theft. Is that allowed?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, if a supervisor has the key."
+          },
+          {
+            "id": "b",
+            "text": "No. Exit doors must open from the inside without a key, tool or special knowledge.",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Yes, at night only."
+          },
+          {
+            "id": "d",
+            "text": "Yes, if there's another exit."
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Exit doors open from the inside with no key, tool or special knowledge. [1910.36(d)(1)]",
+          "incorrect": "Exit doors must open from the inside with no key, tool or special knowledge. [1910.36(d)(1)]"
+        }
+      },
+      {
+        "id": "k2",
+        "type": "mcq",
+        "prompt": "Solvent in a parts washer catches fire. What class of fire is it?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Class A"
+          },
+          {
+            "id": "b",
+            "text": "Class B",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Class C"
+          },
+          {
+            "id": "d",
+            "text": "Class K"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Flammable liquids are Class B.",
+          "incorrect": "Flammable liquids like solvents are Class B."
+        }
+      },
+      {
+        "id": "k3",
+        "type": "mcq",
+        "prompt": "What does the A in PASS stand for?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Alert everyone"
+          },
+          {
+            "id": "b",
+            "text": "Aim at the top of the flames"
+          },
+          {
+            "id": "c",
+            "text": "Aim at the base of the fire",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Approach the fire"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Aim low, at the base of the fire.",
+          "incorrect": "Pull, Aim at the base, Squeeze, Sweep."
+        }
+      },
+      {
+        "id": "k4",
+        "type": "mcq",
+        "prompt": "You evacuated and you're at the assembly point. What's the most important thing to do next?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Check in so you're counted.",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Go home."
+          },
+          {
+            "id": "c",
+            "text": "Go back for your belongings."
+          },
+          {
+            "id": "d",
+            "text": "Call your family first."
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Checking in means nobody goes back in looking for you.",
+          "incorrect": "Check in at the assembly point so everyone is accounted for. [1910.38(c)(4)]"
+        }
+      },
+      {
+        "id": "k5",
+        "type": "mcq",
+        "prompt": "Which fire should you NOT try to fight, even if you're trained?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "A small trash can fire with your exit behind you"
+          },
+          {
+            "id": "b",
+            "text": "A small rag fire on a bench with the right extinguisher"
+          },
+          {
+            "id": "c",
+            "text": "A fire that is spreading up a wall while smoke fills the room",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "A small fire just after the alarm was raised"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "A spreading fire with smoke is past extinguisher size. Get out.",
+          "incorrect": "When it's spreading or the room is filling with smoke, get out."
+        }
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Lesson 3 · Exit Routes, Emergency Plans and Fire",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "Just another drill: exit routes",
+          "deck": "a",
+          "minutes": 5,
+          "tags": ["GI.FIRE.1", "29 CFR 1910.36", "29 CFR 1910.37"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Walk the exit route",
+          "game": "hunt",
+          "minutes": 4,
+          "tags": ["GI.FIRE.1"],
+          "xp": 25
+        },
+        {
+          "type": "slides",
+          "title": "Plan, alarm, evacuate, fire classes and PASS",
+          "deck": "b",
+          "minutes": 10,
+          "tags": ["GI.FIRE.2", "GI.FIRE.3", "29 CFR 1910.38"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Match the fire class",
+          "game": "classes",
+          "minutes": 3,
+          "tags": ["GI.FIRE.3"],
+          "xp": 25
+        },
+        {
+          "type": "game",
+          "title": "Fight or get out",
+          "game": "fight",
+          "minutes": 3,
+          "tags": ["GI.FIRE.3"],
+          "xp": 25
+        },
+        {
+          "type": "slides",
+          "title": "Extinguishers, fire prevention and hot work",
+          "deck": "c",
+          "minutes": 5,
+          "tags": ["GI.FIRE.4", "29 CFR 1910.157", "29 CFR 1910.39"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Two calls on the floor",
+          "game": "apply",
+          "minutes": 4,
+          "tags": ["GI.FIRE.2"],
+          "xp": 25
+        },
+        {
+          "type": "quiz",
+          "title": "Lesson 3: Exit Routes, Emergency Plans and Fire check",
+          "minutes": 4,
+          "tags": ["GI.FIRE"],
+          "xp": 50
+        }
+      ]
+    }
+  ]
+}

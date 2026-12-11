@@ -1,0 +1,378 @@
+{
+  "lesson": "GI.ELEC",
+  "status": "draft for Jay's review",
+  "items": [
+    {
+      "id": "elec-01",
+      "objective": "GI.ELEC.1",
+      "type": "mcq",
+      "prompt": "Before using a portable cord and plug tool, when must you inspect the cord?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Before use on each shift",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Once a year"
+        },
+        {
+          "id": "c",
+          "text": "Only when it stops working"
+        },
+        {
+          "id": "d",
+          "text": "Only if a supervisor asks"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Portable cord and plug equipment is visually inspected before use on any shift. [1910.334(a)(2)(ii)]",
+        "incorrect": "Portable cord and plug equipment is visually inspected before use on any shift. [1910.334(a)(2)(ii)]"
+      }
+    },
+    {
+      "id": "elec-02",
+      "objective": "GI.ELEC.1",
+      "type": "mcq",
+      "prompt": "You find an extension cord with tape over a cut in the jacket. What do you do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Use it carefully"
+        },
+        {
+          "id": "b",
+          "text": "Tag it out of service and report it",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Add more tape"
+        },
+        {
+          "id": "d",
+          "text": "Use it only in dry areas"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Defective or damaged cords are removed from service until repaired and tested. [1910.334(a)(2)(ii)]",
+        "incorrect": "Defective or damaged cords are removed from service until repaired and tested. [1910.334(a)(2)(ii)]"
+      }
+    },
+    {
+      "id": "elec-03",
+      "objective": "GI.ELEC.1",
+      "type": "mcq",
+      "prompt": "Which of these is an electrical hazard you should report?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A wall outlet with its cover plate on"
+        },
+        {
+          "id": "b",
+          "text": "A cordless drill on a bench"
+        },
+        {
+          "id": "c",
+          "text": "A junction box with its cover missing",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "A labeled breaker panel with clear space"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Boxes and fittings need covers so live parts aren't exposed. [1910.305(b)]",
+        "incorrect": "Boxes and fittings need covers so live parts aren't exposed. [1910.305(b)]"
+      }
+    },
+    {
+      "id": "elec-04",
+      "objective": "GI.ELEC.2",
+      "type": "mcq",
+      "prompt": "Who may work on or near exposed energized parts?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Anyone with gloves"
+        },
+        {
+          "id": "b",
+          "text": "Any operator on the line"
+        },
+        {
+          "id": "c",
+          "text": "Anyone who has watched it done"
+        },
+        {
+          "id": "d",
+          "text": "Only a qualified person trained for that work",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Only qualified persons, trained in the skills and clearances, work on or near exposed energized parts. [1910.332, 1910.333(c)(2)]",
+        "incorrect": "Only qualified persons, trained in the skills and clearances, work on or near exposed energized parts. [1910.332, 1910.333(c)(2)]"
+      }
+    },
+    {
+      "id": "elec-05",
+      "objective": "GI.ELEC.2",
+      "type": "mcq",
+      "prompt": "A breaker on your line has tripped three times this shift. What should you do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Stop and call a qualified person",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Tape the breaker on"
+        },
+        {
+          "id": "c",
+          "text": "Keep resetting it"
+        },
+        {
+          "id": "d",
+          "text": "Unplug other machines and reset it"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "A breaker that keeps tripping signals a fault. Stop and call a qualified person.",
+        "incorrect": "A breaker that keeps tripping signals a fault. Stop and call a qualified person."
+      }
+    },
+    {
+      "id": "elec-06",
+      "objective": "GI.ELEC.2",
+      "type": "mcq",
+      "prompt": "What makes someone a qualified person for electrical work?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Years at the company"
+        },
+        {
+          "id": "b",
+          "text": "Training on the equipment, its hazards, and how to avoid them",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "A supervisor title"
+        },
+        {
+          "id": "d",
+          "text": "Owning their own tools"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "A qualified person is trained and knowledgeable about the equipment and the hazards involved. [1910.399]",
+        "incorrect": "A qualified person is trained and knowledgeable about the equipment and the hazards involved. [1910.399]"
+      }
+    },
+    {
+      "id": "elec-07",
+      "objective": "GI.ELEC.3",
+      "type": "mcq",
+      "prompt": "How much working space must be kept clear in front of an electrical panel?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "At least 1 foot"
+        },
+        {
+          "id": "b",
+          "text": "At least 10 feet"
+        },
+        {
+          "id": "c",
+          "text": "At least 3 feet deep and 30 inches wide",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "None if the door is closed"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Keep at least 3 feet of depth and 30 inches of width clear, with no storage. [1910.303(g)(1)]",
+        "incorrect": "Keep at least 3 feet of depth and 30 inches of width clear, with no storage. [1910.303(g)(1)]"
+      }
+    },
+    {
+      "id": "elec-08",
+      "objective": "GI.ELEC.3",
+      "type": "mcq",
+      "prompt": "What does a GFCI do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Makes tools run faster"
+        },
+        {
+          "id": "b",
+          "text": "Lowers the voltage"
+        },
+        {
+          "id": "c",
+          "text": "Stores backup power"
+        },
+        {
+          "id": "d",
+          "text": "Cuts power fast when current leaks to ground",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "A GFCI senses current leaking to ground and shuts off power in a fraction of a second.",
+        "incorrect": "A GFCI senses current leaking to ground and shuts off power in a fraction of a second."
+      }
+    },
+    {
+      "id": "elec-09",
+      "objective": "GI.ELEC.3",
+      "type": "mcq",
+      "prompt": "Someone cut the ground pin off a plug so it fits a two-slot outlet. Is that allowed?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "No. Plugs must not be altered to break the ground path",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Yes, in dry areas"
+        },
+        {
+          "id": "c",
+          "text": "Yes, if the tool works"
+        },
+        {
+          "id": "d",
+          "text": "Yes, for short jobs"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Attachment plugs may not be altered or used in a way that interrupts the ground. [1910.334(a)(3)(ii)]",
+        "incorrect": "Attachment plugs may not be altered or used in a way that interrupts the ground. [1910.334(a)(3)(ii)]"
+      }
+    },
+    {
+      "id": "elec-10",
+      "objective": "GI.ELEC.4",
+      "type": "mcq",
+      "prompt": "Which ladder should you use near exposed electrical parts?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Aluminum"
+        },
+        {
+          "id": "b",
+          "text": "Fiberglass with nonconductive side rails",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Any metal ladder"
+        },
+        {
+          "id": "d",
+          "text": "Whatever is closest"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Portable ladders used near exposed energized parts need nonconductive side rails. [1910.333(c)(7)]",
+        "incorrect": "Portable ladders used near exposed energized parts need nonconductive side rails. [1910.333(c)(7)]"
+      }
+    },
+    {
+      "id": "elec-11",
+      "objective": "GI.ELEC.4",
+      "type": "mcq",
+      "prompt": "What is the minimum distance an unqualified worker keeps from an overhead power line of 50 kV or less?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "2 feet"
+        },
+        {
+          "id": "b",
+          "text": "5 feet"
+        },
+        {
+          "id": "c",
+          "text": "10 feet",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "No limit if the line looks insulated"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Unqualified workers and anything they handle stay at least 10 feet from overhead lines up to 50 kV. [1910.333(c)(3)]",
+        "incorrect": "Unqualified workers and anything they handle stay at least 10 feet from overhead lines up to 50 kV. [1910.333(c)(3)]"
+      }
+    },
+    {
+      "id": "elec-12",
+      "objective": "GI.ELEC.4",
+      "type": "mcq",
+      "prompt": "A coworker is being shocked by a machine. What is your first step?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Pull them free by the arm"
+        },
+        {
+          "id": "b",
+          "text": "Start CPR right away"
+        },
+        {
+          "id": "c",
+          "text": "Pour water on the machine"
+        },
+        {
+          "id": "d",
+          "text": "Shut off the power at the disconnect or breaker",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Never touch someone who may be energized. Kill the power first, then call for help and give CPR or AED if trained.",
+        "incorrect": "Never touch someone who may be energized. Kill the power first, then call for help and give CPR or AED if trained."
+      }
+    }
+  ]
+}

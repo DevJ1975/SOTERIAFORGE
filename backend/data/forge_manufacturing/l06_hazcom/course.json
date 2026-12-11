@@ -1,0 +1,970 @@
+{
+  "format": 1,
+  "pack": "forge-manufacturing",
+  "version": "0.1.0",
+  "category": "general-industry",
+  "assetPrefix": "forge-mfg-l06-",
+  "title": "Forge Manufacturing · Lesson 6: Hazard Communication",
+  "description": "Lesson 6 of Forge Manufacturing: your right to know, unlabeled containers, the six parts of a GHS label, the nine pictograms, secondary container labels, finding answers on the 16-section safety data sheet, storage and mixing, small spills, exposure routes, and the 2024 update to the standard.",
+  "summary": "Read the label before you pour, label every container, never mix without a procedure, and find what you need on the SDS fast.",
+  "tags": ["forge-manufacturing", "GI.HAZCOM", "29-cfr-1910-1200"],
+  "cover": "cover",
+  "voice": {
+    "provider": "elevenlabs",
+    "id": "1S5D8qkOhodSWhgvRavU",
+    "name": "Coach Ray (Nick - Warm, Smooth & Powerful)",
+    "model": "eleven_v4"
+  },
+  "review": {
+    "status": "draft",
+    "reviewer": "",
+    "credential": "",
+    "reviewedOn": "",
+    "notes": "Drafted by Claude for Jay's technical review."
+  },
+  "pictures": {
+    "cover": {
+      "file": "cover.jpg"
+    },
+    "hook_mix": {
+      "file": "hook_mix.jpg"
+    },
+    "chem_scan": {
+      "file": "chem_scan.jpg"
+    },
+    "label": {
+      "file": "label.jpg"
+    },
+    "sds": {
+      "file": "sds.jpg"
+    },
+    "transfer": {
+      "file": "transfer.jpg"
+    },
+    "unlabeled": {
+      "file": "unlabeled.jpg"
+    },
+    "storage": {
+      "file": "storage.jpg"
+    },
+    "eyewash": {
+      "file": "eyewash.jpg"
+    },
+    "spill": {
+      "file": "spill.jpg"
+    },
+    "training": {
+      "file": "training.jpg"
+    },
+    "small_container": {
+      "file": "small_container.jpg"
+    },
+    "parts_wash": {
+      "file": "parts_wash.jpg"
+    }
+  },
+  "videos": {},
+  "decks": {
+    "a": [
+      {
+        "id": "a1",
+        "title": "Two cleaners, one bucket",
+        "layout": "title",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "a1-t",
+            "text": "The label tells you. If you read it."
+          }
+        ],
+        "narration": {
+          "script": "Sanitation crew, third shift. A new guy was scrubbing a drain that wouldn't come clean. He figured if one cleaner was good, two would be better. He poured an acid descaler into a bucket that already had bleach in it. Within seconds the room filled with a sharp gas. He got out coughing, and spent the morning on oxygen. Both jugs had the warning right on the label. He'd never been shown how to read it. This lesson is about reading the label before you pour.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "background": {
+          "kind": "picture",
+          "assetRef": "picture:hook_mix",
+          "dim": true
+        },
+        "notes": "Coach Ray's story is fictional. Ask: which cleaners in our plant must never be mixed? Have the SDS for two of them on hand."
+      },
+      {
+        "id": "a2",
+        "title": "Your right to know",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "a2-p",
+            "assetRef": "picture:training",
+            "alt": "A trainer holding up a chemical container and pointing to its label for a group of workers."
+          },
+          {
+            "type": "bullets",
+            "id": "a2-b",
+            "items": [
+              "Labels on every container.",
+              "Safety data sheets on every shift.",
+              "A written program and chemical list.",
+              "Training before you work with them."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "a2-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.1200(e), (f), (g) and (h)."
+          }
+        ],
+        "narration": {
+          "script": "OSHA's Hazard Communication standard is your right to know what you're working with. Chemical makers have to figure out the hazards and put them on a label and a safety data sheet. Your employer has to keep a written program, a list of the chemicals in the plant, labels on every container, safety data sheets you can get to on every shift, and training before you work with them.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "a3",
+        "title": "Unlabeled means unknown",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "a3-p",
+            "assetRef": "picture:unlabeled",
+            "alt": "An unlabeled spray bottle of blue liquid on a bench next to a coffee cup and a water bottle."
+          },
+          {
+            "type": "bullets",
+            "id": "a3-b",
+            "items": [
+              "No label? Don't use it.",
+              "Don't smell it or guess.",
+              "Set it aside and report it.",
+              "Never in food or drink containers."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "A container with no label is a mystery, and mysteries hurt people. If you find one, don't use it, don't smell it, and don't guess. Set it aside and tell your supervisor. And never put chemicals in food or drink containers, not even for a minute.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "a4",
+        "title": "Up next: scan the chemical area",
+        "layout": "title",
+        "transition": "zoom",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "a4-t",
+            "text": "What would you fix?"
+          }
+        ],
+        "narration": {
+          "script": "Here's a chemical storage area in the demo plant. Tap everything that breaks the rules, and leave what's right.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      }
+    ],
+    "b": [
+      {
+        "id": "b1",
+        "title": "Read the label",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b1-p",
+            "assetRef": "picture:label",
+            "alt": "A gloved hand pointing at a drum label with three red-bordered hazard pictograms."
+          },
+          {
+            "type": "bullets",
+            "id": "b1-b",
+            "items": [
+              "Product identifier.",
+              "Signal word: Danger or Warning.",
+              "Pictograms.",
+              "Hazard statements.",
+              "Precautionary statements.",
+              "Supplier contact."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b1-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.1200(f)(1)."
+          }
+        ],
+        "narration": {
+          "script": "A shipping label has six parts. The product name. A signal word: Danger for the more severe hazards, Warning for the less severe. Pictograms, the red diamonds. Hazard statements that say what it can do to you. Precautionary statements that say how to protect yourself. And the supplier's name, address and phone number.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "b2",
+        "title": "The pictograms",
+        "layout": "title",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "bullets",
+            "id": "b2-b",
+            "items": [
+              "Flame: flammable.",
+              "Flame over circle: oxidizer.",
+              "Exploding bomb: explosive.",
+              "Corrosion: burns skin, eyes, metal.",
+              "Gas cylinder: gas under pressure.",
+              "Skull and crossbones: acutely toxic.",
+              "Exclamation mark: irritant, less severe.",
+              "Health hazard: cancer, lung and organ damage.",
+              "Environment: harms aquatic life."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "There are nine pictograms, and each one tells you a type of hazard. The flame means it burns. The flame over a circle means an oxidizer that feeds a fire. The exploding bomb means explosive. The corrosion symbol means it eats skin, eyes or metal. The gas cylinder means gas under pressure. The skull and crossbones means it can kill in small amounts. The exclamation mark means irritant or less severe harm. The health hazard, a person with a starburst on the chest, means long-term harm like cancer or breathing problems. And the environment symbol means it harms fish and wildlife.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      },
+      {
+        "id": "b3",
+        "title": "Secondary containers",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b3-p",
+            "assetRef": "picture:transfer",
+            "alt": "A worker in goggles and gloves pouring a cleaner through a funnel into a labeled spray bottle."
+          },
+          {
+            "type": "bullets",
+            "id": "b3-b",
+            "items": [
+              "New container, new label.",
+              "Product name and its hazards.",
+              "Exception: you fill it and use it yourself, right away."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b3-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.1200(f)."
+          }
+        ],
+        "narration": {
+          "script": "When you pour from the original container into a spray bottle or a pail, that new container needs a label too. Your plant may use its own workplace label, as long as it shows the product name and the hazards. The only exception is a portable container you fill and use yourself, right away, on the same shift.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "b4",
+        "title": "The safety data sheet",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b4-p",
+            "assetRef": "picture:sds",
+            "alt": "A worker in safety glasses reading a safety data sheet on a wall-mounted tablet next to a binder station."
+          },
+          {
+            "type": "bullets",
+            "id": "b4-b",
+            "items": [
+              "Section 2: hazards.",
+              "Section 4: first aid.",
+              "Section 5: firefighting.",
+              "Section 6: spills.",
+              "Section 7: handling and storage.",
+              "Section 8: PPE and exposure limits."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b4-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.1200(g)."
+          }
+        ],
+        "narration": {
+          "script": "The safety data sheet is the full story on a chemical, in sixteen sections, always in the same order. You don't have to read all of it. Section two tells you the hazards. Section four is first aid. Section five is firefighting. Section six is what to do about a spill. Section seven is safe handling and storage. And section eight tells you the PPE.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "b5",
+        "title": "Find it in sixty seconds",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b5-p",
+            "assetRef": "picture:eyewash",
+            "alt": "A worker flushing both eyes at an eyewash station while a coworker times it."
+          },
+          {
+            "type": "bullets",
+            "id": "b5-b",
+            "items": [
+              "Know where the SDS are kept.",
+              "Practice finding one fast.",
+              "Available every shift, no permission needed."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Know where your safety data sheets live, on paper, on a kiosk, or in an app, and practice finding one. If someone gets splashed, you want section four in under a minute, not ten. Your employer has to make them readily available on every shift, without you having to ask permission.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "b6",
+        "title": "Storage and mixing",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b6-p",
+            "assetRef": "picture:storage",
+            "alt": "An organized chemical room with acids, oxidizers and flammables in separate cabinets and containment trays."
+          },
+          {
+            "type": "bullets",
+            "id": "b6-b",
+            "items": [
+              "Incompatibles apart.",
+              "Flammables in the cabinet, doors closed.",
+              "Lids on, containers sound.",
+              "Never mix unless the procedure says to."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Keep incompatible chemicals apart. Acids away from bleach and other oxidizers. Flammables in a flammables cabinet, doors closed. Lids on, containers in good shape, and nothing stored on the floor in walkways. Never mix chemicals unless the label or procedure tells you to. Section seven of the SDS lists what doesn't get stored together.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      }
+    ],
+    "c": [
+      {
+        "id": "c1",
+        "title": "Small spills",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c1-p",
+            "assetRef": "picture:spill",
+            "alt": "Two workers in goggles and gloves cleaning a small spill with absorbent socks and pads inside cones."
+          },
+          {
+            "type": "bullets",
+            "id": "c1-b",
+            "items": [
+              "Small, known, trained: clean it up per SDS 6.",
+              "PPE from SDS 8.",
+              "Big, unknown, fuming or injury: leave and call it in."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "If a spill is small, you know the chemical, and you've been trained, you can clean it up using the SDS section six and your plant's spill kit. Wear the PPE from section eight. If it's big, you don't know what it is, it's fuming, or anyone is hurt, get out of the area, keep people away, and call it in.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "c2",
+        "title": "Protect yourself",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c2-p",
+            "assetRef": "picture:parts_wash",
+            "alt": "A worker in goggles, face shield and long chemical gloves at a solvent tank under an exhaust hood."
+          },
+          {
+            "type": "bullets",
+            "id": "c2-b",
+            "items": [
+              "Breathing, skin and eyes, swallowing, cuts.",
+              "Use the ventilation.",
+              "Wear the PPE the SDS calls for.",
+              "Wash before you eat, drink or smoke."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Exposure happens four ways: breathing it, skin and eye contact, swallowing it, and through cuts. The SDS and label tell you the controls. Use the ventilation, wear the gloves and eye protection they call for, wash your hands before you eat, drink or smoke, and keep food out of chemical areas.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "c3",
+        "title": "What's new in the rule",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c3-p",
+            "assetRef": "picture:small_container",
+            "alt": "A small lab vial with a tiny label next to a larger bottle with a full label."
+          },
+          {
+            "type": "bullets",
+            "id": "c3-b",
+            "items": [
+              "2024 update, phased in over several years.",
+              "Very small containers: shorter labels.",
+              "New rules for containers already packed to ship."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "c3-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.1200, as revised May 2024."
+          }
+        ],
+        "narration": {
+          "script": "OSHA updated the Hazard Communication standard in 2024. Most of it is for chemical makers, but you may notice a couple of changes. Very small containers, like lab vials, can carry a shorter label, with the full label on the outer package. And there are new rules for labeling containers that are already packed and waiting to ship.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "c4",
+        "title": "Back to that bucket",
+        "layout": "title",
+        "transition": "zoom",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "c4-t",
+            "text": "Read it. Label it. Never guess."
+          }
+        ],
+        "narration": {
+          "script": "That new guy didn't need to memorize chemistry. He needed to read the label, and to ask before he mixed. Read it before you pour. If there's no label, don't use it. And know where to find the SDS. Now try two calls from the floor.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      }
+    ]
+  },
+  "games": {
+    "hunt": {
+      "title": "Lesson 6: scan the chemical area",
+      "config": {
+        "kind": "inspect_hotspots",
+        "title": "Tap each spot. Fix and report what breaks the rules, and leave what's right.",
+        "imageUrl": "picture:chem_scan",
+        "imageAlt": "A chemical storage area with a labeled drum, a partly blocked eyewash, an unlabeled spray bottle, an open jug, an SDS binder and a spill kit.",
+        "removeLabel": "Fix or report",
+        "proceedLabel": "It's fine",
+        "passMark": 80,
+        "spots": [
+          {
+            "id": "drum",
+            "label": "Blue drum",
+            "x": 12,
+            "y": 62,
+            "defect": false,
+            "finding": "Original shipping label with product name, pictograms and hazard statements, readable. Fine."
+          },
+          {
+            "id": "eyewash",
+            "label": "Eyewash station",
+            "x": 32,
+            "y": 60,
+            "defect": true,
+            "finding": "Boxes block the eyewash. In a splash you have seconds to get there. Keep the path and the bowl clear. [1910.151(c)]"
+          },
+          {
+            "id": "bottle",
+            "label": "Blue spray bottle",
+            "x": 51,
+            "y": 25,
+            "defect": true,
+            "finding": "No label. Nobody knows what's in it. Don't use it, set it aside and report it. [1910.1200(f)]"
+          },
+          {
+            "id": "jug",
+            "label": "White jug",
+            "x": 61,
+            "y": 28,
+            "defect": true,
+            "finding": "The cap is off and sitting beside it. Containers stay closed when not in use, so vapors stay in and spills don't happen."
+          },
+          {
+            "id": "sds",
+            "label": "Red binder",
+            "x": 80,
+            "y": 18,
+            "defect": false,
+            "finding": "Safety data sheet binder, right where everyone can reach it on every shift. Fine."
+          },
+          {
+            "id": "kit",
+            "label": "Spill kit",
+            "x": 89,
+            "y": 62,
+            "defect": false,
+            "finding": "Spill kit stocked and in its marked spot. Fine."
+          }
+        ]
+      }
+    },
+    "pictos": {
+      "title": "Lesson 6: match the pictogram",
+      "config": {
+        "kind": "match_pairs",
+        "title": "Match each pictogram to what it warns you about.",
+        "passMark": 80,
+        "pairs": [
+          {
+            "id": "flame",
+            "question": {
+              "id": "flame-q",
+              "label": "Flame"
+            },
+            "answer": {
+              "id": "flame-a",
+              "label": "Catches fire easily"
+            }
+          },
+          {
+            "id": "corr",
+            "question": {
+              "id": "corr-q",
+              "label": "Corrosion"
+            },
+            "answer": {
+              "id": "corr-a",
+              "label": "Burns skin and eyes, eats metal"
+            }
+          },
+          {
+            "id": "skull",
+            "question": {
+              "id": "skull-q",
+              "label": "Skull and crossbones"
+            },
+            "answer": {
+              "id": "skull-a",
+              "label": "Can kill in small amounts"
+            }
+          },
+          {
+            "id": "health",
+            "question": {
+              "id": "health-q",
+              "label": "Health hazard"
+            },
+            "answer": {
+              "id": "health-a",
+              "label": "Long-term harm like cancer or lung damage"
+            }
+          },
+          {
+            "id": "excl",
+            "question": {
+              "id": "excl-q",
+              "label": "Exclamation mark"
+            },
+            "answer": {
+              "id": "excl-a",
+              "label": "Irritant, less severe harm"
+            }
+          },
+          {
+            "id": "ox",
+            "question": {
+              "id": "ox-q",
+              "label": "Flame over circle"
+            },
+            "answer": {
+              "id": "ox-a",
+              "label": "Oxidizer that feeds a fire"
+            }
+          }
+        ]
+      }
+    },
+    "sds": {
+      "title": "Lesson 6: find it on the SDS",
+      "config": {
+        "kind": "match_pairs",
+        "title": "Someone needs an answer fast. Which SDS section has it?",
+        "passMark": 80,
+        "pairs": [
+          {
+            "id": "s2",
+            "question": {
+              "id": "s2-q",
+              "label": "What are the hazards?"
+            },
+            "answer": {
+              "id": "s2-a",
+              "label": "Section 2"
+            }
+          },
+          {
+            "id": "s4",
+            "question": {
+              "id": "s4-q",
+              "label": "It splashed in my eye. Now what?"
+            },
+            "answer": {
+              "id": "s4-a",
+              "label": "Section 4"
+            }
+          },
+          {
+            "id": "s6",
+            "question": {
+              "id": "s6-q",
+              "label": "How do I clean up a spill?"
+            },
+            "answer": {
+              "id": "s6-a",
+              "label": "Section 6"
+            }
+          },
+          {
+            "id": "s7",
+            "question": {
+              "id": "s7-q",
+              "label": "What can't it be stored with?"
+            },
+            "answer": {
+              "id": "s7-a",
+              "label": "Section 7"
+            }
+          },
+          {
+            "id": "s8",
+            "question": {
+              "id": "s8-q",
+              "label": "What gloves and goggles do I need?"
+            },
+            "answer": {
+              "id": "s8-a",
+              "label": "Section 8"
+            }
+          }
+        ]
+      }
+    },
+    "apply": {
+      "title": "Lesson 6: two calls on the floor",
+      "config": {
+        "kind": "scenario_cards",
+        "title": "Two calls on the floor. What do you do?",
+        "passMark": 100,
+        "scenarios": [
+          {
+            "id": "mix",
+            "prompt": "A drain won't come clean. A coworker says, 'Pour the acid descaler in with the bleach. Double strength.'",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Do it. Stronger is better.",
+                "isCorrect": false,
+                "feedback": "Mixing acids with bleach releases toxic chlorine gas. Never mix chemicals unless the label or procedure says to."
+              },
+              {
+                "id": "b",
+                "text": "Don't mix them. Check the SDS, use one product as directed, and ask your lead if it still won't clean.",
+                "isCorrect": true,
+                "feedback": "Right. Section 7 lists what doesn't go together. When in doubt, ask before you pour."
+              },
+              {
+                "id": "c",
+                "text": "Mix them, but open a door first.",
+                "isCorrect": false,
+                "feedback": "Ventilation doesn't make a toxic gas safe. Don't mix them."
+              }
+            ]
+          },
+          {
+            "id": "bottle",
+            "prompt": "You find a spray bottle of clear liquid with no label on your line at the start of shift.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Smell it to figure out what it is.",
+                "isCorrect": false,
+                "feedback": "Never smell an unknown chemical. You could be breathing something toxic."
+              },
+              {
+                "id": "b",
+                "text": "Use it. It's probably water.",
+                "isCorrect": false,
+                "feedback": "Probably isn't good enough. Unlabeled means unknown."
+              },
+              {
+                "id": "c",
+                "text": "Don't use it. Set it aside and tell your supervisor.",
+                "isCorrect": true,
+                "feedback": "Right. Every container needs a label. Your supervisor can identify it or have it disposed of properly."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "quiz": {
+    "title": "Lesson 6: Hazard Communication check",
+    "passThreshold": 80,
+    "questions": [
+      {
+        "id": "k1",
+        "type": "mcq",
+        "prompt": "Which signal word means the more severe hazard?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Warning"
+          },
+          {
+            "id": "b",
+            "text": "Caution"
+          },
+          {
+            "id": "c",
+            "text": "Danger",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Notice"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Danger is for the more severe hazards.",
+          "incorrect": "Danger means more severe. Warning means less severe."
+        }
+      },
+      {
+        "id": "k2",
+        "type": "mcq",
+        "prompt": "You need to know which gloves to wear with a chemical. Which SDS section do you check?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Section 2"
+          },
+          {
+            "id": "b",
+            "text": "Section 4"
+          },
+          {
+            "id": "c",
+            "text": "Section 6"
+          },
+          {
+            "id": "d",
+            "text": "Section 8",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Section 8 covers exposure controls and PPE.",
+          "incorrect": "Section 8 lists exposure controls and personal protection."
+        }
+      },
+      {
+        "id": "k3",
+        "type": "mcq",
+        "prompt": "You pour a cleaner into a spray bottle for the next shift to use. What does the bottle need?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing."
+          },
+          {
+            "id": "b",
+            "text": "A label with the product name and its hazards.",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Just your initials."
+          },
+          {
+            "id": "d",
+            "text": "A piece of tape."
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Secondary containers others will use need a label.",
+          "incorrect": "Only a container you fill and use yourself right away skips the label. [1910.1200(f)]"
+        }
+      },
+      {
+        "id": "k4",
+        "type": "mcq",
+        "prompt": "When must safety data sheets be available to you?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Only on day shift."
+          },
+          {
+            "id": "b",
+            "text": "Only if you ask a manager."
+          },
+          {
+            "id": "c",
+            "text": "Readily, on every shift.",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Only after an accident."
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "SDS are readily accessible on every shift.",
+          "incorrect": "Employers keep SDS readily accessible during each work shift. [1910.1200(g)(8)]"
+        }
+      },
+      {
+        "id": "k5",
+        "type": "mcq",
+        "prompt": "Which pair should never be mixed?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Water and soap"
+          },
+          {
+            "id": "b",
+            "text": "Bleach and an acid cleaner",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Two rinses of water"
+          },
+          {
+            "id": "d",
+            "text": "Hand soap and water"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Bleach and acids release toxic chlorine gas.",
+          "incorrect": "Mixing bleach with acids releases toxic gas. Never mix chemicals unless the procedure says to."
+        }
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Lesson 6 · Hazard Communication",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "Two cleaners, one bucket: your right to know",
+          "deck": "a",
+          "minutes": 5,
+          "tags": ["GI.HAZCOM.3", "29 CFR 1910.1200"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Scan the chemical area",
+          "game": "hunt",
+          "minutes": 4,
+          "tags": ["GI.HAZCOM.1"],
+          "xp": 25
+        },
+        {
+          "type": "slides",
+          "title": "Labels, pictograms and the SDS",
+          "deck": "b",
+          "minutes": 11,
+          "tags": ["GI.HAZCOM.1", "GI.HAZCOM.2", "29 CFR 1910.1200(f)", "29 CFR 1910.1200(g)"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Match the pictogram",
+          "game": "pictos",
+          "minutes": 3,
+          "tags": ["GI.HAZCOM.1"],
+          "xp": 25
+        },
+        {
+          "type": "game",
+          "title": "Find it on the SDS",
+          "game": "sds",
+          "minutes": 3,
+          "tags": ["GI.HAZCOM.2"],
+          "xp": 25
+        },
+        {
+          "type": "slides",
+          "title": "Spills, protection and the 2024 update",
+          "deck": "c",
+          "minutes": 5,
+          "tags": ["GI.HAZCOM.2", "GI.HAZCOM.4"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Two calls on the floor",
+          "game": "apply",
+          "minutes": 4,
+          "tags": ["GI.HAZCOM.1"],
+          "xp": 25
+        },
+        {
+          "type": "quiz",
+          "title": "Lesson 6: Hazard Communication check",
+          "minutes": 4,
+          "tags": ["GI.HAZCOM"],
+          "xp": 50
+        }
+      ]
+    }
+  ]
+}

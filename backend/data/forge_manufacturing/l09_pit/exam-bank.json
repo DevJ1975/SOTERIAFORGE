@@ -1,0 +1,378 @@
+{
+  "lesson": "GI.PIT",
+  "status": "draft for Jay's review",
+  "items": [
+    {
+      "id": "pit-01",
+      "objective": "GI.PIT.1",
+      "type": "mcq",
+      "prompt": "Why does the rear of a forklift swing wide when it turns?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "It steers with the rear wheels",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "The forks are heavy"
+        },
+        {
+          "id": "c",
+          "text": "The tires are soft"
+        },
+        {
+          "id": "d",
+          "text": "It's driven too slowly"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Forklifts steer from the back, so the counterweight swings out on turns.",
+        "incorrect": "Forklifts steer from the back, so the counterweight swings out on turns."
+      }
+    },
+    {
+      "id": "pit-02",
+      "objective": "GI.PIT.1",
+      "type": "mcq",
+      "prompt": "What's the best way to know a forklift operator has seen you?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Wave and keep walking"
+        },
+        {
+          "id": "b",
+          "text": "Make eye contact and wait for a nod",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Assume they saw you"
+        },
+        {
+          "id": "d",
+          "text": "Walk behind the truck"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "If you can't see their eyes, they can't see you. Wait for the nod.",
+        "incorrect": "If you can't see their eyes, they can't see you. Wait for the nod."
+      }
+    },
+    {
+      "id": "pit-03",
+      "objective": "GI.PIT.1",
+      "type": "mcq",
+      "prompt": "A forklift operator's load blocks the forward view. How should they travel?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Forward, slowly"
+        },
+        {
+          "id": "b",
+          "text": "With a coworker riding the forks to spot"
+        },
+        {
+          "id": "c",
+          "text": "With the load trailing, in reverse",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "With the load raised high"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "When the load blocks the view, the driver travels with the load trailing. [1910.178(n)(4)]",
+        "incorrect": "When the load blocks the view, the driver travels with the load trailing. [1910.178(n)(4)]"
+      }
+    },
+    {
+      "id": "pit-04",
+      "objective": "GI.PIT.1",
+      "type": "mcq",
+      "prompt": "Which is allowed around a working forklift?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Walking under raised forks"
+        },
+        {
+          "id": "b",
+          "text": "Riding on the forks"
+        },
+        {
+          "id": "c",
+          "text": "Standing beside it while it turns"
+        },
+        {
+          "id": "d",
+          "text": "Using the marked walkway",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Stay in marked walkways. Never walk under raised forks or ride the forks. [1910.178(m)(2), (m)(3)]",
+        "incorrect": "Stay in marked walkways. Never walk under raised forks or ride the forks. [1910.178(m)(2), (m)(3)]"
+      }
+    },
+    {
+      "id": "pit-05",
+      "objective": "GI.PIT.2",
+      "type": "mcq",
+      "prompt": "How often must a forklift be examined before use?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "At least daily, and after each shift if used around the clock",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Weekly"
+        },
+        {
+          "id": "c",
+          "text": "Monthly"
+        },
+        {
+          "id": "d",
+          "text": "Only when it breaks"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Trucks are examined before being placed in service, at least daily. [1910.178(q)(7)]",
+        "incorrect": "Trucks are examined before being placed in service, at least daily. [1910.178(q)(7)]"
+      }
+    },
+    {
+      "id": "pit-06",
+      "objective": "GI.PIT.2",
+      "type": "mcq",
+      "prompt": "The pre-shift check finds a leaking hydraulic line. What happens?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Use it until the end of the shift"
+        },
+        {
+          "id": "b",
+          "text": "Take it out of service until it's repaired",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Wipe the leak and drive"
+        },
+        {
+          "id": "d",
+          "text": "Only use it for light loads"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "A truck with a defect affecting safety is removed from service until restored. [1910.178(q)(7)]",
+        "incorrect": "A truck with a defect affecting safety is removed from service until restored. [1910.178(q)(7)]"
+      }
+    },
+    {
+      "id": "pit-07",
+      "objective": "GI.PIT.2",
+      "type": "mcq",
+      "prompt": "Before a forklift drives into a trailer at the dock, what must be in place?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A spotter inside the trailer"
+        },
+        {
+          "id": "b",
+          "text": "The trailer doors half closed"
+        },
+        {
+          "id": "c",
+          "text": "The trailer's brakes set and wheels chocked or restrained",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "The dock lights off"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Highway truck brakes are set and wheel chocks placed (or a restraint used) during loading. [1910.178(k)(1)]",
+        "incorrect": "Highway truck brakes are set and wheel chocks placed (or a restraint used) during loading. [1910.178(k)(1)]"
+      }
+    },
+    {
+      "id": "pit-08",
+      "objective": "GI.PIT.2",
+      "type": "mcq",
+      "prompt": "When an operator leaves a forklift unattended, the forks should be:",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Raised to eye level"
+        },
+        {
+          "id": "b",
+          "text": "Left wherever they stopped"
+        },
+        {
+          "id": "c",
+          "text": "Pointed at the exit"
+        },
+        {
+          "id": "d",
+          "text": "Fully lowered",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Load-engaging means fully lowered, controls neutral, power off, brakes set. [1910.178(m)(5)]",
+        "incorrect": "Load-engaging means fully lowered, controls neutral, power off, brakes set. [1910.178(m)(5)]"
+      }
+    },
+    {
+      "id": "pit-09",
+      "objective": "GI.PIT.3",
+      "type": "mcq",
+      "prompt": "Who may operate a forklift at work?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Only workers trained and evaluated on that truck in that workplace",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Anyone who watched a video"
+        },
+        {
+          "id": "c",
+          "text": "Anyone with a driver's license"
+        },
+        {
+          "id": "d",
+          "text": "Any supervisor"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Operators must complete training and an evaluation before operating. [1910.178(l)]",
+        "incorrect": "Operators must complete training and an evaluation before operating. [1910.178(l)]"
+      }
+    },
+    {
+      "id": "pit-10",
+      "objective": "GI.PIT.3",
+      "type": "mcq",
+      "prompt": "How often must forklift operators be evaluated, at a minimum?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Every 10 years"
+        },
+        {
+          "id": "b",
+          "text": "At least every 3 years",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Once, at hire"
+        },
+        {
+          "id": "d",
+          "text": "Never"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Operator performance is evaluated at least once every three years. [1910.178(l)(4)(iii)]",
+        "incorrect": "Operator performance is evaluated at least once every three years. [1910.178(l)(4)(iii)]"
+      }
+    },
+    {
+      "id": "pit-11",
+      "objective": "GI.PIT.3",
+      "type": "mcq",
+      "prompt": "You haven't been trained, and a lead asks you to move a forklift 'just a few feet.' What do you do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Move it slowly"
+        },
+        {
+          "id": "b",
+          "text": "Move it with someone watching"
+        },
+        {
+          "id": "c",
+          "text": "Decline and get a trained operator",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Push it in neutral"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Untrained workers don't operate trucks, even for a few feet. [1910.178(l)]",
+        "incorrect": "Untrained workers don't operate trucks, even for a few feet. [1910.178(l)]"
+      }
+    },
+    {
+      "id": "pit-12",
+      "objective": "GI.PIT.3",
+      "type": "mcq",
+      "prompt": "A forklift has a do-not-operate tag on it. What should you do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Remove the tag if you need it"
+        },
+        {
+          "id": "b",
+          "text": "Use it if it seems fine"
+        },
+        {
+          "id": "c",
+          "text": "Drive it to the shop yourself"
+        },
+        {
+          "id": "d",
+          "text": "Leave it alone until it's repaired and released",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "A tagged-out truck stays out of service until it's repaired and released.",
+        "incorrect": "A tagged-out truck stays out of service until it's repaired and released."
+      }
+    }
+  ]
+}

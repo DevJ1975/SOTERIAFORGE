@@ -1,0 +1,378 @@
+{
+  "lesson": "GI.OSHA",
+  "status": "draft for Jay's review",
+  "items": [
+    {
+      "id": "osha-01",
+      "objective": "GI.OSHA.1",
+      "type": "mcq",
+      "prompt": "What does the General Duty Clause, Section 5(a)(1) of the OSH Act, require of employers?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep the workplace free of recognized hazards likely to cause death or serious harm",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Train every worker once a year on every OSHA standard"
+        },
+        {
+          "id": "c",
+          "text": "Pay for workers' personal tools"
+        },
+        {
+          "id": "d",
+          "text": "Post the OSHA 300 log all year"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "When no specific standard covers a hazard, the General Duty Clause still requires employers to protect workers from recognized serious hazards. [OSH Act Sec. 5(a)(1)]",
+        "incorrect": "When no specific standard covers a hazard, the General Duty Clause still requires employers to protect workers from recognized serious hazards. [OSH Act Sec. 5(a)(1)]"
+      }
+    },
+    {
+      "id": "osha-02",
+      "objective": "GI.OSHA.1",
+      "type": "mcq",
+      "prompt": "Under Section 5(b) of the OSH Act, what is the worker's duty?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Inspect the plant for OSHA"
+        },
+        {
+          "id": "b",
+          "text": "Follow the safety and health rules that apply to their own actions",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Buy their own PPE"
+        },
+        {
+          "id": "d",
+          "text": "Keep the OSHA 300 log"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Section 5(b) says each employee must comply with the safety and health standards and rules that apply to their own actions. [OSH Act Sec. 5(b)]",
+        "incorrect": "Section 5(b) says each employee must comply with the safety and health standards and rules that apply to their own actions. [OSH Act Sec. 5(b)]"
+      }
+    },
+    {
+      "id": "osha-03",
+      "objective": "GI.OSHA.1",
+      "type": "mcq",
+      "prompt": "Some states run their own OSHA-approved State Plan. How do their rules compare with federal OSHA?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "They can be weaker if the state chooses"
+        },
+        {
+          "id": "b",
+          "text": "They only cover public employees"
+        },
+        {
+          "id": "c",
+          "text": "They must be at least as effective as federal OSHA",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "They replace all federal rights to file complaints"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "State Plans must be at least as effective as federal OSHA, and many add their own rules. [OSH Act Sec. 18]",
+        "incorrect": "State Plans must be at least as effective as federal OSHA, and many add their own rules. [OSH Act Sec. 18]"
+      }
+    },
+    {
+      "id": "osha-04",
+      "objective": "GI.OSHA.2",
+      "type": "mcq",
+      "prompt": "Your safety training was given in words you could not follow. What does OSHA expect?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing, as long as you signed the roster"
+        },
+        {
+          "id": "b",
+          "text": "You must find your own class"
+        },
+        {
+          "id": "c",
+          "text": "Training only has to be in English"
+        },
+        {
+          "id": "d",
+          "text": "Training must be in a language and vocabulary you understand",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "OSHA expects training to be given in a language and vocabulary workers understand. Ask for it again; that is your right.",
+        "incorrect": "OSHA expects training to be given in a language and vocabulary workers understand. Ask for it again; that is your right."
+      }
+    },
+    {
+      "id": "osha-05",
+      "objective": "GI.OSHA.2",
+      "type": "mcq",
+      "prompt": "You ask to see your plant's OSHA 300 log. By when must the employer give you a copy?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "By the end of the next business day",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Within 30 days"
+        },
+        {
+          "id": "c",
+          "text": "Only after an OSHA inspection"
+        },
+        {
+          "id": "d",
+          "text": "Within one week"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Employees, former employees and their representatives get a copy by the end of the next business day. [29 CFR 1904.35(b)(2)(iii)]",
+        "incorrect": "Employees, former employees and their representatives get a copy by the end of the next business day. [29 CFR 1904.35(b)(2)(iii)]"
+      }
+    },
+    {
+      "id": "osha-06",
+      "objective": "GI.OSHA.2",
+      "type": "mcq",
+      "prompt": "When must the OSHA 300A yearly summary be posted where workers can see it?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "All year round"
+        },
+        {
+          "id": "b",
+          "text": "February 1 to April 30",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Only during an inspection"
+        },
+        {
+          "id": "d",
+          "text": "January 1 to January 31"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "The 300A summary is posted from February 1 to April 30 each year. [29 CFR 1904.32(b)(6)]",
+        "incorrect": "The 300A summary is posted from February 1 to April 30 each year. [29 CFR 1904.32(b)(6)]"
+      }
+    },
+    {
+      "id": "osha-07",
+      "objective": "GI.OSHA.2",
+      "type": "mcq",
+      "prompt": "Your plant measured noise levels last month. Can you see the results?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "No, the results belong to the employer"
+        },
+        {
+          "id": "b",
+          "text": "Only if a doctor asks for them"
+        },
+        {
+          "id": "c",
+          "text": "Yes, you can see exposure records and your own medical records",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Only after you leave the company"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Workers have the right to see records of their exposure to hazards and their own medical records. [29 CFR 1910.1020]",
+        "incorrect": "Workers have the right to see records of their exposure to hazards and their own medical records. [29 CFR 1910.1020]"
+      }
+    },
+    {
+      "id": "osha-08",
+      "objective": "GI.OSHA.3",
+      "type": "mcq",
+      "prompt": "You file a complaint asking OSHA to inspect a serious hazard. What can you ask OSHA to do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Fine your supervisor directly"
+        },
+        {
+          "id": "b",
+          "text": "Shut the plant down that day"
+        },
+        {
+          "id": "c",
+          "text": "Give you paid time off"
+        },
+        {
+          "id": "d",
+          "text": "Keep your name from your employer",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "You can ask OSHA not to tell your employer who filed the complaint. [OSH Act Sec. 8(f)(1)]",
+        "incorrect": "You can ask OSHA not to tell your employer who filed the complaint. [OSH Act Sec. 8(f)(1)]"
+      }
+    },
+    {
+      "id": "osha-09",
+      "objective": "GI.OSHA.3",
+      "type": "mcq",
+      "prompt": "A guard was removed from a machine and your supervisor has not fixed it after you reported it. What is a good next step?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Contact OSHA online or call 1-800-321-OSHA",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Remove the machine yourself"
+        },
+        {
+          "id": "c",
+          "text": "Post about it on social media and wait"
+        },
+        {
+          "id": "d",
+          "text": "Do nothing, it's the supervisor's job"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Start close to home. If the hazard is not fixed, contact OSHA online or at 1-800-321-OSHA (6742). In an emergency, call 911 first.",
+        "incorrect": "Start close to home. If the hazard is not fixed, contact OSHA online or at 1-800-321-OSHA (6742). In an emergency, call 911 first."
+      }
+    },
+    {
+      "id": "osha-10",
+      "objective": "GI.OSHA.3",
+      "type": "mcq",
+      "prompt": "During an OSHA inspection, who may walk around with the inspector?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Only the plant manager"
+        },
+        {
+          "id": "b",
+          "text": "An employee representative",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "No one; inspectors work alone"
+        },
+        {
+          "id": "d",
+          "text": "Only the safety manager's assistant"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "An authorized employee representative may go along on the walkaround, and the inspector can talk to workers in private. [OSH Act Sec. 8(e)]",
+        "incorrect": "An authorized employee representative may go along on the walkaround, and the inspector can talk to workers in private. [OSH Act Sec. 8(e)]"
+      }
+    },
+    {
+      "id": "osha-11",
+      "objective": "GI.OSHA.4",
+      "type": "mcq",
+      "prompt": "After reporting an injury, your shift is moved to nights as punishment. How long do you have to file a whistleblower complaint with OSHA?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "7 days"
+        },
+        {
+          "id": "b",
+          "text": "1 year"
+        },
+        {
+          "id": "c",
+          "text": "30 days",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "There is no deadline"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Section 11(c) complaints must be filed within 30 days of the retaliation. [OSH Act Sec. 11(c)]",
+        "incorrect": "Section 11(c) complaints must be filed within 30 days of the retaliation. [OSH Act Sec. 11(c)]"
+      }
+    },
+    {
+      "id": "osha-12",
+      "objective": "GI.OSHA.4",
+      "type": "mcq",
+      "prompt": "Which of these is retaliation the OSH Act forbids?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A supervisor thanking you for a hazard report"
+        },
+        {
+          "id": "b",
+          "text": "Getting refresher training"
+        },
+        {
+          "id": "c",
+          "text": "Being asked to wear required PPE"
+        },
+        {
+          "id": "d",
+          "text": "Cutting your hours because you reported a hazard",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Firing, demotion, cut hours, worse shifts or other punishment for using safety rights is retaliation. [OSH Act Sec. 11(c)]",
+        "incorrect": "Firing, demotion, cut hours, worse shifts or other punishment for using safety rights is retaliation. [OSH Act Sec. 11(c)]"
+      }
+    }
+  ]
+}

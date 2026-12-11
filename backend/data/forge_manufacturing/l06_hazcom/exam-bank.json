@@ -1,0 +1,378 @@
+{
+  "lesson": "GI.HAZCOM",
+  "status": "draft for Jay's review",
+  "items": [
+    {
+      "id": "hcs-01",
+      "objective": "GI.HAZCOM.1",
+      "type": "mcq",
+      "prompt": "Which of these is one of the required elements on a shipped chemical label?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A signal word",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "The price"
+        },
+        {
+          "id": "c",
+          "text": "The plant manager's name"
+        },
+        {
+          "id": "d",
+          "text": "The expiration of the warranty"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Shipped labels include product identifier, signal word, hazard and precautionary statements, pictograms and supplier info. [1910.1200(f)(1)]",
+        "incorrect": "Shipped labels include product identifier, signal word, hazard and precautionary statements, pictograms and supplier info. [1910.1200(f)(1)]"
+      }
+    },
+    {
+      "id": "hcs-02",
+      "objective": "GI.HAZCOM.1",
+      "type": "mcq",
+      "prompt": "What does the signal word Warning mean compared to Danger?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "It's more severe"
+        },
+        {
+          "id": "b",
+          "text": "It's less severe",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "It's the same"
+        },
+        {
+          "id": "d",
+          "text": "It means the chemical is safe"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Danger is for the more severe hazards; Warning is for the less severe.",
+        "incorrect": "Danger is for the more severe hazards; Warning is for the less severe."
+      }
+    },
+    {
+      "id": "hcs-03",
+      "objective": "GI.HAZCOM.1",
+      "type": "mcq",
+      "prompt": "Which pictogram warns that a chemical burns skin and eyes or eats metal?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Flame"
+        },
+        {
+          "id": "b",
+          "text": "Exclamation mark"
+        },
+        {
+          "id": "c",
+          "text": "Corrosion",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Gas cylinder"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "The corrosion pictogram covers skin corrosion, serious eye damage and corrosive to metals.",
+        "incorrect": "The corrosion pictogram covers skin corrosion, serious eye damage and corrosive to metals."
+      }
+    },
+    {
+      "id": "hcs-04",
+      "objective": "GI.HAZCOM.1",
+      "type": "mcq",
+      "prompt": "The health hazard pictogram (a person with a starburst) warns of what?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Mild skin irritation only"
+        },
+        {
+          "id": "b",
+          "text": "Explosion"
+        },
+        {
+          "id": "c",
+          "text": "Gas under pressure"
+        },
+        {
+          "id": "d",
+          "text": "Long-term effects like cancer or lung and organ damage",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "The health hazard pictogram covers carcinogens, respiratory sensitizers, organ toxicity and similar.",
+        "incorrect": "The health hazard pictogram covers carcinogens, respiratory sensitizers, organ toxicity and similar."
+      }
+    },
+    {
+      "id": "hcs-05",
+      "objective": "GI.HAZCOM.1",
+      "type": "mcq",
+      "prompt": "You pour a chemical into a spray bottle that the next shift will use. What's required?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A label with the product identifier and its hazards",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Nothing"
+        },
+        {
+          "id": "c",
+          "text": "A sticky note with your name"
+        },
+        {
+          "id": "d",
+          "text": "Only a date"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Secondary containers get a workplace label unless you fill it and use it yourself right away. [1910.1200(f)]",
+        "incorrect": "Secondary containers get a workplace label unless you fill it and use it yourself right away. [1910.1200(f)]"
+      }
+    },
+    {
+      "id": "hcs-06",
+      "objective": "GI.HAZCOM.2",
+      "type": "mcq",
+      "prompt": "How many sections does a safety data sheet have?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "4"
+        },
+        {
+          "id": "b",
+          "text": "16",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "12"
+        },
+        {
+          "id": "d",
+          "text": "8"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "SDS follow a fixed 16-section format. [1910.1200(g)(2)]",
+        "incorrect": "SDS follow a fixed 16-section format. [1910.1200(g)(2)]"
+      }
+    },
+    {
+      "id": "hcs-07",
+      "objective": "GI.HAZCOM.2",
+      "type": "mcq",
+      "prompt": "Someone gets a chemical in their eyes. Which SDS section tells you first aid?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Section 2"
+        },
+        {
+          "id": "b",
+          "text": "Section 8"
+        },
+        {
+          "id": "c",
+          "text": "Section 4",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Section 11"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Section 4 is first-aid measures.",
+        "incorrect": "Section 4 is first-aid measures."
+      }
+    },
+    {
+      "id": "hcs-08",
+      "objective": "GI.HAZCOM.2",
+      "type": "mcq",
+      "prompt": "Which SDS section covers what to do about a spill?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Section 14"
+        },
+        {
+          "id": "b",
+          "text": "Section 3"
+        },
+        {
+          "id": "c",
+          "text": "Section 9"
+        },
+        {
+          "id": "d",
+          "text": "Section 6",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Section 6 is accidental release measures.",
+        "incorrect": "Section 6 is accidental release measures."
+      }
+    },
+    {
+      "id": "hcs-09",
+      "objective": "GI.HAZCOM.3",
+      "type": "mcq",
+      "prompt": "When must your employer train you on the hazardous chemicals in your work area?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "At your initial assignment and when a new hazard is introduced",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Within a year"
+        },
+        {
+          "id": "c",
+          "text": "Only if you ask"
+        },
+        {
+          "id": "d",
+          "text": "Only after an incident"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Training happens at initial assignment and whenever a new chemical hazard is introduced. [1910.1200(h)(1)]",
+        "incorrect": "Training happens at initial assignment and whenever a new chemical hazard is introduced. [1910.1200(h)(1)]"
+      }
+    },
+    {
+      "id": "hcs-10",
+      "objective": "GI.HAZCOM.3",
+      "type": "mcq",
+      "prompt": "What must be included in the employer's written hazard communication program?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "The company's sales goals"
+        },
+        {
+          "id": "b",
+          "text": "A list of the hazardous chemicals in the workplace",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Employee home addresses"
+        },
+        {
+          "id": "d",
+          "text": "A list of vendors' prices"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "The written program includes a chemical inventory and how labels, SDS and training are handled. [1910.1200(e)(1)]",
+        "incorrect": "The written program includes a chemical inventory and how labels, SDS and training are handled. [1910.1200(e)(1)]"
+      }
+    },
+    {
+      "id": "hcs-11",
+      "objective": "GI.HAZCOM.3",
+      "type": "mcq",
+      "prompt": "When can you get to the safety data sheets for chemicals in your area?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Only with a manager's permission"
+        },
+        {
+          "id": "b",
+          "text": "Only on day shift"
+        },
+        {
+          "id": "c",
+          "text": "Readily, during every work shift",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Only after an accident"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "SDS must be readily accessible during each work shift. [1910.1200(g)(8)]",
+        "incorrect": "SDS must be readily accessible during each work shift. [1910.1200(g)(8)]"
+      }
+    },
+    {
+      "id": "hcs-12",
+      "objective": "GI.HAZCOM.4",
+      "type": "mcq",
+      "prompt": "Which change did OSHA's 2024 update to the Hazard Communication standard include?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "It removed labels entirely"
+        },
+        {
+          "id": "b",
+          "text": "It ended worker training"
+        },
+        {
+          "id": "c",
+          "text": "It eliminated safety data sheets"
+        },
+        {
+          "id": "d",
+          "text": "Labeling provisions for very small containers",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "The 2024 update added provisions for small containers and for containers released for shipment, among others.",
+        "incorrect": "The 2024 update added provisions for small containers and for containers released for shipment, among others."
+      }
+    }
+  ]
+}

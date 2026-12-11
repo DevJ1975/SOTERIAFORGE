@@ -1,0 +1,937 @@
+{
+  "format": 1,
+  "pack": "forge-manufacturing",
+  "version": "0.1.0",
+  "category": "general-industry",
+  "assetPrefix": "forge-mfg-l08-",
+  "title": "Forge Manufacturing · Lesson 8: Machine Guarding",
+  "description": "Lesson 8 of Forge Manufacturing: the point of operation, rotating parts and nip points, fixed, interlocked and adjustable guards, light curtains and two-hand controls, bench grinder work rest and tongue guard settings, compressed air for cleaning, dressing for machines, and never bypassing a guard.",
+  "summary": "Know where machines bite, keep every guard on, and never reach in or bypass a guard.",
+  "tags": ["forge-manufacturing", "GI.GUARD", "29-cfr-1910-subpart-o", "29-cfr-1910-242"],
+  "cover": "cover",
+  "voice": {
+    "provider": "elevenlabs",
+    "id": "1S5D8qkOhodSWhgvRavU",
+    "name": "Coach Ray (Nick - Warm, Smooth & Powerful)",
+    "model": "eleven_v4"
+  },
+  "review": {
+    "status": "draft",
+    "reviewer": "",
+    "credential": "",
+    "reviewedOn": "",
+    "notes": "Drafted by Claude for Jay's technical review."
+  },
+  "pictures": {
+    "cover": {
+      "file": "cover.jpg"
+    },
+    "hook_drill": {
+      "file": "hook_drill.jpg"
+    },
+    "grinder_scan": {
+      "file": "grinder_scan.jpg"
+    },
+    "point_op": {
+      "file": "point_op.jpg"
+    },
+    "rotating": {
+      "file": "rotating.jpg"
+    },
+    "nip": {
+      "file": "nip.jpg"
+    },
+    "fixed_guard": {
+      "file": "fixed_guard.jpg"
+    },
+    "interlock": {
+      "file": "interlock.jpg"
+    },
+    "light_curtain": {
+      "file": "light_curtain.jpg"
+    },
+    "bypass": {
+      "file": "bypass.jpg"
+    },
+    "air_gun": {
+      "file": "air_gun.jpg"
+    },
+    "band_saw": {
+      "file": "band_saw.jpg"
+    },
+    "report_guard": {
+      "file": "report_guard.jpg"
+    }
+  },
+  "videos": {},
+  "decks": {
+    "a": [
+      {
+        "id": "a1",
+        "title": "The glove",
+        "layout": "title",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "a1-t",
+            "text": "A machine never gets tired, and never lets go."
+          }
+        ],
+        "narration": {
+          "script": "Machine shop, years ago. A young machinist was drilling a stack of brackets on a drill press, wearing loose leather gloves. He reached in to brush away chips while the spindle was still turning. The bit grabbed the glove, wrapped it, and pulled his hand into the work. It happened faster than he could let go. Three broken fingers. The machine did exactly what it was built to do. This lesson is about where machines bite, and what keeps your hands out.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "background": {
+          "kind": "picture",
+          "assetRef": "picture:hook_drill",
+          "dim": true
+        },
+        "notes": "Coach Ray's story is fictional. Ask: which machines in our area have rotating spindles, and what do we use instead of hands to clear chips?"
+      },
+      {
+        "id": "a2",
+        "title": "Where machines hurt you",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "a2-p",
+            "assetRef": "picture:point_op",
+            "alt": "The punch of a press brake coming down on a steel sheet while the operator's hands stay back."
+          },
+          {
+            "type": "bullets",
+            "id": "a2-b",
+            "items": [
+              "Point of operation: where the work happens.",
+              "Power transmission: shafts, belts, pulleys, gears.",
+              "Other moving parts: rollers, tables, feeders."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "a2-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.212(a)(1) and (a)(3)."
+          }
+        ],
+        "narration": {
+          "script": "Every machine has three danger zones. The point of operation, where the work gets cut, bent, punched or formed. The power transmission parts: shafts, couplings, belts, pulleys, chains and gears. And any other moving parts, like feed rollers and spinning tables. Each one can cut, crush, catch or pull you in.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "a3",
+        "title": "Rotating parts and nip points",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "a3-p",
+            "assetRef": "picture:nip",
+            "alt": "A conveyor belt wrapping onto its tail pulley, with the mesh guard removed and leaning on the frame."
+          },
+          {
+            "type": "bullets",
+            "id": "a3-b",
+            "items": [
+              "Rotating parts catch and wind.",
+              "Nip points pull you in.",
+              "No loose sleeves, gloves, jewelry or long hair near them.",
+              "Guard shafts, couplings, belts and pulleys."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "a3-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.219."
+          }
+        ],
+        "narration": {
+          "script": "Rotating parts catch hair, sleeves, gloves and jewelry, and wind you in. Even a smooth, slow shaft can do it. A nip point is where two parts come together, like a belt running onto a pulley or two gears meshing. Your hand gets pulled into the pinch. That's why exposed shafts, couplings, belts and pulleys get guarded.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "a4",
+        "title": "Up next: inspect the grinder",
+        "layout": "title",
+        "transition": "zoom",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "a4-t",
+            "text": "Would you run it?"
+          }
+        ],
+        "narration": {
+          "script": "Here's a bench grinder in the demo plant's maintenance shop. Tap each part. Flag what's missing or out of adjustment, and leave what's right.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      }
+    ],
+    "b": [
+      {
+        "id": "b1",
+        "title": "Fixed guards",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b1-p",
+            "assetRef": "picture:fixed_guard",
+            "alt": "A machine fully enclosed in bolted yellow mesh guards with a clear panel."
+          },
+          {
+            "type": "bullets",
+            "id": "b1-b",
+            "items": [
+              "Bolted on, part of the machine.",
+              "Needs a tool to remove.",
+              "Can't reach over, under, around or through.",
+              "Doesn't create a new hazard."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b1-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.212(a)(2)."
+          }
+        ],
+        "narration": {
+          "script": "The best guard is a fixed guard. It's bolted or screwed in place, and it's part of the machine. It keeps your body out of the danger zone all the time, and you need a tool to take it off. A good guard doesn't create a new hazard, and you can't reach over, under, around or through it.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "b2",
+        "title": "Interlocked guards",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b2-p",
+            "assetRef": "picture:interlock",
+            "alt": "A hinged clear guard door on a packaging machine with a red interlock switch on the frame."
+          },
+          {
+            "type": "bullets",
+            "id": "b2-b",
+            "items": [
+              "Open the guard, the machine stops.",
+              "Won't run until it's closed.",
+              "Routine access only.",
+              "Service or maintenance: lock it out."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Some guards have to open, for loading or clearing jams. An interlocked guard is wired so that opening it stops the machine, and the machine won't start until it's closed again. Interlocks are for quick, routine access. If you're doing service or maintenance inside, you still lock it out.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "b3",
+        "title": "Adjustable guards and devices",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b3-p",
+            "assetRef": "picture:light_curtain",
+            "alt": "A power press with a light curtain and an operator using two-hand palm buttons."
+          },
+          {
+            "type": "bullets",
+            "id": "b3-b",
+            "items": [
+              "Adjustable guards: set close to the work.",
+              "Light curtains: break the beam, it stops.",
+              "Two-hand controls: both hands on buttons.",
+              "Push sticks and hand tools for feeding."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Adjustable guards, like the blade guard on a band saw, get set as close to the work as possible. Safety devices protect you in other ways. A light curtain stops the machine when anything breaks the beam. Two-hand controls make you keep both hands on buttons, away from the danger, for the machine to cycle. Push sticks and hand tools keep your fingers out of the point of operation.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "b4",
+        "title": "Bench grinders",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b4-p",
+            "assetRef": "picture:grinder_scan",
+            "alt": "A pedestal bench grinder with one side missing its eye shield and tongue guard and its rest set far back."
+          },
+          {
+            "type": "bullets",
+            "id": "b4-b",
+            "items": [
+              "Work rest: within 1/8 inch.",
+              "Tongue guard: within 1/4 inch.",
+              "Side guards and eye shields on.",
+              "Stand aside at startup."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b4-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.215(a)(4) and (b)(9)."
+          }
+        ],
+        "narration": {
+          "script": "Bench grinders have their own rules. The work rest gets adjusted to within an eighth of an inch of the wheel, so parts can't get jammed between the rest and the wheel. The tongue guard at the top gets set within a quarter inch. Side guards stay on. Ring test a new wheel before mounting it, and never stand in line with a wheel when you start it.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "b5",
+        "title": "Compressed air",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b5-p",
+            "assetRef": "picture:air_gun",
+            "alt": "A machinist in safety glasses blowing chips off a fixture with a safety nozzle pointed away."
+          },
+          {
+            "type": "bullets",
+            "id": "b5-b",
+            "items": [
+              "Under 30 psi at the nozzle for cleaning.",
+              "Chip guard and eye protection.",
+              "Never at people, clothes or skin."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b5-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.242(b)."
+          }
+        ],
+        "narration": {
+          "script": "Compressed air is great for clearing chips, and dangerous when it's misused. For cleaning, the air has to be under thirty pounds per square inch at the nozzle when it's dead-ended, with a chip guard, and you wear eye protection. Never point it at yourself or anyone else, and never use it to blow off your clothes or skin. Air can enter the body through a cut or the skin.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "b6",
+        "title": "Dress for machines",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b6-p",
+            "assetRef": "picture:band_saw",
+            "alt": "An operator feeding wood into a band saw with its upper blade guard lowered close to the work."
+          },
+          {
+            "type": "bullets",
+            "id": "b6-b",
+            "items": [
+              "No loose sleeves or clothing.",
+              "No jewelry. Hair tied up.",
+              "Follow the procedure on gloves.",
+              "Clear chips with a brush or hook."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Around rotating parts, what you wear matters. Sleeves rolled or buttoned, no loose clothing, no rings, bracelets or necklaces, and long hair tied up and tucked in. Gloves can get caught by spindles and chucks, so follow the machine's procedure on gloves. And never reach in to clear chips by hand. Use a brush, a hook or the machine's chip conveyor.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      }
+    ],
+    "c": [
+      {
+        "id": "c1",
+        "title": "Never bypass a guard",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c1-p",
+            "assetRef": "picture:bypass",
+            "alt": "A red door interlock switch held closed with zip ties and duct tape."
+          },
+          {
+            "type": "bullets",
+            "id": "c1-b",
+            "items": [
+              "No zip ties, tape or props.",
+              "Guards are for the one time you slip.",
+              "Guard in the way? Report it, don't defeat it."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Zip-tying an interlock, taping a switch, or propping a guard open to save a few seconds is how people lose hands. Guards are there for the one time you slip. If a guard slows the job down, makes it hard to see, or keeps getting in the way, say so. There's usually a better design. But you never defeat it yourself.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "c2",
+        "title": "Missing or broken guard",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c2-p",
+            "assetRef": "picture:report_guard",
+            "alt": "An operator showing a supervisor a stopped machine with a guard panel lying on the floor."
+          },
+          {
+            "type": "bullets",
+            "id": "c2-b",
+            "items": [
+              "Guard missing or broken: don't run it.",
+              "Stop it, tag it, tell your supervisor.",
+              "Check guards before every start."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "If you find a guard missing, damaged, or not working, don't run the machine. Stop it if it's safe to, tag it out of service the way your plant does it, and tell your supervisor right away. Before you start any machine, take a quick look: guards on, interlocks working, nothing in the danger zone.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "c3",
+        "title": "Guards and lockout",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c3-p",
+            "assetRef": "picture:rotating",
+            "alt": "An exposed spinning shaft coupling between a motor and a pump."
+          },
+          {
+            "type": "bullets",
+            "id": "c3-b",
+            "items": [
+              "Production: guards in place.",
+              "Going past a guard: lock it out.",
+              "Put every guard back before restart."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Guards protect you during normal production. When you need to go past a guard to fix, adjust, clean or unjam, that's service and maintenance, and the machine gets locked out first. That's the lockout lesson, and it's the rule here too.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "c4",
+        "title": "Back to that drill press",
+        "layout": "title",
+        "transition": "zoom",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "c4-t",
+            "text": "Guards on. Hands out. Never bypass."
+          }
+        ],
+        "narration": {
+          "script": "That machinist reached into a spinning spindle with a loose glove on. A brush, a stopped spindle, and the right gloves rule would have saved his fingers. Know where the machine bites, keep the guards on, and never reach in. Now try two calls from the floor.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      }
+    ]
+  },
+  "games": {
+    "hunt": {
+      "title": "Lesson 8: inspect the grinder",
+      "config": {
+        "kind": "inspect_hotspots",
+        "title": "Tap each part. Flag what's missing or out of adjustment, and leave what's right.",
+        "imageUrl": "picture:grinder_scan",
+        "imageAlt": "A pedestal bench grinder. The left wheel has no eye shield, no tongue guard and a far-set work rest; the right wheel is properly guarded.",
+        "removeLabel": "Flag it",
+        "proceedLabel": "It's fine",
+        "passMark": 80,
+        "spots": [
+          {
+            "id": "rest_left",
+            "label": "Left work rest",
+            "x": 21,
+            "y": 31,
+            "defect": true,
+            "finding": "The rest sits far from the wheel. A part can jam in the gap and pull your hand in. Adjust it to within 1/8 inch. [1910.215(a)(4)]"
+          },
+          {
+            "id": "top_left",
+            "label": "Top of the left wheel",
+            "x": 28,
+            "y": 14,
+            "defect": true,
+            "finding": "No tongue guard and no eye shield. The top of the wheel is exposed if it shatters. Set the tongue guard within 1/4 inch and put the shield back. [1910.215(b)(9)]"
+          },
+          {
+            "id": "shield_right",
+            "label": "Right eye shield",
+            "x": 68,
+            "y": 13,
+            "defect": false,
+            "finding": "Clear eye shield in place over the right wheel. Still wear safety glasses. Fine."
+          },
+          {
+            "id": "rest_right",
+            "label": "Right work rest",
+            "x": 67,
+            "y": 37,
+            "defect": false,
+            "finding": "Rest set close to the wheel. Fine."
+          },
+          {
+            "id": "base",
+            "label": "Pedestal",
+            "x": 53,
+            "y": 90,
+            "defect": false,
+            "finding": "Bolted to the floor so it can't walk or tip. Fine."
+          }
+        ]
+      }
+    },
+    "types": {
+      "title": "Lesson 8: name the safeguard",
+      "config": {
+        "kind": "match_pairs",
+        "title": "Match each safeguard to how it protects you.",
+        "passMark": 80,
+        "pairs": [
+          {
+            "id": "fixed",
+            "question": {
+              "id": "fixed-q",
+              "label": "Fixed guard"
+            },
+            "answer": {
+              "id": "fixed-a",
+              "label": "Bolted on, needs a tool to remove"
+            }
+          },
+          {
+            "id": "inter",
+            "question": {
+              "id": "inter-q",
+              "label": "Interlocked guard"
+            },
+            "answer": {
+              "id": "inter-a",
+              "label": "Opening it stops the machine"
+            }
+          },
+          {
+            "id": "adj",
+            "question": {
+              "id": "adj-q",
+              "label": "Adjustable guard"
+            },
+            "answer": {
+              "id": "adj-a",
+              "label": "Set close to the size of the work"
+            }
+          },
+          {
+            "id": "light",
+            "question": {
+              "id": "light-q",
+              "label": "Light curtain"
+            },
+            "answer": {
+              "id": "light-a",
+              "label": "Breaking the beam stops the machine"
+            }
+          },
+          {
+            "id": "two",
+            "question": {
+              "id": "two-q",
+              "label": "Two-hand control"
+            },
+            "answer": {
+              "id": "two-a",
+              "label": "Both hands must stay on the buttons"
+            }
+          }
+        ]
+      }
+    },
+    "zones": {
+      "title": "Lesson 8: find the danger zone",
+      "config": {
+        "kind": "sort_buckets",
+        "title": "Which danger zone is it?",
+        "passMark": 75,
+        "cards": [
+          {
+            "id": "die",
+            "label": "The die on a punch press"
+          },
+          {
+            "id": "blade",
+            "label": "A saw blade cutting wood"
+          },
+          {
+            "id": "drillbit",
+            "label": "A drill bit going into a part"
+          },
+          {
+            "id": "belt",
+            "label": "A V-belt running onto a pulley"
+          },
+          {
+            "id": "coupling",
+            "label": "A shaft coupling between motor and pump"
+          },
+          {
+            "id": "chain",
+            "label": "A drive chain and sprocket"
+          },
+          {
+            "id": "rollers",
+            "label": "Feed rollers pulling sheet in"
+          },
+          {
+            "id": "table",
+            "label": "A spinning index table"
+          }
+        ],
+        "buckets": [
+          {
+            "id": "poo",
+            "label": "Point of operation",
+            "correctCardIds": ["die", "blade", "drillbit"]
+          },
+          {
+            "id": "power",
+            "label": "Power transmission",
+            "correctCardIds": ["belt", "coupling", "chain"]
+          },
+          {
+            "id": "other",
+            "label": "Other moving parts",
+            "correctCardIds": ["rollers", "table"]
+          }
+        ]
+      }
+    },
+    "apply": {
+      "title": "Lesson 8: two calls on the floor",
+      "config": {
+        "kind": "scenario_cards",
+        "title": "Two calls on the floor. What do you do?",
+        "passMark": 100,
+        "scenarios": [
+          {
+            "id": "zip",
+            "prompt": "Your line is behind. A coworker shows you how to zip-tie the guard door interlock so the machine keeps running with the door open. 'Saves ten seconds a cycle,' he says.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Do it, just until you catch up.",
+                "isCorrect": false,
+                "feedback": "Defeating an interlock removes the one thing that stops the machine when your hand is inside. Never bypass a guard."
+              },
+              {
+                "id": "b",
+                "text": "Leave the interlock alone and tell your supervisor the cycle problem.",
+                "isCorrect": true,
+                "feedback": "Right. If the guard slows the job, that's a design problem to fix, not a guard to defeat."
+              },
+              {
+                "id": "c",
+                "text": "Do it, but be extra careful.",
+                "isCorrect": false,
+                "feedback": "Careful isn't a guard. Leave the interlock working."
+              }
+            ]
+          },
+          {
+            "id": "chips",
+            "prompt": "Chips are building up around a spinning drill bit and the part is starting to drift.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Brush the chips away with your gloved hand while it runs.",
+                "isCorrect": false,
+                "feedback": "That's exactly how gloves and hands get caught. Never reach in near a rotating spindle."
+              },
+              {
+                "id": "b",
+                "text": "Stop the spindle, then clear the chips with a brush or hook.",
+                "isCorrect": true,
+                "feedback": "Right. Stop it, then use a tool, not your hand."
+              },
+              {
+                "id": "c",
+                "text": "Blast the chips off at full shop air pressure.",
+                "isCorrect": false,
+                "feedback": "Cleaning air must be under 30 psi with chip guarding and eye protection, and you still stop the spindle first. [1910.242(b)]"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "quiz": {
+    "title": "Lesson 8: Machine Guarding check",
+    "passThreshold": 80,
+    "questions": [
+      {
+        "id": "k1",
+        "type": "mcq",
+        "prompt": "Where on a machine is the work cut, shaped, punched or formed?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "The power transmission"
+          },
+          {
+            "id": "b",
+            "text": "The point of operation",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "The control panel"
+          },
+          {
+            "id": "d",
+            "text": "The base"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "That's the point of operation.",
+          "incorrect": "The point of operation is where the work is performed. [1910.212(a)(3)]"
+        }
+      },
+      {
+        "id": "k2",
+        "type": "mcq",
+        "prompt": "How close must the work rest be to a bench grinder wheel?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Within 1/8 inch",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Within 1 inch"
+          },
+          {
+            "id": "c",
+            "text": "Within 1/2 inch"
+          },
+          {
+            "id": "d",
+            "text": "It doesn't matter"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Within 1/8 inch, so parts can't jam between the rest and wheel.",
+          "incorrect": "Work rests are kept within 1/8 inch of the wheel. [1910.215(a)(4)]"
+        }
+      },
+      {
+        "id": "k3",
+        "type": "mcq",
+        "prompt": "Compressed air used for cleaning must be reduced to what pressure?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Under 100 psi"
+          },
+          {
+            "id": "b",
+            "text": "Under 60 psi"
+          },
+          {
+            "id": "c",
+            "text": "Under 30 psi, with chip guarding and PPE",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Any pressure"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Under 30 psi, with chip guarding and eye protection.",
+          "incorrect": "Cleaning air must be under 30 psi with chip guarding and PPE. [1910.242(b)]"
+        }
+      },
+      {
+        "id": "k4",
+        "type": "mcq",
+        "prompt": "What happens when you open an interlocked guard?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing."
+          },
+          {
+            "id": "b",
+            "text": "The machine speeds up."
+          },
+          {
+            "id": "c",
+            "text": "The machine stops and won't run until it's closed.",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "An alarm sounds but it keeps running."
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Opening an interlocked guard stops the machine.",
+          "incorrect": "Interlocks stop the machine when the guard opens."
+        }
+      },
+      {
+        "id": "k5",
+        "type": "mcq",
+        "prompt": "You find a guard missing from a machine. What do you do?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Run it carefully."
+          },
+          {
+            "id": "b",
+            "text": "Don't run it. Tag it and tell your supervisor.",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Make your own guard from cardboard."
+          },
+          {
+            "id": "d",
+            "text": "Wait until break to mention it."
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Don't run it. Tag it and report it.",
+          "incorrect": "A machine with a missing guard isn't run until it's fixed."
+        }
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Lesson 8 · Machine Guarding",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "The glove: where machines bite",
+          "deck": "a",
+          "minutes": 5,
+          "tags": ["GI.GUARD.1", "29 CFR 1910.212", "29 CFR 1910.219"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Find the danger zone",
+          "game": "zones",
+          "minutes": 3,
+          "tags": ["GI.GUARD.1"],
+          "xp": 25
+        },
+        {
+          "type": "slides",
+          "title": "Guards, devices, grinders and compressed air",
+          "deck": "b",
+          "minutes": 11,
+          "tags": ["GI.GUARD.2", "GI.GUARD.4", "29 CFR 1910.215", "29 CFR 1910.242"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Inspect the grinder",
+          "game": "hunt",
+          "minutes": 4,
+          "tags": ["GI.GUARD.4"],
+          "xp": 25
+        },
+        {
+          "type": "game",
+          "title": "Name the safeguard",
+          "game": "types",
+          "minutes": 3,
+          "tags": ["GI.GUARD.2"],
+          "xp": 25
+        },
+        {
+          "type": "slides",
+          "title": "Never bypass, and report missing guards",
+          "deck": "c",
+          "minutes": 4,
+          "tags": ["GI.GUARD.3"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Two calls on the floor",
+          "game": "apply",
+          "minutes": 4,
+          "tags": ["GI.GUARD.3"],
+          "xp": 25
+        },
+        {
+          "type": "quiz",
+          "title": "Lesson 8: Machine Guarding check",
+          "minutes": 4,
+          "tags": ["GI.GUARD"],
+          "xp": 50
+        }
+      ]
+    }
+  ]
+}

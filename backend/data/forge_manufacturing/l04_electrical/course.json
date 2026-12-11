@@ -1,0 +1,957 @@
+{
+  "format": 1,
+  "pack": "forge-manufacturing",
+  "version": "0.1.0",
+  "category": "general-industry",
+  "assetPrefix": "forge-mfg-l04-",
+  "title": "Forge Manufacturing · Lesson 4: Electrical Safety",
+  "description": "Lesson 4 of Forge Manufacturing: spotting electrical hazards (damaged cords, missing covers, daisy chains, blocked panels), qualified versus unqualified work, cords, grounding and GFCIs, panel clearance, wet areas and ladders, de-energizing, overhead lines, and what to do when someone is shocked.",
+  "summary": "See electrical hazards before anyone touches them, know what's your job and what's the electrician's, and kill the power first if someone is shocked.",
+  "tags": ["forge-manufacturing", "GI.ELEC", "29-cfr-1910-subpart-s"],
+  "cover": "cover",
+  "voice": {
+    "provider": "elevenlabs",
+    "id": "1S5D8qkOhodSWhgvRavU",
+    "name": "Coach Ray (Nick - Warm, Smooth & Powerful)",
+    "model": "eleven_v4"
+  },
+  "review": {
+    "status": "draft",
+    "reviewer": "",
+    "credential": "",
+    "reviewedOn": "",
+    "notes": "Drafted by Claude for Jay's technical review."
+  },
+  "pictures": {
+    "cover": {
+      "file": "cover.jpg"
+    },
+    "wet_area": {
+      "file": "wet_area.jpg"
+    },
+    "bench_scan": {
+      "file": "bench_scan.jpg"
+    },
+    "panel_clear": {
+      "file": "panel_clear.jpg"
+    },
+    "gfci": {
+      "file": "gfci.jpg"
+    },
+    "cord_inspect": {
+      "file": "cord_inspect.jpg"
+    },
+    "ground_prong": {
+      "file": "ground_prong.jpg"
+    },
+    "call_electrician": {
+      "file": "call_electrician.jpg"
+    },
+    "qualified": {
+      "file": "qualified.jpg"
+    },
+    "overhead_lines": {
+      "file": "overhead_lines.jpg"
+    },
+    "shock_response": {
+      "file": "shock_response.jpg"
+    },
+    "aed": {
+      "file": "aed.jpg"
+    },
+    "ladder": {
+      "file": "ladder.jpg"
+    }
+  },
+  "videos": {},
+  "decks": {
+    "a": [
+      {
+        "id": "a1",
+        "title": "The second victim",
+        "layout": "title",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "a1-t",
+            "text": "Electricity doesn't give second chances."
+          }
+        ],
+        "narration": {
+          "script": "Washdown shift, a few years back. A sanitation guy was running a floor fan off an old taped-up cord, right there in the wet. He grabbed the fan to move it and locked up. His buddy saw it and did what most of us would do. He grabbed him. Now there were two people on that circuit. Somebody finally hit the disconnect. Both of them lived, but it was close. This lesson is about seeing that cord before anybody touches it, and knowing what to do if somebody does.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "background": {
+          "kind": "picture",
+          "assetRef": "picture:wet_area",
+          "dim": true
+        },
+        "notes": "Coach Ray's story is fictional. Ask: where is the nearest disconnect for your area? If people don't know, that's the first fix."
+      },
+      {
+        "id": "a2",
+        "title": "How electricity hurts you",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "a2-p",
+            "assetRef": "picture:wet_area",
+            "alt": "A wet washdown floor with a taped, frayed extension cord lying in a puddle and plugged into a fan."
+          },
+          {
+            "type": "bullets",
+            "id": "a2-b",
+            "items": [
+              "Your body can be the path to ground.",
+              "Shock, burns, and falls after a shock.",
+              "Water and metal make it worse."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Electricity wants a path to the ground, and your body works just fine as that path. It takes very little current through your chest to stop your heart. Shock, burns, and falls after a shock are the big three. Water, damp skin, and metal you're touching all make it easier for current to find you.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "a3",
+        "title": "Spot it before you touch it",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "a3-p",
+            "assetRef": "picture:ground_prong",
+            "alt": "A plug with its ground prong snapped off held next to an intact three-prong plug."
+          },
+          {
+            "type": "bullets",
+            "id": "a3-b",
+            "items": [
+              "Damaged or taped cords.",
+              "Missing covers on boxes and panels.",
+              "Daisy-chained power strips.",
+              "Blocked panels.",
+              "Missing ground pins."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "a3-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.334(a)(2) and 1910.305(b)."
+          }
+        ],
+        "narration": {
+          "script": "Most electrical injuries in a plant start with something you can see. A cord with a cracked jacket or tape on it. A junction box with no cover. Power strips plugged into power strips. Boxes stacked in front of a panel. A plug with the ground pin snapped off. If you see it, don't use it, tag it, and report it.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "a4",
+        "title": "Up next: scan the bench",
+        "layout": "title",
+        "transition": "zoom",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "a4-t",
+            "text": "What would you report?"
+          }
+        ],
+        "narration": {
+          "script": "Here's a maintenance area in the demo plant. Tap everything that could shock somebody, and leave what's right.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      }
+    ],
+    "b": [
+      {
+        "id": "b1",
+        "title": "Qualified or not",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b1-p",
+            "assetRef": "picture:qualified",
+            "alt": "A qualified electrician in arc-rated face shield and gloves testing a panel with a voltage tester."
+          },
+          {
+            "type": "bullets",
+            "id": "b1-b",
+            "items": [
+              "Qualified: trained to work near exposed live parts.",
+              "Unqualified: hands off live parts.",
+              "Training matches the job you do."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b1-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.332 and 1910.399 definition of qualified person."
+          }
+        ],
+        "narration": {
+          "script": "OSHA splits people into two groups. A qualified person has been trained to work on or near exposed energized parts, knows the voltages, the clearances, and how to test. Everybody else is unqualified for that work, and that's most of us. Unqualified means you don't open panels, you don't reach into control cabinets, and you don't reset what keeps tripping. You call the electrician.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "b2",
+        "title": "Know when to call",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b2-p",
+            "assetRef": "picture:call_electrician",
+            "alt": "An operator standing back from an open control cabinet, pointing at it and calling on a radio."
+          },
+          {
+            "type": "bullets",
+            "id": "b2-b",
+            "items": [
+              "Open cabinet, sparking, buzzing, hot smell: stop.",
+              "Keep people back.",
+              "Call a qualified person.",
+              "Don't keep resetting a breaker."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "If a cabinet is open, a breaker keeps tripping, or something sparks, buzzes, or smells hot, stop. Keep people back, and call it in. A breaker that trips again and again is telling you something. Resetting it over and over is how fires start.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "b3",
+        "title": "Cords and plugs",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b3-p",
+            "assetRef": "picture:cord_inspect",
+            "alt": "A worker running a yellow extension cord through their hands and checking the three-prong plug."
+          },
+          {
+            "type": "bullets",
+            "id": "b3-b",
+            "items": [
+              "Check it before each shift.",
+              "No tape, cuts, or crushed spots.",
+              "Ground pin stays on.",
+              "Temporary only. Not through walls or doors."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b3-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.334(a) and 1910.305(g)(1)."
+          }
+        ],
+        "narration": {
+          "script": "Look over a cord and plug before you use it, every shift. Jacket whole, no tape, no cuts, all three prongs. Never cut off or bend the ground pin to make a plug fit. Extension cords are for temporary use. They don't run through walls, doorways, or ceilings, and they don't replace permanent wiring.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "b4",
+        "title": "Ground faults and GFCIs",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b4-p",
+            "assetRef": "picture:gfci",
+            "alt": "A gloved finger pressing the test button on a weatherproof GFCI outlet in a washdown area."
+          },
+          {
+            "type": "bullets",
+            "id": "b4-b",
+            "items": [
+              "The ground pin gives fault current a safe path.",
+              "A GFCI cuts power fast when current leaks.",
+              "Test it: the power should drop.",
+              "Doesn't trip? Report it."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "A ground fault is current leaking where it shouldn't, like through you. The ground pin gives that current a safe path home. A GFCI goes further. It watches the circuit and cuts power in a fraction of a second when it sees a leak. You'll find them in wet and washdown areas. Press test, and the power should drop. Press reset, and it comes back. If it doesn't trip, report it.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "b5",
+        "title": "Keep panels clear",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b5-p",
+            "assetRef": "picture:panel_clear",
+            "alt": "A row of closed electrical panels with a striped floor zone in front and nothing stored there."
+          },
+          {
+            "type": "bullets",
+            "id": "b5-b",
+            "items": [
+              "At least 3 feet clear in front.",
+              "At least 30 inches wide.",
+              "Nothing stored there. Ever.",
+              "Labeled breakers, covers closed."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b5-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.303(f) and 1910.303(g)(1)."
+          }
+        ],
+        "narration": {
+          "script": "Electrical panels need clear working space in front of them: at least three feet deep, and at least thirty inches wide. Nothing gets stored there, not even for a minute. Breakers are labeled so anybody can find the right one fast in an emergency. Panel doors and box covers stay closed.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "b6",
+        "title": "Wet areas and the right ladder",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b6-p",
+            "assetRef": "picture:ladder",
+            "alt": "A worker on a yellow fiberglass step ladder reaching a light fixture, with an aluminum ladder set aside."
+          },
+          {
+            "type": "bullets",
+            "id": "b6-b",
+            "items": [
+              "Wet areas: rated equipment only.",
+              "Cords off the floor and out of water.",
+              "No electrical work with wet hands.",
+              "Fiberglass ladder. No rings or watches."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b6-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.333(c)(7) and (c)(8), 1910.334(a)(5)."
+          }
+        ],
+        "narration": {
+          "script": "Water and electricity are the worst pair in a plant. In wet or washdown areas, use only equipment that's rated for it, keep cords off the floor and out of water, and don't touch anything electrical with wet hands. Near electrical work, use a fiberglass ladder, never metal, and take off rings and watches.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      }
+    ],
+    "c": [
+      {
+        "id": "c1",
+        "title": "De-energize first",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c1-p",
+            "assetRef": "picture:qualified",
+            "alt": "An electrician testing a de-energized panel beside a disconnect with a red lockout padlock."
+          },
+          {
+            "type": "bullets",
+            "id": "c1-b",
+            "items": ["Shut it off and lock it out.", "Test before touch.", "Your lock, your key."]
+          },
+          {
+            "type": "callout",
+            "id": "c1-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.333(a) and (b)."
+          }
+        ],
+        "narration": {
+          "script": "The safest live part is one that isn't live. Before anybody works on electrical equipment, it gets shut off and locked out, and a qualified person tests it to prove it's dead. That's the lockout lesson, and it applies here too. Never trust a switch you didn't lock yourself.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "c2",
+        "title": "Overhead lines",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c2-p",
+            "assetRef": "picture:overhead_lines",
+            "alt": "A forklift parked with its mast lowered, well clear of overhead power lines, while a worker points up."
+          },
+          {
+            "type": "bullets",
+            "id": "c2-b",
+            "items": [
+              "Look up before you lift.",
+              "Stay at least 10 feet away.",
+              "Masts, lifts, and long loads count."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "c2-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.333(c)(3)."
+          }
+        ],
+        "narration": {
+          "script": "Outside, look up. Overhead power lines aren't insulated for you. Keep yourself, ladders, and anything you're carrying at least ten feet away. Forklift masts, scissor lifts, and long pipe count too. If you're not sure of the voltage, treat it as deadly and keep your distance.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "c3",
+        "title": "If someone gets shocked",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c3-p",
+            "assetRef": "picture:shock_response",
+            "alt": "A worker throwing a red disconnect while another calls for help, standing back from a downed worker."
+          },
+          {
+            "type": "bullets",
+            "id": "c3-b",
+            "items": [
+              "Don't touch them.",
+              "Kill the power at the source.",
+              "Call 911 and the plant number.",
+              "CPR and AED once it's off, if trained.",
+              "Every shock gets checked."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "If someone gets shocked, don't touch them. If they're still in contact, you become the next path. Shut off the power at the disconnect or breaker. Call 911 and your plant's emergency number. Once the power is off, start CPR and get the AED if you're trained. And every shock gets a medical check, even if they say they're fine, because heart problems can show up later.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "c4",
+        "title": "Back to the washdown floor",
+        "layout": "title",
+        "transition": "zoom",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c4-p",
+            "assetRef": "picture:aed",
+            "alt": "A worker opening a wall-mounted AED cabinet beside a first aid station."
+          },
+          {
+            "type": "text",
+            "id": "c4-t",
+            "text": "See it. Tag it. Report it. Power off first."
+          }
+        ],
+        "narration": {
+          "script": "If somebody had pulled that taped cord out of service, nobody would've been shocked. And if his buddy had gone for the disconnect instead of his arm, there'd have been one victim, not two. See it, tag it, report it. And if it happens, kill the power first. Now try two calls from the floor.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      }
+    ]
+  },
+  "games": {
+    "hunt": {
+      "title": "Lesson 4: scan the maintenance bench",
+      "config": {
+        "kind": "inspect_hotspots",
+        "title": "Tap each spot. Report what could shock someone, and leave what's right.",
+        "imageUrl": "picture:bench_scan",
+        "imageAlt": "A plant maintenance area with a blocked electrical panel, an open junction box, chained power strips, a damaged cord near water and a covered outlet.",
+        "removeLabel": "Tag and report",
+        "proceedLabel": "It's fine",
+        "passMark": 80,
+        "spots": [
+          {
+            "id": "panel",
+            "label": "Electrical panel",
+            "x": 13,
+            "y": 38,
+            "defect": true,
+            "finding": "Boxes are stacked in the working space in front of the panel. Keep at least 3 feet deep and 30 inches wide clear, always. [1910.303(g)(1)]"
+          },
+          {
+            "id": "jbox",
+            "label": "Junction box",
+            "x": 31,
+            "y": 22,
+            "defect": true,
+            "finding": "The cover is missing and live wires are exposed. Boxes need covers. Report it and keep people away. [1910.305(b)]"
+          },
+          {
+            "id": "strips",
+            "label": "Power strips on the bench",
+            "x": 58,
+            "y": 35,
+            "defect": true,
+            "finding": "Power strips plugged into power strips overload the circuit and are a fire risk. Plug into a wall outlet and report the need for more outlets."
+          },
+          {
+            "id": "cord",
+            "label": "Orange cord on the floor",
+            "x": 74,
+            "y": 86,
+            "defect": true,
+            "finding": "The jacket is cut open with wires showing, lying in water. Don't touch it. Kill the power, tag it out and report it. [1910.334(a)(2)]"
+          },
+          {
+            "id": "outlet",
+            "label": "Wall outlet",
+            "x": 91,
+            "y": 25,
+            "defect": false,
+            "finding": "Mounted with its cover plate on. Nothing wrong here."
+          },
+          {
+            "id": "drill",
+            "label": "Cordless drill",
+            "x": 81,
+            "y": 29,
+            "defect": false,
+            "finding": "Battery tool, no cord, stored on the bench. Fine."
+          }
+        ]
+      }
+    },
+    "who": {
+      "title": "Lesson 4: your job or the electrician's",
+      "config": {
+        "kind": "sort_buckets",
+        "title": "You're an operator, not an electrician. Your job, or call a qualified person?",
+        "passMark": 75,
+        "cards": [
+          {
+            "id": "inspect",
+            "label": "Check your cord and plug before the shift"
+          },
+          {
+            "id": "gfci",
+            "label": "Press test on the GFCI in your washdown area"
+          },
+          {
+            "id": "clear",
+            "label": "Move boxes out from in front of a panel"
+          },
+          {
+            "id": "tag",
+            "label": "Tag a frayed cord out of service"
+          },
+          {
+            "id": "open",
+            "label": "Open a control cabinet to find a loose wire"
+          },
+          {
+            "id": "reset",
+            "label": "Reset a breaker that's tripped three times today"
+          },
+          {
+            "id": "rewire",
+            "label": "Replace a broken plug end on a cord"
+          },
+          {
+            "id": "test",
+            "label": "Test a panel for voltage before work"
+          }
+        ],
+        "buckets": [
+          {
+            "id": "mine",
+            "label": "My job",
+            "correctCardIds": ["inspect", "gfci", "clear", "tag"]
+          },
+          {
+            "id": "qual",
+            "label": "Call a qualified person",
+            "correctCardIds": ["open", "reset", "rewire", "test"]
+          }
+        ]
+      }
+    },
+    "match": {
+      "title": "Lesson 4: match the protection",
+      "config": {
+        "kind": "match_pairs",
+        "title": "Match each hazard to what protects you.",
+        "passMark": 80,
+        "pairs": [
+          {
+            "id": "wet",
+            "question": {
+              "id": "wet-q",
+              "label": "Washdown area outlet"
+            },
+            "answer": {
+              "id": "wet-a",
+              "label": "GFCI that trips when current leaks"
+            }
+          },
+          {
+            "id": "panel",
+            "question": {
+              "id": "panel-q",
+              "label": "Electrical panel"
+            },
+            "answer": {
+              "id": "panel-a",
+              "label": "3 feet of clear space in front"
+            }
+          },
+          {
+            "id": "lines",
+            "question": {
+              "id": "lines-q",
+              "label": "Overhead power lines"
+            },
+            "answer": {
+              "id": "lines-a",
+              "label": "Stay at least 10 feet away"
+            }
+          },
+          {
+            "id": "ladder",
+            "question": {
+              "id": "ladder-q",
+              "label": "Ladder near electrical work"
+            },
+            "answer": {
+              "id": "ladder-a",
+              "label": "Fiberglass, not metal"
+            }
+          },
+          {
+            "id": "fault",
+            "question": {
+              "id": "fault-q",
+              "label": "Ground fault in a tool"
+            },
+            "answer": {
+              "id": "fault-a",
+              "label": "Intact ground pin on the plug"
+            }
+          }
+        ]
+      }
+    },
+    "apply": {
+      "title": "Lesson 4: two calls on the floor",
+      "config": {
+        "kind": "scenario_cards",
+        "title": "Two calls on the floor. What do you do?",
+        "passMark": 100,
+        "scenarios": [
+          {
+            "id": "shock",
+            "prompt": "A coworker grabs a portable pump in a wet area and freezes, still holding it. The disconnect is on the wall ten feet away.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Pull them off the pump by their arm.",
+                "isCorrect": false,
+                "feedback": "If they're still in contact, you become part of the circuit. Never touch someone who may be energized."
+              },
+              {
+                "id": "b",
+                "text": "Hit the disconnect, call for help, then help them once the power's off.",
+                "isCorrect": true,
+                "feedback": "Right. Power off first, then call 911 and the plant number, and start CPR or get the AED if you're trained."
+              },
+              {
+                "id": "c",
+                "text": "Throw water on the pump to cool it down.",
+                "isCorrect": false,
+                "feedback": "Water makes it worse. Kill the power at the disconnect first."
+              }
+            ]
+          },
+          {
+            "id": "cord",
+            "prompt": "You need a cord for a grinder. The only one in the crib has electrical tape wrapped around a cut in the jacket. The job's urgent.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Use it. The tape covers the cut.",
+                "isCorrect": false,
+                "feedback": "Tape isn't a repair. A damaged cord comes out of service until it's fixed or replaced. [1910.334(a)(2)]"
+              },
+              {
+                "id": "b",
+                "text": "Tag it out of service, report it, and get a good cord.",
+                "isCorrect": true,
+                "feedback": "Right. Check cords before use and remove damaged ones. Urgent never beats safe."
+              },
+              {
+                "id": "c",
+                "text": "Add more tape and use it for just this job.",
+                "isCorrect": false,
+                "feedback": "More tape doesn't fix it. Tag it and get a good cord."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "quiz": {
+    "title": "Lesson 4: Electrical Safety check",
+    "passThreshold": 80,
+    "questions": [
+      {
+        "id": "k1",
+        "type": "mcq",
+        "prompt": "How much clear working space is required in front of an electrical panel?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "At least 1 foot"
+          },
+          {
+            "id": "b",
+            "text": "At least 3 feet deep and 30 inches wide",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Whatever fits after storage"
+          },
+          {
+            "id": "d",
+            "text": "No space is required"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "At least 3 feet deep and 30 inches wide, kept clear. [1910.303(g)(1)]",
+          "incorrect": "Panels need at least 3 feet deep and 30 inches wide of clear space. [1910.303(g)(1)]"
+        }
+      },
+      {
+        "id": "k2",
+        "type": "mcq",
+        "prompt": "The ground pin on a plug is broken off. What do you do?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Use it, two prongs still work."
+          },
+          {
+            "id": "b",
+            "text": "Use an adapter."
+          },
+          {
+            "id": "c",
+            "text": "Tag it out of service and report it.",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Bend the other prongs to fit."
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "No ground pin means no safe path for fault current. Tag and report it.",
+          "incorrect": "A plug missing its ground pin comes out of service. [1910.334(a)(3)]"
+        }
+      },
+      {
+        "id": "k3",
+        "type": "mcq",
+        "prompt": "A coworker is being shocked and is still touching the equipment. What's your first move?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Pull them away."
+          },
+          {
+            "id": "b",
+            "text": "Shut off the power at the source.",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Start CPR."
+          },
+          {
+            "id": "d",
+            "text": "Pour water on them."
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Power off first, so you don't become the second victim.",
+          "incorrect": "Never touch them while they may be energized. Shut off the power first."
+        }
+      },
+      {
+        "id": "k4",
+        "type": "mcq",
+        "prompt": "How close can you bring a ladder to an overhead power line?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Touching is fine if it's fiberglass."
+          },
+          {
+            "id": "b",
+            "text": "No closer than 10 feet.",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "2 feet."
+          },
+          {
+            "id": "d",
+            "text": "Any distance on a dry day."
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Keep at least 10 feet away. [1910.333(c)(3)]",
+          "incorrect": "Unqualified workers stay at least 10 feet from overhead lines. [1910.333(c)(3)]"
+        }
+      },
+      {
+        "id": "k5",
+        "type": "mcq",
+        "prompt": "Which of these is the job of a qualified person, not an operator?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Checking your cord before shift"
+          },
+          {
+            "id": "b",
+            "text": "Testing a GFCI"
+          },
+          {
+            "id": "c",
+            "text": "Opening a control cabinet to fix a wire",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Keeping a panel clear"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Working near exposed live parts is for qualified people only.",
+          "incorrect": "Only qualified people work on or near exposed energized parts. [1910.332, 1910.333]"
+        }
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Lesson 4 · Electrical Safety",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "The second victim: electrical hazards",
+          "deck": "a",
+          "minutes": 4,
+          "tags": ["GI.ELEC.1", "29 CFR 1910.334"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Scan the maintenance bench",
+          "game": "hunt",
+          "minutes": 4,
+          "tags": ["GI.ELEC.1"],
+          "xp": 25
+        },
+        {
+          "type": "slides",
+          "title": "Qualified or not, cords, GFCIs and panels",
+          "deck": "b",
+          "minutes": 9,
+          "tags": ["GI.ELEC.2", "GI.ELEC.3", "29 CFR 1910.303", "29 CFR 1910.332"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Your job or the electrician's",
+          "game": "who",
+          "minutes": 3,
+          "tags": ["GI.ELEC.2"],
+          "xp": 25
+        },
+        {
+          "type": "game",
+          "title": "Match the protection",
+          "game": "match",
+          "minutes": 3,
+          "tags": ["GI.ELEC.3"],
+          "xp": 25
+        },
+        {
+          "type": "slides",
+          "title": "De-energize, overhead lines and shock response",
+          "deck": "c",
+          "minutes": 5,
+          "tags": ["GI.ELEC.4", "29 CFR 1910.333"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Two calls on the floor",
+          "game": "apply",
+          "minutes": 4,
+          "tags": ["GI.ELEC.4"],
+          "xp": 25
+        },
+        {
+          "type": "quiz",
+          "title": "Lesson 4: Electrical Safety check",
+          "minutes": 4,
+          "tags": ["GI.ELEC"],
+          "xp": 50
+        }
+      ]
+    }
+  ]
+}

@@ -129,6 +129,25 @@ describe('SortBoardComponent', () => {
     expect(el.querySelector('.sb__done')?.textContent).toContain('1 of 2');
   });
 
+  it('shows a picture on a picture card, keeping the label as its name', () => {
+    fixture.componentRef.setInput('config', {
+      ...config,
+      cards: [
+        { id: 'forks', label: 'Forks', imageUrl: 'asset:7d1b8a52-55a5-4a8e-9a37-0d7a3f9e2b11' },
+        { id: 'guard', label: 'Overhead guard', imageUrl: 'https://files.example/guard.jpg' },
+      ],
+    });
+    fixture.componentRef.setInput('cardImages', { forks: 'https://files.example/forks.jpg?sig=1' });
+    fixture.detectChanges();
+    const imgs = Array.from(el.querySelectorAll<HTMLImageElement>('.sb__card img'));
+    expect(imgs.map((i) => i.getAttribute('src'))).toEqual([
+      'https://files.example/forks.jpg?sig=1',
+      'https://files.example/guard.jpg',
+    ]);
+    expect(imgs.every((i) => i.getAttribute('alt') === '')).toBe(true);
+    expect(el.querySelector('.sb__card')?.textContent).toContain('Forks');
+  });
+
   it('has no accessibility violations', async () => {
     dragTo('Forks', bucket(0));
     expect(await axe(el)).toHaveNoViolations();

@@ -1,0 +1,378 @@
+{
+  "lesson": "GI.PPE",
+  "status": "draft for Jay's review",
+  "items": [
+    {
+      "id": "ppe-01",
+      "objective": "GI.PPE.1",
+      "type": "mcq",
+      "prompt": "In the hierarchy of controls, which comes first?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Eliminating the hazard",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Administrative controls"
+        },
+        {
+          "id": "c",
+          "text": "PPE"
+        },
+        {
+          "id": "d",
+          "text": "Warning signs"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Eliminate the hazard first. PPE is the last line of defense.",
+        "incorrect": "Eliminate the hazard first. PPE is the last line of defense."
+      }
+    },
+    {
+      "id": "ppe-02",
+      "objective": "GI.PPE.1",
+      "type": "mcq",
+      "prompt": "Which of these is an engineering control?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Earplugs"
+        },
+        {
+          "id": "b",
+          "text": "A machine guard",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Job rotation"
+        },
+        {
+          "id": "d",
+          "text": "Safety glasses"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Guards, ventilation and barriers are engineering controls. They work without relying on the worker.",
+        "incorrect": "Guards, ventilation and barriers are engineering controls. They work without relying on the worker."
+      }
+    },
+    {
+      "id": "ppe-03",
+      "objective": "GI.PPE.1",
+      "type": "mcq",
+      "prompt": "Why is PPE the last line of defense?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "It's the most expensive"
+        },
+        {
+          "id": "b",
+          "text": "OSHA doesn't allow it"
+        },
+        {
+          "id": "c",
+          "text": "It only protects the wearer, and only when worn right",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "It never works"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "PPE leaves the hazard in place and depends on correct, constant use.",
+        "incorrect": "PPE leaves the hazard in place and depends on correct, constant use."
+      }
+    },
+    {
+      "id": "ppe-04",
+      "objective": "GI.PPE.2",
+      "type": "mcq",
+      "prompt": "What must the employer do before choosing PPE?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Buy the cheapest option"
+        },
+        {
+          "id": "b",
+          "text": "Wait for an injury"
+        },
+        {
+          "id": "c",
+          "text": "Let each worker decide"
+        },
+        {
+          "id": "d",
+          "text": "Assess the workplace for hazards and certify it in writing",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "The employer assesses hazards, selects PPE and certifies the assessment in writing. [1910.132(d)]",
+        "incorrect": "The employer assesses hazards, selects PPE and certifies the assessment in writing. [1910.132(d)]"
+      }
+    },
+    {
+      "id": "ppe-05",
+      "objective": "GI.PPE.2",
+      "type": "mcq",
+      "prompt": "You're pouring a solvent that can splash. What eye protection fits best?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Chemical splash goggles",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Sunglasses"
+        },
+        {
+          "id": "c",
+          "text": "A face shield alone"
+        },
+        {
+          "id": "d",
+          "text": "None if you're careful"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Goggles seal against splash. A face shield is worn over goggles, not instead. [1910.133(a)]",
+        "incorrect": "Goggles seal against splash. A face shield is worn over goggles, not instead. [1910.133(a)]"
+      }
+    },
+    {
+      "id": "ppe-06",
+      "objective": "GI.PPE.2",
+      "type": "mcq",
+      "prompt": "At what average noise level must a plant run a hearing conservation program?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "70 dBA"
+        },
+        {
+          "id": "b",
+          "text": "85 dBA over 8 hours",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "80 dBA"
+        },
+        {
+          "id": "d",
+          "text": "100 dBA"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "The action level is an 8-hour time-weighted average of 85 dBA. [1910.95(c)]",
+        "incorrect": "The action level is an 8-hour time-weighted average of 85 dBA. [1910.95(c)]"
+      }
+    },
+    {
+      "id": "ppe-07",
+      "objective": "GI.PPE.2",
+      "type": "mcq",
+      "prompt": "How often is a tight-fitting respirator fit test repeated?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Never"
+        },
+        {
+          "id": "b",
+          "text": "Every five years"
+        },
+        {
+          "id": "c",
+          "text": "At least every year",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Only when you change jobs"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Fit testing happens before first use and at least annually. [1910.134(f)(2)]",
+        "incorrect": "Fit testing happens before first use and at least annually. [1910.134(f)(2)]"
+      }
+    },
+    {
+      "id": "ppe-08",
+      "objective": "GI.PPE.3",
+      "type": "mcq",
+      "prompt": "What do you do before each use of a tight-fitting respirator?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing"
+        },
+        {
+          "id": "b",
+          "text": "A medical exam"
+        },
+        {
+          "id": "c",
+          "text": "A full fit test"
+        },
+        {
+          "id": "d",
+          "text": "A user seal check",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Do a user seal check every time you put it on. [1910.134(g)(1)(iii)]",
+        "incorrect": "Do a user seal check every time you put it on. [1910.134(g)(1)(iii)]"
+      }
+    },
+    {
+      "id": "ppe-09",
+      "objective": "GI.PPE.3",
+      "type": "mcq",
+      "prompt": "Which statement about respirators and facial hair is true?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Facial hair where the facepiece seals prevents a tight-fitting respirator from sealing",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Beards improve the seal"
+        },
+        {
+          "id": "c",
+          "text": "Facial hair only matters for dust masks"
+        },
+        {
+          "id": "d",
+          "text": "Any length is fine"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Facial hair between the skin and the sealing surface isn't allowed with tight-fitting respirators. [1910.134(g)(1)(i)(A)]",
+        "incorrect": "Facial hair between the skin and the sealing surface isn't allowed with tight-fitting respirators. [1910.134(g)(1)(i)(A)]"
+      }
+    },
+    {
+      "id": "ppe-10",
+      "objective": "GI.PPE.4",
+      "type": "mcq",
+      "prompt": "What topics must PPE training cover?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Only where to pick it up"
+        },
+        {
+          "id": "b",
+          "text": "When and what PPE is needed, how to wear and adjust it, its limits, and its care",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Only its price"
+        },
+        {
+          "id": "d",
+          "text": "Only how to throw it away"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Training covers when, what, how to don, doff, adjust and wear, limits, and care and useful life. [1910.132(f)(1)]",
+        "incorrect": "Training covers when, what, how to don, doff, adjust and wear, limits, and care and useful life. [1910.132(f)(1)]"
+      }
+    },
+    {
+      "id": "ppe-11",
+      "objective": "GI.PPE.4",
+      "type": "mcq",
+      "prompt": "Your cut-resistant glove has a hole in the fingertip. What now?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep using it"
+        },
+        {
+          "id": "b",
+          "text": "Tape over the hole"
+        },
+        {
+          "id": "c",
+          "text": "Replace it before you work",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Wear two gloves"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Defective or damaged PPE shall not be used. [1910.132(e)]",
+        "incorrect": "Defective or damaged PPE shall not be used. [1910.132(e)]"
+      }
+    },
+    {
+      "id": "ppe-12",
+      "objective": "GI.PPE.4",
+      "type": "mcq",
+      "prompt": "Who generally pays for PPE the employer requires?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "The worker"
+        },
+        {
+          "id": "b",
+          "text": "OSHA"
+        },
+        {
+          "id": "c",
+          "text": "The union"
+        },
+        {
+          "id": "d",
+          "text": "The employer, with limited exceptions such as everyday safety-toe shoes",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Employers generally pay for required PPE, with limited exceptions. [1910.132(h)]",
+        "incorrect": "Employers generally pay for required PPE, with limited exceptions. [1910.132(h)]"
+      }
+    }
+  ]
+}

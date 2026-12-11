@@ -1,0 +1,378 @@
+{
+  "lesson": "GI.PROG",
+  "status": "draft for Jay's review",
+  "items": [
+    {
+      "id": "prog-01",
+      "objective": "GI.PROG.1",
+      "type": "mcq",
+      "prompt": "Which of these is a core piece of a safety program?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Worker participation",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "A thicker binder"
+        },
+        {
+          "id": "c",
+          "text": "Fewer inspections"
+        },
+        {
+          "id": "d",
+          "text": "Keeping reports secret"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "OSHA's recommended practices include leadership, participation, hazard finding and fixing, training, and evaluation.",
+        "incorrect": "OSHA's recommended practices include leadership, participation, hazard finding and fixing, training, and evaluation."
+      }
+    },
+    {
+      "id": "prog-02",
+      "objective": "GI.PROG.1",
+      "type": "mcq",
+      "prompt": "What does management leadership look like on the floor?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Leaders stay in the office"
+        },
+        {
+          "id": "b",
+          "text": "Leaders walk the floor, listen and fund fixes",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Leaders only read reports once a year"
+        },
+        {
+          "id": "d",
+          "text": "Leaders punish people who report"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Visible leaders who put time and money into safety.",
+        "incorrect": "Visible leaders who put time and money into safety."
+      }
+    },
+    {
+      "id": "prog-03",
+      "objective": "GI.PROG.1",
+      "type": "mcq",
+      "prompt": "Which fix is strongest?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A sign that says be careful"
+        },
+        {
+          "id": "b",
+          "text": "Telling people to watch out"
+        },
+        {
+          "id": "c",
+          "text": "Removing the hazard entirely",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Gloves"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Elimination tops the hierarchy of controls. PPE is the last line.",
+        "incorrect": "Elimination tops the hierarchy of controls. PPE is the last line."
+      }
+    },
+    {
+      "id": "prog-04",
+      "objective": "GI.PROG.1",
+      "type": "mcq",
+      "prompt": "Who should be included in safety huddles and training?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Only full-time staff"
+        },
+        {
+          "id": "b",
+          "text": "Nobody"
+        },
+        {
+          "id": "c",
+          "text": "Only supervisors"
+        },
+        {
+          "id": "d",
+          "text": "Everyone, including contractors and temp workers",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Contractors and temps face the same hazards and need the same information.",
+        "incorrect": "Contractors and temps face the same hazards and need the same information."
+      }
+    },
+    {
+      "id": "prog-05",
+      "objective": "GI.PROG.2",
+      "type": "mcq",
+      "prompt": "What is a near miss?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "An event that could have hurt someone but didn't",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "A recordable injury"
+        },
+        {
+          "id": "c",
+          "text": "A late delivery"
+        },
+        {
+          "id": "d",
+          "text": "A missed training"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Near misses point at hazards before anyone is hurt.",
+        "incorrect": "Near misses point at hazards before anyone is hurt."
+      }
+    },
+    {
+      "id": "prog-06",
+      "objective": "GI.PROG.2",
+      "type": "mcq",
+      "prompt": "You slip on oil but catch yourself. What should you do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing, you're fine"
+        },
+        {
+          "id": "b",
+          "text": "Mark it off if you can and report it right away",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Tell someone next week"
+        },
+        {
+          "id": "d",
+          "text": "Walk around it"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Protect others, then report the near miss.",
+        "incorrect": "Protect others, then report the near miss."
+      }
+    },
+    {
+      "id": "prog-07",
+      "objective": "GI.PROG.2",
+      "type": "mcq",
+      "prompt": "Can you be disciplined for reporting a work injury?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes"
+        },
+        {
+          "id": "b",
+          "text": "Only if it's minor"
+        },
+        {
+          "id": "c",
+          "text": "No, retaliation is not allowed",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Only on night shift"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Employers may not retaliate for reporting. [1904.35(b)(1)(iv); OSH Act 11(c)]",
+        "incorrect": "Employers may not retaliate for reporting. [1904.35(b)(1)(iv); OSH Act 11(c)]"
+      }
+    },
+    {
+      "id": "prog-08",
+      "objective": "GI.PROG.2",
+      "type": "mcq",
+      "prompt": "Which is a good way to report a hazard?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Don't report it"
+        },
+        {
+          "id": "b",
+          "text": "A sticky note on your locker"
+        },
+        {
+          "id": "c",
+          "text": "Social media"
+        },
+        {
+          "id": "d",
+          "text": "The plant reporting system, your supervisor, or the Forge app",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Use a channel that gets it to someone who can fix it.",
+        "incorrect": "Use a channel that gets it to someone who can fix it."
+      }
+    },
+    {
+      "id": "prog-09",
+      "objective": "GI.PROG.3",
+      "type": "mcq",
+      "prompt": "What is stop-work authority?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "The authority to stop a job you believe is unsafe, without blame",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Permission to leave early"
+        },
+        {
+          "id": "c",
+          "text": "A union rule only"
+        },
+        {
+          "id": "d",
+          "text": "A supervisor-only power"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Many plants give every worker this authority. Know your plant's policy.",
+        "incorrect": "Many plants give every worker this authority. Know your plant's policy."
+      }
+    },
+    {
+      "id": "prog-10",
+      "objective": "GI.PROG.3",
+      "type": "mcq",
+      "prompt": "After you stop an unsafe job, what comes next?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Walk away"
+        },
+        {
+          "id": "b",
+          "text": "Tell those involved and your supervisor, get it fixed, then restart",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Restart right away"
+        },
+        {
+          "id": "d",
+          "text": "Write it on a whiteboard and leave"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Stop, tell, fix, then restart.",
+        "incorrect": "Stop, tell, fix, then restart."
+      }
+    },
+    {
+      "id": "prog-11",
+      "objective": "GI.PROG.3",
+      "type": "mcq",
+      "prompt": "What is the goal of the 5 whys?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Find who to blame"
+        },
+        {
+          "id": "b",
+          "text": "Make the report longer"
+        },
+        {
+          "id": "c",
+          "text": "Find the system cause so it can be fixed",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Delay the investigation"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Keep asking why until you reach something the system can fix.",
+        "incorrect": "Keep asking why until you reach something the system can fix."
+      }
+    },
+    {
+      "id": "prog-12",
+      "objective": "GI.PROG.3",
+      "type": "mcq",
+      "prompt": "A box fell because it was loaded crooked by a rushed driver. What's the next why to ask?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "No more questions needed"
+        },
+        {
+          "id": "b",
+          "text": "What's the driver's name?"
+        },
+        {
+          "id": "c",
+          "text": "Why are boxes brown?"
+        },
+        {
+          "id": "d",
+          "text": "Why was the driver rushing?",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Keep going past the person to the conditions behind it.",
+        "incorrect": "Keep going past the person to the conditions behind it."
+      }
+    }
+  ]
+}

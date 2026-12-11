@@ -1,0 +1,928 @@
+{
+  "format": 1,
+  "pack": "forge-manufacturing",
+  "version": "0.1.0",
+  "category": "general-industry",
+  "assetPrefix": "forge-mfg-l14-",
+  "title": "Forge Manufacturing · Lesson 14: Safety Programs and Speaking Up",
+  "description": "Lesson 14 of Forge Manufacturing: the core pieces of a safety program, reporting near misses, hazards and injuries (plant system or the Forge app), protection from retaliation, stop-work authority, the 5 whys, and fixing hazards for good.",
+  "summary": "Report every near miss, stop unsafe work, and ask why until you find the real cause.",
+  "tags": ["forge-manufacturing", "GI.PROG", "29-cfr-1904-35"],
+  "cover": "cover",
+  "voice": {
+    "provider": "elevenlabs",
+    "id": "1S5D8qkOhodSWhgvRavU",
+    "name": "Coach Ray (Nick - Warm, Smooth & Powerful)",
+    "model": "eleven_v4"
+  },
+  "review": {
+    "status": "draft",
+    "reviewer": "",
+    "credential": "",
+    "reviewedOn": "",
+    "notes": "Drafted by Claude for Jay's technical review."
+  },
+  "pictures": {
+    "cover": {
+      "file": "cover.jpg"
+    },
+    "hook_near": {
+      "file": "hook_near.jpg"
+    },
+    "floor_scan": {
+      "file": "floor_scan.jpg"
+    },
+    "leadership": {
+      "file": "leadership.jpg"
+    },
+    "committee": {
+      "file": "committee.jpg"
+    },
+    "inspect": {
+      "file": "inspect.jpg"
+    },
+    "training": {
+      "file": "training.jpg"
+    },
+    "report_app": {
+      "file": "report_app.jpg"
+    },
+    "stop_work": {
+      "file": "stop_work.jpg"
+    },
+    "five_whys": {
+      "file": "five_whys.jpg"
+    },
+    "fix": {
+      "file": "fix.jpg"
+    },
+    "huddle": {
+      "file": "huddle.jpg"
+    },
+    "thanks": {
+      "file": "thanks.jpg"
+    }
+  },
+  "videos": {},
+  "decks": {
+    "a": [
+      {
+        "id": "a1",
+        "title": "The box that missed",
+        "layout": "title",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "a1-t",
+            "text": "A near miss is a free warning."
+          }
+        ],
+        "narration": {
+          "script": "A Tuesday in the warehouse. A box slid off the top of a rack and burst open on the floor, two feet from the walkway. Nobody was hurt. The worker nearby shrugged it off and didn't tell anyone. Two weeks later, the same rack dropped another box. This time it hit someone's shoulder. That first box was a free warning, and nobody used it. This lesson is about using those warnings.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "background": {
+          "kind": "picture",
+          "assetRef": "picture:hook_near",
+          "dim": true
+        },
+        "notes": "Coach Ray's story is fictional. Ask: how does someone report a near miss here, and what happens after?"
+      },
+      {
+        "id": "a2",
+        "title": "What a safety program is",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "a2-p",
+            "assetRef": "picture:leadership",
+            "alt": "A plant manager in a white hard hat listening to a machine operator on the floor."
+          },
+          {
+            "type": "bullets",
+            "id": "a2-b",
+            "items": [
+              "Leaders make it a priority.",
+              "Workers take part.",
+              "Find and fix hazards.",
+              "Train, check, improve.",
+              "Include contractors and temps."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "a2-c",
+            "tone": "tip",
+            "text": "OSHA Recommended Practices for Safety and Health Programs."
+          }
+        ],
+        "narration": {
+          "script": "A safety program isn't a binder on a shelf. It's how the plant finds and fixes hazards before they hurt anyone. OSHA's recommended practices name the core pieces: leaders who make safety a priority, workers who take part, finding and fixing hazards, training, checking that it all works, and keeping contractors and temp workers in the loop.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "a3",
+        "title": "Near misses are free lessons",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "a3-p",
+            "assetRef": "picture:hook_near",
+            "alt": "A box burst open on the floor beside a walkway, with a startled worker stepping back."
+          },
+          {
+            "type": "bullets",
+            "id": "a3-b",
+            "items": [
+              "Could have hurt someone, but didn't.",
+              "Far more common than injuries.",
+              "Same hazards, no one hurt yet.",
+              "Report it so it gets fixed."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "A near miss is anything that could have hurt someone but didn't. A slip you caught, a load that shifted, a forklift that stopped just in time. Near misses happen far more often than injuries, and they point at the same hazards. Every one you report is a chance to fix something before it hurts somebody.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "a4",
+        "title": "Up next: scan the floor",
+        "layout": "title",
+        "transition": "zoom",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "a4-t",
+            "text": "What would you report?"
+          }
+        ],
+        "narration": {
+          "script": "Here's a stretch of the demo plant floor. Tap each thing you see. Flag what needs to be reported or stopped, and leave what's working.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      }
+    ],
+    "b": [
+      {
+        "id": "b1",
+        "title": "Everyone has a part",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b1-p",
+            "assetRef": "picture:committee",
+            "alt": "A safety committee of workers and supervisors talking around a table."
+          },
+          {
+            "type": "bullets",
+            "id": "b1-b",
+            "items": [
+              "Leaders walk the floor and listen.",
+              "Workers join committees and inspections.",
+              "You know your job best.",
+              "Speak up with ideas."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "In a strong program, leaders walk the floor, listen, and put money and time into fixes. Workers take part too: on safety committees, in inspections, and in saying what's really going on. You know your job better than anyone. Your ideas are part of the program.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "b2",
+        "title": "Find hazards before they find you",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b2-p",
+            "assetRef": "picture:inspect",
+            "alt": "A worker with a clipboard checking a machine guard during an inspection."
+          },
+          {
+            "type": "bullets",
+            "id": "b2-b",
+            "items": [
+              "Regular inspections.",
+              "Job hazard reviews.",
+              "Everyone, every shift.",
+              "Don't walk around it. Report it."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Hazards get found through regular inspections, job hazard reviews, and by everyone noticing things on every shift. A missing guard, a frayed cord, a leaking line. When you spot one, don't just walk around it. Report it, and if it's quick and safe to do, fix it or mark it off.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "b3",
+        "title": "How to report",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b3-p",
+            "assetRef": "picture:report_app",
+            "alt": "A worker typing a near-miss report on a phone app in a warehouse aisle."
+          },
+          {
+            "type": "bullets",
+            "id": "b3-b",
+            "items": [
+              "Near misses, hazards, injuries.",
+              "Right away, however small.",
+              "Plant system, supervisor, or the Forge app.",
+              "What, where, what could have happened."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b3-c",
+            "tone": "tip",
+            "text": "Not sure how your plant takes reports? Ask your supervisor today."
+          }
+        ],
+        "narration": {
+          "script": "Report near misses, hazards and injuries right away, however small. Use your plant's reporting system, tell your supervisor, or use the report button in the Forge app. Say what happened, where, and what could have happened. A quick photo helps.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "b4",
+        "title": "Reporting is protected",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b4-p",
+            "assetRef": "picture:thanks",
+            "alt": "A supervisor shaking hands with and thanking a young worker on the warehouse floor."
+          },
+          {
+            "type": "bullets",
+            "id": "b4-b",
+            "items": [
+              "You can't be punished for reporting.",
+              "Covers injuries, illnesses, concerns.",
+              "Good plants say thank you."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b4-c",
+            "tone": "rule",
+            "text": "29 CFR 1904.35(b)(1)(iv); OSH Act Section 11(c)."
+          }
+        ],
+        "narration": {
+          "script": "You have a right to report injuries and hazards without being punished for it. Federal rules say employers can't fire or discipline you for reporting a work injury or illness, or for raising a safety concern. A good plant thanks you for reporting, because every report makes the place safer.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "b5",
+        "title": "Stop-work authority",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b5-p",
+            "assetRef": "picture:stop_work",
+            "alt": "A worker holding up a hand to stop a coworker before he starts a job on a machine."
+          },
+          {
+            "type": "bullets",
+            "id": "b5-b",
+            "items": [
+              "See it unsafe? Stop the job.",
+              "Tell them and your supervisor.",
+              "Fix it, then restart.",
+              "Know your plant's policy."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b5-c",
+            "tone": "rule",
+            "text": "29 CFR 1977.12 (refusing imminent-danger work)."
+          }
+        ],
+        "narration": {
+          "script": "Many plants give every worker the authority to stop a job they believe is unsafe, with no blame. Stop the job, tell the people involved and your supervisor, get it fixed, then restart. Check your plant's policy. Separately, federal rules protect refusing work in a real, imminent danger when there's no time to fix it any other way.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "b6",
+        "title": "Ask why five times",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b6-p",
+            "assetRef": "picture:five_whys",
+            "alt": "A team at a whiteboard on the plant floor mapping the cause of an incident."
+          },
+          {
+            "type": "bullets",
+            "id": "b6-b",
+            "items": [
+              "Ask why, then why again.",
+              "Keep going, about five times.",
+              "Find the system cause.",
+              "Fix the system, not blame."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "When something goes wrong, the 5 whys helps you find the real cause. Why did the box fall? It hung over the rack beam. Why? It was loaded crooked. Why? The driver was rushing. Why? Shipping was behind. Why? Nobody adds help on peak days. Now you've found something to fix, not just someone to blame.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      }
+    ],
+    "c": [
+      {
+        "id": "c1",
+        "title": "Fix it for good",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c1-p",
+            "assetRef": "picture:fix",
+            "alt": "A maintenance technician bolting a new yellow guard onto a conveyor."
+          },
+          {
+            "type": "bullets",
+            "id": "c1-b",
+            "items": [
+              "Eliminate it.",
+              "Substitute something safer.",
+              "Engineer it out.",
+              "Then rules and training, then PPE.",
+              "Check the fix worked."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "The best fixes remove the hazard so it can't hurt anyone. Get rid of it if you can. If not, swap in something safer, or engineer it out with guards and barriers. Rules, signs and training come next, and protective gear is the last line. After the fix, check that it actually worked.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "c2",
+        "title": "Talk about it every shift",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c2-p",
+            "assetRef": "picture:huddle",
+            "alt": "A supervisor leading a pre-shift safety huddle with a circle of workers."
+          },
+          {
+            "type": "bullets",
+            "id": "c2-b",
+            "items": [
+              "Huddle every shift.",
+              "Yesterday, today, watch for.",
+              "Include contractors and temps."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Safety huddles at the start of a shift are where the program meets the floor. What happened yesterday, what's different today, what to watch for. Contractors and temp workers need the same information, so make sure they're in the huddle too.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "c3",
+        "title": "Training and checking",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c3-p",
+            "assetRef": "picture:training",
+            "alt": "A trainer showing new workers a machine's emergency stop."
+          },
+          {
+            "type": "bullets",
+            "id": "c3-b",
+            "items": [
+              "Train before the task.",
+              "Retrain when things change.",
+              "Check what's working.",
+              "Find, fix, train, check, improve."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Good programs train people before they start a task and again when something changes. Then they check: are reports coming in, are fixes getting done, are people getting hurt less? If something isn't working, they change it. That's the whole loop: find, fix, train, check, improve.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "c4",
+        "title": "Back to the box",
+        "layout": "title",
+        "transition": "zoom",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "c4-t",
+            "text": "Report it. Stop it. Ask why."
+          }
+        ],
+        "narration": {
+          "script": "That first box was a free lesson. One report, one look at the rack, and the second box never falls. Report every near miss. Stop a job that isn't safe. Ask why until you find the real cause. Now try two calls from the floor.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      }
+    ]
+  },
+  "games": {
+    "hunt": {
+      "title": "Lesson 14: scan the floor",
+      "config": {
+        "kind": "inspect_hotspots",
+        "title": "Tap each thing you see. Flag what needs to be reported or stopped, and leave what's working.",
+        "imageUrl": "picture:floor_scan",
+        "imageAlt": "A plant floor with a safety board, a worker photographing a hazard, an oil puddle in the walkway, a leaning pallet stack and a worker reaching into an unguarded machine.",
+        "removeLabel": "Flag it",
+        "proceedLabel": "It's working",
+        "passMark": 80,
+        "spots": [
+          {
+            "id": "board",
+            "label": "Safety board on the wall",
+            "x": 7,
+            "y": 22,
+            "defect": false,
+            "finding": "A safety board with the plant's numbers and updates. Sharing results is part of checking the program works. Fine."
+          },
+          {
+            "id": "reporter",
+            "label": "Worker with the phone",
+            "x": 20,
+            "y": 40,
+            "defect": false,
+            "finding": "She's snapping a photo to report a hazard. That's the program working. Fine."
+          },
+          {
+            "id": "puddle",
+            "label": "Oil puddle in the walkway",
+            "x": 42,
+            "y": 68,
+            "defect": true,
+            "finding": "A spill across the walkway with no cone or sign. Mark it off, report it, get it cleaned up, and find the leak."
+          },
+          {
+            "id": "stack",
+            "label": "Leaning pallet stack",
+            "x": 55,
+            "y": 30,
+            "defect": true,
+            "finding": "A tall stack leaning to one side. It could tip onto someone. Report it and get it restacked before anyone walks past."
+          },
+          {
+            "id": "machine",
+            "label": "Worker reaching into the machine",
+            "x": 80,
+            "y": 30,
+            "defect": true,
+            "finding": "The guard is on the floor and he's reaching in. Stop the job. The machine needs to be locked out and the guard put back."
+          }
+        ]
+      }
+    },
+    "kinds": {
+      "title": "Lesson 14: near miss, hazard or injury",
+      "config": {
+        "kind": "sort_buckets",
+        "title": "Sort each event. All of them get reported.",
+        "passMark": 75,
+        "cards": [
+          {
+            "id": "slip",
+            "label": "You slip on oil but catch yourself"
+          },
+          {
+            "id": "load",
+            "label": "A load shifts on the forks, nothing falls on anyone"
+          },
+          {
+            "id": "cord",
+            "label": "A frayed cord on a grinder"
+          },
+          {
+            "id": "exit",
+            "label": "Boxes blocking an exit door"
+          },
+          {
+            "id": "cut",
+            "label": "A cut finger that needs a bandage"
+          },
+          {
+            "id": "strain",
+            "label": "A sore back after lifting a part"
+          }
+        ],
+        "buckets": [
+          {
+            "id": "near",
+            "label": "Near miss",
+            "correctCardIds": ["slip", "load"]
+          },
+          {
+            "id": "haz",
+            "label": "Hazard",
+            "correctCardIds": ["cord", "exit"]
+          },
+          {
+            "id": "inj",
+            "label": "Injury",
+            "correctCardIds": ["cut", "strain"]
+          }
+        ]
+      }
+    },
+    "elements": {
+      "title": "Lesson 14: match the piece",
+      "config": {
+        "kind": "match_pairs",
+        "title": "Match each piece of a safety program to an example.",
+        "passMark": 80,
+        "pairs": [
+          {
+            "id": "lead",
+            "question": {
+              "id": "lead-q",
+              "label": "Management leadership"
+            },
+            "answer": {
+              "id": "lead-a",
+              "label": "The plant manager funds a new guard"
+            }
+          },
+          {
+            "id": "part",
+            "question": {
+              "id": "part-q",
+              "label": "Worker participation"
+            },
+            "answer": {
+              "id": "part-a",
+              "label": "An operator joins the safety committee"
+            }
+          },
+          {
+            "id": "find",
+            "question": {
+              "id": "find-q",
+              "label": "Find and fix hazards"
+            },
+            "answer": {
+              "id": "find-a",
+              "label": "A weekly floor inspection"
+            }
+          },
+          {
+            "id": "train",
+            "question": {
+              "id": "train-q",
+              "label": "Education and training"
+            },
+            "answer": {
+              "id": "train-a",
+              "label": "New hires learn the e-stop before running a machine"
+            }
+          },
+          {
+            "id": "eval",
+            "question": {
+              "id": "eval-q",
+              "label": "Check and improve"
+            },
+            "answer": {
+              "id": "eval-a",
+              "label": "Reviewing whether fixes actually worked"
+            }
+          }
+        ]
+      }
+    },
+    "apply": {
+      "title": "Lesson 14: two calls on the floor",
+      "config": {
+        "kind": "scenario_cards",
+        "title": "Two calls on the floor. What do you do?",
+        "passMark": 100,
+        "scenarios": [
+          {
+            "id": "slip",
+            "prompt": "You slip on a patch of oil near a machine but catch yourself. You're fine, and you're running late.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Keep going. Nobody got hurt.",
+                "isCorrect": false,
+                "feedback": "The next person might not catch themselves. A near miss is a free warning."
+              },
+              {
+                "id": "b",
+                "text": "Mark off the spill if you can, then report the near miss right away.",
+                "isCorrect": true,
+                "feedback": "Right. Protect others first, then report it through the plant system or the Forge app."
+              },
+              {
+                "id": "c",
+                "text": "Mention it at the end of the week.",
+                "isCorrect": false,
+                "feedback": "Report right away, so it gets cleaned up and the leak gets fixed."
+              }
+            ]
+          },
+          {
+            "id": "stop",
+            "prompt": "A coworker is about to reach into a jammed machine without locking it out. He says it'll only take a second.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Say nothing. It's his job.",
+                "isCorrect": false,
+                "feedback": "A second is all it takes. Speak up."
+              },
+              {
+                "id": "b",
+                "text": "Stop the job, tell him to lock it out, and tell your supervisor.",
+                "isCorrect": true,
+                "feedback": "Right. Use stop-work authority, with no blame. Lock it out, then clear the jam."
+              },
+              {
+                "id": "c",
+                "text": "Help him reach in faster.",
+                "isCorrect": false,
+                "feedback": "Speed doesn't make it safe. Stop the job and lock it out."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "quiz": {
+    "title": "Lesson 14: Safety Programs check",
+    "passThreshold": 80,
+    "questions": [
+      {
+        "id": "k1",
+        "type": "mcq",
+        "prompt": "What is a near miss?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "An injury that needed first aid"
+          },
+          {
+            "id": "b",
+            "text": "An event that could have hurt someone but didn't",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "A missed shift"
+          },
+          {
+            "id": "d",
+            "text": "A failed inspection"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "A near miss could have hurt someone, but didn't.",
+          "incorrect": "Near misses point at hazards before anyone gets hurt."
+        }
+      },
+      {
+        "id": "k2",
+        "type": "mcq",
+        "prompt": "When should you report a near miss?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Only if a manager saw it"
+          },
+          {
+            "id": "b",
+            "text": "Right away, however small",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "At the end of the month"
+          },
+          {
+            "id": "d",
+            "text": "Never"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Report right away.",
+          "incorrect": "Use the plant system, your supervisor, or the Forge app."
+        }
+      },
+      {
+        "id": "k3",
+        "type": "mcq",
+        "prompt": "Can your employer punish you for reporting a work injury?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes"
+          },
+          {
+            "id": "b",
+            "text": "No, that is not allowed",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Only for small injuries"
+          },
+          {
+            "id": "d",
+            "text": "Only for temps"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Retaliation for reporting isn't allowed.",
+          "incorrect": "Employers can't discipline you for reporting. [1904.35(b)(1)(iv); OSH Act 11(c)]"
+        }
+      },
+      {
+        "id": "k4",
+        "type": "mcq",
+        "prompt": "A coworker is about to work on a machine without locking it out. What should you do?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Ignore it"
+          },
+          {
+            "id": "b",
+            "text": "Stop the job and tell your supervisor",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Help him"
+          },
+          {
+            "id": "d",
+            "text": "Take a photo and leave"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Stop the job.",
+          "incorrect": "Use your plant's stop-work authority, then get it fixed before restarting."
+        }
+      },
+      {
+        "id": "k5",
+        "type": "mcq",
+        "prompt": "What is the 5 whys for?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Finding someone to blame"
+          },
+          {
+            "id": "b",
+            "text": "Finding the real cause so it can be fixed",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Filling out payroll"
+          },
+          {
+            "id": "d",
+            "text": "Choosing PPE"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "It finds the root cause.",
+          "incorrect": "Keep asking why until you reach something in the system to fix."
+        }
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Lesson 14 · Safety Programs and Speaking Up",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "The box that missed: programs and near misses",
+          "deck": "a",
+          "minutes": 5,
+          "tags": ["GI.PROG.1", "GI.PROG.2"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Scan the floor",
+          "game": "hunt",
+          "minutes": 4,
+          "tags": ["GI.PROG.2"],
+          "xp": 25
+        },
+        {
+          "type": "game",
+          "title": "Near miss, hazard or injury",
+          "game": "kinds",
+          "minutes": 3,
+          "tags": ["GI.PROG.2"],
+          "xp": 25
+        },
+        {
+          "type": "slides",
+          "title": "Reporting, stop-work and the 5 whys",
+          "deck": "b",
+          "minutes": 11,
+          "tags": ["GI.PROG.1", "GI.PROG.2", "GI.PROG.3", "29 CFR 1904.35", "29 CFR 1977.12"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Match the piece",
+          "game": "elements",
+          "minutes": 3,
+          "tags": ["GI.PROG.1"],
+          "xp": 25
+        },
+        {
+          "type": "slides",
+          "title": "Fixing, huddles and checking",
+          "deck": "c",
+          "minutes": 4,
+          "tags": ["GI.PROG.1", "GI.PROG.3"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Two calls on the floor",
+          "game": "apply",
+          "minutes": 4,
+          "tags": ["GI.PROG.2", "GI.PROG.3"],
+          "xp": 25
+        },
+        {
+          "type": "quiz",
+          "title": "Lesson 14: Safety Programs check",
+          "minutes": 4,
+          "tags": ["GI.PROG"],
+          "xp": 50
+        }
+      ]
+    }
+  ]
+}
