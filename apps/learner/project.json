@@ -18,7 +18,12 @@
         "assets": [
           { "glob": "**/*", "input": "apps/learner/public" },
           { "glob": "**/*", "input": "libs/ui/src/assets/forge", "output": "assets/forge" },
-          { "glob": "*.mp3", "input": "libs/sfx/assets", "output": "assets/sfx" }
+          { "glob": "*.mp3", "input": "libs/sfx/assets", "output": "assets/sfx" },
+          {
+            "glob": "**/*",
+            "input": "libs/tenant/src/assets/support-guide",
+            "output": "assets/support-guide"
+          }
         ],
         "styles": ["libs/ui/src/styles/forge/index.css", "apps/learner/src/styles.scss"],
         "scripts": [],

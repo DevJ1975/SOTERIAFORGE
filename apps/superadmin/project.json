@@ -22,6 +22,11 @@
           },
           {
             "glob": "**/*",
+            "input": "libs/tenant/src/assets/support-guide",
+            "output": "assets/support-guide"
+          },
+          {
+            "glob": "**/*",
             "input": "libs/ui/src/assets/forge/logo",
             "output": "assets/forge/logo"
           },

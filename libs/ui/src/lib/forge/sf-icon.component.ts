@@ -37,6 +37,7 @@ export const SF_ICON_NAMES = [
   'file-pdf',
   'arrow-right',
   'close',
+  'support',
 ] as const;
 
 export type SfIconName = (typeof SF_ICON_NAMES)[number];

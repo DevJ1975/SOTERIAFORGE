@@ -71,6 +71,7 @@ INSTALLED_APPS = [
     "apps.programs",
     "apps.workforce",
     "apps.crm",
+    "apps.support",
     # Before oauth2_provider so its templates (consent page) override the toolkit's.
     "apps.mcp",
     "oauth2_provider",
@@ -348,6 +349,14 @@ MAILERS = {
         ),
     }
 }
+# Support tickets (apps/support): who is emailed about every new ticket and learner
+# reply. Comma-separated. The platform support desk answers every tenant's tickets.
+SUPPORT_NOTIFY_EMAILS = [
+    e.strip() for e in os.environ.get("FORGE_SUPPORT_NOTIFY_EMAIL", "").split(",") if e.strip()
+]
+# Also email each tenant's own admins about their tenant's tickets (they can always
+# see and answer them in the admin app).
+SUPPORT_NOTIFY_TENANT_ADMINS = env_bool("FORGE_SUPPORT_NOTIFY_TENANT_ADMINS")
 DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", f"Soteria Forge <no-reply@{ROOT_DOMAIN}>")
 
 # Browser-facing WebSocket URL and server-side HTTP API URL may differ in containers.

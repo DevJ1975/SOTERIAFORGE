@@ -223,6 +223,12 @@ export class AdminDashboardComponent {
       link: '/reports',
     },
     {
+      title: 'Support tickets',
+      description:
+        'Answer questions and problems your learners send from their portal, and track each ticket to done.',
+      link: '/support',
+    },
+    {
       title: 'Audit log',
       description: 'Review sign-ins, role changes and other sensitive actions, and export them.',
       link: '/audit',

@@ -24,7 +24,7 @@ export interface SfCrumb {
 export type SfShellVariant = 'light' | 'dark';
 
 /** The learner rail from SFG-SPC-FRG-011 (Home, Courses, Engage, Progress, Analytics,
- * History), plus the Forge Arcade. */
+ * History), plus the Forge Arcade and Support tickets. */
 export const FORGE_LEARNER_NAV: readonly SfNavItem[] = [
   { link: '/', label: 'Home', icon: 'home', exact: true },
   { link: '/courses', label: 'Courses', icon: 'courses' },
@@ -33,6 +33,7 @@ export const FORGE_LEARNER_NAV: readonly SfNavItem[] = [
   { link: '/arcade', label: 'Arcade', icon: 'play' },
   { link: '/analytics', label: 'Analytics', icon: 'analytics' },
   { link: '/history', label: 'History', icon: 'history' },
+  { link: '/support', label: 'Support', icon: 'support' },
 ];
 
 /** Up to two initials from a display name ("Marcus Walker" → "MW"). */

@@ -128,6 +128,16 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+/* Phones (folded iPhone Duo): the trail squeezed into the bar overlapped itself.
+   Show only the current page; the page's own back link goes up a level. */
+@media (max-width: 48rem) {
+  .sf-shell__crumbs li:not(:last-child) {
+    display: none;
+  }
+  .sf-shell__crumbs li + li::before {
+    content: none;
+  }
+}
 .sf-shell--dark .sf-shell__crumbs a {
   color: var(--sf-dark-text);
 }

@@ -117,6 +117,39 @@ export const appRoutes: Routes = [
     loadComponent: () => import('./pages/arcade/arcade.component').then((m) => m.ArcadeComponent),
   },
   {
+    // Support tickets: open one, follow it, and read the how-to guide.
+    path: 'support',
+    canActivate: [authGuard, tenantGuard],
+    data: { crumbs: crumb('Support') },
+    loadComponent: () =>
+      import('./pages/support/support.component').then((m) => m.SupportComponent),
+  },
+  {
+    path: 'support/new',
+    canActivate: [authGuard, tenantGuard],
+    data: { crumbs: [{ label: 'Support', link: '/support' }, { label: 'New ticket' }] },
+    loadComponent: () =>
+      import('./pages/support/support-new.component').then((m) => m.SupportNewComponent),
+  },
+  {
+    path: 'support/guide',
+    canActivate: [authGuard, tenantGuard],
+    data: {
+      crumbs: [{ label: 'Support', link: '/support' }, { label: 'How it works' }],
+      audience: 'learner',
+    },
+    loadComponent: () =>
+      import('./pages/support/support-lib.pages').then((m) => m.SupportGuideComponent),
+  },
+  {
+    // `number` is bound to the thread component's input (withComponentInputBinding).
+    path: 'support/:number',
+    canActivate: [authGuard, tenantGuard],
+    data: { crumbs: [{ label: 'Support', link: '/support' }, { label: 'Ticket' }] },
+    loadComponent: () =>
+      import('./pages/support/support-lib.pages').then((m) => m.SupportThreadComponent),
+  },
+  {
     path: 'analytics',
     canActivate: [authGuard, tenantGuard],
     data: {

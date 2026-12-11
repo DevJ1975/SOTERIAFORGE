@@ -8023,6 +8023,223 @@
                 }
             }
         },
+        "/api/support/inbox": {
+            "get": {
+                "operationId": "support_inbox_retrieve",
+                "description": "Tickets to answer. `?status=` a status or `active` (default: not resolved or\nclosed) or `all`; `?q=` matches number, subject or requester; superadmins may\nadd `?tenant=` to see one tenant's.",
+                "tags": [
+                    "support"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/support/options": {
+            "get": {
+                "operationId": "support_options_retrieve",
+                "description": "Categories, priorities and statuses with their labels (for forms and filters).",
+                "tags": [
+                    "support"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/support/tickets": {
+            "get": {
+                "operationId": "support_tickets_retrieve",
+                "tags": [
+                    "support"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "post": {
+                "operationId": "support_tickets_create",
+                "tags": [
+                    "support"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CreateRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CreateRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CreateRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/support/tickets/{number}": {
+            "get": {
+                "operationId": "support_tickets_retrieve_2",
+                "description": "One ticket with its conversation. Opening it marks staff replies as read.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "number",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "support"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/support/tickets/{number}/replies": {
+            "post": {
+                "operationId": "support_tickets_replies_create",
+                "description": "Add a message and/or change the status.\n\nA staff reply without a status moves the ticket to \"Waiting on you\". A learner's\nreply reopens a waiting, resolved or closed ticket. A learner may close their own.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "number",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "support"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ReplyRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ReplyRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ReplyRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/sync/batch": {
             "post": {
                 "operationId": "sync_batch_create",
@@ -10436,6 +10653,18 @@
                     }
                 }
             },
+            "CategoryEnum": {
+                "enum": [
+                    "signing_in",
+                    "lesson",
+                    "app",
+                    "live_class",
+                    "certificates",
+                    "other"
+                ],
+                "type": "string",
+                "description": "* `signing_in` - Signing in\n* `lesson` - A lesson or the simulator\n* `app` - iPhone or iPad app\n* `live_class` - Live class or Zoom\n* `certificates` - Reports or certificates\n* `other` - Something else"
+            },
             "CheckAnswerRequest": {
                 "type": "object",
                 "description": "One knowledge-check answer: `{questionId, selectedOptionIds | text | order}`.",
@@ -12133,6 +12362,41 @@
                 },
                 "required": [
                     "title"
+                ]
+            },
+            "CreateRequest": {
+                "type": "object",
+                "properties": {
+                    "subject": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                    },
+                    "body": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 5000
+                    },
+                    "category": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/CategoryEnum"
+                            }
+                        ],
+                        "default": "other"
+                    },
+                    "priority": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/PriorityEnum"
+                            }
+                        ],
+                        "default": "normal"
+                    }
+                },
+                "required": [
+                    "body",
+                    "subject"
                 ]
             },
             "CreatedCourse": {
@@ -15713,6 +15977,14 @@
                 "type": "string",
                 "description": "* `crew-lead` - crew-lead\n* `welder` - welder\n* `lineman` - lineman\n* `forklift-operator` - forklift-operator\n* `safety-lead` - safety-lead\n* `mechanic` - mechanic\n* `electrician` - electrician\n* `hazmat-tech` - hazmat-tech\n* `miner` - miner\n* `ironworker` - ironworker\n* `gear-works` - gear-works\n* `hazard-sign` - hazard-sign\n* `forklift` - forklift\n* `crane-hook` - crane-hook\n* `hard-hat` - hard-hat\n* `wrench-shield` - wrench-shield\n* `high-voltage` - high-voltage\n* `fire-extinguisher` - fire-extinguisher"
             },
+            "PriorityEnum": {
+                "enum": [
+                    "normal",
+                    "high"
+                ],
+                "type": "string",
+                "description": "* `normal` - Normal\n* `high` - It stops my work"
+            },
             "ProfileRequest": {
                 "type": "object",
                 "properties": {
@@ -16560,6 +16832,30 @@
                 ],
                 "type": "string",
                 "description": "* `confirmed` - Confirmed\n* `cancelled` - Cancelled"
+            },
+            "ReplyRequest": {
+                "type": "object",
+                "properties": {
+                    "body": {
+                        "type": "string",
+                        "default": "",
+                        "maxLength": 5000
+                    },
+                    "status": {
+                        "$ref": "#/components/schemas/ReplyStatusEnum"
+                    }
+                }
+            },
+            "ReplyStatusEnum": {
+                "enum": [
+                    "open",
+                    "in_progress",
+                    "waiting",
+                    "resolved",
+                    "closed"
+                ],
+                "type": "string",
+                "description": "* `open` - Open\n* `in_progress` - Working on it\n* `waiting` - Waiting on you\n* `resolved` - Resolved\n* `closed` - Closed"
             },
             "Requirement": {
                 "type": "object",

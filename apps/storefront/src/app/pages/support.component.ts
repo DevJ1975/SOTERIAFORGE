@@ -2,25 +2,26 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { OtisDock } from '../components/otis-dock.service';
 import { RevealDirective } from '../components/motion.directives';
-import { SupportFormComponent } from '../components/support-form.component';
 import { SeoService } from '../core/seo.service';
 import { SITE } from '../core/site-content';
 import { HELP_GROUPS, SUPPORT_EMAIL, SUPPORT_FAQ } from '../core/support-content';
 
-/** Support: quick routes, help topics for learners and admins, FAQ and a request form. */
+/** Help and FAQ: quick routes, help topics for learners and admins, and the FAQ.
+ * Support requests are tickets in the learner portal, so there is no request form here. */
 @Component({
   selector: 'sf-support',
   standalone: true,
-  imports: [RouterLink, RevealDirective, SupportFormComponent],
+  imports: [RouterLink, RevealDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="band band--dark support-hero">
       <img class="demo-page__bg" [src]="site + '/crew-huddle.webp'" alt="" aria-hidden="true" />
       <div class="site-wrap support-hero__inner" sfReveal>
-        <p class="eyebrow">Support</p>
+        <p class="eyebrow">Help and FAQ</p>
         <h1 class="section-title">How can we help?</h1>
         <p class="section-lede">
-          Answers for learners and training admins, and a real person when you need one.
+          Answers for learners and training admins. Need a person? Open a support ticket from your
+          company's Forge site.
         </p>
         <ul class="support-quick">
           <li>
@@ -36,9 +37,9 @@ import { HELP_GROUPS, SUPPORT_EMAIL, SUPPORT_FAQ } from '../core/support-content
             </button>
           </li>
           <li>
-            <a routerLink="/support" fragment="request" class="support-quick__card">
-              <strong>Send a request</strong>
-              <span>Our team replies within one business day.</span>
+            <a routerLink="/login" class="support-quick__card">
+              <strong>Open a support ticket</strong>
+              <span>Sign in, then choose Support in the menu.</span>
             </a>
           </li>
           <li>
@@ -92,30 +93,6 @@ import { HELP_GROUPS, SUPPORT_EMAIL, SUPPORT_FAQ } from '../core/support-content
         </div>
       </div>
     </section>
-
-    <section class="band band--dark" id="request">
-      <div class="site-wrap demo-split">
-        <div class="demo-split__pitch" sfReveal>
-          <p class="eyebrow">Contact support</p>
-          <h2 class="section-title">Still stuck? Tell us what happened.</h2>
-          <ol class="steps">
-            <li><strong>Send your request.</strong> Pick a topic and tell us what you saw.</li>
-            <li><strong>We get back to you.</strong> Within one business day, by email.</li>
-            <li>
-              <strong>Learners:</strong> for a PIN or password reset, your supervisor or training
-              admin is the fastest route.
-            </li>
-          </ol>
-          <p class="demo-split__student">
-            Prefer email? <a [href]="'mailto:' + email">{{ email }}</a>
-          </p>
-        </div>
-        <div class="demo-split__card" sfReveal="120">
-          <h2 class="demo-split__card-title">Support request</h2>
-          <sf-support-form />
-        </div>
-      </div>
-    </section>
   `,
 })
 export class SupportComponent {
@@ -127,9 +104,9 @@ export class SupportComponent {
 
   constructor() {
     inject(SeoService).setSeo({
-      title: 'Support — Soteria Forge',
+      title: 'Help and FAQ — Soteria Forge',
       description:
-        'Help for Soteria Forge learners and training admins: signing in, lessons, the app, reports, FAQ and a support request form.',
+        'Help for Soteria Forge learners and training admins: signing in, lessons, the app, reports and common questions.',
       path: '/support',
       type: 'website',
     });

@@ -49,6 +49,31 @@ export const appRoutes: Routes = [
       import('./pages/library-editor.component').then((m) => m.LibraryEditorComponent),
   },
   {
+    // Support tickets from learners (apps/support): inbox, how-to guide, one ticket.
+    path: 'support',
+    canActivate: [authGuard, superadminGuard],
+    data: {
+      showTenant: true,
+      lede: 'Every organization’s tickets. Replies show as Soteria Forge support.',
+    },
+    loadComponent: () =>
+      import('./pages/support/support-lib.pages').then((m) => m.SupportInboxComponent),
+  },
+  {
+    path: 'support/guide',
+    canActivate: [authGuard, superadminGuard],
+    data: { audience: 'staff', backLabel: 'Support tickets' },
+    loadComponent: () =>
+      import('./pages/support/support-lib.pages').then((m) => m.SupportGuideComponent),
+  },
+  {
+    path: 'support/:number',
+    canActivate: [authGuard, superadminGuard],
+    data: { backLabel: 'Support tickets' },
+    loadComponent: () =>
+      import('./pages/support/support-lib.pages').then((m) => m.SupportThreadComponent),
+  },
+  {
     path: 'audit',
     component: AuditLogComponent,
     canActivate: [authGuard, superadminGuard],

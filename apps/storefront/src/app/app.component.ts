@@ -43,7 +43,6 @@ import { OtisWidgetComponent } from './components/otis-widget.component';
           <a routerLink="/" fragment="services" (click)="closeMenu()">Services</a>
           <a routerLink="/" fragment="tour" (click)="closeMenu()">Tour</a>
           <a routerLink="/catalog" (click)="closeMenu()">Catalog</a>
-          <a routerLink="/support" (click)="closeMenu()">Support</a>
           <a routerLink="/contact" class="store-header__menu-only" (click)="closeMenu()"
             >Talk to us</a
           >
@@ -103,7 +102,7 @@ import { OtisWidgetComponent } from './components/otis-widget.component';
           <a routerLink="/" fragment="tour">Watch the tour</a>
           <a routerLink="/catalog">Course catalog</a>
           <a routerLink="/contact">Talk to us</a>
-          <a routerLink="/support">Support</a>
+          <a routerLink="/support">Help and FAQ</a>
           <a routerLink="/login">Student login</a>
         </nav>
       </div>
