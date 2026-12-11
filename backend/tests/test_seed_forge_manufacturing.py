@@ -170,3 +170,70 @@ def test_every_lesson_folder_loads(lakewood, folder, tmp_path, settings):
     assert "Missing" not in out and "Left out" not in out
     title = json.loads((folder / "course.json").read_text(encoding="utf-8"))["title"]
     assert Lesson.objects.filter(tenant=lakewood, module__course__title=title).exists()
+
+
+EXAM = DATA.parent / "final_exam"
+
+
+def test_the_final_exam_follows_the_blueprint():
+    data = json.loads((EXAM / "course.json").read_text(encoding="utf-8"))
+    questions = data["quiz"]["questions"]
+    parse_questions(questions)
+    assert data["quiz"]["passThreshold"] == 80
+    assert len(questions) == 50 == len({q["id"] for q in questions})
+    banks = {
+        q["id"]: (folder.name, q["objective"])
+        for folder in LESSON_DIRS
+        for q in json.loads((folder / "exam-bank.json").read_text(encoding="utf-8"))["items"]
+    }
+    # Every exam question comes from a lesson bank, with the objective recorded beside it.
+    assert [banks[q["id"]][1] for q in questions] == data["objectives"]
+    per_lesson = {}
+    for q in questions:
+        per_lesson[banks[q["id"]][0]] = per_lesson.get(banks[q["id"]][0], 0) + 1
+    mandatory = [f.name for f in LESSON_DIRS[:6]]
+    assert sum(per_lesson[name] for name in mandatory) == 30
+    assert len(per_lesson) == 14 and min(per_lesson.values()) >= 2
+    # The right answers are spread over a to d.
+    rights = [next(o["id"] for o in q["options"] if o.get("isCorrect")) for q in questions]
+    assert max(rights.count(letter) for letter in "abcd") <= 13
+
+
+def test_the_final_exam_is_current():
+    """final_exam/course.json is what build_final_exam.py makes from today's banks."""
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location(
+        "build_final_exam", DATA.parent / "build_final_exam.py"
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    assert module.build() == json.loads((EXAM / "course.json").read_text(encoding="utf-8"))
+
+
+@pytest.mark.skipif(sim.forge_sim is None, reason="forge_sim wheel not installed")
+def test_all_loads_every_lesson_and_the_final_exam(lakewood, tmp_path, settings):
+    settings.DEBUG = True
+    settings.STANDARDS_LOCAL_ROOT = str(tmp_path / "bucket")
+    out = StringIO()
+    call_command(
+        "seed_forge_manufacturing",
+        "--tenant",
+        lakewood.pk,
+        "--all",
+        "--player-url",
+        PLAYER,
+        stdout=out,
+    )
+    assert "Missing" not in out.getvalue() and "Left out" not in out.getvalue()
+    titles = set(
+        Course.objects.filter(tenant=lakewood, title__startswith="Forge Manufacturing").values_list(
+            "title", flat=True
+        )
+    )
+    assert len(titles) == 15 and "Forge Manufacturing · Final Exam" in titles
+    exam = Lesson.objects.get(
+        tenant=lakewood, module__course__title="Forge Manufacturing · Final Exam"
+    )
+    assert exam.content_type == "quiz" and len(exam.quiz.questions) == 50
+    assert exam.quiz.pass_threshold == 80
