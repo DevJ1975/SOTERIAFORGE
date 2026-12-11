@@ -82,6 +82,9 @@ import {
                   (dragstart)="drag($event, card)"
                   (click)="pick(card)"
                 >
+                  @if (imageFor(card); as src) {
+                    <img class="sb__img" [src]="src" alt="" />
+                  }
                   {{ card.label }}
                 </button>
               </li>
@@ -124,6 +127,9 @@ import {
                       (dragstart)="drag($event, card)"
                       (click)="pick(card)"
                     >
+                      @if (imageFor(card); as src) {
+                        <img class="sb__img" [src]="src" alt="" />
+                      }
                       {{ card.label }}
                       @if (done()) {
                         <span class="sb__mark">{{ isRight(card.id) ? '✓' : '✗' }}</span>
@@ -156,6 +162,18 @@ import {
   `,
   styles: [
     `
+      /* A picture card: the photo on top, its label underneath (the label is the
+         accessible name, so the picture itself is decorative). */
+      .sb__img {
+        display: block;
+        width: 100%;
+        max-width: 11rem;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        border-radius: 6px;
+        margin: 0 auto 0.375rem;
+        pointer-events: none;
+      }
       .sb__title {
         margin: 0 0 0.25rem;
         font-size: 1.125rem;
@@ -318,6 +336,8 @@ export class SortBoardComponent implements OnInit {
   readonly config = input.required<SortBucketsConfig>();
   /** Grades the placements; the default grades in the browser (previews). */
   readonly grader = input<ActivityGrader | null>(null);
+  /** Card id -> picture URL, for cards whose `imageUrl` is an `asset:` ref the host resolved. */
+  readonly cardImages = input<Readonly<Record<string, string>>>({});
   readonly completed = output<GameResult>();
 
   private readonly sfx = inject(SfxService);
@@ -360,6 +380,14 @@ export class SortBoardComponent implements OnInit {
   protected cardsIn(bucketId: string): CardAsset[] {
     const p = this.placement();
     return this.config().cards.filter((c) => (p.get(c.id) ?? '') === bucketId);
+  }
+
+  /** The card's picture: a resolved asset, or an image URL the config carries directly. */
+  protected imageFor(card: { id: string; imageUrl?: string }): string | null {
+    const resolved = this.cardImages()[card.id];
+    if (resolved) return resolved;
+    const url = card.imageUrl ?? '';
+    return /^(https:\/\/|data:image\/)/.test(url) ? url : null;
   }
 
   protected bucketLabel(label: string): string {

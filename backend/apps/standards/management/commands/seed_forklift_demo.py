@@ -60,7 +60,13 @@ from apps.games import sim
 from apps.games.models import Game
 from apps.games.validation import card_game_errors
 from apps.learning.models import Course, Lesson, Module, PublishStatus
-from apps.library.packs import review_approved
+from apps.library.packs import (
+    ImportReport,
+    PackError,
+    _import_lesson,
+    compile_pack,
+    review_approved,
+)
 from apps.standards import storage
 from apps.standards.models import Scenario
 from apps.tenants import rls
@@ -131,9 +137,48 @@ def load_scenarios(source: Path, course: dict) -> dict[str, dict]:
     return out
 
 
-def store_asset(tenant: Tenant, path: Path) -> Asset:
+def compile_procedures(course: dict) -> dict[str, list]:
+    """Each `procedure` lesson's pack-format spec compiled with the content-pack compiler
+    (apps.library.packs), by lesson title: the simulator run for the Unity player and its
+    text version, checked against forge-sim. Raises CommandError on the first problem."""
+    out = {}
+    for module in course["modules"]:
+        for spec in module["lessons"]:
+            if spec["type"] != "procedure":
+                continue
+            lesson = dict(spec["procedure"], kind="procedure")
+            pack = {
+                "format": 1,
+                "pack": course.get("pack", SEED_PACK),
+                "version": str(course.get("version", "0")),
+                "title": course["title"],
+                "category": course.get("category", "general-industry"),
+                "review": course.get("review") or {"status": "draft"},
+                "courses": [
+                    {
+                        "slug": "seed",
+                        "title": course["title"],
+                        "description": course.get("description", ""),
+                        "modules": [
+                            {"slug": "seed", "title": module["title"], "lessons": [lesson]}
+                        ],
+                    }
+                ],
+            }
+            try:
+                out[spec["title"]] = list(compile_pack(pack).lessons())
+            except PackError as err:
+                raise CommandError(f"'{spec['title']}': {err.detail}") from err
+            except sim.SimUnavailable as err:
+                raise CommandError(
+                    "forge_sim isn't installed here, so the procedure lessons can't be checked."
+                ) from err
+    return out
+
+
+def store_asset(tenant: Tenant, path: Path, prefix: str = ASSET_PREFIX) -> Asset:
     """The tenant asset for a media file: reused when already stored at this size."""
-    filename = ASSET_PREFIX + path.name
+    filename = prefix + path.name
     size = path.stat().st_size
     existing = Asset.objects.filter(tenant=tenant, filename=filename, size=size).first()
     if existing:
@@ -247,13 +292,21 @@ class Command(BaseCommand):
         parser.add_argument(
             "--source", default=str(DATA), help="Folder with course.json and media/"
         )
+        parser.add_argument(
+            "--player-url",
+            default="",
+            help="The Forge player's WebGL build index.html (the one content packs use), for "
+            "`procedure` lessons. Without it they load as their text version only.",
+        )
         parser.add_argument("--publish", action="store_true", help="Publish the course")
 
-    def handle(self, *args, tenant, au_url, source, publish, **options):
+    def handle(self, *args, tenant, au_url, source, publish, player_url="", **options):
         root = Path(source)
         course_data = load_course(root)
-        if au_url and ("?" in au_url or not au_url.startswith(("https://", "http://"))):
-            raise CommandError("--au-url must be an absolute URL with no query string.")
+        for name, url in (("--au-url", au_url), ("--player-url", player_url)):
+            if url and ("?" in url or not url.startswith(("https://", "http://"))):
+                raise CommandError(f"{name} must be an absolute URL with no query string.")
+        prefix = course_data.get("assetPrefix", ASSET_PREFIX)
         try:
             rules.format_version()
         except APIException as err:
@@ -266,6 +319,7 @@ class Command(BaseCommand):
         except (MalformedQuiz, KeyError) as err:
             raise CommandError(f"The demo quiz is malformed: {err}") from err
         scenarios = load_scenarios(root, course_data) if au_url else {}
+        procedures = compile_procedures(course_data)
         ranked = review_approved(course_data.get("review"))
 
         media = root / "media"
@@ -305,20 +359,20 @@ class Command(BaseCommand):
                 raise CommandError(f"No tenant with id '{tenant}'.") from err
             try:
                 pictures = {
-                    key: store_asset(tenant_obj, path).ref
+                    key: store_asset(tenant_obj, path, prefix).ref
                     for key, path in picture_files.items()
                     if path
                 }
                 clips = {
-                    slide_id: store_asset(tenant_obj, path)
+                    slide_id: store_asset(tenant_obj, path, prefix)
                     for slide_id, path in clip_files.items()
                     if path
                 }
                 videos = {
-                    slide_id: store_asset(tenant_obj, path)
+                    slide_id: store_asset(tenant_obj, path, prefix)
                     for slide_id, path in video_files.items()
                 }
-                card = store_asset(tenant_obj, card_file).ref if card_file else ""
+                card = store_asset(tenant_obj, card_file, prefix).ref if card_file else ""
             except storage.StorageUnavailable as err:
                 raise CommandError(f"Asset storage is unavailable: {err.detail}") from err
 
@@ -341,12 +395,25 @@ class Command(BaseCommand):
                         games[key] = None
                         continue
                     config["imageUrl"] = ref
+                # Picture cards (a sort board of photos): a card whose picture is missing
+                # keeps its label and loses the picture.
+                for face in config.get("cards", []):
+                    image = face.get("imageUrl", "")
+                    if image.startswith(PICTURE_REF):
+                        ref = pictures.get(image.removeprefix(PICTURE_REF))
+                        if ref:
+                            face["imageUrl"] = ref
+                        else:
+                            face.pop("imageUrl")
                 errors = card_game_errors(config)
                 if errors:
                     raise CommandError(f"Activity '{spec['title']}' is invalid: {errors[0]}")
                 game, _ = Game.objects.get_or_create(tenant=tenant_obj, title=spec["title"])
                 game.config = config
                 game.asset_refs = [config["imageUrl"]] if config.get("imageUrl") else []
+                game.asset_refs += [
+                    c["imageUrl"] for c in config.get("cards", []) if c.get("imageUrl")
+                ]
                 game.save()
                 games[key] = game
 
@@ -370,8 +437,33 @@ class Command(BaseCommand):
                 )
                 module.order = module_order
                 module.save()
-                for order, spec in enumerate(module_data["lessons"], start=1):
+                order = 0
+                for spec in module_data["lessons"]:
+                    order += 1
                     kind = spec["type"]
+                    if kind == "procedure":
+                        for compiled in procedures[spec["title"]]:
+                            if compiled.scenario is not None and not player_url:
+                                counts["skipped"].append(
+                                    f"{compiled.title} (no --player-url; its text version is in)"
+                                )
+                                continue
+                            _import_lesson(
+                                compiled,
+                                module=module,
+                                tenant=tenant_obj,
+                                au_url=player_url,
+                                actor=None,
+                                report=ImportReport(SEED_PACK, "", False, publish, ranked),
+                                scenario_model=Scenario,
+                            )
+                            Lesson.objects.filter(
+                                tenant=tenant_obj, module=module, content_key=compiled.key
+                            ).update(order=order)
+                            order += 1
+                            counts["lessons"] += 1
+                        order -= 1
+                        continue
                     if kind == "unity" and not au_url:
                         counts["skipped"].append(f"{spec['title']} (no --au-url)")
                         continue

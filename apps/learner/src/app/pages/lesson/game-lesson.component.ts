@@ -14,6 +14,7 @@ import {
   type ActivityGrader,
   type ActivityResponses,
   type CardGameConfig,
+  type SortBucketsConfig,
   type GameResult,
 } from '@assurance/games';
 import { LearningApi, apiErrorMessage, type ApiCompletion } from '@assurance/lms-core';
@@ -38,6 +39,7 @@ const ASSET_REF = /^asset:([0-9a-f-]{36})$/i;
         <assurance-game-player
           [config]="c"
           [imageUrl]="imageUrl()"
+          [cardImages]="cardImages()"
           [grader]="grader"
           (completed)="finish($event)"
         />
@@ -97,6 +99,8 @@ export class GameLessonComponent {
 
   protected readonly config = signal<CardGameConfig | null>(null);
   protected readonly imageUrl = signal<string | null>(null);
+  /** Picture cards on a sort board: card id -> resolved picture URL. */
+  protected readonly cardImages = signal<Record<string, string>>({});
   protected readonly error = signal<string | null>(null);
   protected readonly result = signal<GameResult | null>(null);
   protected readonly saveError = signal<string | null>(null);
@@ -125,6 +129,7 @@ export class GameLessonComponent {
   private async load(gameId: string): Promise<void> {
     this.config.set(null);
     this.imageUrl.set(null);
+    this.cardImages.set({});
     this.error.set(null);
     this.result.set(null);
     this.saveError.set(null);
@@ -147,6 +152,7 @@ export class GameLessonComponent {
         if (asset) this.imageUrl.set((await this.api.assetUrl(asset[1])).url);
       }
       this.config.set(config);
+      if (config.kind === 'sort_buckets') void this.loadCardPictures(gameId, config);
     } catch (e) {
       this.error.set(
         e instanceof HttpErrorResponse && e.status === 404
@@ -154,6 +160,24 @@ export class GameLessonComponent {
           : 'Could not load the activity. Please try again.',
       );
     }
+  }
+
+  /** Picture cards: the board shows at once with labels, and each picture fills in as
+   * its signed URL arrives. A picture that won't load leaves its card with the label. */
+  private async loadCardPictures(gameId: string, config: SortBucketsConfig): Promise<void> {
+    const pictures = await Promise.all(
+      config.cards.map(async (card) => {
+        const asset = ASSET_REF.exec(card.imageUrl ?? '');
+        if (!asset) return null;
+        try {
+          return [card.id, (await this.api.assetUrl(asset[1])).url] as const;
+        } catch {
+          return null;
+        }
+      }),
+    );
+    if (gameId !== this.gameId()) return;
+    this.cardImages.set(Object.fromEntries(pictures.filter((p) => p !== null)));
   }
 
   protected finish(result: GameResult): void {
