@@ -49,6 +49,7 @@ Never edit `games/*.game.json` or `games/manifest.json`; `build_games.py` regene
    ```
 
    Errors fail the command. Text still in English is listed (`--strict` fails on it).
+
 4. Native safety professional review, then back-translation of every warning, procedure step
    and exam answer. Record the reviewer in the file's `review` block (`status`, `reviewer`,
    `credential`, `reviewedOn`).
@@ -61,6 +62,7 @@ Never edit `games/*.game.json` or `games/manifest.json`; `build_games.py` regene
    ```
 
    Only lessons with an `i18n/es-MX/course.json` load; the rest are listed.
+
 7. Pilot with 5 workers who read that language, fix what they misread, then publish.
 
 ## Style for Mexican Spanish
