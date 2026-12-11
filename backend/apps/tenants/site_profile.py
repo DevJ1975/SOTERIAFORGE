@@ -52,20 +52,25 @@ MAX_LENGTH = 200
 TOKEN = re.compile(r"\{\{\s*site\.([a-z_]+)\s*\}\}")
 
 
-def clean(values: dict) -> dict[str, str]:
-    """Known slots only, trimmed; a blank value removes the slot."""
-    out = {}
+def problems(values: dict) -> list[str]:
+    """What is wrong with `values`, in words a tenant admin can act on (empty when fine)."""
+    found = []
     for key, value in values.items():
         if key not in SLOTS:
-            raise ValueError(f"Unknown site profile field '{key}'.")
-        if not isinstance(value, str):
-            raise ValueError(f"'{key}' must be text.")
-        value = " ".join(value.split())
-        if len(value) > MAX_LENGTH:
-            raise ValueError(f"'{key}' is longer than {MAX_LENGTH} characters.")
-        if value:
-            out[key] = value
-    return out
+            found.append(f"Unknown site profile field '{key}'.")
+        elif not isinstance(value, str):
+            found.append(f"'{key}' must be text.")
+        elif len(" ".join(value.split())) > MAX_LENGTH:
+            found.append(f"'{key}' is longer than {MAX_LENGTH} characters.")
+    return found
+
+
+def clean(values: dict) -> dict[str, str]:
+    """Known slots only, trimmed; a blank value removes the slot. Raises on `problems()`."""
+    if found := problems(values):
+        raise ValueError(found[0])
+    tidy = {key: " ".join(value.split()) for key, value in values.items()}
+    return {key: value for key, value in tidy.items() if value}
 
 
 def value(profile: dict | None, key: str) -> str:

@@ -186,10 +186,9 @@ class TenantSiteProfileView(APIView):
         self._check(request, tenant_id, (Role.TENANT_ADMIN,))
         body = SiteProfileUpdateSerializer(data=request.data)
         body.is_valid(raise_exception=True)
-        try:
-            values = site_profile.clean(body.validated_data["values"])
-        except ValueError as err:
-            raise ValidationError({"values": [str(err)]}) from err
+        if found := site_profile.problems(body.validated_data["values"]):
+            raise ValidationError({"values": found})
+        values = site_profile.clean(body.validated_data["values"])
         with transaction.atomic():
             tenant = get_object_or_404(Tenant.objects.select_for_update(), pk=tenant_id)
             tenant.site_profile = values
