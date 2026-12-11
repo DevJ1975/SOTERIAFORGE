@@ -277,4 +277,42 @@ describe('AuthService in the iPhone / iPad app', () => {
     expect(calls.filter((c) => c.path === '/api/auth/email/choose')[1].body['ticket']).toBe('t-1');
     expect(auth.isAuthenticated()).toBe(true);
   });
+
+  it('changes the password and keeps the new refresh token in the Keychain', async () => {
+    replies = {
+      '/api/auth/email/verify': { body: { access: 'tok-1', expiresIn: 900, refresh: 'r-1' } },
+      '/api/me': { body: ME },
+      '/api/auth/password': { body: { access: 'tok-2', expiresIn: 900, refresh: 'r-2' } },
+    };
+    const { auth } = setup();
+    await auth.ready();
+    await auth.verifyEmailCode('ada@acme.com', '123456');
+
+    await auth.changePassword('old secret', 'a new passphrase');
+
+    const change = calls.find((c) => c.path === '/api/auth/password')!;
+    expect(change.body).toEqual({
+      current: 'old secret',
+      password: 'a new passphrase',
+      client: 'mobile',
+    });
+    expect(change.headers['Authorization']).toBe('Bearer tok-1');
+    expect(stored).toBe('r-2');
+  });
+
+  it("passes on the API's reason when a new password is refused", async () => {
+    replies = {
+      '/api/auth/email/verify': { body: { access: 'tok-1', expiresIn: 900, refresh: 'r-1' } },
+      '/api/me': { body: ME },
+      '/api/auth/password': { status: 400, body: { password: ['This password is too common.'] } },
+    };
+    const { auth } = setup();
+    await auth.ready();
+    await auth.verifyEmailCode('ada@acme.com', '123456');
+    await expect(auth.changePassword('old', 'password123')).rejects.toMatchObject({
+      status: 400,
+      message: 'This password is too common.',
+    });
+    expect(stored).toBe('r-1');
+  });
 });

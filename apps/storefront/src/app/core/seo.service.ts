@@ -18,7 +18,17 @@ export interface SeoOptions {
   type?: string;
   /** Absolute or root-relative image URL for OG/Twitter cards. */
   image?: string;
+  /** Alt text for the share image. */
+  imageAlt?: string;
+  /**
+   * Page-specific schema.org data (one object or several), written as JSON-LD next to
+   * the site-wide Organization and WebSite data. Omit to clear the previous page's.
+   */
+  jsonLd?: object | readonly object[];
 }
+
+const DEFAULT_IMAGE = '/assets/site/og-image.jpg';
+const DEFAULT_IMAGE_ALT = 'A Soteria Forge crew training in a warehouse';
 
 /**
  * Centralises head-tag management for the public storefront so every page sets
@@ -36,11 +46,16 @@ export class SeoService {
   private readonly env = inject(STOREFRONT_ENV);
   private readonly doc = inject(DOCUMENT);
 
-  /** `https://<rootDomain>` with no trailing slash (falls back to the prod host). */
-  private get origin(): string {
-    const domain = (this.env.rootDomain ?? '').trim() || 'soteriaforge.com';
-    // rootDomain is a bare host (no scheme); always serve canonical over https.
-    return `https://${domain.replace(/^https?:\/\//, '').replace(/\/+$/, '')}`;
+  /**
+   * `https://www.<rootDomain>` with no trailing slash. The public site lives on www (the
+   * bare domain redirects there), so canonical URLs, og:url and the sitemap all use www.
+   */
+  get origin(): string {
+    const domain = ((this.env.rootDomain ?? '').trim() || 'soteriaforge.online')
+      .replace(/^https?:\/\//, '')
+      .replace(/\/+$/, '')
+      .replace(/^www\./, '');
+    return `https://www.${domain}`;
   }
 
   /** Build an absolute URL from a root-relative path. */
@@ -58,9 +73,8 @@ export class SeoService {
     const { title, description } = options;
     const type = options.type ?? 'website';
     const url = this.absolute(options.path ?? '/');
-    const image = options.image
-      ? this.absolute(options.image)
-      : this.absolute('/assets/og-default.png');
+    const image = this.absolute(options.image ?? DEFAULT_IMAGE);
+    const imageAlt = options.imageAlt ?? DEFAULT_IMAGE_ALT;
 
     this.title.setTitle(title);
     this.meta.updateTag({ name: 'description', content: description });
@@ -71,15 +85,86 @@ export class SeoService {
     this.meta.updateTag({ property: 'og:type', content: type });
     this.meta.updateTag({ property: 'og:url', content: url });
     this.meta.updateTag({ property: 'og:image', content: image });
+    this.meta.updateTag({ property: 'og:image:alt', content: imageAlt });
     this.meta.updateTag({ property: 'og:site_name', content: 'Soteria Forge' });
+    this.meta.updateTag({ property: 'og:locale', content: 'en_US' });
+    this.meta.updateTag({
+      name: 'robots',
+      content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+    });
 
     // Twitter card
     this.meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
     this.meta.updateTag({ name: 'twitter:title', content: title });
     this.meta.updateTag({ name: 'twitter:description', content: description });
     this.meta.updateTag({ name: 'twitter:image', content: image });
+    this.meta.updateTag({ name: 'twitter:image:alt', content: imageAlt });
 
     this.setCanonical(url);
+    this.setJsonLd('site', this.siteGraph());
+    this.setJsonLd('page', options.jsonLd ?? null);
+  }
+
+  /** Site-wide schema.org data: the organization and the website. */
+  private siteGraph(): object {
+    const o = this.origin;
+    return {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Organization',
+          '@id': `${o}/#organization`,
+          name: 'Soteria Forge',
+          url: `${o}/`,
+          logo: `${o}/assets/forge/logo/forge-shield.svg`,
+          parentOrganization: { '@type': 'Organization', name: 'Trainovation Technologies, LLC' },
+          contactPoint: [
+            {
+              '@type': 'ContactPoint',
+              contactType: 'sales',
+              email: this.env.contactEmail,
+              availableLanguage: 'English',
+            },
+            {
+              '@type': 'ContactPoint',
+              contactType: 'customer support',
+              url: `${o}/support`,
+              availableLanguage: 'English',
+            },
+          ],
+        },
+        {
+          '@type': 'WebSite',
+          '@id': `${o}/#website`,
+          name: 'Soteria Forge',
+          url: `${o}/`,
+          publisher: { '@id': `${o}/#organization` },
+          inLanguage: 'en-US',
+        },
+      ],
+    };
+  }
+
+  /**
+   * Write (or remove, with `null`) one `<script type="application/ld+json">` in the head.
+   * Like the canonical link, this runs on the server too, so crawlers get it in the HTML.
+   */
+  private setJsonLd(key: string, data: object | readonly object[] | null): void {
+    const head = this.doc.head;
+    if (!head) return;
+    let el = head.querySelector(`script[data-sf-ld='${key}']`);
+    if (!data) {
+      el?.remove();
+      return;
+    }
+    if (!el) {
+      el = this.doc.createElement('script');
+      el.setAttribute('type', 'application/ld+json');
+      el.setAttribute('data-sf-ld', key);
+      head.appendChild(el);
+    }
+    // "<" is escaped so the JSON can never close the script tag.
+    el.textContent = JSON.stringify(data).replace(/</g, '\\u003c');
   }
 
   /**

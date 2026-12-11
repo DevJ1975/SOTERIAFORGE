@@ -1,7 +1,12 @@
-"""Emails for password reset and invites."""
+"""Emails for password reset, invites and email sign-in codes.
+
+They go through apps.mailer (queued, retried, in the tenant's branding) as urgent
+mail, so they still go out when the hourly sending limit is nearly used up.
+"""
 
 from django.conf import settings
-from django.core.mail import send_mail
+
+from apps.mailer import content, outbox
 
 from .models import Member, OneTimeToken
 
@@ -26,50 +31,21 @@ def send_link_email(member: Member, purpose: str, raw_token: str) -> None:
     invite = purpose == OneTimeToken.Purpose.INVITE
     path = "accept-invite" if invite else "reset-password"
     link = f"{_base_url(member)}/{path}?token={raw_token}"
-    name = member.label
     if invite:
-        subject = "You're invited to Soteria Forge"
-        lead = "You've been invited to Soteria Forge. Set your password to get started."
+        org = member.tenant.name if member.tenant else ""
+        message, kind = content.invite(member.label, org, link), "invite"
     else:
-        subject = "Reset your Soteria Forge password"
-        lead = "Someone asked to reset the password for your Soteria Forge account."
-    body = (
-        f"Hi {name},\n\n{lead}\n\n{link}\n\n"
-        "This link works once and expires soon. If you didn't expect this email, "
-        "you can ignore it and your password will stay the same.\n"
-    )
-    send_mail(subject, body, settings.DEFAULT_FROM_EMAIL, [member.email], fail_silently=False)
+        message, kind = content.password_reset(member.label, link), "password_reset"
+    outbox.send(kind, member.email, message, tenant=member.tenant, member=member, urgent=True)
 
 
-def send_sign_in_code_email(email: str, code: str, minutes: int) -> None:
+def send_sign_in_code_email(email: str, code: str, minutes: int, tenant=None) -> None:
     """The 6-digit code for signing in to the mobile app with a work email."""
-    body = (
-        f"Your Soteria Forge sign-in code is {code}\n\n"
-        f"Type it in the app to sign in. It works once and expires in {minutes} minutes.\n\n"
-        "If you didn't ask for this, you can ignore this email. Nobody can sign in "
-        "without the code.\n"
-    )
-    send_mail(
-        f"{code} is your Soteria Forge sign-in code",
-        body,
-        settings.DEFAULT_FROM_EMAIL,
-        [email],
-        fail_silently=False,
+    outbox.send(
+        "sign_in_code", email, content.sign_in_code(code, minutes), tenant=tenant, urgent=True
     )
 
 
 def send_use_password_email(email: str) -> None:
     """Sent instead of a code when the only accounts for an email are staff accounts."""
-    body = (
-        "Someone asked for a Soteria Forge sign-in code for this email.\n\n"
-        "Your account is a staff account, which signs in with your password (and "
-        "authenticator app) on the admin site, not with an emailed code.\n\n"
-        "If you didn't ask for this, you can ignore this email.\n"
-    )
-    send_mail(
-        "Sign in to Soteria Forge with your password",
-        body,
-        settings.DEFAULT_FROM_EMAIL,
-        [email],
-        fail_silently=False,
-    )
+    outbox.send("use_password", email, content.use_password(), urgent=True)

@@ -61,8 +61,8 @@ def verbs():
 def test_quiz_attempts_and_course_completion_reach_the_outbox(setup):
     url = f"/api/lessons/{setup.exam.pk}/attempts"
     assert as_("learner").post(url, {"responses": FAILING}, format="json").status_code == 200
-    assert verbs() == [("quiz-attempt", "failed")]
-    failed = Statement.objects.get().payload
+    assert verbs() == [("course-attempted", "attempted"), ("quiz-attempt", "failed")]
+    failed = Statement.objects.get(event_key__startswith="quiz-attempt").payload
     assert failed["result"]["success"] is False and failed["result"]["score"]["raw"] == 0
     assert failed["actor"]["account"]["name"] == str(setup.learner.pk)
     assert "learner@example.com" not in str(failed) and "Lee" not in str(failed)
@@ -72,6 +72,7 @@ def test_quiz_attempts_and_course_completion_reach_the_outbox(setup):
 
     assert as_("learner").post(url, {"responses": PASSING}, format="json").status_code == 200
     assert verbs() == [
+        ("course-attempted", "attempted"),
         ("lesson-completed", "completed"),
         ("quiz-attempt", "failed"),
         ("quiz-attempt", "passed"),
@@ -82,7 +83,7 @@ def test_quiz_attempts_and_course_completion_reach_the_outbox(setup):
     assert verbs().count(("course-completed", "completed")) == 1
     course = Statement.objects.get(event_key__startswith="course-completed").payload
     assert course["object"]["id"].endswith(f"/courses/{setup.course.pk}")
-    assert Statement.objects.count() == 6
+    assert Statement.objects.count() == 7
 
 
 def test_nothing_is_queued_while_recording_is_off(setup, settings):

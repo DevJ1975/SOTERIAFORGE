@@ -64,7 +64,20 @@
       "sessions": "Sessions"
     },
     "security": "Security",
-    "idleSignedOut": "You were signed out after 30 minutes without activity."
+    "idleSignedOut": "You were signed out after 30 minutes without activity.",
+    "door": {
+      "checking": "One moment…",
+      "notFound": "Page not found.",
+      "audited": "Private sign-in. Every attempt is recorded."
+    },
+    "changePassword": {
+      "title": "Password",
+      "current": "Current password",
+      "new": "New password",
+      "hint": "At least 8 characters. Your other devices are signed out when you change it.",
+      "submit": "Change password",
+      "done": "Password changed. Other devices are signed out."
+    }
   },
   "common": {
     "signIn": "Sign in",

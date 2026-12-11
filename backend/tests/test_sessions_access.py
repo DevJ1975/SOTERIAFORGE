@@ -80,6 +80,14 @@ def test_sign_out_everywhere(acme):
     assert AuditEntry.objects.filter(action="auth.sessions.revoked").exists()
 
 
+def test_sign_out_everywhere_from_the_app_returns_the_refresh_token(acme):
+    learner = make_member(acme, "ada")
+    api = client_for(issue_access(learner), tenant="acme")
+    assert "refresh" not in api.post("/api/auth/sessions/revoke").data
+    res = api.post("/api/auth/sessions/revoke", {"client": "mobile"}, format="json")
+    assert res.status_code == 200 and res.data["refresh"]
+
+
 def test_tenant_admin_reviews_their_staff(acme, lakewood):
     admin = make_member(acme, "boss", role=Role.TENANT_ADMIN)
     instructor = make_member(acme, "ivy", role=Role.INSTRUCTOR)

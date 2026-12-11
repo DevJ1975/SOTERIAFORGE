@@ -1,11 +1,22 @@
-import { type ApplicationConfig, isDevMode, provideZoneChangeDetection } from '@angular/core';
+import {
+  type ApplicationConfig,
+  Injector,
+  inject,
+  isDevMode,
+  provideZoneChangeDetection,
+} from '@angular/core';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { provideServiceWorker } from '@angular/service-worker';
 import { providePrimeNG } from 'primeng/config';
 import { definePreset } from '@primeng/themes';
 import Aura from '@primeng/themes/aura';
-import { ASSURANCE_ENV, forgeApiInterceptor, provideForgeApi } from '@assurance/auth';
+import {
+  ASSURANCE_ENV,
+  SIGN_OUT_CLEANUP,
+  forgeApiInterceptor,
+  provideForgeApi,
+} from '@assurance/auth';
 import { AUTH_BRAND_LOGO } from '@assurance/auth-ui';
 import {
   FORGE_PRIMENG_OPTIONS,
@@ -19,6 +30,8 @@ import { provideTenantTheme } from '@assurance/tenant';
 import { environment } from '../environments/environment';
 import { appRoutes } from './app.routes';
 import { provideNativeApp } from './native/native-app';
+import { OfflineSnapshots, offlineApiInterceptor } from './offline/offline-api.interceptor';
+import { OfflineCourses } from './offline/offline-courses.service';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -32,8 +45,22 @@ export const appConfig: ApplicationConfig = {
           : null,
       ),
     ),
-    // Forge API (Django): the interceptor adds the access token + tenant.
-    provideHttpClient(withFetch(), withInterceptors([forgeApiInterceptor])),
+    // Forge API (Django): the interceptor adds the access token + tenant. The offline one
+    // goes first: saved course files and pages answer when the API can't be reached.
+    provideHttpClient(withFetch(), withInterceptors([offlineApiInterceptor, forgeApiInterceptor])),
+    // Sign-out on a shared device: drop this learner's saved pages (course files stay).
+    {
+      provide: SIGN_OUT_CLEANUP,
+      useFactory: () => {
+        const injector = inject(Injector);
+        return [
+          async () => {
+            injector.get(OfflineCourses).forgetUser();
+            await injector.get(OfflineSnapshots).clear();
+          },
+        ];
+      },
+    },
     provideForgeApi(),
     provideForgeTransloco(),
     provideAnimationsAsync(),

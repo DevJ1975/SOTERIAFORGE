@@ -41,7 +41,10 @@ import { OtisWidgetComponent } from './components/otis-widget.component';
           <a routerLink="/" fragment="immersive-live" (click)="closeMenu()">Live classes</a>
           <a routerLink="/" fragment="prove-it" (click)="closeMenu()">Compliance</a>
           <a routerLink="/" fragment="services" (click)="closeMenu()">Services</a>
-          <a routerLink="/" fragment="tour" (click)="closeMenu()">Tour</a>
+          <a routerLink="/" fragment="coming-next" (click)="closeMenu()">What's next</a>
+          <a routerLink="/" fragment="tour" class="store-header__menu-only" (click)="closeMenu()"
+            >Tour</a
+          >
           <a routerLink="/catalog" (click)="closeMenu()">Catalog</a>
           <a routerLink="/contact" class="store-header__menu-only" (click)="closeMenu()"
             >Talk to us</a
@@ -95,6 +98,7 @@ import { OtisWidgetComponent } from './components/otis-widget.component';
           <a routerLink="/" fragment="prove-it">Training matrix and reports</a>
           <a routerLink="/" fragment="mobile">iPhone and iPad app</a>
           <a routerLink="/" fragment="security">Security</a>
+          <a routerLink="/" fragment="coming-next">Coming next</a>
         </nav>
         <nav aria-label="Get started" class="store-footer__col">
           <h2>Get started</h2>

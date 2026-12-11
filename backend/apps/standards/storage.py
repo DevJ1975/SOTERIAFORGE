@@ -162,6 +162,18 @@ def put_stream(key: str, stream, content_type: str) -> None:
         raise StorageUnavailable() from error
 
 
+def open_stream(key: str):
+    """A binary file-like object for one stored object, read in chunks (close it after)."""
+    root = local_root()
+    try:
+        if root:
+            return _within(root, key).open("rb")
+        return client().get_object(Bucket=settings.STANDARDS_S3_BUCKET, Key=key)["Body"]
+    except (OSError, BotoCoreError, ClientError) as error:
+        logger.error("Object stream failed: %s", type(error).__name__)
+        raise StorageUnavailable() from error
+
+
 def delete(key: str) -> None:
     """Remove one stored object (missing objects are fine)."""
     root = local_root()

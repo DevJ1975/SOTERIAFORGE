@@ -67,6 +67,11 @@ def as_(uid):
     return client_for(sign_in(uid))
 
 
+def outbox():
+    """Queued statements other than the course's `attempted` (its first activity)."""
+    return Statement.objects.exclude(event_key__startswith="course-attempted")
+
+
 def upload():
     return as_("teacher").post(
         "/api/standards/packages",
@@ -122,7 +127,7 @@ def test_import_attach_launch_resume_complete_and_idempotent_outbox(setup):
     assert commit(launch_id).status_code == 200
     progress = LessonProgress.objects.get(lesson=lesson)
     assert progress.completed_at is None
-    assert Statement.objects.count() == 0
+    assert outbox().count() == 0
     second = launch(lesson).data["id"]
     assert commit(launch_id, "completed", 2).status_code == 403
     assert Launch.objects.get(pk=second).runtime["cmi"]["suspend_data"] == "page=2"
@@ -135,8 +140,8 @@ def test_import_attach_launch_resume_complete_and_idempotent_outbox(setup):
     assert commit(second, "completed", 2, 80).data["completion"]["firstCompletion"] is False
     progress.refresh_from_db()
     assert progress.score == 80
-    assert Statement.objects.count() == 1
-    statement = Statement.objects.get()
+    assert outbox().count() == 1
+    statement = outbox().get()
     assert statement.payload["id"] == str(statement.pk)
     assert "learner@" not in str(statement.payload)
     assert statement.payload["result"]["score"]["scaled"] == 0.8
@@ -174,13 +179,13 @@ def test_access_and_legacy_completion_bypass_rejected(setup, acme):
     assert as_("learner").get("/api/standards/packages").status_code == 403
     assert as_("learner").get("/api/standards/deliveries").status_code == 403
     as_("learner").post(f"/api/lessons/{setup.video.pk}/complete")
-    assert Statement.objects.count() == 1
+    assert outbox().count() == 1
     rls.set_bypass(False)
     rls.set_tenant("acme")
     assert not Package.objects.exists()
     assert not Binding.objects.exists()
     assert not Launch.objects.exists()
-    assert not Statement.objects.exists()
+    assert not outbox().exists()
 
 
 def test_feature_flag_and_origin_guards(setup, settings):
@@ -204,7 +209,7 @@ def test_exit_status_does_not_complete(setup, status):
     response = commit(launch(lesson).data["id"], status)
     assert response.status_code == 200, response.data
     assert response.data["completion"] is None
-    assert not Statement.objects.exists()
+    assert not outbox().exists()
 
 
 @pytest.mark.parametrize("status", ["passed", "completed"])
@@ -230,7 +235,7 @@ def test_invalid_scores_cannot_write_progress(setup, score):
     response = commit(launch(lesson).data["id"], "completed", score=score)
     assert response.status_code == 400
     assert not LessonProgress.objects.filter(lesson=lesson).exists()
-    assert not Statement.objects.exists()
+    assert not outbox().exists()
 
 
 def test_content_routes_are_isolated_and_revocable(setup, settings):
@@ -318,9 +323,9 @@ def test_import_failure_is_visible(setup):
 def test_native_completion_is_transactional_and_deduplicated(setup):
     response = as_("learner").post(f"/api/lessons/{setup.video.pk}/complete")
     assert response.status_code == 200
-    assert Statement.objects.count() == 1
+    assert outbox().count() == 1
     as_("learner").post(f"/api/lessons/{setup.video.pk}/complete")
-    assert Statement.objects.count() == 1
+    assert outbox().count() == 1
 
 
 def test_outbox_rolls_back_with_failed_progress_transaction(setup, monkeypatch):
@@ -336,6 +341,7 @@ def test_outbox_rolls_back_with_failed_progress_transaction(setup, monkeypatch):
 
 def test_lrs_delivery_ids_and_retries_are_stable(setup, settings, monkeypatch):
     as_("learner").post(f"/api/lessons/{setup.video.pk}/complete")
+    Statement.objects.filter(event_key__startswith="course-attempted").delete()
     statement = Statement.objects.get()
     settings.XAPI_LRS_ENDPOINT = "https://lrs.example.test/xapi"
     settings.XAPI_LRS_AUTH = "Basic test-only"
@@ -439,6 +445,7 @@ def test_amazon_s3_uses_role_credentials_and_the_bucket_region(settings, monkeyp
 @pytest.mark.parametrize("status", [301, 400, 409, 429, 500])
 def test_non_success_lrs_responses_remain_pending(setup, settings, monkeypatch, status):
     as_("learner").post(f"/api/lessons/{setup.video.pk}/complete")
+    Statement.objects.filter(event_key__startswith="course-attempted").delete()
     settings.XAPI_LRS_ENDPOINT = "https://lrs.example.test/xapi"
     settings.XAPI_LRS_AUTH = "Basic test-only"
     response = Mock(status_code=status)

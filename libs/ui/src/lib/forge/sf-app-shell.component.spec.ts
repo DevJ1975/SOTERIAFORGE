@@ -9,6 +9,7 @@ import {
   type SfShellVariant,
   initialsOf,
 } from './sf-app-shell.component';
+import { SfAvatarFx } from './sf-avatar-fx.service';
 
 expect.extend(toHaveNoViolations);
 
@@ -22,6 +23,7 @@ class PageComponent {}
     <sf-app-shell
       [crumbs]="crumbs()"
       [userName]="userName()"
+      [avatarSrc]="avatarSrc()"
       [streakDays]="streak()"
       [variant]="variant()"
       [bare]="bare()"
@@ -38,6 +40,7 @@ class HostComponent {
     { label: 'AI Cyber Defender' },
   ]);
   readonly userName = signal('Marcus Walker');
+  readonly avatarSrc = signal<string | null>(null);
   readonly streak = signal<number | null>(22);
   readonly variant = signal<SfShellVariant>('light');
   readonly bare = signal(false);
@@ -122,6 +125,32 @@ describe('SfAppShellComponent', () => {
     expect(el.querySelector('.sf-shell__uname')?.textContent).toBe('Marcus Walker');
     expect(el.querySelector('.sf-shell__user .sf-avatar')?.textContent?.trim()).toBe('MW');
     expect(el.querySelector('.sf-shell__rail-avatar')?.textContent?.trim()).toBe('MW');
+  });
+
+  it('plays avatar reactions on the top-bar and rail avatars together', () => {
+    jest.useFakeTimers();
+    try {
+      const { fixture, el } = render();
+      const faces = () => Array.from(el.querySelectorAll('.sf-avfx'));
+      expect(faces()).toHaveLength(2);
+      expect(faces().every((f) => !f.hasAttribute('data-avfx'))).toBe(true);
+      TestBed.inject(SfAvatarFx).celebrate('level');
+      jest.advanceTimersByTime(20);
+      fixture.detectChanges();
+      expect(faces().map((f) => f.getAttribute('data-avfx'))).toEqual(['level', 'level']);
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
+  it('frames uploaded photos but not preset artwork', () => {
+    const { fixture, el } = render();
+    fixture.componentInstance.avatarSrc.set('assets/avatars/live/welder.svg');
+    fixture.detectChanges();
+    expect(el.querySelector('.sf-avfx--photo')).toBeNull();
+    fixture.componentInstance.avatarSrc.set('https://media.example/p.jpg');
+    fixture.detectChanges();
+    expect(el.querySelectorAll('.sf-avfx--photo')).toHaveLength(2);
   });
 
   it('emits trimmed search queries and ignores blanks', () => {

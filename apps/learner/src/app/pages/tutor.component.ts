@@ -29,16 +29,21 @@ import { TutorChatComponent } from '@assurance/ai-tutor';
     `
       .tutor-page {
         max-width: 60rem;
-        margin: 2rem auto;
-        padding: 0 1rem;
+        margin: 0 auto;
         display: flex;
         flex-direction: column;
         /* dvh tracks the dynamic viewport so iOS browser chrome / the keyboard
-           doesn't clip the chat (MO-03). */
-        height: calc(100dvh - 6rem);
+           doesn't clip the chat (MO-03). Take off the top bar, the phone tab bar and the
+           shell's padding so the question box is never hidden behind the tab bar
+           (iPhone Duo folded). Short screens scroll instead of squashing the chat. */
+        height: calc(
+          100dvh - var(--sf-topbar-height, 64px) - var(--sf-shell-bottom-inset, 0px) - 2 *
+            var(--sf-gutter, 1rem)
+        );
+        min-height: 26rem;
       }
       .tutor-page__nav {
-        margin-bottom: 1rem;
+        margin-bottom: 0.5rem;
       }
       .tutor-page__nav a {
         display: inline-flex;
@@ -48,7 +53,8 @@ import { TutorChatComponent } from '@assurance/ai-tutor';
         text-decoration: none;
       }
       .tutor-page__title {
-        margin-bottom: 1rem;
+        margin: 0 0 1rem;
+        font-size: clamp(1.5rem, 4vw, 2rem);
       }
       .tutor-page__chat {
         flex: 1;

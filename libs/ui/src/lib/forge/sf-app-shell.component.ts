@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, output } f
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { NgTemplateOutlet } from '@angular/common';
 import { SF_ASSET_BASE_URL, SfIconComponent, type SfIconName } from './sf-icon.component';
+import { SfAvatarFx } from './sf-avatar-fx.service';
 
 /** One destination in the icon rail (bottom tab bar on phones). */
 export interface SfNavItem {
@@ -107,7 +108,9 @@ export function initialsOf(name: string | null | undefined): string {
         @if (initials() || avatarSrc()) {
           @if (profileLink()) {
             <a
-              class="sf-avatar sf-shell__rail-avatar"
+              class="sf-avatar sf-avfx sf-shell__rail-avatar"
+              [class.sf-avfx--photo]="avatarIsPhoto()"
+              [attr.data-avfx]="fx.reaction()"
               [routerLink]="profileLink()"
               aria-label="Your profile"
               title="Your profile"
@@ -115,7 +118,12 @@ export function initialsOf(name: string | null | undefined): string {
               <ng-container *ngTemplateOutlet="avatarFace" />
             </a>
           } @else {
-            <span class="sf-avatar sf-shell__rail-avatar" aria-hidden="true">
+            <span
+              class="sf-avatar sf-avfx sf-shell__rail-avatar"
+              [class.sf-avfx--photo]="avatarIsPhoto()"
+              [attr.data-avfx]="fx.reaction()"
+              aria-hidden="true"
+            >
               <ng-container *ngTemplateOutlet="avatarFace" />
             </span>
           }
@@ -175,14 +183,24 @@ export function initialsOf(name: string | null | undefined): string {
                 title="Your profile"
               >
                 <span class="sf-shell__uname">{{ userName() }}</span>
-                <span class="sf-avatar" aria-hidden="true">
+                <span
+                  class="sf-avatar sf-avfx"
+                  [class.sf-avfx--photo]="avatarIsPhoto()"
+                  [attr.data-avfx]="fx.reaction()"
+                  aria-hidden="true"
+                >
                   <ng-container *ngTemplateOutlet="avatarFace" />
                 </span>
               </a>
             } @else {
               <span class="sf-shell__user">
                 <span class="sf-shell__uname">{{ userName() }}</span>
-                <span class="sf-avatar" aria-hidden="true">
+                <span
+                  class="sf-avatar sf-avfx"
+                  [class.sf-avfx--photo]="avatarIsPhoto()"
+                  [attr.data-avfx]="fx.reaction()"
+                  aria-hidden="true"
+                >
                   <ng-container *ngTemplateOutlet="avatarFace" />
                 </span>
               </span>
@@ -237,7 +255,15 @@ export class SfAppShellComponent {
   /** Emits the trimmed query when the learner submits the search form. */
   readonly search = output<string>();
 
+  /** Plays avatar reactions (lesson done, level up...) on the rail and top-bar avatars. */
+  protected readonly fx = inject(SfAvatarFx);
+
   protected readonly initials = computed(() => initialsOf(this.userName()));
+  /** Uploaded photos get a frame + sheen; preset artwork animates on its own. */
+  protected readonly avatarIsPhoto = computed(() => {
+    const src = this.avatarSrc();
+    return !!src && !src.includes('assets/avatars/');
+  });
   protected readonly shieldSrc = computed(() => `${this.assetBase}/logo/forge-shield.svg`);
 
   protected onSearch(event: Event, query: string): void {

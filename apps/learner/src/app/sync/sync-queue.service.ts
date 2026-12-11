@@ -2,6 +2,7 @@ import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, PLATFORM_ID, computed, effect, inject, signal } from '@angular/core';
 import { ASSURANCE_ENV, AuthService, forgeApiUrl } from '@assurance/auth';
+import { LearningApi } from '@assurance/lms-core';
 import { IndexedDbStore } from '@assurance/shared';
 import { firstValueFrom } from 'rxjs';
 import { FORGE_SYNC_RULES, type ForgeSyncRules, SYNC_KEY_STORE } from './forge-sync';
@@ -49,12 +50,14 @@ interface Held {
  * - Only the signed-in learner's items are opened and sent; another learner's sealed
  *   items on a shared device can't be read with their uid.
  *
- * Until the API has the `forge_sync` wheel, the endpoint answers 503 and the queue
- * keeps everything for later.
+ * Until the API has the `forge_sync` wheel, the endpoint answers 503. Completions then
+ * go through the plain `POST /lessons/{id}/complete` (idempotent, so a later resend is a
+ * no-op); progress and bookmarks stay queued until the release.
  */
 @Injectable({ providedIn: 'root' })
 export class SyncQueue {
   private readonly http = inject(HttpClient);
+  private readonly learning = inject(LearningApi);
   private readonly auth = inject(AuthService);
   private readonly base = inject(ASSURANCE_ENV).apiBaseUrl;
   private readonly loadRules = inject(FORGE_SYNC_RULES);
@@ -144,13 +147,40 @@ export class SyncQueue {
           // until something changes, so wait for the next sign-in or online event.
           return;
         }
-        this.scheduleRetry(rules);
+        if (e instanceof HttpErrorResponse && e.status === 503) {
+          // No forge_sync on the server yet: completions can still get through.
+          await this.completeOneByOne(uid, batch);
+        }
+        if (this.held().length) this.scheduleRetry(rules);
         return;
       }
       this.attempt = 0;
       const answered = new Set(results.map((r) => r.id));
       await this.drop(batch.filter((h) => answered.has(h.item.id)).map((h) => h.key));
       if (!batch.some((h) => answered.has(h.item.id))) return; // no progress: avoid a loop
+    }
+  }
+
+  /**
+   * The pre-`forge_sync` path for completions: "Mark as complete" one lesson at a time.
+   * Sent or refused for good (4xx) drops the item; offline stops; 5xx keeps it.
+   */
+  private async completeOneByOne(uid: string, batch: Held[]): Promise<void> {
+    for (const held of batch) {
+      if (held.item.kind !== 'completion') continue;
+      if (this.uid() !== uid) return;
+      try {
+        const score = held.item.payload?.['score'];
+        await this.learning.complete(
+          held.item.lessonId,
+          typeof score === 'number' ? score : undefined,
+        );
+      } catch (e) {
+        if (!(e instanceof HttpErrorResponse)) continue;
+        if (e.status === 0) return;
+        if (e.status >= 500) continue;
+      }
+      await this.drop([held.key]);
     }
   }
 

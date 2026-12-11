@@ -18,9 +18,10 @@ from apps.learning.access import Conflict, acting_tenant, get_lesson, require_en
 from apps.learning.models import Lesson, LessonProgress, Module
 from apps.learning.progress import complete_lesson, lock_enrollment, touch
 
-from . import storage
+from . import events, storage
 from .access import content_token, load_launch
-from .models import Binding, Launch, Package, Statement
+from .models import Binding, Launch, LrsConnection, Package, Statement
+from .origins import app_origins
 from .packages import MAX_ZIP
 from .runtime import outcome, runtime_hash
 from .serializers import (
@@ -162,7 +163,7 @@ class AttachView(StaffView):
 
 def content_origin(request) -> str:
     url = urlsplit(settings.STANDARDS_CONTENT_ORIGIN)
-    app_origins = settings.STANDARDS_APP_ORIGINS
+    allowed = app_origins(request.tenant.pk if request.tenant else None)
     if (
         url.scheme not in {"https", "http"}
         or not url.netloc
@@ -175,9 +176,9 @@ def content_origin(request) -> str:
     ):
         raise Unavailable("Configure an isolated SCORM content origin.")
     origin = f"{url.scheme}://{url.netloc}"
-    if origin == request.build_absolute_uri("/").rstrip("/") or origin in app_origins:
+    if origin == request.build_absolute_uri("/").rstrip("/") or origin in allowed:
         raise Unavailable("SCORM content must not share the API or application origin.")
-    if request.headers.get("Origin") not in app_origins:
+    if request.headers.get("Origin") not in allowed:
         raise Unavailable("The application origin is not approved for SCORM playback.")
     return origin
 
@@ -286,6 +287,7 @@ class DeliveryView(StaffView):
 class ConfigurationView(StaffView):
     @extend_schema(responses=ConfigurationSerializer)
     def get(self, request):
+        tenant = acting_tenant(request)
         return Response(
             {
                 "enabled": settings.STANDARDS_ENABLED,
@@ -293,11 +295,14 @@ class ConfigurationView(StaffView):
                     (settings.DEBUG and settings.STANDARDS_LOCAL_ROOT) or storage.configured()
                 ),
                 "contentOriginConfigured": bool(
-                    settings.STANDARDS_CONTENT_ORIGIN and settings.STANDARDS_APP_ORIGINS
+                    settings.STANDARDS_CONTENT_ORIGIN
+                    and app_origins(request.tenant.pk if request.tenant else None)
                 ),
-                "xapiRecordingEnabled": settings.XAPI_RECORDING_ENABLED,
+                # On for everyone, or for this tenant because it connected its own LRS.
+                "xapiRecordingEnabled": events.recording(tenant.pk),
                 "lrsConfigured": bool(
                     settings.XAPI_LRS_ENDPOINT.startswith("https://") and settings.XAPI_LRS_AUTH
-                ),
+                )
+                or LrsConnection.objects.filter(tenant=tenant, enabled=True).exists(),
             }
         )

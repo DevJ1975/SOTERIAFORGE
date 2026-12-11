@@ -9,14 +9,15 @@ from django.views.decorators.http import require_GET
 from rest_framework.exceptions import APIException
 
 from .access import from_content_token
+from .origins import app_origins
 from .packages import InvalidPackage, safe_path
 from .storage import get, key_for
 
 logger = logging.getLogger(__name__)
 
 
-def headers(response):
-    ancestors = " ".join(settings.STANDARDS_APP_ORIGINS)
+def headers(response, launch=None):
+    ancestors = " ".join(app_origins(launch.tenant_id if launch else None))
     response["Content-Security-Policy"] = (
         f"frame-ancestors 'self' {ancestors}; default-src 'self'; "
         "script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; "
@@ -52,10 +53,10 @@ def player(request, token):
         "version": launch.binding.package.scorm_version,
         "runtime": launch.runtime,
         "entry": f"files/{launch.binding.package.launch_path}",
-        "origins": settings.STANDARDS_APP_ORIGINS,
+        "origins": app_origins(launch.tenant_id),
         "learnerId": str(launch.enrollment.member_id),
     }
-    return headers(render(request, "standards/player.html", {"config": payload}))
+    return headers(render(request, "standards/player.html", {"config": payload}), launch)
 
 
 @require_GET
@@ -84,4 +85,4 @@ def asset(request, token, name):
     except APIException:
         return headers(HttpResponse("Package storage is unavailable. Try again.", status=503))
     mime = mimetypes.guess_type(name)[0] or "application/octet-stream"
-    return headers(HttpResponse(body, content_type=mime))
+    return headers(HttpResponse(body, content_type=mime), launch)

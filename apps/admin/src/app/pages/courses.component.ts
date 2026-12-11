@@ -1,10 +1,40 @@
-import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  OnInit,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
 import { TableModule } from 'primeng/table';
-import { type ApiCourse, AuthoringApi, authoringErrorMessage } from '@assurance/lms-core';
+import {
+  type ApiCourse,
+  type ApiCourseOfflineSummary,
+  type ApiOfflineLesson,
+  AuthoringApi,
+  authoringErrorMessage,
+} from '@assurance/lms-core';
+
+/** Plain words for what needs a connection (see backend/apps/learning/offline.py). */
+const REASONS: Record<string, string> = {
+  vimeo: 'Vimeo video',
+  youtube: 'YouTube video',
+  link: 'video on another website',
+  package: 'SCORM package',
+  simulation: 'simulator',
+  quiz: 'quiz',
+  game: 'game',
+  not_published: 'slides not published',
+};
+
+function megabytes(bytes: number): string {
+  const mb = bytes / 1024 ** 2;
+  return mb >= 1024 ? `${(mb / 1024).toFixed(1)} GB` : `${Math.max(1, Math.round(mb))} MB`;
+}
 
 @Component({
   selector: 'assurance-admin-courses',
@@ -62,6 +92,7 @@ import { type ApiCourse, AuthoringApi, authoringErrorMessage } from '@assurance/
               <th>Title</th>
               <th>Description</th>
               <th>Status</th>
+              <th>Offline</th>
               <th>Actions</th>
             </tr>
           </ng-template>
@@ -72,6 +103,38 @@ import { type ApiCourse, AuthoringApi, authoringErrorMessage } from '@assurance/
               </td>
               <td>{{ c.description || '—' }}</td>
               <td>{{ c.status }}</td>
+              <td class="courses__offline">
+                @if (offlineById().get(c.id); as o) {
+                  @if (o.offlineReady) {
+                    <span class="courses__tag courses__tag--ready">Offline-ready</span>
+                  } @else if (o.lessonCount === 0) {
+                    <span class="courses__tag">No lessons</span>
+                  } @else {
+                    <details>
+                      <summary class="courses__tag courses__tag--partial">
+                        {{ o.fullLessons }} of {{ o.lessonCount }} lessons offline
+                      </summary>
+                      <ul class="courses__online">
+                        @for (l of needsConnection(o); track l.lessonId) {
+                          <li>
+                            <strong>{{ l.title }}</strong
+                            >: {{ reasonText(l) }}
+                          </li>
+                        }
+                      </ul>
+                    </details>
+                  }
+                  @if (o.fileCount) {
+                    <span class="courses__size"
+                      >{{ o.fileCount }} files, {{ size(o.totalBytes) }}</span
+                    >
+                  }
+                } @else if (offlineLoading()) {
+                  <span class="courses__size">Checking…</span>
+                } @else {
+                  <span class="courses__size">—</span>
+                }
+              </td>
               <td class="courses__actions">
                 <p-button
                   label="Edit"
@@ -101,7 +164,7 @@ import { type ApiCourse, AuthoringApi, authoringErrorMessage } from '@assurance/
           </ng-template>
           <ng-template pTemplate="emptymessage">
             <tr>
-              <td colspan="4">No courses found. Create your first course above.</td>
+              <td colspan="5">No courses found. Create your first course above.</td>
             </tr>
           </ng-template>
         </p-table>
@@ -133,6 +196,38 @@ import { type ApiCourse, AuthoringApi, authoringErrorMessage } from '@assurance/
         color: #b00020;
         margin-top: 0.5rem;
       }
+      .courses__offline {
+        min-width: 11rem;
+      }
+      .courses__tag {
+        display: inline-block;
+        padding: 0.125rem 0.5rem;
+        border-radius: 0.375rem;
+        background: #eef0f3;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        cursor: default;
+      }
+      .courses__tag--ready {
+        background: #e3f5ec;
+        color: #157a52;
+      }
+      .courses__tag--partial {
+        background: #fff4e0;
+        color: #8a5200;
+        cursor: pointer;
+      }
+      .courses__online {
+        margin: 0.375rem 0 0;
+        padding-left: 1.1rem;
+        font-size: 0.8125rem;
+      }
+      .courses__size {
+        display: block;
+        margin-top: 0.25rem;
+        font-size: 0.75rem;
+        color: #5b6472;
+      }
       .courses__actions {
         display: flex;
         gap: 0.5rem;
@@ -151,6 +246,13 @@ export class CoursesComponent implements OnInit {
   protected readonly createError = signal<string | null>(null);
   protected readonly publishingId = signal<string | null>(null);
 
+  /** Offline readiness per course (learner devices keep uploaded media, not Vimeo/YouTube). */
+  protected readonly offline = signal<ApiCourseOfflineSummary[]>([]);
+  protected readonly offlineLoading = signal(false);
+  protected readonly offlineById = computed(
+    () => new Map(this.offline().map((o) => [o.courseId, o])),
+  );
+
   protected newTitle = '';
   protected newDescription = '';
 
@@ -158,7 +260,34 @@ export class CoursesComponent implements OnInit {
     void this.loadCourses();
   }
 
+  protected needsConnection(o: ApiCourseOfflineSummary): ApiOfflineLesson[] {
+    return o.lessons.filter((l) => l.availability !== 'full');
+  }
+
+  protected reasonText(l: ApiOfflineLesson): string {
+    const why = l.reasons.map((r) => REASONS[r] ?? r).join(', ');
+    return l.availability === 'partial'
+      ? `plays offline, but some slides need a connection (${why})`
+      : `needs a connection (${why})`;
+  }
+
+  protected size(bytes: number): string {
+    return megabytes(bytes);
+  }
+
+  private async loadOffline(): Promise<void> {
+    this.offlineLoading.set(true);
+    try {
+      this.offline.set(await this.api.coursesOffline());
+    } catch {
+      this.offline.set([]); // the column shows a dash; the list itself still works
+    } finally {
+      this.offlineLoading.set(false);
+    }
+  }
+
   private async loadCourses(): Promise<void> {
+    void this.loadOffline();
     this.loading.set(true);
     this.loadError.set(null);
     try {

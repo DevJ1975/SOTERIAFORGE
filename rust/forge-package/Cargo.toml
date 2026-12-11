@@ -1,0 +1,21 @@
+[package]
+name = "forge-package"
+description = "Safe reading of uploaded SCORM course packages for Soteria Forge: ZIP limits, path checks, and a DTD-free manifest parser."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+roxmltree = "0.21"
+sha2 = "0.11"
+thiserror = "2"
+zip = { version = "9", default-features = false, features = ["deflate-flate2"] }
+# zip leaves flate2's backend unchosen with only `deflate-flate2`: pick the pure-Rust one.
+flate2 = { version = "1.1", default-features = false, features = ["rust_backend"] }
+
+[dev-dependencies]
+zip = { version = "9", default-features = false, features = ["deflate-flate2"] }

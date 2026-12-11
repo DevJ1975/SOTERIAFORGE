@@ -5,17 +5,23 @@ https://marketplace.gohighlevel.com/docs/ (API version pinned by `GHL_API_VERSIO
 """
 
 from dataclasses import dataclass
+from urllib.parse import urlencode
 
 import requests
 from django.conf import settings
 
 
 class GhlError(Exception):
-    """A failed call. `status` is the HTTP status, or 0 for a transport error."""
+    """A failed call. `status` is the HTTP status, or 0 for a transport error.
 
-    def __init__(self, message: str, status: int = 0):
+    `detail` is the start of GHL's own error text, for telling a rate limit from a
+    bad request. It is kept out of the message so logs don't carry reply bodies.
+    """
+
+    def __init__(self, message: str, status: int = 0, detail: str = ""):
         super().__init__(message)
         self.status = status
+        self.detail = detail
 
 
 @dataclass
@@ -34,7 +40,14 @@ class Client:
         self.location = settings.GHL_LOCATION_ID
 
     def _call(
-        self, method: str, path: str, body: dict | None = None, params: dict | None = None
+        self,
+        method: str,
+        path: str,
+        body: dict | None = None,
+        params: dict | None = None,
+        *,
+        files=None,
+        data=None,
     ) -> dict:
         try:
             response = self.session.request(
@@ -42,18 +55,24 @@ class Client:
                 f"{self.base}{path}",
                 json=body,
                 params=params,
+                files=files,
+                data=data,
                 headers={
                     "Authorization": f"Bearer {settings.GHL_TOKEN}",
                     "Version": settings.GHL_API_VERSION,
                     "Accept": "application/json",
                 },
-                timeout=(5, 20),
+                timeout=(5, 30),
                 allow_redirects=False,
             )
         except requests.RequestException as error:
             raise GhlError(f"transport: {type(error).__name__}") from error
         if response.status_code >= 300:
-            raise GhlError(f"HTTP {response.status_code} on {method} {path}", response.status_code)
+            raise GhlError(
+                f"HTTP {response.status_code} on {method} {path}",
+                response.status_code,
+                (getattr(response, "text", "") or "")[:200],
+            )
         try:
             return response.json() if response.content else {}
         except ValueError as error:
@@ -112,6 +131,61 @@ class Client:
             return data["opportunity"]["id"]
         except (KeyError, TypeError) as error:
             raise GhlError("opportunity upsert reply has no opportunity id") from error
+
+    def find_contact(self, email: str) -> str:
+        """The id of the contact with this email, or "" when there is none."""
+        data = self._call(
+            "GET",
+            "/contacts/search/duplicate?"
+            + urlencode({"locationId": self.location, "email": email}),
+        )
+        contact = data.get("contact") or {}
+        return str(contact.get("id") or "")
+
+    def send_email(
+        self,
+        contact_id: str,
+        *,
+        to: str,
+        email_from: str,
+        subject: str,
+        html: str,
+        text: str = "",
+        attachments: list[str] | None = None,
+    ) -> str:
+        """Send one email to a contact through LC Email; returns GHL's message id.
+
+        Needs the token scope conversations/message.write.
+        """
+        body = {
+            "type": "Email",
+            "contactId": contact_id,
+            "emailTo": to,
+            "emailFrom": email_from,
+            "subject": subject,
+            "html": html,
+        }
+        if text:
+            body["message"] = text
+        if attachments:
+            body["attachments"] = attachments
+        data = self._call("POST", "/conversations/messages", body)
+        return str(data.get("emailMessageId") or data.get("messageId") or "")
+
+    def upload_attachments(self, contact_id: str, files: list[tuple[str, bytes, str]]) -> list[str]:
+        """Upload files (name, bytes, mimetype) for a message; returns their URLs."""
+        data = self._call(
+            "POST",
+            "/conversations/messages/upload",
+            files=[("fileAttachment", (name, body, mimetype)) for name, body, mimetype in files],
+            data={"contactId": contact_id, "locationId": self.location},
+        )
+        uploaded = data.get("uploadedFiles") or {}
+        urls = list(uploaded.values()) if isinstance(uploaded, dict) else list(uploaded)
+        urls = [url for url in urls if isinstance(url, str) and url.startswith("https://")]
+        if len(urls) != len(files):
+            raise GhlError("attachment upload reply has no file URLs")
+        return urls
 
     def delete_contact(self, contact_id: str) -> None:
         try:

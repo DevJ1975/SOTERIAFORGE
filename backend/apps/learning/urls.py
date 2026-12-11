@@ -5,7 +5,13 @@ from . import sync, views
 urlpatterns = [
     path("sync/batch", sync.SyncBatchView.as_view(), name="sync-batch"),
     path("courses", views.CourseListView.as_view(), name="courses"),
+    path("courses/offline", views.CoursesOfflineView.as_view(), name="courses-offline"),
     path("courses/<uuid:course_id>", views.CourseDetailView.as_view(), name="course"),
+    path(
+        "courses/<uuid:course_id>/offline",
+        views.CourseOfflineView.as_view(),
+        name="course-offline",
+    ),
     path("courses/<uuid:course_id>/modules", views.ModuleCreateView.as_view(), name="modules"),
     path("courses/<uuid:course_id>/enroll", views.EnrollView.as_view(), name="course-enroll"),
     path("courses/<uuid:course_id>/assign", views.AssignView.as_view(), name="course-assign"),

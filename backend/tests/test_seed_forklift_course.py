@@ -5,6 +5,7 @@ import json
 import pytest
 from django.core.management import CommandError, call_command
 
+from apps.arcade.models import ArcadeGame
 from apps.assessments.models import Quiz
 from apps.learning.models import Course, Lesson
 from apps.standards.models import Scenario
@@ -148,3 +149,32 @@ def test_refuses_an_unplayable_scenario_or_a_bad_url(lakewood, source):
         call_command(
             "seed_forklift_course", tenant="lakewood", source=str(source), au_url=f"{AU}?x=1"
         )
+
+
+def test_every_scored_lesson_is_a_practice_arcade_cabinet(lakewood, source):
+    seed(source)
+    seed(source)
+    games = {g.key: g for g in ArcadeGame.objects.all()}
+    assert set(games) == {"forklift/m03", "forklift/m11", "forklift/skills", "forklift/skills-wh"}
+    assert {(g.category, g.kind, g.ranked) for g in games.values()} == {
+        ("equipment", "procedure", False)
+    }
+    assert games["forklift/m03"].title == "Module 03 · Busy Aisles"
+    assert games["forklift/skills-wh"].title == "Skills Check: Warehouse"
+    shift = Lesson.objects.get(title="Module 03 · Busy Aisles")
+    assert shift.content_key == "forklift/m03"
+    ray = Lesson.objects.get(title="Coach Ray 01 · Know your truck")
+    assert ray.content_key == "", "Ray's lessons are not scored, so not cabinets"
+
+
+def test_a_reviewed_export_ranks_its_cabinets(lakewood, source):
+    extra = json.loads((source / "forge-course.json").read_text())
+    extra["review"] = {
+        "status": "approved",
+        "reviewer": "A. Reviewer",
+        "credential": "CSP",
+        "reviewedOn": "2026-12-11",
+    }
+    (source / "forge-course.json").write_text(json.dumps(extra))
+    seed(source)
+    assert set(ArcadeGame.objects.values_list("ranked", flat=True)) == {True}

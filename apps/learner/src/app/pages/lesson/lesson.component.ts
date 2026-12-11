@@ -272,7 +272,11 @@ const GAME_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 
         @if (completion()?.award; as award) {
           @if (!awardSeen()) {
-            <assurance-award-overlay [award]="award" (closed)="awardSeen.set(true)" />
+            <assurance-award-overlay
+              [award]="award"
+              [courseCompleted]="!!completion()?.completed"
+              (closed)="awardSeen.set(true)"
+            />
           }
         }
 
@@ -387,10 +391,11 @@ const GAME_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
         outline: 3px solid rgba(220, 72, 27, 0.45);
         outline-offset: 4px;
       }
+      /* Sits above the phone tab bar and the home indicator (iPhone Duo folded). */
       .ls__otis {
         position: fixed;
-        right: 1rem;
-        bottom: 1rem;
+        right: max(1rem, env(safe-area-inset-right, 0px));
+        bottom: calc(1rem + var(--sf-shell-bottom-inset, env(safe-area-inset-bottom, 0px)));
         z-index: 40;
         display: flex;
         flex-direction: column;
@@ -399,7 +404,7 @@ const GAME_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
       }
       .ls__otis-panel {
         width: min(26rem, calc(100vw - 2rem));
-        height: min(38rem, calc(100dvh - 8rem));
+        height: min(38rem, calc(100dvh - 8rem - var(--sf-shell-bottom-inset, 0px)));
         overflow: hidden;
         border-radius: 1rem;
         background: var(--sf-surface, #fff);
@@ -522,7 +527,9 @@ export class LessonComponent {
     if (lessonRes.status === 'rejected') {
       this.outline.set(outlineRes.status === 'fulfilled' ? outlineRes.value : null);
       this.error.set(
-        apiErrorMessage(lessonRes.reason, 'Could not load this lesson. Please try again.'),
+        typeof navigator !== 'undefined' && navigator.onLine === false
+          ? "You're offline and this lesson isn't saved on this device. It needs a connection."
+          : apiErrorMessage(lessonRes.reason, 'Could not load this lesson. Please try again.'),
       );
       this.loading.set(false);
       return;

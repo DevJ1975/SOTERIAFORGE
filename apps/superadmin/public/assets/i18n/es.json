@@ -64,7 +64,20 @@
       "sessions": "Sesiones"
     },
     "security": "Seguridad",
-    "idleSignedOut": "Se cerró tu sesión tras 30 minutos sin actividad."
+    "idleSignedOut": "Se cerró tu sesión tras 30 minutos sin actividad.",
+    "door": {
+      "checking": "Un momento…",
+      "notFound": "Página no encontrada.",
+      "audited": "Acceso privado. Cada intento queda registrado."
+    },
+    "changePassword": {
+      "title": "Contraseña",
+      "current": "Contraseña actual",
+      "new": "Nueva contraseña",
+      "hint": "Al menos 8 caracteres. Al cambiarla se cierra la sesión en tus otros dispositivos.",
+      "submit": "Cambiar contraseña",
+      "done": "Contraseña cambiada. Se cerró la sesión en los demás dispositivos."
+    }
   },
   "common": {
     "signIn": "Iniciar sesión",

@@ -19,6 +19,8 @@ const OFFLINE_IDB_DATABASES = [
   'assurance.completion-outbox',
   'assurance.sync-queue',
   'assurance.downloads',
+  // Learner pages kept for offline courses (apps/learner offline-api.interceptor).
+  'assurance.offline-courses',
 ] as const;
 
 /** Cache Storage bucket used for downloaded offline content (see `download.service`). */
@@ -157,6 +159,25 @@ export class AuthService {
   }
 
   /**
+   * Whether `key` opens the private superadmin sign-in page (`/door#<key>`).
+   * False for a wrong key or when the page is turned off; throws when rate limited.
+   */
+  async checkSuperadminDoor(key: string): Promise<boolean> {
+    const res = await this.call('/api/auth/door/check', { key });
+    if (res.status === 204) return true;
+    if (res.status === 404) return false;
+    throw await this.failure(res, 'auth/unavailable');
+  }
+
+  /**
+   * Sign in a platform superadmin through the private page. Same answers as
+   * `signInWithPassword`, including the authenticator step.
+   */
+  async signInThroughDoor(key: string, email: string, password: string): Promise<SignInResult> {
+    return this.signIn('/api/auth/door/login', { key, email, password });
+  }
+
+  /**
    * Learner sign-in for field employees without email: the username and 4-digit PIN
    * a tenant admin handed out. Scoped to the host-resolved tenant, like email sign-in.
    */
@@ -263,6 +284,40 @@ export class AuthService {
       headers,
       body: JSON.stringify(this.vault ? { client: 'mobile' } : {}),
     });
+    if (!res.ok) throw await this.failure(res, 'auth/internal-error');
+    await this.persist((await res.json()) as TokenResponse);
+  }
+
+  /**
+   * Changes this member's password. Every other session ends; this one continues on
+   * the fresh pair the API returns (in the body for the app, which can't read cookies).
+   * A rejected password throws an AuthError whose message is the API's reason.
+   */
+  async changePassword(current: string, password: string): Promise<void> {
+    const token = await this.getAccessToken();
+    if (!token || !this.env.apiBaseUrl) throw new AuthError('auth/invalid-credential');
+    const headers: Record<string, string> = {
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json',
+      'X-Forge-Client': this.clientKind,
+    };
+    const tenantId = this.tenant.tenantId();
+    if (tenantId) headers['X-Forge-Tenant'] = tenantId;
+    const res = await fetch(forgeApiUrl(this.env.apiBaseUrl, '/api/auth/password'), {
+      method: 'POST',
+      credentials: 'include',
+      headers,
+      body: JSON.stringify({ current, password, ...(this.vault ? { client: 'mobile' } : {}) }),
+    });
+    if (res.status === 400) {
+      const body = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+      const first = Object.values(body).flat()[0];
+      throw new AuthError(
+        'auth/weak-password',
+        typeof first === 'string' ? first : 'auth/weak-password',
+        400,
+      );
+    }
     if (!res.ok) throw await this.failure(res, 'auth/internal-error');
     await this.persist((await res.json()) as TokenResponse);
   }

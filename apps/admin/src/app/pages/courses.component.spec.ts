@@ -11,6 +11,7 @@ describe('CoursesComponent', () => {
     createCourse: jest.fn(),
     publish: jest.fn(),
     unpublish: jest.fn(),
+    coursesOffline: jest.fn(),
   };
 
   async function render() {
@@ -27,6 +28,7 @@ describe('CoursesComponent', () => {
     api.createCourse.mockResolvedValue({ ...draft, id: 'c2' });
     api.publish.mockResolvedValue({ ...draft, status: 'published' });
     api.unpublish.mockResolvedValue(draft);
+    api.coursesOffline.mockResolvedValue([]);
     await TestBed.configureTestingModule({
       imports: [CoursesComponent],
       providers: [provideRouter([]), { provide: AuthoringApi, useValue: api }],
@@ -72,5 +74,48 @@ describe('CoursesComponent', () => {
     api.courses.mockRejectedValue(new Error('down'));
     const fixture = await render();
     expect(fixture.nativeElement.textContent).toContain('Failed to load courses');
+  });
+  it('shows which courses are offline-ready and which lessons need a connection', async () => {
+    const lesson = (title: string, availability: string, reasons: string[]) => ({
+      lessonId: title,
+      title,
+      contentType: 'video',
+      availability,
+      reasons,
+      answersNeedConnection: false,
+      assetRefs: [],
+    });
+    api.courses.mockResolvedValue([draft, { ...draft, id: 'c2', title: 'Forklift' }]);
+    api.coursesOffline.mockResolvedValue([
+      {
+        courseId: 'c1',
+        offlineReady: true,
+        lessonCount: 1,
+        fullLessons: 1,
+        fileCount: 2,
+        totalBytes: 5 * 1024 ** 2,
+        lessons: [lesson('Hazards', 'full', [])],
+      },
+      {
+        courseId: 'c2',
+        offlineReady: false,
+        lessonCount: 3,
+        fullLessons: 1,
+        fileCount: 0,
+        totalBytes: 0,
+        lessons: [
+          lesson('Intro', 'full', []),
+          lesson('Walkaround', 'none', ['vimeo']),
+          lesson('Moving', 'partial', ['youtube']),
+        ],
+      },
+    ]);
+    const fixture = await render();
+    const text: string = fixture.nativeElement.textContent;
+    expect(text).toContain('Offline-ready');
+    expect(text).toContain('2 files, 5 MB');
+    expect(text).toContain('1 of 3 lessons offline');
+    expect(text).toContain('Walkaround: needs a connection (Vimeo video)');
+    expect(text).toContain('some slides need a connection (YouTube video)');
   });
 });

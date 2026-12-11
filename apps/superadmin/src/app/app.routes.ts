@@ -12,6 +12,8 @@ import {
 
 export const appRoutes: Routes = [
   { path: 'login', component: LoginComponent },
+  // Private superadmin sign-in, reached only at /door#<FORGE_SUPERADMIN_DOOR_KEY>.
+  { path: 'door', component: LoginComponent, data: { superadminDoor: true } },
   { path: 'forgot-password', component: ForgotPasswordComponent },
   { path: 'reset-password', component: SetPasswordComponent },
   {

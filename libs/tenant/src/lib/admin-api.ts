@@ -359,6 +359,21 @@ export interface ClientReport {
   trends: ClientTrendRow[];
 }
 
+/** A certificate that expires soon or has expired (newest per enrollment). */
+export interface ExpiringCertificate {
+  code: string;
+  enrollmentId: string;
+  memberId: string;
+  recipient: string;
+  course: string;
+  completedOn: string;
+  expiresOn: string;
+  /** Negative once expired. */
+  daysLeft: number;
+  /** The public check page for this certificate. */
+  verifyUrl: string;
+}
+
 /** A downloaded export: the file and the name the server gave it. */
 export interface ReportFile {
   blob: Blob;
@@ -531,6 +546,15 @@ export class ReportsApi {
       blob: response.body ?? new Blob(),
       filename: attachmentName(response.headers.get('Content-Disposition'), 'pdf'),
     };
+  }
+
+  /** Certificates expiring within `days` (default 90) or already expired. Tenant staff. */
+  async expiringCertificates(days = 90): Promise<ExpiringCertificate[]> {
+    return firstValueFrom(
+      this.http.get<ExpiringCertificate[]>(this.url('certificates/expiring'), {
+        params: { days: String(days) },
+      }),
+    );
   }
 }
 

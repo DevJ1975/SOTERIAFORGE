@@ -71,6 +71,7 @@ INSTALLED_APPS = [
     "apps.programs",
     "apps.workforce",
     "apps.crm",
+    "apps.mailer",
     "apps.support",
     # Before oauth2_provider so its templates (consent page) override the toolkit's.
     "apps.mcp",
@@ -192,12 +193,16 @@ REST_FRAMEWORK = {
         "public_sign_up": os.environ.get("FORGE_PUBLIC_SIGN_UP_RATE", "10/hour"),
         "public_lead": os.environ.get("FORGE_PUBLIC_LEAD_RATE", "10/hour"),
         "public_otis": os.environ.get("FORGE_PUBLIC_OTIS_RATE", "40/hour"),
+        "public_verify": os.environ.get("FORGE_PUBLIC_VERIFY_RATE", "60/hour"),
         "password_login": os.environ.get("FORGE_PASSWORD_LOGIN_RATE", "30/min"),
         "password_reset": os.environ.get("FORGE_PASSWORD_RESET_RATE", "10/hour"),
         "mfa_verify": os.environ.get("FORGE_MFA_VERIFY_RATE", "30/min"),
+        "superadmin_door": os.environ.get("FORGE_SUPERADMIN_DOOR_RATE", "10/hour"),
         "tenant_lookup": os.environ.get("FORGE_TENANT_LOOKUP_RATE", "10/min"),
         "email_code_start": os.environ.get("FORGE_EMAIL_CODE_START_RATE", "10/hour"),
         "email_code_verify": os.environ.get("FORGE_EMAIL_CODE_VERIFY_RATE", "30/min"),
+        # A tenant admin's "test connection" to their own LRS makes an outbound request.
+        "lrs_check": os.environ.get("FORGE_LRS_CHECK_RATE", "30/hour"),
     },
     # Proxies in front of the API that append to X-Forwarded-For (Railway's edge: 1).
     # The client is the address that many hops back; a client-sent header can't spoof it.
@@ -215,6 +220,9 @@ SPECTACULAR_SETTINGS = {
         "TenantStatusEnum": "apps.tenants.models.Tenant.Status",
         "MemberStatusEnum": "apps.accounts.models.Member.Status",
         "PublishStatusEnum": "apps.learning.models.PublishStatus",
+        "OfflineReasonEnum": "apps.learning.serializers.OFFLINE_REASONS",
+        "OfflineAvailabilityEnum": "apps.learning.serializers.OFFLINE_AVAILABILITY",
+        "ReasonsEnum": ["inactive", "overdue", "behind", "low_scores", "missed_sessions"],
         "CoachAgentEnum": "apps.coach.profiles.Agent.choices",
         "RoleEnum": "apps.accounts.models.Role",
         "AssignableRoleEnum": "apps.accounts.models.ASSIGNABLE_ROLES",
@@ -319,6 +327,11 @@ MFA_ENFORCED = env_bool("FORGE_MFA_ENFORCED", True)
 # authenticator seeds. Derived from DJANGO_SECRET_KEY when unset; set it explicitly
 # in production so rotating the secret key doesn't strand enrolled authenticators.
 FIELD_ENCRYPTION_KEY = os.environ.get("FORGE_FIELD_ENCRYPTION_KEY", "")
+# The private superadmin sign-in page (apps/accounts/door.py), reached at
+# https://app.<root>/door#<key>. Empty turns it off. The key only shows the page:
+# the superadmin's password and authenticator code are still needed.
+SUPERADMIN_DOOR_KEY = os.environ.get("FORGE_SUPERADMIN_DOOR_KEY", "").strip()
+SUPERADMIN_DOOR_MIN_KEY_LENGTH = 32
 # Kept in step with MIN_PASSWORD_LENGTH in libs/auth-ui set-password.component.ts.
 PASSWORD_MIN_LENGTH = int(os.environ.get("FORGE_PASSWORD_MIN_LENGTH", "8"))
 AUTH_PASSWORD_VALIDATORS = [
@@ -331,18 +344,38 @@ AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 ]
 
-# --- Email (password reset and invites) ----------------------------------------
+# --- Email -------------------------------------------------------------------------
+# FORGE_EMAIL_TRANSPORT: "smtp" (below) or "ghl" (GoHighLevel LC Email through the
+# GHL_TOKEN / GHL_LOCATION_ID integration; every recipient becomes a GHL contact).
+EMAIL_TRANSPORT = os.environ.get("FORGE_EMAIL_TRANSPORT", "smtp").strip().lower()
+if EMAIL_TRANSPORT not in ("smtp", "ghl"):
+    raise ImproperlyConfigured("FORGE_EMAIL_TRANSPORT must be smtp or ghl")
+# Every email goes through apps.mailer (queue, retries, throttle, bounces); see
+# docs/email.md. Production sends through the Bluehost mailbox no-reply@<root> over
+# SMTP: EMAIL_BACKEND=django.core.mail.backends.smtp.EmailBackend plus EMAIL_HOST,
+# EMAIL_PORT (465 + EMAIL_USE_SSL=true, or 587 + EMAIL_USE_TLS=true), EMAIL_HOST_USER
+# (the full mailbox address) and EMAIL_HOST_PASSWORD. Unset, emails print to the log.
 _mail_backend = os.environ.get("EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend")
+# Read here, passed through MAILERS (Django refuses the old EMAIL_HOST* settings with it).
+_mail_host = os.environ.get("EMAIL_HOST", "")
+_mail_user = os.environ.get("EMAIL_HOST_USER", "")
+_mail_password = os.environ.get("EMAIL_HOST_PASSWORD", "")
+# For messages only (send_test_email).
+MAIL_HOST_LABEL = _mail_host
+_mail_ssl = env_bool("EMAIL_USE_SSL", False)
 MAILERS = {
     "default": {
         "BACKEND": _mail_backend,
         "OPTIONS": (
             {
-                "host": os.environ.get("EMAIL_HOST", ""),
-                "port": int(os.environ.get("EMAIL_PORT", "587")),
-                "username": os.environ.get("EMAIL_HOST_USER", ""),
-                "password": os.environ.get("EMAIL_HOST_PASSWORD", ""),
-                "use_tls": env_bool("EMAIL_USE_TLS", True),
+                "host": _mail_host,
+                "port": int(os.environ.get("EMAIL_PORT", "465" if _mail_ssl else "587")),
+                "username": _mail_user,
+                "password": _mail_password,
+                # Implicit TLS (465) and STARTTLS (587) can't both be on.
+                "use_ssl": _mail_ssl,
+                "use_tls": False if _mail_ssl else env_bool("EMAIL_USE_TLS", True),
+                "timeout": int(os.environ.get("EMAIL_TIMEOUT_SECONDS", "20")),
             }
             if _mail_backend.endswith("smtp.EmailBackend")
             else {}
@@ -358,6 +391,48 @@ SUPPORT_NOTIFY_EMAILS = [
 # see and answer them in the admin app).
 SUPPORT_NOTIFY_TENANT_ADMINS = env_bool("FORGE_SUPPORT_NOTIFY_TENANT_ADMINS")
 DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", f"Soteria Forge <no-reply@{ROOT_DOMAIN}>")
+# GHL sends "from" this instead of DEFAULT_FROM_EMAIL when set; the address must be on
+# a sending domain verified in GHL (Settings > Email Services).
+GHL_EMAIL_FROM = os.environ.get("GHL_EMAIL_FROM", "")
+# Tag on contacts GHL creates for Forge email, to keep them out of marketing lists.
+GHL_EMAIL_CONTACT_TAG = os.environ.get("GHL_EMAIL_CONTACT_TAG", "forge-transactional")
+# Replies go to a person, not the no-reply mailbox (support@ forwards via ImprovMX).
+EMAIL_REPLY_TO = os.environ.get("FORGE_EMAIL_REPLY_TO", f"support@{ROOT_DOMAIN}")
+EMAIL_LOGO_URL = os.environ.get(
+    "FORGE_EMAIL_LOGO_URL", f"https://app.{ROOT_DOMAIN}/assets/forge/logo/forge-shield-180.png"
+)
+# Sending limits, kept under the mail host's (Bluehost Professional Email: 200/hour and
+# 500/day per mailbox; cPanel mail: 200/hour per domain). 0 = no limit.
+EMAIL_PER_HOUR = int(os.environ.get("FORGE_EMAIL_PER_HOUR", "180"))
+EMAIL_PER_DAY = int(os.environ.get("FORGE_EMAIL_PER_DAY", "480"))
+# Reminders, digests and certificates stop this many short of a limit, so password
+# resets, invites and sign-in codes still go out on a busy hour.
+EMAIL_URGENT_RESERVE = int(os.environ.get("FORGE_EMAIL_URGENT_RESERVE", "30"))
+EMAIL_MAX_ATTEMPTS = int(os.environ.get("FORGE_EMAIL_MAX_ATTEMPTS", "8"))
+# How long to stop sending after the mail host says a limit was exceeded.
+EMAIL_LIMIT_PAUSE_MINUTES = int(os.environ.get("FORGE_EMAIL_LIMIT_PAUSE_MINUTES", "30"))
+EMAIL_LOG_RETENTION_DAYS = int(os.environ.get("FORGE_EMAIL_LOG_RETENTION_DAYS", "90"))
+# Email learners their Certificate of Completion (PDF attached) when they finish a course.
+EMAIL_CERTIFICATES = env_bool("FORGE_EMAIL_CERTIFICATES", True)
+# Public page a certificate's QR code opens (the storefront's /verify/<code> page).
+CERTIFICATE_VERIFY_URL = os.environ.get(
+    "FORGE_CERTIFICATE_VERIFY_URL", f"https://{ROOT_DOMAIN}/verify"
+).rstrip("/")
+# Days before a certificate expires that the learner and tenant admins are reminded.
+CERTIFICATE_REMIND_DAYS = sorted(
+    {
+        int(d)
+        for d in os.environ.get("FORGE_CERTIFICATE_REMIND_DAYS", "90,60,30").split(",")
+        if d.strip().isdigit() and int(d) > 0
+    },
+    reverse=True,
+)
+# Bounce notices are read from the sending mailbox over IMAP (empty host = off).
+EMAIL_BOUNCE_IMAP_HOST = os.environ.get("EMAIL_BOUNCE_IMAP_HOST", "")
+EMAIL_BOUNCE_IMAP_PORT = int(os.environ.get("EMAIL_BOUNCE_IMAP_PORT", "993"))
+EMAIL_BOUNCE_IMAP_USER = os.environ.get("EMAIL_BOUNCE_IMAP_USER", _mail_user)
+EMAIL_BOUNCE_IMAP_PASSWORD = os.environ.get("EMAIL_BOUNCE_IMAP_PASSWORD", _mail_password)
+EMAIL_BOUNCE_IMAP_FOLDER = os.environ.get("EMAIL_BOUNCE_IMAP_FOLDER", "INBOX")
 
 # Browser-facing WebSocket URL and server-side HTTP API URL may differ in containers.
 LIVEKIT_URL = os.environ.get("LIVEKIT_URL", "")
@@ -427,6 +502,8 @@ OTIS_VOICE_MODEL = os.environ.get("OTIS_VOICE_MODEL", "eleven_flash_v2_5")
 STANDARDS_ENABLED = env_bool("STANDARDS_ENABLED")
 STANDARDS_CONTENT_ORIGIN = os.environ.get("STANDARDS_CONTENT_ORIGIN", "")
 STANDARDS_APP_ORIGINS = env_list("STANDARDS_APP_ORIGINS")
+# Also allow each tenant's own learner/admin sites for its launches (apps/standards/origins.py).
+STANDARDS_TENANT_ORIGINS = env_bool("STANDARDS_TENANT_ORIGINS", True)
 STANDARDS_LAUNCH_TTL = 7200
 # cmi5 / Unity lessons: how long one launch may keep reporting statements.
 CMI5_SESSION_TTL = 4 * 3600

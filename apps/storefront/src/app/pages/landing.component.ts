@@ -4,6 +4,7 @@ import { OtisComponent } from '@assurance/ai-tutor';
 import { DemoFormComponent } from '../components/demo-form.component';
 import { HeroComponent } from '../components/hero.component';
 import { ParallaxDirective, RevealDirective, TiltDirective } from '../components/motion.directives';
+import { ROADMAP_FEATURE, ROADMAP_GAMES, ROADMAP_ITEMS } from '../core/roadmap-content';
 import { OtisDock } from '../components/otis-dock.service';
 import {
   BUILD_FEATURES,
@@ -363,6 +364,79 @@ import { SeoService } from '../core/seo.service';
       </div>
     </section>
 
+    <!-- Coming next: upcoming courses, sims and apps -->
+    <section class="band band--dark band--glow" id="coming-next" aria-labelledby="next-title">
+      <div class="site-wrap">
+        <div class="section-head section-head--center" sfReveal>
+          <p class="eyebrow">In the workshop · Coming next</p>
+          <h2 id="next-title" class="section-title">New sims and courses on the way.</h2>
+          <p class="section-lede">
+            Here’s what our team is building right now. Customers get early access as each one
+            lands.
+          </p>
+        </div>
+        <article class="next-feature" sfReveal="80">
+          <div class="next-feature__img">
+            <img
+              [src]="feature.image"
+              [attr.srcset]="feature.imageSmall + ' 640w, ' + feature.image + ' 1280w'"
+              sizes="(max-width: 52rem) 100vw, 50vw"
+              [alt]="feature.imageAlt"
+              loading="lazy"
+            />
+          </div>
+          <div class="next-feature__body">
+            <p class="next-tag">
+              <span>{{ feature.kind }}</span
+              ><span class="next-status">{{ feature.status }}</span>
+            </p>
+            <h3>{{ feature.title }}</h3>
+            <p>{{ feature.body }}</p>
+            <ul class="ticks">
+              @for (pt of feature.points; track pt) {
+                <li>{{ pt }}</li>
+              }
+            </ul>
+          </div>
+        </article>
+        <ul class="next-grid">
+          @for (item of roadmap; track item.title; let i = $index) {
+            <li class="next-card" [sfReveal]="i * 90">
+              <div class="next-card__img">
+                <img
+                  [src]="item.imageSmall"
+                  [attr.srcset]="item.imageSmall + ' 640w, ' + item.image + ' 1280w'"
+                  sizes="(max-width: 40rem) 100vw, (max-width: 64rem) 50vw, 25vw"
+                  [alt]="item.imageAlt"
+                  loading="lazy"
+                />
+                <span class="next-status next-status--float">{{ item.status }}</span>
+              </div>
+              <p class="next-tag">
+                <span>{{ item.kind }}</span>
+              </p>
+              <h3>{{ item.title }}</h3>
+              <p>{{ item.body }}</p>
+            </li>
+          }
+        </ul>
+        <div class="next-games" sfReveal>
+          <p><strong>New crew games for live classes:</strong></p>
+          <ul>
+            @for (g of games; track g) {
+              <li>{{ g }}</li>
+            }
+          </ul>
+        </div>
+        <div class="center-ctas" sfReveal="120">
+          <a class="site-btn site-btn--ember" routerLink="/demo">Get early access</a>
+          <button type="button" class="site-btn site-btn--glass" (click)="dock.open()">
+            Ask Otis what’s coming
+          </button>
+        </div>
+      </div>
+    </section>
+
     <!-- Security -->
     <section class="band band--cream" id="security" aria-labelledby="sec-title">
       <div class="site-wrap">
@@ -507,18 +581,61 @@ export class LandingComponent {
   protected readonly immersiveSteps = IMMERSIVE_STEPS;
   protected readonly provePoints = PROVE_POINTS;
   protected readonly securityPoints = SECURITY_POINTS;
+  protected readonly feature = ROADMAP_FEATURE;
+  protected readonly roadmap = ROADMAP_ITEMS;
+  protected readonly games = ROADMAP_GAMES;
   protected readonly demoLinks = DEMO_LINKS;
   protected readonly serviceSteps = SERVICE_STEPS;
   protected readonly servicePackages = SERVICE_PACKAGES;
   protected readonly servicesTrust = SERVICES_TRUST;
 
   constructor() {
-    inject(SeoService).setSeo({
-      title: 'Soteria Forge — Safety training your crew will actually finish',
+    const seo = inject(SeoService);
+    const o = seo.origin;
+    seo.setSeo({
+      title: 'Soteria Forge — Safety training software with 3D forklift simulators',
       description:
-        '3D forklift simulators, immersive live classes, crew games, a training matrix and audit-ready reports for industrial teams. Book a demo and get a free 90-day trial.',
+        'Safety training software with 3D forklift simulators, immersive live classes, crew games, an AI tutor and audit-ready OSHA reports. Free 90-day trial.',
       path: '/',
       type: 'website',
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'SoftwareApplication',
+            '@id': `${o}/#product`,
+            name: 'Soteria Forge',
+            applicationCategory: 'EducationalApplication',
+            applicationSubCategory: 'Workplace safety training',
+            operatingSystem: 'Web, iOS, iPadOS, macOS',
+            url: `${o}/`,
+            image: `${o}/assets/site/og-image.jpg`,
+            description:
+              'Safety training platform for warehouses, manufacturing, forklift fleets and construction: 3D forklift simulator, Forge Immersive live classes, crew games, the Otis AI tutor, a position-based training matrix and PDF/PowerPoint compliance reports.',
+            featureList: [
+              '3D forklift simulator in the browser',
+              'Forge Immersive live classes on the training-room TV',
+              'Crew games such as Hazard Board',
+              'Otis AI tutor that answers from your own courses',
+              'Training matrix by position with due-date reminders',
+              'Compliance and competency reports as PDF or PowerPoint',
+              'Offline iPhone and iPad app',
+            ],
+            publisher: { '@id': `${o}/#organization` },
+          },
+          {
+            '@type': 'VideoObject',
+            name: 'Soteria Forge product tour',
+            description:
+              'A tour of Soteria Forge: courses, the forklift simulator, Forge Immersive live classes and compliance reports.',
+            thumbnailUrl: `${o}/assets/site/explainer-poster.jpg`,
+            contentUrl: `${o}/assets/site/soteria-forge-explainer.mp4`,
+            uploadDate: '2026-12-09',
+            duration: 'PT3M45S',
+            publisher: { '@id': `${o}/#organization` },
+          },
+        ],
+      },
     });
   }
 }
