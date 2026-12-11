@@ -170,5 +170,16 @@ export const appRoutes: Routes = [
     component: AccessReviewComponent,
     canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin')],
   },
+  {
+    // In-app wiki: step-by-step guides with screenshots and FAQs (EN/ES).
+    path: 'wiki',
+    canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin', 'instructor')],
+    loadComponent: () => import('./pages/wiki.page').then((m) => m.WikiPageComponent),
+  },
+  {
+    path: 'wiki/:slug',
+    canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin', 'instructor')],
+    loadComponent: () => import('./pages/wiki.page').then((m) => m.WikiPageComponent),
+  },
   { path: '**', redirectTo: '' },
 ];
