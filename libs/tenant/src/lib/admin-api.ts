@@ -581,3 +581,35 @@ export class BrandingService {
     return firstValueFrom(this.http.put(this.url(`tenants/${tenantId}/branding`), branding));
   }
 }
+
+/** One plant fact that courses fill in as `{{site.<key>}}` (GET/PUT /api/tenants/:id/site-profile). */
+export interface SiteProfileSlot {
+  key: string;
+  label: string;
+  /** Shown to learners while the tenant leaves this blank. */
+  default: string;
+  hint: string;
+  /** The tenant's own value; blank means the generic default is used. */
+  value: string;
+}
+
+/** A tenant's site profile (staff read; tenant admins and superadmins write). */
+@Injectable({ providedIn: 'root' })
+export class SiteProfileService {
+  private readonly http = inject(HttpClient);
+  private readonly base = inject(ASSURANCE_ENV).apiBaseUrl;
+
+  private url(tenantId: string): string {
+    if (!this.base) throw new Error('The Forge API is not configured.');
+    return forgeApiUrl(this.base, `/api/tenants/${tenantId}/site-profile`);
+  }
+
+  get(tenantId: string): Promise<SiteProfileSlot[]> {
+    return firstValueFrom(this.http.get<SiteProfileSlot[]>(this.url(tenantId)));
+  }
+
+  /** Saves every value at once; blanks go back to the generic default. */
+  save(tenantId: string, values: Record<string, string>): Promise<SiteProfileSlot[]> {
+    return firstValueFrom(this.http.put<SiteProfileSlot[]>(this.url(tenantId), { values }));
+  }
+}

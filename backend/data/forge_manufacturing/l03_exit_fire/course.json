@@ -226,7 +226,8 @@
             "items": [
               "Pull the station, shout, call it in.",
               "Know your plant's alarm signals.",
-              "Alarm means go, not wait and see."
+              "Alarm means go, not wait and see.",
+              "Emergency number: {{site.emergency_number}}."
             ]
           },
           {
@@ -260,7 +261,8 @@
               "Know your route and a second one.",
               "Never go back for belongings.",
               "Close doors behind you.",
-              "Check in at the assembly point."
+              "Check in at the assembly point.",
+              "Your assembly point: {{site.assembly_point}}."
             ]
           }
         ],

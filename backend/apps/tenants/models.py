@@ -46,6 +46,8 @@ class Tenant(models.Model):
     plan = models.CharField(max_length=50, default="starter")
     custom_domain = models.CharField(max_length=253, blank=True, default="")
     branding = models.JSONField(default=dict, blank=True)
+    # Plant-specific facts courses fill in ({{site.<slot>}}); see apps/tenants/site_profile.py.
+    site_profile = models.JSONField(default=dict, blank=True)
     # Switched-on product modules (keys from `modules.MODULES`).
     modules = models.JSONField(default=default_modules, blank=True)
     # The 6-digit Tenant ID people type to connect the desktop course builder to their

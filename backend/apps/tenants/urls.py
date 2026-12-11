@@ -5,6 +5,7 @@ from .admin_views import (
     TenantBrandingUpdateView,
     TenantDetailView,
     TenantListView,
+    TenantSiteProfileView,
 )
 from .views import TenantBrandingView, TenantLookupView
 
@@ -18,5 +19,10 @@ urlpatterns = [
         "tenants/<str:tenant_id>/branding",
         TenantBrandingUpdateView.as_view(),
         name="tenant-branding-update",
+    ),
+    path(
+        "tenants/<str:tenant_id>/site-profile",
+        TenantSiteProfileView.as_view(),
+        name="tenant-site-profile",
     ),
 ]

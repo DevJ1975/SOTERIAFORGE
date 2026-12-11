@@ -361,7 +361,8 @@
             "items": [
               "Supervisor, plant reporting system, Forge app, safety committee",
               "OSHA: osha.gov or 1-800-321-OSHA (6742)",
-              "Emergency: call 911 first"
+              "Emergency: call 911 first",
+              "At your site: {{site.report_method}}."
             ]
           }
         ],

@@ -449,7 +449,8 @@
               "Kill the power at the source.",
               "Call 911 and the plant number.",
               "CPR and AED once it's off, if trained.",
-              "Every shock gets checked."
+              "Every shock gets checked.",
+              "Emergency number: {{site.emergency_number}}."
             ]
           }
         ],
