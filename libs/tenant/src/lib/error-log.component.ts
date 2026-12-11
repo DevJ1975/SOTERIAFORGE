@@ -177,7 +177,9 @@ const PERIODS = [
                   </button>
                   @if (p.canSeeDetail) {
                     @if (detail() !== null) {
-                      <pre class="elog__trace">{{ detail() || 'No technical detail was recorded.' }}</pre>
+                      <pre class="elog__trace">{{
+                        detail() || 'No technical detail was recorded.'
+                      }}</pre>
                     } @else {
                       <p>Loading technical detail…</p>
                     }
