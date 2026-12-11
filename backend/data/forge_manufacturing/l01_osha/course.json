@@ -1,0 +1,804 @@
+{
+  "format": 1,
+  "pack": "forge-manufacturing",
+  "version": "0.1.0",
+  "category": "general-industry",
+  "assetPrefix": "forge-mfg-l01-",
+  "title": "Forge Manufacturing · Lesson 1: Introduction to OSHA",
+  "description": "Lesson 1 of Forge Manufacturing: what OSHA is, the General Duty Clause, workers' rights (training, injury records, inspections, exposure records), how to report a hazard, and protection from retaliation under Section 11(c).",
+  "summary": "Know your rights at work, how to report a hazard, and what to do if you're punished for it.",
+  "tags": ["forge-manufacturing", "GI.OSHA", "osh-act", "29-cfr-1904"],
+  "cover": "cover",
+  "voice": {
+    "provider": "elevenlabs",
+    "id": "1S5D8qkOhodSWhgvRavU",
+    "name": "Coach Ray (Nick - Warm, Smooth & Powerful)",
+    "model": "eleven_v4"
+  },
+  "review": {
+    "status": "draft",
+    "reviewer": "",
+    "credential": "",
+    "reviewedOn": "",
+    "notes": "Drafted by Claude for Jay's technical review."
+  },
+  "pictures": {
+    "cover": {
+      "file": "cover.jpg"
+    },
+    "hook_door": {
+      "file": "hook_door.jpg"
+    },
+    "osha_poster": {
+      "file": "osha_poster.jpg"
+    },
+    "general_duty": {
+      "file": "general_duty.jpg"
+    },
+    "training": {
+      "file": "training.jpg"
+    },
+    "log_300": {
+      "file": "log_300.jpg"
+    },
+    "log_line": {
+      "file": "log_line.jpg"
+    },
+    "inspection": {
+      "file": "inspection.jpg"
+    },
+    "monitoring": {
+      "file": "monitoring.jpg"
+    },
+    "report": {
+      "file": "report.jpg"
+    },
+    "retaliation": {
+      "file": "retaliation.jpg"
+    },
+    "team": {
+      "file": "team.jpg"
+    }
+  },
+  "videos": {},
+  "decks": {
+    "a": [
+      {
+        "id": "a1",
+        "title": "The chained door",
+        "layout": "title",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "a1-t",
+            "text": "You have rights at work. Know them before you need them."
+          }
+        ],
+        "narration": {
+          "script": "My first plant job, I was nineteen. On nights, the exit door by the dock was chained shut to stop theft. Everybody knew it. Nobody said a word, because the last guy who complained got moved to the worst shift. Nothing burned that year. We were lucky. What I didn't know then is that I had the right to report that door, and the law was on my side. That's what this lesson is about.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "background": {
+          "kind": "picture",
+          "assetRef": "picture:hook_door",
+          "dim": true
+        },
+        "notes": "Coach Ray's story is fictional. Ask the room: has anyone seen something at work they wanted to report but didn't? Why not? Keep names off the TV."
+      },
+      {
+        "id": "a2",
+        "title": "What OSHA is",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "a2-p",
+            "assetRef": "picture:osha_poster",
+            "alt": "A breakroom wall with the official workplace safety and health poster beside a time clock."
+          },
+          {
+            "type": "bullets",
+            "id": "a2-b",
+            "items": [
+              "OSH Act, 1970: created OSHA.",
+              "OSHA sets and enforces safety and health standards.",
+              "State plans: some states run their own program, at least as effective as federal OSHA."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "In 1970, Congress passed the Occupational Safety and Health Act. It created OSHA, the agency that sets safety standards and enforces them. The idea is simple: your employer must give you a workplace free of serious, recognized hazards, and follow the safety rules that apply to the work. Some states run their own OSHA-approved plan, with rules at least as strong as the federal ones.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "notes": "Point out where your plant posts the OSHA 'It's the Law' poster. If you are in a state-plan state, name the state agency."
+      },
+      {
+        "id": "a3",
+        "title": "The General Duty Clause",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "a3-p",
+            "assetRef": "picture:general_duty",
+            "alt": "A hot, busy plant floor near ovens with a worker drinking water at a cooling station."
+          },
+          {
+            "type": "bullets",
+            "id": "a3-b",
+            "items": [
+              "5(a)(1): employers keep the workplace free of recognized serious hazards.",
+              "5(a)(2): employers follow OSHA standards.",
+              "5(b): workers follow the rules that apply to their own actions."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "a3-c",
+            "tone": "rule",
+            "text": "OSH Act Section 5. The General Duty Clause covers serious hazards no specific standard addresses, such as heat."
+          }
+        ],
+        "narration": {
+          "script": "There isn't a specific OSHA standard for every hazard. That's where the General Duty Clause comes in. Section five, a, one of the Act says every employer must keep the workplace free of recognized hazards that cause or are likely to cause death or serious harm. And section five, b, says workers must follow the safety rules too. Safety is a two-way street.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "a4",
+        "title": "Up next: match your rights",
+        "layout": "title",
+        "transition": "zoom",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "a4-t",
+            "text": "Match each right to what it means."
+          }
+        ],
+        "narration": {
+          "script": "You have more rights at work than most people realize. Let's see how many you already know. Match each right to what it means for you.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      }
+    ],
+    "b": [
+      {
+        "id": "b1",
+        "title": "Your rights at work",
+        "layout": "title",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "bullets",
+            "id": "b1-b",
+            "items": [
+              "A safe and healthful workplace",
+              "Training you can understand",
+              "See injury and illness records",
+              "Request an inspection and talk to the inspector",
+              "See hazard test and exposure results",
+              "Use these rights without retaliation"
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Here are the rights the law gives you. You can work in a safe place. You can get training in a language and words you understand. You can see records of injuries at your plant. You can ask OSHA to inspect, and talk to the inspector. You can see results of tests for hazards. And you can do all of that without being punished for it.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      },
+      {
+        "id": "b2",
+        "title": "Training you understand",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b2-p",
+            "assetRef": "picture:training",
+            "alt": "A trainer in a hi-vis vest explaining a machine guard to a small group of workers on the plant floor."
+          },
+          {
+            "type": "bullets",
+            "id": "b2-b",
+            "items": [
+              "In a language and vocabulary you understand.",
+              "Ask for it again if it didn't make sense.",
+              "Hands-on where the standard calls for it."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Training only counts if you understand it. OSHA expects employers to train you in a language and vocabulary you understand. If a training was in words you didn't follow, say so. Asking for it again isn't a weakness. It's your right.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "b3",
+        "title": "Injury records: the OSHA 300 log",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b3-p",
+            "assetRef": "picture:log_300",
+            "alt": "A clipboard on a desk holding a printed injury and illness log with rows and columns, text not legible."
+          },
+          {
+            "type": "bullets",
+            "id": "b3-b",
+            "items": [
+              "Ask to see the 300 log: a copy by the end of the next business day.",
+              "300A summary posted February 1 to April 30.",
+              "Kept for five years."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b3-c",
+            "tone": "rule",
+            "text": "29 CFR 1904.35 and 1904.32. Some small and low-hazard employers are exempt from keeping the log."
+          }
+        ],
+        "narration": {
+          "script": "Most plants with more than ten employees keep an OSHA 300 log: one line for every work-related injury or illness that needed more than first aid. You, a former worker, or your representative can ask to see it, and the employer has to give you a copy by the end of the next business day. And every year from February first to April thirtieth, the yearly summary, the 300A, is posted where everyone can see it.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "b4",
+        "title": "Reading a 300 log line",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b4-p",
+            "assetRef": "picture:log_line",
+            "alt": "A close-up of a single highlighted row on a printed injury log with a pen pointing at it."
+          },
+          {
+            "type": "bullets",
+            "id": "b4-b",
+            "items": [
+              "Job title, date, location",
+              "What happened and the body part",
+              "Outcome: days away, restricted, or other recordable",
+              "Look for patterns: same station, same injury"
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Each line tells a story. The job title. The date. Where in the plant it happened. What happened, in a few words. And how serious it was: days away from work, days on restricted duty, or a case that needed medical care. When you see three hand cuts at the same station in one year, that's a hazard telling you where it lives.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "notes": "If the Site Profile has a de-identified 300 log line, show it here. Never show names or privacy cases."
+      },
+      {
+        "id": "b5",
+        "title": "Inspections",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b5-p",
+            "assetRef": "picture:inspection",
+            "alt": "A safety inspector with a clipboard walking a plant aisle with a worker in a hi-vis vest pointing at a machine."
+          },
+          {
+            "type": "bullets",
+            "id": "b5-b",
+            "items": [
+              "Request an inspection: online, by mail, phone or in person.",
+              "Ask that your name be kept confidential.",
+              "Talk to the inspector privately."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "You can ask OSHA to inspect your workplace if you believe there's a serious hazard or a violation. You can ask OSHA not to tell your employer who filed. During an inspection, an employee representative may walk with the inspector, and the inspector can talk to workers in private.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "b6",
+        "title": "Test results and exposure records",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b6-p",
+            "assetRef": "picture:monitoring",
+            "alt": "A technician clipping a small air-sampling pump and noise dosimeter to a worker's collar on the plant floor."
+          },
+          {
+            "type": "bullets",
+            "id": "b6-b",
+            "items": [
+              "Noise, air and chemical monitoring results",
+              "Your own exposure and medical records",
+              "29 CFR 1910.1020"
+            ]
+          }
+        ],
+        "narration": {
+          "script": "If your plant measures noise, dust, chemicals or other hazards, you have the right to see the results. You can also see your own exposure and medical records. Knowing the numbers helps you protect yourself.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      }
+    ],
+    "c": [
+      {
+        "id": "c1",
+        "title": "How to report a hazard",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c1-p",
+            "assetRef": "picture:report",
+            "alt": "A line worker talking with a supervisor next to a conveyor, pointing at a damaged guard."
+          },
+          {
+            "type": "bullets",
+            "id": "c1-b",
+            "items": [
+              "Supervisor, plant reporting system, Forge app, safety committee",
+              "OSHA: osha.gov or 1-800-321-OSHA (6742)",
+              "Emergency: call 911 first"
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Start close to home. Tell your supervisor, use your plant's reporting system or the Forge app, or bring it to the safety committee. Most hazards get fixed right there. If they don't, you can contact OSHA: online, or by calling one eight hundred, three two one, O S H A. In an emergency, call nine one one first.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "notes": "Show the plant's own reporting path from the Site Profile here."
+      },
+      {
+        "id": "c2",
+        "title": "Retaliation is illegal",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c2-p",
+            "assetRef": "picture:retaliation",
+            "alt": "A worried worker sitting alone in a breakroom holding a schedule printout."
+          },
+          {
+            "type": "bullets",
+            "id": "c2-b",
+            "items": [
+              "Firing, demotion, cut hours, a worse shift: all illegal if it's payback.",
+              "File a Section 11(c) complaint within 30 days.",
+              "File with OSHA online, by phone or in person."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "c2-c",
+            "tone": "rule",
+            "text": "OSH Act Section 11(c). Other laws give some workers longer filing windows; OSHA will take the complaint either way."
+          }
+        ],
+        "narration": {
+          "script": "Your employer can't punish you for raising a safety concern, reporting an injury, or using any of these rights. That means no firing, no demotion, no cut in hours, no worse shift. If it happens, you can file a whistleblower complaint under section eleven, c. You have thirty days from the retaliation to file, so don't wait.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "c3",
+        "title": "Your part",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c3-p",
+            "assetRef": "picture:team",
+            "alt": "A small crew of plant workers in hi-vis vests and safety glasses at a morning huddle beside a line."
+          },
+          {
+            "type": "bullets",
+            "id": "c3-b",
+            "items": [
+              "Follow the rules and procedures.",
+              "Wear and care for your PPE.",
+              "Report hazards, injuries and near misses.",
+              "Ask when you aren't sure."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Rights come with responsibilities. Follow the safety rules. Wear the PPE your job needs. Report hazards, injuries and near misses right away. And ask when you're not sure. That's not just protecting yourself. It's how the people next to you go home too.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "c4",
+        "title": "Back to the chained door",
+        "layout": "title",
+        "transition": "zoom",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "c4-t",
+            "text": "Report it. Use your rights. Thirty days to file if you're punished."
+          }
+        ],
+        "narration": {
+          "script": "Back to that chained door. Today I'd report it to my supervisor, and if nothing changed, to OSHA. And if anyone came after me for it, I'd have thirty days to file. Now try two situations from the floor.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      }
+    ]
+  },
+  "games": {
+    "rights": {
+      "title": "Lesson 1: match your rights",
+      "config": {
+        "kind": "match_pairs",
+        "title": "Match each right to what it means for you.",
+        "passMark": 75,
+        "pairs": [
+          {
+            "id": "training",
+            "question": {
+              "id": "training-q",
+              "label": "Training"
+            },
+            "answer": {
+              "id": "training-a",
+              "label": "In a language and words you understand"
+            }
+          },
+          {
+            "id": "records",
+            "question": {
+              "id": "records-q",
+              "label": "Injury records"
+            },
+            "answer": {
+              "id": "records-a",
+              "label": "A copy of the 300 log by the next business day"
+            }
+          },
+          {
+            "id": "inspection",
+            "question": {
+              "id": "inspection-q",
+              "label": "Inspection"
+            },
+            "answer": {
+              "id": "inspection-a",
+              "label": "Ask OSHA to inspect and keep your name private"
+            }
+          },
+          {
+            "id": "results",
+            "question": {
+              "id": "results-q",
+              "label": "Hazard testing"
+            },
+            "answer": {
+              "id": "results-a",
+              "label": "See noise, air and chemical results"
+            }
+          },
+          {
+            "id": "retaliation",
+            "question": {
+              "id": "retaliation-q",
+              "label": "Retaliation"
+            },
+            "answer": {
+              "id": "retaliation-a",
+              "label": "File within 30 days if you're punished"
+            }
+          },
+          {
+            "id": "duty",
+            "question": {
+              "id": "duty-q",
+              "label": "General Duty Clause"
+            },
+            "answer": {
+              "id": "duty-a",
+              "label": "No recognized serious hazards, even without a standard"
+            }
+          }
+        ]
+      }
+    },
+    "apply": {
+      "title": "Lesson 1: two calls on the floor",
+      "config": {
+        "kind": "scenario_cards",
+        "title": "Two situations from the floor. What's the best move?",
+        "passMark": 100,
+        "scenarios": [
+          {
+            "id": "blocked",
+            "prompt": "Night shift. The exit door by the shipping dock is blocked by a stack of pallets again. A new coworker says, 'Don't say anything, they'll put you on weekends.' What do you do?",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Leave it. Day shift will move the pallets.",
+                "isCorrect": false,
+                "feedback": "A blocked exit can trap everyone on your shift tonight. Exit routes must be kept clear at all times. [29 CFR 1910.37(a)(3)]"
+              },
+              {
+                "id": "b",
+                "text": "Report it to your supervisor or through the plant system now. If it isn't fixed, contact OSHA. You can't legally be punished for reporting.",
+                "isCorrect": true,
+                "feedback": "Right. Start with your plant's reporting path. If nothing changes, OSHA takes complaints, and Section 11(c) protects you from payback."
+              },
+              {
+                "id": "c",
+                "text": "Post a photo on social media so management gets the message.",
+                "isCorrect": false,
+                "feedback": "That doesn't get the door cleared tonight. Report it through the plant system or to OSHA, where it gets acted on."
+              }
+            ]
+          },
+          {
+            "id": "payback",
+            "prompt": "Two weeks after you reported a missing machine guard, you're moved from days to the overnight shift. Nobody gives a reason. What should you know?",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Nothing can be done; shift assignments are up to the company.",
+                "isCorrect": false,
+                "feedback": "Moving someone to a worse shift as payback for a safety report is retaliation, and it's illegal. [OSH Act 11(c)]"
+              },
+              {
+                "id": "b",
+                "text": "You have 30 days from the move to file a Section 11(c) whistleblower complaint with OSHA.",
+                "isCorrect": true,
+                "feedback": "Right. File within 30 days. Write down dates and what was said, and keep copies of your report."
+              },
+              {
+                "id": "c",
+                "text": "Wait a few months to see if it gets better, then file.",
+                "isCorrect": false,
+                "feedback": "The 11(c) window is 30 days from the retaliation. Waiting can cost you the complaint."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "quiz": {
+    "title": "Lesson 1: Introduction to OSHA check",
+    "passThreshold": 80,
+    "questions": [
+      {
+        "id": "k1",
+        "type": "mcq",
+        "prompt": "There's no OSHA standard for working near the plant's hot ovens. Does your employer still have to protect you from heat?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "No, only hazards with a specific standard count."
+          },
+          {
+            "id": "b",
+            "text": "Yes, under the General Duty Clause, if the hazard is recognized and can cause serious harm.",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Only if a worker files a complaint first."
+          },
+          {
+            "id": "d",
+            "text": "Only in state-plan states."
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Section 5(a)(1), the General Duty Clause, covers recognized serious hazards with no specific standard.",
+          "incorrect": "The General Duty Clause, Section 5(a)(1), covers recognized serious hazards even with no specific standard."
+        }
+      },
+      {
+        "id": "k2",
+        "type": "mcq",
+        "prompt": "You ask to see your plant's OSHA 300 log. When must your employer give you a copy?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Within 30 days"
+          },
+          {
+            "id": "b",
+            "text": "Only during February to April"
+          },
+          {
+            "id": "c",
+            "text": "By the end of the next business day",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Only if OSHA asks for it"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "By the end of the next business day. [29 CFR 1904.35(b)(2)(iii)]",
+          "incorrect": "Employees get a copy by the end of the next business day. The February to April date is for posting the 300A summary. [29 CFR 1904.35]"
+        }
+      },
+      {
+        "id": "k3",
+        "type": "mcq",
+        "prompt": "You were cut to part time a week after reporting a hazard. How long do you have to file an 11(c) retaliation complaint with OSHA?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "7 days"
+          },
+          {
+            "id": "b",
+            "text": "30 days",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "180 days"
+          },
+          {
+            "id": "d",
+            "text": "One year"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "30 days from the retaliation. [OSH Act 11(c)]",
+          "incorrect": "Under Section 11(c) you have 30 days from the retaliation to file."
+        }
+      },
+      {
+        "id": "k4",
+        "type": "mcq",
+        "prompt": "A 300 log shows three hand lacerations at the same trim station this year. What does that tell you?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing; the log is only for OSHA."
+          },
+          {
+            "id": "b",
+            "text": "The station probably has a hazard worth reporting and fixing.",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "The three workers were careless."
+          },
+          {
+            "id": "d",
+            "text": "The station is safe because none needed days away."
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Patterns on the log point to where hazards live. Report it so the station gets looked at.",
+          "incorrect": "Repeated injuries at one spot point to a hazard, not just bad luck. Report it."
+        }
+      },
+      {
+        "id": "k5",
+        "type": "mcq",
+        "prompt": "Which of these is a worker responsibility under the OSH Act?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Writing the plant's safety program"
+          },
+          {
+            "id": "b",
+            "text": "Following the safety rules that apply to your own actions",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Paying for your own required PPE"
+          },
+          {
+            "id": "d",
+            "text": "Inspecting the plant for OSHA"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Section 5(b): workers follow the rules that apply to their own actions.",
+          "incorrect": "Section 5(b) asks workers to follow the safety rules that apply to their own actions."
+        }
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Lesson 1 · Introduction to OSHA",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "The chained door: what OSHA is",
+          "deck": "a",
+          "minutes": 6,
+          "tags": ["GI.OSHA.1", "OSH Act 5(a)(1)"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Match your rights",
+          "game": "rights",
+          "minutes": 4,
+          "tags": ["GI.OSHA.2"],
+          "xp": 25
+        },
+        {
+          "type": "slides",
+          "title": "Your rights at work",
+          "deck": "b",
+          "minutes": 8,
+          "tags": ["GI.OSHA.2", "GI.OSHA.4", "29 CFR 1904.35"],
+          "xp": 20
+        },
+        {
+          "type": "slides",
+          "title": "Report it, and you're protected",
+          "deck": "c",
+          "minutes": 5,
+          "tags": ["GI.OSHA.3", "OSH Act 11(c)"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Two calls on the floor",
+          "game": "apply",
+          "minutes": 4,
+          "tags": ["GI.OSHA.3"],
+          "xp": 25
+        },
+        {
+          "type": "quiz",
+          "title": "Lesson 1: Introduction to OSHA check",
+          "minutes": 4,
+          "tags": ["GI.OSHA"],
+          "xp": 50
+        }
+      ]
+    }
+  ]
+}

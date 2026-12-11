@@ -138,3 +138,35 @@ def test_seeding_twice_changes_nothing(lakewood, source):
     first = [(lesson.pk, lesson.order) for lesson in lessons(lakewood)]
     seed(lakewood, source, "--player-url", PLAYER)
     assert [(lesson.pk, lesson.order) for lesson in lessons(lakewood)] == first
+
+
+LESSON_DIRS = sorted(p.parent for p in DATA.parent.glob("l*/course.json"))
+
+
+@pytest.mark.parametrize("folder", LESSON_DIRS, ids=lambda p: p.name)
+def test_every_lesson_folder_is_valid(folder):
+    data = json.loads((folder / "course.json").read_text(encoding="utf-8"))
+    for spec in data["games"].values():
+        assert card_game_errors(spec["config"]) == []
+    parse_questions(data["quiz"]["questions"])
+    bank_file = folder / "exam-bank.json"
+    if bank_file.exists():
+        bank = json.loads(bank_file.read_text(encoding="utf-8"))
+        parse_questions([{k: v for k, v in q.items() if k != "objective"} for q in bank["items"]])
+        assert all(q["objective"] for q in bank["items"])
+    for slides in data["decks"].values():
+        for slide in slides:
+            assert (folder / "media" / f"{slide['id']}.mp3").exists(), slide["id"]
+    for spec in data["pictures"].values():
+        assert (folder / "media" / spec["file"]).exists(), spec["file"]
+
+
+@pytest.mark.skipif(sim.forge_sim is None, reason="forge_sim wheel not installed")
+@pytest.mark.parametrize("folder", LESSON_DIRS, ids=lambda p: p.name)
+def test_every_lesson_folder_loads(lakewood, folder, tmp_path, settings):
+    settings.DEBUG = True
+    settings.STANDARDS_LOCAL_ROOT = str(tmp_path / "bucket")
+    out = seed(lakewood, folder, "--player-url", PLAYER)
+    assert "Missing" not in out and "Left out" not in out
+    title = json.loads((folder / "course.json").read_text(encoding="utf-8"))["title"]
+    assert Lesson.objects.filter(tenant=lakewood, module__course__title=title).exists()
