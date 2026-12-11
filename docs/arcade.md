@@ -12,6 +12,9 @@ the unsafe thing, and nobody is ranked who did not choose to be.
 ## Where cabinets come from
 
 - **Content packs** (`import_content_pack`): every `procedure` and `arcade-quiz` lesson.
+- **Forklift Simulator courses** (`seed_forklift_course`): every scored shift
+  (`forklift/m01`..`m15`) and both Skills Checks (`forklift/skills-wh`, `forklift/skills`),
+  category `equipment`. Ranked only when `forge-course.json` carries an approved `review`.
 - **Seeded simulator courses** (`seed_forklift_demo --source <folder>`): a `unity` lesson
   that names a `key`, a forge-sim `scenario` file in the folder and an `arcade` category.
   The Coach Ray fire extinguisher course does this for its **Fire check**
@@ -59,17 +62,23 @@ The arcade keeps that default and adds individual boards only on two opt-ins:
 | Who          | Chooses                                                                            | Default |
 | ------------ | ---------------------------------------------------------------------------------- | ------- |
 | Tenant admin | `league` (take part), `individuals` (members may join boards), `showName`, `alias` | all off |
-| Member       | a handle, and confirms they are 18 or over                                         | none    |
+| Member       | to be shown, and confirms they are 18 or over                                      | none    |
 
-- Handles: 3–16 characters, no real name, email or employer name, no reserved or offensive
-  words (`apps/arcade/handles.py`), unique across tenants. Superadmins can remove one
-  (`DELETE /api/arcade/handles/<handle>`, audited).
+- **Names (Jay, 2026-12-11).** Boards are shared across every tenant and show a player as
+  first initial and last name, "J. Lee" (`apps/arcade/names.py`, from the member's
+  display name), next to their tenant's label. Both opt-ins stay: the tenant allows
+  individuals, then each member chooses to be shown. A member with no usable name (blank,
+  an email, "Deleted user") can't join. Before this, members chose a game handle; the
+  0004 migration took everyone off the boards so each one chooses again under a name.
+  Board rows keep the JSON field name `handle` for the shown name.
 - Leaving (`DELETE /api/arcade/me`) takes the member off every board at once;
   `?erase=1` deletes their arcade results too. A tenant turning `individuals` off hides
-  all its members immediately.
-- No endpoint maps a handle to a person, for anyone, including tenant admins: the arcade
-  can't become a performance-monitoring tool. Boards return handles, scores and tenant
-  labels only.
+  all its members immediately. A superadmin erasure takes the member off too.
+- Tenant admins get no list of who joined; the boards show first initial, last name,
+  score and tenant label only, never an email or a member id.
+- `DELETE /api/arcade/handles/<handle>` (superadmin) only applies to old handle profiles.
+- A name is personal data shared with other companies: the privacy notice and DPA (PR 83
+  drafts) should say so before boards are turned on for a customer.
 - Have counsel review before enabling public boards in a jurisdiction with works councils
   or specific employee-monitoring rules.
 

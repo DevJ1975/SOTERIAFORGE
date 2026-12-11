@@ -37,8 +37,9 @@ type Board = 'game' | 'season' | 'league';
  * - Scores are the server's replay of each run; this page only shows them.
  * - Ranked on score, then fewer mistakes, then who got there first. Never on speed,
  *   and there is no timer anywhere.
- * - A learner appears on a public board only under a handle they chose, after saying
- *   they are 18 or over, and only if their employer allows it. The league ranks
+ * - A learner appears on the boards (shared across companies) only as first initial and
+ *   last name, only after choosing to and saying they are 18 or over, and only if their
+ *   employer allows it. The league ranks
  *   employers, not people, and only those with enough players.
  */
 @Component({
@@ -272,7 +273,7 @@ type Board = 'game' | 'season' | 'league';
       </section>
 
       <section class="arc__panel" aria-labelledby="arc-handle">
-        <h2 class="arc__h2" id="arc-handle">Your handle</h2>
+        <h2 class="arc__h2" id="arc-handle">Your name on the boards</h2>
         @if (profile(); as p) {
           @if (!p.tenantAllowsBoards) {
             <p class="arc__sub">
@@ -293,29 +294,24 @@ type Board = 'game' | 'season' | 'league';
                 Leave and delete my arcade results
               </button>
             </div>
+          } @else if (!p.name) {
+            <p class="arc__sub">
+              Your profile has no first and last name yet. Ask your admin to add it, then you can
+              join the boards.
+            </p>
           } @else {
             <p class="arc__sub">
-              Optional. Pick a game name: not your real name or your employer's. Your organization
-              can't see which handle is yours.
+              Optional. The boards are shared with players at other companies. You'd appear as
+              <strong class="arc__handle">{{ p.name }}</strong> (first initial and last name), next
+              to your organization's label.
             </p>
             <form class="arc__form" (ngSubmit)="join()">
-              <label class="arc__field">
-                <span>Handle</span>
-                <input
-                  name="handle"
-                  [(ngModel)]="handle"
-                  maxlength="16"
-                  autocomplete="off"
-                  pattern="[A-Za-z][A-Za-z0-9_]{2,15}"
-                  required
-                />
-              </label>
               <label class="arc__check">
                 <input type="checkbox" name="adult" [(ngModel)]="adult" required />
                 <span>I am 18 or over</span>
               </label>
-              <button type="submit" class="arc__start" [disabled]="!adult || handle.length < 3">
-                Join the boards
+              <button type="submit" class="arc__start" [disabled]="!adult">
+                Show me as {{ p.name }}
               </button>
             </form>
             @if (handleError()) {
@@ -616,7 +612,6 @@ export class ArcadeComponent implements OnInit {
   protected readonly profile = signal<ApiArcadeProfile | null>(null);
   protected readonly error = signal('');
   protected readonly handleError = signal('');
-  protected handle = '';
   protected adult = false;
 
   protected readonly shown = computed(() => {
@@ -671,10 +666,10 @@ export class ArcadeComponent implements OnInit {
   protected async join(): Promise<void> {
     this.handleError.set('');
     try {
-      this.profile.set(await this.api.join(this.handle.trim(), this.adult));
+      this.profile.set(await this.api.join(this.adult));
       this.standings.set(await this.api.standings());
     } catch (err) {
-      this.handleError.set(this.message(err, 'That handle could not be saved.'));
+      this.handleError.set(this.message(err, 'Could not join the boards.'));
     }
   }
 
@@ -714,7 +709,7 @@ export class ArcadeComponent implements OnInit {
 
   private message(err: unknown, fallback: string): string {
     if (err instanceof HttpErrorResponse && err.status === 400) {
-      const detail = err.error?.handle?.[0] ?? err.error?.confirmAdult?.[0];
+      const detail = err.error?.name?.[0] ?? err.error?.confirmAdult?.[0];
       if (typeof detail === 'string') return detail;
     }
     return fallback;

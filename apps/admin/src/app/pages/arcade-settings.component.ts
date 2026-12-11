@@ -7,8 +7,8 @@ import { ArcadeApi, type ApiArcadeSettings } from '@assurance/lms-core';
 
 /**
  * What this tenant lets the Forge Arcade show (docs/arcade.md). Everything starts off.
- * Admins choose for the organization; each learner still chooses for themselves, and no
- * screen here shows which handle belongs to whom.
+ * Admins choose for the organization; each learner still chooses for themselves. Boards
+ * are shared across companies and show a learner as first initial and last name.
  */
 @Component({
   selector: 'assurance-admin-arcade-settings',
@@ -44,9 +44,10 @@ import { ArcadeApi, type ApiArcadeSettings } from '@assurance/lms-core';
             <label class="arcade-settings__check">
               <input type="checkbox" name="individuals" [(ngModel)]="f.individuals" />
               <span>
-                Let our learners join the public boards. Each learner still decides, under a handle
-                they choose, after confirming they are 18 or over. Turning this off takes all of
-                them off the boards at once.
+                Let our learners join the public boards, which are shared with other companies. Each
+                learner still decides, after confirming they are 18 or over, and appears as first
+                initial and last name (for example "J. Lee"). Turning this off takes all of them off
+                the boards at once.
               </span>
             </label>
           </fieldset>

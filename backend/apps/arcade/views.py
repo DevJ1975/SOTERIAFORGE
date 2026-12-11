@@ -1,7 +1,7 @@
 """Arcade API. Learners read boards and manage their own handle; tenant admins choose
 what their tenant shows. No endpoint maps a handle to a person, including for admins."""
 
-from django.db import IntegrityError, transaction
+from django.db import transaction
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from drf_spectacular.types import OpenApiTypes
@@ -20,6 +20,7 @@ from apps.tenants import rls
 
 from . import boards, handles, registry, scoring
 from .models import ArcadeBest, ArcadeGame, ArcadeProfile, ArcadeStanding, TenantArcade
+from .names import board_name
 
 SEASON_HELP = "`current` (default), a month like `2026-11`, or `daily`."
 
@@ -145,24 +146,30 @@ class LeagueView(ArcadeView):
 
 
 class ProfileSerializer(serializers.Serializer):
-    handle = serializers.CharField(max_length=16)
     confirmAdult = serializers.BooleanField()
 
 
 class ProfileView(APIView):
-    """The member's own arcade identity. Joining is their choice alone; leaving takes
-    them off every board at once (`?erase=1` also deletes their arcade results)."""
+    """The member's own place on the cross-company boards, shown as "J. Lee" (first
+    initial and last name). Joining is their choice alone; leaving takes them off every
+    board at once (`?erase=1` also deletes their arcade results)."""
 
     permission_classes = [IsActiveMember]
 
     def _state(self, request) -> dict:
         tenant = acting_tenant(request)
         settings_row = TenantArcade.objects.filter(tenant=tenant).first()
-        profile = ArcadeProfile.objects.filter(member=request.user).first()
+        joined = ArcadeProfile.objects.filter(member=request.user).exists()
+        allowed = bool(settings_row and settings_row.individuals)
+        name = board_name(request.user.display_name)
         return {
-            "handle": profile.handle if profile else None,
-            "onBoards": bool(profile and settings_row and settings_row.individuals),
-            "tenantAllowsBoards": bool(settings_row and settings_row.individuals),
+            # How the member would appear; "" when their profile has no usable name.
+            "name": name,
+            "joined": joined,
+            # Kept for older clients: the name on the boards, or None.
+            "handle": name if joined and allowed and name else None,
+            "onBoards": bool(joined and allowed and name),
+            "tenantAllowsBoards": allowed,
             "tenantInLeague": bool(settings_row and settings_row.league),
         }
 
@@ -177,30 +184,17 @@ class ProfileView(APIView):
         body.is_valid(raise_exception=True)
         if not body.validated_data["confirmAdult"]:
             raise ValidationError({"confirmAdult": ["Public boards are for people 18 and over."]})
-        handle = handles.check(body.validated_data["handle"], member=request.user)
-        # Handles are unique across tenants and RLS hides other tenants' profiles, so ask
-        # across all of them, for a yes or no only.
-        with rls.bypass():
-            taken = (
-                ArcadeProfile.objects.filter(handle__iexact=handle)
-                .exclude(member=request.user)
-                .exists()
+        if not board_name(request.user.display_name):
+            raise ValidationError(
+                {"name": ["Ask your admin to add your first and last name to your profile."]}
             )
-        if taken:
-            raise ValidationError({"handle": ["That handle is taken."]})
-        try:
-            with transaction.atomic():
-                ArcadeProfile.objects.update_or_create(
-                    member=request.user,
-                    defaults={
-                        "tenant": tenant,
-                        "handle": handle,
-                        "adult_confirmed_at": timezone.now(),
-                    },
-                )
-                scoring.refresh_visibility(request.user)
-        except IntegrityError:  # taken a moment ago, by someone else
-            raise ValidationError({"handle": ["That handle is taken."]}) from None
+        with transaction.atomic():
+            ArcadeProfile.objects.update_or_create(
+                member=request.user,
+                defaults={"tenant": tenant, "adult_confirmed_at": timezone.now()},
+            )
+            scoring.refresh_visibility(request.user)
+            audit(action="arcade.boards.joined", actor=request.user, tenant=tenant)
         return Response(self._state(request))
 
     @extend_schema(responses={204: None})
