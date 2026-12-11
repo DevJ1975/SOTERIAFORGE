@@ -1,0 +1,968 @@
+{
+  "format": 1,
+  "pack": "forge-manufacturing",
+  "version": "0.1.0",
+  "category": "general-industry",
+  "assetPrefix": "forge-mfg-l05-",
+  "title": "Forge Manufacturing · Lesson 5: Personal Protective Equipment",
+  "description": "Lesson 5 of Forge Manufacturing: the hierarchy of controls, the PPE hazard assessment, eye and face, head, foot, hand and hearing protection, respirator medical evaluation, fit testing and seal checks, and inspecting, caring for and replacing damaged PPE.",
+  "summary": "Know why PPE comes last, pick the right gear for the hazard, wear it the whole time, and replace it when it's damaged.",
+  "tags": [
+    "forge-manufacturing",
+    "GI.PPE",
+    "29-cfr-1910-subpart-i",
+    "29-cfr-1910-134",
+    "29-cfr-1910-95"
+  ],
+  "cover": "cover",
+  "voice": {
+    "provider": "elevenlabs",
+    "id": "1S5D8qkOhodSWhgvRavU",
+    "name": "Coach Ray (Nick - Warm, Smooth & Powerful)",
+    "model": "eleven_v4"
+  },
+  "review": {
+    "status": "draft",
+    "reviewer": "",
+    "credential": "",
+    "reviewedOn": "",
+    "notes": "Drafted by Claude for Jay's technical review."
+  },
+  "pictures": {
+    "cover": {
+      "file": "cover.jpg"
+    },
+    "hook_grind": {
+      "file": "hook_grind.jpg"
+    },
+    "ppe_check": {
+      "file": "ppe_check.jpg"
+    },
+    "controls": {
+      "file": "controls.jpg"
+    },
+    "assess": {
+      "file": "assess.jpg"
+    },
+    "eye_face": {
+      "file": "eye_face.jpg"
+    },
+    "head": {
+      "file": "head.jpg"
+    },
+    "hands": {
+      "file": "hands.jpg"
+    },
+    "feet": {
+      "file": "feet.jpg"
+    },
+    "hearing": {
+      "file": "hearing.jpg"
+    },
+    "seal_check": {
+      "file": "seal_check.jpg"
+    },
+    "fit_test": {
+      "file": "fit_test.jpg"
+    },
+    "worn_out": {
+      "file": "worn_out.jpg"
+    }
+  },
+  "videos": {},
+  "decks": {
+    "a": [
+      {
+        "id": "a1",
+        "title": "One quick cut",
+        "layout": "title",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "a1-t",
+            "text": "PPE on your head isn't PPE."
+          }
+        ],
+        "narration": {
+          "script": "Fab shop, second shift. A guy I worked with had one bracket left to grind before break. His safety glasses were fogging, so he pushed them up on his hard hat. One quick cut, he said. A sliver of steel bounced off the part and went right into his eye. He spent the night in the emergency room and wore a patch for two weeks. He was lucky. The glasses were right there, on his head. This lesson is about gear that only works when it's on.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "background": {
+          "kind": "picture",
+          "assetRef": "picture:hook_grind",
+          "dim": true
+        },
+        "notes": "Coach Ray's story is fictional. Ask: what makes people take their PPE off? Fogging, heat and fit are real problems the plant can fix."
+      },
+      {
+        "id": "a2",
+        "title": "PPE is the last line",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "a2-p",
+            "assetRef": "picture:controls",
+            "alt": "A machine with a clear guard, interlocked door and exhaust hood, with an operator working behind the guard."
+          },
+          {
+            "type": "bullets",
+            "id": "a2-b",
+            "items": [
+              "Eliminate the hazard.",
+              "Substitute something safer.",
+              "Engineer it out: guards, ventilation.",
+              "Change the work: procedures, rotation.",
+              "PPE: the last line."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Before anybody hands you gloves or glasses, the plant should try to get rid of the hazard. First, remove it. Second, swap it for something safer. Third, engineer it out with guards, ventilation or barriers. Fourth, change how the work is done with procedures and rotation. PPE comes last, because it only protects the person wearing it, and only when it's worn right.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "a3",
+        "title": "It starts with a hazard assessment",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "a3-p",
+            "assetRef": "picture:assess",
+            "alt": "A safety coordinator with a tablet walking a workstation with an operator, pointing out hazards."
+          },
+          {
+            "type": "bullets",
+            "id": "a3-b",
+            "items": [
+              "Walk the job, find the hazards.",
+              "Pick PPE that matches each one.",
+              "Make sure it fits.",
+              "Written certification of the assessment.",
+              "Required PPE is generally employer-paid."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "a3-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.132(a), (d) and (h)."
+          }
+        ],
+        "narration": {
+          "script": "Your employer has to walk the job and look for hazards that call for PPE: things that fly, fall, roll, cut, burn, splash or make noise. Then they pick the right gear, make sure it fits you, and certify in writing that the assessment was done. If the employer requires PPE, they generally pay for it.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "a4",
+        "title": "Up next: check the operator",
+        "layout": "title",
+        "transition": "zoom",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "a4-t",
+            "text": "Ready to grind?"
+          }
+        ],
+        "narration": {
+          "script": "Here's an operator about to run a bench grinder. Tap each piece of gear. Fix what's wrong, and leave what's right.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      }
+    ],
+    "b": [
+      {
+        "id": "b1",
+        "title": "Eyes and face",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b1-p",
+            "assetRef": "picture:eye_face",
+            "alt": "Safety glasses with side shields, splash goggles and a full face shield laid out on a bench."
+          },
+          {
+            "type": "bullets",
+            "id": "b1-b",
+            "items": [
+              "Glasses with side shields: flying particles.",
+              "Goggles: dust and splash.",
+              "Face shield: always over glasses or goggles.",
+              "Prescription? Rx safety glasses or over-the-glasses goggles."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b1-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.133(a)."
+          }
+        ],
+        "narration": {
+          "script": "Safety glasses with side shields stop flying chips. Goggles seal around your eyes for dust and chemical splash. A face shield protects your face from sparks and splash, but it's not eye protection by itself. You still wear glasses or goggles under it. If you wear prescription glasses, you need safety glasses with your prescription, or goggles that fit over them.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "b2",
+        "title": "Head and feet",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b2-p",
+            "assetRef": "picture:feet",
+            "alt": "Leather safety-toe boots with metatarsal guards on a plant floor near a pallet jack."
+          },
+          {
+            "type": "bullets",
+            "id": "b2-b",
+            "items": [
+              "Check shell and suspension every time.",
+              "No drilling, paint or stickers that hide damage.",
+              "Safety-toe boots for crush and roll hazards.",
+              "Metatarsal guards where heavy parts drop."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b2-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.135 and 1910.136."
+          }
+        ],
+        "narration": {
+          "script": "A hard hat protects you from falling objects and bumps. Check the shell for cracks, dents and sun damage, and the suspension for broken straps, before you put it on. Don't drill it, paint it or wear it backwards unless it's made for that. Safety-toe boots protect you from crushing and rolling loads. Metatarsal guards cover the top of your foot where heavy parts can drop.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "b3",
+        "title": "Hands",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b3-p",
+            "assetRef": "picture:hands",
+            "alt": "A glove station with cut-resistant, chemical, leather and heat-resistant gloves on hooks."
+          },
+          {
+            "type": "bullets",
+            "id": "b3-b",
+            "items": [
+              "Cut: knit cut-resistant gloves.",
+              "Chemicals: the glove the SDS calls for.",
+              "Rough handling: leather.",
+              "Hot parts: heat-rated.",
+              "No gloves at rotating spindles."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b3-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.138."
+          }
+        ],
+        "narration": {
+          "script": "There's no one glove for everything. Cut-resistant knit for sheet metal and blades. Nitrile or other chemical gloves for solvents and cleaners, matched to the chemical on the safety data sheet. Leather for rough handling. Heat-rated gloves for hot parts. And never wear gloves near rotating parts like drill presses or lathes, where a glove can get caught and pull your hand in.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "b4",
+        "title": "Hearing",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b4-p",
+            "assetRef": "picture:hearing",
+            "alt": "A worker reaching over their head to pull their ear up while inserting a rolled foam earplug."
+          },
+          {
+            "type": "bullets",
+            "id": "b4-b",
+            "items": [
+              "Shouting at arm's length: too loud.",
+              "85 dBA average: hearing program and tests.",
+              "Roll, pull, insert, hold.",
+              "Plugs around your neck protect nothing."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b4-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.95(c) and (i)."
+          }
+        ],
+        "narration": {
+          "script": "If you have to raise your voice to talk to someone an arm's length away, it's probably too loud. Noise damage is painless and permanent. When noise averages eighty-five decibels or more over a shift, your plant needs a hearing conservation program, with hearing tests and protectors you can choose from. Foam plugs only work rolled tight and inserted deep. Reach over your head, pull the ear up and back, and hold the plug while it expands.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "b5",
+        "title": "Respirators",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b5-p",
+            "assetRef": "picture:fit_test",
+            "alt": "A worker in a respirator sitting under a fit-test hood while a technician runs the test."
+          },
+          {
+            "type": "bullets",
+            "id": "b5-b",
+            "items": [
+              "Medical evaluation first.",
+              "Fit test on your exact respirator, then yearly.",
+              "Clean-shaven where it seals.",
+              "Training on use, limits and care."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b5-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.134(e), (f), (g) and (k)."
+          }
+        ],
+        "narration": {
+          "script": "Respirators are the most complex PPE you'll wear. Before you use a tight-fitting respirator at work, you need a medical evaluation, a fit test on that exact make, model and size, and training. You're fit tested again every year. Facial hair where the seal sits means no seal, so a tight-fitting respirator won't protect you. And every time you put it on, do a user seal check.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "b6",
+        "title": "Seal check every time",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b6-p",
+            "assetRef": "picture:seal_check",
+            "alt": "A worker in a half-face respirator covering both cartridges with their palms to do a seal check."
+          },
+          {
+            "type": "bullets",
+            "id": "b6-b",
+            "items": [
+              "Cover cartridges, breathe in: it pulls in.",
+              "Cover valve, breathe out: it puffs out.",
+              "Leak? Adjust and retry.",
+              "Still leaks? Don't go in."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Here's the seal check. Cover the cartridges with your palms and breathe in gently. The facepiece should pull in a little and stay there. Then cover the exhale valve and breathe out gently. The facepiece should puff out slightly with no air leaking around the edges. If it leaks, adjust the straps and try again. If it still leaks, don't go in, and tell your supervisor.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      }
+    ],
+    "c": [
+      {
+        "id": "c1",
+        "title": "Wear it, care for it",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c1-p",
+            "assetRef": "picture:worn_out",
+            "alt": "A cracked hard hat, scratched glasses and torn gloves next to a red discard bin."
+          },
+          {
+            "type": "bullets",
+            "id": "c1-b",
+            "items": [
+              "Inspect before each use.",
+              "Clean and store it right.",
+              "Damaged means replaced, not used.",
+              "Retraining if things change or it's worn wrong."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "c1-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.132(e) and (f)."
+          }
+        ],
+        "narration": {
+          "script": "You'll be trained on when PPE is needed, what kind, how to put it on, adjust it, take it off, its limits, and how to care for it. Inspect it before each use. Clean it the way the maker says, and store it out of sun, heat and chemicals. If it's damaged or worn out, it doesn't get used. Swap it for new, and don't wait to be asked.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "c2",
+        "title": "Remember the ground rules",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c2-p",
+            "assetRef": "picture:ppe_check",
+            "alt": "An operator at a grinder with safety glasses up on the hard hat and earplugs hanging around the neck."
+          },
+          {
+            "type": "bullets",
+            "id": "c2-b",
+            "items": [
+              "Match the hazard.",
+              "Fit you.",
+              "Worn the whole exposure.",
+              "Doesn't work for you? Speak up."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "PPE has to match the hazard, fit you, and be worn the whole time you're exposed. Not on your forehead, not around your neck, not in your pocket. If your PPE fogs, pinches or makes the job harder, say so. There's usually a better model, and fixing that is the plant's job.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "c3",
+        "title": "PPE and new hazards",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c3-p",
+            "assetRef": "picture:head",
+            "alt": "A worker holding a hard hat up to the light to check its shell and suspension."
+          },
+          {
+            "type": "bullets",
+            "id": "c3-b",
+            "items": [
+              "New job, chemical or machine: reassess.",
+              "SDS section 8 lists PPE.",
+              "Not sure? Ask before you start."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "When the job changes, the hazards change. A new chemical, a new machine, a louder line or a new task means the hazard assessment and your PPE get another look. Read the safety data sheet for chemical PPE. And if you're not sure what to wear, stop and ask before you start, not after.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "c4",
+        "title": "Back to that bracket",
+        "layout": "title",
+        "transition": "zoom",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "c4-t",
+            "text": "Right gear. Right fit. Worn the whole time."
+          }
+        ],
+        "narration": {
+          "script": "That guy had the right glasses. They were on his head instead of his eyes for one quick cut. If the glasses fog, get anti-fog lenses. If they pinch, get another pair. Just keep them on. Now try two calls from the floor.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      }
+    ]
+  },
+  "games": {
+    "hunt": {
+      "title": "Lesson 5: check the operator",
+      "config": {
+        "kind": "inspect_hotspots",
+        "title": "Tap each piece of gear. Fix what's wrong for grinding, and leave what's right.",
+        "imageUrl": "picture:ppe_check",
+        "imageAlt": "An operator in front of a bench grinder wearing a hard hat with safety glasses pushed up on it, no face shield, earplugs around the neck, a hi-vis vest, gloves and safety boots.",
+        "removeLabel": "Fix it",
+        "proceedLabel": "It's fine",
+        "passMark": 80,
+        "spots": [
+          {
+            "id": "glasses",
+            "label": "Safety glasses",
+            "x": 45,
+            "y": 4,
+            "defect": true,
+            "finding": "The glasses are up on the hard hat. PPE on your head isn't PPE. Glasses go over your eyes the whole time you're grinding. [1910.133(a)(1)]"
+          },
+          {
+            "id": "face",
+            "label": "Face",
+            "x": 45,
+            "y": 13,
+            "defect": true,
+            "finding": "No face shield. Grinding throws sparks and fragments, so wear a face shield over your safety glasses."
+          },
+          {
+            "id": "plugs",
+            "label": "Earplugs",
+            "x": 47,
+            "y": 23,
+            "defect": true,
+            "finding": "The plugs are hanging around the neck. Roll them, pull your ear up and back, insert and hold. Plugs on a cord protect nothing."
+          },
+          {
+            "id": "vest",
+            "label": "Hi-vis vest",
+            "x": 45,
+            "y": 38,
+            "defect": false,
+            "finding": "Hi-vis vest on and closed. Fine."
+          },
+          {
+            "id": "boots",
+            "label": "Safety-toe boots",
+            "x": 46,
+            "y": 91,
+            "defect": false,
+            "finding": "Leather safety-toe boots for dropped parts. Fine."
+          }
+        ]
+      }
+    },
+    "pick": {
+      "title": "Lesson 5: pick the right PPE",
+      "config": {
+        "kind": "match_pairs",
+        "title": "Match each job to the PPE it calls for.",
+        "passMark": 80,
+        "pairs": [
+          {
+            "id": "grind",
+            "question": {
+              "id": "grind-q",
+              "label": "Grinding steel"
+            },
+            "answer": {
+              "id": "grind-a",
+              "label": "Safety glasses plus a face shield"
+            }
+          },
+          {
+            "id": "solvent",
+            "question": {
+              "id": "solvent-q",
+              "label": "Pouring a cleaning solvent"
+            },
+            "answer": {
+              "id": "solvent-a",
+              "label": "Splash goggles and the chemical glove the SDS lists"
+            }
+          },
+          {
+            "id": "sheet",
+            "question": {
+              "id": "sheet-q",
+              "label": "Handling sharp sheet metal"
+            },
+            "answer": {
+              "id": "sheet-a",
+              "label": "Cut-resistant gloves"
+            }
+          },
+          {
+            "id": "press",
+            "question": {
+              "id": "press-q",
+              "label": "Working next to a loud stamping press"
+            },
+            "answer": {
+              "id": "press-a",
+              "label": "Earplugs or earmuffs"
+            }
+          },
+          {
+            "id": "paint",
+            "question": {
+              "id": "paint-q",
+              "label": "Spray painting parts"
+            },
+            "answer": {
+              "id": "paint-a",
+              "label": "Fit-tested respirator"
+            }
+          },
+          {
+            "id": "crane",
+            "question": {
+              "id": "crane-q",
+              "label": "Under an overhead crane"
+            },
+            "answer": {
+              "id": "crane-a",
+              "label": "Hard hat"
+            }
+          }
+        ]
+      }
+    },
+    "order": {
+      "title": "Lesson 5: control the hazard",
+      "config": {
+        "kind": "sort_buckets",
+        "title": "Is this PPE, or a control that should come before PPE?",
+        "passMark": 75,
+        "cards": [
+          {
+            "id": "guard",
+            "label": "A clear guard over the grinding wheel"
+          },
+          {
+            "id": "exhaust",
+            "label": "An exhaust hood over the solvent tank"
+          },
+          {
+            "id": "safer",
+            "label": "Switching to a less toxic cleaner"
+          },
+          {
+            "id": "rotate",
+            "label": "Rotating people off the loud line"
+          },
+          {
+            "id": "plugs",
+            "label": "Earplugs"
+          },
+          {
+            "id": "gloves",
+            "label": "Chemical gloves"
+          },
+          {
+            "id": "resp",
+            "label": "A respirator"
+          },
+          {
+            "id": "shield",
+            "label": "A face shield"
+          }
+        ],
+        "buckets": [
+          {
+            "id": "before",
+            "label": "Control that comes before PPE",
+            "correctCardIds": ["guard", "exhaust", "safer", "rotate"]
+          },
+          {
+            "id": "ppe",
+            "label": "PPE: the last line",
+            "correctCardIds": ["plugs", "gloves", "resp", "shield"]
+          }
+        ]
+      }
+    },
+    "apply": {
+      "title": "Lesson 5: two calls on the floor",
+      "config": {
+        "kind": "scenario_cards",
+        "title": "Two calls on the floor. What do you do?",
+        "passMark": 100,
+        "scenarios": [
+          {
+            "id": "beard",
+            "prompt": "You're assigned to the paint booth for a week. You've been fit tested on a half-face respirator, but you've grown a beard since.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Wear the respirator and tighten the straps extra.",
+                "isCorrect": false,
+                "feedback": "Facial hair where the seal sits stops a tight-fitting respirator from sealing, no matter how tight the straps are. [1910.134(g)(1)(i)(A)]"
+              },
+              {
+                "id": "b",
+                "text": "Tell your supervisor before you start. Shave where it seals, or get a different type of respirator.",
+                "isCorrect": true,
+                "feedback": "Right. No seal, no protection. Options include shaving or a loose-fitting powered air-purifying respirator."
+              },
+              {
+                "id": "c",
+                "text": "Skip the respirator. The booth has a fan.",
+                "isCorrect": false,
+                "feedback": "If the respirator is required, the fan isn't enough on its own. Talk to your supervisor first."
+              }
+            ]
+          },
+          {
+            "id": "glove",
+            "prompt": "Your chemical gloves have a small split at the fingertip. The crib is across the plant and the job takes five minutes.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Use them. It's only five minutes.",
+                "isCorrect": false,
+                "feedback": "Damaged PPE isn't used. Chemicals can soak in through a split in seconds. [1910.132(e)]"
+              },
+              {
+                "id": "b",
+                "text": "Wrap tape around the split.",
+                "isCorrect": false,
+                "feedback": "Tape isn't a repair for chemical gloves. Get a new pair."
+              },
+              {
+                "id": "c",
+                "text": "Toss them and get a new pair before you start.",
+                "isCorrect": true,
+                "feedback": "Right. Damaged PPE gets replaced, not patched. Five minutes is worth your skin."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "quiz": {
+    "title": "Lesson 5: Personal Protective Equipment check",
+    "passThreshold": 80,
+    "questions": [
+      {
+        "id": "k1",
+        "type": "mcq",
+        "prompt": "Where does PPE fall in the hierarchy of controls?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "First choice, always."
+          },
+          {
+            "id": "b",
+            "text": "Last line, after eliminating, substituting, engineering and changing the work.",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "It replaces guards."
+          },
+          {
+            "id": "d",
+            "text": "Only for visitors."
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "PPE is the last line of defense.",
+          "incorrect": "Eliminate, substitute, engineer and change the work first. PPE comes last."
+        }
+      },
+      {
+        "id": "k2",
+        "type": "mcq",
+        "prompt": "You're using a face shield to grind. What else do you need?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing. The shield covers it."
+          },
+          {
+            "id": "b",
+            "text": "Safety glasses or goggles under the shield.",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "A respirator."
+          },
+          {
+            "id": "d",
+            "text": "Leather gloves only."
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "A face shield is worn over primary eye protection.",
+          "incorrect": "Face shields go over safety glasses or goggles. [1910.133(a)]"
+        }
+      },
+      {
+        "id": "k3",
+        "type": "mcq",
+        "prompt": "What must happen before you wear a tight-fitting respirator at work?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing. Just put it on."
+          },
+          {
+            "id": "b",
+            "text": "Medical evaluation, fit test and training.",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Watch a video."
+          },
+          {
+            "id": "d",
+            "text": "Buy your own."
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Medical evaluation, fit test and training come first.",
+          "incorrect": "You need a medical evaluation, a fit test and training first. [1910.134(e), (f), (k)]"
+        }
+      },
+      {
+        "id": "k4",
+        "type": "mcq",
+        "prompt": "Which glove should you NOT wear at a drill press?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Any glove. Gloves can catch on rotating parts.",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Only leather."
+          },
+          {
+            "id": "c",
+            "text": "Only nitrile."
+          },
+          {
+            "id": "d",
+            "text": "Gloves are always required there."
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Gloves can get caught by rotating parts and pull your hand in.",
+          "incorrect": "No gloves near rotating spindles. They can catch and pull you in."
+        }
+      },
+      {
+        "id": "k5",
+        "type": "mcq",
+        "prompt": "Your hard hat has a crack in the shell. What do you do?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Tape it."
+          },
+          {
+            "id": "b",
+            "text": "Wear it until the shift ends."
+          },
+          {
+            "id": "c",
+            "text": "Take it out of service and get a new one.",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Wear it backwards."
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Damaged PPE is replaced.",
+          "incorrect": "Defective or damaged PPE is not used. [1910.132(e)]"
+        }
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Lesson 5 · Personal Protective Equipment",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "One quick cut: why PPE comes last",
+          "deck": "a",
+          "minutes": 5,
+          "tags": ["GI.PPE.1", "29 CFR 1910.132"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Check the operator",
+          "game": "hunt",
+          "minutes": 4,
+          "tags": ["GI.PPE.3"],
+          "xp": 25
+        },
+        {
+          "type": "game",
+          "title": "Control the hazard",
+          "game": "order",
+          "minutes": 3,
+          "tags": ["GI.PPE.1"],
+          "xp": 25
+        },
+        {
+          "type": "slides",
+          "title": "Eyes, head, feet, hands, hearing and respirators",
+          "deck": "b",
+          "minutes": 11,
+          "tags": ["GI.PPE.2", "29 CFR 1910.133", "29 CFR 1910.134", "29 CFR 1910.95"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Pick the right PPE",
+          "game": "pick",
+          "minutes": 3,
+          "tags": ["GI.PPE.2"],
+          "xp": 25
+        },
+        {
+          "type": "slides",
+          "title": "Inspect, wear, care and replace",
+          "deck": "c",
+          "minutes": 4,
+          "tags": ["GI.PPE.3", "GI.PPE.4", "29 CFR 1910.132"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Two calls on the floor",
+          "game": "apply",
+          "minutes": 4,
+          "tags": ["GI.PPE.4"],
+          "xp": 25
+        },
+        {
+          "type": "quiz",
+          "title": "Lesson 5: Personal Protective Equipment check",
+          "minutes": 4,
+          "tags": ["GI.PPE"],
+          "xp": 50
+        }
+      ]
+    }
+  ]
+}
