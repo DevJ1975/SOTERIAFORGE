@@ -142,6 +142,15 @@ export class SupportComponent {
       description:
         'Help for Soteria Forge learners and training admins: signing in, lessons, the app, reports, FAQ and a support request form.',
       path: '/support',
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: SUPPORT_FAQ.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
+      },
       type: 'website',
     });
   }

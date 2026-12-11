@@ -71,7 +71,8 @@ export class CatalogComponent {
   constructor() {
     inject(SeoService).setSeo({
       title: 'Course Catalog — Soteria Forge',
-      description: 'Browse Soteria Forge safety-training courses and request access for your team.',
+      description:
+        'Browse Soteria Forge safety-training courses: forklift, lockout/tagout, PPE, hazard communication and more. Request access for your team.',
       path: '/catalog',
       type: 'website',
     });
