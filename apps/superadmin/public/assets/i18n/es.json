@@ -69,6 +69,14 @@
       "checking": "Un momento…",
       "notFound": "Página no encontrada.",
       "audited": "Acceso privado. Cada intento queda registrado."
+    },
+    "changePassword": {
+      "title": "Contraseña",
+      "current": "Contraseña actual",
+      "new": "Nueva contraseña",
+      "hint": "Al menos 8 caracteres. Al cambiarla se cierra la sesión en tus otros dispositivos.",
+      "submit": "Cambiar contraseña",
+      "done": "Contraseña cambiada. Se cerró la sesión en los demás dispositivos."
     }
   },
   "common": {

@@ -24,9 +24,9 @@ from dataclasses import dataclass
 from datetime import timedelta
 
 from django.conf import settings
-from django.core.mail import send_mail
 
 from apps.audit.models import AuditEntry, record
+from apps.mailer import content, outbox
 from apps.tenants.models import Tenant
 
 from .models import Member, PinFailure, Role
@@ -133,30 +133,9 @@ def _alert_paused(tenant_id: str, now) -> None:
     minutes = settings.AUTH_PIN_TENANT_WINDOW // 60
     tenant = Tenant.objects.get(pk=tenant_id)
     record(action="auth.pin.paused", tenant=tenant, failures=settings.AUTH_PIN_TENANT_FAILURES)
-    admins = list(
-        Member.objects.filter(
-            tenant_id=tenant_id, role=Role.TENANT_ADMIN, status=Member.Status.ACTIVE
-        )
-        .exclude(email="")
-        .values_list("email", flat=True)
-    )
-    if not admins:
-        return
-    body = (
-        f"There were {settings.AUTH_PIN_TENANT_FAILURES} or more wrong PINs in your "
-        f"organization in the last {minutes} minutes, which can mean someone is guessing.\n\n"
-        "PIN sign-in is paused for new devices until the attempts drop off. Workers who "
-        "have signed in on this phone or kiosk before can still sign in, and email "
-        "sign-in is not affected.\n\n"
-        "If this keeps happening, reset the PINs of anyone who may have shared theirs.\n"
-    )
-    try:
-        send_mail(
-            "Soteria Forge: PIN sign-in paused after many wrong PINs",
-            body,
-            settings.DEFAULT_FROM_EMAIL,
-            admins,
-            fail_silently=False,
-        )
-    except Exception:
-        log.exception("Could not send the PIN pause alert")
+    admins = Member.objects.filter(
+        tenant_id=tenant_id, role=Role.TENANT_ADMIN, status=Member.Status.ACTIVE
+    ).exclude(email="")
+    for admin in admins:
+        message = content.pin_paused(admin.label, settings.AUTH_PIN_TENANT_FAILURES, minutes)
+        outbox.send("pin_paused", admin.email, message, tenant=tenant, member=admin, urgent=True)

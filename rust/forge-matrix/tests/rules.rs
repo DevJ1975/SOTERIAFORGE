@@ -218,10 +218,14 @@ fn staff_without_email_go_to_the_supervisor() {
         recipients("due_7", Route::Both, true, true, p),
         (true, true)
     );
+    // `employee` for someone without an email: the supervisor stands in rather than
+    // nobody hearing about it until it is overdue.
     assert_eq!(
         recipients("due_7", Route::Employee, false, true, p),
-        (false, false)
+        (false, true)
     );
+    assert_eq!(Route::Employee.resolve(false), Route::Supervisor);
+    assert_eq!(Route::Employee.resolve(true), Route::Employee);
     // No supervisor with an email: an employee routed to them is told directly.
     assert_eq!(
         deliveries("due_7", Route::Supervisor, true, true, p, false),

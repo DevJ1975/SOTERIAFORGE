@@ -101,7 +101,8 @@ export class StudentLoginComponent {
   constructor() {
     inject(SeoService).setSeo({
       title: 'Student login — Soteria Forge',
-      description: 'Learners: find your company’s Soteria Forge site and sign in to your training.',
+      description:
+        'Student login for Soteria Forge. Enter your company’s Forge address or 6-digit Tenant ID to sign in to your safety training, courses and certificates.',
       path: '/login',
       type: 'website',
     });

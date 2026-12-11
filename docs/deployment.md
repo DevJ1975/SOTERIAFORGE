@@ -43,8 +43,8 @@ set in Railway).
    (`forge_app`) the web process connects as, so row-level security applies.
 3. **First superadmin**: `manage.py grant_superadmin --email you@...`, then
    `manage.py set_member_password --email you@...`.
-4. **Email** (password reset and invite links): `EMAIL_BACKEND`, `EMAIL_HOST`,
-   `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `DEFAULT_FROM_EMAIL`.
+4. **Email** (resets, invites, reminders, certificates): SMTP settings, DNS records and
+   the `send_queued_email` cron, all in [email.md](email.md).
 5. **Media bucket**: create a Railway Bucket (S3-compatible) and add its endpoint,
    bucket, keys and region to the API service.
 6. **Video** (Phase 2): linked video works out of the box; classrooms use the

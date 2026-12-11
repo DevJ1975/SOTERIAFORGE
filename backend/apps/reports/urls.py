@@ -8,7 +8,9 @@ from .views import (
     ClientReportView,
     CohortAnalyticsView,
     EnrollmentReportView,
+    ExpiringCertificatesView,
     PlatformAnalyticsView,
+    PublicCertificateCheckView,
 )
 
 urlpatterns = [
@@ -17,6 +19,16 @@ urlpatterns = [
     path("reports/at-risk", AtRiskView.as_view(), name="report-at-risk"),
     path("reports/client", ClientReportView.as_view(), name="report-client"),
     path("reports/client/export", ClientReportExportView.as_view(), name="report-client-export"),
+    path(
+        "reports/certificates/expiring",
+        ExpiringCertificatesView.as_view(),
+        name="report-certificates-expiring",
+    ),
+    path(
+        "public/certificates/<str:code>",
+        PublicCertificateCheckView.as_view(),
+        name="public-certificate-check",
+    ),
     path("reports/certificates", CertificateBatchView.as_view(), name="report-certificates"),
     path(
         "reports/certificates/<uuid:enrollment_id>",

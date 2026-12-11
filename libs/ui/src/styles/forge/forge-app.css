@@ -233,3 +233,27 @@ a.sf-chip::after {
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------- Touch screens (iPhone, iPhone Duo folded and unfolded, iPad) ---------- */
+html {
+  /* Keep our type sizes when the phone turns sideways (iOS otherwise inflates text). */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+@media (pointer: coarse) {
+  /* iOS Safari zooms the whole page into any focused field whose text is under 16 px and
+     leaves it zoomed. 16 px fields stop that on every app, including the public site. */
+  input:not([type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='file']),
+  select,
+  textarea {
+    font-size: max(16px, 1em) !important;
+    /* 44 px fingertip targets (Apple HIG), including the unstyled fields on older pages. */
+    min-height: 44px;
+  }
+  a,
+  button,
+  summary,
+  [role='button'] {
+    touch-action: manipulation;
+  }
+}

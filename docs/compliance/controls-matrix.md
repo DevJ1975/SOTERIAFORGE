@@ -29,14 +29,14 @@ Owner is the Security Owner unless noted. Replace with names before the audit.
 
 ## Encryption and boundaries (CC6.7, C1)
 
-| ID   | Control                                                                                                      | Criteria    | Where                                    | Evidence                      | Status                                         |
-| ---- | ------------------------------------------------------------------------------------------------------------ | ----------- | ---------------------------------------- | ----------------------------- | ---------------------------------------------- |
-| EN-1 | TLS everywhere; HTTP redirects to HTTPS; HSTS (raise to 1 year once every host is HTTPS-only)                | CC6.7       | `forge/settings.py`                      | Settings; SSL scan            | Built — HSTS at 1 h until F12                  |
-| EN-2 | Data at rest encrypted by the provider (Railway volumes and bucket)                                          | CC6.7, C1.1 | Railway                                  | Railway security docs / SOC 2 | In place (vendor)                              |
-| EN-3 | Authenticator seeds encrypted in the database (Fernet, `FORGE_FIELD_ENCRYPTION_KEY`)                         | C1.1        | `apps/accounts/mfa.py`                   | Code; settings                | Built — set the key in production              |
-| EN-4 | Passwords, PINs, refresh tokens and recovery codes stored only as hashes                                     | C1.1        | `apps/accounts/`                         | Code                          | In place                                       |
-| EN-5 | Private bucket; media served by short-lived signed URLs                                                      | C1.1        | `apps/assets`                            | Bucket settings               | In place                                       |
-| EN-6 | Security headers: nosniff, frame denial on the API, CSP (report-only) and Permissions-Policy on the web apps | CC6.6       | `forge/settings.py`, `docker/nginx.conf` | Response headers              | Built — move CSP to enforce after a clean week |
+| ID   | Control                                                                                                   | Criteria    | Where                                    | Evidence                      | Status                                        |
+| ---- | --------------------------------------------------------------------------------------------------------- | ----------- | ---------------------------------------- | ----------------------------- | --------------------------------------------- |
+| EN-1 | TLS everywhere; HTTP redirects to HTTPS; HSTS (raise to 1 year once every host is HTTPS-only)             | CC6.7       | `forge/settings.py`                      | Settings; SSL scan            | Built — HSTS at 1 h until F12                 |
+| EN-2 | Data at rest encrypted by the provider (Railway volumes and bucket)                                       | CC6.7, C1.1 | Railway                                  | Railway security docs / SOC 2 | In place (vendor)                             |
+| EN-3 | Authenticator seeds encrypted in the database (Fernet, `FORGE_FIELD_ENCRYPTION_KEY`)                      | C1.1        | `apps/accounts/mfa.py`                   | Code; settings                | Built — set the key in production             |
+| EN-4 | Passwords, PINs, refresh tokens and recovery codes stored only as hashes                                  | C1.1        | `apps/accounts/`                         | Code                          | In place                                      |
+| EN-5 | Private bucket; media served by short-lived signed URLs                                                   | C1.1        | `apps/assets`                            | Bucket settings               | In place                                      |
+| EN-6 | Security headers: nosniff, frame denial on the API, CSP (enforced) and Permissions-Policy on the web apps | CC6.6       | `forge/settings.py`, `docker/nginx.conf` | Response headers              | Built — CSP enforced 2026-12-09 (docs/csp.md) |
 
 ## Monitoring and logging (CC4, CC7)
 

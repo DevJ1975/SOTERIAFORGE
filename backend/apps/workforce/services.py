@@ -56,6 +56,24 @@ def _started(enrollment: Enrollment) -> bool:
     )
 
 
+def _hand_over(enrollment: Enrollment, *, owned: bool) -> None:
+    """A requirement sharing `enrollment` went away: the ones left take it over (so a
+    course the matrix created stays the matrix's to manage) and set its due date."""
+    remaining = TrainingAssignment.objects.filter(
+        enrollment=enrollment, status=TrainingAssignment.Status.ACTIVE
+    )
+    if owned:
+        remaining.update(created_enrollment=True)
+    _sync_due(enrollment)
+
+
+def withdraw_all(assignment: PositionAssignment) -> None:
+    """Withdraw every requirement of a position assignment before it is deleted (deleting
+    it would otherwise drop the rows and leave matrix-made enrollments behind)."""
+    for training in TrainingAssignment.objects.filter(position_assignment=assignment):
+        _withdraw(training)
+
+
 def _withdraw(training: TrainingAssignment) -> None:
     """The requirement no longer applies: drop it if never started, else keep it as history."""
     enrollment = training.enrollment
@@ -79,9 +97,11 @@ def _withdraw(training: TrainingAssignment) -> None:
         return
     if not _started(enrollment):
         training.delete()  # another requirement still covers this enrollment
+        _hand_over(enrollment, owned=training.created_enrollment)
         return
     training.status = TrainingAssignment.Status.NOT_REQUIRED
     training.save(update_fields=["status", "updated_at"])
+    _hand_over(enrollment, owned=training.created_enrollment)
 
 
 def _enroll(training: TrainingAssignment, assigned_by: Member | None) -> None:
@@ -101,17 +121,37 @@ def _enroll(training: TrainingAssignment, assigned_by: Member | None) -> None:
                 created = True
         except IntegrityError:  # enrolled concurrently
             enrollment = Enrollment.objects.get(course=course, member=training.member)
-    if not created and training.due_on:
-        due = end_of_day(training.due_on)
-        if enrollment.completed_at is None and (
-            enrollment.due_at is None or due < enrollment.due_at
-        ):
-            enrollment.due_at = due
-            enrollment.save(update_fields=["due_at", "updated_at"])
     training.enrollment = enrollment
     training.created_enrollment = created
     training.status = TrainingAssignment.Status.ACTIVE
     training.save(update_fields=["enrollment", "created_enrollment", "status", "updated_at"])
+    if not created:
+        _sync_due(enrollment)
+
+
+def _sync_due(enrollment: Enrollment) -> None:
+    """Keep the enrollment's due date in step with the requirements that cover it.
+
+    An enrollment the matrix created follows the earliest due date among its open
+    requirements, so moving a start date (or changing position) moves it both ways. One
+    someone assigned by hand keeps its own date unless a requirement needs it sooner.
+    """
+    if enrollment.completed_at is not None:
+        return
+    covering = list(
+        TrainingAssignment.objects.filter(
+            enrollment=enrollment, status=TrainingAssignment.Status.ACTIVE
+        )
+    )
+    if not covering:
+        return
+    dues = [t.effective_due_on for t in covering if t.effective_due_on is not None]
+    wanted = end_of_day(min(dues)) if dues else None
+    matrix_owned = any(t.created_enrollment for t in covering)
+    sooner = wanted is not None and (enrollment.due_at is None or wanted < enrollment.due_at)
+    if (matrix_owned or sooner) and enrollment.due_at != wanted:
+        enrollment.due_at = wanted
+        enrollment.save(update_fields=["due_at", "updated_at"])
 
 
 @dataclass
@@ -142,6 +182,25 @@ def reopen_for_refresher(
     return True
 
 
+def reopens_on(training: TrainingAssignment, expiry: date) -> date:
+    """The day a certification's course reopens for its refresher: 30 days before it
+    expires, or half the certification's life when that is shorter (a 1-month refresher
+    finished on Feb 1 expires 28 days later and must not reopen the day it is finished).
+    Never before the day after it was finished."""
+    completed = timezone.localtime(training.enrollment.completed_at).date()
+    life = (expiry - completed).days
+    window = min(REOPEN_DAYS, life // 2)
+    return max(expiry - timedelta(days=window), completed + timedelta(days=1))
+
+
+def _clear_finished_refreshers(member: Member) -> None:
+    """A finished retake closes its refresher: drop the retake due date so the matrix
+    shows the new expiry instead of an old due date."""
+    TrainingAssignment.objects.filter(
+        member=member, refresher_due_on__isnull=False, enrollment__completed_at__isnull=False
+    ).update(refresher_due_on=None)
+
+
 def _reopen_due_refreshers(member: Member, today: date, actor: Member | None) -> int:
     reopened = 0
     trainings = TrainingAssignment.objects.filter(
@@ -155,7 +214,7 @@ def _reopen_due_refreshers(member: Member, today: date, actor: Member | None) ->
         if training.enrollment_id in done:
             continue
         expiry = expires_on(training)
-        if expiry is not None and expiry - today <= timedelta(days=REOPEN_DAYS):
+        if expiry is not None and today >= reopens_on(training, expiry):
             # An already-expired certification gets a short window rather than a past due date.
             due = max(expiry, today + timedelta(days=DUE_SOON_DAYS))
             if reopen_for_refresher(training, due_on=due, actor=actor):
@@ -184,11 +243,6 @@ def sync_member(
                 "enrollment", "course"
             )
         }
-        for key, training in existing.items():
-            if key not in wanted and training.status != TrainingAssignment.Status.NOT_REQUIRED:
-                _withdraw(training)
-                result.withdrawn += 1
-
         for key, (pa, req) in wanted.items():
             available, due = schedule_for(pa, req)
             training = existing.get(key)
@@ -226,12 +280,23 @@ def sync_member(
                             else TrainingAssignment.Status.SCHEDULED
                         )
                     training.save()
+                    if training.enrollment_id:
+                        _sync_due(training.enrollment)
             if training.status == TrainingAssignment.Status.SCHEDULED:
                 if available <= today and req.course.status == PublishStatus.PUBLISHED:
                     _enroll(training, actor)
                     result.enrolled += 1
                 else:
                     result.scheduled += 1
+
+        # Withdraw what no longer applies only now, so a course the new position also
+        # requires is handed over rather than deleted and created again.
+        for key, training in existing.items():
+            if key not in wanted and training.status != TrainingAssignment.Status.NOT_REQUIRED:
+                training.refresh_from_db()
+                _withdraw(training)
+                result.withdrawn += 1
+        _clear_finished_refreshers(member)
         result.reopened = _reopen_due_refreshers(member, today, actor)
     return result
 

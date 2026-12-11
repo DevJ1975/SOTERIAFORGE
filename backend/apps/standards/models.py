@@ -199,3 +199,40 @@ class Dispatch(models.Model):
 
     def __str__(self):
         return str(self.pk)
+
+
+class LrsConnection(models.Model):
+    """A tenant's own Learning Record Store: where its xAPI statements are delivered.
+
+    Set by a tenant admin. While `enabled`, the tenant's progress events are queued in
+    the `Statement` outbox and `forward_xapi` sends them here (instead of the platform's
+    `XAPI_LRS_ENDPOINT`). The secret is stored encrypted and never returned by the API.
+    """
+
+    tenant = models.OneToOneField(
+        "tenants.Tenant", on_delete=models.CASCADE, related_name="lrs_connection"
+    )
+    endpoint = models.URLField(max_length=500)
+    key = models.CharField(max_length=300)
+    # Fernet token (apps.accounts.mfa.encrypt) of the LRS secret.
+    secret = models.TextField()
+
+    class IdentifyBy(models.TextChoices):
+        # The member's Forge account id: no personal data leaves Forge.
+        ACCOUNT = "account"
+        # The member's sign-in email (mbox), so the customer's LMS can match its people.
+        # Members without one (PIN-only staff) are still sent by account id.
+        EMAIL = "email"
+
+    identify_by = models.CharField(max_length=10, choices=IdentifyBy, default=IdentifyBy.ACCOUNT)
+    enabled = models.BooleanField(default=True)
+    last_checked_at = models.DateTimeField(null=True, blank=True)
+    last_check_ok = models.BooleanField(null=True)
+    last_check_message = models.CharField(max_length=200, blank=True)
+    updated_by = models.ForeignKey(
+        "accounts.Member", on_delete=models.SET_NULL, null=True, related_name="+"
+    )
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return self.endpoint

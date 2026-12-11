@@ -8,7 +8,7 @@ import { provideRouter, withComponentInputBinding, withInMemoryScrolling } from 
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { providePrimeNG } from 'primeng/config';
 import Aura from '@primeng/themes/aura';
-import { provideObservability } from '@assurance/ui';
+import { provideObservability, sentryTelemetrySink } from '@assurance/ui';
 import { provideForgeTransloco } from '@assurance/ui';
 import { provideHttpClient, withFetch } from '@angular/common/http';
 import { environment } from '../environments/environment';
@@ -24,7 +24,14 @@ export const appConfig: ApplicationConfig = {
       // Header links jump to sections of the home page (/#tour etc.).
       withInMemoryScrolling({ anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' }),
     ),
-    provideObservability(),
+    // Errors go to Sentry when the build sets FORGE_SENTRY_DSN; otherwise the console.
+    provideObservability(
+      sentryTelemetrySink(
+        environment.sentryDsn
+          ? { dsn: environment.sentryDsn, environment: environment.name, app: 'storefront' }
+          : null,
+      ),
+    ),
     provideHttpClient(withFetch()),
     provideForgeTransloco(),
     // SSR + incremental hydration for the public/marketing surfaces.

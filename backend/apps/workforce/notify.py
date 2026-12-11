@@ -8,18 +8,18 @@
 - Tenant admins: a weekly digest of everything overdue (Mondays).
 
 Each email has a `TrainingNotice.key`, so a re-run on the same day sends nothing new.
+Emails go through apps.mailer: queued with the notice, sent at once while under the
+hourly limit, and retried by `send_queued_email` otherwise.
 """
 
-import logging
 from collections import defaultdict
 from datetime import date, timedelta
 
-from django.conf import settings
-from django.core.mail import send_mail
 from django.db import IntegrityError, transaction
 
 from apps.accounts.emails import _base_url
 from apps.accounts.models import Member, Role
+from apps.mailer import content, outbox
 
 from . import rules, services
 from .models import (
@@ -31,41 +31,74 @@ from .models import (
 )
 from .services import State
 
-logger = logging.getLogger(__name__)
-
 
 def settings_for(tenant) -> MatrixSettings:
     found = MatrixSettings.objects.filter(tenant=tenant).first()
     return found or MatrixSettings(tenant=tenant)
 
 
-def _deliver(tenant_id, recipient: Member, kind: str, key: str, subject: str, body: str) -> bool:
-    """Send once per `key`. A failed send rolls the notice back so the next run retries."""
+def _deliver(tenant, recipient: Member, kind: str, key: str, message: content.Content) -> bool:
+    """Queue once per `key`; the mail queue retries a failed send, so it is never lost."""
     try:
         with transaction.atomic():
             TrainingNotice.objects.create(
-                tenant_id=tenant_id, recipient=recipient, kind=kind, key=key
+                tenant_id=tenant.pk, recipient=recipient, kind=kind, key=key
             )
-            send_mail(
-                subject, body, settings.DEFAULT_FROM_EMAIL, [recipient.email], fail_silently=False
+            outbox.send(
+                f"training_{kind}", recipient.email, message, tenant=tenant, member=recipient
             )
         return True
     except IntegrityError:  # already sent
         return False
-    except Exception:  # SMTP trouble: log it and try again on the next run
-        logger.exception("training reminder %s to %s failed", kind, recipient.pk)
-        return False
 
 
-def _refresher_sent(suffix: str) -> bool:
-    return TrainingNotice.objects.filter(key__endswith=f":refresher:{suffix}").exists()
+def _notice_base(training: TrainingAssignment, kind: str, suffix: str) -> str:
+    """The part of a notice key every recipient's copy shares: employee, course, event."""
+    return f"{training.member_id}:{training.course_id}:{kind}:{suffix}"
+
+
+def _refresher_sent(training: TrainingAssignment):
+    """Has this employee's refresher notice for this course and cycle gone out (to them or
+    their supervisor)? Matching the whole `<member>:<course>:refresher:<suffix>` tail
+    keeps one employee's notice from counting for another with the same date and cycle."""
+
+    def sent(suffix: str) -> bool:
+        tail = _notice_base(training, "refresher", suffix)
+        return TrainingNotice.objects.filter(
+            tenant_id=training.tenant_id, key__endswith=f":{tail}"
+        ).exists()
+
+    return sent
 
 
 def _event(
     training: TrainingAssignment, today: date, remind_days: list[int]
 ) -> tuple[str, str] | None:
     """(kind, dedupe suffix) of the reminder due today for this training, if any."""
-    return rules.reminder(training, today, remind_days, _refresher_sent)
+    return rules.reminder(training, today, remind_days, _refresher_sent(training))
+
+
+def _most_urgent_first(trainings, today: date) -> list[TrainingAssignment]:
+    """Several positions can require the same course with different dates; the most
+    urgent requirement decides the one notice the employee gets for it."""
+    rows = list(trainings)
+    order = rules.states(rows, today)
+    return [
+        t
+        for _, t in sorted(
+            zip(order, rows, strict=True),
+            key=lambda p: (
+                rules.SEVERITY.index(p[0]),
+                p[1].effective_due_on or date.max,
+                str(p[1].pk),
+            ),
+        )
+    ]
+
+
+# Who the daily job looks after: everyone but deactivated members. Invited members (a new
+# hire who hasn't signed in yet) still get their training unlocked and their reminders.
+NOTIFIABLE = (Member.Status.ACTIVE, Member.Status.INVITED)
 
 
 def _wording(kind: str, training: TrainingAssignment, employee: Member, *, to_supervisor: bool):
@@ -102,10 +135,6 @@ def _wording(kind: str, training: TrainingAssignment, employee: Member, *, to_su
     )
 
 
-def _body(recipient: Member, line: str, link: str) -> str:
-    return f"Hi {recipient.label},\n\n{line}\n\nOpen Soteria Forge: {link}\n"
-
-
 def route_of(employee: Member, route: str) -> str:
     """Where this employee's notices go: `auto` becomes employee or supervisor."""
     return rules.route_of(route, bool(employee.email))
@@ -136,11 +165,11 @@ def send_reminders(tenant, today: date) -> int:
     trainings = (
         TrainingAssignment.objects.filter(tenant=tenant, status=TrainingAssignment.Status.ACTIVE)
         .select_related("enrollment", "course", "member")
-        .filter(member__status=Member.Status.ACTIVE)
+        .filter(member__status__in=NOTIFIABLE)
     )
     # One email per (employee, course): several positions may require the same course.
     seen: set[tuple] = set()
-    for training in trainings:
+    for training in _most_urgent_first(trainings, today):
         if (training.member_id, training.course_id) in seen:
             continue
         event = _event(training, today, remind_days)
@@ -149,7 +178,7 @@ def send_reminders(tenant, today: date) -> int:
         seen.add((training.member_id, training.course_id))
         kind, suffix = event
         employee = training.member
-        base = f"{training.member_id}:{training.course_id}:{kind}:{suffix}"
+        base = _notice_base(training, kind, suffix)
         link = _base_url(employee) + "/"
 
         profile = profiles.get(employee.pk)
@@ -165,15 +194,16 @@ def send_reminders(tenant, today: date) -> int:
         )
         if to_employee:
             subject, line = _wording(kind, training, employee, to_supervisor=False)
-            if _deliver(
-                tenant.pk, employee, kind, f"emp:{base}", subject, _body(employee, line, link)
-            ):
+            message = content.training_notice(employee.label, subject, line, link, team=False)
+            if _deliver(tenant, employee, kind, f"emp:{base}", message):
                 sent += 1
 
         if to_supervisor:
             subject, line = _wording(kind, training, employee, to_supervisor=True)
-            body = _body(boss, line, _base_url(boss) + "/my-team")
-            if _deliver(tenant.pk, boss, kind, f"sup:{boss.pk}:{base}", subject, body):
+            message = content.training_notice(
+                boss.label, subject, line, _base_url(boss) + "/my-team", team=True
+            )
+            if _deliver(tenant, boss, kind, f"sup:{boss.pk}:{base}", message):
                 sent += 1
 
     if settings_.admin_digest and today.weekday() == 0:
@@ -186,7 +216,7 @@ def _admin_digest(tenant, today: date) -> int:
     trainings = (
         TrainingAssignment.objects.filter(tenant=tenant, status=TrainingAssignment.Status.ACTIVE)
         .select_related("enrollment", "course", "member")
-        .filter(member__status=Member.Status.ACTIVE)
+        .filter(member__status__in=NOTIFIABLE)
     )
     for t in trainings:
         if (
@@ -196,20 +226,17 @@ def _admin_digest(tenant, today: date) -> int:
             overdue[t.member.label].append(t.course.title)
     if not overdue:
         return 0
-    lines = "\n".join(f"- {name}: {', '.join(sorted(c))}" for name, c in sorted(overdue.items()))
+    items = [f"{name}: {', '.join(sorted(c))}" for name, c in sorted(overdue.items())]
     week = today - timedelta(days=today.weekday())
     sent = 0
     admins = Member.objects.filter(
         tenant=tenant, role=Role.TENANT_ADMIN, status=Member.Status.ACTIVE
     ).exclude(email="")
     for admin in admins:
-        body = (
-            f"Hi {admin.label},\n\n{len(overdue)} employee(s) have overdue required "
-            f"training:\n\n{lines}\n\nTraining matrix: {_base_url(admin)}/training-matrix\n"
+        message = content.training_digest(
+            admin.label, len(overdue), items, f"{_base_url(admin)}/training-matrix"
         )
         key = f"digest:{tenant.pk}:{admin.pk}:{week}"
-        if _deliver(
-            tenant.pk, admin, "digest", key, f"Overdue training this week ({len(overdue)})", body
-        ):
+        if _deliver(tenant, admin, "digest", key, message):
             sent += 1
     return sent

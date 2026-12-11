@@ -80,6 +80,10 @@ def complete_lesson(
     with transaction.atomic():
         enrollment = lock_enrollment(enrollment)
         now = timezone.now()
+        if enrollment.progress_pct == 0 and enrollment.completed_at is None:
+            # The first progress in this pass, e.g. an offline completion replayed
+            # before any lesson was opened online. Queued once per pass.
+            events.course_started_event(enrollment)
         progress, _ = LessonProgress.objects.get_or_create(
             enrollment=enrollment, lesson=lesson, defaults={"tenant_id": enrollment.tenant_id}
         )
@@ -122,7 +126,12 @@ def complete_lesson(
                 score=score,
             )
         if course_finished:
+            from . import certificates
+
+            certificates.issue(enrollment)
             events.course_completed_event(enrollment)
+            finished = enrollment
+            transaction.on_commit(lambda: email_certificate(finished))
             record(
                 action="learning.course.completed",
                 actor=enrollment.member,
@@ -134,6 +143,10 @@ def complete_lesson(
 
 
 def touch(enrollment: Enrollment) -> None:
+    """Note activity in the course. Activity before any progress starts the pass (an
+    xAPI `attempted`, queued once per pass when an LRS is connected)."""
+    if enrollment.progress_pct == 0 and enrollment.completed_at is None:
+        events.course_started_event(enrollment)
     Enrollment.objects.filter(pk=enrollment.pk).update(
         last_activity_at=timezone.now(), updated_at=timezone.now()
     )
@@ -187,3 +200,39 @@ def start_new_cycle(enrollment: Enrollment, *, due_at=None, reason: str = "refre
             reason=reason,
         )
     return archived
+
+
+def email_certificate(enrollment: Enrollment) -> None:
+    """Email the learner their Certificate of Completion (PDF attached when sent)."""
+    from django.conf import settings
+
+    from apps.accounts.emails import _base_url
+    from apps.mailer import content, outbox
+
+    member = enrollment.member
+    if not (settings.EMAIL_CERTIFICATES and member.email):
+        return
+    from . import certificates
+
+    completed_on = timezone.localtime(enrollment.completed_at).date().strftime("%B %-d, %Y")
+    from apps.tenants import rls
+
+    with rls.bypass():  # runs after commit, sometimes outside a tenant's request
+        cert = certificates.issue(enrollment)
+    message = content.certificate(
+        member.label,
+        enrollment.course.title,
+        completed_on,
+        _base_url(member) + "/",
+        expires_on=cert.expires_on.strftime("%B %-d, %Y") if cert and cert.expires_on else "",
+        code=certificates.display_code(cert.code) if cert else "",
+        verify_link=certificates.verify_url(),
+    )
+    outbox.send(
+        "certificate",
+        member.email,
+        message,
+        tenant=enrollment.tenant,
+        member=member,
+        attachment={"certificate": str(enrollment.pk)},
+    )

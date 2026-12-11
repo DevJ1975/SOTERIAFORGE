@@ -172,6 +172,7 @@ describe('ClientReportComponent', () => {
   const client = jest.fn();
   const clientExport = jest.fn();
   const certificates = jest.fn();
+  const expiringCertificates = jest.fn();
   const courses = jest.fn();
   const cohorts = jest.fn();
   const el = () => fixture.nativeElement as HTMLElement;
@@ -189,7 +190,10 @@ describe('ClientReportComponent', () => {
       imports: [ClientReportComponent],
       providers: [
         provideRouter([]),
-        { provide: ReportsApi, useValue: { client, clientExport, certificates } },
+        {
+          provide: ReportsApi,
+          useValue: { client, clientExport, certificates, expiringCertificates },
+        },
         { provide: LearningApi, useValue: { courses } },
         { provide: GamificationAdminApi, useValue: { cohorts } },
       ],
@@ -206,6 +210,7 @@ describe('ClientReportComponent', () => {
     certificates
       .mockReset()
       .mockResolvedValue({ blob: new Blob(['x']), filename: 'lakewood-certificates.pdf' });
+    expiringCertificates.mockReset().mockResolvedValue([]);
     courses.mockReset().mockResolvedValue([{ id: 'c1', title: 'Forklift Operator' }]);
     cohorts.mockReset().mockResolvedValue([]);
   });
@@ -226,6 +231,27 @@ describe('ClientReportComponent', () => {
     expect(text()).toContain('Bo Boss');
     const chips = Array.from(el().querySelectorAll('.cr__chip')).map((c) => c.textContent?.trim());
     expect(chips).toEqual(['Expired', 'Overdue', 'Compliant']);
+  });
+
+  it('lists certifications that expire soon, linked to their public check', async () => {
+    expiringCertificates.mockResolvedValue([
+      {
+        code: '7K3M-Q9TD-2HXW',
+        enrollmentId: 'e1',
+        memberId: 'm1',
+        recipient: 'Maria Delgado',
+        course: 'Forklift Operator',
+        completedOn: '2023-12-10',
+        expiresOn: '2027-01-20',
+        daysLeft: 41,
+        verifyUrl: 'https://soteriaforge.online/verify/7K3M-Q9TD-2HXW',
+      },
+    ]);
+    await create();
+    expect(expiringCertificates).toHaveBeenCalledWith(90);
+    expect(text()).toContain('Expiring certifications (1)');
+    const link = el().querySelector<HTMLAnchorElement>('a[href*="/verify/"]');
+    expect(link?.textContent).toContain('7K3M-Q9TD-2HXW');
   });
 
   it('filters the roster by status', async () => {

@@ -4,6 +4,7 @@ import { Injectable, PLATFORM_ID, computed, effect, inject, signal } from '@angu
 import { AuthService } from '@assurance/auth';
 import { type ApiCompletion, LearningApi } from '@assurance/lms-core';
 import { IndexedDbStore } from '@assurance/shared';
+import { SyncQueue } from '../sync/sync-queue.service';
 
 /** A "Mark as complete" that could not reach the API, kept until it can. */
 export interface QueuedCompletion {
@@ -30,12 +31,15 @@ function rejected(e: unknown): boolean {
 }
 
 /**
- * Durable outbox for `POST /lessons/{id}/complete` ("Mark as complete").
+ * "Mark as complete" (`POST /lessons/{id}/complete`) that survives being offline.
  *
- * When the API can't be reached, the completion is stored in IndexedDB (and kept in
- * memory when IndexedDB is missing) and sent when the browser comes back online, when
- * the app starts, and when the same learner signs in again. Completing a lesson is
- * idempotent on the server, so a resend can never award XP twice.
+ * When the API can't be reached, the completion goes into the device's offline sync
+ * queue (`SyncQueue`, rust/forge-sync: sealed at rest, sent in batches to
+ * `/api/sync/batch`, which also falls back to this endpoint while the server lacks the
+ * `forge_sync` wheel). If that queue can't take it (WebAssembly or WebCrypto blocked),
+ * it is kept in this service's own IndexedDB outbox instead, as before; entries left
+ * there by older builds are still sent from here. Completing a lesson is idempotent on
+ * the server, so a resend can never award XP twice.
  *
  * Each entry carries the learner's uid and is only sent from that learner's session:
  * on a shared device another learner's sign-in never completes lessons for them.
@@ -47,6 +51,7 @@ function rejected(e: unknown): boolean {
 export class CompletionOutbox {
   private readonly api = inject(LearningApi);
   private readonly auth = inject(AuthService);
+  private readonly sync = inject(SyncQueue);
   private readonly db = new IndexedDbStore<QueuedCompletion>(DB_NAME, STORE_NAME);
 
   private readonly items = signal<QueuedCompletion[]>([]);
@@ -55,9 +60,20 @@ export class CompletionOutbox {
 
   private readonly uid = computed(() => this.auth.principal()?.uid ?? '');
 
-  /** The signed-in learner's queued completions. */
+  /** The signed-in learner's completions in the legacy outbox. */
   readonly pending = computed(() => this.items().filter((i) => i.uid === this.uid()));
-  readonly pendingCount = computed(() => this.pending().length);
+  /** Lessons waiting to be sent, from either queue. */
+  private readonly queuedLessons = computed(
+    () =>
+      new Set([
+        ...this.pending().map((i) => i.lessonId),
+        ...this.sync
+          .pending()
+          .filter((i) => i.kind === 'completion')
+          .map((i) => i.lessonId),
+      ]),
+  );
+  readonly pendingCount = computed(() => this.queuedLessons().size);
 
   constructor() {
     this.loaded = this.load();
@@ -71,7 +87,7 @@ export class CompletionOutbox {
 
   /** Whether the signed-in learner has this lesson waiting to be sent. */
   isQueued(lessonId: string): boolean {
-    return this.pending().some((i) => i.lessonId === lessonId);
+    return this.queuedLessons().has(lessonId);
   }
 
   /**
@@ -84,6 +100,12 @@ export class CompletionOutbox {
     } catch (e) {
       const uid = this.uid();
       if (!unreachable(e) || !uid) throw e;
+      if (this.isQueued(lessonId)) return 'queued';
+      try {
+        if (await this.sync.enqueue('completion', lessonId)) return 'queued';
+      } catch {
+        // The sync queue can't seal here (no WebAssembly / WebCrypto): use the outbox.
+      }
       await this.enqueue({ lessonId, uid, queuedAt: new Date().toISOString() });
       return 'queued';
     }

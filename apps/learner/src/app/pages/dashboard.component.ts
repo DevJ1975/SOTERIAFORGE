@@ -12,6 +12,7 @@ import { LearnerProfileStore } from '../services/learner-profile.store';
 import { HomeBadgesCardComponent } from './home/badges-card.component';
 import { HomeContinueCardComponent } from './home/continue-card.component';
 import { HomePulseCardComponent } from './home/pulse-card.component';
+import { SeatInvitesCardComponent } from './home/seat-invites-card.component';
 import {
   type ContinueLearning,
   type PulseToday,
@@ -45,13 +46,20 @@ const longDate = new Intl.DateTimeFormat('en-US', {
 @Component({
   selector: 'assurance-dashboard',
   standalone: true,
-  imports: [HomeContinueCardComponent, HomePulseCardComponent, HomeBadgesCardComponent],
+  imports: [
+    HomeContinueCardComponent,
+    HomePulseCardComponent,
+    HomeBadgesCardComponent,
+    SeatInvitesCardComponent,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="home__greet">
       <h1 class="sf-h1" id="home-h">{{ greeting() }}</h1>
       <p class="sf-sub sf-sub--on-canvas home__date">{{ dateLine() }}</p>
     </div>
+
+    <assurance-seat-invites-card class="home__invites" />
 
     <div class="home__row home__row--top">
       <assurance-home-continue-card [data]="continueLearning()" />
@@ -67,9 +75,16 @@ const longDate = new Intl.DateTimeFormat('en-US', {
       :host {
         display: block;
         max-width: 90rem;
+        /* Columns follow the room Home actually gets, not the screen: beside the side rail on
+           an iPhone Duo turned sideways (folded or open) two columns squeezed the Resume
+           button onto three lines. */
+        container-type: inline-size;
       }
       .home__greet {
         margin-bottom: 28px;
+      }
+      .home__invites:not(:empty) {
+        margin-bottom: var(--sf-space-6);
       }
       .home__date {
         margin: 6px 0 0;
@@ -85,10 +100,12 @@ const longDate = new Intl.DateTimeFormat('en-US', {
       .home__row--mid {
         grid-template-columns: minmax(0, 1fr);
       }
-      @media (max-width: 40rem) {
+      @container (max-width: 52rem) {
         .home__row--top {
           grid-template-columns: minmax(0, 1fr);
         }
+      }
+      @media (max-width: 40rem) {
         .home__row {
           gap: var(--sf-space-4);
           margin-bottom: var(--sf-space-4);

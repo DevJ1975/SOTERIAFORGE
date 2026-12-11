@@ -1,10 +1,11 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { TestBed } from '@angular/core/testing';
-import { provideHttpClient } from '@angular/common/http';
+import { HttpErrorResponse, provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { signal } from '@angular/core';
 import { ASSURANCE_ENV, AuthService } from '@assurance/auth';
+import { LearningApi } from '@assurance/lms-core';
 import { webcrypto } from 'node:crypto';
 import * as rules from './wasm/forge_sync_wasm.js';
 import { FORGE_SYNC_RULES, SYNC_KEY_STORE, keyFrom } from './forge-sync';
@@ -24,6 +25,7 @@ const flushMicrotasks = () => new Promise((r) => setTimeout(r, 0));
 describe('SyncQueue', () => {
   const principal = signal<{ uid: string } | null>({ uid: 'u1' });
   const key = new Uint8Array(32).fill(7);
+  const learning = { complete: jest.fn() };
 
   beforeAll(() => {
     if (!globalThis.crypto?.randomUUID) {
@@ -38,6 +40,7 @@ describe('SyncQueue', () => {
         provideHttpClient(),
         provideHttpClientTesting(),
         { provide: AuthService, useValue: { principal } },
+        { provide: LearningApi, useValue: learning },
         { provide: ASSURANCE_ENV, useValue: { apiBaseUrl: 'https://api.test' } },
         { provide: FORGE_SYNC_RULES, useValue: async () => rules },
         { provide: SYNC_KEY_STORE, useValue: { key: async () => key } },
@@ -75,6 +78,7 @@ describe('SyncQueue', () => {
     jest.useRealTimers();
     installFakeIndexedDb();
     principal.set({ uid: 'u1' });
+    learning.complete.mockReset().mockResolvedValue({});
   });
   afterEach(() => uninstallFakeIndexedDb());
 
@@ -121,6 +125,32 @@ describe('SyncQueue', () => {
     await flushing;
     expect(queue.pendingCount()).toBe(1);
     http.verify();
+  });
+
+  it('sends completions one by one while the server has no forge_sync (503)', async () => {
+    const { queue, http } = setup();
+    await started();
+    await queue.enqueue('completion', LESSON, { score: 90 });
+    await queue.enqueue('bookmark', OTHER, { position: 3 });
+    const flushing = queue.flush();
+    await answer(http, acceptAll, 503);
+    await flushing;
+    expect(learning.complete).toHaveBeenCalledTimes(1);
+    expect(learning.complete).toHaveBeenCalledWith(LESSON, 90);
+    // The completion went through "Mark as complete"; the bookmark waits for the release.
+    expect(queue.pending().map((i) => i.kind)).toEqual(['bookmark']);
+    http.verify();
+  });
+
+  it('keeps a completion when the fallback is offline too', async () => {
+    const { queue, http } = setup();
+    await started();
+    await queue.enqueue('completion', LESSON);
+    learning.complete.mockRejectedValue(new HttpErrorResponse({ status: 0 }));
+    const flushing = queue.flush();
+    await answer(http, acceptAll, 503);
+    await flushing;
+    expect(queue.pendingCount()).toBe(1);
   });
 
   it('survives a reload, and only the same learner can open it', async () => {

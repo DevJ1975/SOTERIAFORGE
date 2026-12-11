@@ -61,17 +61,17 @@ export class SuperadminDashboardComponent {
   protected readonly sections: PlatformSection[] = [
     {
       title: 'Tenants',
-      description: 'Manage tenant organisations, provisioning, and configuration. (Phase 1+)',
+      description: 'Manage tenant organisations, provisioning, and configuration.',
       link: '/tenants',
     },
     {
       title: 'Global Course Library',
-      description: 'Curate and publish courses available across all tenants. (Phase 1+)',
+      description: 'Curate and publish courses available across all tenants.',
       link: '/library',
     },
     {
       title: 'Cross-tenant Analytics',
-      description: 'Platform-wide usage metrics, completion rates, and learner trends. (Phase 1+)',
+      description: 'Platform-wide usage metrics, completion rates, and learner trends.',
       link: '/analytics',
     },
     {
@@ -91,11 +91,11 @@ export class SuperadminDashboardComponent {
     },
     {
       title: 'Feature Flags',
-      description: 'Toggle features per tenant or globally for staged rollouts. (Phase 1+)',
+      description: 'Toggle features per tenant or globally for staged rollouts.',
     },
     {
       title: 'Billing',
-      description: 'Subscription plans, invoices, and seat usage across tenants. (Phase 1+)',
+      description: 'Subscription plans, invoices, and seat usage across tenants.',
     },
   ];
 }

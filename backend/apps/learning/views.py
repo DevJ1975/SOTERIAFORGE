@@ -34,6 +34,7 @@ from .models import (
     Module,
     PublishStatus,
 )
+from .offline import course_offline
 from .progress import complete_lesson, touch
 from .serializers import (
     ActivityResultSerializer,
@@ -42,6 +43,8 @@ from .serializers import (
     AssignSerializer,
     CompleteSerializer,
     CompletionSerializer,
+    CourseOfflineSerializer,
+    CourseOfflineSummarySerializer,
     CourseOutlineSerializer,
     CourseSerializer,
     EnrollmentSerializer,
@@ -142,6 +145,28 @@ class CourseDetailView(AuthorWrites, APIView):
         return Response(CourseSerializer(course).data)
 
 
+class CourseOfflineView(APIView):
+    """What of a course plays with no connection, and the files the app keeps for it."""
+
+    permission_classes = [IsActiveMember]
+
+    @extend_schema(responses=CourseOfflineSerializer)
+    def get(self, request, course_id):
+        return Response(course_offline(get_course(request, course_id)))
+
+
+class CoursesOfflineView(APIView):
+    """Admin: which of the tenant's courses are fully offline-ready, and what isn't."""
+
+    permission_classes = [IsActiveMember, HasTenantRole]
+    tenant_roles = TENANT_STAFF
+
+    @extend_schema(responses=CourseOfflineSummarySerializer(many=True))
+    def get(self, request):
+        courses = visible_courses(request).order_by("title")
+        return Response([course_offline(c, with_assets=False) for c in courses])
+
+
 class ModuleCreateView(AuthorWrites, APIView):
     @extend_schema(request=ModuleSerializer, responses={201: ModuleSerializer})
     def post(self, request, course_id):
@@ -203,7 +228,9 @@ def lesson_detail(lesson: Lesson, enrollment: Enrollment | None) -> dict:
     quiz = None
     if lesson.quiz is not None:
         answers = (
-            CheckAnswer.objects.filter(enrollment=enrollment, lesson=lesson) if enrollment else []
+            CheckAnswer.objects.filter(enrollment=enrollment, lesson=lesson, cycle=enrollment.cycle)
+            if enrollment
+            else []
         )
         try:
             questions = [public_question(q) for q in parse_questions(lesson.quiz.questions)]

@@ -17,7 +17,7 @@ import {
   shrinkAvatar,
 } from '@assurance/lms-core';
 import { AVATAR_PRESETS, presetAvatarSrc } from '@assurance/shared';
-import { SfIconComponent, initialsOf } from '@assurance/ui';
+import { SfAvatarFx, SfIconComponent, initialsOf } from '@assurance/ui';
 import { LearnerProfileStore } from '../services/learner-profile.store';
 
 const PHOTO_ACCEPT = 'image/jpeg,image/png,image/webp,image/gif';
@@ -35,8 +35,13 @@ const PHOTO_ACCEPT = 'image/jpeg,image/png,image/webp,image/gif';
     <h1 class="sf-h1">Your profile</h1>
 
     <section class="sf-card pf__me" aria-labelledby="pf-name">
-      <div class="pf__big" [class.pf__big--busy]="busy()">
-        @if (profile.avatarSrc(); as src) {
+      <div
+        class="pf__big sf-avfx"
+        [class.pf__big--busy]="busy()"
+        [class.sf-avfx--photo]="profile.avatar() === 'photo'"
+        [attr.data-avfx]="fx.reaction()"
+      >
+        @if (profile.liveAvatarSrc(); as src) {
           <img [src]="src" alt="Your profile picture" width="112" height="112" />
         } @else {
           <span class="pf__initials" aria-label="No picture yet">{{ initials() }}</span>
@@ -261,6 +266,7 @@ export class ProfileComponent {
   private readonly api = inject(ProfileApi);
   private readonly auth = inject(AuthService);
   protected readonly profile = inject(LearnerProfileStore);
+  protected readonly fx = inject(SfAvatarFx);
 
   protected readonly accept = PHOTO_ACCEPT;
   protected readonly fileInput = viewChild.required<ElementRef<HTMLInputElement>>('file');
@@ -323,6 +329,7 @@ export class ProfileComponent {
       await action();
       await this.auth.reloadMe(); // top bar and this page read /api/me
       this.status.set(done);
+      if (this.profile.avatar()) this.fx.celebrate('hello'); // the new picture says hi
     } catch (err) {
       this.status.set('');
       this.error.set(messageFor(err));

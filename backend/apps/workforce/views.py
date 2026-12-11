@@ -517,9 +517,15 @@ class EmployeeDetailView(StaffView):
         }
         for position_id, pa in current.items():
             if position_id not in wanted:
-                # Ended today: history stays, and a future start is simply dropped.
+                # Ended today: history stays, and a future start is simply dropped
+                # (after withdrawing anything it already unlocked, the same way).
                 if pa.starts_on > today:
-                    pa.delete()
+                    services.withdraw_all(pa)
+                    if pa.training.exists():  # started training stays as history
+                        pa.ends_on = today
+                        pa.save(update_fields=["ends_on"])
+                    else:
+                        pa.delete()
                 else:
                     pa.ends_on = today
                     pa.save(update_fields=["ends_on"])

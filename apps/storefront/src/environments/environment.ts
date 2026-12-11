@@ -2,7 +2,7 @@ import type { StorefrontEnvironment } from './storefront-environment';
 
 export const environment: StorefrontEnvironment = {
   production: true,
-  rootDomain: 'soteriaforge.com',
-  contactEmail: 'hello@soteriaforge.com',
-  apiBaseUrl: 'https://api.soteriaforge.com',
+  rootDomain: 'soteriaforge.online',
+  contactEmail: 'sales@soteriaforge.online',
+  apiBaseUrl: 'https://api.soteriaforge.online',
 };
