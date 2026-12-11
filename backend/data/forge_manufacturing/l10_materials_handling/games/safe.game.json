@@ -30,7 +30,8 @@
       },
       {
         "id": "under",
-        "to": "notok"
+        "to": "notok",
+        "critical": true
       },
       {
         "id": "twist",

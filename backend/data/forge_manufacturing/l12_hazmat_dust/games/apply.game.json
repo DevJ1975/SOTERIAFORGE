@@ -15,7 +15,8 @@
       {
         "id": "pour",
         "choices": ["a", "b", "c"],
-        "correct": "b"
+        "correct": "b",
+        "critical": true
       }
     ]
   }

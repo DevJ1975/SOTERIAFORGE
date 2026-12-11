@@ -10,12 +10,14 @@
       {
         "id": "zip",
         "choices": ["a", "b", "c"],
-        "correct": "b"
+        "correct": "b",
+        "critical": true
       },
       {
         "id": "chips",
         "choices": ["a", "b", "c"],
-        "correct": "b"
+        "correct": "b",
+        "critical": true
       }
     ]
   }

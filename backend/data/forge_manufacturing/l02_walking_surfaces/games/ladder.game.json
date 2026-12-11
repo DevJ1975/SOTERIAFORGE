@@ -14,7 +14,8 @@
       },
       {
         "id": "bent",
-        "to": "tag"
+        "to": "tag",
+        "critical": true
       },
       {
         "id": "foot",
@@ -34,7 +35,8 @@
       },
       {
         "id": "crack",
-        "to": "tag"
+        "to": "tag",
+        "critical": true
       },
       {
         "id": "rated",

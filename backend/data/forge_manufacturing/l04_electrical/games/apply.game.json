@@ -10,12 +10,14 @@
       {
         "id": "shock",
         "choices": ["a", "b", "c"],
-        "correct": "b"
+        "correct": "b",
+        "critical": true
       },
       {
         "id": "cord",
         "choices": ["a", "b", "c"],
-        "correct": "b"
+        "correct": "b",
+        "critical": true
       }
     ]
   }

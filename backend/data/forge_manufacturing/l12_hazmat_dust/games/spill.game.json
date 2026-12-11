@@ -30,15 +30,18 @@
       },
       {
         "id": "fumes",
-        "to": "call"
+        "to": "call",
+        "critical": true
       },
       {
         "id": "unknown",
-        "to": "call"
+        "to": "call",
+        "critical": true
       },
       {
         "id": "hurt",
-        "to": "call"
+        "to": "call",
+        "critical": true
       }
     ],
     "waves": 3,

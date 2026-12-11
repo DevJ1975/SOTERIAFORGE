@@ -26,11 +26,13 @@
       },
       {
         "id": "ride",
-        "to": "dont"
+        "to": "dont",
+        "critical": true
       },
       {
         "id": "under",
-        "to": "dont"
+        "to": "dont",
+        "critical": true
       },
       {
         "id": "phone",

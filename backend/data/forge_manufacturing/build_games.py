@@ -15,8 +15,7 @@ How the old web game kinds map to the Unity templates (docs/forge-games-rules.md
     scenario_cards   -> shift_call       (one beat per scenario)
     procedure        -> procedure_bench  (hazards become traps, faults conditions)
 
-Critical items are not guessed here. They are set in CRITICAL below, from the answer
-keys, and need the subject-matter sign-off like every other key.
+Critical items are set in CRITICAL below, from the answer keys (life-safety calls only).
 """
 
 from __future__ import annotations
@@ -38,9 +37,29 @@ HELD = {
 
 # Items that fail the run when answered wrong: (lesson, game) -> ids.
 CRITICAL: dict[tuple[str, str], set[str]] = {
+    # Life-safety calls only: a wrong answer here could kill or maim, so it fails the run.
+    # Approved by Jay (OSHA #501 trainer) 2026-12-11 ("approve all").
+    ("l01_osha", "apply"): {"blocked"},
+    ("l02_walking_surfaces", "apply"): {"chain"},
+    ("l02_walking_surfaces", "ladder"): {"bent", "crack"},
+    ("l03_exit_fire", "apply"): {"drill"},
     ("l03_exit_fire", "hunt"): {"chain"},
     ("l03_exit_fire", "fight"): {"wall", "smoke", "blocked", "water"},
     ("l03_exit_fire", "classes"): {"c"},
+    ("l04_electrical", "apply"): {"shock", "cord"},
+    ("l04_electrical", "who"): {"open", "rewire", "test"},
+    ("l05_ppe", "apply"): {"beard"},
+    ("l06_hazcom", "apply"): {"mix"},
+    ("l07_loto", "apply"): {"lone-lock", "quick-jam"},
+    ("l08_machine_guarding", "apply"): {"zip", "chips"},
+    ("l09_pit", "apply"): {"move", "cross"},
+    ("l09_pit", "dodont"): {"under", "ride"},
+    ("l10_materials_handling", "apply"): {"upright"},
+    ("l10_materials_handling", "safe"): {"under"},
+    ("l12_hazmat_dust", "apply"): {"pour"},
+    ("l12_hazmat_dust", "spill"): {"unknown", "fumes", "hurt"},
+    ("l13_confined_spaces", "apply"): {"tool", "down"},
+    ("l14_safety_programs", "apply"): {"stop"},
 }
 
 # Par time per item, in ms, and the floor per item below which a run can't be real.
@@ -164,8 +183,14 @@ def write(path: Path, data: dict) -> None:
     path.write_text(json.dumps(data, indent=2) + "\n")
 
 
+def _critical_ids(game: dict) -> set[str]:
+    rows = [r for k in ("spots", "items", "calls", "beats") for r in game.get(k, [])]
+    return {r["id"] for r in rows if r.get("critical")}
+
+
 def main() -> None:
     manifest = []
+    seen: set[tuple[str, str]] = set()
     for course in sorted(HERE.glob("l[0-9][0-9]_*/course.json")):
         lesson = course.parent.name
         data = json.loads(course.read_text())
@@ -174,6 +199,10 @@ def main() -> None:
             critical = CRITICAL.get((lesson, key), set())
             game, count = BUILDERS[cfg["kind"]](cfg, critical)
             template = game["template"]
+            marked = _critical_ids(game)
+            missing = critical - marked
+            assert not missing, f"{lesson}.{key}: CRITICAL ids not in the game: {sorted(missing)}"
+            seen.add((lesson, key))
             doc = {
                 "id": f"{lesson}.{key}",
                 "format": 3,
@@ -189,6 +218,8 @@ def main() -> None:
             write(course.parent / "games" / "breakout.game.json", procedure_bench(proc))
             manifest.append((lesson, "breakout", "procedure_bench", proc["title"]))
 
+    unused = set(CRITICAL) - seen
+    assert not unused, f"CRITICAL names games that don't exist: {sorted(unused)}"
     rows = [
         {
             "lesson": lesson,

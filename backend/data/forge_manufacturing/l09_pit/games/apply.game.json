@@ -10,12 +10,14 @@
       {
         "id": "move",
         "choices": ["a", "b", "c"],
-        "correct": "b"
+        "correct": "b",
+        "critical": true
       },
       {
         "id": "cross",
         "choices": ["a", "b", "c"],
-        "correct": "b"
+        "correct": "b",
+        "critical": true
       }
     ]
   }
