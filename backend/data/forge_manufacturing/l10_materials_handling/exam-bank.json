@@ -1,0 +1,378 @@
+{
+  "lesson": "GI.MH",
+  "status": "draft for Jay's review",
+  "items": [
+    {
+      "id": "mh-01",
+      "objective": "GI.MH.1",
+      "type": "mcq",
+      "prompt": "Materials stored in tiers must be:",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Stacked, blocked or interlocked and limited in height so they're stable",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Stacked as high as the ceiling allows"
+        },
+        {
+          "id": "c",
+          "text": "Kept loose so they're easy to grab"
+        },
+        {
+          "id": "d",
+          "text": "Stored only on the floor"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Tiered storage is stacked, blocked or interlocked and limited in height. [1910.176(b)]",
+        "incorrect": "Tiered storage is stacked, blocked or interlocked and limited in height. [1910.176(b)]"
+      }
+    },
+    {
+      "id": "mh-02",
+      "objective": "GI.MH.1",
+      "type": "mcq",
+      "prompt": "What's the minimum clearance between stored material and the sprinkler heads above?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "6 inches"
+        },
+        {
+          "id": "b",
+          "text": "18 inches",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "12 inches"
+        },
+        {
+          "id": "d",
+          "text": "No clearance needed"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Keep at least 18 inches between sprinklers and the material below. [1910.159(c)(10)]",
+        "incorrect": "Keep at least 18 inches between sprinklers and the material below. [1910.159(c)(10)]"
+      }
+    },
+    {
+      "id": "mh-03",
+      "objective": "GI.MH.1",
+      "type": "mcq",
+      "prompt": "Where do the heaviest boxes go in a stack?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "On top"
+        },
+        {
+          "id": "b",
+          "text": "In the middle"
+        },
+        {
+          "id": "c",
+          "text": "On the bottom",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "It doesn't matter"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Heavy on the bottom keeps the stack stable.",
+        "incorrect": "Heavy on the bottom keeps the stack stable."
+      }
+    },
+    {
+      "id": "mh-04",
+      "objective": "GI.MH.2",
+      "type": "mcq",
+      "prompt": "Where do you find out how much a rack level can hold?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Guess from the beam size"
+        },
+        {
+          "id": "b",
+          "text": "There's no limit"
+        },
+        {
+          "id": "c",
+          "text": "Ask the forklift driver"
+        },
+        {
+          "id": "d",
+          "text": "The posted load rating plaque",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Racks carry a posted load rating. Never exceed it.",
+        "incorrect": "Racks carry a posted load rating. Never exceed it."
+      }
+    },
+    {
+      "id": "mh-05",
+      "objective": "GI.MH.2",
+      "type": "mcq",
+      "prompt": "You find a rack upright bent at the base. What do you do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Report it right away and stay out of the bay",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Keep loading it lightly"
+        },
+        {
+          "id": "c",
+          "text": "Bend it back with a bar"
+        },
+        {
+          "id": "d",
+          "text": "Put tape on it and keep working"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Damaged racks can collapse. Report damage right away so the bay can be closed.",
+        "incorrect": "Damaged racks can collapse. Report damage right away so the bay can be closed."
+      }
+    },
+    {
+      "id": "mh-06",
+      "objective": "GI.MH.2",
+      "type": "mcq",
+      "prompt": "How should a pallet sit on a rack level?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Balanced on one beam"
+        },
+        {
+          "id": "b",
+          "text": "Square on both beams, with nothing hanging over the front",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Hanging over the front for easy picking"
+        },
+        {
+          "id": "d",
+          "text": "Stacked two pallets high"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Pallets sit square on both beams with no overhang.",
+        "incorrect": "Pallets sit square on both beams with no overhang."
+      }
+    },
+    {
+      "id": "mh-07",
+      "objective": "GI.MH.3",
+      "type": "mcq",
+      "prompt": "A conveyor jams. What's the right way to clear it?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Reach in while it runs"
+        },
+        {
+          "id": "b",
+          "text": "Climb on the belt"
+        },
+        {
+          "id": "c",
+          "text": "Stop it and lock it out first",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Kick the rollers"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Stop the conveyor and lock it out before clearing a jam.",
+        "incorrect": "Stop the conveyor and lock it out before clearing a jam."
+      }
+    },
+    {
+      "id": "mh-08",
+      "objective": "GI.MH.3",
+      "type": "mcq",
+      "prompt": "Where should you never be when a hoist is lifting?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "At the pendant control"
+        },
+        {
+          "id": "b",
+          "text": "Outside the barricade"
+        },
+        {
+          "id": "c",
+          "text": "At the end of the tag line"
+        },
+        {
+          "id": "d",
+          "text": "Under the suspended load",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Keep clear of loads about to be lifted and of suspended loads. [1910.184(c)]",
+        "incorrect": "Keep clear of loads about to be lifted and of suspended loads. [1910.184(c)]"
+      }
+    },
+    {
+      "id": "mh-09",
+      "objective": "GI.MH.3",
+      "type": "mcq",
+      "prompt": "When are slings inspected?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Each day before use",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Once a year"
+        },
+        {
+          "id": "c",
+          "text": "Only when they look dirty"
+        },
+        {
+          "id": "d",
+          "text": "Never, they're rated"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Slings are inspected each day before use. [1910.184(d)]",
+        "incorrect": "Slings are inspected each day before use. [1910.184(d)]"
+      }
+    },
+    {
+      "id": "mh-10",
+      "objective": "GI.MH.4",
+      "type": "mcq",
+      "prompt": "What's the first step before lifting a box by hand?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Lift it fast"
+        },
+        {
+          "id": "b",
+          "text": "Size it up: test the weight, check the path, look for a cart",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Twist to grab it"
+        },
+        {
+          "id": "d",
+          "text": "Ask someone to throw it"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Plan the lift first, and use equipment when you can.",
+        "incorrect": "Plan the lift first, and use equipment when you can."
+      }
+    },
+    {
+      "id": "mh-11",
+      "objective": "GI.MH.4",
+      "type": "mcq",
+      "prompt": "Which lifting technique is best?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Bend at the waist, legs straight"
+        },
+        {
+          "id": "b",
+          "text": "Hold the load at arm's length"
+        },
+        {
+          "id": "c",
+          "text": "Load close to your body, knees bent, no twisting",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Twist to set it down"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Keep the load close, bend your knees, and turn with your feet.",
+        "incorrect": "Keep the load close, bend your knees, and turn with your feet."
+      }
+    },
+    {
+      "id": "mh-12",
+      "objective": "GI.MH.4",
+      "type": "mcq",
+      "prompt": "Which lift is usually hardest on your back?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A 40-pound box at waist height, close to your body"
+        },
+        {
+          "id": "b",
+          "text": "Pushing a cart"
+        },
+        {
+          "id": "c",
+          "text": "A 10-pound box from a table"
+        },
+        {
+          "id": "d",
+          "text": "A 20-pound box from the floor at arm's length, twisting",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Reaching, bending to the floor and twisting all lower the safe weight.",
+        "incorrect": "Reaching, bending to the floor and twisting all lower the safe weight."
+      }
+    }
+  ]
+}
