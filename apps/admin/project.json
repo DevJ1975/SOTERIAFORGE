@@ -27,6 +27,11 @@
           },
           {
             "glob": "**/*",
+            "input": "libs/tenant/src/assets/wiki/admin",
+            "output": "assets/wiki/admin"
+          },
+          {
+            "glob": "**/*",
             "input": "libs/ui/src/assets/forge/logo",
             "output": "assets/forge/logo"
           },
