@@ -212,3 +212,72 @@ def test_a_drill_launch_has_no_game_screen(sim_lesson):
     launched, client = started(sim_lesson)
     data = client.get("/api/standards/xapi/activities/state", {"stateId": "LMS.LaunchData"}).data
     assert "view" not in json.loads(data["launchParameters"])
+
+
+def forge_game(lesson):
+    if sim.rules_version() < 3:
+        pytest.skip("forge_sim is older than the Forge games (rules version 3)")
+    game = json.loads((HUNT / "hunt.game.json").read_text())
+    view = json.loads((HUNT / "hunt.view.json").read_text())
+    assert as_("teacher").put(scenario_url(lesson), game, format="json").status_code == 200
+    return game, view
+
+
+def launch_parameters(lesson):
+    launched, client = started(lesson)
+    data = client.get("/api/standards/xapi/activities/state", {"stateId": "LMS.LaunchData"}).data
+    return json.loads(data["launchParameters"])
+
+
+def test_a_forge_game_never_shows_another_tenants_picture(lesson, settings, tmp_path, acme):
+    from apps.assets.models import Asset
+
+    _game, view = forge_game(lesson)
+    settings.DEBUG = True
+    settings.STANDARDS_LOCAL_ROOT = str(tmp_path)
+    foreign = Asset.objects.create(
+        tenant=acme, key="k/x.jpg", filename="x.jpg", content_type="image/jpeg", size=9
+    )
+    Scenario.objects.update(view={**view, "pictures": {"exit_corridor": foreign.ref}})
+    assert launch_parameters(lesson)["view"]["pictures"] == {}
+
+
+@pytest.mark.parametrize(
+    "broken",
+    [
+        {"pictures": ["asset:x"]},  # a list, not a map
+        {"pictures": {"a": 7, "b": None, "c": "https://x.test/p.jpg", "d": "asset:"}},
+        {"pictures": None},
+    ],
+)
+def test_a_malformed_view_still_launches(lesson, broken):
+    _game, view = forge_game(lesson)
+    Scenario.objects.update(view={**view, **broken})
+    shown = launch_parameters(lesson)["view"]
+    assert shown["pictures"] == {}
+    assert shown["config"] == view["config"]
+
+
+def test_a_forge_game_with_no_view_launches_with_none(lesson):
+    forge_game(lesson)
+    parameters = launch_parameters(lesson)
+    assert parameters["view"] is None
+    assert parameters["media"] == ""
+
+
+def test_replacing_a_game_drops_the_old_games_screen(lesson):
+    game, view = forge_game(lesson)
+    Scenario.objects.update(view=view)
+    # Saving the same game keeps its screen; a different game must not show it.
+    assert as_("teacher").put(scenario_url(lesson), game, format="json").status_code == 200
+    assert Scenario.objects.get(lesson=lesson).view == view
+    other = json.loads((HUNT.parent.parent / "loto/games/breakout.game.json").read_text())
+    assert as_("teacher").put(scenario_url(lesson), other, format="json").status_code == 200
+    assert Scenario.objects.get(lesson=lesson).view is None
+
+
+def test_a_forge_game_refuses_a_player_presentation(lesson):
+    game, _view = forge_game(lesson)
+    body = {"scenario": game, "presentation": {"player": 1, "kind": "procedure"}}
+    response = as_("teacher").put(scenario_url(lesson), body, format="json")
+    assert response.status_code == 400

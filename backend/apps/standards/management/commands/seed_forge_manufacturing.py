@@ -32,11 +32,16 @@ from pathlib import Path
 
 from django.conf import settings
 from django.core.management.base import CommandError
+from django.db import transaction
+from django.db.models import ProtectedError
 from rest_framework.exceptions import APIException
 
 from apps.games import sim
+from apps.learning.models import Lesson
+from apps.standards.models import Scenario
 
 from .seed_forklift_demo import Command as ForkliftDemoCommand
+from .seed_forklift_demo import compile_procedures
 
 LIBRARY = Path(settings.BASE_DIR) / "data" / "library"
 COURSE = LIBRARY / "courses" / "forge-manufacturing"
@@ -54,6 +59,8 @@ def course_folders(course: Path = COURSE) -> list[Path]:
     exam = course / manifest["finalExam"]
     return lessons + ([exam] if (exam / "course.json").is_file() else [])
 
+
+GAME_KEY = "forge-games/"  # content key prefix of the Unity game lessons
 
 # Game templates with a Unity screen (games/forge-unity/Assets/ForgeGames/Scripts). The
 # rest stay web activities until their screens ship.
@@ -134,6 +141,7 @@ class Command(ForkliftDemoCommand):
         )
 
     def adapt_course(self, source: Path, course: dict, *, au_url: str) -> dict:
+        self._retired = set()
         if not au_url or not getattr(self, "_games_url", ""):
             return course
         if not rules_take_games():
@@ -144,10 +152,76 @@ class Command(ForkliftDemoCommand):
                 )
             )
             return course
+        # The procedure's own lessons (its run and its text version) give way to the
+        # Procedure Bench game, so note their keys before the procedure is replaced.
+        before = compile_procedures(course)
         switched = unity_game_lessons(source, course, course_games())
+        after = {
+            spec["title"]
+            for module in course["modules"]
+            for spec in module["lessons"]
+            if spec["type"] == "procedure"
+        }
+        self._retired = {
+            compiled.key
+            for title, lessons in before.items()
+            if title not in after
+            for compiled in lessons
+        }
         if switched:
             self.stdout.write(f"Unity games: {', '.join(switched)}")
+        elif any(
+            spec["type"] in ("game", "procedure")
+            for module in course["modules"]
+            for spec in module["lessons"]
+        ):
+            self.stdout.write(
+                self.style.WARNING(
+                    f"No Unity games for {source.name}: games.json has none for that folder "
+                    "name with a Unity screen. Its games stay web activities."
+                )
+            )
         return course
+
+    def after_lessons(self, tenant, course, course_data) -> None:
+        """Retire lessons this load replaced, so a switch either way leaves no doubles.
+
+        Going to Unity: the procedure's own lessons. Going back: the Unity game lessons.
+        A game lesson that the same title turned back into a web activity just loses its
+        game key and screen. A lesson a learner has started is kept and reported.
+        """
+        current = {
+            spec["key"]
+            for module in course_data["modules"]
+            for spec in module["lessons"]
+            if spec["type"] == "unity" and spec.get("key", "").startswith(GAME_KEY)
+        }
+        lessons = Lesson.objects.filter(tenant=tenant, module__course=course)
+        retire = []
+        for lesson in lessons:
+            if lesson.content_key in self._retired:
+                retire.append(lesson)
+            elif lesson.content_key.startswith(GAME_KEY) and lesson.content_key not in current:
+                if lesson.content_type == "unity":
+                    retire.append(lesson)
+                else:
+                    Scenario.objects.filter(lesson=lesson).delete()
+                    lesson.content_key = ""
+                    lesson.save(update_fields=["content_key"])
+        kept = []
+        for lesson in retire:
+            try:
+                with transaction.atomic():
+                    lesson.delete()
+            except ProtectedError:
+                kept.append(lesson.title)
+        if kept:
+            self.stdout.write(
+                self.style.WARNING(
+                    "Kept (learners have started them; hide or remove them in the admin "
+                    "app): " + ", ".join(kept)
+                )
+            )
 
     def handle(self, *args, load_all=False, games_url="", **options):
         self._games_url = games_url

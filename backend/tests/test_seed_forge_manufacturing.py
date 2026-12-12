@@ -334,3 +334,54 @@ def test_games_stay_web_activities_when_the_rules_are_too_old(lakewood, library_
     out = seed(lakewood, root, "--games-url", GAMES)
     assert "can't score Forge games yet" in out
     assert not Lesson.objects.filter(tenant=lakewood, content_type="unity").exists()
+
+
+def course_lessons(tenant, topic_title_part="Lesson 7") -> list[Lesson]:
+    return list(
+        Lesson.objects.filter(tenant=tenant, module__course__title__contains=topic_title_part)
+    )
+
+
+def test_switching_to_unity_games_and_back_leaves_no_duplicates(lakewood, library_copy):
+    needs_forge_games()
+    root = library_copy("loto")
+    seed(lakewood, root, "--player-url", PLAYER)
+    before = {(lesson.title, lesson.content_type) for lesson in course_lessons(lakewood)}
+    assert any(kind == "procedure" or kind == "unity" for _t, kind in before)
+    seed(lakewood, root, "--games-url", GAMES)
+    after = course_lessons(lakewood)
+    # The procedure's own lessons are retired: the bench replaces them, not joins them.
+    benches = [lesson for lesson in after if "Lockout Breakout" in lesson.title]
+    assert [lesson.content_key for lesson in benches] == ["forge-games/loto.breakout"]
+    # And back: the web activities and the procedure return, the Unity games go.
+    seed(lakewood, root, "--player-url", PLAYER)
+    back = course_lessons(lakewood)
+    assert {(lesson.title, lesson.content_type) for lesson in back} == before
+    assert not [lesson for lesson in back if lesson.content_key.startswith("forge-games/")]
+    assert not Scenario.objects.filter(lesson__in=back, view__isnull=False).exists()
+
+
+def test_a_retired_lesson_with_learner_progress_is_kept_and_reported(lakewood, library_copy):
+    from apps.learning.models import Enrollment, LessonProgress
+    from conftest import make_member
+
+    needs_forge_games()
+    root = library_copy("loto")
+    seed(lakewood, root, "--games-url", GAMES, "--publish")
+    bench = Lesson.objects.get(tenant=lakewood, content_key="forge-games/loto.breakout")
+    learner = make_member(lakewood, "worker")
+    enrollment = Enrollment.objects.create(
+        tenant=lakewood, course=bench.module.course, member=learner
+    )
+    LessonProgress.objects.create(tenant=lakewood, enrollment=enrollment, lesson=bench)
+    out = seed(lakewood, root)
+    assert "Kept" in out and "Lockout Breakout" in out
+    assert Lesson.objects.filter(pk=bench.pk).exists()
+
+
+def test_a_folder_with_no_course_games_says_so(lakewood, library_copy, tmp_path):
+    needs_forge_games()
+    root = library_copy("loto")
+    renamed = root.rename(tmp_path / "copy-of-loto")
+    out = seed(lakewood, renamed, "--games-url", GAMES)
+    assert "No Unity games for copy-of-loto" in out

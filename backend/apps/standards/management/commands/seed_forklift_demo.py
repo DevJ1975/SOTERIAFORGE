@@ -305,6 +305,9 @@ class Command(BaseCommand):
         """A hook for courses built on this loader: change `course.json` before loading."""
         return course
 
+    def after_lessons(self, tenant: Tenant, course: Course, course_data: dict) -> None:
+        """A hook run once the lessons are loaded, in the same transaction."""
+
     def add_arguments(self, parser):
         parser.add_argument("--tenant", required=True, help="Tenant id (slug)")
         parser.add_argument(
@@ -562,6 +565,7 @@ class Command(BaseCommand):
                     elif kind == "unity":
                         Scenario.objects.filter(lesson=lesson).delete()
                     counts["lessons"] += 1
+            self.after_lessons(tenant_obj, course, course_data)
 
         self.stdout.write(
             f"'{course.title}' for {tenant}: {counts['lessons']} lessons, "

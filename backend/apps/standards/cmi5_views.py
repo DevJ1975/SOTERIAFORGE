@@ -152,12 +152,16 @@ class ScenarioView(StaffView):
         if shown is not None:
             presentation.validate(shown, data)
         with transaction.atomic():
+            current = Scenario.objects.select_for_update().filter(lesson=lesson).first()
+            # A Forge game's screen belongs to that game: a different game drops it.
+            same_game = current is not None and current.data.get("id") == data.get("id")
             Scenario.objects.update_or_create(
                 lesson=lesson,
                 defaults={
                     "tenant": lesson.tenant,
                     "data": data,
                     "presentation": shown,
+                    "view": current.view if same_game else None,
                     "updated_by": request.user,
                 },
             )
