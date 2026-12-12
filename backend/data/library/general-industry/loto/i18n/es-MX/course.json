@@ -7,12 +7,7 @@
   "title": "Forge Manufactura · Lección 7: Bloqueo y etiquetado (prototipo)",
   "description": "Lección 7 de Forge Manufactura, el prototipo de la fase de Diseño: energía peligrosa, los seis pasos de un procedimiento de control de energía, quién puede hacer qué, y una práctica de bloqueo. Capacitación de concientización y reconocimiento de procedimientos alineada con 29 CFR 1910.147. No autoriza a nadie a bloquear equipo; para eso se necesitan los procedimientos específicos de cada máquina, la capacitación y la autorización del empleador.",
   "summary": "Encuentra cada fuente de energía, sigue los seis pasos hasta energía cero, y practica el bloqueo de un transportador.",
-  "tags": [
-    "forge-manufacturing",
-    "GI.LOTO",
-    "osha-1910.147",
-    "prototype"
-  ],
+  "tags": ["forge-manufacturing", "GI.LOTO", "osha-1910.147", "prototype"],
   "cover": "cover",
   "voice": {
     "provider": "elevenlabs",
@@ -624,22 +619,12 @@
           {
             "id": "live",
             "label": "Viva: entra por una alimentación que cortas",
-            "correctCardIds": [
-              "disconnect",
-              "airline",
-              "hydpump",
-              "steam"
-            ]
+            "correctCardIds": ["disconnect", "airline", "hydpump", "steam"]
           },
           {
             "id": "stored",
             "label": "Almacenada: se queda en la máquina después de apagarla",
-            "correctCardIds": [
-              "raised",
-              "spring",
-              "flywheel",
-              "trapped"
-            ]
+            "correctCardIds": ["raised", "spring", "flywheel", "trapped"]
           }
         ]
       }
@@ -738,14 +723,7 @@
             "text": "Verificar: probar los controles de arranque y luego regresarlos a apagado"
           }
         ],
-        "answerKey": [
-          "prepare",
-          "shutdown",
-          "isolate",
-          "lock",
-          "release",
-          "verify"
-        ],
+        "answerKey": ["prepare", "shutdown", "isolate", "lock", "release", "verify"],
         "feedback": {
           "correct": "Preparar, apagar, aislar, poner candado y tarjeta, liberar la energía almacenada, verificar. [29 CFR 1910.147(d)]",
           "incorrect": "El orden es preparar, apagar, aislar, poner candado y tarjeta, liberar la energía almacenada, y luego verificar. [29 CFR 1910.147(d)]"
@@ -808,11 +786,7 @@
           "title": "El atasco de Luis: energía peligrosa",
           "deck": "a",
           "minutes": 6,
-          "tags": [
-            "GI.LOTO.1",
-            "29 CFR 1910.147(b)",
-            "29 CFR 1910.147(d)(5)"
-          ],
+          "tags": ["GI.LOTO.1", "29 CFR 1910.147(b)", "29 CFR 1910.147(d)(5)"],
           "xp": 20
         },
         {
@@ -820,9 +794,7 @@
           "title": "¿Energía viva o almacenada?",
           "game": "energy",
           "minutes": 3,
-          "tags": [
-            "GI.LOTO.1"
-          ],
+          "tags": ["GI.LOTO.1"],
           "xp": 25
         },
         {
@@ -830,10 +802,7 @@
           "title": "Seis pasos hasta energía cero",
           "deck": "b",
           "minutes": 5,
-          "tags": [
-            "GI.LOTO.2",
-            "29 CFR 1910.147(d)"
-          ],
+          "tags": ["GI.LOTO.2", "29 CFR 1910.147(d)"],
           "xp": 20
         },
         {
@@ -841,11 +810,7 @@
           "title": "Quién hace qué",
           "deck": "c",
           "minutes": 3,
-          "tags": [
-            "GI.LOTO.3",
-            "GI.LOTO.4",
-            "29 CFR 1910.147(e)"
-          ],
+          "tags": ["GI.LOTO.3", "GI.LOTO.4", "29 CFR 1910.147(e)"],
           "xp": 20
         },
         {
@@ -857,11 +822,7 @@
             "title": "Lockout Breakout: bloquea la encartonadora",
             "minutes": 6,
             "xp": 100,
-            "cite": [
-              "29 CFR 1910.147(d)",
-              "29 CFR 1910.147(c)(9)",
-              "29 CFR 1910.147 Apéndice A"
-            ],
+            "cite": ["29 CFR 1910.147(d)", "29 CFR 1910.147(c)(9)", "29 CFR 1910.147 Apéndice A"],
             "briefing": "El transportador de entrada de la encartonadora tiene un atasco dentro del área con guardas. Eres el trabajador autorizado asignado para bloquearlo con su procedimiento escrito de control de energía. El procedimiento enumera tres dispositivos de aislamiento: el interruptor de desconexión eléctrica principal, la válvula de suministro de aire del empujador neumático, y el interruptor de desconexión de la unidad de potencia hidráulica que mueve el elevador de cajas. El elevador está estacionado en la posición levantada.",
             "passScore": 80,
             "steps": [
@@ -888,17 +849,13 @@
               {
                 "id": "isolate-air",
                 "label": "Cerrar la válvula de suministro de aire del empujador neumático",
-                "after": [
-                  "isolate-electric"
-                ],
+                "after": ["isolate-electric"],
                 "why": "El aire de la planta todavía puede mover el empujador con la energía eléctrica apagada. [1910.147(d)(3)]"
               },
               {
                 "id": "isolate-hpu",
                 "label": "Abrir el interruptor de desconexión de la unidad de potencia hidráulica",
-                "after": [
-                  "isolate-air"
-                ],
+                "after": ["isolate-air"],
                 "why": "La unidad hidráulica es una fuente de energía aparte con su propio interruptor de desconexión. [1910.147(d)(3)]"
               },
               {
@@ -910,9 +867,7 @@
               {
                 "id": "apply-locks",
                 "label": "Poner tu propio candado y tarjeta en cada dispositivo de aislamiento",
-                "after": [
-                  "isolate-hpu"
-                ],
+                "after": ["isolate-hpu"],
                 "why": "Tu candado mantiene cada dispositivo en apagado; tu tarjeta dice quién lo puso. [1910.147(d)(4)]"
               },
               {
@@ -923,9 +878,7 @@
               {
                 "id": "bleed-air",
                 "label": "Purgar el aire atrapado hasta que el manómetro del empujador marque cero",
-                "after": [
-                  "lower-elevator"
-                ],
+                "after": ["lower-elevator"],
                 "why": "El aire atrapado en las líneas y el cilindro todavía puede mover el empujador. [1910.147(d)(5)(i)]"
               },
               {
@@ -937,9 +890,7 @@
               {
                 "id": "verify",
                 "label": "Con todos alejados, probar los controles normales de arranque, revisar que cada manómetro marque cero, y luego regresar los controles a apagado",
-                "after": [
-                  "bleed-air"
-                ],
+                "after": ["bleed-air"],
                 "why": "La verificación demuestra que la máquina está en energía cero antes de que alguien meta la mano. Regresar los controles a apagado evita que arranque cuando se quiten los candados. [1910.147(d)(6), Apéndice A]"
               }
             ],
@@ -1017,19 +968,14 @@
           "title": "Dos trabajos, tú decides",
           "game": "apply",
           "minutes": 4,
-          "tags": [
-            "GI.LOTO.3",
-            "GI.LOTO.4"
-          ],
+          "tags": ["GI.LOTO.3", "GI.LOTO.4"],
           "xp": 25
         },
         {
           "type": "quiz",
           "title": "Lección 7: repaso de bloqueo y etiquetado",
           "minutes": 3,
-          "tags": [
-            "GI.LOTO"
-          ],
+          "tags": ["GI.LOTO"],
           "xp": 50
         }
       ]

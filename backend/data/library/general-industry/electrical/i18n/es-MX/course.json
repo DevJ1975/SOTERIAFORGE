@@ -7,11 +7,7 @@
   "title": "Forge Manufactura · Lección 4: Seguridad eléctrica",
   "description": "Lección 4 de Forge Manufactura: cómo detectar riesgos eléctricos (cables dañados, tapas faltantes, multicontactos en cadena, tableros bloqueados), trabajo de personas calificadas y no calificadas, cables, tierra física e interruptores GFCI, espacio libre frente a tableros, áreas mojadas y escaleras, desenergizar, líneas aéreas, y qué hacer cuando alguien recibe una descarga.",
   "summary": "Detecta los riesgos eléctricos antes de que alguien los toque, sabe qué te toca a ti y qué le toca al electricista, y corta la corriente primero si alguien recibe una descarga.",
-  "tags": [
-    "forge-manufacturing",
-    "GI.ELEC",
-    "29-cfr-1910-subpart-s"
-  ],
+  "tags": ["forge-manufacturing", "GI.ELEC", "29-cfr-1910-subpart-s"],
   "cover": "cover",
   "voice": {
     "provider": "elevenlabs",
@@ -387,11 +383,7 @@
           {
             "type": "bullets",
             "id": "c1-b",
-            "items": [
-              "Apágalo y bloquéalo.",
-              "Prueba antes de tocar.",
-              "Tu candado, tu llave."
-            ]
+            "items": ["Apágalo y bloquéalo.", "Prueba antes de tocar.", "Tu candado, tu llave."]
           },
           {
             "type": "callout",
@@ -604,22 +596,12 @@
           {
             "id": "mine",
             "label": "Me toca a mí",
-            "correctCardIds": [
-              "inspect",
-              "gfci",
-              "clear",
-              "tag"
-            ]
+            "correctCardIds": ["inspect", "gfci", "clear", "tag"]
           },
           {
             "id": "qual",
             "label": "Llamar a una persona calificada",
-            "correctCardIds": [
-              "open",
-              "reset",
-              "rewire",
-              "test"
-            ]
+            "correctCardIds": ["open", "reset", "rewire", "test"]
           }
         ]
       }
@@ -913,10 +895,7 @@
           "title": "La segunda víctima: riesgos eléctricos",
           "deck": "a",
           "minutes": 4,
-          "tags": [
-            "GI.ELEC.1",
-            "29 CFR 1910.334"
-          ],
+          "tags": ["GI.ELEC.1", "29 CFR 1910.334"],
           "xp": 20
         },
         {
@@ -924,9 +903,7 @@
           "title": "Revisa el banco de mantenimiento",
           "game": "hunt",
           "minutes": 4,
-          "tags": [
-            "GI.ELEC.1"
-          ],
+          "tags": ["GI.ELEC.1"],
           "xp": 25
         },
         {
@@ -934,12 +911,7 @@
           "title": "Calificado o no, cables, GFCI y tableros",
           "deck": "b",
           "minutes": 9,
-          "tags": [
-            "GI.ELEC.2",
-            "GI.ELEC.3",
-            "29 CFR 1910.303",
-            "29 CFR 1910.332"
-          ],
+          "tags": ["GI.ELEC.2", "GI.ELEC.3", "29 CFR 1910.303", "29 CFR 1910.332"],
           "xp": 20
         },
         {
@@ -947,9 +919,7 @@
           "title": "Te toca a ti o al electricista",
           "game": "who",
           "minutes": 3,
-          "tags": [
-            "GI.ELEC.2"
-          ],
+          "tags": ["GI.ELEC.2"],
           "xp": 25
         },
         {
@@ -957,9 +927,7 @@
           "title": "Relaciona la protección",
           "game": "match",
           "minutes": 3,
-          "tags": [
-            "GI.ELEC.3"
-          ],
+          "tags": ["GI.ELEC.3"],
           "xp": 25
         },
         {
@@ -967,10 +935,7 @@
           "title": "Desenergizar, líneas aéreas y qué hacer ante una descarga",
           "deck": "c",
           "minutes": 5,
-          "tags": [
-            "GI.ELEC.4",
-            "29 CFR 1910.333"
-          ],
+          "tags": ["GI.ELEC.4", "29 CFR 1910.333"],
           "xp": 20
         },
         {
@@ -978,18 +943,14 @@
           "title": "Dos decisiones en la planta",
           "game": "apply",
           "minutes": 4,
-          "tags": [
-            "GI.ELEC.4"
-          ],
+          "tags": ["GI.ELEC.4"],
           "xp": 25
         },
         {
           "type": "quiz",
           "title": "Lección 4: repaso de Seguridad eléctrica",
           "minutes": 4,
-          "tags": [
-            "GI.ELEC"
-          ],
+          "tags": ["GI.ELEC"],
           "xp": 50
         }
       ]

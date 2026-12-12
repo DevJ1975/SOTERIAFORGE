@@ -7,12 +7,7 @@
   "title": "Forge Manufactura · Lección 3: Rutas de evacuación, planes de emergencia e incendios",
   "description": "Lección 3 de Forge Manufactura: rutas de evacuación que cumplen y fallas comunes, el plan de acción de emergencia, alarmas, evacuación y conteo de personal, clases de fuego, PASS y cuándo no combatir un incendio, mantenimiento de extintores, prevención de incendios y trabajos en caliente.",
   "summary": "Conoce dos salidas, qué significa la alarma, y cuándo usar un extintor o simplemente salir.",
-  "tags": [
-    "forge-manufacturing",
-    "GI.FIRE",
-    "29-cfr-1910-subpart-e",
-    "29-cfr-1910-157"
-  ],
+  "tags": ["forge-manufacturing", "GI.FIRE", "29-cfr-1910-subpart-e", "29-cfr-1910-157"],
   "cover": "cover",
   "voice": {
     "provider": "elevenlabs",
@@ -657,21 +652,12 @@
           {
             "id": "fight",
             "label": "Combatirlo (con capacitación, pequeño, seguro)",
-            "correctCardIds": [
-              "small",
-              "rag"
-            ]
+            "correctCardIds": ["small", "rag"]
           },
           {
             "id": "out",
             "label": "Salir y dejar que la alarma funcione",
-            "correctCardIds": [
-              "wall",
-              "smoke",
-              "unknown",
-              "blocked",
-              "water"
-            ]
+            "correctCardIds": ["wall", "smoke", "unknown", "blocked", "water"]
           }
         ]
       }
@@ -900,11 +886,7 @@
           "title": "Otro simulacro más: rutas de evacuación",
           "deck": "a",
           "minutes": 5,
-          "tags": [
-            "GI.FIRE.1",
-            "29 CFR 1910.36",
-            "29 CFR 1910.37"
-          ],
+          "tags": ["GI.FIRE.1", "29 CFR 1910.36", "29 CFR 1910.37"],
           "xp": 20
         },
         {
@@ -912,9 +894,7 @@
           "title": "Recorre la ruta de evacuación",
           "game": "hunt",
           "minutes": 4,
-          "tags": [
-            "GI.FIRE.1"
-          ],
+          "tags": ["GI.FIRE.1"],
           "xp": 25
         },
         {
@@ -922,11 +902,7 @@
           "title": "Plan, alarma, evacuación, clases de fuego y PASS",
           "deck": "b",
           "minutes": 10,
-          "tags": [
-            "GI.FIRE.2",
-            "GI.FIRE.3",
-            "29 CFR 1910.38"
-          ],
+          "tags": ["GI.FIRE.2", "GI.FIRE.3", "29 CFR 1910.38"],
           "xp": 20
         },
         {
@@ -934,9 +910,7 @@
           "title": "Relaciona la clase de fuego",
           "game": "classes",
           "minutes": 3,
-          "tags": [
-            "GI.FIRE.3"
-          ],
+          "tags": ["GI.FIRE.3"],
           "xp": 25
         },
         {
@@ -944,9 +918,7 @@
           "title": "Combatir o salir",
           "game": "fight",
           "minutes": 3,
-          "tags": [
-            "GI.FIRE.3"
-          ],
+          "tags": ["GI.FIRE.3"],
           "xp": 25
         },
         {
@@ -954,11 +926,7 @@
           "title": "Extintores, prevención de incendios y trabajos en caliente",
           "deck": "c",
           "minutes": 5,
-          "tags": [
-            "GI.FIRE.4",
-            "29 CFR 1910.157",
-            "29 CFR 1910.39"
-          ],
+          "tags": ["GI.FIRE.4", "29 CFR 1910.157", "29 CFR 1910.39"],
           "xp": 20
         },
         {
@@ -966,18 +934,14 @@
           "title": "Dos decisiones en la planta",
           "game": "apply",
           "minutes": 4,
-          "tags": [
-            "GI.FIRE.2"
-          ],
+          "tags": ["GI.FIRE.2"],
           "xp": 25
         },
         {
           "type": "quiz",
           "title": "Lección 3: repaso de Rutas de evacuación, planes de emergencia e incendios",
           "minutes": 4,
-          "tags": [
-            "GI.FIRE"
-          ],
+          "tags": ["GI.FIRE"],
           "xp": 50
         }
       ]

@@ -7,12 +7,7 @@
   "title": "Forge Manufactura · Lección 8: Guardas de protección de maquinaria",
   "description": "Lección 8 de Forge Manufactura: el punto de operación, las partes giratorias y los puntos de atrapamiento, las guardas fijas, con interlock y ajustables, las cortinas de luz y los controles a dos manos, el ajuste del apoyo de trabajo y de la guarda de lengüeta del esmeril de banco, el aire comprimido para limpieza, cómo vestirse para trabajar con máquinas, y nunca anular una guarda.",
   "summary": "Sabe dónde muerden las máquinas, mantén todas las guardas puestas, y nunca metas la mano ni anules una guarda.",
-  "tags": [
-    "forge-manufacturing",
-    "GI.GUARD",
-    "29-cfr-1910-subpart-o",
-    "29-cfr-1910-242"
-  ],
+  "tags": ["forge-manufacturing", "GI.GUARD", "29-cfr-1910-subpart-o", "29-cfr-1910-242"],
   "cover": "cover",
   "voice": {
     "provider": "elevenlabs",
@@ -640,28 +635,17 @@
           {
             "id": "poo",
             "label": "Punto de operación",
-            "correctCardIds": [
-              "die",
-              "blade",
-              "drillbit"
-            ]
+            "correctCardIds": ["die", "blade", "drillbit"]
           },
           {
             "id": "power",
             "label": "Transmisión de potencia",
-            "correctCardIds": [
-              "belt",
-              "coupling",
-              "chain"
-            ]
+            "correctCardIds": ["belt", "coupling", "chain"]
           },
           {
             "id": "other",
             "label": "Otras partes móviles",
-            "correctCardIds": [
-              "rollers",
-              "table"
-            ]
+            "correctCardIds": ["rollers", "table"]
           }
         ]
       }
@@ -890,11 +874,7 @@
           "title": "El guante: dónde muerden las máquinas",
           "deck": "a",
           "minutes": 5,
-          "tags": [
-            "GI.GUARD.1",
-            "29 CFR 1910.212",
-            "29 CFR 1910.219"
-          ],
+          "tags": ["GI.GUARD.1", "29 CFR 1910.212", "29 CFR 1910.219"],
           "xp": 20
         },
         {
@@ -902,9 +882,7 @@
           "title": "Encuentra la zona de peligro",
           "game": "zones",
           "minutes": 3,
-          "tags": [
-            "GI.GUARD.1"
-          ],
+          "tags": ["GI.GUARD.1"],
           "xp": 25
         },
         {
@@ -912,12 +890,7 @@
           "title": "Guardas, dispositivos, esmeriles y aire comprimido",
           "deck": "b",
           "minutes": 11,
-          "tags": [
-            "GI.GUARD.2",
-            "GI.GUARD.4",
-            "29 CFR 1910.215",
-            "29 CFR 1910.242"
-          ],
+          "tags": ["GI.GUARD.2", "GI.GUARD.4", "29 CFR 1910.215", "29 CFR 1910.242"],
           "xp": 20
         },
         {
@@ -925,9 +898,7 @@
           "title": "Inspecciona el esmeril",
           "game": "hunt",
           "minutes": 4,
-          "tags": [
-            "GI.GUARD.4"
-          ],
+          "tags": ["GI.GUARD.4"],
           "xp": 25
         },
         {
@@ -935,9 +906,7 @@
           "title": "Nombra la protección",
           "game": "types",
           "minutes": 3,
-          "tags": [
-            "GI.GUARD.2"
-          ],
+          "tags": ["GI.GUARD.2"],
           "xp": 25
         },
         {
@@ -945,9 +914,7 @@
           "title": "Nunca las anules, y reporta las guardas faltantes",
           "deck": "c",
           "minutes": 4,
-          "tags": [
-            "GI.GUARD.3"
-          ],
+          "tags": ["GI.GUARD.3"],
           "xp": 20
         },
         {
@@ -955,18 +922,14 @@
           "title": "Dos decisiones en la planta",
           "game": "apply",
           "minutes": 4,
-          "tags": [
-            "GI.GUARD.3"
-          ],
+          "tags": ["GI.GUARD.3"],
           "xp": 25
         },
         {
           "type": "quiz",
           "title": "Lección 8: repaso de guardas de protección de maquinaria",
           "minutes": 4,
-          "tags": [
-            "GI.GUARD"
-          ],
+          "tags": ["GI.GUARD"],
           "xp": 50
         }
       ]

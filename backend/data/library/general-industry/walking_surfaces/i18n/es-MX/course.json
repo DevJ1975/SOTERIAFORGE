@@ -7,11 +7,7 @@
   "title": "Forge Manufactura · Lección 2: Superficies de tránsito y trabajo y protección contra caídas",
   "description": "Lección 2 de Forge Manufactura: peligros de resbalones, tropiezos y caídas en pisos de planta, plataformas, mezanines y andenes de carga; la regla de los 4 pies y los barandales; huecos en el piso; inspección, colocación y uso de escaleras portátiles; y orden y limpieza.",
   "summary": "Detecta peligros de resbalones, tropiezos y caídas, reconoce cuándo un borde necesita protección, y revisa y sube una escalera de la forma correcta.",
-  "tags": [
-    "forge-manufacturing",
-    "GI.WWS",
-    "29-cfr-1910-subpart-d"
-  ],
+  "tags": ["forge-manufacturing", "GI.WWS", "29-cfr-1910-subpart-d"],
   "cover": "cover",
   "voice": {
     "provider": "elevenlabs",
@@ -608,22 +604,12 @@
           {
             "id": "use",
             "label": "Se puede usar",
-            "correctCardIds": [
-              "clean",
-              "oil",
-              "label"
-            ]
+            "correctCardIds": ["clean", "oil", "label"]
           },
           {
             "id": "tag",
             "label": "Ponle tarjeta y sácala de uso, o elige otra escalera",
-            "correctCardIds": [
-              "bent",
-              "foot",
-              "spreader",
-              "crack",
-              "rated"
-            ]
+            "correctCardIds": ["bent", "foot", "spreader", "crack", "rated"]
           }
         ]
       }
@@ -852,11 +838,7 @@
           "title": "La cadena que nadie enganchó: resbalones y tropiezos",
           "deck": "a",
           "minutes": 5,
-          "tags": [
-            "GI.WWS.1",
-            "GI.WWS.4",
-            "29 CFR 1910.22"
-          ],
+          "tags": ["GI.WWS.1", "GI.WWS.4", "29 CFR 1910.22"],
           "xp": 20
         },
         {
@@ -864,9 +846,7 @@
           "title": "Cacería de peligros en el pasillo",
           "game": "hunt",
           "minutes": 4,
-          "tags": [
-            "GI.WWS.1"
-          ],
+          "tags": ["GI.WWS.1"],
           "xp": 25
         },
         {
@@ -874,12 +854,7 @@
           "title": "Bordes, huecos, andenes y escaleras",
           "deck": "b",
           "minutes": 10,
-          "tags": [
-            "GI.WWS.2",
-            "GI.WWS.3",
-            "29 CFR 1910.28",
-            "29 CFR 1910.23"
-          ],
+          "tags": ["GI.WWS.2", "GI.WWS.3", "29 CFR 1910.28", "29 CFR 1910.23"],
           "xp": 20
         },
         {
@@ -887,9 +862,7 @@
           "title": "Úsala o etiquétala",
           "game": "ladder",
           "minutes": 4,
-          "tags": [
-            "GI.WWS.3"
-          ],
+          "tags": ["GI.WWS.3"],
           "xp": 25
         },
         {
@@ -897,10 +870,7 @@
           "title": "Sube bien, mantén limpio",
           "deck": "c",
           "minutes": 5,
-          "tags": [
-            "GI.WWS.3",
-            "GI.WWS.4"
-          ],
+          "tags": ["GI.WWS.3", "GI.WWS.4"],
           "xp": 20
         },
         {
@@ -908,19 +878,14 @@
           "title": "Dos decisiones en la planta",
           "game": "apply",
           "minutes": 4,
-          "tags": [
-            "GI.WWS.2",
-            "GI.WWS.3"
-          ],
+          "tags": ["GI.WWS.2", "GI.WWS.3"],
           "xp": 25
         },
         {
           "type": "quiz",
           "title": "Lección 2: repaso de Superficies de tránsito y trabajo",
           "minutes": 4,
-          "tags": [
-            "GI.WWS"
-          ],
+          "tags": ["GI.WWS"],
           "xp": 50
         }
       ]

@@ -7,11 +7,7 @@
   "title": "Forge Manufactura · Lección 9: Montacargas",
   "description": "Lección 9 de Forge Manufactura: cómo trabajar seguro cerca de los montacargas. Por qué los montacargas son diferentes, el contacto visual, los puntos ciegos y el giro de la parte trasera, los pasillos peatonales y los espejos, nada de pasajeros, los andenes y las cajas de tráiler, la revisión diaria antes del turno, cómo se estacionan, las tarjetas de fuera de servicio, y por qué solo manejan los operadores capacitados y evaluados. Solo concientización: no capacita a nadie para operar.",
   "summary": "Comparte el piso con los montacargas: mirada arriba, usa los pasillos peatonales, aléjate del giro, y espera la señal del operador.",
-  "tags": [
-    "forge-manufacturing",
-    "GI.PIT",
-    "29-cfr-1910-178"
-  ],
+  "tags": ["forge-manufacturing", "GI.PIT", "29-cfr-1910-178"],
   "cover": "cover",
   "voice": {
     "provider": "elevenlabs",
@@ -654,22 +650,12 @@
           {
             "id": "do",
             "label": "Sí",
-            "correctCardIds": [
-              "walkway",
-              "mirror",
-              "nod",
-              "horn"
-            ]
+            "correctCardIds": ["walkway", "mirror", "nod", "horn"]
           },
           {
             "id": "dont",
             "label": "No",
-            "correctCardIds": [
-              "ride",
-              "under",
-              "phone",
-              "jump"
-            ]
+            "correctCardIds": ["ride", "under", "phone", "jump"]
           }
         ]
       }
@@ -898,9 +884,7 @@
           "title": "Detrás del rack: por qué los montacargas son diferentes",
           "deck": "a",
           "minutes": 5,
-          "tags": [
-            "GI.PIT.1"
-          ],
+          "tags": ["GI.PIT.1"],
           "xp": 20
         },
         {
@@ -908,9 +892,7 @@
           "title": "Revisa el cruce",
           "game": "hunt",
           "minutes": 4,
-          "tags": [
-            "GI.PIT.1"
-          ],
+          "tags": ["GI.PIT.1"],
           "xp": 25
         },
         {
@@ -933,9 +915,7 @@
           "title": "Sí o no",
           "game": "dodont",
           "minutes": 3,
-          "tags": [
-            "GI.PIT.1"
-          ],
+          "tags": ["GI.PIT.1"],
           "xp": 25
         },
         {
@@ -943,10 +923,7 @@
           "title": "Regla y razón",
           "game": "rules",
           "minutes": 3,
-          "tags": [
-            "GI.PIT.1",
-            "GI.PIT.2"
-          ],
+          "tags": ["GI.PIT.1", "GI.PIT.2"],
           "xp": 25
         },
         {
@@ -954,10 +931,7 @@
           "title": "Operadores capacitados, estacionamiento y tarjetas de fuera de servicio",
           "deck": "c",
           "minutes": 4,
-          "tags": [
-            "GI.PIT.3",
-            "29 CFR 1910.178(l)"
-          ],
+          "tags": ["GI.PIT.3", "29 CFR 1910.178(l)"],
           "xp": 20
         },
         {
@@ -965,18 +939,14 @@
           "title": "Dos decisiones en la planta",
           "game": "apply",
           "minutes": 4,
-          "tags": [
-            "GI.PIT.3"
-          ],
+          "tags": ["GI.PIT.3"],
           "xp": 25
         },
         {
           "type": "quiz",
           "title": "Lección 9: repaso de montacargas",
           "minutes": 4,
-          "tags": [
-            "GI.PIT"
-          ],
+          "tags": ["GI.PIT"],
           "xp": 50
         }
       ]

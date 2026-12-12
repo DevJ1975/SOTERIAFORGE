@@ -7,12 +7,7 @@
   "title": "Forge Manufactura · Lección 1: Introducción a OSHA",
   "description": "Lección 1 de Forge Manufactura: qué es OSHA, la Cláusula de Obligación General, tus derechos como trabajador (capacitación, registros de lesiones, inspecciones, registros de exposición), cómo reportar un peligro y la protección contra represalias según la Sección 11(c).",
   "summary": "Conoce tus derechos en el trabajo, cómo reportar un peligro y qué hacer si te castigan por hacerlo.",
-  "tags": [
-    "forge-manufacturing",
-    "GI.OSHA",
-    "osh-act",
-    "29-cfr-1904"
-  ],
+  "tags": ["forge-manufacturing", "GI.OSHA", "osh-act", "29-cfr-1904"],
   "cover": "cover",
   "voice": {
     "provider": "elevenlabs",
@@ -763,10 +758,7 @@
           "title": "La puerta encadenada: qué es OSHA",
           "deck": "a",
           "minutes": 6,
-          "tags": [
-            "GI.OSHA.1",
-            "OSH Act 5(a)(1)"
-          ],
+          "tags": ["GI.OSHA.1", "OSH Act 5(a)(1)"],
           "xp": 20
         },
         {
@@ -774,9 +766,7 @@
           "title": "Relaciona tus derechos",
           "game": "rights",
           "minutes": 4,
-          "tags": [
-            "GI.OSHA.2"
-          ],
+          "tags": ["GI.OSHA.2"],
           "xp": 25
         },
         {
@@ -784,11 +774,7 @@
           "title": "Tus derechos en el trabajo",
           "deck": "b",
           "minutes": 8,
-          "tags": [
-            "GI.OSHA.2",
-            "GI.OSHA.4",
-            "29 CFR 1904.35"
-          ],
+          "tags": ["GI.OSHA.2", "GI.OSHA.4", "29 CFR 1904.35"],
           "xp": 20
         },
         {
@@ -796,10 +782,7 @@
           "title": "Repórtalo, y estás protegido",
           "deck": "c",
           "minutes": 5,
-          "tags": [
-            "GI.OSHA.3",
-            "OSH Act 11(c)"
-          ],
+          "tags": ["GI.OSHA.3", "OSH Act 11(c)"],
           "xp": 20
         },
         {
@@ -807,18 +790,14 @@
           "title": "Dos decisiones en la planta",
           "game": "apply",
           "minutes": 4,
-          "tags": [
-            "GI.OSHA.3"
-          ],
+          "tags": ["GI.OSHA.3"],
           "xp": 25
         },
         {
           "type": "quiz",
           "title": "Lección 1: repaso de Introducción a OSHA",
           "minutes": 4,
-          "tags": [
-            "GI.OSHA"
-          ],
+          "tags": ["GI.OSHA"],
           "xp": 50
         }
       ]

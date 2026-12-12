@@ -7,11 +7,7 @@
   "title": "Forge Manufactura · Lección 6: Comunicación de peligros",
   "description": "Lección 6 de Forge Manufactura: tu derecho a saber, recipientes sin etiqueta, las seis partes de una etiqueta GHS, los ocho pictogramas, etiquetas para recipientes secundarios, cómo encontrar respuestas en la hoja de datos de seguridad de 16 secciones, almacenamiento y mezclas, derrames pequeños, vías de exposición, y la actualización de la norma de 2024.",
   "summary": "Lee la etiqueta antes de vaciar, etiqueta todo recipiente, nunca mezcles sin un procedimiento, y encuentra rápido lo que necesitas en la HDS.",
-  "tags": [
-    "forge-manufacturing",
-    "GI.HAZCOM",
-    "29-cfr-1910-1200"
-  ],
+  "tags": ["forge-manufacturing", "GI.HAZCOM", "29-cfr-1910-1200"],
   "cover": "cover",
   "voice": {
     "provider": "elevenlabs",
@@ -912,10 +908,7 @@
           "title": "Dos limpiadores, una cubeta: tu derecho a saber",
           "deck": "a",
           "minutes": 5,
-          "tags": [
-            "GI.HAZCOM.3",
-            "29 CFR 1910.1200"
-          ],
+          "tags": ["GI.HAZCOM.3", "29 CFR 1910.1200"],
           "xp": 20
         },
         {
@@ -923,9 +916,7 @@
           "title": "Revisa el área de químicos",
           "game": "hunt",
           "minutes": 4,
-          "tags": [
-            "GI.HAZCOM.1"
-          ],
+          "tags": ["GI.HAZCOM.1"],
           "xp": 25
         },
         {
@@ -933,12 +924,7 @@
           "title": "Etiquetas, pictogramas y la HDS",
           "deck": "b",
           "minutes": 11,
-          "tags": [
-            "GI.HAZCOM.1",
-            "GI.HAZCOM.2",
-            "29 CFR 1910.1200(f)",
-            "29 CFR 1910.1200(g)"
-          ],
+          "tags": ["GI.HAZCOM.1", "GI.HAZCOM.2", "29 CFR 1910.1200(f)", "29 CFR 1910.1200(g)"],
           "xp": 20
         },
         {
@@ -946,9 +932,7 @@
           "title": "Relaciona el pictograma",
           "game": "pictos",
           "minutes": 3,
-          "tags": [
-            "GI.HAZCOM.1"
-          ],
+          "tags": ["GI.HAZCOM.1"],
           "xp": 25
         },
         {
@@ -956,9 +940,7 @@
           "title": "Encuéntralo en la HDS",
           "game": "sds",
           "minutes": 3,
-          "tags": [
-            "GI.HAZCOM.2"
-          ],
+          "tags": ["GI.HAZCOM.2"],
           "xp": 25
         },
         {
@@ -966,10 +948,7 @@
           "title": "Derrames, protección y la actualización de 2024",
           "deck": "c",
           "minutes": 5,
-          "tags": [
-            "GI.HAZCOM.2",
-            "GI.HAZCOM.4"
-          ],
+          "tags": ["GI.HAZCOM.2", "GI.HAZCOM.4"],
           "xp": 20
         },
         {
@@ -977,18 +956,14 @@
           "title": "Dos decisiones en la planta",
           "game": "apply",
           "minutes": 4,
-          "tags": [
-            "GI.HAZCOM.1"
-          ],
+          "tags": ["GI.HAZCOM.1"],
           "xp": 25
         },
         {
           "type": "quiz",
           "title": "Lección 6: repaso de Comunicación de peligros",
           "minutes": 4,
-          "tags": [
-            "GI.HAZCOM"
-          ],
+          "tags": ["GI.HAZCOM"],
           "xp": 50
         }
       ]

@@ -7,12 +7,7 @@
   "title": "Forge Manufactura · Lección 11: Ergonomía",
   "description": "Lección 11 de Forge Manufactura: los trastornos musculoesqueléticos y los cinco factores de riesgo (fuerza, repetición, posturas forzadas, vibración y presión por contacto), cómo acomodar una estación de trabajo, cambiar el trabajo en lugar de a la persona, reportar los primeros síntomas, y la Cláusula de Obligación General.",
   "summary": "Conoce los cinco factores de riesgo, adapta el trabajo a tu cuerpo, y reporta los primeros síntomas mientras son fáciles de corregir.",
-  "tags": [
-    "forge-manufacturing",
-    "GI.ERGO",
-    "osh-act-5a1",
-    "29-cfr-1904-35"
-  ],
+  "tags": ["forge-manufacturing", "GI.ERGO", "osh-act-5a1", "29-cfr-1904-35"],
   "cover": "cover",
   "voice": {
     "provider": "elevenlabs",
@@ -568,34 +563,22 @@
           {
             "id": "force",
             "label": "Fuerza",
-            "correctCardIds": [
-              "cart",
-              "pinch"
-            ]
+            "correctCardIds": ["cart", "pinch"]
           },
           {
             "id": "rep",
             "label": "Repetición",
-            "correctCardIds": [
-              "screws",
-              "pack"
-            ]
+            "correctCardIds": ["screws", "pack"]
           },
           {
             "id": "posture",
             "label": "Posturas forzadas",
-            "correctCardIds": [
-              "overhead",
-              "bend"
-            ]
+            "correctCardIds": ["overhead", "bend"]
           },
           {
             "id": "vib",
             "label": "Vibración o presión por contacto",
-            "correctCardIds": [
-              "grinder",
-              "edge"
-            ]
+            "correctCardIds": ["grinder", "edge"]
           }
         ]
       }
@@ -889,9 +872,7 @@
           "title": "Nada más un hormigueo: qué son los TME",
           "deck": "a",
           "minutes": 5,
-          "tags": [
-            "GI.ERGO.1"
-          ],
+          "tags": ["GI.ERGO.1"],
           "xp": 20
         },
         {
@@ -899,10 +880,7 @@
           "title": "Revisa la estación de trabajo",
           "game": "hunt",
           "minutes": 4,
-          "tags": [
-            "GI.ERGO.1",
-            "GI.ERGO.2"
-          ],
+          "tags": ["GI.ERGO.1", "GI.ERGO.2"],
           "xp": 25
         },
         {
@@ -910,10 +888,7 @@
           "title": "Fuerza, postura, repetición, vibración y presión por contacto",
           "deck": "b",
           "minutes": 10,
-          "tags": [
-            "GI.ERGO.1",
-            "GI.ERGO.2"
-          ],
+          "tags": ["GI.ERGO.1", "GI.ERGO.2"],
           "xp": 20
         },
         {
@@ -921,9 +896,7 @@
           "title": "Nombra el factor de riesgo",
           "game": "factors",
           "minutes": 3,
-          "tags": [
-            "GI.ERGO.1"
-          ],
+          "tags": ["GI.ERGO.1"],
           "xp": 25
         },
         {
@@ -931,9 +904,7 @@
           "title": "Relaciona la solución",
           "game": "fixes",
           "minutes": 3,
-          "tags": [
-            "GI.ERGO.2"
-          ],
+          "tags": ["GI.ERGO.2"],
           "xp": 25
         },
         {
@@ -941,10 +912,7 @@
           "title": "Reporta a tiempo y acerca el trabajo a ti",
           "deck": "c",
           "minutes": 4,
-          "tags": [
-            "GI.ERGO.3",
-            "29 CFR 1904.35"
-          ],
+          "tags": ["GI.ERGO.3", "29 CFR 1904.35"],
           "xp": 20
         },
         {
@@ -952,19 +920,14 @@
           "title": "Dos decisiones en la planta",
           "game": "apply",
           "minutes": 4,
-          "tags": [
-            "GI.ERGO.2",
-            "GI.ERGO.3"
-          ],
+          "tags": ["GI.ERGO.2", "GI.ERGO.3"],
           "xp": 25
         },
         {
           "type": "quiz",
           "title": "Lección 11: repaso de ergonomía",
           "minutes": 4,
-          "tags": [
-            "GI.ERGO"
-          ],
+          "tags": ["GI.ERGO"],
           "xp": 50
         }
       ]

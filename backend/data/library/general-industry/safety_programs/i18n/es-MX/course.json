@@ -7,11 +7,7 @@
   "title": "Forge Manufactura · Lección 14: Programas de seguridad y alzar la voz",
   "description": "Lección 14 de Forge Manufactura: las piezas principales de un programa de seguridad, cómo reportar casi accidentes, peligros y lesiones (con el sistema de la planta o la app Forge), la protección contra represalias, la autoridad para detener el trabajo, los 5 porqués, y corregir los peligros para siempre.",
   "summary": "Reporta cada casi accidente, detén el trabajo inseguro, y pregunta por qué hasta encontrar la causa real.",
-  "tags": [
-    "forge-manufacturing",
-    "GI.PROG",
-    "29-cfr-1904-35"
-  ],
+  "tags": ["forge-manufacturing", "GI.PROG", "29-cfr-1904-35"],
   "cover": "cover",
   "voice": {
     "provider": "elevenlabs",
@@ -567,26 +563,17 @@
           {
             "id": "near",
             "label": "Casi accidente",
-            "correctCardIds": [
-              "slip",
-              "load"
-            ]
+            "correctCardIds": ["slip", "load"]
           },
           {
             "id": "haz",
             "label": "Peligro",
-            "correctCardIds": [
-              "cord",
-              "exit"
-            ]
+            "correctCardIds": ["cord", "exit"]
           },
           {
             "id": "inj",
             "label": "Lesión",
-            "correctCardIds": [
-              "cut",
-              "strain"
-            ]
+            "correctCardIds": ["cut", "strain"]
           }
         ]
       }
@@ -880,10 +867,7 @@
           "title": "La caja que no le pegó a nadie: programas y casi accidentes",
           "deck": "a",
           "minutes": 5,
-          "tags": [
-            "GI.PROG.1",
-            "GI.PROG.2"
-          ],
+          "tags": ["GI.PROG.1", "GI.PROG.2"],
           "xp": 20
         },
         {
@@ -891,9 +875,7 @@
           "title": "Revisa la planta",
           "game": "hunt",
           "minutes": 4,
-          "tags": [
-            "GI.PROG.2"
-          ],
+          "tags": ["GI.PROG.2"],
           "xp": 25
         },
         {
@@ -901,9 +883,7 @@
           "title": "Casi accidente, peligro o lesión",
           "game": "kinds",
           "minutes": 3,
-          "tags": [
-            "GI.PROG.2"
-          ],
+          "tags": ["GI.PROG.2"],
           "xp": 25
         },
         {
@@ -911,13 +891,7 @@
           "title": "Reportes, detener el trabajo y los 5 porqués",
           "deck": "b",
           "minutes": 11,
-          "tags": [
-            "GI.PROG.1",
-            "GI.PROG.2",
-            "GI.PROG.3",
-            "29 CFR 1904.35",
-            "29 CFR 1977.12"
-          ],
+          "tags": ["GI.PROG.1", "GI.PROG.2", "GI.PROG.3", "29 CFR 1904.35", "29 CFR 1977.12"],
           "xp": 20
         },
         {
@@ -925,9 +899,7 @@
           "title": "Une la pieza",
           "game": "elements",
           "minutes": 3,
-          "tags": [
-            "GI.PROG.1"
-          ],
+          "tags": ["GI.PROG.1"],
           "xp": 25
         },
         {
@@ -935,10 +907,7 @@
           "title": "Correcciones, juntas y revisión",
           "deck": "c",
           "minutes": 4,
-          "tags": [
-            "GI.PROG.1",
-            "GI.PROG.3"
-          ],
+          "tags": ["GI.PROG.1", "GI.PROG.3"],
           "xp": 20
         },
         {
@@ -946,19 +915,14 @@
           "title": "Dos decisiones en la planta",
           "game": "apply",
           "minutes": 4,
-          "tags": [
-            "GI.PROG.2",
-            "GI.PROG.3"
-          ],
+          "tags": ["GI.PROG.2", "GI.PROG.3"],
           "xp": 25
         },
         {
           "type": "quiz",
           "title": "Lección 14: repaso de programas de seguridad",
           "minutes": 4,
-          "tags": [
-            "GI.PROG"
-          ],
+          "tags": ["GI.PROG"],
           "xp": 50
         }
       ]

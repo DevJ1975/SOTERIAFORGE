@@ -7,10 +7,7 @@
   "title": "Forge Manufactura · Examen final",
   "description": "El examen final de Forge Manufactura: 50 preguntas de las 14 lecciones (30 de las seis lecciones obligatorias, 20 de las ocho optativas). Calificación aprobatoria: 80%. Armado a partir de los bancos de examen de las lecciones con build_final_exam.py.",
   "summary": "50 preguntas de las 14 lecciones. Saca 80% o más para aprobar.",
-  "tags": [
-    "GI",
-    "final-exam"
-  ],
+  "tags": ["GI", "final-exam"],
   "review": {
     "status": "draft",
     "reviewer": "",
@@ -1588,9 +1585,7 @@
           "type": "quiz",
           "title": "Forge Manufactura · Examen final",
           "minutes": 45,
-          "tags": [
-            "GI"
-          ],
+          "tags": ["GI"],
           "xp": 200
         }
       ]

@@ -679,22 +679,12 @@
           {
             "id": "before",
             "label": "Control que va antes del EPP",
-            "correctCardIds": [
-              "guard",
-              "exhaust",
-              "safer",
-              "rotate"
-            ]
+            "correctCardIds": ["guard", "exhaust", "safer", "rotate"]
           },
           {
             "id": "ppe",
             "label": "EPP: la última línea",
-            "correctCardIds": [
-              "plugs",
-              "gloves",
-              "resp",
-              "shield"
-            ]
+            "correctCardIds": ["plugs", "gloves", "resp", "shield"]
           }
         ]
       }
@@ -923,10 +913,7 @@
           "title": "Un cortecito nada más: por qué el EPP va al final",
           "deck": "a",
           "minutes": 5,
-          "tags": [
-            "GI.PPE.1",
-            "29 CFR 1910.132"
-          ],
+          "tags": ["GI.PPE.1", "29 CFR 1910.132"],
           "xp": 20
         },
         {
@@ -934,9 +921,7 @@
           "title": "Revisa al operador",
           "game": "hunt",
           "minutes": 4,
-          "tags": [
-            "GI.PPE.3"
-          ],
+          "tags": ["GI.PPE.3"],
           "xp": 25
         },
         {
@@ -944,9 +929,7 @@
           "title": "Controla el peligro",
           "game": "order",
           "minutes": 3,
-          "tags": [
-            "GI.PPE.1"
-          ],
+          "tags": ["GI.PPE.1"],
           "xp": 25
         },
         {
@@ -954,12 +937,7 @@
           "title": "Ojos, cabeza, pies, manos, oídos y respiradores",
           "deck": "b",
           "minutes": 11,
-          "tags": [
-            "GI.PPE.2",
-            "29 CFR 1910.133",
-            "29 CFR 1910.134",
-            "29 CFR 1910.95"
-          ],
+          "tags": ["GI.PPE.2", "29 CFR 1910.133", "29 CFR 1910.134", "29 CFR 1910.95"],
           "xp": 20
         },
         {
@@ -967,9 +945,7 @@
           "title": "Elige el EPP correcto",
           "game": "pick",
           "minutes": 3,
-          "tags": [
-            "GI.PPE.2"
-          ],
+          "tags": ["GI.PPE.2"],
           "xp": 25
         },
         {
@@ -977,11 +953,7 @@
           "title": "Revisar, usar, cuidar y reemplazar",
           "deck": "c",
           "minutes": 4,
-          "tags": [
-            "GI.PPE.3",
-            "GI.PPE.4",
-            "29 CFR 1910.132"
-          ],
+          "tags": ["GI.PPE.3", "GI.PPE.4", "29 CFR 1910.132"],
           "xp": 20
         },
         {
@@ -989,18 +961,14 @@
           "title": "Dos decisiones en la planta",
           "game": "apply",
           "minutes": 4,
-          "tags": [
-            "GI.PPE.4"
-          ],
+          "tags": ["GI.PPE.4"],
           "xp": 25
         },
         {
           "type": "quiz",
           "title": "Lección 5: repaso de Equipo de protección personal",
           "minutes": 4,
-          "tags": [
-            "GI.PPE"
-          ],
+          "tags": ["GI.PPE"],
           "xp": 50
         }
       ]

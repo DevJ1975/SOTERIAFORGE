@@ -7,11 +7,7 @@
   "title": "Forge Manufactura · Lección 10: Manejo de materiales",
   "description": "Lección 10 de Forge Manufactura: estibas estables y almacenamiento limpio, espacio libre debajo de los rociadores, capacidad de carga de los racks y cómo reportar daños, transportadores, polipastos y eslingas, mantenerse fuera de debajo de las cargas suspendidas, y planear cada levantamiento manual.",
   "summary": "Estiba estable, respeta la capacidad del rack, reporta los daños, no te pongas debajo de las cargas, y planea cada levantamiento.",
-  "tags": [
-    "forge-manufacturing",
-    "GI.MH",
-    "29-cfr-1910-subpart-n"
-  ],
+  "tags": ["forge-manufacturing", "GI.MH", "29-cfr-1910-subpart-n"],
   "cover": "cover",
   "voice": {
     "provider": "elevenlabs",
@@ -644,22 +640,12 @@
           {
             "id": "ok",
             "label": "Bien",
-            "correctCardIds": [
-              "brick",
-              "heavy",
-              "tag",
-              "estop"
-            ]
+            "correctCardIds": ["brick", "heavy", "tag", "estop"]
           },
           {
             "id": "notok",
             "label": "Mal",
-            "correctCardIds": [
-              "over",
-              "under",
-              "twist",
-              "sprink"
-            ]
+            "correctCardIds": ["over", "under", "twist", "sprink"]
           }
         ]
       }
@@ -888,10 +874,7 @@
           "title": "El poste doblado: estiba y almacena seguro",
           "deck": "a",
           "minutes": 5,
-          "tags": [
-            "GI.MH.1",
-            "29 CFR 1910.176"
-          ],
+          "tags": ["GI.MH.1", "29 CFR 1910.176"],
           "xp": 20
         },
         {
@@ -899,10 +882,7 @@
           "title": "Recorre el almacén",
           "game": "hunt",
           "minutes": 4,
-          "tags": [
-            "GI.MH.1",
-            "GI.MH.2"
-          ],
+          "tags": ["GI.MH.1", "GI.MH.2"],
           "xp": 25
         },
         {
@@ -910,13 +890,7 @@
           "title": "Racks, transportadores, polipastos, eslingas y cómo planear el levantamiento",
           "deck": "b",
           "minutes": 11,
-          "tags": [
-            "GI.MH.2",
-            "GI.MH.3",
-            "GI.MH.4",
-            "29 CFR 1910.179",
-            "29 CFR 1910.184"
-          ],
+          "tags": ["GI.MH.2", "GI.MH.3", "GI.MH.4", "29 CFR 1910.179", "29 CFR 1910.184"],
           "xp": 20
         },
         {
@@ -924,10 +898,7 @@
           "title": "Bien o mal",
           "game": "safe",
           "minutes": 3,
-          "tags": [
-            "GI.MH.1",
-            "GI.MH.3"
-          ],
+          "tags": ["GI.MH.1", "GI.MH.3"],
           "xp": 25
         },
         {
@@ -935,9 +906,7 @@
           "title": "La herramienta correcta para el trabajo",
           "game": "gear",
           "minutes": 3,
-          "tags": [
-            "GI.MH.4"
-          ],
+          "tags": ["GI.MH.4"],
           "xp": 25
         },
         {
@@ -945,9 +914,7 @@
           "title": "Levántalo bien, o no lo levantes",
           "deck": "c",
           "minutes": 4,
-          "tags": [
-            "GI.MH.4"
-          ],
+          "tags": ["GI.MH.4"],
           "xp": 20
         },
         {
@@ -955,19 +922,14 @@
           "title": "Dos decisiones en la planta",
           "game": "apply",
           "minutes": 4,
-          "tags": [
-            "GI.MH.2",
-            "GI.MH.4"
-          ],
+          "tags": ["GI.MH.2", "GI.MH.4"],
           "xp": 25
         },
         {
           "type": "quiz",
           "title": "Lección 10: repaso de manejo de materiales",
           "minutes": 4,
-          "tags": [
-            "GI.MH"
-          ],
+          "tags": ["GI.MH"],
           "xp": 50
         }
       ]

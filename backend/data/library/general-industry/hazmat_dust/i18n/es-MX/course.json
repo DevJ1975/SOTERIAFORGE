@@ -7,12 +7,7 @@
   "title": "Forge Manufactura · Lección 12: Materiales peligrosos y polvo combustible",
   "description": "Lección 12 de Forge Manufactura: el pentágono de explosión de polvo y las explosiones secundarias, limpiar sin levantar una nube de polvo, controlar las fuentes de ignición, los vapores de líquidos inflamables, las latas y gabinetes de seguridad, la unión y la puesta a tierra, y cuándo un derrame te toca limpiarlo según la HDS y cuándo hay que salir y llamar.",
   "summary": "Evita que el polvo se vuelva nube, guarda y trasvasa los inflamables como se debe, y sabe cuándo un derrame te toca limpiarlo y cuándo hay que salir.",
-  "tags": [
-    "forge-manufacturing",
-    "GI.HAZMAT",
-    "29-cfr-1910-106",
-    "29-cfr-1910-22"
-  ],
+  "tags": ["forge-manufacturing", "GI.HAZMAT", "29-cfr-1910-106", "29-cfr-1910-22"],
   "cover": "cover",
   "voice": {
     "provider": "elevenlabs",
@@ -657,22 +652,12 @@
           {
             "id": "clean",
             "label": "Límpialo (capacitado, con el kit correcto)",
-            "correctCardIds": [
-              "oil",
-              "cleaner",
-              "drip",
-              "coolant"
-            ]
+            "correctCardIds": ["oil", "cleaner", "drip", "coolant"]
           },
           {
             "id": "call",
             "label": "Sal y llama",
-            "correctCardIds": [
-              "tote",
-              "fumes",
-              "unknown",
-              "hurt"
-            ]
+            "correctCardIds": ["tote", "fumes", "unknown", "hurt"]
           }
         ]
       }
@@ -901,9 +886,7 @@
           "title": "La segunda explosión: cómo explota el polvo",
           "deck": "a",
           "minutes": 5,
-          "tags": [
-            "GI.HAZMAT.1"
-          ],
+          "tags": ["GI.HAZMAT.1"],
           "xp": 20
         },
         {
@@ -911,10 +894,7 @@
           "title": "Revisa el taller",
           "game": "hunt",
           "minutes": 4,
-          "tags": [
-            "GI.HAZMAT.1",
-            "GI.HAZMAT.2"
-          ],
+          "tags": ["GI.HAZMAT.1", "GI.HAZMAT.2"],
           "xp": 25
         },
         {
@@ -922,9 +902,7 @@
           "title": "Arma el pentágono",
           "game": "pentagon",
           "minutes": 3,
-          "tags": [
-            "GI.HAZMAT.1"
-          ],
+          "tags": ["GI.HAZMAT.1"],
           "xp": 25
         },
         {
@@ -946,10 +924,7 @@
           "title": "Derrames: límpialo o llama",
           "deck": "c",
           "minutes": 4,
-          "tags": [
-            "GI.HAZMAT.3",
-            "29 CFR 1910.120"
-          ],
+          "tags": ["GI.HAZMAT.3", "29 CFR 1910.120"],
           "xp": 20
         },
         {
@@ -957,9 +932,7 @@
           "title": "Límpialo o llama",
           "game": "spill",
           "minutes": 3,
-          "tags": [
-            "GI.HAZMAT.3"
-          ],
+          "tags": ["GI.HAZMAT.3"],
           "xp": 25
         },
         {
@@ -967,19 +940,14 @@
           "title": "Dos decisiones en la planta",
           "game": "apply",
           "minutes": 4,
-          "tags": [
-            "GI.HAZMAT.1",
-            "GI.HAZMAT.2"
-          ],
+          "tags": ["GI.HAZMAT.1", "GI.HAZMAT.2"],
           "xp": 25
         },
         {
           "type": "quiz",
           "title": "Lección 12: repaso de materiales peligrosos y polvo combustible",
           "minutes": 4,
-          "tags": [
-            "GI.HAZMAT"
-          ],
+          "tags": ["GI.HAZMAT"],
           "xp": 50
         }
       ]

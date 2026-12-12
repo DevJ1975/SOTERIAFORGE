@@ -7,11 +7,7 @@
   "title": "Forge Manufactura · Lección 13: Espacios confinados que requieren permiso",
   "description": "Lección 13 de Forge Manufactura (concientización): qué hace que un espacio sea confinado y que requiera permiso, que los letreros significan no entrar, el orden de las pruebas de aire y el rango de oxígeno, la ventilación y el aislamiento, los roles del entrante, el vigilante y el supervisor de entrada, y por qué quien quiere rescatar nunca debe entrar. No capacita a nadie para entrar.",
   "summary": "Reconoce los espacios confinados, no entres a los que tienen letrero, y nunca entres por alguien. Llama a rescate.",
-  "tags": [
-    "forge-manufacturing",
-    "GI.PRCS",
-    "29-cfr-1910-146"
-  ],
+  "tags": ["forge-manufacturing", "GI.PRCS", "29-cfr-1910-146"],
   "cover": "cover",
   "voice": {
     "provider": "elevenlabs",
@@ -593,27 +589,17 @@
           {
             "id": "entrant",
             "label": "Entrante",
-            "correctCardIds": [
-              "goesin",
-              "exits"
-            ]
+            "correctCardIds": ["goesin", "exits"]
           },
           {
             "id": "attendant",
             "label": "Vigilante",
-            "correctCardIds": [
-              "outside",
-              "count",
-              "callres"
-            ]
+            "correctCardIds": ["outside", "count", "callres"]
           },
           {
             "id": "super",
             "label": "Supervisor de entrada",
-            "correctCardIds": [
-              "signs",
-              "cancel"
-            ]
+            "correctCardIds": ["signs", "cancel"]
           }
         ]
       }
@@ -907,10 +893,7 @@
           "title": "Dos hombres en el tanque: qué es un espacio confinado",
           "deck": "a",
           "minutes": 5,
-          "tags": [
-            "GI.PRCS.1",
-            "29 CFR 1910.146(b)"
-          ],
+          "tags": ["GI.PRCS.1", "29 CFR 1910.146(b)"],
           "xp": 20
         },
         {
@@ -918,10 +901,7 @@
           "title": "Revisa la bóveda",
           "game": "hunt",
           "minutes": 4,
-          "tags": [
-            "GI.PRCS.1",
-            "GI.PRCS.3"
-          ],
+          "tags": ["GI.PRCS.1", "GI.PRCS.3"],
           "xp": 25
         },
         {
@@ -929,9 +909,7 @@
           "title": "Une el término",
           "game": "terms",
           "minutes": 3,
-          "tags": [
-            "GI.PRCS.1"
-          ],
+          "tags": ["GI.PRCS.1"],
           "xp": 25
         },
         {
@@ -955,9 +933,7 @@
           "title": "Quién hace qué",
           "game": "roles",
           "minutes": 3,
-          "tags": [
-            "GI.PRCS.2"
-          ],
+          "tags": ["GI.PRCS.2"],
           "xp": 25
         },
         {
@@ -965,10 +941,7 @@
           "title": "Los que intentan rescatar y el plan de rescate",
           "deck": "c",
           "minutes": 4,
-          "tags": [
-            "GI.PRCS.3",
-            "29 CFR 1910.146(k)"
-          ],
+          "tags": ["GI.PRCS.3", "29 CFR 1910.146(k)"],
           "xp": 20
         },
         {
@@ -976,18 +949,14 @@
           "title": "Dos decisiones en la planta",
           "game": "apply",
           "minutes": 4,
-          "tags": [
-            "GI.PRCS.3"
-          ],
+          "tags": ["GI.PRCS.3"],
           "xp": 25
         },
         {
           "type": "quiz",
           "title": "Lección 13: repaso de espacios confinados",
           "minutes": 4,
-          "tags": [
-            "GI.PRCS"
-          ],
+          "tags": ["GI.PRCS"],
           "xp": 50
         }
       ]
