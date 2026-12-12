@@ -1,0 +1,967 @@
+{
+  "format": 1,
+  "pack": "forge-manufacturing",
+  "version": "0.1.0",
+  "category": "general-industry",
+  "assetPrefix": "forge-mfg-l14-",
+  "title": "Forge Manufactura · Lección 14: Programas de seguridad y alzar la voz",
+  "description": "Lección 14 de Forge Manufactura: las piezas principales de un programa de seguridad, cómo reportar casi accidentes, peligros y lesiones (con el sistema de la planta o la app Forge), la protección contra represalias, la autoridad para detener el trabajo, los 5 porqués, y corregir los peligros para siempre.",
+  "summary": "Reporta cada casi accidente, detén el trabajo inseguro, y pregunta por qué hasta encontrar la causa real.",
+  "tags": [
+    "forge-manufacturing",
+    "GI.PROG",
+    "29-cfr-1904-35"
+  ],
+  "cover": "cover",
+  "voice": {
+    "provider": "elevenlabs",
+    "id": "7DjUUzW7cLU7MpcphGek",
+    "name": "Coach Ray es-MX (Kadavi)",
+    "model": "eleven_v4",
+    "language": "es"
+  },
+  "review": {
+    "status": "draft",
+    "reviewer": "",
+    "credential": "",
+    "reviewedOn": "",
+    "notes": "Mexican Spanish AI draft by Claude; needs native safety professional review and back-translation of warnings, steps and answers."
+  },
+  "pictures": {
+    "cover": {
+      "file": "cover.jpg"
+    },
+    "hook_near": {
+      "file": "hook_near.jpg"
+    },
+    "floor_scan": {
+      "file": "floor_scan.jpg"
+    },
+    "leadership": {
+      "file": "leadership.jpg"
+    },
+    "committee": {
+      "file": "committee.jpg"
+    },
+    "inspect": {
+      "file": "inspect.jpg"
+    },
+    "training": {
+      "file": "training.jpg"
+    },
+    "report_app": {
+      "file": "report_app.jpg"
+    },
+    "stop_work": {
+      "file": "stop_work.jpg"
+    },
+    "five_whys": {
+      "file": "five_whys.jpg"
+    },
+    "fix": {
+      "file": "fix.jpg"
+    },
+    "huddle": {
+      "file": "huddle.jpg"
+    },
+    "thanks": {
+      "file": "thanks.jpg"
+    }
+  },
+  "videos": {},
+  "decks": {
+    "a": [
+      {
+        "id": "a1",
+        "title": "La caja que no le pegó a nadie",
+        "layout": "title",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "a1-t",
+            "text": "Un casi accidente es una advertencia gratis."
+          }
+        ],
+        "narration": {
+          "script": "Un martes en el almacén. Una caja se resbaló de lo alto de un rack y se reventó en el piso, a dos pies del pasillo. Nadie salió lastimado. El trabajador que estaba cerca no le dio importancia y no le dijo a nadie. Dos semanas después, el mismo rack tiró otra caja. Esta vez le pegó a alguien en el hombro. Esa primera caja fue una advertencia gratis, y nadie la aprovechó. Esta lección trata de aprovechar esas advertencias.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "background": {
+          "kind": "picture",
+          "assetRef": "picture:hook_near",
+          "dim": true
+        },
+        "notes": "La historia de Coach Ray es ficticia. Pregunta: ¿cómo se reporta aquí un casi accidente, y qué pasa después?"
+      },
+      {
+        "id": "a2",
+        "title": "Qué es un programa de seguridad",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "a2-p",
+            "assetRef": "picture:leadership",
+            "alt": "Un gerente de planta con casco blanco escuchando a un operador de máquina en la planta."
+          },
+          {
+            "type": "bullets",
+            "id": "a2-b",
+            "items": [
+              "Los líderes lo hacen prioridad.",
+              "Los trabajadores participan.",
+              "Encontrar y corregir peligros.",
+              "Capacitar, revisar, mejorar.",
+              "Incluir a contratistas y temporales."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "a2-c",
+            "tone": "tip",
+            "text": "Prácticas recomendadas de OSHA para programas de seguridad y salud."
+          }
+        ],
+        "narration": {
+          "script": "Un programa de seguridad no es una carpeta en un estante. Es la forma en que la planta encuentra y corrige los peligros antes de que lastimen a alguien. Las prácticas recomendadas de OSHA nombran las piezas principales: líderes que hacen de la seguridad una prioridad, trabajadores que participan, encontrar y corregir peligros, la capacitación, revisar que todo funcione, y mantener informados a los contratistas y a los trabajadores temporales.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "a3",
+        "title": "Los casi accidentes son lecciones gratis",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "a3-p",
+            "assetRef": "picture:hook_near",
+            "alt": "Una caja reventada en el piso junto a un pasillo, con un trabajador asustado echándose para atrás."
+          },
+          {
+            "type": "bullets",
+            "id": "a3-b",
+            "items": [
+              "Pudo lastimar a alguien, pero no.",
+              "Mucho más comunes que las lesiones.",
+              "Los mismos peligros, sin heridos todavía.",
+              "Repórtalo para que se corrija."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Un casi accidente es cualquier cosa que pudo lastimar a alguien pero no lo hizo. Un resbalón que alcanzaste a detener, una carga que se movió, un montacargas que frenó justo a tiempo. Los casi accidentes pasan mucho más seguido que las lesiones, y señalan los mismos peligros. Cada uno que reportas es una oportunidad de corregir algo antes de que lastime a alguien.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "a4",
+        "title": "Sigue: revisa la planta",
+        "layout": "title",
+        "transition": "zoom",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "a4-t",
+            "text": "¿Qué reportarías?"
+          }
+        ],
+        "narration": {
+          "script": "Aquí tienes un tramo de la planta de demostración. Toca cada cosa que veas. Marca lo que hay que reportar o detener, y deja lo que está funcionando.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      }
+    ],
+    "b": [
+      {
+        "id": "b1",
+        "title": "Todos tienen su parte",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b1-p",
+            "assetRef": "picture:committee",
+            "alt": "Un comité de seguridad de trabajadores y supervisores platicando alrededor de una mesa."
+          },
+          {
+            "type": "bullets",
+            "id": "b1-b",
+            "items": [
+              "Los líderes recorren la planta y escuchan.",
+              "Los trabajadores se unen a comités e inspecciones.",
+              "Tú conoces tu trabajo mejor que nadie.",
+              "Comparte tus ideas."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "En un programa fuerte, los líderes recorren la planta, escuchan, y le invierten dinero y tiempo a las soluciones. Los trabajadores también participan: en los comités de seguridad, en las inspecciones, y diciendo lo que de verdad está pasando. Tú conoces tu trabajo mejor que nadie. Tus ideas son parte del programa.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b2",
+        "title": "Encuentra los peligros antes de que te encuentren",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b2-p",
+            "assetRef": "picture:inspect",
+            "alt": "Un trabajador con tabla de notas revisando la guarda de una máquina durante una inspección."
+          },
+          {
+            "type": "bullets",
+            "id": "b2-b",
+            "items": [
+              "Inspecciones regulares.",
+              "Análisis de peligros del trabajo.",
+              "Todos, en cada turno.",
+              "No le des la vuelta. Repórtalo."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Los peligros se encuentran con inspecciones regulares, con análisis de peligros del trabajo, y con que todos se fijen en las cosas en cada turno. Una guarda que falta, un cable pelado, una línea que gotea. Cuando veas uno, no nada más le des la vuelta. Repórtalo, y si es rápido y seguro, corrígelo o márcalo.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b3",
+        "title": "Cómo reportar",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b3-p",
+            "assetRef": "picture:report_app",
+            "alt": "Un trabajador escribiendo un reporte de casi accidente en una app del celular en un pasillo del almacén."
+          },
+          {
+            "type": "bullets",
+            "id": "b3-b",
+            "items": [
+              "Casi accidentes, peligros, lesiones.",
+              "De inmediato, aunque sea poca cosa.",
+              "Sistema de la planta, supervisor o la app Forge.",
+              "Qué pasó, dónde, qué pudo haber pasado.",
+              "En tu planta: {{site.report_method}}."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b3-c",
+            "tone": "tip",
+            "text": "¿No sabes cómo recibe reportes tu planta? Pregúntale hoy a tu supervisor."
+          }
+        ],
+        "narration": {
+          "script": "Reporta los casi accidentes, los peligros y las lesiones de inmediato, aunque sean poca cosa. Usa el sistema de reportes de tu planta, avísale a tu supervisor, o usa el botón de reportar en la app Forge. Di qué pasó, dónde, y qué pudo haber pasado. Una foto rápida ayuda.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b4",
+        "title": "Reportar está protegido",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b4-p",
+            "assetRef": "picture:thanks",
+            "alt": "Un supervisor dándole la mano y las gracias a un trabajador joven en el almacén."
+          },
+          {
+            "type": "bullets",
+            "id": "b4-b",
+            "items": [
+              "No te pueden castigar por reportar.",
+              "Cubre lesiones, enfermedades e inquietudes.",
+              "Las buenas plantas dan las gracias."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b4-c",
+            "tone": "rule",
+            "text": "29 CFR 1904.35(b)(1)(iv); Ley OSH, sección 11(c)."
+          }
+        ],
+        "narration": {
+          "script": "Tienes derecho a reportar lesiones y peligros sin que te castiguen por eso. Las reglas federales dicen que los empleadores no te pueden despedir ni sancionar por reportar una lesión o enfermedad del trabajo, ni por expresar una inquietud de seguridad. Una buena planta te da las gracias por reportar, porque cada reporte hace más seguro el lugar.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b5",
+        "title": "Autoridad para detener el trabajo",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b5-p",
+            "assetRef": "picture:stop_work",
+            "alt": "Un trabajador levantando la mano para detener a un compañero antes de que empiece un trabajo en una máquina."
+          },
+          {
+            "type": "bullets",
+            "id": "b5-b",
+            "items": [
+              "¿Lo ves inseguro? Detén el trabajo.",
+              "Avísales a ellos y a tu supervisor.",
+              "Corrígelo, y luego reinicia.",
+              "Conoce la política de tu planta.",
+              "Contacto de seguridad: {{site.safety_contact}}."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b5-c",
+            "tone": "rule",
+            "text": "29 CFR 1977.12 (negarse a trabajar ante un peligro inminente)."
+          }
+        ],
+        "narration": {
+          "script": "Muchas plantas les dan a todos los trabajadores la autoridad de detener un trabajo que crean inseguro, sin culpar a nadie. Detén el trabajo, avísales a los involucrados y a tu supervisor, que se corrija, y luego reinicia. Revisa la política de tu planta. Aparte, las reglas federales protegen el negarte a trabajar ante un peligro real e inminente cuando no hay tiempo de corregirlo de otra forma.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b6",
+        "title": "Pregunta por qué cinco veces",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b6-p",
+            "assetRef": "picture:five_whys",
+            "alt": "Un equipo frente a un pizarrón en la planta, trazando la causa de un incidente."
+          },
+          {
+            "type": "bullets",
+            "id": "b6-b",
+            "items": [
+              "Pregunta por qué, y otra vez por qué.",
+              "Sigue, más o menos cinco veces.",
+              "Encuentra la causa en el sistema.",
+              "Corrige el sistema, no busques culpables."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Cuando algo sale mal, los 5 porqués te ayudan a encontrar la causa real. ¿Por qué se cayó la caja? Sobresalía de la viga del rack. ¿Por qué? La cargaron chueca. ¿Por qué? El operador iba con prisa. ¿Por qué? Embarques iba atrasado. ¿Por qué? Nadie pone ayuda extra en los días pico. Ahora encontraste algo que corregir, no nada más a alguien a quien culpar.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      }
+    ],
+    "c": [
+      {
+        "id": "c1",
+        "title": "Corrígelo para siempre",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c1-p",
+            "assetRef": "picture:fix",
+            "alt": "Un técnico de mantenimiento atornillando una guarda amarilla nueva a una banda transportadora."
+          },
+          {
+            "type": "bullets",
+            "id": "c1-b",
+            "items": [
+              "Elimínalo.",
+              "Sustitúyelo por algo más seguro.",
+              "Quítalo con ingeniería.",
+              "Luego reglas y capacitación, luego EPP.",
+              "Revisa que la solución funcionó."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Las mejores soluciones quitan el peligro para que no pueda lastimar a nadie. Elimínalo si puedes. Si no, cámbialo por algo más seguro, o quítalo con ingeniería, con guardas y barreras. Las reglas, los letreros y la capacitación vienen después, y el equipo de protección es la última línea. Después de corregirlo, revisa que de verdad haya funcionado.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "c2",
+        "title": "Hablen de esto en cada turno",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c2-p",
+            "assetRef": "picture:huddle",
+            "alt": "Un supervisor dirigiendo una junta de seguridad antes del turno con un círculo de trabajadores."
+          },
+          {
+            "type": "bullets",
+            "id": "c2-b",
+            "items": [
+              "Junta en cada turno.",
+              "Ayer, hoy, ojo con esto.",
+              "Incluye a contratistas y temporales."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Las juntas de seguridad al inicio del turno son donde el programa llega a la planta. Qué pasó ayer, qué es diferente hoy, con qué hay que tener cuidado. Los contratistas y los trabajadores temporales necesitan la misma información, así que asegúrate de que también estén en la junta.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "c3",
+        "title": "Capacitar y revisar",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c3-p",
+            "assetRef": "picture:training",
+            "alt": "Un capacitador enseñándoles a trabajadores nuevos el paro de emergencia de una máquina."
+          },
+          {
+            "type": "bullets",
+            "id": "c3-b",
+            "items": [
+              "Capacita antes de la tarea.",
+              "Vuelve a capacitar cuando algo cambia.",
+              "Revisa qué está funcionando.",
+              "Encontrar, corregir, capacitar, revisar, mejorar."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Los buenos programas capacitan a la gente antes de que empiece una tarea, y otra vez cuando algo cambia. Luego revisan: ¿están llegando reportes, se están haciendo las correcciones, se está lastimando menos la gente? Si algo no funciona, lo cambian. Ese es todo el ciclo: encontrar, corregir, capacitar, revisar, mejorar.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "c4",
+        "title": "De vuelta a la caja",
+        "layout": "title",
+        "transition": "zoom",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "c4-t",
+            "text": "Repórtalo. Detenlo. Pregunta por qué."
+          }
+        ],
+        "narration": {
+          "script": "Esa primera caja fue una lección gratis. Un reporte, una revisada al rack, y la segunda caja nunca se cae. Reporta cada casi accidente. Detén un trabajo que no es seguro. Pregunta por qué hasta encontrar la causa real. Ahora intenta dos decisiones en la planta.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      }
+    ]
+  },
+  "games": {
+    "hunt": {
+      "title": "Lección 14: revisa la planta",
+      "config": {
+        "kind": "inspect_hotspots",
+        "title": "Toca cada cosa que veas. Marca lo que hay que reportar o detener, y deja lo que está funcionando.",
+        "imageUrl": "picture:floor_scan",
+        "imageAlt": "Una planta con un tablero de seguridad, un trabajador tomándole foto a un peligro, un charco de aceite en el pasillo, una pila de tarimas inclinada y un trabajador metiendo la mano en una máquina sin guarda.",
+        "removeLabel": "Márcalo",
+        "proceedLabel": "Está funcionando",
+        "passMark": 80,
+        "spots": [
+          {
+            "id": "board",
+            "label": "Tablero de seguridad en la pared",
+            "x": 7,
+            "y": 22,
+            "defect": false,
+            "finding": "Un tablero de seguridad con los números y las novedades de la planta. Compartir los resultados es parte de revisar que el programa funciona. Está bien."
+          },
+          {
+            "id": "reporter",
+            "label": "Trabajador con el celular",
+            "x": 20,
+            "y": 40,
+            "defect": true,
+            "finding": "Las fotos mejoran los reportes. Pero un compañero está metiendo la mano en una máquina sin guarda en este momento. Olvida la foto y primero detén el trabajo. Reporta después."
+          },
+          {
+            "id": "puddle",
+            "label": "Charco de aceite en el pasillo",
+            "x": 42,
+            "y": 68,
+            "defect": true,
+            "finding": "Un derrame atravesado en el pasillo sin cono ni letrero. Márcalo, repórtalo, que lo limpien, y encuentren la fuga."
+          },
+          {
+            "id": "stack",
+            "label": "Pila de tarimas inclinada",
+            "x": 55,
+            "y": 30,
+            "defect": true,
+            "finding": "Una pila alta inclinada hacia un lado. Se le podría caer encima a alguien. Repórtala y que la vuelvan a acomodar antes de que alguien pase."
+          },
+          {
+            "id": "machine",
+            "label": "Trabajador metiendo la mano en la máquina",
+            "x": 80,
+            "y": 30,
+            "defect": true,
+            "finding": "La guarda está en el piso y él está metiendo la mano. Detén el trabajo. La máquina tiene que bloquearse y la guarda volver a su lugar."
+          }
+        ]
+      }
+    },
+    "kinds": {
+      "title": "Lección 14: casi accidente, peligro o lesión",
+      "config": {
+        "kind": "sort_buckets",
+        "title": "Clasifica cada evento. Todos se reportan.",
+        "passMark": 75,
+        "cards": [
+          {
+            "id": "slip",
+            "label": "Te resbalas con aceite pero alcanzas a detenerte"
+          },
+          {
+            "id": "load",
+            "label": "Una carga se mueve en las uñas, no le cae a nadie"
+          },
+          {
+            "id": "cord",
+            "label": "Un cable pelado en un esmeril"
+          },
+          {
+            "id": "exit",
+            "label": "Cajas tapando una puerta de salida"
+          },
+          {
+            "id": "cut",
+            "label": "Una cortada en el dedo que necesita curita"
+          },
+          {
+            "id": "strain",
+            "label": "Dolor de espalda después de levantar una pieza"
+          }
+        ],
+        "buckets": [
+          {
+            "id": "near",
+            "label": "Casi accidente",
+            "correctCardIds": [
+              "slip",
+              "load"
+            ]
+          },
+          {
+            "id": "haz",
+            "label": "Peligro",
+            "correctCardIds": [
+              "cord",
+              "exit"
+            ]
+          },
+          {
+            "id": "inj",
+            "label": "Lesión",
+            "correctCardIds": [
+              "cut",
+              "strain"
+            ]
+          }
+        ]
+      }
+    },
+    "elements": {
+      "title": "Lección 14: une la pieza",
+      "config": {
+        "kind": "match_pairs",
+        "title": "Une cada pieza de un programa de seguridad con un ejemplo.",
+        "passMark": 80,
+        "pairs": [
+          {
+            "id": "lead",
+            "question": {
+              "id": "lead-q",
+              "label": "Liderazgo de la gerencia"
+            },
+            "answer": {
+              "id": "lead-a",
+              "label": "El gerente de planta paga una guarda nueva"
+            }
+          },
+          {
+            "id": "part",
+            "question": {
+              "id": "part-q",
+              "label": "Participación de los trabajadores"
+            },
+            "answer": {
+              "id": "part-a",
+              "label": "Un operador se une al comité de seguridad"
+            }
+          },
+          {
+            "id": "find",
+            "question": {
+              "id": "find-q",
+              "label": "Encontrar y corregir peligros"
+            },
+            "answer": {
+              "id": "find-a",
+              "label": "Una inspección semanal de la planta"
+            }
+          },
+          {
+            "id": "train",
+            "question": {
+              "id": "train-q",
+              "label": "Educación y capacitación"
+            },
+            "answer": {
+              "id": "train-a",
+              "label": "Los de nuevo ingreso aprenden el paro de emergencia antes de operar una máquina"
+            }
+          },
+          {
+            "id": "eval",
+            "question": {
+              "id": "eval-q",
+              "label": "Revisar y mejorar"
+            },
+            "answer": {
+              "id": "eval-a",
+              "label": "Revisar si las correcciones de verdad funcionaron"
+            }
+          }
+        ]
+      }
+    },
+    "apply": {
+      "title": "Lección 14: dos decisiones en la planta",
+      "config": {
+        "kind": "scenario_cards",
+        "title": "Dos decisiones en la planta. ¿Qué haces?",
+        "passMark": 100,
+        "scenarios": [
+          {
+            "id": "slip",
+            "prompt": "Te resbalas en una mancha de aceite cerca de una máquina pero alcanzas a detenerte. Estás bien, y vas tarde.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Seguir. Nadie se lastimó.",
+                "isCorrect": false,
+                "feedback": "La siguiente persona tal vez no alcance a detenerse. Un casi accidente es una advertencia gratis."
+              },
+              {
+                "id": "b",
+                "text": "Marcar el derrame si puedes, y luego reportar el casi accidente de inmediato.",
+                "isCorrect": true,
+                "feedback": "Correcto. Primero protege a los demás, luego repórtalo por el sistema de la planta o la app Forge."
+              },
+              {
+                "id": "c",
+                "text": "Mencionarlo al final de la semana.",
+                "isCorrect": false,
+                "feedback": "Repórtalo de inmediato, para que lo limpien y arreglen la fuga."
+              }
+            ]
+          },
+          {
+            "id": "stop",
+            "prompt": "Un compañero está a punto de meter la mano en una máquina atorada sin bloquearla. Dice que nada más es un segundo.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "No decir nada. Es su trabajo.",
+                "isCorrect": false,
+                "feedback": "Un segundo es todo lo que se necesita. Alza la voz."
+              },
+              {
+                "id": "b",
+                "text": "Detener el trabajo, que un empleado autorizado la bloquee, y avisarle a tu supervisor.",
+                "isCorrect": true,
+                "feedback": "Correcto. Usa la autoridad para detener el trabajo, sin culpar a nadie. Un empleado autorizado la bloquea, y luego se quita el atasco."
+              },
+              {
+                "id": "c",
+                "text": "Ayudarle a meter la mano más rápido.",
+                "isCorrect": false,
+                "feedback": "La rapidez no lo hace seguro. Detén el trabajo y bloquéala."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "quiz": {
+    "title": "Lección 14: repaso de programas de seguridad",
+    "passThreshold": 80,
+    "questions": [
+      {
+        "id": "k1",
+        "type": "mcq",
+        "prompt": "¿Qué es un casi accidente?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Una lesión que necesitó primeros auxilios"
+          },
+          {
+            "id": "b",
+            "text": "Un evento que pudo lastimar a alguien pero no lo hizo",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Un turno que se faltó"
+          },
+          {
+            "id": "d",
+            "text": "Una inspección reprobada"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Un casi accidente pudo lastimar a alguien, pero no lo hizo.",
+          "incorrect": "Los casi accidentes señalan los peligros antes de que alguien salga lastimado."
+        }
+      },
+      {
+        "id": "k2",
+        "type": "mcq",
+        "prompt": "¿Cuándo debes reportar un casi accidente?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Solo si lo vio un gerente"
+          },
+          {
+            "id": "b",
+            "text": "De inmediato, aunque sea poca cosa",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Al final del mes"
+          },
+          {
+            "id": "d",
+            "text": "Nunca"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Repórtalo de inmediato.",
+          "incorrect": "Usa el sistema de la planta, a tu supervisor o la app Forge."
+        }
+      },
+      {
+        "id": "k3",
+        "type": "mcq",
+        "prompt": "¿Te puede castigar tu empleador por reportar una lesión del trabajo?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Sí"
+          },
+          {
+            "id": "b",
+            "text": "No, eso no está permitido",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Solo por lesiones pequeñas"
+          },
+          {
+            "id": "d",
+            "text": "Solo a los temporales"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "No se permiten represalias por reportar.",
+          "incorrect": "Los empleadores no te pueden sancionar por reportar. [1904.35(b)(1)(iv); Ley OSH 11(c)]"
+        }
+      },
+      {
+        "id": "k4",
+        "type": "mcq",
+        "prompt": "Un compañero está a punto de trabajar en una máquina sin bloquearla. ¿Qué debes hacer?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Ignorarlo"
+          },
+          {
+            "id": "b",
+            "text": "Detener el trabajo y avisarle a tu supervisor",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Ayudarle"
+          },
+          {
+            "id": "d",
+            "text": "Tomar una foto e irte"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Detén el trabajo.",
+          "incorrect": "Usa la autoridad de tu planta para detener el trabajo, y que se corrija antes de reiniciar."
+        }
+      },
+      {
+        "id": "k5",
+        "type": "mcq",
+        "prompt": "¿Para qué sirven los 5 porqués?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Para encontrar a quién culpar"
+          },
+          {
+            "id": "b",
+            "text": "Para encontrar la causa real y poder corregirla",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Para llenar la nómina"
+          },
+          {
+            "id": "d",
+            "text": "Para escoger el EPP"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Encuentran la causa raíz.",
+          "incorrect": "Sigue preguntando por qué hasta llegar a algo del sistema que se pueda corregir."
+        }
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Lección 14 · Programas de seguridad y alzar la voz",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "La caja que no le pegó a nadie: programas y casi accidentes",
+          "deck": "a",
+          "minutes": 5,
+          "tags": [
+            "GI.PROG.1",
+            "GI.PROG.2"
+          ],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Revisa la planta",
+          "game": "hunt",
+          "minutes": 4,
+          "tags": [
+            "GI.PROG.2"
+          ],
+          "xp": 25
+        },
+        {
+          "type": "game",
+          "title": "Casi accidente, peligro o lesión",
+          "game": "kinds",
+          "minutes": 3,
+          "tags": [
+            "GI.PROG.2"
+          ],
+          "xp": 25
+        },
+        {
+          "type": "slides",
+          "title": "Reportes, detener el trabajo y los 5 porqués",
+          "deck": "b",
+          "minutes": 11,
+          "tags": [
+            "GI.PROG.1",
+            "GI.PROG.2",
+            "GI.PROG.3",
+            "29 CFR 1904.35",
+            "29 CFR 1977.12"
+          ],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Une la pieza",
+          "game": "elements",
+          "minutes": 3,
+          "tags": [
+            "GI.PROG.1"
+          ],
+          "xp": 25
+        },
+        {
+          "type": "slides",
+          "title": "Correcciones, juntas y revisión",
+          "deck": "c",
+          "minutes": 4,
+          "tags": [
+            "GI.PROG.1",
+            "GI.PROG.3"
+          ],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Dos decisiones en la planta",
+          "game": "apply",
+          "minutes": 4,
+          "tags": [
+            "GI.PROG.2",
+            "GI.PROG.3"
+          ],
+          "xp": 25
+        },
+        {
+          "type": "quiz",
+          "title": "Lección 14: repaso de programas de seguridad",
+          "minutes": 4,
+          "tags": [
+            "GI.PROG"
+          ],
+          "xp": 50
+        }
+      ]
+    }
+  ]
+}
