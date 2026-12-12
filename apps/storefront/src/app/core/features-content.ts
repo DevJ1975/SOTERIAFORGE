@@ -53,12 +53,12 @@ export const FIRE_TRAINER = {
   clip: {
     src: `${FX}/fire-pass`,
     label:
-      'Screen recording of the Soteria Forge fire extinguisher trainer: Coach Ray coaches squeeze and sweep while the learner puts out a fire in a 3D training bay',
+      'Screens from the Soteria Forge fire extinguisher trainer: Coach Ray asks the learner to check the gauge, a solvent fire and a deep fryer fire in the training bay, the extinguisher board by fire class, and Coach Ray up close',
     ratio: '16 / 9',
   } satisfies FeatureClip,
   still: `/${SITE}/features/fire-bay.webp`,
   stillAlt:
-    'The 3D fire training bay: a board of extinguishers by fire class, the fire pan and Coach Ray in hi-vis',
+    'A solvent fire burning in the fire pan of the 3D training bay, with an extinguisher at the ready',
 } as const;
 
 /** Arcade, certificates and badges: what keeps crews coming back. */
