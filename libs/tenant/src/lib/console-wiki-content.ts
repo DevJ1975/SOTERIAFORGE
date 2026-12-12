@@ -30,7 +30,7 @@ const ARTICLES: readonly WikiArticle[] = [
         {
           title: '1. The home page',
           text: [
-            'Platform Administration is the console home. Each card opens one area: Tenants, Global Course Library, Cross-tenant Analytics, Support tickets, Error log, Audit log, Access review and Security.',
+            'Platform Administration is the console home. Each card opens one area: Tenants, Invite people, Global Course Library, Cross-tenant Analytics, Support tickets, Error log, Audit log, Access review and Security.',
             'Feature Flags and Billing cards have no page yet; they are placeholders.',
           ],
           shot: 'home.png',
@@ -53,7 +53,7 @@ const ARTICLES: readonly WikiArticle[] = [
         {
           title: '1. La página de inicio',
           text: [
-            '"Platform Administration" es el inicio de la consola. Cada tarjeta abre un área: Tenants, Global Course Library, Cross-tenant Analytics, Support tickets, Error log, Audit log, Access review y Security.',
+            '"Platform Administration" es el inicio de la consola. Cada tarjeta abre un área: Tenants, Invite people, Global Course Library, Cross-tenant Analytics, Support tickets, Error log, Audit log, Access review y Security.',
             'Las tarjetas Feature Flags y Billing aún no tienen página; son marcadores.',
           ],
           shot: 'home.png',
@@ -590,21 +590,186 @@ const ARTICLES: readonly WikiArticle[] = [
     },
   },
   {
-    slug: 'invite-superadmins-and-demo-reset',
+    slug: 'invite-people',
     category: 'tenants',
-    status: 'coming',
-    keywords: ['invite superadmin', 'demo', 'reset', 'invitar', 'demostración'],
+    route: '/invites',
+    keywords: [
+      'invite',
+      'invite link',
+      'copy link',
+      'demo tester',
+      'new link',
+      'invitar',
+      'enlace',
+      'probador',
+    ],
     en: {
-      title: 'Invite another superadmin and reset the demo tenant',
+      title: 'Invite people to any organization (and demo testers)',
       summary:
-        'Adding platform staff from the console, and putting the sales demo back to a fresh state.',
-      steps: [],
+        'Add an admin, instructor, learner or demo tester to any tenant, then send them the one-time link by email or by pasting it anywhere.',
+      steps: [
+        {
+          title: '1. Open Invite people',
+          text: [
+            'Click Invite people in the console menu, or click the Invite button next to an organization on the Tenants page. The demo organization also has a Reset demo button there (see the guide "Reset the sales demo").',
+          ],
+          shot: 'invite-tenants.png',
+          alt: 'The Tenants page with Invite next to every organization and Reset demo next to the demo',
+        },
+        {
+          title: '2. Pick the organization, then fill in the person',
+          text: [
+            'Organization: pick from the list. Demo organizations end in "· demo". Type their Email. Name is optional and is only used in the message.',
+            'Role: Admin runs the organization in the admin app. Instructor / supervisor teaches live classes, signs off practicals and sees their crews. Learner takes courses in the learner app. Demo tester is only offered for a demo organization (step 3).',
+            'Leave "Also email the invite" ticked. While email isn’t set up on the server, the note under it says so and nothing is sent; you copy the link instead. Click Create invite.',
+          ],
+          shot: 'invite-demo-tester.png',
+          alt: 'The Invite people form for the demo organization with Demo tester picked and Access lasts 7 days',
+        },
+        {
+          title: '3. Inviting a prospect to try the demo (Demo tester)',
+          text: [
+            'Pick the demo organization, then Demo tester, and choose Access lasts: 3, 7, 14 or 30 days.',
+            'A demo tester sees the admin app (dashboards, matrix, reports, courses) and can use the learner app. They can’t add, change or remove people, so the demo logins on your sign-in sheet keep working. They don’t need an authenticator app, because the demo holds only made-up people. After their days run out they can’t sign in; click End access to stop it sooner.',
+          ],
+        },
+        {
+          title: '4. Copy the link and send it',
+          text: [
+            'After Create invite you see whether an email went out, the Invite link (it works once) with a Copy link button, and a ready-made Message to paste with a Copy message button.',
+            'Paste it into a text, iMessage, Teams or your own email. The message says where to sign in afterwards: admins and demo testers at the organization’s admin address (for the demo, demo.admin.soteriaforge.online), learners at its learner address (demo.soteriaforge.online).',
+          ],
+          shot: 'invite-link.png',
+          alt: 'An invite ready for a demo tester, with the link, the message to paste and the Waiting to accept list',
+        },
+        {
+          title: '5. People who haven’t accepted yet',
+          text: [
+            'Under Waiting to accept (and demo testers, for the demo) you see each person. New link makes a fresh link if they lost theirs; the old link stops working. Cancel invite takes back an invite they haven’t used. End access ends a demo tester’s access now.',
+          ],
+        },
+      ],
+      tips: [
+        'If you invite an email that already has an account there, Forge tells you so. Use New link, or if they already set a password, they click "Forgot password?" on the sign-in page.',
+        'You can’t invite another superadmin from here. Superadmin is a platform role, not a tenant role.',
+      ],
     },
     es: {
-      title: 'Invita a otro superadministrador y reinicia el tenant de demostración',
+      title: 'Invita personas a cualquier organización (y probadores de la demo)',
       summary:
-        'Agregar personal de la plataforma desde la consola y dejar la demo de ventas como nueva.',
-      steps: [],
+        'Agrega un administrador, instructor, alumno o probador de la demo a cualquier tenant y envíale el enlace de un solo uso por correo o pegándolo donde quieras.',
+      steps: [
+        {
+          title: '1. Abre Invite people',
+          text: [
+            'Haz clic en "Invite people" en el menú de la consola, o en el botón "Invite" junto a una organización en la página Tenants. La organización de demostración también tiene ahí el botón "Reset demo" (ve la guía "Reinicia la demo de ventas").',
+          ],
+          shot: 'invite-tenants.png',
+          alt: 'La página Tenants con "Invite" junto a cada organización y "Reset demo" junto a la demo',
+        },
+        {
+          title: '2. Elige la organización y llena los datos de la persona',
+          text: [
+            '"Organization": elígela de la lista. Las organizaciones de demostración terminan en "· demo". Escribe su "Email". "Name" es opcional y solo se usa en el mensaje.',
+            '"Role": "Admin" administra la organización en la app de administración. "Instructor / supervisor" da clases en vivo, aprueba prácticas y ve a sus cuadrillas. "Learner" toma cursos en la app de alumnos. "Demo tester" solo aparece para una organización de demostración (paso 3).',
+            'Deja marcado "Also email the invite". Mientras el correo no esté configurado en el servidor, la nota debajo lo indica y no se envía nada; copias el enlace. Haz clic en "Create invite".',
+          ],
+          shot: 'invite-demo-tester.png',
+          alt: 'El formulario Invite people para la demo con "Demo tester" elegido y acceso de 7 días',
+        },
+        {
+          title: '3. Invitar a un prospecto a probar la demo (Demo tester)',
+          text: [
+            'Elige la organización de demostración, luego "Demo tester", y escoge "Access lasts": 3, 7, 14 o 30 días.',
+            'Un probador de la demo ve la app de administración (paneles, matriz, reportes, cursos) y puede usar la app de alumnos. No puede agregar, cambiar ni quitar personas, así que los accesos de tu hoja de demo siguen funcionando. No necesita app de autenticación, porque la demo solo tiene personas inventadas. Cuando se acaban sus días ya no puede entrar; haz clic en "End access" para terminarlo antes.',
+          ],
+        },
+        {
+          title: '4. Copia el enlace y envíalo',
+          text: [
+            'Después de "Create invite" ves si salió un correo, el "Invite link" (funciona una vez) con el botón "Copy link", y un "Message to paste" listo con el botón "Copy message".',
+            'Pégalo en un mensaje de texto, iMessage, Teams o tu propio correo. El mensaje dice dónde entrar después: administradores y probadores en la dirección de administración de la organización (para la demo, demo.admin.soteriaforge.online), alumnos en su dirección de alumnos (demo.soteriaforge.online).',
+          ],
+          shot: 'invite-link.png',
+          alt: 'Una invitación lista para un probador, con el enlace, el mensaje para pegar y la lista Waiting to accept',
+        },
+        {
+          title: '5. Personas que aún no aceptan',
+          text: [
+            'En "Waiting to accept" (y probadores, en la demo) ves a cada persona. "New link" crea un enlace nuevo si perdió el suyo; el anterior deja de funcionar. "Cancel invite" retira una invitación que no ha usado. "End access" termina ya el acceso de un probador.',
+          ],
+        },
+      ],
+      tips: [
+        'Si invitas un correo que ya tiene cuenta ahí, Forge te lo dice. Usa "New link", o si ya creó su contraseña, que haga clic en "Forgot password?" en la página de inicio de sesión.',
+        'Desde aquí no puedes invitar a otro superadministrador. Superadministrador es un rol de la plataforma, no de un tenant.',
+      ],
+    },
+  },
+  {
+    slug: 'reset-the-demo',
+    category: 'tenants',
+    route: '/invites',
+    keywords: ['reset demo', 'demo', 'granite peak', 'reiniciar', 'demostración'],
+    en: {
+      title: 'Reset the sales demo',
+      summary:
+        'Put the demo company (Granite Peak Distribution) back to its starting story after people have played with it.',
+      steps: [
+        {
+          title: '1. Open Reset the demo',
+          text: [
+            'Click Reset demo next to the demo organization on the Tenants page, or open Invite people, pick the demo organization and scroll to Reset the demo at the bottom.',
+            'Choose whether to keep demo testers’ access. Ticked, prospects you invited can still sign in; their own clicks are still cleared.',
+            'Type demo in the box (so a reset is never one stray tap), then click Reset demo. It takes a few seconds.',
+          ],
+          shot: 'demo-reset-panel.png',
+          alt: 'The Reset the demo panel with the keep testers box, the confirm box and the Reset demo button',
+        },
+        {
+          title: '2. What a reset does',
+          text: [
+            'Clears what people did: progress, quiz attempts, XP, badges, streaks, practical evaluations, live classes, arcade scores, coach questions and training assignments.',
+            'Puts the 18 demo people back with their names, roles, pictures and the same passwords and PINs as your sign-in sheet. People added during demos are removed, and courses built during demos are archived (not deleted). The company name, colours and modules go back, and the story is written again dated from today.',
+            'Kept as they are: support tickets, the error log, the email log and the audit trail. The reset itself shows in the Audit log as tenant.demo.reset.',
+          ],
+          shot: 'demo-reset-done.png',
+          alt: 'The Reset the demo panel after a reset finished',
+        },
+      ],
+      tips: [
+        'Only an organization on the demo plan can be reset. The database refuses to wipe history for any other organization, and a customer organization can’t be switched to the demo plan.',
+      ],
+    },
+    es: {
+      title: 'Reinicia la demo de ventas',
+      summary:
+        'Regresa la empresa de demostración (Granite Peak Distribution) a su historia inicial después de que la gente la haya usado.',
+      steps: [
+        {
+          title: '1. Abre Reset the demo',
+          text: [
+            'Haz clic en "Reset demo" junto a la organización de demostración en la página Tenants, o abre "Invite people", elige la organización de demostración y baja hasta "Reset the demo".',
+            'Decide si conservas el acceso de los probadores ("Keep demo testers’ access"). Marcado, los prospectos que invitaste pueden seguir entrando; lo que ellos hicieron igual se borra.',
+            'Escribe demo en la casilla (para que un reinicio nunca sea un toque accidental) y haz clic en "Reset demo". Tarda unos segundos.',
+          ],
+          shot: 'demo-reset-panel.png',
+          alt: 'El panel Reset the demo con la casilla de probadores, la casilla de confirmación y el botón Reset demo',
+        },
+        {
+          title: '2. Qué hace un reinicio',
+          text: [
+            'Borra lo que hizo la gente: progreso, intentos de quiz, XP, insignias, rachas, evaluaciones prácticas, clases en vivo, puntajes del arcade, preguntas al coach y asignaciones de capacitación.',
+            'Regresa a las 18 personas de la demo con sus nombres, roles, fotos y las mismas contraseñas y PIN de tu hoja de accesos. Se quitan las personas agregadas durante demos y se archivan (no se borran) los cursos creados en demos. Vuelven el nombre, los colores y los módulos de la empresa, y la historia se escribe de nuevo con fecha de hoy.',
+            'Se conservan: tickets de soporte, registro de errores, registro de correos y la bitácora de auditoría. El reinicio aparece en "Audit log" como tenant.demo.reset.',
+          ],
+          shot: 'demo-reset-done.png',
+          alt: 'El panel Reset the demo después de terminar un reinicio',
+        },
+      ],
+      tips: [
+        'Solo se puede reiniciar una organización con plan demo. La base de datos se niega a borrar el historial de cualquier otra, y una organización de cliente no se puede cambiar al plan demo.',
+      ],
     },
   },
 ];
@@ -636,14 +801,14 @@ const FAQS: readonly WikiFaq[] = [
   },
   {
     category: 'tenants',
-    slug: 'provision-a-tenant',
+    slug: 'invite-people',
     en: {
       q: 'The first admin never got their invite email.',
-      a: 'Invite links last 7 days and are sent by the server’s outgoing email. Once email works, the admin clicks "Forgot password?" on their admin sign-in page and types their email to get a fresh invite link. For new organizations while email is down, leave First admin email blank, sign in to their admin app as superadmin and invite them on Members: the Invite link is shown on screen for you to send.',
+      a: 'Invite links last 7 days and are sent by the server’s outgoing email. Open Invite people, pick their organization and find them under Waiting to accept. Click New link and send the link yourself (text, chat or your own email). Once email works, they can also click "Forgot password?" on their admin sign-in page.',
     },
     es: {
       q: 'El primer administrador nunca recibió su invitación.',
-      a: 'Los enlaces duran 7 días y los envía el correo saliente del servidor. Cuando funcione, el administrador hace clic en "Forgot password?" en su página de inicio de sesión y escribe su correo para recibir un enlace nuevo. Para organizaciones nuevas mientras el correo no funciona, deja vacío "First admin email", entra a su app de administración como superadministrador e invítalo en Members: el "Invite link" aparece en pantalla para que lo envíes.',
+      a: 'Los enlaces duran 7 días y los envía el correo saliente del servidor. Abre "Invite people", elige su organización y búscalo en "Waiting to accept". Haz clic en "New link" y envía tú el enlace (mensaje, chat o tu propio correo). Cuando funcione el correo, también puede hacer clic en "Forgot password?" en su página de inicio de sesión.',
     },
   },
   {
