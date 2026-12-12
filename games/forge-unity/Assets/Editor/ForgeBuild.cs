@@ -201,9 +201,10 @@ namespace SoteriaForge.EditorTools
         public static void BuildGamesWebGL()
         {
             if (!File.Exists(GamesScene)) CreateGamesScene();
+            StampVersion(ForgeGameSession.AppId);
             PlayerSettings.WebGL.decompressionFallback = true;
             PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Brotli;
-            var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+            var report = Build(new BuildPlayerOptions
             {
                 scenes = new[] { GamesScene },
                 locationPathName = "Builds/WebGL-Games",

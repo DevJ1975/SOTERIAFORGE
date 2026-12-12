@@ -6,7 +6,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ("standards", "0011_lrs_connection_rls"),
+        ("standards", "0012_scenario_view"),
     ]
 
     operations = [
