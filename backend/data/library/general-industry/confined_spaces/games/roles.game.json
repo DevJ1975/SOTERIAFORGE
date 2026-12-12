@@ -1,0 +1,43 @@
+{
+  "id": "confined_spaces.roles",
+  "format": 3,
+  "passScore": 75,
+  "parTimeMs": 42000,
+  "minDurationMs": 5600,
+  "game": {
+    "template": "conveyor_sort",
+    "bins": ["entrant", "attendant", "super"],
+    "items": [
+      {
+        "id": "goesin",
+        "to": "entrant"
+      },
+      {
+        "id": "exits",
+        "to": "entrant"
+      },
+      {
+        "id": "outside",
+        "to": "attendant"
+      },
+      {
+        "id": "count",
+        "to": "attendant"
+      },
+      {
+        "id": "callres",
+        "to": "attendant"
+      },
+      {
+        "id": "signs",
+        "to": "super"
+      },
+      {
+        "id": "cancel",
+        "to": "super"
+      }
+    ],
+    "waves": 3,
+    "holdSlots": 1
+  }
+}

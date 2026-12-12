@@ -1,0 +1,526 @@
+{
+  "format": 3,
+  "course": "forge-manufacturing",
+  "games": [
+    {
+      "id": "osha.rights",
+      "lesson": 1,
+      "topic": "osha",
+      "key": "rights",
+      "file": "general-industry/osha/games/rights.game.json",
+      "template": "switchboard",
+      "title": "Lesson 1: match your rights",
+      "status": "ready"
+    },
+    {
+      "id": "osha.apply",
+      "lesson": 1,
+      "topic": "osha",
+      "key": "apply",
+      "file": "general-industry/osha/games/apply.game.json",
+      "template": "shift_call",
+      "title": "Lesson 1: two calls on the floor",
+      "status": "ready"
+    },
+    {
+      "id": "walking_surfaces.hunt",
+      "lesson": 2,
+      "topic": "walking_surfaces",
+      "key": "hunt",
+      "file": "general-industry/walking_surfaces/games/hunt.game.json",
+      "template": "hazard_hunt",
+      "title": "Lesson 2: aisle hazard hunt",
+      "status": "ready"
+    },
+    {
+      "id": "walking_surfaces.ladder",
+      "lesson": 2,
+      "topic": "walking_surfaces",
+      "key": "ladder",
+      "file": "general-industry/walking_surfaces/games/ladder.game.json",
+      "template": "conveyor_sort",
+      "title": "Lesson 2: use it or tag it",
+      "status": "ready"
+    },
+    {
+      "id": "walking_surfaces.apply",
+      "lesson": 2,
+      "topic": "walking_surfaces",
+      "key": "apply",
+      "file": "general-industry/walking_surfaces/games/apply.game.json",
+      "template": "shift_call",
+      "title": "Lesson 2: two calls on the floor",
+      "status": "ready"
+    },
+    {
+      "id": "exit_fire.hunt",
+      "lesson": 3,
+      "topic": "exit_fire",
+      "key": "hunt",
+      "file": "general-industry/exit_fire/games/hunt.game.json",
+      "template": "hazard_hunt",
+      "title": "Lesson 3: walk the exit route",
+      "status": "ready"
+    },
+    {
+      "id": "exit_fire.classes",
+      "lesson": 3,
+      "topic": "exit_fire",
+      "key": "classes",
+      "file": "general-industry/exit_fire/games/classes.game.json",
+      "template": "switchboard",
+      "title": "Lesson 3: match the fire class",
+      "status": "ready"
+    },
+    {
+      "id": "exit_fire.fight",
+      "lesson": 3,
+      "topic": "exit_fire",
+      "key": "fight",
+      "file": "general-industry/exit_fire/games/fight.game.json",
+      "template": "conveyor_sort",
+      "title": "Lesson 3: fight or get out",
+      "status": "ready"
+    },
+    {
+      "id": "exit_fire.apply",
+      "lesson": 3,
+      "topic": "exit_fire",
+      "key": "apply",
+      "file": "general-industry/exit_fire/games/apply.game.json",
+      "template": "shift_call",
+      "title": "Lesson 3: two calls on the floor",
+      "status": "ready"
+    },
+    {
+      "id": "electrical.hunt",
+      "lesson": 4,
+      "topic": "electrical",
+      "key": "hunt",
+      "file": "general-industry/electrical/games/hunt.game.json",
+      "template": "hazard_hunt",
+      "title": "Lesson 4: scan the maintenance bench",
+      "status": "ready"
+    },
+    {
+      "id": "electrical.who",
+      "lesson": 4,
+      "topic": "electrical",
+      "key": "who",
+      "file": "general-industry/electrical/games/who.game.json",
+      "template": "conveyor_sort",
+      "title": "Lesson 4: your job or the electrician's",
+      "status": "ready"
+    },
+    {
+      "id": "electrical.match",
+      "lesson": 4,
+      "topic": "electrical",
+      "key": "match",
+      "file": "general-industry/electrical/games/match.game.json",
+      "template": "switchboard",
+      "title": "Lesson 4: match the protection",
+      "status": "ready"
+    },
+    {
+      "id": "electrical.apply",
+      "lesson": 4,
+      "topic": "electrical",
+      "key": "apply",
+      "file": "general-industry/electrical/games/apply.game.json",
+      "template": "shift_call",
+      "title": "Lesson 4: two calls on the floor",
+      "status": "ready"
+    },
+    {
+      "id": "ppe.hunt",
+      "lesson": 5,
+      "topic": "ppe",
+      "key": "hunt",
+      "file": "general-industry/ppe/games/hunt.game.json",
+      "template": "hazard_hunt",
+      "title": "Lesson 5: check the operator",
+      "status": "ready"
+    },
+    {
+      "id": "ppe.pick",
+      "lesson": 5,
+      "topic": "ppe",
+      "key": "pick",
+      "file": "general-industry/ppe/games/pick.game.json",
+      "template": "switchboard",
+      "title": "Lesson 5: pick the right PPE",
+      "status": "ready"
+    },
+    {
+      "id": "ppe.order",
+      "lesson": 5,
+      "topic": "ppe",
+      "key": "order",
+      "file": "general-industry/ppe/games/order.game.json",
+      "template": "conveyor_sort",
+      "title": "Lesson 5: control the hazard",
+      "status": "ready"
+    },
+    {
+      "id": "ppe.apply",
+      "lesson": 5,
+      "topic": "ppe",
+      "key": "apply",
+      "file": "general-industry/ppe/games/apply.game.json",
+      "template": "shift_call",
+      "title": "Lesson 5: two calls on the floor",
+      "status": "ready"
+    },
+    {
+      "id": "hazcom.hunt",
+      "lesson": 6,
+      "topic": "hazcom",
+      "key": "hunt",
+      "file": "general-industry/hazcom/games/hunt.game.json",
+      "template": "hazard_hunt",
+      "title": "Lesson 6: scan the chemical area",
+      "status": "ready"
+    },
+    {
+      "id": "hazcom.pictos",
+      "lesson": 6,
+      "topic": "hazcom",
+      "key": "pictos",
+      "file": "general-industry/hazcom/games/pictos.game.json",
+      "template": "switchboard",
+      "title": "Lesson 6: match the pictogram",
+      "status": "ready"
+    },
+    {
+      "id": "hazcom.sds",
+      "lesson": 6,
+      "topic": "hazcom",
+      "key": "sds",
+      "file": "general-industry/hazcom/games/sds.game.json",
+      "template": "switchboard",
+      "title": "Lesson 6: find it on the SDS",
+      "status": "ready"
+    },
+    {
+      "id": "hazcom.apply",
+      "lesson": 6,
+      "topic": "hazcom",
+      "key": "apply",
+      "file": "general-industry/hazcom/games/apply.game.json",
+      "template": "shift_call",
+      "title": "Lesson 6: two calls on the floor",
+      "status": "ready"
+    },
+    {
+      "id": "loto.energy",
+      "lesson": 7,
+      "topic": "loto",
+      "key": "energy",
+      "file": "general-industry/loto/games/energy.game.json",
+      "template": "conveyor_sort",
+      "title": "Lesson 7: live or stored energy?",
+      "status": "ready"
+    },
+    {
+      "id": "loto.apply",
+      "lesson": 7,
+      "topic": "loto",
+      "key": "apply",
+      "file": "general-industry/loto/games/apply.game.json",
+      "template": "shift_call",
+      "title": "Lesson 7: two jobs, your call",
+      "status": "ready"
+    },
+    {
+      "id": "loto.breakout",
+      "lesson": 7,
+      "topic": "loto",
+      "key": "breakout",
+      "file": "general-industry/loto/games/breakout.game.json",
+      "template": "procedure_bench",
+      "title": "Lockout Breakout: lock out the case packer",
+      "status": "ready"
+    },
+    {
+      "id": "machine_guarding.hunt",
+      "lesson": 8,
+      "topic": "machine_guarding",
+      "key": "hunt",
+      "file": "general-industry/machine_guarding/games/hunt.game.json",
+      "template": "hazard_hunt",
+      "title": "Lesson 8: inspect the grinder",
+      "status": "ready"
+    },
+    {
+      "id": "machine_guarding.types",
+      "lesson": 8,
+      "topic": "machine_guarding",
+      "key": "types",
+      "file": "general-industry/machine_guarding/games/types.game.json",
+      "template": "switchboard",
+      "title": "Lesson 8: name the safeguard",
+      "status": "ready"
+    },
+    {
+      "id": "machine_guarding.zones",
+      "lesson": 8,
+      "topic": "machine_guarding",
+      "key": "zones",
+      "file": "general-industry/machine_guarding/games/zones.game.json",
+      "template": "conveyor_sort",
+      "title": "Lesson 8: find the danger zone",
+      "status": "ready"
+    },
+    {
+      "id": "machine_guarding.apply",
+      "lesson": 8,
+      "topic": "machine_guarding",
+      "key": "apply",
+      "file": "general-industry/machine_guarding/games/apply.game.json",
+      "template": "shift_call",
+      "title": "Lesson 8: two calls on the floor",
+      "status": "ready"
+    },
+    {
+      "id": "pit.hunt",
+      "lesson": 9,
+      "topic": "pit",
+      "key": "hunt",
+      "file": "general-industry/pit/games/hunt.game.json",
+      "template": "hazard_hunt",
+      "title": "Lesson 9: scan the intersection",
+      "status": "ready"
+    },
+    {
+      "id": "pit.rules",
+      "lesson": 9,
+      "topic": "pit",
+      "key": "rules",
+      "file": "general-industry/pit/games/rules.game.json",
+      "template": "switchboard",
+      "title": "Lesson 9: rule and reason",
+      "status": "ready"
+    },
+    {
+      "id": "pit.dodont",
+      "lesson": 9,
+      "topic": "pit",
+      "key": "dodont",
+      "file": "general-industry/pit/games/dodont.game.json",
+      "template": "conveyor_sort",
+      "title": "Lesson 9: do or don't",
+      "status": "ready"
+    },
+    {
+      "id": "pit.apply",
+      "lesson": 9,
+      "topic": "pit",
+      "key": "apply",
+      "file": "general-industry/pit/games/apply.game.json",
+      "template": "shift_call",
+      "title": "Lesson 9: two calls on the floor",
+      "status": "ready"
+    },
+    {
+      "id": "materials_handling.hunt",
+      "lesson": 10,
+      "topic": "materials_handling",
+      "key": "hunt",
+      "file": "general-industry/materials_handling/games/hunt.game.json",
+      "template": "hazard_hunt",
+      "title": "Lesson 10: walk the storeroom",
+      "status": "ready"
+    },
+    {
+      "id": "materials_handling.gear",
+      "lesson": 10,
+      "topic": "materials_handling",
+      "key": "gear",
+      "file": "general-industry/materials_handling/games/gear.game.json",
+      "template": "switchboard",
+      "title": "Lesson 10: right tool for the job",
+      "status": "ready"
+    },
+    {
+      "id": "materials_handling.safe",
+      "lesson": 10,
+      "topic": "materials_handling",
+      "key": "safe",
+      "file": "general-industry/materials_handling/games/safe.game.json",
+      "template": "conveyor_sort",
+      "title": "Lesson 10: OK or not OK",
+      "status": "ready"
+    },
+    {
+      "id": "materials_handling.apply",
+      "lesson": 10,
+      "topic": "materials_handling",
+      "key": "apply",
+      "file": "general-industry/materials_handling/games/apply.game.json",
+      "template": "shift_call",
+      "title": "Lesson 10: two calls on the floor",
+      "status": "ready"
+    },
+    {
+      "id": "ergonomics.hunt",
+      "lesson": 11,
+      "topic": "ergonomics",
+      "key": "hunt",
+      "file": "general-industry/ergonomics/games/hunt.game.json",
+      "template": "hazard_hunt",
+      "title": "Lesson 11: check the workstation",
+      "status": "ready"
+    },
+    {
+      "id": "ergonomics.factors",
+      "lesson": 11,
+      "topic": "ergonomics",
+      "key": "factors",
+      "file": "general-industry/ergonomics/games/factors.game.json",
+      "template": "conveyor_sort",
+      "title": "Lesson 11: name the risk factor",
+      "status": "ready"
+    },
+    {
+      "id": "ergonomics.fixes",
+      "lesson": 11,
+      "topic": "ergonomics",
+      "key": "fixes",
+      "file": "general-industry/ergonomics/games/fixes.game.json",
+      "template": "switchboard",
+      "title": "Lesson 11: match the fix",
+      "status": "ready"
+    },
+    {
+      "id": "ergonomics.apply",
+      "lesson": 11,
+      "topic": "ergonomics",
+      "key": "apply",
+      "file": "general-industry/ergonomics/games/apply.game.json",
+      "template": "shift_call",
+      "title": "Lesson 11: two calls on the floor",
+      "status": "ready"
+    },
+    {
+      "id": "hazmat_dust.hunt",
+      "lesson": 12,
+      "topic": "hazmat_dust",
+      "key": "hunt",
+      "file": "general-industry/hazmat_dust/games/hunt.game.json",
+      "template": "hazard_hunt",
+      "title": "Lesson 12: scan the shop",
+      "status": "ready"
+    },
+    {
+      "id": "hazmat_dust.pentagon",
+      "lesson": 12,
+      "topic": "hazmat_dust",
+      "key": "pentagon",
+      "file": "general-industry/hazmat_dust/games/pentagon.game.json",
+      "template": "switchboard",
+      "title": "Lesson 12: build the pentagon",
+      "status": "ready"
+    },
+    {
+      "id": "hazmat_dust.spill",
+      "lesson": 12,
+      "topic": "hazmat_dust",
+      "key": "spill",
+      "file": "general-industry/hazmat_dust/games/spill.game.json",
+      "template": "conveyor_sort",
+      "title": "Lesson 12: clean it or call it",
+      "status": "ready"
+    },
+    {
+      "id": "hazmat_dust.apply",
+      "lesson": 12,
+      "topic": "hazmat_dust",
+      "key": "apply",
+      "file": "general-industry/hazmat_dust/games/apply.game.json",
+      "template": "shift_call",
+      "title": "Lesson 12: two calls on the floor",
+      "status": "ready"
+    },
+    {
+      "id": "confined_spaces.hunt",
+      "lesson": 13,
+      "topic": "confined_spaces",
+      "key": "hunt",
+      "file": "general-industry/confined_spaces/games/hunt.game.json",
+      "template": "hazard_hunt",
+      "title": "Lesson 13: scan the vault",
+      "status": "ready"
+    },
+    {
+      "id": "confined_spaces.roles",
+      "lesson": 13,
+      "topic": "confined_spaces",
+      "key": "roles",
+      "file": "general-industry/confined_spaces/games/roles.game.json",
+      "template": "conveyor_sort",
+      "title": "Lesson 13: who does what",
+      "status": "ready"
+    },
+    {
+      "id": "confined_spaces.terms",
+      "lesson": 13,
+      "topic": "confined_spaces",
+      "key": "terms",
+      "file": "general-industry/confined_spaces/games/terms.game.json",
+      "template": "switchboard",
+      "title": "Lesson 13: match the term",
+      "status": "ready"
+    },
+    {
+      "id": "confined_spaces.apply",
+      "lesson": 13,
+      "topic": "confined_spaces",
+      "key": "apply",
+      "file": "general-industry/confined_spaces/games/apply.game.json",
+      "template": "shift_call",
+      "title": "Lesson 13: two calls on the floor",
+      "status": "ready"
+    },
+    {
+      "id": "safety_programs.hunt",
+      "lesson": 14,
+      "topic": "safety_programs",
+      "key": "hunt",
+      "file": "general-industry/safety_programs/games/hunt.game.json",
+      "template": "hazard_hunt",
+      "title": "Lesson 14: scan the floor",
+      "status": "ready"
+    },
+    {
+      "id": "safety_programs.kinds",
+      "lesson": 14,
+      "topic": "safety_programs",
+      "key": "kinds",
+      "file": "general-industry/safety_programs/games/kinds.game.json",
+      "template": "conveyor_sort",
+      "title": "Lesson 14: near miss, hazard or injury",
+      "status": "ready"
+    },
+    {
+      "id": "safety_programs.elements",
+      "lesson": 14,
+      "topic": "safety_programs",
+      "key": "elements",
+      "file": "general-industry/safety_programs/games/elements.game.json",
+      "template": "switchboard",
+      "title": "Lesson 14: match the piece",
+      "status": "ready"
+    },
+    {
+      "id": "safety_programs.apply",
+      "lesson": 14,
+      "topic": "safety_programs",
+      "key": "apply",
+      "file": "general-industry/safety_programs/games/apply.game.json",
+      "template": "shift_call",
+      "title": "Lesson 14: two calls on the floor",
+      "status": "ready"
+    }
+  ]
+}

@@ -9,7 +9,8 @@ use forge_sim::{plan_json, replay_json, validate_scenario_json};
 use serde_json::{json, Value};
 
 fn library() -> Vec<PathBuf> {
-    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../backend/data/forge_manufacturing");
+    let root =
+        Path::new(env!("CARGO_MANIFEST_DIR")).join("../../backend/data/library/general-industry");
     let mut files = vec![];
     for lesson in std::fs::read_dir(&root).unwrap() {
         let games = lesson.unwrap().path().join("games");

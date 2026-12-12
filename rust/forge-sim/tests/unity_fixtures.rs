@@ -20,7 +20,7 @@ fn fixture_path() -> PathBuf {
 }
 
 fn library() -> Vec<(String, Value)> {
-    let dir = root().join("backend/data/forge_manufacturing");
+    let dir = root().join("backend/data/library/general-industry");
     let mut out = vec![];
     let mut lessons: Vec<_> = std::fs::read_dir(&dir)
         .unwrap()
