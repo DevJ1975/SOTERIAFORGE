@@ -1,0 +1,378 @@
+{
+  "lesson": "GI.FIRE",
+  "status": "draft for Jay's review",
+  "items": [
+    {
+      "id": "fire-01",
+      "objective": "GI.FIRE.1",
+      "type": "mcq",
+      "prompt": "¿Cómo se debe abrir una puerta de salida desde adentro?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Sin llave, herramienta ni conocimientos especiales",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Con una llave que guarda el supervisor"
+        },
+        {
+          "id": "c",
+          "text": "Solo con un gafete"
+        },
+        {
+          "id": "d",
+          "text": "Solo durante el turno de día"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Las puertas de salida se abren desde adentro sin llave, herramienta ni conocimientos especiales. [1910.36(d)(1)]",
+        "incorrect": "Las puertas de salida se abren desde adentro sin llave, herramienta ni conocimientos especiales. [1910.36(d)(1)]"
+      }
+    },
+    {
+      "id": "fire-02",
+      "objective": "GI.FIRE.1",
+      "type": "mcq",
+      "prompt": "¿Cuál es el ancho mínimo de una ruta de evacuación?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "18 pulgadas"
+        },
+        {
+          "id": "b",
+          "text": "28 pulgadas",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "36 pulgadas"
+        },
+        {
+          "id": "d",
+          "text": "44 pulgadas"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Las rutas de evacuación deben medir por lo menos 28 pulgadas de ancho en todos sus puntos. [1910.36(g)(2)]",
+        "incorrect": "Las rutas de evacuación deben medir por lo menos 28 pulgadas de ancho en todos sus puntos. [1910.36(g)(2)]"
+      }
+    },
+    {
+      "id": "fire-03",
+      "objective": "GI.FIRE.1",
+      "type": "mcq",
+      "prompt": "La puerta de un almacén se podría confundir con una salida, pero no lo es. ¿Qué exige OSHA?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Nada"
+        },
+        {
+          "id": "b",
+          "text": "Un candado"
+        },
+        {
+          "id": "c",
+          "text": "Un letrero que diga No es salida, o su uso real",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Un extintor junto a ella"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Las puertas que se pueden confundir con salidas se marcan como No es salida o con su uso real. [1910.37(b)(5)]",
+        "incorrect": "Las puertas que se pueden confundir con salidas se marcan como No es salida o con su uso real. [1910.37(b)(5)]"
+      }
+    },
+    {
+      "id": "fire-04",
+      "objective": "GI.FIRE.2",
+      "type": "mcq",
+      "prompt": "¿Cuándo debe estar por escrito el plan de acción de emergencia?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Siempre, para todo empleador"
+        },
+        {
+          "id": "b",
+          "text": "Solo en plantas químicas"
+        },
+        {
+          "id": "c",
+          "text": "Solo después de un incendio"
+        },
+        {
+          "id": "d",
+          "text": "Cuando el empleador tiene más de 10 empleados",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Los empleadores con más de 10 empleados tienen el plan por escrito; los más pequeños pueden explicarlo de palabra. [1910.38(b)]",
+        "incorrect": "Los empleadores con más de 10 empleados tienen el plan por escrito; los más pequeños pueden explicarlo de palabra. [1910.38(b)]"
+      }
+    },
+    {
+      "id": "fire-05",
+      "objective": "GI.FIRE.2",
+      "type": "mcq",
+      "prompt": "¿Cuál es una parte obligatoria del plan de acción de emergencia?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Procedimientos para contar a todos los empleados después de evacuar",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Las cifras de ventas de la planta"
+        },
+        {
+          "id": "c",
+          "text": "Una lista de proveedores aprobados"
+        },
+        {
+          "id": "d",
+          "text": "El menú del comedor"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "El plan cubre cómo reportar, evacuar, apagar equipo crítico, contar a los empleados, tareas de rescate y contactos. [1910.38(c)]",
+        "incorrect": "El plan cubre cómo reportar, evacuar, apagar equipo crítico, contar a los empleados, tareas de rescate y contactos. [1910.38(c)]"
+      }
+    },
+    {
+      "id": "fire-06",
+      "objective": "GI.FIRE.2",
+      "type": "mcq",
+      "prompt": "¿Cuándo debe tu empleador repasar contigo el plan de acción de emergencia?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Solo una vez, nunca más"
+        },
+        {
+          "id": "b",
+          "text": "Cuando empiezas, cuando cambian tus responsabilidades y cuando cambia el plan",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Solo después de una evacuación"
+        },
+        {
+          "id": "d",
+          "text": "Solo si tú lo pides"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "El plan se repasa en la asignación inicial y cada vez que cambian tus tareas o el plan. [1910.38(f)]",
+        "incorrect": "El plan se repasa en la asignación inicial y cada vez que cambian tus tareas o el plan. [1910.38(f)]"
+      }
+    },
+    {
+      "id": "fire-07",
+      "objective": "GI.FIRE.3",
+      "type": "mcq",
+      "prompt": "Se incendia un motor eléctrico energizado. ¿De qué clase es el fuego?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Clase A"
+        },
+        {
+          "id": "b",
+          "text": "Clase B"
+        },
+        {
+          "id": "c",
+          "text": "Clase C",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Clase D"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "El equipo eléctrico energizado es clase C. Nunca le eches agua.",
+        "incorrect": "El equipo eléctrico energizado es clase C. Nunca le eches agua."
+      }
+    },
+    {
+      "id": "fire-08",
+      "objective": "GI.FIRE.3",
+      "type": "mcq",
+      "prompt": "¿Cuál es el orden de PASS?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Señalar, Apuntar, Rociar, Parar"
+        },
+        {
+          "id": "b",
+          "text": "Empujar, Apuntar, Apretar, Agitar"
+        },
+        {
+          "id": "c",
+          "text": "Jalar, Alertar, Rociar, Barrer"
+        },
+        {
+          "id": "d",
+          "text": "Jalar, Apuntar a la base, Apretar, Barrer",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Jala el seguro, Apunta a la base, Aprieta la manija, Barre de lado a lado.",
+        "incorrect": "Jala el seguro, Apunta a la base, Aprieta la manija, Barre de lado a lado."
+      }
+    },
+    {
+      "id": "fire-09",
+      "objective": "GI.FIRE.3",
+      "type": "mcq",
+      "prompt": "¿Cuándo debes salir en lugar de combatir un incendio?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Cuando el humo está llenando el cuarto o el fuego se está extendiendo",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Cuando el fuego está en un bote de basura pequeño y tienes capacitación"
+        },
+        {
+          "id": "c",
+          "text": "Cuando ya se dio la alarma"
+        },
+        {
+          "id": "d",
+          "text": "Cuando la salida está detrás de ti"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Si se está extendiendo, el cuarto se llena de humo o falta cualquier condición de seguridad, sal.",
+        "incorrect": "Si se está extendiendo, el cuarto se llena de humo o falta cualquier condición de seguridad, sal."
+      }
+    },
+    {
+      "id": "fire-10",
+      "objective": "GI.FIRE.3",
+      "type": "mcq",
+      "prompt": "Si tu empleador espera que uses extintores portátiles, ¿cada cuándo debes recibir capacitación?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Solo una vez, al contratarte"
+        },
+        {
+          "id": "b",
+          "text": "Al contratarte y por lo menos una vez al año",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Cada cinco años"
+        },
+        {
+          "id": "d",
+          "text": "Solo si hay un incendio"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "La capacitación se da al inicio del empleo y por lo menos una vez al año. [1910.157(g)(1)-(2)]",
+        "incorrect": "La capacitación se da al inicio del empleo y por lo menos una vez al año. [1910.157(g)(1)-(2)]"
+      }
+    },
+    {
+      "id": "fire-11",
+      "objective": "GI.FIRE.4",
+      "type": "mcq",
+      "prompt": "¿Dónde van los trapos con aceite?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "En la basura normal"
+        },
+        {
+          "id": "b",
+          "text": "En el banco de trabajo hasta que acabe el turno"
+        },
+        {
+          "id": "c",
+          "text": "En un bote de metal con tapa de cierre automático, que se vacía a diario",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "En una caja de cartón"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Los trapos con aceite se pueden calentar y prender solos. Usa un bote de metal con tapa de cierre automático.",
+        "incorrect": "Los trapos con aceite se pueden calentar y prender solos. Usa un bote de metal con tapa de cierre automático."
+      }
+    },
+    {
+      "id": "fire-12",
+      "objective": "GI.FIRE.4",
+      "type": "mcq",
+      "prompt": "¿Cuánto tiempo se queda el vigía de incendios después de que termina un trabajo en caliente?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Hasta que se va el soldador"
+        },
+        {
+          "id": "b",
+          "text": "5 minutos"
+        },
+        {
+          "id": "c",
+          "text": "Hasta el siguiente turno"
+        },
+        {
+          "id": "d",
+          "text": "Por lo menos 30 minutos",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "El vigía se queda por lo menos media hora después del trabajo en caliente para detectar fuegos sin llama. [1910.252(a)(2)(iii)(B)]",
+        "incorrect": "El vigía se queda por lo menos media hora después del trabajo en caliente para detectar fuegos sin llama. [1910.252(a)(2)(iii)(B)]"
+      }
+    }
+  ]
+}

@@ -1,0 +1,378 @@
+{
+  "lesson": "GI.WWS",
+  "status": "draft for Jay's review",
+  "items": [
+    {
+      "id": "wws-01",
+      "objective": "GI.WWS.1",
+      "type": "mcq",
+      "prompt": "¿Cuál de estos es un peligro de tropiezo que OSHA espera que se mantenga fuera de las superficies de tránsito?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Una manguera de aire estirada a lo ancho de un pasillo",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Una línea pintada del pasillo"
+        },
+        {
+          "id": "c",
+          "text": "Un extintor montado en la pared"
+        },
+        {
+          "id": "d",
+          "text": "Un poste de protección en el extremo de un rack"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Las superficies de tránsito y trabajo se mantienen libres de peligros como mangueras, cables, derrames y cosas que sobresalen. [1910.22(a)(3)]",
+        "incorrect": "Las superficies de tránsito y trabajo se mantienen libres de peligros como mangueras, cables, derrames y cosas que sobresalen. [1910.22(a)(3)]"
+      }
+    },
+    {
+      "id": "wws-02",
+      "objective": "GI.WWS.1",
+      "type": "mcq",
+      "prompt": "Se está saliendo refrigerante al piso junto a una máquina. ¿Cuál es el mejor primer paso?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Rodearlo y seguir trabajando"
+        },
+        {
+          "id": "b",
+          "text": "Bloquearlo, limpiarlo y reportar la fuga",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Taparlo con cartón"
+        },
+        {
+          "id": "d",
+          "text": "Esperar al equipo de limpieza al final del turno"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Los derrames se limpian o se bloquean de inmediato, y la fuga se reporta para que la reparen. [1910.22(a)(2)]",
+        "incorrect": "Los derrames se limpian o se bloquean de inmediato, y la fuga se reporta para que la reparen. [1910.22(a)(2)]"
+      }
+    },
+    {
+      "id": "wws-03",
+      "objective": "GI.WWS.1",
+      "type": "mcq",
+      "prompt": "¿Cada cuándo se deben inspeccionar las superficies de tránsito y trabajo?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Una vez al año"
+        },
+        {
+          "id": "b",
+          "text": "Solo después de una lesión"
+        },
+        {
+          "id": "c",
+          "text": "Con regularidad y cuando sea necesario, corrigiendo los peligros antes de usarlas",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Solo cuando viene OSHA"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Las superficies se inspeccionan con regularidad y cuando sea necesario, y los peligros se corrigen o se protegen antes de que alguien las use. [1910.22(d)]",
+        "incorrect": "Las superficies se inspeccionan con regularidad y cuando sea necesario, y los peligros se corrigen o se protegen antes de que alguien las use. [1910.22(d)]"
+      }
+    },
+    {
+      "id": "wws-04",
+      "objective": "GI.WWS.2",
+      "type": "mcq",
+      "prompt": "En la industria general, ¿a qué altura un lado o borde sin protección requiere protección contra caídas?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "6 pies"
+        },
+        {
+          "id": "b",
+          "text": "10 pies"
+        },
+        {
+          "id": "c",
+          "text": "2 pies"
+        },
+        {
+          "id": "d",
+          "text": "4 pies",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "A 4 pies o más sobre un nivel inferior. (Los 6 pies son la regla de construcción.) [1910.28(b)(1)]",
+        "incorrect": "A 4 pies o más sobre un nivel inferior. (Los 6 pies son la regla de construcción.) [1910.28(b)(1)]"
+      }
+    },
+    {
+      "id": "wws-05",
+      "objective": "GI.WWS.2",
+      "type": "mcq",
+      "prompt": "¿Cuál es una opción de protección contra caídas para un borde abierto a 4 pies o más de altura?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Un sistema de barandales",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Un letrero de advertencia"
+        },
+        {
+          "id": "c",
+          "text": "Un compañero que te esté viendo"
+        },
+        {
+          "id": "d",
+          "text": "Trabajar más rápido"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Los barandales, las redes de seguridad o los sistemas personales de protección contra caídas protegen los bordes abiertos. [1910.28(b)(1)]",
+        "incorrect": "Los barandales, las redes de seguridad o los sistemas personales de protección contra caídas protegen los bordes abiertos. [1910.28(b)(1)]"
+      }
+    },
+    {
+      "id": "wws-06",
+      "objective": "GI.WWS.2",
+      "type": "mcq",
+      "prompt": "Un equipo de mantenimiento necesita quitar la tapa de una fosa en el piso. ¿Qué tiene que pasar primero?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Nada; van a ser rápidos"
+        },
+        {
+          "id": "b",
+          "text": "Proteger la abertura con un barandal o barrera antes de quitar la tapa",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Poner un cono junto a la fosa después"
+        },
+        {
+          "id": "d",
+          "text": "Avisarle al siguiente turno"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Los huecos en el piso se tapan o se protegen. Cuando se quita la tapa, primero se pone la protección. [1910.28(b)(3)]",
+        "incorrect": "Los huecos en el piso se tapan o se protegen. Cuando se quita la tapa, primero se pone la protección. [1910.28(b)(3)]"
+      }
+    },
+    {
+      "id": "wws-07",
+      "objective": "GI.WWS.2",
+      "type": "mcq",
+      "prompt": "¿A qué altura va el pasamanos de un barandal?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "36 pulgadas"
+        },
+        {
+          "id": "b",
+          "text": "48 pulgadas"
+        },
+        {
+          "id": "c",
+          "text": "42 pulgadas, 3 pulgadas más o menos",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "30 pulgadas"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "42 pulgadas, 3 más o 3 menos, con un travesaño intermedio o malla abajo. [1910.29(b)(1)]",
+        "incorrect": "42 pulgadas, 3 más o 3 menos, con un travesaño intermedio o malla abajo. [1910.29(b)(1)]"
+      }
+    },
+    {
+      "id": "wws-08",
+      "objective": "GI.WWS.3",
+      "type": "mcq",
+      "prompt": "¿Cuándo se debe inspeccionar una escalera portátil?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Una vez al año"
+        },
+        {
+          "id": "b",
+          "text": "Solo cuando se ve dañada"
+        },
+        {
+          "id": "c",
+          "text": "Solo la inspecciona un supervisor"
+        },
+        {
+          "id": "d",
+          "text": "Antes del primer uso en cada turno de trabajo",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Las escaleras se inspeccionan antes del primer uso en cada turno de trabajo, y más seguido si hace falta. [1910.23(b)(9)]",
+        "incorrect": "Las escaleras se inspeccionan antes del primer uso en cada turno de trabajo, y más seguido si hace falta. [1910.23(b)(9)]"
+      }
+    },
+    {
+      "id": "wws-09",
+      "objective": "GI.WWS.3",
+      "type": "mcq",
+      "prompt": "El separador de una escalera de tijera no queda asegurado. ¿Qué haces?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Ponerle tarjeta, sacarla de servicio y conseguir otra escalera",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Usarla cerrada y recargada en la pared"
+        },
+        {
+          "id": "c",
+          "text": "Detener el separador con la rodilla mientras trabajas"
+        },
+        {
+          "id": "d",
+          "text": "Usarla si el trabajo es corto"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Una escalera con un defecto se etiqueta y se saca de servicio hasta que la reparen. [1910.23(b)(10)]",
+        "incorrect": "Una escalera con un defecto se etiqueta y se saca de servicio hasta que la reparen. [1910.23(b)(10)]"
+      }
+    },
+    {
+      "id": "wws-10",
+      "objective": "GI.WWS.3",
+      "type": "mcq",
+      "prompt": "Necesitas alcanzar 12 pies de altura. ¿Cuál es la colocación correcta para una escalera de extensión?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "La base a 1 pie de distancia, casi vertical"
+        },
+        {
+          "id": "b",
+          "text": "La base a unos 3 pies de distancia, largueros por lo menos 3 pies arriba del descanso, parte de arriba asegurada",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "La base a 8 pies de distancia para que sea más estable"
+        },
+        {
+          "id": "d",
+          "text": "Pararse en el último peldaño"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Usa la regla de 4 a 1 (unos 3 pies hacia afuera para 12 pies), con los largueros 3 pies arriba del descanso y la parte de arriba asegurada.",
+        "incorrect": "Usa la regla de 4 a 1 (unos 3 pies hacia afuera para 12 pies), con los largueros 3 pies arriba del descanso y la parte de arriba asegurada."
+      }
+    },
+    {
+      "id": "wws-11",
+      "objective": "GI.WWS.3",
+      "type": "mcq",
+      "prompt": "¿Cuál NO es una práctica segura con escaleras?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Estar de frente a la escalera al subir"
+        },
+        {
+          "id": "b",
+          "text": "Mantener una mano en la escalera al subir"
+        },
+        {
+          "id": "c",
+          "text": "Cargar una caja de herramientas pesada en una mano al subir",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Usar una bolsa para herramientas"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "No cargues nada que te pueda hacer perder el equilibrio. Ponte de frente a la escalera y agárrate. [1910.23(b)(11)-(13)]",
+        "incorrect": "No cargues nada que te pueda hacer perder el equilibrio. Ponte de frente a la escalera y agárrate. [1910.23(b)(11)-(13)]"
+      }
+    },
+    {
+      "id": "wws-12",
+      "objective": "GI.WWS.4",
+      "type": "mcq",
+      "prompt": "Al final de tu turno, ¿cuál es el mejor hábito de orden y limpieza?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Dejar las mangueras afuera para el siguiente turno"
+        },
+        {
+          "id": "b",
+          "text": "Apilar el desperdicio en el pasillo para que lo recojan"
+        },
+        {
+          "id": "c",
+          "text": "Empujar la basura debajo de la máquina"
+        },
+        {
+          "id": "d",
+          "text": "Enrollar cables y mangueras, echar el desperdicio y el plástico al contenedor y dejar el pasillo despejado",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Las superficies limpias y ordenadas y los pasillos marcados y despejados previenen resbalones, tropiezos y caídas. [1910.22(a), 1910.176(a)]",
+        "incorrect": "Las superficies limpias y ordenadas y los pasillos marcados y despejados previenen resbalones, tropiezos y caídas. [1910.22(a), 1910.176(a)]"
+      }
+    }
+  ]
+}

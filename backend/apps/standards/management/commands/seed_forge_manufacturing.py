@@ -4,6 +4,10 @@
     python manage.py seed_forge_manufacturing --tenant <id> --all \\
         [--player-url https://games.<root>/forge-player/<version>/index.html] [--publish]
 
+    # a translated copy of every lesson that has one (i18n/<lang>/ in its folder),
+    # linked to the English courses, which must be loaded first
+    python manage.py seed_forge_manufacturing --tenant <id> --all --lang es-MX
+
     # one lesson folder (default: the Lesson 7 Lockout/Tagout prototype)
     python manage.py seed_forge_manufacturing --tenant <id> \\
         [--source backend/data/library/general-industry/exit_fire] [--player-url ...] [--publish]
@@ -25,6 +29,8 @@ from pathlib import Path
 
 from django.conf import settings
 from django.core.management.base import CommandError
+
+from apps.learning.languages import DEFAULT_LANGUAGE, normalize
 
 from .seed_forklift_demo import Command as ForkliftDemoCommand
 
@@ -65,6 +71,13 @@ class Command(ForkliftDemoCommand):
         if not load_all:
             return super().handle(*args, **options)
         folders = course_folders()
+        lang = normalize(options.get("lang") or "")
+        if lang and lang != DEFAULT_LANGUAGE:
+            # Only the lessons translated so far; the rest stay English-only for now.
+            skipped = [f.name for f in folders if not (f / "i18n" / lang / "course.json").is_file()]
+            folders = [f for f in folders if f.name not in skipped]
+            if skipped:
+                self.stdout.write(self.style.WARNING(f"No {lang} copy yet: {', '.join(skipped)}"))
         if not folders:
             raise CommandError(f"No lesson folders under {COURSE}.")
         for folder in folders:

@@ -1,0 +1,894 @@
+{
+  "format": 1,
+  "pack": "forge-manufacturing",
+  "version": "0.1.0",
+  "category": "general-industry",
+  "assetPrefix": "forge-mfg-l02-",
+  "title": "Forge Manufactura · Lección 2: Superficies de tránsito y trabajo y protección contra caídas",
+  "description": "Lección 2 de Forge Manufactura: peligros de resbalones, tropiezos y caídas en pisos de planta, plataformas, mezanines y andenes de carga; la regla de los 4 pies y los barandales; huecos en el piso; inspección, colocación y uso de escaleras portátiles; y orden y limpieza.",
+  "summary": "Detecta peligros de resbalones, tropiezos y caídas, reconoce cuándo un borde necesita protección, y revisa y sube una escalera de la forma correcta.",
+  "tags": ["forge-manufacturing", "GI.WWS", "29-cfr-1910-subpart-d"],
+  "cover": "cover",
+  "voice": {
+    "provider": "elevenlabs",
+    "id": "7DjUUzW7cLU7MpcphGek",
+    "name": "Coach Ray es-MX (Kadavi)",
+    "model": "eleven_v4",
+    "language": "es"
+  },
+  "review": {
+    "status": "draft",
+    "reviewer": "",
+    "credential": "",
+    "reviewedOn": "",
+    "notes": "Mexican Spanish AI draft by Claude; needs native safety professional review and back-translation of warnings, steps and answers."
+  },
+  "pictures": {
+    "cover": {
+      "file": "cover.jpg"
+    },
+    "hook_mezz": {
+      "file": "hook_mezz.jpg"
+    },
+    "wet_floor": {
+      "file": "wet_floor.jpg"
+    },
+    "aisle_scan": {
+      "file": "aisle_scan.jpg"
+    },
+    "guardrail": {
+      "file": "guardrail.jpg"
+    },
+    "floor_hole": {
+      "file": "floor_hole.jpg"
+    },
+    "dock_edge": {
+      "file": "dock_edge.jpg"
+    },
+    "ladder_inspect": {
+      "file": "ladder_inspect.jpg"
+    },
+    "ladder_setup": {
+      "file": "ladder_setup.jpg"
+    },
+    "three_point": {
+      "file": "three_point.jpg"
+    },
+    "housekeeping": {
+      "file": "housekeeping.jpg"
+    },
+    "ladder_tagged": {
+      "file": "ladder_tagged.jpg"
+    }
+  },
+  "videos": {},
+  "decks": {
+    "a": [
+      {
+        "id": "a1",
+        "title": "La cadena que nadie enganchó",
+        "layout": "title",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "a1-t",
+            "text": "La mayoría de las caídas en el trabajo pasan al mismo nivel, o desde unos cuantos pies de altura."
+          }
+        ],
+        "narration": {
+          "script": "Un compañero de mi cuadrilla estaba arriba en el mezanine de refacciones, como a diez pies de altura, guiando a un montacargas hacia la abertura de carga. Dio un paso hacia atrás para darle espacio al operador. La cadena de esa abertura estaba colgando, sin enganchar, como había estado toda la semana. Cayó sobre el concreto. Se rompió las dos muñecas, y tuvo suerte. Todos habíamos pasado junto a esa cadena. Esta lección trata del piso bajo tus pies, y de los bordes a su alrededor.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "background": {
+          "kind": "picture",
+          "assetRef": "picture:hook_mezz",
+          "dim": true
+        },
+        "notes": "La historia de Coach Ray es ficticia. Pregunta al grupo: ¿en qué parte de esta planta podrías dar un paso hacia atrás y caer? Recorran esos lugares en el siguiente descanso."
+      },
+      {
+        "id": "a2",
+        "title": "Resbalones y tropiezos",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "a2-p",
+            "assetRef": "picture:wet_floor",
+            "alt": "Un charco de aceite hidráulico en el piso liso de la planta junto a una máquina, con una bota de trabajo a punto de pisarlo."
+          },
+          {
+            "type": "bullets",
+            "id": "a2-b",
+            "items": [
+              "Derrames: aceite, refrigerante, agua, hielo.",
+              "Tropiezos: cables, mangueras, plástico, tarimas, tapetes doblados.",
+              "Arréglalo, bloquéalo o repórtalo de inmediato."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "a2-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.22(a): las superficies de tránsito y trabajo se mantienen limpias, ordenadas y libres de peligros."
+          }
+        ],
+        "narration": {
+          "script": "Los resbalones y tropiezos empiezan con algo pequeño. Un poco de aceite junto a la base de una máquina. Plástico de emplaye en el piso. Un cable atravesado en el pasillo. Un tapete con la orilla doblada. OSHA exige que las superficies de tránsito se mantengan limpias, ordenadas y libres de peligros como derrames, tablas sueltas y cosas que sobresalen. Y cuando veas uno, arréglalo si puedes, o bloquéalo y repórtalo.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "a3",
+        "title": "Inspecciona y corrige",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "a3-p",
+            "assetRef": "picture:housekeeping",
+            "alt": "Dos trabajadores enrollando una manguera de aire y barriendo desperdicio al final del turno, junto a un pasillo despejado y marcado."
+          },
+          {
+            "type": "bullets",
+            "id": "a3-b",
+            "items": [
+              "Las superficies se inspeccionan con regularidad y se mantienen en condiciones seguras.",
+              "Los peligros se corrigen, reparan o protegen antes de usar la superficie.",
+              "Las superficies deben aguantar la carga que se les pone."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "a3-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.22(c) y (d)."
+          }
+        ],
+        "narration": {
+          "script": "Tu empleador tiene que inspeccionar las superficies de tránsito y trabajo con regularidad y mantenerlas en condiciones seguras. Los peligros se corrigen o se protegen antes de que alguien use la superficie. Eso quiere decir que tú eres parte de la inspección en cada turno. Tú caminas estos pisos más que nadie.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "a4",
+        "title": "Sigue: cacería de peligros",
+        "layout": "title",
+        "transition": "zoom",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "a4-t",
+            "text": "Encuentra lo que corregirías antes de caminar por este pasillo."
+          }
+        ],
+        "narration": {
+          "script": "Vamos a poner tus ojos a trabajar. Aquí tienes un pasillo de la planta de demostración. Toca cada cosa que corregirías o reportarías antes de caminar por ahí, y deja las cosas que están bien.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      }
+    ],
+    "b": [
+      {
+        "id": "b1",
+        "title": "La regla de los cuatro pies",
+        "layout": "title",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "bullets",
+            "id": "b1-b",
+            "items": [
+              "Lado o borde sin protección a 4 pies o más sobre un nivel inferior: se requiere protección.",
+              "Los barandales son la solución más común.",
+              "Otras opciones: redes de seguridad, sistemas personales de detención de caídas, de restricción de desplazamiento o de posicionamiento."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b1-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.28(b)(1)."
+          }
+        ],
+        "narration": {
+          "script": "En la industria general, la altura que activa la regla es de cuatro pies. Todo lado o borde sin protección a cuatro pies o más sobre un nivel inferior necesita protección contra caídas. Por lo general es un barandal. También puede ser una red de seguridad o un sistema personal de protección contra caídas. Por debajo de cuatro pies también te puedes lastimar, así que las reglas del piso siguen aplicando.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      },
+      {
+        "id": "b2",
+        "title": "Cómo se ve un buen barandal",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b2-p",
+            "assetRef": "picture:guardrail",
+            "alt": "Un trabajador parado detrás de un barandal amarillo con pasamanos, travesaño intermedio y rodapié en una plataforma de acero."
+          },
+          {
+            "type": "bullets",
+            "id": "b2-b",
+            "items": [
+              "Pasamanos: 42 pulgadas, 3 más o 3 menos.",
+              "Travesaño intermedio a media altura, o malla o rejilla.",
+              "Rodapié donde puedan caer cosas sobre personas abajo.",
+              "El pasamanos aguanta 200 libras."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b2-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.29(b)."
+          }
+        ],
+        "narration": {
+          "script": "Un barandal tiene un pasamanos de unas cuarenta y dos pulgadas de alto, tres pulgadas más o menos. Tiene un travesaño intermedio más o menos a media altura, o malla o rejilla, para que no te puedas resbalar por debajo. Un rodapié a nivel del piso evita que herramientas y piezas caigan sobre la gente de abajo. Y el pasamanos tiene que aguantar doscientas libras empujando en cualquier dirección. Si falta una sección, una cadena está desenganchada o una puerta está trabada abierta, el borde está abierto.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b3",
+        "title": "Huecos y fosas abiertas",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b3-p",
+            "assetRef": "picture:floor_hole",
+            "alt": "Una fosa abierta en el piso sin su tapa, rodeada por un barandal amarillo temporal."
+          },
+          {
+            "type": "bullets",
+            "id": "b3-b",
+            "items": [
+              "Tápalo o protégelo.",
+              "Las tapas aguantan la carga y están aseguradas.",
+              "Primero el barandal, luego se quita la tapa."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b3-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.28(b)(3) y 1910.29(e)."
+          }
+        ],
+        "narration": {
+          "script": "Un hueco en el piso es una caída esperando a alguien que va mirando para otro lado. Los huecos y fosas en el piso deben estar tapados o protegidos. Las tapas tienen que aguantar el peso que les pueda caer encima y quedarse en su lugar. Cuando hay que quitar una tapa para trabajar, primero se pone el barandal, y se queda puesto hasta que la tapa vuelva a su lugar.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b4",
+        "title": "Bordes del andén de carga",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b4-p",
+            "assetRef": "picture:dock_edge",
+            "alt": "Una puerta del andén abierta sin tráiler, con el borde pintado a rayas y un trabajador parado bien lejos."
+          },
+          {
+            "type": "bullets",
+            "id": "b4-b",
+            "items": [
+              "Puerta del andén abierta sin tráiler: aléjate del borde.",
+              "Nunca brinques del andén.",
+              "Tráiler calzado o asegurado antes de que alguien entre."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "El andén de carga es uno de los bordes más peligrosos de una planta. Sin tráiler en la puerta, hay una caída de cuatro pies al patio. Mantente lejos de los bordes abiertos del andén. No brinques hacia abajo, y no uses un montacargas para cubrir un espacio. Antes de que alguien entre manejando a un tráiler, el tráiler se calza o se asegura al andén con un sistema de retención de vehículos.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b5",
+        "title": "Primero revisa la escalera",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b5-p",
+            "assetRef": "picture:ladder_inspect",
+            "alt": "Un trabajador pasando la mano con guante por el larguero de una escalera de tijera, revisando los peldaños antes de usarla."
+          },
+          {
+            "type": "bullets",
+            "id": "b5-b",
+            "items": [
+              "Largueros, peldaños, patas, seguros, separadores, etiquetas.",
+              "Limpia: sin aceite, grasa ni lodo en los escalones.",
+              "Dañada: ponle una tarjeta y sácala de uso.",
+              "Nunca por encima de la carga nominal."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b5-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.23(b)(9) y (b)(10)."
+          }
+        ],
+        "narration": {
+          "script": "Las escaleras portátiles se inspeccionan antes de cada turno en que se usan. Busca largueros rajados o doblados, peldaños rotos o que faltan, tornillos flojos, patas que faltan, y aceite o grasa en los escalones. Si está dañada, ponle una tarjeta de Peligro, No usar, y sácala de servicio hasta que la reparen. Usa una escalera solo para lo que fue hecha, y nunca por encima de su carga nominal, que incluye tu peso y lo que cargas.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b6",
+        "title": "Colócala bien",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b6-p",
+            "assetRef": "picture:ladder_setup",
+            "alt": "Una escalera de extensión con inclinación de 4 a 1, con los largueros sobresaliendo por encima del mezanine y un compañero sosteniendo la base."
+          },
+          {
+            "type": "bullets",
+            "id": "b6-b",
+            "items": [
+              "1 pie hacia afuera por cada 4 pies de altura.",
+              "Largueros 3 pies por encima del descanso, parte de arriba asegurada.",
+              "Escaleras de tijera bien abiertas y con seguro. Ni en la tapa superior ni en el último escalón.",
+              "Nada de escaleras de metal cerca de partes eléctricas energizadas."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "En una escalera recta o de extensión, la base va hacia afuera más o menos un pie por cada cuatro pies de altura. Los largueros sobresalen por lo menos tres pies por encima del descanso, y la parte de arriba se asegura para que no se deslice. Las escaleras de tijera van completamente abiertas con los separadores asegurados, y no te paras en la tapa superior ni en el último escalón. Las escaleras de metal se mantienen lejos de trabajos eléctricos.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      }
+    ],
+    "c": [
+      {
+        "id": "c1",
+        "title": "Sube con tres puntos de apoyo",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c1-p",
+            "assetRef": "picture:three_point",
+            "alt": "Un trabajador bajando una escalera de frente a ella, con las dos manos en los largueros y una bolsa de herramientas en el cinturón."
+          },
+          {
+            "type": "bullets",
+            "id": "c1-b",
+            "items": [
+              "De frente a la escalera al subir y al bajar.",
+              "Tres puntos de apoyo.",
+              "Herramientas en una bolsa o subidas con cuerda.",
+              "La hebilla del cinturón entre los largueros. No te estires, muévela."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "c1-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.23(b)(11) a (b)(13)."
+          }
+        ],
+        "narration": {
+          "script": "En la escalera, ponte de frente a ella, al subir y al bajar. Mantén tres puntos de apoyo: dos manos y un pie, o dos pies y una mano. Lleva las herramientas en una bolsa o súbelas con una cuerda, no en las manos. Y mantén la hebilla del cinturón entre los largueros. Si tienes que estirarte, bájate y mueve la escalera.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "c2",
+        "title": "El orden y la limpieza son protección contra caídas",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c2-p",
+            "assetRef": "picture:housekeeping",
+            "alt": "Dos trabajadores haciendo orden y limpieza al final del turno junto a un pasillo limpio y marcado y un kit para derrames."
+          },
+          {
+            "type": "bullets",
+            "id": "c2-b",
+            "items": [
+              "Derrames limpiados o bloqueados ya.",
+              "Cables y mangueras enrollados o pasados por arriba.",
+              "Pasillos marcados, despejados y suficientemente anchos.",
+              "Déjalo como te gustaría encontrarlo."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "c2-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.22(a) y 1910.176(a)."
+          }
+        ],
+        "narration": {
+          "script": "El orden y la limpieza son la protección contra caídas más barata que hay. Limpia los derrames o bloquéalos de inmediato. Enrolla cables y mangueras. Mantén los pasillos marcados y despejados, con espacio para que pasen personas y montacargas. Echa el desperdicio y el plástico al contenedor. Y al final de tu turno, deja tu área como te gustaría encontrarla.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "c3",
+        "title": "Etiquétalo, no te confíes",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c3-p",
+            "assetRef": "picture:ladder_tagged",
+            "alt": "Una escalera de tijera dañada con un larguero doblado y una tarjeta roja de Peligro, No usar, apartada junto a la jaula de mantenimiento."
+          },
+          {
+            "type": "bullets",
+            "id": "c3-b",
+            "items": [
+              "Etiqueta y bloquea lo que encuentres.",
+              "Repórtalo para que lo reparen.",
+              "¿Un borde sin protección? Detente y pregunta."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "c3-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.30: capacitación sobre peligros de caídas y protección."
+          }
+        ],
+        "narration": {
+          "script": "Cuando encuentres una escalera mala, un barandal que falta o una tapa suelta, no nada más le des la vuelta. La siguiente persona podría no verlo. Ponle una tarjeta, bloquéalo y repórtalo para que lo reparen. Si te mandan a trabajar en un borde sin protección, detente y pregunta. Ya recibiste capacitación, y tienes derecho a hablar.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "c4",
+        "title": "De regreso al mezanine",
+        "layout": "title",
+        "transition": "zoom",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "c4-t",
+            "text": "Engancha la cadena. Etiqueta la escalera. Limpia el derrame."
+          }
+        ],
+        "narration": {
+          "script": "Enganchar esa cadena del mezanine tomaba dos segundos. Cualquiera de nosotros pudo haberlo hecho, o reportarlo. Busca el borde abierto, la tapa suelta, el aceite en el piso. Ahora intenta dos decisiones en la planta.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      }
+    ]
+  },
+  "games": {
+    "hunt": {
+      "title": "Lección 2: cacería de peligros en el pasillo",
+      "config": {
+        "kind": "inspect_hotspots",
+        "title": "Toca cada punto. Corrige y reporta lo que está mal, y deja lo que está bien.",
+        "imageUrl": "picture:aisle_scan",
+        "imageAlt": "Un pasillo largo de fábrica con líneas amarillas, con un cable atravesado en el piso, un charco, un patín hidráulico en el pasillo, plástico y cajas sueltas, y un extintor parcialmente bloqueado.",
+        "removeLabel": "Corregir o reportar",
+        "proceedLabel": "Está bien",
+        "passMark": 80,
+        "spots": [
+          {
+            "id": "cord",
+            "label": "Extensión eléctrica",
+            "x": 42,
+            "y": 64,
+            "defect": true,
+            "finding": "Una extensión eléctrica atraviesa el pasillo. Pásala por arriba o junto a la pared, o usa un protector de cables. [1910.22(a)(3)]"
+          },
+          {
+            "id": "puddle",
+            "label": "Líquido en el piso",
+            "x": 46,
+            "y": 48,
+            "defect": true,
+            "finding": "Un charco en la ruta de paso. Bloquéalo, límpialo y encuentra de dónde viene. [1910.22(a)(2)]"
+          },
+          {
+            "id": "jack",
+            "label": "Patín hidráulico",
+            "x": 70,
+            "y": 40,
+            "defect": true,
+            "finding": "El patín hidráulico sobresale de la línea del pasillo. Estaciónalo completamente dentro de la línea, con las horquillas abajo."
+          },
+          {
+            "id": "wrap",
+            "label": "Caja y plástico de emplaye",
+            "x": 85,
+            "y": 72,
+            "defect": true,
+            "finding": "Plástico suelto y una caja vacía sobre la línea del pasillo son un peligro de tropiezo. Échalos al contenedor."
+          },
+          {
+            "id": "extinguisher",
+            "label": "Extintor",
+            "x": 88,
+            "y": 16,
+            "defect": true,
+            "finding": "Hay cajas apiladas contra el extintor. Tiene que estar al alcance y a la vista sin nada que estorbe. Mueve las cajas y repórtalo. [1910.157(c)(1)]"
+          },
+          {
+            "id": "post",
+            "label": "Poste del extremo del rack",
+            "x": 6,
+            "y": 32,
+            "defect": false,
+            "finding": "El extremo del rack está protegido con un poste de protección. Está bien."
+          },
+          {
+            "id": "lines",
+            "label": "Líneas del pasillo",
+            "x": 12,
+            "y": 82,
+            "defect": false,
+            "finding": "Las líneas del pasillo están brillantes y claras, y marcan el paso peatonal. Está bien. [1910.176(a)]"
+          }
+        ]
+      }
+    },
+    "ladder": {
+      "title": "Lección 2: úsala o etiquétala",
+      "config": {
+        "kind": "sort_buckets",
+        "title": "Revisión de la escalera antes de usarla: ¿cada una se puede usar, o se le pone tarjeta y se saca de uso?",
+        "passMark": 75,
+        "cards": [
+          {
+            "id": "clean",
+            "label": "Largueros derechos, peldaños firmes, patas puestas, escalones limpios"
+          },
+          {
+            "id": "bent",
+            "label": "Larguero doblado cerca del tercer peldaño"
+          },
+          {
+            "id": "foot",
+            "label": "Le falta una pata de hule"
+          },
+          {
+            "id": "oil",
+            "label": "Aceite en los escalones (primero límpialo, luego úsala)"
+          },
+          {
+            "id": "spreader",
+            "label": "El separador no queda asegurado"
+          },
+          {
+            "id": "label",
+            "label": "Capacidad de 300 lb; tú con herramientas pesas 240 lb"
+          },
+          {
+            "id": "crack",
+            "label": "Larguero de fibra de vidrio rajado"
+          },
+          {
+            "id": "rated",
+            "label": "Capacidad de 200 lb; tú con herramientas pesas 260 lb"
+          }
+        ],
+        "buckets": [
+          {
+            "id": "use",
+            "label": "Se puede usar",
+            "correctCardIds": ["clean", "oil", "label"]
+          },
+          {
+            "id": "tag",
+            "label": "Ponle tarjeta y sácala de uso, o elige otra escalera",
+            "correctCardIds": ["bent", "foot", "spreader", "crack", "rated"]
+          }
+        ]
+      }
+    },
+    "apply": {
+      "title": "Lección 2: dos decisiones en la planta",
+      "config": {
+        "kind": "scenario_cards",
+        "title": "Dos decisiones en la planta. ¿Qué haces?",
+        "passMark": 100,
+        "scenarios": [
+          {
+            "id": "chain",
+            "prompt": "Te mandan al mezanine a sacar cajas. La cadena de la abertura de carga de tarimas está desenganchada y la abertura está abierta hacia el piso, 10 pies abajo. Las cajas que necesitas están justo al lado.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Trabaja rápido y quédate a un paso de la abertura.",
+                "isCorrect": false,
+                "feedback": "Un paso hacia atrás es todo lo que se necesita. Un borde abierto a 4 pies o más de altura necesita protección antes de que trabajes ahí. [1910.28(b)(1)]"
+              },
+              {
+                "id": "b",
+                "text": "Cierra la puerta o engancha la cadena antes de empezar, y reporta que estaba abierta. Una sola cadena no es un barandal completo, así que pide una puerta de seguridad para tarimas.",
+                "isCorrect": true,
+                "feedback": "Correcto. Primero cierra el borde, luego trabaja. Al reportarlo se corrige la causa, no solo la abertura de hoy."
+              },
+              {
+                "id": "c",
+                "text": "Pide a un compañero que se pare detrás de ti y te agarre si te resbalas.",
+                "isCorrect": false,
+                "feedback": "Una persona no es protección contra caídas. Primero cierra la abertura con la cadena, la puerta o el barandal."
+              }
+            ]
+          },
+          {
+            "id": "stepladder",
+            "prompt": "Necesitas alcanzar un sensor a unos 9 pies de altura. La única escalera de tijera cerca es de 6 pies, y el sensor queda fuera de tu alcance a menos que te pares en la tapa superior.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Párate en la tapa superior, nada más un minuto.",
+                "isCorrect": false,
+                "feedback": "La tapa superior y el último escalón no son para pararse. Así es como se voltean las escaleras. Consigue la escalera correcta o un elevador."
+              },
+              {
+                "id": "b",
+                "text": "Pon la escalera de tijera sobre una tarima para hacerla más alta.",
+                "isCorrect": false,
+                "feedback": "Las escaleras van sobre una base nivelada y estable, nunca sobre cajas ni tarimas."
+              },
+              {
+                "id": "c",
+                "text": "Consigue una escalera más alta o una plataforma de trabajo que alcance sin pararte en la parte de arriba.",
+                "isCorrect": true,
+                "feedback": "Correcto. Elige la escalera adecuada para el trabajo, e inspecciónala antes de subir."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "quiz": {
+    "title": "Lección 2: repaso de Superficies de tránsito y trabajo",
+    "passThreshold": 80,
+    "questions": [
+      {
+        "id": "k1",
+        "type": "mcq",
+        "prompt": "Una plataforma de almacenamiento está a 5 pies sobre el piso y un lado no tiene barandal. ¿Qué exige OSHA?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Nada; la protección contra caídas empieza a los 6 pies."
+          },
+          {
+            "id": "b",
+            "text": "Protección contra caídas, como un barandal, porque está a 4 pies o más sobre un nivel inferior.",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Solo un letrero de advertencia."
+          },
+          {
+            "id": "d",
+            "text": "Solo que los trabajadores tengan cuidado cerca del borde."
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "En la industria general, los lados y bordes sin protección a 4 pies o más de altura necesitan protección. [1910.28(b)(1)]",
+          "incorrect": "En la industria general la regla aplica desde 4 pies. Los 6 pies son de construcción. [1910.28(b)(1)]"
+        }
+      },
+      {
+        "id": "k2",
+        "type": "mcq",
+        "prompt": "¿Más o menos a qué altura debe estar el pasamanos de un barandal?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "30 pulgadas"
+          },
+          {
+            "id": "b",
+            "text": "36 pulgadas"
+          },
+          {
+            "id": "c",
+            "text": "42 pulgadas, 3 más o 3 menos",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "54 pulgadas"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "42 pulgadas, 3 pulgadas más o menos. [1910.29(b)(1)]",
+          "incorrect": "El pasamanos va a 42 pulgadas, 3 más o 3 menos. [1910.29(b)(1)]"
+        }
+      },
+      {
+        "id": "k3",
+        "type": "mcq",
+        "prompt": "Estás colocando una escalera de extensión de 16 pies contra una pared. ¿Más o menos a qué distancia de la pared debe quedar la base?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "1 pie"
+          },
+          {
+            "id": "b",
+            "text": "4 pies",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "8 pies"
+          },
+          {
+            "id": "d",
+            "text": "Lo más cerca posible"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Un pie hacia afuera por cada 4 pies de altura: unos 4 pies para 16 pies.",
+          "incorrect": "Usa la regla de 4 a 1: un pie hacia afuera por cada 4 pies de altura, o sea unos 4 pies."
+        }
+      },
+      {
+        "id": "k4",
+        "type": "mcq",
+        "prompt": "En tu revisión antes de usarla, encuentras un larguero rajado en una escalera de tijera. ¿Qué haces?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Usarla con cuidado y reportarlo después."
+          },
+          {
+            "id": "b",
+            "text": "Ponerle cinta a la grieta y usarla."
+          },
+          {
+            "id": "c",
+            "text": "Ponerle una tarjeta de Peligro, No usar, sacarla de servicio y reportarlo.",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Regresarla a su lugar para que alguien más la revise."
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Las escaleras dañadas se etiquetan y se sacan de servicio hasta que se reparan. [1910.23(b)(10)]",
+          "incorrect": "Una escalera dañada se etiqueta y se saca de servicio hasta que la reparen. [1910.23(b)(10)]"
+        }
+      },
+      {
+        "id": "k5",
+        "type": "mcq",
+        "prompt": "¿Cuál es la forma más segura de bajar una escalera con una herramienta?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "De espaldas a la escalera, con la herramienta en una mano."
+          },
+          {
+            "id": "b",
+            "text": "De frente a la escalera con la herramienta en una bolsa, manteniendo tres puntos de apoyo.",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Deslizarse por los largueros."
+          },
+          {
+            "id": "d",
+            "text": "Tirar primero la herramienta y luego brincar los últimos peldaños."
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "De frente a la escalera, tres puntos de apoyo, herramientas en una bolsa. [1910.23(b)(11)-(13)]",
+          "incorrect": "Ponte de frente a la escalera y mantén tres puntos de apoyo. Lleva las herramientas en una bolsa o súbelas con cuerda. [1910.23(b)(11)-(13)]"
+        }
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Lección 2 · Superficies de tránsito y trabajo y protección contra caídas",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "La cadena que nadie enganchó: resbalones y tropiezos",
+          "deck": "a",
+          "minutes": 5,
+          "tags": ["GI.WWS.1", "GI.WWS.4", "29 CFR 1910.22"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Cacería de peligros en el pasillo",
+          "game": "hunt",
+          "minutes": 4,
+          "tags": ["GI.WWS.1"],
+          "xp": 25
+        },
+        {
+          "type": "slides",
+          "title": "Bordes, huecos, andenes y escaleras",
+          "deck": "b",
+          "minutes": 10,
+          "tags": ["GI.WWS.2", "GI.WWS.3", "29 CFR 1910.28", "29 CFR 1910.23"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Úsala o etiquétala",
+          "game": "ladder",
+          "minutes": 4,
+          "tags": ["GI.WWS.3"],
+          "xp": 25
+        },
+        {
+          "type": "slides",
+          "title": "Sube bien, mantén limpio",
+          "deck": "c",
+          "minutes": 5,
+          "tags": ["GI.WWS.3", "GI.WWS.4"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Dos decisiones en la planta",
+          "game": "apply",
+          "minutes": 4,
+          "tags": ["GI.WWS.2", "GI.WWS.3"],
+          "xp": 25
+        },
+        {
+          "type": "quiz",
+          "title": "Lección 2: repaso de Superficies de tránsito y trabajo",
+          "minutes": 4,
+          "tags": ["GI.WWS"],
+          "xp": 50
+        }
+      ]
+    }
+  ]
+}

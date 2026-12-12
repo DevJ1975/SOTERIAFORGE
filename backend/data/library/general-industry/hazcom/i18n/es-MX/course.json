@@ -1,0 +1,972 @@
+{
+  "format": 1,
+  "pack": "forge-manufacturing",
+  "version": "0.1.0",
+  "category": "general-industry",
+  "assetPrefix": "forge-mfg-l06-",
+  "title": "Forge Manufactura · Lección 6: Comunicación de peligros",
+  "description": "Lección 6 de Forge Manufactura: tu derecho a saber, recipientes sin etiqueta, las seis partes de una etiqueta GHS, los ocho pictogramas, etiquetas para recipientes secundarios, cómo encontrar respuestas en la hoja de datos de seguridad de 16 secciones, almacenamiento y mezclas, derrames pequeños, vías de exposición, y la actualización de la norma de 2024.",
+  "summary": "Lee la etiqueta antes de vaciar, etiqueta todo recipiente, nunca mezcles sin un procedimiento, y encuentra rápido lo que necesitas en la HDS.",
+  "tags": ["forge-manufacturing", "GI.HAZCOM", "29-cfr-1910-1200"],
+  "cover": "cover",
+  "voice": {
+    "provider": "elevenlabs",
+    "id": "7DjUUzW7cLU7MpcphGek",
+    "name": "Coach Ray es-MX (Kadavi)",
+    "model": "eleven_v4",
+    "language": "es"
+  },
+  "review": {
+    "status": "draft",
+    "reviewer": "",
+    "credential": "",
+    "reviewedOn": "",
+    "notes": "Mexican Spanish AI draft by Claude; needs native safety professional review and back-translation of warnings, steps and answers."
+  },
+  "pictures": {
+    "cover": {
+      "file": "cover.jpg"
+    },
+    "hook_mix": {
+      "file": "hook_mix.jpg"
+    },
+    "chem_scan": {
+      "file": "chem_scan.jpg"
+    },
+    "label": {
+      "file": "label.jpg"
+    },
+    "sds": {
+      "file": "sds.jpg"
+    },
+    "transfer": {
+      "file": "transfer.jpg"
+    },
+    "unlabeled": {
+      "file": "unlabeled.jpg"
+    },
+    "storage": {
+      "file": "storage.jpg"
+    },
+    "eyewash": {
+      "file": "eyewash.jpg"
+    },
+    "spill": {
+      "file": "spill.jpg"
+    },
+    "training": {
+      "file": "training.jpg"
+    },
+    "small_container": {
+      "file": "small_container.jpg"
+    },
+    "parts_wash": {
+      "file": "parts_wash.jpg"
+    }
+  },
+  "videos": {},
+  "decks": {
+    "a": [
+      {
+        "id": "a1",
+        "title": "Dos limpiadores, una cubeta",
+        "layout": "title",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "a1-t",
+            "text": "La etiqueta te lo dice. Si la lees."
+          }
+        ],
+        "narration": {
+          "script": "Equipo de sanitización, tercer turno. Un compañero nuevo estaba tallando una coladera que no quedaba limpia. Pensó que si un limpiador era bueno, dos serían mejor. Echó un desincrustante ácido en una cubeta que ya tenía cloro. En segundos el cuarto se llenó de un gas picante. Salió tosiendo, y pasó la mañana con oxígeno. Los dos galones tenían la advertencia ahí mismo en la etiqueta. Nunca le habían enseñado a leerla. Esta lección trata de leer la etiqueta antes de vaciar.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "background": {
+          "kind": "picture",
+          "assetRef": "picture:hook_mix",
+          "dim": true
+        },
+        "notes": "La historia de Coach Ray es ficticia. Pregunta: ¿qué limpiadores de nuestra planta nunca se deben mezclar? Ten a la mano la HDS de dos de ellos."
+      },
+      {
+        "id": "a2",
+        "title": "Tu derecho a saber",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "a2-p",
+            "assetRef": "picture:training",
+            "alt": "Un instructor sosteniendo un recipiente químico y señalando su etiqueta a un grupo de trabajadores."
+          },
+          {
+            "type": "bullets",
+            "id": "a2-b",
+            "items": [
+              "Etiquetas en todos los recipientes.",
+              "Hojas de datos de seguridad en todos los turnos.",
+              "Un programa escrito y una lista de químicos.",
+              "Capacitación antes de trabajar con ellos."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "a2-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.1200(e), (f), (g) y (h)."
+          }
+        ],
+        "narration": {
+          "script": "La norma de Comunicación de Peligros de OSHA es tu derecho a saber con qué estás trabajando. Los fabricantes de químicos tienen que determinar los peligros y ponerlos en una etiqueta y en una hoja de datos de seguridad. Tu empleador tiene que tener un programa escrito, una lista de los químicos de la planta, etiquetas en todos los recipientes, hojas de datos de seguridad que puedas consultar en todos los turnos, y capacitación antes de que trabajes con ellos.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "a3",
+        "title": "Sin etiqueta es desconocido",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "a3-p",
+            "assetRef": "picture:unlabeled",
+            "alt": "Una botella atomizadora sin etiqueta con líquido azul sobre un banco junto a una taza de café y una botella de agua."
+          },
+          {
+            "type": "bullets",
+            "id": "a3-b",
+            "items": [
+              "¿Sin etiqueta? No lo uses.",
+              "No lo huelas ni adivines.",
+              "Apártalo y repórtalo.",
+              "Nunca en recipientes de comida o bebida."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Un recipiente sin etiqueta es un misterio, y los misterios lastiman a la gente. Si encuentras uno, no lo uses, no lo huelas y no adivines. Apártalo y avísale a tu supervisor. Y nunca pongas químicos en recipientes de comida o bebida, ni por un minuto.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "a4",
+        "title": "Sigue: revisa el área de químicos",
+        "layout": "title",
+        "transition": "zoom",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "a4-t",
+            "text": "¿Qué corregirías?"
+          }
+        ],
+        "narration": {
+          "script": "Aquí tienes un área de almacenamiento de químicos de la planta de demostración. Toca todo lo que rompe las reglas, y deja lo que está bien.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      }
+    ],
+    "b": [
+      {
+        "id": "b1",
+        "title": "Lee la etiqueta",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b1-p",
+            "assetRef": "picture:label",
+            "alt": "Una mano con guante señalando la etiqueta de un tambo con tres pictogramas de peligro con borde rojo."
+          },
+          {
+            "type": "bullets",
+            "id": "b1-b",
+            "items": [
+              "Identificador del producto.",
+              "Palabra de advertencia: Peligro o Atención.",
+              "Pictogramas.",
+              "Indicaciones de peligro.",
+              "Consejos de prudencia.",
+              "Datos del proveedor."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b1-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.1200(f)(1)."
+          }
+        ],
+        "narration": {
+          "script": "Una etiqueta de embarque tiene seis partes. El nombre del producto. Una palabra de advertencia: Peligro para los peligros más graves, Atención para los menos graves. Pictogramas, los rombos rojos. Indicaciones de peligro que dicen lo que te puede hacer. Consejos de prudencia que dicen cómo protegerte. Y el nombre, la dirección y el teléfono del proveedor.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b2",
+        "title": "Los pictogramas",
+        "layout": "title",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "bullets",
+            "id": "b2-b",
+            "items": [
+              "Llama: inflamable.",
+              "Llama sobre círculo: comburente.",
+              "Bomba explotando: explosivo.",
+              "Corrosión: quema piel, ojos, metal.",
+              "Cilindro de gas: gas a presión.",
+              "Calavera y tibias cruzadas: toxicidad aguda.",
+              "Signo de exclamación: irritante, menos grave.",
+              "Peligro para la salud: cáncer, daño a pulmones y órganos.",
+              "Medio ambiente (OSHA no lo exige): daña la vida acuática."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "OSHA usa ocho pictogramas, y cada uno te dice un tipo de peligro. La llama quiere decir que se quema. La llama sobre un círculo quiere decir un comburente que alimenta el fuego. La bomba explotando quiere decir explosivo. El símbolo de corrosión quiere decir que daña la piel, los ojos o el metal. El cilindro de gas quiere decir gas a presión. La calavera y tibias cruzadas quiere decir que puede matar en cantidades pequeñas. El signo de exclamación quiere decir irritante o daño menos grave. El peligro para la salud, una persona con una estrella en el pecho, quiere decir daño a largo plazo como cáncer o problemas para respirar. También podrías ver un noveno, el símbolo del medio ambiente, que quiere decir que daña peces y fauna. OSHA no lo exige.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      },
+      {
+        "id": "b3",
+        "title": "Recipientes secundarios",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b3-p",
+            "assetRef": "picture:transfer",
+            "alt": "Un trabajador con goggles y guantes vaciando un limpiador con un embudo en una botella atomizadora etiquetada."
+          },
+          {
+            "type": "bullets",
+            "id": "b3-b",
+            "items": [
+              "Recipiente nuevo, etiqueta nueva.",
+              "Nombre del producto y sus peligros.",
+              "Excepción: tú lo llenas y lo usas, de inmediato."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b3-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.1200(f)."
+          }
+        ],
+        "narration": {
+          "script": "Cuando vacías del recipiente original a una botella atomizadora o a una cubeta, ese recipiente nuevo también necesita etiqueta. Tu planta puede usar su propia etiqueta interna, siempre que muestre el nombre del producto y los peligros. La única excepción es un recipiente portátil que tú llenas y usas, de inmediato, en el mismo turno.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b4",
+        "title": "La hoja de datos de seguridad",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b4-p",
+            "assetRef": "picture:sds",
+            "alt": "Un trabajador con lentes de seguridad leyendo una hoja de datos de seguridad en una tableta montada en la pared junto a una estación de carpetas."
+          },
+          {
+            "type": "bullets",
+            "id": "b4-b",
+            "items": [
+              "Sección 2: peligros.",
+              "Sección 4: primeros auxilios.",
+              "Sección 5: combate de incendios.",
+              "Sección 6: derrames.",
+              "Sección 7: manejo y almacenamiento.",
+              "Sección 8: EPP y límites de exposición."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b4-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.1200(g)."
+          }
+        ],
+        "narration": {
+          "script": "La hoja de datos de seguridad es la historia completa de un químico, en dieciséis secciones, siempre en el mismo orden. No tienes que leerla toda. La sección dos te dice los peligros. La sección cuatro es primeros auxilios. La sección cinco es combate de incendios. La sección seis es qué hacer con un derrame. La sección siete es manejo y almacenamiento seguros. Y la sección ocho te dice el EPP.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b5",
+        "title": "Encuéntrala en sesenta segundos",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b5-p",
+            "assetRef": "picture:eyewash",
+            "alt": "Un trabajador enjuagándose los dos ojos en una estación lavaojos mientras un compañero toma el tiempo."
+          },
+          {
+            "type": "bullets",
+            "id": "b5-b",
+            "items": [
+              "Sabe dónde están las HDS.",
+              "Practica encontrar una rápido.",
+              "Disponibles en todos los turnos, sin pedir permiso.",
+              "Tus HDS: {{site.sds_location}}."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Sabe dónde están tus hojas de datos de seguridad, en papel, en un quiosco o en una aplicación, y practica encontrar una. Si a alguien le salpica, quieres llegar a la sección cuatro en menos de un minuto, no en diez. Tu empleador tiene que tenerlas fácilmente disponibles en todos los turnos, sin que tengas que pedir permiso.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b6",
+        "title": "Almacenamiento y mezclas",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b6-p",
+            "assetRef": "picture:storage",
+            "alt": "Un cuarto de químicos ordenado con ácidos, comburentes e inflamables en gabinetes separados y charolas de contención."
+          },
+          {
+            "type": "bullets",
+            "id": "b6-b",
+            "items": [
+              "Los incompatibles separados.",
+              "Inflamables en el gabinete, puertas cerradas.",
+              "Tapas puestas, recipientes en buen estado.",
+              "Nunca mezcles a menos que el procedimiento lo diga."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Mantén separados los químicos incompatibles. Los ácidos lejos del cloro y otros comburentes. Los inflamables en un gabinete para inflamables, con las puertas cerradas. Tapas puestas, recipientes en buen estado, y nada guardado en el piso de los pasillos. Nunca mezcles químicos a menos que la etiqueta o el procedimiento te lo indique. La sección siete de la HDS dice qué no se guarda junto.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      }
+    ],
+    "c": [
+      {
+        "id": "c1",
+        "title": "Derrames pequeños",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c1-p",
+            "assetRef": "picture:spill",
+            "alt": "Dos trabajadores con goggles y guantes limpiando un derrame pequeño con salchichas y paños absorbentes dentro de conos."
+          },
+          {
+            "type": "bullets",
+            "id": "c1-b",
+            "items": [
+              "Pequeño, conocido, con capacitación: límpialo según la sección 6 de la HDS.",
+              "EPP de la sección 8 de la HDS.",
+              "Grande, desconocido, echando humo o con lesionados: sal y repórtalo."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Si un derrame es pequeño, conoces el químico y tienes capacitación, puedes limpiarlo usando la sección seis de la HDS y el kit para derrames de tu planta. Usa el EPP de la sección ocho. Si es grande, no sabes qué es, está echando humo, o hay alguien lastimado, sal del área, mantén a la gente alejada, y repórtalo.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "c2",
+        "title": "Protégete",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c2-p",
+            "assetRef": "picture:parts_wash",
+            "alt": "Un trabajador con goggles, careta y guantes químicos largos en un tanque de solvente bajo una campana de extracción."
+          },
+          {
+            "type": "bullets",
+            "id": "c2-b",
+            "items": [
+              "Respirarlo, piel y ojos, tragarlo, cortadas.",
+              "Usa la ventilación.",
+              "Usa el EPP que indica la HDS.",
+              "Lávate antes de comer, beber o fumar."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "La exposición ocurre de cuatro formas: al respirarlo, por contacto con la piel y los ojos, al tragarlo, y por cortadas. La HDS y la etiqueta te dicen los controles. Usa la ventilación, ponte los guantes y la protección para los ojos que indican, lávate las manos antes de comer, beber o fumar, y no metas comida a las áreas de químicos.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "c3",
+        "title": "Qué hay de nuevo en la norma",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c3-p",
+            "assetRef": "picture:small_container",
+            "alt": "Un frasquito de laboratorio con una etiqueta diminuta junto a una botella más grande con la etiqueta completa."
+          },
+          {
+            "type": "bullets",
+            "id": "c3-b",
+            "items": [
+              "Actualización de 2024, aplicada por etapas durante varios años.",
+              "Recipientes muy pequeños: etiquetas más cortas.",
+              "Reglas nuevas para recipientes ya empacados para embarque."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "c3-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.1200, revisada en mayo de 2024."
+          }
+        ],
+        "narration": {
+          "script": "OSHA actualizó la norma de Comunicación de Peligros en 2024. La mayor parte es para los fabricantes de químicos, pero podrías notar un par de cambios. Los recipientes muy pequeños, como los frasquitos de laboratorio, pueden llevar una etiqueta más corta, con la etiqueta completa en el empaque exterior. Y hay reglas nuevas para etiquetar recipientes que ya están empacados y esperando embarque.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "c4",
+        "title": "De regreso a esa cubeta",
+        "layout": "title",
+        "transition": "zoom",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "c4-t",
+            "text": "Léela. Etiquétalo. Nunca adivines."
+          }
+        ],
+        "narration": {
+          "script": "Ese compañero nuevo no necesitaba memorizar química. Necesitaba leer la etiqueta, y preguntar antes de mezclar. Léela antes de vaciar. Si no tiene etiqueta, no lo uses. Y sabe dónde encontrar la HDS. Ahora intenta dos decisiones en la planta.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      }
+    ]
+  },
+  "games": {
+    "hunt": {
+      "title": "Lección 6: revisa el área de químicos",
+      "config": {
+        "kind": "inspect_hotspots",
+        "title": "Toca cada punto. Corrige y reporta lo que rompe las reglas, y deja lo que está bien.",
+        "imageUrl": "picture:chem_scan",
+        "imageAlt": "Un área de almacenamiento de químicos con un tambo etiquetado, un lavaojos parcialmente bloqueado, una botella atomizadora sin etiqueta, un galón abierto, una carpeta de HDS y un kit para derrames.",
+        "removeLabel": "Corregir o reportar",
+        "proceedLabel": "Está bien",
+        "passMark": 80,
+        "spots": [
+          {
+            "id": "drum",
+            "label": "Tambo azul",
+            "x": 12,
+            "y": 62,
+            "defect": false,
+            "finding": "Etiqueta de embarque original con nombre del producto, pictogramas e indicaciones de peligro, legible. Está bien."
+          },
+          {
+            "id": "eyewash",
+            "label": "Estación lavaojos",
+            "x": 32,
+            "y": 60,
+            "defect": true,
+            "finding": "Hay cajas bloqueando el lavaojos. En una salpicadura tienes segundos para llegar. Mantén libre el camino y la taza. [1910.151(c)]"
+          },
+          {
+            "id": "bottle",
+            "label": "Botella atomizadora azul",
+            "x": 51,
+            "y": 25,
+            "defect": true,
+            "finding": "Sin etiqueta. Nadie sabe qué tiene. No la uses, apártala y repórtalo. [1910.1200(f)]"
+          },
+          {
+            "id": "jug",
+            "label": "Galón blanco",
+            "x": 61,
+            "y": 28,
+            "defect": true,
+            "finding": "La tapa está quitada y puesta a un lado. Los recipientes se mantienen cerrados cuando no se usan, para que los vapores no salgan y no haya derrames."
+          },
+          {
+            "id": "sds",
+            "label": "Carpeta roja",
+            "x": 80,
+            "y": 18,
+            "defect": false,
+            "finding": "Carpeta de hojas de datos de seguridad, justo donde todos la pueden alcanzar en todos los turnos. Está bien."
+          },
+          {
+            "id": "kit",
+            "label": "Kit para derrames",
+            "x": 89,
+            "y": 62,
+            "defect": false,
+            "finding": "Kit para derrames completo y en su lugar marcado. Está bien."
+          }
+        ]
+      }
+    },
+    "pictos": {
+      "title": "Lección 6: relaciona el pictograma",
+      "config": {
+        "kind": "match_pairs",
+        "title": "Relaciona cada pictograma con lo que te advierte.",
+        "passMark": 80,
+        "pairs": [
+          {
+            "id": "flame",
+            "question": {
+              "id": "flame-q",
+              "label": "Llama"
+            },
+            "answer": {
+              "id": "flame-a",
+              "label": "Se prende con facilidad"
+            }
+          },
+          {
+            "id": "corr",
+            "question": {
+              "id": "corr-q",
+              "label": "Corrosión"
+            },
+            "answer": {
+              "id": "corr-a",
+              "label": "Quema la piel y los ojos, daña el metal"
+            }
+          },
+          {
+            "id": "skull",
+            "question": {
+              "id": "skull-q",
+              "label": "Calavera y tibias cruzadas"
+            },
+            "answer": {
+              "id": "skull-a",
+              "label": "Puede matar en cantidades pequeñas"
+            }
+          },
+          {
+            "id": "health",
+            "question": {
+              "id": "health-q",
+              "label": "Peligro para la salud"
+            },
+            "answer": {
+              "id": "health-a",
+              "label": "Daño a largo plazo como cáncer o daño pulmonar"
+            }
+          },
+          {
+            "id": "excl",
+            "question": {
+              "id": "excl-q",
+              "label": "Signo de exclamación"
+            },
+            "answer": {
+              "id": "excl-a",
+              "label": "Irritante, daño menos grave"
+            }
+          },
+          {
+            "id": "ox",
+            "question": {
+              "id": "ox-q",
+              "label": "Llama sobre círculo"
+            },
+            "answer": {
+              "id": "ox-a",
+              "label": "Comburente que alimenta el fuego"
+            }
+          }
+        ]
+      }
+    },
+    "sds": {
+      "title": "Lección 6: encuéntralo en la HDS",
+      "config": {
+        "kind": "match_pairs",
+        "title": "Alguien necesita una respuesta rápido. ¿Qué sección de la HDS la tiene?",
+        "passMark": 80,
+        "pairs": [
+          {
+            "id": "s2",
+            "question": {
+              "id": "s2-q",
+              "label": "¿Cuáles son los peligros?"
+            },
+            "answer": {
+              "id": "s2-a",
+              "label": "Sección 2"
+            }
+          },
+          {
+            "id": "s4",
+            "question": {
+              "id": "s4-q",
+              "label": "Me salpicó en el ojo. ¿Ahora qué?"
+            },
+            "answer": {
+              "id": "s4-a",
+              "label": "Sección 4"
+            }
+          },
+          {
+            "id": "s6",
+            "question": {
+              "id": "s6-q",
+              "label": "¿Cómo limpio un derrame?"
+            },
+            "answer": {
+              "id": "s6-a",
+              "label": "Sección 6"
+            }
+          },
+          {
+            "id": "s7",
+            "question": {
+              "id": "s7-q",
+              "label": "¿Con qué no se puede guardar?"
+            },
+            "answer": {
+              "id": "s7-a",
+              "label": "Sección 7"
+            }
+          },
+          {
+            "id": "s8",
+            "question": {
+              "id": "s8-q",
+              "label": "¿Qué guantes y goggles necesito?"
+            },
+            "answer": {
+              "id": "s8-a",
+              "label": "Sección 8"
+            }
+          }
+        ]
+      }
+    },
+    "apply": {
+      "title": "Lección 6: dos decisiones en la planta",
+      "config": {
+        "kind": "scenario_cards",
+        "title": "Dos decisiones en la planta. ¿Qué haces?",
+        "passMark": 100,
+        "scenarios": [
+          {
+            "id": "mix",
+            "prompt": "Una coladera no queda limpia. Un compañero dice: 'Échale el desincrustante ácido junto con el cloro. Doble fuerza.'",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Hacerlo. Más fuerte es mejor.",
+                "isCorrect": false,
+                "feedback": "Mezclar ácidos con cloro libera gas cloro tóxico. Nunca mezcles químicos a menos que la etiqueta o el procedimiento lo diga."
+              },
+              {
+                "id": "b",
+                "text": "No mezclarlos. Revisar la HDS, usar un solo producto como se indica, y preguntarle a tu líder si sigue sin limpiar.",
+                "isCorrect": true,
+                "feedback": "Correcto. La sección 10 dice con qué reacciona, y la sección 7 dice con qué no se puede guardar. Si tienes duda, pregunta antes de vaciar."
+              },
+              {
+                "id": "c",
+                "text": "Mezclarlos, pero primero abrir una puerta.",
+                "isCorrect": false,
+                "feedback": "La ventilación no hace seguro un gas tóxico. No los mezcles."
+              }
+            ]
+          },
+          {
+            "id": "bottle",
+            "prompt": "Al inicio del turno encuentras en tu línea una botella atomizadora con líquido transparente y sin etiqueta.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Olerla para saber qué es.",
+                "isCorrect": false,
+                "feedback": "Nunca huelas un químico desconocido. Podrías estar respirando algo tóxico."
+              },
+              {
+                "id": "b",
+                "text": "Usarla. Seguro es agua.",
+                "isCorrect": false,
+                "feedback": "Seguro no es suficiente. Sin etiqueta quiere decir desconocido."
+              },
+              {
+                "id": "c",
+                "text": "No usarla. Apartarla y avisarle a tu supervisor.",
+                "isCorrect": true,
+                "feedback": "Correcto. Todo recipiente necesita etiqueta. Tu supervisor puede identificarla o hacer que se deseche de forma correcta."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "quiz": {
+    "title": "Lección 6: repaso de Comunicación de peligros",
+    "passThreshold": 80,
+    "questions": [
+      {
+        "id": "k1",
+        "type": "mcq",
+        "prompt": "¿Qué palabra de advertencia indica el peligro más grave?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Atención"
+          },
+          {
+            "id": "b",
+            "text": "Precaución"
+          },
+          {
+            "id": "c",
+            "text": "Peligro",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Aviso"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Peligro es para los peligros más graves.",
+          "incorrect": "Peligro quiere decir más grave. Atención quiere decir menos grave."
+        }
+      },
+      {
+        "id": "k2",
+        "type": "mcq",
+        "prompt": "Necesitas saber qué guantes usar con un químico. ¿Qué sección de la HDS revisas?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Sección 2"
+          },
+          {
+            "id": "b",
+            "text": "Sección 4"
+          },
+          {
+            "id": "c",
+            "text": "Sección 6"
+          },
+          {
+            "id": "d",
+            "text": "Sección 8",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "La sección 8 cubre los controles de exposición y el EPP.",
+          "incorrect": "La sección 8 indica los controles de exposición y la protección personal."
+        }
+      },
+      {
+        "id": "k3",
+        "type": "mcq",
+        "prompt": "Vacías un limpiador en una botella atomizadora para que la use el siguiente turno. ¿Qué necesita la botella?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Nada."
+          },
+          {
+            "id": "b",
+            "text": "Una etiqueta con el nombre del producto y sus peligros.",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Solo tus iniciales."
+          },
+          {
+            "id": "d",
+            "text": "Un pedazo de cinta."
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Los recipientes secundarios que otros van a usar necesitan etiqueta.",
+          "incorrect": "Solo un recipiente que tú llenas y usas de inmediato se queda sin etiqueta. [1910.1200(f)]"
+        }
+      },
+      {
+        "id": "k4",
+        "type": "mcq",
+        "prompt": "¿Cuándo deben estar disponibles para ti las hojas de datos de seguridad?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Solo en el turno de día."
+          },
+          {
+            "id": "b",
+            "text": "Solo si se lo pides a un gerente."
+          },
+          {
+            "id": "c",
+            "text": "Fácilmente, en todos los turnos.",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Solo después de un accidente."
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Las HDS están fácilmente disponibles en todos los turnos.",
+          "incorrect": "Los empleadores mantienen las HDS fácilmente disponibles durante cada turno de trabajo. [1910.1200(g)(8)]"
+        }
+      },
+      {
+        "id": "k5",
+        "type": "mcq",
+        "prompt": "¿Qué combinación nunca se debe mezclar?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Agua y jabón"
+          },
+          {
+            "id": "b",
+            "text": "Cloro y un limpiador ácido",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Dos enjuagues de agua"
+          },
+          {
+            "id": "d",
+            "text": "Jabón de manos y agua"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "El cloro y los ácidos liberan gas cloro tóxico.",
+          "incorrect": "Mezclar cloro con ácidos libera un gas tóxico. Nunca mezcles químicos a menos que el procedimiento lo diga."
+        }
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Lección 6 · Comunicación de peligros",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "Dos limpiadores, una cubeta: tu derecho a saber",
+          "deck": "a",
+          "minutes": 5,
+          "tags": ["GI.HAZCOM.3", "29 CFR 1910.1200"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Revisa el área de químicos",
+          "game": "hunt",
+          "minutes": 4,
+          "tags": ["GI.HAZCOM.1"],
+          "xp": 25
+        },
+        {
+          "type": "slides",
+          "title": "Etiquetas, pictogramas y la HDS",
+          "deck": "b",
+          "minutes": 11,
+          "tags": ["GI.HAZCOM.1", "GI.HAZCOM.2", "29 CFR 1910.1200(f)", "29 CFR 1910.1200(g)"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Relaciona el pictograma",
+          "game": "pictos",
+          "minutes": 3,
+          "tags": ["GI.HAZCOM.1"],
+          "xp": 25
+        },
+        {
+          "type": "game",
+          "title": "Encuéntralo en la HDS",
+          "game": "sds",
+          "minutes": 3,
+          "tags": ["GI.HAZCOM.2"],
+          "xp": 25
+        },
+        {
+          "type": "slides",
+          "title": "Derrames, protección y la actualización de 2024",
+          "deck": "c",
+          "minutes": 5,
+          "tags": ["GI.HAZCOM.2", "GI.HAZCOM.4"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Dos decisiones en la planta",
+          "game": "apply",
+          "minutes": 4,
+          "tags": ["GI.HAZCOM.1"],
+          "xp": 25
+        },
+        {
+          "type": "quiz",
+          "title": "Lección 6: repaso de Comunicación de peligros",
+          "minutes": 4,
+          "tags": ["GI.HAZCOM"],
+          "xp": 50
+        }
+      ]
+    }
+  ]
+}

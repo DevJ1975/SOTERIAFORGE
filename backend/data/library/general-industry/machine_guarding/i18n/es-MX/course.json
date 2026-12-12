@@ -1,0 +1,938 @@
+{
+  "format": 1,
+  "pack": "forge-manufacturing",
+  "version": "0.1.0",
+  "category": "general-industry",
+  "assetPrefix": "forge-mfg-l08-",
+  "title": "Forge Manufactura · Lección 8: Guardas de protección de maquinaria",
+  "description": "Lección 8 de Forge Manufactura: el punto de operación, las partes giratorias y los puntos de atrapamiento, las guardas fijas, con interlock y ajustables, las cortinas de luz y los controles a dos manos, el ajuste del apoyo de trabajo y de la guarda de lengüeta del esmeril de banco, el aire comprimido para limpieza, cómo vestirse para trabajar con máquinas, y nunca anular una guarda.",
+  "summary": "Sabe dónde muerden las máquinas, mantén todas las guardas puestas, y nunca metas la mano ni anules una guarda.",
+  "tags": ["forge-manufacturing", "GI.GUARD", "29-cfr-1910-subpart-o", "29-cfr-1910-242"],
+  "cover": "cover",
+  "voice": {
+    "provider": "elevenlabs",
+    "id": "7DjUUzW7cLU7MpcphGek",
+    "name": "Coach Ray es-MX (Kadavi)",
+    "model": "eleven_v4",
+    "language": "es"
+  },
+  "review": {
+    "status": "draft",
+    "reviewer": "",
+    "credential": "",
+    "reviewedOn": "",
+    "notes": "Mexican Spanish AI draft by Claude; needs native safety professional review and back-translation of warnings, steps and answers."
+  },
+  "pictures": {
+    "cover": {
+      "file": "cover.jpg"
+    },
+    "hook_drill": {
+      "file": "hook_drill.jpg"
+    },
+    "grinder_scan": {
+      "file": "grinder_scan.jpg"
+    },
+    "point_op": {
+      "file": "point_op.jpg"
+    },
+    "rotating": {
+      "file": "rotating.jpg"
+    },
+    "nip": {
+      "file": "nip.jpg"
+    },
+    "fixed_guard": {
+      "file": "fixed_guard.jpg"
+    },
+    "interlock": {
+      "file": "interlock.jpg"
+    },
+    "light_curtain": {
+      "file": "light_curtain.jpg"
+    },
+    "bypass": {
+      "file": "bypass.jpg"
+    },
+    "air_gun": {
+      "file": "air_gun.jpg"
+    },
+    "band_saw": {
+      "file": "band_saw.jpg"
+    },
+    "report_guard": {
+      "file": "report_guard.jpg"
+    }
+  },
+  "videos": {},
+  "decks": {
+    "a": [
+      {
+        "id": "a1",
+        "title": "El guante",
+        "layout": "title",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "a1-t",
+            "text": "Una máquina nunca se cansa, y nunca suelta."
+          }
+        ],
+        "narration": {
+          "script": "Un taller de maquinado, hace años. Un maquinista joven estaba taladrando una pila de soportes en un taladro de columna, con guantes de cuero holgados. Metió la mano para quitar las rebabas mientras el husillo seguía girando. La broca agarró el guante, lo enrolló, y jaló su mano hacia la pieza. Pasó más rápido de lo que pudo soltarse. Tres dedos fracturados. La máquina hizo exactamente lo que fue hecha para hacer. Esta lección trata de dónde muerden las máquinas, y qué mantiene tus manos fuera.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "background": {
+          "kind": "picture",
+          "assetRef": "picture:hook_drill",
+          "dim": true
+        },
+        "notes": "La historia de Coach Ray es ficticia. Pregunta: ¿qué máquinas de nuestra área tienen husillos giratorios, y qué usamos en lugar de las manos para quitar rebabas?"
+      },
+      {
+        "id": "a2",
+        "title": "Dónde te lastiman las máquinas",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "a2-p",
+            "assetRef": "picture:point_op",
+            "alt": "El punzón de una prensa dobladora bajando sobre una lámina de acero mientras las manos del operador se mantienen atrás."
+          },
+          {
+            "type": "bullets",
+            "id": "a2-b",
+            "items": [
+              "Punto de operación: donde se hace el trabajo.",
+              "Transmisión de potencia: ejes, bandas, poleas, engranes.",
+              "Otras partes móviles: rodillos, mesas, alimentadores."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "a2-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.212(a)(1) y (a)(3)."
+          }
+        ],
+        "narration": {
+          "script": "Toda máquina tiene tres zonas de peligro. El punto de operación, donde el material se corta, se dobla, se perfora o se forma. Las partes de transmisión de potencia: ejes, coples, bandas, poleas, cadenas y engranes. Y cualquier otra parte móvil, como rodillos de alimentación y mesas giratorias. Cada una te puede cortar, aplastar, atrapar o jalar.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "a3",
+        "title": "Partes giratorias y puntos de atrapamiento",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "a3-p",
+            "assetRef": "picture:nip",
+            "alt": "Una banda transportadora enrollándose en su polea de cola, con la guarda de malla quitada y recargada en el bastidor."
+          },
+          {
+            "type": "bullets",
+            "id": "a3-b",
+            "items": [
+              "Las partes giratorias atrapan y enrollan.",
+              "Los puntos de atrapamiento te jalan.",
+              "Nada de mangas sueltas, guantes, joyería ni cabello largo cerca de ellas.",
+              "Pon guardas en ejes, coples, bandas y poleas."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "a3-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.219."
+          }
+        ],
+        "narration": {
+          "script": "Las partes giratorias atrapan el cabello, las mangas, los guantes y la joyería, y te enrollan. Hasta un eje liso y lento lo puede hacer. Un punto de atrapamiento es donde dos partes se juntan, como una banda que entra a una polea o dos engranes que embonan. Tu mano queda atrapada en el pellizco. Por eso los ejes, coples, bandas y poleas expuestos llevan guarda.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "a4",
+        "title": "Sigue: inspecciona el esmeril",
+        "layout": "title",
+        "transition": "zoom",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "a4-t",
+            "text": "¿Lo usarías?"
+          }
+        ],
+        "narration": {
+          "script": "Aquí tienes un esmeril de banco en el taller de mantenimiento de la planta de demostración. Toca cada parte. Marca lo que falta o está mal ajustado, y deja lo que está bien.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      }
+    ],
+    "b": [
+      {
+        "id": "b1",
+        "title": "Guardas fijas",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b1-p",
+            "assetRef": "picture:fixed_guard",
+            "alt": "Una máquina totalmente encerrada en guardas de malla amarilla atornilladas, con un panel transparente."
+          },
+          {
+            "type": "bullets",
+            "id": "b1-b",
+            "items": [
+              "Atornillada, parte de la máquina.",
+              "Se necesita una herramienta para quitarla.",
+              "No se puede alcanzar por encima, por debajo, por los lados ni a través.",
+              "No crea un peligro nuevo."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b1-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.212(a)(2)."
+          }
+        ],
+        "narration": {
+          "script": "La mejor guarda es una guarda fija. Está atornillada en su lugar, y es parte de la máquina. Mantiene tu cuerpo fuera de la zona de peligro todo el tiempo, y necesitas una herramienta para quitarla. Una buena guarda no crea un peligro nuevo, y no puedes alcanzar por encima, por debajo, por los lados ni a través de ella.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b2",
+        "title": "Guardas con interlock",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b2-p",
+            "assetRef": "picture:interlock",
+            "alt": "Una puerta de guarda transparente con bisagras en una máquina empacadora, con un interruptor de interlock rojo en el bastidor."
+          },
+          {
+            "type": "bullets",
+            "id": "b2-b",
+            "items": [
+              "Abres la guarda, la máquina se detiene.",
+              "No funciona hasta que se cierra.",
+              "Solo para acceso de rutina.",
+              "Servicio o mantenimiento: bloquéala."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Algunas guardas tienen que abrirse, para cargar o quitar atascos. Una guarda con interlock está conectada para que al abrirla se detenga la máquina, y la máquina no arranca hasta que se vuelve a cerrar. Los interlocks son para acceso rápido y de rutina. Si vas a dar servicio o mantenimiento adentro, de todos modos la bloqueas.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b3",
+        "title": "Guardas ajustables y dispositivos",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b3-p",
+            "assetRef": "picture:light_curtain",
+            "alt": "Una prensa mecánica con cortina de luz y un operador usando botones de palma a dos manos."
+          },
+          {
+            "type": "bullets",
+            "id": "b3-b",
+            "items": [
+              "Guardas ajustables: colocadas cerca de la pieza.",
+              "Cortinas de luz: interrumpes el haz, se detiene.",
+              "Controles a dos manos: las dos manos en los botones.",
+              "Empujadores y herramientas manuales para alimentar."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Las guardas ajustables, como la guarda de la hoja de una sierra cinta, se colocan lo más cerca posible de la pieza. Los dispositivos de seguridad te protegen de otras formas. Una cortina de luz detiene la máquina cuando algo interrumpe el haz. Los controles a dos manos te obligan a mantener las dos manos en los botones, lejos del peligro, para que la máquina haga su ciclo. Los empujadores y las herramientas manuales mantienen tus dedos fuera del punto de operación.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b4",
+        "title": "Esmeriles de banco",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b4-p",
+            "assetRef": "picture:grinder_scan",
+            "alt": "Un esmeril de pedestal con un lado sin protector de ojos ni guarda de lengüeta, y su apoyo colocado muy atrás."
+          },
+          {
+            "type": "bullets",
+            "id": "b4-b",
+            "items": [
+              "Apoyo de trabajo: a 1/8 de pulgada o menos.",
+              "Guarda de lengüeta: a 1/4 de pulgada o menos.",
+              "Guardas laterales y protectores de ojos puestos.",
+              "Hazte a un lado al arrancarlo."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b4-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.215(a)(4) y (b)(9)."
+          }
+        ],
+        "narration": {
+          "script": "Los esmeriles de banco tienen sus propias reglas. El apoyo de trabajo se ajusta a un octavo de pulgada o menos de la piedra, para que las piezas no se atoren entre el apoyo y la piedra. La guarda de lengüeta de arriba se coloca a un cuarto de pulgada o menos. Las guardas laterales se quedan puestas. Haz la prueba de sonido a una piedra nueva antes de montarla, y nunca te pares en línea con la piedra cuando lo arranques.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b5",
+        "title": "Aire comprimido",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b5-p",
+            "assetRef": "picture:air_gun",
+            "alt": "Un maquinista con lentes de seguridad sopleteando rebabas de un dispositivo con una boquilla de seguridad apuntando hacia otro lado."
+          },
+          {
+            "type": "bullets",
+            "id": "b5-b",
+            "items": [
+              "Menos de 30 psi en la boquilla para limpiar.",
+              "Protección contra rebabas y protección para los ojos.",
+              "Nunca hacia personas, ropa o piel."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b5-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.242(b)."
+          }
+        ],
+        "narration": {
+          "script": "El aire comprimido es excelente para quitar rebabas, y peligroso cuando se usa mal. Para limpiar, el aire tiene que estar a menos de treinta libras por pulgada cuadrada en la boquilla con la salida tapada, con protección contra rebabas, y usas protección para los ojos. Nunca lo apuntes hacia ti ni hacia nadie, y nunca lo uses para sacudirte la ropa o la piel. El aire puede entrar al cuerpo por una cortada o por la piel.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b6",
+        "title": "Vístete para las máquinas",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b6-p",
+            "assetRef": "picture:band_saw",
+            "alt": "Un operador alimentando madera en una sierra cinta con la guarda superior de la hoja bajada cerca de la pieza."
+          },
+          {
+            "type": "bullets",
+            "id": "b6-b",
+            "items": [
+              "Nada de mangas ni ropa suelta.",
+              "Nada de joyería. Cabello recogido.",
+              "Nada de guantes cerca de un husillo, broquero o broca girando.",
+              "Quita las rebabas con una brocha o un gancho."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Cerca de las partes giratorias, lo que traes puesto importa. Mangas enrolladas o abotonadas, nada de ropa suelta, nada de anillos, pulseras ni collares, y el cabello largo recogido y metido. Los husillos, broqueros y brocas también agarran los guantes. En un taladro de columna, un torno o una fresadora, te quitas los guantes antes de arrancarla, y no te los pones hasta que se haya detenido. Y nunca metas la mano para quitar rebabas. Usa una brocha, un gancho o el transportador de rebabas de la máquina.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      }
+    ],
+    "c": [
+      {
+        "id": "c1",
+        "title": "Nunca anules una guarda",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c1-p",
+            "assetRef": "picture:bypass",
+            "alt": "Un interruptor de interlock rojo de una puerta, sujetado cerrado con cinchos y cinta."
+          },
+          {
+            "type": "bullets",
+            "id": "c1-b",
+            "items": [
+              "Nada de cinchos, cinta ni calzas.",
+              "Las guardas son para la única vez que te resbalas.",
+              "¿La guarda estorba? Repórtalo, no la anules."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Ponerle un cincho a un interlock, ponerle cinta a un interruptor, o calzar una guarda abierta para ahorrarte unos segundos es como la gente pierde las manos. Las guardas están ahí para la única vez que te resbalas. Si una guarda hace lento el trabajo, no te deja ver, o estorba todo el tiempo, dilo. Normalmente hay un mejor diseño. Pero nunca la anulas tú mismo.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "c2",
+        "title": "Guarda faltante o dañada",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c2-p",
+            "assetRef": "picture:report_guard",
+            "alt": "Un operador mostrándole a un supervisor una máquina parada con un panel de guarda tirado en el piso."
+          },
+          {
+            "type": "bullets",
+            "id": "c2-b",
+            "items": [
+              "¿Falta la guarda o está dañada? No la uses.",
+              "Detenla, ponle tarjeta, avísale a tu supervisor.",
+              "Revisa las guardas antes de cada arranque."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Si encuentras una guarda que falta, que está dañada, o que no funciona, no uses la máquina. Detenla si es seguro hacerlo, ponle tarjeta de fuera de servicio como se hace en tu planta, y avísale a tu supervisor de inmediato. Antes de arrancar cualquier máquina, échale un vistazo rápido: guardas puestas, interlocks funcionando, nada en la zona de peligro.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "c3",
+        "title": "Guardas y bloqueo",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c3-p",
+            "assetRef": "picture:rotating",
+            "alt": "Un cople de eje expuesto girando entre un motor y una bomba."
+          },
+          {
+            "type": "bullets",
+            "id": "c3-b",
+            "items": [
+              "Producción: guardas en su lugar.",
+              "Pasar más allá de una guarda: bloquéala.",
+              "Vuelve a poner todas las guardas antes de arrancar."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Las guardas te protegen durante la producción normal. Cuando necesitas pasar más allá de una guarda para reparar, ajustar, limpiar o quitar un atasco, eso es servicio y mantenimiento, y primero se bloquea la máquina. Esa es la lección de bloqueo, y aquí también es la regla.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "c4",
+        "title": "De vuelta a ese taladro",
+        "layout": "title",
+        "transition": "zoom",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "c4-t",
+            "text": "Guardas puestas. Manos fuera. Nunca las anules."
+          }
+        ],
+        "narration": {
+          "script": "Ese maquinista metió la mano a un husillo girando con un guante holgado. Una brocha, el husillo detenido y las manos sin guantes en la máquina le habrían salvado los dedos. Sabe dónde muerde la máquina, mantén las guardas puestas, y nunca metas la mano. Ahora intenta dos decisiones en la planta.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      }
+    ]
+  },
+  "games": {
+    "hunt": {
+      "title": "Lección 8: inspecciona el esmeril",
+      "config": {
+        "kind": "inspect_hotspots",
+        "title": "Toca cada parte. Marca lo que falta o está mal ajustado, y deja lo que está bien.",
+        "imageUrl": "picture:grinder_scan",
+        "imageAlt": "Un esmeril de pedestal. La piedra izquierda no tiene protector de ojos ni guarda de lengüeta y su apoyo está muy separado; la piedra derecha tiene sus guardas bien puestas.",
+        "removeLabel": "Márcalo",
+        "proceedLabel": "Está bien",
+        "passMark": 80,
+        "spots": [
+          {
+            "id": "rest_left",
+            "label": "Apoyo de trabajo izquierdo",
+            "x": 21,
+            "y": 31,
+            "defect": true,
+            "finding": "El apoyo está lejos de la piedra. Una pieza se puede atorar en el espacio y jalar tu mano. Ajústalo a 1/8 de pulgada o menos. [1910.215(a)(4)]"
+          },
+          {
+            "id": "top_left",
+            "label": "Parte de arriba de la piedra izquierda",
+            "x": 28,
+            "y": 14,
+            "defect": true,
+            "finding": "No hay guarda de lengüeta ni protector de ojos. La parte de arriba de la piedra queda expuesta si se revienta. Coloca la guarda de lengüeta a 1/4 de pulgada o menos. [1910.215(b)(9)] Vuelve a poner también el protector de ojos, y usa lentes de seguridad de todos modos. [1910.133]"
+          },
+          {
+            "id": "shield_right",
+            "label": "Protector de ojos derecho",
+            "x": 68,
+            "y": 13,
+            "defect": false,
+            "finding": "Protector de ojos transparente en su lugar sobre la piedra derecha. De todos modos usa lentes de seguridad. Está bien."
+          },
+          {
+            "id": "rest_right",
+            "label": "Apoyo de trabajo derecho",
+            "x": 67,
+            "y": 37,
+            "defect": false,
+            "finding": "Apoyo colocado cerca de la piedra. Está bien."
+          },
+          {
+            "id": "base",
+            "label": "Pedestal",
+            "x": 53,
+            "y": 90,
+            "defect": false,
+            "finding": "Atornillado al piso para que no camine ni se voltee. Está bien."
+          }
+        ]
+      }
+    },
+    "types": {
+      "title": "Lección 8: nombra la protección",
+      "config": {
+        "kind": "match_pairs",
+        "title": "Relaciona cada protección con la forma en que te protege.",
+        "passMark": 80,
+        "pairs": [
+          {
+            "id": "fixed",
+            "question": {
+              "id": "fixed-q",
+              "label": "Guarda fija"
+            },
+            "answer": {
+              "id": "fixed-a",
+              "label": "Atornillada, se necesita una herramienta para quitarla"
+            }
+          },
+          {
+            "id": "inter",
+            "question": {
+              "id": "inter-q",
+              "label": "Guarda con interlock"
+            },
+            "answer": {
+              "id": "inter-a",
+              "label": "Al abrirla se detiene la máquina"
+            }
+          },
+          {
+            "id": "adj",
+            "question": {
+              "id": "adj-q",
+              "label": "Guarda ajustable"
+            },
+            "answer": {
+              "id": "adj-a",
+              "label": "Se coloca cerca del tamaño de la pieza"
+            }
+          },
+          {
+            "id": "light",
+            "question": {
+              "id": "light-q",
+              "label": "Cortina de luz"
+            },
+            "answer": {
+              "id": "light-a",
+              "label": "Interrumpir el haz detiene la máquina"
+            }
+          },
+          {
+            "id": "two",
+            "question": {
+              "id": "two-q",
+              "label": "Control a dos manos"
+            },
+            "answer": {
+              "id": "two-a",
+              "label": "Las dos manos tienen que quedarse en los botones"
+            }
+          }
+        ]
+      }
+    },
+    "zones": {
+      "title": "Lección 8: encuentra la zona de peligro",
+      "config": {
+        "kind": "sort_buckets",
+        "title": "¿Qué zona de peligro es?",
+        "passMark": 75,
+        "cards": [
+          {
+            "id": "die",
+            "label": "El dado de una prensa troqueladora"
+          },
+          {
+            "id": "blade",
+            "label": "Una hoja de sierra cortando madera"
+          },
+          {
+            "id": "drillbit",
+            "label": "Una broca entrando en una pieza"
+          },
+          {
+            "id": "belt",
+            "label": "Una banda en V entrando a una polea"
+          },
+          {
+            "id": "coupling",
+            "label": "Un cople de eje entre un motor y una bomba"
+          },
+          {
+            "id": "chain",
+            "label": "Una cadena de transmisión y su catarina"
+          },
+          {
+            "id": "rollers",
+            "label": "Rodillos de alimentación jalando lámina"
+          },
+          {
+            "id": "table",
+            "label": "Una mesa divisora girando"
+          }
+        ],
+        "buckets": [
+          {
+            "id": "poo",
+            "label": "Punto de operación",
+            "correctCardIds": ["die", "blade", "drillbit"]
+          },
+          {
+            "id": "power",
+            "label": "Transmisión de potencia",
+            "correctCardIds": ["belt", "coupling", "chain"]
+          },
+          {
+            "id": "other",
+            "label": "Otras partes móviles",
+            "correctCardIds": ["rollers", "table"]
+          }
+        ]
+      }
+    },
+    "apply": {
+      "title": "Lección 8: dos decisiones en la planta",
+      "config": {
+        "kind": "scenario_cards",
+        "title": "Dos decisiones en la planta. ¿Qué haces?",
+        "passMark": 100,
+        "scenarios": [
+          {
+            "id": "zip",
+            "prompt": "Tu línea va atrasada. Un compañero te enseña cómo ponerle un cincho al interlock de la puerta de la guarda para que la máquina siga funcionando con la puerta abierta. 'Ahorra diez segundos por ciclo', te dice.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Hacerlo, nada más hasta que te pongas al corriente.",
+                "isCorrect": false,
+                "feedback": "Anular un interlock quita lo único que detiene la máquina cuando tu mano está adentro. Nunca anules una guarda."
+              },
+              {
+                "id": "b",
+                "text": "Dejar el interlock como está y decirle a tu supervisor el problema del ciclo.",
+                "isCorrect": true,
+                "feedback": "Correcto. Si la guarda hace lento el trabajo, es un problema de diseño que hay que arreglar, no una guarda que hay que anular."
+              },
+              {
+                "id": "c",
+                "text": "Hacerlo, pero con mucho cuidado.",
+                "isCorrect": false,
+                "feedback": "Tener cuidado no es una guarda. Deja el interlock funcionando."
+              }
+            ]
+          },
+          {
+            "id": "chips",
+            "prompt": "Se están juntando rebabas alrededor de una broca girando y la pieza empieza a moverse.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Quitar las rebabas con la mano enguantada mientras gira.",
+                "isCorrect": false,
+                "feedback": "Así es exactamente como se atrapan los guantes y las manos. Nunca metas la mano cerca de un husillo girando."
+              },
+              {
+                "id": "b",
+                "text": "Detener el husillo, y luego quitar las rebabas con una brocha o un gancho.",
+                "isCorrect": true,
+                "feedback": "Correcto. Detenlo, y luego usa una herramienta, no tu mano."
+              },
+              {
+                "id": "c",
+                "text": "Sopletear las rebabas con toda la presión del aire de la planta.",
+                "isCorrect": false,
+                "feedback": "El aire para limpiar debe estar a menos de 30 psi con protección contra rebabas y protección para los ojos, y de todos modos primero detienes el husillo. [1910.242(b)]"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "quiz": {
+    "title": "Lección 8: repaso de guardas de protección de maquinaria",
+    "passThreshold": 80,
+    "questions": [
+      {
+        "id": "k1",
+        "type": "mcq",
+        "prompt": "¿En qué parte de una máquina se corta, se forma, se perfora o se moldea el material?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "La transmisión de potencia"
+          },
+          {
+            "id": "b",
+            "text": "El punto de operación",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "El tablero de control"
+          },
+          {
+            "id": "d",
+            "text": "La base"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Ese es el punto de operación.",
+          "incorrect": "El punto de operación es donde se hace el trabajo. [1910.212(a)(3)]"
+        }
+      },
+      {
+        "id": "k2",
+        "type": "mcq",
+        "prompt": "¿Qué tan cerca debe estar el apoyo de trabajo de la piedra de un esmeril de banco?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "A 1/8 de pulgada o menos",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "A 1 pulgada o menos"
+          },
+          {
+            "id": "c",
+            "text": "A 1/2 pulgada o menos"
+          },
+          {
+            "id": "d",
+            "text": "No importa"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "A 1/8 de pulgada o menos, para que las piezas no se atoren entre el apoyo y la piedra.",
+          "incorrect": "Los apoyos de trabajo se mantienen a 1/8 de pulgada o menos de la piedra. [1910.215(a)(4)]"
+        }
+      },
+      {
+        "id": "k3",
+        "type": "mcq",
+        "prompt": "¿A qué presión se debe reducir el aire comprimido para limpiar?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Menos de 100 psi"
+          },
+          {
+            "id": "b",
+            "text": "Menos de 60 psi"
+          },
+          {
+            "id": "c",
+            "text": "Menos de 30 psi, con protección contra rebabas y EPP",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Cualquier presión"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Menos de 30 psi, con protección contra rebabas y protección para los ojos.",
+          "incorrect": "El aire para limpiar debe estar a menos de 30 psi con protección contra rebabas y EPP. [1910.242(b)]"
+        }
+      },
+      {
+        "id": "k4",
+        "type": "mcq",
+        "prompt": "¿Qué pasa cuando abres una guarda con interlock?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Nada."
+          },
+          {
+            "id": "b",
+            "text": "La máquina acelera."
+          },
+          {
+            "id": "c",
+            "text": "La máquina se detiene y no funciona hasta que se cierra.",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Suena una alarma pero sigue funcionando."
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Abrir una guarda con interlock detiene la máquina. Algunas partes pueden seguir girando por inercia, así que espera a que todo se detenga. ¿Vas a entrar a reparar o limpiar? Bloquéala.",
+          "incorrect": "Los interlocks detienen la máquina cuando se abre la guarda. Algunas partes pueden seguir girando por inercia, así que espera a que todo se detenga. ¿Vas a entrar a reparar o limpiar? Bloquéala."
+        }
+      },
+      {
+        "id": "k5",
+        "type": "mcq",
+        "prompt": "Encuentras que a una máquina le falta una guarda. ¿Qué haces?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Usarla con cuidado."
+          },
+          {
+            "id": "b",
+            "text": "No usarla. Ponerle tarjeta y avisarle a tu supervisor.",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Hacer tu propia guarda de cartón."
+          },
+          {
+            "id": "d",
+            "text": "Esperar al descanso para mencionarlo."
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "No la uses. Ponle tarjeta y repórtalo.",
+          "incorrect": "Una máquina a la que le falta una guarda no se usa hasta que se repare."
+        }
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Lección 8 · Guardas de protección de maquinaria",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "El guante: dónde muerden las máquinas",
+          "deck": "a",
+          "minutes": 5,
+          "tags": ["GI.GUARD.1", "29 CFR 1910.212", "29 CFR 1910.219"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Encuentra la zona de peligro",
+          "game": "zones",
+          "minutes": 3,
+          "tags": ["GI.GUARD.1"],
+          "xp": 25
+        },
+        {
+          "type": "slides",
+          "title": "Guardas, dispositivos, esmeriles y aire comprimido",
+          "deck": "b",
+          "minutes": 11,
+          "tags": ["GI.GUARD.2", "GI.GUARD.4", "29 CFR 1910.215", "29 CFR 1910.242"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Inspecciona el esmeril",
+          "game": "hunt",
+          "minutes": 4,
+          "tags": ["GI.GUARD.4"],
+          "xp": 25
+        },
+        {
+          "type": "game",
+          "title": "Nombra la protección",
+          "game": "types",
+          "minutes": 3,
+          "tags": ["GI.GUARD.2"],
+          "xp": 25
+        },
+        {
+          "type": "slides",
+          "title": "Nunca las anules, y reporta las guardas faltantes",
+          "deck": "c",
+          "minutes": 4,
+          "tags": ["GI.GUARD.3"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Dos decisiones en la planta",
+          "game": "apply",
+          "minutes": 4,
+          "tags": ["GI.GUARD.3"],
+          "xp": 25
+        },
+        {
+          "type": "quiz",
+          "title": "Lección 8: repaso de guardas de protección de maquinaria",
+          "minutes": 4,
+          "tags": ["GI.GUARD"],
+          "xp": 50
+        }
+      ]
+    }
+  ]
+}

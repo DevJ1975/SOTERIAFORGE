@@ -1,0 +1,378 @@
+{
+  "lesson": "GI.HAZMAT",
+  "status": "draft for Jay's review",
+  "items": [
+    {
+      "id": "hazmat-01",
+      "objective": "GI.HAZMAT.1",
+      "type": "mcq",
+      "prompt": "¿Qué dos elementos le agrega el pentágono de explosión de polvo al triángulo del fuego?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Dispersión y confinamiento",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Agua y viento"
+        },
+        {
+          "id": "c",
+          "text": "Luz y ruido"
+        },
+        {
+          "id": "d",
+          "text": "Tiempo y presión"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Combustible, oxígeno, ignición, dispersión y confinamiento.",
+        "incorrect": "Combustible, oxígeno, ignición, dispersión y confinamiento."
+      }
+    },
+    {
+      "id": "hazmat-02",
+      "objective": "GI.HAZMAT.1",
+      "type": "mcq",
+      "prompt": "¿Qué suele hacer tan destructiva una explosión secundaria de polvo?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Los rociadores"
+        },
+        {
+          "id": "b",
+          "text": "El polvo asentado en vigas y repisas se sacude y sube al aire",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "La lluvia"
+        },
+        {
+          "id": "d",
+          "text": "Limpiar demasiado"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Una primera explosión sacude el polvo asentado y lo vuelve una nube que alimenta una segunda explosión más grande.",
+        "incorrect": "Una primera explosión sacude el polvo asentado y lo vuelve una nube que alimenta una segunda explosión más grande."
+      }
+    },
+    {
+      "id": "hazmat-03",
+      "objective": "GI.HAZMAT.1",
+      "type": "mcq",
+      "prompt": "¿Cuáles de estos polvos pueden explotar?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Solo la pólvora"
+        },
+        {
+          "id": "b",
+          "text": "Solo el polvo de carbón"
+        },
+        {
+          "id": "c",
+          "text": "El polvo de madera, azúcar, plástico y aluminio",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Ninguno"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Muchos polvos orgánicos, plásticos y metálicos son combustibles.",
+        "incorrect": "Muchos polvos orgánicos, plásticos y metálicos son combustibles."
+      }
+    },
+    {
+      "id": "hazmat-04",
+      "objective": "GI.HAZMAT.1",
+      "type": "mcq",
+      "prompt": "¿Cuál es la mejor forma de limpiar el polvo combustible?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Soplarlo con aire comprimido"
+        },
+        {
+          "id": "b",
+          "text": "Dejarlo hasta que esté grueso"
+        },
+        {
+          "id": "c",
+          "text": "Sacudir las vigas"
+        },
+        {
+          "id": "d",
+          "text": "Usar una aspiradora aprobada",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Aspirar no crea una nube de polvo. Soplar sí.",
+        "incorrect": "Aspirar no crea una nube de polvo. Soplar sí."
+      }
+    },
+    {
+      "id": "hazmat-05",
+      "objective": "GI.HAZMAT.2",
+      "type": "mcq",
+      "prompt": "¿Qué es lo que realmente se quema cuando un líquido inflamable se prende?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "El vapor",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "El recipiente"
+        },
+        {
+          "id": "c",
+          "text": "Solo el líquido"
+        },
+        {
+          "id": "d",
+          "text": "La etiqueta"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Los líquidos inflamables sueltan vapor, y el vapor es lo que se quema.",
+        "incorrect": "Los líquidos inflamables sueltan vapor, y el vapor es lo que se quema."
+      }
+    },
+    {
+      "id": "hazmat-06",
+      "objective": "GI.HAZMAT.2",
+      "type": "mcq",
+      "prompt": "¿Cuánto es lo máximo que puede guardar un gabinete para inflamables de los líquidos más inflamables?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "10 galones"
+        },
+        {
+          "id": "b",
+          "text": "60 galones",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "500 galones"
+        },
+        {
+          "id": "d",
+          "text": "No hay límite"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "No más de 60 galones de líquidos inflamables de Categoría 1, 2 o 3 en un gabinete. [1910.106(d)(3)]",
+        "incorrect": "No más de 60 galones de líquidos inflamables de Categoría 1, 2 o 3 en un gabinete. [1910.106(d)(3)]"
+      }
+    },
+    {
+      "id": "hazmat-07",
+      "objective": "GI.HAZMAT.2",
+      "type": "mcq",
+      "prompt": "¿Por qué se une y se conecta a tierra al pasar un líquido inflamable de un tambor?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Para mantenerlo frío"
+        },
+        {
+          "id": "b",
+          "text": "Para servir más rápido"
+        },
+        {
+          "id": "c",
+          "text": "Para evitar una chispa de estática",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Para medirlo"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Unir y conectar a tierra evita las chispas de estática. [1910.106(e)(6)(ii)]",
+        "incorrect": "Unir y conectar a tierra evita las chispas de estática. [1910.106(e)(6)(ii)]"
+      }
+    },
+    {
+      "id": "hazmat-08",
+      "objective": "GI.HAZMAT.2",
+      "type": "mcq",
+      "prompt": "¿Qué recipiente es el correcto para la gasolina en una estación de trabajo?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Una cubeta abierta"
+        },
+        {
+          "id": "b",
+          "text": "Una lata de café"
+        },
+        {
+          "id": "c",
+          "text": "Una botella de refresco"
+        },
+        {
+          "id": "d",
+          "text": "Una lata de seguridad aprobada y cerrada",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Usa latas de seguridad aprobadas y mantenlas cerradas.",
+        "incorrect": "Usa latas de seguridad aprobadas y mantenlas cerradas."
+      }
+    },
+    {
+      "id": "hazmat-09",
+      "objective": "GI.HAZMAT.3",
+      "type": "mcq",
+      "prompt": "¿Qué sección de la HDS te dice cómo limpiar un derrame?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Sección 6",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Sección 2"
+        },
+        {
+          "id": "c",
+          "text": "Sección 11"
+        },
+        {
+          "id": "d",
+          "text": "Sección 16"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "La sección 6 son las medidas en caso de liberación accidental. La sección 8 es la protección.",
+        "incorrect": "La sección 6 son las medidas en caso de liberación accidental. La sección 8 es la protección."
+      }
+    },
+    {
+      "id": "hazmat-10",
+      "objective": "GI.HAZMAT.3",
+      "type": "mcq",
+      "prompt": "Un derrame pequeño de un limpiador que usas todos los días, y estás capacitado. ¿Qué haces?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Me voy"
+        },
+        {
+          "id": "b",
+          "text": "Me pongo la protección de la HDS, lo contengo, lo absorbo y lo desecho como se debe",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Lo echo a la coladera con la manguera"
+        },
+        {
+          "id": "d",
+          "text": "Lo tapo con cartón"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Los derrames pequeños y conocidos los pueden limpiar trabajadores capacitados usando la HDS.",
+        "incorrect": "Los derrames pequeños y conocidos los pueden limpiar trabajadores capacitados usando la HDS."
+      }
+    },
+    {
+      "id": "hazmat-11",
+      "objective": "GI.HAZMAT.3",
+      "type": "mcq",
+      "prompt": "Un químico desconocido está fugando en gran cantidad y echando vapores. ¿Qué haces?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Lo limpio con almohadillas"
+        },
+        {
+          "id": "b",
+          "text": "Lo huelo para identificarlo"
+        },
+        {
+          "id": "c",
+          "text": "Aviso a los demás, salgo y llamo al número de emergencia",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Espero"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Las fugas grandes o desconocidas las manejan personas capacitadas en respuesta a emergencias. [1910.120(q)]",
+        "incorrect": "Las fugas grandes o desconocidas las manejan personas capacitadas en respuesta a emergencias. [1910.120(q)]"
+      }
+    },
+    {
+      "id": "hazmat-12",
+      "objective": "GI.HAZMAT.3",
+      "type": "mcq",
+      "prompt": "Después de usar el kit para derrames, ¿qué debes hacer?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Nada"
+        },
+        {
+          "id": "b",
+          "text": "Esconderlo"
+        },
+        {
+          "id": "c",
+          "text": "Tirarlo"
+        },
+        {
+          "id": "d",
+          "text": "Asegurarme de que lo vuelvan a surtir",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Un kit usado se tiene que volver a llenar para que esté listo la próxima vez.",
+        "incorrect": "Un kit usado se tiene que volver a llenar para que esté listo la próxima vez."
+      }
+    }
+  ]
+}

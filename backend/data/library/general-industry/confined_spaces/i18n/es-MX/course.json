@@ -1,0 +1,965 @@
+{
+  "format": 1,
+  "pack": "forge-manufacturing",
+  "version": "0.1.0",
+  "category": "general-industry",
+  "assetPrefix": "forge-mfg-l13-",
+  "title": "Forge Manufactura · Lección 13: Espacios confinados que requieren permiso",
+  "description": "Lección 13 de Forge Manufactura (concientización): qué hace que un espacio sea confinado y que requiera permiso, que los letreros significan no entrar, el orden de las pruebas de aire y el rango de oxígeno, la ventilación y el aislamiento, los roles del entrante, el vigilante y el supervisor de entrada, y por qué quien quiere rescatar nunca debe entrar. No capacita a nadie para entrar.",
+  "summary": "Reconoce los espacios confinados, no entres a los que tienen letrero, y nunca entres por alguien. Llama a rescate.",
+  "tags": ["forge-manufacturing", "GI.PRCS", "29-cfr-1910-146"],
+  "cover": "cover",
+  "voice": {
+    "provider": "elevenlabs",
+    "id": "7DjUUzW7cLU7MpcphGek",
+    "name": "Coach Ray es-MX (Kadavi)",
+    "model": "eleven_v4",
+    "language": "es"
+  },
+  "review": {
+    "status": "draft",
+    "reviewer": "",
+    "credential": "",
+    "reviewedOn": "",
+    "notes": "Mexican Spanish AI draft by Claude; needs native safety professional review and back-translation of warnings, steps and answers."
+  },
+  "pictures": {
+    "cover": {
+      "file": "cover.jpg"
+    },
+    "hook_tank": {
+      "file": "hook_tank.jpg"
+    },
+    "space_scan": {
+      "file": "space_scan.jpg"
+    },
+    "examples": {
+      "file": "examples.jpg"
+    },
+    "sign": {
+      "file": "sign.jpg"
+    },
+    "entrant": {
+      "file": "entrant.jpg"
+    },
+    "attendant": {
+      "file": "attendant.jpg"
+    },
+    "supervisor": {
+      "file": "supervisor.jpg"
+    },
+    "gas_test": {
+      "file": "gas_test.jpg"
+    },
+    "ventilation": {
+      "file": "ventilation.jpg"
+    },
+    "rescue_team": {
+      "file": "rescue_team.jpg"
+    },
+    "engulf": {
+      "file": "engulf.jpg"
+    },
+    "stop_rescue": {
+      "file": "stop_rescue.jpg"
+    }
+  },
+  "videos": {},
+  "decks": {
+    "a": [
+      {
+        "id": "a1",
+        "title": "Dos hombres en el tanque",
+        "layout": "title",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "a1-t",
+            "text": "El aire malo no se ve. No se huele."
+          }
+        ],
+        "narration": {
+          "script": "Una planta, una tarde de calor. Un trabajador se metió a un tanque por una herramienta que se le cayó. Sin permiso, sin prueba de aire. No gritó. Nada más se desplomó en el fondo. Su amigo lo vio y bajó por la escalera tras él, y también se desplomó. El aire de ese tanque casi no tenía oxígeno, y eso no se ve ni se huele. Esta lección trata de los espacios que parecen inofensivos y no lo son, y de por qué lo más difícil es quedarte afuera cuando tu amigo está allá abajo.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "background": {
+          "kind": "picture",
+          "assetRef": "picture:hook_tank",
+          "dim": true
+        },
+        "notes": "La historia de Coach Ray es ficticia, pero sigue el patrón de casos reales con dos muertos. Pregunta: ¿qué espacios de aquí tienen letrero, y a quién llamamos para un rescate?"
+      },
+      {
+        "id": "a2",
+        "title": "Qué es un espacio confinado",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "a2-p",
+            "assetRef": "picture:examples",
+            "alt": "Una planta con un silo, un tanque horizontal con registro de hombre y una fosa tapada."
+          },
+          {
+            "type": "bullets",
+            "id": "a2-b",
+            "items": [
+              "Cabes completo y puedes trabajar adentro.",
+              "Entrada y salida limitadas.",
+              "No está hecho para ocuparse todo el tiempo.",
+              "Tanques, silos, bóvedas, fosas, tolvas."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "a2-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.146(b)."
+          }
+        ],
+        "narration": {
+          "script": "Un espacio confinado tiene tres cosas. Es lo bastante grande para que metas todo el cuerpo y trabajes. Tiene una entrada y salida limitada o restringida, como un registro de hombre, una escotilla o una escalera. Y no está hecho para que alguien esté adentro todo el tiempo. Piensa en tanques, silos, bóvedas, fosas, tolvas, calderas, ductos y tubos grandes.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "a3",
+        "title": "Cuándo requiere permiso",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "a3-p",
+            "assetRef": "picture:engulf",
+            "alt": "Dentro de un silo de grano: un montón grande de grano suelto."
+          },
+          {
+            "type": "bullets",
+            "id": "a3-b",
+            "items": [
+              "Atmósfera peligrosa.",
+              "Sepultamiento: grano, arena, líquidos.",
+              "Una forma que te puede atrapar.",
+              "Cualquier otro peligro grave."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "a3-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.146(b)."
+          }
+        ],
+        "narration": {
+          "script": "Un espacio confinado requiere permiso cuando tiene, o podría tener, un peligro grave. Una atmósfera peligrosa, como muy poco oxígeno, gas inflamable o vapores tóxicos. Material que te podría sepultar, como grano o arena. Una forma que te podría atrapar, como paredes que se cierran hacia una abertura chica. O cualquier otro peligro grave, como partes en movimiento o electricidad.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "a4",
+        "title": "Sigue: revisa la bóveda",
+        "layout": "title",
+        "transition": "zoom",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "a4-t",
+            "text": "¿Dejarías que alguien se acercara?"
+          }
+        ],
+        "narration": {
+          "script": "Aquí tienes una bóveda abierta en la planta de demostración. Toca cada cosa que veas. Marca lo que podría matar a alguien, y deja lo que está bien.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      }
+    ],
+    "b": [
+      {
+        "id": "b1",
+        "title": "Con letrero, no se entra",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b1-p",
+            "assetRef": "picture:sign",
+            "alt": "Un trabajador detenido ante un letrero de peligro junto al registro de hombre cerrado de un tanque."
+          },
+          {
+            "type": "bullets",
+            "id": "b1-b",
+            "items": [
+              "Letrero de peligro: no entrar.",
+              "Ni la cabeza, ni el brazo.",
+              "Solo entrantes capacitados y autorizados.",
+              "Solo con permiso."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b1-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.146(c)(2)."
+          }
+        ],
+        "narration": {
+          "script": "Los espacios con permiso se marcan con letreros de peligro que dicen, en pocas palabras: Peligro, espacio confinado que requiere permiso, no entrar. Si ves ese letrero, no entras, no metes la cabeza, y no metes el brazo. Solo pasan de ese letrero las personas capacitadas y autorizadas para esa entrada, con un permiso.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b2",
+        "title": "Primero prueba el aire",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b2-p",
+            "assetRef": "picture:gas_test",
+            "alt": "Un trabajador bajando un detector de gases con una manguera por una boca de registro abierta."
+          },
+          {
+            "type": "bullets",
+            "id": "b2-b",
+            "items": [
+              "Prueba desde afuera antes de entrar.",
+              "Oxígeno, luego inflamables, luego tóxicos.",
+              "Oxígeno: de 19.5% a 23.5%.",
+              "Arriba, en medio, abajo. Sigue monitoreando."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b2-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.146(d)(5)."
+          }
+        ],
+        "narration": {
+          "script": "Antes de que alguien entre, el aire se prueba desde afuera, en este orden: oxígeno, luego gases inflamables, luego gases tóxicos. El oxígeno tiene que estar entre diecinueve punto cinco y veintitrés punto cinco por ciento. El aire malo se acomoda en capas, así que la prueba se hace arriba, en medio y abajo. Y se sigue probando mientras hay gente adentro.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b3",
+        "title": "Ventila y aísla",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b3-p",
+            "assetRef": "picture:ventilation",
+            "alt": "Un soplador con un ducto flexible metido en el registro de hombre abierto de un tanque."
+          },
+          {
+            "type": "bullets",
+            "id": "b3-b",
+            "items": [
+              "Mete aire fresco.",
+              "Ciega o desconecta las líneas.",
+              "Bloquea los equipos.",
+              "Nada de motores cerca de la abertura."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "La ventilación forzada mete aire fresco y mantiene afuera el aire malo. Los tubos que podrían inundar el espacio se ciegan o se desconectan, y las máquinas de adentro se bloquean. Nunca pongas a funcionar motores de gasolina cerca de la abertura. Su escape puede echar monóxido de carbono directo hacia adentro.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b4",
+        "title": "El entrante",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b4-p",
+            "assetRef": "picture:entrant",
+            "alt": "Un trabajador con arnés, línea de rescate y monitor de gases metiéndose a un tanque."
+          },
+          {
+            "type": "bullets",
+            "id": "b4-b",
+            "items": [
+              "Conoce los peligros y las señales.",
+              "Se mantiene en contacto con el vigilante.",
+              "Sale ante cualquier alerta.",
+              "Arnés y línea de rescate."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b4-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.146(h)."
+          }
+        ],
+        "narration": {
+          "script": "El entrante es la persona que entra. Conoce los peligros, usa el equipo, se mantiene en contacto con el vigilante, y sale de inmediato si se lo piden, si suena una alarma, o si nota algo raro, como mareo o un olor extraño. Un arnés y una línea de rescate permiten sacarlo sin que nadie tenga que entrar.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b5",
+        "title": "El vigilante",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b5-p",
+            "assetRef": "picture:attendant",
+            "alt": "Un vigilante con radio y tabla de notas vigilando un registro de hombre, con un trípode y un malacate encima."
+          },
+          {
+            "type": "bullets",
+            "id": "b5-b",
+            "items": [
+              "Se queda afuera, siempre.",
+              "Cuenta a los entrantes, mantiene contacto.",
+              "Ordena la evacuación si hace falta.",
+              "Llama a rescate. Nunca entra."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b5-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.146(i)."
+          }
+        ],
+        "narration": {
+          "script": "El vigilante se queda afuera todo el tiempo y vigila. Lleva la cuenta de quién está adentro, mantiene el contacto, está atento a los peligros, mantiene alejada a la gente no autorizada, y ordena que todos salgan si algo cambia. Si hay problemas, llama a rescate y puede usar el malacate para sacar a alguien desde afuera. El vigilante nunca entra.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b6",
+        "title": "El supervisor de entrada",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b6-p",
+            "assetRef": "picture:supervisor",
+            "alt": "Un supervisor de entrada firmando un permiso con dos trabajadores junto al registro de hombre de un tanque."
+          },
+          {
+            "type": "bullets",
+            "id": "b6-b",
+            "items": [
+              "Revisa el permiso y las pruebas.",
+              "Confirma que el rescate está listo.",
+              "Firma para autorizar la entrada.",
+              "Termina o cancela el permiso."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b6-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.146(j)."
+          }
+        ],
+        "narration": {
+          "script": "El supervisor de entrada revisa que el permiso esté completo, que las pruebas estén hechas, que el equipo esté en su lugar, y que el rescate esté listo antes de firmar. Puede terminar la entrada en cualquier momento, y cancela el permiso cuando el trabajo termina o cambian las condiciones.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      }
+    ],
+    "c": [
+      {
+        "id": "c1",
+        "title": "Los que intentan rescatar mueren",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c1-p",
+            "assetRef": "picture:stop_rescue",
+            "alt": "Un trabajador con radio deteniendo a un compañero que se quiere meter por un registro de hombre."
+          },
+          {
+            "type": "bullets",
+            "id": "c1-b",
+            "items": [
+              "Cerca de 6 de cada 10 muertes: los que intentaban rescatar (NIOSH).",
+              "Si a ellos los tumbó, a ti también.",
+              "No entres.",
+              "Llama a rescate.",
+              "Número de rescate: {{site.rescue_number}}."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Esta es la regla más difícil. Cuando alguien se desploma en un espacio confinado, lo natural es entrar por él. Una investigación de NIOSH encontró que cerca de seis de cada diez muertes en espacios confinados fueron de personas que intentaban rescatar a alguien más. Si el aire tumbó a la primera persona, a ti también te va a tumbar. No entres. Pide ayuda.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "c2",
+        "title": "El rescate se planea antes de entrar",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c2-p",
+            "assetRef": "picture:rescue_team",
+            "alt": "Un equipo de rescate sacando un maniquí de una boca de registro con un trípode y un malacate durante un simulacro."
+          },
+          {
+            "type": "bullets",
+            "id": "c2-b",
+            "items": [
+              "Rescate listo antes de entrar.",
+              "Rescatistas capacitados, el equipo correcto.",
+              "Primero, sacar desde afuera.",
+              "Conoce el número de rescate."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "c2-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.146(k)."
+          }
+        ],
+        "narration": {
+          "script": "Toda entrada con permiso tiene un plan de rescate listo antes de que alguien entre. Eso quiere decir rescatistas capacitados, con el equipo correcto, que pueden llegar a tiempo, y sistemas de recuperación para que la mayoría de los rescates se hagan desde afuera. Conoce el número de rescate de tu planta, y úsalo.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "c3",
+        "title": "Esta lección es solo de concientización",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c3-p",
+            "assetRef": "picture:space_scan",
+            "alt": "Una bóveda abierta con un generador funcionando cerca y un trabajador asomándose adentro."
+          },
+          {
+            "type": "bullets",
+            "id": "c3-b",
+            "items": [
+              "Concientización, no capacitación para entrar.",
+              "Cada rol necesita su propia capacitación.",
+              "¿No estás capacitado? Quédate afuera."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Esta lección te enseña a reconocer los espacios confinados y a quedarte afuera. No te capacita para ser entrante, vigilante, supervisor de entrada ni rescatista. Esos roles necesitan su propia capacitación antes de que los asumas.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "c4",
+        "title": "De vuelta al tanque",
+        "layout": "title",
+        "transition": "zoom",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "c4-t",
+            "text": "Con letrero, no se entra. Nunca entres por ellos."
+          }
+        ],
+        "narration": {
+          "script": "Dos hombres murieron en ese tanque: uno por agarrar una herramienta, el otro tratando de salvar a su amigo. Un letrero, una prueba de aire, un vigilante y un plan de rescate los habrían salvado a los dos. Con letrero, no se entra. Prueba el aire. Y si alguien cae, no entres por él. Llama. Ahora intenta dos decisiones en la planta.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      }
+    ]
+  },
+  "games": {
+    "hunt": {
+      "title": "Lección 13: revisa la bóveda",
+      "config": {
+        "kind": "inspect_hotspots",
+        "title": "Toca cada cosa que veas. Marca lo que podría matar a alguien, y deja lo que está bien.",
+        "imageUrl": "picture:space_scan",
+        "imageAlt": "Una boca de registro de bóveda abierta sin barricada, un generador de gasolina funcionando al lado, un trabajador asomándose solo, un letrero de peligro y un medidor de gases.",
+        "removeLabel": "Márcalo",
+        "proceedLabel": "Está bien",
+        "passMark": 80,
+        "spots": [
+          {
+            "id": "sign",
+            "label": "Letrero rojo en el poste",
+            "x": 9,
+            "y": 16,
+            "defect": false,
+            "finding": "Correcto. El espacio tiene letrero: peligro, espacio confinado que requiere permiso, no entrar. El letrero hace su trabajo. El problema es el trabajador que pasó de él. [1910.146(c)(2)]"
+          },
+          {
+            "id": "generator",
+            "label": "Generador funcionando",
+            "x": 30,
+            "y": 33,
+            "defect": true,
+            "finding": "Un motor de gasolina funcionando justo al lado de la abertura. Su escape puede echar monóxido de carbono directo al espacio. Muévelo bien lejos y viento abajo de la abertura."
+          },
+          {
+            "id": "opening",
+            "label": "Boca de registro abierta",
+            "x": 50,
+            "y": 80,
+            "defect": true,
+            "finding": "Una boca de registro abierta sin barricada ni protección. Alguien se podría caer. Ponle barricada y mantén a la gente lejos."
+          },
+          {
+            "id": "worker",
+            "label": "Trabajador asomándose",
+            "x": 72,
+            "y": 40,
+            "defect": true,
+            "finding": "Tiene la cabeza y los hombros dentro del espacio. Eso cuenta como entrada: sin permiso, sin prueba de aire, sin vigilante, sin línea de rescate. El aire malo lo puede tumbar en segundos."
+          },
+          {
+            "id": "meter",
+            "label": "Medidor de gases amarillo",
+            "x": 94,
+            "y": 54,
+            "defect": true,
+            "finding": "El medidor está guardado en su estuche mientras un trabajador ya tiene la cabeza adentro. Un medidor solo te protege si el aire se prueba desde afuera, antes de que alguien se asome. Primero va la prueba."
+          }
+        ]
+      }
+    },
+    "roles": {
+      "title": "Lección 13: quién hace qué",
+      "config": {
+        "kind": "sort_buckets",
+        "title": "¿Qué rol lo hace?",
+        "passMark": 75,
+        "cards": [
+          {
+            "id": "goesin",
+            "label": "Entra a hacer el trabajo"
+          },
+          {
+            "id": "exits",
+            "label": "Sale a la primera señal de alerta"
+          },
+          {
+            "id": "outside",
+            "label": "Se queda afuera todo el tiempo"
+          },
+          {
+            "id": "count",
+            "label": "Lleva la cuenta de quién está adentro"
+          },
+          {
+            "id": "callres",
+            "label": "Llama a rescate si hay problemas"
+          },
+          {
+            "id": "signs",
+            "label": "Firma el permiso para autorizar la entrada"
+          },
+          {
+            "id": "cancel",
+            "label": "Cancela el permiso cuando termina el trabajo"
+          }
+        ],
+        "buckets": [
+          {
+            "id": "entrant",
+            "label": "Entrante",
+            "correctCardIds": ["goesin", "exits"]
+          },
+          {
+            "id": "attendant",
+            "label": "Vigilante",
+            "correctCardIds": ["outside", "count", "callres"]
+          },
+          {
+            "id": "super",
+            "label": "Supervisor de entrada",
+            "correctCardIds": ["signs", "cancel"]
+          }
+        ]
+      }
+    },
+    "terms": {
+      "title": "Lección 13: une el término",
+      "config": {
+        "kind": "match_pairs",
+        "title": "Une cada término con lo que significa.",
+        "passMark": 80,
+        "pairs": [
+          {
+            "id": "cs",
+            "question": {
+              "id": "cs-q",
+              "label": "Espacio confinado"
+            },
+            "answer": {
+              "id": "cs-a",
+              "label": "Cabes para entrar, salida limitada, no es para trabajar ahí todo el tiempo"
+            }
+          },
+          {
+            "id": "prcs",
+            "question": {
+              "id": "prcs-q",
+              "label": "Espacio que requiere permiso"
+            },
+            "answer": {
+              "id": "prcs-a",
+              "label": "Un espacio confinado con un peligro grave"
+            }
+          },
+          {
+            "id": "engulf",
+            "question": {
+              "id": "engulf-q",
+              "label": "Sepultamiento"
+            },
+            "answer": {
+              "id": "engulf-a",
+              "label": "Quedar enterrado por grano, arena o líquido"
+            }
+          },
+          {
+            "id": "oxy",
+            "question": {
+              "id": "oxy-q",
+              "label": "Rango seguro de oxígeno"
+            },
+            "answer": {
+              "id": "oxy-a",
+              "label": "De 19.5% a 23.5%"
+            }
+          },
+          {
+            "id": "retr",
+            "question": {
+              "id": "retr-q",
+              "label": "Sistema de recuperación"
+            },
+            "answer": {
+              "id": "retr-a",
+              "label": "Arnés, línea y malacate para sacar a alguien desde afuera"
+            }
+          }
+        ]
+      }
+    },
+    "apply": {
+      "title": "Lección 13: dos decisiones en la planta",
+      "config": {
+        "kind": "scenario_cards",
+        "title": "Dos decisiones en la planta. ¿Qué haces?",
+        "passMark": 100,
+        "scenarios": [
+          {
+            "id": "tool",
+            "prompt": "Se te cae una llave por la escotilla abierta de un tanque con letrero. Está a solo seis pies de profundidad, y la escalera está ahí mismo.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Bajar rápido y agarrarla.",
+                "isCorrect": false,
+                "feedback": "Con letrero, no se entra. El aire malo no se ve ni se huele."
+              },
+              {
+                "id": "b",
+                "text": "Dejarla, y avisarle a tu supervisor para que la saquen con un permiso.",
+                "isCorrect": true,
+                "feedback": "Correcto. Una llave no vale tu vida. Entrar requiere permiso, pruebas y un vigilante."
+              },
+              {
+                "id": "c",
+                "text": "Asomarte de cabeza y estirarte para alcanzarla.",
+                "isCorrect": false,
+                "feedback": "Meter la cabeza cuenta como entrada, y el aire malo te puede tumbar al instante."
+              }
+            ]
+          },
+          {
+            "id": "down",
+            "prompt": "Estás cerca de una bóveda cuando ves a un compañero desplomado en el fondo, sin moverse.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Meterte para sacarlo.",
+                "isCorrect": false,
+                "feedback": "Cerca de seis de cada diez muertes en espacios confinados son de quienes intentaban rescatar. Si el aire lo tumbó a él, a ti también."
+              },
+              {
+                "id": "b",
+                "text": "Quedarte afuera, llamar al número de rescate de tu planta, y no dejar que otros entren.",
+                "isCorrect": true,
+                "feedback": "Correcto. Llama a rescate, no dejes que otros entren, y diles a los que responden lo que viste."
+              },
+              {
+                "id": "c",
+                "text": "Aguantar la respiración y entrar rápido.",
+                "isCorrect": false,
+                "feedback": "Aguantar la respiración no te va a salvar en un espacio sin oxígeno. Quédate afuera y llama."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "quiz": {
+    "title": "Lección 13: repaso de espacios confinados",
+    "passThreshold": 80,
+    "questions": [
+      {
+        "id": "k1",
+        "type": "mcq",
+        "prompt": "¿Cuál es un espacio confinado?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Una oficina"
+          },
+          {
+            "id": "b",
+            "text": "Un tanque de almacenamiento con registro de hombre",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Un estacionamiento"
+          },
+          {
+            "id": "d",
+            "text": "Un comedor"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Un tanque con registro de hombre cumple las tres partes.",
+          "incorrect": "Cabes para entrar, entrada y salida limitadas, no está hecho para ocuparse todo el tiempo. [1910.146(b)]"
+        }
+      },
+      {
+        "id": "k2",
+        "type": "mcq",
+        "prompt": "Ves un letrero: Peligro, espacio confinado que requiere permiso, no entrar. No estás capacitado ni autorizado. ¿Qué haces?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Entro rápido"
+          },
+          {
+            "id": "b",
+            "text": "Me quedo afuera",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Me asomo con la cabeza para ver"
+          },
+          {
+            "id": "d",
+            "text": "Entro con un compañero"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Con letrero, no se entra.",
+          "incorrect": "Solo entran entrantes capacitados y autorizados con un permiso. [1910.146(c)(2)]"
+        }
+      },
+      {
+        "id": "k3",
+        "type": "mcq",
+        "prompt": "¿En qué orden se prueba el aire antes de entrar?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Tóxicos, inflamables, oxígeno"
+          },
+          {
+            "id": "b",
+            "text": "Oxígeno, inflamables, tóxicos",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Solo inflamables"
+          },
+          {
+            "id": "d",
+            "text": "No hace falta probar"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Oxígeno, luego inflamables, luego tóxicos.",
+          "incorrect": "Prueba primero el oxígeno, luego los gases combustibles, luego los gases tóxicos. [1910.146(d)(5)]"
+        }
+      },
+      {
+        "id": "k4",
+        "type": "mcq",
+        "prompt": "¿Qué hace el vigilante?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Entra a ayudar"
+          },
+          {
+            "id": "b",
+            "text": "Se queda afuera, vigila y llama a rescate",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Se va cuando empieza la entrada"
+          },
+          {
+            "id": "d",
+            "text": "Prueba el aire desde adentro"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "El vigilante se queda afuera y nunca entra.",
+          "incorrect": "Los vigilantes se quedan afuera, mantienen el contacto y llaman a rescate. [1910.146(i)]"
+        }
+      },
+      {
+        "id": "k5",
+        "type": "mcq",
+        "prompt": "Un compañero se desploma dentro de un espacio confinado. ¿Qué debes hacer?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Entrar por él"
+          },
+          {
+            "id": "b",
+            "text": "Llamar a rescate y quedarte afuera",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Aguantar la respiración y entrar"
+          },
+          {
+            "id": "d",
+            "text": "Esperar a ver si despierta"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Llama a rescate y quédate afuera.",
+          "incorrect": "La mayoría de las muertes en espacios confinados incluyen a quienes intentaban rescatar. No entres."
+        }
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Lección 13 · Espacios confinados que requieren permiso",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "Dos hombres en el tanque: qué es un espacio confinado",
+          "deck": "a",
+          "minutes": 5,
+          "tags": ["GI.PRCS.1", "29 CFR 1910.146(b)"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Revisa la bóveda",
+          "game": "hunt",
+          "minutes": 4,
+          "tags": ["GI.PRCS.1", "GI.PRCS.3"],
+          "xp": 25
+        },
+        {
+          "type": "game",
+          "title": "Une el término",
+          "game": "terms",
+          "minutes": 3,
+          "tags": ["GI.PRCS.1"],
+          "xp": 25
+        },
+        {
+          "type": "slides",
+          "title": "Letreros, pruebas de aire y los tres roles",
+          "deck": "b",
+          "minutes": 11,
+          "tags": [
+            "GI.PRCS.2",
+            "GI.PRCS.3",
+            "29 CFR 1910.146(c)",
+            "29 CFR 1910.146(d)",
+            "29 CFR 1910.146(h)",
+            "29 CFR 1910.146(i)",
+            "29 CFR 1910.146(j)"
+          ],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Quién hace qué",
+          "game": "roles",
+          "minutes": 3,
+          "tags": ["GI.PRCS.2"],
+          "xp": 25
+        },
+        {
+          "type": "slides",
+          "title": "Los que intentan rescatar y el plan de rescate",
+          "deck": "c",
+          "minutes": 4,
+          "tags": ["GI.PRCS.3", "29 CFR 1910.146(k)"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Dos decisiones en la planta",
+          "game": "apply",
+          "minutes": 4,
+          "tags": ["GI.PRCS.3"],
+          "xp": 25
+        },
+        {
+          "type": "quiz",
+          "title": "Lección 13: repaso de espacios confinados",
+          "minutes": 4,
+          "tags": ["GI.PRCS"],
+          "xp": 50
+        }
+      ]
+    }
+  ]
+}

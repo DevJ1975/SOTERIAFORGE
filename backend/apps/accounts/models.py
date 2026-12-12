@@ -70,6 +70,10 @@ class Member(models.Model):
     display_name = models.CharField(max_length=200, blank=True, default="")
     # Profile picture: "" (initials), "preset:<slug>" or "asset:<uuid>" (see avatars.py).
     avatar = models.CharField(max_length=64, blank=True, default="")
+    # Preferred training language, e.g. "es-MX" (apps/learning/languages.py). Blank means
+    # English. The matrix enrolls them in a published copy of the course in this language
+    # when there is one.
+    language = models.CharField(max_length=10, blank=True, default="")
     role = models.CharField(max_length=20, choices=Role, default=Role.LEARNER)
     status = models.CharField(max_length=20, choices=Status, default=Status.ACTIVE)
     # When they ticked "send me training news and offers" (unticked by default). Only

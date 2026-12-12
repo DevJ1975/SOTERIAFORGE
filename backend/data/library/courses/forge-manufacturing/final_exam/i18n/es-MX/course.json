@@ -1,0 +1,1594 @@
+{
+  "format": 1,
+  "pack": "forge-manufacturing",
+  "version": "0.1.0",
+  "category": "general-industry",
+  "assetPrefix": "forge-mfg-exam-",
+  "title": "Forge Manufactura · Examen final",
+  "description": "El examen final de Forge Manufactura: 50 preguntas de las 14 lecciones (30 de las seis lecciones obligatorias, 20 de las ocho optativas). Calificación aprobatoria: 80%. Armado a partir de los bancos de examen de las lecciones con build_final_exam.py.",
+  "summary": "50 preguntas de las 14 lecciones. Saca 80% o más para aprobar.",
+  "tags": ["GI", "final-exam"],
+  "review": {
+    "status": "draft",
+    "reviewer": "",
+    "credential": "",
+    "reviewedOn": "",
+    "notes": "Tomado de los bancos de examen en español de las lecciones (borradores para revisión por un hablante nativo y un profesional de seguridad)."
+  },
+  "objectives": [
+    "GI.OSHA.1",
+    "GI.OSHA.2",
+    "GI.OSHA.3",
+    "GI.OSHA.4",
+    "GI.OSHA.1",
+    "GI.WWS.1",
+    "GI.WWS.2",
+    "GI.WWS.3",
+    "GI.WWS.4",
+    "GI.WWS.1",
+    "GI.FIRE.1",
+    "GI.FIRE.2",
+    "GI.FIRE.3",
+    "GI.FIRE.4",
+    "GI.FIRE.1",
+    "GI.ELEC.1",
+    "GI.ELEC.2",
+    "GI.ELEC.3",
+    "GI.ELEC.4",
+    "GI.ELEC.1",
+    "GI.PPE.1",
+    "GI.PPE.2",
+    "GI.PPE.3",
+    "GI.PPE.4",
+    "GI.PPE.1",
+    "GI.HAZCOM.1",
+    "GI.HAZCOM.2",
+    "GI.HAZCOM.3",
+    "GI.HAZCOM.4",
+    "GI.HAZCOM.1",
+    "GI.LOTO.1",
+    "GI.LOTO.2",
+    "GI.LOTO.3",
+    "GI.GUARD.1",
+    "GI.GUARD.2",
+    "GI.GUARD.3",
+    "GI.PIT.1",
+    "GI.PIT.2",
+    "GI.PIT.3",
+    "GI.MH.1",
+    "GI.MH.2",
+    "GI.MH.3",
+    "GI.ERGO.1",
+    "GI.ERGO.2",
+    "GI.HAZMAT.1",
+    "GI.HAZMAT.2",
+    "GI.PRCS.1",
+    "GI.PRCS.2",
+    "GI.PROG.1",
+    "GI.PROG.2"
+  ],
+  "pictures": {},
+  "videos": {},
+  "decks": {},
+  "games": {},
+  "quiz": {
+    "title": "Forge Manufactura · Examen final",
+    "passThreshold": 80,
+    "questions": [
+      {
+        "id": "osha-01",
+        "type": "mcq",
+        "prompt": "¿Qué exige a los empleadores la Cláusula de Obligación General, Sección 5(a)(1) de la Ley OSH?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Mantener el lugar de trabajo libre de peligros conocidos que pueden causar la muerte o daños graves",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Capacitar a cada trabajador una vez al año en todas las normas de OSHA"
+          },
+          {
+            "id": "c",
+            "text": "Pagar las herramientas personales de los trabajadores"
+          },
+          {
+            "id": "d",
+            "text": "Publicar el registro OSHA 300 todo el año"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Aunque ninguna norma específica cubra un peligro, la Cláusula de Obligación General obliga al empleador a proteger a los trabajadores de peligros graves conocidos. [Ley OSH Sec. 5(a)(1)]",
+          "incorrect": "Aunque ninguna norma específica cubra un peligro, la Cláusula de Obligación General obliga al empleador a proteger a los trabajadores de peligros graves conocidos. [Ley OSH Sec. 5(a)(1)]"
+        }
+      },
+      {
+        "id": "osha-04",
+        "type": "mcq",
+        "prompt": "Tu capacitación de seguridad se dio con palabras que no pudiste entender. ¿Qué espera OSHA?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Nada, siempre que hayas firmado la lista de asistencia"
+          },
+          {
+            "id": "b",
+            "text": "La capacitación debe ser en un idioma y con palabras que entiendas",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "La capacitación solo tiene que ser en inglés"
+          },
+          {
+            "id": "d",
+            "text": "Que tú busques tu propia clase"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "OSHA espera que la capacitación se dé en un idioma y con palabras que los trabajadores entiendan. Pide que te la repitan; es tu derecho.",
+          "incorrect": "OSHA espera que la capacitación se dé en un idioma y con palabras que los trabajadores entiendan. Pide que te la repitan; es tu derecho."
+        }
+      },
+      {
+        "id": "osha-08",
+        "type": "mcq",
+        "prompt": "Presentas una queja para pedirle a OSHA que inspeccione un peligro grave. ¿Qué le puedes pedir a OSHA?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Que multe directamente a tu supervisor"
+          },
+          {
+            "id": "b",
+            "text": "Que cierre la planta ese mismo día"
+          },
+          {
+            "id": "c",
+            "text": "Que no le diga tu nombre a tu empleador",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Que te dé tiempo libre pagado"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Puedes pedirle a OSHA que no le diga a tu empleador quién presentó la queja. [Ley OSH Sec. 8(f)(1)]",
+          "incorrect": "Puedes pedirle a OSHA que no le diga a tu empleador quién presentó la queja. [Ley OSH Sec. 8(f)(1)]"
+        }
+      },
+      {
+        "id": "osha-11",
+        "type": "mcq",
+        "prompt": "Después de reportar una lesión, te pasan al turno de noche como castigo. ¿Cuánto tiempo tienes para presentar ante OSHA una queja de denunciante?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "7 días"
+          },
+          {
+            "id": "b",
+            "text": "1 año"
+          },
+          {
+            "id": "c",
+            "text": "No hay fecha límite"
+          },
+          {
+            "id": "d",
+            "text": "30 días",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Las quejas por la Sección 11(c) se deben presentar dentro de 30 días desde la represalia. [Ley OSH Sec. 11(c)]",
+          "incorrect": "Las quejas por la Sección 11(c) se deben presentar dentro de 30 días desde la represalia. [Ley OSH Sec. 11(c)]"
+        }
+      },
+      {
+        "id": "osha-02",
+        "type": "mcq",
+        "prompt": "Según la Sección 5(b) de la Ley OSH, ¿cuál es la obligación del trabajador?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Seguir las reglas de seguridad y salud que aplican a sus propias acciones",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Inspeccionar la planta para OSHA"
+          },
+          {
+            "id": "c",
+            "text": "Comprar su propio EPP"
+          },
+          {
+            "id": "d",
+            "text": "Llevar el registro OSHA 300"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "La Sección 5(b) dice que cada empleado debe cumplir las normas y reglas de seguridad y salud que aplican a sus propias acciones. [Ley OSH Sec. 5(b)]",
+          "incorrect": "La Sección 5(b) dice que cada empleado debe cumplir las normas y reglas de seguridad y salud que aplican a sus propias acciones. [Ley OSH Sec. 5(b)]"
+        }
+      },
+      {
+        "id": "wws-01",
+        "type": "mcq",
+        "prompt": "¿Cuál de estos es un peligro de tropiezo que OSHA espera que se mantenga fuera de las superficies de tránsito?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Una línea pintada del pasillo"
+          },
+          {
+            "id": "b",
+            "text": "Una manguera de aire estirada a lo ancho de un pasillo",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Un extintor montado en la pared"
+          },
+          {
+            "id": "d",
+            "text": "Un poste de protección en el extremo de un rack"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Las superficies de tránsito y trabajo se mantienen libres de peligros como mangueras, cables, derrames y cosas que sobresalen. [1910.22(a)(3)]",
+          "incorrect": "Las superficies de tránsito y trabajo se mantienen libres de peligros como mangueras, cables, derrames y cosas que sobresalen. [1910.22(a)(3)]"
+        }
+      },
+      {
+        "id": "wws-04",
+        "type": "mcq",
+        "prompt": "En la industria general, ¿a qué altura un lado o borde sin protección requiere protección contra caídas?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "6 pies"
+          },
+          {
+            "id": "b",
+            "text": "10 pies"
+          },
+          {
+            "id": "c",
+            "text": "4 pies",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "2 pies"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "A 4 pies o más sobre un nivel inferior. (Los 6 pies son la regla de construcción.) [1910.28(b)(1)]",
+          "incorrect": "A 4 pies o más sobre un nivel inferior. (Los 6 pies son la regla de construcción.) [1910.28(b)(1)]"
+        }
+      },
+      {
+        "id": "wws-08",
+        "type": "mcq",
+        "prompt": "¿Cuándo se debe inspeccionar una escalera portátil?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Una vez al año"
+          },
+          {
+            "id": "b",
+            "text": "Solo cuando se ve dañada"
+          },
+          {
+            "id": "c",
+            "text": "Solo la inspecciona un supervisor"
+          },
+          {
+            "id": "d",
+            "text": "Antes del primer uso en cada turno de trabajo",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Las escaleras se inspeccionan antes del primer uso en cada turno de trabajo, y más seguido si hace falta. [1910.23(b)(9)]",
+          "incorrect": "Las escaleras se inspeccionan antes del primer uso en cada turno de trabajo, y más seguido si hace falta. [1910.23(b)(9)]"
+        }
+      },
+      {
+        "id": "wws-12",
+        "type": "mcq",
+        "prompt": "Al final de tu turno, ¿cuál es el mejor hábito de orden y limpieza?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Enrollar cables y mangueras, echar el desperdicio y el plástico al contenedor y dejar el pasillo despejado",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Apilar el desperdicio en el pasillo para que lo recojan"
+          },
+          {
+            "id": "c",
+            "text": "Empujar la basura debajo de la máquina"
+          },
+          {
+            "id": "d",
+            "text": "Dejar las mangueras afuera para el siguiente turno"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Las superficies limpias y ordenadas y los pasillos marcados y despejados previenen resbalones, tropiezos y caídas. [1910.22(a), 1910.176(a)]",
+          "incorrect": "Las superficies limpias y ordenadas y los pasillos marcados y despejados previenen resbalones, tropiezos y caídas. [1910.22(a), 1910.176(a)]"
+        }
+      },
+      {
+        "id": "wws-02",
+        "type": "mcq",
+        "prompt": "Se está saliendo refrigerante al piso junto a una máquina. ¿Cuál es el mejor primer paso?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Rodearlo y seguir trabajando"
+          },
+          {
+            "id": "b",
+            "text": "Bloquearlo, limpiarlo y reportar la fuga",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Taparlo con cartón"
+          },
+          {
+            "id": "d",
+            "text": "Esperar al equipo de limpieza al final del turno"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Los derrames se limpian o se bloquean de inmediato, y la fuga se reporta para que la reparen. [1910.22(a)(2)]",
+          "incorrect": "Los derrames se limpian o se bloquean de inmediato, y la fuga se reporta para que la reparen. [1910.22(a)(2)]"
+        }
+      },
+      {
+        "id": "fire-01",
+        "type": "mcq",
+        "prompt": "¿Cómo se debe abrir una puerta de salida desde adentro?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Solo con un gafete"
+          },
+          {
+            "id": "b",
+            "text": "Con una llave que guarda el supervisor"
+          },
+          {
+            "id": "c",
+            "text": "Sin llave, herramienta ni conocimientos especiales",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Solo durante el turno de día"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Las puertas de salida se abren desde adentro sin llave, herramienta ni conocimientos especiales. [1910.36(d)(1)]",
+          "incorrect": "Las puertas de salida se abren desde adentro sin llave, herramienta ni conocimientos especiales. [1910.36(d)(1)]"
+        }
+      },
+      {
+        "id": "fire-04",
+        "type": "mcq",
+        "prompt": "¿Cuándo debe estar por escrito el plan de acción de emergencia?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Siempre, para todo empleador"
+          },
+          {
+            "id": "b",
+            "text": "Solo en plantas químicas"
+          },
+          {
+            "id": "c",
+            "text": "Solo después de un incendio"
+          },
+          {
+            "id": "d",
+            "text": "Cuando el empleador tiene más de 10 empleados",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Los empleadores con más de 10 empleados tienen el plan por escrito; los más pequeños pueden explicarlo de palabra. [1910.38(b)]",
+          "incorrect": "Los empleadores con más de 10 empleados tienen el plan por escrito; los más pequeños pueden explicarlo de palabra. [1910.38(b)]"
+        }
+      },
+      {
+        "id": "fire-07",
+        "type": "mcq",
+        "prompt": "Se incendia un motor eléctrico energizado. ¿De qué clase es el fuego?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Clase C",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Clase B"
+          },
+          {
+            "id": "c",
+            "text": "Clase A"
+          },
+          {
+            "id": "d",
+            "text": "Clase D"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "El equipo eléctrico energizado es clase C. Nunca le eches agua.",
+          "incorrect": "El equipo eléctrico energizado es clase C. Nunca le eches agua."
+        }
+      },
+      {
+        "id": "fire-11",
+        "type": "mcq",
+        "prompt": "¿Dónde van los trapos con aceite?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "En la basura normal"
+          },
+          {
+            "id": "b",
+            "text": "En un bote de metal con tapa de cierre automático, que se vacía a diario",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "En el banco de trabajo hasta que acabe el turno"
+          },
+          {
+            "id": "d",
+            "text": "En una caja de cartón"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Los trapos con aceite se pueden calentar y prender solos. Usa un bote de metal con tapa de cierre automático.",
+          "incorrect": "Los trapos con aceite se pueden calentar y prender solos. Usa un bote de metal con tapa de cierre automático."
+        }
+      },
+      {
+        "id": "fire-02",
+        "type": "mcq",
+        "prompt": "¿Cuál es el ancho mínimo de una ruta de evacuación?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "18 pulgadas"
+          },
+          {
+            "id": "b",
+            "text": "36 pulgadas"
+          },
+          {
+            "id": "c",
+            "text": "28 pulgadas",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "44 pulgadas"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Las rutas de evacuación deben medir por lo menos 28 pulgadas de ancho en todos sus puntos. [1910.36(g)(2)]",
+          "incorrect": "Las rutas de evacuación deben medir por lo menos 28 pulgadas de ancho en todos sus puntos. [1910.36(g)(2)]"
+        }
+      },
+      {
+        "id": "elec-01",
+        "type": "mcq",
+        "prompt": "Antes de usar una herramienta portátil con cable y clavija, ¿cuándo debes revisar el cable?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Solo si un supervisor lo pide"
+          },
+          {
+            "id": "b",
+            "text": "Una vez al año"
+          },
+          {
+            "id": "c",
+            "text": "Solo cuando deja de funcionar"
+          },
+          {
+            "id": "d",
+            "text": "Antes de usarla en cada turno",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "El equipo portátil con cable y clavija se revisa visualmente antes de usarlo en cualquier turno. [1910.334(a)(2)(ii)]",
+          "incorrect": "El equipo portátil con cable y clavija se revisa visualmente antes de usarlo en cualquier turno. [1910.334(a)(2)(ii)]"
+        }
+      },
+      {
+        "id": "elec-04",
+        "type": "mcq",
+        "prompt": "¿Quién puede trabajar en o cerca de partes energizadas expuestas?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Solo una persona calificada con capacitación para ese trabajo",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Cualquier operador de la línea"
+          },
+          {
+            "id": "c",
+            "text": "Cualquiera que ya haya visto cómo se hace"
+          },
+          {
+            "id": "d",
+            "text": "Cualquiera con guantes"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Solo las personas calificadas, capacitadas en las técnicas y las distancias, trabajan en o cerca de partes energizadas expuestas. [1910.332, 1910.333(c)(2)]",
+          "incorrect": "Solo las personas calificadas, capacitadas en las técnicas y las distancias, trabajan en o cerca de partes energizadas expuestas. [1910.332, 1910.333(c)(2)]"
+        }
+      },
+      {
+        "id": "elec-07",
+        "type": "mcq",
+        "prompt": "¿Cuánto espacio de trabajo se debe mantener libre frente a un tablero eléctrico?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Por lo menos 1 pie"
+          },
+          {
+            "id": "b",
+            "text": "Por lo menos 3 pies de fondo y 30 pulgadas de ancho",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Por lo menos 10 pies"
+          },
+          {
+            "id": "d",
+            "text": "Nada si la puerta está cerrada"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Mantén libres por lo menos 3 pies de fondo y 30 pulgadas de ancho, sin guardar nada. [1910.303(g)(1)]",
+          "incorrect": "Mantén libres por lo menos 3 pies de fondo y 30 pulgadas de ancho, sin guardar nada. [1910.303(g)(1)]"
+        }
+      },
+      {
+        "id": "elec-10",
+        "type": "mcq",
+        "prompt": "¿Qué escalera debes usar cerca de partes eléctricas expuestas?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "De aluminio"
+          },
+          {
+            "id": "b",
+            "text": "Cualquier escalera de metal"
+          },
+          {
+            "id": "c",
+            "text": "De fibra de vidrio con largueros no conductores",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "La que esté más cerca"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Las escaleras portátiles que se usan cerca de partes energizadas expuestas necesitan largueros no conductores. [1910.333(c)(7)]",
+          "incorrect": "Las escaleras portátiles que se usan cerca de partes energizadas expuestas necesitan largueros no conductores. [1910.333(c)(7)]"
+        }
+      },
+      {
+        "id": "elec-02",
+        "type": "mcq",
+        "prompt": "Encuentras una extensión con cinta sobre una cortada del forro. ¿Qué haces?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Usarla con cuidado"
+          },
+          {
+            "id": "b",
+            "text": "Usarla solo en áreas secas"
+          },
+          {
+            "id": "c",
+            "text": "Ponerle más cinta"
+          },
+          {
+            "id": "d",
+            "text": "Ponerle tarjeta, sacarla de servicio y reportarlo",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Los cables defectuosos o dañados se sacan de servicio hasta que se reparen y se prueben. [1910.334(a)(2)(ii)]",
+          "incorrect": "Los cables defectuosos o dañados se sacan de servicio hasta que se reparen y se prueben. [1910.334(a)(2)(ii)]"
+        }
+      },
+      {
+        "id": "ppe-01",
+        "type": "mcq",
+        "prompt": "En la jerarquía de controles, ¿qué va primero?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Eliminar el peligro",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Controles administrativos"
+          },
+          {
+            "id": "c",
+            "text": "EPP"
+          },
+          {
+            "id": "d",
+            "text": "Letreros de advertencia"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Primero elimina el peligro. El EPP es la última línea de defensa.",
+          "incorrect": "Primero elimina el peligro. El EPP es la última línea de defensa."
+        }
+      },
+      {
+        "id": "ppe-04",
+        "type": "mcq",
+        "prompt": "¿Qué debe hacer el empleador antes de elegir el EPP?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Comprar la opción más barata"
+          },
+          {
+            "id": "b",
+            "text": "Evaluar los peligros del lugar de trabajo y certificarlo por escrito",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Dejar que cada trabajador decida"
+          },
+          {
+            "id": "d",
+            "text": "Esperar a que haya una lesión"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "El empleador evalúa los peligros, elige el EPP y certifica la evaluación por escrito. [1910.132(d)]",
+          "incorrect": "El empleador evalúa los peligros, elige el EPP y certifica la evaluación por escrito. [1910.132(d)]"
+        }
+      },
+      {
+        "id": "ppe-08",
+        "type": "mcq",
+        "prompt": "¿Qué haces antes de cada uso de un respirador de ajuste hermético?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Nada"
+          },
+          {
+            "id": "b",
+            "text": "Un examen médico"
+          },
+          {
+            "id": "c",
+            "text": "Una verificación del sello",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Una prueba de ajuste completa"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Haz una verificación del sello cada vez que te lo pongas. [1910.134(g)(1)(iii)]",
+          "incorrect": "Haz una verificación del sello cada vez que te lo pongas. [1910.134(g)(1)(iii)]"
+        }
+      },
+      {
+        "id": "ppe-10",
+        "type": "mcq",
+        "prompt": "¿Qué temas debe cubrir la capacitación sobre EPP?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Solo dónde recogerlo"
+          },
+          {
+            "id": "b",
+            "text": "Solo cómo tirarlo"
+          },
+          {
+            "id": "c",
+            "text": "Solo su precio"
+          },
+          {
+            "id": "d",
+            "text": "Cuándo se necesita y qué EPP, cómo usarlo y ajustarlo, sus límites y su cuidado",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "La capacitación cubre cuándo, qué, cómo ponérselo, quitárselo, ajustarlo y usarlo, sus límites, y su cuidado y vida útil. [1910.132(f)(1)]",
+          "incorrect": "La capacitación cubre cuándo, qué, cómo ponérselo, quitárselo, ajustarlo y usarlo, sus límites, y su cuidado y vida útil. [1910.132(f)(1)]"
+        }
+      },
+      {
+        "id": "ppe-02",
+        "type": "mcq",
+        "prompt": "¿Cuál de estos es un control de ingeniería?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Una guarda en la máquina",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Tapones auditivos"
+          },
+          {
+            "id": "c",
+            "text": "Rotación de puestos"
+          },
+          {
+            "id": "d",
+            "text": "Lentes de seguridad"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Las guardas, la ventilación y las barreras son controles de ingeniería. Funcionan sin depender del trabajador.",
+          "incorrect": "Las guardas, la ventilación y las barreras son controles de ingeniería. Funcionan sin depender del trabajador."
+        }
+      },
+      {
+        "id": "hcs-01",
+        "type": "mcq",
+        "prompt": "¿Cuál de estos es uno de los elementos obligatorios en la etiqueta de un químico que se embarca?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "El precio"
+          },
+          {
+            "id": "b",
+            "text": "Una palabra de advertencia",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "El nombre del gerente de planta"
+          },
+          {
+            "id": "d",
+            "text": "El vencimiento de la garantía"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Las etiquetas de embarque incluyen identificador del producto, palabra de advertencia, indicaciones de peligro, consejos de prudencia, pictogramas y datos del proveedor. [1910.1200(f)(1)]",
+          "incorrect": "Las etiquetas de embarque incluyen identificador del producto, palabra de advertencia, indicaciones de peligro, consejos de prudencia, pictogramas y datos del proveedor. [1910.1200(f)(1)]"
+        }
+      },
+      {
+        "id": "hcs-06",
+        "type": "mcq",
+        "prompt": "¿Cuántas secciones tiene una hoja de datos de seguridad?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "4"
+          },
+          {
+            "id": "b",
+            "text": "12"
+          },
+          {
+            "id": "c",
+            "text": "16",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "8"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Las HDS siguen un formato fijo de 16 secciones. [1910.1200(g)(2)]",
+          "incorrect": "Las HDS siguen un formato fijo de 16 secciones. [1910.1200(g)(2)]"
+        }
+      },
+      {
+        "id": "hcs-09",
+        "type": "mcq",
+        "prompt": "¿Cuándo debe capacitarte tu empleador sobre los químicos peligrosos de tu área de trabajo?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Solo después de un incidente"
+          },
+          {
+            "id": "b",
+            "text": "Dentro del primer año"
+          },
+          {
+            "id": "c",
+            "text": "Solo si lo pides"
+          },
+          {
+            "id": "d",
+            "text": "En tu asignación inicial y cuando se introduce un peligro nuevo",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "La capacitación se da en la asignación inicial y cada vez que se introduce un peligro químico nuevo. [1910.1200(h)(1)]",
+          "incorrect": "La capacitación se da en la asignación inicial y cada vez que se introduce un peligro químico nuevo. [1910.1200(h)(1)]"
+        }
+      },
+      {
+        "id": "hcs-12",
+        "type": "mcq",
+        "prompt": "¿Qué cambio incluyó la actualización de 2024 de OSHA a la norma de Comunicación de Peligros?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Reglas de etiquetado para recipientes muy pequeños",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Terminó con la capacitación de los trabajadores"
+          },
+          {
+            "id": "c",
+            "text": "Eliminó las hojas de datos de seguridad"
+          },
+          {
+            "id": "d",
+            "text": "Eliminó las etiquetas por completo"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "La actualización de 2024 agregó reglas para recipientes pequeños y para recipientes liberados para embarque, entre otras.",
+          "incorrect": "La actualización de 2024 agregó reglas para recipientes pequeños y para recipientes liberados para embarque, entre otras."
+        }
+      },
+      {
+        "id": "hcs-02",
+        "type": "mcq",
+        "prompt": "¿Qué significa la palabra de advertencia Atención comparada con Peligro?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Es más grave"
+          },
+          {
+            "id": "b",
+            "text": "Es menos grave",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Es lo mismo"
+          },
+          {
+            "id": "d",
+            "text": "Quiere decir que el químico es seguro"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Peligro es para los peligros más graves; Atención es para los menos graves.",
+          "incorrect": "Peligro es para los peligros más graves; Atención es para los menos graves."
+        }
+      },
+      {
+        "id": "loto-01",
+        "type": "mcq",
+        "prompt": "El pistón de una prensa hidráulica queda levantado cuando la prensa se apaga y se bloquea. ¿Qué más tiene que pasar antes de que alguien meta la mano debajo?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Nada; la energía está bloqueada"
+          },
+          {
+            "id": "b",
+            "text": "Ponerle una tarjeta al pistón"
+          },
+          {
+            "id": "c",
+            "text": "Bajar el pistón o bloquearlo para que no pueda caer",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Apagar las luces de trabajo"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Un pistón levantado es energía de gravedad almacenada. Bájalo o bloquéalo antes de que alguien meta la mano debajo. [29 CFR 1910.147(d)(5)(i)]",
+          "incorrect": "Un pistón levantado es energía de gravedad almacenada. Bájalo o bloquéalo antes de que alguien meta la mano debajo. [29 CFR 1910.147(d)(5)(i)]"
+        }
+      },
+      {
+        "id": "loto-04",
+        "type": "mcq",
+        "prompt": "¿Qué paso sigue justo después de poner candados y tarjetas?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Apagar la máquina"
+          },
+          {
+            "id": "b",
+            "text": "Verificar probando los controles de arranque"
+          },
+          {
+            "id": "c",
+            "text": "Avisar a los trabajadores afectados"
+          },
+          {
+            "id": "d",
+            "text": "Liberar o bloquear la energía almacenada",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Después de poner candados y tarjetas, se libera o bloquea la energía almacenada, y luego se verifica el aislamiento. [29 CFR 1910.147(d)(4)-(d)(6)]",
+          "incorrect": "Después de poner candados y tarjetas, se libera o bloquea la energía almacenada, y luego se verifica el aislamiento. [29 CFR 1910.147(d)(4)-(d)(6)]"
+        }
+      },
+      {
+        "id": "loto-07",
+        "type": "mcq",
+        "prompt": "Operas la encartonadora. Mantenimiento la bloquea para cambiar una banda. ¿Cuál es tu papel?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Trabajador afectado",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Otro trabajador"
+          },
+          {
+            "id": "c",
+            "text": "Supervisor de entrada"
+          },
+          {
+            "id": "d",
+            "text": "Trabajador autorizado"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "El operador de la máquina que recibe servicio es un trabajador afectado: recibe aviso y no toca nada. [29 CFR 1910.147(b)]",
+          "incorrect": "El operador de la máquina que recibe servicio es un trabajador afectado: recibe aviso y no toca nada. [29 CFR 1910.147(b)]"
+        }
+      },
+      {
+        "id": "guard-01",
+        "type": "mcq",
+        "prompt": "¿Cuál es un ejemplo de punto de operación?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "El cable de alimentación de un motor"
+          },
+          {
+            "id": "b",
+            "text": "El área del dado de una prensa troqueladora",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "La pintura de la máquina"
+          },
+          {
+            "id": "d",
+            "text": "El letrero de encendido y apagado"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "El punto de operación es donde se hace el trabajo sobre el material. [1910.212(a)(3)]",
+          "incorrect": "El punto de operación es donde se hace el trabajo sobre el material. [1910.212(a)(3)]"
+        }
+      },
+      {
+        "id": "guard-04",
+        "type": "mcq",
+        "prompt": "¿Qué hace diferente a una guarda fija de una guarda con interlock?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Es opcional"
+          },
+          {
+            "id": "b",
+            "text": "Es de vidrio"
+          },
+          {
+            "id": "c",
+            "text": "Está atornillada y se necesita una herramienta para quitarla",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Detiene la máquina cuando se abre"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Las guardas fijas son parte permanente de la máquina; las guardas con interlock detienen la máquina cuando se abren.",
+          "incorrect": "Las guardas fijas son parte permanente de la máquina; las guardas con interlock detienen la máquina cuando se abren."
+        }
+      },
+      {
+        "id": "guard-07",
+        "type": "mcq",
+        "prompt": "Un compañero le pone un cincho al interlock de una guarda para acelerar la línea. ¿Qué debes hacer?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Hacer lo mismo"
+          },
+          {
+            "id": "b",
+            "text": "Ignorarlo"
+          },
+          {
+            "id": "c",
+            "text": "Quitar la guarda por completo"
+          },
+          {
+            "id": "d",
+            "text": "Reportarlo para que se arregle, y no usar la máquina con la guarda anulada",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Nunca anules una guarda. Repórtalo para que el problema se arregle bien.",
+          "incorrect": "Nunca anules una guarda. Repórtalo para que el problema se arregle bien."
+        }
+      },
+      {
+        "id": "pit-01",
+        "type": "mcq",
+        "prompt": "¿Por qué la parte de atrás de un montacargas se abre cuando da la vuelta?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Da la vuelta con las ruedas traseras",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Las uñas pesan mucho"
+          },
+          {
+            "id": "c",
+            "text": "Las llantas están suaves"
+          },
+          {
+            "id": "d",
+            "text": "Lo manejan muy despacio"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Los montacargas dan la vuelta con la parte de atrás, así que el contrapeso se abre en los giros.",
+          "incorrect": "Los montacargas dan la vuelta con la parte de atrás, así que el contrapeso se abre en los giros."
+        }
+      },
+      {
+        "id": "pit-05",
+        "type": "mcq",
+        "prompt": "¿Cada cuándo se debe revisar un montacargas antes de usarse?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Cada semana"
+          },
+          {
+            "id": "b",
+            "text": "Por lo menos una vez al día, y después de cada turno si se usa las 24 horas",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Cada mes"
+          },
+          {
+            "id": "d",
+            "text": "Solo cuando se descompone"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Los montacargas se revisan antes de ponerse en servicio, por lo menos una vez al día. [1910.178(q)(7)]",
+          "incorrect": "Los montacargas se revisan antes de ponerse en servicio, por lo menos una vez al día. [1910.178(q)(7)]"
+        }
+      },
+      {
+        "id": "pit-09",
+        "type": "mcq",
+        "prompt": "¿Quién puede operar un montacargas en el trabajo?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Cualquiera con licencia de manejo"
+          },
+          {
+            "id": "b",
+            "text": "Cualquiera que vio un video"
+          },
+          {
+            "id": "c",
+            "text": "Solo los trabajadores capacitados y evaluados en ese montacargas en ese lugar de trabajo",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Cualquier supervisor"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Los operadores tienen que terminar la capacitación y una evaluación antes de operar. [1910.178(l)]",
+          "incorrect": "Los operadores tienen que terminar la capacitación y una evaluación antes de operar. [1910.178(l)]"
+        }
+      },
+      {
+        "id": "mh-01",
+        "type": "mcq",
+        "prompt": "Los materiales almacenados en niveles deben estar:",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Almacenados solo en el piso"
+          },
+          {
+            "id": "b",
+            "text": "Estibados tan alto como lo permita el techo"
+          },
+          {
+            "id": "c",
+            "text": "Sueltos para que sea fácil agarrarlos"
+          },
+          {
+            "id": "d",
+            "text": "Estibados, bloqueados o entrelazados y con altura limitada para que estén estables",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "El almacenamiento en niveles se estiba, se bloquea o se entrelaza y se limita en altura. [1910.176(b)]",
+          "incorrect": "El almacenamiento en niveles se estiba, se bloquea o se entrelaza y se limita en altura. [1910.176(b)]"
+        }
+      },
+      {
+        "id": "mh-04",
+        "type": "mcq",
+        "prompt": "¿Dónde averiguas cuánto aguanta un nivel del rack?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "En la placa de capacidad de carga publicada",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "No hay límite"
+          },
+          {
+            "id": "c",
+            "text": "Preguntándole al montacarguista"
+          },
+          {
+            "id": "d",
+            "text": "Adivinando por el tamaño de la viga"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Los racks tienen una capacidad de carga publicada. Nunca la pases.",
+          "incorrect": "Los racks tienen una capacidad de carga publicada. Nunca la pases."
+        }
+      },
+      {
+        "id": "mh-07",
+        "type": "mcq",
+        "prompt": "Un transportador se atasca. ¿Cuál es la forma correcta de quitar el atasco?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Meter la mano mientras funciona"
+          },
+          {
+            "id": "b",
+            "text": "Detenerlo y bloquearlo primero",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Subirse a la banda"
+          },
+          {
+            "id": "d",
+            "text": "Patear los rodillos"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Detén el transportador y bloquéalo antes de quitar un atasco.",
+          "incorrect": "Detén el transportador y bloquéalo antes de quitar un atasco."
+        }
+      },
+      {
+        "id": "ergo-01",
+        "type": "mcq",
+        "prompt": "¿Qué es un TME?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Una guarda de máquina"
+          },
+          {
+            "id": "b",
+            "text": "Un tipo de químico"
+          },
+          {
+            "id": "c",
+            "text": "Una lesión en los músculos, los tendones, los nervios o las articulaciones",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Una hoja de datos de seguridad"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Los trastornos musculoesqueléticos afectan los músculos, los tendones, los nervios y las articulaciones.",
+          "incorrect": "Los trastornos musculoesqueléticos afectan los músculos, los tendones, los nervios y las articulaciones."
+        }
+      },
+      {
+        "id": "ergo-05",
+        "type": "mcq",
+        "prompt": "¿Más o menos a qué altura se debe hacer la mayor parte del trabajo de pie con las manos?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Arriba de la cabeza"
+          },
+          {
+            "id": "b",
+            "text": "A la altura de la rodilla"
+          },
+          {
+            "id": "c",
+            "text": "A la altura de los ojos"
+          },
+          {
+            "id": "d",
+            "text": "A la altura del codo",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Cerca de la altura del codo mantiene al cuerpo en su posición más fuerte.",
+          "incorrect": "Cerca de la altura del codo mantiene al cuerpo en su posición más fuerte."
+        }
+      },
+      {
+        "id": "hazmat-01",
+        "type": "mcq",
+        "prompt": "¿Qué dos elementos le agrega el pentágono de explosión de polvo al triángulo del fuego?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Dispersión y confinamiento",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Agua y viento"
+          },
+          {
+            "id": "c",
+            "text": "Luz y ruido"
+          },
+          {
+            "id": "d",
+            "text": "Tiempo y presión"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Combustible, oxígeno, ignición, dispersión y confinamiento.",
+          "incorrect": "Combustible, oxígeno, ignición, dispersión y confinamiento."
+        }
+      },
+      {
+        "id": "hazmat-05",
+        "type": "mcq",
+        "prompt": "¿Qué es lo que realmente se quema cuando un líquido inflamable se prende?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "El recipiente"
+          },
+          {
+            "id": "b",
+            "text": "El vapor",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Solo el líquido"
+          },
+          {
+            "id": "d",
+            "text": "La etiqueta"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Los líquidos inflamables sueltan vapor, y el vapor es lo que se quema.",
+          "incorrect": "Los líquidos inflamables sueltan vapor, y el vapor es lo que se quema."
+        }
+      },
+      {
+        "id": "prcs-01",
+        "type": "mcq",
+        "prompt": "¿Qué tres cosas hacen que un espacio sea un espacio confinado?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Cerrado con llave, con letrero y chico"
+          },
+          {
+            "id": "b",
+            "text": "Oscuro, frío y húmedo"
+          },
+          {
+            "id": "c",
+            "text": "Cabes para entrar y trabajar, entrada y salida limitadas, no está diseñado para ocuparse todo el tiempo",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Interior, subterráneo y viejo"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Las tres se tienen que cumplir. [1910.146(b)]",
+          "incorrect": "Las tres se tienen que cumplir. [1910.146(b)]"
+        }
+      },
+      {
+        "id": "prcs-05",
+        "type": "mcq",
+        "prompt": "¿Cuál es el rango aceptable de oxígeno para entrar?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Cualquier cantidad"
+          },
+          {
+            "id": "b",
+            "text": "De 10% a 15%"
+          },
+          {
+            "id": "c",
+            "text": "De 25% a 30%"
+          },
+          {
+            "id": "d",
+            "text": "De 19.5% a 23.5%",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Menos de 19.5% o más de 23.5% es una atmósfera peligrosa. [1910.146(b)]",
+          "incorrect": "Menos de 19.5% o más de 23.5% es una atmósfera peligrosa. [1910.146(b)]"
+        }
+      },
+      {
+        "id": "prog-01",
+        "type": "mcq",
+        "prompt": "¿Cuál de estas es una pieza principal de un programa de seguridad?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "La participación de los trabajadores",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Una carpeta más gruesa"
+          },
+          {
+            "id": "c",
+            "text": "Menos inspecciones"
+          },
+          {
+            "id": "d",
+            "text": "Mantener los reportes en secreto"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Las prácticas recomendadas de OSHA incluyen el liderazgo, la participación, encontrar y corregir peligros, la capacitación y la evaluación.",
+          "incorrect": "Las prácticas recomendadas de OSHA incluyen el liderazgo, la participación, encontrar y corregir peligros, la capacitación y la evaluación."
+        }
+      },
+      {
+        "id": "prog-05",
+        "type": "mcq",
+        "prompt": "¿Qué es un casi accidente?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Una lesión registrable"
+          },
+          {
+            "id": "b",
+            "text": "Un evento que pudo lastimar a alguien pero no lo hizo",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Una entrega tarde"
+          },
+          {
+            "id": "d",
+            "text": "Una capacitación que se faltó"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Los casi accidentes señalan los peligros antes de que alguien salga lastimado.",
+          "incorrect": "Los casi accidentes señalan los peligros antes de que alguien salga lastimado."
+        }
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Examen final",
+      "lessons": [
+        {
+          "type": "quiz",
+          "title": "Forge Manufactura · Examen final",
+          "minutes": 45,
+          "tags": ["GI"],
+          "xp": 200
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,936 @@
+{
+  "format": 1,
+  "pack": "forge-manufacturing",
+  "version": "0.1.0",
+  "category": "general-industry",
+  "assetPrefix": "forge-mfg-l11-",
+  "title": "Forge Manufactura · Lección 11: Ergonomía",
+  "description": "Lección 11 de Forge Manufactura: los trastornos musculoesqueléticos y los cinco factores de riesgo (fuerza, repetición, posturas forzadas, vibración y presión por contacto), cómo acomodar una estación de trabajo, cambiar el trabajo en lugar de a la persona, reportar los primeros síntomas, y la Cláusula de Obligación General.",
+  "summary": "Conoce los cinco factores de riesgo, adapta el trabajo a tu cuerpo, y reporta los primeros síntomas mientras son fáciles de corregir.",
+  "tags": ["forge-manufacturing", "GI.ERGO", "osh-act-5a1", "29-cfr-1904-35"],
+  "cover": "cover",
+  "voice": {
+    "provider": "elevenlabs",
+    "id": "7DjUUzW7cLU7MpcphGek",
+    "name": "Coach Ray es-MX (Kadavi)",
+    "model": "eleven_v4",
+    "language": "es"
+  },
+  "review": {
+    "status": "draft",
+    "reviewer": "",
+    "credential": "",
+    "reviewedOn": "",
+    "notes": "Mexican Spanish AI draft by Claude; needs native safety professional review and back-translation of warnings, steps and answers."
+  },
+  "pictures": {
+    "cover": {
+      "file": "cover.jpg"
+    },
+    "hook_wrist": {
+      "file": "hook_wrist.jpg"
+    },
+    "station_scan": {
+      "file": "station_scan.jpg"
+    },
+    "force": {
+      "file": "force.jpg"
+    },
+    "repetition": {
+      "file": "repetition.jpg"
+    },
+    "posture": {
+      "file": "posture.jpg"
+    },
+    "vibration": {
+      "file": "vibration.jpg"
+    },
+    "contact_stress": {
+      "file": "contact_stress.jpg"
+    },
+    "good_station": {
+      "file": "good_station.jpg"
+    },
+    "right_tool": {
+      "file": "right_tool.jpg"
+    },
+    "stretch": {
+      "file": "stretch.jpg"
+    },
+    "report_early": {
+      "file": "report_early.jpg"
+    },
+    "lift_table": {
+      "file": "lift_table.jpg"
+    }
+  },
+  "videos": {},
+  "decks": {
+    "a": [
+      {
+        "id": "a1",
+        "title": "Nada más un hormigueo",
+        "layout": "title",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "a1-t",
+            "text": "Los esfuerzos pequeños, todos los días, se acumulan."
+          }
+        ],
+        "narration": {
+          "script": "Línea de ensamble, hace años. Una trabajadora atornillaba los mismos tornillos chiquitos todo el día con un desarmador tipo pistola, con la muñeca doblada, miles de veces por turno. Empezó como un hormigueo en los dedos en las noches. Pensó que era parte del trabajo y no dijo nada. Ocho meses después no podía sostener una taza de café, y necesitó cirugía en las dos manos. La solución en su estación resultó ser otra herramienta y una mesa más alta. Esta lección trata de las lesiones que te agarran desprevenido.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "background": {
+          "kind": "picture",
+          "assetRef": "picture:hook_wrist",
+          "dim": true
+        },
+        "notes": "La historia de Coach Ray es ficticia. Pregunta: ¿qué trabajos de aquí son los más repetitivos, y a quién le dices cuando algo te empieza a doler?"
+      },
+      {
+        "id": "a2",
+        "title": "Qué es un TME",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "a2-p",
+            "assetRef": "picture:repetition",
+            "alt": "Una trabajadora de una línea de empaque haciendo movimientos rápidos y repetidos con las manos en un transportador."
+          },
+          {
+            "type": "bullets",
+            "id": "a2-b",
+            "items": [
+              "Músculos, tendones, nervios, articulaciones.",
+              "Espalda, muñecas, hombros, cuello.",
+              "Se acumulan con el tiempo.",
+              "Si se detectan a tiempo, muchas veces son fáciles de corregir."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Los trastornos musculoesqueléticos, o TME, son lesiones en los músculos, los tendones, los nervios y las articulaciones. Piensa en una lesión de espalda, el túnel carpiano, la tendinitis, y los hombros adoloridos. Por lo general no vienen de un solo evento grande. Se acumulan por el mismo esfuerzo, una y otra vez, hasta que algo cede. Eso también es una buena noticia: si los detectas a tiempo, muchas veces son fáciles de corregir.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "a3",
+        "title": "Los cinco factores de riesgo",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "a3-p",
+            "assetRef": "picture:posture",
+            "alt": "Un trabajador agachado, con el cuello hacia abajo y los brazos estirados, alcanzando un contenedor bajo."
+          },
+          {
+            "type": "bullets",
+            "id": "a3-b",
+            "items": [
+              "Fuerza",
+              "Repetición",
+              "Posturas forzadas",
+              "Vibración",
+              "Presión por contacto"
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Cinco cosas causan estas lesiones. Fuerza: empujar, jalar, apretar o levantar con mucho esfuerzo. Repetición: el mismo movimiento una y otra vez. Posturas forzadas: agacharte, estirarte, torcerte, con los brazos arriba de la cabeza. La vibración de las herramientas eléctricas. Y la presión por contacto: una orilla dura que se te encaja en la mano o en el brazo. Entre más de estas tenga un trabajo, y entre más tiempo lo hagas, más alto es el riesgo.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "a4",
+        "title": "Sigue: revisa la estación de trabajo",
+        "layout": "title",
+        "transition": "zoom",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "a4-t",
+            "text": "¿Qué cambiarías?"
+          }
+        ],
+        "narration": {
+          "script": "Aquí tienes una estación de ensamble en la planta de demostración. Toca cada cosa que veas. Marca lo que es duro para el cuerpo, y deja lo que está bien.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      }
+    ],
+    "b": [
+      {
+        "id": "b1",
+        "title": "Fuerza",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b1-p",
+            "assetRef": "picture:force",
+            "alt": "Un trabajador recargando todo su cuerpo para empujar un carrito pesado con ruedas chicas y duras."
+          },
+          {
+            "type": "bullets",
+            "id": "b1-b",
+            "items": [
+              "Empuja, no jales, y arregla las ruedas malas.",
+              "Usa balanceadores y asistencias mecánicas.",
+              "Mantén las herramientas afiladas.",
+              "Agarre de mano completa, no de pinza."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Cada vez que empujas un carrito pesado, aprietas una herramienta con fuerza, o agarras una pieza chiquita con la punta de los dedos, tus músculos y tendones cargan con el esfuerzo. Reduce la fuerza: arregla las ruedas malas de los carritos, usa asistencias mecánicas y balanceadores, mantén las herramientas afiladas y en buen estado, y usa un agarre de mano completa en lugar de un agarre de pinza.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b2",
+        "title": "Posturas forzadas",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b2-p",
+            "assetRef": "picture:good_station",
+            "alt": "Un trabajador en una mesa ajustable a la altura del codo, con contenedores inclinados a su alcance."
+          },
+          {
+            "type": "bullets",
+            "id": "b2-b",
+            "items": [
+              "Trabaja más o menos a la altura del codo.",
+              "Las piezas a tu alcance.",
+              "Inclina los contenedores hacia ti.",
+              "Evita trabajar arriba de la cabeza y torcerte."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Tu cuerpo tiene más fuerza cerca de ti y a la altura del codo. Cada vez que te agachas, te estiras, te tuerces, o trabajas con las manos arriba de los hombros, pierdes fuerza y aumenta el esfuerzo. Pon el trabajo a la altura del codo, acerca las piezas a tu alcance, e inclina los contenedores hacia ti.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b3",
+        "title": "Repetición",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b3-p",
+            "assetRef": "picture:stretch",
+            "alt": "Tres trabajadores tomando una pausa corta para estirarse junto a su línea."
+          },
+          {
+            "type": "bullets",
+            "id": "b3-b",
+            "items": [
+              "Rota entre tareas diferentes.",
+              "Toma tus pausas cortas.",
+              "Deja que los dispositivos y las herramientas hagan el trabajo."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Hacer el mismo movimiento cientos o miles de veces por turno no les da tiempo a los tendones de recuperarse. Donde puedas, rota entre trabajos que usen músculos diferentes, toma tus pausas cortas, y usa la otra mano o una herramienta para repartir el esfuerzo. Los dispositivos de sujeción y la automatización pueden encargarse de lo peor.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b4",
+        "title": "Vibración",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b4-p",
+            "assetRef": "picture:vibration",
+            "alt": "Manos con guantes sosteniendo una llave de impacto neumática sobre un tornillo grande."
+          },
+          {
+            "type": "bullets",
+            "id": "b4-b",
+            "items": [
+              "Herramientas de baja vibración, bien mantenidas.",
+              "Agarre más suave, deja que la herramienta trabaje.",
+              "Mantén las manos calientes.",
+              "Reparte el tiempo con la herramienta."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Los esmeriles, las llaves de impacto, las lijadoras y los martillos cinceladores sacuden tus manos y tus brazos. Con los años, eso puede dañar los nervios y los vasos sanguíneos de los dedos. Usa herramientas de baja vibración, mantenlas en buen estado, deja que la herramienta haga el trabajo con un agarre más suave, mantén las manos calientes, y toma descansos de la herramienta.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b5",
+        "title": "Presión por contacto",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b5-p",
+            "assetRef": "picture:contact_stress",
+            "alt": "Un antebrazo descubierto recargado en la orilla filosa de una mesa de metal, dejando una marca roja."
+          },
+          {
+            "type": "bullets",
+            "id": "b5-b",
+            "items": [
+              "Acolcha o redondea las orillas duras.",
+              "Mangos acolchados y más largos.",
+              "Nunca uses tu mano como martillo."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Una orilla dura y filosa que se encaja en tu muñeca, tu antebrazo o tu palma aprieta los nervios y los tendones que están debajo. Lo mismo pasa cuando usas tu mano como martillo. Acolcha o redondea las orillas, usa herramientas con mangos más largos y acolchados, y nunca golpees con la palma.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b6",
+        "title": "Cambia el trabajo, no a la persona",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b6-p",
+            "assetRef": "picture:right_tool",
+            "alt": "Un trabajador usando un desarmador tipo pistola en un panel vertical con la muñeca derecha, con un desarmador recto sobre la mesa."
+          },
+          {
+            "type": "bullets",
+            "id": "b6-b",
+            "items": [
+              "Mesas ajustables y mesas elevadoras.",
+              "Los balanceadores cargan el peso de la herramienta.",
+              "Usa la forma de herramienta que va con el trabajo.",
+              "Comparte tus ideas."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Las mejores soluciones cambian el trabajo mismo. Mesas ajustables, mesas elevadoras que suben el trabajo, balanceadores que cargan el peso de la herramienta, y la forma correcta de herramienta para el trabajo. Un desarmador recto mantiene tu muñeca derecha en una mesa plana, y uno tipo pistola la mantiene derecha en una pared. Habla y comparte tus ideas. Tú conoces tu trabajo mejor que nadie.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      }
+    ],
+    "c": [
+      {
+        "id": "c1",
+        "title": "Reporta a tiempo",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c1-p",
+            "assetRef": "picture:report_early",
+            "alt": "Un trabajador señalando su muñeca mientras un supervisor lo escucha y toma notas."
+          },
+          {
+            "type": "bullets",
+            "id": "c1-b",
+            "items": [
+              "Hormigueo, adormecimiento, dolor, debilidad.",
+              "Reporta a tiempo, mientras es fácil de corregir.",
+              "Tienes derecho a reportar.",
+              "Nada de represalias por reportar."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "c1-c",
+            "tone": "rule",
+            "text": "29 CFR 1904.35."
+          }
+        ],
+        "narration": {
+          "script": "Hormigueo, adormecimiento, un dolor que no se quita con una noche de descanso, rigidez, o debilidad al agarrar. Esas son señales de alerta temprana. Repórtalas de inmediato, mientras todavía son fáciles de corregir. Tienes derecho a reportar una lesión o enfermedad relacionada con el trabajo, y tu empleador no te puede castigar por eso.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "c2",
+        "title": "Acerca el trabajo a ti",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c2-p",
+            "assetRef": "picture:lift_table",
+            "alt": "Una mesa elevadora de tijera subiendo cajas a la altura de la cintura junto a una mesa de trabajo."
+          },
+          {
+            "type": "bullets",
+            "id": "c2-b",
+            "items": [
+              "Mesas elevadoras e inclinadores.",
+              "Mesas giratorias y soportes ajustables.",
+              "¿Te agachas o te estiras todo el día? Pregunta."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Las mesas elevadoras, los inclinadores, las mesas giratorias y los soportes ajustables suben la carga a la altura de la cintura para que no te agaches hasta el piso ni te estires arriba de la cabeza. Si te agachas o te estiras todo el día, pregunta si hay algo que pueda acercarte el trabajo.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "c3",
+        "title": "No hay una norma de ergonomía de OSHA, y eso no es pretexto",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c3-p",
+            "assetRef": "picture:force",
+            "alt": "Un trabajador haciendo mucho esfuerzo para empujar un carrito pesado."
+          },
+          {
+            "type": "bullets",
+            "id": "c3-b",
+            "items": [
+              "No hay una norma específica de ergonomía.",
+              "La Cláusula de Obligación General sí aplica.",
+              "Corrige primero los peores trabajos.",
+              "Los trabajadores ayudan a encontrar los problemas."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "c3-c",
+            "tone": "rule",
+            "text": "Ley OSH, Sección 5(a)(1)."
+          }
+        ],
+        "narration": {
+          "script": "OSHA no tiene una norma específica de ergonomía. Pero la Cláusula de Obligación General dice que los empleadores deben mantener el lugar de trabajo libre de peligros conocidos que pueden causar daños graves, y eso incluye los peligros ergonómicos. Las buenas plantas buscan estos riesgos, corrigen primero los peores trabajos, y les preguntan a los trabajadores qué les duele.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "c4",
+        "title": "De vuelta al hormigueo",
+        "layout": "title",
+        "transition": "zoom",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "c4-t",
+            "text": "Adapta el trabajo a la persona. Reporta a tiempo."
+          }
+        ],
+        "narration": {
+          "script": "Ese hormigueo era su cuerpo avisándole algo ocho meses antes de la cirugía. Una mesa más alta y otra herramienta corrigieron el trabajo. Conoce los cinco factores de riesgo, acomoda tu estación, y reporta a tiempo. Ahora intenta dos decisiones en la planta.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      }
+    ]
+  },
+  "games": {
+    "hunt": {
+      "title": "Lección 11: revisa la estación de trabajo",
+      "config": {
+        "kind": "inspect_hotspots",
+        "title": "Toca cada cosa que veas. Marca lo que es duro para el cuerpo, y deja lo que está bien.",
+        "imageUrl": "picture:station_scan",
+        "imageAlt": "Una estación de ensamble donde un trabajador se encorva sobre una mesa baja debajo de un contenedor de piezas alto, junto a un tapete antifatiga, un balanceador de herramienta y una mesa ajustable.",
+        "removeLabel": "Márcalo",
+        "proceedLabel": "Está bien",
+        "passMark": 80,
+        "spots": [
+          {
+            "id": "overhead",
+            "label": "Contenedores en el estante de arriba",
+            "x": 24,
+            "y": 6,
+            "defect": true,
+            "finding": "Las piezas están arriba de la altura de los hombros, así que cada vez que agarra una tiene que estirarse arriba de la cabeza. Pon las piezas enfrente del trabajador, más o menos a la altura del codo, inclinadas hacia él."
+          },
+          {
+            "id": "hunch",
+            "label": "Espalda del trabajador",
+            "x": 50,
+            "y": 25,
+            "defect": true,
+            "finding": "La mesa está muy baja para este trabajador, así que se inclina y se encorva sobre ella todo el turno. Sube el trabajo más o menos a la altura del codo."
+          },
+          {
+            "id": "low_bins",
+            "label": "Contenedores debajo de la mesa",
+            "x": 26,
+            "y": 74,
+            "defect": true,
+            "finding": "Las piezas que más se usan están cerca del piso, así que cada vez que agarra una tiene que agacharse. Mantén las piezas que más usas en la zona de fácil alcance."
+          },
+          {
+            "id": "mat",
+            "label": "Tapete del piso",
+            "x": 55,
+            "y": 92,
+            "defect": false,
+            "finding": "Tapete antifatiga para trabajar de pie. Está bien."
+          },
+          {
+            "id": "balancer",
+            "label": "Herramienta colgada de un cable",
+            "x": 74,
+            "y": 12,
+            "defect": false,
+            "finding": "Un balanceador carga el peso del desarmador para que tu mano no tenga que hacerlo. Está bien."
+          },
+          {
+            "id": "adjust",
+            "label": "Mesa con manivela",
+            "x": 90,
+            "y": 50,
+            "defect": false,
+            "finding": "Una mesa de altura ajustable. Gira la manivela hasta la altura del codo de quien esté trabajando ahí. Está bien."
+          }
+        ]
+      }
+    },
+    "factors": {
+      "title": "Lección 11: nombra el factor de riesgo",
+      "config": {
+        "kind": "sort_buckets",
+        "title": "¿Qué factor de riesgo es?",
+        "passMark": 75,
+        "cards": [
+          {
+            "id": "cart",
+            "label": "Empujar un carrito pesado con ruedas malas"
+          },
+          {
+            "id": "pinch",
+            "label": "Agarrar piezas chiquitas con fuerza en pinza"
+          },
+          {
+            "id": "screws",
+            "label": "Atornillar el mismo tornillo 2,000 veces por turno"
+          },
+          {
+            "id": "pack",
+            "label": "Empacar el mismo producto todo el día"
+          },
+          {
+            "id": "overhead",
+            "label": "Trabajar con las manos arriba de los hombros"
+          },
+          {
+            "id": "bend",
+            "label": "Agacharte dentro de un contenedor hondo en el piso"
+          },
+          {
+            "id": "grinder",
+            "label": "Horas con un esmeril"
+          },
+          {
+            "id": "edge",
+            "label": "El antebrazo recargado en la orilla filosa de una mesa"
+          }
+        ],
+        "buckets": [
+          {
+            "id": "force",
+            "label": "Fuerza",
+            "correctCardIds": ["cart", "pinch"]
+          },
+          {
+            "id": "rep",
+            "label": "Repetición",
+            "correctCardIds": ["screws", "pack"]
+          },
+          {
+            "id": "posture",
+            "label": "Posturas forzadas",
+            "correctCardIds": ["overhead", "bend"]
+          },
+          {
+            "id": "vib",
+            "label": "Vibración o presión por contacto",
+            "correctCardIds": ["grinder", "edge"]
+          }
+        ]
+      }
+    },
+    "fixes": {
+      "title": "Lección 11: relaciona la solución",
+      "config": {
+        "kind": "match_pairs",
+        "title": "Relaciona cada problema con una solución.",
+        "passMark": 80,
+        "pairs": [
+          {
+            "id": "low",
+            "question": {
+              "id": "low-q",
+              "label": "Mesa muy baja, espalda doblada"
+            },
+            "answer": {
+              "id": "low-a",
+              "label": "Subir la mesa a la altura del codo"
+            }
+          },
+          {
+            "id": "high",
+            "question": {
+              "id": "high-q",
+              "label": "Contenedor de piezas arriba de tu cabeza"
+            },
+            "answer": {
+              "id": "high-a",
+              "label": "Ponerlo enfrente, inclinado hacia ti"
+            }
+          },
+          {
+            "id": "heavy",
+            "question": {
+              "id": "heavy-q",
+              "label": "Sostener una herramienta pesada todo el turno"
+            },
+            "answer": {
+              "id": "heavy-a",
+              "label": "Colgarla de un balanceador"
+            }
+          },
+          {
+            "id": "floor",
+            "question": {
+              "id": "floor-q",
+              "label": "Levantar cajas desde el piso"
+            },
+            "answer": {
+              "id": "floor-a",
+              "label": "Usar una mesa elevadora"
+            }
+          },
+          {
+            "id": "edge",
+            "question": {
+              "id": "edge-q",
+              "label": "Orilla filosa en el antebrazo"
+            },
+            "answer": {
+              "id": "edge-a",
+              "label": "Acolchar o redondear la orilla"
+            }
+          }
+        ]
+      }
+    },
+    "apply": {
+      "title": "Lección 11: dos decisiones en la planta",
+      "config": {
+        "kind": "scenario_cards",
+        "title": "Dos decisiones en la planta. ¿Qué haces?",
+        "passMark": 100,
+        "scenarios": [
+          {
+            "id": "tingle",
+            "prompt": "Desde hace dos semanas te hormiguean los dedos en las noches después de tu turno en la línea de atornillado. Para la mañana se te quita.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Ignorarlo. Se quita solo.",
+                "isCorrect": false,
+                "feedback": "El hormigueo es una señal de alerta temprana. Esperar es como los problemas pequeños se convierten en cirugía."
+              },
+              {
+                "id": "b",
+                "text": "Reportarlo ahora, para que revisen a tiempo el trabajo y tus síntomas.",
+                "isCorrect": true,
+                "feedback": "Correcto. Reporta a tiempo, mientras es fácil de corregir. No te pueden castigar por reportar."
+              },
+              {
+                "id": "c",
+                "text": "Tomar pastillas para el dolor y no decir nada.",
+                "isCorrect": false,
+                "feedback": "Ocultarlo deja que el daño se siga acumulando. Repórtalo."
+              }
+            ]
+          },
+          {
+            "id": "bin",
+            "prompt": "Tu nueva estación tiene el contenedor de piezas en un estante arriba de tu cabeza. Te estiras hacia arriba por cada pieza, cientos de veces por turno.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Nada más estirarte. Son unas cuantas pulgadas.",
+                "isCorrect": false,
+                "feedback": "Cientos de estiradas arriba de la cabeza por turno se acumulan en tus hombros."
+              },
+              {
+                "id": "b",
+                "text": "Sugerir que pongan el contenedor enfrente de ti, más o menos a la altura del codo, inclinado hacia ti.",
+                "isCorrect": true,
+                "feedback": "Correcto. Cambia la estación para que las piezas lleguen a ti."
+              },
+              {
+                "id": "c",
+                "text": "Subirte a una cubeta para alcanzarlo.",
+                "isCorrect": false,
+                "feedback": "Eso agrega un peligro de caída. Mejor mueve el contenedor."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "quiz": {
+    "title": "Lección 11: repaso de ergonomía",
+    "passThreshold": 80,
+    "questions": [
+      {
+        "id": "k1",
+        "type": "mcq",
+        "prompt": "¿Cuál es uno de los cinco factores de riesgo ergonómico?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "El color de la luz"
+          },
+          {
+            "id": "b",
+            "text": "La repetición",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "La hora de entrada del turno"
+          },
+          {
+            "id": "d",
+            "text": "El color del uniforme"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "La repetición es uno de los cinco.",
+          "incorrect": "Los cinco son fuerza, repetición, posturas forzadas, vibración y presión por contacto."
+        }
+      },
+      {
+        "id": "k2",
+        "type": "mcq",
+        "prompt": "¿Más o menos a qué altura se debe hacer la mayor parte del trabajo con las manos?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "A la altura de la rodilla"
+          },
+          {
+            "id": "b",
+            "text": "A la altura del codo",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Arriba de la cabeza"
+          },
+          {
+            "id": "d",
+            "text": "A nivel del piso"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Más o menos a la altura del codo.",
+          "incorrect": "Trabajar cerca de la altura del codo mantiene tu cuerpo en su posición más fuerte."
+        }
+      },
+      {
+        "id": "k3",
+        "type": "mcq",
+        "prompt": "Te hormiguean los dedos después de cada turno. ¿Qué debes hacer?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Esperar unos meses"
+          },
+          {
+            "id": "b",
+            "text": "Reportarlo a tiempo",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Trabajar más rápido para terminar antes"
+          },
+          {
+            "id": "d",
+            "text": "Apretar más fuerte las herramientas"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Reporta de inmediato las señales de alerta temprana.",
+          "incorrect": "Reportar a tiempo quiere decir soluciones más fáciles. No te pueden castigar por reportar. [1904.35]"
+        }
+      },
+      {
+        "id": "k4",
+        "type": "mcq",
+        "prompt": "¿Qué solución cambia el trabajo en lugar de a la persona?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Decirles a los trabajadores que tengan cuidado"
+          },
+          {
+            "id": "b",
+            "text": "Una mesa de altura ajustable",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Trabajar con el dolor"
+          },
+          {
+            "id": "d",
+            "text": "Un turno más largo"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Las mesas ajustables cambian el trabajo para adaptarlo a la persona.",
+          "incorrect": "Las mejores soluciones cambian el trabajo: mesas, mesas elevadoras, balanceadores, herramientas."
+        }
+      },
+      {
+        "id": "k5",
+        "type": "mcq",
+        "prompt": "¿Hay una norma específica de ergonomía de OSHA?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Sí, pone límites de peso"
+          },
+          {
+            "id": "b",
+            "text": "No, pero la Cláusula de Obligación General de todos modos cubre los peligros ergonómicos",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "No, así que la ergonomía no importa"
+          },
+          {
+            "id": "d",
+            "text": "Solo para oficinas"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "No hay una regla específica, pero aplica la Cláusula de Obligación General.",
+          "incorrect": "Los empleadores deben atender los peligros graves conocidos. [Ley OSH 5(a)(1)]"
+        }
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Lección 11 · Ergonomía",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "Nada más un hormigueo: qué son los TME",
+          "deck": "a",
+          "minutes": 5,
+          "tags": ["GI.ERGO.1"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Revisa la estación de trabajo",
+          "game": "hunt",
+          "minutes": 4,
+          "tags": ["GI.ERGO.1", "GI.ERGO.2"],
+          "xp": 25
+        },
+        {
+          "type": "slides",
+          "title": "Fuerza, postura, repetición, vibración y presión por contacto",
+          "deck": "b",
+          "minutes": 10,
+          "tags": ["GI.ERGO.1", "GI.ERGO.2"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Nombra el factor de riesgo",
+          "game": "factors",
+          "minutes": 3,
+          "tags": ["GI.ERGO.1"],
+          "xp": 25
+        },
+        {
+          "type": "game",
+          "title": "Relaciona la solución",
+          "game": "fixes",
+          "minutes": 3,
+          "tags": ["GI.ERGO.2"],
+          "xp": 25
+        },
+        {
+          "type": "slides",
+          "title": "Reporta a tiempo y acerca el trabajo a ti",
+          "deck": "c",
+          "minutes": 4,
+          "tags": ["GI.ERGO.3", "29 CFR 1904.35"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Dos decisiones en la planta",
+          "game": "apply",
+          "minutes": 4,
+          "tags": ["GI.ERGO.2", "GI.ERGO.3"],
+          "xp": 25
+        },
+        {
+          "type": "quiz",
+          "title": "Lección 11: repaso de ergonomía",
+          "minutes": 4,
+          "tags": ["GI.ERGO"],
+          "xp": 50
+        }
+      ]
+    }
+  ]
+}

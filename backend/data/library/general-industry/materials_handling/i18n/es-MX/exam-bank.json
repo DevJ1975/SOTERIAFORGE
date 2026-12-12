@@ -1,0 +1,378 @@
+{
+  "lesson": "GI.MH",
+  "status": "draft for Jay's review",
+  "items": [
+    {
+      "id": "mh-01",
+      "objective": "GI.MH.1",
+      "type": "mcq",
+      "prompt": "Los materiales almacenados en niveles deben estar:",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Estibados, bloqueados o entrelazados y con altura limitada para que estén estables",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Estibados tan alto como lo permita el techo"
+        },
+        {
+          "id": "c",
+          "text": "Sueltos para que sea fácil agarrarlos"
+        },
+        {
+          "id": "d",
+          "text": "Almacenados solo en el piso"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "El almacenamiento en niveles se estiba, se bloquea o se entrelaza y se limita en altura. [1910.176(b)]",
+        "incorrect": "El almacenamiento en niveles se estiba, se bloquea o se entrelaza y se limita en altura. [1910.176(b)]"
+      }
+    },
+    {
+      "id": "mh-02",
+      "objective": "GI.MH.1",
+      "type": "mcq",
+      "prompt": "¿Cuál es el espacio libre mínimo entre el material almacenado y los rociadores de arriba?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "6 pulgadas"
+        },
+        {
+          "id": "b",
+          "text": "18 pulgadas",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "12 pulgadas"
+        },
+        {
+          "id": "d",
+          "text": "No se necesita espacio"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Deja por lo menos 18 pulgadas entre los rociadores y el material de abajo. [1910.159(c)(10)]",
+        "incorrect": "Deja por lo menos 18 pulgadas entre los rociadores y el material de abajo. [1910.159(c)(10)]"
+      }
+    },
+    {
+      "id": "mh-03",
+      "objective": "GI.MH.1",
+      "type": "mcq",
+      "prompt": "¿Dónde van las cajas más pesadas en una estiba?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Arriba"
+        },
+        {
+          "id": "b",
+          "text": "En medio"
+        },
+        {
+          "id": "c",
+          "text": "Abajo",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "No importa"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Lo pesado abajo mantiene estable la estiba.",
+        "incorrect": "Lo pesado abajo mantiene estable la estiba."
+      }
+    },
+    {
+      "id": "mh-04",
+      "objective": "GI.MH.2",
+      "type": "mcq",
+      "prompt": "¿Dónde averiguas cuánto aguanta un nivel del rack?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Adivinando por el tamaño de la viga"
+        },
+        {
+          "id": "b",
+          "text": "No hay límite"
+        },
+        {
+          "id": "c",
+          "text": "Preguntándole al montacarguista"
+        },
+        {
+          "id": "d",
+          "text": "En la placa de capacidad de carga publicada",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Los racks tienen una capacidad de carga publicada. Nunca la pases.",
+        "incorrect": "Los racks tienen una capacidad de carga publicada. Nunca la pases."
+      }
+    },
+    {
+      "id": "mh-05",
+      "objective": "GI.MH.2",
+      "type": "mcq",
+      "prompt": "Encuentras un poste del rack doblado en la base. ¿Qué haces?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Reportarlo de inmediato y no entrar a la sección",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Seguirlo cargando con poco peso"
+        },
+        {
+          "id": "c",
+          "text": "Enderezarlo con una barra"
+        },
+        {
+          "id": "d",
+          "text": "Ponerle cinta y seguir trabajando"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Los racks dañados se pueden caer. Reporta los daños de inmediato para que se pueda cerrar la sección.",
+        "incorrect": "Los racks dañados se pueden caer. Reporta los daños de inmediato para que se pueda cerrar la sección."
+      }
+    },
+    {
+      "id": "mh-06",
+      "objective": "GI.MH.2",
+      "type": "mcq",
+      "prompt": "¿Cómo se debe apoyar una tarima en un nivel del rack?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Balanceada sobre una viga"
+        },
+        {
+          "id": "b",
+          "text": "Derecha sobre las dos vigas, sin nada salido por enfrente",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Salida por enfrente para surtir más fácil"
+        },
+        {
+          "id": "d",
+          "text": "Dos tarimas una encima de otra"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Las tarimas se apoyan derechas sobre las dos vigas sin salirse.",
+        "incorrect": "Las tarimas se apoyan derechas sobre las dos vigas sin salirse."
+      }
+    },
+    {
+      "id": "mh-07",
+      "objective": "GI.MH.3",
+      "type": "mcq",
+      "prompt": "Un transportador se atasca. ¿Cuál es la forma correcta de quitar el atasco?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Meter la mano mientras funciona"
+        },
+        {
+          "id": "b",
+          "text": "Subirse a la banda"
+        },
+        {
+          "id": "c",
+          "text": "Detenerlo y bloquearlo primero",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Patear los rodillos"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Detén el transportador y bloquéalo antes de quitar un atasco.",
+        "incorrect": "Detén el transportador y bloquéalo antes de quitar un atasco."
+      }
+    },
+    {
+      "id": "mh-08",
+      "objective": "GI.MH.3",
+      "type": "mcq",
+      "prompt": "¿Dónde nunca debes estar cuando un polipasto está levantando?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "En el control colgante"
+        },
+        {
+          "id": "b",
+          "text": "Fuera de la barricada"
+        },
+        {
+          "id": "c",
+          "text": "En el extremo de la cuerda guía"
+        },
+        {
+          "id": "d",
+          "text": "Debajo de la carga suspendida",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Aléjate de las cargas que están por levantarse y de las cargas suspendidas. [1910.184(c)]",
+        "incorrect": "Aléjate de las cargas que están por levantarse y de las cargas suspendidas. [1910.184(c)]"
+      }
+    },
+    {
+      "id": "mh-09",
+      "objective": "GI.MH.3",
+      "type": "mcq",
+      "prompt": "¿Cuándo se inspeccionan las eslingas?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Cada día antes de usarlas",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Una vez al año"
+        },
+        {
+          "id": "c",
+          "text": "Solo cuando se ven sucias"
+        },
+        {
+          "id": "d",
+          "text": "Nunca, tienen capacidad nominal"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Las eslingas se inspeccionan cada día antes de usarlas. [1910.184(d)]",
+        "incorrect": "Las eslingas se inspeccionan cada día antes de usarlas. [1910.184(d)]"
+      }
+    },
+    {
+      "id": "mh-10",
+      "objective": "GI.MH.4",
+      "type": "mcq",
+      "prompt": "¿Cuál es el primer paso antes de levantar una caja con las manos?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Levantarla rápido"
+        },
+        {
+          "id": "b",
+          "text": "Analizarla: probar el peso, revisar el camino, buscar un carrito",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Torcerte para agarrarla"
+        },
+        {
+          "id": "d",
+          "text": "Pedirle a alguien que te la avente"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Planea primero el levantamiento, y usa el equipo cuando puedas.",
+        "incorrect": "Planea primero el levantamiento, y usa el equipo cuando puedas."
+      }
+    },
+    {
+      "id": "mh-11",
+      "objective": "GI.MH.4",
+      "type": "mcq",
+      "prompt": "¿Cuál es la mejor técnica para levantar?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Agacharte doblando la cintura, con las piernas derechas"
+        },
+        {
+          "id": "b",
+          "text": "Sostener la carga con los brazos estirados"
+        },
+        {
+          "id": "c",
+          "text": "La carga pegada a tu cuerpo, rodillas dobladas, sin torcerte",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Torcerte para bajarla"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Mantén la carga pegada, dobla las rodillas, y gira con los pies.",
+        "incorrect": "Mantén la carga pegada, dobla las rodillas, y gira con los pies."
+      }
+    },
+    {
+      "id": "mh-12",
+      "objective": "GI.MH.4",
+      "type": "mcq",
+      "prompt": "¿Qué levantamiento suele ser el más duro para tu espalda?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Una caja de 40 libras a la altura de la cintura, pegada a tu cuerpo"
+        },
+        {
+          "id": "b",
+          "text": "Empujar un carrito"
+        },
+        {
+          "id": "c",
+          "text": "Una caja de 10 libras desde una mesa"
+        },
+        {
+          "id": "d",
+          "text": "Una caja de 20 libras desde el piso con los brazos estirados, torciéndote",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Estirarte, agacharte hasta el piso y torcerte bajan el peso seguro.",
+        "incorrect": "Estirarte, agacharte hasta el piso y torcerte bajan el peso seguro."
+      }
+    }
+  ]
+}

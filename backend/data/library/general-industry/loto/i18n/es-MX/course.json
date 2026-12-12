@@ -1,0 +1,984 @@
+{
+  "format": 1,
+  "pack": "forge-manufacturing",
+  "version": "0.1.0",
+  "category": "general-industry",
+  "assetPrefix": "forge-mfg-l07-",
+  "title": "Forge Manufactura · Lección 7: Bloqueo y etiquetado (prototipo)",
+  "description": "Lección 7 de Forge Manufactura, el prototipo de la fase de Diseño: energía peligrosa, los seis pasos de un procedimiento de control de energía, quién puede hacer qué, y una práctica de bloqueo. Capacitación de concientización y reconocimiento de procedimientos alineada con 29 CFR 1910.147. No autoriza a nadie a bloquear equipo; para eso se necesitan los procedimientos específicos de cada máquina, la capacitación y la autorización del empleador.",
+  "summary": "Encuentra cada fuente de energía, sigue los seis pasos hasta energía cero, y practica el bloqueo de un transportador.",
+  "tags": ["forge-manufacturing", "GI.LOTO", "osha-1910.147", "prototype"],
+  "cover": "cover",
+  "voice": {
+    "provider": "elevenlabs",
+    "id": "7DjUUzW7cLU7MpcphGek",
+    "name": "Coach Ray es-MX (Kadavi)",
+    "model": "eleven_v4",
+    "language": "es"
+  },
+  "review": {
+    "status": "draft",
+    "reviewer": "",
+    "credential": "",
+    "reviewedOn": "",
+    "notes": "Mexican Spanish AI draft by Claude; needs native safety professional review and back-translation of warnings, steps and answers."
+  },
+  "pictures": {
+    "cover": {
+      "file": "cover.jpg"
+    },
+    "hook_conveyor": {
+      "file": "hook_conveyor.jpg"
+    },
+    "energy_panel": {
+      "file": "energy_panel.jpg"
+    },
+    "stored_energy": {
+      "file": "stored_energy.jpg"
+    },
+    "quick_fix": {
+      "file": "quick_fix.jpg"
+    },
+    "procedure_card": {
+      "file": "procedure_card.jpg"
+    },
+    "normal_stop": {
+      "file": "normal_stop.jpg"
+    },
+    "disconnect": {
+      "file": "disconnect.jpg"
+    },
+    "lock_hasp": {
+      "file": "lock_hasp.jpg"
+    },
+    "bleed_valve": {
+      "file": "bleed_valve.jpg"
+    },
+    "try_start": {
+      "file": "try_start.jpg"
+    },
+    "three_roles": {
+      "file": "three_roles.jpg"
+    },
+    "lone_lock": {
+      "file": "lone_lock.jpg"
+    },
+    "restore": {
+      "file": "restore.jpg"
+    },
+    "e_disconnect": {
+      "file": "e_disconnect.jpg"
+    },
+    "e_airline": {
+      "file": "e_airline.jpg"
+    },
+    "e_hydpump": {
+      "file": "e_hydpump.jpg"
+    },
+    "e_raised_ram": {
+      "file": "e_raised_ram.jpg"
+    },
+    "e_spring": {
+      "file": "e_spring.jpg"
+    },
+    "e_flywheel": {
+      "file": "e_flywheel.jpg"
+    },
+    "e_trapped_air": {
+      "file": "e_trapped_air.jpg"
+    },
+    "e_steam": {
+      "file": "e_steam.jpg"
+    }
+  },
+  "videos": {},
+  "decks": {
+    "a": [
+      {
+        "id": "a1",
+        "title": "Luis y el transportador atorado",
+        "layout": "title",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "a1-t",
+            "text": "Un botón de paro no es un candado."
+          }
+        ],
+        "narration": {
+          "script": "Luis lleva dos años trabajando en la encartonadora. Una caja se atora en la entrada. Presiona el botón de paro, mete la mano, y empieza a jalar la caja. Al otro extremo de la línea, un compañero ve el transportador parado, piensa que se botó, y presiona arrancar. El botón de paro nunca fue un bloqueo. Esta lección trata de los pocos minutos que evitan que eso pase.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "background": {
+          "kind": "picture",
+          "assetRef": "picture:hook_conveyor",
+          "dim": true
+        },
+        "notes": "Cuenta la historia de Luis con tus palabras. En muchas plantas al bloqueo también le dicen \"candadeo\". Pregunta: ¿alguna vez una máquina arrancó, se movió o cayó mientras alguien estaba cerca? No pongas nombres en la pantalla."
+      },
+      {
+        "id": "a2",
+        "title": "Qué es la energía peligrosa",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "a2-p",
+            "assetRef": "picture:energy_panel",
+            "alt": "Una pared del área de mantenimiento con un interruptor de desconexión eléctrica, una válvula de suministro de aire con manómetro y una unidad de potencia hidráulica."
+          },
+          {
+            "type": "bullets",
+            "id": "a2-b",
+            "items": [
+              "Eléctrica",
+              "Neumática (aire)",
+              "Hidráulica (fluido)",
+              "Gravedad (partes levantadas)",
+              "Mecánica (resortes, volantes)",
+              "Térmica (calor, vapor)"
+            ]
+          }
+        ],
+        "narration": {
+          "script": "La energía peligrosa es cualquier cosa que pueda hacer que una máquina se mueva, arranque o suelte algo mientras trabajas en ella. La electricidad es la que todos piensan. Pero una máquina también te puede lastimar con presión de aire, presión hidráulica, gravedad, resortes y calor.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "notes": "Señala cada fuente en la foto del transportador de demostración. Pregunta qué fuentes tiene su propia línea."
+      },
+      {
+        "id": "a3",
+        "title": "Energía viva y energía almacenada",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "a3-p",
+            "assetRef": "picture:stored_energy",
+            "alt": "Un cilindro neumático con su manómetro marcando presión todavía después de cerrar la válvula de suministro."
+          },
+          {
+            "type": "bullets",
+            "id": "a3-b",
+            "items": [
+              "Viva: entra por una alimentación que puedes cortar.",
+              "Almacenada: se queda en la máquina después de apagarla.",
+              "Las dos se controlan antes de que alguien meta la mano."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "a3-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.147(d)(5): la energía almacenada o residual debe liberarse, desconectarse, restringirse o volverse segura de otra forma."
+          }
+        ],
+        "narration": {
+          "script": "Una parte de la energía entra desde afuera: la alimentación eléctrica, la línea de aire, la bomba hidráulica. Cierras la válvula o el interruptor de desconexión y deja de entrar. Pero otra parte se queda dentro de la máquina después de apagarla. Aire atrapado en un cilindro. Un pistón levantado. Un resorte comprimido. Un volante que sigue girando. Esa energía almacenada es la que agarra desprevenida a la gente.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "a4",
+        "title": "Por qué importa esta lección",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "a4-p",
+            "assetRef": "picture:quick_fix",
+            "alt": "Una mano con guante acercándose a los rodillos de un transportador parado, con una zona de peligro bien marcada."
+          },
+          {
+            "type": "bullets",
+            "id": "a4-b",
+            "items": [
+              "El bloqueo y etiquetado es una de las normas que OSHA cita con más frecuencia.",
+              "Muchas lesiones pasan durante un arreglo rápido: un atasco, un ajuste, una limpieza."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "El bloqueo es una de las normas que OSHA cita con más frecuencia. Y que una máquina atrape o aplaste a alguien es una de las formas más comunes en que se lastiman gravemente los trabajadores de manufactura. Muchas de estas lesiones pasan durante un arreglo rápido: un atasco, un ajuste, una limpieza.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "notes": "Pide al grupo un casi accidente de su propia línea. No pongas cifras de lesiones de la planta en la pantalla."
+      },
+      {
+        "id": "a5",
+        "title": "Sigue: clasifica la energía",
+        "layout": "title",
+        "transition": "zoom",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "a5-t",
+            "text": "¿Viva o almacenada? Clasifica las fotos."
+          }
+        ],
+        "narration": {
+          "script": "A ver si la puedes identificar. Clasifica cada foto: ¿esa energía entra desde afuera, o está almacenada dentro de la máquina?",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      }
+    ],
+    "b": [
+      {
+        "id": "b1",
+        "title": "Seis pasos hasta energía cero",
+        "layout": "title",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "b1-t",
+            "text": "Preparar. Apagar. Aislar. Poner candado y tarjeta. Liberar la energía almacenada. Verificar."
+          }
+        ],
+        "narration": {
+          "script": "Un trabajador autorizado bloquea una máquina con un procedimiento escrito para esa máquina. Todos los procedimientos siguen los mismos seis pasos. Tal vez nunca seas tú quien pone el candado, pero necesitas reconocer cada paso, para saber cuándo una máquina es segura y cuándo no.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      },
+      {
+        "id": "b2",
+        "title": "1. Preparar y avisar",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b2-p",
+            "assetRef": "picture:procedure_card",
+            "alt": "Una tarjeta enmicada con el procedimiento de bloqueo específico de la máquina, colgada junto a un transportador, con tres fuentes de energía."
+          },
+          {
+            "type": "bullets",
+            "id": "b2-b",
+            "items": [
+              "Lee el procedimiento de esa máquina.",
+              "Conoce cada fuente de energía y cómo controlarla.",
+              "Avisa a los trabajadores afectados antes de empezar."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b2-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.147(c)(9) y (d)(1)."
+          }
+        ],
+        "narration": {
+          "script": "Paso uno: preparar. Lee el procedimiento de control de energía de la máquina y conoce cada fuente de energía que tiene. Luego avisa a los trabajadores afectados, la gente que opera la máquina o trabaja cerca, que se va a bloquear, y por qué.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "notes": "Si el Perfil del Sitio tiene un procedimiento de máquina, muéstralo aquí en lugar de la tarjeta de demostración."
+      },
+      {
+        "id": "b3",
+        "title": "2. Apagar",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b3-p",
+            "assetRef": "picture:normal_stop",
+            "alt": "Un operador presionando el botón de paro normal en la estación de control de un transportador."
+          },
+          {
+            "type": "bullets",
+            "id": "b3-b",
+            "items": [
+              "Usa el procedimiento normal de paro.",
+              "El paro es el inicio del bloqueo, no el final."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Paso dos: apaga la máquina de la forma normal, con sus propios controles de paro. Un paro ordenado evita que las partes se muevan de forma inesperada y protege a la gente que está cerca.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b4",
+        "title": "3. Aislar",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b4-p",
+            "assetRef": "picture:disconnect",
+            "alt": "Una mano moviendo la palanca de un interruptor de desconexión eléctrica a la posición de apagado."
+          },
+          {
+            "type": "bullets",
+            "id": "b4-b",
+            "items": [
+              "Los interruptores de desconexión, las válvulas y los bloques aíslan la energía.",
+              "Los botones, selectores e interlocks no.",
+              "¿Una fuente que no está en el procedimiento? Bloquéala y detén el trabajo hasta que se corrija el procedimiento."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b4-c",
+            "tone": "hazard",
+            "text": "El interlock de una guarda no es un bloqueo."
+          }
+        ],
+        "narration": {
+          "script": "Paso tres: aislar. Abre el interruptor de desconexión, cierra la válvula de aire, corta el suministro hidráulico. Cada fuente del procedimiento. Si encuentras una fuente que no está en él, bloquéala también, y detén el trabajo hasta que se corrija el procedimiento. Un procedimiento al que le falta una fuente puede tener más faltantes. Un botón de paro, un selector o el interlock de una guarda son controles. No son dispositivos de aislamiento.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b5",
+        "title": "4. Poner candado y tarjeta",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b5-p",
+            "assetRef": "picture:lock_hasp",
+            "alt": "Un pasador múltiple rojo de bloqueo en un interruptor de desconexión con tres candados personales, cada uno con su tarjeta con nombre."
+          },
+          {
+            "type": "bullets",
+            "id": "b5-b",
+            "items": [
+              "Tu candado, tu llave, tu tarjeta.",
+              "Cada trabajador en el trabajo pone su propio candado.",
+              "Una tarjeta sola es solo una advertencia."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b5-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.147(d)(4) y (c)(5)."
+          }
+        ],
+        "narration": {
+          "script": "Paso cuatro: pon tu propio candado y tarjeta en cada dispositivo de aislamiento. Tu candado lo mantiene en apagado. Tu tarjeta dice quién eres. Una persona, un candado, una llave. Si una cuadrilla trabaja en la máquina, cada persona pone su propio candado, muchas veces en un pasador múltiple.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "notes": "Muestra un candado, un pasador múltiple y una tarjeta de verdad. Pásalos al grupo si puedes."
+      },
+      {
+        "id": "b6",
+        "title": "5. Liberar la energía almacenada",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b6-p",
+            "assetRef": "picture:bleed_valve",
+            "alt": "Una mano abriendo una válvula de purga mientras el manómetro baja a cero."
+          },
+          {
+            "type": "bullets",
+            "id": "b6-b",
+            "items": [
+              "Purga la presión de aire e hidráulica hasta cero.",
+              "Bloquea o baja todo lo que pueda caer.",
+              "Espera a que los volantes paren y el calor baje."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Paso cinco: encárgate de la energía que todavía está adentro. Purga el aire hasta que el manómetro marque cero. Bloquea o baja las partes levantadas. Libera o sujeta los resortes. Deja que las partes en movimiento se detengan y que las partes calientes se enfríen.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b7",
+        "title": "6. Verificar",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b7-p",
+            "assetRef": "picture:try_start",
+            "alt": "Un trabajador presionando el botón de arranque de un transportador bloqueado mientras todos se mantienen alejados."
+          },
+          {
+            "type": "bullets",
+            "id": "b7-b",
+            "items": [
+              "Todos alejados.",
+              "Prueba los controles de arranque. Nada se mueve.",
+              "Manómetros en cero. Partes levantadas abajo o bloqueadas.",
+              "Partes eléctricas: una persona calificada prueba si hay voltaje.",
+              "Regresa los controles a apagado."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b7-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.147(d)(6)."
+          }
+        ],
+        "narration": {
+          "script": "Paso seis: verificar. Con todos alejados, prueba los controles normales de arranque. Nada debe moverse. Revisa que cada manómetro marque cero y que todo lo levantado esté abajo o bloqueado. Luego regresa los controles a apagado. Si el trabajo involucra partes eléctricas, una persona calificada prueba si hay voltaje antes de que alguien las toque. Si te saltas este paso, estás confiando en una palanca, una etiqueta y tu memoria.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "notes": "Pregunta: ¿por qué regresar los controles a apagado después de la prueba? Respuesta: para que la máquina no arranque cuando se quite el candado."
+      }
+    ],
+    "c": [
+      {
+        "id": "c1",
+        "title": "Autorizado, afectado, otros",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c1-p",
+            "assetRef": "picture:three_roles",
+            "alt": "Tres trabajadores de planta junto a un transportador bloqueado: un técnico de mantenimiento con un candado, un operador, y un operador de montacargas que va pasando."
+          },
+          {
+            "type": "bullets",
+            "id": "c1-b",
+            "items": [
+              "Autorizado: bloquea la máquina y le da servicio.",
+              "Afectado: la opera o trabaja cerca; recibe aviso; no toca nada.",
+              "Otros: se mantienen alejados; nunca la vuelven a arrancar."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "c1-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.147(b) y (c)(7)."
+          }
+        ],
+        "narration": {
+          "script": "Hay tres papeles. Los trabajadores autorizados bloquean las máquinas para darles servicio. Los trabajadores afectados operan la máquina o trabajan en el área. Reciben aviso del bloqueo y nunca tocan los candados. Todos los demás, los otros trabajadores, deben dejar en paz el equipo bloqueado y nunca intentar arrancarlo.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "c2",
+        "title": "Nunca quites el candado de otra persona",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c2-p",
+            "assetRef": "picture:lone_lock",
+            "alt": "Un solo candado personal con tarjeta con nombre colgado en un interruptor de desconexión, en un área de mantenimiento vacía."
+          },
+          {
+            "type": "bullets",
+            "id": "c2-b",
+            "items": [
+              "Solo quien lo puso lo quita.",
+              "¿El dueño se fue? Solo con el procedimiento de retiro del empleador.",
+              "Nunca cortes, pidas prestado ni trabajes bajo el candado de otra persona."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "c2-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.147(e)(3)."
+          }
+        ],
+        "narration": {
+          "script": "Un candado solo lo quita la persona que lo puso. No un supervisor, no un compañero, no porque se acabó el turno. Si el dueño ya se fue a su casa, hay un procedimiento especial: el empleador confirma que no está en la planta, intenta localizarlo, y se asegura de que le avisen antes de su siguiente turno. Mientras tanto, el candado se queda.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "c3",
+        "title": "De vuelta en servicio",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c3-p",
+            "assetRef": "picture:restore",
+            "alt": "Un técnico quitando su candado de un interruptor de desconexión mientras los operadores se mantienen alejados de un transportador con las guardas en su lugar."
+          },
+          {
+            "type": "bullets",
+            "id": "c3-b",
+            "items": [
+              "Herramientas fuera, guardas puestas.",
+              "Todos alejados y avisados.",
+              "Cada persona quita solo su propio candado."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "c3-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.147(e)(1) y (e)(2)."
+          }
+        ],
+        "narration": {
+          "script": "Cuando termina el trabajo, el trabajador autorizado revisa que las herramientas estén fuera y las guardas de vuelta en su lugar, se asegura de que todos estén alejados, quita su propio candado, y avisa a los trabajadores afectados que la máquina vuelve a servicio.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "c4",
+        "title": "Sigue: Lockout Breakout",
+        "layout": "title",
+        "transition": "zoom",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "c4-t",
+            "text": "Encuentra cada fuente. Demuestra que está en cero."
+          }
+        ],
+        "narration": {
+          "script": "Ahora te toca a ti. En Lockout Breakout, vas a bloquear tú mismo el transportador de la encartonadora. Tómate tu tiempo. No hay reloj. Encuentra cada fuente, y demuestra que está en cero.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      }
+    ]
+  },
+  "games": {
+    "energy": {
+      "title": "Lección 7: ¿energía viva o almacenada?",
+      "config": {
+        "kind": "sort_buckets",
+        "title": "¿Viva o almacenada? Arrastra cada foto a donde viene su energía.",
+        "passMark": 75,
+        "cards": [
+          {
+            "id": "disconnect",
+            "label": "Alimentación eléctrica en el interruptor de desconexión",
+            "imageUrl": "picture:e_disconnect"
+          },
+          {
+            "id": "airline",
+            "label": "Línea de suministro de aire de la planta",
+            "imageUrl": "picture:e_airline"
+          },
+          {
+            "id": "hydpump",
+            "label": "Bomba hidráulica funcionando",
+            "imageUrl": "picture:e_hydpump"
+          },
+          {
+            "id": "steam",
+            "label": "Suministro de vapor a una selladora",
+            "imageUrl": "picture:e_steam"
+          },
+          {
+            "id": "raised",
+            "label": "Pistón de prensa levantado",
+            "imageUrl": "picture:e_raised_ram"
+          },
+          {
+            "id": "spring",
+            "label": "Resorte de retorno comprimido",
+            "imageUrl": "picture:e_spring"
+          },
+          {
+            "id": "flywheel",
+            "label": "Volante que sigue girando",
+            "imageUrl": "picture:e_flywheel"
+          },
+          {
+            "id": "trapped",
+            "label": "Aire que quedó en un cilindro",
+            "imageUrl": "picture:e_trapped_air"
+          }
+        ],
+        "buckets": [
+          {
+            "id": "live",
+            "label": "Viva: entra por una alimentación que cortas",
+            "correctCardIds": ["disconnect", "airline", "hydpump", "steam"]
+          },
+          {
+            "id": "stored",
+            "label": "Almacenada: se queda en la máquina después de apagarla",
+            "correctCardIds": ["raised", "spring", "flywheel", "trapped"]
+          }
+        ]
+      }
+    },
+    "apply": {
+      "title": "Lección 7: dos trabajos, tú decides",
+      "config": {
+        "kind": "scenario_cards",
+        "title": "Dos trabajos en la encartonadora. ¿Qué haces?",
+        "passMark": 100,
+        "scenarios": [
+          {
+            "id": "lone-lock",
+            "prompt": "Segundo turno. Operas la encartonadora. El candado de un técnico de mantenimiento sigue en el interruptor de desconexión, y el técnico se fue a su casa hace una hora. Tu supervisor necesita que la línea funcione. ¿Qué pasa ahora?",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Traer las pinzas cortapernos y quitar el candado, porque el técnico ya se fue.",
+                "isCorrect": false,
+                "feedback": "Solo la persona que puso un candado lo quita. Cortarlo se salta todas las revisiones de que la máquina es segura para operar. [1910.147(e)(3)]"
+              },
+              {
+                "id": "b",
+                "text": "Dejar el candado puesto. El supervisor usa el procedimiento escrito de retiro de candados de la planta: confirma que el técnico no está en la planta, intenta localizarlo, revisa la máquina, y se asegura de que le avisen al técnico antes de su siguiente turno.",
+                "isCorrect": true,
+                "feedback": "Correcto. El candado se queda hasta que se siga el procedimiento específico de retiro del empleador, incluido avisarle al técnico antes de que regrese. [1910.147(e)(3)]"
+              },
+              {
+                "id": "c",
+                "text": "Pedirle a un compañero con llave del mismo modelo de candado que lo abra.",
+                "isCorrect": false,
+                "feedback": "Un candado personal identifica a una persona y solo la protege a ella. Abrirlo con otra llave es lo mismo que cortarlo: solo el dueño, o el procedimiento de retiro del empleador. [1910.147(c)(5)(ii)(D), (e)(3)]"
+              }
+            ]
+          },
+          {
+            "id": "quick-jam",
+            "prompt": "Una caja se atora en la entrada. Sacarla toma diez segundos. El transportador está parado en la estación de control. Eres un trabajador afectado, no autorizado para bloquear. ¿Qué haces?",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Meter la mano rápido mientras el botón de paro está presionado.",
+                "isCorrect": false,
+                "feedback": "Una máquina parada no es una máquina segura. Cualquiera en otra estación la puede volver a arrancar. [1910.147(b)]"
+              },
+              {
+                "id": "b",
+                "text": "Abrir la puerta de la guarda; el interlock la mantiene apagada.",
+                "isCorrect": false,
+                "feedback": "Un interlock es un dispositivo del circuito de control, no un bloqueo, y no hace nada contra el aire almacenado ni la gravedad. [1910.147(b)]"
+              },
+              {
+                "id": "c",
+                "text": "No meter las manos y llamar a un trabajador autorizado para que la bloquee, o usar la herramienta aprobada de la planta para atascos desde fuera de la guarda.",
+                "isCorrect": true,
+                "feedback": "Correcto. Quitar un atasco dentro de la zona de peligro es dar servicio, y necesita bloqueo por un trabajador autorizado, a menos que la planta tenga un método alterno aprobado para esa tarea. [1910.147(a)(2)(ii)]"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "quiz": {
+    "title": "Lección 7: repaso de bloqueo y etiquetado",
+    "passThreshold": 67,
+    "questions": [
+      {
+        "id": "k1",
+        "type": "ordering",
+        "prompt": "Pon en orden los seis pasos de un bloqueo.",
+        "points": 1,
+        "options": [
+          {
+            "id": "prepare",
+            "text": "Preparar y avisar a los trabajadores afectados"
+          },
+          {
+            "id": "shutdown",
+            "text": "Apagar la máquina de forma normal"
+          },
+          {
+            "id": "isolate",
+            "text": "Aislar cada fuente de energía"
+          },
+          {
+            "id": "lock",
+            "text": "Poner tu propio candado y tarjeta"
+          },
+          {
+            "id": "release",
+            "text": "Liberar o bloquear la energía almacenada"
+          },
+          {
+            "id": "verify",
+            "text": "Verificar: probar los controles de arranque y luego regresarlos a apagado"
+          }
+        ],
+        "answerKey": ["prepare", "shutdown", "isolate", "lock", "release", "verify"],
+        "feedback": {
+          "correct": "Preparar, apagar, aislar, poner candado y tarjeta, liberar la energía almacenada, verificar. [29 CFR 1910.147(d)]",
+          "incorrect": "El orden es preparar, apagar, aislar, poner candado y tarjeta, liberar la energía almacenada, y luego verificar. [29 CFR 1910.147(d)]"
+        }
+      },
+      {
+        "id": "k2",
+        "type": "mcq",
+        "prompt": "La válvula de suministro de un cilindro de aire está cerrada y con candado. El manómetro del cilindro todavía marca 60 psi. ¿Qué quiere decir?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "La máquina es segura; el suministro tiene candado."
+          },
+          {
+            "id": "b",
+            "text": "El aire almacenado todavía puede mover el cilindro; hay que purgarlo hasta cero.",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "El manómetro está descompuesto y se puede ignorar."
+          },
+          {
+            "id": "d",
+            "text": "Solo la energía eléctrica se tiene que controlar."
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "El aire atrapado es energía almacenada. Púrgalo hasta cero antes de que alguien meta la mano. [29 CFR 1910.147(d)(5)]",
+          "incorrect": "Cerrar el suministro deja aire atrapado en las líneas y el cilindro. Púrgalo hasta cero. [29 CFR 1910.147(d)(5)]"
+        }
+      },
+      {
+        "id": "k3",
+        "type": "matching",
+        "prompt": "Relaciona a cada persona con lo que puede hacer.",
+        "points": 1,
+        "options": [],
+        "answerKey": [
+          "Authorized employee:Locks out and services the machine",
+          "Affected employee:Is told about the lockout and stays hands off",
+          "Other employee:Leaves locked-out equipment alone and never restarts it"
+        ],
+        "feedback": {
+          "correct": "El autorizado bloquea, el afectado recibe aviso, todos los demás se mantienen alejados. [29 CFR 1910.147(b), (c)(7)]",
+          "incorrect": "Los trabajadores autorizados bloquean, los afectados reciben aviso y no tocan nada, y los otros nunca intentan arrancarla. [29 CFR 1910.147(b), (c)(7)]"
+        }
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Lección 7 · Bloqueo y etiquetado",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "El atasco de Luis: energía peligrosa",
+          "deck": "a",
+          "minutes": 6,
+          "tags": ["GI.LOTO.1", "29 CFR 1910.147(b)", "29 CFR 1910.147(d)(5)"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "¿Energía viva o almacenada?",
+          "game": "energy",
+          "minutes": 3,
+          "tags": ["GI.LOTO.1"],
+          "xp": 25
+        },
+        {
+          "type": "slides",
+          "title": "Seis pasos hasta energía cero",
+          "deck": "b",
+          "minutes": 5,
+          "tags": ["GI.LOTO.2", "29 CFR 1910.147(d)"],
+          "xp": 20
+        },
+        {
+          "type": "slides",
+          "title": "Quién hace qué",
+          "deck": "c",
+          "minutes": 3,
+          "tags": ["GI.LOTO.3", "GI.LOTO.4", "29 CFR 1910.147(e)"],
+          "xp": 20
+        },
+        {
+          "type": "procedure",
+          "title": "Lockout Breakout",
+          "procedure": {
+            "slug": "lockout-breakout",
+            "kind": "procedure",
+            "title": "Lockout Breakout: bloquea la encartonadora",
+            "minutes": 6,
+            "xp": 100,
+            "cite": ["29 CFR 1910.147(d)", "29 CFR 1910.147(c)(9)", "29 CFR 1910.147 Apéndice A"],
+            "briefing": "El transportador de entrada de la encartonadora tiene un atasco dentro del área con guardas. Eres el trabajador autorizado asignado para bloquearlo con su procedimiento escrito de control de energía. El procedimiento enumera tres dispositivos de aislamiento: el interruptor de desconexión eléctrica principal, la válvula de suministro de aire del empujador neumático, y el interruptor de desconexión de la unidad de potencia hidráulica que mueve el elevador de cajas. El elevador está estacionado en la posición levantada.",
+            "passScore": 80,
+            "steps": [
+              {
+                "id": "prepare",
+                "label": "Leer el procedimiento de control de energía de la encartonadora e identificar cada fuente de energía",
+                "why": "Necesitas conocer el tipo y la magnitud de cada fuente de energía y cómo controlarla antes de apagar cualquier cosa. [1910.147(d)(1)]"
+              },
+              {
+                "id": "notify",
+                "label": "Avisar a los operadores y a la cuadrilla de empaque que la encartonadora se va a bloquear",
+                "why": "Se avisa a los trabajadores afectados antes de poner los dispositivos de bloqueo, y por qué. [1910.147(c)(9)]"
+              },
+              {
+                "id": "shutdown",
+                "label": "Parar la encartonadora con su control de paro normal",
+                "why": "Un paro ordenado evita que las partes se muevan de forma inesperada. [1910.147(d)(2)]"
+              },
+              {
+                "id": "isolate-electric",
+                "label": "Abrir el interruptor de desconexión eléctrica principal",
+                "why": "El interruptor de desconexión aísla la energía del motor. El botón de paro solo abre un circuito de control. [1910.147(b), (d)(3)]"
+              },
+              {
+                "id": "isolate-air",
+                "label": "Cerrar la válvula de suministro de aire del empujador neumático",
+                "after": ["isolate-electric"],
+                "why": "El aire de la planta todavía puede mover el empujador con la energía eléctrica apagada. [1910.147(d)(3)]"
+              },
+              {
+                "id": "isolate-hpu",
+                "label": "Abrir el interruptor de desconexión de la unidad de potencia hidráulica",
+                "after": ["isolate-air"],
+                "why": "La unidad hidráulica es una fuente de energía aparte con su propio interruptor de desconexión. [1910.147(d)(3)]"
+              },
+              {
+                "id": "isolate-unlisted",
+                "label": "Bloquear la segunda alimentación que rastreaste hasta el motor de entrada, y detener el trabajo hasta que se corrija el procedimiento",
+                "onlyWhen": "unlisted-feed",
+                "why": "Cada fuente que puede mover la máquina se aísla, esté o no en la lista. Un procedimiento al que le falta una fuente puede tener más faltantes, así que el trabajo espera hasta que se revise y se corrija. [1910.147(d)(3), (c)(4)]"
+              },
+              {
+                "id": "apply-locks",
+                "label": "Poner tu propio candado y tarjeta en cada dispositivo de aislamiento",
+                "after": ["isolate-hpu"],
+                "why": "Tu candado mantiene cada dispositivo en apagado; tu tarjeta dice quién lo puso. [1910.147(d)(4)]"
+              },
+              {
+                "id": "lower-elevator",
+                "label": "Bajar el elevador de cajas hasta su tope inferior, o asegurarlo con su bloque de seguridad",
+                "why": "Un elevador levantado es energía de gravedad almacenada. Aislar no evita que caiga. [1910.147(d)(5)(i)]"
+              },
+              {
+                "id": "bleed-air",
+                "label": "Purgar el aire atrapado hasta que el manómetro del empujador marque cero",
+                "after": ["lower-elevator"],
+                "why": "El aire atrapado en las líneas y el cilindro todavía puede mover el empujador. [1910.147(d)(5)(i)]"
+              },
+              {
+                "id": "bleed-accumulator",
+                "label": "Liberar el acumulador hidráulico hasta que su manómetro marque cero",
+                "onlyWhen": "accumulator",
+                "why": "Un acumulador guarda presión hidráulica después de que para la bomba. [1910.147(d)(5)(i)]"
+              },
+              {
+                "id": "verify",
+                "label": "Con todos alejados, probar los controles normales de arranque, revisar que cada manómetro marque cero, y luego regresar los controles a apagado",
+                "after": ["bleed-air"],
+                "why": "La verificación demuestra que la máquina está en energía cero antes de que alguien meta la mano. Regresar los controles a apagado evita que arranque cuando se quiten los candados. [1910.147(d)(6), Apéndice A]"
+              }
+            ],
+            "hazards": [
+              {
+                "id": "stop-and-reach",
+                "label": "Presionar el botón de paro y meter la mano para quitar el atasco",
+                "critical": true,
+                "feedback": "Una máquina parada no es una máquina bloqueada. Cualquiera en otra estación la puede volver a arrancar. [1910.147(b), (d)]"
+              },
+              {
+                "id": "guard-interlock",
+                "label": "Abrir la puerta de la guarda con interlock y confiar en que mantiene apagado el transportador",
+                "critical": true,
+                "feedback": "Un interlock es un dispositivo del circuito de control. No es un dispositivo de aislamiento de energía y no hace nada contra el aire, la hidráulica ni la gravedad. [1910.147(b)]"
+              },
+              {
+                "id": "under-elevator",
+                "label": "Meter la mano debajo del elevador de cajas levantado porque la unidad hidráulica está bloqueada",
+                "critical": true,
+                "feedback": "La hidráulica puede perder presión y el elevador puede caer. Bájalo o asegúralo primero. [1910.147(d)(5)(i)]"
+              },
+              {
+                "id": "share-lock",
+                "label": "Trabajar bajo el candado que el operador ya puso en el interruptor de desconexión",
+                "critical": true,
+                "feedback": "Su candado solo lo protege a él, y se quita cuando se va. Pon tu propio candado. [1910.147(d)(4), (f)(3)]"
+              },
+              {
+                "id": "skip-verify",
+                "label": "Saltarse la prueba de arranque: todas las palancas están claramente en apagado",
+                "points": 30,
+                "feedback": "Las palancas fallan y las etiquetas se confunden. Prueba los controles de arranque con todos alejados, y luego regrésalos a apagado. [1910.147(d)(6)]"
+              },
+              {
+                "id": "tag-only",
+                "label": "Colgar una tarjeta en la válvula de aire y no poner candado",
+                "points": 20,
+                "feedback": "Si un dispositivo acepta candado, se usa bloqueo. Una tarjeta sola es solo una advertencia. [1910.147(c)(3)(ii)]"
+              }
+            ],
+            "faults": [
+              {
+                "id": "unlisted-feed",
+                "briefing": "Al rastrear el cableado, encuentras que el motor de entrada se alimenta desde un segundo tablero en el mezanine. No está en el procedimiento."
+              },
+              {
+                "id": "accumulator",
+                "briefing": "Después de bloquear la unidad de potencia hidráulica, el manómetro del acumulador del elevador todavía marca 900 psi."
+              },
+              {
+                "id": "as-documented",
+                "briefing": "Las fuentes que rastreas coinciden con el procedimiento: un interruptor de desconexión eléctrica, una válvula de aire, un interruptor de desconexión hidráulico.",
+                "weight": 1
+              }
+            ],
+            "keyPoints": [
+              {
+                "title": "Parar no es aislar",
+                "body": "Los botones de paro, los selectores y los interlocks de las guardas son dispositivos de control. Los interruptores de desconexión, las válvulas y los bloques aíslan la energía."
+              },
+              {
+                "title": "La energía almacenada se queda",
+                "body": "Baja o asegura las partes levantadas y purga la presión de aire e hidráulica hasta cero antes de que alguien meta la mano."
+              },
+              {
+                "title": "Demuéstralo",
+                "body": "Prueba los controles de arranque con todos alejados, revisa que los manómetros marquen cero, y luego regresa los controles a apagado. Las partes eléctricas llevan una prueba de voltaje por una persona calificada."
+              }
+            ]
+          }
+        },
+        {
+          "type": "game",
+          "title": "Dos trabajos, tú decides",
+          "game": "apply",
+          "minutes": 4,
+          "tags": ["GI.LOTO.3", "GI.LOTO.4"],
+          "xp": 25
+        },
+        {
+          "type": "quiz",
+          "title": "Lección 7: repaso de bloqueo y etiquetado",
+          "minutes": 3,
+          "tags": ["GI.LOTO"],
+          "xp": 50
+        }
+      ]
+    }
+  ]
+}

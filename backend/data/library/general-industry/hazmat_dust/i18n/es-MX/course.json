@@ -1,0 +1,956 @@
+{
+  "format": 1,
+  "pack": "forge-manufacturing",
+  "version": "0.1.0",
+  "category": "general-industry",
+  "assetPrefix": "forge-mfg-l12-",
+  "title": "Forge Manufactura · Lección 12: Materiales peligrosos y polvo combustible",
+  "description": "Lección 12 de Forge Manufactura: el pentágono de explosión de polvo y las explosiones secundarias, limpiar sin levantar una nube de polvo, controlar las fuentes de ignición, los vapores de líquidos inflamables, las latas y gabinetes de seguridad, la unión y la puesta a tierra, y cuándo un derrame te toca limpiarlo según la HDS y cuándo hay que salir y llamar.",
+  "summary": "Evita que el polvo se vuelva nube, guarda y trasvasa los inflamables como se debe, y sabe cuándo un derrame te toca limpiarlo y cuándo hay que salir.",
+  "tags": ["forge-manufacturing", "GI.HAZMAT", "29-cfr-1910-106", "29-cfr-1910-22"],
+  "cover": "cover",
+  "voice": {
+    "provider": "elevenlabs",
+    "id": "7DjUUzW7cLU7MpcphGek",
+    "name": "Coach Ray es-MX (Kadavi)",
+    "model": "eleven_v4",
+    "language": "es"
+  },
+  "review": {
+    "status": "draft",
+    "reviewer": "",
+    "credential": "",
+    "reviewedOn": "",
+    "notes": "Mexican Spanish AI draft by Claude; needs native safety professional review and back-translation of warnings, steps and answers."
+  },
+  "pictures": {
+    "cover": {
+      "file": "cover.jpg"
+    },
+    "hook_dust": {
+      "file": "hook_dust.jpg"
+    },
+    "dust_scan": {
+      "file": "dust_scan.jpg"
+    },
+    "dust_layer": {
+      "file": "dust_layer.jpg"
+    },
+    "vacuum": {
+      "file": "vacuum.jpg"
+    },
+    "collector": {
+      "file": "collector.jpg"
+    },
+    "flam_cabinet": {
+      "file": "flam_cabinet.jpg"
+    },
+    "safety_can": {
+      "file": "safety_can.jpg"
+    },
+    "bonding": {
+      "file": "bonding.jpg"
+    },
+    "sds_spill": {
+      "file": "sds_spill.jpg"
+    },
+    "spill_kit": {
+      "file": "spill_kit.jpg"
+    },
+    "small_spill": {
+      "file": "small_spill.jpg"
+    },
+    "big_spill": {
+      "file": "big_spill.jpg"
+    }
+  },
+  "videos": {},
+  "decks": {
+    "a": [
+      {
+        "id": "a1",
+        "title": "La segunda explosión",
+        "layout": "title",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "a1-t",
+            "text": "El polvo de las vigas es combustible."
+          }
+        ],
+        "narration": {
+          "script": "Una planta de productos de madera, hace años. Empezó un incendio pequeño dentro de un ducto del colector de polvo. Eso solo ya es un mal día. Pero el golpe sacudió las vigas del techo, y años de polvo fino que se había asentado allá arriba cayeron al aire como una nube. Esa nube se prendió. La segunda explosión fue la que destrozó el edificio. Nadie había pensado en ese polvo como combustible. Esta lección trata de lo que se quema cuando no te lo esperas: el polvo y los líquidos inflamables.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "background": {
+          "kind": "picture",
+          "assetRef": "picture:hook_dust",
+          "dim": true
+        },
+        "notes": "La historia de Coach Ray es ficticia, basada en el patrón de explosiones de polvo reales. Pregunta: ¿qué polvos generamos aquí, y dónde se asientan?"
+      },
+      {
+        "id": "a2",
+        "title": "Cómo explota el polvo",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "a2-p",
+            "assetRef": "picture:dust_layer",
+            "alt": "Un dedo con guante trazando una línea en una capa gruesa de polvo fino sobre una caja eléctrica."
+          },
+          {
+            "type": "bullets",
+            "id": "a2-b",
+            "items": [
+              "Combustible: el polvo combustible.",
+              "Oxígeno: el aire.",
+              "Ignición: chispas, calor, flama.",
+              "Dispersión: el polvo en una nube.",
+              "Confinamiento: un cuarto o un ducto."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Un fuego necesita combustible, oxígeno y calor. Una explosión de polvo necesita dos cosas más. El polvo tiene que estar disperso en el aire como una nube, y tiene que estar confinado en un cuarto, un ducto o un edificio. Combustible, oxígeno, ignición, dispersión y confinamiento. Ese es el pentágono de explosión de polvo. Quita cualquiera de sus lados y no puede pasar.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "a3",
+        "title": "Qué polvos se queman",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "a3-p",
+            "assetRef": "picture:collector",
+            "alt": "Un colector de polvo grande afuera de una planta, con ductos y un panel de alivio de explosión."
+          },
+          {
+            "type": "bullets",
+            "id": "a3-b",
+            "items": [
+              "Madera, harina, azúcar, plásticos, metales.",
+              "Se asienta arriba: vigas, repisas, ductos.",
+              "Basta una capa delgada sobre un área grande."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Más de los que crees. Madera, harina, azúcar, plásticos, hule, papel, muchos químicos, y metales como el aluminio y el magnesio. El verdadero peligro es el polvo fino que se asienta en las vigas, las repisas, las lámparas y encima de los ductos. Una capa tan delgada como un clip, extendida sobre un área grande, puede ser suficiente combustible para una explosión en todo el edificio.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "a4",
+        "title": "Sigue: revisa el taller",
+        "layout": "title",
+        "transition": "zoom",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "a4-t",
+            "text": "¿Cuál es el combustible aquí?"
+          }
+        ],
+        "narration": {
+          "script": "Aquí tienes el taller de madera de la planta de demostración. Toca cada cosa que veas. Marca lo que se puede quemar o explotar, y deja lo que está bien.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      }
+    ],
+    "b": [
+      {
+        "id": "b1",
+        "title": "Límpialo como se debe",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b1-p",
+            "assetRef": "picture:vacuum",
+            "alt": "Un trabajador limpiando el polvo de una máquina con una aspiradora industrial, sin nube en el aire."
+          },
+          {
+            "type": "bullets",
+            "id": "b1-b",
+            "items": [
+              "Limpia seguido, también lo de arriba.",
+              "Usa una aspiradora aprobada.",
+              "Nada de soplar el polvo con aire comprimido.",
+              "Reporta equipos y ductos con fugas."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b1-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.22(a)."
+          }
+        ],
+        "narration": {
+          "script": "El orden y la limpieza son la principal defensa contra las explosiones de polvo. Limpia seguido, también lo de arriba. Usa una aspiradora aprobada para polvo combustible, o barre con cuidado. No soples el polvo con aire comprimido. Eso hace justo la nube que quieres evitar. Y reporta el polvo que se sale de los equipos o de los ductos.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b2",
+        "title": "Controla la ignición",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b2-p",
+            "assetRef": "picture:dust_scan",
+            "alt": "Un taller de madera con un trabajador soplando polvo con una pistola de aire y una lata de gasolina junto a un esmeril que avienta chispas."
+          },
+          {
+            "type": "bullets",
+            "id": "b2-b",
+            "items": [
+              "El trabajo en caliente necesita permiso.",
+              "Conecta los equipos a tierra contra la estática.",
+              "Mantén funcionando los colectores y los alivios.",
+              "Reporta daños o sistemas puenteados."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Mantén las chispas y el calor lejos del polvo y de los vapores. El trabajo en caliente, como soldar y esmerilar, necesita un permiso en las áreas con polvo. Los equipos se conectan a tierra para que no se acumule la estática. Y los colectores de polvo, los alivios y los sistemas de supresión solo funcionan si se les da mantenimiento. Reporta cualquier cosa dañada o puenteada.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b3",
+        "title": "Líquidos inflamables",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b3-p",
+            "assetRef": "picture:safety_can",
+            "alt": "Una lata de seguridad roja de metal con boquilla flexible sobre un banco."
+          },
+          {
+            "type": "bullets",
+            "id": "b3-b",
+            "items": [
+              "Lo que se quema es el vapor, no el líquido.",
+              "La mayoría de los vapores bajan y avanzan por el piso.",
+              "Mantén los recipientes cerrados.",
+              "En la estación, solo lo que necesitas."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "La gasolina, los solventes, los thinners y muchos limpiadores son inflamables. Lo que se quema es el vapor, no el líquido, y la mayoría de los vapores pesan más que el aire, así que pueden correr por el piso hasta una chispa. Mantén los recipientes cerrados, usa solo lo que necesitas en tu estación, y mantenlos lejos del calor, las chispas y las flamas.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b4",
+        "title": "Guárdalo como se debe",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b4-p",
+            "assetRef": "picture:flam_cabinet",
+            "alt": "Un gabinete amarillo para inflamables con latas etiquetadas en sus repisas."
+          },
+          {
+            "type": "bullets",
+            "id": "b4-b",
+            "items": [
+              "Latas de seguridad aprobadas.",
+              "Gabinetes para líquidos inflamables.",
+              "Máximo 60 galones de los más inflamables.",
+              "Puertas cerradas, nada más adentro."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b4-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.106(d)(3)."
+          }
+        ],
+        "narration": {
+          "script": "Los líquidos inflamables se guardan en latas de seguridad aprobadas y en gabinetes para inflamables. Un gabinete no lleva más de sesenta galones de las categorías más inflamables. Mantén las puertas cerradas, no guardes nada más adentro, y nunca lo tapes con cajas.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b5",
+        "title": "Une y conecta a tierra al trasvasar",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b5-p",
+            "assetRef": "picture:bonding",
+            "alt": "Un trabajador sirviendo de un tambor a una lata de seguridad con los cables de unión y de tierra conectados con pinzas."
+          },
+          {
+            "type": "bullets",
+            "id": "b5-b",
+            "items": [
+              "Trasvasar genera estática.",
+              "Une el tambor y el recipiente.",
+              "Conecta el tambor a tierra.",
+              "Pinza en metal desnudo, y luego sirve."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b5-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.106(e)(6)(ii)."
+          }
+        ],
+        "narration": {
+          "script": "Al trasvasar un líquido inflamable se acumula electricidad estática. Una sola chispa puede prender el vapor. Cuando pases de un tambor a un recipiente los líquidos más inflamables, une los dos con un cable y conecta el tambor a tierra. Pon las pinzas en metal desnudo, y luego sirve.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b6",
+        "title": "Un derrame pequeño: revisa la HDS",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b6-p",
+            "assetRef": "picture:sds_spill",
+            "alt": "Un trabajador leyendo la carpeta de hojas de datos de seguridad junto a un derrame pequeño en el piso."
+          },
+          {
+            "type": "bullets",
+            "id": "b6-b",
+            "items": [
+              "Primero revisa la etiqueta y la HDS.",
+              "Sección 6: limpieza de derrames.",
+              "Sección 8: la protección que debes usar.",
+              "¿Pequeño, conocido y estás capacitado? Límpialo."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Si algo se derrama, detente y revisa primero la etiqueta y la hoja de datos de seguridad. La sección seis te dice cómo limpiar un derrame. La sección ocho te dice qué protección usar. Si es pequeño, sabes qué es, y estás capacitado y equipado, lo puedes limpiar tú.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      }
+    ],
+    "c": [
+      {
+        "id": "c1",
+        "title": "Cómo limpiar un derrame pequeño",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c1-p",
+            "assetRef": "picture:small_spill",
+            "alt": "Un trabajador con guantes y goggles rodeando un derrame pequeño de aceite con un cordón absorbente y almohadillas."
+          },
+          {
+            "type": "bullets",
+            "id": "c1-b",
+            "items": [
+              "La protección que pide la HDS.",
+              "Detén la fuente si es seguro.",
+              "Contenlo, que no llegue a las coladeras.",
+              "Absorbe, embolsa, etiqueta y desecha.",
+              "Vuelve a surtir el kit."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Ponte la protección que pide la HDS. Detén la fuente si es seguro, como levantar una botella que se volteó. Contén el derrame con cordones absorbentes para que no se extienda ni llegue a una coladera. Absórbelo con almohadillas, mete el desecho en una bolsa, etiquétala, y deséchala como lo hace tu planta. Luego vuelve a surtir el kit para derrames.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "c2",
+        "title": "Sabe dónde está el kit para derrames",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c2-p",
+            "assetRef": "picture:spill_kit",
+            "alt": "Un tambor de kit para derrames abierto con almohadillas, cordones, guantes, goggles y bolsas."
+          },
+          {
+            "type": "bullets",
+            "id": "c2-b",
+            "items": [
+              "Sabe dónde está.",
+              "Almohadillas, cordones, guantes, goggles, bolsas.",
+              "¿Lo usaste? Que lo vuelvan a surtir.",
+              "Kits para derrames aquí: {{site.spill_kit}}."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Los kits para derrames están cerca de donde se guardan y se usan los químicos. Sabe dónde está el tuyo antes de necesitarlo, y qué tiene adentro: almohadillas y cordones absorbentes, guantes, goggles y bolsas para desechos. Si lo usas, avísale a alguien para que lo vuelvan a llenar.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "c3",
+        "title": "Un derrame grande: sal y llama",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c3-p",
+            "assetRef": "picture:big_spill",
+            "alt": "Una fuga grande de un tote dañado, con un trabajador por radio haciéndoles señas a los demás hacia la salida."
+          },
+          {
+            "type": "bullets",
+            "id": "c3-b",
+            "items": [
+              "¿Grande, desconocido, se extiende o echa vapores? Sal.",
+              "Avisa a los demás y sal.",
+              "Llama al número de emergencia.",
+              "Los que responden capacitados se encargan.",
+              "Número de emergencia: {{site.emergency_number}}."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "c3-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.120(q)."
+          }
+        ],
+        "narration": {
+          "script": "Si el derrame es grande, no sabes qué es, se está extendiendo, está echando vapores, o alguien está herido, no trates de limpiarlo. Avísales a los que están cerca, sal en dirección contraria al viento, y llama al número de emergencia de tu planta. Las fugas así las manejan personas capacitadas para responder a emergencias.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "c4",
+        "title": "De vuelta a la segunda explosión",
+        "layout": "title",
+        "transition": "zoom",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "c4-t",
+            "text": "Sin nube de polvo. Sin chispa. Sin adivinar con los derrames."
+          }
+        ],
+        "narration": {
+          "script": "El primer incendio en esa planta fue pequeño. El polvo de las vigas lo convirtió en un desastre. Mantén el polvo fuera de todas las superficies, límpialo sin hacer una nube, guarda y trasvasa los inflamables como se debe, y sabe cuándo un derrame te toca limpiarlo y cuándo es hora de salir. Ahora intenta dos decisiones en la planta.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      }
+    ]
+  },
+  "games": {
+    "hunt": {
+      "title": "Lección 12: revisa el taller",
+      "config": {
+        "kind": "inspect_hotspots",
+        "title": "Toca cada cosa que veas. Marca lo que se puede quemar o explotar, y deja lo que está bien.",
+        "imageUrl": "picture:dust_scan",
+        "imageAlt": "Un taller de madera con un trabajador soplando polvo con una pistola de aire, polvo en una viga, una lata de gasolina abierta junto a un esmeril que avienta chispas, una aspiradora y un gabinete para inflamables.",
+        "removeLabel": "Márcalo",
+        "proceedLabel": "Está bien",
+        "passMark": 80,
+        "spots": [
+          {
+            "id": "airgun",
+            "label": "Trabajador con la manguera de aire",
+            "x": 11,
+            "y": 32,
+            "defect": true,
+            "finding": "Soplar el polvo con aire comprimido lo levanta en una nube, que es uno de los lados del pentágono de explosión. Usa una aspiradora aprobada."
+          },
+          {
+            "id": "beam",
+            "label": "Polvo en la viga de acero",
+            "x": 50,
+            "y": 7,
+            "defect": true,
+            "finding": "Una capa gruesa de polvo en la viga. Si algo la sacude, se vuelve el combustible de una explosión secundaria. Limpia lo de arriba, y seguido."
+          },
+          {
+            "id": "floor",
+            "label": "Aserrín en el piso",
+            "x": 24,
+            "y": 74,
+            "defect": true,
+            "finding": "Montones de aserrín fino alrededor de la máquina. Mantenlo limpio con la aspiradora o con el sistema de extracción de la máquina."
+          },
+          {
+            "id": "gascan",
+            "label": "Lata de gasolina roja",
+            "x": 43,
+            "y": 77,
+            "defect": true,
+            "finding": "Una lata de gasolina abierta, que no es de seguridad, justo al lado de un esmeril que avienta chispas. Los inflamables van en latas de seguridad aprobadas, cerradas y lejos de las fuentes de ignición."
+          },
+          {
+            "id": "grinder",
+            "label": "Esmeril aventando chispas",
+            "x": 50,
+            "y": 48,
+            "defect": true,
+            "finding": "Un esmeril aventando chispas en un taller de madera con aserrín en el piso y en las vigas. Esmerilar aquí es trabajo en caliente: necesita un permiso, limpiar el polvo primero, y un vigía de incendio. Detenlo y repórtalo. [1910.252(a)]"
+          },
+          {
+            "id": "vacuum",
+            "label": "Aspiradora amarilla",
+            "x": 74,
+            "y": 58,
+            "defect": true,
+            "finding": "Una aspiradora de taller común puede sacar chispas o acumular estática y prender el polvo que levanta. El polvo combustible necesita una aspiradora clasificada para eso. Revisa la etiqueta, y si no está clasificada, no la uses con este polvo."
+          },
+          {
+            "id": "cabinet",
+            "label": "Gabinete para inflamables",
+            "x": 90,
+            "y": 45,
+            "defect": false,
+            "finding": "Un gabinete para inflamables con las puertas cerradas. Ahí es donde va la lata de gasolina. Está bien."
+          }
+        ]
+      }
+    },
+    "pentagon": {
+      "title": "Lección 12: arma el pentágono",
+      "config": {
+        "kind": "match_pairs",
+        "title": "Une cada lado del pentágono de explosión de polvo con un ejemplo.",
+        "passMark": 80,
+        "pairs": [
+          {
+            "id": "fuel",
+            "question": {
+              "id": "fuel-q",
+              "label": "Combustible"
+            },
+            "answer": {
+              "id": "fuel-a",
+              "label": "Polvo fino de madera en las vigas"
+            }
+          },
+          {
+            "id": "oxy",
+            "question": {
+              "id": "oxy-q",
+              "label": "Oxígeno"
+            },
+            "answer": {
+              "id": "oxy-a",
+              "label": "El aire del cuarto"
+            }
+          },
+          {
+            "id": "ign",
+            "question": {
+              "id": "ign-q",
+              "label": "Ignición"
+            },
+            "answer": {
+              "id": "ign-a",
+              "label": "Chispas de un esmeril"
+            }
+          },
+          {
+            "id": "disp",
+            "question": {
+              "id": "disp-q",
+              "label": "Dispersión"
+            },
+            "answer": {
+              "id": "disp-a",
+              "label": "Polvo soplado en una nube"
+            }
+          },
+          {
+            "id": "conf",
+            "question": {
+              "id": "conf-q",
+              "label": "Confinamiento"
+            },
+            "answer": {
+              "id": "conf-a",
+              "label": "Dentro de un ducto o de un edificio"
+            }
+          }
+        ]
+      }
+    },
+    "spill": {
+      "title": "Lección 12: límpialo o llama",
+      "config": {
+        "kind": "sort_buckets",
+        "title": "¿Lo limpias tú, o sales y llamas?",
+        "passMark": 75,
+        "cards": [
+          {
+            "id": "oil",
+            "label": "Una taza de aceite de motor de una botella conocida"
+          },
+          {
+            "id": "cleaner",
+            "label": "Un charquito de un limpiador que usas a diario"
+          },
+          {
+            "id": "drip",
+            "label": "Unas gotas de aceite hidráulico"
+          },
+          {
+            "id": "coolant",
+            "label": "Un derrame pequeño de refrigerante con la HDS a la mano"
+          },
+          {
+            "id": "tote",
+            "label": "Un tote de 275 galones con fuga"
+          },
+          {
+            "id": "fumes",
+            "label": "Un derrame que echa vapores fuertes"
+          },
+          {
+            "id": "unknown",
+            "label": "Un charco de un recipiente sin etiqueta"
+          },
+          {
+            "id": "hurt",
+            "label": "Un derrame que salpicó y lastimó a alguien"
+          }
+        ],
+        "buckets": [
+          {
+            "id": "clean",
+            "label": "Límpialo (capacitado, con el kit correcto)",
+            "correctCardIds": ["oil", "cleaner", "drip", "coolant"]
+          },
+          {
+            "id": "call",
+            "label": "Sal y llama",
+            "correctCardIds": ["tote", "fumes", "unknown", "hurt"]
+          }
+        ]
+      }
+    },
+    "apply": {
+      "title": "Lección 12: dos decisiones en la planta",
+      "config": {
+        "kind": "scenario_cards",
+        "title": "Dos decisiones en la planta. ¿Qué haces?",
+        "passMark": 100,
+        "scenarios": [
+          {
+            "id": "blow",
+            "prompt": "Fin del turno. Un compañero agarra la manguera de aire para sopletear el aserrín de las vigas y las máquinas. 'Es la forma más rápida de limpiar', dice.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Ayudarle, en cinco minutos queda.",
+                "isCorrect": false,
+                "feedback": "Soplar el polvo hace una nube, que es uno de los lados del pentágono de explosión."
+              },
+              {
+                "id": "b",
+                "text": "Sugerirle usar la aspiradora aprobada, y mencionarle el polvo acumulado arriba.",
+                "isCorrect": true,
+                "feedback": "Correcto. Aspíralo para que nunca se vuelva nube, y que limpien los lugares altos."
+              },
+              {
+                "id": "c",
+                "text": "Abrir las puertas y soplarlo hacia afuera.",
+                "isCorrect": false,
+                "feedback": "Aun así hace una nube adentro primero. Usa la aspiradora aprobada."
+              }
+            ]
+          },
+          {
+            "id": "pour",
+            "prompt": "Necesitas llenar una lata de seguridad con solvente de un tambor. La pinza de tierra está colgando suelta en el rack.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Servir rápido. Es solo un galón.",
+                "isCorrect": false,
+                "feedback": "Trasvasar genera estática. Una sola chispa puede prender el vapor."
+              },
+              {
+                "id": "b",
+                "text": "Poner las pinzas de los cables de unión y de tierra en metal desnudo, y luego servir.",
+                "isCorrect": true,
+                "feedback": "Correcto. Une y conecta a tierra primero, siempre."
+              },
+              {
+                "id": "c",
+                "text": "Mejor servirlo en una cubeta abierta.",
+                "isCorrect": false,
+                "feedback": "Una cubeta abierta suelta todavía más vapor. Usa la lata de seguridad, unida y conectada a tierra."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "quiz": {
+    "title": "Lección 12: repaso de materiales peligrosos y polvo combustible",
+    "passThreshold": 80,
+    "questions": [
+      {
+        "id": "k1",
+        "type": "mcq",
+        "prompt": "¿Qué dos cosas necesita una explosión de polvo además del combustible, el oxígeno y la ignición?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Agua y luz"
+          },
+          {
+            "id": "b",
+            "text": "Dispersión y confinamiento",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Ruido y calor"
+          },
+          {
+            "id": "d",
+            "text": "Viento y lluvia"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "La dispersión y el confinamiento completan el pentágono.",
+          "incorrect": "El pentágono de explosión de polvo: combustible, oxígeno, ignición, dispersión y confinamiento."
+        }
+      },
+      {
+        "id": "k2",
+        "type": "mcq",
+        "prompt": "¿Cuál es la forma más segura de limpiar el polvo combustible?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Soplarlo con aire comprimido"
+          },
+          {
+            "id": "b",
+            "text": "Usar una aspiradora aprobada",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Sacudirlo de las vigas"
+          },
+          {
+            "id": "d",
+            "text": "Dejarlo así"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Una aspiradora aprobada no hace una nube.",
+          "incorrect": "Soplar el polvo crea una nube. Aspíralo con equipo aprobado."
+        }
+      },
+      {
+        "id": "k3",
+        "type": "mcq",
+        "prompt": "¿Qué parte de un líquido inflamable es la que se quema?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "El líquido"
+          },
+          {
+            "id": "b",
+            "text": "El recipiente"
+          },
+          {
+            "id": "c",
+            "text": "El vapor",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "La etiqueta"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Se quema el vapor.",
+          "incorrect": "Los vapores inflamables se queman, y pueden avanzar por el piso hasta una fuente de ignición."
+        }
+      },
+      {
+        "id": "k4",
+        "type": "mcq",
+        "prompt": "Antes de pasar un líquido inflamable de un tambor a una lata, debes:",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Agitar el tambor"
+          },
+          {
+            "id": "b",
+            "text": "Unir y conectar a tierra el tambor y el recipiente",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Abrir todas las ventanas"
+          },
+          {
+            "id": "d",
+            "text": "Servir más rápido"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Primero une y conecta a tierra.",
+          "incorrect": "Unir y conectar a tierra evita las chispas de estática. [1910.106(e)(6)(ii)]"
+        }
+      },
+      {
+        "id": "k5",
+        "type": "mcq",
+        "prompt": "Un químico desconocido está fugando en gran cantidad y echando vapores. ¿Qué haces?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Limpiarlo con almohadillas"
+          },
+          {
+            "id": "b",
+            "text": "Avisar a los demás, salir y llamar al número de emergencia",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Echarlo a la coladera con la manguera"
+          },
+          {
+            "id": "d",
+            "text": "Esperar a ver si se detiene"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Sal y llama. Las personas capacitadas se encargan.",
+          "incorrect": "Las fugas grandes, desconocidas o con vapores son para personas capacitadas en respuesta a emergencias. [1910.120(q)]"
+        }
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Lección 12 · Materiales peligrosos y polvo combustible",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "La segunda explosión: cómo explota el polvo",
+          "deck": "a",
+          "minutes": 5,
+          "tags": ["GI.HAZMAT.1"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Revisa el taller",
+          "game": "hunt",
+          "minutes": 4,
+          "tags": ["GI.HAZMAT.1", "GI.HAZMAT.2"],
+          "xp": 25
+        },
+        {
+          "type": "game",
+          "title": "Arma el pentágono",
+          "game": "pentagon",
+          "minutes": 3,
+          "tags": ["GI.HAZMAT.1"],
+          "xp": 25
+        },
+        {
+          "type": "slides",
+          "title": "Limpieza, ignición y líquidos inflamables",
+          "deck": "b",
+          "minutes": 11,
+          "tags": [
+            "GI.HAZMAT.1",
+            "GI.HAZMAT.2",
+            "GI.HAZMAT.3",
+            "29 CFR 1910.22",
+            "29 CFR 1910.106"
+          ],
+          "xp": 20
+        },
+        {
+          "type": "slides",
+          "title": "Derrames: límpialo o llama",
+          "deck": "c",
+          "minutes": 4,
+          "tags": ["GI.HAZMAT.3", "29 CFR 1910.120"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Límpialo o llama",
+          "game": "spill",
+          "minutes": 3,
+          "tags": ["GI.HAZMAT.3"],
+          "xp": 25
+        },
+        {
+          "type": "game",
+          "title": "Dos decisiones en la planta",
+          "game": "apply",
+          "minutes": 4,
+          "tags": ["GI.HAZMAT.1", "GI.HAZMAT.2"],
+          "xp": 25
+        },
+        {
+          "type": "quiz",
+          "title": "Lección 12: repaso de materiales peligrosos y polvo combustible",
+          "minutes": 4,
+          "tags": ["GI.HAZMAT"],
+          "xp": 50
+        }
+      ]
+    }
+  ]
+}

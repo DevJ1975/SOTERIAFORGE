@@ -16,10 +16,11 @@ from dataclasses import dataclass
 from datetime import date, datetime, time, timedelta
 
 from django.db import IntegrityError, transaction
-from django.db.models import ProtectedError
+from django.db.models import F, ProtectedError
 from django.utils import timezone
 
 from apps.accounts.models import Member
+from apps.learning.languages import course_for_language, family_ids
 from apps.learning.models import Enrollment, LessonProgress, PublishStatus
 from apps.learning.progress import start_new_cycle
 
@@ -105,8 +106,17 @@ def _withdraw(training: TrainingAssignment) -> None:
 
 
 def _enroll(training: TrainingAssignment, assigned_by: Member | None) -> None:
-    course = training.course
-    enrollment = Enrollment.objects.filter(course=course, member=training.member).first()
+    # The requirement names one course; the learner gets their own language's copy when a
+    # published one exists, and an enrollment in any copy already meets it.
+    course = course_for_language(training.course, training.member.language)
+    enrollment = (
+        Enrollment.objects.filter(course=course, member=training.member).first()
+        or Enrollment.objects.filter(
+            course_id__in=family_ids(training.course), member=training.member
+        )
+        .order_by(F("completed_at").desc(nulls_last=True), "-created_at")
+        .first()
+    )
     created = False
     if enrollment is None:
         try:

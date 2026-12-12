@@ -1,0 +1,378 @@
+{
+  "lesson": "GI.PIT",
+  "status": "draft for Jay's review",
+  "items": [
+    {
+      "id": "pit-01",
+      "objective": "GI.PIT.1",
+      "type": "mcq",
+      "prompt": "¿Por qué la parte de atrás de un montacargas se abre cuando da la vuelta?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Da la vuelta con las ruedas traseras",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Las uñas pesan mucho"
+        },
+        {
+          "id": "c",
+          "text": "Las llantas están suaves"
+        },
+        {
+          "id": "d",
+          "text": "Lo manejan muy despacio"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Los montacargas dan la vuelta con la parte de atrás, así que el contrapeso se abre en los giros.",
+        "incorrect": "Los montacargas dan la vuelta con la parte de atrás, así que el contrapeso se abre en los giros."
+      }
+    },
+    {
+      "id": "pit-02",
+      "objective": "GI.PIT.1",
+      "type": "mcq",
+      "prompt": "¿Cuál es la mejor forma de saber que un operador de montacargas te vio?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Hacer una seña y seguir caminando"
+        },
+        {
+          "id": "b",
+          "text": "Hacer contacto visual y esperar una señal",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Suponer que te vio"
+        },
+        {
+          "id": "d",
+          "text": "Caminar detrás del montacargas"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Si no le ves los ojos, él no te ve a ti. Espera la señal.",
+        "incorrect": "Si no le ves los ojos, él no te ve a ti. Espera la señal."
+      }
+    },
+    {
+      "id": "pit-03",
+      "objective": "GI.PIT.1",
+      "type": "mcq",
+      "prompt": "La carga de un operador de montacargas le tapa la vista de enfrente. ¿Cómo debe avanzar?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Hacia adelante, despacio"
+        },
+        {
+          "id": "b",
+          "text": "Con un compañero arriba de las uñas para guiarlo"
+        },
+        {
+          "id": "c",
+          "text": "Con la carga atrás, en reversa",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Con la carga levantada en alto"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Cuando la carga tapa la vista, el operador avanza con la carga atrás. [1910.178(n)(4)]",
+        "incorrect": "Cuando la carga tapa la vista, el operador avanza con la carga atrás. [1910.178(n)(4)]"
+      }
+    },
+    {
+      "id": "pit-04",
+      "objective": "GI.PIT.1",
+      "type": "mcq",
+      "prompt": "¿Qué está permitido cerca de un montacargas trabajando?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Caminar debajo de las uñas levantadas"
+        },
+        {
+          "id": "b",
+          "text": "Subirte a las uñas"
+        },
+        {
+          "id": "c",
+          "text": "Pararte junto a él mientras da la vuelta"
+        },
+        {
+          "id": "d",
+          "text": "Usar el pasillo peatonal marcado",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Quédate en los pasillos peatonales marcados. Nunca camines debajo de las uñas levantadas ni te subas a las uñas. [1910.178(m)(2), (m)(3)]",
+        "incorrect": "Quédate en los pasillos peatonales marcados. Nunca camines debajo de las uñas levantadas ni te subas a las uñas. [1910.178(m)(2), (m)(3)]"
+      }
+    },
+    {
+      "id": "pit-05",
+      "objective": "GI.PIT.2",
+      "type": "mcq",
+      "prompt": "¿Cada cuándo se debe revisar un montacargas antes de usarse?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Por lo menos una vez al día, y después de cada turno si se usa las 24 horas",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Cada semana"
+        },
+        {
+          "id": "c",
+          "text": "Cada mes"
+        },
+        {
+          "id": "d",
+          "text": "Solo cuando se descompone"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Los montacargas se revisan antes de ponerse en servicio, por lo menos una vez al día. [1910.178(q)(7)]",
+        "incorrect": "Los montacargas se revisan antes de ponerse en servicio, por lo menos una vez al día. [1910.178(q)(7)]"
+      }
+    },
+    {
+      "id": "pit-06",
+      "objective": "GI.PIT.2",
+      "type": "mcq",
+      "prompt": "En la revisión antes del turno se encuentra una manguera hidráulica con fuga. ¿Qué pasa?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Usarlo hasta el final del turno"
+        },
+        {
+          "id": "b",
+          "text": "Sacarlo de servicio hasta que se repare",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Limpiar la fuga y manejarlo"
+        },
+        {
+          "id": "d",
+          "text": "Usarlo solo para cargas ligeras"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Un montacargas con un defecto que afecta la seguridad se saca de servicio hasta que se repare. [1910.178(q)(7)]",
+        "incorrect": "Un montacargas con un defecto que afecta la seguridad se saca de servicio hasta que se repare. [1910.178(q)(7)]"
+      }
+    },
+    {
+      "id": "pit-07",
+      "objective": "GI.PIT.2",
+      "type": "mcq",
+      "prompt": "Antes de que un montacargas entre a una caja de tráiler en el andén, ¿qué tiene que estar listo?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Un guía dentro de la caja"
+        },
+        {
+          "id": "b",
+          "text": "Las puertas de la caja medio cerradas"
+        },
+        {
+          "id": "c",
+          "text": "Los frenos de la caja puestos y las llantas calzadas o sujetas",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Las luces del andén apagadas"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Durante la carga, los frenos del camión están puestos y las llantas calzadas (o se usa un sujetador). [1910.178(k)(1)]",
+        "incorrect": "Durante la carga, los frenos del camión están puestos y las llantas calzadas (o se usa un sujetador). [1910.178(k)(1)]"
+      }
+    },
+    {
+      "id": "pit-08",
+      "objective": "GI.PIT.2",
+      "type": "mcq",
+      "prompt": "Cuando un operador deja un montacargas sin atender, las uñas deben estar:",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Levantadas a la altura de los ojos"
+        },
+        {
+          "id": "b",
+          "text": "Donde se quedaron"
+        },
+        {
+          "id": "c",
+          "text": "Apuntando a la salida"
+        },
+        {
+          "id": "d",
+          "text": "Completamente abajo",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Las uñas completamente abajo, los controles en neutral, apagado y frenos puestos. [1910.178(m)(5)]",
+        "incorrect": "Las uñas completamente abajo, los controles en neutral, apagado y frenos puestos. [1910.178(m)(5)]"
+      }
+    },
+    {
+      "id": "pit-09",
+      "objective": "GI.PIT.3",
+      "type": "mcq",
+      "prompt": "¿Quién puede operar un montacargas en el trabajo?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Solo los trabajadores capacitados y evaluados en ese montacargas en ese lugar de trabajo",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Cualquiera que vio un video"
+        },
+        {
+          "id": "c",
+          "text": "Cualquiera con licencia de manejo"
+        },
+        {
+          "id": "d",
+          "text": "Cualquier supervisor"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Los operadores tienen que terminar la capacitación y una evaluación antes de operar. [1910.178(l)]",
+        "incorrect": "Los operadores tienen que terminar la capacitación y una evaluación antes de operar. [1910.178(l)]"
+      }
+    },
+    {
+      "id": "pit-10",
+      "objective": "GI.PIT.3",
+      "type": "mcq",
+      "prompt": "Como mínimo, ¿cada cuándo se debe evaluar a los operadores de montacargas?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Cada 10 años"
+        },
+        {
+          "id": "b",
+          "text": "Por lo menos cada 3 años",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Una vez, al contratarlos"
+        },
+        {
+          "id": "d",
+          "text": "Nunca"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "El desempeño del operador se evalúa por lo menos una vez cada tres años. [1910.178(l)(4)(iii)]",
+        "incorrect": "El desempeño del operador se evalúa por lo menos una vez cada tres años. [1910.178(l)(4)(iii)]"
+      }
+    },
+    {
+      "id": "pit-11",
+      "objective": "GI.PIT.3",
+      "type": "mcq",
+      "prompt": "No te han capacitado, y un líder te pide mover un montacargas 'nada más unos cuantos pies.' ¿Qué haces?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Moverlo despacio"
+        },
+        {
+          "id": "b",
+          "text": "Moverlo con alguien viendo"
+        },
+        {
+          "id": "c",
+          "text": "Decir que no y buscar a un operador capacitado",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Empujarlo en neutral"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Los trabajadores sin capacitación no operan montacargas, ni unos cuantos pies. [1910.178(l)]",
+        "incorrect": "Los trabajadores sin capacitación no operan montacargas, ni unos cuantos pies. [1910.178(l)]"
+      }
+    },
+    {
+      "id": "pit-12",
+      "objective": "GI.PIT.3",
+      "type": "mcq",
+      "prompt": "Un montacargas tiene una tarjeta de no operar. ¿Qué debes hacer?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Quitar la tarjeta si lo necesitas"
+        },
+        {
+          "id": "b",
+          "text": "Usarlo si se ve bien"
+        },
+        {
+          "id": "c",
+          "text": "Llevarlo tú mismo al taller"
+        },
+        {
+          "id": "d",
+          "text": "Dejarlo en paz hasta que se repare y se libere",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Un montacargas con tarjeta se queda fuera de servicio hasta que se repare y se libere.",
+        "incorrect": "Un montacargas con tarjeta se queda fuera de servicio hasta que se repare y se libere."
+      }
+    }
+  ]
+}

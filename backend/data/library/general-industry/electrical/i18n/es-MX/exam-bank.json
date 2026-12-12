@@ -1,0 +1,378 @@
+{
+  "lesson": "GI.ELEC",
+  "status": "draft for Jay's review",
+  "items": [
+    {
+      "id": "elec-01",
+      "objective": "GI.ELEC.1",
+      "type": "mcq",
+      "prompt": "Antes de usar una herramienta portátil con cable y clavija, ¿cuándo debes revisar el cable?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Antes de usarla en cada turno",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Una vez al año"
+        },
+        {
+          "id": "c",
+          "text": "Solo cuando deja de funcionar"
+        },
+        {
+          "id": "d",
+          "text": "Solo si un supervisor lo pide"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "El equipo portátil con cable y clavija se revisa visualmente antes de usarlo en cualquier turno. [1910.334(a)(2)(ii)]",
+        "incorrect": "El equipo portátil con cable y clavija se revisa visualmente antes de usarlo en cualquier turno. [1910.334(a)(2)(ii)]"
+      }
+    },
+    {
+      "id": "elec-02",
+      "objective": "GI.ELEC.1",
+      "type": "mcq",
+      "prompt": "Encuentras una extensión con cinta sobre una cortada del forro. ¿Qué haces?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Usarla con cuidado"
+        },
+        {
+          "id": "b",
+          "text": "Ponerle tarjeta, sacarla de servicio y reportarlo",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Ponerle más cinta"
+        },
+        {
+          "id": "d",
+          "text": "Usarla solo en áreas secas"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Los cables defectuosos o dañados se sacan de servicio hasta que se reparen y se prueben. [1910.334(a)(2)(ii)]",
+        "incorrect": "Los cables defectuosos o dañados se sacan de servicio hasta que se reparen y se prueben. [1910.334(a)(2)(ii)]"
+      }
+    },
+    {
+      "id": "elec-03",
+      "objective": "GI.ELEC.1",
+      "type": "mcq",
+      "prompt": "¿Cuál de estos es un riesgo eléctrico que debes reportar?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Un contacto de pared con su placa puesta"
+        },
+        {
+          "id": "b",
+          "text": "Un taladro inalámbrico en un banco"
+        },
+        {
+          "id": "c",
+          "text": "Una caja de conexiones sin tapa",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Un tablero de breakers etiquetado con espacio libre"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Las cajas y accesorios necesitan tapa para que las partes energizadas no queden expuestas. [1910.305(b)]",
+        "incorrect": "Las cajas y accesorios necesitan tapa para que las partes energizadas no queden expuestas. [1910.305(b)]"
+      }
+    },
+    {
+      "id": "elec-04",
+      "objective": "GI.ELEC.2",
+      "type": "mcq",
+      "prompt": "¿Quién puede trabajar en o cerca de partes energizadas expuestas?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Cualquiera con guantes"
+        },
+        {
+          "id": "b",
+          "text": "Cualquier operador de la línea"
+        },
+        {
+          "id": "c",
+          "text": "Cualquiera que ya haya visto cómo se hace"
+        },
+        {
+          "id": "d",
+          "text": "Solo una persona calificada con capacitación para ese trabajo",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Solo las personas calificadas, capacitadas en las técnicas y las distancias, trabajan en o cerca de partes energizadas expuestas. [1910.332, 1910.333(c)(2)]",
+        "incorrect": "Solo las personas calificadas, capacitadas en las técnicas y las distancias, trabajan en o cerca de partes energizadas expuestas. [1910.332, 1910.333(c)(2)]"
+      }
+    },
+    {
+      "id": "elec-05",
+      "objective": "GI.ELEC.2",
+      "type": "mcq",
+      "prompt": "Un breaker de tu línea se ha botado tres veces en este turno. ¿Qué debes hacer?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Detenerte y llamar a una persona calificada",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Sujetar el breaker con cinta para que no se bote"
+        },
+        {
+          "id": "c",
+          "text": "Seguir restableciéndolo"
+        },
+        {
+          "id": "d",
+          "text": "Desconectar otras máquinas y restablecerlo"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Un breaker que se sigue botando indica una falla. Detente y llama a una persona calificada.",
+        "incorrect": "Un breaker que se sigue botando indica una falla. Detente y llama a una persona calificada."
+      }
+    },
+    {
+      "id": "elec-06",
+      "objective": "GI.ELEC.2",
+      "type": "mcq",
+      "prompt": "¿Qué hace que alguien sea una persona calificada para trabajo eléctrico?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Los años en la empresa"
+        },
+        {
+          "id": "b",
+          "text": "Capacitación sobre el equipo, sus riesgos y cómo evitarlos",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Tener puesto de supervisor"
+        },
+        {
+          "id": "d",
+          "text": "Tener sus propias herramientas"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Una persona calificada tiene capacitación y conocimiento sobre el equipo y los riesgos que implica. [1910.399]",
+        "incorrect": "Una persona calificada tiene capacitación y conocimiento sobre el equipo y los riesgos que implica. [1910.399]"
+      }
+    },
+    {
+      "id": "elec-07",
+      "objective": "GI.ELEC.3",
+      "type": "mcq",
+      "prompt": "¿Cuánto espacio de trabajo se debe mantener libre frente a un tablero eléctrico?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Por lo menos 1 pie"
+        },
+        {
+          "id": "b",
+          "text": "Por lo menos 10 pies"
+        },
+        {
+          "id": "c",
+          "text": "Por lo menos 3 pies de fondo y 30 pulgadas de ancho",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Nada si la puerta está cerrada"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Mantén libres por lo menos 3 pies de fondo y 30 pulgadas de ancho, sin guardar nada. [1910.303(g)(1)]",
+        "incorrect": "Mantén libres por lo menos 3 pies de fondo y 30 pulgadas de ancho, sin guardar nada. [1910.303(g)(1)]"
+      }
+    },
+    {
+      "id": "elec-08",
+      "objective": "GI.ELEC.3",
+      "type": "mcq",
+      "prompt": "¿Qué hace un GFCI?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Hace que las herramientas trabajen más rápido"
+        },
+        {
+          "id": "b",
+          "text": "Baja el voltaje"
+        },
+        {
+          "id": "c",
+          "text": "Guarda energía de respaldo"
+        },
+        {
+          "id": "d",
+          "text": "Corta la corriente rápido cuando hay una fuga a tierra",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Un GFCI detecta la corriente que se fuga a tierra y corta la corriente en una fracción de segundo.",
+        "incorrect": "Un GFCI detecta la corriente que se fuga a tierra y corta la corriente en una fracción de segundo."
+      }
+    },
+    {
+      "id": "elec-09",
+      "objective": "GI.ELEC.3",
+      "type": "mcq",
+      "prompt": "Alguien le cortó la pata de tierra a una clavija para que entre en un contacto de dos ranuras. ¿Está permitido?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "No. Las clavijas no se deben modificar de forma que se corte el camino a tierra",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Sí, en áreas secas"
+        },
+        {
+          "id": "c",
+          "text": "Sí, si la herramienta funciona"
+        },
+        {
+          "id": "d",
+          "text": "Sí, para trabajos cortos"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Las clavijas no se pueden modificar ni usar de forma que se interrumpa la tierra. [1910.334(a)(3)(ii)]",
+        "incorrect": "Las clavijas no se pueden modificar ni usar de forma que se interrumpa la tierra. [1910.334(a)(3)(ii)]"
+      }
+    },
+    {
+      "id": "elec-10",
+      "objective": "GI.ELEC.4",
+      "type": "mcq",
+      "prompt": "¿Qué escalera debes usar cerca de partes eléctricas expuestas?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "De aluminio"
+        },
+        {
+          "id": "b",
+          "text": "De fibra de vidrio con largueros no conductores",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Cualquier escalera de metal"
+        },
+        {
+          "id": "d",
+          "text": "La que esté más cerca"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Las escaleras portátiles que se usan cerca de partes energizadas expuestas necesitan largueros no conductores. [1910.333(c)(7)]",
+        "incorrect": "Las escaleras portátiles que se usan cerca de partes energizadas expuestas necesitan largueros no conductores. [1910.333(c)(7)]"
+      }
+    },
+    {
+      "id": "elec-11",
+      "objective": "GI.ELEC.4",
+      "type": "mcq",
+      "prompt": "¿Cuál es la distancia mínima que un trabajador no calificado mantiene de una línea eléctrica aérea de 50 kV o menos?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "2 pies"
+        },
+        {
+          "id": "b",
+          "text": "5 pies"
+        },
+        {
+          "id": "c",
+          "text": "10 pies",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Sin límite si la línea parece aislada"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Los trabajadores no calificados y todo lo que manejan se mantienen por lo menos a 10 pies de las líneas aéreas de hasta 50 kV. [1910.333(c)(3)]",
+        "incorrect": "Los trabajadores no calificados y todo lo que manejan se mantienen por lo menos a 10 pies de las líneas aéreas de hasta 50 kV. [1910.333(c)(3)]"
+      }
+    },
+    {
+      "id": "elec-12",
+      "objective": "GI.ELEC.4",
+      "type": "mcq",
+      "prompt": "Un compañero está recibiendo una descarga de una máquina. ¿Cuál es tu primer paso?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Jalarlo del brazo para soltarlo"
+        },
+        {
+          "id": "b",
+          "text": "Empezar la RCP de inmediato"
+        },
+        {
+          "id": "c",
+          "text": "Echarle agua a la máquina"
+        },
+        {
+          "id": "d",
+          "text": "Cortar la corriente en el interruptor de desconexión o el breaker",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Nunca toques a alguien que podría estar energizado. Primero corta la corriente, luego pide ayuda y da RCP o usa el DEA si tienes capacitación.",
+        "incorrect": "Nunca toques a alguien que podría estar energizado. Primero corta la corriente, luego pide ayuda y da RCP o usa el DEA si tienes capacitación."
+      }
+    }
+  ]
+}

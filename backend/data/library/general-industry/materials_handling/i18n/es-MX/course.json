@@ -1,0 +1,938 @@
+{
+  "format": 1,
+  "pack": "forge-manufacturing",
+  "version": "0.1.0",
+  "category": "general-industry",
+  "assetPrefix": "forge-mfg-l10-",
+  "title": "Forge Manufactura · Lección 10: Manejo de materiales",
+  "description": "Lección 10 de Forge Manufactura: estibas estables y almacenamiento limpio, espacio libre debajo de los rociadores, capacidad de carga de los racks y cómo reportar daños, transportadores, polipastos y eslingas, mantenerse fuera de debajo de las cargas suspendidas, y planear cada levantamiento manual.",
+  "summary": "Estiba estable, respeta la capacidad del rack, reporta los daños, no te pongas debajo de las cargas, y planea cada levantamiento.",
+  "tags": ["forge-manufacturing", "GI.MH", "29-cfr-1910-subpart-n"],
+  "cover": "cover",
+  "voice": {
+    "provider": "elevenlabs",
+    "id": "7DjUUzW7cLU7MpcphGek",
+    "name": "Coach Ray es-MX (Kadavi)",
+    "model": "eleven_v4",
+    "language": "es"
+  },
+  "review": {
+    "status": "draft",
+    "reviewer": "",
+    "credential": "",
+    "reviewedOn": "",
+    "notes": "Mexican Spanish AI draft by Claude; needs native safety professional review and back-translation of warnings, steps and answers."
+  },
+  "pictures": {
+    "cover": {
+      "file": "cover.jpg"
+    },
+    "hook_rack": {
+      "file": "hook_rack.jpg"
+    },
+    "store_scan": {
+      "file": "store_scan.jpg"
+    },
+    "stacking": {
+      "file": "stacking.jpg"
+    },
+    "rack_label": {
+      "file": "rack_label.jpg"
+    },
+    "rack_damage": {
+      "file": "rack_damage.jpg"
+    },
+    "conveyor": {
+      "file": "conveyor.jpg"
+    },
+    "hoist": {
+      "file": "hoist.jpg"
+    },
+    "sling": {
+      "file": "sling.jpg"
+    },
+    "size_up": {
+      "file": "size_up.jpg"
+    },
+    "good_lift": {
+      "file": "good_lift.jpg"
+    },
+    "team_lift": {
+      "file": "team_lift.jpg"
+    },
+    "cart": {
+      "file": "cart.jpg"
+    }
+  },
+  "videos": {},
+  "decks": {
+    "a": [
+      {
+        "id": "a1",
+        "title": "El poste doblado",
+        "layout": "title",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "a1-t",
+            "text": "Mal almacenado, se cae. Mal levantado, lastima."
+          }
+        ],
+        "narration": {
+          "script": "Almacén, un lunes en la mañana. Durante el fin de semana un montacargas había golpeado la parte de abajo de un poste del rack. Nadie lo reportó. El acero estaba doblado, pero el rack seguía de pie, así que todos lo siguieron cargando. A media jornada, una tarima llena cayó del tercer nivel y se reventó en el piso, justo donde un surtidor había estado parado un minuto antes. Un reporte de diez segundos habría cerrado esa sección. Esta lección trata de cómo se almacenan, se mueven y se levantan los materiales sin que le caigan encima a alguien.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "background": {
+          "kind": "picture",
+          "assetRef": "picture:hook_rack",
+          "dim": true
+        },
+        "notes": "La historia de Coach Ray es ficticia. Pregunta: ¿a quién le reportamos aquí los daños en los racks, y qué tan rápido se cierra una sección dañada?"
+      },
+      {
+        "id": "a2",
+        "title": "Estiba estable",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "a2-p",
+            "assetRef": "picture:stacking",
+            "alt": "Cajas estibadas en cruz como ladrillos sobre una tarima, emplayadas y derechas."
+          },
+          {
+            "type": "bullets",
+            "id": "a2-b",
+            "items": [
+              "Estiba, bloquea o entrelaza.",
+              "Lo pesado abajo.",
+              "Limita la altura para que no se voltee.",
+              "¿La estiba está inclinada? Arréglala primero."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "a2-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.176(b)."
+          }
+        ],
+        "narration": {
+          "script": "Todo lo que se almacena en niveles se tiene que estibar, bloquear o entrelazar, y mantener a una altura donde no se pueda resbalar ni caer. Lo pesado va abajo. Las cajas se estiban en cruz como ladrillos, y la estiba se mantiene derecha y a escuadra. Si una estiba está inclinada, se arregla antes de ponerle cualquier otra cosa encima.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "a3",
+        "title": "Almacenamiento limpio y despejado",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "a3-p",
+            "assetRef": "picture:cart",
+            "alt": "Un trabajador empujando un diablito cargado por un pasillo despejado, con un patín hidráulico estacionado cerca."
+          },
+          {
+            "type": "bullets",
+            "id": "a3-b",
+            "items": [
+              "Nada de basura ni desechos sueltos en el almacén.",
+              "Pasillos despejados y marcados.",
+              "18 pulgadas libres debajo de los rociadores."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "a3-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.176(a), (c) y 1910.159(c)(10)."
+          }
+        ],
+        "narration": {
+          "script": "Las áreas de almacenamiento se mantienen libres de basura y de material suelto que te pueda hacer tropezar, que se pueda quemar o que esconda plagas. Los pasillos se mantienen despejados y marcados para que pasen los montacargas y las personas. Y mantén lo almacenado por lo menos dieciocho pulgadas debajo de los rociadores, para que el agua pueda llegar a un incendio.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "a4",
+        "title": "Sigue: recorre el almacén",
+        "layout": "title",
+        "transition": "zoom",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "a4-t",
+            "text": "¿Qué reportarías?"
+          }
+        ],
+        "narration": {
+          "script": "Aquí tienes un almacén de la planta de demostración. Toca cada cosa que veas. Marca lo que se podría caer o fallar, y deja lo que está bien.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      }
+    ],
+    "b": [
+      {
+        "id": "b1",
+        "title": "Capacidad de carga de los racks",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b1-p",
+            "assetRef": "picture:rack_label",
+            "alt": "Un trabajador señalando una placa amarilla de capacidad de carga en la orilla de un rack de tarimas."
+          },
+          {
+            "type": "bullets",
+            "id": "b1-b",
+            "items": [
+              "Revisa la capacidad de carga publicada.",
+              "Nunca sobrecargues un nivel.",
+              "No muevas las vigas tú mismo.",
+              "Tarimas derechas sobre las dos vigas, sin salirse."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Cada rack de tarimas está hecho para aguantar cierto peso por nivel. Esa capacidad está publicada en una placa en el rack. Nunca pongas en un nivel más de lo que aguanta, y no muevas las vigas ni cambies el armado sin un ingeniero. Las tarimas se apoyan derechas sobre las dos vigas, sin nada salido por enfrente.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b2",
+        "title": "Reporta los daños del rack de inmediato",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b2-p",
+            "assetRef": "picture:rack_damage",
+            "alt": "La base doblada y abollada de un poste del rack, rodeada de cinta de precaución."
+          },
+          {
+            "type": "bullets",
+            "id": "b2-b",
+            "items": [
+              "Postes doblados, vigas torcidas.",
+              "Seguros de viga faltantes, anclas flojas.",
+              "No cargues ni descargues una sección dañada.",
+              "Repórtalo de inmediato."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "A los racks los golpean. Un poste doblado, una viga torcida, un seguro de viga que falta o un ancla floja pueden hacer que se caiga toda la sección. Si ves un daño, no la cargues y no la descargues tú mismo. Avísale a tu supervisor de inmediato, para que se pueda cerrar y revisar la sección.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b3",
+        "title": "Transportadores",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b3-p",
+            "assetRef": "picture:conveyor",
+            "alt": "Un trabajador alcanzando el cable rojo de paro de emergencia a lo largo de un transportador de banda."
+          },
+          {
+            "type": "bullets",
+            "id": "b3-b",
+            "items": [
+              "Sabe dónde está el paro de emergencia.",
+              "Las guardas se quedan puestas.",
+              "Nunca te subas ni te trepes.",
+              "Atascos: detenlo y bloquéalo."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Los transportadores se mueven rápido y tienen puntos de atrapamiento en cada lugar donde gira una banda o un rodillo. Antes de trabajar en una línea, sabe dónde está el paro de emergencia. Mantén las guardas en su lugar. Nunca te subas, te trepes ni cruces por encima de un transportador, excepto donde hay un paso construido para eso. Para quitar un atasco, detenlo y bloquéalo.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b4",
+        "title": "Polipastos y grúas",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b4-p",
+            "assetRef": "picture:hoist",
+            "alt": "Un polipasto elevado levantando una pieza de acero mientras el operador se mantiene alejado guiándola con una cuerda guía."
+          },
+          {
+            "type": "bullets",
+            "id": "b4-b",
+            "items": [
+              "Solo operadores capacitados y designados.",
+              "Nunca pases la carga nominal.",
+              "Nunca debajo de una carga suspendida.",
+              "Guía las cargas con una cuerda guía."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b4-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.179 y 1910.184(c)."
+          }
+        ],
+        "narration": {
+          "script": "Solo las personas capacitadas y designadas operan grúas y polipastos. La carga nominal está marcada en la grúa, y nunca se pasa. Aléjate de cualquier carga que esté por levantarse o que esté colgando en el aire. Nunca camines ni trabajes debajo de una carga suspendida. Si vas a guiar una carga, usa una cuerda guía, no tus manos.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b5",
+        "title": "Eslingas",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b5-p",
+            "assetRef": "picture:sling",
+            "alt": "Manos con guantes inspeccionando una eslinga de banda con una orilla cortada y deshilachada y una marca de quemadura."
+          },
+          {
+            "type": "bullets",
+            "id": "b5-b",
+            "items": [
+              "Inspecciónala antes de usarla, todos los días.",
+              "Cortadas, deshilachados, quemaduras, dobleces: fuera de servicio.",
+              "¿No tiene etiqueta? No la uses.",
+              "Manos fuera cuando se tensa."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b5-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.184(d)."
+          }
+        ],
+        "narration": {
+          "script": "Las eslingas se inspeccionan todos los días antes de usarlas. Busca cortadas, deshilachados, quemaduras, partes aplastadas o dobladas, ganchos estirados, y que no le falte la etiqueta de capacidad. Si una eslinga está dañada o no tiene etiqueta, sácala de servicio. Mantén tus manos y tus dedos fuera de entre la eslinga y la carga cuando se tensa.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b6",
+        "title": "Planea el levantamiento",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b6-p",
+            "assetRef": "picture:size_up",
+            "alt": "Un trabajador inclinando la esquina de una caja grande para probar su peso, con un carrito esperando cerca."
+          },
+          {
+            "type": "bullets",
+            "id": "b6-b",
+            "items": [
+              "Primero prueba el peso.",
+              "Despeja el camino.",
+              "Usa un carrito, un patín o un polipasto si puedes.",
+              "¿Muy pesado o difícil de agarrar? Pide ayuda."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Antes de levantar algo con las manos, detente y analízalo. ¿Qué tanto pesa? Inclina una esquina para comprobarlo. ¿A dónde va, y está despejado el camino? ¿Lo puede hacer mejor un carrito, un patín hidráulico o un polipasto? ¿Es muy pesado o difícil de agarrar para una sola persona? Planea primero, y vas a levantar menos.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      }
+    ],
+    "c": [
+      {
+        "id": "c1",
+        "title": "Levántalo bien",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c1-p",
+            "assetRef": "picture:good_lift",
+            "alt": "Un trabajador levantando una caja con las rodillas dobladas, la espalda derecha y la caja pegada al cuerpo."
+          },
+          {
+            "type": "bullets",
+            "id": "c1-b",
+            "items": [
+              "Pies separados, acércate.",
+              "Dobla las rodillas, espalda derecha.",
+              "La carga pegada a tu cuerpo.",
+              "Gira con los pies, no tuerzas la espalda."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Cuando sí levantes con las manos: pies separados al ancho de los hombros, acércate a la carga, dobla las rodillas, y mantén la espalda derecha. Levanta con las piernas, mantén la carga pegada a tu cuerpo, y no tuerzas la espalda. Gira con los pies. Entre más cerca y más baja la carga, menos le cuesta a tu espalda.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "c2",
+        "title": "Levantamientos en equipo y herramientas",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c2-p",
+            "assetRef": "picture:team_lift",
+            "alt": "Dos trabajadores levantando juntos una caja larga a la cuenta."
+          },
+          {
+            "type": "bullets",
+            "id": "c2-b",
+            "items": [
+              "Un líder dirige el levantamiento.",
+              "Levanten y bajen juntos.",
+              "Carritos, diablitos, patines, mesas elevadoras."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Para cargas largas, pesadas o difíciles de agarrar, levanten en equipo. Escojan a un líder, pónganse de acuerdo en el camino, y levanten y bajen juntos a la cuenta. Mejor todavía, usen el equipo: los carritos, los diablitos, los patines hidráulicos y las mesas elevadoras están ahí para que tu espalda no tenga que hacerlo.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "c3",
+        "title": "Qué tanto es demasiado pesado",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c3-p",
+            "assetRef": "picture:store_scan",
+            "alt": "Un almacén con una estiba de cajas inclinada en el piso junto a un rack."
+          },
+          {
+            "type": "bullets",
+            "id": "c3-b",
+            "items": [
+              "51 libras es el punto de partida para un levantamiento perfecto.",
+              "Estirarte, agacharte y torcerte lo reducen.",
+              "Los levantamientos frecuentes y rápidos también lo reducen.",
+              "Usa el equipo o pide ayuda."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "No hay un peso mágico. Los investigadores de NIOSH usan cincuenta y una libras como el límite de partida para un levantamiento perfecto: pegado al cuerpo, a la altura de la cintura, sin torcerte. Cada vez que te estiras, te agachas hasta el piso, te tuerces, o levantas rápido y seguido, ese límite seguro baja. Así que una caja de veinte libras desde el piso, con los brazos estirados, puede ser más dura para tu espalda que una caja de cuarenta libras a la altura de tu cintura.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "c4",
+        "title": "De vuelta al poste doblado",
+        "layout": "title",
+        "transition": "zoom",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "c4-t",
+            "text": "Estiba estable. Reporta los daños. Planea el levantamiento."
+          }
+        ],
+        "narration": {
+          "script": "Ese poste estuvo doblado dos días antes de que cayera la tarima. Un solo reporte habría cerrado la sección. Estiba estable, respeta la capacidad del rack, reporta los daños, no te pongas debajo de las cargas, y planea cada levantamiento. Ahora intenta dos decisiones en la planta.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      }
+    ]
+  },
+  "games": {
+    "hunt": {
+      "title": "Lección 10: recorre el almacén",
+      "config": {
+        "kind": "inspect_hotspots",
+        "title": "Toca cada cosa que veas. Marca lo que se podría caer o fallar, y deja lo que está bien.",
+        "imageUrl": "picture:store_scan",
+        "imageAlt": "Un almacén con una estiba de cajas inclinada, un poste del rack doblado, una tarima salida, un letrero de capacidad publicado, y una tarima ordenada junto a un pasillo despejado.",
+        "removeLabel": "Márcalo",
+        "proceedLabel": "Está bien",
+        "passMark": 80,
+        "spots": [
+          {
+            "id": "lean",
+            "label": "Estiba de cajas sueltas",
+            "x": 10,
+            "y": 35,
+            "defect": true,
+            "finding": "Cajas apiladas derecho hacia arriba, sin entrelazar, e inclinadas. Un golpe y se cae. Vuelve a estibarlas en cruz, lo pesado abajo, y más bajo. [1910.176(b)]"
+          },
+          {
+            "id": "upright",
+            "label": "Poste naranja del rack",
+            "x": 24,
+            "y": 58,
+            "defect": true,
+            "finding": "El poste está doblado cerca de la base. Un poste dañado puede hacer que se caiga toda la sección. No la cargues ni la descargues, y repórtalo de inmediato."
+          },
+          {
+            "id": "overhang",
+            "label": "Tarima en el nivel de arriba",
+            "x": 45,
+            "y": 18,
+            "defect": true,
+            "finding": "La tarima está chueca, con cajas salidas por encima de la viga de enfrente. Las cargas se apoyan derechas sobre las dos vigas sin nada salido."
+          },
+          {
+            "id": "sign",
+            "label": "Letrero amarillo de capacidad",
+            "x": 67,
+            "y": 25,
+            "defect": false,
+            "finding": "La capacidad de carga del rack está publicada. Revísala y nunca sobrecargues un nivel. Está bien."
+          },
+          {
+            "id": "pallet",
+            "label": "Tarima emplayada en el piso",
+            "x": 90,
+            "y": 45,
+            "defect": false,
+            "finding": "Derecha, emplayada y estable, fuera del pasillo. Está bien."
+          },
+          {
+            "id": "aisle",
+            "label": "Línea del pasillo",
+            "x": 77,
+            "y": 86,
+            "defect": false,
+            "finding": "Pasillo marcado y despejado. Está bien."
+          }
+        ]
+      }
+    },
+    "gear": {
+      "title": "Lección 10: la herramienta correcta para el trabajo",
+      "config": {
+        "kind": "match_pairs",
+        "title": "Relaciona cada trabajo con la mejor forma de moverlo.",
+        "passMark": 80,
+        "pairs": [
+          {
+            "id": "stack",
+            "question": {
+              "id": "stack-q",
+              "label": "Diez cajas de papel para copiadora"
+            },
+            "answer": {
+              "id": "stack-a",
+              "label": "Diablito"
+            }
+          },
+          {
+            "id": "pallet",
+            "question": {
+              "id": "pallet-q",
+              "label": "Una tarima llena de un lado a otro de la planta"
+            },
+            "answer": {
+              "id": "pallet-a",
+              "label": "Patín hidráulico"
+            }
+          },
+          {
+            "id": "die",
+            "question": {
+              "id": "die-q",
+              "label": "Un dado de acero de 600 libras"
+            },
+            "answer": {
+              "id": "die-a",
+              "label": "Polipasto elevado con una eslinga inspeccionada"
+            }
+          },
+          {
+            "id": "crate",
+            "question": {
+              "id": "crate-q",
+              "label": "Una caja larga y difícil de agarrar"
+            },
+            "answer": {
+              "id": "crate-a",
+              "label": "Levantamiento en equipo con un líder"
+            }
+          },
+          {
+            "id": "box",
+            "question": {
+              "id": "box-q",
+              "label": "Una caja de 15 libras a la altura de la cintura"
+            },
+            "answer": {
+              "id": "box-a",
+              "label": "Levántala pegada a tu cuerpo"
+            }
+          }
+        ]
+      }
+    },
+    "safe": {
+      "title": "Lección 10: bien o mal",
+      "config": {
+        "kind": "sort_buckets",
+        "title": "Almacenamiento y manejo: ¿está bien, o está mal?",
+        "passMark": 75,
+        "cards": [
+          {
+            "id": "brick",
+            "label": "Cajas estibadas en cruz como ladrillos"
+          },
+          {
+            "id": "heavy",
+            "label": "Lo más pesado abajo"
+          },
+          {
+            "id": "tag",
+            "label": "Usar una eslinga con su etiqueta y sin daños"
+          },
+          {
+            "id": "estop",
+            "label": "Ubicar el paro de emergencia del transportador antes de trabajar"
+          },
+          {
+            "id": "over",
+            "label": "Tarima salida por encima de la viga de enfrente"
+          },
+          {
+            "id": "under",
+            "label": "Caminar debajo de una carga en el polipasto"
+          },
+          {
+            "id": "twist",
+            "label": "Torcer la espalda mientras cargas una caja"
+          },
+          {
+            "id": "sprink",
+            "label": "Cajas estibadas hasta los rociadores"
+          }
+        ],
+        "buckets": [
+          {
+            "id": "ok",
+            "label": "Bien",
+            "correctCardIds": ["brick", "heavy", "tag", "estop"]
+          },
+          {
+            "id": "notok",
+            "label": "Mal",
+            "correctCardIds": ["over", "under", "twist", "sprink"]
+          }
+        ]
+      }
+    },
+    "apply": {
+      "title": "Lección 10: dos decisiones en la planta",
+      "config": {
+        "kind": "scenario_cards",
+        "title": "Dos decisiones en la planta. ¿Qué haces?",
+        "passMark": 100,
+        "scenarios": [
+          {
+            "id": "upright",
+            "prompt": "Notas un poste del rack doblado en la parte de abajo, con raspones recientes. Tu siguiente surtido está en el segundo nivel de esa sección.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Hacer el surtido con cuidado y seguir.",
+                "isCorrect": false,
+                "feedback": "Un poste doblado puede hacer que se caiga toda la sección. No la cargues ni la descargues."
+              },
+              {
+                "id": "b",
+                "text": "No entrar a esa sección y reportarlo a tu supervisor ahora.",
+                "isCorrect": true,
+                "feedback": "Correcto. Repórtalo para que la sección se pueda cerrar e inspeccionar."
+              },
+              {
+                "id": "c",
+                "text": "Enderezarlo con una barreta.",
+                "isCorrect": false,
+                "feedback": "Los racks dañados los reparan o los cambian las personas indicadas, no se enderezan a golpes."
+              }
+            ]
+          },
+          {
+            "id": "motor",
+            "prompt": "Necesitas mover un motor de 70 libras del piso a una mesa de trabajo. Hay un carrito y una mesa elevadora al otro lado del cuarto.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Levantarlo tú solo, rápido, para salir de eso.",
+                "isCorrect": false,
+                "feedback": "Una carga pesada desde el piso es exactamente como se lastima la espalda. Planea el levantamiento y usa el equipo."
+              },
+              {
+                "id": "b",
+                "text": "Traer la mesa elevadora o el carrito, o pedir ayuda, y planear el movimiento.",
+                "isCorrect": true,
+                "feedback": "Correcto. Usa el equipo, y pide ayuda si la necesitas."
+              },
+              {
+                "id": "c",
+                "text": "Arrastrarlo por el piso jalando el cable.",
+                "isCorrect": false,
+                "feedback": "Eso daña el motor y fuerza tu espalda. Usa el carrito o la mesa elevadora."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "quiz": {
+    "title": "Lección 10: repaso de manejo de materiales",
+    "passThreshold": 80,
+    "questions": [
+      {
+        "id": "k1",
+        "type": "mcq",
+        "prompt": "Las cajas almacenadas en niveles deben estar:",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Estibadas lo más alto posible"
+          },
+          {
+            "id": "b",
+            "text": "Estibadas, bloqueadas o entrelazadas, y con altura limitada para que estén estables",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Almacenadas de lado"
+          },
+          {
+            "id": "d",
+            "text": "Sin emplayar"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Estables y aseguradas para que no se resbalen ni se caigan.",
+          "incorrect": "El almacenamiento en niveles se estiba, se bloquea o se entrelaza y se limita en altura. [1910.176(b)]"
+        }
+      },
+      {
+        "id": "k2",
+        "type": "mcq",
+        "prompt": "Ves un poste del rack doblado. ¿Qué haces?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Seguirlo cargando"
+          },
+          {
+            "id": "b",
+            "text": "Reportarlo de inmediato y no entrar a esa sección",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Enderezarlo a martillazos"
+          },
+          {
+            "id": "d",
+            "text": "Ignorarlo si sigue de pie"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Repórtalo y no cargues ni descargues la sección.",
+          "incorrect": "Los racks dañados se pueden caer. Reporta los daños de inmediato."
+        }
+      },
+      {
+        "id": "k3",
+        "type": "mcq",
+        "prompt": "¿Dónde nunca te debes parar cuando un polipasto está levantando?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Debajo de la carga suspendida",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "En el control colgante"
+          },
+          {
+            "id": "c",
+            "text": "Fuera del área acordonada"
+          },
+          {
+            "id": "d",
+            "text": "Detrás de una cuerda guía"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Nunca debajo de una carga suspendida.",
+          "incorrect": "Aléjate de las cargas que están por levantarse y de las cargas suspendidas. [1910.184(c)]"
+        }
+      },
+      {
+        "id": "k4",
+        "type": "mcq",
+        "prompt": "¿Cada cuándo se inspeccionan las eslingas?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Cada año"
+          },
+          {
+            "id": "b",
+            "text": "Todos los días antes de usarlas",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Solo cuando son nuevas"
+          },
+          {
+            "id": "d",
+            "text": "Nunca"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Cada día antes de usarlas.",
+          "incorrect": "Las eslingas se inspeccionan cada día antes de usarlas. [1910.184(d)]"
+        }
+      },
+      {
+        "id": "k5",
+        "type": "mcq",
+        "prompt": "¿Qué levantamiento es más fácil para tu espalda?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Desde el piso, con los brazos estirados, torciéndote"
+          },
+          {
+            "id": "b",
+            "text": "Pegado a tu cuerpo, a la altura de la cintura, sin torcerte",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Por encima de la cabeza, con una mano"
+          },
+          {
+            "id": "d",
+            "text": "Rápido y a tirones"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Pegado, a la altura de la cintura, sin torcerte.",
+          "incorrect": "Estirarte, agacharte y torcerte aumentan el esfuerzo en tu espalda."
+        }
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Lección 10 · Manejo de materiales",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "El poste doblado: estiba y almacena seguro",
+          "deck": "a",
+          "minutes": 5,
+          "tags": ["GI.MH.1", "29 CFR 1910.176"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Recorre el almacén",
+          "game": "hunt",
+          "minutes": 4,
+          "tags": ["GI.MH.1", "GI.MH.2"],
+          "xp": 25
+        },
+        {
+          "type": "slides",
+          "title": "Racks, transportadores, polipastos, eslingas y cómo planear el levantamiento",
+          "deck": "b",
+          "minutes": 11,
+          "tags": ["GI.MH.2", "GI.MH.3", "GI.MH.4", "29 CFR 1910.179", "29 CFR 1910.184"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Bien o mal",
+          "game": "safe",
+          "minutes": 3,
+          "tags": ["GI.MH.1", "GI.MH.3"],
+          "xp": 25
+        },
+        {
+          "type": "game",
+          "title": "La herramienta correcta para el trabajo",
+          "game": "gear",
+          "minutes": 3,
+          "tags": ["GI.MH.4"],
+          "xp": 25
+        },
+        {
+          "type": "slides",
+          "title": "Levántalo bien, o no lo levantes",
+          "deck": "c",
+          "minutes": 4,
+          "tags": ["GI.MH.4"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Dos decisiones en la planta",
+          "game": "apply",
+          "minutes": 4,
+          "tags": ["GI.MH.2", "GI.MH.4"],
+          "xp": 25
+        },
+        {
+          "type": "quiz",
+          "title": "Lección 10: repaso de manejo de materiales",
+          "minutes": 4,
+          "tags": ["GI.MH"],
+          "xp": 50
+        }
+      ]
+    }
+  ]
+}

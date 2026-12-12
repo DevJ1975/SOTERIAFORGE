@@ -1,0 +1,378 @@
+{
+  "lesson": "GI.PROG",
+  "status": "draft for Jay's review",
+  "items": [
+    {
+      "id": "prog-01",
+      "objective": "GI.PROG.1",
+      "type": "mcq",
+      "prompt": "¿Cuál de estas es una pieza principal de un programa de seguridad?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "La participación de los trabajadores",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Una carpeta más gruesa"
+        },
+        {
+          "id": "c",
+          "text": "Menos inspecciones"
+        },
+        {
+          "id": "d",
+          "text": "Mantener los reportes en secreto"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Las prácticas recomendadas de OSHA incluyen el liderazgo, la participación, encontrar y corregir peligros, la capacitación y la evaluación.",
+        "incorrect": "Las prácticas recomendadas de OSHA incluyen el liderazgo, la participación, encontrar y corregir peligros, la capacitación y la evaluación."
+      }
+    },
+    {
+      "id": "prog-02",
+      "objective": "GI.PROG.1",
+      "type": "mcq",
+      "prompt": "¿Cómo se ve el liderazgo de la gerencia en la planta?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Los líderes se quedan en la oficina"
+        },
+        {
+          "id": "b",
+          "text": "Los líderes recorren la planta, escuchan y pagan las soluciones",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Los líderes solo leen los reportes una vez al año"
+        },
+        {
+          "id": "d",
+          "text": "Los líderes castigan a quien reporta"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Líderes visibles que le invierten tiempo y dinero a la seguridad.",
+        "incorrect": "Líderes visibles que le invierten tiempo y dinero a la seguridad."
+      }
+    },
+    {
+      "id": "prog-03",
+      "objective": "GI.PROG.1",
+      "type": "mcq",
+      "prompt": "¿Qué solución es la más fuerte?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Un letrero que dice ten cuidado"
+        },
+        {
+          "id": "b",
+          "text": "Decirle a la gente que se fije"
+        },
+        {
+          "id": "c",
+          "text": "Quitar el peligro por completo",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Guantes"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "La eliminación está hasta arriba en la jerarquía de controles. El EPP es la última línea.",
+        "incorrect": "La eliminación está hasta arriba en la jerarquía de controles. El EPP es la última línea."
+      }
+    },
+    {
+      "id": "prog-04",
+      "objective": "GI.PROG.1",
+      "type": "mcq",
+      "prompt": "¿A quién se debe incluir en las juntas de seguridad y la capacitación?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Solo al personal de planta"
+        },
+        {
+          "id": "b",
+          "text": "A nadie"
+        },
+        {
+          "id": "c",
+          "text": "Solo a los supervisores"
+        },
+        {
+          "id": "d",
+          "text": "A todos, incluyendo contratistas y trabajadores temporales",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Los contratistas y los temporales enfrentan los mismos peligros y necesitan la misma información.",
+        "incorrect": "Los contratistas y los temporales enfrentan los mismos peligros y necesitan la misma información."
+      }
+    },
+    {
+      "id": "prog-05",
+      "objective": "GI.PROG.2",
+      "type": "mcq",
+      "prompt": "¿Qué es un casi accidente?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Un evento que pudo lastimar a alguien pero no lo hizo",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Una lesión registrable"
+        },
+        {
+          "id": "c",
+          "text": "Una entrega tarde"
+        },
+        {
+          "id": "d",
+          "text": "Una capacitación que se faltó"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Los casi accidentes señalan los peligros antes de que alguien salga lastimado.",
+        "incorrect": "Los casi accidentes señalan los peligros antes de que alguien salga lastimado."
+      }
+    },
+    {
+      "id": "prog-06",
+      "objective": "GI.PROG.2",
+      "type": "mcq",
+      "prompt": "Te resbalas con aceite pero alcanzas a detenerte. ¿Qué debes hacer?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Nada, estás bien"
+        },
+        {
+          "id": "b",
+          "text": "Marcarlo si puedes y reportarlo de inmediato",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Decirle a alguien la próxima semana"
+        },
+        {
+          "id": "d",
+          "text": "Darle la vuelta"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Protege a los demás, y luego reporta el casi accidente.",
+        "incorrect": "Protege a los demás, y luego reporta el casi accidente."
+      }
+    },
+    {
+      "id": "prog-07",
+      "objective": "GI.PROG.2",
+      "type": "mcq",
+      "prompt": "¿Te pueden sancionar por reportar una lesión del trabajo?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Sí"
+        },
+        {
+          "id": "b",
+          "text": "Solo si es leve"
+        },
+        {
+          "id": "c",
+          "text": "No, no se permiten represalias",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Solo en el turno de noche"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Los empleadores no pueden tomar represalias por reportar. [1904.35(b)(1)(iv); Ley OSH 11(c)]",
+        "incorrect": "Los empleadores no pueden tomar represalias por reportar. [1904.35(b)(1)(iv); Ley OSH 11(c)]"
+      }
+    },
+    {
+      "id": "prog-08",
+      "objective": "GI.PROG.2",
+      "type": "mcq",
+      "prompt": "¿Cuál es una buena forma de reportar un peligro?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "No reportarlo"
+        },
+        {
+          "id": "b",
+          "text": "Una notita en tu locker"
+        },
+        {
+          "id": "c",
+          "text": "Las redes sociales"
+        },
+        {
+          "id": "d",
+          "text": "El sistema de reportes de la planta, tu supervisor o la app Forge",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Usa un medio que lo haga llegar a alguien que lo pueda corregir.",
+        "incorrect": "Usa un medio que lo haga llegar a alguien que lo pueda corregir."
+      }
+    },
+    {
+      "id": "prog-09",
+      "objective": "GI.PROG.3",
+      "type": "mcq",
+      "prompt": "¿Qué es la autoridad para detener el trabajo?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "La autoridad de detener un trabajo que crees inseguro, sin culpar a nadie",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Permiso para salir temprano"
+        },
+        {
+          "id": "c",
+          "text": "Solo una regla del sindicato"
+        },
+        {
+          "id": "d",
+          "text": "Un poder que solo tiene el supervisor"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Muchas plantas les dan esta autoridad a todos los trabajadores. Conoce la política de tu planta.",
+        "incorrect": "Muchas plantas les dan esta autoridad a todos los trabajadores. Conoce la política de tu planta."
+      }
+    },
+    {
+      "id": "prog-10",
+      "objective": "GI.PROG.3",
+      "type": "mcq",
+      "prompt": "Después de detener un trabajo inseguro, ¿qué sigue?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Irte"
+        },
+        {
+          "id": "b",
+          "text": "Avisarles a los involucrados y a tu supervisor, que se corrija, y luego reiniciar",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Reiniciar de inmediato"
+        },
+        {
+          "id": "d",
+          "text": "Escribirlo en un pizarrón e irte"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Detener, avisar, corregir, y luego reiniciar.",
+        "incorrect": "Detener, avisar, corregir, y luego reiniciar."
+      }
+    },
+    {
+      "id": "prog-11",
+      "objective": "GI.PROG.3",
+      "type": "mcq",
+      "prompt": "¿Cuál es el objetivo de los 5 porqués?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Encontrar a quién culpar"
+        },
+        {
+          "id": "b",
+          "text": "Hacer más largo el reporte"
+        },
+        {
+          "id": "c",
+          "text": "Encontrar la causa en el sistema para poder corregirla",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Retrasar la investigación"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Sigue preguntando por qué hasta llegar a algo que el sistema pueda corregir.",
+        "incorrect": "Sigue preguntando por qué hasta llegar a algo que el sistema pueda corregir."
+      }
+    },
+    {
+      "id": "prog-12",
+      "objective": "GI.PROG.3",
+      "type": "mcq",
+      "prompt": "Una caja se cayó porque un operador con prisa la cargó chueca. ¿Cuál es el siguiente porqué que hay que preguntar?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Ya no hacen falta más preguntas"
+        },
+        {
+          "id": "b",
+          "text": "¿Cómo se llama el operador?"
+        },
+        {
+          "id": "c",
+          "text": "¿Por qué las cajas son cafés?"
+        },
+        {
+          "id": "d",
+          "text": "¿Por qué iba con prisa el operador?",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Ve más allá de la persona, hacia las condiciones que hay detrás.",
+        "incorrect": "Ve más allá de la persona, hacia las condiciones que hay detrás."
+      }
+    }
+  ]
+}

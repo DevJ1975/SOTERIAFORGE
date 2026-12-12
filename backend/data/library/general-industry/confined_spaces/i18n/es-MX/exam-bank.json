@@ -1,0 +1,378 @@
+{
+  "lesson": "GI.PRCS",
+  "status": "draft for Jay's review",
+  "items": [
+    {
+      "id": "prcs-01",
+      "objective": "GI.PRCS.1",
+      "type": "mcq",
+      "prompt": "¿Qué tres cosas hacen que un espacio sea un espacio confinado?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Cabes para entrar y trabajar, entrada y salida limitadas, no está diseñado para ocuparse todo el tiempo",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Oscuro, frío y húmedo"
+        },
+        {
+          "id": "c",
+          "text": "Cerrado con llave, con letrero y chico"
+        },
+        {
+          "id": "d",
+          "text": "Interior, subterráneo y viejo"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Las tres se tienen que cumplir. [1910.146(b)]",
+        "incorrect": "Las tres se tienen que cumplir. [1910.146(b)]"
+      }
+    },
+    {
+      "id": "prcs-02",
+      "objective": "GI.PRCS.1",
+      "type": "mcq",
+      "prompt": "¿Cuál de estos es más probable que sea un espacio confinado?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Un comedor"
+        },
+        {
+          "id": "b",
+          "text": "Un silo de almacenamiento",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Un andén de carga"
+        },
+        {
+          "id": "d",
+          "text": "Un estacionamiento"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Los silos, tanques, bóvedas, fosas y tolvas son espacios confinados comunes.",
+        "incorrect": "Los silos, tanques, bóvedas, fosas y tolvas son espacios confinados comunes."
+      }
+    },
+    {
+      "id": "prcs-03",
+      "objective": "GI.PRCS.1",
+      "type": "mcq",
+      "prompt": "¿Qué convierte un espacio confinado en un espacio confinado que requiere permiso?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Que esté pintado de rojo"
+        },
+        {
+          "id": "b",
+          "text": "Que tenga más de 10 pies de profundidad"
+        },
+        {
+          "id": "c",
+          "text": "Que tenga, o pueda tener, un peligro grave como aire malo o sepultamiento",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Que esté al aire libre"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Una atmósfera peligrosa, sepultamiento, una forma que atrapa u otro peligro grave. [1910.146(b)]",
+        "incorrect": "Una atmósfera peligrosa, sepultamiento, una forma que atrapa u otro peligro grave. [1910.146(b)]"
+      }
+    },
+    {
+      "id": "prcs-04",
+      "objective": "GI.PRCS.1",
+      "type": "mcq",
+      "prompt": "¿Qué es el sepultamiento?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Una prueba de gases"
+        },
+        {
+          "id": "b",
+          "text": "Un tipo de ventilación"
+        },
+        {
+          "id": "c",
+          "text": "Un formato de permiso"
+        },
+        {
+          "id": "d",
+          "text": "Quedar rodeado y enterrado por grano, arena o líquido",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "El material suelto puede enterrar y asfixiar a un trabajador.",
+        "incorrect": "El material suelto puede enterrar y asfixiar a un trabajador."
+      }
+    },
+    {
+      "id": "prcs-05",
+      "objective": "GI.PRCS.2",
+      "type": "mcq",
+      "prompt": "¿Cuál es el rango aceptable de oxígeno para entrar?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "De 19.5% a 23.5%",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "De 10% a 15%"
+        },
+        {
+          "id": "c",
+          "text": "De 25% a 30%"
+        },
+        {
+          "id": "d",
+          "text": "Cualquier cantidad"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Menos de 19.5% o más de 23.5% es una atmósfera peligrosa. [1910.146(b)]",
+        "incorrect": "Menos de 19.5% o más de 23.5% es una atmósfera peligrosa. [1910.146(b)]"
+      }
+    },
+    {
+      "id": "prcs-06",
+      "objective": "GI.PRCS.2",
+      "type": "mcq",
+      "prompt": "¿En qué orden se prueba el aire antes de entrar?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Tóxicos, luego inflamables, luego oxígeno"
+        },
+        {
+          "id": "b",
+          "text": "Oxígeno, luego inflamables, luego tóxicos",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Solo inflamables"
+        },
+        {
+          "id": "d",
+          "text": "Lo que sea más fácil"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Primero el oxígeno, luego los gases y vapores combustibles, luego los tóxicos. [1910.146(d)(5)]",
+        "incorrect": "Primero el oxígeno, luego los gases y vapores combustibles, luego los tóxicos. [1910.146(d)(5)]"
+      }
+    },
+    {
+      "id": "prcs-07",
+      "objective": "GI.PRCS.2",
+      "type": "mcq",
+      "prompt": "¿Quién se queda afuera del espacio todo el tiempo y nunca entra?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "El entrante"
+        },
+        {
+          "id": "b",
+          "text": "El rescatista"
+        },
+        {
+          "id": "c",
+          "text": "El vigilante",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "El visitante"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "El vigilante monitorea desde afuera y llama a rescate. [1910.146(i)]",
+        "incorrect": "El vigilante monitorea desde afuera y llama a rescate. [1910.146(i)]"
+      }
+    },
+    {
+      "id": "prcs-08",
+      "objective": "GI.PRCS.2",
+      "type": "mcq",
+      "prompt": "¿Quién firma el permiso para autorizar la entrada?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "El entrante"
+        },
+        {
+          "id": "b",
+          "text": "El amigo del vigilante"
+        },
+        {
+          "id": "c",
+          "text": "Cualquier compañero"
+        },
+        {
+          "id": "d",
+          "text": "El supervisor de entrada",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "El supervisor de entrada revisa las condiciones y firma el permiso. [1910.146(j)]",
+        "incorrect": "El supervisor de entrada revisa las condiciones y firma el permiso. [1910.146(j)]"
+      }
+    },
+    {
+      "id": "prcs-09",
+      "objective": "GI.PRCS.3",
+      "type": "mcq",
+      "prompt": "Un compañero está desplomado en el fondo de un tanque. ¿Qué haces?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Me quedo afuera, llamo a rescate y no dejo que otros entren",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Entro por él"
+        },
+        {
+          "id": "c",
+          "text": "Aguanto la respiración y entro"
+        },
+        {
+          "id": "d",
+          "text": "Espero a ver si despierta"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Los que intentan rescatar son una gran parte de las muertes en espacios confinados. Llama a rescate.",
+        "incorrect": "Los que intentan rescatar son una gran parte de las muertes en espacios confinados. Llama a rescate."
+      }
+    },
+    {
+      "id": "prcs-10",
+      "objective": "GI.PRCS.3",
+      "type": "mcq",
+      "prompt": "Según NIOSH, ¿más o menos qué parte de las muertes en espacios confinados fueron de quienes intentaban rescatar?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Casi ninguna"
+        },
+        {
+          "id": "b",
+          "text": "Cerca de 6 de cada 10",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Exactamente 1 de cada 100"
+        },
+        {
+          "id": "d",
+          "text": "Todas"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Una investigación de NIOSH encontró que cerca del 60% de las muertes en espacios confinados fueron de quienes intentaban rescatar.",
+        "incorrect": "Una investigación de NIOSH encontró que cerca del 60% de las muertes en espacios confinados fueron de quienes intentaban rescatar."
+      }
+    },
+    {
+      "id": "prcs-11",
+      "objective": "GI.PRCS.3",
+      "type": "mcq",
+      "prompt": "Ves un letrero: Peligro, espacio confinado que requiere permiso, no entrar. No estás capacitado para entrar. ¿Qué haces?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Entro con un compañero"
+        },
+        {
+          "id": "b",
+          "text": "Entro rápido"
+        },
+        {
+          "id": "c",
+          "text": "Me quedo afuera, también con la cabeza y los brazos",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Solo meto el brazo"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Con letrero, no se entra. Asomarse cuenta como entrada. [1910.146(c)(2)]",
+        "incorrect": "Con letrero, no se entra. Asomarse cuenta como entrada. [1910.146(c)(2)]"
+      }
+    },
+    {
+      "id": "prcs-12",
+      "objective": "GI.PRCS.3",
+      "type": "mcq",
+      "prompt": "¿Esta lección de concientización te capacita para entrar a un espacio con permiso?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Sí"
+        },
+        {
+          "id": "b",
+          "text": "Solo los fines de semana"
+        },
+        {
+          "id": "c",
+          "text": "Solo con guantes"
+        },
+        {
+          "id": "d",
+          "text": "No, los roles de entrada necesitan su propia capacitación",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Los entrantes, vigilantes, supervisores y rescatistas necesitan cada uno capacitación para su rol. [1910.146(g)]",
+        "incorrect": "Los entrantes, vigilantes, supervisores y rescatistas necesitan cada uno capacitación para su rol. [1910.146(g)]"
+      }
+    }
+  ]
+}

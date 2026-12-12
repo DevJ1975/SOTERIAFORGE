@@ -1,0 +1,806 @@
+{
+  "format": 1,
+  "pack": "forge-manufacturing",
+  "version": "0.1.0",
+  "category": "general-industry",
+  "assetPrefix": "forge-mfg-l01-",
+  "title": "Forge Manufactura · Lección 1: Introducción a OSHA",
+  "description": "Lección 1 de Forge Manufactura: qué es OSHA, la Cláusula de Obligación General, tus derechos como trabajador (capacitación, registros de lesiones, inspecciones, registros de exposición), cómo reportar un peligro y la protección contra represalias según la Sección 11(c).",
+  "summary": "Conoce tus derechos en el trabajo, cómo reportar un peligro y qué hacer si te castigan por hacerlo.",
+  "tags": ["forge-manufacturing", "GI.OSHA", "osh-act", "29-cfr-1904"],
+  "cover": "cover",
+  "voice": {
+    "provider": "elevenlabs",
+    "id": "7DjUUzW7cLU7MpcphGek",
+    "name": "Coach Ray es-MX (Kadavi)",
+    "model": "eleven_v4",
+    "language": "es"
+  },
+  "review": {
+    "status": "draft",
+    "reviewer": "",
+    "credential": "",
+    "reviewedOn": "",
+    "notes": "Mexican Spanish AI draft by Claude; needs native safety professional review and back-translation of warnings, steps and answers."
+  },
+  "pictures": {
+    "cover": {
+      "file": "cover.jpg"
+    },
+    "hook_door": {
+      "file": "hook_door.jpg"
+    },
+    "osha_poster": {
+      "file": "osha_poster.jpg"
+    },
+    "general_duty": {
+      "file": "general_duty.jpg"
+    },
+    "training": {
+      "file": "training.jpg"
+    },
+    "log_300": {
+      "file": "log_300.jpg"
+    },
+    "log_line": {
+      "file": "log_line.jpg"
+    },
+    "inspection": {
+      "file": "inspection.jpg"
+    },
+    "monitoring": {
+      "file": "monitoring.jpg"
+    },
+    "report": {
+      "file": "report.jpg"
+    },
+    "retaliation": {
+      "file": "retaliation.jpg"
+    },
+    "team": {
+      "file": "team.jpg"
+    }
+  },
+  "videos": {},
+  "decks": {
+    "a": [
+      {
+        "id": "a1",
+        "title": "La puerta encadenada",
+        "layout": "title",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "a1-t",
+            "text": "Tienes derechos en el trabajo. Conócelos antes de necesitarlos."
+          }
+        ],
+        "narration": {
+          "script": "Mi primer trabajo en una planta fue a los diecinueve años. En el turno de noche, la puerta de salida junto al andén estaba encadenada para evitar robos. Todos lo sabían. Nadie decía nada, porque al último que se quejó lo mandaron al peor turno. Ese año no hubo incendio. Tuvimos suerte. Lo que yo no sabía entonces es que tenía derecho a reportar esa puerta, y la ley estaba de mi lado. De eso se trata esta lección.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "background": {
+          "kind": "picture",
+          "assetRef": "picture:hook_door",
+          "dim": true
+        },
+        "notes": "La historia de Coach Ray es ficticia. Pregunta al grupo: ¿alguien ha visto algo en el trabajo que quería reportar y no lo hizo? ¿Por qué no? No muestres nombres en la pantalla."
+      },
+      {
+        "id": "a2",
+        "title": "Qué es OSHA",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "a2-p",
+            "assetRef": "picture:osha_poster",
+            "alt": "La pared de un comedor con el cartel oficial de seguridad y salud en el trabajo junto a un reloj checador."
+          },
+          {
+            "type": "bullets",
+            "id": "a2-b",
+            "items": [
+              "Ley OSH de 1970: creó OSHA.",
+              "OSHA crea y hace cumplir normas de seguridad y salud.",
+              "Planes estatales: algunos estados tienen su propio programa, al menos tan eficaz como el de OSHA federal."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "En 1970, el Congreso de Estados Unidos aprobó la Ley de Seguridad y Salud Ocupacional. Esa ley creó OSHA, la agencia que crea las normas de seguridad y las hace cumplir. La idea es sencilla: tu empleador debe darte un lugar de trabajo libre de peligros graves y conocidos, y seguir las reglas de seguridad que aplican a tu trabajo. Algunos estados tienen su propio plan aprobado por OSHA, con reglas al menos tan estrictas como las federales.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "notes": "Muestra dónde pone tu planta el cartel de OSHA \"Es la Ley\". Si tu estado tiene plan estatal, di el nombre de la agencia estatal."
+      },
+      {
+        "id": "a3",
+        "title": "La Cláusula de Obligación General",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "a3-p",
+            "assetRef": "picture:general_duty",
+            "alt": "Una planta caliente y con mucho movimiento cerca de hornos, con un trabajador tomando agua en una estación de enfriamiento."
+          },
+          {
+            "type": "bullets",
+            "id": "a3-b",
+            "items": [
+              "5(a)(1): el empleador mantiene el lugar de trabajo libre de peligros graves conocidos.",
+              "5(a)(2): el empleador cumple las normas de OSHA.",
+              "5(b): los trabajadores siguen las reglas que aplican a sus propias acciones."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "a3-c",
+            "tone": "rule",
+            "text": "Ley OSH, Sección 5. La Cláusula de Obligación General cubre peligros graves que ninguna norma específica atiende, como el calor."
+          }
+        ],
+        "narration": {
+          "script": "No existe una norma específica de OSHA para cada peligro. Ahí entra la Cláusula de Obligación General. La sección cinco, a, uno, de la Ley dice que todo empleador debe mantener el lugar de trabajo libre de peligros conocidos que causan, o pueden causar, la muerte o daños graves. Y la sección cinco, b, dice que los trabajadores también deben seguir las reglas de seguridad. La seguridad es un camino de dos sentidos.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "a4",
+        "title": "Lo que sigue: relaciona tus derechos",
+        "layout": "title",
+        "transition": "zoom",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "a4-t",
+            "text": "Relaciona cada derecho con lo que significa."
+          }
+        ],
+        "narration": {
+          "script": "Tienes más derechos en el trabajo de lo que la mayoría cree. Vamos a ver cuántos ya conoces. Relaciona cada derecho con lo que significa para ti.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      }
+    ],
+    "b": [
+      {
+        "id": "b1",
+        "title": "Tus derechos en el trabajo",
+        "layout": "title",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "bullets",
+            "id": "b1-b",
+            "items": [
+              "Un lugar de trabajo seguro y saludable",
+              "Capacitación que puedas entender",
+              "Ver los registros de lesiones y enfermedades",
+              "Pedir una inspección y hablar con el inspector",
+              "Ver los resultados de pruebas de peligros y de exposición",
+              "Usar estos derechos sin represalias"
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Estos son los derechos que te da la ley. Puedes trabajar en un lugar seguro. Puedes recibir capacitación en un idioma y con palabras que entiendas. Puedes ver los registros de lesiones de tu planta. Puedes pedirle a OSHA que inspeccione y hablar con el inspector. Puedes ver los resultados de las pruebas de peligros. Y puedes hacer todo esto sin que te castiguen por ello.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      },
+      {
+        "id": "b2",
+        "title": "Capacitación que entiendes",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b2-p",
+            "assetRef": "picture:training",
+            "alt": "Un capacitador con chaleco de alta visibilidad explica la guarda de una máquina a un grupo pequeño de trabajadores en la planta."
+          },
+          {
+            "type": "bullets",
+            "id": "b2-b",
+            "items": [
+              "En un idioma y con palabras que entiendas.",
+              "Pide que te la repitan si no quedó clara.",
+              "Práctica, cuando la norma lo pide."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "La capacitación solo cuenta si la entiendes. OSHA espera que tu empleador te capacite en un idioma y con palabras que entiendas. Si una capacitación fue con palabras que no entendiste, dilo. Pedir que la repitan no es debilidad. Es tu derecho.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b3",
+        "title": "Registros de lesiones: el registro OSHA 300",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b3-p",
+            "assetRef": "picture:log_300",
+            "alt": "Una tabla con clip sobre un escritorio con un registro impreso de lesiones y enfermedades, con filas y columnas; el texto no se lee."
+          },
+          {
+            "type": "bullets",
+            "id": "b3-b",
+            "items": [
+              "Pide ver el registro 300: te dan una copia a más tardar al final del siguiente día hábil.",
+              "El resumen 300A se publica del 1 de febrero al 30 de abril.",
+              "Se guarda por cinco años."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b3-c",
+            "tone": "rule",
+            "text": "29 CFR 1904.35 y 1904.32. Algunos empleadores pequeños o de bajo riesgo no tienen que llevar el registro."
+          }
+        ],
+        "narration": {
+          "script": "La mayoría de las plantas con más de diez empleados llevan un registro OSHA 300: una línea por cada lesión o enfermedad de trabajo que necesitó más que primeros auxilios. Tú, un extrabajador o tu representante pueden pedir verlo, y el empleador tiene que darte una copia a más tardar al final del siguiente día hábil. Y cada año, del primero de febrero al treinta de abril, el resumen anual, el 300A, se pone donde todos lo puedan ver.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b4",
+        "title": "Cómo leer una línea del registro 300",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b4-p",
+            "assetRef": "picture:log_line",
+            "alt": "Acercamiento a una sola fila resaltada de un registro de lesiones impreso, con una pluma señalándola."
+          },
+          {
+            "type": "bullets",
+            "id": "b4-b",
+            "items": [
+              "Puesto, fecha, lugar",
+              "Qué pasó y qué parte del cuerpo",
+              "Resultado: días de ausencia, trabajo restringido u otro caso registrable",
+              "Busca patrones: la misma estación, la misma lesión"
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Cada línea cuenta una historia. El puesto. La fecha. En qué parte de la planta pasó. Qué pasó, en pocas palabras. Y qué tan grave fue: días sin trabajar, días con trabajo restringido, o un caso que necesitó atención médica. Cuando ves tres cortadas en la mano en la misma estación en un año, es un peligro diciéndote dónde vive.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "notes": "Si el Perfil del Sitio tiene una línea del registro 300 sin datos personales, muéstrala aquí. Nunca muestres nombres ni casos de privacidad."
+      },
+      {
+        "id": "b5",
+        "title": "Inspecciones",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b5-p",
+            "assetRef": "picture:inspection",
+            "alt": "Un inspector de seguridad con una tabla recorre un pasillo de la planta mientras un trabajador con chaleco de alta visibilidad señala una máquina."
+          },
+          {
+            "type": "bullets",
+            "id": "b5-b",
+            "items": [
+              "Pide una inspección: en línea, por correo, por teléfono o en persona.",
+              "Pide que tu nombre se mantenga confidencial.",
+              "Habla con el inspector en privado."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Puedes pedirle a OSHA que inspeccione tu lugar de trabajo si crees que hay un peligro grave o una violación. Puedes pedirle a OSHA que no le diga a tu empleador quién presentó la queja. Durante una inspección, un representante de los trabajadores puede acompañar al inspector, y el inspector puede hablar en privado con los trabajadores.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b6",
+        "title": "Resultados de pruebas y registros de exposición",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b6-p",
+            "assetRef": "picture:monitoring",
+            "alt": "Un técnico coloca una pequeña bomba de muestreo de aire y un dosímetro de ruido en el cuello de la camisa de un trabajador en la planta."
+          },
+          {
+            "type": "bullets",
+            "id": "b6-b",
+            "items": [
+              "Resultados de monitoreo de ruido, aire y químicos",
+              "Tus propios registros de exposición y médicos",
+              "29 CFR 1910.1020"
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Si tu planta mide ruido, polvo, químicos u otros peligros, tienes derecho a ver los resultados. También puedes ver tus propios registros de exposición y médicos. Conocer los números te ayuda a protegerte.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      }
+    ],
+    "c": [
+      {
+        "id": "c1",
+        "title": "Cómo reportar un peligro",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c1-p",
+            "assetRef": "picture:report",
+            "alt": "Un trabajador de línea habla con su supervisor junto a una banda transportadora y señala una guarda dañada."
+          },
+          {
+            "type": "bullets",
+            "id": "c1-b",
+            "items": [
+              "Supervisor, sistema de reportes de la planta, app Forge, comité de seguridad",
+              "OSHA: osha.gov o 1-800-321-OSHA (6742)",
+              "Emergencia: primero llama al 911",
+              "En tu sitio: {{site.report_method}}."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Empieza cerca. Díselo a tu supervisor, usa el sistema de reportes de tu planta o la app Forge, o llévalo al comité de seguridad. Casi siempre es la forma más rápida de que lo arreglen. Si aun así no lo arreglan, puedes contactar a OSHA: en línea, o llamando al uno, ochocientos, tres dos uno, O S H A. En una emergencia, primero llama al nueve uno uno.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "notes": "Muestra aquí la ruta de reporte de la planta, del Perfil del Sitio."
+      },
+      {
+        "id": "c2",
+        "title": "Las represalias son ilegales",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c2-p",
+            "assetRef": "picture:retaliation",
+            "alt": "Un trabajador preocupado, sentado solo en el comedor, con un horario impreso en la mano."
+          },
+          {
+            "type": "bullets",
+            "id": "c2-b",
+            "items": [
+              "Despido, bajar de puesto, recortar horas, un peor turno: todo es ilegal si es una venganza.",
+              "Presenta una queja por la Sección 11(c) dentro de 30 días.",
+              "Presenta la queja ante OSHA en línea, por teléfono o en persona."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "c2-c",
+            "tone": "rule",
+            "text": "Ley OSH, Sección 11(c). Otras leyes dan a algunos trabajadores más tiempo para presentar la queja; OSHA la recibe de todos modos."
+          }
+        ],
+        "narration": {
+          "script": "Tu empleador no puede castigarte por expresar una preocupación de seguridad, reportar una lesión o usar cualquiera de estos derechos. Eso significa que no te pueden despedir, bajar de puesto, recortar horas ni mandar a un peor turno. Si pasa, puedes presentar una queja de denunciante según la sección once, c. Tienes treinta días desde la represalia para presentarla, así que no esperes.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "c3",
+        "title": "Tu parte",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c3-p",
+            "assetRef": "picture:team",
+            "alt": "Una cuadrilla pequeña de trabajadores con chalecos de alta visibilidad y lentes de seguridad en una junta de arranque de turno junto a una línea."
+          },
+          {
+            "type": "bullets",
+            "id": "c3-b",
+            "items": [
+              "Sigue las reglas y los procedimientos.",
+              "Usa y cuida tu EPP.",
+              "Reporta peligros, lesiones y casi accidentes.",
+              "Pregunta cuando no estés seguro."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Los derechos vienen con responsabilidades. Sigue las reglas de seguridad. Usa el equipo de protección personal que tu trabajo necesita. Reporta peligros, lesiones y casi accidentes de inmediato. Y pregunta cuando no estés seguro. No solo te proteges a ti. Así es como los que trabajan a tu lado también regresan a casa.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "c4",
+        "title": "De vuelta a la puerta encadenada",
+        "layout": "title",
+        "transition": "zoom",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "c4-t",
+            "text": "Repórtalo. Usa tus derechos. Tienes treinta días para presentar una queja si te castigan."
+          }
+        ],
+        "narration": {
+          "script": "De vuelta a esa puerta encadenada. Hoy se lo reportaría a mi supervisor, y si nada cambiara, a OSHA. Y si alguien se desquitara conmigo por eso, tendría treinta días para presentar la queja. Ahora prueba dos situaciones de la planta.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      }
+    ]
+  },
+  "games": {
+    "rights": {
+      "title": "Lección 1: relaciona tus derechos",
+      "config": {
+        "kind": "match_pairs",
+        "title": "Relaciona cada derecho con lo que significa para ti.",
+        "passMark": 75,
+        "pairs": [
+          {
+            "id": "training",
+            "question": {
+              "id": "training-q",
+              "label": "Capacitación"
+            },
+            "answer": {
+              "id": "training-a",
+              "label": "En un idioma y con palabras que entiendas"
+            }
+          },
+          {
+            "id": "records",
+            "question": {
+              "id": "records-q",
+              "label": "Registros de lesiones"
+            },
+            "answer": {
+              "id": "records-a",
+              "label": "Una copia del registro 300 para el siguiente día hábil"
+            }
+          },
+          {
+            "id": "inspection",
+            "question": {
+              "id": "inspection-q",
+              "label": "Inspección"
+            },
+            "answer": {
+              "id": "inspection-a",
+              "label": "Pedirle a OSHA que inspeccione y que tu nombre quede en privado"
+            }
+          },
+          {
+            "id": "results",
+            "question": {
+              "id": "results-q",
+              "label": "Pruebas de peligros"
+            },
+            "answer": {
+              "id": "results-a",
+              "label": "Ver los resultados de ruido, aire y químicos"
+            }
+          },
+          {
+            "id": "retaliation",
+            "question": {
+              "id": "retaliation-q",
+              "label": "Represalias"
+            },
+            "answer": {
+              "id": "retaliation-a",
+              "label": "Presentar una queja dentro de 30 días si te castigan"
+            }
+          },
+          {
+            "id": "duty",
+            "question": {
+              "id": "duty-q",
+              "label": "Cláusula de Obligación General"
+            },
+            "answer": {
+              "id": "duty-a",
+              "label": "Sin peligros graves conocidos, aunque no haya una norma"
+            }
+          }
+        ]
+      }
+    },
+    "apply": {
+      "title": "Lección 1: dos decisiones en la planta",
+      "config": {
+        "kind": "scenario_cards",
+        "title": "Dos situaciones de la planta. ¿Qué es lo mejor que puedes hacer?",
+        "passMark": 100,
+        "scenarios": [
+          {
+            "id": "blocked",
+            "prompt": "Turno de noche. La salida junto al andén de embarque está bloqueada otra vez por una pila de tarimas. Un compañero nuevo te dice: \"No digas nada, te van a poner los fines de semana\". ¿Qué haces?",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Lo dejo así. El turno de día moverá las tarimas.",
+                "isCorrect": false,
+                "feedback": "Una salida bloqueada puede atrapar a todo tu turno esta misma noche. Las rutas de salida deben estar despejadas en todo momento. [29 CFR 1910.37(a)(3)]"
+              },
+              {
+                "id": "b",
+                "text": "Lo reporto ahora a mi supervisor o por el sistema de la planta. Si no lo arreglan, contacto a OSHA. Legalmente no me pueden castigar por reportarlo.",
+                "isCorrect": true,
+                "feedback": "Correcto. Empieza con la ruta de reporte de tu planta. Si nada cambia, OSHA recibe quejas, y la Sección 11(c) te protege de las represalias."
+              },
+              {
+                "id": "c",
+                "text": "Subo una foto a redes sociales para que la gerencia se entere.",
+                "isCorrect": false,
+                "feedback": "Eso no despeja la puerta esta noche. Repórtalo por el sistema de la planta o a OSHA, donde sí se atiende."
+              }
+            ]
+          },
+          {
+            "id": "payback",
+            "prompt": "Dos semanas después de que reportaste que faltaba la guarda de una máquina, te pasan del turno de día al de noche. Nadie te dice por qué. ¿Qué debes saber?",
+            "choices": [
+              {
+                "id": "a",
+                "text": "No se puede hacer nada; los turnos los decide la empresa.",
+                "isCorrect": false,
+                "feedback": "Mandar a alguien a un peor turno como venganza por un reporte de seguridad es una represalia, y es ilegal. [Ley OSH 11(c)]"
+              },
+              {
+                "id": "b",
+                "text": "Tienes 30 días desde el cambio para presentar ante OSHA una queja de denunciante por la Sección 11(c).",
+                "isCorrect": true,
+                "feedback": "Correcto. Presenta la queja dentro de 30 días. Anota las fechas y lo que te dijeron, y guarda copias de tu reporte."
+              },
+              {
+                "id": "c",
+                "text": "Esperar unos meses a ver si mejora, y luego presentar la queja.",
+                "isCorrect": false,
+                "feedback": "El plazo de la 11(c) es de 30 días desde la represalia. Si esperas, puedes perder la queja."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "quiz": {
+    "title": "Lección 1: repaso de Introducción a OSHA",
+    "passThreshold": 80,
+    "questions": [
+      {
+        "id": "k1",
+        "type": "mcq",
+        "prompt": "No hay una norma federal de OSHA para trabajar cerca de los hornos calientes de la planta. ¿Tu empleador aun así tiene que protegerte del calor?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "No, solo cuentan los peligros que tienen una norma específica."
+          },
+          {
+            "id": "b",
+            "text": "Sí, por la Cláusula de Obligación General, si el peligro es conocido y puede causar daños graves.",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Solo si un trabajador presenta una queja primero."
+          },
+          {
+            "id": "d",
+            "text": "Solo en los estados con plan estatal."
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "La Sección 5(a)(1), la Cláusula de Obligación General, cubre peligros graves conocidos que no tienen una norma específica.",
+          "incorrect": "La Cláusula de Obligación General, Sección 5(a)(1), cubre peligros graves conocidos aunque no haya una norma específica."
+        }
+      },
+      {
+        "id": "k2",
+        "type": "mcq",
+        "prompt": "Pides ver el registro OSHA 300 de tu planta. ¿Para cuándo debe darte una copia tu empleador?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Dentro de 30 días"
+          },
+          {
+            "id": "b",
+            "text": "Solo de febrero a abril"
+          },
+          {
+            "id": "c",
+            "text": "A más tardar al final del siguiente día hábil",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Solo si OSHA lo pide"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "A más tardar al final del siguiente día hábil. [29 CFR 1904.35(b)(2)(iii)]",
+          "incorrect": "Los empleados reciben una copia a más tardar al final del siguiente día hábil. Las fechas de febrero a abril son para publicar el resumen 300A. [29 CFR 1904.35]"
+        }
+      },
+      {
+        "id": "k3",
+        "type": "mcq",
+        "prompt": "Te bajaron a medio tiempo una semana después de reportar un peligro. ¿Cuánto tiempo tienes para presentar ante OSHA una queja por represalias según la 11(c)?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "7 días"
+          },
+          {
+            "id": "b",
+            "text": "30 días",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "180 días"
+          },
+          {
+            "id": "d",
+            "text": "Un año"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "30 días desde la represalia. [Ley OSH 11(c)]",
+          "incorrect": "Según la Sección 11(c), tienes 30 días desde la represalia para presentar la queja."
+        }
+      },
+      {
+        "id": "k4",
+        "type": "mcq",
+        "prompt": "Un registro 300 muestra tres cortadas en la mano en la misma estación de recorte este año. ¿Qué te dice eso?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Nada; el registro es solo para OSHA."
+          },
+          {
+            "id": "b",
+            "text": "Probablemente la estación tiene un peligro que vale la pena reportar y corregir.",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Los tres trabajadores fueron descuidados."
+          },
+          {
+            "id": "d",
+            "text": "La estación es segura porque nadie necesitó días de ausencia."
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Los patrones en el registro señalan dónde viven los peligros. Repórtalo para que revisen la estación.",
+          "incorrect": "Las lesiones repetidas en un mismo lugar señalan un peligro, no solo mala suerte. Repórtalo."
+        }
+      },
+      {
+        "id": "k5",
+        "type": "mcq",
+        "prompt": "¿Cuál de estas es una responsabilidad del trabajador según la Ley OSH?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Escribir el programa de seguridad de la planta"
+          },
+          {
+            "id": "b",
+            "text": "Seguir las reglas de seguridad que aplican a tus propias acciones",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Pagar tu propio EPP obligatorio"
+          },
+          {
+            "id": "d",
+            "text": "Inspeccionar la planta para OSHA"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Sección 5(b): los trabajadores siguen las reglas que aplican a sus propias acciones.",
+          "incorrect": "La Sección 5(b) pide a los trabajadores seguir las reglas de seguridad que aplican a sus propias acciones."
+        }
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Lección 1 · Introducción a OSHA",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "La puerta encadenada: qué es OSHA",
+          "deck": "a",
+          "minutes": 6,
+          "tags": ["GI.OSHA.1", "OSH Act 5(a)(1)"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Relaciona tus derechos",
+          "game": "rights",
+          "minutes": 4,
+          "tags": ["GI.OSHA.2"],
+          "xp": 25
+        },
+        {
+          "type": "slides",
+          "title": "Tus derechos en el trabajo",
+          "deck": "b",
+          "minutes": 8,
+          "tags": ["GI.OSHA.2", "GI.OSHA.4", "29 CFR 1904.35"],
+          "xp": 20
+        },
+        {
+          "type": "slides",
+          "title": "Repórtalo, y estás protegido",
+          "deck": "c",
+          "minutes": 5,
+          "tags": ["GI.OSHA.3", "OSH Act 11(c)"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Dos decisiones en la planta",
+          "game": "apply",
+          "minutes": 4,
+          "tags": ["GI.OSHA.3"],
+          "xp": 25
+        },
+        {
+          "type": "quiz",
+          "title": "Lección 1: repaso de Introducción a OSHA",
+          "minutes": 4,
+          "tags": ["GI.OSHA"],
+          "xp": 50
+        }
+      ]
+    }
+  ]
+}

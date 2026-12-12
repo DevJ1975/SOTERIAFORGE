@@ -1,0 +1,378 @@
+{
+  "lesson": "GI.ERGO",
+  "status": "draft for Jay's review",
+  "items": [
+    {
+      "id": "ergo-01",
+      "objective": "GI.ERGO.1",
+      "type": "mcq",
+      "prompt": "¿Qué es un TME?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Una lesión en los músculos, los tendones, los nervios o las articulaciones",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Un tipo de químico"
+        },
+        {
+          "id": "c",
+          "text": "Una guarda de máquina"
+        },
+        {
+          "id": "d",
+          "text": "Una hoja de datos de seguridad"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Los trastornos musculoesqueléticos afectan los músculos, los tendones, los nervios y las articulaciones.",
+        "incorrect": "Los trastornos musculoesqueléticos afectan los músculos, los tendones, los nervios y las articulaciones."
+      }
+    },
+    {
+      "id": "ergo-02",
+      "objective": "GI.ERGO.1",
+      "type": "mcq",
+      "prompt": "¿Cuál NO es uno de los cinco factores de riesgo ergonómico?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "La fuerza"
+        },
+        {
+          "id": "b",
+          "text": "El color del cabello",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "La repetición"
+        },
+        {
+          "id": "d",
+          "text": "La vibración"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Los cinco son fuerza, repetición, posturas forzadas, vibración y presión por contacto.",
+        "incorrect": "Los cinco son fuerza, repetición, posturas forzadas, vibración y presión por contacto."
+      }
+    },
+    {
+      "id": "ergo-03",
+      "objective": "GI.ERGO.1",
+      "type": "mcq",
+      "prompt": "Trabajar con las manos arriba de los hombros todo el turno es un ejemplo de:",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Presión por contacto"
+        },
+        {
+          "id": "b",
+          "text": "Vibración"
+        },
+        {
+          "id": "c",
+          "text": "Postura forzada",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Solo fuerza"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Estirarse arriba de la cabeza es una postura forzada.",
+        "incorrect": "Estirarse arriba de la cabeza es una postura forzada."
+      }
+    },
+    {
+      "id": "ergo-04",
+      "objective": "GI.ERGO.1",
+      "type": "mcq",
+      "prompt": "Pasar horas con una llave de impacto o un esmeril te expone a:",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Solo repetición"
+        },
+        {
+          "id": "b",
+          "text": "Solo presión por contacto"
+        },
+        {
+          "id": "c",
+          "text": "Nada"
+        },
+        {
+          "id": "d",
+          "text": "Vibración",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Con el tiempo, las herramientas que vibran pueden dañar los nervios y los vasos sanguíneos de las manos.",
+        "incorrect": "Con el tiempo, las herramientas que vibran pueden dañar los nervios y los vasos sanguíneos de las manos."
+      }
+    },
+    {
+      "id": "ergo-05",
+      "objective": "GI.ERGO.2",
+      "type": "mcq",
+      "prompt": "¿Más o menos a qué altura se debe hacer la mayor parte del trabajo de pie con las manos?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A la altura del codo",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "A la altura de la rodilla"
+        },
+        {
+          "id": "c",
+          "text": "A la altura de los ojos"
+        },
+        {
+          "id": "d",
+          "text": "Arriba de la cabeza"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Cerca de la altura del codo mantiene al cuerpo en su posición más fuerte.",
+        "incorrect": "Cerca de la altura del codo mantiene al cuerpo en su posición más fuerte."
+      }
+    },
+    {
+      "id": "ergo-06",
+      "objective": "GI.ERGO.2",
+      "type": "mcq",
+      "prompt": "¿Qué hace un balanceador de herramienta?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Hace que la herramienta gire más rápido"
+        },
+        {
+          "id": "b",
+          "text": "Carga el peso de la herramienta para que tu mano no lo cargue",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Mide el torque"
+        },
+        {
+          "id": "d",
+          "text": "Bloquea la herramienta"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Los balanceadores le quitan el peso de la herramienta a tu mano y a tu brazo.",
+        "incorrect": "Los balanceadores le quitan el peso de la herramienta a tu mano y a tu brazo."
+      }
+    },
+    {
+      "id": "ergo-07",
+      "objective": "GI.ERGO.2",
+      "type": "mcq",
+      "prompt": "¿Qué solución cambia el trabajo en lugar de a la persona?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Decirles a los trabajadores que aguanten"
+        },
+        {
+          "id": "b",
+          "text": "Turnos más largos"
+        },
+        {
+          "id": "c",
+          "text": "Una mesa elevadora que sube las cajas a la altura de la cintura",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Más velocidad en la línea"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Las mejores soluciones cambian el trabajo: mesas elevadoras, mesas ajustables, balanceadores, mejores herramientas.",
+        "incorrect": "Las mejores soluciones cambian el trabajo: mesas elevadoras, mesas ajustables, balanceadores, mejores herramientas."
+      }
+    },
+    {
+      "id": "ergo-08",
+      "objective": "GI.ERGO.2",
+      "type": "mcq",
+      "prompt": "La orilla filosa de una mesa se te encaja en el antebrazo todo el día. ¿Cuál es la solución?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Ignorarla"
+        },
+        {
+          "id": "b",
+          "text": "Apoyarte con más fuerza"
+        },
+        {
+          "id": "c",
+          "text": "Usar reloj"
+        },
+        {
+          "id": "d",
+          "text": "Acolchar o redondear la orilla",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Acolchar o redondear las orillas reduce la presión por contacto.",
+        "incorrect": "Acolchar o redondear las orillas reduce la presión por contacto."
+      }
+    },
+    {
+      "id": "ergo-09",
+      "objective": "GI.ERGO.3",
+      "type": "mcq",
+      "prompt": "¿Cuál es una señal de alerta temprana de un TME?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Hormigueo o adormecimiento en los dedos",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Tener hambre"
+        },
+        {
+          "id": "c",
+          "text": "Tener sed"
+        },
+        {
+          "id": "d",
+          "text": "Tener buena fuerza de agarre"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "El hormigueo, el adormecimiento, el dolor y la debilidad son señales tempranas. Repórtalas.",
+        "incorrect": "El hormigueo, el adormecimiento, el dolor y la debilidad son señales tempranas. Repórtalas."
+      }
+    },
+    {
+      "id": "ergo-10",
+      "objective": "GI.ERGO.3",
+      "type": "mcq",
+      "prompt": "¿Cuándo debes reportar dolores u hormigueo por tu trabajo?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Solo si necesitas cirugía"
+        },
+        {
+          "id": "b",
+          "text": "A tiempo, mientras es fácil de corregir",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Nunca"
+        },
+        {
+          "id": "d",
+          "text": "En tu evaluación anual"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Reportar a tiempo quiere decir soluciones más sencillas y mejores resultados.",
+        "incorrect": "Reportar a tiempo quiere decir soluciones más sencillas y mejores resultados."
+      }
+    },
+    {
+      "id": "ergo-11",
+      "objective": "GI.ERGO.3",
+      "type": "mcq",
+      "prompt": "¿Te puede castigar tu empleador por reportar una lesión relacionada con el trabajo?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Sí, si es leve"
+        },
+        {
+          "id": "b",
+          "text": "Sí, si retrasa la producción"
+        },
+        {
+          "id": "c",
+          "text": "No. Tienes derecho a reportar sin represalias.",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Solo durante el periodo de prueba"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Los trabajadores tienen derecho a reportar lesiones y enfermedades sin represalias. [1904.35]",
+        "incorrect": "Los trabajadores tienen derecho a reportar lesiones y enfermedades sin represalias. [1904.35]"
+      }
+    },
+    {
+      "id": "ergo-12",
+      "objective": "GI.ERGO.3",
+      "type": "mcq",
+      "prompt": "OSHA no tiene una norma específica de ergonomía. ¿Qué sí cubre los peligros ergonómicos?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Nada"
+        },
+        {
+          "id": "b",
+          "text": "El código de incendios"
+        },
+        {
+          "id": "c",
+          "text": "Solo la ley estatal"
+        },
+        {
+          "id": "d",
+          "text": "La Cláusula de Obligación General",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "La Cláusula de Obligación General exige un lugar de trabajo libre de peligros graves conocidos. [Ley OSH 5(a)(1)]",
+        "incorrect": "La Cláusula de Obligación General exige un lugar de trabajo libre de peligros graves conocidos. [Ley OSH 5(a)(1)]"
+      }
+    }
+  ]
+}

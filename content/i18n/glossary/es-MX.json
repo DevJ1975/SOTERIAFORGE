@@ -1,0 +1,314 @@
+{
+  "locale": "es-MX",
+  "status": "draft: needs native safety reviewer sign-off",
+  "register": "tú (matches the apps' es.json); plain words, 6th-8th grade reading level",
+  "reviewer": "",
+  "reviewedOn": "",
+  "terms": [
+    {
+      "en": "lockout/tagout (LOTO)",
+      "es-MX": "bloqueo y etiquetado",
+      "note": "Also heard on Mexican floors as \"candadeo\"; keep \"bloqueo y etiquetado\" in text, mention \"candadeo\" once in L07."
+    },
+    {
+      "en": "lock (LOTO)",
+      "es-MX": "candado",
+      "note": ""
+    },
+    {
+      "en": "tag (LOTO)",
+      "es-MX": "tarjeta de bloqueo",
+      "note": "\"etiqueta\" is acceptable in running text."
+    },
+    {
+      "en": "hazardous energy",
+      "es-MX": "energía peligrosa",
+      "note": ""
+    },
+    {
+      "en": "energy isolating device",
+      "es-MX": "dispositivo de aislamiento de energía",
+      "note": ""
+    },
+    {
+      "en": "zero energy state",
+      "es-MX": "estado de energía cero",
+      "note": ""
+    },
+    {
+      "en": "authorized employee",
+      "es-MX": "trabajador autorizado",
+      "note": ""
+    },
+    {
+      "en": "affected employee",
+      "es-MX": "trabajador afectado",
+      "note": ""
+    },
+    {
+      "en": "try / verify step",
+      "es-MX": "verificación",
+      "note": "Use the verb \"verificar\" in steps."
+    },
+    {
+      "en": "personal protective equipment (PPE)",
+      "es-MX": "equipo de protección personal (EPP)",
+      "note": "NOM-017-STPS term."
+    },
+    {
+      "en": "hard hat",
+      "es-MX": "casco de seguridad",
+      "note": ""
+    },
+    {
+      "en": "safety glasses",
+      "es-MX": "lentes de seguridad",
+      "note": "Mexican usage; not \"gafas\"."
+    },
+    {
+      "en": "face shield",
+      "es-MX": "careta",
+      "note": ""
+    },
+    {
+      "en": "hearing protection",
+      "es-MX": "protección auditiva",
+      "note": ""
+    },
+    {
+      "en": "earplugs",
+      "es-MX": "tapones auditivos",
+      "note": ""
+    },
+    {
+      "en": "respirator",
+      "es-MX": "respirador",
+      "note": ""
+    },
+    {
+      "en": "gloves",
+      "es-MX": "guantes",
+      "note": ""
+    },
+    {
+      "en": "steel-toe boots",
+      "es-MX": "botas con casquillo",
+      "note": "Mexican usage."
+    },
+    {
+      "en": "forklift / powered industrial truck",
+      "es-MX": "montacargas",
+      "note": "Mexican usage; not \"carretilla elevadora\"."
+    },
+    {
+      "en": "pedestrian",
+      "es-MX": "peatón",
+      "note": ""
+    },
+    {
+      "en": "load",
+      "es-MX": "carga",
+      "note": ""
+    },
+    {
+      "en": "fire extinguisher",
+      "es-MX": "extintor",
+      "note": "Mexican usage; not \"extinguidor\" in text."
+    },
+    {
+      "en": "PASS (pull, aim, squeeze, sweep)",
+      "es-MX": "PASS: jalar, apuntar, apretar, barrer",
+      "note": "Keep the PASS letters; explain them in Spanish."
+    },
+    {
+      "en": "emergency exit",
+      "es-MX": "salida de emergencia",
+      "note": ""
+    },
+    {
+      "en": "exit route",
+      "es-MX": "ruta de evacuación",
+      "note": ""
+    },
+    {
+      "en": "evacuation",
+      "es-MX": "evacuación",
+      "note": ""
+    },
+    {
+      "en": "machine guarding",
+      "es-MX": "guardas de protección de maquinaria",
+      "note": "Short form: \"guardas\"."
+    },
+    {
+      "en": "point of operation",
+      "es-MX": "punto de operación",
+      "note": ""
+    },
+    {
+      "en": "pinch point / nip point",
+      "es-MX": "punto de atrapamiento",
+      "note": ""
+    },
+    {
+      "en": "walking-working surfaces",
+      "es-MX": "superficies de tránsito y trabajo",
+      "note": ""
+    },
+    {
+      "en": "slips, trips and falls",
+      "es-MX": "resbalones, tropiezos y caídas",
+      "note": ""
+    },
+    {
+      "en": "housekeeping",
+      "es-MX": "orden y limpieza",
+      "note": ""
+    },
+    {
+      "en": "hazard communication (HazCom)",
+      "es-MX": "comunicación de peligros",
+      "note": "NOM-018-STPS context."
+    },
+    {
+      "en": "safety data sheet (SDS)",
+      "es-MX": "hoja de datos de seguridad (HDS)",
+      "note": "NOM-018-STPS uses HDS."
+    },
+    {
+      "en": "label (chemical)",
+      "es-MX": "etiqueta",
+      "note": ""
+    },
+    {
+      "en": "pictogram",
+      "es-MX": "pictograma",
+      "note": ""
+    },
+    {
+      "en": "combustible dust",
+      "es-MX": "polvo combustible",
+      "note": ""
+    },
+    {
+      "en": "confined space",
+      "es-MX": "espacio confinado",
+      "note": "NOM-033-STPS term."
+    },
+    {
+      "en": "permit-required confined space",
+      "es-MX": "espacio confinado que requiere permiso",
+      "note": ""
+    },
+    {
+      "en": "atmospheric testing / gas meter",
+      "es-MX": "monitoreo de atmósfera / detector de gases",
+      "note": ""
+    },
+    {
+      "en": "electrical hazard",
+      "es-MX": "riesgo eléctrico",
+      "note": ""
+    },
+    {
+      "en": "arc flash",
+      "es-MX": "arco eléctrico",
+      "note": ""
+    },
+    {
+      "en": "GFCI",
+      "es-MX": "interruptor de falla a tierra (GFCI)",
+      "note": "Keep the acronym."
+    },
+    {
+      "en": "qualified person (electrical)",
+      "es-MX": "persona calificada",
+      "note": ""
+    },
+    {
+      "en": "ergonomics",
+      "es-MX": "ergonomía",
+      "note": ""
+    },
+    {
+      "en": "lifting technique",
+      "es-MX": "técnica para levantar cargas",
+      "note": ""
+    },
+    {
+      "en": "hazard",
+      "es-MX": "peligro",
+      "note": "Use \"peligro\" for the thing, \"riesgo\" for the chance of harm."
+    },
+    {
+      "en": "risk",
+      "es-MX": "riesgo",
+      "note": ""
+    },
+    {
+      "en": "near miss",
+      "es-MX": "casi accidente",
+      "note": ""
+    },
+    {
+      "en": "incident report",
+      "es-MX": "reporte de incidente",
+      "note": "Mexican usage: \"reportar\", \"reporte\"."
+    },
+    {
+      "en": "supervisor",
+      "es-MX": "supervisor",
+      "note": ""
+    },
+    {
+      "en": "retaliation",
+      "es-MX": "represalias",
+      "note": ""
+    },
+    {
+      "en": "right to report a hazard",
+      "es-MX": "derecho a reportar un peligro",
+      "note": ""
+    },
+    {
+      "en": "OSHA",
+      "es-MX": "OSHA (Administración de Seguridad y Salud Ocupacional de EE. UU.)",
+      "note": "Spell out once per lesson, then \"OSHA\"."
+    },
+    {
+      "en": "General Duty Clause",
+      "es-MX": "Cláusula de Obligación General",
+      "note": ""
+    },
+    {
+      "en": "standard (OSHA)",
+      "es-MX": "norma",
+      "note": "Keep \"29 CFR 1910.xxx\" citations as written."
+    },
+    {
+      "en": "Coach Ray",
+      "es-MX": "Coach Ray",
+      "note": "Character name stays in English."
+    },
+    {
+      "en": "Otis",
+      "es-MX": "Otis",
+      "note": "Name stays."
+    },
+    {
+      "en": "XP / badge",
+      "es-MX": "XP / insignia",
+      "note": ""
+    },
+    {
+      "en": "hazard hunt (game)",
+      "es-MX": "Cacería de peligros",
+      "note": ""
+    },
+    {
+      "en": "final exam",
+      "es-MX": "examen final",
+      "note": ""
+    }
+  ]
+}

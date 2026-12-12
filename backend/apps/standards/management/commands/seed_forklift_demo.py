@@ -59,6 +59,7 @@ from apps.builder.models import Deck, DeckVersion, SlideClip, SlideNarration
 from apps.games import sim
 from apps.games.models import Game
 from apps.games.validation import card_game_errors
+from apps.learning.languages import DEFAULT_LANGUAGE, LANGUAGES, normalize
 from apps.learning.models import Course, Lesson, Module, PublishStatus
 from apps.library.packs import (
     ImportReport,
@@ -299,10 +300,30 @@ class Command(BaseCommand):
             "`procedure` lessons. Without it they load as their text version only.",
         )
         parser.add_argument("--publish", action="store_true", help="Publish the course")
+        parser.add_argument(
+            "--lang",
+            default="",
+            help="Load the translated copy in <source>/i18n/<lang>/ (es-MX, pt-BR, ar) as its "
+            "own course, linked to the English one. Its narration must come from "
+            "i18n/<lang>/media; pictures and videos fall back to the English media/.",
+        )
 
-    def handle(self, *args, tenant, au_url, source, publish, player_url="", **options):
+    def handle(self, *args, tenant, au_url, source, publish, player_url="", lang="", **options):
         root = Path(source)
-        course_data = load_course(root)
+        language = DEFAULT_LANGUAGE
+        english_title = ""
+        if lang:
+            language = normalize(lang)
+            if not language:
+                raise CommandError(f"--lang must be one of: {', '.join(LANGUAGES)}.")
+        if language != DEFAULT_LANGUAGE:
+            english_title = load_course(root)["title"]
+            local = root / "i18n" / language
+            course_data = load_course(local)
+            local_media = local / "media"
+        else:
+            course_data = load_course(root)
+            local_media = None
         for name, url in (("--au-url", au_url), ("--player-url", player_url)):
             if url and ("?" in url or not url.startswith(("https://", "http://"))):
                 raise CommandError(f"{name} must be an absolute URL with no query string.")
@@ -325,18 +346,29 @@ class Command(BaseCommand):
         media = root / "media"
         missing = []
 
-        def media_file(name: str) -> Path | None:
-            path = media / name
-            if path.is_file() and path.suffix.lower() in CONTENT_TYPES:
-                return path
+        def media_file(name: str, local_only: bool = False) -> Path | None:
+            # A translation's own file wins; narration never falls back to English audio.
+            folders = [local_media] if local_media else []
+            if not (local_media and local_only):
+                folders.append(media)
+            for folder in folders:
+                path = folder / name
+                if path.is_file() and path.suffix.lower() in CONTENT_TYPES:
+                    return path
             missing.append(name)
             return None
+
+        def asset_prefix(path: Path) -> str:
+            # Translated files are kept apart from the English ones of the same name.
+            if local_media and path.parent == local_media:
+                return f"{prefix}{language}-"
+            return prefix
 
         picture_files = {
             key: media_file(spec["file"]) for key, spec in course_data["pictures"].items()
         }
         clip_files = {
-            slide["id"]: media_file(f"{slide['id']}.mp3")
+            slide["id"]: media_file(f"{slide['id']}.mp3", local_only=True)
             for slides in course_data["decks"].values()
             for slide in slides
         }
@@ -359,20 +391,24 @@ class Command(BaseCommand):
                 raise CommandError(f"No tenant with id '{tenant}'.") from err
             try:
                 pictures = {
-                    key: store_asset(tenant_obj, path, prefix).ref
+                    key: store_asset(tenant_obj, path, asset_prefix(path)).ref
                     for key, path in picture_files.items()
                     if path
                 }
                 clips = {
-                    slide_id: store_asset(tenant_obj, path, prefix)
+                    slide_id: store_asset(tenant_obj, path, asset_prefix(path))
                     for slide_id, path in clip_files.items()
                     if path
                 }
                 videos = {
-                    slide_id: store_asset(tenant_obj, path, prefix)
+                    slide_id: store_asset(tenant_obj, path, asset_prefix(path))
                     for slide_id, path in video_files.items()
                 }
-                card = store_asset(tenant_obj, card_file, prefix).ref if card_file else ""
+                card = (
+                    store_asset(tenant_obj, card_file, asset_prefix(card_file)).ref
+                    if card_file
+                    else ""
+                )
             except storage.StorageUnavailable as err:
                 raise CommandError(f"Asset storage is unavailable: {err.detail}") from err
 
@@ -426,6 +462,17 @@ class Command(BaseCommand):
             course.summary = course_data.get("summary", "")
             course.cover_ref = card
             course.tags = course_data["tags"]
+            course.language = language
+            if english_title:
+                original = Course.objects.filter(
+                    tenant=tenant_obj, title=english_title, language=DEFAULT_LANGUAGE
+                ).first()
+                if original is None:
+                    raise CommandError(
+                        f"Load the English course '{english_title}' first; the "
+                        f"{language} copy links to it."
+                    )
+                course.translation_of = original
             if publish:
                 course.status = PublishStatus.PUBLISHED
             course.save()
@@ -485,6 +532,8 @@ class Command(BaseCommand):
                     lesson.asset_ref = str(games[spec["game"]].pk) if kind == "game" else ""
                     lesson.quiz = quiz if kind == "quiz" else None
                     lesson.content_key = spec.get("key", lesson.content_key)
+                    if english_title and lesson.content_key:
+                        lesson.content_key = f"{lesson.content_key}@{language}"
                     if kind == "slides":
                         slides = course_data["decks"][spec["deck"]]
                         lesson.transcript = "\n\n".join(
@@ -518,7 +567,8 @@ class Command(BaseCommand):
                         Scenario.objects.update_or_create(
                             lesson=lesson, defaults={"tenant": tenant_obj, "data": scenario}
                         )
-                        if spec.get("arcade"):
+                        # Arcade cabinets come from the English course only.
+                        if spec.get("arcade") and not english_title:
                             registry.register(
                                 key=lesson.content_key,
                                 title=spec["arcade"].get("title", spec["title"]),

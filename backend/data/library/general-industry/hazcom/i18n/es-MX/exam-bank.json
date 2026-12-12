@@ -1,0 +1,378 @@
+{
+  "lesson": "GI.HAZCOM",
+  "status": "draft for Jay's review",
+  "items": [
+    {
+      "id": "hcs-01",
+      "objective": "GI.HAZCOM.1",
+      "type": "mcq",
+      "prompt": "¿Cuál de estos es uno de los elementos obligatorios en la etiqueta de un químico que se embarca?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Una palabra de advertencia",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "El precio"
+        },
+        {
+          "id": "c",
+          "text": "El nombre del gerente de planta"
+        },
+        {
+          "id": "d",
+          "text": "El vencimiento de la garantía"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Las etiquetas de embarque incluyen identificador del producto, palabra de advertencia, indicaciones de peligro, consejos de prudencia, pictogramas y datos del proveedor. [1910.1200(f)(1)]",
+        "incorrect": "Las etiquetas de embarque incluyen identificador del producto, palabra de advertencia, indicaciones de peligro, consejos de prudencia, pictogramas y datos del proveedor. [1910.1200(f)(1)]"
+      }
+    },
+    {
+      "id": "hcs-02",
+      "objective": "GI.HAZCOM.1",
+      "type": "mcq",
+      "prompt": "¿Qué significa la palabra de advertencia Atención comparada con Peligro?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Es más grave"
+        },
+        {
+          "id": "b",
+          "text": "Es menos grave",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Es lo mismo"
+        },
+        {
+          "id": "d",
+          "text": "Quiere decir que el químico es seguro"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Peligro es para los peligros más graves; Atención es para los menos graves.",
+        "incorrect": "Peligro es para los peligros más graves; Atención es para los menos graves."
+      }
+    },
+    {
+      "id": "hcs-03",
+      "objective": "GI.HAZCOM.1",
+      "type": "mcq",
+      "prompt": "¿Qué pictograma advierte que un químico quema la piel y los ojos o daña el metal?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Llama"
+        },
+        {
+          "id": "b",
+          "text": "Signo de exclamación"
+        },
+        {
+          "id": "c",
+          "text": "Corrosión",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Cilindro de gas"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "El pictograma de corrosión cubre corrosión de la piel, daño grave a los ojos y corrosión de metales.",
+        "incorrect": "El pictograma de corrosión cubre corrosión de la piel, daño grave a los ojos y corrosión de metales."
+      }
+    },
+    {
+      "id": "hcs-04",
+      "objective": "GI.HAZCOM.1",
+      "type": "mcq",
+      "prompt": "¿De qué advierte el pictograma de peligro para la salud (una persona con una estrella)?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Solo irritación leve de la piel"
+        },
+        {
+          "id": "b",
+          "text": "Explosión"
+        },
+        {
+          "id": "c",
+          "text": "Gas a presión"
+        },
+        {
+          "id": "d",
+          "text": "Efectos a largo plazo como cáncer o daño a pulmones y órganos",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "El pictograma de peligro para la salud cubre cancerígenos, sensibilizantes respiratorios, toxicidad en órganos y similares.",
+        "incorrect": "El pictograma de peligro para la salud cubre cancerígenos, sensibilizantes respiratorios, toxicidad en órganos y similares."
+      }
+    },
+    {
+      "id": "hcs-05",
+      "objective": "GI.HAZCOM.1",
+      "type": "mcq",
+      "prompt": "Vacías un químico en una botella atomizadora que usará el siguiente turno. ¿Qué se requiere?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Una etiqueta con el identificador del producto y sus peligros",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Nada"
+        },
+        {
+          "id": "c",
+          "text": "Una nota adhesiva con tu nombre"
+        },
+        {
+          "id": "d",
+          "text": "Solo una fecha"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Los recipientes secundarios llevan una etiqueta interna, a menos que tú lo llenes y lo uses de inmediato. [1910.1200(f)]",
+        "incorrect": "Los recipientes secundarios llevan una etiqueta interna, a menos que tú lo llenes y lo uses de inmediato. [1910.1200(f)]"
+      }
+    },
+    {
+      "id": "hcs-06",
+      "objective": "GI.HAZCOM.2",
+      "type": "mcq",
+      "prompt": "¿Cuántas secciones tiene una hoja de datos de seguridad?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "4"
+        },
+        {
+          "id": "b",
+          "text": "16",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "12"
+        },
+        {
+          "id": "d",
+          "text": "8"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Las HDS siguen un formato fijo de 16 secciones. [1910.1200(g)(2)]",
+        "incorrect": "Las HDS siguen un formato fijo de 16 secciones. [1910.1200(g)(2)]"
+      }
+    },
+    {
+      "id": "hcs-07",
+      "objective": "GI.HAZCOM.2",
+      "type": "mcq",
+      "prompt": "A alguien le cae un químico en los ojos. ¿Qué sección de la HDS te dice los primeros auxilios?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Sección 2"
+        },
+        {
+          "id": "b",
+          "text": "Sección 8"
+        },
+        {
+          "id": "c",
+          "text": "Sección 4",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Sección 11"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "La sección 4 es primeros auxilios.",
+        "incorrect": "La sección 4 es primeros auxilios."
+      }
+    },
+    {
+      "id": "hcs-08",
+      "objective": "GI.HAZCOM.2",
+      "type": "mcq",
+      "prompt": "¿Qué sección de la HDS cubre qué hacer con un derrame?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Sección 14"
+        },
+        {
+          "id": "b",
+          "text": "Sección 3"
+        },
+        {
+          "id": "c",
+          "text": "Sección 9"
+        },
+        {
+          "id": "d",
+          "text": "Sección 6",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "La sección 6 es medidas en caso de liberación accidental.",
+        "incorrect": "La sección 6 es medidas en caso de liberación accidental."
+      }
+    },
+    {
+      "id": "hcs-09",
+      "objective": "GI.HAZCOM.3",
+      "type": "mcq",
+      "prompt": "¿Cuándo debe capacitarte tu empleador sobre los químicos peligrosos de tu área de trabajo?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "En tu asignación inicial y cuando se introduce un peligro nuevo",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Dentro del primer año"
+        },
+        {
+          "id": "c",
+          "text": "Solo si lo pides"
+        },
+        {
+          "id": "d",
+          "text": "Solo después de un incidente"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "La capacitación se da en la asignación inicial y cada vez que se introduce un peligro químico nuevo. [1910.1200(h)(1)]",
+        "incorrect": "La capacitación se da en la asignación inicial y cada vez que se introduce un peligro químico nuevo. [1910.1200(h)(1)]"
+      }
+    },
+    {
+      "id": "hcs-10",
+      "objective": "GI.HAZCOM.3",
+      "type": "mcq",
+      "prompt": "¿Qué debe incluir el programa escrito de comunicación de peligros del empleador?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Las metas de ventas de la empresa"
+        },
+        {
+          "id": "b",
+          "text": "Una lista de los químicos peligrosos del lugar de trabajo",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Los domicilios de los empleados"
+        },
+        {
+          "id": "d",
+          "text": "Una lista de precios de proveedores"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "El programa escrito incluye un inventario de químicos y cómo se manejan las etiquetas, las HDS y la capacitación. [1910.1200(e)(1)]",
+        "incorrect": "El programa escrito incluye un inventario de químicos y cómo se manejan las etiquetas, las HDS y la capacitación. [1910.1200(e)(1)]"
+      }
+    },
+    {
+      "id": "hcs-11",
+      "objective": "GI.HAZCOM.3",
+      "type": "mcq",
+      "prompt": "¿Cuándo puedes consultar las hojas de datos de seguridad de los químicos de tu área?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Solo con permiso de un gerente"
+        },
+        {
+          "id": "b",
+          "text": "Solo en el turno de día"
+        },
+        {
+          "id": "c",
+          "text": "Fácilmente, durante cada turno de trabajo",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Solo después de un accidente"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Las HDS deben estar fácilmente disponibles durante cada turno de trabajo. [1910.1200(g)(8)]",
+        "incorrect": "Las HDS deben estar fácilmente disponibles durante cada turno de trabajo. [1910.1200(g)(8)]"
+      }
+    },
+    {
+      "id": "hcs-12",
+      "objective": "GI.HAZCOM.4",
+      "type": "mcq",
+      "prompt": "¿Qué cambio incluyó la actualización de 2024 de OSHA a la norma de Comunicación de Peligros?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Eliminó las etiquetas por completo"
+        },
+        {
+          "id": "b",
+          "text": "Terminó con la capacitación de los trabajadores"
+        },
+        {
+          "id": "c",
+          "text": "Eliminó las hojas de datos de seguridad"
+        },
+        {
+          "id": "d",
+          "text": "Reglas de etiquetado para recipientes muy pequeños",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "La actualización de 2024 agregó reglas para recipientes pequeños y para recipientes liberados para embarque, entre otras.",
+        "incorrect": "La actualización de 2024 agregó reglas para recipientes pequeños y para recipientes liberados para embarque, entre otras."
+      }
+    }
+  ]
+}
