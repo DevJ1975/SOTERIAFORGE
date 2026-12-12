@@ -1,0 +1,378 @@
+{
+  "lesson": "GI.GUARD",
+  "status": "draft for Jay's review",
+  "items": [
+    {
+      "id": "guard-01",
+      "objective": "GI.GUARD.1",
+      "type": "mcq",
+      "prompt": "¿Cuál es un ejemplo de punto de operación?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "El área del dado de una prensa troqueladora",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "El cable de alimentación de un motor"
+        },
+        {
+          "id": "c",
+          "text": "La pintura de la máquina"
+        },
+        {
+          "id": "d",
+          "text": "El letrero de encendido y apagado"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "El punto de operación es donde se hace el trabajo sobre el material. [1910.212(a)(3)]",
+        "incorrect": "El punto de operación es donde se hace el trabajo sobre el material. [1910.212(a)(3)]"
+      }
+    },
+    {
+      "id": "guard-02",
+      "objective": "GI.GUARD.1",
+      "type": "mcq",
+      "prompt": "¿Qué es un punto de atrapamiento de entrada?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Una orilla filosa en una lámina"
+        },
+        {
+          "id": "b",
+          "text": "Donde dos partes se mueven juntas y te pueden jalar, como una banda que entra a una polea",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Un tornillo flojo"
+        },
+        {
+          "id": "d",
+          "text": "Un paro de emergencia"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Los puntos de atrapamiento jalan los dedos, la ropa y el cabello hacia el pellizco.",
+        "incorrect": "Los puntos de atrapamiento jalan los dedos, la ropa y el cabello hacia el pellizco."
+      }
+    },
+    {
+      "id": "guard-03",
+      "objective": "GI.GUARD.1",
+      "type": "mcq",
+      "prompt": "¿Cuál es una parte de transmisión de potencia que necesita guarda?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Una charola de herramientas"
+        },
+        {
+          "id": "b",
+          "text": "Una lámpara de trabajo"
+        },
+        {
+          "id": "c",
+          "text": "Un cople de eje",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Un tapete"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Los ejes, coples, bandas, poleas, cadenas y engranes son partes de transmisión de potencia. [1910.219]",
+        "incorrect": "Los ejes, coples, bandas, poleas, cadenas y engranes son partes de transmisión de potencia. [1910.219]"
+      }
+    },
+    {
+      "id": "guard-04",
+      "objective": "GI.GUARD.2",
+      "type": "mcq",
+      "prompt": "¿Qué hace diferente a una guarda fija de una guarda con interlock?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Es opcional"
+        },
+        {
+          "id": "b",
+          "text": "Es de vidrio"
+        },
+        {
+          "id": "c",
+          "text": "Detiene la máquina cuando se abre"
+        },
+        {
+          "id": "d",
+          "text": "Está atornillada y se necesita una herramienta para quitarla",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Las guardas fijas son parte permanente de la máquina; las guardas con interlock detienen la máquina cuando se abren.",
+        "incorrect": "Las guardas fijas son parte permanente de la máquina; las guardas con interlock detienen la máquina cuando se abren."
+      }
+    },
+    {
+      "id": "guard-05",
+      "objective": "GI.GUARD.2",
+      "type": "mcq",
+      "prompt": "¿Qué hace una cortina de luz?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Detiene la máquina cuando algo interrumpe el haz",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Ilumina el área de trabajo"
+        },
+        {
+          "id": "c",
+          "text": "Calienta al operador"
+        },
+        {
+          "id": "d",
+          "text": "Avisa el fin del turno"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Interrumpir el haz de la cortina de luz detiene el movimiento peligroso.",
+        "incorrect": "Interrumpir el haz de la cortina de luz detiene el movimiento peligroso."
+      }
+    },
+    {
+      "id": "guard-06",
+      "objective": "GI.GUARD.2",
+      "type": "mcq",
+      "prompt": "¿Cuál afirmación sobre las guardas es verdadera?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Una guarda puede crear un peligro nuevo si es más rápida"
+        },
+        {
+          "id": "b",
+          "text": "Una guarda no debe crear un peligro propio",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Debes poder alcanzar a través de una guarda"
+        },
+        {
+          "id": "d",
+          "text": "Las guardas son solo para máquinas nuevas"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Las guardas van fijas a la máquina y no deben crear un peligro por sí mismas. [1910.212(a)(2)]",
+        "incorrect": "Las guardas van fijas a la máquina y no deben crear un peligro por sí mismas. [1910.212(a)(2)]"
+      }
+    },
+    {
+      "id": "guard-07",
+      "objective": "GI.GUARD.3",
+      "type": "mcq",
+      "prompt": "Un compañero le pone un cincho al interlock de una guarda para acelerar la línea. ¿Qué debes hacer?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Hacer lo mismo"
+        },
+        {
+          "id": "b",
+          "text": "Ignorarlo"
+        },
+        {
+          "id": "c",
+          "text": "Reportarlo para que se arregle, y no usar la máquina con la guarda anulada",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Quitar la guarda por completo"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Nunca anules una guarda. Repórtalo para que el problema se arregle bien.",
+        "incorrect": "Nunca anules una guarda. Repórtalo para que el problema se arregle bien."
+      }
+    },
+    {
+      "id": "guard-08",
+      "objective": "GI.GUARD.3",
+      "type": "mcq",
+      "prompt": "Necesitas pasar más allá de una guarda para quitar un atasco que requiere entrar a la zona de peligro. ¿Qué va primero?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Bajar la velocidad"
+        },
+        {
+          "id": "b",
+          "text": "Usar guantes más gruesos"
+        },
+        {
+          "id": "c",
+          "text": "Pedirle a un compañero que vigile el interruptor"
+        },
+        {
+          "id": "d",
+          "text": "Bloquear la máquina",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Pasar más allá de una guarda para dar servicio, limpiar o quitar atascos quiere decir bloquear primero. [1910.147]",
+        "incorrect": "Pasar más allá de una guarda para dar servicio, limpiar o quitar atascos quiere decir bloquear primero. [1910.147]"
+      }
+    },
+    {
+      "id": "guard-09",
+      "objective": "GI.GUARD.3",
+      "type": "mcq",
+      "prompt": "Antes de arrancar una máquina, ¿qué revisión rápida debes hacer?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Revisar que las guardas estén puestas y los interlocks funcionen",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Revisar el clima"
+        },
+        {
+          "id": "c",
+          "text": "Revisar la pintura"
+        },
+        {
+          "id": "d",
+          "text": "Nada"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Un vistazo rápido antes de arrancar: guardas puestas, interlocks funcionando, nada en la zona de peligro.",
+        "incorrect": "Un vistazo rápido antes de arrancar: guardas puestas, interlocks funcionando, nada en la zona de peligro."
+      }
+    },
+    {
+      "id": "guard-10",
+      "objective": "GI.GUARD.4",
+      "type": "mcq",
+      "prompt": "¿Qué tan cerca debe estar el apoyo de trabajo de un esmeril de banco de la piedra?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "1/2 pulgada"
+        },
+        {
+          "id": "b",
+          "text": "1/8 de pulgada o menos",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "1/4 de pulgada"
+        },
+        {
+          "id": "d",
+          "text": "1 pulgada"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Los apoyos de trabajo se ajustan cerca, con una abertura máxima de 1/8 de pulgada. [1910.215(a)(4)]",
+        "incorrect": "Los apoyos de trabajo se ajustan cerca, con una abertura máxima de 1/8 de pulgada. [1910.215(a)(4)]"
+      }
+    },
+    {
+      "id": "guard-11",
+      "objective": "GI.GUARD.4",
+      "type": "mcq",
+      "prompt": "¿Qué tan cerca debe estar la guarda de lengüeta (guarda superior) de un esmeril de banco de la piedra?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "2 pulgadas"
+        },
+        {
+          "id": "b",
+          "text": "1 pulgada"
+        },
+        {
+          "id": "c",
+          "text": "1/4 de pulgada o menos",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Se puede quitar"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "La guarda de lengüeta ajustable se mantiene a 1/4 de pulgada o menos de la piedra. [1910.215(b)(9)]",
+        "incorrect": "La guarda de lengüeta ajustable se mantiene a 1/4 de pulgada o menos de la piedra. [1910.215(b)(9)]"
+      }
+    },
+    {
+      "id": "guard-12",
+      "objective": "GI.GUARD.4",
+      "type": "mcq",
+      "prompt": "¿A menos de qué presión se debe reducir el aire comprimido para limpiar?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "10 psi"
+        },
+        {
+          "id": "b",
+          "text": "100 psi"
+        },
+        {
+          "id": "c",
+          "text": "60 psi"
+        },
+        {
+          "id": "d",
+          "text": "30 psi, con protección contra rebabas y EPP",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "El aire para limpiar está a menos de 30 psi, con protección eficaz contra rebabas y EPP. [1910.242(b)]",
+        "incorrect": "El aire para limpiar está a menos de 30 psi, con protección eficaz contra rebabas y EPP. [1910.242(b)]"
+      }
+    }
+  ]
+}
