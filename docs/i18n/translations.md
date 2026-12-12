@@ -16,10 +16,11 @@ Modern Standard Arabic, right to left).
 
 ## Where the files go
 
-Each lesson folder gets an `i18n/<locale>/` folder beside its English files:
+Each lesson folder gets an `i18n/<locale>/` folder beside its English files. Lessons live in
+`backend/data/library/general-industry/<topic>/` (for example `osha`, `loto`, `pit`):
 
 ```
-<lesson>/
+backend/data/library/general-industry/<topic>/
   course.json            English
   exam-bank.json         English
   media/                 English pictures, videos and Ray clips

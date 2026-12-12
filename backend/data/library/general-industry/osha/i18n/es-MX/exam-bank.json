@@ -1,0 +1,378 @@
+{
+  "lesson": "GI.OSHA",
+  "status": "draft for Jay's review",
+  "items": [
+    {
+      "id": "osha-01",
+      "objective": "GI.OSHA.1",
+      "type": "mcq",
+      "prompt": "¿Qué exige a los empleadores la Cláusula de Obligación General, Sección 5(a)(1) de la Ley OSH?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Mantener el lugar de trabajo libre de peligros conocidos que pueden causar la muerte o daños graves",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Capacitar a cada trabajador una vez al año en todas las normas de OSHA"
+        },
+        {
+          "id": "c",
+          "text": "Pagar las herramientas personales de los trabajadores"
+        },
+        {
+          "id": "d",
+          "text": "Publicar el registro OSHA 300 todo el año"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Aunque ninguna norma específica cubra un peligro, la Cláusula de Obligación General obliga al empleador a proteger a los trabajadores de peligros graves conocidos. [Ley OSH Sec. 5(a)(1)]",
+        "incorrect": "Aunque ninguna norma específica cubra un peligro, la Cláusula de Obligación General obliga al empleador a proteger a los trabajadores de peligros graves conocidos. [Ley OSH Sec. 5(a)(1)]"
+      }
+    },
+    {
+      "id": "osha-02",
+      "objective": "GI.OSHA.1",
+      "type": "mcq",
+      "prompt": "Según la Sección 5(b) de la Ley OSH, ¿cuál es la obligación del trabajador?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Inspeccionar la planta para OSHA"
+        },
+        {
+          "id": "b",
+          "text": "Seguir las reglas de seguridad y salud que aplican a sus propias acciones",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Comprar su propio EPP"
+        },
+        {
+          "id": "d",
+          "text": "Llevar el registro OSHA 300"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "La Sección 5(b) dice que cada empleado debe cumplir las normas y reglas de seguridad y salud que aplican a sus propias acciones. [Ley OSH Sec. 5(b)]",
+        "incorrect": "La Sección 5(b) dice que cada empleado debe cumplir las normas y reglas de seguridad y salud que aplican a sus propias acciones. [Ley OSH Sec. 5(b)]"
+      }
+    },
+    {
+      "id": "osha-03",
+      "objective": "GI.OSHA.1",
+      "type": "mcq",
+      "prompt": "Algunos estados tienen su propio plan estatal aprobado por OSHA. ¿Cómo se comparan sus reglas con las de OSHA federal?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Pueden ser más débiles si el estado así lo decide"
+        },
+        {
+          "id": "b",
+          "text": "Solo cubren a empleados del gobierno"
+        },
+        {
+          "id": "c",
+          "text": "Deben ser al menos tan eficaces como las de OSHA federal",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Reemplazan todos los derechos federales para presentar quejas"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Los planes estatales deben ser al menos tan eficaces como OSHA federal, y muchos agregan sus propias reglas. [Ley OSH Sec. 18]",
+        "incorrect": "Los planes estatales deben ser al menos tan eficaces como OSHA federal, y muchos agregan sus propias reglas. [Ley OSH Sec. 18]"
+      }
+    },
+    {
+      "id": "osha-04",
+      "objective": "GI.OSHA.2",
+      "type": "mcq",
+      "prompt": "Tu capacitación de seguridad se dio con palabras que no pudiste entender. ¿Qué espera OSHA?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Nada, siempre que hayas firmado la lista de asistencia"
+        },
+        {
+          "id": "b",
+          "text": "Que tú busques tu propia clase"
+        },
+        {
+          "id": "c",
+          "text": "La capacitación solo tiene que ser en inglés"
+        },
+        {
+          "id": "d",
+          "text": "La capacitación debe ser en un idioma y con palabras que entiendas",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "OSHA espera que la capacitación se dé en un idioma y con palabras que los trabajadores entiendan. Pide que te la repitan; es tu derecho.",
+        "incorrect": "OSHA espera que la capacitación se dé en un idioma y con palabras que los trabajadores entiendan. Pide que te la repitan; es tu derecho."
+      }
+    },
+    {
+      "id": "osha-05",
+      "objective": "GI.OSHA.2",
+      "type": "mcq",
+      "prompt": "Pides ver el registro OSHA 300 de tu planta. ¿Para cuándo debe darte una copia el empleador?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A más tardar al final del siguiente día hábil",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Dentro de 30 días"
+        },
+        {
+          "id": "c",
+          "text": "Solo después de una inspección de OSHA"
+        },
+        {
+          "id": "d",
+          "text": "Dentro de una semana"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Los empleados, extrabajadores y sus representantes reciben una copia a más tardar al final del siguiente día hábil. [29 CFR 1904.35(b)(2)(iii)]",
+        "incorrect": "Los empleados, extrabajadores y sus representantes reciben una copia a más tardar al final del siguiente día hábil. [29 CFR 1904.35(b)(2)(iii)]"
+      }
+    },
+    {
+      "id": "osha-06",
+      "objective": "GI.OSHA.2",
+      "type": "mcq",
+      "prompt": "¿Cuándo se debe publicar el resumen anual OSHA 300A donde los trabajadores lo puedan ver?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Todo el año"
+        },
+        {
+          "id": "b",
+          "text": "Del 1 de febrero al 30 de abril",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Solo durante una inspección"
+        },
+        {
+          "id": "d",
+          "text": "Del 1 al 31 de enero"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "El resumen 300A se publica del 1 de febrero al 30 de abril de cada año. [29 CFR 1904.32(b)(6)]",
+        "incorrect": "El resumen 300A se publica del 1 de febrero al 30 de abril de cada año. [29 CFR 1904.32(b)(6)]"
+      }
+    },
+    {
+      "id": "osha-07",
+      "objective": "GI.OSHA.2",
+      "type": "mcq",
+      "prompt": "Tu planta midió los niveles de ruido el mes pasado. ¿Puedes ver los resultados?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "No, los resultados son del empleador"
+        },
+        {
+          "id": "b",
+          "text": "Solo si un médico los pide"
+        },
+        {
+          "id": "c",
+          "text": "Sí, puedes ver los registros de exposición y tus propios registros médicos",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Solo después de dejar la empresa"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Los trabajadores tienen derecho a ver los registros de su exposición a peligros y sus propios registros médicos. [29 CFR 1910.1020]",
+        "incorrect": "Los trabajadores tienen derecho a ver los registros de su exposición a peligros y sus propios registros médicos. [29 CFR 1910.1020]"
+      }
+    },
+    {
+      "id": "osha-08",
+      "objective": "GI.OSHA.3",
+      "type": "mcq",
+      "prompt": "Presentas una queja para pedirle a OSHA que inspeccione un peligro grave. ¿Qué le puedes pedir a OSHA?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Que multe directamente a tu supervisor"
+        },
+        {
+          "id": "b",
+          "text": "Que cierre la planta ese mismo día"
+        },
+        {
+          "id": "c",
+          "text": "Que te dé tiempo libre pagado"
+        },
+        {
+          "id": "d",
+          "text": "Que no le diga tu nombre a tu empleador",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Puedes pedirle a OSHA que no le diga a tu empleador quién presentó la queja. [Ley OSH Sec. 8(f)(1)]",
+        "incorrect": "Puedes pedirle a OSHA que no le diga a tu empleador quién presentó la queja. [Ley OSH Sec. 8(f)(1)]"
+      }
+    },
+    {
+      "id": "osha-09",
+      "objective": "GI.OSHA.3",
+      "type": "mcq",
+      "prompt": "Le quitaron la guarda a una máquina y tu supervisor no la ha arreglado después de que lo reportaste. ¿Cuál es un buen siguiente paso?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Contactar a OSHA en línea o llamar al 1-800-321-OSHA",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Quitar la máquina tú mismo"
+        },
+        {
+          "id": "c",
+          "text": "Publicarlo en redes sociales y esperar"
+        },
+        {
+          "id": "d",
+          "text": "No hacer nada, es trabajo del supervisor"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Empieza cerca. Si no corrigen el peligro, contacta a OSHA en línea o al 1-800-321-OSHA (6742). En una emergencia, primero llama al 911.",
+        "incorrect": "Empieza cerca. Si no corrigen el peligro, contacta a OSHA en línea o al 1-800-321-OSHA (6742). En una emergencia, primero llama al 911."
+      }
+    },
+    {
+      "id": "osha-10",
+      "objective": "GI.OSHA.3",
+      "type": "mcq",
+      "prompt": "Durante una inspección de OSHA, ¿quién puede acompañar al inspector en el recorrido?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Solo el gerente de la planta"
+        },
+        {
+          "id": "b",
+          "text": "Un representante de los trabajadores",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Nadie; los inspectores trabajan solos"
+        },
+        {
+          "id": "d",
+          "text": "Solo el asistente del gerente de seguridad"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Un representante autorizado de los trabajadores puede acompañar el recorrido, y el inspector puede hablar en privado con los trabajadores. [Ley OSH Sec. 8(e)]",
+        "incorrect": "Un representante autorizado de los trabajadores puede acompañar el recorrido, y el inspector puede hablar en privado con los trabajadores. [Ley OSH Sec. 8(e)]"
+      }
+    },
+    {
+      "id": "osha-11",
+      "objective": "GI.OSHA.4",
+      "type": "mcq",
+      "prompt": "Después de reportar una lesión, te pasan al turno de noche como castigo. ¿Cuánto tiempo tienes para presentar ante OSHA una queja de denunciante?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "7 días"
+        },
+        {
+          "id": "b",
+          "text": "1 año"
+        },
+        {
+          "id": "c",
+          "text": "30 días",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "No hay fecha límite"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Las quejas por la Sección 11(c) se deben presentar dentro de 30 días desde la represalia. [Ley OSH Sec. 11(c)]",
+        "incorrect": "Las quejas por la Sección 11(c) se deben presentar dentro de 30 días desde la represalia. [Ley OSH Sec. 11(c)]"
+      }
+    },
+    {
+      "id": "osha-12",
+      "objective": "GI.OSHA.4",
+      "type": "mcq",
+      "prompt": "¿Cuál de estas es una represalia que prohíbe la Ley OSH?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Que un supervisor te dé las gracias por reportar un peligro"
+        },
+        {
+          "id": "b",
+          "text": "Recibir una capacitación de repaso"
+        },
+        {
+          "id": "c",
+          "text": "Que te pidan usar el EPP obligatorio"
+        },
+        {
+          "id": "d",
+          "text": "Que te recorten horas porque reportaste un peligro",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Despedirte, bajarte de puesto, recortarte horas, darte peores turnos u otro castigo por usar tus derechos de seguridad es una represalia. [Ley OSH Sec. 11(c)]",
+        "incorrect": "Despedirte, bajarte de puesto, recortarte horas, darte peores turnos u otro castigo por usar tus derechos de seguridad es una represalia. [Ley OSH Sec. 11(c)]"
+      }
+    }
+  ]
+}
