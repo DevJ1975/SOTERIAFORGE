@@ -7,6 +7,15 @@ import { ParallaxDirective, RevealDirective, TiltDirective } from '../components
 import { ROADMAP_FEATURE, ROADMAP_GAMES, ROADMAP_ITEMS } from '../core/roadmap-content';
 import { CASE_DOWNLOADS, FIRE_TRAINER, MANUFACTURING, REWARDS } from '../core/features-content';
 import { LoopVideoComponent } from '../components/loop-video.component';
+import {
+  LMS_COMPARE,
+  LMS_FAQ,
+  LMS_POINTS,
+  LMS_SUMMARY,
+  SCREEN_LOOPS,
+  SCREENSHOTS,
+  SEO_UPDATED,
+} from '../core/lms-content';
 import { OtisDock } from '../components/otis-dock.service';
 import {
   BUILD_FEATURES,
@@ -60,6 +69,47 @@ import { SeoService } from '../core/seo.service';
             </li>
           }
         </ul>
+      </div>
+    </section>
+
+    <!-- What it is: the safety training LMS, answer first -->
+    <section class="band band--white" id="lms" aria-labelledby="lms-title">
+      <div class="site-wrap">
+        <div class="section-head" sfReveal>
+          <p class="eyebrow">Safety training LMS</p>
+          <h2 id="lms-title" class="section-title">
+            The LMS built for safety training, not bolted onto it.
+          </h2>
+          <p class="section-lede">{{ lmsSummary }}</p>
+        </div>
+        <ul class="ticks lms-points" sfReveal="80">
+          @for (p of lmsPoints; track p) {
+            <li>{{ p }}</li>
+          }
+        </ul>
+        <div class="lms-compare" sfReveal="120">
+          <table>
+            <caption>
+              Soteria Forge compared with a general-purpose LMS
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">What you need</th>
+                <th scope="col">General-purpose LMS</th>
+                <th scope="col">Soteria Forge</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (r of lmsCompare; track r.need) {
+                <tr>
+                  <th scope="row">{{ r.need }}</th>
+                  <td data-label="General-purpose LMS">{{ r.generic }}</td>
+                  <td data-label="Soteria Forge">{{ r.forge }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -651,6 +701,26 @@ import { SeoService } from '../core/seo.service';
       </div>
     </section>
 
+    <!-- Buyer FAQ (also FAQPage JSON-LD and /llms.txt) -->
+    <section class="band band--white" id="faq" aria-labelledby="faq-title">
+      <div class="site-wrap">
+        <div class="section-head section-head--center" sfReveal>
+          <p class="eyebrow">Safety training LMS · FAQ</p>
+          <h2 id="faq-title" class="section-title">Questions buyers ask us.</h2>
+        </div>
+        <div class="faq" sfReveal>
+          @for (item of lmsFaq; track item.q) {
+            <details class="faq__item">
+              <summary>
+                <h3>{{ item.q }}</h3>
+              </summary>
+              <p>{{ item.a }}</p>
+            </details>
+          }
+        </div>
+      </div>
+    </section>
+
     <!-- Three ways to see it -->
     <section class="band band--ember" aria-labelledby="ways-title">
       <div class="site-wrap">
@@ -725,6 +795,10 @@ export class LandingComponent {
   protected readonly fire = FIRE_TRAINER;
   protected readonly rewards = REWARDS;
   protected readonly caseDownloads = CASE_DOWNLOADS;
+  protected readonly lmsSummary = LMS_SUMMARY;
+  protected readonly lmsPoints = LMS_POINTS;
+  protected readonly lmsCompare = LMS_COMPARE;
+  protected readonly lmsFaq = LMS_FAQ;
   protected readonly feature = ROADMAP_FEATURE;
   protected readonly roadmap = ROADMAP_ITEMS;
   protected readonly games = ROADMAP_GAMES;
@@ -736,48 +810,119 @@ export class LandingComponent {
   constructor() {
     const seo = inject(SeoService);
     const o = seo.origin;
+    const abs = (path: string) => `${o}/${path.replace(/^\//, '')}`;
     seo.setSeo({
-      title: 'Soteria Forge — Safety training software with 3D forklift simulators',
+      title: 'Safety Training LMS with OSHA Courses and 3D Simulators | Soteria Forge',
       description:
-        'Safety training software with 3D forklift simulators, immersive live classes, crew games, an AI tutor and audit-ready OSHA reports. Free 90-day trial.',
+        'Safety training LMS for warehouses, plants and construction: OSHA-aligned courses, 3D forklift and fire simulators, an offline app and audit-ready reports.',
       path: '/',
       type: 'website',
+      imageAlt: 'Soteria Forge safety training LMS: a crew training in a warehouse',
       jsonLd: {
         '@context': 'https://schema.org',
         '@graph': [
           {
+            '@type': 'WebPage',
+            '@id': `${o}/#webpage`,
+            url: `${o}/`,
+            name: 'Soteria Forge: the safety training LMS',
+            description: LMS_SUMMARY,
+            isPartOf: { '@id': `${o}/#website` },
+            about: { '@id': `${o}/#product` },
+            primaryImageOfPage: { '@id': `${o}/#shot-forklift-sim` },
+            dateModified: SEO_UPDATED,
+            inLanguage: 'en-US',
+          },
+          {
             '@type': 'SoftwareApplication',
             '@id': `${o}/#product`,
             name: 'Soteria Forge',
+            alternateName: ['Soteria Forge LMS', 'Soteria Forge safety training LMS'],
             applicationCategory: 'EducationalApplication',
-            applicationSubCategory: 'Workplace safety training',
+            applicationSubCategory: 'Safety training LMS',
             operatingSystem: 'Web, iOS, iPadOS, macOS',
             url: `${o}/`,
-            image: `${o}/assets/site/og-image.jpg`,
-            description:
-              'Safety training platform for warehouses, manufacturing, forklift fleets and construction: 3D forklift simulator, Forge Immersive live classes, crew games, the Otis AI tutor, a position-based training matrix and PDF/PowerPoint compliance reports.',
+            image: abs('assets/site/og-image.jpg'),
+            screenshot: SCREENSHOTS.map((s) => ({
+              '@type': 'ImageObject',
+              '@id': `${o}/#shot-${s.id}`,
+              contentUrl: abs(s.path),
+              url: abs(s.path),
+              caption: s.caption,
+              representativeOfPage: s.id === 'forklift-sim',
+            })),
+            description: LMS_SUMMARY,
+            keywords:
+              'safety training LMS, OSHA training LMS, safety learning management system, compliance training LMS, forklift training software, manufacturing safety training, workplace safety training software',
+            audience: {
+              '@type': 'BusinessAudience',
+              audienceType:
+                'Safety managers, EHS teams and training managers at warehouses, manufacturing plants, forklift fleets and construction companies',
+            },
             featureList: [
-              '3D forklift simulator in the browser',
-              'Forge Immersive live classes on the training-room TV',
-              'Crew games such as Hazard Board',
-              'Otis AI tutor that answers from your own courses',
-              'Training matrix by position with due-date reminders',
+              'Safety course library: Forge Manufacturing (14 OSHA-aligned lessons), forklift and fire extinguisher training',
+              '3D forklift simulator and fire extinguisher trainer in the browser',
+              'Course builder with narrated slides, video, quizzes and drag-and-drop activities',
+              'SCORM and cmi5 import; xAPI statements to your own LRS',
+              'Training matrix by position with automatic enrollment and due-date reminders',
               'Compliance and competency reports as PDF or PowerPoint',
-              'Offline iPhone and iPad app',
+              'Certificates with a public QR check and 90/60/30-day expiry reminders',
+              'Forge Immersive live classes on the training-room TV, and Zoom live classes',
+              'Offline iPhone and iPad app with shared-device PIN sign-in',
+              'Otis AI tutor that answers from your own approved courses',
+              'Forge Arcade and 22 signed badges',
+              'Built to SOC 2 controls: MFA, audit log, row-level tenant isolation, encryption',
             ],
             publisher: { '@id': `${o}/#organization` },
+          },
+          {
+            '@type': 'Course',
+            '@id': `${o}/#course-forge-manufacturing`,
+            name: 'Forge Manufacturing',
+            description:
+              'Fourteen narrated manufacturing safety lessons aligned with, and going beyond, the OSHA 10 General Industry topics, with 52 hands-on activities and a 50-question final exam. Not an OSHA Outreach course; no DOL card.',
+            provider: { '@id': `${o}/#organization` },
+            inLanguage: 'en-US',
+            teaches: [
+              'Lockout/tagout (29 CFR 1910.147)',
+              'Machine guarding (29 CFR 1910.212)',
+              'Hazard communication (29 CFR 1910.1200)',
+              'Powered industrial trucks (29 CFR 1910.178)',
+              'Personal protective equipment (29 CFR 1910.132)',
+              'Exit routes and fire prevention (29 CFR 1910.36-39)',
+            ],
+            image: abs('assets/site/features/mfg-slides.webp'),
+          },
+          {
+            '@type': 'FAQPage',
+            '@id': `${o}/#faq`,
+            mainEntity: LMS_FAQ.map((f) => ({
+              '@type': 'Question',
+              name: f.q,
+              acceptedAnswer: { '@type': 'Answer', text: f.a },
+            })),
           },
           {
             '@type': 'VideoObject',
             name: 'Soteria Forge product tour',
             description:
-              'A tour of Soteria Forge: courses, the forklift simulator, Forge Immersive live classes and compliance reports.',
-            thumbnailUrl: `${o}/assets/site/explainer-poster.jpg`,
-            contentUrl: `${o}/assets/site/soteria-forge-explainer.mp4`,
+              'A tour of the Soteria Forge safety training LMS: courses, the forklift simulator, Forge Immersive live classes and compliance reports.',
+            thumbnailUrl: abs('assets/site/explainer-poster.jpg'),
+            contentUrl: abs('assets/site/soteria-forge-explainer.mp4'),
             uploadDate: '2026-12-09',
             duration: 'PT3M45S',
             publisher: { '@id': `${o}/#organization` },
           },
+          ...SCREEN_LOOPS.map((v) => ({
+            '@type': 'VideoObject',
+            name: v.name,
+            description: v.description,
+            thumbnailUrl: abs(`${v.path}.webp`),
+            contentUrl: abs(`${v.path}.mp4`),
+            uploadDate: '2026-12-12',
+            duration: v.duration,
+            publisher: { '@id': `${o}/#organization` },
+          })),
         ],
       },
     });

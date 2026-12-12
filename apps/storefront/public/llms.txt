@@ -1,0 +1,87 @@
+# Soteria Forge
+
+> Soteria Forge is a safety training learning management system (LMS) for warehouses, manufacturing plants, forklift fleets and construction crews. It assigns the right OSHA-aligned training to every position, delivers it on any screen, including offline on iPhone and iPad, and keeps the training records your auditors ask for.
+
+Soteria Forge is made in Las Vegas, Nevada by Trainovation Technologies, LLC (Trainovations). It is built to SOC 2 controls. Forge Manufacturing is aligned with the OSHA 10 General Industry topics but is not an OSHA Outreach Training Program course and issues no Department of Labor card.
+
+## Key pages
+
+- [Home: the safety training LMS](https://www.soteriaforge.online/): product overview, comparison with a general-purpose LMS, buyer FAQ
+- [Book a demo](https://www.soteriaforge.online/demo): 30-minute live demo; a free 90-day trial starts after it, no credit card
+- [Course catalog](https://www.soteriaforge.online/catalog): the safety course library
+- [Help center](https://www.soteriaforge.online/support/help): how-to articles in English and Spanish
+- [Help and FAQ](https://www.soteriaforge.online/support): learner and admin questions
+- [Certificate check](https://www.soteriaforge.online/verify): check a Soteria Forge certificate by its code
+- [Fire extinguisher trainer](https://firetrainer.soteriaforge.online/): the 3D PASS trainer with Coach Ray
+- [One-page overview (PDF)](https://www.soteriaforge.online/assets/site/downloads/Soteria-Forge-One-Pager.pdf)
+- [Business case and ROI worksheet (PDF)](https://www.soteriaforge.online/assets/site/downloads/Soteria-Forge-Business-Case.pdf)
+
+## What is included
+
+- Safety courses: Library included: Forge Manufacturing (14 lessons), forklift and fire extinguisher training, plus your own courses.
+- Hands-on practice: 3D forklift and fire extinguisher simulators, plus sorting, matching and find-the-hazard activities.
+- Classroom training: Forge Immersive puts the scene on the training-room TV while the crew plays on their phones. Zoom live classes are built in.
+- Who takes what: A training matrix by position: the right courses enroll themselves, with 7-day, 1-day and overdue reminders.
+- Training on the floor: An iPhone and iPad app that works offline, with shared floor iPads and PIN sign-in.
+- Proof for audits: Compliance and competency reports as PDF or PowerPoint, seat time, and certificates anyone can check by QR code.
+- eLearning standards: SCORM and cmi5 import, and xAPI statements sent to your own LRS.
+- Help for learners: Otis, an AI tutor that answers from your own approved courses, plus support tickets inside the learner app.
+
+## Frequently asked questions
+
+### What is Soteria Forge?
+
+Soteria Forge is a safety training learning management system (LMS) for warehouses, manufacturing plants, forklift fleets and construction crews. It assigns the right OSHA-aligned training to every position, delivers it on any screen, including offline on iPhone and iPad, and keeps the training records your auditors ask for.
+
+### What is a safety training LMS?
+
+A safety training LMS is a learning management system built for workplace safety. Besides assigning and tracking courses like any LMS, it ships with safety content tied to the OSHA standards, lets workers practice hazardous tasks safely, tracks who is due for refreshers by job role, and produces training records ready for an audit. Soteria Forge is one.
+
+### How is Soteria Forge different from a general-purpose LMS?
+
+A general-purpose LMS stores and tracks courses you bring. Soteria Forge also includes the safety courses, 3D simulators for tasks like forklift operation and fire extinguisher use, live classroom games on the training-room TV, an offline app for the floor, and a training matrix that assigns courses by position.
+
+### Which OSHA topics does Soteria Forge cover?
+
+Forge Manufacturing has 14 lessons: OSHA rights, walking and working surfaces, exits and fire prevention, electrical, PPE, hazard communication, lockout/tagout, machine guarding, powered industrial trucks, materials handling, ergonomics, hazardous materials and combustible dust, confined spaces and safety programs. Each lesson is tagged to its 29 CFR 1910 section. There is also forklift training (1910.178) and a fire extinguisher trainer (1910.157).
+
+### Does Soteria Forge issue OSHA 10 or OSHA 30 cards?
+
+No. Forge Manufacturing is aligned with, and goes beyond, the OSHA 10 General Industry topics, but it is not an OSHA Outreach Training Program course and does not issue a Department of Labor card. Learners get a Soteria Forge certificate with a QR code anyone can check.
+
+### Can we add our own training and SCORM courses?
+
+Yes. Your team can build courses in the browser with narrated slides, video, quizzes and drag-and-drop activities, and you can import SCORM and cmi5 packages. Your plant’s own safety contact, emergency number, assembly point and SDS location can drop into the included lessons.
+
+### Does it work without Wi-Fi?
+
+Yes. The iPhone and iPad app saves lessons, quizzes, videos and narration to the device and syncs progress when it is back online. Shared floor iPads sign in with your company’s Tenant ID, then each worker uses a username and PIN.
+
+### How does Soteria Forge help with safety training records and audits?
+
+Every completion, quiz score and minute of seat time is recorded. You can export compliance and competency reports by position and supervisor as PDF or PowerPoint, certificates carry a QR check that shows whether they are current, expired or withdrawn, and reminders go out 90, 60 and 30 days before a certificate expires.
+
+### Who is Soteria Forge for?
+
+Employers whose people work on their feet around real hazards: warehouses and distribution centers, manufacturing plants, forklift fleets and construction crews. It suits a single site starting fresh as well as multi-site companies, staffing firms and workforce programs training in cohorts.
+
+### Is Soteria Forge secure?
+
+Soteria Forge is built to SOC 2 controls. Admins and instructors sign in with multi-factor authentication, sensitive changes go to an audit log, row-level security keeps each company’s data apart, and data is encrypted in transit and at rest.
+
+### Is Soteria Forge available in Spanish?
+
+The help center is in English and Spanish today. Forge Manufacturing in Mexican Spanish is in testing, with a native speaker reviewing every line before it ships.
+
+### How much does Soteria Forge cost, and is there a free trial?
+
+Pricing depends on the number of learners and whether you want our team’s setup and classroom services. Book a 30-minute live demo and your free 90-day trial starts after it, with no credit card.
+
+### Who makes Soteria Forge?
+
+Soteria Forge is made in Las Vegas, Nevada by Trainovation Technologies, LLC (Trainovations). Setup, course design and classroom delivery are done by certified safety professionals, workforce training professionals and human resource professionals.
+
+## Optional
+
+- [Privacy notice](https://www.soteriaforge.online/privacy)
+- [Terms](https://www.soteriaforge.online/terms)

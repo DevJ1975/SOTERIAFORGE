@@ -2852,3 +2852,107 @@ main > assurance-legal {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- Safety training LMS: summary, comparison table, buyer FAQ ---------- */
+.band--white {
+  background: #fff;
+  color: var(--sf-ink);
+}
+.lms-points {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem 2rem;
+  margin: 0 0 2rem;
+}
+.lms-compare {
+  overflow-x: auto;
+  border-radius: 18px;
+  border: 1px solid var(--sf-line);
+  background: #fff;
+}
+.lms-compare table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.lms-compare caption {
+  text-align: left;
+  padding: 1rem 1.2rem 0.5rem;
+  font-weight: 700;
+  color: var(--sf-ink-2);
+}
+.lms-compare th,
+.lms-compare td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.85rem 1.2rem;
+  border-top: 1px solid var(--sf-line);
+}
+.lms-compare thead th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--sf-ink-2);
+}
+.lms-compare thead th:last-child,
+.lms-compare td:last-child {
+  background: rgba(232, 93, 39, 0.06);
+}
+.lms-compare thead th:last-child {
+  color: var(--sf-ember);
+}
+.lms-compare tbody th {
+  font-weight: 700;
+  width: 22%;
+}
+.lms-compare td:nth-child(2) {
+  color: var(--sf-ink-2);
+  width: 30%;
+}
+.faq__item summary h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.band--white .faq__item {
+  background: var(--sf-cream);
+}
+@media (max-width: 52rem) {
+  .lms-points {
+    grid-template-columns: 1fr;
+  }
+  .lms-compare thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .lms-compare tr {
+    display: block;
+    border-top: 1px solid var(--sf-line);
+    padding: 0.75rem 0;
+  }
+  .lms-compare th,
+  .lms-compare td {
+    display: block;
+    width: auto !important;
+    border: 0;
+    padding: 0.25rem 1.1rem;
+  }
+  .lms-compare td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--sf-ink-2);
+  }
+  .lms-compare td:last-child {
+    margin: 0.35rem 0.75rem 0;
+    border-radius: 10px;
+    padding: 0.5rem 0.6rem;
+  }
+}

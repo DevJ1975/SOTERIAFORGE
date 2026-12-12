@@ -54,13 +54,14 @@ const SLIDE_MS = 6500;
       </div>
 
       <div class="hero__content site-wrap">
-        <p class="eyebrow eyebrow--light">Safety training platform · Built for the floor</p>
+        <p class="eyebrow eyebrow--light">Safety training LMS · Built for the floor</p>
         <h1 id="hero-title" class="hero__title">
           Safety training your crew will <span class="ember-text">actually finish.</span>
         </h1>
         <p class="hero__lede">
-          3D forklift simulators, immersive live classes, crew games and audit-ready reports. One
-          platform, on every screen from the training room TV to the phone in a vest pocket.
+          The safety training LMS with OSHA-aligned courses, 3D simulators, live classes, crew games
+          and audit-ready reports. One platform, on every screen from the training room TV to the
+          phone in a vest pocket.
         </p>
         <div class="hero__ctas">
           <a class="site-btn site-btn--ember site-btn--lg" routerLink="/demo">Book a live demo</a>

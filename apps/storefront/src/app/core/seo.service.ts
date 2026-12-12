@@ -117,7 +117,23 @@ export class SeoService {
           name: 'Soteria Forge',
           url: `${o}/`,
           logo: `${o}/assets/forge/logo/forge-shield.svg`,
+          description:
+            'Soteria Forge makes a safety training LMS with OSHA-aligned courses, 3D simulators and audit-ready reports.',
           parentOrganization: { '@type': 'Organization', name: 'Trainovation Technologies, LLC' },
+          address: {
+            '@type': 'PostalAddress',
+            addressLocality: 'Las Vegas',
+            addressRegion: 'NV',
+            addressCountry: 'US',
+          },
+          knowsAbout: [
+            'Safety training LMS',
+            'OSHA safety training',
+            'Forklift operator training',
+            'Manufacturing safety training',
+            'Fire extinguisher training',
+            'Compliance training records',
+          ],
           contactPoint: [
             {
               '@type': 'ContactPoint',
