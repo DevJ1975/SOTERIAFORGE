@@ -1,0 +1,380 @@
+{
+  "lesson": "GI.LOTO",
+  "status": "draft for Jay's review",
+  "items": [
+    {
+      "id": "loto-01",
+      "objective": "GI.LOTO.1",
+      "type": "mcq",
+      "prompt": "El pistón de una prensa hidráulica queda levantado cuando la prensa se apaga y se bloquea. ¿Qué más tiene que pasar antes de que alguien meta la mano debajo?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Nada; la energía está bloqueada"
+        },
+        {
+          "id": "b",
+          "text": "Bajar el pistón o bloquearlo para que no pueda caer",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Ponerle una tarjeta al pistón"
+        },
+        {
+          "id": "d",
+          "text": "Apagar las luces de trabajo"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Un pistón levantado es energía de gravedad almacenada. Bájalo o bloquéalo antes de que alguien meta la mano debajo. [29 CFR 1910.147(d)(5)(i)]",
+        "incorrect": "Un pistón levantado es energía de gravedad almacenada. Bájalo o bloquéalo antes de que alguien meta la mano debajo. [29 CFR 1910.147(d)(5)(i)]"
+      }
+    },
+    {
+      "id": "loto-02",
+      "objective": "GI.LOTO.1",
+      "type": "multi_select",
+      "prompt": "¿Cuáles de estas son energía almacenada que se puede quedar en una máquina después de apagarla? Selecciona todas las que apliquen.",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Aire atrapado en un cilindro",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Un resorte comprimido",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Un volante que sigue girando",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "La luz del tablero de control"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "El aire atrapado, los resortes y los volantes en movimiento guardan energía después de apagar la máquina. [29 CFR 1910.147(d)(5)]",
+        "incorrect": "El aire atrapado, los resortes y los volantes en movimiento guardan energía después de apagar la máquina. [29 CFR 1910.147(d)(5)]"
+      }
+    },
+    {
+      "id": "loto-03",
+      "objective": "GI.LOTO.1",
+      "type": "mcq",
+      "prompt": "[Foto: transportador con un interruptor de desconexión, una válvula de aire y un segundo tablero eléctrico rotulado para la unidad hidráulica] El procedimiento enumera el interruptor de desconexión y la válvula de aire. ¿Y el segundo tablero?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Ignorarlo; no está en el procedimiento"
+        },
+        {
+          "id": "b",
+          "text": "Solo ponerle tarjeta"
+        },
+        {
+          "id": "c",
+          "text": "Pedirle al operador que lo vigile"
+        },
+        {
+          "id": "d",
+          "text": "Aislarlo y ponerle candado también, y detener el trabajo hasta que se corrija el procedimiento",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Cada fuente que puede energizar la máquina se aísla, esté o no en la lista, y se reporta el faltante. [29 CFR 1910.147(d)(3)]",
+        "incorrect": "Cada fuente que puede energizar la máquina se aísla, esté o no en la lista, y se reporta el faltante. [29 CFR 1910.147(d)(3)]"
+      }
+    },
+    {
+      "id": "loto-04",
+      "objective": "GI.LOTO.2",
+      "type": "mcq",
+      "prompt": "¿Qué paso sigue justo después de poner candados y tarjetas?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Liberar o bloquear la energía almacenada",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Verificar probando los controles de arranque"
+        },
+        {
+          "id": "c",
+          "text": "Avisar a los trabajadores afectados"
+        },
+        {
+          "id": "d",
+          "text": "Apagar la máquina"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Después de poner candados y tarjetas, se libera o bloquea la energía almacenada, y luego se verifica el aislamiento. [29 CFR 1910.147(d)(4)-(d)(6)]",
+        "incorrect": "Después de poner candados y tarjetas, se libera o bloquea la energía almacenada, y luego se verifica el aislamiento. [29 CFR 1910.147(d)(4)-(d)(6)]"
+      }
+    },
+    {
+      "id": "loto-05",
+      "objective": "GI.LOTO.2",
+      "type": "mcq",
+      "prompt": "¿Por qué el trabajador autorizado prueba el botón de arranque después de bloquear?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Para probar que el botón funciona"
+        },
+        {
+          "id": "b",
+          "text": "Para demostrar que la máquina no puede arrancar antes de que alguien meta la mano",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Para reiniciar la máquina"
+        },
+        {
+          "id": "d",
+          "text": "Es opcional si la palanca está en apagado"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "La verificación demuestra que el aislamiento funcionó. Las palancas fallan y las etiquetas pueden estar mal. [29 CFR 1910.147(d)(6)]",
+        "incorrect": "La verificación demuestra que el aislamiento funcionó. Las palancas fallan y las etiquetas pueden estar mal. [29 CFR 1910.147(d)(6)]"
+      }
+    },
+    {
+      "id": "loto-06",
+      "objective": "GI.LOTO.2",
+      "type": "mcq",
+      "prompt": "Después de la prueba de arranque, ¿qué tiene que pasar con los controles de arranque?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Dejarlos en la posición de marcha"
+        },
+        {
+          "id": "b",
+          "text": "Quitarlos"
+        },
+        {
+          "id": "c",
+          "text": "Regresarlos a apagado o neutral",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Taparlos con cinta"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Los controles regresan a apagado para que la máquina no arranque cuando se quite el candado. [29 CFR 1910.147 Apéndice A]",
+        "incorrect": "Los controles regresan a apagado para que la máquina no arranque cuando se quite el candado. [29 CFR 1910.147 Apéndice A]"
+      }
+    },
+    {
+      "id": "loto-07",
+      "objective": "GI.LOTO.3",
+      "type": "mcq",
+      "prompt": "Operas la encartonadora. Mantenimiento la bloquea para cambiar una banda. ¿Cuál es tu papel?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Trabajador autorizado"
+        },
+        {
+          "id": "b",
+          "text": "Otro trabajador"
+        },
+        {
+          "id": "c",
+          "text": "Supervisor de entrada"
+        },
+        {
+          "id": "d",
+          "text": "Trabajador afectado",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "El operador de la máquina que recibe servicio es un trabajador afectado: recibe aviso y no toca nada. [29 CFR 1910.147(b)]",
+        "incorrect": "El operador de la máquina que recibe servicio es un trabajador afectado: recibe aviso y no toca nada. [29 CFR 1910.147(b)]"
+      }
+    },
+    {
+      "id": "loto-08",
+      "objective": "GI.LOTO.3",
+      "type": "mcq",
+      "prompt": "Un operador de montacargas que va pasando ve un transportador bloqueado. ¿Qué puede hacer?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Dejarlo en paz y nunca intentar arrancarlo",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Quitar el candado si necesita el pasillo"
+        },
+        {
+          "id": "c",
+          "text": "Arrancarlo si la tarjeta es vieja"
+        },
+        {
+          "id": "d",
+          "text": "Mover el candado a otra válvula"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Los otros trabajadores dejan en paz el equipo bloqueado y nunca intentan arrancarlo. [29 CFR 1910.147(c)(7)(i)(C)]",
+        "incorrect": "Los otros trabajadores dejan en paz el equipo bloqueado y nunca intentan arrancarlo. [29 CFR 1910.147(c)(7)(i)(C)]"
+      }
+    },
+    {
+      "id": "loto-09",
+      "objective": "GI.LOTO.3",
+      "type": "mcq",
+      "prompt": "¿Quién puede poner un dispositivo de bloqueo para darle servicio a una máquina?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Cualquier trabajador del área"
+        },
+        {
+          "id": "b",
+          "text": "Solo un trabajador autorizado capacitado para eso",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Solo un supervisor"
+        },
+        {
+          "id": "d",
+          "text": "El operador de la máquina, siempre"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Solo los trabajadores autorizados, capacitados en el procedimiento, bloquean para dar servicio al equipo. [29 CFR 1910.147(b), (c)(7)(i)(A)]",
+        "incorrect": "Solo los trabajadores autorizados, capacitados en el procedimiento, bloquean para dar servicio al equipo. [29 CFR 1910.147(b), (c)(7)(i)(A)]"
+      }
+    },
+    {
+      "id": "loto-10",
+      "objective": "GI.LOTO.4",
+      "type": "mcq",
+      "prompt": "El candado de tu compañero está en el interruptor de desconexión y él está en su descanso. Necesitas terminar un trabajo rápido. ¿Qué haces?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Trabajar bajo su candado"
+        },
+        {
+          "id": "b",
+          "text": "Usar su llave del tablero"
+        },
+        {
+          "id": "c",
+          "text": "Poner tu propio candado y verificar tú mismo la energía cero antes de empezar",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Esperar a que venza la tarjeta"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Su candado solo lo protege a él. Cada persona que trabaja en la máquina pone su propio candado. [29 CFR 1910.147(d)(4), (f)(3)]",
+        "incorrect": "Su candado solo lo protege a él. Cada persona que trabaja en la máquina pone su propio candado. [29 CFR 1910.147(d)(4), (f)(3)]"
+      }
+    },
+    {
+      "id": "loto-11",
+      "objective": "GI.LOTO.4",
+      "type": "mcq",
+      "prompt": "Se quedó puesto un candado y su dueño ya se fue a su casa. ¿Quién lo quita?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "El operador del siguiente turno"
+        },
+        {
+          "id": "b",
+          "text": "Cualquiera con pinzas cortapernos"
+        },
+        {
+          "id": "c",
+          "text": "Nadie; la máquina se desecha"
+        },
+        {
+          "id": "d",
+          "text": "La persona que nombra el procedimiento de retiro de candados de la planta, siguiendo cada paso",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Solo el procedimiento específico de retiro del empleador, con todas sus revisiones, puede quitar un candado cuyo dueño se fue. [29 CFR 1910.147(e)(3)]",
+        "incorrect": "Solo el procedimiento específico de retiro del empleador, con todas sus revisiones, puede quitar un candado cuyo dueño se fue. [29 CFR 1910.147(e)(3)]"
+      }
+    },
+    {
+      "id": "loto-12",
+      "objective": "GI.LOTO.4",
+      "type": "mcq",
+      "prompt": "¿Por qué un candado solo lo quita la persona que lo puso?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Solo esa persona sabe que ella y sus herramientas están fuera de la máquina",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Es tradición de la empresa"
+        },
+        {
+          "id": "c",
+          "text": "Los candados son caros"
+        },
+        {
+          "id": "d",
+          "text": "Las tarjetas no funcionan de noche"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Solo la persona que puso el candado sabe que está fuera de la zona de peligro. [29 CFR 1910.147(e)(3)]",
+        "incorrect": "Solo la persona que puso el candado sabe que está fuera de la zona de peligro. [29 CFR 1910.147(e)(3)]"
+      }
+    }
+  ]
+}
