@@ -278,8 +278,35 @@ def publish_deck(tenant: Tenant, lesson: Lesson, doc: dict) -> int:
     return version.number
 
 
+def load_view(source: Path, spec: dict, pictures: dict[str, str]) -> dict | None:
+    """A Forge game's screen file (`view`, beside its scenario), its pictures mapped from
+    library files to the asset refs just stored. A picture that wasn't stored is left out.
+    """
+    name = spec.get("view")
+    if not name:
+        return None
+    path = source / name
+    try:
+        view = json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError as err:
+        raise CommandError(f"'{spec['title']}': missing {path}.") from err
+    except json.JSONDecodeError as err:
+        raise CommandError(f"{path} is not valid JSON: {err}") from err
+    view["pictures"] = {
+        key: pictures[key] for key in (view.get("pictures") or {}) if key in pictures
+    }
+    return view
+
+
 class Command(BaseCommand):
     help = "Load (or refresh) the forklift demo course for a tenant."
+
+    def adapt_course(self, source: Path, course: dict, *, au_url: str) -> dict:
+        """A hook for courses built on this loader: change `course.json` before loading."""
+        return course
+
+    def after_lessons(self, tenant: Tenant, course: Course, course_data: dict) -> None:
+        """A hook run once the lessons are loaded, in the same transaction."""
 
     def add_arguments(self, parser):
         parser.add_argument("--tenant", required=True, help="Tenant id (slug)")
@@ -302,7 +329,7 @@ class Command(BaseCommand):
 
     def handle(self, *args, tenant, au_url, source, publish, player_url="", **options):
         root = Path(source)
-        course_data = load_course(root)
+        course_data = self.adapt_course(root, load_course(root), au_url=au_url)
         for name, url in (("--au-url", au_url), ("--player-url", player_url)):
             if url and ("?" in url or not url.startswith(("https://", "http://"))):
                 raise CommandError(f"{name} must be an absolute URL with no query string.")
@@ -516,7 +543,12 @@ class Command(BaseCommand):
                     scenario = scenarios.get(spec["title"])
                     if scenario is not None:
                         Scenario.objects.update_or_create(
-                            lesson=lesson, defaults={"tenant": tenant_obj, "data": scenario}
+                            lesson=lesson,
+                            defaults={
+                                "tenant": tenant_obj,
+                                "data": scenario,
+                                "view": load_view(root, spec, pictures),
+                            },
                         )
                         if spec.get("arcade"):
                             registry.register(
@@ -533,6 +565,7 @@ class Command(BaseCommand):
                     elif kind == "unity":
                         Scenario.objects.filter(lesson=lesson).delete()
                     counts["lessons"] += 1
+            self.after_lessons(tenant_obj, course, course_data)
 
         self.stdout.write(
             f"'{course.title}' for {tenant}: {counts['lessons']} lessons, "

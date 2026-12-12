@@ -1,0 +1,62 @@
+{
+  "id": "machine_guarding.apply",
+  "lang": "en",
+  "title": "Lesson 8: two calls on the floor",
+  "kind": "scenario_cards",
+  "config": {
+    "kind": "scenario_cards",
+    "title": "Two calls on the floor. What do you do?",
+    "passMark": 100,
+    "scenarios": [
+      {
+        "id": "zip",
+        "prompt": "Your line is behind. A coworker shows you how to zip-tie the guard door interlock so the machine keeps running with the door open. 'Saves ten seconds a cycle,' he says.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Do it, just until you catch up.",
+            "isCorrect": false,
+            "feedback": "Defeating an interlock removes the one thing that stops the machine when your hand is inside. Never bypass a guard."
+          },
+          {
+            "id": "b",
+            "text": "Leave the interlock alone and tell your supervisor the cycle problem.",
+            "isCorrect": true,
+            "feedback": "Right. If the guard slows the job, that's a design problem to fix, not a guard to defeat."
+          },
+          {
+            "id": "c",
+            "text": "Do it, but be extra careful.",
+            "isCorrect": false,
+            "feedback": "Careful isn't a guard. Leave the interlock working."
+          }
+        ]
+      },
+      {
+        "id": "chips",
+        "prompt": "Chips are building up around a spinning drill bit and the part is starting to drift.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Brush the chips away with your gloved hand while it runs.",
+            "isCorrect": false,
+            "feedback": "That's exactly how gloves and hands get caught. Never reach in near a rotating spindle."
+          },
+          {
+            "id": "b",
+            "text": "Stop the spindle, then clear the chips with a brush or hook.",
+            "isCorrect": true,
+            "feedback": "Right. Stop it, then use a tool, not your hand."
+          },
+          {
+            "id": "c",
+            "text": "Blast the chips off at full shop air pressure.",
+            "isCorrect": false,
+            "feedback": "Cleaning air must be under 30 psi with chip guarding and eye protection, and you still stop the spindle first. [1910.242(b)]"
+          }
+        ]
+      }
+    ]
+  },
+  "pictures": {}
+}

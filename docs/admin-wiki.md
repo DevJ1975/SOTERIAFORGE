@@ -777,7 +777,7 @@ _What the Platform Administration home page shows and how the console differs fr
 
 **1. The home page**
 
-Platform Administration is the console home. Each card opens one area: Tenants, Global Course Library, Cross-tenant Analytics, Support tickets, Error log, Audit log, Access review and Security.
+Platform Administration is the console home. Each card opens one area: Tenants, Invite people, Global Course Library, Cross-tenant Analytics, Support tickets, Error log, Audit log, Access review and Security.
 
 Feature Flags and Billing cards have no page yet; they are placeholders.
 
@@ -836,11 +836,72 @@ Archive is the retired state for a customer who has left. Like suspend, it keeps
 
 - The buttons act straight away, with no confirmation step. Every change is in the Audit log.
 
-### Invite another superadmin and reset the demo tenant
+### Invite people to any organization (and demo testers)
 
-_Adding platform staff from the console, and putting the sales demo back to a fresh state._
+_Add an admin, instructor, learner or demo tester to any tenant, then send them the one-time link by email or by pasting it anywhere._ Page: `/invites`.
 
-> Coming soon: the guide is added when the feature ships.
+**1. Open Invite people**
+
+Click Invite people in the console menu, or click the Invite button next to an organization on the Tenants page. The demo organization also has a Reset demo button there (see the guide "Reset the sales demo").
+
+![The Tenants page with Invite next to every organization and Reset demo next to the demo](../libs/tenant/src/assets/wiki/console/invite-tenants.png)
+
+**2. Pick the organization, then fill in the person**
+
+Organization: pick from the list. Demo organizations end in "· demo". Type their Email. Name is optional and is only used in the message.
+
+Role: Admin runs the organization in the admin app. Instructor / supervisor teaches live classes, signs off practicals and sees their crews. Learner takes courses in the learner app. Demo tester is only offered for a demo organization (step 3).
+
+Leave "Also email the invite" ticked. While email isn’t set up on the server, the note under it says so and nothing is sent; you copy the link instead. Click Create invite.
+
+![The Invite people form for the demo organization with Demo tester picked and Access lasts 7 days](../libs/tenant/src/assets/wiki/console/invite-demo-tester.png)
+
+**3. Inviting a prospect to try the demo (Demo tester)**
+
+Pick the demo organization, then Demo tester, and choose Access lasts: 3, 7, 14 or 30 days.
+
+A demo tester sees the admin app (dashboards, matrix, reports, courses) and can use the learner app. They can’t add, change or remove people, so the demo logins on your sign-in sheet keep working. They don’t need an authenticator app, because the demo holds only made-up people. After their days run out they can’t sign in; click End access to stop it sooner.
+
+**4. Copy the link and send it**
+
+After Create invite you see whether an email went out, the Invite link (it works once) with a Copy link button, and a ready-made Message to paste with a Copy message button.
+
+Paste it into a text, iMessage, Teams or your own email. The message says where to sign in afterwards: admins and demo testers at the organization’s admin address (for the demo, demo.admin.soteriaforge.online), learners at its learner address (demo.soteriaforge.online).
+
+![An invite ready for a demo tester, with the link, the message to paste and the Waiting to accept list](../libs/tenant/src/assets/wiki/console/invite-link.png)
+
+**5. People who haven’t accepted yet**
+
+Under Waiting to accept (and demo testers, for the demo) you see each person. New link makes a fresh link if they lost theirs; the old link stops working. Cancel invite takes back an invite they haven’t used. End access ends a demo tester’s access now.
+
+- If you invite an email that already has an account there, Forge tells you so. Use New link, or if they already set a password, they click "Forgot password?" on the sign-in page.
+- You can’t invite another superadmin from here. Superadmin is a platform role, not a tenant role.
+
+### Reset the sales demo
+
+_Put the demo company (Granite Peak Distribution) back to its starting story after people have played with it._ Page: `/invites`.
+
+**1. Open Reset the demo**
+
+Click Reset demo next to the demo organization on the Tenants page, or open Invite people, pick the demo organization and scroll to Reset the demo at the bottom.
+
+Choose whether to keep demo testers’ access. Ticked, prospects you invited can still sign in; their own clicks are still cleared.
+
+Type demo in the box (so a reset is never one stray tap), then click Reset demo. It takes a few seconds.
+
+![The Reset the demo panel with the keep testers box, the confirm box and the Reset demo button](../libs/tenant/src/assets/wiki/console/demo-reset-panel.png)
+
+**2. What a reset does**
+
+Clears what people did: progress, quiz attempts, XP, badges, streaks, practical evaluations, live classes, arcade scores, coach questions and training assignments.
+
+Puts the 18 demo people back with their names, roles, pictures and the same passwords and PINs as your sign-in sheet. People added during demos are removed, and courses built during demos are archived (not deleted). The company name, colours and modules go back, and the story is written again dated from today.
+
+Kept as they are: support tickets, the error log, the email log and the audit trail. The reset itself shows in the Audit log as tenant.demo.reset.
+
+![The Reset the demo panel after a reset finished](../libs/tenant/src/assets/wiki/console/demo-reset-done.png)
+
+- Only an organization on the demo plan can be reset. The database refuses to wipe history for any other organization, and a customer organization can’t be switched to the demo plan.
 
 #### Questions
 
@@ -848,7 +909,7 @@ _Adding platform staff from the console, and putting the sales demo back to a fr
 
 **Does suspending a tenant delete anything?** No. Suspend and Archive only block sign-in and hide the data. Activate brings everything back exactly as it was.
 
-**The first admin never got their invite email.** Invite links last 7 days and are sent by the server’s outgoing email. Once email works, the admin clicks "Forgot password?" on their admin sign-in page and types their email to get a fresh invite link. For new organizations while email is down, leave First admin email blank, sign in to their admin app as superadmin and invite them on Members: the Invite link is shown on screen for you to send.
+**The first admin never got their invite email.** Invite links last 7 days and are sent by the server’s outgoing email. Open Invite people, pick their organization and find them under Waiting to accept. Click New link and send the link yourself (text, chat or your own email). Once email works, they can also click "Forgot password?" on their admin sign-in page.
 
 ## Global course library
 

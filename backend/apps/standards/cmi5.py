@@ -36,6 +36,7 @@ from apps.gamification.awards import award_game_milestones
 from apps.learning.access import Conflict
 from apps.learning.models import AU_CONTENT_TYPES, PublishStatus
 from apps.learning.progress import complete_lesson, touch
+from apps.tenants import rls
 
 from . import events
 from .models import AuSession, AuStatement
@@ -318,7 +319,53 @@ def fetch_matches(session: AuSession, secret: str) -> bool:
 
 
 # --- launch data -----------------------------------------------------------------
-def launch_data(session: AuSession) -> dict:
+GAME_FORMAT = 3  # forge-sim's Forge games (docs/forge-games-rules.md)
+
+
+def game_view(session: AuSession, request=None) -> dict | None:
+    """A Forge game's screen (title, labels, findings, pictures) for its launch.
+
+    Read from the lesson as it is now: it changes only what the screen says, never the
+    score. Each picture ref becomes a short-lived URL, so the game needs no "media"
+    folder. A picture whose asset is gone is left out (the game shows its label).
+    """
+    scenario = getattr(session.lesson, "sim_scenario", None)
+    view = getattr(scenario, "view", None)
+    if not isinstance(view, dict):
+        return None
+    from apps.assets.models import ASSET_REF_PREFIX, Asset
+    from apps.assets.views import signed_url
+
+    named = view.get("pictures")
+    refs = {
+        key: ref.removeprefix(ASSET_REF_PREFIX)
+        for key, ref in (named.items() if isinstance(named, dict) else ())
+        if isinstance(ref, str) and ref.startswith(ASSET_REF_PREFIX)
+    }
+    with rls.bypass():
+        assets = {
+            str(a.pk): a
+            for a in Asset.objects.filter(tenant_id=session.tenant_id, pk__in=_uuids(refs))
+        }
+    pictures = {}
+    for key, pk in refs.items():
+        asset = assets.get(pk)
+        if asset is not None and request is not None:
+            pictures[key] = signed_url(request, asset)
+    return {**view, "pictures": pictures}
+
+
+def _uuids(refs: dict) -> list[str]:
+    out = []
+    for value in refs.values():
+        try:
+            out.append(str(uuid.UUID(value)))
+        except ValueError:
+            continue
+    return out
+
+
+def launch_data(session: AuSession, request=None) -> dict:
     """The `LMS.LaunchData` state document an AU reads before `initialized`."""
     data = {
         "contextTemplate": {
@@ -346,6 +393,11 @@ def launch_data(session: AuSession) -> dict:
                 "presentation": session.presentation,
                 "faultId": sim.replay(session.scenario, session.seed, [])["faultId"],
                 "challenge": session.challenge or None,
+                **(
+                    {"view": game_view(session, request), "media": ""}
+                    if session.scenario.get("format") == GAME_FORMAT
+                    else {}
+                ),
             }
         )
     return data

@@ -1,0 +1,69 @@
+{
+  "id": "ergonomics.fixes",
+  "lang": "en",
+  "title": "Lesson 11: match the fix",
+  "kind": "match_pairs",
+  "config": {
+    "kind": "match_pairs",
+    "title": "Match each problem to a fix.",
+    "passMark": 80,
+    "pairs": [
+      {
+        "id": "low",
+        "question": {
+          "id": "low-q",
+          "label": "Bench too low, back bent"
+        },
+        "answer": {
+          "id": "low-a",
+          "label": "Raise the bench to elbow height"
+        }
+      },
+      {
+        "id": "high",
+        "question": {
+          "id": "high-q",
+          "label": "Parts bin above your head"
+        },
+        "answer": {
+          "id": "high-a",
+          "label": "Move it in front, tilted toward you"
+        }
+      },
+      {
+        "id": "heavy",
+        "question": {
+          "id": "heavy-q",
+          "label": "Holding a heavy tool all shift"
+        },
+        "answer": {
+          "id": "heavy-a",
+          "label": "Hang it on a tool balancer"
+        }
+      },
+      {
+        "id": "floor",
+        "question": {
+          "id": "floor-q",
+          "label": "Lifting boxes from the floor"
+        },
+        "answer": {
+          "id": "floor-a",
+          "label": "Use a lift table"
+        }
+      },
+      {
+        "id": "edge",
+        "question": {
+          "id": "edge-q",
+          "label": "Sharp edge on the forearm"
+        },
+        "answer": {
+          "id": "edge-a",
+          "label": "Pad or round the edge"
+        }
+      }
+    ]
+  },
+  "pictures": {}
+}

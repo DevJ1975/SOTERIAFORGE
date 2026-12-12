@@ -62,7 +62,7 @@ Here is the Lesson 3 exit route hunt as a game file:
 
 ```json
 {
-  "id": "l03.hunt",
+  "id": "exit_fire.hunt",
   "format": 3,
   "passScore": 80,
   "parTimeMs": 60000,
@@ -86,6 +86,61 @@ Here is the Lesson 3 exit route hunt as a game file:
 Labels, pictures, feedback text and sounds live in the lesson's presentation data, not
 here. The game file holds only what decides the score, so it stays short enough for a
 subject expert to check against the answer key.
+
+## The screen's text: view files
+
+Beside each game file, `build_games.py` writes `<key>.view.json`: the game's title, its
+kind, the lesson's own game config (labels, findings, feedback, spot positions, the
+procedure's steps, shortcuts and site conditions) and the picture files it names. Each
+translation of the lesson (`i18n/<lang>/course.json`) gets its own
+`i18n/<lang>/games/<key>.view.json` with the same ids, so the Unity screens show any
+language without code changes. The launch passes the view as `view` beside `scenario` and
+`seed`. From Forge, each entry of `view.pictures` is a short-lived picture URL and `media`
+is empty; in the Editor preview, pictures come from `Resources/ForgeGames`.
+
+### Loading the games into Forge
+
+    python manage.py seed_forge_manufacturing --tenant <id> --all --publish \
+        --games-url https://games.<root>/forge-games/<version>/index.html
+
+With `--games-url`, every lesson game whose template has a Unity screen (`UNITY_SCREENS`
+in the loader: Hazard Hunt and Procedure Bench today) loads as a Unity lesson instead of a
+web activity. Its scenario is the `.game.json` (the server replays the learner's log
+against it), its screen is the `.view.json` (stored on the lesson's `Scenario.view`, its
+pictures mapped to the course's stored pictures) and its content key is
+`forge-games/<topic>.<key>`. If the server's forge-sim is older than rules version 3, the
+loader says so and keeps the web activities. Switching either way leaves no doubles: going
+to Unity retires the procedure's own lessons, going back (a load without `--games-url`)
+retires the Unity game lessons. A lesson a learner has already started is kept and named in
+the output, so it can be hidden in the admin app. The picture bucket must allow the games
+origin to read pictures (CORS GET), since WebGL downloads them from there.
+
+After changing a lesson, from `backend/data/library/courses/forge-manufacturing/`:
+
+    python3 build_games.py && npx prettier --no-error-on-unmatched-pattern --write \
+        ../../general-industry/*/games \
+        "../../general-industry/*/i18n/*/games" games.json
+
+## The Unity screens
+
+One Unity scene, `Assets/Scenes/ForgeGames.unity` (menu **Soteria Forge > Create Games
+Scene**, built with **Build Games WebGL**), plays every game. `ForgeGameRouter` adds the
+screen for the game's template:
+
+- **Hazard Hunt** (`HazardHuntView`): the lesson's photo by flashlight. Tap a spot, then
+  hang a DANGER tag and pick what's wrong (the hazards' own findings, shortened), or leave
+  it as fine. The tag counter shows the one spare tag.
+- **Procedure Bench** (`ProcedureBenchView`): every step, the steps for other site
+  conditions and the real shortcuts, shuffled into one deck. Today's site condition is in
+  the briefing and the header. A step out of order shakes and stays; a shortcut is pulled
+  with its reason; a handed-over job lists the last shift's steps with FLAG buttons.
+
+Both share `ForgeGameScreen`: Coach Ray's briefing, the HUD (status lamp, score, par
+gauge), the scorecard (stars at 70, 90 and 100) and **What you learned**, which lists
+every miss and wrong call first, each with the lesson's finding. In the Editor, with no
+cmi5 launch, the session plays `Resources/ForgeGames/preview-hunt` (or `preview-bench`;
+set **Preview Game** on the Forge Game object). Conveyor Sort, Switchboard and Shift Call
+screens come next; until then the router says the game is coming.
 
 Ids can't contain `:` because the log uses it to separate a verb from its arguments.
 

@@ -1,0 +1,69 @@
+{
+  "id": "safety_programs.elements",
+  "lang": "en",
+  "title": "Lesson 14: match the piece",
+  "kind": "match_pairs",
+  "config": {
+    "kind": "match_pairs",
+    "title": "Match each piece of a safety program to an example.",
+    "passMark": 80,
+    "pairs": [
+      {
+        "id": "lead",
+        "question": {
+          "id": "lead-q",
+          "label": "Management leadership"
+        },
+        "answer": {
+          "id": "lead-a",
+          "label": "The plant manager funds a new guard"
+        }
+      },
+      {
+        "id": "part",
+        "question": {
+          "id": "part-q",
+          "label": "Worker participation"
+        },
+        "answer": {
+          "id": "part-a",
+          "label": "An operator joins the safety committee"
+        }
+      },
+      {
+        "id": "find",
+        "question": {
+          "id": "find-q",
+          "label": "Find and fix hazards"
+        },
+        "answer": {
+          "id": "find-a",
+          "label": "A weekly floor inspection"
+        }
+      },
+      {
+        "id": "train",
+        "question": {
+          "id": "train-q",
+          "label": "Education and training"
+        },
+        "answer": {
+          "id": "train-a",
+          "label": "New hires learn the e-stop before running a machine"
+        }
+      },
+      {
+        "id": "eval",
+        "question": {
+          "id": "eval-q",
+          "label": "Check and improve"
+        },
+        "answer": {
+          "id": "eval-a",
+          "label": "Reviewing whether fixes actually worked"
+        }
+      }
+    ]
+  },
+  "pictures": {}
+}

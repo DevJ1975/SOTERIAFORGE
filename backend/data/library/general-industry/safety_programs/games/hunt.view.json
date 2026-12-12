@@ -1,0 +1,60 @@
+{
+  "id": "safety_programs.hunt",
+  "lang": "en",
+  "title": "Lesson 14: scan the floor",
+  "kind": "inspect_hotspots",
+  "config": {
+    "kind": "inspect_hotspots",
+    "title": "Tap each thing you see. Flag what needs to be reported or stopped, and leave what's working.",
+    "imageUrl": "picture:floor_scan",
+    "imageAlt": "A plant floor with a safety board, a worker photographing a hazard, an oil puddle in the walkway, a leaning pallet stack and a worker reaching into an unguarded machine.",
+    "removeLabel": "Flag it",
+    "proceedLabel": "It's working",
+    "passMark": 80,
+    "spots": [
+      {
+        "id": "board",
+        "label": "Safety board on the wall",
+        "x": 7,
+        "y": 22,
+        "defect": false,
+        "finding": "A safety board with the plant's numbers and updates. Sharing results is part of checking the program works. Fine."
+      },
+      {
+        "id": "reporter",
+        "label": "Worker with the phone",
+        "x": 20,
+        "y": 40,
+        "defect": true,
+        "finding": "Photos make reports better. But a coworker is reaching into an unguarded machine right now. Skip the photo and stop the job first. Report after."
+      },
+      {
+        "id": "puddle",
+        "label": "Oil puddle in the walkway",
+        "x": 42,
+        "y": 68,
+        "defect": true,
+        "finding": "A spill across the walkway with no cone or sign. Mark it off, report it, get it cleaned up, and find the leak."
+      },
+      {
+        "id": "stack",
+        "label": "Leaning pallet stack",
+        "x": 55,
+        "y": 30,
+        "defect": true,
+        "finding": "A tall stack leaning to one side. It could tip onto someone. Report it and get it restacked before anyone walks past."
+      },
+      {
+        "id": "machine",
+        "label": "Worker reaching into the machine",
+        "x": 80,
+        "y": 30,
+        "defect": true,
+        "finding": "The guard is on the floor and he's reaching in. Stop the job. The machine needs to be locked out and the guard put back."
+      }
+    ]
+  },
+  "pictures": {
+    "floor_scan": "floor_scan.jpg"
+  }
+}

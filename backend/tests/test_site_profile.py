@@ -15,7 +15,7 @@ from apps.tenants.models import Tenant
 from conftest import client_for, make_member, sign_in
 from tests.content import build_course
 
-DATA = Path(django_settings.BASE_DIR) / "data" / "forge_manufacturing"
+DATA = Path(django_settings.BASE_DIR) / "data" / "library"
 
 
 def test_fill_uses_the_tenants_value_else_the_generic_wording():
@@ -40,7 +40,7 @@ def test_clean_keeps_known_slots_and_drops_blanks():
 
 def test_every_token_in_forge_manufacturing_names_a_slot():
     used = set()
-    for path in DATA.glob("*/course.json"):
+    for path in DATA.glob("**/course.json"):
         used |= set(re.findall(r"\{\{\s*site\.([a-z_]+)\s*\}\}", path.read_text(encoding="utf-8")))
     assert used and used <= set(site_profile.SLOTS)
 

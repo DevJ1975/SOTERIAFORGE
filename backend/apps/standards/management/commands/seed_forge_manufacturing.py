@@ -2,11 +2,22 @@
 
     # every lesson (l01 to l14) plus the final exam, one course each
     python manage.py seed_forge_manufacturing --tenant <id> --all \\
-        [--player-url https://games.<root>/forge-player/<version>/index.html] [--publish]
+        [--player-url https://games.<root>/forge-player/<version>/index.html] \\
+        [--games-url https://games.<root>/forge-games/<version>/index.html] [--publish]
 
     # one lesson folder (default: the Lesson 7 Lockout/Tagout prototype)
     python manage.py seed_forge_manufacturing --tenant <id> \\
-        [--source backend/data/forge_manufacturing/l03_exit_fire] [--player-url ...] [--publish]
+        [--source backend/data/library/general-industry/exit_fire] [--player-url ...] [--publish]
+
+The lessons live in the shared library, backend/data/library/general-industry/<topic>/, so
+other courses can reuse them; the course's lesson order and final exam come from
+backend/data/library/courses/forge-manufacturing/manifest.json.
+
+With --games-url (the Forge Games WebGL build's index.html, on its own origin), each
+lesson's games that have a Unity screen (UNITY_SCREENS) load as Unity lessons instead of
+web activities: the scenario is the library's `<game>.game.json` (scored by the server's
+forge-sim replay) and the screen is its `<game>.view.json`. A game stays a web activity
+when the server's forge-sim is too old for format 3 games (rust-wheels.lock).
 
 It is `seed_forklift_demo` with Forge Manufacturing folders: narrated slide decks, drag and
 drop activities (picture cards), photo hazard hunts, scenario cards and a quiz from
@@ -16,23 +27,95 @@ content packs use); without it only its text version is loaded. Missing media is
 and reported. Running it again refreshes the courses in place.
 """
 
+import json
 from pathlib import Path
 
 from django.conf import settings
 from django.core.management.base import CommandError
+from django.db import transaction
+from django.db.models import ProtectedError
+from rest_framework.exceptions import APIException
+
+from apps.games import sim
+from apps.learning.models import Lesson
+from apps.standards.models import Scenario
 
 from .seed_forklift_demo import Command as ForkliftDemoCommand
+from .seed_forklift_demo import compile_procedures
 
-ROOT = Path(settings.BASE_DIR) / "data" / "forge_manufacturing"
-DATA = ROOT / "l07_loto"
-FINAL_EXAM = "final_exam"
+LIBRARY = Path(settings.BASE_DIR) / "data" / "library"
+COURSE = LIBRARY / "courses" / "forge-manufacturing"
+DATA = LIBRARY / "general-industry" / "loto"
 
 
-def course_folders(root: Path = ROOT) -> list[Path]:
-    """The lesson folders in lesson order, then the final exam."""
-    lessons = sorted(p.parent for p in root.glob("l[0-9][0-9]_*/course.json"))
-    exam = root / FINAL_EXAM
+def course_folders(course: Path = COURSE) -> list[Path]:
+    """The lesson folders in the course's lesson order, then the final exam."""
+    manifest = json.loads((course / "manifest.json").read_text(encoding="utf-8"))
+    topics = LIBRARY / manifest["library"]
+    lessons = [topics / topic for topic in manifest["lessons"]]
+    missing = [p.name for p in lessons if not (p / "course.json").is_file()]
+    if missing:
+        raise CommandError(f"Library lessons missing: {', '.join(missing)}")
+    exam = course / manifest["finalExam"]
     return lessons + ([exam] if (exam / "course.json").is_file() else [])
+
+
+GAME_KEY = "forge-games/"  # content key prefix of the Unity game lessons
+
+# Game templates with a Unity screen (games/forge-unity/Assets/ForgeGames/Scripts). The
+# rest stay web activities until their screens ship.
+UNITY_SCREENS = {"hazard_hunt", "procedure_bench"}
+
+
+def course_games(course: Path = COURSE) -> dict[str, dict]:
+    """The course's ready games by id ("<topic>.<key>"), from games.json."""
+    path = course / "games.json"
+    if not path.is_file():
+        return {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return {g["id"]: g for g in data["games"] if g.get("status") == "ready"}
+
+
+def unity_game_lessons(source: Path, course: dict, games: dict[str, dict]) -> list[str]:
+    """Turn the lesson's web games (and its procedure) that have a Unity screen into
+    `unity` lessons in place. Returns the game ids switched."""
+    topic = source.name
+    switched = []
+    for module in course.get("modules", []):
+        for index, spec in enumerate(module.get("lessons", [])):
+            if spec.get("type") == "game":
+                key, minutes, xp = spec["game"], spec["minutes"], spec["xp"]
+                tags = spec.get("tags", [])
+            elif spec.get("type") == "procedure" and "procedure" in spec:
+                proc = spec["procedure"]
+                key, minutes, xp = "breakout", proc.get("minutes", 6), proc.get("xp", 100)
+                tags = proc.get("tags", [])
+            else:
+                continue
+            game = games.get(f"{topic}.{key}")
+            if game is None or game["template"] not in UNITY_SCREENS:
+                continue
+            module["lessons"][index] = {
+                "type": "unity",
+                "title": spec["title"],
+                "run": game["id"],
+                "key": f"forge-games/{game['id']}",
+                "scenario": f"games/{key}.game.json",
+                "view": f"games/{key}.view.json",
+                "minutes": minutes,
+                "xp": xp,
+                "tags": tags,
+            }
+            switched.append(game["id"])
+    return switched
+
+
+def rules_take_games() -> bool:
+    """Whether the installed forge-sim plays format 3 games."""
+    try:
+        return sim.rules_version() >= 3
+    except (APIException, ImportError, AttributeError):
+        return False
 
 
 class Command(ForkliftDemoCommand):
@@ -50,13 +133,109 @@ class Command(ForkliftDemoCommand):
             dest="load_all",
             help="Load every lesson folder and the final exam (ignores --source).",
         )
+        parser.add_argument(
+            "--games-url",
+            default="",
+            help="The Forge Games WebGL build's index.html, on its own origin (no query "
+            "string). Games with a Unity screen then load as Unity lessons.",
+        )
 
-    def handle(self, *args, load_all=False, **options):
+    def adapt_course(self, source: Path, course: dict, *, au_url: str) -> dict:
+        self._retired = set()
+        if not au_url or not getattr(self, "_games_url", ""):
+            return course
+        if not rules_take_games():
+            self.stdout.write(
+                self.style.WARNING(
+                    "This server's forge-sim can't score Forge games yet (needs rules "
+                    "version 3, see rust-wheels.lock). The games stay web activities."
+                )
+            )
+            return course
+        # The procedure's own lessons (its run and its text version) give way to the
+        # Procedure Bench game, so note their keys before the procedure is replaced.
+        before = compile_procedures(course)
+        switched = unity_game_lessons(source, course, course_games())
+        after = {
+            spec["title"]
+            for module in course["modules"]
+            for spec in module["lessons"]
+            if spec["type"] == "procedure"
+        }
+        self._retired = {
+            compiled.key
+            for title, lessons in before.items()
+            if title not in after
+            for compiled in lessons
+        }
+        if switched:
+            self.stdout.write(f"Unity games: {', '.join(switched)}")
+        elif any(
+            spec["type"] in ("game", "procedure")
+            for module in course["modules"]
+            for spec in module["lessons"]
+        ):
+            self.stdout.write(
+                self.style.WARNING(
+                    f"No Unity games for {source.name}: games.json has none for that folder "
+                    "name with a Unity screen. Its games stay web activities."
+                )
+            )
+        return course
+
+    def after_lessons(self, tenant, course, course_data) -> None:
+        """Retire lessons this load replaced, so a switch either way leaves no doubles.
+
+        Going to Unity: the procedure's own lessons. Going back: the Unity game lessons.
+        A game lesson that the same title turned back into a web activity just loses its
+        game key and screen. A lesson a learner has started is kept and reported.
+        """
+        current = {
+            spec["key"]
+            for module in course_data["modules"]
+            for spec in module["lessons"]
+            if spec["type"] == "unity" and spec.get("key", "").startswith(GAME_KEY)
+        }
+        lessons = Lesson.objects.filter(tenant=tenant, module__course=course)
+        retire = []
+        for lesson in lessons:
+            if lesson.content_key in self._retired:
+                retire.append(lesson)
+            elif lesson.content_key.startswith(GAME_KEY) and lesson.content_key not in current:
+                if lesson.content_type == "unity":
+                    retire.append(lesson)
+                else:
+                    Scenario.objects.filter(lesson=lesson).delete()
+                    lesson.content_key = ""
+                    lesson.save(update_fields=["content_key"])
+        kept = []
+        for lesson in retire:
+            try:
+                with transaction.atomic():
+                    lesson.delete()
+            except ProtectedError:
+                kept.append(lesson.title)
+        if kept:
+            self.stdout.write(
+                self.style.WARNING(
+                    "Kept (learners have started them; hide or remove them in the admin "
+                    "app): " + ", ".join(kept)
+                )
+            )
+
+    def handle(self, *args, load_all=False, games_url="", **options):
+        self._games_url = games_url
+        if games_url:
+            if options.get("au_url"):
+                raise CommandError("Give --games-url or --au-url, not both.")
+            # The games are this course's only Unity lessons: they launch from the games
+            # build, so it is the AU URL.
+            options["au_url"] = games_url
         if not load_all:
             return super().handle(*args, **options)
         folders = course_folders()
         if not folders:
-            raise CommandError(f"No lesson folders under {ROOT}.")
+            raise CommandError(f"No lesson folders under {COURSE}.")
         for folder in folders:
             self.stdout.write(f"== {folder.name}")
             super().handle(*args, **{**options, "source": str(folder)})

@@ -1,0 +1,80 @@
+{
+  "id": "ppe.pick",
+  "lang": "en",
+  "title": "Lesson 5: pick the right PPE",
+  "kind": "match_pairs",
+  "config": {
+    "kind": "match_pairs",
+    "title": "Match each job to the PPE it calls for.",
+    "passMark": 80,
+    "pairs": [
+      {
+        "id": "grind",
+        "question": {
+          "id": "grind-q",
+          "label": "Grinding steel"
+        },
+        "answer": {
+          "id": "grind-a",
+          "label": "Safety glasses plus a face shield"
+        }
+      },
+      {
+        "id": "solvent",
+        "question": {
+          "id": "solvent-q",
+          "label": "Pouring a cleaning solvent"
+        },
+        "answer": {
+          "id": "solvent-a",
+          "label": "Splash goggles and the chemical glove the SDS lists"
+        }
+      },
+      {
+        "id": "sheet",
+        "question": {
+          "id": "sheet-q",
+          "label": "Handling sharp sheet metal"
+        },
+        "answer": {
+          "id": "sheet-a",
+          "label": "Cut-resistant gloves"
+        }
+      },
+      {
+        "id": "press",
+        "question": {
+          "id": "press-q",
+          "label": "Working next to a loud stamping press"
+        },
+        "answer": {
+          "id": "press-a",
+          "label": "Earplugs or earmuffs"
+        }
+      },
+      {
+        "id": "paint",
+        "question": {
+          "id": "paint-q",
+          "label": "Spray painting parts"
+        },
+        "answer": {
+          "id": "paint-a",
+          "label": "Fit-tested respirator"
+        }
+      },
+      {
+        "id": "crane",
+        "question": {
+          "id": "crane-q",
+          "label": "Working in a bay where the overhead crane runs"
+        },
+        "answer": {
+          "id": "crane-a",
+          "label": "Hard hat, and never stand under the load"
+        }
+      }
+    ]
+  },
+  "pictures": {}
+}

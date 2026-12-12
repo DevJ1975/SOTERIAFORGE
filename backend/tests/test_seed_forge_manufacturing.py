@@ -24,7 +24,9 @@ pytestmark = [
 ]
 
 PLAYER = "https://games.example.test/forge-player/1.0.0/index.html"
-DATA = Path(django_settings.BASE_DIR) / "data" / "forge_manufacturing" / "l07_loto"
+LIBRARY = Path(django_settings.BASE_DIR) / "data" / "library"
+COURSE = LIBRARY / "courses" / "forge-manufacturing"
+DATA = LIBRARY / "general-industry" / "loto"
 TITLE = "Forge Manufacturing · Lesson 7: Lockout/Tagout (prototype)"
 
 
@@ -140,7 +142,14 @@ def test_seeding_twice_changes_nothing(lakewood, source):
     assert [(lesson.pk, lesson.order) for lesson in lessons(lakewood)] == first
 
 
-LESSON_DIRS = sorted(p.parent for p in DATA.parent.glob("l*/course.json"))
+MANIFEST = json.loads((COURSE / "manifest.json").read_text(encoding="utf-8"))
+LESSON_DIRS = [LIBRARY / MANIFEST["library"] / topic for topic in MANIFEST["lessons"]]
+
+
+def test_the_course_manifest_names_every_library_lesson_once():
+    assert len(LESSON_DIRS) == 14 == len(set(LESSON_DIRS))
+    on_disk = {p.parent for p in (LIBRARY / MANIFEST["library"]).glob("*/course.json")}
+    assert set(LESSON_DIRS) == on_disk
 
 
 @pytest.mark.parametrize("folder", LESSON_DIRS, ids=lambda p: p.name)
@@ -172,7 +181,7 @@ def test_every_lesson_folder_loads(lakewood, folder, tmp_path, settings):
     assert Lesson.objects.filter(tenant=lakewood, module__course__title=title).exists()
 
 
-EXAM = DATA.parent / "final_exam"
+EXAM = COURSE / MANIFEST["finalExam"]
 
 
 def test_the_final_exam_follows_the_blueprint():
@@ -204,7 +213,7 @@ def test_the_final_exam_is_current():
     import importlib.util
 
     spec = importlib.util.spec_from_file_location(
-        "build_final_exam", DATA.parent / "build_final_exam.py"
+        "build_final_exam", COURSE / "build_final_exam.py"
     )
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -237,3 +246,142 @@ def test_all_loads_every_lesson_and_the_final_exam(lakewood, tmp_path, settings)
     )
     assert exam.content_type == "quiz" and len(exam.quiz.questions) == 50
     assert exam.quiz.pass_threshold == 80
+
+
+@pytest.mark.parametrize("folder", LESSON_DIRS, ids=lambda p: p.name)
+def test_every_game_view_is_current(folder):
+    """games/<key>.view.json is what build_games.py makes from today's course.json."""
+    data = json.loads((folder / "course.json").read_text(encoding="utf-8"))
+    for key, entry in data["games"].items():
+        view = json.loads((folder / "games" / f"{key}.view.json").read_text(encoding="utf-8"))
+        assert view["config"] == entry["config"], f"{folder.name}.{key}: rerun build_games.py"
+        assert view["title"] == entry["title"]
+        assert (folder / "games" / f"{key}.game.json").exists()
+
+
+GAMES = "https://games.example.test/forge-games/1.0.0/index.html"
+
+
+@pytest.fixture
+def library_copy(tmp_path, settings):
+    """A lesson folder copied under its library name (the games are found by topic),
+    with a stand-in for every picture and clip."""
+
+    def copy(topic: str) -> Path:
+        settings.DEBUG = True
+        settings.STANDARDS_LOCAL_ROOT = str(tmp_path / "bucket")
+        data = json.loads((LIBRARY / "general-industry" / topic / "course.json").read_text())
+        root = tmp_path / topic
+        (root / "media").mkdir(parents=True)
+        shutil.copy(LIBRARY / "general-industry" / topic / "course.json", root / "course.json")
+        shutil.copytree(LIBRARY / "general-industry" / topic / "games", root / "games")
+        for spec in data["pictures"].values():
+            (root / "media" / spec["file"]).write_bytes(
+                b"\xff\xd8\xff\xe0 " + spec["file"].encode()
+            )
+        for slides in data["decks"].values():
+            for slide in slides:
+                (root / "media" / f"{slide['id']}.mp3").write_bytes(b"ID3 " + slide["id"].encode())
+        return root
+
+    return copy
+
+
+def needs_forge_games():
+    from apps.standards.management.commands.seed_forge_manufacturing import rules_take_games
+
+    if not rules_take_games():
+        pytest.skip("forge_sim is older than the Forge games (rules version 3)")
+
+
+def test_games_with_a_unity_screen_load_as_unity_lessons(lakewood, library_copy):
+    needs_forge_games()
+    root = library_copy("exit_fire")
+    out = seed(lakewood, root, "--games-url", GAMES, "--publish")
+    assert "Unity games: exit_fire.hunt" in out
+    hunt = Lesson.objects.get(tenant=lakewood, content_key="forge-games/exit_fire.hunt")
+    assert hunt.content_type == "unity"
+    assert hunt.external_url == f"{GAMES}?run=exit_fire.hunt"
+    scenario = Scenario.objects.get(lesson=hunt)
+    assert scenario.data == json.loads((root / "games" / "hunt.game.json").read_text())
+    # The screen's picture points at the asset the loader just stored.
+    assert scenario.view["id"] == "exit_fire.hunt"
+    assert list(scenario.view["pictures"]) == ["exit_corridor"]
+    assert scenario.view["pictures"]["exit_corridor"].startswith("asset:")
+    # Templates without a Unity screen yet stay web activities.
+    titles = {lesson.content_type for lesson in Lesson.objects.filter(tenant=lakewood)}
+    assert "game" in titles
+
+
+def test_the_procedure_becomes_the_procedure_bench_game(lakewood, library_copy):
+    needs_forge_games()
+    root = library_copy("loto")
+    out = seed(lakewood, root, "--games-url", GAMES)
+    assert "loto.breakout" in out
+    bench = Lesson.objects.get(tenant=lakewood, content_key="forge-games/loto.breakout")
+    assert (bench.content_type, bench.xp_reward, bench.estimated_minutes) == ("unity", 100, 6)
+    assert Scenario.objects.get(lesson=bench).data["game"]["template"] == "procedure_bench"
+    # Running it again refreshes in place.
+    seed(lakewood, root, "--games-url", GAMES)
+    assert (
+        Lesson.objects.filter(tenant=lakewood, content_key="forge-games/loto.breakout").count() == 1
+    )
+
+
+def test_games_stay_web_activities_when_the_rules_are_too_old(lakewood, library_copy, monkeypatch):
+    root = library_copy("exit_fire")
+    monkeypatch.setattr(sim, "rules_version", lambda: 2)
+    out = seed(lakewood, root, "--games-url", GAMES)
+    assert "can't score Forge games yet" in out
+    assert not Lesson.objects.filter(tenant=lakewood, content_type="unity").exists()
+
+
+def course_lessons(tenant, topic_title_part="Lesson 7") -> list[Lesson]:
+    return list(
+        Lesson.objects.filter(tenant=tenant, module__course__title__contains=topic_title_part)
+    )
+
+
+def test_switching_to_unity_games_and_back_leaves_no_duplicates(lakewood, library_copy):
+    needs_forge_games()
+    root = library_copy("loto")
+    seed(lakewood, root, "--player-url", PLAYER)
+    before = {(lesson.title, lesson.content_type) for lesson in course_lessons(lakewood)}
+    assert any(kind == "procedure" or kind == "unity" for _t, kind in before)
+    seed(lakewood, root, "--games-url", GAMES)
+    after = course_lessons(lakewood)
+    # The procedure's own lessons are retired: the bench replaces them, not joins them.
+    benches = [lesson for lesson in after if "Lockout Breakout" in lesson.title]
+    assert [lesson.content_key for lesson in benches] == ["forge-games/loto.breakout"]
+    # And back: the web activities and the procedure return, the Unity games go.
+    seed(lakewood, root, "--player-url", PLAYER)
+    back = course_lessons(lakewood)
+    assert {(lesson.title, lesson.content_type) for lesson in back} == before
+    assert not [lesson for lesson in back if lesson.content_key.startswith("forge-games/")]
+    assert not Scenario.objects.filter(lesson__in=back, view__isnull=False).exists()
+
+
+def test_a_retired_lesson_with_learner_progress_is_kept_and_reported(lakewood, library_copy):
+    from apps.learning.models import Enrollment, LessonProgress
+    from conftest import make_member
+
+    needs_forge_games()
+    root = library_copy("loto")
+    seed(lakewood, root, "--games-url", GAMES, "--publish")
+    bench = Lesson.objects.get(tenant=lakewood, content_key="forge-games/loto.breakout")
+    learner = make_member(lakewood, "worker")
+    enrollment = Enrollment.objects.create(
+        tenant=lakewood, course=bench.module.course, member=learner
+    )
+    LessonProgress.objects.create(tenant=lakewood, enrollment=enrollment, lesson=bench)
+    out = seed(lakewood, root)
+    assert "Kept" in out and "Lockout Breakout" in out
+    assert Lesson.objects.filter(pk=bench.pk).exists()
+
+
+def test_a_folder_with_no_course_games_says_so(lakewood, library_copy, tmp_path):
+    needs_forge_games()
+    root = library_copy("loto")
+    renamed = root.rename(tmp_path / "copy-of-loto")
+    out = seed(lakewood, renamed, "--games-url", GAMES)
+    assert "No Unity games for copy-of-loto" in out

@@ -171,6 +171,10 @@ class Scenario(models.Model):
     # prompts, feedback), keyed by locale. Never read by the rules; see
     # apps/library/presentation.py.
     presentation = models.JSONField(null=True, blank=True)
+    # For a format 3 Forge game: the screen's text and pictures (the library's
+    # `<game>.view.json`, pictures mapped to asset refs). Sent at launch as "view";
+    # never read by the rules. See docs/forge-games-rules.md.
+    view = models.JSONField(null=True, blank=True)
     updated_by = models.ForeignKey(
         "accounts.Member", on_delete=models.PROTECT, null=True, related_name="+"
     )

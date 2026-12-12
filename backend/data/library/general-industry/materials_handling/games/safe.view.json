@@ -1,0 +1,58 @@
+{
+  "id": "materials_handling.safe",
+  "lang": "en",
+  "title": "Lesson 10: OK or not OK",
+  "kind": "sort_buckets",
+  "config": {
+    "kind": "sort_buckets",
+    "title": "Storage and handling: OK, or not OK?",
+    "passMark": 75,
+    "cards": [
+      {
+        "id": "brick",
+        "label": "Boxes cross-stacked like bricks"
+      },
+      {
+        "id": "heavy",
+        "label": "Heaviest items on the bottom"
+      },
+      {
+        "id": "tag",
+        "label": "Using a sling with its tag and no damage"
+      },
+      {
+        "id": "estop",
+        "label": "Finding the conveyor e-stop before work"
+      },
+      {
+        "id": "over",
+        "label": "Pallet hanging over the front beam"
+      },
+      {
+        "id": "under",
+        "label": "Walking under a load on the hoist"
+      },
+      {
+        "id": "twist",
+        "label": "Twisting your back while holding a box"
+      },
+      {
+        "id": "sprink",
+        "label": "Boxes stacked up to the sprinkler heads"
+      }
+    ],
+    "buckets": [
+      {
+        "id": "ok",
+        "label": "OK",
+        "correctCardIds": ["brick", "heavy", "tag", "estop"]
+      },
+      {
+        "id": "notok",
+        "label": "Not OK",
+        "correctCardIds": ["over", "under", "twist", "sprink"]
+      }
+    ]
+  },
+  "pictures": {}
+}

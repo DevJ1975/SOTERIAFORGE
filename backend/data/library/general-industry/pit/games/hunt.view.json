@@ -1,0 +1,60 @@
+{
+  "id": "pit.hunt",
+  "lang": "en",
+  "title": "Lesson 9: scan the intersection",
+  "kind": "inspect_hotspots",
+  "config": {
+    "kind": "inspect_hotspots",
+    "title": "Tap each thing you see. Flag what's unsafe, and leave what's right.",
+    "imageUrl": "picture:aisle_scan",
+    "imageAlt": "A warehouse intersection with a walkway, a worker on a phone in the truck lane, a forklift carrying a load high, a person on parked forks, and a convex mirror.",
+    "removeLabel": "Flag it",
+    "proceedLabel": "It's fine",
+    "passMark": 80,
+    "spots": [
+      {
+        "id": "phone",
+        "label": "Worker in the truck lane",
+        "x": 20,
+        "y": 55,
+        "defect": true,
+        "finding": "Walking in the forklift lane, eyes on a phone, earbuds in. Use the walkway, phone away, earbuds out, and make eye contact with operators."
+      },
+      {
+        "id": "high_load",
+        "label": "Load carried high",
+        "x": 44,
+        "y": 14,
+        "defect": true,
+        "finding": "The load is raised near the top of the mast while traveling. That makes the truck unstable and anyone below is at risk. Loads travel low, and nobody walks under a raised load. [1910.178(m)(2)]"
+      },
+      {
+        "id": "rider",
+        "label": "Person on the raised forks",
+        "x": 79,
+        "y": 32,
+        "defect": true,
+        "finding": "Someone is standing on the forks to reach the rack. Only the operator rides, and people are lifted only on an approved work platform. [1910.178(m)(3)]"
+      },
+      {
+        "id": "mirror",
+        "label": "Convex mirror",
+        "x": 93,
+        "y": 15,
+        "defect": false,
+        "finding": "Mirror at the rack corner so walkers and operators can see around it. Check it before you step out. Fine."
+      },
+      {
+        "id": "walkway",
+        "label": "Green walkway",
+        "x": 6,
+        "y": 78,
+        "defect": false,
+        "finding": "Marked pedestrian walkway, separated from the truck lane. This is where walkers belong. Fine."
+      }
+    ]
+  },
+  "pictures": {
+    "aisle_scan": "aisle_scan.jpg"
+  }
+}

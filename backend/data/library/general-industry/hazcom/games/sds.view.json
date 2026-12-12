@@ -1,0 +1,69 @@
+{
+  "id": "hazcom.sds",
+  "lang": "en",
+  "title": "Lesson 6: find it on the SDS",
+  "kind": "match_pairs",
+  "config": {
+    "kind": "match_pairs",
+    "title": "Someone needs an answer fast. Which SDS section has it?",
+    "passMark": 80,
+    "pairs": [
+      {
+        "id": "s2",
+        "question": {
+          "id": "s2-q",
+          "label": "What are the hazards?"
+        },
+        "answer": {
+          "id": "s2-a",
+          "label": "Section 2"
+        }
+      },
+      {
+        "id": "s4",
+        "question": {
+          "id": "s4-q",
+          "label": "It splashed in my eye. Now what?"
+        },
+        "answer": {
+          "id": "s4-a",
+          "label": "Section 4"
+        }
+      },
+      {
+        "id": "s6",
+        "question": {
+          "id": "s6-q",
+          "label": "How do I clean up a spill?"
+        },
+        "answer": {
+          "id": "s6-a",
+          "label": "Section 6"
+        }
+      },
+      {
+        "id": "s7",
+        "question": {
+          "id": "s7-q",
+          "label": "What can't it be stored with?"
+        },
+        "answer": {
+          "id": "s7-a",
+          "label": "Section 7"
+        }
+      },
+      {
+        "id": "s8",
+        "question": {
+          "id": "s8-q",
+          "label": "What gloves and goggles do I need?"
+        },
+        "answer": {
+          "id": "s8-a",
+          "label": "Section 8"
+        }
+      }
+    ]
+  },
+  "pictures": {}
+}

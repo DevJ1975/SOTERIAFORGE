@@ -1,0 +1,76 @@
+{
+  "id": "walking_surfaces.hunt",
+  "lang": "en",
+  "title": "Lesson 2: aisle hazard hunt",
+  "kind": "inspect_hotspots",
+  "config": {
+    "kind": "inspect_hotspots",
+    "title": "Tap each spot. Fix and report what's wrong, and leave what's fine.",
+    "imageUrl": "picture:aisle_scan",
+    "imageAlt": "A long factory aisle with yellow lines, showing a cord across the floor, a puddle, a pallet jack in the aisle, loose wrap and boxes, and a fire extinguisher partly blocked.",
+    "removeLabel": "Fix or report",
+    "proceedLabel": "It's fine",
+    "passMark": 80,
+    "spots": [
+      {
+        "id": "cord",
+        "label": "Extension cord",
+        "x": 42,
+        "y": 64,
+        "defect": true,
+        "finding": "An extension cord runs across the walkway. Reroute it overhead or along the wall, or use a cord cover. [1910.22(a)(3)]"
+      },
+      {
+        "id": "puddle",
+        "label": "Liquid on the floor",
+        "x": 46,
+        "y": 48,
+        "defect": true,
+        "finding": "A puddle in the travel path. Block it off, clean it up, and find where it's coming from. [1910.22(a)(2)]"
+      },
+      {
+        "id": "jack",
+        "label": "Pallet jack",
+        "x": 70,
+        "y": 40,
+        "defect": true,
+        "finding": "The pallet jack sticks out past the aisle line. Park it fully inside the line, forks down."
+      },
+      {
+        "id": "wrap",
+        "label": "Box and shrink wrap",
+        "x": 85,
+        "y": 72,
+        "defect": true,
+        "finding": "Loose wrap and an empty box on the aisle line are a trip hazard. Bin them."
+      },
+      {
+        "id": "extinguisher",
+        "label": "Fire extinguisher",
+        "x": 88,
+        "y": 16,
+        "defect": true,
+        "finding": "Cartons are stacked against the extinguisher. It has to be reachable and visible with nothing in the way. Move the boxes and report it. [1910.157(c)(1)]"
+      },
+      {
+        "id": "post",
+        "label": "Rack end post",
+        "x": 6,
+        "y": 32,
+        "defect": false,
+        "finding": "The rack end is protected by a guard post. Fine."
+      },
+      {
+        "id": "lines",
+        "label": "Aisle lines",
+        "x": 12,
+        "y": 82,
+        "defect": false,
+        "finding": "Aisle lines are bright and clear, marking the walkway. Fine. [1910.176(a)]"
+      }
+    ]
+  },
+  "pictures": {
+    "aisle_scan": "aisle_scan.jpg"
+  }
+}
