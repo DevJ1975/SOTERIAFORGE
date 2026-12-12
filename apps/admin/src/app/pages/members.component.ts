@@ -243,6 +243,17 @@ const INVITE_ROLES: readonly Role[] = ROLES.filter(
                       (onClick)="clearPin(m)"
                     />
                   }
+                  @if (m.email && m.status !== 'deactivated') {
+                    <p-button
+                      label="Reset sign-in"
+                      severity="secondary"
+                      size="small"
+                      [attr.title]="
+                        'Lost device: removes authenticator app and fingerprint/face passkeys'
+                      "
+                      (onClick)="resetSignIn(m)"
+                    />
+                  }
                   <p-button
                     label="Export data"
                     severity="secondary"
@@ -448,6 +459,11 @@ export class MembersComponent implements OnInit {
 
   protected async changeRole(member: ApiMember, role: Role): Promise<void> {
     await this.run(() => this.memberAdmin.setMemberRole(member.id, role), 'Role change failed');
+  }
+
+  /** Lost device: clears two-step sign-in and passkeys, and signs them out everywhere. */
+  protected async resetSignIn(member: ApiMember): Promise<void> {
+    await this.run(() => this.memberAdmin.resetMemberSignIn(member.id), 'Could not reset sign-in');
   }
 
   protected async deactivate(member: ApiMember): Promise<void> {

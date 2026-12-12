@@ -444,6 +444,7 @@ class DataErasureView(APIView):
             tokens.revoke_all(member)
             _leave_arcade(member)
             member.one_time_tokens.all().delete()
+            member.passkeys.all().delete()
             # The outgoing email log holds their address and email subjects.
             with rls.bypass():
                 OutboundEmail.objects.filter(member=member).delete()

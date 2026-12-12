@@ -4,6 +4,15 @@ import type { CustomClaims, Principal } from '@assurance/shared';
 import { ASSURANCE_ENV } from './assurance-environment';
 import { type ForgeMe, forgeApiUrl } from './forge-me';
 import { KNOWN_DEVICE_KEY, NATIVE_TOKEN_VAULT, type TenantChoice } from './native-session';
+import {
+  type Passkey,
+  type PasskeyList,
+  creationOptionsFromJson,
+  credentialToJson,
+  passkeyCancelled,
+  passkeysSupported,
+  requestOptionsFromJson,
+} from './passkeys';
 import { TenantService } from './tenant.service';
 
 /**
@@ -75,6 +84,12 @@ export type EmailCodeResult =
 interface MfaChallengeResponse {
   mfaRequired: true;
   challenge: string;
+}
+
+/** The API's passkey options: a one-time challenge id and the WebAuthn options JSON. */
+interface PasskeyOptions {
+  challengeId: string;
+  publicKey: Record<string, unknown>;
 }
 
 /** `signInWithPassword` either finishes or needs a code (`verifyMfaCode`). */
@@ -199,6 +214,129 @@ export class AuthService {
     }
     await this.finishSignIn(body as TokenResponse);
     return 'signed-in';
+  }
+
+  /**
+   * Sign in with a passkey: Face ID, Touch ID, Windows Hello or a phone. The browser
+   * shows its own prompt and lists the passkeys saved for Forge on this device; the
+   * face or finger check is the second factor, so there is never a code step.
+   * Throws `auth/passkey-cancelled` when the prompt is closed.
+   */
+  async signInWithPasskey(): Promise<void> {
+    const tenant = this.tenant.tenantId() ?? '';
+    const start = await this.call('/api/auth/passkeys/sign-in/options', { tenant });
+    if (!start.ok) throw await this.failure(start, 'auth/passkey-failed');
+    const { challengeId, publicKey } = (await start.json()) as PasskeyOptions;
+    const credential = await this.askDevice(() =>
+      navigator.credentials.get({ publicKey: requestOptionsFromJson(publicKey) }),
+    );
+    const res = await this.call('/api/auth/passkeys/sign-in', {
+      challengeId,
+      credential: credentialToJson(credential),
+      tenant,
+      ...this.knownDevice(),
+    });
+    if (res.status === 403) {
+      const body = (await res.json().catch(() => ({}))) as { code?: string; detail?: string };
+      throw new AuthError(
+        body.code === 'other_organization' ? 'auth/passkey-other-org' : 'auth/passkey-failed',
+        body.detail ?? 'auth/passkey-failed',
+        403,
+      );
+    }
+    if (!res.ok) {
+      const err = await this.failure(res, 'auth/passkey-failed');
+      throw err.status === 401 ? new AuthError('auth/passkey-failed', err.message, 401) : err;
+    }
+    await this.finishSignIn((await res.json()) as TokenResponse);
+  }
+
+  /** This member's passkeys, and whether they can add one. */
+  async listPasskeys(): Promise<PasskeyList> {
+    const res = await this.authed('GET', '/api/auth/passkeys');
+    if (!res.ok) throw await this.failure(res, 'auth/internal-error');
+    return (await res.json()) as PasskeyList;
+  }
+
+  /**
+   * Save a passkey for this device (the browser asks for Face ID / Touch ID). Accounts
+   * with a password confirm it first, so a borrowed session alone can't add one.
+   */
+  async addPasskey(password: string, name = ''): Promise<Passkey> {
+    const start = await this.authed('POST', '/api/auth/passkeys/register/options', { password });
+    if (!start.ok) throw await this.fieldFailure(start);
+    const { challengeId, publicKey } = (await start.json()) as PasskeyOptions;
+    const credential = await this.askDevice(() =>
+      navigator.credentials.create({ publicKey: creationOptionsFromJson(publicKey) }),
+    );
+    const res = await this.authed('POST', '/api/auth/passkeys/register', {
+      challengeId,
+      credential: credentialToJson(credential),
+      name,
+    });
+    if (!res.ok) throw await this.fieldFailure(res);
+    return (await res.json()) as Passkey;
+  }
+
+  async renamePasskey(id: string, name: string): Promise<Passkey> {
+    const res = await this.authed('PATCH', `/api/auth/passkeys/${encodeURIComponent(id)}`, {
+      name,
+    });
+    if (!res.ok) throw await this.fieldFailure(res);
+    return (await res.json()) as Passkey;
+  }
+
+  async removePasskey(id: string): Promise<void> {
+    const res = await this.authed('DELETE', `/api/auth/passkeys/${encodeURIComponent(id)}`);
+    if (!res.ok) throw await this.failure(res, 'auth/internal-error');
+  }
+
+  /** Runs the browser's passkey prompt; a closed prompt becomes `auth/passkey-cancelled`. */
+  private async askDevice(prompt: () => Promise<Credential | null>): Promise<PublicKeyCredential> {
+    if (!passkeysSupported()) throw new AuthError('auth/passkey-unsupported');
+    let credential: Credential | null;
+    try {
+      credential = await prompt();
+    } catch (err) {
+      if (passkeyCancelled(err)) throw new AuthError('auth/passkey-cancelled');
+      if ((err as { name?: string })?.name === 'InvalidStateError') {
+        throw new AuthError('auth/passkey-exists', 'This device already has your passkey.', 400);
+      }
+      throw new AuthError('auth/passkey-failed', String((err as Error)?.message ?? err));
+    }
+    if (!credential) throw new AuthError('auth/passkey-cancelled');
+    return credential as PublicKeyCredential;
+  }
+
+  /** A signed-in JSON call to the API (tenant header included). */
+  private async authed(method: string, path: string, body?: object): Promise<Response> {
+    const token = await this.getAccessToken();
+    if (!token || !this.env.apiBaseUrl) throw new AuthError('auth/invalid-credential');
+    const headers: Record<string, string> = {
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json',
+      'X-Forge-Client': this.clientKind,
+    };
+    const tenantId = this.tenant.tenantId();
+    if (tenantId) headers['X-Forge-Tenant'] = tenantId;
+    try {
+      return await fetch(forgeApiUrl(this.env.apiBaseUrl, path), {
+        method,
+        headers,
+        body: body === undefined ? undefined : JSON.stringify(body),
+      });
+    } catch {
+      throw new AuthError('auth/network-request-failed', 'Network error.');
+    }
+  }
+
+  /** A 400's first reason as the message (`{"password": [...]}` or `{"detail": ...}`). */
+  private async fieldFailure(res: Response): Promise<AuthError> {
+    if (res.status !== 400 && res.status !== 403) return this.failure(res, 'auth/internal-error');
+    const body = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+    const first = Object.values(body).flat()[0];
+    const code = 'password' in body ? 'auth/wrong-password-confirm' : 'auth/passkey-failed';
+    return new AuthError(code, typeof first === 'string' ? first : code, res.status);
   }
 
   /** Second sign-in step: a code from the authenticator app, or a recovery code. */

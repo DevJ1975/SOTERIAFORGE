@@ -206,6 +206,7 @@ REST_FRAMEWORK = {
         "password_login": os.environ.get("FORGE_PASSWORD_LOGIN_RATE", "30/min"),
         "password_reset": os.environ.get("FORGE_PASSWORD_RESET_RATE", "10/hour"),
         "mfa_verify": os.environ.get("FORGE_MFA_VERIFY_RATE", "30/min"),
+        "passkey_sign_in": os.environ.get("FORGE_PASSKEY_SIGN_IN_RATE", "30/min"),
         "superadmin_door": os.environ.get("FORGE_SUPERADMIN_DOOR_RATE", "10/hour"),
         "tenant_lookup": os.environ.get("FORGE_TENANT_LOOKUP_RATE", "10/min"),
         "email_code_start": os.environ.get("FORGE_EMAIL_CODE_START_RATE", "10/hour"),
@@ -285,6 +286,16 @@ CORS_ALLOW_CREDENTIALS = True
 CORS_EXPOSE_HEADERS = ["Content-Disposition"]
 if DEBUG:
     CORS_ALLOWED_ORIGIN_REGEXES.append(r"^http://([a-z0-9-]+\.)?localhost(:\d+)?$")
+
+# --- Passkeys: Face ID / Touch ID / Windows Hello (apps/accounts/passkeys.py) ---
+# Passkeys belong to the root domain, so one passkey works on every Forge site under it:
+# <tenant>.<root>, <tenant>.admin.<root> and app.<root>. The API only accepts a passkey
+# answer from those app origins (the CORS allow-list above), never from content/files.
+PASSKEYS_ENABLED = env_bool("FORGE_PASSKEYS_ENABLED", True)
+PASSKEY_RP_ID = os.environ.get("FORGE_PASSKEY_RP_ID", ROOT_DOMAIN)
+PASSKEY_RP_NAME = os.environ.get("FORGE_PASSKEY_RP_NAME", "Soteria Forge")
+PASSKEY_CHALLENGE_TTL = int(os.environ.get("FORGE_PASSKEY_CHALLENGE_TTL_SECONDS", "300"))
+PASSKEYS_PER_MEMBER = int(os.environ.get("FORGE_PASSKEYS_PER_MEMBER", "10"))
 
 # --- Sign-in (apps/accounts/auth_views.py) ------------------------------------
 AUTH_ACCESS_TTL = int(os.environ.get("AUTH_ACCESS_TTL_SECONDS", "900"))
