@@ -117,6 +117,11 @@ class AuSession(models.Model):
     presentation = models.JSONField(null=True)
     # What the arcade made of the verdict (apps/arcade/scoring.py), shown in the debrief.
     arcade = models.JSONField(null=True)
+    # Which build the learner played, from the statements' app-version extension
+    # (cmi5.app_version_extension): the game's id, its MAJOR.MINOR.PATCH and build number.
+    app_id = models.CharField(max_length=80, blank=True, default="")
+    app_version = models.CharField(max_length=40, blank=True, default="")
+    app_build = models.CharField(max_length=40, blank=True, default="")
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

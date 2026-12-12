@@ -308,7 +308,12 @@ namespace SoteriaForge.Core
                     ["objectType"] = "Activity",
                     ["id"] = string.IsNullOrEmpty(objectId) ? _launch.ActivityId : objectId,
                 },
-                ["context"] = new JObject { ["registration"] = _launch.Registration },
+                ["context"] = new JObject
+                {
+                    ["registration"] = _launch.Registration,
+                    // Which game and build sent it: Forge records the version each learner played.
+                    ["extensions"] = new JObject { [ForgeVersion.Extension] = ForgeVersion.ToJson() },
+                },
                 ["timestamp"] = _now().ToString("o", CultureInfo.InvariantCulture),
             };
             if (result != null) statement["result"] = result;

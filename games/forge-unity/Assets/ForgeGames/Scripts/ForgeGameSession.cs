@@ -45,7 +45,17 @@ namespace SoteriaForge.Games
         private ForgeLesson _lesson;
         private float _previewStart;
 
-        private void Awake() { Current = this; }
+        /// <summary>The games kit's id for Forge: every statement says it came from "forge-games".</summary>
+        public const string AppId = "forge-games";
+
+        /// <summary>"v0.5.0 (212)": show it on the title or results screen.</summary>
+        public static string VersionLabel => ForgeVersion.Label;
+
+        private void Awake()
+        {
+            Current = this;
+            ForgeVersion.Set(AppId);
+        }
 
         private void Start()
         {

@@ -27,3 +27,8 @@ test-results*.xml
 
 # WebGL build leftovers (Burst)
 /Data/
+
+# Written by ForgeBuild.StampVersion on every build (docs/versioning.md)
+/Assets/Resources/forge-build.txt*
+/Assets/Resources/forge-app.txt*
+/VERSION.build-hold

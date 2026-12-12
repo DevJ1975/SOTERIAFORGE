@@ -140,6 +140,7 @@ def _record(session, outcome, actions):
             passed=passed,
             achieved_at=now,
             session_id=session.pk,
+            app_version=session.app_version,
         )
         improved = True
     else:
@@ -147,6 +148,7 @@ def _record(session, outcome, actions):
         if improved:
             best.score, best.mistakes, best.clean, best.passed = score, mistakes, clean, passed
             best.achieved_at, best.session_id = now, session.pk
+            best.app_version = session.app_version
     best.ranked_attempts += 1
     best.handle, best.visible = handle, visible
     best.save()
