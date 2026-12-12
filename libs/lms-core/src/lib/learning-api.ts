@@ -99,6 +99,13 @@ export class LearningApi {
     return firstValueFrom(this.http.get<ApiLesson>(this.url(`lessons/${lessonId}`)));
   }
 
+  /** Seat time: seconds the lesson was open and in view since the last report. */
+  seatTime(lessonId: string, seconds: number): Promise<{ secondsSpent: number }> {
+    return firstValueFrom(
+      this.http.post<{ secondsSpent: number }>(this.url(`lessons/${lessonId}/time`), { seconds }),
+    );
+  }
+
   complete(lessonId: string, score?: number): Promise<ApiCompletion> {
     return firstValueFrom(
       this.http.post<ApiCompletion>(

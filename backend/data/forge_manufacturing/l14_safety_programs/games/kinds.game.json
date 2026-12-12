@@ -1,0 +1,39 @@
+{
+  "id": "l14_safety_programs.kinds",
+  "format": 3,
+  "passScore": 75,
+  "parTimeMs": 36000,
+  "minDurationMs": 4800,
+  "game": {
+    "template": "conveyor_sort",
+    "bins": ["near", "haz", "inj"],
+    "items": [
+      {
+        "id": "slip",
+        "to": "near"
+      },
+      {
+        "id": "load",
+        "to": "near"
+      },
+      {
+        "id": "cord",
+        "to": "haz"
+      },
+      {
+        "id": "exit",
+        "to": "haz"
+      },
+      {
+        "id": "cut",
+        "to": "inj"
+      },
+      {
+        "id": "strain",
+        "to": "inj"
+      }
+    ],
+    "waves": 3,
+    "holdSlots": 1
+  }
+}

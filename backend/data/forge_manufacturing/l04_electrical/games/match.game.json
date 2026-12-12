@@ -1,0 +1,33 @@
+{
+  "id": "l04_electrical.match",
+  "format": 3,
+  "passScore": 80,
+  "parTimeMs": 40000,
+  "minDurationMs": 4000,
+  "game": {
+    "template": "switchboard",
+    "sockets": ["wet-a", "panel-a", "lines-a", "ladder-a", "fault-a"],
+    "calls": [
+      {
+        "id": "wet",
+        "to": "wet-a"
+      },
+      {
+        "id": "panel",
+        "to": "panel-a"
+      },
+      {
+        "id": "lines",
+        "to": "lines-a"
+      },
+      {
+        "id": "ladder",
+        "to": "ladder-a"
+      },
+      {
+        "id": "fault",
+        "to": "fault-a"
+      }
+    ]
+  }
+}

@@ -4936,6 +4936,63 @@
                 }
             }
         },
+        "/api/lessons/{lesson_id}/time": {
+            "post": {
+                "operationId": "lessons_time_create",
+                "description": "Seat time: the lesson player reports the seconds a lesson was open and in view.\n\nSent every 30 seconds or so while the page is visible. The server caps each beat by\nthe wall clock (apps/learning/progress.py `add_seat_time`), so the total can be\ntrusted for contact-hour records.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "lesson_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "lessons"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SeatTimeRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SeatTimeRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SeatTimeRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SeatTimeResult"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/library/courses": {
             "get": {
                 "operationId": "library_courses_list",
@@ -14186,6 +14243,9 @@
                         "type": "string",
                         "format": "date-time",
                         "nullable": true
+                    },
+                    "minutesSpent": {
+                        "type": "integer"
                     }
                 },
                 "required": [
@@ -14197,6 +14257,7 @@
                     "lastActivityAt",
                     "memberId",
                     "memberName",
+                    "minutesSpent",
                     "progressPct"
                 ]
             },
@@ -18920,6 +18981,31 @@
                 },
                 "required": [
                     "accept"
+                ]
+            },
+            "SeatTimeRequest": {
+                "type": "object",
+                "description": "A player heartbeat: seconds the lesson was open and in view since the last one.",
+                "properties": {
+                    "seconds": {
+                        "type": "integer",
+                        "maximum": 600,
+                        "minimum": 1
+                    }
+                },
+                "required": [
+                    "seconds"
+                ]
+            },
+            "SeatTimeResult": {
+                "type": "object",
+                "properties": {
+                    "secondsSpent": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "secondsSpent"
                 ]
             },
             "Section": {

@@ -1,6 +1,8 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
+  NgZone,
   computed,
   effect,
   ElementRef,
@@ -27,6 +29,7 @@ import { SfIconComponent } from '@assurance/ui';
 import { AwardOverlayComponent } from './award-overlay.component';
 import { KnowledgeCheckComponent } from './knowledge-check.component';
 import { CompletionOutbox } from '../../services/completion-outbox.service';
+import { SeatTimer } from '../../services/seat-timer';
 import { ManagedCmi5PlayerComponent, ManagedScormPlayerComponent } from '@assurance/standards';
 import { GameLessonComponent } from './game-lesson.component';
 import { SlidesLessonComponent } from './slides-lesson.component';
@@ -495,6 +498,11 @@ export class LessonComponent {
   readonly assetError = signal<string | null>(null);
 
   private loadSeq = 0;
+  /** Seat time: visible minutes on this lesson, reported to the server. */
+  // Its 30-second timer runs outside Angular's zone so it never keeps the app "unstable".
+  private readonly seatTimer = inject(NgZone).runOutsideAngular(
+    () => new SeatTimer(this.api, inject(DestroyRef)),
+  );
 
   constructor() {
     effect(() => {
@@ -507,6 +515,7 @@ export class LessonComponent {
   async load(): Promise<void> {
     const seq = ++this.loadSeq;
     const lessonId = this.lessonId();
+    this.seatTimer.stop(); // report the previous lesson's time before switching
     this.loading.set(true);
     this.error.set(null);
     this.lesson.set(null);
@@ -553,6 +562,9 @@ export class LessonComponent {
     this.outline.set(outline);
     this.lesson.set(lessonRes.value);
     this.loading.set(false);
+    // Only enrolled learners get credit; staff previewing a course don't.
+    if (outline?.enrollment) this.seatTimer.start(lessonId);
+    else this.seatTimer.stop();
     void this.resolveAsset();
     if (this.hasShownLesson) {
       // Navigating between lessons destroys the clicked link; restore focus to the new title.

@@ -62,3 +62,22 @@ A WebGL build tells its host it can start a new attempt without reloading
 posts a fresh launch of the same lesson as `{type: 'forge:relaunch', url}`. `ForgeLesson`
 accepts it only from the parent window, and only for the same page and `run`. It starts
 a new session and raises `Relaunched`, where the game resets its run.
+
+## Forge games (format 3)
+
+The reusable Forge games (Hazard Hunt, Conveyor Sort, Switchboard, Shift Call,
+Procedure Bench) score with `SoteriaForge.Core.Games.ForgeGame`, a C# copy of the
+forge-sim rulebooks (`docs/forge-games-rules.md`). Start a run with the game file and
+the launch seed, log each action, and read the live score:
+
+```csharp
+var run = new GameRun(gameJson, seed);   // run.Plan: play order, waves, starting job
+if (!run.Act("tag:pallets:narrows-route", elapsedMs)) { /* refused: server would reject */ }
+var outcome = run.Outcome;              // Score, Passed, Items (per-item verdicts), TimeBonus, Hats
+lesson.Passed(outcome.Score / 100f);    // send run.ActionLog() with the verdict
+```
+
+The C# copy is kept in step with the Rust original by
+`Tests/Editor/Fixtures/forge-games-golden.json`, written by
+`rust/forge-sim/tests/unity_fixtures.rs`. Check it outside Unity with `dotnet run` in
+`games/forge-unity/Tools~/GamesParity`.

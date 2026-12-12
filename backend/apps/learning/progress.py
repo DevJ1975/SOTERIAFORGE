@@ -236,3 +236,32 @@ def email_certificate(enrollment: Enrollment) -> None:
         member=member,
         attachment={"certificate": str(enrollment.pk)},
     )
+
+
+# A heartbeat may claim at most this many seconds, and never more than the time since
+# the previous beat (plus a little slack for network delay).
+MAX_BEAT_SECONDS = 60
+BEAT_SLACK_SECONDS = 5
+
+
+def add_seat_time(enrollment: Enrollment, lesson: Lesson, seconds: int, *, now=None) -> int:
+    """Credit `seconds` of time on a lesson; returns the lesson's new total.
+
+    Capped so a client can't claim more time than has passed: a beat counts for at most
+    MAX_BEAT_SECONDS, and at most the seconds since the previous beat (plus slack). Two
+    tabs on one lesson therefore share one clock instead of adding up.
+    """
+    now = now or timezone.now()
+    with transaction.atomic():
+        progress, _ = LessonProgress.objects.select_for_update().get_or_create(
+            enrollment=enrollment, lesson=lesson, defaults={"tenant_id": enrollment.tenant_id}
+        )
+        credit = max(0, min(int(seconds), MAX_BEAT_SECONDS))
+        if progress.last_beat_at is not None:
+            since = (now - progress.last_beat_at).total_seconds() + BEAT_SLACK_SECONDS
+            credit = min(credit, max(0, int(since)))
+        progress.seconds_spent += credit
+        progress.last_beat_at = now
+        progress.save(update_fields=["seconds_spent", "last_beat_at", "updated_at"])
+    touch(enrollment)
+    return progress.seconds_spent
