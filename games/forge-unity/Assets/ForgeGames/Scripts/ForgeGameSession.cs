@@ -113,6 +113,8 @@ namespace SoteriaForge.Games
             var key = reference != null && reference.StartsWith("picture:") ? reference.Substring(8) : reference;
             var file = (string)View?["pictures"]?[key ?? ""];
             if (string.IsNullOrEmpty(file)) { done(null); return; }
+            // A launch from Forge sends each picture as a short-lived URL.
+            if (file.StartsWith("https://") || file.StartsWith("http://")) { StartCoroutine(Download(file, done)); return; }
             var local = Resources.Load<Texture2D>("ForgeGames/" + PreviewGame + "-" + System.IO.Path.GetFileNameWithoutExtension(file));
             if (local != null || string.IsNullOrEmpty(MediaBase)) { done(local); return; }
             StartCoroutine(Download(MediaBase.TrimEnd('/') + "/" + file, done));

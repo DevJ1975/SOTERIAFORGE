@@ -1,5 +1,5 @@
 # Rust wheels for the API image, from the GitHub release below. Installed by
 # install_rust_wheels.py; a wheel whose SHA-256 differs is refused.
-tag rust-wheels-v0.1.0
-f0a4e135fd3462ea4c6e1bc1572af64c2147d26db34a7aca5989d978ce06f699  forge_deck-0.1.0-cp313-cp313-manylinux_2_28_x86_64.whl
-a80578f07ee2f1d608132b6bc23ab5fc16e93517fc6c30a7a352eb6c2fbd8805  forge_sim-0.1.0-cp313-cp313-manylinux_2_28_x86_64.whl
+tag rust-wheels-v0.2.0
+7b0493a6dd20eeecf41df1a9529d7262aba3445385e731993a8e6ed5e3a08b1b  forge_deck-0.2.0-cp313-cp313-manylinux_2_28_x86_64.whl
+36cb373e5e0882edd85308d2850a5b1608970722b30c47d2ca84dab5972d7d9b  forge_sim-0.2.0-cp313-cp313-manylinux_2_28_x86_64.whl

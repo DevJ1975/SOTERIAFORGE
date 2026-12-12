@@ -95,7 +95,22 @@ procedure's steps, shortcuts and site conditions) and the picture files it names
 translation of the lesson (`i18n/<lang>/course.json`) gets its own
 `i18n/<lang>/games/<key>.view.json` with the same ids, so the Unity screens show any
 language without code changes. The launch passes the view as `view` beside `scenario` and
-`seed`, and the picture folder as `media`.
+`seed`. From Forge, each entry of `view.pictures` is a short-lived picture URL and `media`
+is empty; in the Editor preview, pictures come from `Resources/ForgeGames`.
+
+### Loading the games into Forge
+
+    python manage.py seed_forge_manufacturing --tenant <id> --all --publish \
+        --games-url https://games.<root>/forge-games/<version>/index.html
+
+With `--games-url`, every lesson game whose template has a Unity screen (`UNITY_SCREENS`
+in the loader: Hazard Hunt and Procedure Bench today) loads as a Unity lesson instead of a
+web activity. Its scenario is the `.game.json` (the server replays the learner's log
+against it), its screen is the `.view.json` (stored on the lesson's `Scenario.view`, its
+pictures mapped to the course's stored pictures) and its content key is
+`forge-games/<topic>.<key>`. If the server's forge-sim is older than rules version 3, the
+loader says so and keeps the web activities. The picture bucket must allow the games
+origin to read pictures (CORS GET), since WebGL downloads them from there.
 
 After changing a lesson, from `backend/data/library/courses/forge-manufacturing/`:
 
