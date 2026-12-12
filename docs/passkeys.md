@@ -4,14 +4,14 @@ Forge members can sign in with their fingerprint or face instead of typing a pas
 This works through **passkeys**, the industry standard (WebAuthn) that Apple, Google,
 Samsung and Microsoft all support:
 
-| Device | What the person sees | Where the passkey is saved |
-| --- | --- | --- |
-| Mac (Safari or Chrome) | Touch ID on the keyboard, or the Mac password | iCloud Keychain (or Chrome's password manager) |
-| iPhone / iPad | Face ID or Touch ID | iCloud Keychain, so it appears on all their Apple devices |
-| Samsung Galaxy phone or tablet (Chrome or Samsung Internet) | Fingerprint or face unlock | Google Password Manager or Samsung Pass |
-| Other Android phones | Fingerprint or face unlock | Google Password Manager |
-| Windows PC | Windows Hello (face, fingerprint or PIN) | Windows, or the person's phone |
-| Any computer without a reader | "Use a phone or tablet": scan a QR code with the phone | The phone |
+| Device                                                      | What the person sees                                   | Where the passkey is saved                                |
+| ----------------------------------------------------------- | ------------------------------------------------------ | --------------------------------------------------------- |
+| Mac (Safari or Chrome)                                      | Touch ID on the keyboard, or the Mac password          | iCloud Keychain (or Chrome's password manager)            |
+| iPhone / iPad                                               | Face ID or Touch ID                                    | iCloud Keychain, so it appears on all their Apple devices |
+| Samsung Galaxy phone or tablet (Chrome or Samsung Internet) | Fingerprint or face unlock                             | Google Password Manager or Samsung Pass                   |
+| Other Android phones                                        | Fingerprint or face unlock                             | Google Password Manager                                   |
+| Windows PC                                                  | Windows Hello (face, fingerprint or PIN)               | Windows, or the person's phone                            |
+| Any computer without a reader                               | "Use a phone or tablet": scan a QR code with the phone | The phone                                                 |
 
 The fingerprint or face never leaves the device. Forge only stores a public key.
 
@@ -90,13 +90,13 @@ themselves this way: use your own Security page.)
 
 None are needed on the VPS: the defaults work for `soteriaforge.online`.
 
-| Setting | Default | What it does |
-| --- | --- | --- |
-| `FORGE_PASSKEYS_ENABLED` | `true` | `false` hides nothing in the apps but makes the API refuse passkey sign-in (password still works) |
-| `FORGE_PASSKEY_RP_ID` | `FORGE_ROOT_DOMAIN` | The domain passkeys belong to. **Never change it after people add passkeys**: changing it makes every existing passkey stop working |
-| `FORGE_PASSKEY_RP_NAME` | `Soteria Forge` | The name the device shows in its prompt |
-| `FORGE_PASSKEY_SIGN_IN_RATE` | `30/min` | Passkey sign-in attempts per IP address |
-| `FORGE_PASSKEYS_PER_MEMBER` | `10` | Most passkeys one person can add |
+| Setting                      | Default             | What it does                                                                                                                        |
+| ---------------------------- | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `FORGE_PASSKEYS_ENABLED`     | `true`              | `false` hides nothing in the apps but makes the API refuse passkey sign-in (password still works)                                   |
+| `FORGE_PASSKEY_RP_ID`        | `FORGE_ROOT_DOMAIN` | The domain passkeys belong to. **Never change it after people add passkeys**: changing it makes every existing passkey stop working |
+| `FORGE_PASSKEY_RP_NAME`      | `Soteria Forge`     | The name the device shows in its prompt                                                                                             |
+| `FORGE_PASSKEY_SIGN_IN_RATE` | `30/min`            | Passkey sign-in attempts per IP address                                                                                             |
+| `FORGE_PASSKEYS_PER_MEMBER`  | `10`                | Most passkeys one person can add                                                                                                    |
 
 Old one-time challenges are deleted by the daily `purge_expired` job.
 
@@ -126,15 +126,15 @@ Old one-time challenges are deleted by the daily `purge_expired` job.
 
 ## API (for developers)
 
-| Method and path | Who | What |
-| --- | --- | --- |
-| `POST /api/auth/passkeys/sign-in/options` | anyone | A one-time challenge (`challengeId`, `publicKey` options JSON) |
-| `POST /api/auth/passkeys/sign-in` | anyone | `challengeId`, `credential` (browser answer JSON), `tenant`, `client`; returns the normal tokens. 401 bad passkey, 403 `code: other_organization` |
-| `GET /api/auth/passkeys` | signed in | `passkeys`, `canAdd`, `reason`, `needsPassword` |
-| `POST /api/auth/passkeys/register/options` | signed in | `password` (when the account has one); returns options |
-| `POST /api/auth/passkeys/register` | signed in | `challengeId`, `credential`, optional `name` |
-| `PATCH /api/auth/passkeys/<id>` | owner | `name` |
-| `DELETE /api/auth/passkeys/<id>` | owner | removes it |
+| Method and path                            | Who       | What                                                                                                                                              |
+| ------------------------------------------ | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `POST /api/auth/passkeys/sign-in/options`  | anyone    | A one-time challenge (`challengeId`, `publicKey` options JSON)                                                                                    |
+| `POST /api/auth/passkeys/sign-in`          | anyone    | `challengeId`, `credential` (browser answer JSON), `tenant`, `client`; returns the normal tokens. 401 bad passkey, 403 `code: other_organization` |
+| `GET /api/auth/passkeys`                   | signed in | `passkeys`, `canAdd`, `reason`, `needsPassword`                                                                                                   |
+| `POST /api/auth/passkeys/register/options` | signed in | `password` (when the account has one); returns options                                                                                            |
+| `POST /api/auth/passkeys/register`         | signed in | `challengeId`, `credential`, optional `name`                                                                                                      |
+| `PATCH /api/auth/passkeys/<id>`            | owner     | `name`                                                                                                                                            |
+| `DELETE /api/auth/passkeys/<id>`           | owner     | removes it                                                                                                                                        |
 
 Code: `backend/apps/accounts/passkeys.py`, `libs/auth/src/lib/passkeys.ts`,
 `AuthService.signInWithPasskey/addPasskey`, `libs/auth-ui` login and security pages.
