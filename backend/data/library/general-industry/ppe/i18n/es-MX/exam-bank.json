@@ -1,0 +1,378 @@
+{
+  "lesson": "GI.PPE",
+  "status": "draft for Jay's review",
+  "items": [
+    {
+      "id": "ppe-01",
+      "objective": "GI.PPE.1",
+      "type": "mcq",
+      "prompt": "En la jerarquía de controles, ¿qué va primero?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Eliminar el peligro",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Controles administrativos"
+        },
+        {
+          "id": "c",
+          "text": "EPP"
+        },
+        {
+          "id": "d",
+          "text": "Letreros de advertencia"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Primero elimina el peligro. El EPP es la última línea de defensa.",
+        "incorrect": "Primero elimina el peligro. El EPP es la última línea de defensa."
+      }
+    },
+    {
+      "id": "ppe-02",
+      "objective": "GI.PPE.1",
+      "type": "mcq",
+      "prompt": "¿Cuál de estos es un control de ingeniería?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Tapones auditivos"
+        },
+        {
+          "id": "b",
+          "text": "Una guarda en la máquina",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Rotación de puestos"
+        },
+        {
+          "id": "d",
+          "text": "Lentes de seguridad"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Las guardas, la ventilación y las barreras son controles de ingeniería. Funcionan sin depender del trabajador.",
+        "incorrect": "Las guardas, la ventilación y las barreras son controles de ingeniería. Funcionan sin depender del trabajador."
+      }
+    },
+    {
+      "id": "ppe-03",
+      "objective": "GI.PPE.1",
+      "type": "mcq",
+      "prompt": "¿Por qué el EPP es la última línea de defensa?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Es lo más caro"
+        },
+        {
+          "id": "b",
+          "text": "OSHA no lo permite"
+        },
+        {
+          "id": "c",
+          "text": "Solo protege a quien lo usa, y solo cuando lo usa bien",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Nunca funciona"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "El EPP deja el peligro ahí y depende de que se use bien y todo el tiempo.",
+        "incorrect": "El EPP deja el peligro ahí y depende de que se use bien y todo el tiempo."
+      }
+    },
+    {
+      "id": "ppe-04",
+      "objective": "GI.PPE.2",
+      "type": "mcq",
+      "prompt": "¿Qué debe hacer el empleador antes de elegir el EPP?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Comprar la opción más barata"
+        },
+        {
+          "id": "b",
+          "text": "Esperar a que haya una lesión"
+        },
+        {
+          "id": "c",
+          "text": "Dejar que cada trabajador decida"
+        },
+        {
+          "id": "d",
+          "text": "Evaluar los peligros del lugar de trabajo y certificarlo por escrito",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "El empleador evalúa los peligros, elige el EPP y certifica la evaluación por escrito. [1910.132(d)]",
+        "incorrect": "El empleador evalúa los peligros, elige el EPP y certifica la evaluación por escrito. [1910.132(d)]"
+      }
+    },
+    {
+      "id": "ppe-05",
+      "objective": "GI.PPE.2",
+      "type": "mcq",
+      "prompt": "Estás vaciando un solvente que puede salpicar. ¿Qué protección para los ojos es la mejor?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Goggles contra salpicaduras químicas",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Lentes de sol"
+        },
+        {
+          "id": "c",
+          "text": "Solo una careta"
+        },
+        {
+          "id": "d",
+          "text": "Ninguna si tienes cuidado"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Los goggles sellan contra las salpicaduras. La careta se usa sobre los goggles, no en lugar de ellos. [1910.133(a)]",
+        "incorrect": "Los goggles sellan contra las salpicaduras. La careta se usa sobre los goggles, no en lugar de ellos. [1910.133(a)]"
+      }
+    },
+    {
+      "id": "ppe-06",
+      "objective": "GI.PPE.2",
+      "type": "mcq",
+      "prompt": "¿A qué nivel promedio de ruido debe una planta tener un programa de conservación auditiva?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "70 dBA"
+        },
+        {
+          "id": "b",
+          "text": "85 dBA en 8 horas",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "80 dBA"
+        },
+        {
+          "id": "d",
+          "text": "100 dBA"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "El nivel de acción es un promedio ponderado en el tiempo de 85 dBA en 8 horas. [1910.95(c)]",
+        "incorrect": "El nivel de acción es un promedio ponderado en el tiempo de 85 dBA en 8 horas. [1910.95(c)]"
+      }
+    },
+    {
+      "id": "ppe-07",
+      "objective": "GI.PPE.2",
+      "type": "mcq",
+      "prompt": "¿Cada cuándo se repite la prueba de ajuste de un respirador de ajuste hermético?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Nunca"
+        },
+        {
+          "id": "b",
+          "text": "Cada cinco años"
+        },
+        {
+          "id": "c",
+          "text": "Por lo menos cada año",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Solo cuando cambias de puesto"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "La prueba de ajuste se hace antes del primer uso y por lo menos una vez al año. [1910.134(f)(2)]",
+        "incorrect": "La prueba de ajuste se hace antes del primer uso y por lo menos una vez al año. [1910.134(f)(2)]"
+      }
+    },
+    {
+      "id": "ppe-08",
+      "objective": "GI.PPE.3",
+      "type": "mcq",
+      "prompt": "¿Qué haces antes de cada uso de un respirador de ajuste hermético?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Nada"
+        },
+        {
+          "id": "b",
+          "text": "Un examen médico"
+        },
+        {
+          "id": "c",
+          "text": "Una prueba de ajuste completa"
+        },
+        {
+          "id": "d",
+          "text": "Una verificación del sello",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Haz una verificación del sello cada vez que te lo pongas. [1910.134(g)(1)(iii)]",
+        "incorrect": "Haz una verificación del sello cada vez que te lo pongas. [1910.134(g)(1)(iii)]"
+      }
+    },
+    {
+      "id": "ppe-09",
+      "objective": "GI.PPE.3",
+      "type": "mcq",
+      "prompt": "¿Qué afirmación sobre los respiradores y el vello facial es verdadera?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "El vello facial donde sella la mascarilla impide que un respirador de ajuste hermético selle",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "La barba mejora el sello"
+        },
+        {
+          "id": "c",
+          "text": "El vello facial solo importa en los cubrebocas contra polvo"
+        },
+        {
+          "id": "d",
+          "text": "Cualquier largo está bien"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "No se permite vello facial entre la piel y la superficie de sello en respiradores de ajuste hermético. [1910.134(g)(1)(i)(A)]",
+        "incorrect": "No se permite vello facial entre la piel y la superficie de sello en respiradores de ajuste hermético. [1910.134(g)(1)(i)(A)]"
+      }
+    },
+    {
+      "id": "ppe-10",
+      "objective": "GI.PPE.4",
+      "type": "mcq",
+      "prompt": "¿Qué temas debe cubrir la capacitación sobre EPP?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Solo dónde recogerlo"
+        },
+        {
+          "id": "b",
+          "text": "Cuándo se necesita y qué EPP, cómo usarlo y ajustarlo, sus límites y su cuidado",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Solo su precio"
+        },
+        {
+          "id": "d",
+          "text": "Solo cómo tirarlo"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "La capacitación cubre cuándo, qué, cómo ponérselo, quitárselo, ajustarlo y usarlo, sus límites, y su cuidado y vida útil. [1910.132(f)(1)]",
+        "incorrect": "La capacitación cubre cuándo, qué, cómo ponérselo, quitárselo, ajustarlo y usarlo, sus límites, y su cuidado y vida útil. [1910.132(f)(1)]"
+      }
+    },
+    {
+      "id": "ppe-11",
+      "objective": "GI.PPE.4",
+      "type": "mcq",
+      "prompt": "Tu guante anticorte tiene un agujero en la punta de un dedo. ¿Ahora qué?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Seguir usándolo"
+        },
+        {
+          "id": "b",
+          "text": "Taparle el agujero con cinta"
+        },
+        {
+          "id": "c",
+          "text": "Reemplazarlo antes de trabajar",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Ponerte dos guantes"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "El EPP defectuoso o dañado no se debe usar. [1910.132(e)]",
+        "incorrect": "El EPP defectuoso o dañado no se debe usar. [1910.132(e)]"
+      }
+    },
+    {
+      "id": "ppe-12",
+      "objective": "GI.PPE.4",
+      "type": "mcq",
+      "prompt": "¿Quién paga generalmente el EPP que exige el empleador?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "El trabajador"
+        },
+        {
+          "id": "b",
+          "text": "OSHA"
+        },
+        {
+          "id": "c",
+          "text": "El sindicato"
+        },
+        {
+          "id": "d",
+          "text": "El empleador, con pocas excepciones como los zapatos con casquillo de uso diario",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Los empleadores generalmente pagan el EPP obligatorio, con pocas excepciones. [1910.132(h)]",
+        "incorrect": "Los empleadores generalmente pagan el EPP obligatorio, con pocas excepciones. [1910.132(h)]"
+      }
+    }
+  ]
+}

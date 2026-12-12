@@ -1,0 +1,1009 @@
+{
+  "format": 1,
+  "pack": "forge-manufacturing",
+  "version": "0.1.0",
+  "category": "general-industry",
+  "assetPrefix": "forge-mfg-l05-",
+  "title": "Forge Manufactura · Lección 5: Equipo de protección personal",
+  "description": "Lección 5 de Forge Manufactura: la jerarquía de controles, la evaluación de peligros para el EPP, protección de ojos y cara, cabeza, pies, manos y oídos, evaluación médica para respirador, prueba de ajuste y verificación del sello, y cómo revisar, cuidar y reemplazar el EPP dañado.",
+  "summary": "Entiende por qué el EPP va al final, elige el equipo correcto para el peligro, úsalo todo el tiempo y reemplázalo cuando esté dañado.",
+  "tags": [
+    "forge-manufacturing",
+    "GI.PPE",
+    "29-cfr-1910-subpart-i",
+    "29-cfr-1910-134",
+    "29-cfr-1910-95"
+  ],
+  "cover": "cover",
+  "voice": {
+    "provider": "elevenlabs",
+    "id": "7DjUUzW7cLU7MpcphGek",
+    "name": "Coach Ray es-MX (Kadavi)",
+    "model": "eleven_v4",
+    "language": "es"
+  },
+  "review": {
+    "status": "draft",
+    "reviewer": "",
+    "credential": "",
+    "reviewedOn": "",
+    "notes": "Mexican Spanish AI draft by Claude; needs native safety professional review and back-translation of warnings, steps and answers."
+  },
+  "pictures": {
+    "cover": {
+      "file": "cover.jpg"
+    },
+    "hook_grind": {
+      "file": "hook_grind.jpg"
+    },
+    "ppe_check": {
+      "file": "ppe_check.jpg"
+    },
+    "controls": {
+      "file": "controls.jpg"
+    },
+    "assess": {
+      "file": "assess.jpg"
+    },
+    "eye_face": {
+      "file": "eye_face.jpg"
+    },
+    "head": {
+      "file": "head.jpg"
+    },
+    "hands": {
+      "file": "hands.jpg"
+    },
+    "feet": {
+      "file": "feet.jpg"
+    },
+    "hearing": {
+      "file": "hearing.jpg"
+    },
+    "seal_check": {
+      "file": "seal_check.jpg"
+    },
+    "fit_test": {
+      "file": "fit_test.jpg"
+    },
+    "worn_out": {
+      "file": "worn_out.jpg"
+    }
+  },
+  "videos": {},
+  "decks": {
+    "a": [
+      {
+        "id": "a1",
+        "title": "Un cortecito nada más",
+        "layout": "title",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "a1-t",
+            "text": "El EPP en la cabeza no es EPP."
+          }
+        ],
+        "narration": {
+          "script": "Taller de fabricación, segundo turno. Un compañero con el que trabajaba tenía que esmerilar una última ménsula antes del descanso. Sus lentes de seguridad se estaban empañando, así que se los subió al casco. Un cortecito nada más, dijo. Una astilla de acero rebotó de la pieza y se le metió directo al ojo. Pasó la noche en la sala de emergencias y usó un parche dos semanas. Tuvo suerte. Los lentes estaban ahí mismo, en su cabeza. Esta lección trata del equipo que solo funciona cuando lo traes puesto.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "background": {
+          "kind": "picture",
+          "assetRef": "picture:hook_grind",
+          "dim": true
+        },
+        "notes": "La historia de Coach Ray es ficticia. Pregunta: ¿qué hace que la gente se quite el EPP? El empañamiento, el calor y el ajuste son problemas reales que la planta puede resolver."
+      },
+      {
+        "id": "a2",
+        "title": "El EPP es la última línea",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "a2-p",
+            "assetRef": "picture:controls",
+            "alt": "Una máquina con guarda transparente, puerta con interruptor de seguridad y campana de extracción, con un operador trabajando detrás de la guarda."
+          },
+          {
+            "type": "bullets",
+            "id": "a2-b",
+            "items": [
+              "Elimina el peligro.",
+              "Sustitúyelo por algo más seguro.",
+              "Contrólalo con ingeniería: guardas, ventilación.",
+              "Cambia el trabajo: procedimientos, rotación.",
+              "EPP: la última línea."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Antes de que alguien te dé guantes o lentes, la planta debe tratar de deshacerse del peligro. Primero, quitarlo. Segundo, cambiarlo por algo más seguro. Tercero, controlarlo con ingeniería, con guardas, ventilación o barreras. Cuarto, cambiar cómo se hace el trabajo con procedimientos y rotación. El EPP va al final, porque solo protege a quien lo trae puesto, y solo cuando lo trae bien puesto.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "a3",
+        "title": "Empieza con una evaluación de peligros",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "a3-p",
+            "assetRef": "picture:assess",
+            "alt": "Una coordinadora de seguridad con una tableta recorriendo una estación de trabajo con un operador, señalando peligros."
+          },
+          {
+            "type": "bullets",
+            "id": "a3-b",
+            "items": [
+              "Recorre el trabajo, encuentra los peligros.",
+              "Elige el EPP que corresponda a cada uno.",
+              "Asegúrate de que te quede.",
+              "Certificación por escrito de la evaluación.",
+              "El EPP obligatorio generalmente lo paga el empleador."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "a3-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.132(a), (d) y (h)."
+          }
+        ],
+        "narration": {
+          "script": "Tu empleador tiene que recorrer el trabajo y buscar peligros que requieran EPP: cosas que salen volando, caen, ruedan, cortan, queman, salpican o hacen ruido. Luego elige el equipo correcto, se asegura de que te quede, y certifica por escrito que se hizo la evaluación. Si el empleador exige el EPP, generalmente lo paga.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "a4",
+        "title": "Sigue: revisa al operador",
+        "layout": "title",
+        "transition": "zoom",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "a4-t",
+            "text": "¿Listo para esmerilar?"
+          }
+        ],
+        "narration": {
+          "script": "Aquí tienes a un operador a punto de usar un esmeril de banco. Toca cada pieza del equipo. Corrige lo que está mal, y deja lo que está bien.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      }
+    ],
+    "b": [
+      {
+        "id": "b1",
+        "title": "Ojos y cara",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b1-p",
+            "assetRef": "picture:eye_face",
+            "alt": "Lentes de seguridad con protección lateral, goggles contra salpicaduras y una careta completa sobre un banco."
+          },
+          {
+            "type": "bullets",
+            "id": "b1-b",
+            "items": [
+              "Lentes con protección lateral: partículas que salen volando.",
+              "Goggles: polvo y salpicaduras.",
+              "Careta: siempre sobre lentes o goggles.",
+              "¿Usas graduación? Lentes de seguridad graduados o goggles que van sobre tus lentes."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b1-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.133(a)."
+          }
+        ],
+        "narration": {
+          "script": "Los lentes de seguridad con protección lateral detienen las rebabas que salen volando. Los goggles sellan alrededor de tus ojos contra el polvo y las salpicaduras químicas. Una careta protege tu cara de chispas y salpicaduras, pero por sí sola no es protección para los ojos. Debajo sigues usando lentes o goggles. Si usas lentes graduados, necesitas lentes de seguridad con tu graduación, o goggles que queden sobre ellos.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b2",
+        "title": "Cabeza y pies",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b2-p",
+            "assetRef": "picture:feet",
+            "alt": "Botas de piel con casquillo y protección metatarsal en el piso de la planta cerca de un patín hidráulico."
+          },
+          {
+            "type": "bullets",
+            "id": "b2-b",
+            "items": [
+              "Revisa el casco y la suspensión cada vez.",
+              "Nada de perforarlo, pintarlo o ponerle calcomanías que tapen daños.",
+              "Botas con casquillo contra aplastamiento y cargas que ruedan.",
+              "Protección metatarsal donde caen piezas pesadas."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b2-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.135 y 1910.136."
+          }
+        ],
+        "narration": {
+          "script": "Un casco te protege de objetos que caen y de golpes. Antes de ponértelo, revisa que el casco no tenga grietas, abolladuras ni daño por el sol, y que la suspensión no tenga correas rotas. No lo perfores, no lo pintes, y no lo uses al revés a menos que esté hecho para eso. Las botas con casquillo te protegen de aplastamientos y de cargas que ruedan. La protección metatarsal cubre la parte de arriba del pie donde pueden caer piezas pesadas.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b3",
+        "title": "Manos",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b3-p",
+            "assetRef": "picture:hands",
+            "alt": "Una estación de guantes con guantes anticorte, químicos, de piel y resistentes al calor colgados en ganchos."
+          },
+          {
+            "type": "bullets",
+            "id": "b3-b",
+            "items": [
+              "Cortes: guantes tejidos anticorte.",
+              "Químicos: el guante que indica la HDS.",
+              "Manejo rudo: piel.",
+              "Piezas calientes: resistentes al calor.",
+              "Sin guantes cerca de husillos que giran."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b3-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.138."
+          }
+        ],
+        "narration": {
+          "script": "No hay un solo guante para todo. Tejido anticorte para lámina y navajas. Nitrilo u otros guantes químicos para solventes y limpiadores, según el químico en la hoja de datos de seguridad. Piel para manejo rudo. Guantes resistentes al calor para piezas calientes. Y nunca uses guantes cerca de partes que giran, como taladros de columna o tornos, donde un guante se puede atorar y jalarte la mano.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b4",
+        "title": "Oídos",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b4-p",
+            "assetRef": "picture:hearing",
+            "alt": "Un trabajador pasando la mano por encima de la cabeza para jalarse la oreja mientras se mete un tapón de espuma enrollado."
+          },
+          {
+            "type": "bullets",
+            "id": "b4-b",
+            "items": [
+              "Gritar a un brazo de distancia: demasiado ruido.",
+              "Promedio de 85 dBA: programa de conservación auditiva y pruebas.",
+              "Enrolla, jala, mete, sostén.",
+              "Los tapones colgados del cuello no protegen nada."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b4-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.95(c) y (i)."
+          }
+        ],
+        "narration": {
+          "script": "Si tienes que levantar la voz para hablar con alguien a un brazo de distancia, probablemente hay demasiado ruido. El daño por ruido no duele y es permanente. Cuando el ruido promedia ochenta y cinco decibeles o más en un turno, tu planta necesita un programa de conservación auditiva, con pruebas de audición y protectores para escoger. Los tapones de espuma solo funcionan bien enrollados y metidos hasta adentro. Pasa la mano por encima de la cabeza, jala la oreja hacia arriba y hacia atrás, y sostén el tapón mientras se expande.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b5",
+        "title": "Respiradores",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b5-p",
+            "assetRef": "picture:fit_test",
+            "alt": "Un trabajador con respirador sentado bajo una capucha de prueba de ajuste mientras un técnico hace la prueba."
+          },
+          {
+            "type": "bullets",
+            "id": "b5-b",
+            "items": [
+              "Primero la evaluación médica.",
+              "Prueba de ajuste con tu respirador exacto, luego cada año.",
+              "Bien rasurado donde sella.",
+              "Capacitación sobre uso, límites y cuidado."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b5-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.134(e), (f), (g) y (k)."
+          }
+        ],
+        "narration": {
+          "script": "Los respiradores son el EPP más complejo que vas a usar. Antes de usar un respirador de ajuste hermético en el trabajo, necesitas una evaluación médica, una prueba de ajuste con esa misma marca, modelo y talla, y capacitación. Te vuelven a hacer la prueba de ajuste cada año. Si tienes vello facial donde va el sello, no hay sello, así que un respirador de ajuste hermético no te va a proteger. Y cada vez que te lo pongas, haz una verificación del sello.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b6",
+        "title": "Verifica el sello cada vez",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b6-p",
+            "assetRef": "picture:seal_check",
+            "alt": "Un trabajador con un respirador de media cara tapando los dos cartuchos con las palmas para verificar el sello."
+          },
+          {
+            "type": "bullets",
+            "id": "b6-b",
+            "items": [
+              "Tapa los cartuchos, inhala: se hunde.",
+              "Tapa la válvula, exhala: se infla.",
+              "¿Fuga? Ajusta y vuelve a intentar.",
+              "¿Sigue la fuga? No entres."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Así se verifica el sello. Tapa los cartuchos con las palmas e inhala suavemente. La mascarilla se debe hundir un poco y quedarse así. Luego tapa la válvula de exhalación y exhala suavemente. La mascarilla se debe inflar un poco sin que salga aire por las orillas. Si hay fuga, ajusta las correas y vuelve a intentar. Si sigue la fuga, no entres, y avísale a tu supervisor.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      }
+    ],
+    "c": [
+      {
+        "id": "c1",
+        "title": "Úsalo, cuídalo",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c1-p",
+            "assetRef": "picture:worn_out",
+            "alt": "Un casco rajado, lentes rayados y guantes rotos junto a un contenedor rojo para desechar."
+          },
+          {
+            "type": "bullets",
+            "id": "c1-b",
+            "items": [
+              "Revísalo antes de cada uso.",
+              "Límpialo y guárdalo bien.",
+              "Dañado quiere decir reemplazado, no usado.",
+              "Nueva capacitación si algo cambia o se usa mal."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "c1-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.132(e) y (f)."
+          }
+        ],
+        "narration": {
+          "script": "Te van a capacitar sobre cuándo se necesita el EPP, de qué tipo, cómo ponértelo, ajustarlo y quitártelo, sus límites, y cómo cuidarlo. Revísalo antes de cada uso. Límpialo como dice el fabricante, y guárdalo lejos del sol, el calor y los químicos. Si está dañado o gastado, no se usa. Cámbialo por uno nuevo, y no esperes a que te lo pidan.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "c2",
+        "title": "Recuerda las reglas básicas",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c2-p",
+            "assetRef": "picture:ppe_check",
+            "alt": "Un operador en un esmeril con los lentes de seguridad subidos al casco y los tapones colgando del cuello."
+          },
+          {
+            "type": "bullets",
+            "id": "c2-b",
+            "items": [
+              "Corresponde al peligro.",
+              "Te queda bien.",
+              "Se usa durante toda la exposición.",
+              "¿No te funciona? Dilo."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "El EPP tiene que corresponder al peligro, quedarte bien, y usarse todo el tiempo que estés expuesto. No en la frente, no colgado del cuello, no en la bolsa. Si tu EPP se empaña, te aprieta o hace más difícil el trabajo, dilo. Casi siempre hay un mejor modelo, y resolver eso le toca a la planta.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "c3",
+        "title": "El EPP y los peligros nuevos",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c3-p",
+            "assetRef": "picture:head",
+            "alt": "Un trabajador sosteniendo un casco contra la luz para revisar el casco y la suspensión."
+          },
+          {
+            "type": "bullets",
+            "id": "c3-b",
+            "items": [
+              "Trabajo, químico o máquina nuevos: vuelve a evaluar.",
+              "La sección 8 de la HDS indica el EPP.",
+              "¿No estás seguro? Pregunta antes de empezar."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Cuando cambia el trabajo, cambian los peligros. Un químico nuevo, una máquina nueva, una línea más ruidosa o una tarea nueva quieren decir que la evaluación de peligros y tu EPP se vuelven a revisar. Lee la hoja de datos de seguridad para el EPP contra químicos. Y si no estás seguro de qué usar, detente y pregunta antes de empezar, no después.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "c4",
+        "title": "De regreso a esa ménsula",
+        "layout": "title",
+        "transition": "zoom",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "c4-t",
+            "text": "Equipo correcto. Buen ajuste. Puesto todo el tiempo."
+          }
+        ],
+        "narration": {
+          "script": "Ese compañero tenía los lentes correctos. Estaban en su cabeza en lugar de en sus ojos, por un cortecito nada más. Si los lentes se empañan, pide micas antiempañantes. Si te aprietan, pide otro par. Pero mantenlos puestos. Ahora intenta dos decisiones en la planta.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      }
+    ]
+  },
+  "games": {
+    "hunt": {
+      "title": "Lección 5: revisa al operador",
+      "config": {
+        "kind": "inspect_hotspots",
+        "title": "Toca cada pieza del equipo. Corrige lo que está mal para esmerilar, y deja lo que está bien.",
+        "imageUrl": "picture:ppe_check",
+        "imageAlt": "Un operador frente a un esmeril de banco con casco y los lentes de seguridad subidos sobre él, sin careta, con los tapones colgando del cuello, chaleco de alta visibilidad, guantes y botas de seguridad.",
+        "removeLabel": "Corregirlo",
+        "proceedLabel": "Está bien",
+        "passMark": 80,
+        "spots": [
+          {
+            "id": "glasses",
+            "label": "Lentes de seguridad",
+            "x": 45,
+            "y": 4,
+            "defect": true,
+            "finding": "Los lentes están subidos en el casco. El EPP en la cabeza no es EPP. Los lentes van sobre los ojos todo el tiempo que estés esmerilando. [1910.133(a)(1)]"
+          },
+          {
+            "id": "face",
+            "label": "Cara",
+            "x": 45,
+            "y": 13,
+            "defect": true,
+            "finding": "No trae careta. Esmerilar avienta chispas y fragmentos, así que usa una careta sobre tus lentes de seguridad."
+          },
+          {
+            "id": "plugs",
+            "label": "Tapones auditivos",
+            "x": 47,
+            "y": 23,
+            "defect": true,
+            "finding": "Los tapones están colgando del cuello. Enróllalos, jala tu oreja hacia arriba y hacia atrás, mételos y sostenlos. Los tapones en un cordón no protegen nada."
+          },
+          {
+            "id": "vest",
+            "label": "Chaleco de alta visibilidad",
+            "x": 45,
+            "y": 38,
+            "defect": false,
+            "finding": "Chaleco de alta visibilidad puesto y cerrado. Está bien."
+          },
+          {
+            "id": "gloves",
+            "label": "Guantes",
+            "x": 37,
+            "y": 54,
+            "defect": true,
+            "finding": "Guantes tejidos en un esmeril de banco. La piedra puede atorar un guante y jalarte la mano. En el esmeril los guantes se quitan, a menos que la regla de tu planta para el esmeril indique un guante ajustado."
+          },
+          {
+            "id": "boots",
+            "label": "Botas con casquillo",
+            "x": 46,
+            "y": 91,
+            "defect": false,
+            "finding": "Botas de piel con casquillo contra piezas que caen. Está bien."
+          }
+        ]
+      }
+    },
+    "pick": {
+      "title": "Lección 5: elige el EPP correcto",
+      "config": {
+        "kind": "match_pairs",
+        "title": "Relaciona cada trabajo con el EPP que requiere.",
+        "passMark": 80,
+        "pairs": [
+          {
+            "id": "grind",
+            "question": {
+              "id": "grind-q",
+              "label": "Esmerilar acero"
+            },
+            "answer": {
+              "id": "grind-a",
+              "label": "Lentes de seguridad más una careta"
+            }
+          },
+          {
+            "id": "solvent",
+            "question": {
+              "id": "solvent-q",
+              "label": "Vaciar un solvente de limpieza"
+            },
+            "answer": {
+              "id": "solvent-a",
+              "label": "Goggles contra salpicaduras y el guante químico que indica la HDS"
+            }
+          },
+          {
+            "id": "sheet",
+            "question": {
+              "id": "sheet-q",
+              "label": "Manejar lámina filosa"
+            },
+            "answer": {
+              "id": "sheet-a",
+              "label": "Guantes anticorte"
+            }
+          },
+          {
+            "id": "press",
+            "question": {
+              "id": "press-q",
+              "label": "Trabajar junto a una prensa troqueladora ruidosa"
+            },
+            "answer": {
+              "id": "press-a",
+              "label": "Tapones u orejeras"
+            }
+          },
+          {
+            "id": "paint",
+            "question": {
+              "id": "paint-q",
+              "label": "Pintar piezas con pistola de aspersión"
+            },
+            "answer": {
+              "id": "paint-a",
+              "label": "Respirador con prueba de ajuste"
+            }
+          },
+          {
+            "id": "crane",
+            "question": {
+              "id": "crane-q",
+              "label": "Trabajar en una nave donde opera la grúa viajera"
+            },
+            "answer": {
+              "id": "crane-a",
+              "label": "Casco, y nunca pararte debajo de la carga"
+            }
+          }
+        ]
+      }
+    },
+    "order": {
+      "title": "Lección 5: controla el peligro",
+      "config": {
+        "kind": "sort_buckets",
+        "title": "¿Esto es EPP, o un control que debe ir antes del EPP?",
+        "passMark": 75,
+        "cards": [
+          {
+            "id": "guard",
+            "label": "Una guarda transparente sobre la piedra del esmeril"
+          },
+          {
+            "id": "exhaust",
+            "label": "Una campana de extracción sobre el tanque de solvente"
+          },
+          {
+            "id": "safer",
+            "label": "Cambiar a un limpiador menos tóxico"
+          },
+          {
+            "id": "rotate",
+            "label": "Rotar a la gente fuera de la línea ruidosa"
+          },
+          {
+            "id": "plugs",
+            "label": "Tapones auditivos"
+          },
+          {
+            "id": "gloves",
+            "label": "Guantes químicos"
+          },
+          {
+            "id": "resp",
+            "label": "Un respirador"
+          },
+          {
+            "id": "shield",
+            "label": "Una careta"
+          }
+        ],
+        "buckets": [
+          {
+            "id": "before",
+            "label": "Control que va antes del EPP",
+            "correctCardIds": [
+              "guard",
+              "exhaust",
+              "safer",
+              "rotate"
+            ]
+          },
+          {
+            "id": "ppe",
+            "label": "EPP: la última línea",
+            "correctCardIds": [
+              "plugs",
+              "gloves",
+              "resp",
+              "shield"
+            ]
+          }
+        ]
+      }
+    },
+    "apply": {
+      "title": "Lección 5: dos decisiones en la planta",
+      "config": {
+        "kind": "scenario_cards",
+        "title": "Dos decisiones en la planta. ¿Qué haces?",
+        "passMark": 100,
+        "scenarios": [
+          {
+            "id": "beard",
+            "prompt": "Te asignan a la cabina de pintura por una semana. Te hicieron la prueba de ajuste con un respirador de media cara, pero desde entonces te dejaste crecer la barba.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Usar el respirador y apretar más las correas.",
+                "isCorrect": false,
+                "feedback": "El vello facial donde va el sello impide que un respirador de ajuste hermético selle, por más que aprietes las correas. [1910.134(g)(1)(i)(A)]"
+              },
+              {
+                "id": "b",
+                "text": "Avisarle a tu supervisor antes de empezar. Rasurarte donde sella, o conseguir otro tipo de respirador.",
+                "isCorrect": true,
+                "feedback": "Correcto. Sin sello no hay protección. Las opciones incluyen rasurarte o un respirador purificador de aire motorizado de ajuste holgado."
+              },
+              {
+                "id": "c",
+                "text": "No usar el respirador. La cabina tiene ventilador.",
+                "isCorrect": false,
+                "feedback": "Si el respirador es obligatorio, el ventilador solo no basta. Habla primero con tu supervisor."
+              }
+            ]
+          },
+          {
+            "id": "glove",
+            "prompt": "Tus guantes químicos tienen una pequeña abertura en la punta de un dedo. El almacén de herramientas está al otro lado de la planta y el trabajo toma cinco minutos.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Usarlos. Son solo cinco minutos.",
+                "isCorrect": false,
+                "feedback": "El EPP dañado no se usa. Los químicos pueden pasar por una abertura en segundos. [1910.132(e)]"
+              },
+              {
+                "id": "b",
+                "text": "Ponerle cinta a la abertura.",
+                "isCorrect": false,
+                "feedback": "La cinta no es una reparación para guantes químicos. Consigue un par nuevo."
+              },
+              {
+                "id": "c",
+                "text": "Tirarlos y conseguir un par nuevo antes de empezar.",
+                "isCorrect": true,
+                "feedback": "Correcto. El EPP dañado se reemplaza, no se parcha. Tu piel vale esos cinco minutos."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "quiz": {
+    "title": "Lección 5: repaso de Equipo de protección personal",
+    "passThreshold": 80,
+    "questions": [
+      {
+        "id": "k1",
+        "type": "mcq",
+        "prompt": "¿En qué lugar de la jerarquía de controles va el EPP?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Siempre es la primera opción."
+          },
+          {
+            "id": "b",
+            "text": "La última línea, después de eliminar, sustituir, aplicar ingeniería y cambiar el trabajo.",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Reemplaza a las guardas."
+          },
+          {
+            "id": "d",
+            "text": "Solo es para visitantes."
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "El EPP es la última línea de defensa.",
+          "incorrect": "Primero se elimina, se sustituye, se aplica ingeniería y se cambia el trabajo. El EPP va al final."
+        }
+      },
+      {
+        "id": "k2",
+        "type": "mcq",
+        "prompt": "Estás usando una careta para esmerilar. ¿Qué más necesitas?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Nada. La careta lo cubre."
+          },
+          {
+            "id": "b",
+            "text": "Lentes de seguridad o goggles debajo de la careta.",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Un respirador."
+          },
+          {
+            "id": "d",
+            "text": "Solo guantes de piel."
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "La careta se usa sobre la protección principal para los ojos.",
+          "incorrect": "Las caretas van sobre lentes de seguridad o goggles. [1910.133(a)]"
+        }
+      },
+      {
+        "id": "k3",
+        "type": "mcq",
+        "prompt": "¿Qué tiene que pasar antes de que uses un respirador de ajuste hermético en el trabajo?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Nada. Solo te lo pones."
+          },
+          {
+            "id": "b",
+            "text": "Evaluación médica, prueba de ajuste y capacitación.",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Ver un video."
+          },
+          {
+            "id": "d",
+            "text": "Comprar el tuyo."
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Primero van la evaluación médica, la prueba de ajuste y la capacitación.",
+          "incorrect": "Primero necesitas una evaluación médica, una prueba de ajuste y capacitación. [1910.134(e), (f), (k)]"
+        }
+      },
+      {
+        "id": "k4",
+        "type": "mcq",
+        "prompt": "¿Qué guante NO debes usar en un taladro de columna?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Ningún guante. Los guantes se pueden atorar en partes que giran.",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Solo los de piel."
+          },
+          {
+            "id": "c",
+            "text": "Solo los de nitrilo."
+          },
+          {
+            "id": "d",
+            "text": "Ahí siempre se requieren guantes."
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Los guantes se pueden atorar en partes que giran y jalarte la mano.",
+          "incorrect": "Nada de guantes cerca de husillos que giran. Se pueden atorar y jalarte."
+        }
+      },
+      {
+        "id": "k5",
+        "type": "mcq",
+        "prompt": "Tu casco tiene una grieta. ¿Qué haces?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Ponerle cinta."
+          },
+          {
+            "id": "b",
+            "text": "Usarlo hasta que termine el turno."
+          },
+          {
+            "id": "c",
+            "text": "Sacarlo de servicio y conseguir uno nuevo.",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Usarlo al revés."
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "El EPP dañado se reemplaza.",
+          "incorrect": "El EPP defectuoso o dañado no se usa. [1910.132(e)]"
+        }
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Lección 5 · Equipo de protección personal",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "Un cortecito nada más: por qué el EPP va al final",
+          "deck": "a",
+          "minutes": 5,
+          "tags": [
+            "GI.PPE.1",
+            "29 CFR 1910.132"
+          ],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Revisa al operador",
+          "game": "hunt",
+          "minutes": 4,
+          "tags": [
+            "GI.PPE.3"
+          ],
+          "xp": 25
+        },
+        {
+          "type": "game",
+          "title": "Controla el peligro",
+          "game": "order",
+          "minutes": 3,
+          "tags": [
+            "GI.PPE.1"
+          ],
+          "xp": 25
+        },
+        {
+          "type": "slides",
+          "title": "Ojos, cabeza, pies, manos, oídos y respiradores",
+          "deck": "b",
+          "minutes": 11,
+          "tags": [
+            "GI.PPE.2",
+            "29 CFR 1910.133",
+            "29 CFR 1910.134",
+            "29 CFR 1910.95"
+          ],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Elige el EPP correcto",
+          "game": "pick",
+          "minutes": 3,
+          "tags": [
+            "GI.PPE.2"
+          ],
+          "xp": 25
+        },
+        {
+          "type": "slides",
+          "title": "Revisar, usar, cuidar y reemplazar",
+          "deck": "c",
+          "minutes": 4,
+          "tags": [
+            "GI.PPE.3",
+            "GI.PPE.4",
+            "29 CFR 1910.132"
+          ],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Dos decisiones en la planta",
+          "game": "apply",
+          "minutes": 4,
+          "tags": [
+            "GI.PPE.4"
+          ],
+          "xp": 25
+        },
+        {
+          "type": "quiz",
+          "title": "Lección 5: repaso de Equipo de protección personal",
+          "minutes": 4,
+          "tags": [
+            "GI.PPE"
+          ],
+          "xp": 50
+        }
+      ]
+    }
+  ]
+}
