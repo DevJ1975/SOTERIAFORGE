@@ -35,6 +35,12 @@ export const appRoutes: Routes = [
     loadComponent: () => import('./pages/tenants.component').then((m) => m.TenantsComponent),
   },
   {
+    // Invite anyone to any organization (copy-and-paste link or email); reset the demo.
+    path: 'invites',
+    canActivate: [authGuard, superadminGuard],
+    loadComponent: () => import('./pages/invites.component').then((m) => m.InvitesComponent),
+  },
+  {
     path: 'analytics',
     canActivate: [authGuard, superadminGuard],
     loadComponent: () => import('./pages/analytics.component').then((m) => m.AnalyticsComponent),

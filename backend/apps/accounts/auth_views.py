@@ -177,7 +177,7 @@ def verify_password(
                 and platform.check_password(password)
             ):
                 member, correct, known = platform, True, platform_known
-        if not correct or member.status == Member.Status.DEACTIVATED:
+        if not correct or member.status == Member.Status.DEACTIVATED or member.access_expired:
             guard.note_failure(member, guard.PASSWORD, known, now)
             return None, 0.0
         fields = guard.reset_fields(member, guard.PASSWORD)
@@ -422,7 +422,7 @@ class RefreshView(_Public):
                 {"detail": "Session refreshed elsewhere. Retry."},
                 status=status.HTTP_409_CONFLICT,
             )
-        if rotated is None or rotated[0].status != Member.Status.ACTIVE:
+        if rotated is None or not rotated[0].is_active:
             response = Response({"detail": "Signed out."}, status=status.HTTP_401_UNAUTHORIZED)
             _clear_refresh_cookie(response)
             return response
@@ -502,7 +502,7 @@ class PasswordResetConfirmView(_Public):
             with rls.bypass(), transaction.atomic():
                 link = tokens.consume_one_time(body.validated_data["token"])
                 member = link.member
-                if member.status == Member.Status.DEACTIVATED:
+                if member.status == Member.Status.DEACTIVATED or member.access_expired:
                     raise tokens.InvalidToken
                 member.set_password(_checked_password(body.validated_data["password"], member))
                 guard.reset_fields(member, guard.PASSWORD)
