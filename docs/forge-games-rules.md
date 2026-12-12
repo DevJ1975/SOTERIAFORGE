@@ -62,7 +62,7 @@ Here is the Lesson 3 exit route hunt as a game file:
 
 ```json
 {
-  "id": "l03.hunt",
+  "id": "exit_fire.hunt",
   "format": 3,
   "passScore": 80,
   "parTimeMs": 60000,

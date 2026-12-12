@@ -1,0 +1,23 @@
+{
+  "id": "forge-manufacturing",
+  "title": "Forge Manufacturing",
+  "library": "general-industry",
+  "lessons": [
+    "osha",
+    "walking_surfaces",
+    "exit_fire",
+    "electrical",
+    "ppe",
+    "hazcom",
+    "loto",
+    "machine_guarding",
+    "pit",
+    "materials_handling",
+    "ergonomics",
+    "hazmat_dust",
+    "confined_spaces",
+    "safety_programs"
+  ],
+  "finalExam": "final_exam",
+  "games": "games.json"
+}

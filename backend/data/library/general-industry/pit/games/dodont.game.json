@@ -1,0 +1,49 @@
+{
+  "id": "pit.dodont",
+  "format": 3,
+  "passScore": 75,
+  "parTimeMs": 48000,
+  "minDurationMs": 6400,
+  "game": {
+    "template": "conveyor_sort",
+    "bins": ["do", "dont"],
+    "items": [
+      {
+        "id": "walkway",
+        "to": "do"
+      },
+      {
+        "id": "mirror",
+        "to": "do"
+      },
+      {
+        "id": "nod",
+        "to": "do"
+      },
+      {
+        "id": "horn",
+        "to": "do"
+      },
+      {
+        "id": "ride",
+        "to": "dont",
+        "critical": true
+      },
+      {
+        "id": "under",
+        "to": "dont",
+        "critical": true
+      },
+      {
+        "id": "phone",
+        "to": "dont"
+      },
+      {
+        "id": "jump",
+        "to": "dont"
+      }
+    ],
+    "waves": 3,
+    "holdSlots": 1
+  }
+}
