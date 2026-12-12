@@ -871,6 +871,20 @@ class TemplateModuleView(StaffView):
         return Response(templates.preview(request.tenant, _module(module_key)))
 
 
+def _check_choices(module, choices: dict) -> None:
+    """Reject unknown position or course keys with a message built from the request."""
+    unknown = [k for k in choices if module.position(k) is None]
+    if unknown:
+        raise ValidationError({"positions": [f"Unknown role blueprint: {', '.join(unknown)}."]})
+    for key, course_keys in choices.items():
+        spec = module.position(key)
+        bad = [k for k in course_keys or [] if spec.requirement(k) is None]
+        if bad:
+            raise ValidationError(
+                {"positions": [f"{spec.name}: not in the blueprint: {', '.join(bad)}."]}
+            )
+
+
 class TemplateApplyView(StaffView):
     """Create (or add to) positions from templates. Never removes anything."""
 
@@ -884,10 +898,12 @@ class TemplateApplyView(StaffView):
             if c["key"] in choices:
                 raise ValidationError({"positions": ["A template is listed twice."]})
             choices[c["key"]] = c.get("courses")
+        _check_choices(module, choices)
         try:
             result = templates.apply(request.tenant, module, choices, actor=request.user)
         except templates.TemplateError as exc:
-            raise ValidationError({"positions": [str(exc)]}) from exc
+            # The checks above cover what apply() rejects; don't echo exception text.
+            raise ValidationError({"positions": ["These choices can't be applied."]}) from exc
         return Response(
             {
                 "result": result.as_json(),

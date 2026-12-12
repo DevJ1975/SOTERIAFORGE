@@ -630,7 +630,10 @@
       "name": "Confined Space Entrant / Attendant / Entry Supervisor",
       "kind": "duty",
       "titles": "Only people who enter, attend or supervise permit space entry",
-      "courses": ["forge-manufacturing/l13-confined-spaces", "forge-manufacturing/confined-space-entry"]
+      "courses": [
+        "forge-manufacturing/l13-confined-spaces",
+        "forge-manufacturing/confined-space-entry"
+      ]
     },
     {
       "key": "crane-rigging",

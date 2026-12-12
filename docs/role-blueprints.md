@@ -96,9 +96,9 @@ just the new courses.
 Both tabs fit the folded (466 pt) and open (890 pt) screens with no sideways scrolling; the
 matrix grid scrolls inside its own box and the Set up bar stays at the bottom.
 
-| Folded | Open |
-| --- | --- |
-| ![Folded matrix](role-blueprints/8-matrix-duo-folded.jpg) | ![Open matrix](role-blueprints/8-matrix-duo-open.jpg) |
+| Folded                                                            | Open                                                          |
+| ----------------------------------------------------------------- | ------------------------------------------------------------- |
+| ![Folded matrix](role-blueprints/8-matrix-duo-folded.jpg)         | ![Open matrix](role-blueprints/8-matrix-duo-open.jpg)         |
 | ![Folded blueprints](role-blueprints/9-blueprints-duo-folded.jpg) | ![Open blueprints](role-blueprints/9-blueprints-duo-open.jpg) |
 
 ## For Soteria (authoring a track)
