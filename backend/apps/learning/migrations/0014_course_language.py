@@ -7,7 +7,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ("learning", "0012_issued_certificate"),
+        ("learning", "0013_lesson_seat_time"),
     ]
 
     operations = [
