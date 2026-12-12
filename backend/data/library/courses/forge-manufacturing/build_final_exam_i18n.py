@@ -15,25 +15,31 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 LANG = sys.argv[1] if len(sys.argv) > 1 else "es-MX"
 assert LANG == "es-MX", "Add this language's frame text first."
-man = json.loads((HERE/"manifest.json").read_text())
+man = json.loads((HERE / "manifest.json").read_text())
 lib = HERE.parent.parent / man["library"]
-en = json.loads((HERE/"final_exam/course.json").read_text())
+en = json.loads((HERE / "final_exam/course.json").read_text())
 banks = {}
 for name in man["lessons"]:
-    e = json.loads((lib/name/"exam-bank.json").read_text())["items"]
-    s = json.loads((lib/name/"i18n"/LANG/"exam-bank.json").read_text())["items"]
+    e = json.loads((lib / name / "exam-bank.json").read_text())["items"]
+    s = json.loads((lib / name / "i18n" / LANG / "exam-bank.json").read_text())["items"]
     assert len(e) == len(s)
-    for a, b in zip(e, s):
+    for a, b in zip(e, s, strict=True):
         assert a["id"] == b["id"]
         banks[a["id"]] = (a, b)
 out = copy.deepcopy(en)
 TITLE = "Forge Manufactura · Examen final"
 out["title"] = TITLE
-out["description"] = ("El examen final de Forge Manufactura: 50 preguntas de las 14 lecciones "
+out["description"] = (
+    "El examen final de Forge Manufactura: 50 preguntas de las 14 lecciones "
     "(30 de las seis lecciones obligatorias, 20 de las ocho optativas). "
-    "Calificación aprobatoria: 80%. Armado a partir de los bancos de examen de las lecciones con build_final_exam.py.")
+    "Calificación aprobatoria: 80%. Armado a partir de los bancos de examen de las lecciones "
+    "con build_final_exam.py."
+)
 out["summary"] = "50 preguntas de las 14 lecciones. Saca 80% o más para aprobar."
-out["review"]["notes"] = "Tomado de los bancos de examen en español de las lecciones (borradores para revisión por un hablante nativo y un profesional de seguridad)."
+out["review"]["notes"] = (
+    "Tomado de los bancos de examen en español de las lecciones (borradores para revisión "
+    "por un hablante nativo y un profesional de seguridad)."
+)
 out["quiz"]["title"] = TITLE
 out["modules"][0]["title"] = "Examen final"
 out["modules"][0]["lessons"][0]["title"] = TITLE
@@ -46,7 +52,8 @@ for q in out["quiz"]["questions"]:
         i = en_texts.index(o["text"])
         assert bool(a["options"][i].get("isCorrect")) == bool(o.get("isCorrect"))
         o["text"] = b["options"][i]["text"]
-dst = HERE/"final_exam/i18n"/LANG
+dst = HERE / "final_exam/i18n" / LANG
 dst.mkdir(parents=True, exist_ok=True)
-(dst/"course.json").write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-print("wrote", dst/"course.json", len(out["quiz"]["questions"]))
+text = json.dumps(out, indent=2, ensure_ascii=False) + "\n"
+(dst / "course.json").write_text(text, encoding="utf-8")
+print("wrote", dst / "course.json", len(out["quiz"]["questions"]))
