@@ -1,0 +1,985 @@
+{
+  "format": 1,
+  "pack": "forge-manufacturing",
+  "version": "0.1.0",
+  "category": "general-industry",
+  "assetPrefix": "forge-mfg-l09-",
+  "title": "Forge Manufactura · Lección 9: Montacargas",
+  "description": "Lección 9 de Forge Manufactura: cómo trabajar seguro cerca de los montacargas. Por qué los montacargas son diferentes, el contacto visual, los puntos ciegos y el giro de la parte trasera, los pasillos peatonales y los espejos, nada de pasajeros, los andenes y las cajas de tráiler, la revisión diaria antes del turno, cómo se estacionan, las tarjetas de fuera de servicio, y por qué solo manejan los operadores capacitados y evaluados. Solo concientización: no capacita a nadie para operar.",
+  "summary": "Comparte el piso con los montacargas: mirada arriba, usa los pasillos peatonales, aléjate del giro, y espera la señal del operador.",
+  "tags": [
+    "forge-manufacturing",
+    "GI.PIT",
+    "29-cfr-1910-178"
+  ],
+  "cover": "cover",
+  "voice": {
+    "provider": "elevenlabs",
+    "id": "7DjUUzW7cLU7MpcphGek",
+    "name": "Coach Ray es-MX (Kadavi)",
+    "model": "eleven_v4",
+    "language": "es"
+  },
+  "review": {
+    "status": "draft",
+    "reviewer": "",
+    "credential": "",
+    "reviewedOn": "",
+    "notes": "Mexican Spanish AI draft by Claude; needs native safety professional review and back-translation of warnings, steps and answers."
+  },
+  "pictures": {
+    "cover": {
+      "file": "cover.jpg"
+    },
+    "hook_pedestrian": {
+      "file": "hook_pedestrian.jpg"
+    },
+    "aisle_scan": {
+      "file": "aisle_scan.jpg"
+    },
+    "eye_contact": {
+      "file": "eye_contact.jpg"
+    },
+    "blind_spot": {
+      "file": "blind_spot.jpg"
+    },
+    "rear_swing": {
+      "file": "rear_swing.jpg"
+    },
+    "dock_edge": {
+      "file": "dock_edge.jpg"
+    },
+    "pre_shift": {
+      "file": "pre_shift.jpg"
+    },
+    "mirror": {
+      "file": "mirror.jpg"
+    },
+    "walkway": {
+      "file": "walkway.jpg"
+    },
+    "certified": {
+      "file": "certified.jpg"
+    },
+    "parked": {
+      "file": "parked.jpg"
+    },
+    "tagged_out": {
+      "file": "tagged_out.jpg"
+    }
+  },
+  "videos": {},
+  "decks": {
+    "a": [
+      {
+        "id": "a1",
+        "title": "Detrás del rack",
+        "layout": "title",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "a1-t",
+            "text": "Los montacargas no frenan como los carros, y dan la vuelta con la parte de atrás."
+          }
+        ],
+        "narration": {
+          "script": "Centro de distribución, turno de noche. Un surtidor salió de la orilla de un rack alto, con la cabeza agachada, leyendo su lista de surtido. Un montacargas estaba dando la vuelta justo en esa esquina. El operador iba viendo sus uñas, y la parte de atrás del montacargas se abrió en el giro. El contrapeso golpeó al surtidor y le prensó la pierna contra el poste del rack. Nadie iba con exceso de velocidad. Nadie vio a nadie. Esta lección trata de compartir el piso con los montacargas, y regresar a casa caminando en tus dos piernas.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "background": {
+          "kind": "picture",
+          "assetRef": "picture:hook_pedestrian",
+          "dim": true
+        },
+        "notes": "La historia de Coach Ray es ficticia. Pregunta: ¿en qué partes de nuestro edificio se cruzan las personas y los montacargas, y dónde están las esquinas ciegas?"
+      },
+      {
+        "id": "a2",
+        "title": "Por qué los montacargas son diferentes",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "a2-p",
+            "assetRef": "picture:rear_swing",
+            "alt": "Vista desde arriba de un montacargas dando la vuelta, con su contrapeso abriéndose hacia el rack."
+          },
+          {
+            "type": "bullets",
+            "id": "a2-b",
+            "items": [
+              "Pesado: la mayor parte del peso está en el contrapeso.",
+              "Dirección en las ruedas traseras: la parte de atrás se abre.",
+              "La carga y el mástil tapan la vista.",
+              "Necesita espacio para frenar."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Un montacargas cargado puede pesar tanto como tres carros, y buena parte de eso es el contrapeso de atrás. Da la vuelta con las ruedas traseras, así que la parte de atrás se abre cuando gira. La carga y el mástil le tapan la vista al operador. Y en un piso de concreto necesita bastante distancia para frenar. Por eso los peatones tienen que hacer su parte.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "a3",
+        "title": "Haz contacto visual",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "a3-p",
+            "assetRef": "picture:eye_contact",
+            "alt": "Un trabajador en un cruce peatonal levantando la mano hacia un operador de montacargas detenido, que le responde con un gesto de la cabeza."
+          },
+          {
+            "type": "bullets",
+            "id": "a3-b",
+            "items": [
+              "Detente, mira, haz contacto visual.",
+              "Espera la señal.",
+              "¿No le ves los ojos? Él no te ve a ti.",
+              "Nada de audífonos ni celular en los pasillos de montacargas."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "El mejor hábito cerca de los montacargas: antes de cruzar por delante o por detrás de uno, detente y haz contacto visual con el operador. Espera a que te haga una señal con la cabeza o con la mano. Si no le ves los ojos, él no te ve a ti. Quítate los audífonos y guarda el celular cuando camines por donde pasan montacargas.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "a4",
+        "title": "Sigue: revisa el piso",
+        "layout": "title",
+        "transition": "zoom",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "a4-t",
+            "text": "¿Qué detendrías?"
+          }
+        ],
+        "narration": {
+          "script": "Aquí tienes un cruce en el almacén de la planta de demostración. Toca cada cosa que veas. Marca lo que es inseguro, y deja lo que está bien.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      }
+    ],
+    "b": [
+      {
+        "id": "b1",
+        "title": "Puntos ciegos",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b1-p",
+            "assetRef": "picture:blind_spot",
+            "alt": "Un operador de montacargas manejando en reversa, mirando sobre su hombro porque una carga alta le tapa la vista de enfrente."
+          },
+          {
+            "type": "bullets",
+            "id": "b1-b",
+            "items": [
+              "Ciego atrás, a los lados del mástil y enfrente de las cargas altas.",
+              "¿La carga tapa la vista? Maneja en reversa.",
+              "Baja la velocidad y toca el claxon en los cruces de pasillos.",
+              "¿Oyes un claxon? Detente y mira."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b1-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.178(n)(4)."
+          }
+        ],
+        "narration": {
+          "script": "Los operadores tienen puntos ciegos grandes: detrás del montacargas, a los lados del mástil, y enfrente de una carga alta. Cuando una carga tapa la vista hacia adelante, el operador tiene que manejar en reversa con la carga atrás. Los operadores bajan la velocidad y tocan el claxon en los cruces de pasillos y en las esquinas ciegas. Peatones, cuando oigan un claxon, deténganse y miren.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b2",
+        "title": "Cuidado con el giro de atrás",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b2-p",
+            "assetRef": "picture:hook_pedestrian",
+            "alt": "Un montacargas dando la vuelta en la orilla de un rack, con su contrapeso abriéndose hacia un trabajador que va saliendo."
+          },
+          {
+            "type": "bullets",
+            "id": "b2-b",
+            "items": [
+              "La parte de atrás se abre en las vueltas.",
+              "No te pares junto a un montacargas trabajando.",
+              "Dale mucho espacio en las orillas de los racks y en las esquinas."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Como el montacargas da la vuelta con la parte de atrás, el contrapeso se abre en cada giro, más de lo que la mayoría de la gente cree. Nunca te pares junto a un montacargas que está trabajando, y nunca camines muy cerca detrás de uno. Dale mucho espacio, sobre todo en las orillas de los racks y en las esquinas.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b3",
+        "title": "Pasillos peatonales, espejos y cruces",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b3-p",
+            "assetRef": "picture:mirror",
+            "alt": "Un espejo convexo en una esquina del almacén mostrando un montacargas que viene dando la vuelta al rack, con un cruce peatonal pintado en el piso."
+          },
+          {
+            "type": "bullets",
+            "id": "b3-b",
+            "items": [
+              "Quédate en los pasillos peatonales y cruces marcados.",
+              "Revisa el espejo antes de salir.",
+              "Nunca te pares ni camines debajo de las uñas levantadas."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b3-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.176(a) y 1910.178(m)(2)."
+          }
+        ],
+        "narration": {
+          "script": "Usa los pasillos peatonales y los cruces marcados. Los pasillos por donde pasan montacargas se tienen que mantener despejados y marcados. Los espejos convexos en las esquinas ciegas te dejan ver a ti y al operador al otro lado del rack. Revisa el espejo antes de salir. Y nunca camines debajo de las uñas levantadas o de una carga levantada, con carga o vacías.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b4",
+        "title": "Nada de pasajeros, y nadie enfrente de un objeto fijo",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b4-p",
+            "assetRef": "picture:aisle_scan",
+            "alt": "Un cruce del almacén donde una persona está parada sobre las uñas de un montacargas estacionado."
+          },
+          {
+            "type": "bullets",
+            "id": "b4-b",
+            "items": [
+              "Solo el operador va arriba.",
+              "Nunca te subas a las uñas ni a una tarima.",
+              "A las personas solo se les levanta en una plataforma aprobada.",
+              "Nunca manejes hacia alguien que está frente a un objeto fijo."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b4-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.178(m)(1) y (m)(3)."
+          }
+        ],
+        "narration": {
+          "script": "Solo el operador va arriba, y solo en el asiento o en la plataforma hecha para eso. Nunca te subas a las uñas ni a una tarima, y nunca uses un montacargas para levantar a una persona a menos que sea una plataforma de trabajo aprobada hecha para ese montacargas. Los operadores nunca manejan hacia alguien que está parado frente a una mesa, una pared u otro objeto fijo. Esa persona no tiene a dónde moverse.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b5",
+        "title": "Andenes y cajas de tráiler",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b5-p",
+            "assetRef": "picture:dock_edge",
+            "alt": "Una caja de tráiler en un andén con calzas en las llantas y un sujetador de vehículo puesto, con la placa niveladora en su lugar."
+          },
+          {
+            "type": "bullets",
+            "id": "b5-b",
+            "items": [
+              "Frenos de la caja puestos y llantas calzadas o sujetas.",
+              "Placa niveladora asegurada y con la capacidad correcta.",
+              "Aléjate de las orillas del andén.",
+              "Nunca brinques de un andén."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b5-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.178(k)(1)."
+          }
+        ],
+        "narration": {
+          "script": "Los andenes son donde se caen los montacargas. Antes de que un montacargas entre a una caja de tráiler, se ponen los frenos de la caja y se calzan las llantas, o la sujeta un candado de andén. La placa niveladora tiene que estar asegurada y tener capacidad para la carga. Las orillas pintadas del andén quieren decir que te mantengas atrás. Nunca brinques de un andén ni te pares entre una caja de tráiler y el andén.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b6",
+        "title": "La revisión antes del turno",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b6-p",
+            "assetRef": "picture:pre_shift",
+            "alt": "Un operador agachado junto a un montacargas con una lista de revisión, inspeccionando una uña y una llanta."
+          },
+          {
+            "type": "bullets",
+            "id": "b6-b",
+            "items": [
+              "Se revisa antes de usarse, por lo menos una vez al día.",
+              "Cada turno si trabaja las 24 horas.",
+              "¿Se encontró un defecto? Fuera de servicio hasta que se repare.",
+              "¿Montacargas con fuga o con tarjeta? Aléjate y repórtalo."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b6-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.178(q)(7)."
+          }
+        ],
+        "narration": {
+          "script": "Cada montacargas se revisa antes de usarse, por lo menos una vez al día, y después de cada turno si trabaja las veinticuatro horas. El operador revisa las uñas, las cadenas, las llantas, los frenos, la dirección, el claxon, las luces, y busca fugas. Si algo está mal, al montacargas se le pone tarjeta de fuera de servicio hasta que se repare. Como peatón, si ves un montacargas con fuga, echando humo o con tarjeta, aléjate y avísale a un supervisor.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      }
+    ],
+    "c": [
+      {
+        "id": "c1",
+        "title": "Solo manejan los operadores capacitados",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c1-p",
+            "assetRef": "picture:certified",
+            "alt": "Un instructor con tabla de apuntes evaluando a un aprendiz que maneja un montacargas por un circuito de conos."
+          },
+          {
+            "type": "bullets",
+            "id": "c1-b",
+            "items": [
+              "Capacitado y evaluado antes de manejar.",
+              "Específico para el tipo de montacargas y el lugar de trabajo.",
+              "Reevaluado por lo menos cada 3 años.",
+              "Esta lección es de concientización, no de capacitación para operadores."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "c1-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.178(l)."
+          }
+        ],
+        "narration": {
+          "script": "Nadie maneja un montacargas hasta que lo hayan capacitado y evaluado en ese tipo de montacargas, en este lugar de trabajo. Eso quiere decir salón de clases, práctica con el equipo, y un instructor viéndote manejar. Las evaluaciones se hacen por lo menos cada tres años, y antes si hubo un casi accidente o un incidente. Esta lección no te capacita para operar. Te enseña a trabajar seguro cerca de los montacargas.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "c2",
+        "title": "Bien estacionado",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c2-p",
+            "assetRef": "picture:parked",
+            "alt": "Un montacargas estacionado en su lugar con las uñas planas en el piso y el operador alejándose con la llave."
+          },
+          {
+            "type": "bullets",
+            "id": "c2-b",
+            "items": [
+              "Uñas completamente abajo.",
+              "Controles en neutral, apagado, frenos puestos.",
+              "Nunca bloquees salidas ni equipo contra incendios.",
+              "¿Dejaron las uñas arriba? Repórtalo."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "c2-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.178(m)(5)."
+          }
+        ],
+        "narration": {
+          "script": "Cuando un operador deja un montacargas, las uñas bajan hasta el piso, los controles quedan en neutral, se apaga, y se ponen los frenos. En una pendiente se calzan las llantas. Los montacargas no se estacionan enfrente de salidas, extintores ni tableros eléctricos. Si ves unas uñas que se quedaron levantadas, avísale a alguien.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "c3",
+        "title": "Con tarjeta quiere decir con tarjeta",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c3-p",
+            "assetRef": "picture:tagged_out",
+            "alt": "Un montacargas con una tarjeta roja de no operar en el volante y líquido debajo del mástil."
+          },
+          {
+            "type": "bullets",
+            "id": "c3-b",
+            "items": [
+              "¿Tiene tarjeta? Nadie lo maneja.",
+              "Nunca quites la tarjeta de otra persona.",
+              "Fugas, frenos suaves, ruidos raros: fuera de servicio."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Un montacargas con tarjeta de no operar se queda estacionado hasta que se repare y se libere. No lo muevas, no quites la tarjeta, y no dejes que nadie te convenza de darle una vuelta rápida. Si un montacargas tiene una fuga, los frenos se sienten suaves, o algo suena mal, sale de servicio.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "c4",
+        "title": "De vuelta al rack",
+        "layout": "title",
+        "transition": "zoom",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "c4-t",
+            "text": "Mirada arriba. Espera la señal. Aléjate del giro."
+          }
+        ],
+        "narration": {
+          "script": "Ese surtidor salió con la cabeza agachada, y el operador nunca lo vio. Detenerse en la orilla del rack, mirar el espejo y hacer contacto visual lo habrían mantenido fuera del giro. Comparte el piso: mirada arriba, pasillos peatonales, y espera la señal. Ahora intenta dos decisiones en la planta.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "background": {
+          "kind": "picture",
+          "assetRef": "picture:walkway",
+          "dim": true
+        }
+      }
+    ]
+  },
+  "games": {
+    "hunt": {
+      "title": "Lección 9: revisa el cruce",
+      "config": {
+        "kind": "inspect_hotspots",
+        "title": "Toca cada cosa que veas. Marca lo que es inseguro, y deja lo que está bien.",
+        "imageUrl": "picture:aisle_scan",
+        "imageAlt": "Un cruce del almacén con un pasillo peatonal, un trabajador con el celular en el carril de montacargas, un montacargas llevando una carga en alto, una persona sobre las uñas de un montacargas estacionado, y un espejo convexo.",
+        "removeLabel": "Márcalo",
+        "proceedLabel": "Está bien",
+        "passMark": 80,
+        "spots": [
+          {
+            "id": "phone",
+            "label": "Trabajador en el carril de montacargas",
+            "x": 20,
+            "y": 55,
+            "defect": true,
+            "finding": "Va caminando por el carril de montacargas, viendo el celular, con audífonos puestos. Usa el pasillo peatonal, guarda el celular, quítate los audífonos, y haz contacto visual con los operadores."
+          },
+          {
+            "id": "high_load",
+            "label": "Carga llevada en alto",
+            "x": 44,
+            "y": 14,
+            "defect": true,
+            "finding": "La carga va levantada cerca de la parte de arriba del mástil mientras avanza. Eso hace inestable al montacargas y pone en riesgo a cualquiera que esté abajo. Las cargas viajan abajo, y nadie camina debajo de una carga levantada. [1910.178(m)(2)]"
+          },
+          {
+            "id": "rider",
+            "label": "Persona sobre las uñas levantadas",
+            "x": 79,
+            "y": 32,
+            "defect": true,
+            "finding": "Alguien está parado sobre las uñas para alcanzar el rack. Solo el operador va arriba, y a las personas solo se les levanta en una plataforma de trabajo aprobada. [1910.178(m)(3)]"
+          },
+          {
+            "id": "mirror",
+            "label": "Espejo convexo",
+            "x": 93,
+            "y": 15,
+            "defect": false,
+            "finding": "Espejo en la esquina del rack para que los peatones y los operadores vean al otro lado. Revísalo antes de salir. Está bien."
+          },
+          {
+            "id": "walkway",
+            "label": "Pasillo peatonal verde",
+            "x": 6,
+            "y": 78,
+            "defect": false,
+            "finding": "Pasillo peatonal marcado, separado del carril de montacargas. Aquí es donde van los peatones. Está bien."
+          }
+        ]
+      }
+    },
+    "rules": {
+      "title": "Lección 9: regla y razón",
+      "config": {
+        "kind": "match_pairs",
+        "title": "Relaciona cada regla con por qué importa.",
+        "passMark": 80,
+        "pairs": [
+          {
+            "id": "eye",
+            "question": {
+              "id": "eye-q",
+              "label": "Primero haz contacto visual"
+            },
+            "answer": {
+              "id": "eye-a",
+              "label": "Si no le ves los ojos, él no te ve a ti"
+            }
+          },
+          {
+            "id": "swing",
+            "question": {
+              "id": "swing-q",
+              "label": "Aléjate de los montacargas que dan la vuelta"
+            },
+            "answer": {
+              "id": "swing-a",
+              "label": "El contrapeso se abre"
+            }
+          },
+          {
+            "id": "rev",
+            "question": {
+              "id": "rev-q",
+              "label": "Maneja en reversa con una carga alta"
+            },
+            "answer": {
+              "id": "rev-a",
+              "label": "La carga tapa la vista de enfrente"
+            }
+          },
+          {
+            "id": "chock",
+            "question": {
+              "id": "chock-q",
+              "label": "Calza o sujeta la caja de tráiler"
+            },
+            "answer": {
+              "id": "chock-a",
+              "label": "Para que no se vaya separando del andén"
+            }
+          },
+          {
+            "id": "forks",
+            "question": {
+              "id": "forks-q",
+              "label": "Baja las uñas al estacionarte"
+            },
+            "answer": {
+              "id": "forks-a",
+              "label": "Las uñas levantadas pueden caer o golpear a alguien"
+            }
+          }
+        ]
+      }
+    },
+    "dodont": {
+      "title": "Lección 9: sí o no",
+      "config": {
+        "kind": "sort_buckets",
+        "title": "Cerca de los montacargas: ¿sí lo haces, o no?",
+        "passMark": 75,
+        "cards": [
+          {
+            "id": "walkway",
+            "label": "Usar el pasillo peatonal marcado"
+          },
+          {
+            "id": "mirror",
+            "label": "Revisar el espejo en una esquina ciega"
+          },
+          {
+            "id": "nod",
+            "label": "Esperar la señal del operador"
+          },
+          {
+            "id": "horn",
+            "label": "Detenerte cuando oyes un claxon"
+          },
+          {
+            "id": "ride",
+            "label": "Subirte a las uñas hasta el siguiente pasillo"
+          },
+          {
+            "id": "under",
+            "label": "Caminar debajo de las uñas levantadas"
+          },
+          {
+            "id": "phone",
+            "label": "Mandar mensajes mientras cruzas un pasillo de montacargas"
+          },
+          {
+            "id": "jump",
+            "label": "Brincar del andén"
+          }
+        ],
+        "buckets": [
+          {
+            "id": "do",
+            "label": "Sí",
+            "correctCardIds": [
+              "walkway",
+              "mirror",
+              "nod",
+              "horn"
+            ]
+          },
+          {
+            "id": "dont",
+            "label": "No",
+            "correctCardIds": [
+              "ride",
+              "under",
+              "phone",
+              "jump"
+            ]
+          }
+        ]
+      }
+    },
+    "apply": {
+      "title": "Lección 9: dos decisiones en la planta",
+      "config": {
+        "kind": "scenario_cards",
+        "title": "Dos decisiones en la planta. ¿Qué haces?",
+        "passMark": 100,
+        "scenarios": [
+          {
+            "id": "move",
+            "prompt": "Un montacargas está tapando la tarima que necesitas. El operador está en su descanso. Un líder te dice: 'Tiene las llaves puestas. Nada más muévelo tantito, es fácil.' Nunca te han capacitado en montacargas.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Moverlo unos cuantos pies, despacio.",
+                "isCorrect": false,
+                "feedback": "Solo los operadores capacitados y evaluados manejan un montacargas, aunque sea unos cuantos pies. [1910.178(l)]"
+              },
+              {
+                "id": "b",
+                "text": "No manejarlo. Buscar a un operador capacitado o esperar.",
+                "isCorrect": true,
+                "feedback": "Correcto. Unos cuantos pies es todo lo que se necesita para atropellar a alguien. Busca a un operador capacitado."
+              },
+              {
+                "id": "c",
+                "text": "Empujarlo con la mano en neutral.",
+                "isCorrect": false,
+                "feedback": "No lo muevas para nada. Busca a un operador capacitado."
+              }
+            ]
+          },
+          {
+            "id": "cross",
+            "prompt": "Necesitas cruzar el pasillo principal. Un montacargas viene hacia el cruce con una carga alta, y no le puedes ver la cara al operador.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Cruzar rápido antes de que llegue.",
+                "isCorrect": false,
+                "feedback": "Es posible que el operador no te vea detrás de esa carga. Nunca le ganes la carrera a un montacargas."
+              },
+              {
+                "id": "b",
+                "text": "Detenerte, esperar a que pase o se detenga, y hacer contacto visual antes de cruzar.",
+                "isCorrect": true,
+                "feedback": "Correcto. Sin contacto visual, no cruzas."
+              },
+              {
+                "id": "c",
+                "text": "Mover los brazos y seguir caminando.",
+                "isCorrect": false,
+                "feedback": "Hacer señas no quiere decir que te vio. Detente y espera la señal."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "quiz": {
+    "title": "Lección 9: repaso de montacargas",
+    "passThreshold": 80,
+    "questions": [
+      {
+        "id": "k1",
+        "type": "mcq",
+        "prompt": "Antes de cruzar enfrente de un montacargas, ¿qué debes hacer?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Caminar rápido"
+          },
+          {
+            "id": "b",
+            "text": "Detenerte y hacer contacto visual con el operador",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Hacer una seña y seguir"
+          },
+          {
+            "id": "d",
+            "text": "Gritar"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Detente y haz contacto visual antes de cruzar.",
+          "incorrect": "Si no le ves los ojos, él no te ve a ti. Detente y espera la señal."
+        }
+      },
+      {
+        "id": "k2",
+        "type": "mcq",
+        "prompt": "¿Por qué se abre la parte de atrás de un montacargas cuando da la vuelta?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Da la vuelta con las ruedas traseras",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Las uñas son muy largas"
+          },
+          {
+            "id": "c",
+            "text": "El piso está resbaloso"
+          },
+          {
+            "id": "d",
+            "text": "No se abre"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "La dirección en las ruedas traseras hace que el contrapeso se abra.",
+          "incorrect": "Los montacargas dan la vuelta con las ruedas traseras, así que la parte de atrás se abre."
+        }
+      },
+      {
+        "id": "k3",
+        "type": "mcq",
+        "prompt": "¿Cada cuándo se debe revisar un montacargas para buscar defectos?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Una vez al mes"
+          },
+          {
+            "id": "b",
+            "text": "Antes de usarse, por lo menos una vez al día, y cada turno si trabaja las 24 horas",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Una vez al año"
+          },
+          {
+            "id": "d",
+            "text": "Solo después de un choque"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Antes de usarse, por lo menos una vez al día, y cada turno si trabaja las 24 horas.",
+          "incorrect": "Los montacargas se revisan antes de usarse, por lo menos una vez al día. [1910.178(q)(7)]"
+        }
+      },
+      {
+        "id": "k4",
+        "type": "mcq",
+        "prompt": "¿Quién puede operar un montacargas?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Cualquiera con licencia de manejo"
+          },
+          {
+            "id": "b",
+            "text": "Cualquiera que terminó esta lección"
+          },
+          {
+            "id": "c",
+            "text": "Solo las personas capacitadas y evaluadas en ese tipo de montacargas",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Solo los supervisores"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Solo los operadores capacitados y evaluados.",
+          "incorrect": "Los operadores tienen que ser capacitados y evaluados antes de manejar. [1910.178(l)]"
+        }
+      },
+      {
+        "id": "k5",
+        "type": "mcq",
+        "prompt": "Un compañero te ofrece llevarte en las uñas hasta el siguiente pasillo. ¿Qué haces?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Subirte y agarrarte fuerte"
+          },
+          {
+            "id": "b",
+            "text": "Subirte solo si las uñas van abajo"
+          },
+          {
+            "id": "c",
+            "text": "Decir que no. Solo el operador va arriba.",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Mejor subirte a una tarima"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Di que no. Solo el operador va arriba.",
+          "incorrect": "Nada de pasajeros en las uñas ni en las tarimas. [1910.178(m)(3)]"
+        }
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Lección 9 · Montacargas",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "Detrás del rack: por qué los montacargas son diferentes",
+          "deck": "a",
+          "minutes": 5,
+          "tags": [
+            "GI.PIT.1"
+          ],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Revisa el cruce",
+          "game": "hunt",
+          "minutes": 4,
+          "tags": [
+            "GI.PIT.1"
+          ],
+          "xp": 25
+        },
+        {
+          "type": "slides",
+          "title": "Puntos ciegos, pasillos peatonales, andenes y la revisión antes del turno",
+          "deck": "b",
+          "minutes": 11,
+          "tags": [
+            "GI.PIT.1",
+            "GI.PIT.2",
+            "29 CFR 1910.178(k)",
+            "29 CFR 1910.178(m)",
+            "29 CFR 1910.178(n)",
+            "29 CFR 1910.178(q)"
+          ],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Sí o no",
+          "game": "dodont",
+          "minutes": 3,
+          "tags": [
+            "GI.PIT.1"
+          ],
+          "xp": 25
+        },
+        {
+          "type": "game",
+          "title": "Regla y razón",
+          "game": "rules",
+          "minutes": 3,
+          "tags": [
+            "GI.PIT.1",
+            "GI.PIT.2"
+          ],
+          "xp": 25
+        },
+        {
+          "type": "slides",
+          "title": "Operadores capacitados, estacionamiento y tarjetas de fuera de servicio",
+          "deck": "c",
+          "minutes": 4,
+          "tags": [
+            "GI.PIT.3",
+            "29 CFR 1910.178(l)"
+          ],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Dos decisiones en la planta",
+          "game": "apply",
+          "minutes": 4,
+          "tags": [
+            "GI.PIT.3"
+          ],
+          "xp": 25
+        },
+        {
+          "type": "quiz",
+          "title": "Lección 9: repaso de montacargas",
+          "minutes": 4,
+          "tags": [
+            "GI.PIT"
+          ],
+          "xp": 50
+        }
+      ]
+    }
+  ]
+}
