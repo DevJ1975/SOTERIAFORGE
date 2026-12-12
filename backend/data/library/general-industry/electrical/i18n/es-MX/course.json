@@ -1,0 +1,998 @@
+{
+  "format": 1,
+  "pack": "forge-manufacturing",
+  "version": "0.1.0",
+  "category": "general-industry",
+  "assetPrefix": "forge-mfg-l04-",
+  "title": "Forge Manufactura · Lección 4: Seguridad eléctrica",
+  "description": "Lección 4 de Forge Manufactura: cómo detectar riesgos eléctricos (cables dañados, tapas faltantes, multicontactos en cadena, tableros bloqueados), trabajo de personas calificadas y no calificadas, cables, tierra física e interruptores GFCI, espacio libre frente a tableros, áreas mojadas y escaleras, desenergizar, líneas aéreas, y qué hacer cuando alguien recibe una descarga.",
+  "summary": "Detecta los riesgos eléctricos antes de que alguien los toque, sabe qué te toca a ti y qué le toca al electricista, y corta la corriente primero si alguien recibe una descarga.",
+  "tags": [
+    "forge-manufacturing",
+    "GI.ELEC",
+    "29-cfr-1910-subpart-s"
+  ],
+  "cover": "cover",
+  "voice": {
+    "provider": "elevenlabs",
+    "id": "7DjUUzW7cLU7MpcphGek",
+    "name": "Coach Ray es-MX (Kadavi)",
+    "model": "eleven_v4",
+    "language": "es"
+  },
+  "review": {
+    "status": "draft",
+    "reviewer": "",
+    "credential": "",
+    "reviewedOn": "",
+    "notes": "Mexican Spanish AI draft by Claude; needs native safety professional review and back-translation of warnings, steps and answers."
+  },
+  "pictures": {
+    "cover": {
+      "file": "cover.jpg"
+    },
+    "wet_area": {
+      "file": "wet_area.jpg"
+    },
+    "bench_scan": {
+      "file": "bench_scan.jpg"
+    },
+    "panel_clear": {
+      "file": "panel_clear.jpg"
+    },
+    "gfci": {
+      "file": "gfci.jpg"
+    },
+    "cord_inspect": {
+      "file": "cord_inspect.jpg"
+    },
+    "ground_prong": {
+      "file": "ground_prong.jpg"
+    },
+    "call_electrician": {
+      "file": "call_electrician.jpg"
+    },
+    "qualified": {
+      "file": "qualified.jpg"
+    },
+    "overhead_lines": {
+      "file": "overhead_lines.jpg"
+    },
+    "shock_response": {
+      "file": "shock_response.jpg"
+    },
+    "aed": {
+      "file": "aed.jpg"
+    },
+    "ladder": {
+      "file": "ladder.jpg"
+    }
+  },
+  "videos": {},
+  "decks": {
+    "a": [
+      {
+        "id": "a1",
+        "title": "La segunda víctima",
+        "layout": "title",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "a1-t",
+            "text": "La electricidad no da segundas oportunidades."
+          }
+        ],
+        "narration": {
+          "script": "Turno de lavado, hace unos años. Un compañero de sanitización tenía un ventilador de piso conectado a un cable viejo lleno de cinta, ahí mismo en lo mojado. Agarró el ventilador para moverlo y se quedó pegado. Su compañero lo vio e hizo lo que la mayoría haríamos. Lo agarró. Ahora había dos personas en ese circuito. Por fin alguien bajó el interruptor de desconexión. Los dos sobrevivieron, pero estuvo cerca. Esta lección trata de ver ese cable antes de que alguien lo toque, y de saber qué hacer si alguien lo toca.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "background": {
+          "kind": "picture",
+          "assetRef": "picture:wet_area",
+          "dim": true
+        },
+        "notes": "La historia de Coach Ray es ficticia. Pregunta: ¿dónde está el interruptor de desconexión más cercano a tu área? Si la gente no sabe, eso es lo primero que hay que corregir."
+      },
+      {
+        "id": "a2",
+        "title": "Cómo te lastima la electricidad",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "a2-p",
+            "assetRef": "picture:wet_area",
+            "alt": "Un piso mojado de área de lavado con una extensión pelada y llena de cinta tirada en un charco y conectada a un ventilador."
+          },
+          {
+            "type": "bullets",
+            "id": "a2-b",
+            "items": [
+              "Tu cuerpo puede ser el camino a tierra.",
+              "Descarga, quemaduras y caídas después de una descarga.",
+              "El agua y el metal lo empeoran."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "La electricidad busca un camino hacia la tierra, y tu cuerpo funciona muy bien como ese camino. Se necesita muy poca corriente pasando por tu pecho para que se pare tu corazón. Descargas, quemaduras y caídas después de una descarga son los tres grandes. El agua, la piel húmeda y el metal que estés tocando hacen más fácil que la corriente te encuentre.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "a3",
+        "title": "Detéctalo antes de tocarlo",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "a3-p",
+            "assetRef": "picture:ground_prong",
+            "alt": "Una clavija con la pata de tierra rota junto a una clavija de tres patas en buen estado."
+          },
+          {
+            "type": "bullets",
+            "id": "a3-b",
+            "items": [
+              "Cables dañados o con cinta.",
+              "Cajas y tableros sin tapa.",
+              "Multicontactos conectados en cadena.",
+              "Tableros bloqueados.",
+              "Clavijas sin pata de tierra."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "a3-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.334(a)(2) y 1910.305(b)."
+          }
+        ],
+        "narration": {
+          "script": "La mayoría de las lesiones eléctricas en una planta empiezan con algo que puedes ver. Un cable con el forro rajado o con cinta. Una caja de conexiones sin tapa. Multicontactos conectados a otros multicontactos. Cajas apiladas frente a un tablero. Una clavija con la pata de tierra rota. Si lo ves, no lo uses, ponle una tarjeta y repórtalo.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "a4",
+        "title": "Sigue: revisa el banco de trabajo",
+        "layout": "title",
+        "transition": "zoom",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "a4-t",
+            "text": "¿Qué reportarías?"
+          }
+        ],
+        "narration": {
+          "script": "Aquí tienes un área de mantenimiento de la planta de demostración. Toca todo lo que podría darle una descarga a alguien, y deja lo que está bien.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      }
+    ],
+    "b": [
+      {
+        "id": "b1",
+        "title": "Calificado o no",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b1-p",
+            "assetRef": "picture:qualified",
+            "alt": "Un electricista calificado con careta y guantes con clasificación de arco probando un tablero con un probador de voltaje."
+          },
+          {
+            "type": "bullets",
+            "id": "b1-b",
+            "items": [
+              "Calificado: capacitado para trabajar cerca de partes energizadas expuestas.",
+              "No calificado: no tocas partes energizadas.",
+              "La capacitación corresponde al trabajo que haces."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b1-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.332 y la definición de persona calificada en 1910.399."
+          }
+        ],
+        "narration": {
+          "script": "OSHA divide a las personas en dos grupos. Una persona calificada recibió capacitación para trabajar en o cerca de partes energizadas expuestas, conoce los voltajes, las distancias y cómo hacer pruebas. Todos los demás no están calificados para ese trabajo, y esa es la mayoría de nosotros. No calificado quiere decir que no abres tableros, no metes la mano en gabinetes de control, y no restableces lo que se sigue botando. Llamas al electricista.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b2",
+        "title": "Sabe cuándo llamar",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b2-p",
+            "assetRef": "picture:call_electrician",
+            "alt": "Un operador parado lejos de un gabinete de control abierto, señalándolo y llamando por radio."
+          },
+          {
+            "type": "bullets",
+            "id": "b2-b",
+            "items": [
+              "Gabinete abierto, chispas, zumbido, olor a caliente: detente.",
+              "Mantén a la gente alejada.",
+              "Llama a una persona calificada.",
+              "No sigas restableciendo un breaker."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Si un gabinete está abierto, un breaker se sigue botando, o algo echa chispas, zumba o huele a caliente, detente. Mantén a la gente alejada y repórtalo. Un breaker que se bota una y otra vez te está diciendo algo. Restablecerlo una y otra vez es como empiezan los incendios.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b3",
+        "title": "Cables y clavijas",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b3-p",
+            "assetRef": "picture:cord_inspect",
+            "alt": "Un trabajador pasando una extensión amarilla entre sus manos y revisando la clavija de tres patas."
+          },
+          {
+            "type": "bullets",
+            "id": "b3-b",
+            "items": [
+              "Revísalo antes de cada turno.",
+              "Sin cinta, cortadas ni partes aplastadas.",
+              "La pata de tierra se queda puesta.",
+              "Solo temporal. No a través de paredes ni puertas."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b3-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.334(a) y 1910.305(g)(1)."
+          }
+        ],
+        "narration": {
+          "script": "Revisa el cable y la clavija antes de usarlos, en cada turno. Forro completo, sin cinta, sin cortadas, las tres patas. Nunca cortes ni dobles la pata de tierra para que entre una clavija. Las extensiones son para uso temporal. No pasan a través de paredes, puertas ni techos, y no reemplazan el cableado permanente.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b4",
+        "title": "Fallas a tierra y GFCI",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b4-p",
+            "assetRef": "picture:gfci",
+            "alt": "Un dedo con guante presionando el botón de prueba de un contacto GFCI a prueba de intemperie en un área de lavado."
+          },
+          {
+            "type": "bullets",
+            "id": "b4-b",
+            "items": [
+              "La pata de tierra le da un camino seguro a la corriente de falla.",
+              "Un GFCI corta la corriente rápido cuando hay una fuga.",
+              "Pruébalo: la corriente debe cortarse.",
+              "¿No se bota? Repórtalo."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Una falla a tierra es corriente que se fuga por donde no debe, por ejemplo a través de ti. La pata de tierra le da a esa corriente un camino seguro de regreso. Un GFCI va más allá. Vigila el circuito y corta la corriente en una fracción de segundo cuando detecta una fuga. Los vas a encontrar en áreas mojadas y de lavado. Presiona prueba, y la corriente debe cortarse. Presiona restablecer, y regresa. Si no se bota, repórtalo.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b5",
+        "title": "Mantén libres los tableros",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b5-p",
+            "assetRef": "picture:panel_clear",
+            "alt": "Una fila de tableros eléctricos cerrados con una zona a rayas en el piso enfrente y nada guardado ahí."
+          },
+          {
+            "type": "bullets",
+            "id": "b5-b",
+            "items": [
+              "Por lo menos 3 pies libres enfrente.",
+              "Por lo menos 30 pulgadas de ancho.",
+              "Nada guardado ahí. Nunca.",
+              "Breakers etiquetados, tapas cerradas."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b5-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.303(f) y 1910.303(g)(1)."
+          }
+        ],
+        "narration": {
+          "script": "Los tableros eléctricos necesitan espacio de trabajo libre enfrente: por lo menos tres pies de fondo y por lo menos treinta pulgadas de ancho. Ahí no se guarda nada, ni por un minuto. Los breakers están etiquetados para que cualquiera encuentre el correcto rápido en una emergencia. Las puertas de los tableros y las tapas de las cajas se mantienen cerradas.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b6",
+        "title": "Áreas mojadas y la escalera correcta",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b6-p",
+            "assetRef": "picture:ladder",
+            "alt": "Un trabajador en una escalera de tijera amarilla de fibra de vidrio alcanzando una lámpara, con una escalera de aluminio apartada."
+          },
+          {
+            "type": "bullets",
+            "id": "b6-b",
+            "items": [
+              "Áreas mojadas: solo equipo clasificado para eso.",
+              "Cables fuera del piso y del agua.",
+              "Nada de trabajo eléctrico con las manos mojadas.",
+              "Escalera de fibra de vidrio. Sin anillos ni relojes."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b6-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.333(c)(7) y (c)(8), 1910.334(a)(5)."
+          }
+        ],
+        "narration": {
+          "script": "El agua y la electricidad son la peor combinación en una planta. En áreas mojadas o de lavado, usa solo equipo clasificado para eso, mantén los cables fuera del piso y del agua, y no toques nada eléctrico con las manos mojadas. Cerca de trabajos eléctricos, usa una escalera de fibra de vidrio, nunca de metal, y quítate anillos y relojes.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      }
+    ],
+    "c": [
+      {
+        "id": "c1",
+        "title": "Primero desenergiza",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c1-p",
+            "assetRef": "picture:qualified",
+            "alt": "Un electricista probando un tablero desenergizado junto a un interruptor de desconexión con un candado rojo de bloqueo."
+          },
+          {
+            "type": "bullets",
+            "id": "c1-b",
+            "items": [
+              "Apágalo y bloquéalo.",
+              "Prueba antes de tocar.",
+              "Tu candado, tu llave."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "c1-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.333(a) y (b)."
+          }
+        ],
+        "narration": {
+          "script": "La parte energizada más segura es la que no está energizada. Antes de que alguien trabaje en equipo eléctrico, se apaga y se bloquea, y una persona calificada lo prueba para comprobar que no tiene energía. Eso es lo de la lección de bloqueo y etiquetado, y aquí también aplica. Nunca confíes en un interruptor que no bloqueaste tú mismo.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "c2",
+        "title": "Líneas aéreas",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c2-p",
+            "assetRef": "picture:overhead_lines",
+            "alt": "Un montacargas estacionado con el mástil abajo, bien lejos de líneas eléctricas aéreas, mientras un trabajador señala hacia arriba."
+          },
+          {
+            "type": "bullets",
+            "id": "c2-b",
+            "items": [
+              "Mira hacia arriba antes de levantar.",
+              "Mantente por lo menos a 10 pies.",
+              "Mástiles, elevadores y cargas largas cuentan."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "c2-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.333(c)(3)."
+          }
+        ],
+        "narration": {
+          "script": "Afuera, mira hacia arriba. Las líneas eléctricas aéreas no están aisladas para protegerte. Mantente tú, las escaleras y cualquier cosa que cargues por lo menos a diez pies de distancia. Los mástiles de montacargas, las plataformas de tijera y los tubos largos también cuentan. Si no estás seguro del voltaje, trátalo como mortal y mantén tu distancia.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "c3",
+        "title": "Si alguien recibe una descarga",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c3-p",
+            "assetRef": "picture:shock_response",
+            "alt": "Un trabajador bajando un interruptor de desconexión rojo mientras otro pide ayuda, parados lejos de un trabajador caído."
+          },
+          {
+            "type": "bullets",
+            "id": "c3-b",
+            "items": [
+              "No lo toques.",
+              "Corta la corriente en la fuente.",
+              "Llama al 911 y al número de la planta.",
+              "RCP y DEA una vez que se cortó, si tienes capacitación.",
+              "Toda descarga se revisa.",
+              "Número de emergencia: {{site.emergency_number}}."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Si alguien recibe una descarga, no lo toques. Si sigue en contacto, tú te vuelves el siguiente camino. Corta la corriente en el interruptor de desconexión o en el breaker. Llama al 911 y al número de emergencia de tu planta. Una vez que se cortó la corriente, empieza la RCP y trae el DEA si tienes capacitación. Y toda descarga recibe una revisión médica, aunque la persona diga que está bien, porque los problemas del corazón pueden aparecer después.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "c4",
+        "title": "De regreso al piso de lavado",
+        "layout": "title",
+        "transition": "zoom",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c4-p",
+            "assetRef": "picture:aed",
+            "alt": "Un trabajador abriendo un gabinete de DEA montado en la pared junto a una estación de primeros auxilios."
+          },
+          {
+            "type": "text",
+            "id": "c4-t",
+            "text": "Velo. Etiquétalo. Repórtalo. Primero corta la corriente."
+          }
+        ],
+        "narration": {
+          "script": "Si alguien hubiera sacado de uso ese cable con cinta, nadie habría recibido una descarga. Y si su compañero hubiera ido al interruptor de desconexión en lugar de agarrarle el brazo, habría habido una víctima, no dos. Velo, etiquétalo, repórtalo. Y si pasa, primero corta la corriente. Ahora intenta dos decisiones en la planta.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      }
+    ]
+  },
+  "games": {
+    "hunt": {
+      "title": "Lección 4: revisa el banco de mantenimiento",
+      "config": {
+        "kind": "inspect_hotspots",
+        "title": "Toca cada punto. Reporta lo que podría darle una descarga a alguien, y deja lo que está bien.",
+        "imageUrl": "picture:bench_scan",
+        "imageAlt": "Un área de mantenimiento de la planta con un tablero eléctrico bloqueado, una caja de conexiones abierta, multicontactos en cadena, un cable dañado cerca del agua y un contacto con tapa.",
+        "removeLabel": "Etiquetar y reportar",
+        "proceedLabel": "Está bien",
+        "passMark": 80,
+        "spots": [
+          {
+            "id": "panel",
+            "label": "Tablero eléctrico",
+            "x": 13,
+            "y": 38,
+            "defect": true,
+            "finding": "Hay cajas apiladas en el espacio de trabajo frente al tablero. Mantén siempre libres por lo menos 3 pies de fondo y 30 pulgadas de ancho. [1910.303(g)(1)]"
+          },
+          {
+            "id": "jbox",
+            "label": "Caja de conexiones",
+            "x": 31,
+            "y": 22,
+            "defect": true,
+            "finding": "Falta la tapa y hay cables energizados expuestos. Las cajas necesitan tapa. Repórtalo y mantén a la gente alejada. [1910.305(b)]"
+          },
+          {
+            "id": "strips",
+            "label": "Multicontactos en el banco",
+            "x": 58,
+            "y": 35,
+            "defect": true,
+            "finding": "Multicontactos conectados a otros multicontactos sobrecargan el circuito y son un riesgo de incendio. Conecta a un contacto de pared y reporta que hacen falta más contactos."
+          },
+          {
+            "id": "cord",
+            "label": "Cable naranja en el piso",
+            "x": 74,
+            "y": 86,
+            "defect": true,
+            "finding": "No te metas al agua. El forro está cortado y se ven los cables, tirado en el agua. No lo toques. Corta la corriente, ponle una tarjeta, sácalo de uso y repórtalo. [1910.334(a)(2)]"
+          },
+          {
+            "id": "outlet",
+            "label": "Contacto de pared",
+            "x": 91,
+            "y": 25,
+            "defect": false,
+            "finding": "Montado y con su placa puesta. Aquí no hay nada mal."
+          },
+          {
+            "id": "drill",
+            "label": "Taladro inalámbrico",
+            "x": 81,
+            "y": 29,
+            "defect": false,
+            "finding": "Herramienta de batería, sin cable, guardada en el banco. Está bien."
+          }
+        ]
+      }
+    },
+    "who": {
+      "title": "Lección 4: te toca a ti o al electricista",
+      "config": {
+        "kind": "sort_buckets",
+        "title": "Eres operador, no electricista. ¿Te toca a ti, o llamas a una persona calificada?",
+        "passMark": 75,
+        "cards": [
+          {
+            "id": "inspect",
+            "label": "Revisar tu cable y clavija antes del turno"
+          },
+          {
+            "id": "gfci",
+            "label": "Presionar prueba en el GFCI de tu área de lavado"
+          },
+          {
+            "id": "clear",
+            "label": "Quitar cajas de enfrente de un tablero"
+          },
+          {
+            "id": "tag",
+            "label": "Ponerle tarjeta a un cable pelado y sacarlo de uso"
+          },
+          {
+            "id": "open",
+            "label": "Abrir un gabinete de control para buscar un cable flojo"
+          },
+          {
+            "id": "reset",
+            "label": "Restablecer un breaker que se ha botado tres veces hoy"
+          },
+          {
+            "id": "rewire",
+            "label": "Cambiar la clavija rota de un cable"
+          },
+          {
+            "id": "test",
+            "label": "Probar el voltaje de un tablero antes de trabajar"
+          }
+        ],
+        "buckets": [
+          {
+            "id": "mine",
+            "label": "Me toca a mí",
+            "correctCardIds": [
+              "inspect",
+              "gfci",
+              "clear",
+              "tag"
+            ]
+          },
+          {
+            "id": "qual",
+            "label": "Llamar a una persona calificada",
+            "correctCardIds": [
+              "open",
+              "reset",
+              "rewire",
+              "test"
+            ]
+          }
+        ]
+      }
+    },
+    "match": {
+      "title": "Lección 4: relaciona la protección",
+      "config": {
+        "kind": "match_pairs",
+        "title": "Relaciona cada riesgo con lo que te protege.",
+        "passMark": 80,
+        "pairs": [
+          {
+            "id": "wet",
+            "question": {
+              "id": "wet-q",
+              "label": "Contacto en área de lavado"
+            },
+            "answer": {
+              "id": "wet-a",
+              "label": "GFCI que se bota cuando hay fuga de corriente"
+            }
+          },
+          {
+            "id": "panel",
+            "question": {
+              "id": "panel-q",
+              "label": "Tablero eléctrico"
+            },
+            "answer": {
+              "id": "panel-a",
+              "label": "3 pies de espacio libre enfrente"
+            }
+          },
+          {
+            "id": "lines",
+            "question": {
+              "id": "lines-q",
+              "label": "Líneas eléctricas aéreas"
+            },
+            "answer": {
+              "id": "lines-a",
+              "label": "Mantenerse por lo menos a 10 pies"
+            }
+          },
+          {
+            "id": "ladder",
+            "question": {
+              "id": "ladder-q",
+              "label": "Escalera cerca de trabajos eléctricos"
+            },
+            "answer": {
+              "id": "ladder-a",
+              "label": "De fibra de vidrio, no de metal"
+            }
+          },
+          {
+            "id": "fault",
+            "question": {
+              "id": "fault-q",
+              "label": "Falla a tierra en una herramienta"
+            },
+            "answer": {
+              "id": "fault-a",
+              "label": "Pata de tierra completa en la clavija"
+            }
+          }
+        ]
+      }
+    },
+    "apply": {
+      "title": "Lección 4: dos decisiones en la planta",
+      "config": {
+        "kind": "scenario_cards",
+        "title": "Dos decisiones en la planta. ¿Qué haces?",
+        "passMark": 100,
+        "scenarios": [
+          {
+            "id": "shock",
+            "prompt": "Un compañero agarra una bomba portátil en un área mojada y se queda paralizado, todavía sosteniéndola. El interruptor de desconexión está en la pared a diez pies.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Jalarlo del brazo para separarlo de la bomba.",
+                "isCorrect": false,
+                "feedback": "Si sigue en contacto, tú te vuelves parte del circuito. Nunca toques a alguien que podría estar energizado."
+              },
+              {
+                "id": "b",
+                "text": "Bajar el interruptor de desconexión, pedir ayuda y luego ayudarlo cuando ya no haya corriente.",
+                "isCorrect": true,
+                "feedback": "Correcto. Primero corta la corriente, luego llama al 911 y al número de la planta, y empieza la RCP o trae el DEA si tienes capacitación."
+              },
+              {
+                "id": "c",
+                "text": "Echarle agua a la bomba para enfriarla.",
+                "isCorrect": false,
+                "feedback": "El agua lo empeora. Primero corta la corriente en el interruptor de desconexión."
+              }
+            ]
+          },
+          {
+            "id": "cord",
+            "prompt": "Necesitas un cable para un esmeril. El único que hay en el almacén de herramientas tiene cinta de aislar enrollada sobre una cortada del forro. El trabajo es urgente.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Usarlo. La cinta tapa la cortada.",
+                "isCorrect": false,
+                "feedback": "La cinta no es una reparación. Un cable dañado se saca de servicio hasta que se repare o se reemplace. [1910.334(a)(2)]"
+              },
+              {
+                "id": "b",
+                "text": "Ponerle tarjeta, sacarlo de servicio, reportarlo y conseguir un cable en buen estado.",
+                "isCorrect": true,
+                "feedback": "Correcto. Revisa los cables antes de usarlos y saca los dañados. Lo urgente nunca le gana a lo seguro."
+              },
+              {
+                "id": "c",
+                "text": "Ponerle más cinta y usarlo solo para este trabajo.",
+                "isCorrect": false,
+                "feedback": "Más cinta no lo arregla. Ponle una tarjeta y consigue un cable en buen estado."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "quiz": {
+    "title": "Lección 4: repaso de Seguridad eléctrica",
+    "passThreshold": 80,
+    "questions": [
+      {
+        "id": "k1",
+        "type": "mcq",
+        "prompt": "¿Cuánto espacio de trabajo libre se requiere frente a un tablero eléctrico?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Por lo menos 1 pie"
+          },
+          {
+            "id": "b",
+            "text": "Por lo menos 3 pies de fondo y 30 pulgadas de ancho",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Lo que quede después de guardar cosas"
+          },
+          {
+            "id": "d",
+            "text": "No se requiere espacio"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Por lo menos 3 pies de fondo y 30 pulgadas de ancho, siempre libres. [1910.303(g)(1)]",
+          "incorrect": "Los tableros necesitan por lo menos 3 pies de fondo y 30 pulgadas de ancho de espacio libre. [1910.303(g)(1)]"
+        }
+      },
+      {
+        "id": "k2",
+        "type": "mcq",
+        "prompt": "La pata de tierra de una clavija está rota. ¿Qué haces?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Usarla, las otras dos patas todavía funcionan."
+          },
+          {
+            "id": "b",
+            "text": "Usar un adaptador."
+          },
+          {
+            "id": "c",
+            "text": "Ponerle tarjeta, sacarla de servicio y reportarlo.",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Doblar las otras patas para que entre."
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Sin pata de tierra no hay camino seguro para la corriente de falla. Ponle tarjeta y repórtalo.",
+          "incorrect": "Una clavija sin pata de tierra se saca de servicio. [1910.334(a)(3)]"
+        }
+      },
+      {
+        "id": "k3",
+        "type": "mcq",
+        "prompt": "Un compañero está recibiendo una descarga y sigue tocando el equipo. ¿Qué haces primero?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Jalarlo para separarlo."
+          },
+          {
+            "id": "b",
+            "text": "Cortar la corriente en la fuente.",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Empezar la RCP."
+          },
+          {
+            "id": "d",
+            "text": "Echarle agua."
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Primero corta la corriente, para no convertirte en la segunda víctima.",
+          "incorrect": "Nunca lo toques mientras podría estar energizado. Primero corta la corriente."
+        }
+      },
+      {
+        "id": "k4",
+        "type": "mcq",
+        "prompt": "¿Qué tan cerca puedes acercar una escalera a una línea eléctrica aérea?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Puede tocarla si es de fibra de vidrio."
+          },
+          {
+            "id": "b",
+            "text": "No más cerca de 10 pies.",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "2 pies."
+          },
+          {
+            "id": "d",
+            "text": "A cualquier distancia si el día está seco."
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Mantente por lo menos a 10 pies. [1910.333(c)(3)]",
+          "incorrect": "Los trabajadores no calificados se mantienen por lo menos a 10 pies de las líneas aéreas. [1910.333(c)(3)]"
+        }
+      },
+      {
+        "id": "k5",
+        "type": "mcq",
+        "prompt": "¿Cuál de estos es trabajo de una persona calificada, no de un operador?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Revisar tu cable antes del turno"
+          },
+          {
+            "id": "b",
+            "text": "Probar un GFCI"
+          },
+          {
+            "id": "c",
+            "text": "Abrir un gabinete de control para arreglar un cable",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Mantener libre un tablero"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Trabajar cerca de partes energizadas expuestas es solo para personas calificadas.",
+          "incorrect": "Solo las personas calificadas trabajan en o cerca de partes energizadas expuestas. [1910.332, 1910.333]"
+        }
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Lección 4 · Seguridad eléctrica",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "La segunda víctima: riesgos eléctricos",
+          "deck": "a",
+          "minutes": 4,
+          "tags": [
+            "GI.ELEC.1",
+            "29 CFR 1910.334"
+          ],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Revisa el banco de mantenimiento",
+          "game": "hunt",
+          "minutes": 4,
+          "tags": [
+            "GI.ELEC.1"
+          ],
+          "xp": 25
+        },
+        {
+          "type": "slides",
+          "title": "Calificado o no, cables, GFCI y tableros",
+          "deck": "b",
+          "minutes": 9,
+          "tags": [
+            "GI.ELEC.2",
+            "GI.ELEC.3",
+            "29 CFR 1910.303",
+            "29 CFR 1910.332"
+          ],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Te toca a ti o al electricista",
+          "game": "who",
+          "minutes": 3,
+          "tags": [
+            "GI.ELEC.2"
+          ],
+          "xp": 25
+        },
+        {
+          "type": "game",
+          "title": "Relaciona la protección",
+          "game": "match",
+          "minutes": 3,
+          "tags": [
+            "GI.ELEC.3"
+          ],
+          "xp": 25
+        },
+        {
+          "type": "slides",
+          "title": "Desenergizar, líneas aéreas y qué hacer ante una descarga",
+          "deck": "c",
+          "minutes": 5,
+          "tags": [
+            "GI.ELEC.4",
+            "29 CFR 1910.333"
+          ],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Dos decisiones en la planta",
+          "game": "apply",
+          "minutes": 4,
+          "tags": [
+            "GI.ELEC.4"
+          ],
+          "xp": 25
+        },
+        {
+          "type": "quiz",
+          "title": "Lección 4: repaso de Seguridad eléctrica",
+          "minutes": 4,
+          "tags": [
+            "GI.ELEC"
+          ],
+          "xp": 50
+        }
+      ]
+    }
+  ]
+}
