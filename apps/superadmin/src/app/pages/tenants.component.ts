@@ -4,6 +4,7 @@ import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
 import { InputTextModule } from 'primeng/inputtext';
 import { TableModule } from 'primeng/table';
+import { RouterLink } from '@angular/router';
 import { formatTenantId } from '@assurance/auth';
 import { apiErrorMessage } from '../services/api-error';
 import { type TenantRow, type TenantStatus, TenantsService } from '../services/tenants.service';
@@ -11,7 +12,7 @@ import { type TenantRow, type TenantStatus, TenantsService } from '../services/t
 @Component({
   selector: 'assurance-superadmin-tenants',
   standalone: true,
-  imports: [FormsModule, ButtonModule, CardModule, InputTextModule, TableModule],
+  imports: [FormsModule, RouterLink, ButtonModule, CardModule, InputTextModule, TableModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="tenants">
@@ -77,7 +78,27 @@ import { type TenantRow, type TenantStatus, TenantsService } from '../services/t
               <td class="tenants__number">{{ tenantId(t.identityNumber) }}</td>
               <td>{{ t.status }}</td>
               <td>{{ t.plan }}</td>
-              <td>
+              <td class="tenants__actions">
+                <a
+                  pButton
+                  size="small"
+                  severity="secondary"
+                  label="Invite"
+                  [routerLink]="['/invites']"
+                  [queryParams]="{ tenant: t.id }"
+                ></a>
+                @if (t.plan === 'demo') {
+                  <a
+                    pButton
+                    size="small"
+                    severity="danger"
+                    [outlined]="true"
+                    label="Reset demo"
+                    [routerLink]="['/invites']"
+                    [queryParams]="{ tenant: t.id }"
+                    fragment="reset"
+                  ></a>
+                }
                 @if (t.status === 'active') {
                   <p-button
                     label="Suspend"
@@ -136,6 +157,14 @@ import { type TenantRow, type TenantStatus, TenantsService } from '../services/t
         flex-wrap: wrap;
         gap: 0.75rem;
         align-items: center;
+      }
+      .tenants__actions a {
+        text-decoration: none;
+      }
+      .tenants__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
       }
       .tenants__error {
         color: #b00020;

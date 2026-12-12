@@ -25,7 +25,7 @@ from apps.gamification.badges import ensure_default_badges
 
 from . import site_profile
 from .library import LIBRARY_TENANT_ID, PUBLIC_TENANT_ID
-from .models import Tenant, tenant_slug
+from .models import DEMO_PLAN, Tenant, tenant_slug
 from .modules import MODULE_KEYS, MODULES, default_modules, normalize
 
 log = logging.getLogger(__name__)
@@ -242,6 +242,11 @@ class ProvisionSerializer(serializers.Serializer):
     # Switched-on modules; every module when left out. Courses are always on.
     modules = _modules_field(required=False)
 
+    def validate_plan(self, value):
+        if value == DEMO_PLAN:
+            raise ValidationError("Demo tenants are made with manage.py seed_showcase.")
+        return value
+
     def validate_id(self, value):
         if value in RESERVED_TENANT_IDS:
             raise ValidationError("This id is reserved for a platform host.")
@@ -354,6 +359,11 @@ class TenantDetailView(SuperadminView):
         fields["modules"] = "modules"
         with transaction.atomic():
             tenant = get_object_or_404(Tenant.objects.select_for_update(), pk=tenant_id)
+            if data.get("plan") == DEMO_PLAN and tenant.plan != DEMO_PLAN:
+                # A demo tenant's history can be wiped (Reset demo): never a customer's.
+                raise ValidationError(
+                    {"plan": ["A tenant can't be turned into a demo; seed a new demo tenant."]}
+                )
             changed = {}
             for key, attr in fields.items():
                 if key in data and getattr(tenant, attr) != data[key]:

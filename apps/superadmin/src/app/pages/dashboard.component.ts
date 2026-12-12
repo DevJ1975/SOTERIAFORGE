@@ -70,6 +70,12 @@ export class SuperadminDashboardComponent {
       link: '/tenants',
     },
     {
+      title: 'Invite people',
+      description:
+        'Invite anyone to any organization with a role, by email or a link you paste. Reset the demo.',
+      link: '/invites',
+    },
+    {
       title: 'Global Course Library',
       description: 'Curate and publish courses available across all tenants.',
       link: '/library',
