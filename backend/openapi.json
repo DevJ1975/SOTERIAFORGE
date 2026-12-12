@@ -1233,6 +1233,293 @@
                 }
             }
         },
+        "/api/auth/passkeys": {
+            "get": {
+                "operationId": "auth_passkeys_retrieve",
+                "tags": [
+                    "auth"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PasskeyList"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/auth/passkeys/{passkey_id}": {
+            "patch": {
+                "operationId": "auth_passkeys_partial_update",
+                "description": "Rename or remove one of your own passkeys.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "passkey_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "auth"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedPasskeyRenameRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedPasskeyRenameRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedPasskeyRenameRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Passkey"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "auth_passkeys_destroy",
+                "description": "Rename or remove one of your own passkeys.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "passkey_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "auth"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/auth/passkeys/register": {
+            "post": {
+                "operationId": "auth_passkeys_register_create",
+                "description": "Finish adding a passkey with the browser's answer.",
+                "tags": [
+                    "auth"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PasskeyRegisterRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PasskeyRegisterRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PasskeyRegisterRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Passkey"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/auth/passkeys/register/options": {
+            "post": {
+                "operationId": "auth_passkeys_register_options_create",
+                "description": "Start adding a passkey for this device (asks for the password when there is one).",
+                "tags": [
+                    "auth"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PasskeyRegisterOptionsRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PasskeyRegisterOptionsRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PasskeyRegisterOptionsRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PasskeyOptionsResponse"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/auth/passkeys/sign-in": {
+            "post": {
+                "operationId": "auth_passkeys_sign_in_create",
+                "description": "Step 2: the browser's signed answer; returns the usual token pair.",
+                "tags": [
+                    "auth"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PasskeySignInRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PasskeySignInRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PasskeySignInRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {}
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TokenResponse"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/auth/passkeys/sign-in/options": {
+            "post": {
+                "operationId": "auth_passkeys_sign_in_options_create",
+                "description": "Step 1: a challenge for the browser's passkey prompt (any passkey on the device).",
+                "tags": [
+                    "auth"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PasskeySignInOptionsRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PasskeySignInOptionsRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PasskeySignInOptionsRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {}
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PasskeyOptionsResponse"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/auth/password": {
             "post": {
                 "operationId": "auth_password_create",
@@ -16891,6 +17178,140 @@
                     "title"
                 ]
             },
+            "Passkey": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "synced": {
+                        "type": "boolean"
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "lastUsedAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    }
+                },
+                "required": [
+                    "createdAt",
+                    "id",
+                    "lastUsedAt",
+                    "name",
+                    "synced"
+                ]
+            },
+            "PasskeyList": {
+                "type": "object",
+                "properties": {
+                    "passkeys": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Passkey"
+                        }
+                    },
+                    "canAdd": {
+                        "type": "boolean"
+                    },
+                    "reason": {
+                        "type": "string"
+                    },
+                    "needsPassword": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "canAdd",
+                    "needsPassword",
+                    "passkeys",
+                    "reason"
+                ]
+            },
+            "PasskeyOptionsResponse": {
+                "type": "object",
+                "properties": {
+                    "challengeId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "publicKey": {}
+                },
+                "required": [
+                    "challengeId",
+                    "publicKey"
+                ]
+            },
+            "PasskeyRegisterOptionsRequest": {
+                "type": "object",
+                "properties": {
+                    "password": {
+                        "type": "string"
+                    }
+                }
+            },
+            "PasskeyRegisterRequest": {
+                "type": "object",
+                "properties": {
+                    "challengeId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "credential": {},
+                    "name": {
+                        "type": "string",
+                        "maxLength": 60
+                    }
+                },
+                "required": [
+                    "challengeId",
+                    "credential"
+                ]
+            },
+            "PasskeySignInOptionsRequest": {
+                "type": "object",
+                "properties": {
+                    "tenant": {
+                        "type": "string"
+                    }
+                }
+            },
+            "PasskeySignInRequest": {
+                "type": "object",
+                "properties": {
+                    "challengeId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "credential": {},
+                    "tenant": {
+                        "type": "string"
+                    },
+                    "client": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/ClientEnum"
+                            }
+                        ],
+                        "default": "web"
+                    },
+                    "device": {
+                        "type": "string",
+                        "maxLength": 4096
+                    }
+                },
+                "required": [
+                    "challengeId",
+                    "credential"
+                ]
+            },
             "PasswordChangeRequest": {
                 "type": "object",
                 "properties": {
@@ -17245,6 +17666,16 @@
                     },
                     "status": {
                         "$ref": "#/components/schemas/OfferingStatusEnum"
+                    }
+                }
+            },
+            "PatchedPasskeyRenameRequest": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 60
                     }
                 }
             },
