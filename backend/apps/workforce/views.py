@@ -11,6 +11,7 @@ from django.db.models import Count, Q
 from django.http import Http404
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
+from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import extend_schema
 from rest_framework import serializers, status
 from rest_framework.exceptions import ValidationError
@@ -858,6 +859,7 @@ def _module(key: str) -> templates.TrainingModule:
 class TemplateModuleListView(StaffView):
     """Training modules with position templates (Forge Manufacturing, ...)."""
 
+    @extend_schema(operation_id="workforce_templates_list", responses=OpenApiTypes.OBJECT)
     def get(self, request):
         return Response(
             [templates.summary(request.tenant, m) for m in templates.modules().values()]
@@ -867,6 +869,7 @@ class TemplateModuleListView(StaffView):
 class TemplateModuleView(StaffView):
     """One module's templates as they would apply in this tenant (read only)."""
 
+    @extend_schema(responses=OpenApiTypes.OBJECT)
     def get(self, request, module_key):
         return Response(templates.preview(request.tenant, _module(module_key)))
 
@@ -888,7 +891,7 @@ def _check_choices(module, choices: dict) -> None:
 class TemplateApplyView(StaffView):
     """Create (or add to) positions from templates. Never removes anything."""
 
-    @extend_schema(request=TemplateApplySerializer)
+    @extend_schema(request=TemplateApplySerializer, responses=OpenApiTypes.OBJECT)
     def post(self, request, module_key):
         module = _module(module_key)
         body = TemplateApplySerializer(data=request.data)

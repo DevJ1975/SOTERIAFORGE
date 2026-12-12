@@ -9436,6 +9436,91 @@
                 }
             }
         },
+        "/api/workforce/pending/{pending_id}": {
+            "post": {
+                "operationId": "workforce_pending_create",
+                "description": "Point a pending template requirement at one of the tenant's courses (POST), or\ndrop it (DELETE).",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "pending_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "workforce"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PendingLinkRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PendingLinkRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PendingLinkRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Requirement"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "workforce_pending_destroy",
+                "description": "Point a pending template requirement at one of the tenant's courses (POST), or\ndrop it (DELETE).",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "pending_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "workforce"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
         "/api/workforce/positions": {
             "get": {
                 "operationId": "workforce_positions_list",
@@ -9783,6 +9868,127 @@
                             "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/TeamReport"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/workforce/templates": {
+            "get": {
+                "operationId": "workforce_templates_list",
+                "description": "Training modules with position templates (Forge Manufacturing, ...).",
+                "tags": [
+                    "workforce"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/workforce/templates/{module_key}": {
+            "get": {
+                "operationId": "workforce_templates_retrieve",
+                "description": "One module's templates as they would apply in this tenant (read only).",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "module_key",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "workforce"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/workforce/templates/{module_key}/apply": {
+            "post": {
+                "operationId": "workforce_templates_apply_create",
+                "description": "Create (or add to) positions from templates. Never removes anything.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "module_key",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "workforce"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/TemplateApplyRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/TemplateApplyRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/TemplateApplyRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
                                 }
                             }
                         },
@@ -11454,6 +11660,28 @@
                 "required": [
                     "id",
                     "label"
+                ]
+            },
+            "ChoiceRequest": {
+                "type": "object",
+                "properties": {
+                    "key": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                    },
+                    "courses": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 200
+                        },
+                        "maxItems": 200
+                    }
+                },
+                "required": [
+                    "key"
                 ]
             },
             "Citation": {
@@ -15302,10 +15530,17 @@
                         "items": {
                             "$ref": "#/components/schemas/Requirement"
                         }
+                    },
+                    "pending": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Pending"
+                        }
                     }
                 },
                 "required": [
                     "courses",
+                    "pending",
                     "positions",
                     "requirements"
                 ]
@@ -15318,6 +15553,9 @@
                         "format": "uuid"
                     },
                     "title": {
+                        "type": "string"
+                    },
+                    "status": {
                         "type": "string"
                     }
                 },
@@ -16744,6 +16982,9 @@
                     },
                     "active": {
                         "type": "boolean"
+                    },
+                    "kind": {
+                        "$ref": "#/components/schemas/PositionKindEnum"
                     }
                 }
             },
@@ -16852,6 +17093,85 @@
                         }
                     }
                 }
+            },
+            "Pending": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "readOnly": true
+                    },
+                    "positionId": {
+                        "type": "string",
+                        "format": "uuid",
+                        "readOnly": true
+                    },
+                    "courseKey": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "title": {
+                        "type": "string",
+                        "maxLength": 300
+                    },
+                    "reason": {
+                        "$ref": "#/components/schemas/PendingReasonEnum"
+                    },
+                    "cite": {
+                        "type": "string",
+                        "maxLength": 300
+                    },
+                    "note": {
+                        "type": "string",
+                        "maxLength": 500
+                    },
+                    "onboarding": {
+                        "type": "boolean"
+                    },
+                    "dueWithinDays": {
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "refresherMonths": {
+                        "type": "integer",
+                        "readOnly": true
+                    }
+                },
+                "required": [
+                    "cite",
+                    "courseKey",
+                    "dueWithinDays",
+                    "id",
+                    "note",
+                    "onboarding",
+                    "positionId",
+                    "reason",
+                    "refresherMonths",
+                    "title"
+                ]
+            },
+            "PendingLinkRequest": {
+                "type": "object",
+                "properties": {
+                    "courseId": {
+                        "type": "string",
+                        "format": "uuid"
+                    }
+                },
+                "required": [
+                    "courseId"
+                ]
+            },
+            "PendingReasonEnum": {
+                "enum": [
+                    "planned",
+                    "missing",
+                    "tenant",
+                    "external"
+                ],
+                "type": "string",
+                "description": "* `planned` - Coming soon\n* `missing` - Not in your library yet\n* `tenant` - Your own course\n* `external` - Outside training"
             },
             "PeriodEnum": {
                 "enum": [
@@ -17028,10 +17348,25 @@
                     "active": {
                         "type": "boolean"
                     },
+                    "kind": {
+                        "$ref": "#/components/schemas/PositionKindEnum"
+                    },
                     "holders": {
                         "type": "integer",
                         "readOnly": true,
                         "default": 0
+                    },
+                    "templateModule": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "templateKey": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "templateVersion": {
+                        "type": "string",
+                        "readOnly": true
                     }
                 },
                 "required": [
@@ -17040,7 +17375,11 @@
                     "description",
                     "holders",
                     "id",
-                    "name"
+                    "kind",
+                    "name",
+                    "templateKey",
+                    "templateModule",
+                    "templateVersion"
                 ]
             },
             "PositionHolding": {
@@ -17077,6 +17416,14 @@
                     "startsOn"
                 ]
             },
+            "PositionKindEnum": {
+                "enum": [
+                    "position",
+                    "duty"
+                ],
+                "type": "string",
+                "description": "* `position` - Position\n* `duty` - Duty add-on"
+            },
             "PositionRequest": {
                 "type": "object",
                 "properties": {
@@ -17095,6 +17442,9 @@
                     },
                     "active": {
                         "type": "boolean"
+                    },
+                    "kind": {
+                        "$ref": "#/components/schemas/PositionKindEnum"
                     }
                 },
                 "required": [
@@ -17772,15 +18122,6 @@
                     "rating"
                 ]
             },
-            "ReasonEnum": {
-                "enum": [
-                    "thumbs_down",
-                    "abstained",
-                    "blocked"
-                ],
-                "type": "string",
-                "description": "* `thumbs_down` - thumbs_down\n* `abstained` - abstained\n* `blocked` - blocked"
-            },
             "ReasonsEnum": {
                 "enum": [
                     "inactive",
@@ -18082,9 +18423,14 @@
                         "maximum": 120,
                         "minimum": 1,
                         "nullable": true
+                    },
+                    "cite": {
+                        "type": "string",
+                        "maxLength": 300
                     }
                 },
                 "required": [
+                    "cite",
                     "courseId",
                     "dueWithinDays",
                     "onboarding",
@@ -18116,6 +18462,10 @@
                         "maximum": 120,
                         "minimum": 1,
                         "nullable": true
+                    },
+                    "cite": {
+                        "type": "string",
+                        "maxLength": 300
                     }
                 }
             },
@@ -18252,7 +18602,7 @@
                         }
                     },
                     "reason": {
-                        "$ref": "#/components/schemas/ReasonEnum"
+                        "$ref": "#/components/schemas/ReviewItemReasonEnum"
                     },
                     "status": {
                         "$ref": "#/components/schemas/CoachReviewStatusEnum"
@@ -18286,6 +18636,15 @@
                     "reviewNote",
                     "status"
                 ]
+            },
+            "ReviewItemReasonEnum": {
+                "enum": [
+                    "thumbs_down",
+                    "abstained",
+                    "blocked"
+                ],
+                "type": "string",
+                "description": "* `thumbs_down` - thumbs_down\n* `abstained` - abstained\n* `blocked` - blocked"
             },
             "ReviewQueue": {
                 "type": "object",
@@ -19249,6 +19608,20 @@
                 ],
                 "type": "string",
                 "description": "* `1-10` - Up To 10\n* `11-50` - Up To 50\n* `51-200` - Up To 200\n* `201-1000` - Up To 1000\n* `1000+` - Over 1000"
+            },
+            "TemplateApplyRequest": {
+                "type": "object",
+                "properties": {
+                    "positions": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ChoiceRequest"
+                        }
+                    }
+                },
+                "required": [
+                    "positions"
+                ]
             },
             "Tenant": {
                 "type": "object",
