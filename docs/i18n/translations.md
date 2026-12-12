@@ -29,13 +29,15 @@ backend/data/library/general-industry/<topic>/
     exam-bank.json       same items and answers, translated text
     media/*.mp3          Ray's Spanish clips, one per slide id (required)
     media/*.jpg          only pictures that need Spanish signs or labels (optional)
-    games/<game>.strings.json   {"<id>": "text"} for the Unity games: spot, item, bin,
-                                beat, choice and step ids plus "title" and "intro"
 ```
 
 Pictures and videos fall back to the English `media/`. Narration never does: a slide with
 no Spanish clip plays without audio and the loader lists it as missing.
-Never edit `games/*.game.json` or `games/manifest.json`; `build_games.py` regenerates them.
+Game text needs no extra file. The `games` section of the translated `course.json` holds every
+label, finding and feedback line under the same game key and ids as the English one, and the
+Unity kit reads game text from `course.json` by that key. To show a game in Spanish it reads
+`i18n/es-MX/course.json` instead. Never edit `games/*.game.json`; `build_games.py` regenerates
+them, and scoring is the same in every language.
 
 ## Steps for each lesson
 
