@@ -1,0 +1,47 @@
+{
+  "id": "ppe.order",
+  "format": 3,
+  "passScore": 75,
+  "parTimeMs": 48000,
+  "minDurationMs": 6400,
+  "game": {
+    "template": "conveyor_sort",
+    "bins": ["before", "ppe"],
+    "items": [
+      {
+        "id": "guard",
+        "to": "before"
+      },
+      {
+        "id": "exhaust",
+        "to": "before"
+      },
+      {
+        "id": "safer",
+        "to": "before"
+      },
+      {
+        "id": "rotate",
+        "to": "before"
+      },
+      {
+        "id": "plugs",
+        "to": "ppe"
+      },
+      {
+        "id": "gloves",
+        "to": "ppe"
+      },
+      {
+        "id": "resp",
+        "to": "ppe"
+      },
+      {
+        "id": "shield",
+        "to": "ppe"
+      }
+    ],
+    "waves": 3,
+    "holdSlots": 1
+  }
+}

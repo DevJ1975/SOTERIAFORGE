@@ -24,7 +24,9 @@ pytestmark = [
 ]
 
 PLAYER = "https://games.example.test/forge-player/1.0.0/index.html"
-DATA = Path(django_settings.BASE_DIR) / "data" / "forge_manufacturing" / "l07_loto"
+LIBRARY = Path(django_settings.BASE_DIR) / "data" / "library"
+COURSE = LIBRARY / "courses" / "forge-manufacturing"
+DATA = LIBRARY / "general-industry" / "loto"
 TITLE = "Forge Manufacturing · Lesson 7: Lockout/Tagout (prototype)"
 
 
@@ -140,7 +142,14 @@ def test_seeding_twice_changes_nothing(lakewood, source):
     assert [(lesson.pk, lesson.order) for lesson in lessons(lakewood)] == first
 
 
-LESSON_DIRS = sorted(p.parent for p in DATA.parent.glob("l*/course.json"))
+MANIFEST = json.loads((COURSE / "manifest.json").read_text(encoding="utf-8"))
+LESSON_DIRS = [LIBRARY / MANIFEST["library"] / topic for topic in MANIFEST["lessons"]]
+
+
+def test_the_course_manifest_names_every_library_lesson_once():
+    assert len(LESSON_DIRS) == 14 == len(set(LESSON_DIRS))
+    on_disk = {p.parent for p in (LIBRARY / MANIFEST["library"]).glob("*/course.json")}
+    assert set(LESSON_DIRS) == on_disk
 
 
 @pytest.mark.parametrize("folder", LESSON_DIRS, ids=lambda p: p.name)
@@ -172,7 +181,7 @@ def test_every_lesson_folder_loads(lakewood, folder, tmp_path, settings):
     assert Lesson.objects.filter(tenant=lakewood, module__course__title=title).exists()
 
 
-EXAM = DATA.parent / "final_exam"
+EXAM = COURSE / MANIFEST["finalExam"]
 
 
 def test_the_final_exam_follows_the_blueprint():
@@ -204,7 +213,7 @@ def test_the_final_exam_is_current():
     import importlib.util
 
     spec = importlib.util.spec_from_file_location(
-        "build_final_exam", DATA.parent / "build_final_exam.py"
+        "build_final_exam", COURSE / "build_final_exam.py"
     )
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

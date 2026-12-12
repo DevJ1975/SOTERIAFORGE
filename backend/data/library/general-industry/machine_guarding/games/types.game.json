@@ -1,0 +1,33 @@
+{
+  "id": "machine_guarding.types",
+  "format": 3,
+  "passScore": 80,
+  "parTimeMs": 40000,
+  "minDurationMs": 4000,
+  "game": {
+    "template": "switchboard",
+    "sockets": ["fixed-a", "inter-a", "adj-a", "light-a", "two-a"],
+    "calls": [
+      {
+        "id": "fixed",
+        "to": "fixed-a"
+      },
+      {
+        "id": "inter",
+        "to": "inter-a"
+      },
+      {
+        "id": "adj",
+        "to": "adj-a"
+      },
+      {
+        "id": "light",
+        "to": "light-a"
+      },
+      {
+        "id": "two",
+        "to": "two-a"
+      }
+    ]
+  }
+}

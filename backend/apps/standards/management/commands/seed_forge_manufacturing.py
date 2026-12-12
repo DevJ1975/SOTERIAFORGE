@@ -10,7 +10,11 @@
 
     # one lesson folder (default: the Lesson 7 Lockout/Tagout prototype)
     python manage.py seed_forge_manufacturing --tenant <id> \\
-        [--source backend/data/forge_manufacturing/l03_exit_fire] [--player-url ...] [--publish]
+        [--source backend/data/library/general-industry/exit_fire] [--player-url ...] [--publish]
+
+The lessons live in the shared library, backend/data/library/general-industry/<topic>/, so
+other courses can reuse them; the course's lesson order and final exam come from
+backend/data/library/courses/forge-manufacturing/manifest.json.
 
 It is `seed_forklift_demo` with Forge Manufacturing folders: narrated slide decks, drag and
 drop activities (picture cards), photo hazard hunts, scenario cards and a quiz from
@@ -20,6 +24,7 @@ content packs use); without it only its text version is loaded. Missing media is
 and reported. Running it again refreshes the courses in place.
 """
 
+import json
 from pathlib import Path
 
 from django.conf import settings
@@ -29,15 +34,20 @@ from apps.learning.languages import DEFAULT_LANGUAGE, normalize
 
 from .seed_forklift_demo import Command as ForkliftDemoCommand
 
-ROOT = Path(settings.BASE_DIR) / "data" / "forge_manufacturing"
-DATA = ROOT / "l07_loto"
-FINAL_EXAM = "final_exam"
+LIBRARY = Path(settings.BASE_DIR) / "data" / "library"
+COURSE = LIBRARY / "courses" / "forge-manufacturing"
+DATA = LIBRARY / "general-industry" / "loto"
 
 
-def course_folders(root: Path = ROOT) -> list[Path]:
-    """The lesson folders in lesson order, then the final exam."""
-    lessons = sorted(p.parent for p in root.glob("l[0-9][0-9]_*/course.json"))
-    exam = root / FINAL_EXAM
+def course_folders(course: Path = COURSE) -> list[Path]:
+    """The lesson folders in the course's lesson order, then the final exam."""
+    manifest = json.loads((course / "manifest.json").read_text(encoding="utf-8"))
+    topics = LIBRARY / manifest["library"]
+    lessons = [topics / topic for topic in manifest["lessons"]]
+    missing = [p.name for p in lessons if not (p / "course.json").is_file()]
+    if missing:
+        raise CommandError(f"Library lessons missing: {', '.join(missing)}")
+    exam = course / manifest["finalExam"]
     return lessons + ([exam] if (exam / "course.json").is_file() else [])
 
 
@@ -69,7 +79,7 @@ class Command(ForkliftDemoCommand):
             if skipped:
                 self.stdout.write(self.style.WARNING(f"No {lang} copy yet: {', '.join(skipped)}"))
         if not folders:
-            raise CommandError(f"No lesson folders under {ROOT}.")
+            raise CommandError(f"No lesson folders under {COURSE}.")
         for folder in folders:
             self.stdout.write(f"== {folder.name}")
             super().handle(*args, **{**options, "source": str(folder)})
