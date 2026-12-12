@@ -1,0 +1,69 @@
+{
+  "id": "confined_spaces.terms",
+  "lang": "en",
+  "title": "Lesson 13: match the term",
+  "kind": "match_pairs",
+  "config": {
+    "kind": "match_pairs",
+    "title": "Match each term to what it means.",
+    "passMark": 80,
+    "pairs": [
+      {
+        "id": "cs",
+        "question": {
+          "id": "cs-q",
+          "label": "Confined space"
+        },
+        "answer": {
+          "id": "cs-a",
+          "label": "Big enough to enter, limited way out, not for continuous work"
+        }
+      },
+      {
+        "id": "prcs",
+        "question": {
+          "id": "prcs-q",
+          "label": "Permit-required space"
+        },
+        "answer": {
+          "id": "prcs-a",
+          "label": "A confined space with a serious hazard"
+        }
+      },
+      {
+        "id": "engulf",
+        "question": {
+          "id": "engulf-q",
+          "label": "Engulfment"
+        },
+        "answer": {
+          "id": "engulf-a",
+          "label": "Being buried by grain, sand or liquid"
+        }
+      },
+      {
+        "id": "oxy",
+        "question": {
+          "id": "oxy-q",
+          "label": "Safe oxygen range"
+        },
+        "answer": {
+          "id": "oxy-a",
+          "label": "19.5% to 23.5%"
+        }
+      },
+      {
+        "id": "retr",
+        "question": {
+          "id": "retr-q",
+          "label": "Retrieval system"
+        },
+        "answer": {
+          "id": "retr-a",
+          "label": "Harness, line and winch to pull someone out from outside"
+        }
+      }
+    ]
+  },
+  "pictures": {}
+}

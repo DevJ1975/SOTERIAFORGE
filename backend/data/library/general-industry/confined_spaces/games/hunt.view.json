@@ -1,0 +1,60 @@
+{
+  "id": "confined_spaces.hunt",
+  "lang": "en",
+  "title": "Lesson 13: scan the vault",
+  "kind": "inspect_hotspots",
+  "config": {
+    "kind": "inspect_hotspots",
+    "title": "Tap each thing you see. Flag what could kill someone, and leave what's right.",
+    "imageUrl": "picture:space_scan",
+    "imageAlt": "An open vault manhole with no barricade, a running gas generator beside it, a worker leaning in alone, a danger sign and a gas meter.",
+    "removeLabel": "Flag it",
+    "proceedLabel": "It's fine",
+    "passMark": 80,
+    "spots": [
+      {
+        "id": "sign",
+        "label": "Red sign on the post",
+        "x": 9,
+        "y": 16,
+        "defect": false,
+        "finding": "Right. The space is posted: danger, permit-required confined space, do not enter. The sign does its job. The problem is the worker who went past it. [1910.146(c)(2)]"
+      },
+      {
+        "id": "generator",
+        "label": "Running generator",
+        "x": 30,
+        "y": 33,
+        "defect": true,
+        "finding": "A gas engine running right beside the opening. Its exhaust can pour carbon monoxide straight into the space. Move it well away and downwind."
+      },
+      {
+        "id": "opening",
+        "label": "Open manhole",
+        "x": 50,
+        "y": 80,
+        "defect": true,
+        "finding": "An open manhole with no barricade or guard. Someone could fall in. Barricade it and keep people away."
+      },
+      {
+        "id": "worker",
+        "label": "Worker leaning in",
+        "x": 72,
+        "y": 40,
+        "defect": true,
+        "finding": "His head and shoulders are inside the space. That counts as entry: no permit, no air test, no attendant, no retrieval line. Bad air can drop him in seconds."
+      },
+      {
+        "id": "meter",
+        "label": "Yellow gas meter",
+        "x": 94,
+        "y": 54,
+        "defect": true,
+        "finding": "The meter is sitting in its case while a worker already has his head inside. A meter only protects you if the air is tested from outside, before anyone leans in. Testing comes first."
+      }
+    ]
+  },
+  "pictures": {
+    "space_scan": "space_scan.jpg"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "id": "osha.rights",
+  "lang": "en",
+  "title": "Lesson 1: match your rights",
+  "kind": "match_pairs",
+  "config": {
+    "kind": "match_pairs",
+    "title": "Match each right to what it means for you.",
+    "passMark": 75,
+    "pairs": [
+      {
+        "id": "training",
+        "question": {
+          "id": "training-q",
+          "label": "Training"
+        },
+        "answer": {
+          "id": "training-a",
+          "label": "In a language and words you understand"
+        }
+      },
+      {
+        "id": "records",
+        "question": {
+          "id": "records-q",
+          "label": "Injury records"
+        },
+        "answer": {
+          "id": "records-a",
+          "label": "A copy of the 300 log by the next business day"
+        }
+      },
+      {
+        "id": "inspection",
+        "question": {
+          "id": "inspection-q",
+          "label": "Inspection"
+        },
+        "answer": {
+          "id": "inspection-a",
+          "label": "Ask OSHA to inspect and keep your name private"
+        }
+      },
+      {
+        "id": "results",
+        "question": {
+          "id": "results-q",
+          "label": "Hazard testing"
+        },
+        "answer": {
+          "id": "results-a",
+          "label": "See noise, air and chemical results"
+        }
+      },
+      {
+        "id": "retaliation",
+        "question": {
+          "id": "retaliation-q",
+          "label": "Retaliation"
+        },
+        "answer": {
+          "id": "retaliation-a",
+          "label": "File within 30 days if you're punished"
+        }
+      },
+      {
+        "id": "duty",
+        "question": {
+          "id": "duty-q",
+          "label": "General Duty Clause"
+        },
+        "answer": {
+          "id": "duty-a",
+          "label": "No recognized serious hazards, even without a standard"
+        }
+      }
+    ]
+  },
+  "pictures": {}
+}

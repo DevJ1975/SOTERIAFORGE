@@ -87,6 +87,43 @@ Labels, pictures, feedback text and sounds live in the lesson's presentation dat
 here. The game file holds only what decides the score, so it stays short enough for a
 subject expert to check against the answer key.
 
+## The screen's text: view files
+
+Beside each game file, `build_games.py` writes `<key>.view.json`: the game's title, its
+kind, the lesson's own game config (labels, findings, feedback, spot positions, the
+procedure's steps, shortcuts and site conditions) and the picture files it names. Each
+translation of the lesson (`i18n/<lang>/course.json`) gets its own
+`i18n/<lang>/games/<key>.view.json` with the same ids, so the Unity screens show any
+language without code changes. The launch passes the view as `view` beside `scenario` and
+`seed`, and the picture folder as `media`.
+
+After changing a lesson, from `backend/data/library/courses/forge-manufacturing/`:
+
+    python3 build_games.py && npx prettier --no-error-on-unmatched-pattern --write \
+        ../../general-industry/*/games \
+        "../../general-industry/*/i18n/*/games" games.json
+
+## The Unity screens
+
+One Unity scene, `Assets/Scenes/ForgeGames.unity` (menu **Soteria Forge > Create Games
+Scene**, built with **Build Games WebGL**), plays every game. `ForgeGameRouter` adds the
+screen for the game's template:
+
+- **Hazard Hunt** (`HazardHuntView`): the lesson's photo by flashlight. Tap a spot, then
+  hang a DANGER tag and pick what's wrong (the hazards' own findings, shortened), or leave
+  it as fine. The tag counter shows the one spare tag.
+- **Procedure Bench** (`ProcedureBenchView`): every step, the steps for other site
+  conditions and the real shortcuts, shuffled into one deck. Today's site condition is in
+  the briefing and the header. A step out of order shakes and stays; a shortcut is pulled
+  with its reason; a handed-over job lists the last shift's steps with FLAG buttons.
+
+Both share `ForgeGameScreen`: Coach Ray's briefing, the HUD (status lamp, score, par
+gauge), the scorecard (stars at 70, 90 and 100) and **What you learned**, which lists
+every miss and wrong call first, each with the lesson's finding. In the Editor, with no
+cmi5 launch, the session plays `Resources/ForgeGames/preview-hunt` (or `preview-bench`;
+set **Preview Game** on the Forge Game object). Conveyor Sort, Switchboard and Shift Call
+screens come next; until then the router says the game is coming.
+
 Ids can't contain `:` because the log uses it to separate a verb from its arguments.
 
 ## Checking a game file

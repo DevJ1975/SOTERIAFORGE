@@ -1,0 +1,58 @@
+{
+  "id": "pit.dodont",
+  "lang": "en",
+  "title": "Lesson 9: do or don't",
+  "kind": "sort_buckets",
+  "config": {
+    "kind": "sort_buckets",
+    "title": "Around powered trucks: do it, or don't?",
+    "passMark": 75,
+    "cards": [
+      {
+        "id": "walkway",
+        "label": "Use the marked walkway"
+      },
+      {
+        "id": "mirror",
+        "label": "Check the mirror at a blind corner"
+      },
+      {
+        "id": "nod",
+        "label": "Wait for the operator's nod"
+      },
+      {
+        "id": "horn",
+        "label": "Stop when you hear a horn"
+      },
+      {
+        "id": "ride",
+        "label": "Ride on the forks to the next aisle"
+      },
+      {
+        "id": "under",
+        "label": "Walk under raised forks"
+      },
+      {
+        "id": "phone",
+        "label": "Text while crossing a truck aisle"
+      },
+      {
+        "id": "jump",
+        "label": "Jump down from the dock"
+      }
+    ],
+    "buckets": [
+      {
+        "id": "do",
+        "label": "Do it",
+        "correctCardIds": ["walkway", "mirror", "nod", "horn"]
+      },
+      {
+        "id": "dont",
+        "label": "Don't",
+        "correctCardIds": ["ride", "under", "phone", "jump"]
+      }
+    ]
+  },
+  "pictures": {}
+}

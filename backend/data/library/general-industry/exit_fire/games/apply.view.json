@@ -1,0 +1,62 @@
+{
+  "id": "exit_fire.apply",
+  "lang": "en",
+  "title": "Lesson 3: two calls on the floor",
+  "kind": "scenario_cards",
+  "config": {
+    "kind": "scenario_cards",
+    "title": "Two calls on the floor. What do you do?",
+    "passMark": 100,
+    "scenarios": [
+      {
+        "id": "drill",
+        "prompt": "The fire alarm goes off mid-shift. Your lead says, 'It's probably the monthly test, keep running till we hear otherwise.' You don't see smoke.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Keep running. The lead knows best.",
+            "isCorrect": false,
+            "feedback": "An alarm means evacuate unless your plan says otherwise. Waiting to see smoke costs the time you need to get out."
+          },
+          {
+            "id": "b",
+            "text": "Stop work, take your route out, and go to the assembly point.",
+            "isCorrect": true,
+            "feedback": "Right. Treat every alarm as real. Unless you were told ahead of time that it's a test, it's real."
+          },
+          {
+            "id": "c",
+            "text": "Walk over to the alarm panel to see what tripped.",
+            "isCorrect": false,
+            "feedback": "Leave by your route and check in. The responders figure out what tripped."
+          }
+        ]
+      },
+      {
+        "id": "phone",
+        "prompt": "You're outside at the assembly point. You realize your phone and car keys are still in your locker, about 50 feet inside the door. There's no smoke at that end.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Run in fast and grab them. It's close.",
+            "isCorrect": false,
+            "feedback": "Never go back in. Conditions change in seconds, and nobody knows you're inside."
+          },
+          {
+            "id": "b",
+            "text": "Stay at the assembly point and tell the person doing the headcount you're out.",
+            "isCorrect": true,
+            "feedback": "Right. Things can be replaced. Checking in keeps anyone from going in after you."
+          },
+          {
+            "id": "c",
+            "text": "Ask a coworker to go in for you.",
+            "isCorrect": false,
+            "feedback": "Nobody goes back in for belongings. Stay out and check in."
+          }
+        ]
+      }
+    ]
+  },
+  "pictures": {}
+}

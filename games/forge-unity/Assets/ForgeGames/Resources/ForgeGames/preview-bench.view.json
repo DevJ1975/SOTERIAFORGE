@@ -1,0 +1,153 @@
+{
+  "id": "loto.breakout",
+  "lang": "en",
+  "title": "Lockout Breakout: lock out the case packer",
+  "kind": "procedure",
+  "config": {
+    "slug": "lockout-breakout",
+    "kind": "procedure",
+    "title": "Lockout Breakout: lock out the case packer",
+    "minutes": 6,
+    "xp": 100,
+    "cite": ["29 CFR 1910.147(d)", "29 CFR 1910.147(c)(9)", "29 CFR 1910.147 Appendix A"],
+    "briefing": "The case packer's infeed conveyor has a jam inside the guarded area. You are the authorized employee assigned to lock it out with its written energy control procedure. The procedure lists three isolating devices: the main electrical disconnect, the air supply valve for the pneumatic pusher, and the disconnect for the hydraulic power unit that runs the case elevator. The elevator is parked in the raised position.",
+    "passScore": 80,
+    "steps": [
+      {
+        "id": "prepare",
+        "label": "Read the case packer's energy control procedure and identify every energy source",
+        "why": "You need to know the type and magnitude of each energy source and how to control it before you shut anything down. [1910.147(d)(1)]"
+      },
+      {
+        "id": "notify",
+        "label": "Tell the operators and the packing crew that the case packer is being locked out",
+        "why": "Affected employees are notified before lockout devices go on, and why. [1910.147(c)(9)]"
+      },
+      {
+        "id": "shutdown",
+        "label": "Stop the case packer with its normal stop control",
+        "why": "An orderly shutdown keeps parts from moving unexpectedly. [1910.147(d)(2)]"
+      },
+      {
+        "id": "isolate-electric",
+        "label": "Open the main electrical disconnect",
+        "why": "The disconnect isolates the motor power. The stop button only opens a control circuit. [1910.147(b), (d)(3)]"
+      },
+      {
+        "id": "isolate-air",
+        "label": "Close the air supply valve to the pneumatic pusher",
+        "after": ["isolate-electric"],
+        "why": "Shop air can still drive the pusher with the power off. [1910.147(d)(3)]"
+      },
+      {
+        "id": "isolate-hpu",
+        "label": "Open the hydraulic power unit's disconnect",
+        "after": ["isolate-air"],
+        "why": "The hydraulic unit is a separate energy source with its own disconnect. [1910.147(d)(3)]"
+      },
+      {
+        "id": "isolate-unlisted",
+        "label": "Lock out the second feed you traced to the infeed motor, and stop the job until the procedure is corrected",
+        "onlyWhen": "unlisted-feed",
+        "why": "Every source that can move the machine gets isolated, listed or not. A procedure that's missing one source can be missing more, so work waits until it's checked and corrected. [1910.147(d)(3), (c)(4)]"
+      },
+      {
+        "id": "apply-locks",
+        "label": "Put your own lock and tag on every isolating device",
+        "after": ["isolate-hpu"],
+        "why": "Your lock holds each device off; your tag says who applied it. [1910.147(d)(4)]"
+      },
+      {
+        "id": "lower-elevator",
+        "label": "Lower the case elevator to its bottom stop, or pin it with its safety block",
+        "why": "A raised elevator is stored gravity energy. Isolation alone does not stop it from falling. [1910.147(d)(5)(i)]"
+      },
+      {
+        "id": "bleed-air",
+        "label": "Bleed the trapped air until the pusher gauge reads zero",
+        "after": ["lower-elevator"],
+        "why": "Air trapped in the lines and cylinder can still move the pusher. [1910.147(d)(5)(i)]"
+      },
+      {
+        "id": "bleed-accumulator",
+        "label": "Relieve the hydraulic accumulator until its gauge reads zero",
+        "onlyWhen": "accumulator",
+        "why": "An accumulator stores hydraulic pressure after the pump stops. [1910.147(d)(5)(i)]"
+      },
+      {
+        "id": "verify",
+        "label": "With everyone clear, try the normal start controls, check that every gauge reads zero, then return the controls to off",
+        "after": ["bleed-air"],
+        "why": "Verification proves the machine is at zero energy before anyone reaches in. Returning the controls to off keeps it from starting when the locks come off. [1910.147(d)(6), Appendix A]"
+      }
+    ],
+    "hazards": [
+      {
+        "id": "stop-and-reach",
+        "label": "Press the stop button and reach in to clear the jam",
+        "critical": true,
+        "feedback": "A stopped machine is not a locked-out machine. Anyone at another station can restart it. [1910.147(b), (d)]"
+      },
+      {
+        "id": "guard-interlock",
+        "label": "Open the interlocked guard door and rely on it to keep the conveyor off",
+        "critical": true,
+        "feedback": "An interlock is a control circuit device. It isn't an energy-isolating device and does nothing about air, hydraulics or gravity. [1910.147(b)]"
+      },
+      {
+        "id": "under-elevator",
+        "label": "Reach under the raised case elevator because the hydraulic unit is locked out",
+        "critical": true,
+        "feedback": "Hydraulics can bleed down and the elevator can fall. Lower it or pin it first. [1910.147(d)(5)(i)]"
+      },
+      {
+        "id": "share-lock",
+        "label": "Work under the lock the operator already put on the disconnect",
+        "critical": true,
+        "feedback": "Their lock protects only them, and it comes off when they leave. Put on your own lock. [1910.147(d)(4), (f)(3)]"
+      },
+      {
+        "id": "skip-verify",
+        "label": "Skip the try-start: every handle is clearly in the off position",
+        "points": 30,
+        "feedback": "Handles fail and labels get mixed up. Try the start controls with everyone clear, then return them to off. [1910.147(d)(6)]"
+      },
+      {
+        "id": "tag-only",
+        "label": "Hang a tag on the air valve and skip the lock",
+        "points": 20,
+        "feedback": "If a device can take a lock, lockout is used. A tag alone is only a warning. [1910.147(c)(3)(ii)]"
+      }
+    ],
+    "faults": [
+      {
+        "id": "unlisted-feed",
+        "briefing": "Tracing the wiring, you find that the infeed motor is fed from a second panel on the mezzanine. It is not in the procedure."
+      },
+      {
+        "id": "accumulator",
+        "briefing": "After you lock out the hydraulic power unit, the accumulator gauge on the elevator still reads 900 psi."
+      },
+      {
+        "id": "as-documented",
+        "briefing": "The sources you trace match the procedure: one electrical disconnect, one air valve, one hydraulic disconnect.",
+        "weight": 1
+      }
+    ],
+    "keyPoints": [
+      {
+        "title": "Stop is not isolation",
+        "body": "Stop buttons, selector switches and guard interlocks are control devices. Disconnects, valves and blocks isolate energy."
+      },
+      {
+        "title": "Stored energy stays behind",
+        "body": "Lower or pin raised parts and bleed air and hydraulic pressure to zero before anyone reaches in."
+      },
+      {
+        "title": "Prove it",
+        "body": "Try the start controls with everyone clear, check that the gauges read zero, then return the controls to off. Electrical parts get a voltage test by a qualified person."
+      }
+    ]
+  },
+  "pictures": {}
+}

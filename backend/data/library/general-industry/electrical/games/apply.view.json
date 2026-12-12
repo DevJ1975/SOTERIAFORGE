@@ -1,0 +1,62 @@
+{
+  "id": "electrical.apply",
+  "lang": "en",
+  "title": "Lesson 4: two calls on the floor",
+  "kind": "scenario_cards",
+  "config": {
+    "kind": "scenario_cards",
+    "title": "Two calls on the floor. What do you do?",
+    "passMark": 100,
+    "scenarios": [
+      {
+        "id": "shock",
+        "prompt": "A coworker grabs a portable pump in a wet area and freezes, still holding it. The disconnect is on the wall ten feet away.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Pull them off the pump by their arm.",
+            "isCorrect": false,
+            "feedback": "If they're still in contact, you become part of the circuit. Never touch someone who may be energized."
+          },
+          {
+            "id": "b",
+            "text": "Hit the disconnect, call for help, then help them once the power's off.",
+            "isCorrect": true,
+            "feedback": "Right. Power off first, then call 911 and the plant number, and start CPR or get the AED if you're trained."
+          },
+          {
+            "id": "c",
+            "text": "Throw water on the pump to cool it down.",
+            "isCorrect": false,
+            "feedback": "Water makes it worse. Kill the power at the disconnect first."
+          }
+        ]
+      },
+      {
+        "id": "cord",
+        "prompt": "You need a cord for a grinder. The only one in the crib has electrical tape wrapped around a cut in the jacket. The job's urgent.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Use it. The tape covers the cut.",
+            "isCorrect": false,
+            "feedback": "Tape isn't a repair. A damaged cord comes out of service until it's fixed or replaced. [1910.334(a)(2)]"
+          },
+          {
+            "id": "b",
+            "text": "Tag it out of service, report it, and get a good cord.",
+            "isCorrect": true,
+            "feedback": "Right. Check cords before use and remove damaged ones. Urgent never beats safe."
+          },
+          {
+            "id": "c",
+            "text": "Add more tape and use it for just this job.",
+            "isCorrect": false,
+            "feedback": "More tape doesn't fix it. Tag it and get a good cord."
+          }
+        ]
+      }
+    ]
+  },
+  "pictures": {}
+}

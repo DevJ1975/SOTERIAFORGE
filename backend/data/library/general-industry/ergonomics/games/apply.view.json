@@ -1,0 +1,62 @@
+{
+  "id": "ergonomics.apply",
+  "lang": "en",
+  "title": "Lesson 11: two calls on the floor",
+  "kind": "scenario_cards",
+  "config": {
+    "kind": "scenario_cards",
+    "title": "Two calls on the floor. What do you do?",
+    "passMark": 100,
+    "scenarios": [
+      {
+        "id": "tingle",
+        "prompt": "For two weeks your fingers have been tingling at night after your shift on the screw line. It goes away by morning.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Ignore it. It goes away.",
+            "isCorrect": false,
+            "feedback": "Tingling is an early warning sign. Waiting is how small problems become surgery."
+          },
+          {
+            "id": "b",
+            "text": "Report it now, so the job and your symptoms can be looked at early.",
+            "isCorrect": true,
+            "feedback": "Right. Report early, while it's easy to fix. You can't be punished for reporting."
+          },
+          {
+            "id": "c",
+            "text": "Take pain pills and keep quiet.",
+            "isCorrect": false,
+            "feedback": "Covering it up lets the damage keep building. Report it."
+          }
+        ]
+      },
+      {
+        "id": "bin",
+        "prompt": "Your new station puts the parts bin on a shelf above your head. You reach up for every part, hundreds of times a shift.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Just reach. It's only a few inches.",
+            "isCorrect": false,
+            "feedback": "Hundreds of overhead reaches a shift add up in your shoulders."
+          },
+          {
+            "id": "b",
+            "text": "Suggest moving the bin in front of you at about elbow height, tilted toward you.",
+            "isCorrect": true,
+            "feedback": "Right. Change the station so the parts come to you."
+          },
+          {
+            "id": "c",
+            "text": "Stand on a bucket to reach it.",
+            "isCorrect": false,
+            "feedback": "That adds a fall hazard. Move the bin instead."
+          }
+        ]
+      }
+    ]
+  },
+  "pictures": {}
+}

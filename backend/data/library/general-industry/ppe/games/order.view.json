@@ -1,0 +1,58 @@
+{
+  "id": "ppe.order",
+  "lang": "en",
+  "title": "Lesson 5: control the hazard",
+  "kind": "sort_buckets",
+  "config": {
+    "kind": "sort_buckets",
+    "title": "Is this PPE, or a control that should come before PPE?",
+    "passMark": 75,
+    "cards": [
+      {
+        "id": "guard",
+        "label": "A clear guard over the grinding wheel"
+      },
+      {
+        "id": "exhaust",
+        "label": "An exhaust hood over the solvent tank"
+      },
+      {
+        "id": "safer",
+        "label": "Switching to a less toxic cleaner"
+      },
+      {
+        "id": "rotate",
+        "label": "Rotating people off the loud line"
+      },
+      {
+        "id": "plugs",
+        "label": "Earplugs"
+      },
+      {
+        "id": "gloves",
+        "label": "Chemical gloves"
+      },
+      {
+        "id": "resp",
+        "label": "A respirator"
+      },
+      {
+        "id": "shield",
+        "label": "A face shield"
+      }
+    ],
+    "buckets": [
+      {
+        "id": "before",
+        "label": "Control that comes before PPE",
+        "correctCardIds": ["guard", "exhaust", "safer", "rotate"]
+      },
+      {
+        "id": "ppe",
+        "label": "PPE: the last line",
+        "correctCardIds": ["plugs", "gloves", "resp", "shield"]
+      }
+    ]
+  },
+  "pictures": {}
+}

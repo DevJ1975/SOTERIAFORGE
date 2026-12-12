@@ -1,0 +1,59 @@
+{
+  "id": "confined_spaces.roles",
+  "lang": "en",
+  "title": "Lesson 13: who does what",
+  "kind": "sort_buckets",
+  "config": {
+    "kind": "sort_buckets",
+    "title": "Which role does it?",
+    "passMark": 75,
+    "cards": [
+      {
+        "id": "goesin",
+        "label": "Goes inside to do the work"
+      },
+      {
+        "id": "exits",
+        "label": "Gets out at the first warning sign"
+      },
+      {
+        "id": "outside",
+        "label": "Stays outside the whole time"
+      },
+      {
+        "id": "count",
+        "label": "Keeps count of who's inside"
+      },
+      {
+        "id": "callres",
+        "label": "Calls rescue if there's trouble"
+      },
+      {
+        "id": "signs",
+        "label": "Signs the permit to authorize entry"
+      },
+      {
+        "id": "cancel",
+        "label": "Cancels the permit when the job's done"
+      }
+    ],
+    "buckets": [
+      {
+        "id": "entrant",
+        "label": "Entrant",
+        "correctCardIds": ["goesin", "exits"]
+      },
+      {
+        "id": "attendant",
+        "label": "Attendant",
+        "correctCardIds": ["outside", "count", "callres"]
+      },
+      {
+        "id": "super",
+        "label": "Entry supervisor",
+        "correctCardIds": ["signs", "cancel"]
+      }
+    ]
+  },
+  "pictures": {}
+}

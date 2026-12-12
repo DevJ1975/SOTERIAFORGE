@@ -1,14 +1,18 @@
-"""Build the Forge game files (forge-sim format 3) from each lesson's game configs.
+r"""Build the Forge game files (forge-sim format 3) from each lesson's game configs.
 
 Run from this folder:
-    python3 build_games.py && npx prettier --write ../../general-industry/*/games games.json
+    python3 build_games.py && npx prettier --no-error-on-unmatched-pattern --write \
+        ../../general-industry/*/games \
+        "../../general-industry/*/i18n/*/games" games.json
 
 The lessons live in the shared library (../../general-industry/<topic>/, see manifest.json
 for this course's order). Every lesson game becomes one scoring file,
-<topic>/games/<key>.game.json, with the id "<topic>.<key>", and games.json lists them all
-with the lesson number and template they came from. The
-scoring file holds only what decides the score; labels, pictures and feedback stay in
-the lesson's course.json, where the Unity kit reads them by the same key.
+<topic>/games/<key>.game.json, with the id "<topic>.<key>", plus <key>.view.json, the
+text and pictures the Unity screen shows (from course.json, and from each translation in
+i18n/<lang>/). games.json lists them all with the lesson number and template. The
+scoring file holds only what decides the score; the view file is
+the lesson's own config, answers and findings included (the screen reveals them at the
+end), so a run's score always comes from the server's replay, never from the screen.
 
 How the old web game kinds map to the Unity templates (docs/forge-games-rules.md):
 
@@ -180,6 +184,55 @@ def write(path: Path, data: dict) -> None:
     path.write_text(json.dumps(data, indent=2) + "\n")
 
 
+def _picture_refs(node) -> set[str]:
+    if isinstance(node, dict):
+        return set().union(*(_picture_refs(v) for v in node.values())) if node else set()
+    if isinstance(node, list):
+        return set().union(*(_picture_refs(v) for v in node)) if node else set()
+    if isinstance(node, str) and node.startswith("picture:"):
+        return {node.split(":", 1)[1]}
+    return set()
+
+
+def view(game_id: str, lang: str, title: str, kind: str, config: dict, data: dict) -> dict:
+    """What the Unity screen shows for a game: its text and pictures, never the key.
+
+    The config is the lesson's own game config (labels, findings, feedback), so a
+    translated i18n/<lang>/course.json gives a translated view with the same ids.
+    """
+    pictures = data.get("pictures", {})
+    refs = sorted(_picture_refs(config))
+    return {
+        "id": game_id,
+        "lang": lang,
+        "title": title,
+        "kind": kind,
+        "config": config,
+        "pictures": {ref: pictures[ref]["file"] for ref in refs if ref in pictures},
+    }
+
+
+def write_views(folder: Path, key: str, game_id: str, english: dict, pick) -> None:
+    """games/<key>.view.json in English, plus i18n/<lang>/games/<key>.view.json for every
+    translation of the lesson that has this game."""
+    title, kind, config = pick(english)
+    write(folder / "games" / f"{key}.view.json", view(game_id, "en", title, kind, config, english))
+    for lang_dir in sorted((folder / "i18n").glob("*/course.json")):
+        data = json.loads(lang_dir.read_text())
+        try:
+            title, kind, config = pick(data)
+        except (KeyError, TypeError):
+            continue
+        lang = lang_dir.parent.name
+        doc = view(game_id, lang, title, kind, config, data)
+        write(lang_dir.parent / "games" / f"{key}.view.json", doc)
+
+
+def _game_text(data: dict, key: str) -> tuple[str, str, dict]:
+    entry = data["games"][key]
+    return entry["title"], entry["config"]["kind"], entry["config"]
+
+
 def _critical_ids(game: dict) -> set[str]:
     rows = [r for k in ("spots", "items", "calls", "beats") for r in game.get(k, [])]
     return {r["id"] for r in rows if r.get("critical")}
@@ -210,10 +263,24 @@ def main() -> None:
                 "game": game,
             }
             write(folder / "games" / f"{key}.game.json", doc)
+            write_views(
+                folder,
+                key,
+                doc["id"],
+                data,
+                lambda d, k=key: _game_text(d, k),
+            )
             manifest.append((number, topic, key, template, entry["title"]))
         proc = find_procedure(data)
         if proc:
             write(folder / "games" / "breakout.game.json", procedure_bench(proc, topic))
+            write_views(
+                folder,
+                "breakout",
+                f"{topic}.breakout",
+                data,
+                lambda d: (find_procedure(d)["title"], "procedure", find_procedure(d)),
+            )
             manifest.append((number, topic, "breakout", "procedure_bench", proc["title"]))
 
     unused = set(CRITICAL) - seen

@@ -1,0 +1,75 @@
+{
+  "id": "loto.energy",
+  "lang": "en",
+  "title": "Lesson 7: live or stored energy?",
+  "kind": "sort_buckets",
+  "config": {
+    "kind": "sort_buckets",
+    "title": "Live or stored? Drag each picture to where its energy comes from.",
+    "passMark": 75,
+    "cards": [
+      {
+        "id": "disconnect",
+        "label": "Power feed at the disconnect",
+        "imageUrl": "picture:e_disconnect"
+      },
+      {
+        "id": "airline",
+        "label": "Shop air supply line",
+        "imageUrl": "picture:e_airline"
+      },
+      {
+        "id": "hydpump",
+        "label": "Running hydraulic pump",
+        "imageUrl": "picture:e_hydpump"
+      },
+      {
+        "id": "steam",
+        "label": "Steam supply to a sealer",
+        "imageUrl": "picture:e_steam"
+      },
+      {
+        "id": "raised",
+        "label": "Raised press ram",
+        "imageUrl": "picture:e_raised_ram"
+      },
+      {
+        "id": "spring",
+        "label": "Compressed return spring",
+        "imageUrl": "picture:e_spring"
+      },
+      {
+        "id": "flywheel",
+        "label": "Flywheel still turning",
+        "imageUrl": "picture:e_flywheel"
+      },
+      {
+        "id": "trapped",
+        "label": "Air left in a cylinder",
+        "imageUrl": "picture:e_trapped_air"
+      }
+    ],
+    "buckets": [
+      {
+        "id": "live",
+        "label": "Live: comes in through a feed you shut off",
+        "correctCardIds": ["disconnect", "airline", "hydpump", "steam"]
+      },
+      {
+        "id": "stored",
+        "label": "Stored: stays in the machine after shutdown",
+        "correctCardIds": ["raised", "spring", "flywheel", "trapped"]
+      }
+    ]
+  },
+  "pictures": {
+    "e_airline": "e_airline.jpg",
+    "e_disconnect": "e_disconnect.jpg",
+    "e_flywheel": "e_flywheel.jpg",
+    "e_hydpump": "e_hydpump.jpg",
+    "e_raised_ram": "e_raised_ram.jpg",
+    "e_spring": "e_spring.jpg",
+    "e_steam": "e_steam.jpg",
+    "e_trapped_air": "e_trapped_air.jpg"
+  }
+}

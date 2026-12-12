@@ -1,0 +1,63 @@
+{
+  "id": "machine_guarding.zones",
+  "lang": "en",
+  "title": "Lesson 8: find the danger zone",
+  "kind": "sort_buckets",
+  "config": {
+    "kind": "sort_buckets",
+    "title": "Which danger zone is it?",
+    "passMark": 75,
+    "cards": [
+      {
+        "id": "die",
+        "label": "The die on a punch press"
+      },
+      {
+        "id": "blade",
+        "label": "A saw blade cutting wood"
+      },
+      {
+        "id": "drillbit",
+        "label": "A drill bit going into a part"
+      },
+      {
+        "id": "belt",
+        "label": "A V-belt running onto a pulley"
+      },
+      {
+        "id": "coupling",
+        "label": "A shaft coupling between motor and pump"
+      },
+      {
+        "id": "chain",
+        "label": "A drive chain and sprocket"
+      },
+      {
+        "id": "rollers",
+        "label": "Feed rollers pulling sheet in"
+      },
+      {
+        "id": "table",
+        "label": "A spinning index table"
+      }
+    ],
+    "buckets": [
+      {
+        "id": "poo",
+        "label": "Point of operation",
+        "correctCardIds": ["die", "blade", "drillbit"]
+      },
+      {
+        "id": "power",
+        "label": "Power transmission",
+        "correctCardIds": ["belt", "coupling", "chain"]
+      },
+      {
+        "id": "other",
+        "label": "Other moving parts",
+        "correctCardIds": ["rollers", "table"]
+      }
+    ]
+  },
+  "pictures": {}
+}

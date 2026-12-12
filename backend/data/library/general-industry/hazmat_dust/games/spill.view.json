@@ -1,0 +1,58 @@
+{
+  "id": "hazmat_dust.spill",
+  "lang": "en",
+  "title": "Lesson 12: clean it or call it",
+  "kind": "sort_buckets",
+  "config": {
+    "kind": "sort_buckets",
+    "title": "Clean it up yourself, or get out and call?",
+    "passMark": 75,
+    "cards": [
+      {
+        "id": "oil",
+        "label": "A cup of motor oil from a known bottle"
+      },
+      {
+        "id": "cleaner",
+        "label": "A small puddle of a cleaner you use daily"
+      },
+      {
+        "id": "drip",
+        "label": "A few drips of hydraulic fluid"
+      },
+      {
+        "id": "coolant",
+        "label": "A small coolant spill with the SDS at hand"
+      },
+      {
+        "id": "tote",
+        "label": "A leaking 275-gallon tote"
+      },
+      {
+        "id": "fumes",
+        "label": "A spill giving off strong fumes"
+      },
+      {
+        "id": "unknown",
+        "label": "A puddle from an unlabeled container"
+      },
+      {
+        "id": "hurt",
+        "label": "A spill where someone is splashed and hurt"
+      }
+    ],
+    "buckets": [
+      {
+        "id": "clean",
+        "label": "Clean it up (trained, with the right kit)",
+        "correctCardIds": ["oil", "cleaner", "drip", "coolant"]
+      },
+      {
+        "id": "call",
+        "label": "Get out and call",
+        "correctCardIds": ["tote", "fumes", "unknown", "hurt"]
+      }
+    ]
+  },
+  "pictures": {}
+}
