@@ -37,11 +37,18 @@ import { OtisWidgetComponent } from './components/otis-widget.component';
             height="32"
         /></a>
         <nav id="store-nav" class="store-header__nav" aria-label="Primary">
+          <a routerLink="/" fragment="manufacturing" (click)="closeMenu()">Manufacturing</a>
           <a routerLink="/" fragment="immersive" (click)="closeMenu()">Immersive</a>
           <a routerLink="/" fragment="immersive-live" (click)="closeMenu()">Live classes</a>
           <a routerLink="/" fragment="prove-it" (click)="closeMenu()">Compliance</a>
           <a routerLink="/" fragment="services" (click)="closeMenu()">Services</a>
-          <a routerLink="/" fragment="coming-next" (click)="closeMenu()">What's next</a>
+          <a
+            routerLink="/"
+            fragment="coming-next"
+            class="store-header__menu-only"
+            (click)="closeMenu()"
+            >What's next</a
+          >
           <a routerLink="/" fragment="tour" class="store-header__menu-only" (click)="closeMenu()"
             >Tour</a
           >
@@ -93,9 +100,12 @@ import { OtisWidgetComponent } from './components/otis-widget.component';
         </div>
         <nav aria-label="Product" class="store-footer__col">
           <h2>Product</h2>
+          <a routerLink="/" fragment="manufacturing">Forge Manufacturing</a>
           <a routerLink="/" fragment="immersive">Forklift simulator</a>
+          <a routerLink="/" fragment="fire-trainer">Fire extinguisher trainer</a>
           <a routerLink="/" fragment="immersive-live">Forge Immersive</a>
           <a routerLink="/" fragment="prove-it">Training matrix and reports</a>
+          <a routerLink="/" fragment="rewards">Arcade and badges</a>
           <a routerLink="/" fragment="mobile">iPhone and iPad app</a>
           <a routerLink="/" fragment="security">Security</a>
           <a routerLink="/" fragment="coming-next">Coming next</a>

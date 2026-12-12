@@ -15,24 +15,24 @@ export interface RoadmapItem {
   imageAlt: string;
 }
 
-/** The flagship upcoming course, shown large. */
+/** The flagship upcoming item, shown large. */
 export const ROADMAP_FEATURE = {
-  title: 'Forge Manufacturing',
-  kind: 'New course',
+  title: 'Forge 3D games',
+  kind: 'Unity games for every lesson',
   status: 'In development' as RoadmapStatus,
   body:
-    'Ten core hours for plant crews, aligned with and going beyond the OSHA 10 General ' +
-    'Industry topics. Take it online at your own pace with one live class, or run it in ' +
-    'the training room with Forge Immersive. Your site’s own photos, contacts and ' +
-    'procedures drop into every lesson.',
+    'The Forge Manufacturing activities are moving into full 3D. Hazard Hunt sends you ' +
+    'through a dim plant bay with a flashlight and a limited number of tags; Procedure ' +
+    'Bench has you run a lockout or a pre-start check step by step, where skipping a ' +
+    'critical step caps your score. Built for the browser and the training-room TV.',
   points: [
-    'Lockout/tagout, machine guarding and forklift awareness in depth',
-    'A 3D game in every lesson, scored on what you find, never on speed',
+    'Six reusable game templates across the general industry library',
+    'Scored on what you find and why, never on speed',
     'XP, levels and badges that never reward the unsafe shortcut',
   ],
-  image: `${UP}/hero.webp`,
-  imageSmall: `${UP}/hero-640.webp`,
-  imageAlt: 'A worker in a hard hat and hi-vis vest walking a clean, well-lit plant floor',
+  image: `${UP}/game.webp`,
+  imageSmall: `${UP}/game-640.webp`,
+  imageAlt: 'A 3D maintenance bay with hazards outlined in orange during a Hazard Hunt game',
 } as const;
 
 /** Upcoming sims, games and apps. */
@@ -60,17 +60,6 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
     imageAlt: 'An industrial press with yellow guarding, light curtains and a two-hand control',
   },
   {
-    title: 'Hazard Hunt 3D',
-    kind: '3D hazard game',
-    status: 'In development',
-    body:
-      'Walk a maintenance bay, warehouse or loading dock and find every hazard. Scores ' +
-      'come from what you find and the controls you choose, never from a countdown.',
-    image: `${UP}/game.webp`,
-    imageSmall: `${UP}/game-640.webp`,
-    imageAlt: 'A 3D maintenance bay with hazards outlined in orange during a Hazard Hunt game',
-  },
-  {
     title: 'Forge Immersive apps',
     kind: 'Mac, iPhone and iPad',
     status: 'In testing',
@@ -80,6 +69,17 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
     image: `${SITE}/classroom-game.webp`,
     imageSmall: `${SITE}/classroom-game-640.webp`,
     imageAlt: 'A crew in hi-vis vests playing a game together on tablets in a training room',
+  },
+  {
+    title: 'Forge en español',
+    kind: 'Mexican Spanish',
+    status: 'In testing',
+    body:
+      'Forge Manufacturing in Mexican Spanish, lessons and activities, with a native ' +
+      'speaker reviewing every line before it ships.',
+    image: `${UP}/hero.webp`,
+    imageSmall: `${UP}/hero-640.webp`,
+    imageAlt: 'A worker in a hard hat and hi-vis vest walking a clean, well-lit plant floor',
   },
 ] as const;
 
