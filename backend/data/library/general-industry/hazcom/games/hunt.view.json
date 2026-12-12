@@ -1,0 +1,68 @@
+{
+  "id": "hazcom.hunt",
+  "lang": "en",
+  "title": "Lesson 6: scan the chemical area",
+  "kind": "inspect_hotspots",
+  "config": {
+    "kind": "inspect_hotspots",
+    "title": "Tap each spot. Fix and report what breaks the rules, and leave what's right.",
+    "imageUrl": "picture:chem_scan",
+    "imageAlt": "A chemical storage area with a labeled drum, a partly blocked eyewash, an unlabeled spray bottle, an open jug, an SDS binder and a spill kit.",
+    "removeLabel": "Fix or report",
+    "proceedLabel": "It's fine",
+    "passMark": 80,
+    "spots": [
+      {
+        "id": "drum",
+        "label": "Blue drum",
+        "x": 12,
+        "y": 62,
+        "defect": false,
+        "finding": "Original shipping label with product name, pictograms and hazard statements, readable. Fine."
+      },
+      {
+        "id": "eyewash",
+        "label": "Eyewash station",
+        "x": 32,
+        "y": 60,
+        "defect": true,
+        "finding": "Boxes block the eyewash. In a splash you have seconds to get there. Keep the path and the bowl clear. [1910.151(c)]"
+      },
+      {
+        "id": "bottle",
+        "label": "Blue spray bottle",
+        "x": 51,
+        "y": 25,
+        "defect": true,
+        "finding": "No label. Nobody knows what's in it. Don't use it, set it aside and report it. [1910.1200(f)]"
+      },
+      {
+        "id": "jug",
+        "label": "White jug",
+        "x": 61,
+        "y": 28,
+        "defect": true,
+        "finding": "The cap is off and sitting beside it. Containers stay closed when not in use, so vapors stay in and spills don't happen."
+      },
+      {
+        "id": "sds",
+        "label": "Red binder",
+        "x": 80,
+        "y": 18,
+        "defect": false,
+        "finding": "Safety data sheet binder, right where everyone can reach it on every shift. Fine."
+      },
+      {
+        "id": "kit",
+        "label": "Spill kit",
+        "x": 89,
+        "y": 62,
+        "defect": false,
+        "finding": "Spill kit stocked and in its marked spot. Fine."
+      }
+    ]
+  },
+  "pictures": {
+    "chem_scan": "chem_scan.jpg"
+  }
+}

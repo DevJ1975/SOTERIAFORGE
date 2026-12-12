@@ -1,0 +1,62 @@
+{
+  "id": "loto.apply",
+  "lang": "en",
+  "title": "Lesson 7: two jobs, your call",
+  "kind": "scenario_cards",
+  "config": {
+    "kind": "scenario_cards",
+    "title": "Two jobs on the case packer. What do you do?",
+    "passMark": 100,
+    "scenarios": [
+      {
+        "id": "lone-lock",
+        "prompt": "Second shift. You run the case packer. A maintenance tech's lock is still on the disconnect, and the tech went home an hour ago. Your supervisor needs the line running. What happens next?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Get the bolt cutters and remove the lock, since the tech is gone.",
+            "isCorrect": false,
+            "feedback": "Only the person who applied a lock removes it. Cutting it skips every check that the machine is safe to run. [1910.147(e)(3)]"
+          },
+          {
+            "id": "b",
+            "text": "Leave the lock on. The supervisor uses the plant's written lock-removal procedure: confirm the tech is off site, try to reach them, check the machine, and make sure the tech is told before their next shift.",
+            "isCorrect": true,
+            "feedback": "Right. The lock stays until the employer's specific removal procedure is followed, including telling the tech before they return. [1910.147(e)(3)]"
+          },
+          {
+            "id": "c",
+            "text": "Ask a coworker with a key to the same lock model to open it.",
+            "isCorrect": false,
+            "feedback": "A personal lock identifies one person and protects only them. Opening it with another key is the same as cutting it: only the owner, or the employer's removal procedure. [1910.147(c)(5)(ii)(D), (e)(3)]"
+          }
+        ]
+      },
+      {
+        "id": "quick-jam",
+        "prompt": "A box jams at the infeed. It will take ten seconds to clear. The conveyor is stopped at the control station. You're an affected employee, not authorized to lock out. What do you do?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Reach in quickly while the stop button is pressed.",
+            "isCorrect": false,
+            "feedback": "A stopped machine is not a safe machine. Anyone at another station can restart it. [1910.147(b)]"
+          },
+          {
+            "id": "b",
+            "text": "Open the guard door; the interlock keeps it off.",
+            "isCorrect": false,
+            "feedback": "An interlock is a control circuit device, not lockout, and it does nothing about stored air or gravity. [1910.147(b)]"
+          },
+          {
+            "id": "c",
+            "text": "Keep your hands out and call an authorized employee to lock it out, or use the plant's approved jam-clearing tool from outside the guard.",
+            "isCorrect": true,
+            "feedback": "Right. Clearing a jam inside the danger zone is servicing, and needs lockout by an authorized employee unless the plant has an approved alternative method for that task. [1910.147(a)(2)(ii)]"
+          }
+        ]
+      }
+    ]
+  },
+  "pictures": {}
+}

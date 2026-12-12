@@ -1,0 +1,69 @@
+{
+  "id": "pit.rules",
+  "lang": "en",
+  "title": "Lesson 9: rule and reason",
+  "kind": "match_pairs",
+  "config": {
+    "kind": "match_pairs",
+    "title": "Match each rule to why it matters.",
+    "passMark": 80,
+    "pairs": [
+      {
+        "id": "eye",
+        "question": {
+          "id": "eye-q",
+          "label": "Make eye contact first"
+        },
+        "answer": {
+          "id": "eye-a",
+          "label": "If you can't see their eyes, they can't see you"
+        }
+      },
+      {
+        "id": "swing",
+        "question": {
+          "id": "swing-q",
+          "label": "Stay wide of turning trucks"
+        },
+        "answer": {
+          "id": "swing-a",
+          "label": "The counterweight swings out"
+        }
+      },
+      {
+        "id": "rev",
+        "question": {
+          "id": "rev-q",
+          "label": "Drive in reverse with a tall load"
+        },
+        "answer": {
+          "id": "rev-a",
+          "label": "The load blocks the forward view"
+        }
+      },
+      {
+        "id": "chock",
+        "question": {
+          "id": "chock-q",
+          "label": "Chock or restrain the trailer"
+        },
+        "answer": {
+          "id": "chock-a",
+          "label": "So it can't creep away from the dock"
+        }
+      },
+      {
+        "id": "forks",
+        "question": {
+          "id": "forks-q",
+          "label": "Lower the forks when parked"
+        },
+        "answer": {
+          "id": "forks-a",
+          "label": "Raised forks can drop or hit someone"
+        }
+      }
+    ]
+  },
+  "pictures": {}
+}

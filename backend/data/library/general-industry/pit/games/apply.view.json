@@ -1,0 +1,62 @@
+{
+  "id": "pit.apply",
+  "lang": "en",
+  "title": "Lesson 9: two calls on the floor",
+  "kind": "scenario_cards",
+  "config": {
+    "kind": "scenario_cards",
+    "title": "Two calls on the floor. What do you do?",
+    "passMark": 100,
+    "scenarios": [
+      {
+        "id": "move",
+        "prompt": "A forklift is blocking the pallet you need. The operator is on break. A lead says, 'Keys are in it. Just scoot it over, it's easy.' You've never been trained on a forklift.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Move it a few feet, slowly.",
+            "isCorrect": false,
+            "feedback": "Only trained and evaluated operators drive a truck, even for a few feet. [1910.178(l)]"
+          },
+          {
+            "id": "b",
+            "text": "Don't drive it. Find a trained operator or wait.",
+            "isCorrect": true,
+            "feedback": "Right. A few feet is all it takes to hit someone. Get a trained operator."
+          },
+          {
+            "id": "c",
+            "text": "Push it by hand in neutral.",
+            "isCorrect": false,
+            "feedback": "Don't move it at all. Find a trained operator."
+          }
+        ]
+      },
+      {
+        "id": "cross",
+        "prompt": "You need to cross the main aisle. A forklift is coming toward the crossing with a tall load, and you can't see the operator's face.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Hurry across before it gets there.",
+            "isCorrect": false,
+            "feedback": "The operator may not see you behind that load. Never race a truck."
+          },
+          {
+            "id": "b",
+            "text": "Stop, wait for it to pass or stop, and get eye contact before crossing.",
+            "isCorrect": true,
+            "feedback": "Right. No eye contact, no crossing."
+          },
+          {
+            "id": "c",
+            "text": "Wave your arms and keep walking.",
+            "isCorrect": false,
+            "feedback": "Waving doesn't mean they saw you. Stop and wait for the nod."
+          }
+        ]
+      }
+    ]
+  },
+  "pictures": {}
+}

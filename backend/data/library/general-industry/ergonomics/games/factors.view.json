@@ -1,0 +1,68 @@
+{
+  "id": "ergonomics.factors",
+  "lang": "en",
+  "title": "Lesson 11: name the risk factor",
+  "kind": "sort_buckets",
+  "config": {
+    "kind": "sort_buckets",
+    "title": "Which risk factor is it?",
+    "passMark": 75,
+    "cards": [
+      {
+        "id": "cart",
+        "label": "Pushing a heavy cart with bad wheels"
+      },
+      {
+        "id": "pinch",
+        "label": "Pinch-gripping small parts hard"
+      },
+      {
+        "id": "screws",
+        "label": "Driving the same screw 2,000 times a shift"
+      },
+      {
+        "id": "pack",
+        "label": "Packing the same item all day"
+      },
+      {
+        "id": "overhead",
+        "label": "Working with hands above the shoulders"
+      },
+      {
+        "id": "bend",
+        "label": "Bending into a deep bin on the floor"
+      },
+      {
+        "id": "grinder",
+        "label": "Hours on a grinder"
+      },
+      {
+        "id": "edge",
+        "label": "Forearm resting on a sharp bench edge"
+      }
+    ],
+    "buckets": [
+      {
+        "id": "force",
+        "label": "Force",
+        "correctCardIds": ["cart", "pinch"]
+      },
+      {
+        "id": "rep",
+        "label": "Repetition",
+        "correctCardIds": ["screws", "pack"]
+      },
+      {
+        "id": "posture",
+        "label": "Awkward posture",
+        "correctCardIds": ["overhead", "bend"]
+      },
+      {
+        "id": "vib",
+        "label": "Vibration or contact stress",
+        "correctCardIds": ["grinder", "edge"]
+      }
+    ]
+  },
+  "pictures": {}
+}

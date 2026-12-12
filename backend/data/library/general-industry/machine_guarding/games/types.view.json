@@ -1,0 +1,69 @@
+{
+  "id": "machine_guarding.types",
+  "lang": "en",
+  "title": "Lesson 8: name the safeguard",
+  "kind": "match_pairs",
+  "config": {
+    "kind": "match_pairs",
+    "title": "Match each safeguard to how it protects you.",
+    "passMark": 80,
+    "pairs": [
+      {
+        "id": "fixed",
+        "question": {
+          "id": "fixed-q",
+          "label": "Fixed guard"
+        },
+        "answer": {
+          "id": "fixed-a",
+          "label": "Bolted on, needs a tool to remove"
+        }
+      },
+      {
+        "id": "inter",
+        "question": {
+          "id": "inter-q",
+          "label": "Interlocked guard"
+        },
+        "answer": {
+          "id": "inter-a",
+          "label": "Opening it stops the machine"
+        }
+      },
+      {
+        "id": "adj",
+        "question": {
+          "id": "adj-q",
+          "label": "Adjustable guard"
+        },
+        "answer": {
+          "id": "adj-a",
+          "label": "Set close to the size of the work"
+        }
+      },
+      {
+        "id": "light",
+        "question": {
+          "id": "light-q",
+          "label": "Light curtain"
+        },
+        "answer": {
+          "id": "light-a",
+          "label": "Breaking the beam stops the machine"
+        }
+      },
+      {
+        "id": "two",
+        "question": {
+          "id": "two-q",
+          "label": "Two-hand control"
+        },
+        "answer": {
+          "id": "two-a",
+          "label": "Both hands must stay on the buttons"
+        }
+      }
+    ]
+  },
+  "pictures": {}
+}

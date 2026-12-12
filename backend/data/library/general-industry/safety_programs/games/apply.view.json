@@ -1,0 +1,62 @@
+{
+  "id": "safety_programs.apply",
+  "lang": "en",
+  "title": "Lesson 14: two calls on the floor",
+  "kind": "scenario_cards",
+  "config": {
+    "kind": "scenario_cards",
+    "title": "Two calls on the floor. What do you do?",
+    "passMark": 100,
+    "scenarios": [
+      {
+        "id": "slip",
+        "prompt": "You slip on a patch of oil near a machine but catch yourself. You're fine, and you're running late.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Keep going. Nobody got hurt.",
+            "isCorrect": false,
+            "feedback": "The next person might not catch themselves. A near miss is a free warning."
+          },
+          {
+            "id": "b",
+            "text": "Mark off the spill if you can, then report the near miss right away.",
+            "isCorrect": true,
+            "feedback": "Right. Protect others first, then report it through the plant system or the Forge app."
+          },
+          {
+            "id": "c",
+            "text": "Mention it at the end of the week.",
+            "isCorrect": false,
+            "feedback": "Report right away, so it gets cleaned up and the leak gets fixed."
+          }
+        ]
+      },
+      {
+        "id": "stop",
+        "prompt": "A coworker is about to reach into a jammed machine without locking it out. He says it'll only take a second.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Say nothing. It's his job.",
+            "isCorrect": false,
+            "feedback": "A second is all it takes. Speak up."
+          },
+          {
+            "id": "b",
+            "text": "Stop the job, get it locked out by an authorized employee, and tell your supervisor.",
+            "isCorrect": true,
+            "feedback": "Right. Use stop-work authority, with no blame. An authorized employee locks it out, then the jam gets cleared."
+          },
+          {
+            "id": "c",
+            "text": "Help him reach in faster.",
+            "isCorrect": false,
+            "feedback": "Speed doesn't make it safe. Stop the job and lock it out."
+          }
+        ]
+      }
+    ]
+  },
+  "pictures": {}
+}

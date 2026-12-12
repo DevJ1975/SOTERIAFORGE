@@ -1,0 +1,69 @@
+{
+  "id": "exit_fire.classes",
+  "lang": "en",
+  "title": "Lesson 3: match the fire class",
+  "kind": "match_pairs",
+  "config": {
+    "kind": "match_pairs",
+    "title": "Match each fire class to what's burning.",
+    "passMark": 80,
+    "pairs": [
+      {
+        "id": "a",
+        "question": {
+          "id": "a-q",
+          "label": "Class A"
+        },
+        "answer": {
+          "id": "a-a",
+          "label": "Cardboard, pallets, rags"
+        }
+      },
+      {
+        "id": "b",
+        "question": {
+          "id": "b-q",
+          "label": "Class B"
+        },
+        "answer": {
+          "id": "b-a",
+          "label": "Solvent, fuel, paint"
+        }
+      },
+      {
+        "id": "c",
+        "question": {
+          "id": "c-q",
+          "label": "Class C"
+        },
+        "answer": {
+          "id": "c-a",
+          "label": "A motor that is still energized"
+        }
+      },
+      {
+        "id": "d",
+        "question": {
+          "id": "d-q",
+          "label": "Class D"
+        },
+        "answer": {
+          "id": "d-a",
+          "label": "Magnesium shavings"
+        }
+      },
+      {
+        "id": "k",
+        "question": {
+          "id": "k-q",
+          "label": "Class K"
+        },
+        "answer": {
+          "id": "k-a",
+          "label": "Cooking oil in the break room fryer"
+        }
+      }
+    ]
+  },
+  "pictures": {}
+}

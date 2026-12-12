@@ -246,3 +246,14 @@ def test_all_loads_every_lesson_and_the_final_exam(lakewood, tmp_path, settings)
     )
     assert exam.content_type == "quiz" and len(exam.quiz.questions) == 50
     assert exam.quiz.pass_threshold == 80
+
+
+@pytest.mark.parametrize("folder", LESSON_DIRS, ids=lambda p: p.name)
+def test_every_game_view_is_current(folder):
+    """games/<key>.view.json is what build_games.py makes from today's course.json."""
+    data = json.loads((folder / "course.json").read_text(encoding="utf-8"))
+    for key, entry in data["games"].items():
+        view = json.loads((folder / "games" / f"{key}.view.json").read_text(encoding="utf-8"))
+        assert view["config"] == entry["config"], f"{folder.name}.{key}: rerun build_games.py"
+        assert view["title"] == entry["title"]
+        assert (folder / "games" / f"{key}.game.json").exists()

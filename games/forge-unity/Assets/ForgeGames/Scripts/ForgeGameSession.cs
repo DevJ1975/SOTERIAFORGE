@@ -1,8 +1,10 @@
 using System;
+using System.Collections;
 using Newtonsoft.Json.Linq;
 using SoteriaForge.Core;
 using SoteriaForge.Core.Games;
 using UnityEngine;
+using UnityEngine.Networking;
 
 namespace SoteriaForge.Games
 {
@@ -22,6 +24,11 @@ namespace SoteriaForge.Games
         public static ForgeGameSession Current { get; private set; }
 
         public JObject Game { get; private set; }
+        /// <summary>What the screen shows: the lesson's own game config (labels, findings,
+        /// feedback) and its pictures, in the learner's language (`<key>.view.json`).</summary>
+        public JObject View { get; private set; }
+        /// <summary>Where the lesson's pictures are served from (launch "media"), or "".</summary>
+        public string MediaBase { get; private set; } = "";
         public GameRun Run { get; private set; }
         public GamePlan Plan => Run?.Plan;
         public GameOutcome Outcome => Run?.Outcome;
@@ -61,12 +68,16 @@ namespace SoteriaForge.Games
                 {
                     var root = JObject.Parse(launch);
                     Game = root["scenario"] as JObject;
+                    View = root["view"] as JObject;
+                    MediaBase = (string)root["media"] ?? "";
                     ulong.TryParse((string)root["seed"] ?? "0", out seed);
                 }
                 else
                 {
                     var text = Resources.Load<TextAsset>("ForgeGames/" + PreviewGame);
                     Game = text != null ? JObject.Parse(text.text) : null;
+                    var view = Resources.Load<TextAsset>("ForgeGames/" + PreviewGame + ".view");
+                    View = view != null ? JObject.Parse(view.text) : null;
                     seed = (ulong)DateTime.UtcNow.Ticks;
                 }
             }
@@ -82,6 +93,38 @@ namespace SoteriaForge.Games
             }
             Run = new GameRun(Game, seed);
             return true;
+        }
+
+        /// <summary>The view's config (labels, findings), or an empty object.</summary>
+        public JObject Config => View?["config"] as JObject ?? new JObject();
+
+        /// <summary>Par time for the run, from the game file.</summary>
+        public long ParMs => (long?)Game?["parTimeMs"] ?? 0;
+
+        /// <summary>Milliseconds since <see cref="Begin"/>.</summary>
+        public long ElapsedMs => Playing || Finished ? (Finished ? Outcome.DurationMs : Now) : 0;
+
+        /// <summary>
+        /// Load a picture named in the view (`picture:key` or `key`): from Resources in the
+        /// preview, else from the launch's media folder. Calls back with null if it can't.
+        /// </summary>
+        public void LoadPicture(string reference, Action<Texture2D> done)
+        {
+            var key = reference != null && reference.StartsWith("picture:") ? reference.Substring(8) : reference;
+            var file = (string)View?["pictures"]?[key ?? ""];
+            if (string.IsNullOrEmpty(file)) { done(null); return; }
+            var local = Resources.Load<Texture2D>("ForgeGames/" + PreviewGame + "-" + System.IO.Path.GetFileNameWithoutExtension(file));
+            if (local != null || string.IsNullOrEmpty(MediaBase)) { done(local); return; }
+            StartCoroutine(Download(MediaBase.TrimEnd('/') + "/" + file, done));
+        }
+
+        private static IEnumerator Download(string url, Action<Texture2D> done)
+        {
+            using (var request = UnityWebRequestTexture.GetTexture(url))
+            {
+                yield return request.SendWebRequest();
+                done(request.result == UnityWebRequest.Result.Success ? DownloadHandlerTexture.GetContent(request) : null);
+            }
         }
 
         private long Now => _lesson != null ? _lesson.RunElapsedMs : (long)((Time.realtimeSinceStartup - _previewStart) * 1000);

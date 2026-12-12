@@ -1,0 +1,68 @@
+{
+  "id": "electrical.hunt",
+  "lang": "en",
+  "title": "Lesson 4: scan the maintenance bench",
+  "kind": "inspect_hotspots",
+  "config": {
+    "kind": "inspect_hotspots",
+    "title": "Tap each spot. Report what could shock someone, and leave what's right.",
+    "imageUrl": "picture:bench_scan",
+    "imageAlt": "A plant maintenance area with a blocked electrical panel, an open junction box, chained power strips, a damaged cord near water and a covered outlet.",
+    "removeLabel": "Tag and report",
+    "proceedLabel": "It's fine",
+    "passMark": 80,
+    "spots": [
+      {
+        "id": "panel",
+        "label": "Electrical panel",
+        "x": 13,
+        "y": 38,
+        "defect": true,
+        "finding": "Boxes are stacked in the working space in front of the panel. Keep at least 3 feet deep and 30 inches wide clear, always. [1910.303(g)(1)]"
+      },
+      {
+        "id": "jbox",
+        "label": "Junction box",
+        "x": 31,
+        "y": 22,
+        "defect": true,
+        "finding": "The cover is missing and live wires are exposed. Boxes need covers. Report it and keep people away. [1910.305(b)]"
+      },
+      {
+        "id": "strips",
+        "label": "Power strips on the bench",
+        "x": 58,
+        "y": 35,
+        "defect": true,
+        "finding": "Power strips plugged into power strips overload the circuit and are a fire risk. Plug into a wall outlet and report the need for more outlets."
+      },
+      {
+        "id": "cord",
+        "label": "Orange cord on the floor",
+        "x": 74,
+        "y": 86,
+        "defect": true,
+        "finding": "Stay out of the water. The jacket is cut open with wires showing, lying in water. Don't touch it. Kill the power, tag it out and report it. [1910.334(a)(2)]"
+      },
+      {
+        "id": "outlet",
+        "label": "Wall outlet",
+        "x": 91,
+        "y": 25,
+        "defect": false,
+        "finding": "Mounted with its cover plate on. Nothing wrong here."
+      },
+      {
+        "id": "drill",
+        "label": "Cordless drill",
+        "x": 81,
+        "y": 29,
+        "defect": false,
+        "finding": "Battery tool, no cord, stored on the bench. Fine."
+      }
+    ]
+  },
+  "pictures": {
+    "bench_scan": "bench_scan.jpg"
+  }
+}

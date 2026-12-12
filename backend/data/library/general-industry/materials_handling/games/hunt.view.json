@@ -1,0 +1,68 @@
+{
+  "id": "materials_handling.hunt",
+  "lang": "en",
+  "title": "Lesson 10: walk the storeroom",
+  "kind": "inspect_hotspots",
+  "config": {
+    "kind": "inspect_hotspots",
+    "title": "Tap each thing you see. Flag what could fall or fail, and leave what's right.",
+    "imageUrl": "picture:store_scan",
+    "imageAlt": "A storeroom with a leaning stack of boxes, a bent rack upright, an overhanging pallet, a posted load sign and a neat pallet by a clear aisle.",
+    "removeLabel": "Flag it",
+    "proceedLabel": "It's fine",
+    "passMark": 80,
+    "spots": [
+      {
+        "id": "lean",
+        "label": "Stack of loose boxes",
+        "x": 10,
+        "y": 35,
+        "defect": true,
+        "finding": "Boxes piled straight up, not interlocked, and leaning. One bump and it comes down. Restack it cross-stacked, heavy on the bottom, and lower. [1910.176(b)]"
+      },
+      {
+        "id": "upright",
+        "label": "Orange rack upright",
+        "x": 24,
+        "y": 58,
+        "defect": true,
+        "finding": "The upright is bent near the base. A damaged upright can let the whole bay collapse. Don't load or unload it, and report it right away."
+      },
+      {
+        "id": "overhang",
+        "label": "Pallet on the upper level",
+        "x": 45,
+        "y": 18,
+        "defect": true,
+        "finding": "The pallet sits crooked, with boxes hanging over the front beam. Loads sit square on both beams with nothing overhanging."
+      },
+      {
+        "id": "sign",
+        "label": "Yellow load sign",
+        "x": 67,
+        "y": 25,
+        "defect": false,
+        "finding": "The rack's load rating is posted. Check it and never overload a level. Fine."
+      },
+      {
+        "id": "pallet",
+        "label": "Wrapped pallet on the floor",
+        "x": 90,
+        "y": 45,
+        "defect": false,
+        "finding": "Square, wrapped and stable, sitting clear of the aisle. Fine."
+      },
+      {
+        "id": "aisle",
+        "label": "Aisle line",
+        "x": 77,
+        "y": 86,
+        "defect": false,
+        "finding": "Marked aisle, kept clear. Fine."
+      }
+    ]
+  },
+  "pictures": {
+    "store_scan": "store_scan.jpg"
+  }
+}
