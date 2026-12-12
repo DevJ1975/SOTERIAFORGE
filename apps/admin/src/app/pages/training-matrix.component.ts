@@ -124,10 +124,10 @@ function today(): string {
               <thead>
                 <tr>
                   <th class="tm__corner">Position</th>
-                  @for (c of m.courses; track c.id) {
+                  @for (c of gridCourses(); track c.id) {
                     <th class="tm__course">
-                      <span>
-                        {{ c.title }}
+                      <span [attr.title]="c.title">
+                        {{ shortTitle(c.title) }}
                         @if (c.status && c.status !== 'published') {
                           <em>(not published)</em>
                         }
@@ -146,7 +146,7 @@ function today(): string {
                       }
                       <small>{{ p.holders }} {{ p.holders === 1 ? 'person' : 'people' }}</small>
                     </th>
-                    @for (c of m.courses; track c.id) {
+                    @for (c of gridCourses(); track c.id) {
                       @let r = req(p.id, c.id);
                       <td>
                         <button
@@ -970,6 +970,14 @@ export class TrainingMatrixComponent implements OnInit {
       .filter((p) => p.active)
       .map((p) => ({ label: p.name, value: p.id })),
   );
+  /** Grid columns in natural order of their short titles (Lesson 2 before Lesson 10). */
+  protected readonly gridCourses = computed(() =>
+    [...(this.matrix()?.courses ?? [])].sort((a, b) =>
+      this.shortTitle(a.title).localeCompare(this.shortTitle(b.title), undefined, {
+        numeric: true,
+      }),
+    ),
+  );
   protected readonly courseOptions = computed(() =>
     (this.matrix()?.courses ?? []).map((c) => ({ label: c.title, value: c.id })),
   );
@@ -1021,6 +1029,12 @@ export class TrainingMatrixComponent implements OnInit {
       async () => this.matrix.set(await this.api.matrix()),
       'Could not load the matrix',
     );
+  }
+
+  /** "Forge Manufacturing · Lesson 7: Lockout/Tagout" -> "Lesson 7: Lockout/Tagout". */
+  protected shortTitle(title: string): string {
+    const at = title.indexOf(' · ');
+    return at > 0 ? title.slice(at + 3) : title;
   }
 
   protected reasonLabel(p: PendingRequirement): string {

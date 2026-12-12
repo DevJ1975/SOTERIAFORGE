@@ -257,8 +257,8 @@ def test_pending_resolves_when_the_course_arrives(org):
 
 
 def test_admin_links_their_own_course_to_a_pending_requirement(org):
-    apply([{"key": "production-associate"}])
-    pending = PendingRequirement.objects.get(tenant=org, course_key="site-orientation")
+    apply([{"key": "production-associate"}, {"key": "machine-operator"}])
+    pending = PendingRequirement.objects.filter(tenant=org, course_key="site-orientation").first()
     mine = Course.objects.create(tenant=org, title="Lakewood orientation")
     res = as_("admin").post(
         f"/api/workforce/pending/{pending.pk}", {"courseId": str(mine.pk)}, format="json"
@@ -266,6 +266,9 @@ def test_admin_links_their_own_course_to_a_pending_requirement(org):
     assert res.status_code == 200, res.data
     assert res.data["onboarding"] is True
     assert not PendingRequirement.objects.filter(pk=pending.pk).exists()
+    # Linked once for every position waiting on site orientation.
+    assert not PendingRequirement.objects.filter(tenant=org, course_key="site-orientation").exists()
+    assert PositionRequirement.objects.filter(course=mine).count() == 2
 
     other = PendingRequirement.objects.filter(tenant=org).first()
     res = as_("admin").delete(f"/api/workforce/pending/{other.pk}")

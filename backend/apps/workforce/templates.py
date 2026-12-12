@@ -1,4 +1,4 @@
-"""Training modules and their position templates (docs/position-templates.md).
+"""Training modules and their position templates (docs/role-blueprints.md).
 
 A training module (Forge Manufacturing) is a library of courses plus position
 templates: which of its courses each job needs, when they are due, how often they
@@ -541,7 +541,20 @@ def apply(
 
 
 def link_pending(pending: PendingRequirement, course: Course, actor) -> PositionRequirement:
-    """A tenant admin points a pending requirement at a course of their own."""
+    """A tenant admin points a pending requirement at a course of their own.
+
+    Every other position waiting for the same blueprint course (site orientation, CPR)
+    gets the same course, so an admin links their orientation once, not per position.
+    """
+    others = PendingRequirement.objects.filter(
+        tenant=pending.tenant, course_key=pending.course_key
+    ).exclude(pk=pending.pk)
+    for other in list(others):
+        _link_one(other, course, actor)
+    return _link_one(pending, course, actor)
+
+
+def _link_one(pending: PendingRequirement, course: Course, actor) -> PositionRequirement:
     with transaction.atomic():
         req, _ = PositionRequirement.objects.get_or_create(
             position=pending.position,

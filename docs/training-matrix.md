@@ -2,6 +2,8 @@
 
 Tenant admins map **positions** to the **courses** each requires (Admin → Training matrix).
 Backend: `backend/apps/workforce` (module `training_matrix`, API under `/api/workforce/`).
+To set positions up from a Training track's role blueprints (Forge Manufacturing), see
+[role-blueprints.md](role-blueprints.md).
 
 ## How it works
 

@@ -396,7 +396,9 @@ class MatrixView(StaffView):
         courses = Course.objects.filter(
             Q(status=PublishStatus.PUBLISHED) | Q(pk__in=required_ids), tenant=request.tenant
         ).order_by("title")
-        pending = PendingRequirement.objects.filter(tenant=request.tenant)
+        pending = PendingRequirement.objects.filter(tenant=request.tenant).order_by(
+            "position__name", "title"
+        )
         return Response(
             {
                 "positions": PositionSerializer(positions, many=True).data,

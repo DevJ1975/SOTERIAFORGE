@@ -180,7 +180,11 @@ import {
           <span>{{ pickedCount() }} selected</span>
           <p-button
             [label]="
-              pickedCount() === 1 ? 'Set up 1 position' : 'Set up ' + pickedCount() + ' positions'
+              pickedCount() === 0
+                ? 'Pick positions to set up'
+                : pickedCount() === 1
+                  ? 'Set up 1 position'
+                  : 'Set up ' + pickedCount() + ' positions'
             "
             [disabled]="pickedCount() === 0"
             [loading]="saving()"
