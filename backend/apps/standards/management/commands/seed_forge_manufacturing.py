@@ -2,7 +2,8 @@
 
     # every lesson (l01 to l14) plus the final exam, one course each
     python manage.py seed_forge_manufacturing --tenant <id> --all \\
-        [--player-url https://games.<root>/forge-player/<version>/index.html] [--publish]
+        [--player-url https://games.<root>/forge-player/<version>/index.html] \\
+        [--games-url https://games.<root>/forge-games/<version>/index.html] [--publish]
 
     # one lesson folder (default: the Lesson 7 Lockout/Tagout prototype)
     python manage.py seed_forge_manufacturing --tenant <id> \\
@@ -11,6 +12,12 @@
 The lessons live in the shared library, backend/data/library/general-industry/<topic>/, so
 other courses can reuse them; the course's lesson order and final exam come from
 backend/data/library/courses/forge-manufacturing/manifest.json.
+
+With --games-url (the Forge Games WebGL build's index.html, on its own origin), each
+lesson's games that have a Unity screen (UNITY_SCREENS) load as Unity lessons instead of
+web activities: the scenario is the library's `<game>.game.json` (scored by the server's
+forge-sim replay) and the screen is its `<game>.view.json`. A game stays a web activity
+when the server's forge-sim is too old for format 3 games (rust-wheels.lock).
 
 It is `seed_forklift_demo` with Forge Manufacturing folders: narrated slide decks, drag and
 drop activities (picture cards), photo hazard hunts, scenario cards and a quiz from
@@ -25,6 +32,9 @@ from pathlib import Path
 
 from django.conf import settings
 from django.core.management.base import CommandError
+from rest_framework.exceptions import APIException
+
+from apps.games import sim
 
 from .seed_forklift_demo import Command as ForkliftDemoCommand
 
@@ -45,6 +55,62 @@ def course_folders(course: Path = COURSE) -> list[Path]:
     return lessons + ([exam] if (exam / "course.json").is_file() else [])
 
 
+# Game templates with a Unity screen (games/forge-unity/Assets/ForgeGames/Scripts). The
+# rest stay web activities until their screens ship.
+UNITY_SCREENS = {"hazard_hunt", "procedure_bench"}
+
+
+def course_games(course: Path = COURSE) -> dict[str, dict]:
+    """The course's ready games by id ("<topic>.<key>"), from games.json."""
+    path = course / "games.json"
+    if not path.is_file():
+        return {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return {g["id"]: g for g in data["games"] if g.get("status") == "ready"}
+
+
+def unity_game_lessons(source: Path, course: dict, games: dict[str, dict]) -> list[str]:
+    """Turn the lesson's web games (and its procedure) that have a Unity screen into
+    `unity` lessons in place. Returns the game ids switched."""
+    topic = source.name
+    switched = []
+    for module in course.get("modules", []):
+        for index, spec in enumerate(module.get("lessons", [])):
+            if spec.get("type") == "game":
+                key, minutes, xp = spec["game"], spec["minutes"], spec["xp"]
+                tags = spec.get("tags", [])
+            elif spec.get("type") == "procedure" and "procedure" in spec:
+                proc = spec["procedure"]
+                key, minutes, xp = "breakout", proc.get("minutes", 6), proc.get("xp", 100)
+                tags = proc.get("tags", [])
+            else:
+                continue
+            game = games.get(f"{topic}.{key}")
+            if game is None or game["template"] not in UNITY_SCREENS:
+                continue
+            module["lessons"][index] = {
+                "type": "unity",
+                "title": spec["title"],
+                "run": game["id"],
+                "key": f"forge-games/{game['id']}",
+                "scenario": f"games/{key}.game.json",
+                "view": f"games/{key}.view.json",
+                "minutes": minutes,
+                "xp": xp,
+                "tags": tags,
+            }
+            switched.append(game["id"])
+    return switched
+
+
+def rules_take_games() -> bool:
+    """Whether the installed forge-sim plays format 3 games."""
+    try:
+        return sim.rules_version() >= 3
+    except (APIException, ImportError, AttributeError):
+        return False
+
+
 class Command(ForkliftDemoCommand):
     help = (
         "Load (or refresh) Forge Manufacturing: one lesson (default: Lesson 7 prototype), "
@@ -60,8 +126,37 @@ class Command(ForkliftDemoCommand):
             dest="load_all",
             help="Load every lesson folder and the final exam (ignores --source).",
         )
+        parser.add_argument(
+            "--games-url",
+            default="",
+            help="The Forge Games WebGL build's index.html, on its own origin (no query "
+            "string). Games with a Unity screen then load as Unity lessons.",
+        )
 
-    def handle(self, *args, load_all=False, **options):
+    def adapt_course(self, source: Path, course: dict, *, au_url: str) -> dict:
+        if not au_url or not getattr(self, "_games_url", ""):
+            return course
+        if not rules_take_games():
+            self.stdout.write(
+                self.style.WARNING(
+                    "This server's forge-sim can't score Forge games yet (needs rules "
+                    "version 3, see rust-wheels.lock). The games stay web activities."
+                )
+            )
+            return course
+        switched = unity_game_lessons(source, course, course_games())
+        if switched:
+            self.stdout.write(f"Unity games: {', '.join(switched)}")
+        return course
+
+    def handle(self, *args, load_all=False, games_url="", **options):
+        self._games_url = games_url
+        if games_url:
+            if options.get("au_url"):
+                raise CommandError("Give --games-url or --au-url, not both.")
+            # The games are this course's only Unity lessons: they launch from the games
+            # build, so it is the AU URL.
+            options["au_url"] = games_url
         if not load_all:
             return super().handle(*args, **options)
         folders = course_folders()

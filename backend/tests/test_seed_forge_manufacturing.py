@@ -257,3 +257,80 @@ def test_every_game_view_is_current(folder):
         assert view["config"] == entry["config"], f"{folder.name}.{key}: rerun build_games.py"
         assert view["title"] == entry["title"]
         assert (folder / "games" / f"{key}.game.json").exists()
+
+
+GAMES = "https://games.example.test/forge-games/1.0.0/index.html"
+
+
+@pytest.fixture
+def library_copy(tmp_path, settings):
+    """A lesson folder copied under its library name (the games are found by topic),
+    with a stand-in for every picture and clip."""
+
+    def copy(topic: str) -> Path:
+        settings.DEBUG = True
+        settings.STANDARDS_LOCAL_ROOT = str(tmp_path / "bucket")
+        data = json.loads((LIBRARY / "general-industry" / topic / "course.json").read_text())
+        root = tmp_path / topic
+        (root / "media").mkdir(parents=True)
+        shutil.copy(LIBRARY / "general-industry" / topic / "course.json", root / "course.json")
+        shutil.copytree(LIBRARY / "general-industry" / topic / "games", root / "games")
+        for spec in data["pictures"].values():
+            (root / "media" / spec["file"]).write_bytes(
+                b"\xff\xd8\xff\xe0 " + spec["file"].encode()
+            )
+        for slides in data["decks"].values():
+            for slide in slides:
+                (root / "media" / f"{slide['id']}.mp3").write_bytes(b"ID3 " + slide["id"].encode())
+        return root
+
+    return copy
+
+
+def needs_forge_games():
+    from apps.standards.management.commands.seed_forge_manufacturing import rules_take_games
+
+    if not rules_take_games():
+        pytest.skip("forge_sim is older than the Forge games (rules version 3)")
+
+
+def test_games_with_a_unity_screen_load_as_unity_lessons(lakewood, library_copy):
+    needs_forge_games()
+    root = library_copy("exit_fire")
+    out = seed(lakewood, root, "--games-url", GAMES, "--publish")
+    assert "Unity games: exit_fire.hunt" in out
+    hunt = Lesson.objects.get(tenant=lakewood, content_key="forge-games/exit_fire.hunt")
+    assert hunt.content_type == "unity"
+    assert hunt.external_url == f"{GAMES}?run=exit_fire.hunt"
+    scenario = Scenario.objects.get(lesson=hunt)
+    assert scenario.data == json.loads((root / "games" / "hunt.game.json").read_text())
+    # The screen's picture points at the asset the loader just stored.
+    assert scenario.view["id"] == "exit_fire.hunt"
+    assert list(scenario.view["pictures"]) == ["exit_corridor"]
+    assert scenario.view["pictures"]["exit_corridor"].startswith("asset:")
+    # Templates without a Unity screen yet stay web activities.
+    titles = {lesson.content_type for lesson in Lesson.objects.filter(tenant=lakewood)}
+    assert "game" in titles
+
+
+def test_the_procedure_becomes_the_procedure_bench_game(lakewood, library_copy):
+    needs_forge_games()
+    root = library_copy("loto")
+    out = seed(lakewood, root, "--games-url", GAMES)
+    assert "loto.breakout" in out
+    bench = Lesson.objects.get(tenant=lakewood, content_key="forge-games/loto.breakout")
+    assert (bench.content_type, bench.xp_reward, bench.estimated_minutes) == ("unity", 100, 6)
+    assert Scenario.objects.get(lesson=bench).data["game"]["template"] == "procedure_bench"
+    # Running it again refreshes in place.
+    seed(lakewood, root, "--games-url", GAMES)
+    assert (
+        Lesson.objects.filter(tenant=lakewood, content_key="forge-games/loto.breakout").count() == 1
+    )
+
+
+def test_games_stay_web_activities_when_the_rules_are_too_old(lakewood, library_copy, monkeypatch):
+    root = library_copy("exit_fire")
+    monkeypatch.setattr(sim, "rules_version", lambda: 2)
+    out = seed(lakewood, root, "--games-url", GAMES)
+    assert "can't score Forge games yet" in out
+    assert not Lesson.objects.filter(tenant=lakewood, content_type="unity").exists()

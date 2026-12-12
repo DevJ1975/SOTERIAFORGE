@@ -171,3 +171,44 @@ def test_no_log_no_verdict_and_completed_alone_completes_nothing(sim_lesson):
 def test_without_the_rules_a_simulator_lesson_does_not_launch(sim_lesson, monkeypatch):
     monkeypatch.setattr(sim, "forge_sim", None)
     assert launch(sim_lesson).status_code == 503
+
+
+# A Forge game (format 3) from the shared library: the Lesson 3 exit hazard hunt.
+HUNT = Path(__file__).parents[1] / "data/library/general-industry/exit_fire/games"
+
+
+def test_a_forge_game_launch_carries_its_screen_with_picture_urls(lesson, settings, tmp_path):
+    from apps.assets.models import Asset
+
+    if sim.rules_version() < 3:
+        pytest.skip("forge_sim is older than the Forge games (rules version 3)")
+    settings.DEBUG = True
+    settings.STANDARDS_LOCAL_ROOT = str(tmp_path)
+    game = json.loads((HUNT / "hunt.game.json").read_text())
+    view = json.loads((HUNT / "hunt.view.json").read_text())
+    assert as_("teacher").put(scenario_url(lesson), game, format="json").status_code == 200
+    (ref,) = view["pictures"]
+    picture = Asset.objects.create(
+        tenant=lesson.tenant,
+        key="k/hunt.jpg",
+        filename="hunt.jpg",
+        content_type="image/jpeg",
+        size=9,
+    )
+    Scenario.objects.update(view={**view, "pictures": {ref: picture.ref, "gone": "asset:nope"}})
+    launched, client = started(lesson)
+    data = client.get("/api/standards/xapi/activities/state", {"stateId": "LMS.LaunchData"}).data
+    parameters = json.loads(data["launchParameters"])
+    assert parameters["scenario"] == game
+    assert parameters["media"] == ""
+    shown = parameters["view"]
+    assert (shown["title"], shown["config"]) == (view["title"], view["config"])
+    # Each picture is a short-lived URL the game downloads; a missing asset is left out.
+    assert list(shown["pictures"]) == [ref]
+    assert f"/api/assets/{picture.pk}/content?sig=" in shown["pictures"][ref]
+
+
+def test_a_drill_launch_has_no_game_screen(sim_lesson):
+    launched, client = started(sim_lesson)
+    data = client.get("/api/standards/xapi/activities/state", {"stateId": "LMS.LaunchData"}).data
+    assert "view" not in json.loads(data["launchParameters"])

@@ -289,7 +289,7 @@ class StateView(AuView):
     def get(self, request):
         if request.query_params.get("stateId") != cmi5.LAUNCH_DATA:
             raise exceptions.NotFound("No such state document.")
-        return Response(cmi5.launch_data(request.auth))
+        return Response(cmi5.launch_data(request.auth, request))
 
 
 class WaiveSerializer(serializers.Serializer):
