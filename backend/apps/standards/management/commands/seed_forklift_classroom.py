@@ -164,6 +164,7 @@ class Command(BaseCommand):
                 )
                 course.description = course_description(total, passing)
                 course.tags = ["forklift", "osha-1910.178", "classroom", "instructor-led"]
+                course.content_key = "forklift/classroom"
                 if publish:
                     course.status = PublishStatus.PUBLISHED
                 course.save()

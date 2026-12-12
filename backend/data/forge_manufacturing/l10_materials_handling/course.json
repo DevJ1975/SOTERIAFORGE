@@ -1,6 +1,7 @@
 {
   "format": 1,
   "pack": "forge-manufacturing",
+  "courseKey": "forge-manufacturing/l10-materials-handling",
   "version": "0.1.0",
   "category": "general-industry",
   "assetPrefix": "forge-mfg-l10-",

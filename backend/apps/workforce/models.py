@@ -15,6 +15,11 @@ from django.db.models import Q
 from django.db.models.functions import Lower
 
 
+class PositionKind(models.TextChoices):
+    POSITION = "position", "Position"
+    DUTY = "duty", "Duty add-on"
+
+
 class Position(models.Model):
     """A job in the tenant's organization (Forklift Operator, Shift Supervisor...)."""
 
@@ -24,6 +29,16 @@ class Position(models.Model):
     code = models.CharField(max_length=40, blank=True, default="")
     description = models.CharField(max_length=500, blank=True, default="")
     active = models.BooleanField(default=True)
+    # A job someone is hired into, or a duty add-on worn on top of it (first aid
+    # responder, crane operator). Both are positions; the kind only groups them.
+    kind = models.CharField(max_length=10, choices=PositionKind, default=PositionKind.POSITION)
+    # Set when the position came from a training module's position template
+    # (apps/workforce/templates.py): which module and template, the module version
+    # applied, and the template's course keys at that time (to spot new ones later).
+    template_module = models.CharField(max_length=80, blank=True, default="")
+    template_key = models.CharField(max_length=80, blank=True, default="")
+    template_version = models.CharField(max_length=40, blank=True, default="")
+    template_courses = models.JSONField(default=list, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -54,6 +69,8 @@ class PositionRequirement(models.Model):
     due_within_days = models.PositiveSmallIntegerField(null=True, blank=True)
     # Certification lasts this long after completion; then a refresher is due.
     refresher_months = models.PositiveSmallIntegerField(null=True, blank=True)
+    # Why the course is required (an OSHA standard), from the position template.
+    cite = models.CharField(max_length=300, blank=True, default="")
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -64,6 +81,48 @@ class PositionRequirement(models.Model):
 
     def __str__(self) -> str:
         return f"{self.position_id} requires {self.course_id}"
+
+
+class PendingRequirement(models.Model):
+    """A template requirement the tenant has no course for yet.
+
+    `reason` says why: `planned` (Soteria is still building the course), `missing`
+    (it is in the library but not in this tenant yet), `tenant` (the tenant's own
+    course, e.g. site orientation) or `external` (an outside class such as CPR).
+    It becomes a `PositionRequirement` once the course arrives
+    (`templates.resolve_pending`) or a tenant admin links a course of their own.
+    """
+
+    class Reason(models.TextChoices):
+        PLANNED = "planned", "Coming soon"
+        MISSING = "missing", "Not in your library yet"
+        TENANT = "tenant", "Your own course"
+        EXTERNAL = "external", "Outside training"
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    tenant = models.ForeignKey("tenants.Tenant", on_delete=models.PROTECT)
+    position = models.ForeignKey(Position, on_delete=models.CASCADE, related_name="pending")
+    course_key = models.CharField(max_length=200)
+    title = models.CharField(max_length=300)
+    reason = models.CharField(max_length=10, choices=Reason)
+    onboarding = models.BooleanField(default=False)
+    start_offset_days = models.PositiveSmallIntegerField(default=0)
+    due_within_days = models.PositiveSmallIntegerField(null=True, blank=True)
+    refresher_months = models.PositiveSmallIntegerField(null=True, blank=True)
+    cite = models.CharField(max_length=300, blank=True, default="")
+    note = models.CharField(max_length=500, blank=True, default="")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["title"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["position", "course_key"], name="pending_position_course_unique"
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.position_id} will require {self.course_key}"
 
 
 class NoticeRoute(models.TextChoices):

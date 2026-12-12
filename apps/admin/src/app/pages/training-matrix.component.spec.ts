@@ -14,7 +14,18 @@ const API = 'http://api.test/api/workforce';
 
 const matrix = {
   positions: [
-    { id: 'p1', name: 'Forklift Operator', code: '', description: '', active: true, holders: 1 },
+    {
+      id: 'p1',
+      name: 'Forklift Operator',
+      code: '',
+      description: '',
+      active: true,
+      kind: 'position',
+      holders: 1,
+      templateModule: 'forge-manufacturing',
+      templateKey: 'forklift-operator',
+      templateVersion: '2026.12.1',
+    },
   ],
   courses: [
     { id: 'c1', title: 'Forklift safety' },
@@ -28,6 +39,21 @@ const matrix = {
       startOffsetDays: 0,
       dueWithinDays: 30,
       refresherMonths: 36,
+      cite: '29 CFR 1910.178(l)',
+    },
+  ],
+  pending: [
+    {
+      id: 'pd1',
+      positionId: 'p1',
+      courseKey: 'site-orientation',
+      title: 'Site orientation (your own)',
+      reason: 'tenant',
+      cite: 'Employer program',
+      note: '',
+      onboarding: true,
+      dueWithinDays: 1,
+      refresherMonths: null,
     },
   ],
 };
@@ -95,6 +121,30 @@ describe('TrainingMatrixComponent', () => {
     expect(cells[0].classList).toContain('on');
     expect(cells[0].textContent).toContain('30d');
     expect(cells[1].classList).not.toContain('on');
+  });
+
+  it('shows the people count and blueprint courses waiting for a course', async () => {
+    const { fixture } = await load();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('.tm__pos')?.textContent).toContain('1 person');
+    expect(el.querySelector('.tm__pending')?.textContent).toContain('Link your own course');
+  });
+
+  it('links an own course to a pending blueprint course', async () => {
+    const { comp } = await load();
+    const c = comp as unknown as {
+      linkChoice: Record<string, string>;
+      linkPending(p: (typeof matrix.pending)[number]): Promise<void>;
+    };
+    c.linkChoice['pd1'] = 'c2';
+    const linking = c.linkPending(matrix.pending[0]);
+    const post = http.expectOne(`${API}/pending/pd1`);
+    expect(post.request.body).toEqual({ courseId: 'c2' });
+    post.flush({});
+    await Promise.resolve();
+    http.expectOne(`${API}/matrix`).flush(matrix);
+    await linking;
+    expect(comp.notice()).toContain('now required');
   });
 
   it('ticks a cell with its rules', async () => {

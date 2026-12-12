@@ -62,6 +62,8 @@ DESCRIPTIONS = {
     YARD: "Five outdoor shifts: the yard, flatbeds, night work and rail crossings, then the "
     "full four-leg Simulator Skills Check." + DOES_NOT_CERTIFY,
 }
+# Stable course identity for training module position templates (apps/workforce).
+COURSE_KEYS = {WAREHOUSE: "forklift/warehouse", YARD: "forklift/yard-rail"}
 OPTION_IDS = "abcdefgh"
 ARCADE_CATEGORY = "equipment"
 SEED_PACK = "seed"  # ArcadeGame.pack for cabinets a seed command loads, not a content pack
@@ -290,6 +292,7 @@ class Command(BaseCommand):
                 )
                 course.description = DESCRIPTIONS[course_title]
                 course.tags = ["forklift", "osha-1910.178", "simulator"]
+                course.content_key = COURSE_KEYS[course_title]
                 if publish:
                     course.status = PublishStatus.PUBLISHED
                 course.save()

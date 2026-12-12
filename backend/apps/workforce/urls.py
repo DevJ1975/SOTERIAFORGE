@@ -30,4 +30,20 @@ urlpatterns = [
     path("workforce/team-report", views.TeamReportView.as_view(), name="workforce-team-report"),
     path("workforce/my-team", views.MyTeamView.as_view(), name="workforce-my-team"),
     path("workforce/settings", views.SettingsView.as_view(), name="workforce-settings"),
+    path("workforce/templates", views.TemplateModuleListView.as_view(), name="workforce-templates"),
+    path(
+        "workforce/templates/<slug:module_key>",
+        views.TemplateModuleView.as_view(),
+        name="workforce-template-module",
+    ),
+    path(
+        "workforce/templates/<slug:module_key>/apply",
+        views.TemplateApplyView.as_view(),
+        name="workforce-template-apply",
+    ),
+    path(
+        "workforce/pending/<uuid:pending_id>",
+        views.PendingView.as_view(),
+        name="workforce-pending",
+    ),
 ]

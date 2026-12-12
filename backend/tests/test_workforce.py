@@ -99,6 +99,7 @@ def test_matrix_lists_positions_courses_and_ticked_cells(org):
             "startOffsetDays": 0,
             "dueWithinDays": 30,
             "refresherMonths": 36,
+            "cite": "",
         }
     ]
 
