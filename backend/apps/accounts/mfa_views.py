@@ -11,7 +11,7 @@ from apps.audit.models import record
 from apps.tenants import rls
 
 from . import mfa, tokens
-from .models import Member, Role
+from .models import Member, Passkey, Role
 from .permissions import HasTenantRole, IsActiveMember
 
 
@@ -160,11 +160,14 @@ class MemberMfaResetView(APIView):
                 raise exceptions.PermissionDenied("Ask a platform admin to reset another admin.")
             with rls.bypass():
                 mfa.disable(target)
+                # A lost or stolen device: its passkeys go too (Face ID / Touch ID).
+                passkeys = Passkey.objects.filter(member=target).delete()[0]
                 tokens.revoke_all(target)
             record(
                 action="auth.mfa.reset",
                 actor=request.user,
                 tenant=request.tenant,
                 target=target,
+                passkeys_removed=passkeys,
             )
         return Response(status=status.HTTP_204_NO_CONTENT)

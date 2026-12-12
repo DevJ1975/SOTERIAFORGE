@@ -30,6 +30,14 @@ from .mfa_views import (
     MfaSetupView,
     MfaStatusView,
 )
+from .passkeys import (
+    PasskeyDetailView,
+    PasskeyListView,
+    PasskeyRegisterOptionsView,
+    PasskeyRegisterView,
+    PasskeySignInOptionsView,
+    PasskeySignInView,
+)
 from .views import MemberListView, MemberRoleView, MeView, MyAvatarPhotoView, MyAvatarView
 
 urlpatterns = [
@@ -46,6 +54,20 @@ urlpatterns = [
     path("auth/mfa/confirm", MfaConfirmView.as_view(), name="auth-mfa-confirm"),
     path("auth/mfa/recovery-codes", MfaRecoveryCodesView.as_view(), name="auth-mfa-recovery"),
     path("auth/mfa/disable", MfaDisableView.as_view(), name="auth-mfa-disable"),
+    path("auth/passkeys", PasskeyListView.as_view(), name="auth-passkeys"),
+    path(
+        "auth/passkeys/sign-in/options",
+        PasskeySignInOptionsView.as_view(),
+        name="auth-passkey-sign-in-options",
+    ),
+    path("auth/passkeys/sign-in", PasskeySignInView.as_view(), name="auth-passkey-sign-in"),
+    path(
+        "auth/passkeys/register/options",
+        PasskeyRegisterOptionsView.as_view(),
+        name="auth-passkey-register-options",
+    ),
+    path("auth/passkeys/register", PasskeyRegisterView.as_view(), name="auth-passkey-register"),
+    path("auth/passkeys/<uuid:passkey_id>", PasskeyDetailView.as_view(), name="auth-passkey"),
     path("auth/sessions/revoke", SessionsRevokeView.as_view(), name="auth-sessions-revoke"),
     path("auth/refresh", RefreshView.as_view(), name="auth-refresh"),
     path("auth/logout", LogoutView.as_view(), name="auth-logout"),

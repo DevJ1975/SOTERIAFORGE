@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  OnInit,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -10,8 +17,10 @@ import {
   ASSURANCE_ENV,
   AuthError,
   AuthService,
+  type PasskeyList,
   authErrorMessageKey,
   forgeApiUrl,
+  passkeysSupported,
 } from '@assurance/auth';
 
 interface MfaSetup {
@@ -21,8 +30,8 @@ interface MfaSetup {
 }
 
 /**
- * Account security: two-step sign-in (authenticator app + recovery codes) and
- * ending other sessions. Roles that require two-step sign-in land here from the
+ * Account security: two-step sign-in (authenticator app + recovery codes), passkeys
+ * (Face ID / Touch ID / Windows Hello), and ending other sessions. Roles that require two-step sign-in land here from the
  * route guards until they enrol (SOC 2 CC6.1); the API enforces the same rule.
  */
 @Component({
@@ -152,6 +161,120 @@ interface MfaSetup {
         }
       </div>
 
+      @if (passkeysOk) {
+        <h2 id="passkeys-title">{{ 'auth.passkeys.title' | transloco }}</h2>
+        <p>{{ 'auth.passkeys.intro' | transloco }}</p>
+        @if (passkeys(); as list) {
+          @if (list.passkeys.length) {
+            <ul class="security__passkeys" aria-labelledby="passkeys-title">
+              @for (p of list.passkeys; track p.id) {
+                <li class="security__passkey">
+                  @if (renaming() === p.id) {
+                    <form class="security__inline" (ngSubmit)="saveName(p.id)" novalidate>
+                      <label class="sr-only" [attr.for]="'pk-name-' + p.id">
+                        {{ 'auth.passkeys.name' | transloco }}
+                      </label>
+                      <input
+                        pInputText
+                        [id]="'pk-name-' + p.id"
+                        name="pkName"
+                        maxlength="60"
+                        [(ngModel)]="newName"
+                        [disabled]="busy()"
+                      />
+                      <p-button
+                        type="submit"
+                        size="small"
+                        [label]="'auth.passkeys.save' | transloco"
+                        [disabled]="busy() || !newName.trim()"
+                      />
+                      <p-button
+                        type="button"
+                        size="small"
+                        severity="secondary"
+                        [label]="'auth.passkeys.cancel' | transloco"
+                        (onClick)="renaming.set(null)"
+                      />
+                    </form>
+                  } @else {
+                    <div class="security__passkey-text">
+                      <strong>{{ p.name }}</strong>
+                      <span class="security__muted">
+                        {{
+                          (p.synced ? 'auth.passkeys.synced' : 'auth.passkeys.thisKey') | transloco
+                        }}
+                        ·
+                        {{
+                          p.lastUsedAt
+                            ? ('auth.passkeys.lastUsed' | transloco: { date: day(p.lastUsedAt) })
+                            : ('auth.passkeys.neverUsed' | transloco)
+                        }}
+                      </span>
+                    </div>
+                    <div class="security__actions">
+                      <p-button
+                        size="small"
+                        severity="secondary"
+                        [label]="'auth.passkeys.rename' | transloco"
+                        [attr.aria-label]="('auth.passkeys.rename' | transloco) + ' ' + p.name"
+                        [disabled]="busy()"
+                        (onClick)="startRename(p.id, p.name)"
+                      />
+                      <p-button
+                        size="small"
+                        severity="danger"
+                        [label]="'auth.passkeys.remove' | transloco"
+                        [attr.aria-label]="('auth.passkeys.remove' | transloco) + ' ' + p.name"
+                        [disabled]="busy()"
+                        (onClick)="remove(p.id)"
+                      />
+                    </div>
+                  }
+                </li>
+              }
+            </ul>
+          } @else {
+            <p class="security__muted">{{ 'auth.passkeys.none' | transloco }}</p>
+          }
+
+          @if (!list.canAdd) {
+            <p class="security__muted">{{ list.reason }}</p>
+          } @else {
+            <form class="security__form" (ngSubmit)="addPasskey(list.needsPassword)" novalidate>
+              @if (list.needsPassword) {
+                <label for="pk-password">{{ 'auth.passkeys.confirmPassword' | transloco }}</label>
+                <input
+                  pInputText
+                  id="pk-password"
+                  name="pkPassword"
+                  type="password"
+                  autocomplete="current-password"
+                  [(ngModel)]="pkPassword"
+                  [disabled]="busy()"
+                />
+              }
+              <label for="pk-new-name">{{ 'auth.passkeys.nameOptional' | transloco }}</label>
+              <input
+                pInputText
+                id="pk-new-name"
+                name="pkNewName"
+                maxlength="60"
+                [placeholder]="'auth.passkeys.namePlaceholder' | transloco"
+                [(ngModel)]="pkName"
+                [disabled]="busy()"
+              />
+              <p-button
+                type="submit"
+                icon="pi pi-key"
+                [label]="'auth.passkeys.add' | transloco"
+                [loading]="busy()"
+                [disabled]="busy() || (list.needsPassword && !pkPassword)"
+              />
+            </form>
+          }
+        }
+      }
+
       @if (!mfa()?.enrolmentPending) {
         <h2>{{ 'auth.changePassword.title' | transloco }}</h2>
         <form class="security__form" (ngSubmit)="changePassword()" novalidate>
@@ -250,13 +373,51 @@ interface MfaSetup {
       .security__muted {
         opacity: 0.75;
       }
+      .security__passkeys {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .security__passkey {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding: 0.75rem 1rem;
+        border-radius: 0.5rem;
+        background: var(--sf-surface-sunken, rgba(0, 0, 0, 0.04));
+      }
+      .security__passkey-text {
+        display: flex;
+        flex-direction: column;
+        gap: 0.125rem;
+        min-width: 0;
+      }
+      .security__inline {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        align-items: center;
+      }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
       .security__error {
         color: var(--sf-danger, #b00020);
       }
     `,
   ],
 })
-export class SecurityComponent {
+export class SecurityComponent implements OnInit {
   private readonly http = inject(HttpClient);
   private readonly env = inject(ASSURANCE_ENV);
   private readonly auth = inject(AuthService);
@@ -276,12 +437,66 @@ export class SecurityComponent {
     return svg ? `data:image/svg+xml;base64,${btoa(svg)}` : '';
   });
 
+  /** Passkeys (Face ID / Touch ID): shown when this browser can make them. */
+  protected readonly passkeysOk = passkeysSupported();
+  protected readonly passkeys = signal<PasskeyList | null>(null);
+  protected readonly renaming = signal<string | null>(null);
+  protected pkPassword = '';
+  protected pkName = '';
+  protected newName = '';
+
   protected code = '';
   protected newCodesCode = '';
   protected offPassword = '';
   protected offCode = '';
   protected pwCurrent = '';
   protected pwNew = '';
+
+  async ngOnInit(): Promise<void> {
+    if (!this.passkeysOk) return;
+    try {
+      this.passkeys.set(await this.auth.listPasskeys());
+    } catch {
+      // The rest of the page still works; the passkey section stays hidden.
+    }
+  }
+
+  protected async addPasskey(needsPassword: boolean): Promise<void> {
+    await this.run(async () => {
+      const added = await this.auth.addPasskey(needsPassword ? this.pkPassword : '', this.pkName);
+      this.pkPassword = '';
+      this.pkName = '';
+      this.passkeys.set(await this.auth.listPasskeys());
+      this.notice.set(this.transloco.translate('auth.passkeys.added', { name: added.name }));
+    });
+  }
+
+  protected startRename(id: string, name: string): void {
+    this.newName = name;
+    this.renaming.set(id);
+  }
+
+  protected async saveName(id: string): Promise<void> {
+    await this.run(async () => {
+      await this.auth.renamePasskey(id, this.newName.trim());
+      this.renaming.set(null);
+      this.passkeys.set(await this.auth.listPasskeys());
+    });
+  }
+
+  protected async remove(id: string): Promise<void> {
+    await this.run(async () => {
+      await this.auth.removePasskey(id);
+      this.passkeys.set(await this.auth.listPasskeys());
+      this.notice.set(this.transloco.translate('auth.passkeys.removed'));
+    });
+  }
+
+  protected day(iso: string): string {
+    return new Date(iso).toLocaleDateString(this.transloco.getActiveLang() || undefined, {
+      dateStyle: 'medium',
+    });
+  }
 
   protected async start(): Promise<void> {
     await this.run(async () => {

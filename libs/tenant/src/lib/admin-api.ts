@@ -136,6 +136,15 @@ export class MemberAdminService {
     );
   }
 
+  /**
+   * Lost or stolen device: clears the member's authenticator app and passkeys
+   * (fingerprint / face sign-in) and signs them out everywhere. They sign in with
+   * their password and set things up again.
+   */
+  resetMemberSignIn(memberId: string): Promise<unknown> {
+    return firstValueFrom(this.http.post(this.url(`members/${memberId}/mfa/reset`), {}));
+  }
+
   deactivateMember(memberId: string): Promise<ApiMember> {
     return this.setMemberStatus(memberId, 'deactivated');
   }

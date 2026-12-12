@@ -59,3 +59,9 @@ class SuperadminDoorThrottle(AnonRateThrottle):
     """The private superadmin sign-in page: far stricter than the public sign-in."""
 
     scope = "superadmin_door"
+
+
+class PasskeySignInThrottle(AnonRateThrottle):
+    """Passkey sign-in (Face ID / Touch ID): challenges are cheap rows; cap them per IP."""
+
+    scope = "passkey_sign_in"
