@@ -264,6 +264,10 @@ class LessonProgress(models.Model):
     # (rust/forge-sync): furthest percent, first completion time on the device, and
     # where the learner left off. Times are the device's, in ms since the epoch.
     sync_state = models.JSONField(default=dict, blank=True)
+    # Seat time: seconds the lesson was open and in view, from the player's heartbeats
+    # (`progress.add_seat_time`). Each beat is capped by the wall clock since the last.
+    seconds_spent = models.PositiveIntegerField(default=0)
+    last_beat_at = models.DateTimeField(null=True, blank=True)
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:

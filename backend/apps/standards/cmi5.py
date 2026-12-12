@@ -32,6 +32,7 @@ from rest_framework.exceptions import APIException, PermissionDenied, Validation
 
 from apps.audit.models import record as audit
 from apps.games import sim
+from apps.gamification.awards import award_game_milestones
 from apps.learning.access import Conflict
 from apps.learning.models import AU_CONTENT_TYPES, PublishStatus
 from apps.learning.progress import complete_lesson, touch
@@ -446,6 +447,7 @@ def _judge(session: AuSession, verb: str, statement: dict) -> dict:
         session.completion = complete_lesson(
             session.enrollment, session.lesson, score=session.score
         ).as_json()
+        _pay_milestones(session)
     return {
         **statement,
         "verb": {**statement["verb"], "id": PASSED if outcome["passed"] else FAILED},
@@ -515,7 +517,21 @@ def _apply_verb(session: AuSession, verb: str, statement: dict, now: datetime) -
         # the first of them earned, so the host app can still show it.
         completion.update(firstCompletion=True, award=first.get("award"))
     session.completion = completion
+    _pay_milestones(session)
     return statement
+
+
+def _pay_milestones(session: AuSession) -> None:
+    """Game score milestones (apps/gamification/awards.py) for a judged or passed run.
+
+    The XP paid is added to the completion the host app reads as `milestoneXp`."""
+    if session.success is False or session.lesson.content_type != "unity":
+        return
+    xp = award_game_milestones(
+        enrollment=session.enrollment, lesson=session.lesson, score=session.score
+    )
+    if xp and session.completion is not None:
+        session.completion = {**session.completion, "milestoneXp": xp}
 
 
 def record(session: AuSession, statements: list, statement_id: str | None = None) -> list[str]:

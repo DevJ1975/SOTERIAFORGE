@@ -35,6 +35,12 @@ export const appRoutes: Routes = [
     loadComponent: () => import('./pages/tenants.component').then((m) => m.TenantsComponent),
   },
   {
+    // Invite anyone to any organization (copy-and-paste link or email); reset the demo.
+    path: 'invites',
+    canActivate: [authGuard, superadminGuard],
+    loadComponent: () => import('./pages/invites.component').then((m) => m.InvitesComponent),
+  },
+  {
     path: 'analytics',
     canActivate: [authGuard, superadminGuard],
     loadComponent: () => import('./pages/analytics.component').then((m) => m.AnalyticsComponent),
@@ -97,6 +103,17 @@ export const appRoutes: Routes = [
     component: AccessReviewComponent,
     canActivate: [authGuard, superadminGuard],
     data: { platform: true },
+  },
+  {
+    // In-app wiki: step-by-step guides with screenshots and FAQs (EN/ES).
+    path: 'wiki',
+    canActivate: [authGuard, superadminGuard],
+    loadComponent: () => import('./pages/wiki.page').then((m) => m.WikiPageComponent),
+  },
+  {
+    path: 'wiki/:slug',
+    canActivate: [authGuard, superadminGuard],
+    loadComponent: () => import('./pages/wiki.page').then((m) => m.WikiPageComponent),
   },
   { path: '**', redirectTo: '' },
 ];

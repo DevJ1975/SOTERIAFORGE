@@ -29,6 +29,11 @@ class MemberSerializer(serializers.ModelSerializer):
     pinLocked = serializers.SerializerMethodField()
     # "" (initials), "preset:<slug>" or "photo".
     avatar = serializers.SerializerMethodField()
+    # A prospect trying a demo tenant (can't change people); see Member.demo_tester.
+    demoTester = serializers.BooleanField(source="demo_tester", read_only=True)  # noqa: N815
+    accessExpiresAt = serializers.DateTimeField(  # noqa: N815
+        source="access_expires_at", read_only=True, allow_null=True
+    )
 
     class Meta:
         model = Member
@@ -44,6 +49,8 @@ class MemberSerializer(serializers.ModelSerializer):
             "avatar",
             "role",
             "status",
+            "demoTester",
+            "accessExpiresAt",
         ]
         read_only_fields = fields
 

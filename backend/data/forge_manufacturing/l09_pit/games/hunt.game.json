@@ -1,0 +1,32 @@
+{
+  "id": "l09_pit.hunt",
+  "format": 3,
+  "passScore": 80,
+  "parTimeMs": 75000,
+  "minDurationMs": 4000,
+  "game": {
+    "template": "hazard_hunt",
+    "reasons": ["phone", "high_load", "rider"],
+    "tags": 4,
+    "spots": [
+      {
+        "id": "phone",
+        "reason": "phone"
+      },
+      {
+        "id": "high_load",
+        "reason": "high_load"
+      },
+      {
+        "id": "rider",
+        "reason": "rider"
+      },
+      {
+        "id": "mirror"
+      },
+      {
+        "id": "walkway"
+      }
+    ]
+  }
+}

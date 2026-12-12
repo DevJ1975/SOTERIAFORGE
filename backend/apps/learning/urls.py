@@ -28,6 +28,7 @@ urlpatterns = [
         views.LessonActivityView.as_view(),
         name="lesson-activity",
     ),
+    path("lessons/<uuid:lesson_id>/time", views.LessonSeatTimeView.as_view(), name="lesson-time"),
     path(
         "lessons/<uuid:lesson_id>/runtime", views.LessonRuntimeView.as_view(), name="lesson-runtime"
     ),

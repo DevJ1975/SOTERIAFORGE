@@ -12,6 +12,7 @@ import pytest
 
 from apps.audit.models import AuditEntry
 from apps.games import sim
+from apps.gamification.models import XpEvent
 from apps.learning.models import LessonProgress
 from apps.standards.cmi5 import COMPLETED, FAILED, INITIALIZED, PASSED
 from apps.standards.models import AuSession, AuStatement, Scenario
@@ -106,6 +107,9 @@ def test_a_replayed_pass_completes_the_lesson_with_the_servers_score(sim_lesson)
     session = as_("learner").get(f"/api/standards/cmi5/sessions/{launched['id']}").data
     assert (session["success"], session["score"]) == (True, 80)
     assert session["completion"]["firstCompletion"] is True
+    # 80 reaches the 70 milestone: its XP is paid once and shown with the completion.
+    assert session["completion"]["milestoneXp"] == 10
+    assert XpEvent.objects.filter(source="game_milestone").count() == 1
     outcome = AuSession.objects.get(pk=launched["id"]).outcome
     assert outcome["violations"][0]["step"] == "shutdown"
     replay = AuStatement.objects.get(verb=PASSED).payload["result"]["extensions"][REPLAY]
@@ -116,23 +120,25 @@ def test_a_replayed_pass_completes_the_lesson_with_the_servers_score(sim_lesson)
 
 def test_a_tampered_score_is_discarded_and_audited(sim_lesson):
     launched, client = started(sim_lesson)
-    # The client claims a perfect pass; its own log shows two steps never done.
+    # The client claims a perfect pass; its own log shows the last steps never done.
     forged = judged(launched, PASSED, STEPS[:4], scaled=1)
+    earned = sum(step["points"] for step in SCENARIO["steps"][:4])
     assert send(client, forged).status_code == 200
     assert completed(sim_lesson) is None
     session = as_("learner").get(f"/api/standards/cmi5/sessions/{launched['id']}").data
-    assert (session["success"], session["score"], session["completion"]) == (False, 60, None)
+    assert (session["success"], session["score"], session["completion"]) == (False, earned, None)
+    assert not XpEvent.objects.filter(source="game_milestone").exists()
     # The stored statement says what happened, not what was claimed.
     stored = AuStatement.objects.get(statement_id=forged["id"])
     assert stored.verb == FAILED and stored.payload["verb"]["id"] == FAILED
     assert stored.payload["result"]["success"] is False
-    assert stored.payload["result"]["score"] == {"scaled": 0.6}
+    assert stored.payload["result"]["score"] == {"scaled": earned / 100}
     assert stored.payload["result"]["extensions"][REPLAY]["claimed"] == {
         "passed": True,
         "score": 100,
     }
     entry = AuditEntry.objects.get(action="standards.cmi5.score_mismatch")
-    assert entry.details["replayed"] == {"passed": False, "score": 60}
+    assert entry.details["replayed"] == {"passed": False, "score": earned}
     # Sending the same statement again is still a retry, not a second verdict.
     assert send(client, forged).status_code == 200
     assert AuditEntry.objects.filter(action="standards.cmi5.score_mismatch").count() == 1

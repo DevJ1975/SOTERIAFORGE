@@ -1,0 +1,40 @@
+{
+  "id": "l02_walking_surfaces.hunt",
+  "format": 3,
+  "passScore": 80,
+  "parTimeMs": 105000,
+  "minDurationMs": 5600,
+  "game": {
+    "template": "hazard_hunt",
+    "reasons": ["cord", "puddle", "jack", "wrap", "extinguisher"],
+    "tags": 6,
+    "spots": [
+      {
+        "id": "cord",
+        "reason": "cord"
+      },
+      {
+        "id": "puddle",
+        "reason": "puddle"
+      },
+      {
+        "id": "jack",
+        "reason": "jack"
+      },
+      {
+        "id": "wrap",
+        "reason": "wrap"
+      },
+      {
+        "id": "extinguisher",
+        "reason": "extinguisher"
+      },
+      {
+        "id": "post"
+      },
+      {
+        "id": "lines"
+      }
+    ]
+  }
+}

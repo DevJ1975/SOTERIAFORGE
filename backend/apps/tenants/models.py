@@ -2,6 +2,7 @@ import secrets
 
 from django.core.validators import RegexValidator
 from django.db import models
+from django.utils import timezone
 
 from .library import LIBRARY_TENANT_ID
 from .modules import default_modules
@@ -92,3 +93,29 @@ class Tenant(models.Model):
 
     def has_module(self, key: str) -> bool:
         return key in (self.modules or [])
+
+
+DEMO_PLAN = "demo"
+
+
+class DemoBaseline(models.Model):
+    """What "Reset demo" puts back for a sales demo tenant (plan "demo"), see `demo.py`.
+
+    `credentials` holds the demo accounts' password and PIN hashes as they were when the
+    sign-in sheet was made ({member id: {"password": hash, "pin": hash}}), so a reset
+    can undo a password someone changed while trying the demo. Hashes only, as on Member.
+    """
+
+    tenant = models.OneToOneField(
+        Tenant, on_delete=models.CASCADE, primary_key=True, related_name="demo_baseline"
+    )
+    credentials = models.JSONField(default=dict, blank=True)
+    # When the demo's content was last loaded; courses made after it were made in a demo.
+    taken_at = models.DateTimeField(default=timezone.now)
+    last_reset_at = models.DateTimeField(null=True, blank=True)
+    last_reset_by = models.ForeignKey(
+        "accounts.Member", on_delete=models.SET_NULL, null=True, blank=True, related_name="+"
+    )
+
+    def __str__(self) -> str:
+        return f"demo baseline for {self.tenant_id}"

@@ -54,6 +54,13 @@ def ensure_app_role(role: str = APP_ROLE, password: str | None = None) -> None:
                 sql.Identifier(table), ident
             )
         )
+    # The demo reset's only way to clear a demo tenant's XP (tenants migration 0008).
+    statements.append(
+        sql.SQL(
+            "DO $$ BEGIN IF to_regprocedure('forge_demo_purge(text)') IS NOT NULL "
+            "THEN GRANT EXECUTE ON FUNCTION forge_demo_purge(text) TO {}; END IF; END $$"
+        ).format(ident)
+    )
     with connection.cursor() as cur:
         raw = cur.connection  # psycopg connection, for client-side composition
         for stmt in statements:

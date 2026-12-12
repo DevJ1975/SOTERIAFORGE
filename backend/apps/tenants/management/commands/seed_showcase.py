@@ -68,8 +68,8 @@ from apps.practical.models import PracticalEvaluation, TruckType
 from apps.practical.skills import SKILL_IDS
 from apps.standards.management.commands.seed_forklift_demo import DATA as FORKLIFT_DATA
 from apps.standards.management.commands.seed_forklift_demo import load_course, publish_deck
-from apps.tenants import rls, showcase
-from apps.tenants.models import Tenant
+from apps.tenants import demo, rls, showcase
+from apps.tenants.models import DEMO_PLAN, Tenant
 from apps.tenants.modules import default_modules
 from apps.workforce import services as workforce
 from apps.workforce.models import (
@@ -81,7 +81,6 @@ from apps.workforce.models import (
     PositionRequirement,
 )
 
-DEMO_PLAN = "demo"
 CLASSROOM_TITLE = "Forklift Operator: Classroom (Warehouse)"
 PASSWORD_BYTES = 9  # 12 URL-safe characters
 HISTORY_DAYS = 200  # history for long-serving staff starts this many days back
@@ -186,6 +185,8 @@ class Command(BaseCommand):
             written = self._history(tenant_obj, courses, people)
             self._practicals(tenant_obj, courses, people)
             self._crews(tenant_obj, people)
+            # What "Reset demo" puts back: these passwords, and this content as loaded.
+            demo.save_baseline(tenant_obj, refresh_credentials=bool(self.secrets), restamp=True)
 
         self.stdout.write(
             self.style.SUCCESS(

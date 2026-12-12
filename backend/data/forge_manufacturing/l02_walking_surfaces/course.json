@@ -537,8 +537,8 @@
             "label": "Fire extinguisher",
             "x": 88,
             "y": 16,
-            "defect": false,
-            "finding": "Mounted, visible and reachable. Keep it that way."
+            "defect": true,
+            "finding": "Cartons are stacked against the extinguisher. It has to be reachable and visible with nothing in the way. Move the boxes and report it. [1910.157(c)(1)]"
           },
           {
             "id": "post",
@@ -632,7 +632,7 @@
               },
               {
                 "id": "b",
-                "text": "Hook the chain or close the gate before you start, and report that it was open.",
+                "text": "Close the gate or hook the chain before you start, and report that it was open. A single chain isn't a full guardrail, so ask for a pallet safety gate.",
                 "isCorrect": true,
                 "feedback": "Right. Close the edge first, then work. Reporting it gets the cause fixed, not just today's gap."
               },

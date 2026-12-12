@@ -2,7 +2,8 @@
 
 import uuid
 
-from django.db.models import Count, Q
+from django.db.models import Count, Q, Sum
+from django.db.models.functions import Coalesce
 from django.http import Http404, HttpResponse
 from django.utils import timezone
 from drf_spectacular.types import OpenApiTypes
@@ -38,6 +39,8 @@ class EnrollmentRowSerializer(serializers.Serializer):
     completedAt = serializers.DateTimeField(allow_null=True)
     dueAt = serializers.DateTimeField(allow_null=True)
     lastActivityAt = serializers.DateTimeField(allow_null=True)
+    # Seat time across the course's lessons (heartbeats from the lesson player).
+    minutesSpent = serializers.IntegerField()
 
 
 class EnrollmentReportView(APIView):
@@ -51,8 +54,10 @@ class EnrollmentReportView(APIView):
         responses=EnrollmentRowSerializer(many=True),
     )
     def get(self, request):
-        rows = Enrollment.objects.filter(tenant=acting_tenant(request)).select_related(
-            "member", "course"
+        rows = (
+            Enrollment.objects.filter(tenant=acting_tenant(request))
+            .select_related("member", "course")
+            .annotate(seconds=Coalesce(Sum("lessons__seconds_spent"), 0))
         )
         course_id = request.query_params.get("courseId")
         if course_id:
@@ -72,6 +77,7 @@ class EnrollmentReportView(APIView):
                     "completedAt": e.completed_at,
                     "dueAt": e.due_at,
                     "lastActivityAt": e.last_activity_at,
+                    "minutesSpent": e.seconds // 60,
                 }
                 for e in rows.order_by("course__title", "member__display_name", "member__email")
             ]

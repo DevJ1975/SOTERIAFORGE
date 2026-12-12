@@ -1,0 +1,50 @@
+{
+  "id": "l12_hazmat_dust.spill",
+  "format": 3,
+  "passScore": 75,
+  "parTimeMs": 48000,
+  "minDurationMs": 6400,
+  "game": {
+    "template": "conveyor_sort",
+    "bins": ["clean", "call"],
+    "items": [
+      {
+        "id": "oil",
+        "to": "clean"
+      },
+      {
+        "id": "cleaner",
+        "to": "clean"
+      },
+      {
+        "id": "drip",
+        "to": "clean"
+      },
+      {
+        "id": "coolant",
+        "to": "clean"
+      },
+      {
+        "id": "tote",
+        "to": "call"
+      },
+      {
+        "id": "fumes",
+        "to": "call",
+        "critical": true
+      },
+      {
+        "id": "unknown",
+        "to": "call",
+        "critical": true
+      },
+      {
+        "id": "hurt",
+        "to": "call",
+        "critical": true
+      }
+    ],
+    "waves": 3,
+    "holdSlots": 1
+  }
+}

@@ -5,6 +5,7 @@ from django.contrib.auth.hashers import check_password, make_password
 from django.db import models
 from django.db.models import Q
 from django.db.models.functions import Lower
+from django.utils import timezone
 
 from apps.tenants.models import Tenant
 
@@ -78,6 +79,12 @@ class Member(models.Model):
     # When they ticked "send me training news and offers" (unticked by default). Only
     # these members get the marketing tag in the CRM (apps/crm); null means no consent.
     marketing_opt_in_at = models.DateTimeField(null=True, blank=True)
+    # A prospect trying a sales demo tenant (plan "demo"), invited by a superadmin. They
+    # get a tenant admin's view but can't add, change or remove people, and need no
+    # authenticator app (the tenant holds only made-up data). See apps/tenants/demo.py.
+    demo_tester = models.BooleanField(default=False)
+    # Sign-in stops working after this (demo testers); null means no end date.
+    access_expires_at = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -147,7 +154,11 @@ class Member(models.Model):
 
     @property
     def is_active(self) -> bool:
-        return self.status == self.Status.ACTIVE
+        return self.status == self.Status.ACTIVE and not self.access_expired
+
+    @property
+    def access_expired(self) -> bool:
+        return self.access_expires_at is not None and self.access_expires_at <= timezone.now()
 
     @property
     def is_superadmin(self) -> bool:

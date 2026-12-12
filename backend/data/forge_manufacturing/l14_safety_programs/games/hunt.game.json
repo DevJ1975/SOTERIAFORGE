@@ -1,0 +1,33 @@
+{
+  "id": "l14_safety_programs.hunt",
+  "format": 3,
+  "passScore": 80,
+  "parTimeMs": 75000,
+  "minDurationMs": 4000,
+  "game": {
+    "template": "hazard_hunt",
+    "reasons": ["reporter", "puddle", "stack", "machine"],
+    "tags": 5,
+    "spots": [
+      {
+        "id": "board"
+      },
+      {
+        "id": "reporter",
+        "reason": "reporter"
+      },
+      {
+        "id": "puddle",
+        "reason": "puddle"
+      },
+      {
+        "id": "stack",
+        "reason": "stack"
+      },
+      {
+        "id": "machine",
+        "reason": "machine"
+      }
+    ]
+  }
+}

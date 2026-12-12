@@ -1,0 +1,47 @@
+{
+  "id": "l08_machine_guarding.zones",
+  "format": 3,
+  "passScore": 75,
+  "parTimeMs": 48000,
+  "minDurationMs": 6400,
+  "game": {
+    "template": "conveyor_sort",
+    "bins": ["poo", "power", "other"],
+    "items": [
+      {
+        "id": "die",
+        "to": "poo"
+      },
+      {
+        "id": "blade",
+        "to": "poo"
+      },
+      {
+        "id": "drillbit",
+        "to": "poo"
+      },
+      {
+        "id": "belt",
+        "to": "power"
+      },
+      {
+        "id": "coupling",
+        "to": "power"
+      },
+      {
+        "id": "chain",
+        "to": "power"
+      },
+      {
+        "id": "rollers",
+        "to": "other"
+      },
+      {
+        "id": "table",
+        "to": "other"
+      }
+    ],
+    "waves": 3,
+    "holdSlots": 1
+  }
+}

@@ -12,6 +12,7 @@
 //! - a change in behaviour bumps [`RULES_VERSION`], because a log recorded under one
 //!   version must be replayed under the same one.
 
+pub mod games;
 mod rng;
 mod scenario;
 
@@ -20,6 +21,7 @@ use std::fmt;
 
 use serde::{Deserialize, Serialize};
 
+pub use games::{Game, GameResult};
 pub use rng::Rng;
 pub use scenario::{Deduction, Fault, Scenario, Step};
 
@@ -27,7 +29,10 @@ pub use scenario::{Deduction, Fault, Scenario, Step};
 ///
 /// 2 added scenario format 2 (deductions) and fault weights. Format 1 scenarios replay
 /// exactly as they did under 1.
-pub const RULES_VERSION: u32 = 2;
+///
+/// 3 added format 3, the game template rulebooks in [`games`]. Formats 1 and 2 replay
+/// exactly as they did under 2.
+pub const RULES_VERSION: u32 = 3;
 
 /// Upper bound on a log, so replaying an untrusted one costs bounded work.
 pub const MAX_ACTIONS: usize = 10_000;
@@ -100,6 +105,9 @@ pub struct Outcome {
     pub struck_out: bool,
     /// Format 2: the log ends sooner than the scenario's minimum duration. The run fails.
     pub too_fast: bool,
+    /// Format 3: the game template's per-item verdicts, time bonus and arcade points.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub game: Option<GameResult>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -243,11 +251,12 @@ pub fn replay(scenario: &Scenario, seed: u64, actions: &[Action]) -> Result<Outc
         strikes,
         struck_out,
         too_fast,
+        game: None,
     })
 }
 
 /// `part / whole` as a whole percentage, rounded half up; 0 when `whole` is 0.
-fn percent(part: u32, whole: u32) -> u32 {
+pub(crate) fn percent(part: u32, whole: u32) -> u32 {
     if whole == 0 {
         return 0;
     }
@@ -260,23 +269,59 @@ fn percent(part: u32, whole: u32) -> u32 {
 /// Returns the [`Outcome`] as JSON. `seed` is a decimal string because JSON numbers
 /// and C# / JavaScript doubles can't carry every 64-bit value.
 pub fn replay_json(scenario: &str, seed: &str, actions: &str) -> Result<String, SimError> {
-    let scenario: Scenario =
-        serde_json::from_str(scenario).map_err(|e| SimError::BadScenario(e.to_string()))?;
-    let seed: u64 = seed
-        .trim()
-        .parse()
-        .map_err(|_| SimError::BadLog("seed must be an unsigned 64-bit integer".into()))?;
+    let seed: u64 = parse_seed(seed)?;
     let actions: Vec<Action> =
         serde_json::from_str(actions).map_err(|e| SimError::BadLog(e.to_string()))?;
-    let outcome = replay(&scenario, seed, &actions)?;
+    let outcome = match parse(scenario)? {
+        Parsed::Procedure(scenario) => replay(&scenario, seed, &actions)?,
+        Parsed::Game(game) => games::replay(&game, seed, &actions)?,
+    };
     Ok(serde_json::to_string(&outcome).expect("an Outcome always serializes"))
 }
 
-/// Check a scenario without running it (for authoring tools). `Ok` means playable.
+/// Check a scenario or game without running it (for authoring tools). `Ok` means playable.
 pub fn validate_scenario_json(scenario: &str) -> Result<(), SimError> {
-    let scenario: Scenario =
-        serde_json::from_str(scenario).map_err(|e| SimError::BadScenario(e.to_string()))?;
-    scenario.validate()
+    match parse(scenario)? {
+        Parsed::Procedure(scenario) => scenario.validate(),
+        Parsed::Game(game) => game.validate(),
+    }
+}
+
+/// What a seed decides for a format 3 game (play order, waves, inherited job), as JSON.
+/// The game calls this at launch so it plays the run the server will replay.
+pub fn plan_json(game: &str, seed: &str) -> Result<String, SimError> {
+    let seed = parse_seed(seed)?;
+    let Parsed::Game(game) = parse(game)? else {
+        return Err(SimError::BadScenario("plans are for format 3 games".into()));
+    };
+    let plan = games::plan(&game, seed)?;
+    Ok(serde_json::to_string(&plan).expect("a Plan always serializes"))
+}
+
+fn parse_seed(seed: &str) -> Result<u64, SimError> {
+    seed.trim()
+        .parse()
+        .map_err(|_| SimError::BadLog("seed must be an unsigned 64-bit integer".into()))
+}
+
+enum Parsed {
+    Procedure(Scenario),
+    Game(Game),
+}
+
+/// Formats 1 and 2 are [`Scenario`]s; format 3 is a [`Game`].
+fn parse(text: &str) -> Result<Parsed, SimError> {
+    let bad = |e: serde_json::Error| SimError::BadScenario(e.to_string());
+    let value: serde_json::Value = serde_json::from_str(text).map_err(bad)?;
+    if value.get("format").and_then(serde_json::Value::as_u64)
+        == Some(u64::from(games::GAME_FORMAT))
+    {
+        serde_json::from_value(value).map(Parsed::Game).map_err(bad)
+    } else {
+        serde_json::from_value(value)
+            .map(Parsed::Procedure)
+            .map_err(bad)
+    }
 }
 
 #[cfg(test)]
