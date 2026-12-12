@@ -1,19 +1,91 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Public routes of www.soteriaforge.online. Add new public pages here. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://www.soteriaforge.online/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <video:video>
       <video:thumbnail_loc>https://www.soteriaforge.online/assets/site/explainer-poster.jpg</video:thumbnail_loc>
       <video:title>Soteria Forge product tour</video:title>
-      <video:description>A tour of Soteria Forge: courses, the forklift simulator, Forge Immersive live classes and compliance reports.</video:description>
+      <video:description>A tour of the Soteria Forge safety training LMS: courses, the forklift simulator, Forge Immersive live classes and compliance reports.</video:description>
       <video:content_loc>https://www.soteriaforge.online/assets/site/soteria-forge-explainer.mp4</video:content_loc>
       <video:duration>225</video:duration>
     </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.soteriaforge.online/assets/site/features/mfg-slides.webp</video:thumbnail_loc>
+      <video:title>Forge Manufacturing lockout/tagout lesson (screen recording)</video:title>
+      <video:description>Narrated slides on live and stored energy, with captions and the 29 CFR 1910.147 reference, in the Soteria Forge safety training LMS.</video:description>
+      <video:content_loc>https://www.soteriaforge.online/assets/site/features/mfg-slides.mp4</video:content_loc>
+      <video:duration>12</video:duration>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.soteriaforge.online/assets/site/features/mfg-sort.webp</video:thumbnail_loc>
+      <video:title>Forge Manufacturing sorting activity (screen recording)</video:title>
+      <video:description>A learner sorts eight pictures into live energy and stored energy, then checks the answers.</video:description>
+      <video:content_loc>https://www.soteriaforge.online/assets/site/features/mfg-sort.mp4</video:content_loc>
+      <video:duration>13</video:duration>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.soteriaforge.online/assets/site/features/fire-pass.webp</video:thumbnail_loc>
+      <video:title>Soteria Forge fire extinguisher trainer (screens)</video:title>
+      <video:description>Coach Ray asks the learner to check the gauge, fires in the 3D training bay, and the extinguisher board by fire class.</video:description>
+      <video:content_loc>https://www.soteriaforge.online/assets/site/features/fire-pass.mp4</video:content_loc>
+      <video:duration>16</video:duration>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.soteriaforge.online/assets/site/features/arcade.webp</video:thumbnail_loc>
+      <video:title>Forge Arcade (screen recording)</video:title>
+      <video:description>Simulator cabinets and the daily challenge in the Soteria Forge learner app.</video:description>
+      <video:content_loc>https://www.soteriaforge.online/assets/site/features/arcade.mp4</video:content_loc>
+      <video:duration>6</video:duration>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.soteriaforge.online/assets/site/features/credentials.webp</video:thumbnail_loc>
+      <video:title>Soteria Forge certificates and badges (screens)</video:title>
+      <video:description>A certificate with its QR code, the public certificate check showing Valid, and the learner's mission badges.</video:description>
+      <video:content_loc>https://www.soteriaforge.online/assets/site/features/credentials.mp4</video:content_loc>
+      <video:duration>9</video:duration>
+    </video:video>
+    <image:image>
+      <image:loc>https://www.soteriaforge.online/assets/site/product/sim-gameplay.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.soteriaforge.online/assets/site/features/fire-pass.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.soteriaforge.online/assets/site/features/fire-bay.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.soteriaforge.online/assets/site/features/mfg-slides.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.soteriaforge.online/assets/site/features/mfg-sort.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.soteriaforge.online/assets/site/product/inspection.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.soteriaforge.online/assets/site/product/client-report.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.soteriaforge.online/assets/site/product/sort-activity.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.soteriaforge.online/assets/site/product/engage-live.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.soteriaforge.online/assets/site/product/phone-lesson.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.soteriaforge.online/assets/site/features/arcade.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.soteriaforge.online/assets/site/features/credentials.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://www.soteriaforge.online/demo</loc>
@@ -32,6 +104,12 @@
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.soteriaforge.online/support/help</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.soteriaforge.online/login</loc>

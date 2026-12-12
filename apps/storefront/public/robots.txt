@@ -1,5 +1,20 @@
-# Soteria Forge public site: crawlers welcome.
+# Soteria Forge public site: crawlers welcome, including AI search and answer engines.
 User-agent: *
 Allow: /
 
+# AI search and answer engines (named so a future default-deny never blocks them by accident).
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+Allow: /
+
+# A plain-language summary for language models: https://www.soteriaforge.online/llms.txt
 Sitemap: https://www.soteriaforge.online/sitemap.xml
