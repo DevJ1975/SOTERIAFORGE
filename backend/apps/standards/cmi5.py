@@ -307,9 +307,10 @@ def game_view(session: AuSession, request=None) -> dict | None:
     from apps.assets.models import ASSET_REF_PREFIX, Asset
     from apps.assets.views import signed_url
 
+    named = view.get("pictures")
     refs = {
         key: ref.removeprefix(ASSET_REF_PREFIX)
-        for key, ref in (view.get("pictures") or {}).items()
+        for key, ref in (named.items() if isinstance(named, dict) else ())
         if isinstance(ref, str) and ref.startswith(ASSET_REF_PREFIX)
     }
     with rls.bypass():

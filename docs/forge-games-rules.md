@@ -109,7 +109,10 @@ web activity. Its scenario is the `.game.json` (the server replays the learner's
 against it), its screen is the `.view.json` (stored on the lesson's `Scenario.view`, its
 pictures mapped to the course's stored pictures) and its content key is
 `forge-games/<topic>.<key>`. If the server's forge-sim is older than rules version 3, the
-loader says so and keeps the web activities. The picture bucket must allow the games
+loader says so and keeps the web activities. Switching either way leaves no doubles: going
+to Unity retires the procedure's own lessons, going back (a load without `--games-url`)
+retires the Unity game lessons. A lesson a learner has already started is kept and named in
+the output, so it can be hidden in the admin app. The picture bucket must allow the games
 origin to read pictures (CORS GET), since WebGL downloads them from there.
 
 After changing a lesson, from `backend/data/library/courses/forge-manufacturing/`:
