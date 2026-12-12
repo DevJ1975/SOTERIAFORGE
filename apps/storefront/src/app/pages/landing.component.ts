@@ -5,6 +5,8 @@ import { DemoFormComponent } from '../components/demo-form.component';
 import { HeroComponent } from '../components/hero.component';
 import { ParallaxDirective, RevealDirective, TiltDirective } from '../components/motion.directives';
 import { ROADMAP_FEATURE, ROADMAP_GAMES, ROADMAP_ITEMS } from '../core/roadmap-content';
+import { CASE_DOWNLOADS, FIRE_TRAINER, MANUFACTURING, REWARDS } from '../core/features-content';
+import { LoopVideoComponent } from '../components/loop-video.component';
 import { OtisDock } from '../components/otis-dock.service';
 import {
   BUILD_FEATURES,
@@ -28,6 +30,7 @@ import { SeoService } from '../core/seo.service';
   standalone: true,
   imports: [
     RouterLink,
+    LoopVideoComponent,
     OtisComponent,
     DemoFormComponent,
     HeroComponent,
@@ -90,6 +93,95 @@ import { SeoService } from '../core/seo.service';
             Ask Otis a question
           </button>
         </div>
+      </div>
+    </section>
+
+    <!-- New: Forge Manufacturing -->
+    <section class="band band--cream" id="manufacturing" aria-labelledby="mfg-title">
+      <div class="site-wrap">
+        <div class="section-head" sfReveal>
+          <p class="eyebrow">New course · Forge Manufacturing</p>
+          <h2 id="mfg-title" class="section-title">
+            Manufacturing safety, <span class="ember-text">fourteen lessons</span> deep.
+          </h2>
+          <p class="section-lede">{{ mfg.lede }}</p>
+        </div>
+        <div class="feature-duo" sfReveal="80">
+          <figure class="feature-duo__main">
+            <div class="screen screen--dark">
+              <div class="screen__bar" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <sf-loop-video
+                [src]="mfg.slides.src"
+                [label]="mfg.slides.label"
+                [ratio]="mfg.slides.ratio"
+              />
+            </div>
+            <figcaption>Narrated slides with captions, tied to the standard.</figcaption>
+          </figure>
+          <figure class="feature-duo__side">
+            <div class="screen">
+              <sf-loop-video
+                [src]="mfg.sort.src"
+                [label]="mfg.sort.label"
+                [ratio]="mfg.sort.ratio"
+              />
+            </div>
+            <figcaption>Hands-on practice: sort, match, find the hazard.</figcaption>
+          </figure>
+        </div>
+        <div class="feature-points" sfReveal="120">
+          <ul class="ticks">
+            @for (pt of mfg.points; track pt) {
+              <li>{{ pt }}</li>
+            }
+          </ul>
+          <div class="center-ctas center-ctas--left">
+            <a class="site-btn site-btn--ember" routerLink="/demo">See it on a demo</a>
+            <a class="text-link" routerLink="/catalog">Browse the course catalog →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- New: fire extinguisher sim -->
+    <section class="band band--dark band--glow" id="fire-trainer" aria-labelledby="fire-title">
+      <div class="site-wrap split">
+        <div class="split__text" sfReveal>
+          <p class="eyebrow">New simulator · Fire extinguisher trainer</p>
+          <h2 id="fire-title" class="section-title">
+            Pull, aim, squeeze, sweep. <span class="ember-text">Before the real thing.</span>
+          </h2>
+          <p class="section-lede">
+            A 3D training bay where Coach Ray walks every learner through choosing the right
+            extinguisher and putting out a live fire, safely, on any screen.
+          </p>
+          <ul class="ticks">
+            @for (pt of fire.points; track pt) {
+              <li>{{ pt }}</li>
+            }
+          </ul>
+          <div class="center-ctas center-ctas--left">
+            <a class="site-btn site-btn--ember" [href]="fire.url" target="_blank" rel="noopener"
+              >Try the fire trainer</a
+            >
+            <a class="site-btn site-btn--glass" routerLink="/demo">Book a demo</a>
+          </div>
+        </div>
+        <figure class="split__media" sfReveal="120">
+          <div class="screen screen--dark">
+            <div class="screen__bar" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <sf-loop-video
+              [src]="fire.clip.src"
+              [label]="fire.clip.label"
+              [ratio]="fire.clip.ratio"
+            />
+          </div>
+          <img class="split__photo" [src]="fire.still" [alt]="fire.stillAlt" loading="lazy" />
+        </figure>
       </div>
     </section>
 
@@ -328,6 +420,28 @@ import { SeoService } from '../core/seo.service';
       </div>
     </section>
 
+    <!-- Arcade, certificates and badges -->
+    <section class="band band--dark band--glow" id="rewards" aria-labelledby="rewards-title">
+      <div class="site-wrap">
+        <div class="section-head section-head--center" sfReveal>
+          <p class="eyebrow">Arcade · Certificates · Badges</p>
+          <h2 id="rewards-title" class="section-title">Reasons to come back tomorrow.</h2>
+        </div>
+        <ul class="reward-grid">
+          @for (r of rewards; track r.title; let i = $index) {
+            <li class="reward-card" [sfReveal]="i * 100">
+              <div class="screen screen--dark">
+                <sf-loop-video [src]="r.clip.src" [label]="r.clip.label" [ratio]="r.clip.ratio" />
+              </div>
+              <p class="eyebrow">{{ r.eyebrow }}</p>
+              <h3>{{ r.title }}</h3>
+              <p>{{ r.body }}</p>
+            </li>
+          }
+        </ul>
+      </div>
+    </section>
+
     <!-- Otis -->
     <section class="band band--dark band--otis" id="meet-otis" aria-labelledby="otis-title">
       <div class="site-wrap split">
@@ -511,6 +625,32 @@ import { SeoService } from '../core/seo.service';
       </div>
     </section>
 
+    <!-- Make the case to management -->
+    <section class="band band--cream" id="make-the-case" aria-labelledby="case-title">
+      <div class="site-wrap case-band" sfReveal>
+        <div>
+          <p class="eyebrow">For your next budget meeting</p>
+          <h2 id="case-title" class="section-title">Making the case to your management?</h2>
+          <p class="section-lede">
+            Take these to the meeting. The business case has a worksheet for your own numbers.
+          </p>
+        </div>
+        <ul class="case-links">
+          @for (d of caseDownloads; track d.href) {
+            <li>
+              <a class="case-link" [href]="d.href" download>
+                <span class="case-link__icon" aria-hidden="true">PDF</span>
+                <span>
+                  <strong>{{ d.label }}</strong>
+                  <small>{{ d.detail }}</small>
+                </span>
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+    </section>
+
     <!-- Three ways to see it -->
     <section class="band band--ember" aria-labelledby="ways-title">
       <div class="site-wrap">
@@ -581,6 +721,10 @@ export class LandingComponent {
   protected readonly immersiveSteps = IMMERSIVE_STEPS;
   protected readonly provePoints = PROVE_POINTS;
   protected readonly securityPoints = SECURITY_POINTS;
+  protected readonly mfg = MANUFACTURING;
+  protected readonly fire = FIRE_TRAINER;
+  protected readonly rewards = REWARDS;
+  protected readonly caseDownloads = CASE_DOWNLOADS;
   protected readonly feature = ROADMAP_FEATURE;
   protected readonly roadmap = ROADMAP_ITEMS;
   protected readonly games = ROADMAP_GAMES;
