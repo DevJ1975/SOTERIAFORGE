@@ -1,0 +1,35 @@
+{
+  "id": "l10_materials_handling.hunt",
+  "format": 3,
+  "passScore": 80,
+  "parTimeMs": 90000,
+  "minDurationMs": 4800,
+  "game": {
+    "template": "hazard_hunt",
+    "reasons": ["lean", "upright", "overhang"],
+    "tags": 4,
+    "spots": [
+      {
+        "id": "lean",
+        "reason": "lean"
+      },
+      {
+        "id": "upright",
+        "reason": "upright"
+      },
+      {
+        "id": "overhang",
+        "reason": "overhang"
+      },
+      {
+        "id": "sign"
+      },
+      {
+        "id": "pallet"
+      },
+      {
+        "id": "aisle"
+      }
+    ]
+  }
+}

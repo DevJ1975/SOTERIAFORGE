@@ -64,6 +64,7 @@ import { toCsv } from '@assurance/shared';
               <th>Completed</th>
               <th>Due</th>
               <th>Last activity</th>
+              <th>Time spent</th>
             </tr>
           </ng-template>
           <ng-template pTemplate="body" let-r>
@@ -75,6 +76,7 @@ import { toCsv } from '@assurance/shared';
               <td>{{ r.completedAt ? (r.completedAt | date: 'mediumDate') : '—' }}</td>
               <td>{{ r.dueAt ? (r.dueAt | date: 'mediumDate') : '—' }}</td>
               <td>{{ r.lastActivityAt ? (r.lastActivityAt | date: 'medium') : '—' }}</td>
+              <td>{{ formatMinutes(r.minutesSpent) }}</td>
             </tr>
           </ng-template>
           <ng-template pTemplate="emptymessage">
@@ -164,6 +166,7 @@ export class ReportsComponent implements OnInit {
         completedAt: r.completedAt ?? '',
         dueAt: r.dueAt ?? '',
         lastActivityAt: r.lastActivityAt ?? '',
+        minutesSpent: String(r.minutesSpent ?? 0),
       })),
       [
         'memberId',
@@ -175,9 +178,17 @@ export class ReportsComponent implements OnInit {
         'completedAt',
         'dueAt',
         'lastActivityAt',
+        'minutesSpent',
       ],
     );
     this.triggerDownload(csv, 'enrollments.csv');
+  }
+
+  /** Seat time as "1 h 05 min" (or "12 min"). */
+  protected formatMinutes(minutes: number | undefined): string {
+    const m = minutes ?? 0;
+    if (m < 60) return `${m} min`;
+    return `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')} min`;
   }
 
   private triggerDownload(csv: string, filename: string): void {

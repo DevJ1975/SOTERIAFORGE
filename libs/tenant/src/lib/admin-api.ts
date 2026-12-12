@@ -177,6 +177,8 @@ export interface EnrollmentReportRow {
   completedAt: string | null;
   dueAt: string | null;
   lastActivityAt: string | null;
+  /** Seat time across the course's lessons, in whole minutes. */
+  minutesSpent: number;
 }
 
 /** Optional scope for the staff analytics endpoints. */

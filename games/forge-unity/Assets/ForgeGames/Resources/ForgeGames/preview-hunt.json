@@ -1,0 +1,36 @@
+{
+  "id": "l03_exit_fire.hunt",
+  "format": 3,
+  "passScore": 80,
+  "parTimeMs": 90000,
+  "minDurationMs": 4800,
+  "game": {
+    "template": "hazard_hunt",
+    "reasons": ["pallets", "chain", "sign"],
+    "tags": 4,
+    "spots": [
+      {
+        "id": "pull"
+      },
+      {
+        "id": "pallets",
+        "reason": "pallets"
+      },
+      {
+        "id": "chain",
+        "reason": "chain",
+        "critical": true
+      },
+      {
+        "id": "sign",
+        "reason": "sign"
+      },
+      {
+        "id": "ext"
+      },
+      {
+        "id": "floor"
+      }
+    ]
+  }
+}

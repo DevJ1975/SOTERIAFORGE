@@ -516,12 +516,20 @@
             "finding": "An open, non-safety gas can right beside a grinder throwing sparks. Flammables go in approved safety cans, closed, and away from ignition."
           },
           {
+            "id": "grinder",
+            "label": "Grinder throwing sparks",
+            "x": 50,
+            "y": 48,
+            "defect": true,
+            "finding": "A grinder throwing sparks in a wood shop with sawdust on the floor and beams. Grinding here is hot work: it needs a permit, the dust cleaned up first, and a fire watch. Stop it and report it. [1910.252(a)]"
+          },
+          {
             "id": "vacuum",
             "label": "Yellow vacuum",
             "x": 74,
             "y": 58,
-            "defect": false,
-            "finding": "An industrial vacuum for cleaning up dust without making a cloud. Use one rated for combustible dust. Fine."
+            "defect": true,
+            "finding": "An ordinary shop vac can spark or build static and set off the dust it picks up. Combustible dust needs a vacuum rated for it. Check the label, and if it isn't rated, don't use it on this dust."
           },
           {
             "id": "cabinet",

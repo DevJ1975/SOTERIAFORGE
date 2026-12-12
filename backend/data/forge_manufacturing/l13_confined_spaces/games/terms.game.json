@@ -1,0 +1,33 @@
+{
+  "id": "l13_confined_spaces.terms",
+  "format": 3,
+  "passScore": 80,
+  "parTimeMs": 40000,
+  "minDurationMs": 4000,
+  "game": {
+    "template": "switchboard",
+    "sockets": ["cs-a", "prcs-a", "engulf-a", "oxy-a", "retr-a"],
+    "calls": [
+      {
+        "id": "cs",
+        "to": "cs-a"
+      },
+      {
+        "id": "prcs",
+        "to": "prcs-a"
+      },
+      {
+        "id": "engulf",
+        "to": "engulf-a"
+      },
+      {
+        "id": "oxy",
+        "to": "oxy-a"
+      },
+      {
+        "id": "retr",
+        "to": "retr-a"
+      }
+    ]
+  }
+}

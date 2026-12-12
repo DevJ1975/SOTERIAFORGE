@@ -1,0 +1,36 @@
+{
+  "id": "l05_ppe.hunt",
+  "format": 3,
+  "passScore": 80,
+  "parTimeMs": 90000,
+  "minDurationMs": 4800,
+  "game": {
+    "template": "hazard_hunt",
+    "reasons": ["glasses", "face", "plugs", "gloves"],
+    "tags": 5,
+    "spots": [
+      {
+        "id": "glasses",
+        "reason": "glasses"
+      },
+      {
+        "id": "face",
+        "reason": "face"
+      },
+      {
+        "id": "plugs",
+        "reason": "plugs"
+      },
+      {
+        "id": "vest"
+      },
+      {
+        "id": "gloves",
+        "reason": "gloves"
+      },
+      {
+        "id": "boots"
+      }
+    ]
+  }
+}

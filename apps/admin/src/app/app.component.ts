@@ -16,6 +16,7 @@ import { ADMIN_TOUR } from './first-run-tour';
 /** Admin console sections, in the order of the dashboard tiles. */
 export const ADMIN_SECTIONS: readonly SfSectionLink[] = [
   { label: 'Home', link: '/', exact: true },
+  { label: 'Wiki & FAQ', link: '/wiki' },
   { label: 'Members', link: '/members' },
   { label: 'Courses', link: '/courses' },
   { label: 'Quizzes', link: '/quizzes' },

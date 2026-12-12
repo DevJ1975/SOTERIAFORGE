@@ -1,0 +1,37 @@
+{
+  "id": "l06_hazcom.pictos",
+  "format": 3,
+  "passScore": 80,
+  "parTimeMs": 48000,
+  "minDurationMs": 4800,
+  "game": {
+    "template": "switchboard",
+    "sockets": ["flame-a", "corr-a", "skull-a", "health-a", "excl-a", "ox-a"],
+    "calls": [
+      {
+        "id": "flame",
+        "to": "flame-a"
+      },
+      {
+        "id": "corr",
+        "to": "corr-a"
+      },
+      {
+        "id": "skull",
+        "to": "skull-a"
+      },
+      {
+        "id": "health",
+        "to": "health-a"
+      },
+      {
+        "id": "excl",
+        "to": "excl-a"
+      },
+      {
+        "id": "ox",
+        "to": "ox-a"
+      }
+    ]
+  }
+}

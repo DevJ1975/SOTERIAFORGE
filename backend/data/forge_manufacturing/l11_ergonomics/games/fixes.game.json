@@ -1,0 +1,33 @@
+{
+  "id": "l11_ergonomics.fixes",
+  "format": 3,
+  "passScore": 80,
+  "parTimeMs": 40000,
+  "minDurationMs": 4000,
+  "game": {
+    "template": "switchboard",
+    "sockets": ["low-a", "high-a", "heavy-a", "floor-a", "edge-a"],
+    "calls": [
+      {
+        "id": "low",
+        "to": "low-a"
+      },
+      {
+        "id": "high",
+        "to": "high-a"
+      },
+      {
+        "id": "heavy",
+        "to": "heavy-a"
+      },
+      {
+        "id": "floor",
+        "to": "floor-a"
+      },
+      {
+        "id": "edge",
+        "to": "edge-a"
+      }
+    ]
+  }
+}

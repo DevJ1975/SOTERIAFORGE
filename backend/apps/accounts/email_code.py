@@ -71,6 +71,7 @@ def _members_for(email: str):
             email__iexact=email,
         )
         .exclude(status=Member.Status.DEACTIVATED)
+        .exclude(access_expires_at__lte=timezone.now())
         .order_by("tenant__name")
     )
 

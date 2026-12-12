@@ -1,0 +1,24 @@
+{
+  "id": "l09_pit.apply",
+  "format": 3,
+  "passScore": 100,
+  "parTimeMs": 60000,
+  "minDurationMs": 1600,
+  "game": {
+    "template": "shift_call",
+    "beats": [
+      {
+        "id": "move",
+        "choices": ["a", "b", "c"],
+        "correct": "b",
+        "critical": true
+      },
+      {
+        "id": "cross",
+        "choices": ["a", "b", "c"],
+        "correct": "b",
+        "critical": true
+      }
+    ]
+  }
+}

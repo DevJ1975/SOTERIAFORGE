@@ -19,6 +19,8 @@ Versions before 0.5.0 were numbered afterwards from the git history; builds made
   `{app, version, build}` with every statement, so Forge records which version a learner played.
 - The Forge Player shows "Forge Player v0.5.0 (build)" on its start and results screens; the drill shows it in
   the corner.
+- Forge games kit (PR 103): reports itself as `forge-games`; `ForgeGameSession.VersionLabel` is ready for the
+  results screen.
 - Uses Soteria Forge Core 0.2.0.
 
 ## 0.4.0 (2026-11-28)

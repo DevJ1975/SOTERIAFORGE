@@ -1,0 +1,37 @@
+{
+  "id": "l05_ppe.pick",
+  "format": 3,
+  "passScore": 80,
+  "parTimeMs": 48000,
+  "minDurationMs": 4800,
+  "game": {
+    "template": "switchboard",
+    "sockets": ["grind-a", "solvent-a", "sheet-a", "press-a", "paint-a", "crane-a"],
+    "calls": [
+      {
+        "id": "grind",
+        "to": "grind-a"
+      },
+      {
+        "id": "solvent",
+        "to": "solvent-a"
+      },
+      {
+        "id": "sheet",
+        "to": "sheet-a"
+      },
+      {
+        "id": "press",
+        "to": "press-a"
+      },
+      {
+        "id": "paint",
+        "to": "paint-a"
+      },
+      {
+        "id": "crane",
+        "to": "crane-a"
+      }
+    ]
+  }
+}

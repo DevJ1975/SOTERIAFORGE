@@ -124,3 +124,30 @@ def award_lesson(*, enrollment, lesson, extra_xp: int = 0, now=None) -> Award:
         source_id=str(lesson.pk),
         now=now,
     )
+
+
+# Score milestones in a game or simulator lesson (Unity, cmi5) and the XP each pays,
+# once per learner and lesson. Replays that reach a higher milestone pay that one too,
+# so playing again for a better score is worth it.
+GAME_MILESTONES = ((70, 10), (90, 15), (100, 25))
+
+
+def award_game_milestones(*, enrollment, lesson, score: int | None, now=None) -> int:
+    """Pay every milestone `score` reaches that this learner hasn't been paid for.
+
+    Returns the XP awarded now (0 when nothing new was reached)."""
+    if score is None:
+        return 0
+    awarded = 0
+    for threshold, xp in GAME_MILESTONES:
+        if score >= threshold:
+            awarded += award_xp(
+                tenant=enrollment.tenant,
+                member=enrollment.member,
+                amount=xp,
+                source=XpSource.GAME_MILESTONE,
+                source_id=f"{lesson.pk}:{threshold}",
+                now=now,
+                active_day=False,
+            ).awarded
+    return awarded

@@ -1,0 +1,33 @@
+{
+  "id": "l09_pit.rules",
+  "format": 3,
+  "passScore": 80,
+  "parTimeMs": 40000,
+  "minDurationMs": 4000,
+  "game": {
+    "template": "switchboard",
+    "sockets": ["eye-a", "swing-a", "rev-a", "chock-a", "forks-a"],
+    "calls": [
+      {
+        "id": "eye",
+        "to": "eye-a"
+      },
+      {
+        "id": "swing",
+        "to": "swing-a"
+      },
+      {
+        "id": "rev",
+        "to": "rev-a"
+      },
+      {
+        "id": "chock",
+        "to": "chock-a"
+      },
+      {
+        "id": "forks",
+        "to": "forks-a"
+      }
+    ]
+  }
+}

@@ -94,6 +94,14 @@ def send(
     return email
 
 
+def delivers() -> bool:
+    """Whether email really leaves the server (a mail host is set up), not just the log."""
+    if settings.EMAIL_TRANSPORT == "ghl":
+        return bool(settings.GHL_TOKEN and settings.GHL_LOCATION_ID)
+    backend = settings.MAILERS["default"]["BACKEND"]
+    return not backend.endswith(("console.EmailBackend", "dummy.EmailBackend"))
+
+
 def is_suppressed(address: str) -> bool:
     return EmailSuppression.objects.filter(email=address.strip().lower()).exists()
 

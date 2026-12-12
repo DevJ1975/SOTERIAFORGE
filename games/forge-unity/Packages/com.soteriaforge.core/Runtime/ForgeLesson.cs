@@ -153,9 +153,26 @@ namespace SoteriaForge.Core
         /// </summary>
         public void Perform(string step)
         {
-            var now = Time.realtimeSinceStartupAsDouble;
-            if (_runStarted < 0) _runStarted = now;
-            _actions.Add(new SimAction((long)((now - _runStarted) * 1000), step));
+            _actions.Add(new SimAction(RunElapsedMs, step));
+        }
+
+        /// <summary>Start the run clock now, before the first action (a Forge game calls
+        /// this when play begins, so the log's times count from the start of play).</summary>
+        public void BeginRun()
+        {
+            if (_runStarted < 0) _runStarted = Time.realtimeSinceStartupAsDouble;
+        }
+
+        /// <summary>Milliseconds since the run started: the time the next action is logged
+        /// at. Starts the clock if nothing has yet.</summary>
+        public long RunElapsedMs
+        {
+            get
+            {
+                var now = Time.realtimeSinceStartupAsDouble;
+                if (_runStarted < 0) _runStarted = now;
+                return (long)((now - _runStarted) * 1000);
+            }
         }
 
         public void Passed(float scaled)

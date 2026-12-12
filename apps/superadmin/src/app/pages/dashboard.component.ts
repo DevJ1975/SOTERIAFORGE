@@ -60,9 +60,20 @@ interface PlatformSection {
 export class SuperadminDashboardComponent {
   protected readonly sections: PlatformSection[] = [
     {
+      title: 'Wiki & FAQ',
+      description: 'Step-by-step console guides with pictures, and answers to common questions.',
+      link: '/wiki',
+    },
+    {
       title: 'Tenants',
       description: 'Manage tenant organisations, provisioning, and configuration.',
       link: '/tenants',
+    },
+    {
+      title: 'Invite people',
+      description:
+        'Invite anyone to any organization with a role, by email or a link you paste. Reset the demo.',
+      link: '/invites',
     },
     {
       title: 'Global Course Library',

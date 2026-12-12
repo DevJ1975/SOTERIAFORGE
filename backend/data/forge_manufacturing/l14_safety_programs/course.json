@@ -496,8 +496,8 @@
             "label": "Worker with the phone",
             "x": 20,
             "y": 40,
-            "defect": false,
-            "finding": "She's snapping a photo to report a hazard. That's the program working. Fine."
+            "defect": true,
+            "finding": "Photos make reports better. But a coworker is reaching into an unguarded machine right now. Skip the photo and stop the job first. Report after."
           },
           {
             "id": "puddle",
@@ -685,9 +685,9 @@
               },
               {
                 "id": "b",
-                "text": "Stop the job, tell him to lock it out, and tell your supervisor.",
+                "text": "Stop the job, get it locked out by an authorized employee, and tell your supervisor.",
                 "isCorrect": true,
-                "feedback": "Right. Use stop-work authority, with no blame. Lock it out, then clear the jam."
+                "feedback": "Right. Use stop-work authority, with no blame. An authorized employee locks it out, then the jam gets cleared."
               },
               {
                 "id": "c",

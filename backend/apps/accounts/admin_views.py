@@ -197,6 +197,7 @@ def _subject(request, member_id) -> Member:
         return request.user
     if request.user.is_superadmin:
         return get_object_or_404(Member, pk=member_id)
+    services.forbid_demo_tester(request.user)
     if request.user.role == Role.TENANT_ADMIN:
         return get_object_or_404(Member, pk=member_id, tenant=request.tenant)
     raise PermissionDenied("You can only export your own data.")

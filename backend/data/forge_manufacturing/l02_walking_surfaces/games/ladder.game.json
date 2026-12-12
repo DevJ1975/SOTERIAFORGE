@@ -1,0 +1,49 @@
+{
+  "id": "l02_walking_surfaces.ladder",
+  "format": 3,
+  "passScore": 75,
+  "parTimeMs": 48000,
+  "minDurationMs": 6400,
+  "game": {
+    "template": "conveyor_sort",
+    "bins": ["use", "tag"],
+    "items": [
+      {
+        "id": "clean",
+        "to": "use"
+      },
+      {
+        "id": "bent",
+        "to": "tag",
+        "critical": true
+      },
+      {
+        "id": "foot",
+        "to": "tag"
+      },
+      {
+        "id": "oil",
+        "to": "use"
+      },
+      {
+        "id": "spreader",
+        "to": "tag"
+      },
+      {
+        "id": "label",
+        "to": "use"
+      },
+      {
+        "id": "crack",
+        "to": "tag",
+        "critical": true
+      },
+      {
+        "id": "rated",
+        "to": "tag"
+      }
+    ],
+    "waves": 3,
+    "holdSlots": 1
+  }
+}
