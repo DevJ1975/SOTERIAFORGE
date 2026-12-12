@@ -1,0 +1,986 @@
+{
+  "format": 1,
+  "pack": "forge-manufacturing",
+  "version": "0.1.0",
+  "category": "general-industry",
+  "assetPrefix": "forge-mfg-l03-",
+  "title": "Forge Manufactura · Lección 3: Rutas de evacuación, planes de emergencia e incendios",
+  "description": "Lección 3 de Forge Manufactura: rutas de evacuación que cumplen y fallas comunes, el plan de acción de emergencia, alarmas, evacuación y conteo de personal, clases de fuego, PASS y cuándo no combatir un incendio, mantenimiento de extintores, prevención de incendios y trabajos en caliente.",
+  "summary": "Conoce dos salidas, qué significa la alarma, y cuándo usar un extintor o simplemente salir.",
+  "tags": [
+    "forge-manufacturing",
+    "GI.FIRE",
+    "29-cfr-1910-subpart-e",
+    "29-cfr-1910-157"
+  ],
+  "cover": "cover",
+  "voice": {
+    "provider": "elevenlabs",
+    "id": "7DjUUzW7cLU7MpcphGek",
+    "name": "Coach Ray es-MX (Kadavi)",
+    "model": "eleven_v4",
+    "language": "es"
+  },
+  "review": {
+    "status": "draft",
+    "reviewer": "",
+    "credential": "",
+    "reviewedOn": "",
+    "notes": "Mexican Spanish AI draft by Claude; needs native safety professional review and back-translation of warnings, steps and answers."
+  },
+  "pictures": {
+    "cover": {
+      "file": "cover.jpg"
+    },
+    "hook_alarm": {
+      "file": "hook_alarm.jpg"
+    },
+    "exit_corridor": {
+      "file": "exit_corridor.jpg"
+    },
+    "evac_map": {
+      "file": "evac_map.jpg"
+    },
+    "assembly": {
+      "file": "assembly.jpg"
+    },
+    "exit_sign": {
+      "file": "exit_sign.jpg"
+    },
+    "extinguishers": {
+      "file": "extinguishers.jpg"
+    },
+    "pass": {
+      "file": "pass.jpg"
+    },
+    "get_out": {
+      "file": "get_out.jpg"
+    },
+    "hot_work": {
+      "file": "hot_work.jpg"
+    },
+    "flammables": {
+      "file": "flammables.jpg"
+    },
+    "pull_station": {
+      "file": "pull_station.jpg"
+    }
+  },
+  "videos": {},
+  "decks": {
+    "a": [
+      {
+        "id": "a1",
+        "title": "Otro simulacro más",
+        "layout": "title",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "a1-t",
+            "text": "La alarma significa actuar ya. Siempre."
+          }
+        ],
+        "narration": {
+          "script": "Turno de noche, hace años. La alarma sonó como a las dos de la mañana. La mitad del equipo siguió con sus líneas trabajando, pensando que era otro simulacro. Luego el humo cruzó por el techo desde el colector de polvo. Un compañero regresó corriendo a su casillero por sus llaves y su celular. Salió, tosiendo, el último en cruzar la puerta. Nadie nos había dicho que la alarma significaba ya, siempre. Esta lección trata de sacar a todos.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "background": {
+          "kind": "picture",
+          "assetRef": "picture:hook_alarm",
+          "dim": true
+        },
+        "notes": "La historia de Coach Ray es ficticia. Pregunta: ¿cómo suena nuestra alarma y dónde está tu punto de reunión? Si la gente no sabe, eso es lo primero que hay que corregir."
+      },
+      {
+        "id": "a2",
+        "title": "Qué es una ruta de evacuación",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "a2-p",
+            "assetRef": "picture:exit_sign",
+            "alt": "Un letrero verde iluminado de salida sobre una puerta de acero con barra de empuje y nada enfrente."
+          },
+          {
+            "type": "bullets",
+            "id": "a2-b",
+            "items": [
+              "Acceso a la salida, salida, descarga de la salida.",
+              "Por lo general, al menos dos rutas, lejos una de otra.",
+              "Por lo menos 28 pulgadas de ancho en todo el camino."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "a2-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.36(b) y 1910.36(g)."
+          }
+        ],
+        "narration": {
+          "script": "Una ruta de evacuación es todo el camino desde donde trabajas hasta un lugar seguro afuera. Tiene tres partes: el camino hacia la salida, la salida misma, y el camino desde la salida hacia el exterior. La mayoría de los lugares de trabajo necesitan al menos dos rutas de evacuación, lo bastante separadas para que un solo incendio no pueda bloquear las dos. Y una ruta de evacuación tiene que medir por lo menos veintiocho pulgadas de ancho en todo el camino.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "a3",
+        "title": "Despejada, sin llave, señalizada",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "a3-p",
+            "assetRef": "picture:exit_corridor",
+            "alt": "Un pasillo de planta con tarimas bloqueando parte del paso y una puerta de salida encadenada al fondo."
+          },
+          {
+            "type": "bullets",
+            "id": "a3-b",
+            "items": [
+              "Despejada en todo momento.",
+              "Se abre desde adentro: sin llave, herramienta ni conocimientos especiales.",
+              "Señalizada e iluminada. Las puertas que no son salida también se marcan."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "a3-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.36(d) y 1910.37(a)(3), (b)."
+          }
+        ],
+        "narration": {
+          "script": "Las rutas de evacuación se mantienen libres de cualquier cosa que las pueda bloquear, en todo momento. Las puertas de salida se abren desde adentro sin llave, sin herramienta y sin saber ningún truco. Nada de cadenas, nada de candados, nada de tarimas apiladas. Las salidas se marcan con un letrero de salida iluminado, y una puerta que se podría confundir con una salida, pero no lo es, se marca como No es salida.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "a4",
+        "title": "Sigue: recorre la ruta",
+        "layout": "title",
+        "transition": "zoom",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "a4-t",
+            "text": "¿Esta ruta te sacaría?"
+          }
+        ],
+        "narration": {
+          "script": "Aquí tienes un pasillo de salida de la planta de demostración. Toca todo lo que te retrasaría o te detendría en un incendio, y deja lo que está bien.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      }
+    ],
+    "b": [
+      {
+        "id": "b1",
+        "title": "El plan de acción de emergencia",
+        "layout": "title",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "bullets",
+            "id": "b1-b",
+            "items": [
+              "Cómo reportar una emergencia.",
+              "Rutas de evacuación y asignaciones.",
+              "Quién apaga las operaciones críticas.",
+              "Cómo se cuenta a todos.",
+              "A quién contactar para más información."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b1-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.38(c) y (f)."
+          }
+        ],
+        "narration": {
+          "script": "El plan de acción de emergencia de tu planta dice qué pasa cuando algo sale mal: un incendio, una fuga química, mal tiempo severo. Explica cómo reportar una emergencia, cómo evacuar y qué ruta tomas, quién se queda a apagar el equipo crítico, cómo se cuenta a todos, y a quién llamar. Si tu empleador tiene más de diez personas, el plan está por escrito. Te lo explican cuando empiezas, y cada vez que cambia tu trabajo o el plan.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      },
+      {
+        "id": "b2",
+        "title": "Da la alarma",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b2-p",
+            "assetRef": "picture:pull_station",
+            "alt": "Un trabajador jalando una estación manual roja de alarma contra incendios en la pared de una fábrica mientras otros voltean hacia las salidas."
+          },
+          {
+            "type": "bullets",
+            "id": "b2-b",
+            "items": [
+              "Jala la estación, grita, repórtalo.",
+              "Conoce las señales de alarma de tu planta.",
+              "Alarma significa seguir tu plan ya. No esperes a ver qué pasa.",
+              "Número de emergencia: {{site.emergency_number}}."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b2-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.38(d) y 1910.165."
+          }
+        ],
+        "narration": {
+          "script": "Si encuentras un incendio, avisa a la gente. Jala la estación de alarma más cercana, grita, y repórtalo como dice el plan de tu planta. Las plantas tienen que usar una alarma que todos puedan reconocer, y emergencias distintas pueden tener señales distintas. Conoce cómo suenan las tuyas. Y cuando escuches una, no esperes a ver si es de verdad.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b3",
+        "title": "Sal y que te cuenten",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b3-p",
+            "assetRef": "picture:assembly",
+            "alt": "Un equipo reunido en un punto de reunión al aire libre mientras un supervisor hace el conteo."
+          },
+          {
+            "type": "bullets",
+            "id": "b3-b",
+            "items": [
+              "Conoce tu ruta y una segunda.",
+              "Nunca regreses por tus cosas.",
+              "Cierra las puertas al salir.",
+              "Repórtate en el punto de reunión.",
+              "Tu punto de reunión: {{site.assembly_point}}."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Cuando evacúes, deja de trabajar, apaga el equipo solo si es tu tarea asignada, y sal por la ruta segura más cercana del mapa. No regreses por nada. Ni por tu celular, ni por tus llaves, ni por tu lonche. Cierra las puertas al salir si puedes. Ve directo a tu punto de reunión y repórtate, para que nadie regrese a un edificio en llamas a buscarte.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b4",
+        "title": "Clases de fuego",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b4-p",
+            "assetRef": "picture:extinguishers",
+            "alt": "Cuatro extintores portátiles en fila: agua, polvo químico seco, dióxido de carbono y químico húmedo."
+          },
+          {
+            "type": "bullets",
+            "id": "b4-b",
+            "items": [
+              "A: madera, papel, cartón, tela, plástico.",
+              "B: líquidos y gases inflamables.",
+              "C: equipo eléctrico energizado.",
+              "D: metales combustibles.",
+              "K: aceites y grasas de cocina."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Los incendios se clasifican según lo que se está quemando. La clase A son cosas comunes: madera, papel, cartón, tela, plástico. La clase B son líquidos y gases inflamables, como solventes, combustible y pintura. La clase C es cualquier cosa eléctrica que sigue energizada. La clase D son metales combustibles, como el magnesio o el polvo de aluminio. Y la clase K son aceites y grasas de cocina. La mayoría de los extintores de planta son ABC, pero el equivocado puede empeorar un incendio.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b5",
+        "title": "PASS",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b5-p",
+            "assetRef": "picture:pass",
+            "alt": "Un aprendiz apuntando un extintor a la base de un fuego pequeño en una charola de práctica, con un instructor a su lado."
+          },
+          {
+            "type": "bullets",
+            "id": "b5-b",
+            "items": [
+              "Jala el seguro.",
+              "Apunta a la base.",
+              "Aprieta la manija.",
+              "Barre de lado a lado.",
+              "La salida a tu espalda. Solo fuegos pequeños."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Si tienes capacitación y es seguro, usa PASS. Jala el seguro. Apunta abajo, a la base del fuego, no a las llamas. Aprieta la manija. Barre de lado a lado hasta que se apague. Empieza como a ocho pies de distancia, mantén tu salida detrás de ti, y fíjate si se reaviva. Un extintor portátil se vacía en mucho menos de medio minuto, así que es solo para fuegos pequeños.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "b6",
+        "title": "Combatir o salir",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "b6-p",
+            "assetRef": "picture:get_out",
+            "alt": "Dos trabajadores avanzando agachados hacia una salida iluminada mientras el humo baja desde el techo."
+          },
+          {
+            "type": "bullets",
+            "id": "b6-b",
+            "items": [
+              "Con capacitación, alarma activada, fuego pequeño, extintor correcto, salida despejada: tal vez.",
+              "Cualquier duda: sal.",
+              "Humo: agáchate y sal."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Así se decide. Combátelo solo si tienes capacitación, ya se dio la alarma, el fuego es pequeño y no se está extendiendo, tienes el extintor correcto, y tu salida está despejada detrás de ti. Si cualquiera de esas cosas no se cumple, sal. Si el cuarto se está llenando de humo, agáchate y sal. No tiene nada de vergonzoso salir. Los edificios se reconstruyen.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      }
+    ],
+    "c": [
+      {
+        "id": "c1",
+        "title": "Los extintores tienen que funcionar",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c1-p",
+            "assetRef": "picture:evac_map",
+            "alt": "Un extintor montado en la pared, una estación de alarma y un mapa de evacuación en un pasillo de la planta."
+          },
+          {
+            "type": "bullets",
+            "id": "c1-b",
+            "items": [
+              "Revisión visual mensual, mantenimiento anual.",
+              "Manómetro en verde, seguro y sello puestos, sin daños.",
+              "Montado, visible, sin obstrucciones.",
+              "Capacitación al contratarte y cada año si se espera que lo uses."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "c1-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.157(e) y (g)."
+          }
+        ],
+        "narration": {
+          "script": "Los extintores portátiles reciben una revisión visual cada mes y mantenimiento completo cada año. Revisa que el manómetro esté en verde, que el seguro y el sello estén en su lugar, que no haya daños, y que nada lo bloquee. Si tu planta espera que uses extintores, recibes capacitación cuando empiezas y por lo menos una vez al año después. Si no, tu trabajo es evacuar.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "c2",
+        "title": "Mantén el combustible lejos del fuego",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c2-p",
+            "assetRef": "picture:flammables",
+            "alt": "Un gabinete amarillo para líquidos inflamables junto a un bote rojo para desechos aceitosos, con un trabajador echando un trapo."
+          },
+          {
+            "type": "bullets",
+            "id": "c2-b",
+            "items": [
+              "Inflamables: recipientes y gabinetes aprobados, con tapa.",
+              "Trapos con aceite: bote de metal con tapa de cierre automático.",
+              "Nada de polvo, desperdicio o cartón cerca del calor.",
+              "Reporta olores a caliente, a cable pelado o a quemado."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "c2-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.39 planes de prevención de incendios."
+          }
+        ],
+        "narration": {
+          "script": "La mayoría de los incendios en planta empiezan donde el combustible se junta con una chispa. Guarda los líquidos inflamables en recipientes y gabinetes aprobados, con las tapas cerradas. Los trapos con aceite van en un bote de metal con tapa de cierre automático, que se vacía todos los días. No dejes que se acumule polvo, desperdicio o cartón cerca del calor. Y reporta baleros calientes, cables pelados, o cualquier cosa que huela a quemado.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "c3",
+        "title": "Trabajos en caliente",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c3-p",
+            "assetRef": "picture:hot_work",
+            "alt": "Un soldador trabajando con una manta de soldar sobre los materiales cercanos y un vigía de incendios sosteniendo un extintor."
+          },
+          {
+            "type": "bullets",
+            "id": "c3-b",
+            "items": [
+              "Permiso antes de empezar.",
+              "Mueve o cubre lo que pueda quemarse.",
+              "Vigía de incendios con extintor.",
+              "Vigilancia de por lo menos 30 minutos después."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "c3-c",
+            "tone": "rule",
+            "text": "29 CFR 1910.252(a)."
+          }
+        ],
+        "narration": {
+          "script": "Soldar, cortar y esmerilar avientan chispas muy lejos. Antes de un trabajo en caliente, saca el permiso, mueve o cubre todo lo que se pueda quemar, y pon un vigía de incendios con un extintor. El vigía se queda por lo menos media hora después de que termina el trabajo, porque los fuegos sin llama aparecen tarde.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        }
+      },
+      {
+        "id": "c4",
+        "title": "De regreso a esa noche",
+        "layout": "title",
+        "transition": "zoom",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "c4-t",
+            "text": "Dos salidas. Un punto de reunión. Nunca regreses."
+          }
+        ],
+        "narration": {
+          "script": "Si ese equipo hubiera sabido que la alarma significaba ya, siempre, todos habríamos estado afuera antes de que llegara el humo. Conoce tus dos salidas, conoce tu punto de reunión, y no regreses. Ahora intenta dos decisiones en la planta.",
+          "voice": "eleven:7DjUUzW7cLU7MpcphGek"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      }
+    ]
+  },
+  "games": {
+    "hunt": {
+      "title": "Lección 3: recorre la ruta de evacuación",
+      "config": {
+        "kind": "inspect_hotspots",
+        "title": "Toca cada punto. Corrige y reporta lo que te impediría salir, y deja lo que está bien.",
+        "imageUrl": "picture:exit_corridor",
+        "imageAlt": "Un pasillo de salida de la planta con una estación de alarma, tarimas en el paso, una puerta de salida encadenada, un letrero de salida apagado, un extintor montado y una puerta lateral.",
+        "removeLabel": "Corregir o reportar",
+        "proceedLabel": "Está bien",
+        "passMark": 80,
+        "spots": [
+          {
+            "id": "pull",
+            "label": "Estación manual de alarma contra incendios",
+            "x": 9,
+            "y": 40,
+            "defect": false,
+            "finding": "Montada, roja y fácil de alcanzar. Está bien."
+          },
+          {
+            "id": "pallets",
+            "label": "Pila de tarimas",
+            "x": 38,
+            "y": 66,
+            "defect": true,
+            "finding": "Las tarimas angostan la ruta de evacuación. Las rutas se mantienen libres de todo lo que las bloquee o las angoste. Muévelas. [1910.37(a)(3)]"
+          },
+          {
+            "id": "chain",
+            "label": "Puerta de salida",
+            "x": 55,
+            "y": 42,
+            "defect": true,
+            "finding": "Encadenada y con candado. Las puertas de salida deben abrirse desde adentro sin llave ni herramienta. Repórtalo ya. [1910.36(d)(1)]"
+          },
+          {
+            "id": "sign",
+            "label": "Letrero sobre la puerta",
+            "x": 55,
+            "y": 12,
+            "defect": true,
+            "finding": "El letrero sobre la salida está apagado. Los letreros de salida deben estar iluminados y legibles. Repórtalo. [1910.37(b)(6)]"
+          },
+          {
+            "id": "ext",
+            "label": "Extintor",
+            "x": 91,
+            "y": 36,
+            "defect": false,
+            "finding": "Montado, visible y sin nada que lo bloquee. Está bien."
+          },
+          {
+            "id": "floor",
+            "label": "Piso del pasillo",
+            "x": 72,
+            "y": 80,
+            "defect": false,
+            "finding": "Limpio y seco. Está bien."
+          }
+        ]
+      }
+    },
+    "classes": {
+      "title": "Lección 3: relaciona la clase de fuego",
+      "config": {
+        "kind": "match_pairs",
+        "title": "Relaciona cada clase de fuego con lo que se está quemando.",
+        "passMark": 80,
+        "pairs": [
+          {
+            "id": "a",
+            "question": {
+              "id": "a-q",
+              "label": "Clase A"
+            },
+            "answer": {
+              "id": "a-a",
+              "label": "Cartón, tarimas, trapos"
+            }
+          },
+          {
+            "id": "b",
+            "question": {
+              "id": "b-q",
+              "label": "Clase B"
+            },
+            "answer": {
+              "id": "b-a",
+              "label": "Solvente, combustible, pintura"
+            }
+          },
+          {
+            "id": "c",
+            "question": {
+              "id": "c-q",
+              "label": "Clase C"
+            },
+            "answer": {
+              "id": "c-a",
+              "label": "Un motor que sigue energizado"
+            }
+          },
+          {
+            "id": "d",
+            "question": {
+              "id": "d-q",
+              "label": "Clase D"
+            },
+            "answer": {
+              "id": "d-a",
+              "label": "Virutas de magnesio"
+            }
+          },
+          {
+            "id": "k",
+            "question": {
+              "id": "k-q",
+              "label": "Clase K"
+            },
+            "answer": {
+              "id": "k-a",
+              "label": "Aceite de cocina en la freidora del comedor"
+            }
+          }
+        ]
+      }
+    },
+    "fight": {
+      "title": "Lección 3: combatir o salir",
+      "config": {
+        "kind": "sort_buckets",
+        "title": "Tienes capacitación en extintores. ¿Lo combates o sales?",
+        "passMark": 75,
+        "cards": [
+          {
+            "id": "small",
+            "label": "Fuego en un bote de basura que apenas empezó, alarma activada, extintor ABC en la mano, salida detrás de ti"
+          },
+          {
+            "id": "wall",
+            "label": "Fuego subiendo por la pared hacia el techo"
+          },
+          {
+            "id": "smoke",
+            "label": "El humo está llenando el cuarto"
+          },
+          {
+            "id": "unknown",
+            "label": "No puedes saber qué se está quemando"
+          },
+          {
+            "id": "blocked",
+            "label": "El fuego está entre tú y la única salida"
+          },
+          {
+            "id": "rag",
+            "label": "Fuego pequeño de trapos en un banco, alarma activada, extintor correcto, salida despejada"
+          },
+          {
+            "id": "water",
+            "label": "Fuego en un tablero eléctrico y el único extintor es de agua"
+          }
+        ],
+        "buckets": [
+          {
+            "id": "fight",
+            "label": "Combatirlo (con capacitación, pequeño, seguro)",
+            "correctCardIds": [
+              "small",
+              "rag"
+            ]
+          },
+          {
+            "id": "out",
+            "label": "Salir y dejar que la alarma funcione",
+            "correctCardIds": [
+              "wall",
+              "smoke",
+              "unknown",
+              "blocked",
+              "water"
+            ]
+          }
+        ]
+      }
+    },
+    "apply": {
+      "title": "Lección 3: dos decisiones en la planta",
+      "config": {
+        "kind": "scenario_cards",
+        "title": "Dos decisiones en la planta. ¿Qué haces?",
+        "passMark": 100,
+        "scenarios": [
+          {
+            "id": "drill",
+            "prompt": "La alarma de incendio suena a mitad del turno. Tu líder dice: 'Seguro es la prueba mensual, sigan trabajando hasta que nos digan otra cosa.' No ves humo.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Seguir trabajando. El líder sabe más.",
+                "isCorrect": false,
+                "feedback": "Una alarma significa evacuar, a menos que tu plan diga otra cosa. Esperar a ver humo te quita el tiempo que necesitas para salir."
+              },
+              {
+                "id": "b",
+                "text": "Dejar de trabajar, tomar tu ruta de salida e ir al punto de reunión.",
+                "isCorrect": true,
+                "feedback": "Correcto. Trata cada alarma como real. A menos que te hayan avisado antes que es una prueba, es real."
+              },
+              {
+                "id": "c",
+                "text": "Ir al panel de alarmas a ver qué se activó.",
+                "isCorrect": false,
+                "feedback": "Sal por tu ruta y repórtate. Los equipos de respuesta averiguan qué se activó."
+              }
+            ]
+          },
+          {
+            "id": "phone",
+            "prompt": "Estás afuera en el punto de reunión. Te das cuenta de que tu celular y las llaves de tu carro siguen en tu casillero, como a 50 pies de la puerta. No hay humo en ese lado.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Entrar corriendo y agarrarlos. Está cerca.",
+                "isCorrect": false,
+                "feedback": "Nunca vuelvas a entrar. Las condiciones cambian en segundos, y nadie sabe que estás adentro."
+              },
+              {
+                "id": "b",
+                "text": "Quedarte en el punto de reunión y avisarle a la persona que hace el conteo que ya saliste.",
+                "isCorrect": true,
+                "feedback": "Correcto. Las cosas se reemplazan. Reportarte evita que alguien entre a buscarte."
+              },
+              {
+                "id": "c",
+                "text": "Pedirle a un compañero que entre por ellos.",
+                "isCorrect": false,
+                "feedback": "Nadie vuelve a entrar por sus cosas. Quédate afuera y repórtate."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "quiz": {
+    "title": "Lección 3: repaso de Rutas de evacuación, planes de emergencia e incendios",
+    "passThreshold": 80,
+    "questions": [
+      {
+        "id": "k1",
+        "type": "mcq",
+        "prompt": "En el turno de noche, una puerta de salida está encadenada para evitar robos. ¿Está permitido?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Sí, si un supervisor tiene la llave."
+          },
+          {
+            "id": "b",
+            "text": "No. Las puertas de salida deben abrirse desde adentro sin llave, herramienta ni conocimientos especiales.",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Sí, solo de noche."
+          },
+          {
+            "id": "d",
+            "text": "Sí, si hay otra salida."
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Las puertas de salida se abren desde adentro sin llave, herramienta ni conocimientos especiales. [1910.36(d)(1)]",
+          "incorrect": "Las puertas de salida deben abrirse desde adentro sin llave, herramienta ni conocimientos especiales. [1910.36(d)(1)]"
+        }
+      },
+      {
+        "id": "k2",
+        "type": "mcq",
+        "prompt": "Se prende el solvente de una lavadora de piezas. ¿De qué clase es el fuego?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Clase A"
+          },
+          {
+            "id": "b",
+            "text": "Clase B",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Clase C"
+          },
+          {
+            "id": "d",
+            "text": "Clase K"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Los líquidos inflamables son clase B.",
+          "incorrect": "Los líquidos inflamables como los solventes son clase B."
+        }
+      },
+      {
+        "id": "k3",
+        "type": "mcq",
+        "prompt": "¿Qué significa la A de PASS?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Alertar a todos"
+          },
+          {
+            "id": "b",
+            "text": "Apuntar a la parte de arriba de las llamas"
+          },
+          {
+            "id": "c",
+            "text": "Apuntar a la base del fuego",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Acercarse al fuego"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Apunta abajo, a la base del fuego.",
+          "incorrect": "Jalar, Apuntar a la base, Apretar, Barrer."
+        }
+      },
+      {
+        "id": "k4",
+        "type": "mcq",
+        "prompt": "Evacuaste y estás en el punto de reunión. ¿Qué es lo más importante que sigue?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Reportarte para que te cuenten.",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Irte a tu casa."
+          },
+          {
+            "id": "c",
+            "text": "Regresar por tus cosas."
+          },
+          {
+            "id": "d",
+            "text": "Llamar primero a tu familia."
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Reportarte significa que nadie vuelve a entrar a buscarte.",
+          "incorrect": "Repórtate en el punto de reunión para que se cuente a todos. [1910.38(c)(4)]"
+        }
+      },
+      {
+        "id": "k5",
+        "type": "mcq",
+        "prompt": "¿Qué fuego NO debes intentar combatir, aunque tengas capacitación?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Un fuego pequeño en un bote de basura con tu salida detrás de ti"
+          },
+          {
+            "id": "b",
+            "text": "Un fuego pequeño de trapos en un banco con el extintor correcto"
+          },
+          {
+            "id": "c",
+            "text": "Un fuego que se está extendiendo por una pared mientras el humo llena el cuarto",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Un fuego pequeño justo después de que se dio la alarma"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Un fuego que se extiende y con humo ya es demasiado grande para un extintor. Sal.",
+          "incorrect": "Cuando se está extendiendo o el cuarto se está llenando de humo, sal."
+        }
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Lección 3 · Rutas de evacuación, planes de emergencia e incendios",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "Otro simulacro más: rutas de evacuación",
+          "deck": "a",
+          "minutes": 5,
+          "tags": [
+            "GI.FIRE.1",
+            "29 CFR 1910.36",
+            "29 CFR 1910.37"
+          ],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Recorre la ruta de evacuación",
+          "game": "hunt",
+          "minutes": 4,
+          "tags": [
+            "GI.FIRE.1"
+          ],
+          "xp": 25
+        },
+        {
+          "type": "slides",
+          "title": "Plan, alarma, evacuación, clases de fuego y PASS",
+          "deck": "b",
+          "minutes": 10,
+          "tags": [
+            "GI.FIRE.2",
+            "GI.FIRE.3",
+            "29 CFR 1910.38"
+          ],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Relaciona la clase de fuego",
+          "game": "classes",
+          "minutes": 3,
+          "tags": [
+            "GI.FIRE.3"
+          ],
+          "xp": 25
+        },
+        {
+          "type": "game",
+          "title": "Combatir o salir",
+          "game": "fight",
+          "minutes": 3,
+          "tags": [
+            "GI.FIRE.3"
+          ],
+          "xp": 25
+        },
+        {
+          "type": "slides",
+          "title": "Extintores, prevención de incendios y trabajos en caliente",
+          "deck": "c",
+          "minutes": 5,
+          "tags": [
+            "GI.FIRE.4",
+            "29 CFR 1910.157",
+            "29 CFR 1910.39"
+          ],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Dos decisiones en la planta",
+          "game": "apply",
+          "minutes": 4,
+          "tags": [
+            "GI.FIRE.2"
+          ],
+          "xp": 25
+        },
+        {
+          "type": "quiz",
+          "title": "Lección 3: repaso de Rutas de evacuación, planes de emergencia e incendios",
+          "minutes": 4,
+          "tags": [
+            "GI.FIRE"
+          ],
+          "xp": 50
+        }
+      ]
+    }
+  ]
+}
