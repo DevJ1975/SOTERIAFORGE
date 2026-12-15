@@ -72,3 +72,28 @@ def test_invite_acceptance_audit_lands_in_the_member_tenant(lakewood):
     entry = AuditEntry.objects.get(action="member.invite.accepted")
     assert entry.tenant_id == "lakewood"
     assert entry.target_id == str(m.pk)
+
+
+def test_scopes_start_clean_and_restore_what_was_there(db):
+    rls.set_tenant("acme")
+    rls.set_bypass(True)
+    with rls.request_scope():
+        assert rls._get(rls.TENANT_SETTING) == ""
+        assert rls._get(rls.BYPASS_SETTING) == "off"
+        rls.set_tenant("lakewood")
+        with rls.bypass():
+            assert rls._get(rls.BYPASS_SETTING) == "on"
+            assert rls._get(rls.TENANT_SETTING) == "lakewood"
+        assert rls._get(rls.BYPASS_SETTING) == "off"
+    assert rls._get(rls.TENANT_SETTING) == "acme"
+    assert rls._get(rls.BYPASS_SETTING) == "on"
+
+
+def test_a_signed_in_request_needs_few_database_round_trips(
+    lakewood, django_assert_max_num_queries
+):
+    make_member(lakewood, "queries")
+    client = client_for(sign_in("queries"))
+    # Eleven before the settings were combined; the rest is the work itself.
+    with django_assert_max_num_queries(9):
+        assert client.get("/api/tenant-modules").status_code == 200

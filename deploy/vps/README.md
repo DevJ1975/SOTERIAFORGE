@@ -201,3 +201,25 @@ Key-only SSH (`PermitRootLogin prohibit-password`, passwords off), ufw allowing 
 `vm.swappiness=10`. Docker publishes ports past ufw, so Coolify's own ports
 (8000, 6001, 6002, 8080) are filtered in the `DOCKER-USER` chain once the dashboard
 has its own domain.
+
+## Speed settings
+
+`compose.yaml` carries the settings that make the 4 vCPU / 8 GB box faster:
+
+- **Postgres** starts with `shared_buffers=1GB`, `effective_cache_size=3GB`, `work_mem=8MB`
+  and SSD-friendly cost settings. Postgres's own defaults assume about 1 GB of RAM.
+  Check after a deploy: `docker compose exec db psql -U forge -c 'show shared_buffers'`
+  should print `1GB`.
+- **Compression**: the learner, admin and superadmin containers compress text files
+  (nginx, `docker/nginx.conf`); the API and the public site are compressed by Traefik
+  (`forge-compress` middleware, event streams excluded). Check:
+  `curl -sI -H 'Accept-Encoding: gzip' https://app.<root>/ | grep -i content-encoding`.
+- **Browser caching**: files whose names carry a build hash are cached for a year;
+  everything under `/assets/`, `/icons/` and `favicon.ico` for an hour, because those keep
+  their names between releases.
+- **Container logs** are capped at 3 files of 10 MB per service.
+- **Web server**: `uvicorn[standard]` (uvloop and httptools) runs the API with `--ws none`,
+  since the API has no WebSocket routes.
+
+Changing the Postgres line restarts the database container on the next `deploy.sh`
+(a few seconds of downtime).
