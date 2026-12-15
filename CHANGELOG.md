@@ -31,6 +31,13 @@ written after the fact from the git history.
 
 - This changelog. Every pull request now adds a line here.
 
+### Fixed
+
+- Forge Manufacturing Lesson 6 (Hazard Communication): eye splashes go to the
+  eyewash before the SDS, spill PPE comes from SDS section 6, the chemical-area
+  scan counts the unlabeled jugs, and the quiz has real distractors (CSP
+  review, signed off by Jay). Spanish copy still to update. (#128)
+
 ## 2026-12-15
 
 ### Changed
