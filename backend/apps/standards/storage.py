@@ -1,4 +1,4 @@
-"""Private object storage: Amazon S3 or an S3-compatible bucket (Railway Bucket, R2).
+"""Private object storage: Amazon S3 or an S3-compatible bucket (versitygw on the server, R2).
 
 Local filesystem is opt-in in DEBUG only.
 """

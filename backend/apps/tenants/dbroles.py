@@ -1,7 +1,7 @@
 """The runtime database role.
 
 Postgres superusers (and roles with BYPASSRLS) skip row-level security even when
-it is FORCEd, and Railway's default `postgres` user is a superuser. So the web
+it is FORCEd, and a hosted database's default `postgres` user is a superuser. So the web
 process connects as `forge_app`: no superuser, no BYPASSRLS, DML only, and
 append-only on the audit log. Migrations keep using the owner (DB_USE_OWNER=1).
 """

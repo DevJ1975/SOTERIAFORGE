@@ -2,7 +2,7 @@
 
 - **Status:** Draft v0.1 · 2026-11-20 · Jamil Jones
 - **Builds on:** [unity-cmi5-contract.md](./unity-cmi5-contract.md) (the game ↔ platform
-  contract), [scorm-cmi5.md](./scorm-cmi5.md), [native-parity-plan.md](./native-parity-plan.md)
+  contract), [scorm-cmi5.md](./scorm-cmi5.md), [native-parity-plan.md](./archive/native-parity-plan.md)
 - **Does not change:** the Angular apps, the Django API as the only backend, the existing
   Phaser / Pixi / Rive card games in `apps/games`
 

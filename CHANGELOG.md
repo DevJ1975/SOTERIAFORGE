@@ -31,6 +31,20 @@ written after the fact from the git history.
 
 - This changelog. Every pull request now adds a line here.
 
+### Changed
+
+- Old planning documents (Railway go-live, Capacitor app, native parity, Rust
+  rewrite, platform plan) moved to `docs/archive/`; `docs/deployment.md` now
+  describes the VPS only. (#126)
+
+### Removed
+
+- Railway and AWS leftovers: `.railway/`, `infra/aws/`, the Railway MCP tools and
+  `RAILWAY_*` settings. `FORGE_PUBLIC_URL` sets the API's public address. (#126)
+- The old Capacitor iPhone/iPad shell (`mobile/`, `apps/learner/ios`, the native
+  build and Keychain vault in `libs/auth`). Forge Immersive replaces it; the web
+  apps are unchanged. (#126)
+
 ## 2026-12-15
 
 ### Changed

@@ -18,7 +18,7 @@
 
 ### Local AI pilot (2026-10-27)
 
-The [local course tutor](./local-ai-tutor.md) now connects Angular tutor and
+The [local course tutor](../local-ai-tutor.md) now connects Angular tutor and
 knowledge management to Django, native Ollama (Qwen3 8B), and pgvector
 (Qwen3-Embedding 0.6B). It supports staff-approved text/Markdown/text-PDF
 ingestion, course/enrollment-scoped retrieval, validated source/page citations,
@@ -390,7 +390,7 @@ need the API reachable at its public URL.
 diagram types drawn as SVG with a text alternative, source chips, follow-up questions,
 thumbs, the staff review queue with a weekly helpful rate, pre-model guardrails and a
 pseudonymized exchange log with retention. Checked against the real local model through
-the ASGI server. See [local AI tutor](./local-ai-tutor.md#ask-forge-phase-4).
+the ASGI server. See [local AI tutor](../local-ai-tutor.md#ask-forge-phase-4).
 
 **Remaining for Phase 4:**
 
@@ -407,7 +407,7 @@ the ASGI server. See [local AI tutor](./local-ai-tutor.md#ask-forge-phase-4).
 crew panel, crew huddle notes, raised hands, host moderation, attendance, the debrief heat
 map and crew-first paging of the video grid. Session state is in Postgres and announced
 over LiveKit data messages rather than Channels on Redis; see
-[video classrooms](./video-classrooms.md#live-sessions-phase-5) for why.
+[video classrooms](../video-classrooms.md#live-sessions-phase-5) for why.
 
 **Remaining for Phase 5:** captions (needs a speech-to-text provider), the 20-learner
 load test with real browsers on a deployed media server, and the keyboard-only
@@ -418,7 +418,7 @@ run-through in a browser.
 **Built:** xAPI statements for quiz attempts, course completion and cmi5 lessons, beside
 the existing lesson completions; SCORM 1.2 and cmi5 export packages that list a Forge
 course in a tenant's own LMS and report progress back; cohort analytics and a rule-based
-at-risk list for instructors. See [SCORM and xAPI](./scorm-cmi5.md#exporting-to-an-lms).
+at-risk list for instructors. See [SCORM and xAPI](../scorm-cmi5.md#exporting-to-an-lms).
 
 **Remaining for Phase 6:**
 
@@ -441,7 +441,7 @@ walkthrough video.
 | 2   | **Core learning on Postgres** (≈3 wk) | Courses → modules → lessons + key points + framework tags, enrollments, knowledge checks with first-try attempts, data-access rewrite, SCORM upload, offline replay                                                                                                                                           | **Home**, **Lesson + knowledge check** screens run on Django end to end; Firestore unused by learner |
 | 3   | **Gamification to spec** (≈2–3 wk)    | XP events (never negative), level bands, Pulse streak + 14-day strip, cohorts/sections/**crews**, **crew-only leaderboard** (replaces today's individual leaderboard), private score card, mission badges, credentials with instructor sign-off, Open Badges 3.0 issuance + public verify page, award overlay | **My Progress** + award overlay match the video; no learner ranked by name                           |
 | 4   | **Ask Forge coach** (≈3 wk)           | Corpus ingest to pgvector, retrieval scoped to module, SSE answers, **diagram spec** (linear flow, before/after, comparison, 2×2) rendered as animated SVG with text alternative, source chips, follow-ups, thumbs, weekly review queue, guardrails, pseudonymized logs                                       | Coach eval set ≥85% helpful in internal review; no-source answers say so                             |
-| 5   | **Forge Engage** (≈4 wk)              | Self-hosted LiveKit WebRTC classroom foundation (implemented; see [video classrooms](./video-classrooms.md)); remaining: cohort access, crew-first paging, Channels session state, 30-min block bar, live polls, Threat Hunt, crew huddle notes, debrief heat map, host moderation, attendance and captions   | 20-learner load test with 3 sessions/week profile; keyboard-only run-through                         |
+| 5   | **Forge Engage** (≈4 wk)              | Self-hosted LiveKit WebRTC classroom foundation (implemented; see [video classrooms](../video-classrooms.md)); remaining: cohort access, crew-first paging, Channels session state, 30-min block bar, live polls, Threat Hunt, crew huddle notes, debrief heat map, host moderation, attendance and captions  | 20-learner load test with 3 sessions/week profile; keyboard-only run-through                         |
 | 6   | **Standards + exports** (≈2 wk)       | xAPI statements to LRS, SCORM/cmi5 packages for Lakewood LMS, analytics for instructor/TA, at-risk list                                                                                                                                                                                                       | Lakewood LMS import verified                                                                         |
 | 7   | **Cutover + hardening** (≈2 wk)       | Delete `apps/functions`, Firestore/Storage config and remaining Firebase deps (except Auth/FCM), WCAG 2.2 AA audit, pen test, backup/restore drill, runbooks                                                                                                                                                  | Pilot with internal cohort                                                                           |
 
