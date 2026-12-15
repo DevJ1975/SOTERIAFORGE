@@ -1,0 +1,254 @@
+{
+  "lesson": "Hazard Communication: California",
+  "status": "draft for Jay's review",
+  "items": [
+    {
+      "id": "rtk-ca-01",
+      "objective": "HAZCOM.CA",
+      "type": "mcq",
+      "prompt": "Which rule covers hazard communication for workers in California?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Only the federal rule"
+        },
+        {
+          "id": "b",
+          "text": "Prop 65 only"
+        },
+        {
+          "id": "c",
+          "text": "Title 8, section 5194 (Cal/OSHA)",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "No rule applies"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "California runs its own state plan; 8 CCR 5194 is its HazCom rule.",
+        "incorrect": "California runs its own state plan; 8 CCR 5194 is its HazCom rule."
+      }
+    },
+    {
+      "id": "rtk-ca-02",
+      "objective": "HAZCOM.CA",
+      "type": "mcq",
+      "prompt": "At work, how are you warned about chemicals on the Prop 65 list?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "The yellow store sticker"
+        },
+        {
+          "id": "b",
+          "text": "Your HazCom labels, safety data sheets and training",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "A yearly letter"
+        },
+        {
+          "id": "d",
+          "text": "You aren't"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "At work, HazCom is the Prop 65 warning. [8 CCR 5194(b)(6)]",
+        "incorrect": "At work, HazCom is the Prop 65 warning. [8 CCR 5194(b)(6)]"
+      }
+    },
+    {
+      "id": "rtk-ca-03",
+      "objective": "HAZCOM.CA",
+      "type": "mcq",
+      "prompt": "A solvent has no Prop 65 sticker. What does that tell you about its workplace hazards?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "It's safe"
+        },
+        {
+          "id": "b",
+          "text": "It's not sold in California"
+        },
+        {
+          "id": "c",
+          "text": "Nothing; read the label and SDS",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "It's water-based"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "The consumer sticker isn't the workplace warning.",
+        "incorrect": "The consumer sticker isn't the workplace warning."
+      }
+    },
+    {
+      "id": "rtk-ca-04",
+      "objective": "HAZCOM.CA",
+      "type": "mcq",
+      "prompt": "An SDS you asked for isn't on file. What's the best next step in California?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Use the product anyway"
+        },
+        {
+          "id": "b",
+          "text": "Ask for it in writing",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Use another brand's SDS"
+        },
+        {
+          "id": "d",
+          "text": "Wait a year"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "A written request starts the employer's deadlines under Labor Code 6399.",
+        "incorrect": "A written request starts the employer's deadlines under Labor Code 6399."
+      }
+    },
+    {
+      "id": "rtk-ca-05",
+      "objective": "HAZCOM.CA",
+      "type": "mcq",
+      "prompt": "Which program must every California employer have, with HazCom working inside it?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A Prop 65 sticker program"
+        },
+        {
+          "id": "b",
+          "text": "A forklift program"
+        },
+        {
+          "id": "c",
+          "text": "A wellness program"
+        },
+        {
+          "id": "d",
+          "text": "An IIPP",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Every California employer needs an Injury and Illness Prevention Program. [8 CCR 3203]",
+        "incorrect": "Every California employer needs an Injury and Illness Prevention Program. [8 CCR 3203]"
+      }
+    },
+    {
+      "id": "rtk-ca-06",
+      "objective": "HAZCOM.CA",
+      "type": "mcq",
+      "prompt": "You report a leaking drum. Can you be punished for reporting?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, if it slows production"
+        },
+        {
+          "id": "b",
+          "text": "Only if you're new"
+        },
+        {
+          "id": "c",
+          "text": "Only on night shift"
+        },
+        {
+          "id": "d",
+          "text": "No, reporting a hazard is protected",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Retaliation for raising a safety concern is illegal. [Labor Code 6310]",
+        "incorrect": "Retaliation for raising a safety concern is illegal. [Labor Code 6310]"
+      }
+    },
+    {
+      "id": "rtk-ca-07",
+      "objective": "HAZCOM.CA",
+      "type": "mcq",
+      "prompt": "Which of these is the same in California as everywhere else?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Prop 65 chemicals counting as hazardous"
+        },
+        {
+          "id": "b",
+          "text": "Labor Code SDS deadlines"
+        },
+        {
+          "id": "c",
+          "text": "Six parts on a shipping label",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "The IIPP"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Labels, SDS, pictograms and training are the same; the rest are California extras.",
+        "incorrect": "Labels, SDS, pictograms and training are the same; the rest are California extras."
+      }
+    },
+    {
+      "id": "rtk-ca-08",
+      "objective": "HAZCOM.CA",
+      "type": "mcq",
+      "prompt": "Tiny vials have short labels and the box has the full label. What do you do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep the box with the vials and read its label",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Throw away the box"
+        },
+        {
+          "id": "c",
+          "text": "Refuse to use them"
+        },
+        {
+          "id": "d",
+          "text": "Write your own label"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Keep the outer package: it carries the full label.",
+        "incorrect": "Keep the outer package: it carries the full label."
+      }
+    }
+  ]
+}

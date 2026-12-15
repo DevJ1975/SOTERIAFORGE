@@ -144,15 +144,28 @@ def test_seeding_twice_changes_nothing(lakewood, source):
 
 MANIFEST = json.loads((COURSE / "manifest.json").read_text(encoding="utf-8"))
 LESSON_DIRS = [LIBRARY / MANIFEST["library"] / topic for topic in MANIFEST["lessons"]]
+# Standalone courses kept in the same library folder; they get the same checks.
+STANDALONE_DIRS = [
+    LIBRARY / "general-industry" / "hazcom_right_to_know",
+    LIBRARY / "general-industry" / "hazcom_california",
+]
+
+
+def pack_of(folder: Path) -> str:
+    return json.loads((folder / "course.json").read_text(encoding="utf-8"))["pack"]
 
 
 def test_the_course_manifest_names_every_library_lesson_once():
+    # The library also holds standalone courses (the HazCom course, for one) that share
+    # the folder but belong to another pack; only Forge Manufacturing lessons must be
+    # named in this manifest.
     assert len(LESSON_DIRS) == 14 == len(set(LESSON_DIRS))
     on_disk = {p.parent for p in (LIBRARY / MANIFEST["library"]).glob("*/course.json")}
-    assert set(LESSON_DIRS) == on_disk
+    ours = {folder for folder in on_disk if pack_of(folder) == "forge-manufacturing"}
+    assert set(LESSON_DIRS) == ours
 
 
-@pytest.mark.parametrize("folder", LESSON_DIRS, ids=lambda p: p.name)
+@pytest.mark.parametrize("folder", LESSON_DIRS + STANDALONE_DIRS, ids=lambda p: p.name)
 def test_every_lesson_folder_is_valid(folder):
     data = json.loads((folder / "course.json").read_text(encoding="utf-8"))
     for spec in data["games"].values():
@@ -171,7 +184,7 @@ def test_every_lesson_folder_is_valid(folder):
 
 
 @pytest.mark.skipif(sim.forge_sim is None, reason="forge_sim wheel not installed")
-@pytest.mark.parametrize("folder", LESSON_DIRS, ids=lambda p: p.name)
+@pytest.mark.parametrize("folder", LESSON_DIRS + STANDALONE_DIRS, ids=lambda p: p.name)
 def test_every_lesson_folder_loads(lakewood, folder, tmp_path, settings):
     settings.DEBUG = True
     settings.STANDARDS_LOCAL_ROOT = str(tmp_path / "bucket")
