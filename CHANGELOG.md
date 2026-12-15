@@ -31,6 +31,12 @@ written after the fact from the git history.
 
 - This changelog. Every pull request now adds a line here.
 
+### Fixed
+
+- Offline sync works on the server: the API image now installs the `forge_sync` Rust module, so lessons finished offline reach the server instead of waiting on the device (#129)
+- People in a suspended or archived company now see "This organization isn't active" at sign-in instead of being signed in to a screen of errors (#129)
+- Training matrix: hover a course column to see its full name when two names start the same way (#129)
+
 ## 2026-12-15
 
 ### Changed

@@ -135,18 +135,6 @@ def _find_member(email: str, tenant_id: str, *, lock: bool = False) -> Member | 
     return members.filter(tenant__isnull=True, email__iexact=email).first()
 
 
-TENANT_CLOSED = "This organization isn't active. Contact your administrator."
-
-
-def _tenant_closed(member: Member) -> bool:
-    """True when the member belongs to a tenant that isn't active (suspended, archived).
-
-    Every API request from such a tenant is refused (`IsActiveMember`), so signing in
-    would only lead to a screen of errors; sign-in refuses it up front instead.
-    """
-    return member.tenant_id is not None and member.tenant.status != Tenant.Status.ACTIVE
-
-
 def _platform_superadmin(email: str) -> Member | None:
     """The platform superadmin with this email, locked like `_find_member(lock=True)`."""
     return (
@@ -282,6 +270,18 @@ def _signed_in(member: Member, request, body: dict) -> Response:
         path="/api/auth/",
     )
     return response
+
+
+TENANT_CLOSED = "This organization isn't active. Contact your administrator."
+
+
+def _tenant_closed(member: Member) -> bool:
+    """True when the member belongs to a tenant that isn't active (suspended, archived).
+
+    Every API request from such a tenant is refused (`IsActiveMember`), so signing in
+    would only lead to a screen of errors; sign-in refuses it up front instead.
+    """
+    return member.tenant_id is not None and member.tenant.status != Tenant.Status.ACTIVE
 
 
 class LoginView(_Public):
