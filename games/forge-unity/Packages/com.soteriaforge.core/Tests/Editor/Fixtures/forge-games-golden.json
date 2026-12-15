@@ -12751,7 +12751,8 @@
           "reasons": [
             "eyewash",
             "bottle",
-            "jug"
+            "jug",
+            "bottom"
           ],
           "spots": [
             {
@@ -12770,18 +12771,22 @@
               "reason": "jug"
             },
             {
+              "id": "bottom",
+              "reason": "bottom"
+            },
+            {
               "id": "sds"
             },
             {
               "id": "kit"
             }
           ],
-          "tags": 4,
+          "tags": 5,
           "template": "hazard_hunt"
         },
         "id": "hazcom.hunt",
-        "minDurationMs": 4800,
-        "parTimeMs": 90000,
+        "minDurationMs": 5600,
+        "parTimeMs": 105000,
         "passScore": 80
       },
       "log": [
@@ -12796,11 +12801,15 @@
         {
           "step": "tag:jug:jug",
           "t": 4500
+        },
+        {
+          "step": "tag:bottom:bottom",
+          "t": 6000
         }
       ],
       "name": "hazcom.hunt seed 1",
       "outcome": {
-        "arcadePoints": 1000,
+        "arcadePoints": 1150,
         "critical": null,
         "faultId": null,
         "hats": 0,
@@ -12829,6 +12838,12 @@
             "verdict": "correct"
           },
           {
+            "chose": "bottom",
+            "critical": false,
+            "id": "bottom",
+            "verdict": "correct"
+          },
+          {
             "critical": false,
             "id": "sds",
             "verdict": "correct"
@@ -12841,10 +12856,10 @@
         ],
         "missedRequired": [],
         "mistakes": 0,
-        "passed": false,
+        "passed": true,
         "score": 100,
-        "timeBonus": 0,
-        "tooFast": true
+        "timeBonus": 15,
+        "tooFast": false
       },
       "plan": {
         "condition": null,
@@ -12862,7 +12877,8 @@
           "reasons": [
             "eyewash",
             "bottle",
-            "jug"
+            "jug",
+            "bottom"
           ],
           "spots": [
             {
@@ -12881,18 +12897,22 @@
               "reason": "jug"
             },
             {
+              "id": "bottom",
+              "reason": "bottom"
+            },
+            {
               "id": "sds"
             },
             {
               "id": "kit"
             }
           ],
-          "tags": 4,
+          "tags": 5,
           "template": "hazard_hunt"
         },
         "id": "hazcom.hunt",
-        "minDurationMs": 4800,
-        "parTimeMs": 90000,
+        "minDurationMs": 5600,
+        "parTimeMs": 105000,
         "passScore": 80
       },
       "log": [
@@ -12905,13 +12925,17 @@
           "t": 1400
         },
         {
-          "step": "tag:drum:eyewash",
+          "step": "tag:bottom:eyewash",
           "t": 2100
+        },
+        {
+          "step": "tag:drum:eyewash",
+          "t": 2800
         }
       ],
       "name": "hazcom.hunt seed 1 messy",
       "outcome": {
-        "arcadePoints": 330,
+        "arcadePoints": 380,
         "critical": null,
         "faultId": null,
         "hats": 0,
@@ -12940,6 +12964,12 @@
             "verdict": "correct"
           },
           {
+            "chose": "eyewash",
+            "critical": false,
+            "id": "bottom",
+            "verdict": "partial"
+          },
+          {
             "critical": false,
             "id": "sds",
             "verdict": "correct"
@@ -12953,7 +12983,7 @@
         "missedRequired": [],
         "mistakes": 1,
         "passed": false,
-        "score": 33,
+        "score": 38,
         "timeBonus": 0,
         "tooFast": true
       },
@@ -12973,7 +13003,8 @@
           "reasons": [
             "eyewash",
             "bottle",
-            "jug"
+            "jug",
+            "bottom"
           ],
           "spots": [
             {
@@ -12992,18 +13023,22 @@
               "reason": "jug"
             },
             {
+              "id": "bottom",
+              "reason": "bottom"
+            },
+            {
               "id": "sds"
             },
             {
               "id": "kit"
             }
           ],
-          "tags": 4,
+          "tags": 5,
           "template": "hazard_hunt"
         },
         "id": "hazcom.hunt",
-        "minDurationMs": 4800,
-        "parTimeMs": 90000,
+        "minDurationMs": 5600,
+        "parTimeMs": 105000,
         "passScore": 80
       },
       "log": [
@@ -13018,11 +13053,15 @@
         {
           "step": "tag:jug:jug",
           "t": 4500
+        },
+        {
+          "step": "tag:bottom:bottom",
+          "t": 6000
         }
       ],
       "name": "hazcom.hunt seed 42",
       "outcome": {
-        "arcadePoints": 1000,
+        "arcadePoints": 1150,
         "critical": null,
         "faultId": null,
         "hats": 0,
@@ -13051,6 +13090,12 @@
             "verdict": "correct"
           },
           {
+            "chose": "bottom",
+            "critical": false,
+            "id": "bottom",
+            "verdict": "correct"
+          },
+          {
             "critical": false,
             "id": "sds",
             "verdict": "correct"
@@ -13063,10 +13108,10 @@
         ],
         "missedRequired": [],
         "mistakes": 0,
-        "passed": false,
+        "passed": true,
         "score": 100,
-        "timeBonus": 0,
-        "tooFast": true
+        "timeBonus": 15,
+        "tooFast": false
       },
       "plan": {
         "condition": null,
@@ -13084,7 +13129,8 @@
           "reasons": [
             "eyewash",
             "bottle",
-            "jug"
+            "jug",
+            "bottom"
           ],
           "spots": [
             {
@@ -13103,18 +13149,22 @@
               "reason": "jug"
             },
             {
+              "id": "bottom",
+              "reason": "bottom"
+            },
+            {
               "id": "sds"
             },
             {
               "id": "kit"
             }
           ],
-          "tags": 4,
+          "tags": 5,
           "template": "hazard_hunt"
         },
         "id": "hazcom.hunt",
-        "minDurationMs": 4800,
-        "parTimeMs": 90000,
+        "minDurationMs": 5600,
+        "parTimeMs": 105000,
         "passScore": 80
       },
       "log": [
@@ -13127,13 +13177,17 @@
           "t": 1400
         },
         {
-          "step": "tag:drum:eyewash",
+          "step": "tag:bottom:eyewash",
           "t": 2100
+        },
+        {
+          "step": "tag:drum:eyewash",
+          "t": 2800
         }
       ],
       "name": "hazcom.hunt seed 42 messy",
       "outcome": {
-        "arcadePoints": 330,
+        "arcadePoints": 380,
         "critical": null,
         "faultId": null,
         "hats": 0,
@@ -13162,6 +13216,12 @@
             "verdict": "correct"
           },
           {
+            "chose": "eyewash",
+            "critical": false,
+            "id": "bottom",
+            "verdict": "partial"
+          },
+          {
             "critical": false,
             "id": "sds",
             "verdict": "correct"
@@ -13175,7 +13235,7 @@
         "missedRequired": [],
         "mistakes": 1,
         "passed": false,
-        "score": 33,
+        "score": 38,
         "timeBonus": 0,
         "tooFast": true
       },
@@ -13195,7 +13255,8 @@
           "reasons": [
             "eyewash",
             "bottle",
-            "jug"
+            "jug",
+            "bottom"
           ],
           "spots": [
             {
@@ -13214,18 +13275,22 @@
               "reason": "jug"
             },
             {
+              "id": "bottom",
+              "reason": "bottom"
+            },
+            {
               "id": "sds"
             },
             {
               "id": "kit"
             }
           ],
-          "tags": 4,
+          "tags": 5,
           "template": "hazard_hunt"
         },
         "id": "hazcom.hunt",
-        "minDurationMs": 4800,
-        "parTimeMs": 90000,
+        "minDurationMs": 5600,
+        "parTimeMs": 105000,
         "passScore": 80
       },
       "log": [
@@ -13240,11 +13305,15 @@
         {
           "step": "tag:jug:jug",
           "t": 4500
+        },
+        {
+          "step": "tag:bottom:bottom",
+          "t": 6000
         }
       ],
       "name": "hazcom.hunt seed 7777",
       "outcome": {
-        "arcadePoints": 1000,
+        "arcadePoints": 1150,
         "critical": null,
         "faultId": null,
         "hats": 0,
@@ -13273,6 +13342,12 @@
             "verdict": "correct"
           },
           {
+            "chose": "bottom",
+            "critical": false,
+            "id": "bottom",
+            "verdict": "correct"
+          },
+          {
             "critical": false,
             "id": "sds",
             "verdict": "correct"
@@ -13285,10 +13360,10 @@
         ],
         "missedRequired": [],
         "mistakes": 0,
-        "passed": false,
+        "passed": true,
         "score": 100,
-        "timeBonus": 0,
-        "tooFast": true
+        "timeBonus": 15,
+        "tooFast": false
       },
       "plan": {
         "condition": null,
@@ -13306,7 +13381,8 @@
           "reasons": [
             "eyewash",
             "bottle",
-            "jug"
+            "jug",
+            "bottom"
           ],
           "spots": [
             {
@@ -13325,18 +13401,22 @@
               "reason": "jug"
             },
             {
+              "id": "bottom",
+              "reason": "bottom"
+            },
+            {
               "id": "sds"
             },
             {
               "id": "kit"
             }
           ],
-          "tags": 4,
+          "tags": 5,
           "template": "hazard_hunt"
         },
         "id": "hazcom.hunt",
-        "minDurationMs": 4800,
-        "parTimeMs": 90000,
+        "minDurationMs": 5600,
+        "parTimeMs": 105000,
         "passScore": 80
       },
       "log": [
@@ -13349,13 +13429,17 @@
           "t": 1400
         },
         {
-          "step": "tag:drum:eyewash",
+          "step": "tag:bottom:eyewash",
           "t": 2100
+        },
+        {
+          "step": "tag:drum:eyewash",
+          "t": 2800
         }
       ],
       "name": "hazcom.hunt seed 7777 messy",
       "outcome": {
-        "arcadePoints": 330,
+        "arcadePoints": 380,
         "critical": null,
         "faultId": null,
         "hats": 0,
@@ -13384,6 +13468,12 @@
             "verdict": "correct"
           },
           {
+            "chose": "eyewash",
+            "critical": false,
+            "id": "bottom",
+            "verdict": "partial"
+          },
+          {
             "critical": false,
             "id": "sds",
             "verdict": "correct"
@@ -13397,7 +13487,7 @@
         "missedRequired": [],
         "mistakes": 1,
         "passed": false,
-        "score": 33,
+        "score": 38,
         "timeBonus": 0,
         "tooFast": true
       },

@@ -833,7 +833,7 @@
         "options": [
           {
             "id": "a",
-            "text": "The price"
+            "text": "The date the container was opened"
           },
           {
             "id": "b",
@@ -842,11 +842,11 @@
           },
           {
             "id": "c",
-            "text": "The plant manager's name"
+            "text": "The SDS revision number"
           },
           {
             "id": "d",
-            "text": "The expiration of the warranty"
+            "text": "The name of the last person who used it"
           }
         ],
         "answerKey": [],

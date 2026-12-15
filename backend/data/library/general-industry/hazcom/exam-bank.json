@@ -16,15 +16,15 @@
         },
         {
           "id": "b",
-          "text": "The price"
+          "text": "The date the container was opened"
         },
         {
           "id": "c",
-          "text": "The plant manager's name"
+          "text": "The SDS revision number"
         },
         {
           "id": "d",
-          "text": "The expiration of the warranty"
+          "text": "The name of the last person who used it"
         }
       ],
       "answerKey": [],
@@ -153,8 +153,8 @@
       ],
       "answerKey": [],
       "feedback": {
-        "correct": "Secondary containers get a workplace label unless you fill it and use it yourself right away. [1910.1200(f)]",
-        "incorrect": "Secondary containers get a workplace label unless you fill it and use it yourself right away. [1910.1200(f)]"
+        "correct": "Secondary containers get a workplace label unless you fill it yourself, keep it with you and use it up during the shift. [1910.1200(f)]",
+        "incorrect": "Secondary containers get a workplace label unless you fill it yourself, keep it with you and use it up during the shift. [1910.1200(f)]"
       }
     },
     {
@@ -290,7 +290,7 @@
       "options": [
         {
           "id": "a",
-          "text": "The company's sales goals"
+          "text": "A copy of every SDS signed by each worker"
         },
         {
           "id": "b",
@@ -299,11 +299,11 @@
         },
         {
           "id": "c",
-          "text": "Employee home addresses"
+          "text": "Each worker's exposure test results"
         },
         {
           "id": "d",
-          "text": "A list of vendors' prices"
+          "text": "The OSHA area office phone number"
         }
       ],
       "answerKey": [],

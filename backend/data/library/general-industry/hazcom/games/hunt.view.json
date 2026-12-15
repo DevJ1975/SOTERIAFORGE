@@ -7,7 +7,7 @@
     "kind": "inspect_hotspots",
     "title": "Tap each spot. Fix and report what breaks the rules, and leave what's right.",
     "imageUrl": "picture:chem_scan",
-    "imageAlt": "A chemical storage area with a labeled drum, a partly blocked eyewash, an unlabeled spray bottle, an open jug, an SDS binder and a spill kit.",
+    "imageAlt": "A chemical storage area with a labeled drum, a partly blocked eyewash, an unlabeled spray bottle, an open jug, unlabeled jugs and a pail on the bottom shelf, an SDS binder and a spill kit.",
     "removeLabel": "Fix or report",
     "proceedLabel": "It's fine",
     "passMark": 80,
@@ -18,7 +18,7 @@
         "x": 12,
         "y": 62,
         "defect": false,
-        "finding": "Original shipping label with product name, pictograms and hazard statements, readable. Fine."
+        "finding": "Original shipping label, intact and facing out, with its pictograms showing. Fine."
       },
       {
         "id": "eyewash",
@@ -43,6 +43,14 @@
         "y": 28,
         "defect": true,
         "finding": "The cap is off and sitting beside it. Containers stay closed when not in use, so vapors stay in and spills don't happen."
+      },
+      {
+        "id": "bottom",
+        "label": "Bottom shelf jugs and pail",
+        "x": 53,
+        "y": 78,
+        "defect": true,
+        "finding": "These two jugs and the pail have no labels. Nobody knows what's in them. Don't use them. Report them so they get identified and labeled, or disposed of. [1910.1200(f)(6)]"
       },
       {
         "id": "sds",
