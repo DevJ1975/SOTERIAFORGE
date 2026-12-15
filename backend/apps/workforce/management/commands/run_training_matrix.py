@@ -1,6 +1,6 @@
 """Daily training-matrix job: unlock scheduled training, then send reminders.
 
-Run once a day (e.g. a Railway cron service: `python manage.py run_training_matrix`).
+Run once a day (deploy/vps/jobs.sh: `python manage.py run_training_matrix`).
 Safe to re-run: enrollments are idempotent and each reminder is sent once.
 """
 

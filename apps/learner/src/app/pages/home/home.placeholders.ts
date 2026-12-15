@@ -2,7 +2,7 @@
  * DESIGN PLACEHOLDERS for the learner Home screen (forge_home.jpg).
  *
  * The data sources for these cards do not exist yet (see
- * docs/forge-platform-plan.md §5: Home is Phase 2–3; Engage is Phase 5). They
+ * docs/archive/forge-platform-plan.md §5: Home is Phase 2–3; Engage is Phase 5). They
  * are static, typed values — no network calls — passed to the Home cards as
  * inputs, so swapping in real data later only changes DashboardComponent.
  *

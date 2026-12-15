@@ -51,7 +51,7 @@ def test_lists_every_tool(lakewood):
         "forge_create_game",
         "forge_import_media",
         "forge_list_members",
-        "forge_redeploy",
+        "forge_open_release_pr",
         "forge_code_propose_change",
     } <= names
     # Publishing stays with people (docs/forge-mcp.md).

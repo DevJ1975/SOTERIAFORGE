@@ -30,7 +30,6 @@ import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/
 import { provideTenantTheme } from '@assurance/tenant';
 import { environment } from '../environments/environment';
 import { appRoutes } from './app.routes';
-import { provideNativeApp } from './native/native-app';
 import { OfflineSnapshots, offlineApiInterceptor } from './offline/offline-api.interceptor';
 import { OfflineCourses } from './offline/offline-courses.service';
 
@@ -80,13 +79,10 @@ export const appConfig: ApplicationConfig = {
         alt: 'Soteria Forge',
       },
     },
-    // The iPhone / iPad app ships its files inside the app; a service worker can't run
-    // from capacitor://localhost, so only the web build registers one.
     provideServiceWorker('ngsw-worker.js', {
-      enabled: !isDevMode() && !environment.native,
+      enabled: !isDevMode(),
       registrationStrategy: 'registerWhenStable:30000',
     }),
     provideTenantTheme(),
-    environment.native ? provideNativeApp() : [],
   ],
 };

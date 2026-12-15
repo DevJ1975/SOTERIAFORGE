@@ -41,7 +41,7 @@ describe('resolveTenantFromHost', () => {
     expect(r).toEqual({ tenantId: 'acme', isB2c: false, via: 'custom-domain' });
   });
 
-  describe('Railway host layout (docs/railway-go-live-plan.md, D2)', () => {
+  describe('Railway host layout (docs/archive/railway-go-live-plan.md, D2)', () => {
     const staging = { rootDomain: 'staging.soteriaforge.com' };
 
     it('resolves tenants under the staging root', () => {
