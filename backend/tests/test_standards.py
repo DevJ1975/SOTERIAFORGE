@@ -254,6 +254,11 @@ def test_content_routes_are_isolated_and_revocable(setup, settings):
     assert csp_sources.count("https://learner.example.test") >= 1
     response = client.get(f"/launch/{token}/files/index.html")
     assert response.status_code == 200
+    # Files are streamed, kept by the browser for the launch's lifetime, and revalidate cheaply.
+    assert response.streaming
+    assert "immutable" in response["Cache-Control"] and "private" in response["Cache-Control"]
+    again = client.get(f"/launch/{token}/files/index.html", HTTP_IF_NONE_MATCH=response["ETag"])
+    assert again.status_code == 304
     assert client.get(f"/launch/{token}/files/upload.zip").status_code == 404
     assert client.get(f"/launch/{token}/files/%2e%2e/upload.zip").status_code == 404
     assert client.get(f"/launch/{token}tampered/").status_code == 404

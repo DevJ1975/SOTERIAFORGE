@@ -1,5 +1,6 @@
 import logging
 import mimetypes
+import zlib
 from pathlib import Path
 
 from django.conf import settings
@@ -11,12 +12,12 @@ from rest_framework.exceptions import APIException
 from .access import from_content_token
 from .origins import app_origins
 from .packages import InvalidPackage, safe_path
-from .storage import get, key_for
+from .storage import StorageUnavailable, key_for, open_stream
 
 logger = logging.getLogger(__name__)
 
 
-def headers(response, launch=None):
+def headers(response, launch=None, cache=False):
     ancestors = " ".join(app_origins(launch.tenant_id if launch else None))
     response["Content-Security-Policy"] = (
         f"frame-ancestors 'self' {ancestors}; default-src 'self'; "
@@ -25,7 +26,12 @@ def headers(response, launch=None):
         "font-src 'self' data:; worker-src 'none'; object-src 'none'; "
         "base-uri 'self'; form-action 'self';"
     )
-    response["Cache-Control"] = "no-store"
+    # Package files never change under one package id, so the browser may keep them for the
+    # launch's own lifetime (a reload or a resumed lesson then skips the download). The player
+    # page and anything else stays no-store.
+    response["Cache-Control"] = (
+        f"private, max-age={settings.STANDARDS_LAUNCH_TTL}, immutable" if cache else "no-store"
+    )
     response["Referrer-Policy"] = "no-referrer"
     response["X-Content-Type-Options"] = "nosniff"
     response["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
@@ -78,11 +84,18 @@ def asset(request, token, name):
     package = launch.binding.package
     if name not in package.files:
         raise Http404()
-    try:
-        body = get(
-            key_for(package.tenant_id, package.pk, f"files/{name}"), limit=package.files[name]
-        )
-    except APIException:
-        return headers(HttpResponse("Package storage is unavailable. Try again.", status=503))
+    size = package.files[name]
+    etag = f'"{package.pk}-{size}-{zlib.crc32(name.encode())}"'
     mime = mimetypes.guess_type(name)[0] or "application/octet-stream"
-    return headers(HttpResponse(body, content_type=mime), launch)
+    if request.headers.get("If-None-Match") == etag:
+        response = headers(HttpResponse(status=304), launch, cache=True)
+        response["ETag"] = etag
+        return response
+    try:
+        stream = open_stream(key_for(package.tenant_id, package.pk, f"files/{name}"))
+    except (APIException, StorageUnavailable):
+        return headers(HttpResponse("Package storage is unavailable. Try again.", status=503))
+    # Sent in chunks: a 50 MB game build is not held in server memory.
+    response = FileResponse(stream, content_type=mime)
+    response["ETag"] = etag
+    return headers(response, launch, cache=True)
