@@ -66,8 +66,9 @@ themselves this way: use your own Security page.)
 - **One passkey for every Forge site.** Passkeys belong to `soteriaforge.online` (the
   `FORGE_PASSKEY_RP_ID` setting, which defaults to `FORGE_ROOT_DOMAIN`). So a passkey made
   on `acme.soteriaforge.online` also works on `acme.admin.soteriaforge.online`, and a
-  platform admin's passkey works in the console and in any tenant (same "master key"
-  rule as the password). The API only accepts passkey answers from the Forge app sites
+  platform admin's passkey works in the console and in any tenant. (The platform
+  _password_ stopped working on company sign-in pages on 2026-12-15; a passkey was kept
+  because it can't be typed into a fake page or reused from a leak.) The API only accepts passkey answers from the Forge app sites
   (the same list that may call the API). Pages on `content.`, `files.`, `api.` and
   similar hosts can't use them, so an uploaded SCORM package can't fake a sign-in.
 - **A passkey from another company is refused** with a clear message: a learner at
