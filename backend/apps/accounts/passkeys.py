@@ -52,7 +52,7 @@ from webauthn.helpers.structs import (
 from apps.audit.models import record
 from apps.tenants import rls
 
-from .auth_views import TokenResponseSerializer, _Public, _signed_in
+from .auth_views import TokenResponseSerializer, _Public, _signed_in, _tenant_closed
 from .authentication import TENANT_HEADER
 from .models import Member, Passkey, PasskeyChallenge
 from .permissions import IsActiveMember
@@ -310,7 +310,11 @@ def verify_sign_in(
         if not tenant_id and member.tenant_id is not None:
             # The platform console (no tenant) only signs in platform admins.
             return None, "wrong_tenant"
-        if member.status == Member.Status.DEACTIVATED or member.access_expired:
+        if (
+            member.status == Member.Status.DEACTIVATED
+            or member.access_expired
+            or _tenant_closed(member)
+        ):
             return None, "inactive"
         passkey.sign_count = verified.new_sign_count
         passkey.backed_up = verified.credential_backed_up

@@ -40,3 +40,14 @@ def test_verified_wheels_are_installed_and_bad_hashes_refused(tmp_path, monkeypa
     lock.write_text(f"tag rust-wheels-v0.1.0\n{good}  ../evil.whl\n")
     with pytest.raises(SystemExit, match="Bad wheel name"):
         installer.main(str(lock))
+
+
+@pytest.mark.parametrize("module", ["forge_deck", "forge_sim", "forge_sync"])
+def test_the_api_image_pins_every_module_without_a_python_fallback(module):
+    """Without these wheels some endpoints answer 503 (offline sync has no Python copy at
+    all; the course builder and simulator scoring need theirs). The tests that use them
+    skip when the module is missing, so a missing pin would only show in production."""
+    from pathlib import Path
+
+    lock = (Path(__file__).resolve().parent.parent / "rust-wheels.lock").read_text()
+    assert f"  {module}-" in lock

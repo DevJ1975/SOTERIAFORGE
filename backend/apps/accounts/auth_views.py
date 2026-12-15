@@ -135,6 +135,18 @@ def _find_member(email: str, tenant_id: str, *, lock: bool = False) -> Member | 
     return members.filter(tenant__isnull=True, email__iexact=email).first()
 
 
+TENANT_CLOSED = "This organization isn't active. Contact your administrator."
+
+
+def _tenant_closed(member: Member) -> bool:
+    """True when the member belongs to a tenant that isn't active (suspended, archived).
+
+    Every API request from such a tenant is refused (`IsActiveMember`), so signing in
+    would only lead to a screen of errors; sign-in refuses it up front instead.
+    """
+    return member.tenant_id is not None and member.tenant.status != Tenant.Status.ACTIVE
+
+
 def _platform_superadmin(email: str) -> Member | None:
     """The platform superadmin with this email, locked like `_find_member(lock=True)`."""
     return (
@@ -290,6 +302,11 @@ class LoginView(_Public):
         # Locked or wrong: one answer, so a lock doesn't confirm the account exists.
         if member is None:
             raise exceptions.AuthenticationFailed(BAD_LOGIN)
+        if _tenant_closed(member):
+            # Right password, but every request from this organization would be refused:
+            # say so here (as the MCP sign-in page does) instead of signing them in to a
+            # screen of errors.
+            raise exceptions.PermissionDenied(TENANT_CLOSED)
         if mfa.is_enabled(member):
             with rls.bypass():
                 challenge = mfa.issue_challenge(member, tokens.password_fingerprint(member))
@@ -357,6 +374,8 @@ class MfaVerifyView(_Public):
             )
         if member is None:
             raise exceptions.AuthenticationFailed(BAD_MFA_CODE)
+        if _tenant_closed(member):  # suspended between the password and the code
+            raise exceptions.PermissionDenied(TENANT_CLOSED)
         return _signed_in(member, request, body.validated_data)
 
 
