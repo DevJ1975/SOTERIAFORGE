@@ -1,0 +1,193 @@
+# Changelog
+
+This is the master changelog for the whole Soteria Forge repository: the
+Django API, the four Angular apps (learner, admin, console, public site), the
+Rust modules, the deploy scripts and the content seeds. Games and sims that
+ship on their own keep their own CHANGELOG.md beside their VERSION file (see
+`docs/versioning.md` once PR 110 lands); this file links to those rather than
+repeating them.
+
+## How to update this file
+
+Every pull request adds one line under **Unreleased**, in the section that
+fits (Added, Changed, Fixed, Removed, Security). Write it for an admin or a
+developer who was not in the room:
+
+- Say what changed for a person using Forge, or for a developer, in one line.
+- End the line with the PR number, for example `(#124)`.
+- Refactors that change no behaviour still get a line under **Changed**, so
+  the next developer knows where code moved.
+
+When a release goes to the server, rename **Unreleased** to the date it was
+deployed (`## 2026-12-20`) and start a new, empty **Unreleased** above it.
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+Dates are when the change merged to `main`. Entries before 2026-12-15 were
+written after the fact from the git history.
+
+## Unreleased
+
+### Added
+
+- This changelog. Every pull request now adds a line here.
+
+### Changed
+
+- Old planning documents (Railway go-live, Capacitor app, native parity, Rust
+  rewrite, platform plan) moved to `docs/archive/`; `docs/deployment.md` now
+  describes the VPS only. (#126)
+
+### Removed
+
+- Railway and AWS leftovers: `.railway/`, `infra/aws/`, the Railway MCP tools and
+  `RAILWAY_*` settings. `FORGE_PUBLIC_URL` sets the API's public address. (#126)
+- The old Capacitor iPhone/iPad shell (`mobile/`, `apps/learner/ios`, the native
+  build and Keychain vault in `libs/auth`). Forge Immersive replaces it; the web
+  apps are unchanged. (#126)
+
+## 2026-12-15
+
+### Changed
+
+- Server speed: gzip in nginx, year-long caching only for hashed build files,
+  Docker log size limits, tuned Postgres settings, faster uvicorn parser.
+  Tenant isolation now takes 6 database queries per request instead of 11.
+  Sim files are streamed with ETag and 304 replies. (#123)
+
+## 2026-12-12
+
+### Added
+
+- Google Search Console verification file for www.soteriaforge.online. Keep
+  this file; removing it un-verifies the site. (#122)
+
+## 2026-12-11
+
+### Added
+
+- Sign in with fingerprint or face (passkeys: Face ID, Touch ID, Samsung,
+  Windows Hello). (#120)
+- Front page: SEO and AI-search content, structured data, looping screens for
+  Forge Manufacturing, the fire extinguisher trainer, the arcade and
+  certificates. (#118, #121)
+- Public site: one-pager and business case PDFs to download. (#117)
+- Forge games: Hazard Hunt and Procedure Bench screens in Unity, launched with
+  their screens, Rust wheels pinned at v0.2.0. (#114, #115)
+- One shared content library for Forge Manufacturing lessons and games. (#113)
+- Seat time, game milestone XP and the Forge games foundations. (#103)
+- Superadmin can invite people to any tenant, a Demo tester role, and Reset
+  demo. (#105)
+- Admin and console wiki with step-by-step guides, screenshots and FAQs in
+  English and Spanish. (#107, #112)
+- Arcade game carousel and 14 new achievement badges. (#104)
+- Forge Manufacturing course: all 14 lessons, final exam, load-all command,
+  site profile. (#100, #102)
+- Error log per tenant: server errors and app crashes. (#98)
+
+### Fixed
+
+- Forge games: launch and loader edge cases. (#116)
+- Forge Manufacturing: fixes from the CSP safety content review. (#106)
+
+## 2026-12-10
+
+### Added
+
+- Support tickets in the learner portal; support removed from the public
+  site. (#95)
+- Forklift sim export kept in the repo so the server can load the
+  courses. (#97)
+- Merge pass that landed the finished Phase 2 work on main (#96), including:
+  - Send training records to a tenant's own LRS over xAPI.
+  - Certificates: QR check code, public /verify page, validity period and
+    90/60/30-day expiry reminders; listed in data export, withdrawn on erasure.
+  - Offline course media: courses saved on the device, clips and narration
+    play with no signal.
+  - Help center (English and Spanish) on the public site and a first-login
+    tour in the learner and admin apps.
+  - Animated learner avatars.
+  - iPhone Duo layouts for the learner, admin and console apps.
+  - Private superadmin sign-in page at /door.
+  - VPS: encrypted off-server backups to B2, restore test, uptime heartbeats,
+    Sentry for the public site.
+- Arcade: shared boards show names like "J. Lee"; forklift sim lessons and the
+  fire check can be arcade cabinets. (#93, #94)
+- Run Forge on a single VPS, built and hosted on the server. (#63)
+
+### Fixed
+
+- Close database connections after each request (connection pile-up on the
+  VPS). (#99)
+- Forklift demo: grade activities without the 0.2.0 wheel; inspection spots
+  sit on the right parts. (#92)
+- Training matrix: edge-case review and fixes.
+
+## 2026-12-09
+
+### Added
+
+- Transactional email: queued, branded, throttled for Bluehost, with bounce
+  handling; GoHighLevel LC Email as an option with SMTP as fallback.
+- Enforced Content Security Policy in the web apps.
+- Seat invites in the learner app, repeat GoHighLevel purchases, password
+  change that works on phones, Mark as complete through the sync queue.
+- Public website: storefront with Otis, Student login, GoHighLevel demo form,
+  Support page, explainer video, services section. (#65, #68, #71 to #76)
+- GoHighLevel payments and invoices. (#55, #71)
+- Trainovations intro splash in the web apps. (#67)
+- Go-live debug pass and iPhone Duo layouts. (#59)
+
+### Changed
+
+- `main` became the Django platform branch. (#57)
+
+### Fixed
+
+- CodeQL findings that blocked the release to main. (#56)
+
+## 2026-12-04 to 2026-12-07
+
+### Added
+
+- Quizzes graded in Rust: one grader for the server and the apps. (#53)
+- Media processing in Rust: upload checks, pictures, video worker. (#50)
+- Training matrix: positions, auto-enrollment, scheduling, due
+  reminders. (#35)
+- Course builder: questions on slides with XP. (#39)
+- Otis tutor: Vercel AI Gateway, forklift knowledge base, lesson dock and
+  voice. (#42)
+- Learner profile avatars and photo upload. (#43)
+- GoHighLevel CRM sync, lead form, payments that unlock academy access. (#33)
+- Slide video upload and playback. (#41)
+- Full-screen simulator lessons and simulator course cards. (#44, #46)
+- iPhone and iPad Capacitor shell with work email sign-in. (#45)
+- PIN sign-in hardening and field-worker admin screens. (#28, #29)
+- Offline outbox for Mark as complete. (#26)
+- Privacy policy and terms pages; browser errors to Sentry.
+
+### Fixed
+
+- Password reset errors; 8-character minimum; superadmin master
+  login. (#52)
+
+### Security
+
+- Rate limits on PIN sign-in and public sign-up.
+- RUSTSEC-2026-0649 and RUSTSEC-2026-0650 (serde_json 1.0.157).
+
+## 2026-11-28
+
+### Added
+
+- CI scanning gates, pinned supply chain, hardened images.
+- MCP admin write tools (#21) and arcade content (#20).
+
+## 2026-06-10 to 2026-06-20
+
+### Added
+
+- Phase 0 and 1: Nx workspace, app shells, identity, tenancy and data-access
+  spine, Forge Studio course builder, Safety Arcade. (#2)
+- Offline video, PWA install, sync hardening. (#4)
+- Zoom live sessions. (#5)
+- Brand restyle and Certificate of Completion. (#6)

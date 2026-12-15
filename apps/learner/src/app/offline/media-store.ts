@@ -3,11 +3,10 @@ import { IndexedDbStore, isIndexedDbAvailable } from '@assurance/shared';
 /**
  * Where downloaded course files (videos, pictures, narration) live on the device.
  *
- * Cache Storage first: it writes large files straight to disk and works in Safari, the
- * home-screen web app and the iPhone / iPad app. Where it is missing (some embedded web
- * views), the files go to IndexedDB as blobs instead. Either way the player gets an
- * object URL (`blob:`), so no service worker is needed: the iPhone / iPad app can't run
- * one from `capacitor://localhost`.
+ * Cache Storage first: it writes large files straight to disk and works in Safari and
+ * the home-screen web app. Where it is missing (some embedded web views), the files go
+ * to IndexedDB as blobs instead. Either way the player gets an object URL (`blob:`), so
+ * playback doesn't depend on the service worker.
  */
 export interface MediaStore {
   put(key: string, blob: Blob): Promise<void>;

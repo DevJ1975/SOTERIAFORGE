@@ -6,14 +6,14 @@ import pytest
 
 from apps.standards import storage
 
-RAILWAY = {
-    "STANDARDS_S3_ENDPOINT": "https://storage.railway.app",
+BUCKET = {
+    "STANDARDS_S3_ENDPOINT": "https://s3.example.com",
     "STANDARDS_S3_BUCKET": "media-abc",
     "STANDARDS_S3_ACCESS_KEY": "key",
     "STANDARDS_S3_SECRET_KEY": "secret",
     "STANDARDS_S3_REGION": "auto",
 }
-NONE = dict.fromkeys(RAILWAY, "")
+NONE = dict.fromkeys(BUCKET, "")
 
 
 def configure(settings, values, local_root=""):
@@ -28,9 +28,9 @@ def test_not_configured_without_a_bucket(settings):
 
 
 def test_railway_bucket_needs_both_keys(settings):
-    configure(settings, RAILWAY)
+    configure(settings, BUCKET)
     assert storage.configured() is True
-    configure(settings, {**RAILWAY, "STANDARDS_S3_SECRET_KEY": ""})
+    configure(settings, {**BUCKET, "STANDARDS_S3_SECRET_KEY": ""})
     assert storage.configured() is False
 
 
@@ -40,11 +40,11 @@ def test_aws_s3_may_use_the_task_role(settings):
 
 
 def test_railway_client_uses_the_endpoint_path_style_and_static_keys(settings):
-    configure(settings, RAILWAY)
+    configure(settings, BUCKET)
     with mock.patch.object(storage.boto3, "client") as make:
         storage.client()
     kwargs = make.call_args.kwargs
-    assert kwargs["endpoint_url"] == "https://storage.railway.app"
+    assert kwargs["endpoint_url"] == "https://s3.example.com"
     assert kwargs["aws_access_key_id"] == "key"
     assert kwargs["aws_secret_access_key"] == "secret"
     config = kwargs["config"]
@@ -70,12 +70,12 @@ def test_aws_client_passes_no_static_credentials(settings):
     [
         "http://storage.railway.app",
         "https://user:pw@storage.railway.app",
-        "https://storage.railway.app?x=1",
+        "https://s3.example.com?x=1",
         "storage.railway.app",
     ],
 )
 def test_endpoint_must_be_credential_free_https(settings, endpoint):
-    configure(settings, {**RAILWAY, "STANDARDS_S3_ENDPOINT": endpoint})
+    configure(settings, {**BUCKET, "STANDARDS_S3_ENDPOINT": endpoint})
     with pytest.raises(storage.StorageUnavailable):
         storage.client()
 

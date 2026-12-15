@@ -1,6 +1,6 @@
 """forge.settings reads the environment at import: each case loads it in a fresh process.
 
-Covers the Railway service variables (docs/railway-go-live-plan.md section 5) and pins
+Covers the Railway service variables (docs/archive/railway-go-live-plan.md section 5) and pins
 the AWS branches the Railway work must not break.
 """
 
@@ -22,8 +22,6 @@ CLEARED = {
     "DJANGO_SECRET_KEY",
     "DJANGO_ALLOWED_HOSTS",
     "DJANGO_SETTINGS_MODULE",
-    "RAILWAY_PUBLIC_DOMAIN",
-    "RAILWAY_ENVIRONMENT_NAME",
     "DATABASE_URL",
     "DB_HOST",
     "DB_PORT",
@@ -145,23 +143,7 @@ def test_anything_else_is_debug_off(value):
     assert load({**PRODUCTION, "DJANGO_DEBUG": value})["DEBUG"] is False
 
 
-def test_allowed_hosts_add_the_railway_domain_and_health_check_host():
-    s = load(
-        {
-            **PRODUCTION,
-            "DJANGO_ALLOWED_HOSTS": " api.staging.soteriaforge.com , ,",
-            "RAILWAY_PUBLIC_DOMAIN": "api-staging-12cc.up.railway.app",
-            "RAILWAY_ENVIRONMENT_NAME": "staging",
-        }
-    )
-    assert s["ALLOWED_HOSTS"] == [
-        "api.staging.soteriaforge.com",
-        "api-staging-12cc.up.railway.app",
-        "healthcheck.railway.app",
-    ]
-
-
-def test_allowed_hosts_stay_as_given_off_railway():
+def test_allowed_hosts_stay_as_given():
     s = load({**PRODUCTION, "DJANGO_ALLOWED_HOSTS": "api.soteriaforge.com"})
     assert s["ALLOWED_HOSTS"] == ["api.soteriaforge.com"]
 
@@ -215,18 +197,10 @@ def test_database_url_wins_over_aws_parts():
     assert s["DB"]["HOST"] == "db"
 
 
-def test_public_url_prefers_the_custom_origin_then_the_railway_domain():
-    custom = load(
-        {
-            **PRODUCTION,
-            "FORGE_PUBLIC_URL": "https://api.staging.soteriaforge.com/",
-            "RAILWAY_PUBLIC_DOMAIN": "api-staging-12cc.up.railway.app",
-        }
-    )
+def test_public_url_is_the_custom_origin_or_localhost():
+    custom = load({**PRODUCTION, "FORGE_PUBLIC_URL": "https://api.staging.soteriaforge.com/"})
     assert custom["PUBLIC_URL"] == "https://api.staging.soteriaforge.com"
     assert custom["MCP_RESOURCE_URL"] == "https://api.staging.soteriaforge.com/mcp"
-    railway = load({**PRODUCTION, "RAILWAY_PUBLIC_DOMAIN": "api-staging-12cc.up.railway.app"})
-    assert railway["PUBLIC_URL"] == "https://api-staging-12cc.up.railway.app"
     assert load(PRODUCTION)["PUBLIC_URL"] == "http://localhost:8000"
 
 
@@ -267,12 +241,7 @@ def test_extra_origins_and_csrf_origins_are_lists():
             "CSRF_TRUSTED_ORIGINS": "https://api.soteriaforge.com",
         }
     )
-    # The iPhone / iPad app's origin is always allowed after the extra ones.
-    assert s["CORS_ORIGINS"] == [
-        "https://preview.example.app",
-        "https://lms.example.edu",
-        "capacitor://localhost",
-    ]
+    assert s["CORS_ORIGINS"] == ["https://preview.example.app", "https://lms.example.edu"]
     assert s["CSRF_TRUSTED_ORIGINS"] == ["https://api.soteriaforge.com"]
 
 

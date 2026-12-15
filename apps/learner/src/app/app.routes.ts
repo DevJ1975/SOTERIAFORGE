@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
 import { authGuard, tenantGuard } from '@assurance/auth';
 import {
-  EmailCodeSignInComponent,
   ForbiddenComponent,
   ForgotPasswordComponent,
   LoginComponent,
@@ -35,7 +34,7 @@ export const appRoutes: Routes = [
   // without email sign in with a username and PIN.
   {
     path: 'login',
-    component: environment.native ? EmailCodeSignInComponent : LoginComponent,
+    component: LoginComponent,
     data: { sfShell: 'none', pinSignIn: true },
   },
   { path: 'forgot-password', component: ForgotPasswordComponent, data: { sfShell: 'none' } },

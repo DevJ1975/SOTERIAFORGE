@@ -11,8 +11,6 @@
 /libs/auth/                         @DevJ1975
 /Dockerfile                         @DevJ1975
 /docker/                            @DevJ1975
-/.railway/                          @DevJ1975
-/infra/                             @DevJ1975
 /.github/                           @DevJ1975
 /.gitleaksignore                    @DevJ1975
 /SECURITY.md                        @DevJ1975

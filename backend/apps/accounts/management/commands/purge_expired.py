@@ -1,6 +1,6 @@
 """Delete expired sign-in material and run the other retention jobs (SOC 2 C1.2).
 
-Run daily (Railway cron service: `python manage.py purge_expired`). Each step reports
+Run daily (deploy/vps/jobs.sh: `python manage.py purge_expired`). Each step reports
 what it removed, so the cron log is the evidence that disposal runs.
 
 - Refresh tokens, emailed links and emailed sign-in codes past expiry (kept 30 days
