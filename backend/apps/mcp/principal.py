@@ -119,7 +119,7 @@ async def run(fn: Callable[..., Any], /, *args: Any, **kwargs: Any) -> Any:
 
 
 async def off_thread(fn: Callable[..., Any], /, *args: Any, **kwargs: Any) -> Any:
-    """Run slow network I/O (GitHub, Railway) off Django's shared sync thread."""
+    """Run slow network I/O (GitHub) off Django's shared sync thread."""
     try:
         return await sync_to_async(fn, thread_sensitive=False)(*args, **kwargs)
     except ValidationError as exc:

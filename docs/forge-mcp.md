@@ -81,8 +81,6 @@ assistant can't believe it changed something it didn't.
 | `forge_deactivate_member`                           | tenant admin      | Ends their sessions; not yourself                            |
 | `forge_reactivate_member`                           | tenant admin      | Not for invites that were never accepted                     |
 | `forge_audit_log`                                   | tenant admin      | This organization only                                       |
-| `forge_deploy_status`, `forge_deploy_logs`          | platform admin    | The API service on Railway                                   |
-| `forge_redeploy`                                    | platform admin    | Production needs `confirm=true`                              |
 | `forge_open_release_pr`                             | platform admin    | PR staging branch → `main`; a person merges                  |
 | `forge_code_read`                                   | platform admin    | Files and directories on GitHub                              |
 | `forge_code_propose_change`                         | platform admin    | New `mcp/...` branch + PR; never merges                      |
@@ -128,11 +126,10 @@ model, so the fetch is locked down (`backend/apps/assets/importer.py`):
 | `MCP_REDIRECT_HOSTS`                                             | Client registration        | Comma-separated https hosts                                                                     |
 | `MCP_MEDIA_IMPORT_HOSTS`                                         | `forge_import_media`       | Comma-separated hosts (`.example.com` = its subdomains). Empty turns the tool off               |
 | `STANDARDS_S3_*`                                                 | `forge_import_media`       | The private bucket uploads already use                                                          |
-| `RAILWAY_API_TOKEN`                                              | Release tools              | Account or workspace token with access to the project                                           |
 | `GITHUB_TOKEN`                                                   | Release PRs, code tools    | Fine-grained, this repo only: Contents + Pull requests read/write. **No Workflows permission.** |
 | `GITHUB_REPO`, `FORGE_STAGING_BRANCH`, `FORGE_PRODUCTION_BRANCH` | Code/release               | Default `DevJ1975/SOTERIAFORGE`, `feat/angular-22-upgrade`, `main`                              |
 
-Without `RAILWAY_API_TOKEN` or `GITHUB_TOKEN` the platform tools return a clear
+Without `GITHUB_TOKEN` the platform tools return a clear
 "tools are off" error; everything else works.
 
 After deploying, run `manage.py migrate` and `manage.py ensure_app_role` (the

@@ -1,4 +1,4 @@
-"""/healthz as Railway's deploy check and the AWS load balancer see it."""
+"""/healthz as the server's health checks and uptime monitors see it."""
 
 import pytest
 from django.db.utils import OperationalError
@@ -7,9 +7,9 @@ from rest_framework.test import APIClient
 pytestmark = pytest.mark.django_db
 
 
-def test_answers_railway_health_check_host(settings):
-    settings.ALLOWED_HOSTS = ["api.soteriaforge.com", "healthcheck.railway.app"]
-    res = APIClient().get("/healthz", headers={"host": "healthcheck.railway.app"})
+def test_answers_on_the_api_host(settings):
+    settings.ALLOWED_HOSTS = ["api.soteriaforge.com"]
+    res = APIClient().get("/healthz", headers={"host": "api.soteriaforge.com"})
     assert res.status_code == 200
     assert res.json() == {"ok": True}
 
