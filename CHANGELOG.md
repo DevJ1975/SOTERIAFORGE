@@ -45,6 +45,15 @@ written after the fact from the git history.
   build and Keychain vault in `libs/auth`). Forge Immersive replaces it; the web
   apps are unchanged. (#126)
 
+### Security
+
+- The superadmin password no longer works on a company's own sign-in page; use
+  the console or `/door`. The assistant (MCP) sign-in keeps its organization box.
+  (#127)
+- HSTS now tells browsers to use HTTPS for the API for a year instead of an hour.
+  (#127)
+- The OpenAPI schema at `/api/schema` needs a signed-in superadmin. (#127)
+
 ## 2026-12-15
 
 ### Changed

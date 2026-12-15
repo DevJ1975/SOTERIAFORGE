@@ -72,7 +72,7 @@ def login_view(request: HttpRequest) -> HttpResponse:
 def _sign_in(email: str, password: str, org: str) -> tuple[Member, Tenant | None]:
     if not email or not password:
         raise _SignInError("Enter your email and password.")
-    member, _locked = verify_password(email, org, password)
+    member, _locked = verify_password(email, _sign_in_scope(email, org), password)
     # Locked or wrong: one answer, so a lock doesn't confirm the account exists.
     if member is None:
         raise _SignInError(BAD_LOGIN)
@@ -85,6 +85,23 @@ def _sign_in(email: str, password: str, org: str) -> tuple[Member, Tenant | None
                 "then connect your assistant."
             )
     return member, _acting_tenant(member, org)
+
+
+def _sign_in_scope(email: str, org: str) -> str:
+    """Which accounts this email and password are checked against.
+
+    Company sign-in pages stopped accepting the platform (superadmin) password on
+    2026-12-15. This page is different: it is one page on the API host where someone
+    connects an AI assistant, and the "org" box is how a platform admin says which
+    company the assistant should act in. So when the organization has no account under
+    this email we check the platform account instead. A company member with this email
+    always wins, so a learner who shares the superadmin's address signs in as themselves.
+    """
+    if not org:
+        return ""
+    with rls.bypass():
+        has_member = Member.objects.filter(tenant_id=org, email__iexact=email).exists()
+    return org if has_member else ""
 
 
 def _second_step(challenge: str, code: str, org: str) -> tuple[Member, Tenant | None]:
