@@ -651,8 +651,13 @@ SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 SECURE_SSL_REDIRECT = not DEBUG
 # Health checks probe over plain HTTP inside the platform's network.
 SECURE_REDIRECT_EXEMPT = [r"^healthz$"]
-# Start short; raise to 31536000 once every API host is confirmed HTTPS-only.
-SECURE_HSTS_SECONDS = int(os.environ.get("SECURE_HSTS_SECONDS", "0" if DEBUG else "3600"))
+# HSTS tells browsers to only ever use HTTPS for the API host. It started at one hour
+# while hosting moved; since the VPS cutover (2026-12-10) every host has a Let's Encrypt
+# certificate and plain HTTP only redirects, so it is now a year, the value browsers and
+# scanners expect. We still don't add includeSubDomains or preload here: the API host
+# has no subdomains, and preload is very hard to take back. Set SECURE_HSTS_SECONDS=0 in
+# the server's .env to switch it off in an emergency (browsers that saw it keep it).
+SECURE_HSTS_SECONDS = int(os.environ.get("SECURE_HSTS_SECONDS", "0" if DEBUG else "31536000"))
 SESSION_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_SECURE = not DEBUG
 SECURE_CONTENT_TYPE_NOSNIFF = True

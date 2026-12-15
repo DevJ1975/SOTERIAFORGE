@@ -279,10 +279,9 @@ def test_extra_origins_and_csrf_origins_are_lists():
 def test_https_is_enforced_with_debug_off():
     s = load(PRODUCTION)
     assert s["SECURE_SSL_REDIRECT"] and s["SESSION_COOKIE_SECURE"] and s["CSRF_COOKIE_SECURE"]
-    assert s["SECURE_HSTS_SECONDS"] == 3600
-    assert load({**PRODUCTION, "SECURE_HSTS_SECONDS": "31536000"})["SECURE_HSTS_SECONDS"] == (
-        31536000
-    )
+    assert s["SECURE_HSTS_SECONDS"] == 31536000  # a year
+    # The emergency switch: 0 stops sending the header.
+    assert load({**PRODUCTION, "SECURE_HSTS_SECONDS": "0"})["SECURE_HSTS_SECONDS"] == 0
 
 
 def test_badge_key_turns_escaped_newlines_into_real_ones():
