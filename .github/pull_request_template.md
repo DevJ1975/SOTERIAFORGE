@@ -6,6 +6,10 @@
 
 <!-- Commands run, tests added, manual checks. -->
 
+## Changelog
+
+- [ ] Added a line under **Unreleased** in `CHANGELOG.md` (see the top of that file for how)
+
 ## Security & privacy checklist
 
 - [ ] No secrets, tokens or real customer data in code, tests, fixtures or logs
