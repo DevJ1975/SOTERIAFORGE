@@ -12,6 +12,7 @@ export const PLATFORM_SECTIONS: readonly SfSectionLink[] = [
   { label: 'Invite people', link: '/invites' },
   { label: 'Course library', link: '/library' },
   { label: 'Analytics', link: '/analytics' },
+  { label: 'App feedback', link: '/ideas' },
   { label: 'Audit log', link: '/audit' },
   { label: 'Access review', link: '/access-review' },
 ];

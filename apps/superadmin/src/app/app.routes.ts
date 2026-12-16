@@ -82,6 +82,40 @@ export const appRoutes: Routes = [
       import('./pages/support/support-lib.pages').then((m) => m.SupportThreadComponent),
   },
   {
+    // Ideas from every organization's board (apps/suggestions). Opens on "This app"
+    // feedback: that is the part about our product. Other topics are one menu away.
+    path: 'ideas',
+    canActivate: [authGuard, superadminGuard],
+    data: {
+      heading: 'Ideas and app feedback',
+      showTenant: true,
+      defaultCategory: 'app',
+      lede: 'Ideas from every organization’s Ideas board. “This app” is feedback about Soteria Forge; answers you write show as Soteria Forge.',
+    },
+    loadComponent: () =>
+      import('./pages/support/support-lib.pages').then((m) => m.IdeasManageComponent),
+  },
+  {
+    path: 'ideas/guide',
+    canActivate: [authGuard, superadminGuard],
+    data: {
+      topic: 'ideas',
+      audience: 'staff',
+      backLink: '/ideas',
+      backLabel: 'Ideas and app feedback',
+      assetBase: 'assets/ideas-guide',
+    },
+    loadComponent: () =>
+      import('./pages/support/support-lib.pages').then((m) => m.SupportGuideComponent),
+  },
+  {
+    path: 'ideas/:id',
+    canActivate: [authGuard, superadminGuard],
+    data: { backLabel: 'Ideas and app feedback' },
+    loadComponent: () =>
+      import('./pages/support/support-lib.pages').then((m) => m.IdeaDetailComponent),
+  },
+  {
     // Error log (apps/errorlog): server errors and app crashes, kept per tenant.
     path: 'errors',
     canActivate: [authGuard, superadminGuard],

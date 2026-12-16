@@ -154,6 +154,34 @@ export const appRoutes: Routes = [
       import('./pages/support/support-lib.pages').then((m) => m.SupportThreadComponent),
   },
   {
+    // The Ideas board (apps/suggestions): ideas from learners, how-to guide, one idea
+    // (with the "Manage this idea" panel).
+    path: 'ideas',
+    canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin')],
+    loadComponent: () =>
+      import('./pages/support/support-lib.pages').then((m) => m.IdeasManageComponent),
+  },
+  {
+    path: 'ideas/guide',
+    canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin')],
+    data: {
+      topic: 'ideas',
+      audience: 'staff',
+      backLink: '/ideas',
+      backLabel: 'Ideas board',
+      assetBase: 'assets/ideas-guide',
+    },
+    loadComponent: () =>
+      import('./pages/support/support-lib.pages').then((m) => m.SupportGuideComponent),
+  },
+  {
+    path: 'ideas/:id',
+    canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin')],
+    data: { backLabel: 'Ideas board' },
+    loadComponent: () =>
+      import('./pages/support/support-lib.pages').then((m) => m.IdeaDetailComponent),
+  },
+  {
     // Error log (apps/errorlog): server errors and app crashes, kept per tenant.
     path: 'errors',
     canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin')],

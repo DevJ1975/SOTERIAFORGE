@@ -241,6 +241,12 @@ export class AdminDashboardComponent {
       link: '/support',
     },
     {
+      title: 'Ideas board',
+      description:
+        'Ideas your people post to make work safer and better: answer them, set a status, join duplicates.',
+      link: '/ideas',
+    },
+    {
       title: 'Error log',
       description:
         'See every error your people ran into in Forge (server problems and app crashes), newest first.',

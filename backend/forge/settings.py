@@ -67,6 +67,7 @@ INSTALLED_APPS = [
     "apps.crm",
     "apps.mailer",
     "apps.support",
+    "apps.suggestions",
     "apps.errorlog",
     # Before oauth2_provider so its templates (consent page) override the toolkit's.
     "apps.mcp",
@@ -229,6 +230,11 @@ SPECTACULAR_SETTINGS = {
         "ReasonsEnum": ["inactive", "overdue", "behind", "low_scores", "missed_sessions"],
         "CoachAgentEnum": "apps.coach.profiles.Agent.choices",
         "RoleEnum": "apps.accounts.models.Role",
+        # The Ideas board has its own "category" choices; name them so they
+        # do not collide with the support ticket categories, which keep their
+        # original CategoryEnum name so the published schema does not change.
+        "IdeaCategoryEnum": "apps.suggestions.models.Category",
+        "CategoryEnum": "apps.support.models.Category",
         "AssignableRoleEnum": "apps.accounts.models.ASSIGNABLE_ROLES",
         "BadgeKindEnum": "apps.gamification.models.Badge.Kind",
         "CoachReviewStatusEnum": "apps.coach.models.Exchange.ReviewStatus",
@@ -400,6 +406,10 @@ SUPPORT_NOTIFY_EMAILS = [
 # Also email each tenant's own admins about their tenant's tickets (they can always
 # see and answer them in the admin app).
 SUPPORT_NOTIFY_TENANT_ADMINS = env_bool("FORGE_SUPPORT_NOTIFY_TENANT_ADMINS")
+
+# Ideas board (apps/suggestions): email a company's admins about every new Safety idea
+# (other categories wait on the board). On by default; "false" turns it off.
+SUGGESTIONS_SAFETY_EMAIL_ADMINS = env_bool("FORGE_SUGGESTIONS_SAFETY_EMAIL_ADMINS", True)
 
 # --- Error log (apps/errorlog) -----------------------------------------------------
 # Server errors and app crashes, kept per tenant; purge_expired deletes older entries.

@@ -51,6 +51,7 @@ export const SF_ICON_NAMES = [
   'arrow-right',
   'close',
   'support',
+  'lightbulb',
 ] as const;
 
 export type SfIconName = (typeof SF_ICON_NAMES)[number];
