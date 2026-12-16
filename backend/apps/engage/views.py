@@ -188,22 +188,20 @@ def free_join_code(tenant) -> str:
             return code
 
 
+# Running a live class: start, advance, launch activities, moderate, end.
+# Instructors and superadmins only (ENGAGE_HOSTS). The same check guards the Forge
+# Immersive Mac presenter and the trainer portal, because they all call these views.
+# (Comments, not a docstring: a base class docstring would become the description of
+# every endpoint built on it in openapi.json.)
 class HostView(APIView):
-    """Running a live class: start, advance, launch activities, moderate, end.
-
-    Instructors and superadmins only (ENGAGE_HOSTS). The same check guards the Forge
-    Immersive Mac presenter and the trainer portal, because they all call these views.
-    """
-
     permission_classes = [IsActiveMember, HasTenantRole]
     tenant_roles = ENGAGE_HOSTS
 
 
+# Engage work that isn't running a class: authoring hazard boards and game sets, and
+# reading attendance. Tenant admins keep these, so the person who answers for training
+# records can still pull who attended.
 class StaffView(APIView):
-    """Engage work that isn't running a class: authoring hazard boards and game sets,
-    and reading attendance. Tenant admins keep these, so the person who answers for
-    training records can still pull who attended."""
-
     permission_classes = [IsActiveMember, HasTenantRole]
     tenant_roles = TENANT_STAFF
 

@@ -4411,6 +4411,7 @@
         "/api/engage/classrooms": {
             "get": {
                 "operationId": "engage_classrooms_list",
+                "description": "Everyone lists the classrooms they may join (GET); only a trainer creates one (POST).\n\nLearners never get a separate login for this: they reach these rooms from their own\ncompany's learner portal, signed in as usual.",
                 "tags": [
                     "engage"
                 ],
@@ -4437,6 +4438,7 @@
             },
             "post": {
                 "operationId": "engage_classrooms_create",
+                "description": "Everyone lists the classrooms they may join (GET); only a trainer creates one (POST).\n\nLearners never get a separate login for this: they reach these rooms from their own\ncompany's learner portal, signed in as usual.",
                 "tags": [
                     "engage"
                 ],
