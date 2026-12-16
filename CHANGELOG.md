@@ -33,7 +33,7 @@ written after the fact from the git history.
   Android fingerprint reader, Forge asks once "Sign in with your fingerprint or face next
   time?" and saves a passkey with one click ("Not now" is remembered per device). The
   sign-in page now explains how to set one up when the device has no passkey yet,
-  instead of only saying the check was cancelled.
+  instead of only saying the check was cancelled. (#137)
 - HazCom Phase 2 activities: Marco's Shift (a branching story with photos), SDS Explorer
   (find answers in a full 16-section SDS), Label Bench (build a shipping label and a
   spray-bottle label), and Pictogram Blitz (timed match with real GHS pictograms). Quizzes
