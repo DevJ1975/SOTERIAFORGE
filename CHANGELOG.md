@@ -29,6 +29,14 @@ written after the fact from the git history.
 
 ### Added
 
+- HazCom Phase 3, two 3D Unity games in real-looking rooms (Poly Haven CC0 models, real
+  GHS labels and signs, Coach Ray voice, a Trainovations banner on the wall): the
+  Chemical Storeroom hazard hunt (10 spots, 2 life-safety) and the Glove Locker (6 jobs, 9
+  glove bins, "no gloves" at the drill press is life-safety). Both added to HazCom
+  Lesson 7 as Unity lessons. Rooms are built on the Mac from layout files
+  (Soteria Forge > HazCom 3D). The Glove Chooser drill-press feedback no longer says
+  "the right glove for one job is the wrong one for the next" (it read as a glove swap).
+
 - HazCom Phase 2 activities: Marco's Shift (a branching story with photos), SDS Explorer
   (find answers in a full 16-section SDS), Label Bench (build a shipping label and a
   spray-bottle label), and Pictogram Blitz (timed match with real GHS pictograms). Quizzes

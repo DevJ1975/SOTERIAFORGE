@@ -15058,6 +15058,1913 @@
       "game": {
         "format": 3,
         "game": {
+          "calls": [
+            {
+              "id": "acetone",
+              "to": "butyl"
+            },
+            {
+              "id": "caustic",
+              "to": "neoprene"
+            },
+            {
+              "id": "toluene",
+              "to": "viton"
+            },
+            {
+              "id": "oil",
+              "to": "nitrile"
+            },
+            {
+              "id": "sheet-metal",
+              "to": "cut"
+            },
+            {
+              "critical": true,
+              "id": "drill",
+              "to": "none"
+            }
+          ],
+          "sockets": [
+            "nitrile",
+            "butyl",
+            "neoprene",
+            "viton",
+            "latex",
+            "cotton",
+            "leather",
+            "cut",
+            "none"
+          ],
+          "template": "switchboard"
+        },
+        "id": "hazcom_right_to_know.gloves3d",
+        "minDurationMs": 12000,
+        "parTimeMs": 120000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "patch:acetone:butyl",
+          "t": 1500
+        },
+        {
+          "step": "patch:caustic:neoprene",
+          "t": 3000
+        },
+        {
+          "step": "patch:oil:nitrile",
+          "t": 4500
+        },
+        {
+          "step": "patch:toluene:viton",
+          "t": 6000
+        },
+        {
+          "step": "patch:sheet-metal:cut",
+          "t": 7500
+        },
+        {
+          "step": "patch:drill:none",
+          "t": 9000
+        }
+      ],
+      "name": "hazcom_right_to_know.gloves3d seed 1",
+      "outcome": {
+        "arcadePoints": 1000,
+        "critical": null,
+        "faultId": null,
+        "hats": 0,
+        "items": [
+          {
+            "chose": "butyl",
+            "critical": false,
+            "id": "acetone",
+            "verdict": "correct"
+          },
+          {
+            "chose": "neoprene",
+            "critical": false,
+            "id": "caustic",
+            "verdict": "correct"
+          },
+          {
+            "chose": "viton",
+            "critical": false,
+            "id": "toluene",
+            "verdict": "correct"
+          },
+          {
+            "chose": "nitrile",
+            "critical": false,
+            "id": "oil",
+            "verdict": "correct"
+          },
+          {
+            "chose": "cut",
+            "critical": false,
+            "id": "sheet-metal",
+            "verdict": "correct"
+          },
+          {
+            "chose": "none",
+            "critical": true,
+            "id": "drill",
+            "verdict": "correct"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 0,
+        "passed": false,
+        "score": 100,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": null,
+        "inherited": null,
+        "order": [
+          "acetone",
+          "caustic",
+          "oil",
+          "toluene",
+          "sheet-metal",
+          "drill"
+        ],
+        "template": "switchboard",
+        "waves": []
+      },
+      "seed": "1"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "calls": [
+            {
+              "id": "acetone",
+              "to": "butyl"
+            },
+            {
+              "id": "caustic",
+              "to": "neoprene"
+            },
+            {
+              "id": "toluene",
+              "to": "viton"
+            },
+            {
+              "id": "oil",
+              "to": "nitrile"
+            },
+            {
+              "id": "sheet-metal",
+              "to": "cut"
+            },
+            {
+              "critical": true,
+              "id": "drill",
+              "to": "none"
+            }
+          ],
+          "sockets": [
+            "nitrile",
+            "butyl",
+            "neoprene",
+            "viton",
+            "latex",
+            "cotton",
+            "leather",
+            "cut",
+            "none"
+          ],
+          "template": "switchboard"
+        },
+        "id": "hazcom_right_to_know.gloves3d",
+        "minDurationMs": 12000,
+        "parTimeMs": 120000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "patch:acetone:butyl",
+          "t": 700
+        },
+        {
+          "step": "patch:caustic:nitrile",
+          "t": 1400
+        },
+        {
+          "step": "patch:oil:nitrile",
+          "t": 2100
+        },
+        {
+          "step": "patch:toluene:viton",
+          "t": 2800
+        },
+        {
+          "step": "patch:sheet-metal:nitrile",
+          "t": 3500
+        },
+        {
+          "step": "drop:drill",
+          "t": 4200
+        }
+      ],
+      "name": "hazcom_right_to_know.gloves3d seed 1 messy",
+      "outcome": {
+        "arcadePoints": 500,
+        "critical": null,
+        "faultId": null,
+        "hats": 0,
+        "items": [
+          {
+            "chose": "butyl",
+            "critical": false,
+            "id": "acetone",
+            "verdict": "correct"
+          },
+          {
+            "chose": "nitrile",
+            "critical": false,
+            "id": "caustic",
+            "verdict": "wrong"
+          },
+          {
+            "chose": "viton",
+            "critical": false,
+            "id": "toluene",
+            "verdict": "correct"
+          },
+          {
+            "chose": "nitrile",
+            "critical": false,
+            "id": "oil",
+            "verdict": "correct"
+          },
+          {
+            "chose": "nitrile",
+            "critical": false,
+            "id": "sheet-metal",
+            "verdict": "wrong"
+          },
+          {
+            "critical": true,
+            "id": "drill",
+            "verdict": "missed"
+          }
+        ],
+        "missedRequired": [
+          "drill"
+        ],
+        "mistakes": 2,
+        "passed": false,
+        "score": 50,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": null,
+        "inherited": null,
+        "order": [
+          "acetone",
+          "caustic",
+          "oil",
+          "toluene",
+          "sheet-metal",
+          "drill"
+        ],
+        "template": "switchboard",
+        "waves": []
+      },
+      "seed": "1"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "calls": [
+            {
+              "id": "acetone",
+              "to": "butyl"
+            },
+            {
+              "id": "caustic",
+              "to": "neoprene"
+            },
+            {
+              "id": "toluene",
+              "to": "viton"
+            },
+            {
+              "id": "oil",
+              "to": "nitrile"
+            },
+            {
+              "id": "sheet-metal",
+              "to": "cut"
+            },
+            {
+              "critical": true,
+              "id": "drill",
+              "to": "none"
+            }
+          ],
+          "sockets": [
+            "nitrile",
+            "butyl",
+            "neoprene",
+            "viton",
+            "latex",
+            "cotton",
+            "leather",
+            "cut",
+            "none"
+          ],
+          "template": "switchboard"
+        },
+        "id": "hazcom_right_to_know.gloves3d",
+        "minDurationMs": 12000,
+        "parTimeMs": 120000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "patch:sheet-metal:cut",
+          "t": 1500
+        },
+        {
+          "step": "patch:oil:nitrile",
+          "t": 3000
+        },
+        {
+          "step": "patch:acetone:butyl",
+          "t": 4500
+        },
+        {
+          "step": "patch:toluene:viton",
+          "t": 6000
+        },
+        {
+          "step": "patch:drill:none",
+          "t": 7500
+        },
+        {
+          "step": "patch:caustic:neoprene",
+          "t": 9000
+        }
+      ],
+      "name": "hazcom_right_to_know.gloves3d seed 42",
+      "outcome": {
+        "arcadePoints": 1000,
+        "critical": null,
+        "faultId": null,
+        "hats": 0,
+        "items": [
+          {
+            "chose": "butyl",
+            "critical": false,
+            "id": "acetone",
+            "verdict": "correct"
+          },
+          {
+            "chose": "neoprene",
+            "critical": false,
+            "id": "caustic",
+            "verdict": "correct"
+          },
+          {
+            "chose": "viton",
+            "critical": false,
+            "id": "toluene",
+            "verdict": "correct"
+          },
+          {
+            "chose": "nitrile",
+            "critical": false,
+            "id": "oil",
+            "verdict": "correct"
+          },
+          {
+            "chose": "cut",
+            "critical": false,
+            "id": "sheet-metal",
+            "verdict": "correct"
+          },
+          {
+            "chose": "none",
+            "critical": true,
+            "id": "drill",
+            "verdict": "correct"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 0,
+        "passed": false,
+        "score": 100,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": null,
+        "inherited": null,
+        "order": [
+          "sheet-metal",
+          "oil",
+          "acetone",
+          "toluene",
+          "drill",
+          "caustic"
+        ],
+        "template": "switchboard",
+        "waves": []
+      },
+      "seed": "42"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "calls": [
+            {
+              "id": "acetone",
+              "to": "butyl"
+            },
+            {
+              "id": "caustic",
+              "to": "neoprene"
+            },
+            {
+              "id": "toluene",
+              "to": "viton"
+            },
+            {
+              "id": "oil",
+              "to": "nitrile"
+            },
+            {
+              "id": "sheet-metal",
+              "to": "cut"
+            },
+            {
+              "critical": true,
+              "id": "drill",
+              "to": "none"
+            }
+          ],
+          "sockets": [
+            "nitrile",
+            "butyl",
+            "neoprene",
+            "viton",
+            "latex",
+            "cotton",
+            "leather",
+            "cut",
+            "none"
+          ],
+          "template": "switchboard"
+        },
+        "id": "hazcom_right_to_know.gloves3d",
+        "minDurationMs": 12000,
+        "parTimeMs": 120000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "patch:sheet-metal:cut",
+          "t": 700
+        },
+        {
+          "step": "patch:oil:butyl",
+          "t": 1400
+        },
+        {
+          "step": "patch:acetone:butyl",
+          "t": 2100
+        },
+        {
+          "step": "patch:toluene:viton",
+          "t": 2800
+        },
+        {
+          "step": "patch:drill:nitrile",
+          "t": 3500
+        },
+        {
+          "step": "drop:caustic",
+          "t": 4200
+        }
+      ],
+      "name": "hazcom_right_to_know.gloves3d seed 42 messy",
+      "outcome": {
+        "arcadePoints": 500,
+        "critical": "drill",
+        "faultId": null,
+        "hats": 0,
+        "items": [
+          {
+            "chose": "butyl",
+            "critical": false,
+            "id": "acetone",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "caustic",
+            "verdict": "missed"
+          },
+          {
+            "chose": "viton",
+            "critical": false,
+            "id": "toluene",
+            "verdict": "correct"
+          },
+          {
+            "chose": "butyl",
+            "critical": false,
+            "id": "oil",
+            "verdict": "wrong"
+          },
+          {
+            "chose": "cut",
+            "critical": false,
+            "id": "sheet-metal",
+            "verdict": "correct"
+          },
+          {
+            "chose": "nitrile",
+            "critical": true,
+            "id": "drill",
+            "verdict": "wrong"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 2,
+        "passed": false,
+        "score": 50,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": null,
+        "inherited": null,
+        "order": [
+          "sheet-metal",
+          "oil",
+          "acetone",
+          "toluene",
+          "drill",
+          "caustic"
+        ],
+        "template": "switchboard",
+        "waves": []
+      },
+      "seed": "42"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "calls": [
+            {
+              "id": "acetone",
+              "to": "butyl"
+            },
+            {
+              "id": "caustic",
+              "to": "neoprene"
+            },
+            {
+              "id": "toluene",
+              "to": "viton"
+            },
+            {
+              "id": "oil",
+              "to": "nitrile"
+            },
+            {
+              "id": "sheet-metal",
+              "to": "cut"
+            },
+            {
+              "critical": true,
+              "id": "drill",
+              "to": "none"
+            }
+          ],
+          "sockets": [
+            "nitrile",
+            "butyl",
+            "neoprene",
+            "viton",
+            "latex",
+            "cotton",
+            "leather",
+            "cut",
+            "none"
+          ],
+          "template": "switchboard"
+        },
+        "id": "hazcom_right_to_know.gloves3d",
+        "minDurationMs": 12000,
+        "parTimeMs": 120000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "patch:oil:nitrile",
+          "t": 1500
+        },
+        {
+          "step": "patch:acetone:butyl",
+          "t": 3000
+        },
+        {
+          "step": "patch:sheet-metal:cut",
+          "t": 4500
+        },
+        {
+          "step": "patch:caustic:neoprene",
+          "t": 6000
+        },
+        {
+          "step": "patch:drill:none",
+          "t": 7500
+        },
+        {
+          "step": "patch:toluene:viton",
+          "t": 9000
+        }
+      ],
+      "name": "hazcom_right_to_know.gloves3d seed 7777",
+      "outcome": {
+        "arcadePoints": 1000,
+        "critical": null,
+        "faultId": null,
+        "hats": 0,
+        "items": [
+          {
+            "chose": "butyl",
+            "critical": false,
+            "id": "acetone",
+            "verdict": "correct"
+          },
+          {
+            "chose": "neoprene",
+            "critical": false,
+            "id": "caustic",
+            "verdict": "correct"
+          },
+          {
+            "chose": "viton",
+            "critical": false,
+            "id": "toluene",
+            "verdict": "correct"
+          },
+          {
+            "chose": "nitrile",
+            "critical": false,
+            "id": "oil",
+            "verdict": "correct"
+          },
+          {
+            "chose": "cut",
+            "critical": false,
+            "id": "sheet-metal",
+            "verdict": "correct"
+          },
+          {
+            "chose": "none",
+            "critical": true,
+            "id": "drill",
+            "verdict": "correct"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 0,
+        "passed": false,
+        "score": 100,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": null,
+        "inherited": null,
+        "order": [
+          "oil",
+          "acetone",
+          "sheet-metal",
+          "caustic",
+          "drill",
+          "toluene"
+        ],
+        "template": "switchboard",
+        "waves": []
+      },
+      "seed": "7777"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "calls": [
+            {
+              "id": "acetone",
+              "to": "butyl"
+            },
+            {
+              "id": "caustic",
+              "to": "neoprene"
+            },
+            {
+              "id": "toluene",
+              "to": "viton"
+            },
+            {
+              "id": "oil",
+              "to": "nitrile"
+            },
+            {
+              "id": "sheet-metal",
+              "to": "cut"
+            },
+            {
+              "critical": true,
+              "id": "drill",
+              "to": "none"
+            }
+          ],
+          "sockets": [
+            "nitrile",
+            "butyl",
+            "neoprene",
+            "viton",
+            "latex",
+            "cotton",
+            "leather",
+            "cut",
+            "none"
+          ],
+          "template": "switchboard"
+        },
+        "id": "hazcom_right_to_know.gloves3d",
+        "minDurationMs": 12000,
+        "parTimeMs": 120000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "patch:oil:nitrile",
+          "t": 700
+        },
+        {
+          "step": "patch:acetone:nitrile",
+          "t": 1400
+        },
+        {
+          "step": "patch:sheet-metal:cut",
+          "t": 2100
+        },
+        {
+          "step": "patch:caustic:neoprene",
+          "t": 2800
+        },
+        {
+          "step": "patch:drill:nitrile",
+          "t": 3500
+        },
+        {
+          "step": "drop:toluene",
+          "t": 4200
+        }
+      ],
+      "name": "hazcom_right_to_know.gloves3d seed 7777 messy",
+      "outcome": {
+        "arcadePoints": 500,
+        "critical": "drill",
+        "faultId": null,
+        "hats": 0,
+        "items": [
+          {
+            "chose": "nitrile",
+            "critical": false,
+            "id": "acetone",
+            "verdict": "wrong"
+          },
+          {
+            "chose": "neoprene",
+            "critical": false,
+            "id": "caustic",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "toluene",
+            "verdict": "missed"
+          },
+          {
+            "chose": "nitrile",
+            "critical": false,
+            "id": "oil",
+            "verdict": "correct"
+          },
+          {
+            "chose": "cut",
+            "critical": false,
+            "id": "sheet-metal",
+            "verdict": "correct"
+          },
+          {
+            "chose": "nitrile",
+            "critical": true,
+            "id": "drill",
+            "verdict": "wrong"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 2,
+        "passed": false,
+        "score": 50,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": null,
+        "inherited": null,
+        "order": [
+          "oil",
+          "acetone",
+          "sheet-metal",
+          "caustic",
+          "drill",
+          "toluene"
+        ],
+        "template": "switchboard",
+        "waves": []
+      },
+      "seed": "7777"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "reasons": [
+            "incompatible",
+            "ignition",
+            "unlabeled",
+            "food-container",
+            "leak",
+            "no-sds",
+            "high-corrosive",
+            "faded-label",
+            "blocked-gear"
+          ],
+          "spots": [
+            {
+              "critical": true,
+              "id": "bleach-acid",
+              "reason": "incompatible"
+            },
+            {
+              "critical": true,
+              "id": "gas-can",
+              "reason": "ignition"
+            },
+            {
+              "id": "spray-bottle",
+              "reason": "unlabeled"
+            },
+            {
+              "id": "drink-jug",
+              "reason": "food-container"
+            },
+            {
+              "id": "leaking-drum",
+              "reason": "leak"
+            },
+            {
+              "id": "sds-holder",
+              "reason": "no-sds"
+            },
+            {
+              "id": "top-shelf-corrosive",
+              "reason": "high-corrosive"
+            },
+            {
+              "id": "extinguisher"
+            },
+            {
+              "id": "labeled-bottle"
+            },
+            {
+              "id": "dented-drum"
+            }
+          ],
+          "tags": 8,
+          "template": "hazard_hunt"
+        },
+        "id": "hazcom_right_to_know.storeroom",
+        "minDurationMs": 24000,
+        "parTimeMs": 150000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "tag:bleach-acid:incompatible",
+          "t": 1500
+        },
+        {
+          "step": "tag:gas-can:ignition",
+          "t": 3000
+        },
+        {
+          "step": "tag:spray-bottle:unlabeled",
+          "t": 4500
+        },
+        {
+          "step": "tag:drink-jug:food-container",
+          "t": 6000
+        },
+        {
+          "step": "tag:leaking-drum:leak",
+          "t": 7500
+        },
+        {
+          "step": "tag:sds-holder:no-sds",
+          "t": 9000
+        },
+        {
+          "step": "tag:top-shelf-corrosive:high-corrosive",
+          "t": 10500
+        }
+      ],
+      "name": "hazcom_right_to_know.storeroom seed 1",
+      "outcome": {
+        "arcadePoints": 1000,
+        "critical": null,
+        "faultId": null,
+        "hats": 0,
+        "items": [
+          {
+            "chose": "incompatible",
+            "critical": true,
+            "id": "bleach-acid",
+            "verdict": "correct"
+          },
+          {
+            "chose": "ignition",
+            "critical": true,
+            "id": "gas-can",
+            "verdict": "correct"
+          },
+          {
+            "chose": "unlabeled",
+            "critical": false,
+            "id": "spray-bottle",
+            "verdict": "correct"
+          },
+          {
+            "chose": "food-container",
+            "critical": false,
+            "id": "drink-jug",
+            "verdict": "correct"
+          },
+          {
+            "chose": "leak",
+            "critical": false,
+            "id": "leaking-drum",
+            "verdict": "correct"
+          },
+          {
+            "chose": "no-sds",
+            "critical": false,
+            "id": "sds-holder",
+            "verdict": "correct"
+          },
+          {
+            "chose": "high-corrosive",
+            "critical": false,
+            "id": "top-shelf-corrosive",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "extinguisher",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "labeled-bottle",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "dented-drum",
+            "verdict": "correct"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 0,
+        "passed": false,
+        "score": 100,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": null,
+        "inherited": null,
+        "order": [],
+        "template": "hazard_hunt",
+        "waves": []
+      },
+      "seed": "1"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "reasons": [
+            "incompatible",
+            "ignition",
+            "unlabeled",
+            "food-container",
+            "leak",
+            "no-sds",
+            "high-corrosive",
+            "faded-label",
+            "blocked-gear"
+          ],
+          "spots": [
+            {
+              "critical": true,
+              "id": "bleach-acid",
+              "reason": "incompatible"
+            },
+            {
+              "critical": true,
+              "id": "gas-can",
+              "reason": "ignition"
+            },
+            {
+              "id": "spray-bottle",
+              "reason": "unlabeled"
+            },
+            {
+              "id": "drink-jug",
+              "reason": "food-container"
+            },
+            {
+              "id": "leaking-drum",
+              "reason": "leak"
+            },
+            {
+              "id": "sds-holder",
+              "reason": "no-sds"
+            },
+            {
+              "id": "top-shelf-corrosive",
+              "reason": "high-corrosive"
+            },
+            {
+              "id": "extinguisher"
+            },
+            {
+              "id": "labeled-bottle"
+            },
+            {
+              "id": "dented-drum"
+            }
+          ],
+          "tags": 8,
+          "template": "hazard_hunt"
+        },
+        "id": "hazcom_right_to_know.storeroom",
+        "minDurationMs": 24000,
+        "parTimeMs": 150000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "tag:bleach-acid:ignition",
+          "t": 700
+        },
+        {
+          "step": "tag:spray-bottle:unlabeled",
+          "t": 1400
+        },
+        {
+          "step": "tag:drink-jug:incompatible",
+          "t": 2100
+        },
+        {
+          "step": "tag:leaking-drum:leak",
+          "t": 2800
+        },
+        {
+          "step": "tag:sds-holder:no-sds",
+          "t": 3500
+        },
+        {
+          "step": "tag:top-shelf-corrosive:incompatible",
+          "t": 4200
+        },
+        {
+          "step": "tag:extinguisher:incompatible",
+          "t": 4900
+        }
+      ],
+      "name": "hazcom_right_to_know.storeroom seed 1 messy",
+      "outcome": {
+        "arcadePoints": 570,
+        "critical": "gas-can",
+        "faultId": null,
+        "hats": 0,
+        "items": [
+          {
+            "chose": "ignition",
+            "critical": true,
+            "id": "bleach-acid",
+            "verdict": "partial"
+          },
+          {
+            "critical": true,
+            "id": "gas-can",
+            "verdict": "missed"
+          },
+          {
+            "chose": "unlabeled",
+            "critical": false,
+            "id": "spray-bottle",
+            "verdict": "correct"
+          },
+          {
+            "chose": "incompatible",
+            "critical": false,
+            "id": "drink-jug",
+            "verdict": "partial"
+          },
+          {
+            "chose": "leak",
+            "critical": false,
+            "id": "leaking-drum",
+            "verdict": "correct"
+          },
+          {
+            "chose": "no-sds",
+            "critical": false,
+            "id": "sds-holder",
+            "verdict": "correct"
+          },
+          {
+            "chose": "incompatible",
+            "critical": false,
+            "id": "top-shelf-corrosive",
+            "verdict": "partial"
+          },
+          {
+            "chose": "incompatible",
+            "critical": false,
+            "id": "extinguisher",
+            "verdict": "wrong"
+          },
+          {
+            "critical": false,
+            "id": "labeled-bottle",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "dented-drum",
+            "verdict": "correct"
+          }
+        ],
+        "missedRequired": [
+          "gas-can"
+        ],
+        "mistakes": 1,
+        "passed": false,
+        "score": 57,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": null,
+        "inherited": null,
+        "order": [],
+        "template": "hazard_hunt",
+        "waves": []
+      },
+      "seed": "1"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "reasons": [
+            "incompatible",
+            "ignition",
+            "unlabeled",
+            "food-container",
+            "leak",
+            "no-sds",
+            "high-corrosive",
+            "faded-label",
+            "blocked-gear"
+          ],
+          "spots": [
+            {
+              "critical": true,
+              "id": "bleach-acid",
+              "reason": "incompatible"
+            },
+            {
+              "critical": true,
+              "id": "gas-can",
+              "reason": "ignition"
+            },
+            {
+              "id": "spray-bottle",
+              "reason": "unlabeled"
+            },
+            {
+              "id": "drink-jug",
+              "reason": "food-container"
+            },
+            {
+              "id": "leaking-drum",
+              "reason": "leak"
+            },
+            {
+              "id": "sds-holder",
+              "reason": "no-sds"
+            },
+            {
+              "id": "top-shelf-corrosive",
+              "reason": "high-corrosive"
+            },
+            {
+              "id": "extinguisher"
+            },
+            {
+              "id": "labeled-bottle"
+            },
+            {
+              "id": "dented-drum"
+            }
+          ],
+          "tags": 8,
+          "template": "hazard_hunt"
+        },
+        "id": "hazcom_right_to_know.storeroom",
+        "minDurationMs": 24000,
+        "parTimeMs": 150000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "tag:bleach-acid:incompatible",
+          "t": 1500
+        },
+        {
+          "step": "tag:gas-can:ignition",
+          "t": 3000
+        },
+        {
+          "step": "tag:spray-bottle:unlabeled",
+          "t": 4500
+        },
+        {
+          "step": "tag:drink-jug:food-container",
+          "t": 6000
+        },
+        {
+          "step": "tag:leaking-drum:leak",
+          "t": 7500
+        },
+        {
+          "step": "tag:sds-holder:no-sds",
+          "t": 9000
+        },
+        {
+          "step": "tag:top-shelf-corrosive:high-corrosive",
+          "t": 10500
+        }
+      ],
+      "name": "hazcom_right_to_know.storeroom seed 42",
+      "outcome": {
+        "arcadePoints": 1000,
+        "critical": null,
+        "faultId": null,
+        "hats": 0,
+        "items": [
+          {
+            "chose": "incompatible",
+            "critical": true,
+            "id": "bleach-acid",
+            "verdict": "correct"
+          },
+          {
+            "chose": "ignition",
+            "critical": true,
+            "id": "gas-can",
+            "verdict": "correct"
+          },
+          {
+            "chose": "unlabeled",
+            "critical": false,
+            "id": "spray-bottle",
+            "verdict": "correct"
+          },
+          {
+            "chose": "food-container",
+            "critical": false,
+            "id": "drink-jug",
+            "verdict": "correct"
+          },
+          {
+            "chose": "leak",
+            "critical": false,
+            "id": "leaking-drum",
+            "verdict": "correct"
+          },
+          {
+            "chose": "no-sds",
+            "critical": false,
+            "id": "sds-holder",
+            "verdict": "correct"
+          },
+          {
+            "chose": "high-corrosive",
+            "critical": false,
+            "id": "top-shelf-corrosive",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "extinguisher",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "labeled-bottle",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "dented-drum",
+            "verdict": "correct"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 0,
+        "passed": false,
+        "score": 100,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": null,
+        "inherited": null,
+        "order": [],
+        "template": "hazard_hunt",
+        "waves": []
+      },
+      "seed": "42"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "reasons": [
+            "incompatible",
+            "ignition",
+            "unlabeled",
+            "food-container",
+            "leak",
+            "no-sds",
+            "high-corrosive",
+            "faded-label",
+            "blocked-gear"
+          ],
+          "spots": [
+            {
+              "critical": true,
+              "id": "bleach-acid",
+              "reason": "incompatible"
+            },
+            {
+              "critical": true,
+              "id": "gas-can",
+              "reason": "ignition"
+            },
+            {
+              "id": "spray-bottle",
+              "reason": "unlabeled"
+            },
+            {
+              "id": "drink-jug",
+              "reason": "food-container"
+            },
+            {
+              "id": "leaking-drum",
+              "reason": "leak"
+            },
+            {
+              "id": "sds-holder",
+              "reason": "no-sds"
+            },
+            {
+              "id": "top-shelf-corrosive",
+              "reason": "high-corrosive"
+            },
+            {
+              "id": "extinguisher"
+            },
+            {
+              "id": "labeled-bottle"
+            },
+            {
+              "id": "dented-drum"
+            }
+          ],
+          "tags": 8,
+          "template": "hazard_hunt"
+        },
+        "id": "hazcom_right_to_know.storeroom",
+        "minDurationMs": 24000,
+        "parTimeMs": 150000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "tag:bleach-acid:ignition",
+          "t": 700
+        },
+        {
+          "step": "tag:spray-bottle:unlabeled",
+          "t": 1400
+        },
+        {
+          "step": "tag:drink-jug:incompatible",
+          "t": 2100
+        },
+        {
+          "step": "tag:leaking-drum:leak",
+          "t": 2800
+        },
+        {
+          "step": "tag:sds-holder:no-sds",
+          "t": 3500
+        },
+        {
+          "step": "tag:top-shelf-corrosive:incompatible",
+          "t": 4200
+        },
+        {
+          "step": "tag:extinguisher:incompatible",
+          "t": 4900
+        }
+      ],
+      "name": "hazcom_right_to_know.storeroom seed 42 messy",
+      "outcome": {
+        "arcadePoints": 570,
+        "critical": "gas-can",
+        "faultId": null,
+        "hats": 0,
+        "items": [
+          {
+            "chose": "ignition",
+            "critical": true,
+            "id": "bleach-acid",
+            "verdict": "partial"
+          },
+          {
+            "critical": true,
+            "id": "gas-can",
+            "verdict": "missed"
+          },
+          {
+            "chose": "unlabeled",
+            "critical": false,
+            "id": "spray-bottle",
+            "verdict": "correct"
+          },
+          {
+            "chose": "incompatible",
+            "critical": false,
+            "id": "drink-jug",
+            "verdict": "partial"
+          },
+          {
+            "chose": "leak",
+            "critical": false,
+            "id": "leaking-drum",
+            "verdict": "correct"
+          },
+          {
+            "chose": "no-sds",
+            "critical": false,
+            "id": "sds-holder",
+            "verdict": "correct"
+          },
+          {
+            "chose": "incompatible",
+            "critical": false,
+            "id": "top-shelf-corrosive",
+            "verdict": "partial"
+          },
+          {
+            "chose": "incompatible",
+            "critical": false,
+            "id": "extinguisher",
+            "verdict": "wrong"
+          },
+          {
+            "critical": false,
+            "id": "labeled-bottle",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "dented-drum",
+            "verdict": "correct"
+          }
+        ],
+        "missedRequired": [
+          "gas-can"
+        ],
+        "mistakes": 1,
+        "passed": false,
+        "score": 57,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": null,
+        "inherited": null,
+        "order": [],
+        "template": "hazard_hunt",
+        "waves": []
+      },
+      "seed": "42"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "reasons": [
+            "incompatible",
+            "ignition",
+            "unlabeled",
+            "food-container",
+            "leak",
+            "no-sds",
+            "high-corrosive",
+            "faded-label",
+            "blocked-gear"
+          ],
+          "spots": [
+            {
+              "critical": true,
+              "id": "bleach-acid",
+              "reason": "incompatible"
+            },
+            {
+              "critical": true,
+              "id": "gas-can",
+              "reason": "ignition"
+            },
+            {
+              "id": "spray-bottle",
+              "reason": "unlabeled"
+            },
+            {
+              "id": "drink-jug",
+              "reason": "food-container"
+            },
+            {
+              "id": "leaking-drum",
+              "reason": "leak"
+            },
+            {
+              "id": "sds-holder",
+              "reason": "no-sds"
+            },
+            {
+              "id": "top-shelf-corrosive",
+              "reason": "high-corrosive"
+            },
+            {
+              "id": "extinguisher"
+            },
+            {
+              "id": "labeled-bottle"
+            },
+            {
+              "id": "dented-drum"
+            }
+          ],
+          "tags": 8,
+          "template": "hazard_hunt"
+        },
+        "id": "hazcom_right_to_know.storeroom",
+        "minDurationMs": 24000,
+        "parTimeMs": 150000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "tag:bleach-acid:incompatible",
+          "t": 1500
+        },
+        {
+          "step": "tag:gas-can:ignition",
+          "t": 3000
+        },
+        {
+          "step": "tag:spray-bottle:unlabeled",
+          "t": 4500
+        },
+        {
+          "step": "tag:drink-jug:food-container",
+          "t": 6000
+        },
+        {
+          "step": "tag:leaking-drum:leak",
+          "t": 7500
+        },
+        {
+          "step": "tag:sds-holder:no-sds",
+          "t": 9000
+        },
+        {
+          "step": "tag:top-shelf-corrosive:high-corrosive",
+          "t": 10500
+        }
+      ],
+      "name": "hazcom_right_to_know.storeroom seed 7777",
+      "outcome": {
+        "arcadePoints": 1000,
+        "critical": null,
+        "faultId": null,
+        "hats": 0,
+        "items": [
+          {
+            "chose": "incompatible",
+            "critical": true,
+            "id": "bleach-acid",
+            "verdict": "correct"
+          },
+          {
+            "chose": "ignition",
+            "critical": true,
+            "id": "gas-can",
+            "verdict": "correct"
+          },
+          {
+            "chose": "unlabeled",
+            "critical": false,
+            "id": "spray-bottle",
+            "verdict": "correct"
+          },
+          {
+            "chose": "food-container",
+            "critical": false,
+            "id": "drink-jug",
+            "verdict": "correct"
+          },
+          {
+            "chose": "leak",
+            "critical": false,
+            "id": "leaking-drum",
+            "verdict": "correct"
+          },
+          {
+            "chose": "no-sds",
+            "critical": false,
+            "id": "sds-holder",
+            "verdict": "correct"
+          },
+          {
+            "chose": "high-corrosive",
+            "critical": false,
+            "id": "top-shelf-corrosive",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "extinguisher",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "labeled-bottle",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "dented-drum",
+            "verdict": "correct"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 0,
+        "passed": false,
+        "score": 100,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": null,
+        "inherited": null,
+        "order": [],
+        "template": "hazard_hunt",
+        "waves": []
+      },
+      "seed": "7777"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "reasons": [
+            "incompatible",
+            "ignition",
+            "unlabeled",
+            "food-container",
+            "leak",
+            "no-sds",
+            "high-corrosive",
+            "faded-label",
+            "blocked-gear"
+          ],
+          "spots": [
+            {
+              "critical": true,
+              "id": "bleach-acid",
+              "reason": "incompatible"
+            },
+            {
+              "critical": true,
+              "id": "gas-can",
+              "reason": "ignition"
+            },
+            {
+              "id": "spray-bottle",
+              "reason": "unlabeled"
+            },
+            {
+              "id": "drink-jug",
+              "reason": "food-container"
+            },
+            {
+              "id": "leaking-drum",
+              "reason": "leak"
+            },
+            {
+              "id": "sds-holder",
+              "reason": "no-sds"
+            },
+            {
+              "id": "top-shelf-corrosive",
+              "reason": "high-corrosive"
+            },
+            {
+              "id": "extinguisher"
+            },
+            {
+              "id": "labeled-bottle"
+            },
+            {
+              "id": "dented-drum"
+            }
+          ],
+          "tags": 8,
+          "template": "hazard_hunt"
+        },
+        "id": "hazcom_right_to_know.storeroom",
+        "minDurationMs": 24000,
+        "parTimeMs": 150000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "tag:bleach-acid:ignition",
+          "t": 700
+        },
+        {
+          "step": "tag:spray-bottle:unlabeled",
+          "t": 1400
+        },
+        {
+          "step": "tag:drink-jug:incompatible",
+          "t": 2100
+        },
+        {
+          "step": "tag:leaking-drum:leak",
+          "t": 2800
+        },
+        {
+          "step": "tag:sds-holder:no-sds",
+          "t": 3500
+        },
+        {
+          "step": "tag:top-shelf-corrosive:incompatible",
+          "t": 4200
+        },
+        {
+          "step": "tag:extinguisher:incompatible",
+          "t": 4900
+        }
+      ],
+      "name": "hazcom_right_to_know.storeroom seed 7777 messy",
+      "outcome": {
+        "arcadePoints": 570,
+        "critical": "gas-can",
+        "faultId": null,
+        "hats": 0,
+        "items": [
+          {
+            "chose": "ignition",
+            "critical": true,
+            "id": "bleach-acid",
+            "verdict": "partial"
+          },
+          {
+            "critical": true,
+            "id": "gas-can",
+            "verdict": "missed"
+          },
+          {
+            "chose": "unlabeled",
+            "critical": false,
+            "id": "spray-bottle",
+            "verdict": "correct"
+          },
+          {
+            "chose": "incompatible",
+            "critical": false,
+            "id": "drink-jug",
+            "verdict": "partial"
+          },
+          {
+            "chose": "leak",
+            "critical": false,
+            "id": "leaking-drum",
+            "verdict": "correct"
+          },
+          {
+            "chose": "no-sds",
+            "critical": false,
+            "id": "sds-holder",
+            "verdict": "correct"
+          },
+          {
+            "chose": "incompatible",
+            "critical": false,
+            "id": "top-shelf-corrosive",
+            "verdict": "partial"
+          },
+          {
+            "chose": "incompatible",
+            "critical": false,
+            "id": "extinguisher",
+            "verdict": "wrong"
+          },
+          {
+            "critical": false,
+            "id": "labeled-bottle",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "dented-drum",
+            "verdict": "correct"
+          }
+        ],
+        "missedRequired": [
+          "gas-can"
+        ],
+        "mistakes": 1,
+        "passed": false,
+        "score": 57,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": null,
+        "inherited": null,
+        "order": [],
+        "template": "hazard_hunt",
+        "waves": []
+      },
+      "seed": "7777"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
           "beats": [
             {
               "choices": [

@@ -27,3 +27,8 @@ test-results*.xml
 
 # WebGL build leftovers (Burst)
 /Data/
+
+# Poly Haven CC0 models, textures and HDRIs for the HazCom 3D rooms (~90 MB).
+# Fetched on the build machine with Tools~/hazcom3d/fetch_polyhaven.py, not committed.
+/Assets/ForgeGames/ThirdParty/PolyHaven/
+/Assets/ForgeGames/ThirdParty/PolyHaven.meta
