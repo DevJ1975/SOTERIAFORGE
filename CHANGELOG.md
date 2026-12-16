@@ -34,7 +34,9 @@ written after the fact from the git history.
   Nevada (R131-24) and California (sections 3395/3396) add-ons, a new Heat
   folder on the learner Courses page, and four site-profile fields (water
   locations, cool-down area, heat plan coordinator, where the heat plan is
-  kept). Seed with `seed_forge_manufacturing --source` for each folder. (#149)
+  kept). Games lean on photos for learners who don't read well: photo
+  drag-and-drop sorts, photo matching and photo story scenes. Seed with
+  `seed_forge_manufacturing --source` for each folder. (#149)
 - Email for invites and notices: every email in English or Spanish (per person or per organization), invites say "emailed" with the copy-and-paste link folded away, invite email status and Resend in the console and admin People page, a console Email page (log, test send, retry, do-not-send list), passkey change notices, support and Ideas notices through the mail queue, and GoHighLevel bounce checks (#139).
 - Announcements with push: company admins message their people (admin app,
   Announcements) and Soteria Forge messages every company or chosen ones

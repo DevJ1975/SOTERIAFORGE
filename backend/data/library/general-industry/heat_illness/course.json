@@ -97,6 +97,45 @@
     },
     "floor_check": {
       "file": "floor_check.jpg"
+    },
+    "src_steam": {
+      "file": "src_steam.jpg"
+    },
+    "src_suit": {
+      "file": "src_suit.jpg"
+    },
+    "src_loose": {
+      "file": "src_loose.jpg"
+    },
+    "src_ac": {
+      "file": "src_ac.jpg"
+    },
+    "sig_rash": {
+      "file": "sig_rash.jpg"
+    },
+    "sig_confused": {
+      "file": "sig_confused.jpg"
+    },
+    "sig_faint": {
+      "file": "sig_faint.jpg"
+    },
+    "act_liedown": {
+      "file": "act_liedown.jpg"
+    },
+    "act_dryshirt": {
+      "file": "act_dryshirt.jpg"
+    },
+    "risk_flu": {
+      "file": "risk_flu.jpg"
+    },
+    "risk_office": {
+      "file": "risk_office.jpg"
+    },
+    "risk_veteran": {
+      "file": "risk_veteran.jpg"
+    },
+    "risk_heatwave": {
+      "file": "risk_heatwave.jpg"
     }
   },
   "videos": {},
@@ -893,77 +932,93 @@
       "title": "Tomas's shift",
       "config": {
         "kind": "scenario_cards",
-        "title": "You're working next to Tomas. What do you do?",
+        "mode": "story",
         "passMark": 75,
+        "title": "Tomas's shift: make the right call. A wrong call rewinds the moment.",
         "scenarios": [
           {
             "id": "skip",
-            "prompt": "It's 11 a.m. Tomas says he'll skip his break so he looks like a hard worker.",
+            "prompt": "11 a.m. Tomas says he'll skip his break so he looks like a hard worker.",
+            "imageUrl": "picture:story_laundry",
+            "imageAlt": "Tomas pulling hot sheets from a big dryer in a steamy hotel laundry.",
             "choices": [
               {
                 "id": "a",
-                "text": "Tell him breaks are part of the job in the heat, and take yours with him.",
+                "text": "Take your break together.",
                 "isCorrect": true,
-                "feedback": "Right. In the heat, rest and water are part of working safely, and new workers are most at risk."
+                "outcome": "You both sit in the cool room with water for ten minutes. Tomas goes back feeling better.",
+                "feedback": "Right. In the heat, breaks and water are part of the job, and new workers are most at risk."
               },
               {
                 "id": "b",
                 "text": "Let him. He's young and fit.",
                 "isCorrect": false,
+                "outcome": "By noon Tomas is red in the face and his shirt is soaked through.",
                 "feedback": "Being young and fit doesn't protect a new worker. Most heat deaths happen in the first days on the job."
               },
               {
                 "id": "c",
-                "text": "Skip yours too so he isn't alone.",
+                "text": "Skip yours too, so he isn't alone.",
                 "isCorrect": false,
+                "outcome": "Now you both feel dizzy at the folding table.",
                 "feedback": "Then two people are at risk. Take the break together."
               }
             ]
           },
           {
             "id": "head",
-            "prompt": "At 1 p.m. he has a headache, he's sweating heavily and he says he feels sick.",
+            "prompt": "1 p.m. Tomas has a headache, he's sweating a lot and he feels sick.",
+            "imageUrl": "picture:story_help",
+            "imageAlt": "A coworker helping a sweaty, pale worker sit down in a cool break room with a cup of water.",
             "choices": [
               {
                 "id": "a",
-                "text": "Tell him to push through until the end of the shift.",
+                "text": "Tell him to push through to the end of the shift.",
                 "isCorrect": false,
+                "outcome": "Half an hour later he can barely stand.",
                 "feedback": "These are signs of heat exhaustion. Pushing on can turn it into heat stroke."
               },
               {
                 "id": "b",
-                "text": "Get him to a cool spot, give him water to sip, cool him and tell your lead. Stay with him.",
+                "text": "Cool spot, sips of water, tell your lead, stay with him.",
                 "isCorrect": true,
+                "outcome": "In the cool room he slowly gets his color back. Your lead sends him home to rest.",
                 "feedback": "Right. Treat heat exhaustion early, and don't leave him alone."
               },
               {
                 "id": "c",
-                "text": "Send him to the break room on his own.",
+                "text": "Send him to the break room by himself.",
                 "isCorrect": false,
+                "outcome": "He doesn't make it. A housekeeper finds him sitting on the hallway floor.",
                 "feedback": "Someone stays with him. He could get worse on the way."
               }
             ]
           },
           {
             "id": "confused",
-            "prompt": "At 2 p.m. he's slurring and can't remember which cart goes where.",
+            "prompt": "2 p.m. Tomas is slurring and can't remember which cart goes where.",
+            "imageUrl": "picture:sig_confused",
+            "imageAlt": "A dazed, flushed worker holding on to steady himself while a coworker looks alarmed.",
             "choices": [
               {
                 "id": "a",
-                "text": "Call 911 and your emergency contact, then cool him fast and stay with him.",
+                "text": "Call 911, then cool him fast and stay with him.",
                 "isCorrect": true,
-                "feedback": "Right. Confusion in the heat is heat stroke until proven otherwise. Call, then cool."
+                "outcome": "The ambulance is there in minutes. The medics say fast cooling made the difference.",
+                "feedback": "Right. Confusion in the heat is heat stroke. Call, then cool."
               },
               {
                 "id": "b",
-                "text": "Give him an energy drink to perk him up.",
+                "text": "Give him an energy drink.",
                 "isCorrect": false,
-                "feedback": "Confusion is an emergency. Don't give drinks to someone who's confused: call 911 and cool him."
+                "outcome": "He chokes on it and gets more confused.",
+                "feedback": "Confusion is an emergency. No drinks for someone who's confused: call 911 and cool him."
               },
               {
                 "id": "c",
-                "text": "Have him sit down for a few minutes and see if it passes.",
+                "text": "Have him sit and see if it passes.",
                 "isCorrect": false,
+                "outcome": "Ten minutes later he doesn't answer when you say his name.",
                 "feedback": "Waiting costs minutes heat stroke doesn't give you. Call 911 and start cooling."
               }
             ]
@@ -975,40 +1030,48 @@
       "title": "What adds heat?",
       "config": {
         "kind": "sort_buckets",
-        "title": "Does this add heat, or help your body cool?",
+        "title": "Drag each photo: does it add heat, or help you cool?",
         "passMark": 80,
         "cards": [
           {
             "id": "dryer",
-            "label": "Working next to running dryers"
+            "label": "Hot dryers",
+            "imageUrl": "picture:laundry"
           },
           {
             "id": "humid",
-            "label": "Steamy, humid air"
+            "label": "Steam",
+            "imageUrl": "picture:src_steam"
           },
           {
             "id": "suit",
-            "label": "Wearing a chemical suit"
+            "label": "Chemical suit",
+            "imageUrl": "picture:src_suit"
           },
           {
             "id": "lift",
-            "label": "Lifting heavy boxes all shift"
+            "label": "Heavy lifting",
+            "imageUrl": "picture:trailer"
           },
           {
             "id": "shade",
-            "label": "Breaks in the shade"
+            "label": "Break in the shade",
+            "imageUrl": "picture:shade_rest"
           },
           {
             "id": "water",
-            "label": "A cup of water every 15 to 20 minutes"
+            "label": "Water often",
+            "imageUrl": "picture:water_station"
           },
           {
             "id": "loose",
-            "label": "Light, loose clothes"
+            "label": "Light, loose clothes",
+            "imageUrl": "picture:src_loose"
           },
           {
             "id": "ac",
-            "label": "An air-conditioned break room"
+            "label": "Cool break room",
+            "imageUrl": "picture:src_ac"
           }
         ],
         "buckets": [
@@ -1029,35 +1092,41 @@
       "title": "Name that sign",
       "config": {
         "kind": "flip_reveal",
-        "title": "Read the sign. Which heat illness is it, and what do you do? Flip to check.",
+        "title": "Look at the photo. Which heat illness is it, and what do you do? Flip to check.",
         "cards": [
           {
             "id": "bumps",
+            "imageUrl": "picture:sig_rash",
             "label": "Red, itchy bumps where clothes rub.",
             "revealText": "Heat rash. Cool off, keep the skin dry, tell your lead."
           },
           {
             "id": "spasm",
+            "imageUrl": "picture:cramps",
             "label": "Painful spasms in the legs during hard work.",
             "revealText": "Heat cramps. Stop, rest somewhere cool, drink water or a sports drink."
           },
           {
             "id": "clammy",
+            "imageUrl": "picture:exhaustion",
             "label": "Heavy sweating, clammy skin, dizzy and sick to the stomach.",
             "revealText": "Heat exhaustion. Cool spot, loosen clothes, cool cloths, sip water, someone stays."
           },
           {
             "id": "confused",
+            "imageUrl": "picture:sig_confused",
             "label": "Confused, slurring words, very hot skin.",
             "revealText": "Heat stroke. Call 911 now, then cool fast. Stay with them."
           },
           {
             "id": "sweatystroke",
+            "imageUrl": "picture:stroke_help",
             "label": "Acting strange and still sweating.",
             "revealText": "Still heat stroke. Sweating doesn't rule it out. Call 911 and cool."
           },
           {
             "id": "faint",
+            "imageUrl": "picture:sig_faint",
             "label": "Felt faint after standing still in the heat.",
             "revealText": "Heat fainting. Sit or lie down somewhere cool, drink water, tell your lead."
           }
@@ -1070,16 +1139,18 @@
         "kind": "match_pairs",
         "passMark": 80,
         "timeLimitSeconds": 120,
-        "title": "Match each heat illness to the first thing you do.",
+        "title": "Match each heat illness photo to the photo of what you do first.",
         "pairs": [
           {
             "id": "stroke",
             "question": {
               "id": "stroke-q",
+              "imageUrl": "picture:sig_confused",
               "label": "Heat stroke"
             },
             "answer": {
               "id": "stroke-a",
+              "imageUrl": "picture:calling",
               "label": "Call 911, then cool fast"
             }
           },
@@ -1087,10 +1158,12 @@
             "id": "exh",
             "question": {
               "id": "exh-q",
+              "imageUrl": "picture:exhaustion",
               "label": "Heat exhaustion"
             },
             "answer": {
               "id": "exh-a",
+              "imageUrl": "picture:story_help",
               "label": "Cool spot, cool cloths, sip water"
             }
           },
@@ -1098,10 +1171,12 @@
             "id": "cramp",
             "question": {
               "id": "cramp-q",
+              "imageUrl": "picture:cramps",
               "label": "Heat cramps"
             },
             "answer": {
               "id": "cramp-a",
+              "imageUrl": "picture:buddy",
               "label": "Stop, rest, drink"
             }
           },
@@ -1109,10 +1184,12 @@
             "id": "rash",
             "question": {
               "id": "rash-q",
+              "imageUrl": "picture:sig_rash",
               "label": "Heat rash"
             },
             "answer": {
               "id": "rash-a",
+              "imageUrl": "picture:act_dryshirt",
               "label": "Cool off, keep skin dry"
             }
           },
@@ -1120,10 +1197,12 @@
             "id": "faint",
             "question": {
               "id": "faint-q",
+              "imageUrl": "picture:sig_faint",
               "label": "Heat fainting"
             },
             "answer": {
               "id": "faint-a",
+              "imageUrl": "picture:act_liedown",
               "label": "Lie down somewhere cool"
             }
           }
@@ -1234,36 +1313,43 @@
       "title": "Who needs extra care?",
       "config": {
         "kind": "sort_buckets",
-        "title": "Who should ease in or be watched more closely today?",
+        "title": "Drag each photo: who should ease in or be watched more closely today?",
         "passMark": 80,
         "cards": [
           {
             "id": "new",
-            "label": "First week on a hot job"
+            "label": "First week on a hot job",
+            "imageUrl": "picture:new_worker"
           },
           {
             "id": "back",
-            "label": "Back after two weeks of vacation"
+            "label": "Back from two weeks off",
+            "imageUrl": "picture:returning"
           },
           {
             "id": "sick",
-            "label": "Getting over the flu"
+            "label": "Getting over the flu",
+            "imageUrl": "picture:risk_flu"
           },
           {
             "id": "prior",
-            "label": "Had heat exhaustion last summer"
+            "label": "Had heat exhaustion before",
+            "imageUrl": "picture:exhaustion"
           },
           {
             "id": "wave",
-            "label": "Anyone, on the first heat wave of the year"
+            "label": "First heat wave of the year",
+            "imageUrl": "picture:risk_heatwave"
           },
           {
             "id": "ac",
-            "label": "Works all day in a cool, air-conditioned office"
+            "label": "Works in a cool office",
+            "imageUrl": "picture:risk_office"
           },
           {
             "id": "used",
-            "label": "Adapted worker on a mild day, drinking and resting on schedule"
+            "label": "Used to the heat, mild day",
+            "imageUrl": "picture:risk_veteran"
           }
         ],
         "buckets": [
@@ -1360,53 +1446,64 @@
       "title": "Emergency calls",
       "config": {
         "kind": "scenario_cards",
-        "title": "Someone's in trouble. What's your next move?",
+        "mode": "story",
         "passMark": 100,
+        "title": "Someone's in trouble. Make each call. A wrong call rewinds the moment.",
         "scenarios": [
           {
             "id": "collapse",
-            "prompt": "A roofer sits down, is slurring and doesn't know what day it is.",
+            "prompt": "A worker sits down, is slurring and doesn't know what day it is.",
+            "imageUrl": "picture:sig_confused",
+            "imageAlt": "A dazed, flushed worker holding on to steady himself while a coworker looks alarmed.",
             "choices": [
               {
                 "id": "a",
-                "text": "Call 911 and your site's emergency contact, then start cooling him.",
+                "text": "Call 911 and your emergency contact, then start cooling him.",
                 "isCorrect": true,
+                "outcome": "Help is on the way and you start cooling him right away.",
                 "feedback": "Right. Confusion is the key sign of heat stroke. Call, then cool."
               },
               {
                 "id": "b",
-                "text": "Give him a bottle of water and leave him to rest.",
+                "text": "Give him water and let him rest alone.",
                 "isCorrect": false,
+                "outcome": "He coughs the water up and slumps over when you walk away.",
                 "feedback": "He's confused: no drinks, and never alone. Call 911 and cool him."
               },
               {
                 "id": "c",
                 "text": "Drive him home.",
                 "isCorrect": false,
+                "outcome": "He passes out in the car on the way.",
                 "feedback": "Heat stroke needs emergency care. Call 911."
               }
             ]
           },
           {
             "id": "cool",
-            "prompt": "You've called 911. There's no ice bath on site. What now?",
+            "prompt": "You've called 911. There's no ice tub on site. What now?",
+            "imageUrl": "picture:stroke_help",
+            "imageAlt": "Two coworkers in the shade pouring water over a worker lying on the ground, a cooler beside them.",
             "choices": [
               {
                 "id": "a",
-                "text": "Move him to shade, take off extra layers, soak him with water and fan him, ice at neck, armpits and groin.",
+                "text": "Shade, extra layers off, soak him with water and fan him, ice at neck, armpits and groin.",
                 "isCorrect": true,
+                "outcome": "By the time the medics arrive his skin is cooler and he's starting to answer.",
                 "feedback": "Right. Cool him as fast as you can until help takes over."
               },
               {
                 "id": "b",
-                "text": "Wrap him in a blanket so he doesn't go into shock.",
+                "text": "Wrap him in a blanket.",
                 "isCorrect": false,
+                "outcome": "He gets hotter and stops answering.",
                 "feedback": "That traps heat. Cool him."
               },
               {
                 "id": "c",
-                "text": "Wait for the ambulance before doing anything.",
+                "text": "Wait for the ambulance.",
                 "isCorrect": false,
+                "outcome": "Eight long minutes pass and he gets worse.",
                 "feedback": "Start cooling now. Minutes matter."
               }
             ]
@@ -1414,17 +1511,21 @@
           {
             "id": "where",
             "prompt": "The 911 dispatcher asks where you are. You're at the back of a big resort.",
+            "imageUrl": "picture:calling",
+            "imageAlt": "A worker on a phone at a dock door, waving toward the street while a coworker kneels by someone on the ground.",
             "choices": [
               {
                 "id": "a",
-                "text": "Say 'the hotel'.",
+                "text": "Say \"the hotel\".",
                 "isCorrect": false,
+                "outcome": "The ambulance goes to the front lobby and loses five minutes.",
                 "feedback": "A big site can cost precious minutes. Give the exact entrance."
               },
               {
                 "id": "b",
                 "text": "Give the exact entrance or dock and send someone to meet the ambulance.",
                 "isCorrect": true,
+                "outcome": "A coworker waves the ambulance straight to the dock.",
                 "feedback": "Right. Exact location, and someone at the door."
               }
             ]
@@ -1432,17 +1533,21 @@
           {
             "id": "better",
             "prompt": "After 10 minutes of cooling he says he feels fine and wants to go back to work.",
+            "imageUrl": "picture:stay_with",
+            "imageAlt": "A coworker kneeling beside a resting worker in a shaded area, holding a cold towel.",
             "choices": [
               {
                 "id": "a",
                 "text": "Let him go back if he says he's fine.",
                 "isCorrect": false,
+                "outcome": "Back at work, he collapses again an hour later.",
                 "feedback": "He still needs to be checked by the medics. Keep cooling and keep him with you."
               },
               {
                 "id": "b",
                 "text": "Keep him with you and cooling until the medics take over, then report it.",
                 "isCorrect": true,
+                "outcome": "The medics check him and take him in to be safe. You report it to your lead.",
                 "feedback": "Right. Heat stroke needs medical care even if he perks up."
               }
             ]
