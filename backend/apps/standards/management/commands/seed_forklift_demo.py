@@ -430,14 +430,17 @@ class Command(BaseCommand):
                 faces = list(config.get("cards", [])) + list(config.get("scenarios", []))
                 for pair in config.get("pairs", []):
                     faces += [pair.get("question", {}), pair.get("answer", {})]
+                # A story beat's narration (`audioUrl`) is listed under the course's
+                # pictures too (any media file goes there) and resolves the same way.
                 for face in faces:
-                    image = face.get("imageUrl", "")
-                    if image.startswith(PICTURE_REF):
-                        ref = pictures.get(image.removeprefix(PICTURE_REF))
-                        if ref:
-                            face["imageUrl"] = ref
-                        else:
-                            face.pop("imageUrl")
+                    for field in ("imageUrl", "audioUrl"):
+                        media_ref = face.get(field, "")
+                        if media_ref.startswith(PICTURE_REF):
+                            ref = pictures.get(media_ref.removeprefix(PICTURE_REF))
+                            if ref:
+                                face[field] = ref
+                            else:
+                                face.pop(field)
                 errors = card_game_errors(config)
                 if errors:
                     raise CommandError(f"Activity '{spec['title']}' is invalid: {errors[0]}")
@@ -445,6 +448,7 @@ class Command(BaseCommand):
                 game.config = config
                 game.asset_refs = [config["imageUrl"]] if config.get("imageUrl") else []
                 game.asset_refs += [f["imageUrl"] for f in faces if f.get("imageUrl")]
+                game.asset_refs += [f["audioUrl"] for f in faces if f.get("audioUrl")]
                 game.save()
                 games[key] = game
 

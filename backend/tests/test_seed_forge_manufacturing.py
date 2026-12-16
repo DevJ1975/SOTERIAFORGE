@@ -194,6 +194,20 @@ def test_every_lesson_folder_loads(lakewood, folder, tmp_path, settings):
     assert Lesson.objects.filter(tenant=lakewood, module__course__title=title).exists()
 
 
+@pytest.mark.skipif(sim.forge_sim is None, reason="forge_sim wheel not installed")
+def test_story_beats_carry_ray_narration(lakewood, tmp_path, settings):
+    # Marco's Shift: each beat's `audioUrl` (a course "picture" that is an mp3) is stored
+    # like a picture and listed in the game's asset refs, so the learner app can sign it.
+    settings.DEBUG = True
+    settings.STANDARDS_LOCAL_ROOT = str(tmp_path / "bucket")
+    seed(lakewood, LIBRARY / "general-industry" / "hazcom_right_to_know")
+    game = Game.objects.get(tenant=lakewood, title="Marco's shift")
+    beats = game.config["scenarios"]
+    assert all(b["audioUrl"].startswith("asset:") for b in beats)
+    assert {b["audioUrl"] for b in beats} <= set(game.asset_refs)
+    assert [b["id"] for b in beats if b.get("practice")] == ["b4", "b5", "b6"]
+
+
 EXAM = COURSE / MANIFEST["finalExam"]
 
 

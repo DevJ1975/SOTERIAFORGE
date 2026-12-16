@@ -37,6 +37,9 @@ written after the fact from the git history.
   fuming leak, someone walking into it, the drain, paper towels, acid "to neutralize it",
   an unlabeled bottle). Hit STOP, make the call, bet hard hats; two calls are
   life-safety. First 3D Shift Call screen. (#141)
+- Marco's Shift: Coach Ray reads every beat (with a "Hear Coach Ray" replay), and the
+  label, eyewash and spill beats end with "Now do it yourself" pointing to the hands-on
+  lesson. Story beats can carry `audioUrl` and `practice`. (#141)
 - HazCom Phase 3, two 3D Unity games in real-looking rooms (Poly Haven CC0 models, real
   GHS labels and signs, Coach Ray voice, a Trainovations banner on the wall): the
   Chemical Storeroom hazard hunt (10 spots, 2 life-safety) and the Glove Locker (6 jobs, 9

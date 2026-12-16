@@ -139,6 +139,24 @@
     },
     "story_b6": {
       "file": "story_b6.jpg"
+    },
+    "story_b1_ray": {
+      "file": "story_b1_ray.mp3"
+    },
+    "story_b2_ray": {
+      "file": "story_b2_ray.mp3"
+    },
+    "story_b3_ray": {
+      "file": "story_b3_ray.mp3"
+    },
+    "story_b4_ray": {
+      "file": "story_b4_ray.mp3"
+    },
+    "story_b5_ray": {
+      "file": "story_b5_ray.mp3"
+    },
+    "story_b6_ray": {
+      "file": "story_b6_ray.mp3"
     }
   },
   "videos": {},
@@ -3653,7 +3671,8 @@
                 "outcome": "A sharp sting in his nose and throat. Smell tells you nothing about how strong it is.",
                 "feedback": "Never sniff a chemical to identify it. Read the label."
               }
-            ]
+            ],
+            "audioUrl": "picture:story_b1_ray"
           },
           {
             "id": "b2",
@@ -3682,7 +3701,8 @@
                 "outcome": "A splash runs down his forehead and in around the side of the lens.",
                 "feedback": "Safety glasses have gaps. A corrosive needs splash goggles, and this label adds a face shield."
               }
-            ]
+            ],
+            "audioUrl": "picture:story_b2_ray"
           },
           {
             "id": "b3",
@@ -3711,7 +3731,8 @@
                 "outcome": "The binder is good to know, but in a splash the eyewash is what saves the eye.",
                 "feedback": "Eyewash first. The SDS comes after someone is flushing."
               }
-            ]
+            ],
+            "audioUrl": "picture:story_b3_ray"
           },
           {
             "id": "b4",
@@ -3740,7 +3761,9 @@
                 "outcome": "Second shift reads 'Industrial Degreaser, causes severe skin and eye burns' and grabs goggles and gloves.",
                 "feedback": "Right. Someone else will use it, so it gets a workplace label."
               }
-            ]
+            ],
+            "audioUrl": "picture:story_b4_ray",
+            "practice": "Label the spray bottle, in Lesson 5."
           },
           {
             "id": "b5",
@@ -3769,7 +3792,9 @@
                 "outcome": "Wiping grinds the chemical in. Her eye is still burning.",
                 "feedback": "Never wipe or rub. Only the eyewash flushes it out."
               }
-            ]
+            ],
+            "audioUrl": "picture:story_b5_ray",
+            "practice": "Eyewash Drill (3D), in Lesson 7."
           },
           {
             "id": "b6",
@@ -3798,7 +3823,9 @@
                 "outcome": "It reaches the drain overnight, and someone slips in it at 6 a.m.",
                 "feedback": "A spill doesn't wait for the next shift. Call it in now."
               }
-            ]
+            ],
+            "audioUrl": "picture:story_b6_ray",
+            "practice": "Spill Bay 1 (3D), in Lesson 7."
           }
         ]
       }

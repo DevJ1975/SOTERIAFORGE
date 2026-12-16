@@ -1,8 +1,10 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  OnDestroy,
   OnInit,
   computed,
+  effect,
   inject,
   input,
   output,
@@ -50,6 +52,9 @@ type Choice = ScenarioCard['choices'][number];
               <img class="st__img" [src]="src" [alt]="b.imageAlt || ''" />
             }
             <p class="st__prompt" tabindex="-1">{{ b.prompt }}</p>
+            @if (voice(b)) {
+              <button type="button" class="st__hear" (click)="hear(b)">Hear Coach Ray</button>
+            }
 
             @if (picked(); as choice) {
               <div
@@ -62,6 +67,9 @@ type Choice = ScenarioCard['choices'][number];
                 }
                 @if (choice.feedback) {
                   <p class="st__coach"><strong>Coach Ray:</strong> {{ choice.feedback }}</p>
+                }
+                @if (choice.isCorrect && b.practice) {
+                  <p class="st__practice"><strong>Now do it yourself:</strong> {{ b.practice }}</p>
                 }
                 <button
                   type="button"
@@ -173,6 +181,19 @@ type Choice = ScenarioCard['choices'][number];
         font: inherit;
         cursor: pointer;
       }
+      .st__hear {
+        margin: 0 0 0.75rem;
+        min-height: 2.25rem;
+        padding: 0 0.875rem;
+        border: 1px solid var(--assurance-border, #d1d5db);
+        border-radius: var(--assurance-radius, 0.5rem);
+        background: #fff;
+        font: inherit;
+        cursor: pointer;
+      }
+      .st__practice {
+        margin: 0 0 0.75rem;
+      }
       .st__done {
         font-weight: 600;
       }
@@ -182,9 +203,12 @@ type Choice = ScenarioCard['choices'][number];
     `,
   ],
 })
-export class StoryCardsComponent implements OnInit {
+export class StoryCardsComponent implements OnInit, OnDestroy {
   readonly config = input.required<ScenarioCardsConfig>();
-  /** Resolved beat pictures, by scenario id (the host resolves `asset:` refs). */
+  /**
+   * Resolved beat media from the host (it resolves `asset:` refs): pictures by scenario
+   * id, and Ray's narration under `audio:<scenario id>`.
+   */
   readonly images = input<Readonly<Record<string, string>>>({});
   readonly completed = output<GameResult>();
 
@@ -203,6 +227,22 @@ export class StoryCardsComponent implements OnInit {
   protected readonly beat = computed(() => this.config().scenarios[this.index()] ?? null);
   protected readonly isLast = computed(() => this.index() === this.config().scenarios.length - 1);
 
+  /** The narration playing now, so a new beat (or leaving) stops the last one. */
+  private player: HTMLAudioElement | null = null;
+
+  constructor() {
+    // Ray reads each beat as it comes up. Browsers may block that before the learner
+    // has touched the page; the "Hear Coach Ray" button always works.
+    effect(() => {
+      const b = this.beat();
+      if (b && !this.done() && this.voice(b)) this.hear(b);
+    });
+  }
+
+  ngOnDestroy(): void {
+    this.player?.pause();
+  }
+
   ngOnInit(): void {
     const errors = validateCardGameConfig(this.config());
     if (errors.length) this.configError.set(errors[0]);
@@ -214,6 +254,21 @@ export class StoryCardsComponent implements OnInit {
     if (resolved) return resolved;
     const url = beat.imageUrl ?? '';
     return /^(https:\/\/|data:image\/)/.test(url) ? url : null;
+  }
+
+  protected voice(beat: ScenarioCard): string | null {
+    const resolved = this.images()[`audio:${beat.id}`];
+    if (resolved) return resolved;
+    const url = beat.audioUrl ?? '';
+    return /^https:\/\//.test(url) ? url : null;
+  }
+
+  protected hear(beat: ScenarioCard): void {
+    const src = this.voice(beat);
+    if (!src || typeof Audio === 'undefined') return;
+    this.player?.pause();
+    this.player = new Audio(src);
+    this.player.play().catch(() => undefined);
   }
 
   protected choose(beat: ScenarioCard, choice: Choice): void {
@@ -231,6 +286,7 @@ export class StoryCardsComponent implements OnInit {
 
   protected next(): void {
     this.picked.set(null);
+    this.player?.pause();
     if (!this.isLast()) {
       this.index.update((i) => i + 1);
       this.announce.set(`Beat ${this.index() + 1}.`);
