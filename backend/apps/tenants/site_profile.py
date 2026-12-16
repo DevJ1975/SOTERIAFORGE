@@ -54,6 +54,29 @@ SLOTS: dict[str, tuple[str, str, str]] = {
         "your plant's emergency number",
         "e.g. Radio channel 1, then call the fire brigade at ext. 5911",
     ),
+    # Added for the Heat Illness Prevention course. The heat lessons point workers to real
+    # places and people at their site: where the water is, where to cool down, who runs the
+    # heat plan (Nevada's rule wants a named person) and where the written plan is kept.
+    "water_locations": (
+        "Drinking water locations",
+        "ask your supervisor where cool drinking water is kept",
+        "e.g. Water coolers at docks 1 and 4, and the break room fountain",
+    ),
+    "cooldown_area": (
+        "Cool-down / rest area",
+        "ask your supervisor where the shaded or air-conditioned rest area is",
+        "e.g. Air-conditioned break room by door 3, or the shade tent by the yard",
+    ),
+    "heat_designee": (
+        "Heat plan coordinator",
+        "your supervisor or your site's safety lead",
+        "e.g. Luis Ortega, shift lead, radio channel 2",
+    ),
+    "heat_plan_location": (
+        "Where the written heat plan is kept",
+        "ask your supervisor where it's kept",
+        "e.g. Safety board in the break room, or the EHS page on the intranet",
+    ),
 }
 MAX_LENGTH = 200
 TOKEN = re.compile(r"\{\{\s*site\.([a-z_]+)\s*\}\}")

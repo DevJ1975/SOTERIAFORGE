@@ -1,0 +1,254 @@
+{
+  "lesson": "Heat Illness Prevention: California",
+  "status": "draft for Jay's review",
+  "items": [
+    {
+      "id": "heat-ca-01",
+      "objective": "HEAT.CA",
+      "type": "mcq",
+      "prompt": "Which California rule covers outdoor heat?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "8 CCR 3396"
+        },
+        {
+          "id": "b",
+          "text": "Prop 65"
+        },
+        {
+          "id": "c",
+          "text": "None"
+        },
+        {
+          "id": "d",
+          "text": "8 CCR 3395",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "3395 is outdoor; 3396 is indoor.",
+        "incorrect": "3395 is outdoor; 3396 is indoor."
+      }
+    },
+    {
+      "id": "heat-ca-02",
+      "objective": "HEAT.CA",
+      "type": "mcq",
+      "prompt": "How much drinking water must be available outdoors in California?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "At least a quart per worker per hour",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "One bottle a shift"
+        },
+        {
+          "id": "c",
+          "text": "Only at lunch"
+        },
+        {
+          "id": "d",
+          "text": "Whatever workers bring"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Enough for a quart per worker per hour, free and close by. [3395(c)]",
+        "incorrect": "Enough for a quart per worker per hour, free and close by. [3395(c)]"
+      }
+    },
+    {
+      "id": "heat-ca-03",
+      "objective": "HEAT.CA",
+      "type": "mcq",
+      "prompt": "Outdoors in California, shade must be up when the temperature is above:",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "100°F"
+        },
+        {
+          "id": "b",
+          "text": "110°F"
+        },
+        {
+          "id": "c",
+          "text": "70°F"
+        },
+        {
+          "id": "d",
+          "text": "80°F",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Over 80°F, shade must be up. [3395(d)]",
+        "incorrect": "Over 80°F, shade must be up. [3395(d)]"
+      }
+    },
+    {
+      "id": "heat-ca-04",
+      "objective": "HEAT.CA",
+      "type": "mcq",
+      "prompt": "How long is a cool-down rest at least?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "1 minute"
+        },
+        {
+          "id": "b",
+          "text": "30 seconds"
+        },
+        {
+          "id": "c",
+          "text": "5 minutes",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "There's no rest"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "At least 5 minutes, and you can take it when you need it.",
+        "incorrect": "At least 5 minutes, and you can take it when you need it."
+      }
+    },
+    {
+      "id": "heat-ca-05",
+      "objective": "HEAT.CA",
+      "type": "mcq",
+      "prompt": "At what temperature do outdoor high-heat procedures start?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "75°F"
+        },
+        {
+          "id": "b",
+          "text": "95°F",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "110°F"
+        },
+        {
+          "id": "d",
+          "text": "Never"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "High-heat procedures start at 95°F. [3395(e)]",
+        "incorrect": "High-heat procedures start at 95°F. [3395(e)]"
+      }
+    },
+    {
+      "id": "heat-ca-06",
+      "objective": "HEAT.CA",
+      "type": "mcq",
+      "prompt": "How long must new workers be closely watched in the heat?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "One hour"
+        },
+        {
+          "id": "b",
+          "text": "One year"
+        },
+        {
+          "id": "c",
+          "text": "Their first 14 days",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Not at all"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "14 days. [3395(g)]",
+        "incorrect": "14 days. [3395(g)]"
+      }
+    },
+    {
+      "id": "heat-ca-07",
+      "objective": "HEAT.CA",
+      "type": "mcq",
+      "prompt": "Indoors, what must happen when it reaches 87°F?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Measure the heat, keep records and use controls",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Nothing"
+        },
+        {
+          "id": "c",
+          "text": "Close the windows"
+        },
+        {
+          "id": "d",
+          "text": "Turn off the fans"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "At 87°F the employer measures, records and controls. [3396(e)]",
+        "incorrect": "At 87°F the employer measures, records and controls. [3396(e)]"
+      }
+    },
+    {
+      "id": "heat-ca-08",
+      "objective": "HEAT.CA",
+      "type": "mcq",
+      "prompt": "You report missing shade. Can your California employer punish you?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes"
+        },
+        {
+          "id": "b",
+          "text": "No, it's illegal",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Only if you're new"
+        },
+        {
+          "id": "d",
+          "text": "Only on weekends"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Retaliation for reporting a hazard is illegal. [Labor Code 6310]",
+        "incorrect": "Retaliation for reporting a hazard is illegal. [Labor Code 6310]"
+      }
+    }
+  ]
+}

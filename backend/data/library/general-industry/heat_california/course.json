@@ -1,0 +1,566 @@
+{
+  "format": 1,
+  "pack": "heat",
+  "version": "0.1.0",
+  "category": "general-industry",
+  "assetPrefix": "heat-ca-",
+  "title": "Heat Illness Prevention: California",
+  "description": "California add-on to Heat Illness Prevention: Beat the Heat, taught by Coach Ray: Cal/OSHA's outdoor (3395) and indoor (3396) heat rules, water, shade, cool-down rest, high-heat procedures, the 14-day watch for new workers, and your rights.",
+  "summary": "In California, outdoor work gets water, shade over 80°F and cool-down rest on demand; indoor work is measured and controlled from 87°F; new workers are watched for 14 days.",
+  "tags": ["heat", "heat-illness", "california", "cal-osha", "state-plan"],
+  "cover": "cover",
+  "voice": {
+    "provider": "elevenlabs",
+    "id": "1S5D8qkOhodSWhgvRavU",
+    "name": "Coach Ray (Nick - Warm, Smooth & Powerful)",
+    "model": "eleven_v4"
+  },
+  "review": {
+    "status": "draft",
+    "reviewer": "",
+    "credential": "",
+    "reviewedOn": "",
+    "notes": "Drafted by Claude for Jay's technical review (OSHA #501 trainer)."
+  },
+  "pictures": {
+    "cover": {
+      "file": "cover.jpg"
+    },
+    "ca_outdoor": {
+      "file": "ca_outdoor.jpg"
+    },
+    "shade_rest": {
+      "file": "shade_rest.jpg"
+    },
+    "huddle": {
+      "file": "huddle.jpg"
+    },
+    "kitchen": {
+      "file": "kitchen.jpg"
+    },
+    "speak_up": {
+      "file": "speak_up.jpg"
+    }
+  },
+  "videos": {},
+  "decks": {
+    "ca": [
+      {
+        "id": "ca_1",
+        "title": "California's two heat rules",
+        "layout": "media_right",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "ca_1-p",
+            "assetRef": "picture:ca_outdoor",
+            "alt": "A California construction crew working on a sunny site with a shade canopy and water cooler nearby."
+          },
+          {
+            "type": "bullets",
+            "id": "ca_1-b",
+            "items": [
+              "3395: outdoor work.",
+              "3396: indoor work.",
+              "Written plan, in your language, on site.",
+              "Training for workers and supervisors."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "ca_1-c",
+            "tone": "rule",
+            "text": "8 CCR 3395 and 3396."
+          }
+        ],
+        "narration": {
+          "script": "California has two heat rules. Section 3395 covers outdoor work, and section 3396 covers indoor work. Both need a written heat illness prevention plan in a language workers understand, kept at the worksite. Both need training before you work in the heat, for workers and for the supervisors who oversee them.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "notes": "Trainer: 3395 revisions were published for comment Aug 14, 2026. Check whether they've been adopted and update this lesson."
+      },
+      {
+        "id": "ca_2",
+        "title": "Outdoors: water, shade, rest",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "ca_2-p",
+            "assetRef": "picture:shade_rest",
+            "alt": "An outdoor crew resting under a pop-up shade canopy with water bottles."
+          },
+          {
+            "type": "bullets",
+            "id": "ca_2-b",
+            "items": [
+              "Free, cool water: 1 quart per hour each.",
+              "Over 80°F: shade up for everyone on break.",
+              "Cool-down rest when you need it, 5+ minutes."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "ca_2-c",
+            "tone": "rule",
+            "text": "8 CCR 3395(c), (d)."
+          }
+        ],
+        "narration": {
+          "script": "Outdoors, your employer must provide fresh, cool drinking water, free and close by, enough for at least a quart per worker per hour for the whole shift. When it's over eighty degrees, shade must be up and big enough for everyone on break. And you can take a cool-down rest in the shade whenever you need one, at least five minutes, before you feel sick.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "ca_3",
+        "title": "Outdoors: high heat and new workers",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "ca_3-p",
+            "assetRef": "picture:huddle",
+            "alt": "A supervisor holding a short morning huddle with a crew next to a water cooler in the shade."
+          },
+          {
+            "type": "bullets",
+            "id": "ca_3-b",
+            "items": [
+              "95°F+: high-heat procedures.",
+              "Close watching, reminders, pre-shift meetings.",
+              "Heat wave: everyone watched.",
+              "New to high heat: watched 14 days."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "ca_3-c",
+            "tone": "rule",
+            "text": "8 CCR 3395(e), (g)."
+          }
+        ],
+        "narration": {
+          "script": "At ninety-five degrees or more, high-heat procedures kick in for many industries: a way to reach a supervisor, watching workers closely, reminders to drink, and short pre-shift meetings. During a heat wave, everyone is closely watched. And a worker newly assigned to a high-heat area is closely watched by a supervisor or designee for their first fourteen days.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "ca_4",
+        "title": "Indoors: 82 and 87 degrees",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "ca_4-p",
+            "assetRef": "picture:kitchen",
+            "alt": "A busy commercial kitchen line with flames on the range and steam from pots, cooks in aprons."
+          },
+          {
+            "type": "bullets",
+            "id": "ca_4-b",
+            "items": [
+              "82°F: water, cool-down area, rest.",
+              "87°F (or 82°F with hot gear or hot equipment): measure and control.",
+              "Records of the measurements."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "ca_4-c",
+            "tone": "rule",
+            "text": "8 CCR 3396(a), (d), (e)."
+          }
+        ],
+        "narration": {
+          "script": "Indoors, section 3396 starts at eighty-two degrees: water, cool-down areas kept under eighty-two, rest when you need it, and watching new workers. At eighty-seven degrees, or eighty-two if you wear clothing that traps heat or work near hot equipment, your employer must measure the heat, keep records, and use controls like cooling and schedule changes to bring it down.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "ca_5",
+        "title": "Your rights in California",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "ca_5-p",
+            "assetRef": "picture:speak_up",
+            "alt": "A worker pointing out an empty water cooler to his supervisor."
+          },
+          {
+            "type": "bullets",
+            "id": "ca_5-b",
+            "items": [
+              "Heat plan works inside the IIPP.",
+              "Water, shade and rest are your right.",
+              "Illegal to punish you for reporting."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "ca_5-c",
+            "tone": "rule",
+            "text": "8 CCR 3203; Labor Code 6310."
+          }
+        ],
+        "narration": {
+          "script": "Every California employer also has an Injury and Illness Prevention Program, and the heat plan works inside it. You have the right to water, shade and cool-down breaks, and to report heat hazards. California law makes it illegal to punish you for that. If it happens, you can file a complaint with the Labor Commissioner.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      }
+    ]
+  },
+  "games": {
+    "cacalls": {
+      "title": "California heat calls",
+      "config": {
+        "kind": "scenario_cards",
+        "title": "What do you do?",
+        "passMark": 75,
+        "scenarios": [
+          {
+            "id": "shade",
+            "prompt": "It's 88 degrees on the job site and there's no shade up.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Ask your lead to put up shade. Over 80, it's required.",
+                "isCorrect": true,
+                "feedback": "Right. Above 80°F outdoors, shade must be up. [8 CCR 3395(d)]"
+              },
+              {
+                "id": "b",
+                "text": "Rest in your truck with the engine off.",
+                "isCorrect": false,
+                "feedback": "A parked vehicle in the sun isn't shade. Ask for real shade."
+              },
+              {
+                "id": "c",
+                "text": "Skip breaks until it cools off.",
+                "isCorrect": false,
+                "feedback": "Breaks matter more in the heat. Ask for shade."
+              }
+            ]
+          },
+          {
+            "id": "rest",
+            "prompt": "You feel a little off and want a cool-down rest, but the lead says breaks are at noon.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Wait until noon.",
+                "isCorrect": false,
+                "feedback": "You may take a preventive cool-down rest when you need it."
+              },
+              {
+                "id": "b",
+                "text": "Take a cool-down rest in the shade now and tell your lead.",
+                "isCorrect": true,
+                "feedback": "Right. Cool-down rests are allowed when you need them, at least 5 minutes."
+              }
+            ]
+          },
+          {
+            "id": "indoor",
+            "prompt": "The dish room is 89 degrees. Nobody has ever measured it.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Tell your supervisor. At 87°F indoors, the heat must be measured and controlled.",
+                "isCorrect": true,
+                "feedback": "Right. [8 CCR 3396(e)]"
+              },
+              {
+                "id": "b",
+                "text": "Nothing. Indoor rules don't apply to kitchens.",
+                "isCorrect": false,
+                "feedback": "3396 covers indoor workplaces, kitchens included."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "quiz": {
+    "title": "California check",
+    "passThreshold": 80,
+    "questions": [
+      {
+        "id": "q01",
+        "type": "mcq",
+        "prompt": "Which California rule covers outdoor heat?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "8 CCR 3396"
+          },
+          {
+            "id": "b",
+            "text": "Prop 65"
+          },
+          {
+            "id": "c",
+            "text": "None"
+          },
+          {
+            "id": "d",
+            "text": "8 CCR 3395",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "3395 is outdoor; 3396 is indoor.",
+          "incorrect": "3395 is outdoor; 3396 is indoor."
+        }
+      },
+      {
+        "id": "q02",
+        "type": "mcq",
+        "prompt": "How much drinking water must be available outdoors in California?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "One bottle a shift"
+          },
+          {
+            "id": "b",
+            "text": "Only at lunch"
+          },
+          {
+            "id": "c",
+            "text": "Whatever workers bring"
+          },
+          {
+            "id": "d",
+            "text": "At least a quart per worker per hour",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Enough for a quart per worker per hour, free and close by. [3395(c)]",
+          "incorrect": "Enough for a quart per worker per hour, free and close by. [3395(c)]"
+        }
+      },
+      {
+        "id": "q03",
+        "type": "mcq",
+        "prompt": "Outdoors in California, shade must be up when the temperature is above:",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "100°F"
+          },
+          {
+            "id": "b",
+            "text": "110°F"
+          },
+          {
+            "id": "c",
+            "text": "80°F",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "70°F"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Over 80°F, shade must be up. [3395(d)]",
+          "incorrect": "Over 80°F, shade must be up. [3395(d)]"
+        }
+      },
+      {
+        "id": "q04",
+        "type": "mcq",
+        "prompt": "How long is a cool-down rest at least?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "5 minutes",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "1 minute"
+          },
+          {
+            "id": "c",
+            "text": "30 seconds"
+          },
+          {
+            "id": "d",
+            "text": "There's no rest"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "At least 5 minutes, and you can take it when you need it.",
+          "incorrect": "At least 5 minutes, and you can take it when you need it."
+        }
+      },
+      {
+        "id": "q05",
+        "type": "mcq",
+        "prompt": "At what temperature do outdoor high-heat procedures start?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "75°F"
+          },
+          {
+            "id": "b",
+            "text": "110°F"
+          },
+          {
+            "id": "c",
+            "text": "Never"
+          },
+          {
+            "id": "d",
+            "text": "95°F",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "High-heat procedures start at 95°F. [3395(e)]",
+          "incorrect": "High-heat procedures start at 95°F. [3395(e)]"
+        }
+      },
+      {
+        "id": "q06",
+        "type": "mcq",
+        "prompt": "How long must new workers be closely watched in the heat?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "One hour"
+          },
+          {
+            "id": "b",
+            "text": "Their first 14 days",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "One year"
+          },
+          {
+            "id": "d",
+            "text": "Not at all"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "14 days. [3395(g)]",
+          "incorrect": "14 days. [3395(g)]"
+        }
+      },
+      {
+        "id": "q07",
+        "type": "mcq",
+        "prompt": "Indoors, what must happen when it reaches 87°F?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing"
+          },
+          {
+            "id": "b",
+            "text": "Close the windows"
+          },
+          {
+            "id": "c",
+            "text": "Measure the heat, keep records and use controls",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Turn off the fans"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "At 87°F the employer measures, records and controls. [3396(e)]",
+          "incorrect": "At 87°F the employer measures, records and controls. [3396(e)]"
+        }
+      },
+      {
+        "id": "q08",
+        "type": "mcq",
+        "prompt": "You report missing shade. Can your California employer punish you?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "No, it's illegal",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Yes"
+          },
+          {
+            "id": "c",
+            "text": "Only if you're new"
+          },
+          {
+            "id": "d",
+            "text": "Only on weekends"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Retaliation for reporting a hazard is illegal. [Labor Code 6310]",
+          "incorrect": "Retaliation for reporting a hazard is illegal. [Labor Code 6310]"
+        }
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "California · Cal/OSHA heat rules",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "California's heat rules",
+          "deck": "ca",
+          "minutes": 6,
+          "tags": ["HEAT.CA", "8 CCR 3395", "8 CCR 3396"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "California heat calls",
+          "game": "cacalls",
+          "minutes": 3,
+          "tags": ["HEAT.CA"],
+          "xp": 25
+        },
+        {
+          "type": "quiz",
+          "title": "California check",
+          "minutes": 3,
+          "tags": ["HEAT.CA"],
+          "xp": 50
+        }
+      ]
+    }
+  ]
+}

@@ -40,6 +40,10 @@ Each field holds up to 200 characters. Extra spaces and line breaks are tidied u
 | Where the written HazCom program is kept | HazCom: Your Right to Know                   | Blue binder in the EHS office                         |
 | Spill kit locations                      | L12 HazMat and dust                          | Yellow cabinets by docks 2 and 6                      |
 | Confined space rescue call               | L13 Confined spaces                          | Radio channel 1, then ext. 5911                       |
+| Drinking water locations                 | Heat Illness Prevention                      | Water coolers at docks 1 and 4                        |
+| Cool-down / rest area                    | Heat Illness Prevention                      | Air-conditioned break room by door 3                  |
+| Heat plan coordinator                    | Heat Illness Prevention (and Nevada add-on)  | Luis Ortega, shift lead, radio channel 2              |
+| Where the written heat plan is kept      | Heat Illness Prevention (and Nevada add-on)  | Safety board in the break room                        |
 
 ## Check it worked
 
@@ -55,7 +59,8 @@ offline use may keep the old wording until they are opened online again.
 Write a placeholder as `{{site.<field>}}` in any slide text, for example
 `At your site: meet at {{site.assembly_point}}.` The field names are:
 `report_method`, `safety_contact`, `emergency_number`, `assembly_point`,
-`sds_location`, `hazcom_program_location`, `spill_kit`, `rescue_number`. An unknown name shows as blank, and a
+`sds_location`, `hazcom_program_location`, `spill_kit`, `rescue_number`, `water_locations`,
+`cooldown_area`, `heat_designee`, `heat_plan_location`. An unknown name shows as blank, and a
 test (`backend/tests/test_site_profile.py`) fails if a Forge Manufacturing lesson
 uses one.
 

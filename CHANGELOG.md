@@ -29,6 +29,12 @@ written after the fact from the git history.
 
 ### Added
 
+- Heat Illness Prevention course set (any industry, Coach Ray): "Beat the Heat"
+  (9 short lessons, 9 games, a 12-question final and a 40-item bank) plus
+  Nevada (R131-24) and California (sections 3395/3396) add-ons, a new Heat
+  folder on the learner Courses page, and four site-profile fields (water
+  locations, cool-down area, heat plan coordinator, where the heat plan is
+  kept). Seed with `seed_forge_manufacturing --source` for each folder. (#PR)
 - Announcements with push: company admins message their people (admin app,
   Announcements) and Soteria Forge messages every company or chosen ones
   (console). The iPhone/iPad app gets a Messages tab with an unread badge, a
