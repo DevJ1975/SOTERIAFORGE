@@ -67,6 +67,7 @@ INSTALLED_APPS = [
     "apps.crm",
     "apps.mailer",
     "apps.support",
+    "apps.suggestions",
     "apps.errorlog",
     # Before oauth2_provider so its templates (consent page) override the toolkit's.
     "apps.mcp",
@@ -400,6 +401,10 @@ SUPPORT_NOTIFY_EMAILS = [
 # Also email each tenant's own admins about their tenant's tickets (they can always
 # see and answer them in the admin app).
 SUPPORT_NOTIFY_TENANT_ADMINS = env_bool("FORGE_SUPPORT_NOTIFY_TENANT_ADMINS")
+
+# Ideas board (apps/suggestions): email a company's admins about every new Safety idea
+# (other categories wait on the board). On by default; "false" turns it off.
+SUGGESTIONS_SAFETY_EMAIL_ADMINS = env_bool("FORGE_SUGGESTIONS_SAFETY_EMAIL_ADMINS", True)
 
 # --- Error log (apps/errorlog) -----------------------------------------------------
 # Server errors and app crashes, kept per tenant; purge_expired deletes older entries.

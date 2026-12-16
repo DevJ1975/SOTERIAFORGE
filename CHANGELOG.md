@@ -43,6 +43,15 @@ written after the fact from the git history.
   sort, dust and nitrogen-room photo hunts, Glove Chooser (read SDS section 8),
   Senses check, and a scenario-based final with an eyewash-steps ordering
   question. Content only, no code changes.
+- Ideas board for learners (Ideas in the learner menu): post ideas about safety
+  at your site, training, the workplace or the app, vote, comment, and follow
+  the status (New, Under review, Planned, Done, Not now). Anonymous posts hide
+  the name from everyone, admins included. Safety ideas remind people that a
+  hazard right now goes to a supervisor, not the board. Admins answer, set the
+  status, join duplicates and hide posts under Ideas board; the console sees
+  app feedback from every company. A named idea marked Done earns 100 XP.
+  Step-by-step guide with screenshots (EN/ES) at /ideas/guide and
+  `docs/ideas-board.md`. (#PRNUM)
 
 ### Changed
 

@@ -27,6 +27,11 @@
           },
           {
             "glob": "**/*",
+            "input": "libs/tenant/src/assets/ideas-guide",
+            "output": "assets/ideas-guide"
+          },
+          {
+            "glob": "**/*",
             "input": "libs/tenant/src/assets/wiki/console",
             "output": "assets/wiki/console"
           },

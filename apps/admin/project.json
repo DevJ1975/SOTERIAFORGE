@@ -27,6 +27,11 @@
           },
           {
             "glob": "**/*",
+            "input": "libs/tenant/src/assets/ideas-guide",
+            "output": "assets/ideas-guide"
+          },
+          {
+            "glob": "**/*",
             "input": "libs/tenant/src/assets/wiki/admin",
             "output": "assets/wiki/admin"
           },

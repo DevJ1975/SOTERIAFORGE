@@ -156,6 +156,40 @@ export const appRoutes: Routes = [
       import('./pages/support/support-lib.pages').then((m) => m.SupportThreadComponent),
   },
   {
+    // The Ideas board (apps/suggestions): everyone's ideas at the company, post one,
+    // the how-to guide, and one idea. `id` binds to the detail page's input.
+    path: 'ideas',
+    canActivate: [authGuard, tenantGuard],
+    data: { crumbs: crumb('Ideas') },
+    loadComponent: () => import('./pages/ideas/ideas.pages').then((m) => m.IdeasBoardComponent),
+  },
+  {
+    path: 'ideas/new',
+    canActivate: [authGuard, tenantGuard],
+    data: { crumbs: [{ label: 'Ideas', link: '/ideas' }, { label: 'Post an idea' }] },
+    loadComponent: () => import('./pages/ideas/ideas.pages').then((m) => m.IdeaNewComponent),
+  },
+  {
+    path: 'ideas/guide',
+    canActivate: [authGuard, tenantGuard],
+    data: {
+      crumbs: [{ label: 'Ideas', link: '/ideas' }, { label: 'How it works' }],
+      topic: 'ideas',
+      audience: 'learner',
+      backLink: '/ideas',
+      backLabel: 'Ideas',
+      assetBase: 'assets/ideas-guide',
+    },
+    loadComponent: () =>
+      import('./pages/support/support-lib.pages').then((m) => m.SupportGuideComponent),
+  },
+  {
+    path: 'ideas/:id',
+    canActivate: [authGuard, tenantGuard],
+    data: { crumbs: [{ label: 'Ideas', link: '/ideas' }, { label: 'Idea' }] },
+    loadComponent: () => import('./pages/ideas/ideas.pages').then((m) => m.IdeaDetailComponent),
+  },
+  {
     path: 'analytics',
     canActivate: [authGuard, tenantGuard],
     data: {
