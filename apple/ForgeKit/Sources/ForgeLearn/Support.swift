@@ -112,4 +112,60 @@ extension LearnAPI {
         ))
         return result.ticket
     }
+
+    /// Report a problem from a lesson (`POST support/problems`, the web's flag button).
+    ///
+    /// Files a "Problem on a page" ticket that already says where the learner was. The
+    /// app sends the lesson id (the server finds the course, its content version and the
+    /// learner's latest sim run itself) and its own version; support gets an email at
+    /// once with a link to the same lesson on the web.
+    public func reportProblem(
+        reason: String,
+        note: String,
+        blocking: Bool,
+        context: ProblemContext,
+        device: String? = nil
+    ) async throws -> SupportTicket {
+        struct Body: Encodable {
+            let reason: String
+            let note: String
+            let blocking: Bool
+            let context: ProblemContext
+        }
+        var endpoint = try Endpoint.post(
+            "support/problems",
+            Body(reason: reason, note: note, blocking: blocking, context: context)
+        )
+        if let device { endpoint.headers["User-Agent"] = device }
+        return try await client.send(endpoint)
+    }
+}
+
+/// Where the learner was when they reported a problem. Only these keys are kept by the
+/// server (apps/support/problems.py); nil ones are left out of the JSON.
+public struct ProblemContext: Encodable, Sendable, Equatable {
+    public var app = "ios"
+    public var courseId: String?
+    public var lessonId: String?
+    public var pageTitle: String?
+    public var slide: Int?
+    public var slideCount: Int?
+    public var appVersion: String?
+    public var screen: String?
+    public var lang: String?
+
+    public init(
+        courseId: String? = nil, lessonId: String? = nil, pageTitle: String? = nil,
+        slide: Int? = nil, slideCount: Int? = nil, appVersion: String? = nil,
+        screen: String? = nil, lang: String? = nil
+    ) {
+        self.courseId = courseId
+        self.lessonId = lessonId
+        self.pageTitle = pageTitle
+        self.slide = slide
+        self.slideCount = slideCount
+        self.appVersion = appVersion
+        self.screen = screen
+        self.lang = lang
+    }
 }

@@ -577,6 +577,55 @@ def support_update(
     )
 
 
+def problem_report(
+    name: str,
+    number: str,
+    subject: str,
+    *,
+    who: str,
+    reason: str,
+    note: str,
+    details: list[str],
+    spot: str,
+    link: str,
+    urgent: bool = False,
+    lang: str = "en",
+) -> Content:
+    """Someone tapped Report a problem. The where-lines (`details`) come from the page
+    and are left in English: they're course titles, ids and versions for support staff.
+    The button opens the ticket; the spot link is in the list so it's one tap away too."""
+    lang = _lang(lang)
+    lead = _t(
+        lang,
+        f"{who} reported a problem: {reason}.",
+        f"{who} reportó un problema: {reason}.",
+    )
+    if urgent:
+        lead += _t(lang, " It stops their work.", " Le impide trabajar.")
+    items = list(details)
+    if note:
+        items.insert(0, _t(lang, f'They wrote: "{note}"', f'Escribió: "{note}"'))
+    if spot:
+        items.append(_t(lang, f"Go to the spot: {spot}", f"Ir al lugar: {spot}"))
+    return Content(
+        subject=f"[{number}] {subject}",
+        heading=_t(lang, f"Problem reported · {number}", f"Problema reportado · {number}"),
+        greeting_name=name,
+        paragraphs=(lead,),
+        items=tuple(items),
+        action=Action(_t(lang, "Open the report", "Abrir el reporte"), link),
+        fine_print=(
+            _t(
+                lang,
+                "Answer on the ticket in Soteria Forge so the learner sees it.",
+                "Responda en el ticket de Soteria Forge para que el alumno lo vea.",
+            ),
+        ),
+        preheader=lead[:120],
+        lang=lang,
+    )
+
+
 def idea_update(
     name: str, number: int, title: str, lead: str, details: str, link: str, *, lang: str = "en"
 ) -> Content:

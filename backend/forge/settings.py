@@ -238,6 +238,10 @@ SPECTACULAR_SETTINGS = {
         # original CategoryEnum name so the published schema does not change.
         "IdeaCategoryEnum": "apps.suggestions.models.Category",
         "CategoryEnum": "apps.support.models.Category",
+        # Report a problem reasons get their own name, and the coach review queue keeps
+        # its ReasonEnum name (two "reason" fields would otherwise rename it).
+        "ReasonEnum": ["thumbs_down", "abstained", "blocked"],
+        "ProblemReasonEnum": "apps.support.models.ProblemReason",
         "AssignableRoleEnum": "apps.accounts.models.ASSIGNABLE_ROLES",
         "BadgeKindEnum": "apps.gamification.models.Badge.Kind",
         "CoachReviewStatusEnum": "apps.coach.models.Exchange.ReviewStatus",
@@ -275,11 +279,17 @@ CORS_ALLOWED_ORIGINS = env_list("CORS_EXTRA_ORIGINS")
 # Bearer token + the host-resolved tenant (apps/accounts/authentication.py), and the
 # client marker the refresh endpoint requires alongside its cookie.
 # `x-experience-api-version` is sent by cmi5 Assignable Units (apps/standards/cmi5.py).
+# `idempotency-key` rides on a graded quiz submission (POST /api/lessons/<id>/attempts) so
+# a resend after a dropped connection doesn't spend a second attempt. The web apps call
+# api.<domain> from another origin, so any custom header the browser sends has to be
+# listed here or the preflight fails and the request never leaves the browser. Leaving
+# it out (2026-12-10 to 12-16) meant "Submit quiz" on every final exam failed on the web.
 CORS_ALLOW_HEADERS = (
     *default_headers,
     "x-forge-tenant",
     "x-forge-client",
     "x-experience-api-version",
+    "idempotency-key",
 )
 # The refresh token travels in an HttpOnly cookie on /api/auth/.
 CORS_ALLOW_CREDENTIALS = True

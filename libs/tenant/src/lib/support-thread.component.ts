@@ -76,6 +76,37 @@ const STAFF_STATUSES: { value: TicketStatus; label: string }[] = [
           } @else {
             <p class="sthread__help">{{ statusHelp() }}</p>
           }
+          <!-- A Report a problem ticket: where it came from. Staff get every captured
+               fact and a link straight back to that page and slide. -->
+          @if (t.ticket.report; as rep) {
+            <div class="sthread__report" data-testid="problem-report">
+              <p>
+                <strong>{{ rep.reasonLabel }}</strong>
+                @if (rep.where.length) {
+                  · {{ rep.where.join(' · ') }}
+                }
+              </p>
+              @if (t.asStaff) {
+                @if (rep.details?.length) {
+                  <ul>
+                    @for (line of rep.details; track $index) {
+                      <li>{{ line }}</li>
+                    }
+                  </ul>
+                }
+                @if (rep.spotUrl) {
+                  <a
+                    class="sf-btn sf-btn--secondary"
+                    [href]="rep.spotUrl"
+                    target="_blank"
+                    rel="noopener"
+                    data-testid="go-to-spot"
+                    >Go to the spot</a
+                  >
+                }
+              }
+            </div>
+          }
         </header>
 
         <ol class="sthread__msgs" aria-label="Conversation">

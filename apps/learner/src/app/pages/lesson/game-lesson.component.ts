@@ -33,6 +33,13 @@ const ASSET_REF = /^asset:([0-9a-f-]{36})$/i;
   imports: [GamePlayerComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
+    <!-- data-report-*: which game this is, for the Report a problem button. -->
+    <span
+      hidden
+      data-report-ctx
+      [attr.data-report-game-id]="gameId()"
+      [attr.data-report-game-title]="gameTitle()"
+    ></span>
     @if (config(); as c) {
       @for (run of [round()]; track run) {
         <assurance-game-player
@@ -94,6 +101,8 @@ export class GameLessonComponent {
   /** The lesson's `assetRef`: the id of its game. */
   readonly gameId = input.required<string>();
   readonly completed = output<ApiCompletion>();
+  /** The game's name, sent with a problem report so support knows which activity. */
+  protected readonly gameTitle = signal<string | null>(null);
 
   private readonly api = inject(LearningApi);
 
@@ -145,6 +154,7 @@ export class GameLessonComponent {
     try {
       const game = await this.api.game(gameId);
       if (gameId !== this.gameId()) return;
+      this.gameTitle.set(game.title);
       const config = game.config as unknown as CardGameConfig;
       if (!config || typeof config.kind !== 'string') {
         this.error.set('This activity is not set up yet.');

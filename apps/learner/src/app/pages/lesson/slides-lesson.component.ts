@@ -47,6 +47,7 @@ import { ImmersiveLessonComponent } from './immersive/immersive-lesson.component
         [questionLabel]="questionLabel"
         [answers]="answers()"
         [grader]="grader"
+        [startAt]="startAt()"
         finishLabel="I've finished the slides"
         (finished)="finished.emit()"
       />
@@ -61,6 +62,8 @@ export class SlidesLessonComponent {
   readonly lessonId = input.required<string>();
   /** Lesson quiz questions, so a question slide can name its question. */
   readonly questions = input<{ id: string; prompt: string }[]>([]);
+  /** Slide to open on (0-based), e.g. from `?slide=` on a problem report's link. */
+  readonly startAt = input(0);
   readonly finished = output<void>();
 
   private readonly builder = inject(BuilderApi);
