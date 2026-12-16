@@ -11,6 +11,9 @@ public enum AppLink: Equatable, Sendable {
     case join(URL)
     /// `forgeimmersive://training` or `...training?course=<id>`
     case training(course: String?)
+    /// `forgeimmersive://messages` or `...messages?id=<announcement>`: an announcement
+    /// from the company or from Soteria Forge.
+    case messages(id: String?)
 
     public static let scheme = "forgeimmersive"
 
@@ -22,6 +25,10 @@ public enum AppLink: Equatable, Sendable {
             let course = URLComponents(url: url, resolvingAgainstBaseURL: false)?
                 .queryItems?.first { $0.name == "course" }?.value
             self = .training(course: course)
+        case "messages":
+            let id = URLComponents(url: url, resolvingAgainstBaseURL: false)?
+                .queryItems?.first { $0.name == "id" }?.value
+            self = .messages(id: id)
         default: return nil
         }
     }

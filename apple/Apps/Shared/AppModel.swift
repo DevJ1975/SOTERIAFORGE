@@ -34,6 +34,10 @@ final class AppModel {
                 // A different person (even in the same organization, on a shared iPad)
                 // gets their own outbox, so their answers only ever go out as them.
                 if me.member.uid != oldValue.memberId || me.tenant?.id != oldValue.tenantId {
+                    // Never show one person's messages (or unread count) to the next.
+                    messages = []
+                    unreadMessages = 0
+                    Task { await loadMessages() }
                     library = OfflineLibrary(tenant: me.tenant?.id ?? "none", member: me.member.uid)
                     // Anything this person left queued last time (signed out offline on a
                     // shared iPad) goes out now, under their own session.
@@ -50,6 +54,8 @@ final class AppModel {
             } else if case .signedOut = state {
                 theme = .forge
                 library = OfflineLibrary(tenant: "none")
+                messages = []
+                unreadMessages = 0
             }
         }
     }
@@ -73,6 +79,14 @@ final class AppModel {
     private(set) var pushToken: String?
     /// A notification tapped or a link opened, for the screens to act on.
     var openedLink: AppLink?
+    /// Announcements for the signed-in person (company and Soteria Forge), newest first.
+    private(set) var messages: [Announcement] = []
+    /// How many of `messages` this person hasn't opened on this device: the Messages badge.
+    private(set) var unreadMessages = 0
+    /// What the server says about this build: nothing, "update available" or "update required".
+    private(set) var update: AppUpdateStatus = .current
+    private(set) var updateInfo: AppVersionInfo?
+
     /// The live class this device is following (iPhone/iPad), if any.
     var liveSession: LiveSession?
 
@@ -111,6 +125,33 @@ final class AppModel {
 
     /// The learner endpoints (My training, lessons on your own).
     var learn: LearnAPI { LearnAPI(client: auth.api) }
+
+    /// Fetch Messages. Quiet on failure (offline): the last list stays on screen.
+    func loadMessages() async {
+        guard let member = me?.member.uid else { return }
+        guard let list = try? await learn.announcements() else { return }
+        // Signed out (or someone else signed in) while we waited: drop the answer.
+        guard me?.member.uid == member else { return }
+        messages = list
+        unreadMessages = ReadMessages(member: member).unread(in: list)
+    }
+
+    /// Opening Messages reads them all; the badge goes away.
+    func markMessagesRead() {
+        guard let member = me?.member.uid else { return }
+        ReadMessages(member: member).markRead(messages.map(\.id), inbox: messages)
+        unreadMessages = 0
+    }
+
+    /// Ask the server whether this build is out of date. Runs on launch and when the app
+    /// comes back to the front, before sign-in too: a build that's too old may not be
+    /// able to sign in, and this is how it finds out why.
+    func checkForUpdate() async {
+        let installed = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0"
+        guard let info = try? await learn.appVersion() else { return }
+        updateInfo = info
+        update = info.status(installed: installed)
+    }
 
     /// Send answers and completions saved while offline. Quiet: they stay queued on failure.
     func syncOutbox() async {

@@ -29,6 +29,13 @@ written after the fact from the git history.
 
 ### Added
 
+- Announcements with push: company admins message their people (admin app,
+  Announcements) and Soteria Forge messages every company or chosen ones
+  (console). The iPhone/iPad app gets a Messages tab with an unread badge, a
+  "new message" card on Home, and opens the message from a tapped
+  notification. The app also checks `GET /api/app/ios` for an "update
+  available" card or a required update (`FORGE_IOS_*` settings), and the VPS
+  now retries unsent pushes every minute. (#143)
 - Forge iPad app: sidebar layout on iPad (tab bar on iPhone, Command-1 to 4 to
   switch), a Home screen with the course to resume, streak, level and due
   training, an Account screen, and every sign-in path: Face ID / Touch ID
