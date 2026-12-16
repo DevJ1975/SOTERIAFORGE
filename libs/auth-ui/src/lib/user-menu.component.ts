@@ -11,6 +11,15 @@ import { ButtonModule } from 'primeng/button';
 import { TranslocoModule } from '@jsverse/transloco';
 import { AuthService } from '@assurance/auth';
 
+/** Role codes the server can put in a token; each has a label in auth.roles. */
+const KNOWN_ROLES = new Set([
+  'superadmin',
+  'tenant_admin',
+  'instructor',
+  'learner',
+  'b2c_customer',
+]);
+
 /**
  * Header sign-out control. Shows the signed-in principal (email + role) and a
  * Sign out button that calls `AuthService.signOutUser()` (which also purges
@@ -47,7 +56,7 @@ import { AuthService } from '@assurance/auth';
         <div class="user-menu user-menu__inline">
           <span class="user-menu__id">
             <span class="user-menu__email">{{ p.email }}</span>
-            <span class="user-menu__role">{{ p.claims.role }}</span>
+            <span class="user-menu__role">{{ roleLabelKey(p.claims.role) | transloco }}</span>
           </span>
           <a class="user-menu__link" routerLink="/security">{{ 'auth.security' | transloco }}</a>
           <p-button
@@ -81,7 +90,7 @@ import { AuthService } from '@assurance/auth';
         <div class="user-menu__pop">
           <p class="user-menu__pop-id">
             <span class="user-menu__email">{{ p.email }}</span>
-            <span class="user-menu__role">{{ p.claims.role }}</span>
+            <span class="user-menu__role">{{ roleLabelKey(p.claims.role) | transloco }}</span>
           </p>
           <a class="user-menu__pop-item" routerLink="/security" (click)="more.open = false">{{
             'auth.security' | transloco
@@ -246,7 +255,6 @@ import { AuthService } from '@assurance/auth';
       .user-menu__role {
         font-size: 0.75rem;
         opacity: 0.8;
-        text-transform: capitalize;
       }
     `,
   ],
@@ -266,6 +274,16 @@ export class UserMenuComponent {
   readonly variant = input<'full' | 'compact'>('full');
 
   protected readonly busy = signal(false);
+
+  /**
+   * The role comes from the token as a code ("tenant_admin"), which used to be shown
+   * as-is and read "Tenant_admin". Each app's i18n file has a plain label for every
+   * role under auth.roles; an unknown code falls back to the generic member label so
+   * a new role on the server never shows up as a raw key.
+   */
+  protected roleLabelKey(role: string | undefined): string {
+    return role && KNOWN_ROLES.has(role) ? `auth.roles.${role}` : 'auth.roles.learner';
+  }
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   /** Close the narrow-screen Account menu on a tap anywhere else. */

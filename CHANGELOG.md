@@ -128,6 +128,8 @@ written after the fact from the git history.
 
 ### Fixed
 
+- The header and the access review page show plain role names ("Company admin", "Instructor") instead of codes like "Tenant_admin" (#PRA)
+- Browser tests: the e2e check on main is green again (the sign-in button is matched by its exact name now that a passkey button sits beside it; the offline media test opens the Forklift folder; the console test signs in at app.localhost) (#PRA)
 - Forge iPhone/iPad app: answers and completions saved offline are no longer
   lost when someone signs out of a shared iPad without a connection; each
   person's queue is kept separately and sent at their next sign-in. A brief
