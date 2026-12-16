@@ -86,6 +86,13 @@ def _statement(
     extensions = {f"{namespace}/extensions/tenant": str(enrollment.tenant_id)}
     if enrollment.cycle > 1:
         extensions[f"{namespace}/extensions/cycle"] = enrollment.cycle
+    # Which version of the course content this statement is about (docs/course-versioning.md),
+    # so the customer's LRS can tell a completion of 1.2.0 from one of 2.0.0 after a
+    # safety change. A finished pass reports the version it was finished on; a pass in
+    # progress reports the course's current version. Left out for unversioned courses.
+    version = enrollment.completed_version or enrollment.course.content_version
+    if version:
+        extensions[f"{namespace}/extensions/course-version"] = version
     context = {"registration": str(enrollment.pk), "extensions": extensions}
     if parents:
         context["contextActivities"] = {

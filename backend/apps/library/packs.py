@@ -665,9 +665,20 @@ def _upsert(model, report, kind, lookup: dict, values: dict):
 
 
 def import_pack(
-    pack: dict, *, tenant, au_url: str, actor=None, publish=False, dry_run=False
+    pack: dict,
+    *,
+    tenant,
+    au_url: str,
+    actor=None,
+    publish=False,
+    dry_run=False,
+    changelog: list | None = None,
 ) -> ImportReport:
     """Upsert a pack into `tenant` (the library). Call with RLS bypassed or scoped to it.
+
+    `changelog` is the pack's parsed `<pack>.CHANGELOG.md` (versioning.pack_version), put
+    on every course of the pack so the admin app can show what changed. None leaves the
+    courses' changelogs as they are (a pack uploaded in the app has no changelog file).
 
     Courses keep their status unless `publish` is set, which needs an approved review.
     With `dry_run` everything is computed and rolled back, so the report is the diff.
@@ -697,6 +708,8 @@ def import_pack(
                     "tags": course.tags,
                     "content_version": compiled.version,
                 }
+                if changelog is not None:
+                    course_values["changelog"] = changelog
                 if publish:
                     course_values["status"] = PublishStatus.PUBLISHED
                 c = _upsert(

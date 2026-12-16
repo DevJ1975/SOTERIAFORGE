@@ -6,7 +6,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ("learning", "0015_lesson_signoff"),
+        ("learning", "0016_lesson_signoff"),
     ]
 
     operations = [
