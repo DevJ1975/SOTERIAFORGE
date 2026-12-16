@@ -35,3 +35,16 @@ eyewash. A **floor check** is a lesson of type `signoff` for exactly that.
 
 Code: `backend/apps/learning/floor_checks.py`, `apps/admin/src/app/pages/floor-checks.component.ts`,
 `libs/lms-core/src/lib/floor-check-api.ts`. Tests: `backend/tests/test_floor_checks.py`.
+
+## Related: course credits and follow-ups (same PR)
+
+`Course.also_completes` (course.json `alsoCompletes`, a list of course titles): finishing
+the course marks each listed course in the same tenant finished too (the learner is
+enrolled if needed), with its own certificate and a `learning.course.credited` audit entry.
+No lesson XP is paid for the covered course. HazCom: Your Right to Know covers Forge
+Manufacturing Lesson 6.
+
+`Course.follow_ups` (course.json `followUps`, `[{"course": title, "whenState": "CA"}]`):
+finishing the course enrolls the learner in each follow-up, due in 30 days. `whenState`
+limits it to tenants whose site profile "US state of this site" (`site_state`) matches.
+HazCom switches on its California add-on this way.

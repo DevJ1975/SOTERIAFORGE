@@ -16,7 +16,7 @@ from apps.gamification import badges
 from apps.gamification.awards import Award, award_lesson
 from apps.standards import events
 
-from .models import Enrollment, Lesson, LessonProgress
+from .models import Course, Enrollment, Lesson, LessonProgress
 
 
 @dataclass(frozen=True)
@@ -129,6 +129,8 @@ def complete_lesson(
             from . import certificates
 
             certificates.issue(enrollment)
+            credit_other_courses(enrollment, now=now)
+            start_follow_ups(enrollment, now=now)
             events.course_completed_event(enrollment)
             finished = enrollment
             transaction.on_commit(lambda: email_certificate(finished))
@@ -140,6 +142,92 @@ def complete_lesson(
                 enrollment=str(enrollment.pk),
             )
     return Completion(enrollment.progress_pct, enrollment.completed_at is not None, first, award)
+
+
+def credit_other_courses(enrollment: Enrollment, *, now) -> list[Enrollment]:
+    """Finishing a course that covers others (Course.also_completes) completes them too.
+
+    The learner is enrolled in each covered course if they weren't, and that enrollment
+    is marked finished as of now with its own certificate, so the training matrix and
+    reports see it done. No lesson XP is paid (they didn't do those lessons) and nothing
+    already finished is touched. Each credit is audit logged with the course that earned it.
+    """
+    from . import certificates
+
+    titles = [t for t in (enrollment.course.also_completes or []) if isinstance(t, str)]
+    if not titles:
+        return []
+    credited = []
+    covered = Course.objects.filter(tenant_id=enrollment.tenant_id, title__in=titles).exclude(
+        pk=enrollment.course_id
+    )
+    for course in covered:
+        other, _ = Enrollment.objects.get_or_create(
+            course=course,
+            member=enrollment.member,
+            defaults={"tenant_id": enrollment.tenant_id},
+        )
+        other = lock_enrollment(other)
+        if other.completed_at is not None:
+            continue
+        other.progress_pct = 100
+        other.completed_at = now
+        other.last_activity_at = now
+        other.save(update_fields=["progress_pct", "completed_at", "last_activity_at", "updated_at"])
+        other.member = enrollment.member
+        other.course = course
+        certificates.issue(other)
+        record(
+            action="learning.course.credited",
+            actor=enrollment.member,
+            tenant=enrollment.tenant,
+            target=course,
+            enrollment=str(other.pk),
+            credited_by_course=str(enrollment.course_id),
+        )
+        credited.append(other)
+    return credited
+
+
+def start_follow_ups(enrollment: Enrollment, *, now) -> list[Enrollment]:
+    """Enroll the learner in the course's follow-ups (Course.follow_ups) that apply to
+    their site, e.g. HazCom California when the tenant's site profile says CA.
+
+    Only enrolls (due in 30 days if not already in it); never completes anything.
+    """
+    from datetime import timedelta
+
+    wanted = []
+    state = str((enrollment.tenant.site_profile or {}).get("site_state", "")).upper()
+    for item in enrollment.course.follow_ups or []:
+        if not isinstance(item, dict) or not isinstance(item.get("course"), str):
+            continue
+        when = str(item.get("whenState", "")).upper()
+        if when and when != state:
+            continue
+        wanted.append(item["course"])
+    if not wanted:
+        return []
+    started = []
+    for course in Course.objects.filter(tenant_id=enrollment.tenant_id, title__in=wanted).exclude(
+        pk=enrollment.course_id
+    ):
+        follow, created = Enrollment.objects.get_or_create(
+            course=course,
+            member=enrollment.member,
+            defaults={"tenant_id": enrollment.tenant_id, "due_at": now + timedelta(days=30)},
+        )
+        if created:
+            record(
+                action="learning.course.follow_up",
+                actor=enrollment.member,
+                tenant=enrollment.tenant,
+                target=course,
+                enrollment=str(follow.pk),
+                after_course=str(enrollment.course_id),
+            )
+            started.append(follow)
+    return started
 
 
 def touch(enrollment: Enrollment) -> None:

@@ -457,6 +457,12 @@ class Command(BaseCommand):
             course.summary = course_data.get("summary", "")
             course.cover_ref = card
             course.tags = course_data["tags"]
+            # Other courses this one covers (finishing it completes them too); only when
+            # the course file says, so a reseed doesn't undo an admin's own setting.
+            if "alsoCompletes" in course_data:
+                course.also_completes = course_data["alsoCompletes"]
+            if "followUps" in course_data:
+                course.follow_ups = course_data["followUps"]
             if publish:
                 course.status = PublishStatus.PUBLISHED
             course.save()
