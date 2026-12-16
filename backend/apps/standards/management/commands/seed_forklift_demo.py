@@ -59,6 +59,7 @@ from apps.builder.models import Deck, DeckVersion, SlideClip, SlideNarration
 from apps.games import sim
 from apps.games.models import Game
 from apps.games.validation import card_game_errors
+from apps.learning import versioning
 from apps.learning.models import Course, Lesson, Module, PublishStatus
 from apps.library.packs import (
     ImportReport,
@@ -485,6 +486,12 @@ class Command(BaseCommand):
             course.summary = course_data.get("summary", "")
             course.cover_ref = card
             course.tags = course_data["tags"]
+            # The content's version and changelog (course.json "version" + CHANGELOG.md),
+            # so learners' completions record which version they took.
+            try:
+                versioning.stamp(course, root)
+            except versioning.VersionError as err:
+                raise CommandError(f"Version files in {root}: {err}") from err
             if publish:
                 course.status = PublishStatus.PUBLISHED
             course.save()
@@ -603,6 +610,7 @@ class Command(BaseCommand):
             f"'{course.title}' for {tenant}: {counts['lessons']} lessons, "
             f"{counts['slides']} slides, {len(pictures)} pictures, {len(clips)} narration "
             f"clips, {len(videos)} videos ({course.status})"
+            + (f", version {course.content_version}" if course.content_version else "")
         )
         if counts["arcade"]:
             self.stdout.write(

@@ -35,6 +35,14 @@ written after the fact from the git history.
   slides, 21 games, a 40-question final check, and a new "Warehouse Safety" learner
   folder with a preview video. Course pictures can now be borrowed from another library
   lesson (`"from"` in course.json) instead of copied. (#151)
+- Every course loaded from Forge's content files (Forklift, Forge Manufacturing lessons and
+  final exam, HazCom Right to Know and California, content packs) now has a version and a
+  plain-language changelog, back-filled from past changes. Forge records the version each
+  learner finished (completions, certificates, certificate check, xAPI, data export).
+  Admins get a Versions panel with "What's changed", finishes by version and "Reopen for
+  retraining" after a major change; learners see "What's new". CI fails when course
+  content changes without a version bump (`scripts/content/version.py`,
+  `docs/course-versioning.md`). (#136)
 - Email for invites and notices: every email in English or Spanish (per person or per organization), invites say "emailed" with the copy-and-paste link folded away, invite email status and Resend in the console and admin People page, a console Email page (log, test send, retry, do-not-send list), passkey change notices, support and Ideas notices through the mail queue, and GoHighLevel bounce checks (#139).
 - Announcements with push: company admins message their people (admin app,
   Announcements) and Soteria Forge messages every company or chosen ones

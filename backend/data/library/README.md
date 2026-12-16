@@ -24,3 +24,7 @@ course's own `media/` so the other lesson isn't changed by accident.
 
 It sits under `backend/` so the API image (built from `backend/`) ships it and the
 seed commands can load it on the server.
+
+Every lesson folder and course folder has a version and a `CHANGELOG.md`. When you change
+what a learner sees, run `python scripts/content/version.py bump <folder> major|minor|patch -m "..."`
+from the repository root; CI fails otherwise. See `docs/course-versioning.md`.
