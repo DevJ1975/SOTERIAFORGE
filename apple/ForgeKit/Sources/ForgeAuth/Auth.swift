@@ -163,6 +163,17 @@ public struct Auth: Sendable {
         try await keep(access: tokens.access, refresh: tokens.refresh, expiresIn: tokens.expiresIn, device: tokens.device)
     }
 
+    /// "Forgot password": email a reset link. Always succeeds, like the website, so the
+    /// answer never reveals whether the address has an account. The link opens the
+    /// organization's Forge website, where the new password is set.
+    public func requestPasswordReset(email: String, tenant: String) async throws {
+        struct Body: Encodable {
+            let email: String
+            let tenant: String
+        }
+        try await api.sendIgnoringBody(.post("auth/password-reset", Body(email: email, tenant: tenant), authenticated: false))
+    }
+
     /// Who is signed in, and in which organization.
     public func me() async throws -> Me {
         let me: Me = try await api.send(.get("me"))

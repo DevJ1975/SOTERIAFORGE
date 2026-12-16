@@ -52,12 +52,16 @@ public struct Endpoint: Sendable {
     public var body: Data?
     /// Sign-in endpoints don't send a bearer token or refresh on 401.
     public var authenticated: Bool
+    /// Extra request headers. Passkey sign-in needs `Origin`, which a browser sets on
+    /// its own but a native app has to send itself (see ForgeAuth/Passkeys.swift).
+    public var headers: [String: String]
 
-    public init(_ method: String, _ path: String, body: Data? = nil, authenticated: Bool = true) {
+    public init(_ method: String, _ path: String, body: Data? = nil, authenticated: Bool = true, headers: [String: String] = [:]) {
         self.method = method
         self.path = path
         self.body = body
         self.authenticated = authenticated
+        self.headers = headers
     }
 
     public static func get(_ path: String) -> Endpoint { Endpoint("GET", path) }
@@ -135,6 +139,9 @@ public actor APIClient {
         }
         if let access {
             request.setValue("Bearer \(access)", forHTTPHeaderField: "Authorization")
+        }
+        for (name, value) in endpoint.headers {
+            request.setValue(value, forHTTPHeaderField: name)
         }
         let (data, response) = try await session.data(for: request)
         return (data, (response as? HTTPURLResponse)?.statusCode ?? 0)

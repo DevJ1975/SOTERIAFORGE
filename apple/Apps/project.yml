@@ -87,6 +87,11 @@ targets:
       properties:
         # Push notifications; Xcode switches this to production for App Store builds.
         aps-environment: development
+        # Face ID sign-in with the same passkeys as the website. Apple checks the domain's
+        # /.well-known/apple-app-site-association (served by the storefront from
+        # FORGE_APPLE_APP_IDS) before the app may use them.
+        com.apple.developer.associated-domains:
+          - webcredentials:soteriaforge.online
     info:
       path: iOS/Info.plist
       properties:

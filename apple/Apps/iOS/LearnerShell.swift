@@ -1,0 +1,145 @@
+import SwiftUI
+import ForgeAPI
+import ForgeBrand
+import ForgeLearn
+
+/// The places a learner can go. Order here is the order in the sidebar and tab bar.
+enum LearnerSection: String, CaseIterable, Identifiable, Hashable {
+    case home, training, join, account
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .home: "Home"
+        case .training: "My training"
+        case .join: "Join a class"
+        case .account: "Account"
+        }
+    }
+
+    var icon: String {
+        switch self {
+        case .home: "house"
+        case .training: "graduationcap"
+        case .join: "dot.radiowaves.left.and.right"
+        case .account: "person.crop.circle"
+        }
+    }
+}
+
+/// Signed in: a sidebar when there is room (iPad, an unfolded iPhone Duo, a wide Split
+/// View window), a tab bar when there isn't (iPhone, a folded Duo, Slide Over).
+///
+/// Both layouts show the same section views, and anything that must survive the switch
+/// (a live class in progress, the selected section) lives outside them: resizing an iPad
+/// Split View flips the size class and rebuilds whichever layout is on screen.
+struct LearnerShell: View {
+    @Environment(AppModel.self) private var app
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.forgeTheme) private var theme
+    let me: Me
+
+    /// The section on screen. Kept in SceneStorage so the app reopens where it was.
+    @SceneStorage("learnerSection") private var section: LearnerSection = .home
+    /// A join link waiting for the Join a class screen.
+    @State private var pendingJoin: URL?
+
+    var body: some View {
+        Group {
+            if sizeClass == .regular {
+                sidebarLayout
+            } else {
+                tabLayout
+            }
+        }
+        .tint(theme.ember)
+        .onChange(of: app.openedLink, initial: true) { _, link in
+            // A scanned class code goes to Join a class; a "training is due" notification
+            // to My training.
+            switch link {
+            case .join(let url)?:
+                pendingJoin = url
+                section = .join
+                app.openedLink = nil
+            case .training?:
+                section = .training
+                app.openedLink = nil
+            case nil:
+                break
+            }
+        }
+        // Keyboard on an iPad: Command-1, 2, 3... jump between sections, like the
+        // sidebar order (shown in the Command-key overlay).
+        .background {
+            ForEach(Array(LearnerSection.allCases.enumerated()), id: \.element) { index, item in
+                // Invisible but still in the hierarchy (`.hidden()` would also switch off
+                // the shortcut), and out of the way of VoiceOver and taps.
+                Button(item.title) { section = item }
+                    .keyboardShortcut(KeyEquivalent(Character(String(index + 1))), modifiers: .command)
+                    .opacity(0)
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+            }
+        }
+    }
+
+    private var sidebarLayout: some View {
+        NavigationSplitView {
+            List(selection: Binding<LearnerSection?>(get: { section }, set: { if let new = $0 { section = new } })) {
+                Section {
+                    ForEach(LearnerSection.allCases) { item in
+                        Label(item.title, systemImage: item.icon).tag(item)
+                    }
+                } header: {
+                    SidebarHeader(me: me)
+                }
+            }
+            .navigationSplitViewColumnWidth(min: 220, ideal: 260, max: 320)
+            .scrollContentBackground(.hidden)
+            .background(theme.cream)
+        } detail: {
+            content(section)
+        }
+    }
+
+    private var tabLayout: some View {
+        TabView(selection: $section) {
+            ForEach(LearnerSection.allCases) { item in
+                content(item)
+                    .tabItem { Label(item.title, systemImage: item.icon) }
+                    .tag(item)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func content(_ item: LearnerSection) -> some View {
+        switch item {
+        case .home: HomeView(me: me, go: { section = $0 })
+        case .training: TrainingListView()
+        case .join: JoinClassView(me: me, pendingLink: $pendingJoin)
+        case .account: AccountView(me: me)
+        }
+    }
+}
+
+/// Top of the iPad sidebar: the organization's logo (or Forge's) and who is signed in.
+private struct SidebarHeader: View {
+    @Environment(\.forgeTheme) private var theme
+    let me: Me
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: BrandMetric.space2) {
+            BrandLockup(height: 28)
+            Text(me.member.displayName ?? me.member.username ?? "")
+                .font(BrandFont.bodyMedium)
+                .foregroundStyle(theme.ink)
+            if let tenant = me.tenant?.name {
+                Text(tenant).font(BrandFont.small).foregroundStyle(theme.muted)
+            }
+        }
+        .textCase(nil)
+        .padding(.bottom, BrandMetric.space3)
+    }
+}

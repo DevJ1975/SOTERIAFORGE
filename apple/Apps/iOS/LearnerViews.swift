@@ -6,8 +6,8 @@ import ForgeLive
 import ForgeStage
 import VisionKit
 
-/// Signed in on an iPad or iPhone: join the class on the big screen, then follow it.
-struct LearnerHomeView: View {
+/// Join a class: enter or scan the code on the big screen, then follow it.
+struct JoinClassView: View {
     @Environment(\.forgeTheme) private var theme
     @Environment(AppModel.self) private var app
     let me: Me
@@ -18,7 +18,10 @@ struct LearnerHomeView: View {
     @State private var scanning = false
     @State private var joining = false
     @State private var error: String?
-    @State private var session: LiveSession?
+    /// The class being followed lives on the app model, not in this view: on an iPad the
+    /// layout switches between sidebar and tab bar as Split View is resized, which
+    /// rebuilds this view, and that must never drop someone out of a live class.
+    private var session: LiveSession? { app.liveSession }
 
     var body: some View {
         NavigationStack {
@@ -116,7 +119,7 @@ struct LearnerHomeView: View {
                     error = problem
                 } else {
                     code = ""
-                    session = live
+                    app.liveSession = live
                 }
             } catch {
                 self.error = error.localizedDescription
@@ -125,8 +128,7 @@ struct LearnerHomeView: View {
     }
 
     private func leave() {
-        session?.stop()
-        session = nil
+        app.leaveClass()
     }
 }
 

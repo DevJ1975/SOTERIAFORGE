@@ -19,8 +19,8 @@ from django.db import IntegrityError, transaction
 
 from apps.accounts.emails import _base_url
 from apps.accounts.models import Member, Role
-from apps.notify import push
 from apps.mailer import content, outbox
+from apps.notify import push
 
 from . import rules, services
 from .models import (

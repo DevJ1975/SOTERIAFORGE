@@ -25,6 +25,10 @@ public struct MyEnrollment: Codable, Sendable, Equatable, Identifiable {
     public var progressPct: Int
     public var dueAt: String?
     public var completedAt: String?
+    /// True when the company assigned it (as opposed to a course the learner opened).
+    public var assigned: Bool?
+    public var lastActivityAt: String?
+    public var createdAt: String?
     public var course: CourseRef
     public var nextLesson: NextLesson?
 }
@@ -113,6 +117,63 @@ public struct Completion: Decodable, Sendable, Equatable {
     public var firstCompletion: Bool
 }
 
+/// `GET /api/me/progress`: the learner's own score card (XP, level, streak, crew).
+/// Computed on the server from the XP ledger; the app only shows it.
+public struct ScoreCard: Codable, Sendable, Equatable {
+    public struct Crew: Codable, Sendable, Equatable {
+        public var id: String
+        public var name: String
+        public var isLead: Bool
+        public var rank: Int?
+        public var score: Double
+    }
+
+    public var totalXp: Int
+    public var todayXp: Int
+    public var level: Int
+    public var xpIntoLevel: Int
+    /// XP the whole current level costs, so `xpIntoLevel / xpToNext` fills the bar.
+    public var xpToNext: Int
+    public var streakDays: Int
+    /// The last 14 days, oldest first; the last one is today.
+    public var strip: [Bool]
+    public var crew: Crew?
+
+    public var levelFraction: Double {
+        xpToNext > 0 ? min(1, Double(xpIntoLevel) / Double(xpToNext)) : 0
+    }
+}
+
+extension MyEnrollment {
+    /// Which course Home offers to continue: the unfinished one with a next lesson that
+    /// was touched most recently. Same rule as the web Home
+    /// (pickContinueEnrollment in apps/learner/src/app/pages/home/home.models.ts).
+    public static func toContinue(_ items: [MyEnrollment]) -> MyEnrollment? {
+        // ISO 8601 strings in UTC sort the same as the times they name, so comparing
+        // the text is enough here.
+        items.filter { $0.completedAt == nil && $0.nextLesson != nil }
+            .max { $0.activityStamp < $1.activityStamp }
+    }
+
+    /// When the learner last did anything in this course; when they enrolled if never.
+    var activityStamp: String { lastActivityAt ?? createdAt ?? "" }
+
+    /// Due date as a Date (the API sends ISO 8601, with or without fractional seconds).
+    public var dueDate: Date? {
+        guard let dueAt else { return nil }
+        return ISO8601DateFormatter.forge.date(from: dueAt) ?? ISO8601DateFormatter.forgeFractional.date(from: dueAt)
+    }
+}
+
+extension ISO8601DateFormatter {
+    nonisolated(unsafe) static let forge = ISO8601DateFormatter()
+    nonisolated(unsafe) static let forgeFractional: ISO8601DateFormatter = {
+        let f = ISO8601DateFormatter()
+        f.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        return f
+    }()
+}
+
 /// The learner endpoints the iPhone and iPad app calls.
 public struct LearnAPI: Sendable {
     public let client: APIClient
@@ -139,6 +200,10 @@ public struct LearnAPI: Sendable {
 
     public func answer(_ lessonId: String, _ body: BeatAnswerBody) async throws -> BeatAttemptResult {
         try await client.send(try .post("builder/lessons/\(lessonId)/beats", body))
+    }
+
+    public func scoreCard() async throws -> ScoreCard {
+        try await client.send(.get("me/progress"))
     }
 
     public func complete(_ lessonId: String) async throws -> Completion {

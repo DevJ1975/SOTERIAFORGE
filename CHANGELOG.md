@@ -29,6 +29,12 @@ written after the fact from the git history.
 
 ### Added
 
+- Forge iPad app: sidebar layout on iPad (tab bar on iPhone, Command-1 to 4 to
+  switch), a Home screen with the course to resume, streak, level and due
+  training, an Account screen, and every sign-in path: Face ID / Touch ID
+  passkeys (add and remove them in Account), email code, password with
+  "forgot password" and two-step codes, and shared-iPad PIN. Passkeys need
+  `FORGE_APPLE_APP_IDS` on the storefront once the Apple Team ID exists. (#133)
 - This changelog. Every pull request now adds a line here.
 - Standalone course "Hazard Communication: Your Right to Know" (10 short lessons,
   10 games, Coach Ray narration, eyewash video, 15-question final check) and a
@@ -64,7 +70,7 @@ written after the fact from the git history.
   lost when someone signs out of a shared iPad without a connection; each
   person's queue is kept separately and sent at their next sign-in. A brief
   server outage during sign-in refresh no longer signs the learner out. The
-  app now talks to `api.soteriaforge.online` by default. (#58)
+  app now talks to `api.soteriaforge.online` by default. (#133)
 - Forge Manufacturing Lesson 6 (Hazard Communication): eye splashes go to the
   eyewash before the SDS, spill PPE comes from SDS section 6, the chemical-area
   scan counts the unlabeled jugs, and the quiz has real distractors (CSP

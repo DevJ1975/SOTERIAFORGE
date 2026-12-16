@@ -42,6 +42,7 @@ final class AppModel {
                 if me.tenant?.id != oldValue.tenantId {
                     Task { await loadBranding(tenant: me.tenant?.id) }
                 }
+                if let tenant = me.tenant?.id { lastTenant = tenant }
                 Task { await registerPush() }
             } else if case .signedOut = state {
                 theme = .forge
@@ -66,6 +67,13 @@ final class AppModel {
     private(set) var pushToken: String?
     /// A notification tapped or a link opened, for the screens to act on.
     var openedLink: AppLink?
+    /// The live class this device is following (iPhone/iPad), if any.
+    var liveSession: LiveSession?
+
+    func leaveClass() {
+        liveSession?.stop()
+        liveSession = nil
+    }
 
     let auth: Auth
 
@@ -98,6 +106,38 @@ final class AppModel {
     func restore() async {
         await run { self.state = .signedIn(try await self.auth.me()) }
         if case .signedIn = state {} else { error = nil }
+    }
+
+    /// The organization (Forge site name, e.g. "acme" for acme.soteriaforge.online) of
+    /// the last sign-in on this device. Password sign-in and "forgot password" need it,
+    /// because an email address is only unique inside one organization.
+    var lastTenant: String = UserDefaults.standard.string(forKey: "forgeLastTenant") ?? "" {
+        didSet { UserDefaults.standard.set(lastTenant, forKey: "forgeLastTenant") }
+    }
+
+    /// Face ID / Touch ID sign-in with a passkey. `perform` shows the system sheet (it
+    /// needs the view's window, so the sign-in screen passes it in) and returns what the
+    /// device signed. A shared iPad only accepts passkeys from its own organization.
+    func signInWithPasskey(_ perform: @escaping @MainActor (PasskeyChallenge) async throws -> PasskeyAssertion?) async {
+        await run {
+            let tenant = self.deviceTenant?.id
+            let challenge = try await self.auth.passkeyChallenge(tenant: tenant)
+            // Nil means the learner closed the sheet: not an error worth showing.
+            guard let assertion = try await perform(challenge) else { return }
+            try await self.auth.finishPasskey(challenge, assertion, tenant: tenant)
+            self.state = .signedIn(try await self.auth.me())
+        }
+    }
+
+    /// Ask for a reset link. True once asked (the answer is the same whether or not the
+    /// address has an account, so there's nothing more to report).
+    func requestPasswordReset(email: String, tenant: String) async -> Bool {
+        var sent = false
+        await run {
+            try await self.auth.requestPasswordReset(email: email, tenant: tenant)
+            sent = true
+        }
+        return sent
     }
 
     func signIn(email: String, password: String, tenant: String) async {
@@ -194,6 +234,7 @@ final class AppModel {
     }
 
     func signOut() async {
+        leaveClass()
         // The next person on a shared iPad mustn't get this person's notifications.
         if let pushToken { try? await learn.unregisterPush(token: pushToken) }
         // Send what's queued while this person's session still works. If the iPad is

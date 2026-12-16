@@ -131,6 +131,44 @@ final class APIClientTests: XCTestCase {
         XCTAssertEqual(saved?.access, "")
     }
 
+    /// Face ID sign-in: both steps carry the origin iOS signs for (https://<rp id>), and
+    /// the credential goes up base64url-encoded like a browser's.
+    func testPasskeySignInSendsTheAppOriginAndCredential() async throws {
+        StubProtocol.handler = { request in
+            switch request.url?.path {
+            case "/api/auth/passkeys/sign-in/options":
+                return (200, #"{"challengeId":"ch1","publicKey":{"challenge":"AQID","rpId":"example.test"}}"#)
+            case "/api/auth/passkeys/sign-in":
+                return (200, #"{"access":"A5","refresh":"R5","expiresIn":900,"device":"D5"}"#)
+            default: return (404, "{}")
+            }
+        }
+        let store = MemoryTokenStore()
+        let auth = Auth(api: client(store), store: store)
+        XCTAssertEqual(auth.passkeyDomain, "example.test")
+        let challenge = try await auth.passkeyChallenge(tenant: nil)
+        XCTAssertEqual(challenge.challenge, Data([1, 2, 3]))
+        XCTAssertEqual(challenge.relyingParty, "example.test")
+        let assertion = PasskeyAssertion(
+            credentialID: Data([0xfb, 0xff]), clientDataJSON: Data("{}".utf8),
+            authenticatorData: Data([9]), signature: Data([8]), userID: Data([7])
+        )
+        try await auth.finishPasskey(challenge, assertion, tenant: nil)
+
+        for request in StubProtocol.seen {
+            XCTAssertEqual(request.value(forHTTPHeaderField: "Origin"), "https://example.test")
+        }
+        let finish = try XCTUnwrap(StubProtocol.seen.last?.httpBody)
+        let body = try XCTUnwrap(JSONSerialization.jsonObject(with: finish) as? [String: Any])
+        XCTAssertEqual(body["client"] as? String, "mobile")
+        XCTAssertNil(body["tenant"])
+        let credential = try XCTUnwrap(body["credential"] as? [String: Any])
+        XCTAssertEqual(credential["rawId"] as? String, "-_8")
+        let saved = await store.load()
+        XCTAssertEqual(saved?.access, "A5")
+        XCTAssertEqual(saved?.device, "D5")
+    }
+
     func testStaffSignInWithMFA() async throws {
         StubProtocol.handler = { request in
             switch request.url?.path {
