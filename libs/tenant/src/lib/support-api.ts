@@ -16,6 +16,7 @@ export type TicketCategory =
   | 'app'
   | 'live_class'
   | 'certificates'
+  | 'problem'
   | 'other';
 export type TicketPriority = 'normal' | 'high';
 
@@ -30,6 +31,61 @@ export interface SupportOptions {
   statuses: SupportOption<TicketStatus>[];
   /** True for tenant admins and superadmins (they answer tickets). */
   canAnswer: boolean;
+  /** The one-tap reasons on the Report a problem sheet, with the server's labels. */
+  reasons?: SupportOption<ProblemReason>[];
+}
+
+/** Why the learner tapped Report a problem (backend apps/support/models.ProblemReason). */
+export type ProblemReason = 'wrong_answer' | 'words' | 'media' | 'stuck' | 'broken' | 'other';
+
+/**
+ * Where the learner was when they reported a problem. Collected from the page by
+ * `collectReportContext`; the server keeps only these keys and looks the course and
+ * lesson up itself (titles + content version), so the page can't misname them.
+ */
+export interface ProblemContext {
+  app: 'learner' | 'admin' | 'ios';
+  /** The page path only. Never the query string: it can hold sign-in tokens. */
+  path?: string;
+  pageTitle?: string;
+  courseId?: string;
+  lessonId?: string;
+  slide?: number;
+  slideCount?: number;
+  slideId?: string;
+  slideTitle?: string;
+  question?: number;
+  questionCount?: number;
+  questionId?: string;
+  questionText?: string;
+  gameId?: string;
+  gameTitle?: string;
+  buildVersion?: string;
+  appVersion?: string;
+  screen?: string;
+  lang?: string;
+  online?: boolean;
+}
+
+export interface NewProblemReport {
+  reason: ProblemReason;
+  note?: string;
+  /** It stops their work or required training (sorts first for support). */
+  blocking?: boolean;
+  context: ProblemContext;
+}
+
+/** What a problem ticket carries. Staff also get the details and the spot link. */
+export interface ProblemReportInfo {
+  reason: ProblemReason;
+  reasonLabel: string;
+  /** Course, lesson, slide... biggest first. */
+  where: string[];
+  context?: ProblemContext & Record<string, unknown>;
+  /** One line per fact (course + content version, lesson, slide, device). */
+  details?: string[];
+  /** A link straight back to the page (and slide) it was reported from. */
+  spotUrl?: string;
 }
 
 export interface SupportTicket {
@@ -51,6 +107,8 @@ export interface SupportTicket {
   tenantId?: string;
   requester?: { id: string; name: string; email: string; username: string };
   device?: string;
+  /** Problem reports only (category `problem`). */
+  report?: ProblemReportInfo;
 }
 
 export interface SupportMessage {
@@ -114,6 +172,11 @@ export class SupportService {
 
   open(ticket: NewTicket): Promise<SupportTicket> {
     return firstValueFrom(this.http.post<SupportTicket>(this.url('tickets'), ticket));
+  }
+
+  /** Report a problem from the page the learner is on (POST support/problems). */
+  reportProblem(report: NewProblemReport): Promise<SupportTicket> {
+    return firstValueFrom(this.http.post<SupportTicket>(this.url('problems'), report));
   }
 
   thread(number: string): Promise<SupportThread> {

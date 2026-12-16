@@ -15,6 +15,7 @@ import { filter, map } from 'rxjs';
 import { ASSURANCE_ENV, AuthService, TenantService } from '@assurance/auth';
 import { UserMenuComponent } from '@assurance/auth-ui';
 import { SfxToggleComponent } from '@assurance/sfx';
+import { ReportProblemComponent } from '@assurance/tenant';
 import {
   AssuranceOfflineBannerComponent,
   FORGE_LEARNER_NAV,
@@ -38,6 +39,7 @@ import { TRAINER_NAV } from './trainer/trainer-portal';
     SfAppShellComponent,
     AssuranceOfflineBannerComponent,
     SfxToggleComponent,
+    ReportProblemComponent,
     UserMenuComponent,
     SfIntroSplashComponent,
     SfFirstRunTourComponent,
@@ -64,6 +66,11 @@ import { TRAINER_NAV } from './trainer/trainer-portal';
       [streakDays]="profile.streakDays()"
       (search)="onSearch($event)"
     >
+      <!-- Report a problem: on every signed-in page, sends the page, course, lesson and
+           slide straight to support (libs/tenant report-problem.component.ts). -->
+      @if (auth.principal()) {
+        <sf-report-problem sfTopbarEnd app="learner" />
+      }
       <assurance-sfx-toggle sfTopbarEnd />
       <assurance-user-menu sfTopbarEnd variant="compact" redirectTo="/login" />
 

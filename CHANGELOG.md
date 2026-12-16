@@ -33,6 +33,14 @@ written after the fact from the git history.
   once (Tenant ID or Forge address, with its logo to confirm), sign in, and get live
   classes only. Learners and company admins who land there are sent to their company's
   own site. English and Spanish. See docs/forge-engage-trainer-portal.md. (#TBD)
+- Report a problem from any page. A flag in the learner and admin top bars (and on
+  lessons and sims in the iPhone/iPad app) opens six picture buttons (wrong answer,
+  wrong words, video/sound, stuck, broken page, other) with Listen and EN/ES. The
+  report is a support ticket that already knows the page, course with its content
+  version, lesson, slide or question, game, latest sim run and device; the support desk
+  is emailed at once with a "Go to the spot" link that opens the lesson on that slide.
+  How-to in `docs/report-a-problem.md`. Also updates the course-folders test for the new
+  Hospitality folder (from #157), which broke the backend job on main. (#155)
 - Hospitality Safety courses for hotels, casinos, restaurants and venues (draft for review):
   "Front to Back of House" for everyone, short Housekeeping and Laundry and Kitchen and
   Stewarding tracks, and a Nevada add-on, in a new "Hospitality Safety" learner folder with
@@ -197,6 +205,13 @@ written after the fact from the git history.
 
 ### Fixed
 
+- Questions written on a slide now tick. Every click inside a learner's slide was being
+  cancelled, so the answers to a slide question (one answer or "choose all that apply")
+  and the "I understand" box never ticked, on computers and phones, and Enter on "Check
+  my answer" did nothing. Broken since 2026-12-09. (#156)
+- "Submit quiz" works again on graded quizzes and final exams in the web app. The
+  submission carries an Idempotency-Key header that the API's CORS settings didn't
+  allow, so the browser blocked it before it left the device (since 2026-12-10). (#156)
 - Learner Home: the Continue button says "Start" on a course the learner hasn't begun, instead of "Resume" (#150)
 - The header and the access review page show plain role names ("Company admin", "Instructor") instead of codes like "Tenant_admin" (#150)
 - Browser tests: the e2e check on main is green again (the sign-in button is matched by its exact name now that a passkey button sits beside it; the offline media test opens the Forklift folder; the console test signs in at app.localhost) (#150)
