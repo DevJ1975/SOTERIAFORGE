@@ -633,6 +633,24 @@
         0.2,
         0.12
       ]
+    },
+    {
+      "id": "fw-bundle",
+      "pos": [
+        3.6,
+        0,
+        5.55
+      ],
+      "size": [
+        1.8,
+        0.12,
+        0.28
+      ],
+      "color": [
+        0.35,
+        0.2,
+        0.12
+      ]
     }
   ],
   "pipes": [
@@ -1481,6 +1499,96 @@
         0.1,
         0.16
       ]
+    },
+    {
+      "id": "fw-hector-gang",
+      "tex": "roleplay/foreman",
+      "pos": [
+        -2.3,
+        0.875,
+        -3.1
+      ],
+      "rotY": -34.4,
+      "size": [
+        1.025,
+        1.75
+      ],
+      "cutout": true
+    },
+    {
+      "id": "fw-hector-edge",
+      "tex": "roleplay/foreman",
+      "pos": [
+        2.4,
+        0.875,
+        3.4
+      ],
+      "rotY": -156.8,
+      "size": [
+        1.025,
+        1.75
+      ],
+      "cutout": true
+    },
+    {
+      "id": "fw-hector-ladder",
+      "tex": "roleplay/foreman",
+      "pos": [
+        -4.3,
+        0.875,
+        2.9
+      ],
+      "rotY": 158.6,
+      "size": [
+        1.025,
+        1.75
+      ],
+      "cutout": true
+    },
+    {
+      "id": "fw-hector-mid",
+      "tex": "roleplay/foreman",
+      "pos": [
+        1.6,
+        0.875,
+        -3.2
+      ],
+      "rotY": -26.6,
+      "size": [
+        1.025,
+        1.75
+      ],
+      "cutout": true
+    },
+    {
+      "id": "fw-marco-west",
+      "tex": "roleplay/marco",
+      "pos": [
+        -6.5,
+        0.875,
+        3.0
+      ],
+      "rotY": 127.7,
+      "size": [
+        0.607,
+        1.75
+      ],
+      "cutout": true
+    },
+    {
+      "id": "fw-marco-conduit",
+      "tex": "roleplay/marco",
+      "pos": [
+        0.75,
+        0.875,
+        -3.3
+      ],
+      "rotY": -4.1,
+      "size": [
+        0.607,
+        1.75
+      ],
+      "cutout": true
     }
   ],
   "lights": [],
@@ -1631,5 +1739,134 @@
       "close": 0.7,
       "lift": 0.2
     }
+  ],
+  "shots": [
+    {
+      "id": "fw-gang",
+      "label": "fw-gang",
+      "pos": [
+        -3.6,
+        1.65,
+        -1.2
+      ],
+      "yaw": 150,
+      "pitch": 8
+    },
+    {
+      "id": "fw-edge",
+      "label": "fw-edge",
+      "pos": [
+        1.2,
+        1.65,
+        0.6
+      ],
+      "yaw": 20,
+      "pitch": 10
+    },
+    {
+      "id": "fw-ladder",
+      "label": "fw-ladder",
+      "pos": [
+        -3.4,
+        1.65,
+        0.6
+      ],
+      "yaw": -35,
+      "pitch": 12
+    },
+    {
+      "id": "fw-conduit",
+      "label": "fw-conduit",
+      "pos": [
+        0.6,
+        1.65,
+        -1.2
+      ],
+      "yaw": 180,
+      "pitch": 6
+    }
+  ],
+  "hidden": [
+    "fw-bundle",
+    "fw-hector-gang",
+    "fw-hector-edge",
+    "fw-hector-ladder",
+    "fw-hector-mid",
+    "fw-marco-west",
+    "fw-marco-conduit"
+  ],
+  "beats": {
+    "fw-reset": {
+      "hide": [
+        "fw-bundle",
+        "fw-hector-gang",
+        "fw-hector-edge",
+        "fw-hector-ladder",
+        "fw-hector-mid",
+        "fw-marco-west",
+        "fw-marco-conduit"
+      ]
+    },
+    "fw-harness": {
+      "show": [
+        "fw-hector-gang"
+      ],
+      "stand": "fw-gang"
+    },
+    "fw-edge": {
+      "show": [
+        "fw-hector-edge",
+        "fw-bundle"
+      ],
+      "stand": "fw-edge"
+    },
+    "fw-slip": {
+      "show": [
+        "fw-hector-edge",
+        "fw-bundle"
+      ],
+      "stand": "fw-edge",
+      "sfx": "ui-whoosh"
+    },
+    "fw-toe": {
+      "show": [
+        "fw-marco-west"
+      ],
+      "stand": "fw-ladder"
+    },
+    "fw-ladder": {
+      "show": [
+        "fw-hector-ladder"
+      ],
+      "stand": "fw-ladder"
+    },
+    "fw-conduit": {
+      "show": [
+        "fw-marco-conduit"
+      ],
+      "stand": "fw-conduit"
+    },
+    "fw-seen": {
+      "show": [
+        "fw-hector-mid"
+      ],
+      "stand": "fw-conduit",
+      "sfx": "ui-whoosh"
+    }
+  },
+  "pictures": [
+    "roleplay/dani",
+    "roleplay/foreman",
+    "roleplay/marco",
+    "roleplay/card-check-harness",
+    "roleplay/card-stop-ask",
+    "roleplay/card-reach-edge",
+    "roleplay/card-guardrail",
+    "roleplay/card-tell-foreman",
+    "roleplay/card-stop-hand",
+    "roleplay/card-ignore",
+    "roleplay/card-ladder-good",
+    "roleplay/card-ladder-short",
+    "roleplay/card-rail-tieoff"
   ]
 }

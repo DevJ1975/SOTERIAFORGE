@@ -94,6 +94,33 @@ class Layout:
     def stand(self, id, label, pos, yaw, pitch):
         self.data["stands"].append({"id": id, "label": label, "pos": list(pos), "yaw": yaw, "pitch": pitch})
 
+    def shot(self, id, pos, yaw, pitch):
+        """A camera spot only a beat moves to (never a stand button in the hunt)."""
+        self.data.setdefault("shots", []).append({"id": id, "label": id, "pos": list(pos), "yaw": yaw, "pitch": pitch})
+
+    def beat(self, id, show=(), hide=(), stand=None, sfx=None, voice=None):
+        """What the scene does at a moment of a game: show and hide objects, move the
+        camera, play a sound. Objects a beat shows should start in "hidden"."""
+        b = {}
+        if show:
+            b["show"] = list(show)
+        if hide:
+            b["hide"] = list(hide)
+        if stand:
+            b["stand"] = stand
+        if sfx:
+            b["sfx"] = sfx
+        if voice:
+            b["voice"] = voice
+        self.data.setdefault("beats", {})[id] = b
+
+    def hidden(self, *ids):
+        self.data.setdefault("hidden", []).extend(ids)
+
+    def pictures(self, *names):
+        """Art the 2D screens draw (portraits, photo cards), handed to ForgeWorld."""
+        self.data.setdefault("pictures", []).extend(names)
+
     def spot(self, id, props, stand, close=None, lift=None):
         """close: close-up distance (m); lift: extra camera height for things on the floor."""
         s = {"id": id, "props": props, "stand": stand}
@@ -302,6 +329,8 @@ def edge_work() -> Layout:
     L.spot("hole-good", ["cover-good"], "stairs", close=1.1, lift=1.2)
     L.spot("anchor-good", ["anchor-good"], "east", close=0.7, lift=0.5)
     L.spot("extinguisher", ["extinguisher"], "east", close=0.7, lift=0.2)
+
+    your_call_first_week(L, eye)
     return L
 
 
@@ -581,6 +610,73 @@ def scaffold() -> Layout:
     L.spot("wall-side", ["edge-wall"], "top-mid", close=1.4, lift=1.0)
     L.spot("ladder", ["ladder"], "west", close=2.2, lift=-1.6)
     return L
+
+
+# Cut-out heights and aspect ratios (width / height) of the role-play cast, from
+# Tools~/construction3d/cut_roleplay.py. A person is drawn 1.75 m tall.
+CAST = {"foreman": 0.586, "marco": 0.347}
+PERSON = 1.75
+
+
+def facing(pos, at):
+    """rotY that turns a cut-out at pos to face a camera at `at` (x, z)."""
+    import math
+
+    return round(math.degrees(math.atan2(at[0] - pos[0], at[1] - pos[1])), 1)
+
+
+def your_call_first_week(L: Layout, eye: float) -> None:
+    """"Your Call: First Week" (role-play, focus_four.firstweek) on this same deck.
+
+    The learner is Dani, so she is never in the scene: the camera is her eyes. Hector
+    (foreman) and Marco (ironworker) are photo cut-outs that a beat shows where the talk
+    happens. Each game beat id <b> has a layout beat fw-<b> (the view config's "set"),
+    and "fw-reset" hides everyone first. The camera spots are "shots", so the deck
+    walk's stand buttons don't change.
+    """
+    shots = {
+        "fw-gang": ((-3.6, eye, -1.2), 150, 8),  # by the gang box, looking back at it
+        "fw-edge": ((1.2, eye, 0.6), 20, 10),  # toward the open north edge
+        "fw-ladder": ((-3.4, eye, 0.6), -35, 12),  # the ladder opening and west rail
+        "fw-conduit": ((0.6, eye, -1.2), 180, 6),  # turned round to the conduit column
+    }
+    for id, (pos, yaw, pitch) in shots.items():
+        L.shot(id, pos, yaw, pitch)
+
+    def person(id, who, x, z, shot):
+        aspect = CAST[who]
+        at = shots[shot][0]
+        L.decal(id, f"roleplay/{who}", (x, PERSON / 2, z), [round(PERSON * aspect, 3), PERSON],
+                rotY=facing((x, z), (at[0], at[2])), cutout=True)
+
+    person("fw-hector-gang", "foreman", -2.3, -3.1, "fw-gang")
+    person("fw-hector-edge", "foreman", 2.4, 3.4, "fw-edge")
+    person("fw-hector-ladder", "foreman", -4.3, 2.9, "fw-ladder")
+    person("fw-hector-mid", "foreman", 1.6, -3.2, "fw-conduit")
+    person("fw-marco-west", "marco", -6.5, 3.0, "fw-ladder")
+    person("fw-marco-conduit", "marco", 0.75, -3.3, "fw-conduit")  # clear of the lanyard
+    # The bundle Hector wants fetched: a short stack of rebar right at the open edge.
+    L.box("fw-bundle", (3.6, 0, 5.55), [1.8, 0.12, 0.28], color=[0.35, 0.2, 0.12])
+    people = ["fw-bundle", "fw-hector-gang", "fw-hector-edge", "fw-hector-ladder", "fw-hector-mid", "fw-marco-west", "fw-marco-conduit"]
+    L.hidden(*people)
+
+    L.beat("fw-reset", hide=people)
+    L.beat("fw-harness", show=["fw-hector-gang"], stand="fw-gang")
+    L.beat("fw-edge", show=["fw-hector-edge", "fw-bundle"], stand="fw-edge")
+    L.beat("fw-slip", show=["fw-hector-edge", "fw-bundle"], stand="fw-edge", sfx="ui-whoosh")
+    L.beat("fw-toe", show=["fw-marco-west"], stand="fw-ladder")
+    L.beat("fw-ladder", show=["fw-hector-ladder"], stand="fw-ladder")
+    L.beat("fw-conduit", show=["fw-marco-conduit"], stand="fw-conduit")
+    # Marco's near miss: he's off the column and Hector has come over to ask.
+    L.beat("fw-seen", show=["fw-hector-mid"], stand="fw-conduit", sfx="ui-whoosh")
+
+    L.pictures(
+        "roleplay/dani", "roleplay/foreman", "roleplay/marco",
+        "roleplay/card-check-harness", "roleplay/card-stop-ask", "roleplay/card-reach-edge",
+        "roleplay/card-guardrail", "roleplay/card-tell-foreman", "roleplay/card-stop-hand",
+        "roleplay/card-ignore", "roleplay/card-ladder-good", "roleplay/card-ladder-short",
+        "roleplay/card-rail-tieoff",
+    )
 
 
 if __name__ == "__main__":
