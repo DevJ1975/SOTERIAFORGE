@@ -350,101 +350,102 @@ impl Deck {
                         block.id()
                     )));
                 }
-                self.validate_block(&at, block)?;
+                validate_block(&at, block)?;
             }
         }
         Ok(())
     }
+}
 
-    fn validate_block(&self, at: &str, block: &Block) -> Result<(), DeckError> {
-        match block {
-            Block::Text { text, .. }
-            | Block::Callout { text, .. }
-            | Block::Acknowledge { text, .. } => {
-                check_len(&format!("{at}: text"), text, MAX_TEXT_CHARS)
+/// The rules for one block, wherever it sits (a slide, or an immersive scene's panel).
+pub(crate) fn validate_block(at: &str, block: &Block) -> Result<(), DeckError> {
+    match block {
+        Block::Text { text, .. }
+        | Block::Callout { text, .. }
+        | Block::Acknowledge { text, .. } => {
+            check_len(&format!("{at}: text"), text, MAX_TEXT_CHARS)
+        }
+        Block::Bullets { items, .. } => {
+            if items.len() > MAX_BULLETS {
+                return Err(DeckError::Invalid(format!(
+                    "{at}: a list has more than {MAX_BULLETS} items."
+                )));
             }
-            Block::Bullets { items, .. } => {
-                if items.len() > MAX_BULLETS {
+            items
+                .iter()
+                .try_for_each(|i| check_len(&format!("{at}: a list item"), i, MAX_TITLE_CHARS))
+        }
+        Block::Picture { asset_ref, alt, .. } => {
+            if !asset_ref.is_empty() && !is_asset_ref(asset_ref) {
+                return Err(DeckError::Invalid(format!(
+                    "{at}: a picture must be one of your uploaded pictures."
+                )));
+            }
+            check_len(&format!("{at}: a picture description"), alt, 500)
+        }
+        Block::Video { url, .. } => {
+            if !url.is_empty() && video_host(url).is_none() {
+                return Err(DeckError::Invalid(format!(
+                    "{at}: videos must be a Vimeo or YouTube link (https)."
+                )));
+            }
+            Ok(())
+        }
+        Block::Check { question_id, .. } => check_id(&format!("{at}: a question"), question_id),
+        Block::Question {
+            prompt,
+            choices,
+            correct,
+            multiple,
+            explain,
+            xp,
+            ..
+        } => {
+            check_len(&format!("{at}: a question"), prompt, MAX_TITLE_CHARS * 2)?;
+            check_len(&format!("{at}: an explanation"), explain, MAX_TEXT_CHARS)?;
+            if choices.len() > MAX_CHOICES {
+                return Err(DeckError::Invalid(format!(
+                    "{at}: a question can have at most {MAX_CHOICES} answers."
+                )));
+            }
+            let mut seen = BTreeSet::new();
+            for c in choices {
+                check_id(&format!("{at}: an answer"), &c.id)?;
+                if !seen.insert(c.id.as_str()) {
                     return Err(DeckError::Invalid(format!(
-                        "{at}: a list has more than {MAX_BULLETS} items."
+                        "{at}: answer id {:?} is used twice.",
+                        c.id
                     )));
                 }
-                items
-                    .iter()
-                    .try_for_each(|i| check_len(&format!("{at}: a list item"), i, MAX_TITLE_CHARS))
+                check_len(&format!("{at}: an answer"), &c.text, MAX_TITLE_CHARS)?;
             }
-            Block::Picture { asset_ref, alt, .. } => {
-                if !asset_ref.is_empty() && !is_asset_ref(asset_ref) {
+            let mut right = BTreeSet::new();
+            for id in correct {
+                if !seen.contains(id.as_str()) || !right.insert(id.as_str()) {
                     return Err(DeckError::Invalid(format!(
-                        "{at}: a picture must be one of your uploaded pictures."
+                        "{at}: a question's right answer must be one of its answers."
                     )));
                 }
-                check_len(&format!("{at}: a picture description"), alt, 500)
             }
-            Block::Video { url, .. } => {
-                if !url.is_empty() && video_host(url).is_none() {
-                    return Err(DeckError::Invalid(format!(
-                        "{at}: videos must be a Vimeo or YouTube link (https)."
-                    )));
-                }
+            if !multiple && correct.len() > 1 {
+                return Err(DeckError::Invalid(format!(
+                    "{at}: a question with one right answer has more than one ticked."
+                )));
+            }
+            if *xp > MAX_QUESTION_XP {
+                return Err(DeckError::Invalid(format!(
+                    "{at}: a question is worth at most {MAX_QUESTION_XP} XP."
+                )));
+            }
+            Ok(())
+        }
+        Block::Game { game_id, .. } => {
+            if is_uuid(game_id) {
                 Ok(())
-            }
-            Block::Check { question_id, .. } => check_id(&format!("{at}: a question"), question_id),
-            Block::Question {
-                prompt,
-                choices,
-                correct,
-                multiple,
-                explain,
-                xp,
-                ..
-            } => {
-                check_len(&format!("{at}: a question"), prompt, MAX_TITLE_CHARS * 2)?;
-                check_len(&format!("{at}: an explanation"), explain, MAX_TEXT_CHARS)?;
-                if choices.len() > MAX_CHOICES {
-                    return Err(DeckError::Invalid(format!(
-                        "{at}: a question can have at most {MAX_CHOICES} answers."
-                    )));
-                }
-                let mut seen = BTreeSet::new();
-                for c in choices {
-                    check_id(&format!("{at}: an answer"), &c.id)?;
-                    if !seen.insert(c.id.as_str()) {
-                        return Err(DeckError::Invalid(format!(
-                            "{at}: answer id {:?} is used twice.",
-                            c.id
-                        )));
-                    }
-                    check_len(&format!("{at}: an answer"), &c.text, MAX_TITLE_CHARS)?;
-                }
-                let mut right = BTreeSet::new();
-                for id in correct {
-                    if !seen.contains(id.as_str()) || !right.insert(id.as_str()) {
-                        return Err(DeckError::Invalid(format!(
-                            "{at}: a question's right answer must be one of its answers."
-                        )));
-                    }
-                }
-                if !multiple && correct.len() > 1 {
-                    return Err(DeckError::Invalid(format!(
-                        "{at}: a question with one right answer has more than one ticked."
-                    )));
-                }
-                if *xp > MAX_QUESTION_XP {
-                    return Err(DeckError::Invalid(format!(
-                        "{at}: a question is worth at most {MAX_QUESTION_XP} XP."
-                    )));
-                }
-                Ok(())
-            }
-            Block::Game { game_id, .. } => {
-                if is_uuid(game_id) {
-                    Ok(())
-                } else {
-                    Err(DeckError::Invalid(format!(
-                        "{at}: a game must point at one of your games."
-                    )))
-                }
+            } else {
+                Err(DeckError::Invalid(format!(
+                    "{at}: a game must point at one of your games."
+                )))
             }
         }
     }

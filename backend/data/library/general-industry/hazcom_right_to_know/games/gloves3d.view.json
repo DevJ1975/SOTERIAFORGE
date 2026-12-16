@@ -1,0 +1,96 @@
+{
+  "id": "hazcom_right_to_know.gloves3d",
+  "lang": "en",
+  "title": "Glove Locker",
+  "kind": "switchboard",
+  "config": {
+    "scene": "hazcom-glove-locker",
+    "title": "Six jobs are waiting on the bench. Read each card, and the SDS section 8 line when it has one, then clip the card under the glove that job needs. One glove can serve more than one job. Sometimes the right glove is no glove.",
+    "sockets": [
+      {
+        "id": "nitrile",
+        "label": "Nitrile",
+        "detail": "Thin blue disposable, 0.12 mm (5 mil), short cuff"
+      },
+      {
+        "id": "butyl",
+        "label": "Butyl rubber",
+        "detail": "Thick black gauntlet, 0.35 mm (14 mil), long cuff"
+      },
+      {
+        "id": "neoprene",
+        "label": "Neoprene",
+        "detail": "Black-green, 0.45 mm (18 mil), 13 in gauntlet"
+      },
+      {
+        "id": "viton",
+        "label": "Viton",
+        "detail": "Black with red cuff band, 0.30 mm (12 mil), gauntlet"
+      },
+      {
+        "id": "latex",
+        "label": "Natural rubber (latex)",
+        "detail": "Cream, thin disposable"
+      },
+      {
+        "id": "cotton",
+        "label": "Cotton knit",
+        "detail": "White work glove, absorbent"
+      },
+      {
+        "id": "leather",
+        "label": "Leather",
+        "detail": "Tan cowhide driver glove"
+      },
+      {
+        "id": "cut",
+        "label": "Cut-resistant",
+        "detail": "Grey knit, coated palm, ANSI cut level A4"
+      },
+      {
+        "id": "none",
+        "label": "No gloves (rotating equipment)",
+        "detail": "Gloves off, rings off, sleeves rolled or buttoned"
+      }
+    ],
+    "calls": [
+      {
+        "id": "acetone",
+        "job": "Wipe adhesive off a fixture with acetone",
+        "excerpt": "SDS section 8, acetone (example): Hand protection: butyl rubber gloves. Nitrile and natural rubber are not recommended for prolonged contact.",
+        "feedback": "Section 8 names butyl. Acetone goes through nitrile and latex fast, and cotton soaks it up and holds it on your skin."
+      },
+      {
+        "id": "caustic",
+        "job": "Pour 25% sodium hydroxide into the wash tank",
+        "excerpt": "SDS section 8, sodium hydroxide 25% (example): Hand protection: neoprene gloves, gauntlet style. Eye and face: chemical splash goggles and a face shield.",
+        "feedback": "This SDS names neoprene, so that's the glove. Other caustic SDSs may list nitrile too: go by the one for your product. And for a corrosive pour, goggles plus a face shield."
+      },
+      {
+        "id": "toluene",
+        "job": "Thin paint with toluene",
+        "excerpt": "SDS section 8, toluene (example): Hand protection: Viton or polyvinyl alcohol (PVA) gloves. Nitrile is not recommended.",
+        "feedback": "Viton is on the list and in the locker. 'Chemical glove' doesn't mean every chemical: toluene gets through nitrile and latex."
+      },
+      {
+        "id": "oil",
+        "job": "Top off the hydraulic unit with mineral oil",
+        "excerpt": "SDS section 8, hydraulic oil (example): Hand protection: nitrile gloves for repeated or prolonged contact.",
+        "feedback": "Nitrile handles oils well. Latex swells and breaks down in oil, and cotton keeps the oil against your skin."
+      },
+      {
+        "id": "sheet-metal",
+        "job": "Unload sheared sheet metal from the rack",
+        "excerpt": "Job note: edges are sharp and burred. Parts are dry, no chemicals.",
+        "feedback": "No chemical here: the hazard is the edge. A cut-resistant glove is made for it. Leather helps a little but sheared edges slice through it."
+      },
+      {
+        "id": "drill",
+        "job": "Drill bracket holes on the drill press",
+        "excerpt": "Job note: parts were degreased and are now dry. Placard on the drill press: NO GLOVES, NO LOOSE SLEEVES, NO JEWELRY.",
+        "feedback": "At rotating equipment, gloves come off, with rings, and loose sleeves get rolled up. A spinning chuck grabs a glove and pulls the hand in. Check the machine before you reach for a glove: at a spinning chuck the right answer is no glove at all."
+      }
+    ]
+  },
+  "pictures": {}
+}

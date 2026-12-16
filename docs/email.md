@@ -6,27 +6,55 @@ going to `support@soteriaforge.online`.
 
 ## What Forge sends
 
-| Kind                                                                  | When                                                                 | Urgent\* | Code                   |
-| --------------------------------------------------------------------- | -------------------------------------------------------------------- | -------- | ---------------------- |
-| `invite`                                                              | A member or tenant admin is invited                                  | yes      | `accounts/emails.py`   |
-| `password_reset`                                                      | "Forgot password"                                                    | yes      | `accounts/emails.py`   |
-| `sign_in_code`                                                        | Mobile app sign-in with a work email (6-digit code)                  | yes      | `accounts/emails.py`   |
-| `use_password`                                                        | Code asked for a staff account (they use a password)                 | yes      | `accounts/emails.py`   |
-| `pin_paused`                                                          | Many wrong PINs in a tenant: alert to each tenant admin              | yes      | `accounts/guard.py`    |
-| `training_due` / `_overdue` / `_expiring` / `_expired` / `_refresher` | Training matrix reminders, to the employee and/or supervisor         | no       | `workforce/notify.py`  |
-| `training_digest`                                                     | Monday overdue digest to tenant admins                               | no       | `workforce/notify.py`  |
-| `certificate`                                                         | A learner finishes a course (Certificate of Completion PDF attached) | no       | `learning/progress.py` |
-| `certificate_expiring` / `_expired`                                   | 90/60/30 days before a certificate expires, and once after           | no       | `learning/expiry.py`   |
-| `certificate_expiry_digest`                                           | Daily list for tenant admins of certificates that hit a reminder     | no       | `learning/expiry.py`   |
-| `seat_invite`                                                         | A company offers an academy learner a seat in a class                | no       | `programs/services.py` |
-| `purchase_ready`                                                      | A GoHighLevel purchase was provisioned                               | no       | `crm/payments.py`      |
-| `test`                                                                | `manage.py send_test_email`                                          | yes      | `mailer/management`    |
+| Kind                                                                  | When                                                                 | Urgent\* | Code                    |
+| --------------------------------------------------------------------- | -------------------------------------------------------------------- | -------- | ----------------------- |
+| `invite`                                                              | A member or tenant admin is invited                                  | yes      | `accounts/emails.py`    |
+| `password_reset`                                                      | "Forgot password"                                                    | yes      | `accounts/emails.py`    |
+| `sign_in_code`                                                        | Mobile app sign-in with a work email (6-digit code)                  | yes      | `accounts/emails.py`    |
+| `use_password`                                                        | Code asked for a staff account (they use a password)                 | yes      | `accounts/emails.py`    |
+| `pin_paused`                                                          | Many wrong PINs in a tenant: alert to each tenant admin              | yes      | `accounts/guard.py`     |
+| `training_due` / `_overdue` / `_expiring` / `_expired` / `_refresher` | Training matrix reminders, to the employee and/or supervisor         | no       | `workforce/notify.py`   |
+| `training_digest`                                                     | Monday overdue digest to tenant admins                               | no       | `workforce/notify.py`   |
+| `certificate`                                                         | A learner finishes a course (Certificate of Completion PDF attached) | no       | `learning/progress.py`  |
+| `certificate_expiring` / `_expired`                                   | 90/60/30 days before a certificate expires, and once after           | no       | `learning/expiry.py`    |
+| `certificate_expiry_digest`                                           | Daily list for tenant admins of certificates that hit a reminder     | no       | `learning/expiry.py`    |
+| `seat_invite`                                                         | A company offers an academy learner a seat in a class                | no       | `programs/services.py`  |
+| `purchase_ready`                                                      | A GoHighLevel purchase was provisioned                               | no       | `crm/payments.py`       |
+| `support_staff` / `support_reply`                                     | Support ticket opened or answered (staff) / answered or resolved     | no       | `support/notify.py`     |
+| `idea_update` / `safety_idea`                                         | Ideas board: status/answer for the author / new safety idea (admins) | no       | `suggestions/notify.py` |
+| `passkey_added` / `passkey_removed`                                   | Someone added or removed fingerprint/face sign-in on the account     | yes      | `accounts/passkeys.py`  |
+| `test`                                                                | `manage.py send_test_email`                                          | yes      | `mailer/management`     |
 
 \*Urgent mail may use the last `FORGE_EMAIL_URGENT_RESERVE` sends of the hour, so a
 password reset still goes out when reminders have used up most of the limit.
 
 Wording is in `mailer/content.py`; the layout (HTML + plain text) is
 `mailer/templates/mailer/email.{html,txt}`.
+
+## Language (English / Spanish)
+
+Every email exists in English and Spanish (`usted`). `mailer/i18n.lang_for()` picks:
+
+1. the person's own choice (`Member.email_language`: admin People page, or the console's
+   Invite people form),
+2. else the organization's default (`branding.emailLanguage`: admin app > Branding),
+3. else English.
+
+Dates are written out per language (`5 de diciembre de 2026`). A new email kind must
+pass `lang` to its `content.py` builder; `test_every_builder_has_spanish_wording`
+fails otherwise.
+
+## Seeing what was sent (console Email page)
+
+The superadmin console's **Email** page (`/email`, API `/api/platform/email`) shows the
+setup (provider, From, limits, paused or not, who gets new support tickets), counts,
+the newest 100 emails across every organization (filter by status, organization, kind,
+address), **Send test email** (EN/ES), **Try now** for a queued email, and the
+do-not-send list with **Allow again**. Bodies are never sent to the browser.
+
+Invites show their email status in both places people are invited (console Invite
+people, admin People page), with **Resend email** / **Resend invite**: a fresh link,
+emailed again; the old link stops working.
 
 ## Tenant branding
 
@@ -96,8 +124,12 @@ What changes compared with SMTP:
   GHL keeps a copy of every email (reset links included) in that contact's
   conversation. Keep `forge-transactional` contacts out of marketing campaigns.
 - There is no Reply-To field: replies land in the GHL conversation inbox.
-- GHL handles bounces and unsubscribes itself, so `process_email_bounces` has nothing
-  to do. A contact who is set to email DND in GHL stops getting Forge email too.
+- Bounces: GHL has no bounce mailbox, so `process_email_bounces` asks GHL about each
+  email sent in the last 3 days (`GET /conversations/messages/email/{id}`, needs the
+  token scope `conversations/message.readonly`). `bounced`/`failed`/`undelivered` mark
+  the row bounced and put the address on the do-not-send list; `complained` too, as a
+  complaint. Delivered/opened emails are remembered (cache) and not asked about again.
+  A contact who is set to email DND in GHL stops getting Forge email too.
 - Erasure: `DataErasureView` deletes the person's GHL contact (found by email). If
   GHL can't be reached, the audit entry says `ghl_contact: not deleted` and the
   contact must be deleted in GHL by hand.
@@ -110,7 +142,8 @@ Setup in GHL (Jay):
    the subdomain, which passes DMARC (relaxed alignment). Without this, GHL sends from
    its shared domain and resets are likelier to land in spam.
 2. **Token scopes.** Settings > Private Integrations > "Soteria Forge API": make sure
-   it has `contacts.write`, `conversations.write` and `conversations/message.write`.
+   it has `contacts.write`, `conversations.write`, `conversations/message.write` and,
+   for bounce checks, `conversations/message.readonly`.
 3. **Server settings:** `FORGE_EMAIL_TRANSPORT=ghl`, `GHL_TOKEN`, `GHL_LOCATION_ID`.
    `GHL_EMAIL_FROM` only if the From address must differ from `DEFAULT_FROM_EMAIL`.
 4. Test with `manage.py send_test_email you@example.com`.

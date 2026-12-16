@@ -4,6 +4,19 @@ What changed in this course, newest first, written for trainers. The version is 
 `"version"` in course.json. It stays 0.x until the course's review is signed off.
 How to add an entry and pick major, minor or patch: docs/course-versioning.md.
 
+## [0.4.0] - 2026-12-16
+
+<!-- PR 140 (HazCom 3D) -->
+
+### Added
+
+- Lesson 7: "Chemical Storeroom (3D)", a hazard hunt in a real-looking storeroom. Ten things to find, two of them life-safety.
+- Lesson 7: "Glove Locker (3D)". Pick the right gloves for six jobs from nine bins. Wearing gloves at the drill press is a life-safety miss.
+
+### Changed
+
+- Glove Chooser, the drill press question: the feedback now says gloves come off with rings and loose sleeves rolled up, because a spinning chuck can grab a glove. It no longer reads like a glove swap.
+
 ## [0.3.0] - 2026-12-16
 
 <!-- PR 134 (Phase 2 templates) -->

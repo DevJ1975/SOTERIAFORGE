@@ -44,6 +44,44 @@ class DraftWriteSerializer(serializers.Serializer):
     )
 
 
+class OpsWriteSerializer(serializers.Serializer):
+    baseRevision = serializers.IntegerField(
+        min_value=1, help_text="The draft revision these edits were made against."
+    )
+    ops = serializers.ListField(
+        child=serializers.DictField(),
+        min_length=1,
+        max_length=200,
+        help_text="Edit ops (add_scene, update_beat, ...); see docs/forge-immersive.md.",
+    )
+
+
+class SceneKitSerializer(serializers.Serializer):
+    """A scene kit as stored (see docs/forge-immersive.md, Scene kits)."""
+
+    slug = serializers.CharField()
+    title = serializers.CharField()
+    kind = serializers.CharField()
+    aspect = serializers.IntegerField()
+    description = serializers.CharField(required=False)
+    layers = serializers.ListField(child=serializers.DictField(), required=False)
+    anchors = serializers.ListField(child=serializers.DictField())
+    cameras = serializers.ListField(child=serializers.DictField())
+
+
+class ImmersiveDraftSerializer(serializers.Serializer):
+    lessonId = serializers.UUIDField()
+    title = serializers.CharField()
+    courseTitle = serializers.CharField()
+    revision = serializers.IntegerField()
+    publishedVersion = serializers.IntegerField(allow_null=True)
+    updatedAt = serializers.DateTimeField()
+
+
+class OpsResultSerializer(DraftSerializer):
+    changedSceneIds = serializers.ListField(child=serializers.CharField())
+
+
 class PublishSerializer(serializers.Serializer):
     revision = serializers.IntegerField(min_value=1)
 
@@ -67,6 +105,11 @@ class PublishedDeckSerializer(serializers.Serializer):
         child=serializers.CharField(),
         help_text="Stored video clip by slide id (`asset:<uuid>`), shown in place of the "
         "slide's picture.",
+    )
+    kits = serializers.ListField(
+        child=serializers.DictField(),
+        required=False,
+        help_text="Forge Immersive lessons only: the scene kits its scenes use.",
     )
 
 
@@ -115,3 +158,19 @@ class SlideClipWriteSerializer(serializers.Serializer):
     assetRef = serializers.CharField(
         max_length=64, help_text="`asset:<uuid>` of a video uploaded through the assets API."
     )
+
+
+class BeatAttemptSerializer(serializers.Serializer):
+    beatId = serializers.CharField()
+    kind = serializers.CharField()
+    firstPassed = serializers.BooleanField(allow_null=True)
+    passed = serializers.BooleanField()
+    attempts = serializers.IntegerField()
+    xpAwarded = serializers.IntegerField()
+    result = serializers.DictField(help_text="The latest grade, answer key included.")
+    sceneId = serializers.CharField(allow_null=True)
+    reveal = serializers.ListField(
+        child=serializers.DictField(),
+        help_text="Elements the learner copy left out (a hunt's targets), to show now.",
+    )
+    award = serializers.DictField(allow_null=True, required=False)

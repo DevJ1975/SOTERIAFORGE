@@ -138,15 +138,24 @@ const ARTICLES: readonly WikiArticle[] = [
           text: [
             'Type the person’s Email address and, if you like, a Display name.',
             'Pick a role: learner (takes training), instructor (builds content, runs classes, records evaluations) or tenant_admin (everything in this app, including other people’s roles).',
-            'Click Invite.',
+            'Pick the email language: Organization default (set on Branding), English or Español. Then click Invite.',
           ],
         },
         {
-          title: '3. Send the invite link',
+          title: '3. The invite is emailed for you',
           text: [
-            'An Invite link appears under the form. When the server’s email is set up, the person also gets it by email. You can copy the link and send it yourself, for example by text message.',
+            'Forge emails the invite on its own and the note under the form says so: there is nothing else to do. To send it yourself too (for example by text message), open "Send the link yourself instead" and copy the link.',
             'The person opens the link, chooses a password (at least 8 characters) and is signed in. Until then their status shows invited.',
           ],
+        },
+        {
+          title: '4. Check the invite email, or send it again',
+          text: [
+            'Under an invited person’s status you see what happened to the email: Invite email sent, queued (it goes out within minutes), failed, or blocked (the address bounced before).',
+            'Click Resend invite to make a fresh link and email it again (the old link stops working). The new link also appears at the top to copy. Under the status you can change which language that person’s emails use.',
+          ],
+          shot: 'members-resend.png',
+          alt: 'An invited person with “Invite email sent”, the email language menu and the Resend invite button',
         },
       ],
       tips: [
@@ -171,15 +180,24 @@ const ARTICLES: readonly WikiArticle[] = [
           text: [
             'Escribe el correo ("Email address") y, si quieres, un nombre ("Display name").',
             'Elige un rol: learner (toma la formación), instructor (crea contenido, da clases, registra evaluaciones) o tenant_admin (todo en esta app, incluso los roles de otros).',
-            'Haz clic en "Invite".',
+            'Elige el idioma del correo: "Organization default" (el de Branding), "English" o "Español". Luego haz clic en "Invite".',
           ],
         },
         {
-          title: '3. Envía el enlace de invitación',
+          title: '3. La invitación se envía por correo sola',
           text: [
-            'Aparece un "Invite link" debajo del formulario. Cuando el correo del servidor está configurado, la persona también lo recibe por correo. Puedes copiar el enlace y enviarlo tú, por ejemplo por mensaje de texto.',
+            'Forge envía la invitación por correo solo y la nota debajo del formulario lo confirma: no tienes que hacer nada más. Para enviarla tú también (por ejemplo por mensaje de texto), abre "Send the link yourself instead" y copia el enlace.',
             'La persona abre el enlace, elige una contraseña (mínimo 8 caracteres) y queda dentro. Mientras tanto su estado dice invited.',
           ],
+        },
+        {
+          title: '4. Revisa el correo de invitación o envíalo otra vez',
+          text: [
+            'Debajo del estado de una persona invitada ves qué pasó con el correo: "Invite email sent" (enviado), "queued" (sale en unos minutos), "failed" (falló) o "blocked" (esa dirección rebotó antes).',
+            'Haz clic en "Resend invite" para crear un enlace nuevo y volver a enviarlo (el anterior deja de funcionar). El enlace nuevo también aparece arriba para copiarlo. Debajo del estado puedes cambiar el idioma de los correos de esa persona.',
+          ],
+          shot: 'members-resend.png',
+          alt: 'Una persona invitada con “Invite email sent”, el menú de idioma del correo y el botón Resend invite',
         },
       ],
       tips: [
@@ -1770,7 +1788,7 @@ const ARTICLES: readonly WikiArticle[] = [
         {
           title: '1. Logo, icon and font',
           text: [
-            'Click Branding. Paste a Logo URL and a Favicon URL (web addresses of the pictures), type a Font Family if you have one, and the Email From Name learners see on emails.',
+            'Click Branding. Paste a Logo URL and a Favicon URL (web addresses of the pictures), type a Font Family if you have one, and the Email From Name learners see on emails. Email language sets the language of everyone’s emails (invites, resets, reminders); a person’s own choice on Members wins.',
           ],
           shot: 'branding.png',
           alt: 'The Branding page with logo, favicon, font, email name and colours',
@@ -1793,7 +1811,7 @@ const ARTICLES: readonly WikiArticle[] = [
         {
           title: '1. Logo, ícono y fuente',
           text: [
-            'Haz clic en "Branding". Pega la dirección web del logo ("Logo URL") y del ícono ("Favicon URL"), escribe la fuente si tienes una y el nombre que verán los alumnos en los correos ("Email From Name").',
+            'Haz clic en "Branding". Pega la dirección web del logo ("Logo URL") y del ícono ("Favicon URL"), escribe la fuente si tienes una y el nombre que verán los alumnos en los correos ("Email From Name"). "Email language" fija el idioma de los correos de todos (invitaciones, contraseñas, recordatorios); gana lo que se elija para una persona en "Members".',
           ],
           shot: 'branding.png',
           alt: 'La página Branding con logo, ícono, fuente, nombre de correo y colores',
@@ -2055,11 +2073,11 @@ const FAQS: readonly WikiFaq[] = [
     slug: 'invite-members',
     en: {
       q: 'Someone says their invite link doesn’t work.',
-      a: 'Invite links last 7 days. Ask them to click "Forgot password?" on the sign-in page and type their email: Forge sends a fresh invite link. If emails are not arriving, open a support ticket.',
+      a: 'Invite links last 7 days. On Members, the line under their status says whether the email was sent or failed. Ask them to check spam, then click Resend invite; you can also copy the new link and send it yourself. If emails still don’t arrive, open a support ticket.',
     },
     es: {
       q: 'Alguien dice que su enlace de invitación no funciona.',
-      a: 'Los enlaces de invitación duran 7 días. Pídele que haga clic en "Forgot password?" en la página de inicio de sesión y escriba su correo: Forge le envía un enlace nuevo. Si no llegan los correos, abre un ticket de soporte.',
+      a: 'Los enlaces de invitación duran 7 días. En "Members", la línea bajo su estado dice si el correo se envió o falló. Pídele que revise spam y haz clic en "Resend invite"; también puedes copiar el enlace nuevo y enviarlo tú. Si aún no llegan los correos, abre un ticket de soporte.',
     },
   },
   {

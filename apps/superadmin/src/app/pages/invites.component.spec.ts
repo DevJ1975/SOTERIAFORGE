@@ -127,11 +127,45 @@ describe('InvitesComponent', () => {
       role: 'demo_tester',
       sendEmail: true,
       accessDays: 7,
+      emailLanguage: '',
     });
     const result = fixture.nativeElement.querySelector('[data-testid="result"]') as HTMLElement;
     expect(result.textContent).toContain('Email isn’t set up');
+    expect((result.querySelector('[data-testid="fallback"]') as HTMLDetailsElement).open).toBe(
+      true,
+    );
     expect((result.querySelector('input') as HTMLInputElement).value).toBe(created.inviteLink);
     expect(result.querySelector('textarea')?.value).toContain('our demo company');
+  });
+
+  it('says the invite was emailed and folds the copy-and-paste link away', async () => {
+    invitesApi.invite.mockImplementationOnce(async () => ({ ...created, email: 'sent' as const }));
+    const fixture = await create({ tenant: 'demo' });
+    const c = fixture.componentInstance as unknown as Internals;
+    c.email = 'pat@example.com';
+    await c.send();
+    fixture.detectChanges();
+    const result = fixture.nativeElement.querySelector('[data-testid="result"]') as HTMLElement;
+    expect(result.textContent).toContain('Invite emailed to');
+    expect(result.textContent).toContain('Nothing else to do');
+    const fallback = result.querySelector('[data-testid="fallback"]') as HTMLDetailsElement;
+    expect(fallback.open).toBe(false);
+  });
+
+  it('shows whether the invite email went out and resends it', async () => {
+    const waiting = {
+      ...created.member,
+      demoTester: false,
+      inviteEmail: { status: 'failed' as const, at: '2026-12-16T03:00:00Z', error: 'HTTP 422' },
+    };
+    invitesApi.list.mockImplementation(async () => ({ ...list(false), invites: [waiting] }));
+    const fixture = await create();
+    const el: HTMLElement = fixture.nativeElement;
+    expect(el.querySelector('[data-testid="invite-email"]')?.textContent).toContain('email failed');
+    (el.querySelector('[data-testid="resend"] button') as HTMLButtonElement).click();
+    await fixture.whenStable();
+    expect(invitesApi.newLink).toHaveBeenCalledWith('acme', 'm1', true);
+    invitesApi.list.mockImplementation(async (id: string) => list(id === 'demo'));
   });
 
   it('resets the demo only with the typed confirmation', async () => {

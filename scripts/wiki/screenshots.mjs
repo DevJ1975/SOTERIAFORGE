@@ -59,6 +59,14 @@ async function tryStep(name, fn) {
       await go(p, A, '/members');
       await shot(p, 'members.png');
     });
+    // Needs someone still "invited" on the first page of the table (invite one first).
+    await tryStep('members-resend', async () => {
+      await go(p, A, '/members');
+      await p.locator('[data-testid="resend-invite"]').first().scrollIntoViewIfNeeded();
+      await p.evaluate(() => window.scrollBy(0, 200));
+      await p.waitForTimeout(400);
+      await shot(p, 'members-resend.png');
+    });
     await tryStep('members-actions', async () => {
       await go(p, A, '/members');
       await p.locator('p-table, table').first().scrollIntoViewIfNeeded();
@@ -271,6 +279,20 @@ async function tryStep(name, fn) {
         await shot(p, name);
       });
     }
+    // Email page: setup card (with a test address typed in), then the log.
+    await tryStep('email', async () => {
+      await go(p, S, '/email');
+      await p.fill('input[name="testTo"]', 'jay@example.com');
+      await shot(p, 'email-setup.png');
+      await scrollTo(p, 'Sent and queued');
+      await shot(p, 'email-log.png');
+    });
+    // Invite people: the Waiting to accept list with each invite email's status.
+    await tryStep('invite-email-status', async () => {
+      await go(p, S, '/invites?tenant=granite');
+      await scrollTo(p, 'Waiting to accept');
+      await shot(p, 'invite-email-status.png');
+    });
     await tryStep('library-course', async () => {
       await go(p, S, '/library');
       if (await p.getByRole('button', { name: 'Edit' }).count()) return;

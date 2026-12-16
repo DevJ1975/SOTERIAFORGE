@@ -46,8 +46,8 @@
       "fingerprint": "ae2e621c4b27d1f6e29d68d1da48a4787a6897021e18052709addb349c14c733"
     },
     "backend/data/library/general-industry/hazcom_right_to_know": {
-      "version": "0.3.0",
-      "fingerprint": "775ecc37f7577159278622f5cc749af792389046e9091ac8a10849fc08f38b04"
+      "version": "0.4.0",
+      "fingerprint": "60e59a5f1f9315042ca6e7da08be8e1d28eb37b7abbdbfffd8adab328f4c3e66"
     },
     "backend/data/library/general-industry/hazmat_dust": {
       "version": "0.3.1",
