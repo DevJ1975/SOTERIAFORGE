@@ -149,7 +149,15 @@ const SUPPORTED: readonly ApiQuestion['type'][] = [
         }
       } @else {
         @if (current(); as q) {
-          <div class="kc__progress">
+          <!-- data-report-*: the question on screen, for the Report a problem button. -->
+          <div
+            class="kc__progress"
+            data-report-ctx
+            [attr.data-report-question]="position()"
+            [attr.data-report-question-count]="activeQuiz().questions.length"
+            [attr.data-report-question-id]="q.id"
+            [attr.data-report-question-text]="q.prompt"
+          >
             <p class="sf-sub" aria-live="polite">
               Question {{ position() }} of {{ activeQuiz().questions.length }}
             </p>
