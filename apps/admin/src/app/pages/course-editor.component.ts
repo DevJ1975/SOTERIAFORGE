@@ -26,6 +26,7 @@ import {
 } from '@assurance/lms-core';
 import { MemberAdminService } from '@assurance/tenant';
 import { LessonFormComponent, type PickerOption } from './lesson-form.component';
+import { CourseVersionsComponent } from './course-versions.component';
 
 @Component({
   selector: 'assurance-admin-course-editor',
@@ -38,6 +39,7 @@ import { LessonFormComponent, type PickerOption } from './lesson-form.component'
     MultiSelectModule,
     CheckboxModule,
     LessonFormComponent,
+    CourseVersionsComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -347,6 +349,9 @@ import { LessonFormComponent, type PickerOption } from './lesson-form.component'
             }
           }
         </div>
+
+        <!-- Shows itself only for courses seeded from versioned content files. -->
+        <assurance-admin-course-versions [courseId]="course()!.id" />
       } @else {
         <p>Course not found.</p>
       }

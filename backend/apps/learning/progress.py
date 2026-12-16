@@ -117,6 +117,9 @@ def complete_lesson(
         course_finished = all_done and enrollment.completed_at is None
         if course_finished:
             enrollment.completed_at = now
+            # Remember which version of the content this pass was trained on. The course
+            # can move on later; this stays, and the certificate and xAPI record copy it.
+            enrollment.completed_version = enrollment.course.content_version
         enrollment.last_activity_at = now
         enrollment.save()
 
@@ -205,14 +208,23 @@ def start_new_cycle(enrollment: Enrollment, *, due_at=None, reason: str = "refre
             completed_at=enrollment.completed_at,
             lessons=snapshot,
             reason=reason,
+            course_version=enrollment.completed_version,
         )
         progress.update(completed_at=None, score=None, runtime={})
         enrollment.cycle += 1
         enrollment.progress_pct = 0
         enrollment.completed_at = None
+        enrollment.completed_version = ""
         enrollment.due_at = due_at
         enrollment.save(
-            update_fields=["cycle", "progress_pct", "completed_at", "due_at", "updated_at"]
+            update_fields=[
+                "cycle",
+                "progress_pct",
+                "completed_at",
+                "completed_version",
+                "due_at",
+                "updated_at",
+            ]
         )
         record(
             action="learning.enrollment.new_cycle",
@@ -231,13 +243,15 @@ def email_certificate(enrollment: Enrollment) -> None:
 
     from apps.accounts.emails import _base_url
     from apps.mailer import content, outbox
+    from apps.mailer.i18n import lang_for, long_date
 
     member = enrollment.member
     if not (settings.EMAIL_CERTIFICATES and member.email):
         return
     from . import certificates
 
-    completed_on = timezone.localtime(enrollment.completed_at).date().strftime("%B %-d, %Y")
+    lang = lang_for(member, enrollment.tenant)
+    completed_on = long_date(timezone.localtime(enrollment.completed_at).date(), lang)
     from apps.tenants import rls
 
     with rls.bypass():  # runs after commit, sometimes outside a tenant's request
@@ -247,9 +261,10 @@ def email_certificate(enrollment: Enrollment) -> None:
         enrollment.course.title,
         completed_on,
         _base_url(member) + "/",
-        expires_on=cert.expires_on.strftime("%B %-d, %Y") if cert and cert.expires_on else "",
+        expires_on=long_date(cert.expires_on, lang) if cert and cert.expires_on else "",
         code=certificates.display_code(cert.code) if cert else "",
         verify_link=certificates.verify_url(),
+        lang=lang,
     )
     outbox.send(
         "certificate",

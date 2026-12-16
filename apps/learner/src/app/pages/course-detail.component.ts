@@ -17,7 +17,11 @@ import {
   type ApiLessonSummary,
   type ContentType,
 } from '@assurance/lms-core';
-import { SfIconComponent, SfProgressRingComponent } from '@assurance/ui';
+import {
+  SfCourseChangelogComponent,
+  SfIconComponent,
+  SfProgressRingComponent,
+} from '@assurance/ui';
 import { OfflineCourses } from '../offline/offline-courses.service';
 import { formatBytes, offlineLessonTag } from '../offline/offline-labels';
 
@@ -35,7 +39,13 @@ const CONTENT_TYPE_LABELS: Record<ContentType, string> = {
 @Component({
   selector: 'assurance-learner-course-detail',
   standalone: true,
-  imports: [RouterLink, SfIconComponent, SfProgressRingComponent, TutorChatComponent],
+  imports: [
+    RouterLink,
+    SfCourseChangelogComponent,
+    SfIconComponent,
+    SfProgressRingComponent,
+    TutorChatComponent,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="cd" aria-labelledby="cd-heading">
@@ -82,6 +92,18 @@ const CONTENT_TYPE_LABELS: Record<ContentType, string> = {
             </p>
           </div>
         </header>
+
+        @if (c.version) {
+          <!-- Version and "What's new": the newest notes, or everything since the
+               version this learner finished (docs/course-versioning.md). -->
+          <div class="sf-card cd__version">
+            <sf-course-changelog
+              [version]="c.version"
+              [changelog]="c.changelog"
+              [completedVersion]="c.enrollment?.completedVersion ?? ''"
+            />
+          </div>
+        }
 
         <section
           class="sf-card cd__offline"
@@ -266,6 +288,9 @@ const CONTENT_TYPE_LABELS: Record<ContentType, string> = {
         flex-wrap: wrap;
         gap: var(--sf-space-1, 0.25rem) var(--sf-space-4, 1rem);
         margin: var(--sf-space-3, 0.75rem) 0 0;
+      }
+      .cd__version {
+        padding: var(--sf-space-4, 1rem);
       }
       .cd__module {
         display: grid;

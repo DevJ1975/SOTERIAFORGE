@@ -53,6 +53,7 @@ function outline(overrides: Partial<ApiCourseOutline> = {}): ApiCourseOutline {
       dueAt: null,
       progressPct: 40,
       completedAt: null,
+      completedVersion: '',
       lastActivityAt: null,
       createdAt: '',
     },
@@ -193,6 +194,46 @@ describe('CourseDetailComponent', () => {
     expect(text).toContain('Total: 15 min');
     expect(text).toContain('2 lessons');
     expect(text).toContain('Tested out');
+  });
+
+  it('shows the version and what changed since the version the learner finished', async () => {
+    api.course.mockResolvedValue(
+      outline({
+        version: '2.0.0',
+        changelog: [
+          {
+            version: '2.0.0',
+            date: '2026-12-15',
+            kind: 'major',
+            changes: [{ section: 'Changed', items: ['Lesson 6: eyewash first.'] }],
+          },
+          {
+            version: '1.1.0',
+            date: '2026-12-12',
+            kind: 'minor',
+            changes: [{ section: 'Added', items: ['Lesson 2: a new hunt.'] }],
+          },
+          {
+            version: '1.0.0',
+            date: '2026-12-11',
+            kind: 'major',
+            changes: [{ section: 'Added', items: ['First version.'] }],
+          },
+        ],
+        enrollment: { ...outline().enrollment!, completedVersion: '1.0.0' },
+      }),
+    );
+    const text = (await render()).textContent ?? '';
+    expect(text).toContain('Version 2.0.0');
+    expect(text).toContain('You finished version 1.0.0');
+    expect(text).toContain('Lesson 6: eyewash first.');
+    expect(text).toContain('Lesson 2: a new hunt.');
+    expect(text).not.toContain('First version.');
+  });
+
+  it('shows no version block for a course built in the admin app', async () => {
+    api.course.mockResolvedValue(outline({ version: '', changelog: [] }));
+    expect((await render()).querySelector('sf-course-changelog')).toBeNull();
   });
 
   it('enrolls a published course with no enrollment, then refreshes', async () => {

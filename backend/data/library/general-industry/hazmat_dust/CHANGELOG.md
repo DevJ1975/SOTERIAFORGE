@@ -1,0 +1,45 @@
+# Changelog: Forge Manufacturing · Lesson 12: HazMat and Combustible Dust
+
+What changed in this lesson, newest first, written for trainers. The version is the
+`"version"` in course.json. It stays 0.x until the lesson's review is signed off.
+How to add an entry and pick major, minor or patch: docs/course-versioning.md.
+
+## [0.4.0] - 2026-12-16
+
+### Added
+
+- Optional "Already know this? Test out" check at the start, built from this lesson's 12-question bank: 90% to pass, one try per training cycle. Passing marks the lesson done as "Tested out". Nothing in the lesson itself changed.
+
+## [0.3.1] - 2026-12-11
+
+<!-- PRs 103, 113, 114 -->
+
+### Changed
+
+- Behind the scenes only: the lesson moved into the shared content library so other courses can reuse it, and its activities gained scoring files for the coming Unity game screens. Nothing a learner sees changed.
+
+## [0.3.0] - 2026-12-11
+
+<!-- PR 106 (CSP safety review) -->
+
+### Fixed
+
+- "Scan the shop": a new hazard spot for a grinder throwing sparks over sawdust. That is hot work: it needs a permit, the dust cleaned up first and a fire watch.
+- "Scan the shop": the ordinary shop vacuum now counts as a hazard. Combustible dust needs a vacuum rated for it.
+
+## [0.2.0] - 2026-12-11
+
+<!-- PR 102 -->
+
+### Added
+
+- "At your site" lines on "Spills: clean it or call it" that fill in the emergency number and where the spill kits are from the admin app's Site profile. A blank profile field falls back to general wording.
+
+## [0.1.0] - 2026-12-11
+
+<!-- PR 100 -->
+
+### Added
+
+- First draft of the lesson for trainer review: narrated slides with Coach Ray ("The second blast: how dust explodes", "Housekeeping, ignition, and flammable liquids", "Spills: clean it or call it"), the activities "Scan the shop", "Build the pentagon", "Clean it or call it", "Two calls on the floor", and the knowledge check "Lesson 12: HazMat and Combustible Dust check" (pass mark 80%).
+- Twelve final exam questions in the lesson's exam bank (used by the Forge Manufacturing final exam).

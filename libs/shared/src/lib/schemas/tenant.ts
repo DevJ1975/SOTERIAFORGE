@@ -10,6 +10,8 @@ export const branding = z.object({
   colors: z.record(z.string(), z.string()).default({}),
   fontFamily: z.string().optional(),
   emailFromName: z.string().optional(),
+  /** Default email language ('' or missing = English); a person's own setting wins. */
+  emailLanguage: z.enum(['', 'en', 'es']).optional(),
 });
 export type Branding = z.infer<typeof branding>;
 

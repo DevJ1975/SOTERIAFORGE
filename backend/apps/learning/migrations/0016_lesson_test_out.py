@@ -6,7 +6,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ("learning", "0014_course_folders"),
+        ("learning", "0015_course_versions"),
     ]
 
     operations = [

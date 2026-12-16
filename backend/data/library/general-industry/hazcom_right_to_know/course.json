@@ -1,7 +1,7 @@
 {
   "format": 1,
   "pack": "hazcom",
-  "version": "0.1.0",
+  "version": "0.4.0",
   "category": "general-industry",
   "assetPrefix": "hazcom-rtk-",
   "title": "Hazard Communication: Your Right to Know",
@@ -2685,7 +2685,7 @@
                 "id": "b",
                 "text": "Take the gloves off, plus rings, and roll up loose sleeves before you run the drill.",
                 "isCorrect": true,
-                "feedback": "Right. At rotating equipment, gloves come off. The right glove for one job is the wrong one for the next."
+                "feedback": "Right. At rotating equipment, gloves come off, with rings, and loose sleeves get rolled up. A spinning chuck can grab a glove and pull the hand in."
               },
               {
                 "id": "c",
@@ -4810,12 +4810,34 @@
           "xp": 25
         },
         {
+          "type": "unity",
+          "title": "Glove Locker (3D)",
+          "run": "hazcom_right_to_know.gloves3d",
+          "key": "forge-games/hazcom_right_to_know.gloves3d",
+          "scenario": "games/gloves3d.game.json",
+          "view": "games/gloves3d.view.json",
+          "minutes": 5,
+          "xp": 50,
+          "tags": ["HAZCOM.7"]
+        },
+        {
           "type": "game",
           "title": "Spill calls",
           "game": "spill",
           "minutes": 4,
           "tags": ["HAZCOM.7"],
           "xp": 25
+        },
+        {
+          "type": "unity",
+          "title": "Chemical Storeroom (3D)",
+          "run": "hazcom_right_to_know.storeroom",
+          "key": "forge-games/hazcom_right_to_know.storeroom",
+          "scenario": "games/storeroom.game.json",
+          "view": "games/storeroom.view.json",
+          "minutes": 7,
+          "xp": 50,
+          "tags": ["HAZCOM.7"]
         }
       ]
     },

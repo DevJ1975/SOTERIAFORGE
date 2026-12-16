@@ -23,6 +23,12 @@ const OUT = join(
   '../../apps/learner/public/assets/avatars',
 );
 const LIVE_OUT = join(OUT, 'live');
+// The iPhone/iPad app gets the still pictures in its asset catalog (Xcode renders SVG
+// there as vector art), so the avatar picker works offline and with no web view.
+const APPLE_OUT = join(
+  dirname(fileURLToPath(import.meta.url)),
+  '../../apple/Apps/iOS/Assets.xcassets/Avatars',
+);
 
 // ---- colour helpers --------------------------------------------------------
 const hex = (n) => n.toString(16).padStart(2, '0');
@@ -461,5 +467,25 @@ for (const [slug, make] of Object.entries(all)) {
   const body = make().replace(/\n\s*/g, '').replace(/>\s+</g, '><');
   writeFileSync(join(OUT, `${slug}.svg`), body.replace(STYLE_SLOT, '') + '\n');
   writeFileSync(join(LIVE_OUT, `${slug}.svg`), body.replace(STYLE_SLOT, liveStyle(slug)) + '\n');
+  // Asset names are prefixed so they can't clash with the app's own images.
+  const set = join(APPLE_OUT, `avatar-${slug}.imageset`);
+  mkdirSync(set, { recursive: true });
+  writeFileSync(join(set, `${slug}.svg`), body.replace(STYLE_SLOT, '') + '\n');
+  writeFileSync(
+    join(set, 'Contents.json'),
+    JSON.stringify(
+      {
+        images: [{ filename: `${slug}.svg`, idiom: 'universal' }],
+        info: { author: 'xcode', version: 1 },
+        properties: { 'preserves-vector-representation': true },
+      },
+      null,
+      2,
+    ) + '\n',
+  );
 }
+writeFileSync(
+  join(APPLE_OUT, 'Contents.json'),
+  JSON.stringify({ info: { author: 'xcode', version: 1 } }, null, 2) + '\n',
+);
 console.log(`Wrote ${Object.keys(all).length} avatars (still + live) to ${OUT}`);

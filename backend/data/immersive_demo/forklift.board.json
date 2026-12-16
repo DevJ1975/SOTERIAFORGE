@@ -1,0 +1,92 @@
+[
+  {
+    "title": "Pre-op check",
+    "clues": [
+      {
+        "points": 100,
+        "prompt": "A truck fails its pre-op check. What happens to it?",
+        "options": [
+          "Drive it slowly to the shop",
+          "Tag it out and report it",
+          "Use it for one more shift"
+        ],
+        "correctIndex": 1,
+        "explain": "A truck that fails the check is tagged out and reported. It is not driven."
+      },
+      {
+        "points": 200,
+        "prompt": "Where do you find how much the truck can lift?",
+        "options": ["The capacity data plate", "The horn button", "The fuel gauge"],
+        "correctIndex": 0
+      },
+      {
+        "points": 300,
+        "prompt": "What do you look for on the forks?",
+        "options": ["Fresh paint", "Cracks at the heel and bent tips", "The brand name"],
+        "correctIndex": 1
+      }
+    ]
+  },
+  {
+    "title": "Aisles and people",
+    "clues": [
+      {
+        "points": 100,
+        "prompt": "Someone steps into the aisle ahead. You...",
+        "options": [
+          "Sound the horn and stop",
+          "Speed up to pass first",
+          "Flash the lights and keep going"
+        ],
+        "correctIndex": 0
+      },
+      {
+        "points": 200,
+        "prompt": "Can anyone walk under raised forks?",
+        "options": ["Yes, if they are quick", "Only supervisors", "Never"],
+        "correctIndex": 2
+      },
+      {
+        "points": 300,
+        "prompt": "Your load blocks your view forward. You should...",
+        "options": [
+          "Drive in reverse, looking where you travel",
+          "Lean out the side",
+          "Raise the load higher"
+        ],
+        "correctIndex": 0
+      }
+    ]
+  },
+  {
+    "title": "Loads and stacks",
+    "clues": [
+      {
+        "points": 100,
+        "prompt": "A pallet stack is leaning into your aisle. What now?",
+        "options": [
+          "Drive past quickly",
+          "Stop, report it and take another route",
+          "Push it back with the forks"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "points": 200,
+        "prompt": "When travelling with a load, keep the forks...",
+        "options": ["As high as possible", "Low, a few inches off the floor", "Tilted forward"],
+        "correctIndex": 1
+      },
+      {
+        "points": 300,
+        "prompt": "Fluid is pooling under the truck. Before you drive you...",
+        "options": [
+          "Find the source and report it",
+          "Wipe it up and go",
+          "Ignore it if it's small"
+        ],
+        "correctIndex": 0
+      }
+    ]
+  }
+]

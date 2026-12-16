@@ -1,0 +1,101 @@
+{
+  "about": "The content fingerprint each course folder had at its current version. Written by scripts/content/version.py; checked by backend/tests/test_content_versions.py. Don't edit by hand.",
+  "units": {
+    "backend/data/forklift_classroom": {
+      "version": "1.0.0",
+      "fingerprint": "041ccae74f276181764cc2a28bedd546698b97f9091bbbd3e888b4697f8623cb"
+    },
+    "backend/data/forklift_course": {
+      "version": "1.0.0",
+      "fingerprint": "2daeeaac814dc3a7ffad96dd93ba342fcf4021021351115c97900b084148daab"
+    },
+    "backend/data/forklift_demo": {
+      "version": "1.0.1",
+      "fingerprint": "be0f3aac6b11b4e0bd023156ecf7f96895cdd327497ac9a8f363034d5c589cb8"
+    },
+    "backend/data/library/courses/forge-manufacturing": {
+      "version": "0.1.0",
+      "fingerprint": "9340efa8ff3ec4b8c00069de9fa042cfaf64b4935743f731a1e47aaa2e356b4a"
+    },
+    "backend/data/library/courses/forge-manufacturing/final_exam": {
+      "version": "0.2.0",
+      "fingerprint": "1b13eaace4c2cef10378bbe3170fbfcad07a847ad49aafc5c522dd14950b7809"
+    },
+    "backend/data/library/general-industry/confined_spaces": {
+      "version": "0.3.1",
+      "fingerprint": "9342ed6082cf342d60ac95b7485341f9cce50d09ceebe223eac1570249c7395d"
+    },
+    "backend/data/library/general-industry/electrical": {
+      "version": "0.4.0",
+      "fingerprint": "5a95315c2f54db1b62eaea2e3703437d26022685ff273baa7d17049f447934eb"
+    },
+    "backend/data/library/general-industry/ergonomics": {
+      "version": "0.2.0",
+      "fingerprint": "df2fdfffd28c85425de5d1c1913631b95f325a6e8ffa6a74e1488464601e9f7a"
+    },
+    "backend/data/library/general-industry/exit_fire": {
+      "version": "0.4.0",
+      "fingerprint": "24c7bbacc94bf259944d8e5169138bf8ea5e8766068c1782b07fdc8feac9554e"
+    },
+    "backend/data/library/general-industry/hazcom": {
+      "version": "0.5.0",
+      "fingerprint": "3a0f0c50c834f8f3a0c3b0bfaa78b1f7eea95d881e4865916d3229b8790eff01"
+    },
+    "backend/data/library/general-industry/hazcom_california": {
+      "version": "0.1.0",
+      "fingerprint": "ae2e621c4b27d1f6e29d68d1da48a4787a6897021e18052709addb349c14c733"
+    },
+    "backend/data/library/general-industry/hazcom_right_to_know": {
+      "version": "0.4.0",
+      "fingerprint": "60e59a5f1f9315042ca6e7da08be8e1d28eb37b7abbdbfffd8adab328f4c3e66"
+    },
+    "backend/data/library/general-industry/hazmat_dust": {
+      "version": "0.4.0",
+      "fingerprint": "63abb31cb3c9d062c1aa0ba8a62902af56ed95caa82209d5e208f040439a2dbb"
+    },
+    "backend/data/library/general-industry/loto": {
+      "version": "0.3.0",
+      "fingerprint": "baa29a99f4e221644ba0a5daf1ffd2154a00b5b848ffeee46b618a1bc2bee458"
+    },
+    "backend/data/library/general-industry/machine_guarding": {
+      "version": "0.3.0",
+      "fingerprint": "320dbd501637ada6508b650f05ebaa7aca4d3b915b1671a7f00d69059f85990e"
+    },
+    "backend/data/library/general-industry/materials_handling": {
+      "version": "0.2.0",
+      "fingerprint": "65b8460195f611e96ef36374058f606cad5e9c80395bc19fdf4988beb753f221"
+    },
+    "backend/data/library/general-industry/osha": {
+      "version": "0.4.0",
+      "fingerprint": "d2a343fb0d3d37dad8eb6dccffd7b6693170128fe6b99a3613e776a74815d8e3"
+    },
+    "backend/data/library/general-industry/pit": {
+      "version": "0.2.1",
+      "fingerprint": "b89bc73785dc9c869720e775051e1f625a97546b3ab14f034d049c0b9d576533"
+    },
+    "backend/data/library/general-industry/ppe": {
+      "version": "0.3.0",
+      "fingerprint": "2d5f17d879bb1224bf9fd010fbd26413f6f181f737d951c1cc1c947bc9988553"
+    },
+    "backend/data/library/general-industry/safety_programs": {
+      "version": "0.4.0",
+      "fingerprint": "cf6c0ec36884673eaaec440192bb64cae8232e47346d5806b609552eedace62b"
+    },
+    "backend/data/library/general-industry/walking_surfaces": {
+      "version": "0.3.0",
+      "fingerprint": "5a832e601b045761dfc8e5949fd6496d4dfa5c7e08c60b882044dc2b607f422a"
+    },
+    "content/packs/construction-core.json": {
+      "version": "0.2.1",
+      "fingerprint": "c8fd3ebf7981c4def689c84f6be32069678be5882bbc86d8a149e9fd7d2c9e3f"
+    },
+    "content/packs/equipment-sims.json": {
+      "version": "0.2.0",
+      "fingerprint": "c1d23a38ffbbf294ec2095961ca44533d89baccdf5942628d2b2251ff6c30e7e"
+    },
+    "content/packs/general-industry-core.json": {
+      "version": "0.2.0",
+      "fingerprint": "ed5e8cd5e4669de01c119abeb1da8a2c09be2f7925511ba786cbee7eaaf9d620"
+    }
+  }
+}
