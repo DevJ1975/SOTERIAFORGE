@@ -56,6 +56,12 @@ public struct SupportOptions: Codable, Sendable, Equatable {
         public var value: String
         public var label: String
         public var id: String { value }
+
+        // Public so the app can keep a built-in copy for when support/options is unreachable.
+        public init(value: String, label: String) {
+            self.value = value
+            self.label = label
+        }
     }
 
     public var categories: [Choice]
