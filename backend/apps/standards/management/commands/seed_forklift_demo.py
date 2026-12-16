@@ -458,6 +458,15 @@ class Command(BaseCommand):
             course.summary = course_data.get("summary", "")
             course.cover_ref = card
             course.tags = course_data["tags"]
+            # Only when the course file says, so a reseed doesn't undo an admin's own
+            # setting: how long the certificate lasts (the training matrix reopens the
+            # course after), and other courses this one covers (finishing it completes them).
+            if "validForMonths" in course_data:
+                course.valid_for_months = course_data["validForMonths"]
+            if "alsoCompletes" in course_data:
+                course.also_completes = course_data["alsoCompletes"]
+            if "followUps" in course_data:
+                course.follow_ups = course_data["followUps"]
             # The content's version and changelog (course.json "version" + CHANGELOG.md),
             # so learners' completions record which version they took.
             try:
@@ -523,6 +532,11 @@ class Command(BaseCommand):
                     lesson.asset_ref = str(games[spec["game"]].pk) if kind == "game" else ""
                     lesson.quiz = quiz if kind == "quiz" else None
                     lesson.content_key = spec.get("key", lesson.content_key)
+                    # A "signoff" lesson (supervisor floor check) is its checklist: the
+                    # key points the supervisor ticks before signing it off.
+                    # Only when the spec has them, so a reseed keeps an admin's own points.
+                    if "keyPoints" in spec:
+                        lesson.key_points = spec["keyPoints"]
                     if kind == "slides":
                         slides = course_data["decks"][spec["deck"]]
                         lesson.transcript = "\n\n".join(
