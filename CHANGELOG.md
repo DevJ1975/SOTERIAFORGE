@@ -156,6 +156,13 @@ written after the fact from the git history.
 
 ### Fixed
 
+- Questions written on a slide now tick. Every click inside a learner's slide was being
+  cancelled, so the answers to a slide question (one answer or "choose all that apply")
+  and the "I understand" box never ticked, on computers and phones, and Enter on "Check
+  my answer" did nothing. Broken since 2026-12-09. (#PR)
+- "Submit quiz" works again on graded quizzes and final exams in the web app. The
+  submission carries an Idempotency-Key header that the API's CORS settings didn't
+  allow, so the browser blocked it before it left the device (since 2026-12-10). (#PR)
 - Loading the HazCom course without `--games-url` no longer reports its 3D games
   as "Left out": they wait for the games build with a plain note, and the
   backend seed check is green again. (#142)
