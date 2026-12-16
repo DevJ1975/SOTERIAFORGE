@@ -11,7 +11,8 @@ every step. Nothing here is legal advice; check your plan with your own counsel.
 About 55 minutes with Coach Ray: why the training matters, your site's plan, what
 counts as workplace violence (the four types), warning signs and risky setups, keeping
 yourself safe, reporting without fear, the violent incident log and records, and who to
-ask. Four activities with 20 practice calls, and a 15-question final check (80% to pass,
+ask. Four picture-first activities (photo drag-and-drop sorts, and 20 practice calls
+shown one at a time with a photo each), and a 15-question final check (80% to pass,
 drawn from 27, six must-get-right questions). Each lesson has a written objective.
 
 The course is calm on purpose: no injuries, weapons or blood are shown, and Ray tells

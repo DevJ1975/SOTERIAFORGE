@@ -80,6 +80,75 @@
     },
     "report_phone": {
       "file": "report_phone.jpg"
+    },
+    "t1_steal": {
+      "file": "t1_steal.jpg"
+    },
+    "t1_van": {
+      "file": "t1_van.jpg"
+    },
+    "t2_cashier": {
+      "file": "t2_cashier.jpg"
+    },
+    "t2_reception": {
+      "file": "t2_reception.jpg"
+    },
+    "t3_writeup": {
+      "file": "t3_writeup.jpg"
+    },
+    "t3_former": {
+      "file": "t3_former.jpg"
+    },
+    "t4_car": {
+      "file": "t4_car.jpg"
+    },
+    "t4_phone": {
+      "file": "t4_phone.jpg"
+    },
+    "r_alone_cash": {
+      "file": "r_alone_cash.jpg"
+    },
+    "r_dark_lot": {
+      "file": "r_dark_lot.jpg"
+    },
+    "r_propped_door": {
+      "file": "r_propped_door.jpg"
+    },
+    "r_lone_counter": {
+      "file": "r_lone_counter.jpg"
+    },
+    "r_two_counter": {
+      "file": "r_two_counter.jpg"
+    },
+    "r_drop_safe": {
+      "file": "r_drop_safe.jpg"
+    },
+    "r_call_button": {
+      "file": "r_call_button.jpg"
+    },
+    "r_signin": {
+      "file": "r_signin.jpg"
+    },
+    "c_grab": {
+      "file": "c_grab.jpg"
+    },
+    "c_locked": {
+      "file": "c_locked.jpg"
+    },
+    "c_post": {
+      "file": "c_post.jpg"
+    },
+    "c_follow": {
+      "file": "c_follow.jpg"
+    },
+    "c_corner": {
+      "file": "c_corner.jpg"
+    },
+    "c_shout": {
+      "file": "c_shout.jpg"
+    },
+    "c_tailgate": {
+      "file": "c_tailgate.jpg"
     }
   },
   "videos": {},
@@ -801,40 +870,48 @@
       "title": "Which type is it?",
       "config": {
         "kind": "sort_buckets",
-        "title": "Sort each situation into the type of workplace violence it is.",
+        "title": "Drag each photo to the type of workplace violence it shows.",
         "passMark": 80,
         "cards": [
           {
             "id": "t1a",
-            "label": "A stranger comes in after closing to steal tools"
+            "label": "Stranger steals tools after closing",
+            "imageUrl": "picture:t1_steal"
           },
           {
             "id": "t1b",
-            "label": "Someone breaks into a parked delivery van in the lot"
+            "label": "Stranger breaks into a work van",
+            "imageUrl": "picture:t1_van"
           },
           {
             "id": "t2a",
-            "label": "A customer threatens the cashier over a refund"
+            "label": "Customer threatens the cashier",
+            "imageUrl": "picture:t2_cashier"
           },
           {
             "id": "t2b",
-            "label": "A visitor shoves a receptionist"
+            "label": "Visitor yells at the front desk",
+            "imageUrl": "picture:t2_reception"
           },
           {
             "id": "t3a",
-            "label": "A coworker says he'll 'get' his lead after a write-up"
+            "label": "Coworker angry after a write-up",
+            "imageUrl": "picture:t3_writeup"
           },
           {
             "id": "t3b",
-            "label": "A fired worker comes back and threatens the manager"
+            "label": "Fired worker comes back, threatens",
+            "imageUrl": "picture:t3_former"
           },
           {
             "id": "t4a",
-            "label": "A worker's ex-partner waits by her car"
+            "label": "Her ex waits by her car",
+            "imageUrl": "picture:t4_car"
           },
           {
             "id": "t4b",
-            "label": "A spouse keeps calling the front desk with threats"
+            "label": "A spouse calls in threats",
+            "imageUrl": "picture:t4_phone"
           }
         ],
         "buckets": [
@@ -845,12 +922,12 @@
           },
           {
             "id": "b2",
-            "label": "Type 2: customer, client or visitor",
+            "label": "Type 2: customer or visitor",
             "correctCardIds": ["t2a", "t2b"]
           },
           {
             "id": "b3",
-            "label": "Type 3: coworker or boss, past or present",
+            "label": "Type 3: coworker or boss, now or before",
             "correctCardIds": ["t3a", "t3b"]
           },
           {
@@ -862,43 +939,51 @@
       }
     },
     "risky": {
-      "title": "Risky or routine?",
+      "title": "Risky or safer?",
       "config": {
         "kind": "sort_buckets",
-        "title": "Which setups raise the risk of violence, and which are routine?",
+        "title": "Drag each photo: does it raise the risk, or make you safer?",
         "passMark": 80,
         "cards": [
           {
             "id": "r1",
-            "label": "One person closing and counting the cash alone"
+            "label": "Alone, counting cash",
+            "imageUrl": "picture:r_alone_cash"
           },
           {
             "id": "r2",
-            "label": "Burnt-out light over the employee lot"
+            "label": "Light out over the lot",
+            "imageUrl": "picture:r_dark_lot"
           },
           {
             "id": "r3",
-            "label": "Back door propped open all shift"
+            "label": "Back door propped open",
+            "imageUrl": "picture:r_propped_door"
           },
           {
             "id": "r4",
-            "label": "Public counter staffed by one person at night"
+            "label": "One person on at night",
+            "imageUrl": "picture:r_lone_counter"
           },
           {
             "id": "r5",
-            "label": "Two people on the counter after 8 p.m."
+            "label": "Two people on at night",
+            "imageUrl": "picture:r_two_counter"
           },
           {
             "id": "r6",
-            "label": "Drop safe and a posted 'little cash on hand' sign"
+            "label": "Cash goes in the drop safe",
+            "imageUrl": "picture:r_drop_safe"
           },
           {
             "id": "r7",
-            "label": "Call button under the counter that's tested monthly"
+            "label": "Call button under the counter",
+            "imageUrl": "picture:r_call_button"
           },
           {
             "id": "r8",
-            "label": "Visitors sign in at a staffed front desk"
+            "label": "Visitors sign in at the desk",
+            "imageUrl": "picture:r_signin"
           }
         ],
         "buckets": [
@@ -909,7 +994,7 @@
           },
           {
             "id": "ok",
-            "label": "A control that lowers it",
+            "label": "Makes you safer",
             "correctCardIds": ["r5", "r6", "r7", "r8"]
           }
         ]
@@ -921,6 +1006,7 @@
         "kind": "scenario_cards",
         "title": "What do you do?",
         "passMark": 80,
+        "mode": "story",
         "scenarios": [
           {
             "id": "loud",
@@ -944,7 +1030,9 @@
                 "isCorrect": false,
                 "feedback": "That gives up the counter between you. Stay where you can leave."
               }
-            ]
+            ],
+            "imageUrl": "picture:counter",
+            "imageAlt": "An upset customer leaning over a parts counter toward the worker."
           },
           {
             "id": "grab",
@@ -969,7 +1057,9 @@
                 "feedback": "Following him puts you at risk. Note what you can from a safe spot."
               }
             ],
-            "critical": true
+            "critical": true,
+            "imageUrl": "picture:c_grab",
+            "imageAlt": "A man carrying a boxed drill toward the store's exit doors without paying."
           },
           {
             "id": "joke",
@@ -993,7 +1083,9 @@
                 "isCorrect": false,
                 "feedback": "Calling him out in public can make things worse. Report it privately."
               }
-            ]
+            ],
+            "imageUrl": "picture:breakroom",
+            "imageAlt": "Coworkers sitting together in a break room."
           },
           {
             "id": "ex",
@@ -1018,7 +1110,9 @@
                 "feedback": "Don't confront him. Get the site's help instead."
               }
             ],
-            "critical": true
+            "critical": true,
+            "imageUrl": "picture:t4_car",
+            "imageAlt": "A worker at the plant door sees a man waiting by her car."
           },
           {
             "id": "alone",
@@ -1043,7 +1137,9 @@
                 "feedback": "Stepping out gives up the protection of the locked door."
               }
             ],
-            "critical": true
+            "critical": true,
+            "imageUrl": "picture:c_locked",
+            "imageAlt": "From inside a closed shop at night, someone knocks on the locked glass door."
           },
           {
             "id": "post",
@@ -1068,7 +1164,9 @@
                 "feedback": "Don't engage. Report it and let the site and police handle it."
               }
             ],
-            "critical": true
+            "critical": true,
+            "imageUrl": "picture:c_post",
+            "imageAlt": "A worker in the break room looking at his phone, worried."
           },
           {
             "id": "phone",
@@ -1093,7 +1191,9 @@
                 "feedback": "Never help someone find a worker after a threat. Pass it on right away."
               }
             ],
-            "critical": true
+            "critical": true,
+            "imageUrl": "picture:t4_phone",
+            "imageAlt": "A front desk worker on the phone, looking worried and taking notes."
           },
           {
             "id": "follow",
@@ -1118,7 +1218,9 @@
                 "feedback": "Don't confront him. Go back inside and get help."
               }
             ],
-            "critical": true
+            "critical": true,
+            "imageUrl": "picture:c_follow",
+            "imageAlt": "At night, a worker at the building door sees an angry man waiting by a car."
           },
           {
             "id": "corner",
@@ -1143,7 +1245,9 @@
                 "feedback": "Orders tend to make it worse. Keep calm and call for help."
               }
             ],
-            "critical": true
+            "critical": true,
+            "imageUrl": "picture:c_corner",
+            "imageAlt": "An upset visitor stands in front of the only door of a small office."
           },
           {
             "id": "shout",
@@ -1168,7 +1272,9 @@
                 "feedback": "Filming keeps you in harm's way. Move away and call for help."
               }
             ],
-            "critical": true
+            "critical": true,
+            "imageUrl": "picture:c_shout",
+            "imageAlt": "Through a frosted office door, two people argue and a chair is tipped over."
           },
           {
             "id": "tailgate",
@@ -1192,7 +1298,9 @@
                 "isCorrect": false,
                 "feedback": "Don't block anyone. Point them to the front desk and call security."
               }
-            ]
+            ],
+            "imageUrl": "picture:c_tailgate",
+            "imageAlt": "A stranger with no badge follows a worker through a staff-only door."
           }
         ]
       }
@@ -1203,6 +1311,7 @@
         "kind": "scenario_cards",
         "title": "Report it, or let it go?",
         "passMark": 80,
+        "mode": "story",
         "scenarios": [
           {
             "id": "small",
@@ -1220,7 +1329,9 @@
                 "isCorrect": true,
                 "feedback": "Right. Threats and scary behavior get reported and logged, even with no injury."
               }
-            ]
+            ],
+            "imageUrl": "picture:t2_cashier",
+            "imageAlt": "A customer pointing angrily at a cashier."
           },
           {
             "id": "fear",
@@ -1238,7 +1349,9 @@
                 "isCorrect": true,
                 "feedback": "Right. Your employer must accept reports and can't retaliate. [Labor Code 6401.9, 6310]"
               }
-            ]
+            ],
+            "imageUrl": "picture:supervisor_talk",
+            "imageAlt": "A worker and a supervisor talking in a quiet office."
           },
           {
             "id": "police",
@@ -1256,17 +1369,19 @@
                 "isCorrect": true,
                 "feedback": "Right. The plan covers reporting to your employer or to law enforcement without fear of reprisal."
               }
-            ]
+            ],
+            "imageUrl": "picture:parking_lot",
+            "imageAlt": "The employee parking lot at dusk."
           },
           {
             "id": "light",
-            "prompt": "The light over the side door has been out for a week.",
+            "prompt": "The back door has been propped open all week.",
             "choices": [
               {
                 "id": "a",
                 "text": "Someone else will notice.",
                 "isCorrect": false,
-                "feedback": "Poor lighting is a known risk factor. Report it."
+                "feedback": "An open door lets anyone in. Report it."
               },
               {
                 "id": "b",
@@ -1274,7 +1389,9 @@
                 "isCorrect": true,
                 "feedback": "Right. Hazard reports are how the plan finds and fixes setups like this."
               }
-            ]
+            ],
+            "imageUrl": "picture:r_propped_door",
+            "imageAlt": "A back door propped open with a brick."
           },
           {
             "id": "records",
@@ -1292,7 +1409,9 @@
                 "isCorrect": true,
                 "feedback": "Right. Your employer must give it to you free within 15 calendar days. [Labor Code 6401.9(f)]"
               }
-            ]
+            ],
+            "imageUrl": "picture:plan_binder",
+            "imageAlt": "The plan binder on a shelf by the time clock."
           },
           {
             "id": "anon",
@@ -1310,7 +1429,9 @@
                 "isCorrect": true,
                 "feedback": "Right. Tell the plan contact your worry so they can plan around it. Reporting is protected."
               }
-            ]
+            ],
+            "imageUrl": "picture:report_phone",
+            "imageAlt": "A worker calling in a report from the office."
           },
           {
             "id": "shaken",
@@ -1328,7 +1449,9 @@
                 "isCorrect": true,
                 "feedback": "Right. Your site's plan includes what happens after an incident, including support for the people involved. If there's an employee assistance program, use it. [Labor Code 6401.9(c)(2)(K)]"
               }
-            ]
+            ],
+            "imageUrl": "picture:breakroom",
+            "imageAlt": "A supervisor talking with workers in the break room."
           },
           {
             "id": "logit",
@@ -1346,11 +1469,13 @@
                 "isCorrect": true,
                 "feedback": "Right. The log is how patterns get found, and you can't be punished for reporting. You can also tell the plan contact what your lead asked."
               }
-            ]
+            ],
+            "imageUrl": "picture:supervisor_talk",
+            "imageAlt": "A worker and a supervisor talking in a quiet office."
           },
           {
             "id": "nofix",
-            "prompt": "You reported a dark stairwell last month. Nothing has changed.",
+            "prompt": "You reported the light out over the lot last month. It's still dark.",
             "choices": [
               {
                 "id": "a",
@@ -1364,7 +1489,9 @@
                 "isCorrect": true,
                 "feedback": "Right. The plan has to correct hazards it finds, and you can ask what's being done. [Labor Code 6401.9(c)(2)(J)]"
               }
-            ]
+            ],
+            "imageUrl": "picture:r_dark_lot",
+            "imageAlt": "A dark patch in the parking lot where a pole light is out."
           }
         ]
       }
@@ -2266,7 +2393,7 @@
         },
         {
           "type": "game",
-          "title": "Risky or routine?",
+          "title": "Risky or safer?",
           "game": "risky",
           "minutes": 3,
           "tags": ["WVP.3"],
