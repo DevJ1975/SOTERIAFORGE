@@ -17,6 +17,17 @@ export interface InviteRow {
   accessExpiresAt: string | null;
   signInUrl: string;
   invitedAt: string;
+  /** "en", "es", or "" for the organization's default. */
+  emailLanguage?: string;
+  /** The newest invite email to them: did it go out? Null: none sent yet. */
+  inviteEmail?: InviteEmail | null;
+}
+
+/** One email's fate, from the mail queue (backend/apps/mailer). */
+export interface InviteEmail {
+  status: 'queued' | 'sent' | 'failed' | 'suppressed' | 'bounced';
+  at: string;
+  error: string;
 }
 
 export interface InviteList {
@@ -36,9 +47,11 @@ export interface InviteInput {
   sendEmail: boolean;
   /** Demo testers only. */
   accessDays?: number;
+  /** Language of their emails: '' = the organization's default. */
+  emailLanguage?: '' | 'en' | 'es';
 }
 
-export type EmailOutcome = 'sent' | 'queued' | 'not_configured' | 'skipped';
+export type EmailOutcome = 'sent' | 'queued' | 'not_configured' | 'skipped' | 'no_email';
 
 export interface InviteLink {
   member: InviteRow;
@@ -78,9 +91,12 @@ export class InvitesService {
     );
   }
 
-  newLink(tenantId: string, memberId: string): Promise<InviteLink> {
+  /** A fresh link (the old one stops working); `sendEmail` also emails it ("Resend email"). */
+  newLink(tenantId: string, memberId: string, sendEmail = false): Promise<InviteLink> {
     return firstValueFrom(
-      this.http.post<InviteLink>(this.url(`tenants/${tenantId}/invites/${memberId}/link`), {}),
+      this.http.post<InviteLink>(this.url(`tenants/${tenantId}/invites/${memberId}/link`), {
+        sendEmail,
+      }),
     );
   }
 

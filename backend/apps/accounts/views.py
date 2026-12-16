@@ -22,6 +22,7 @@ from .serializers import (
     AvatarPhotoSerializer,
     AvatarPresetSerializer,
     AvatarSerializer,
+    MemberRowSerializer,
     MemberSerializer,
     MeSerializer,
     RoleChangeSerializer,
@@ -134,7 +135,7 @@ class MyAvatarPhotoView(APIView):
 class MemberListView(generics.ListAPIView):
     """Members of the acting tenant (staff only)."""
 
-    serializer_class = MemberSerializer
+    serializer_class = MemberRowSerializer
     permission_classes = [IsActiveMember, HasTenantRole]
     tenant_roles = TENANT_STAFF
 

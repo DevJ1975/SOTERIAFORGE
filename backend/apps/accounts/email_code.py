@@ -141,7 +141,11 @@ class EmailCodeStartView(_Public):
         # One organization: its branding. Several: plain Soteria Forge.
         tenants = {m.tenant_id for m in learners}
         tenant = learners[0].tenant if len(tenants) == 1 else None
-        send_sign_in_code_email(email, code, settings.AUTH_EMAIL_CODE_TTL // 60, tenant=tenant)
+        # One account: its language. Several: their tenant's default, else English.
+        member = learners[0] if len(learners) == 1 else None
+        send_sign_in_code_email(
+            email, code, settings.AUTH_EMAIL_CODE_TTL // 60, tenant=tenant, member=member
+        )
 
 
 # --- verify ----------------------------------------------------------------------

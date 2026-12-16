@@ -77,7 +77,8 @@ def test_tenant_admins_are_emailed_only_when_switched_on(
     settings.SUPPORT_NOTIFY_TENANT_ADMINS = True
     with django_capture_on_commit_callbacks(execute=True):
         open_ticket()
-    assert mail.outbox[0].to == ["boss@example.com", "desk@example.com"]
+    # One email per person (the mail queue sends one recipient at a time).
+    assert sorted(m.to[0] for m in mail.outbox) == ["boss@example.com", "desk@example.com"]
 
 
 def test_learners_see_only_their_own_tickets(people):

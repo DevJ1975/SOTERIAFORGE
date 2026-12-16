@@ -3,6 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 import { ASSURANCE_ENV } from '@assurance/auth';
 import { AnalyticsService } from './analytics.service';
+import { EmailService } from './email.service';
 import { LibraryService } from './library.service';
 import { TenantsService } from './tenants.service';
 
@@ -25,6 +26,32 @@ describe('superadmin API clients', () => {
   afterEach(() => {
     http.verify();
     TestBed.resetTestingModule();
+  });
+
+  it('EmailService reads the log with only the set filters, sends tests and retries', async () => {
+    const api = TestBed.inject(EmailService);
+
+    const log = api.log({ status: 'failed', tenant: '', q: 'pat' });
+    const get = http.expectOne((r) => r.url === `${base}/api/platform/email`);
+    expect(get.request.params.keys().sort()).toEqual(['q', 'status']);
+    get.flush({ emails: [] });
+    await log;
+
+    const test = api.sendTest('jay@example.com', 'es');
+    const post = http.expectOne(`${base}/api/platform/email/test`);
+    expect(post.request.body).toEqual({ to: 'jay@example.com', language: 'es' });
+    post.flush({ id: 't1' });
+    await test;
+
+    const retry = api.retry('e1');
+    http.expectOne(`${base}/api/platform/email/e1/retry`).flush({ id: 'e1' });
+    await retry;
+
+    const allow = api.unsuppress('old@example.com');
+    const un = http.expectOne(`${base}/api/platform/email/unsuppress`);
+    expect(un.request.body).toEqual({ email: 'old@example.com' });
+    un.flush(null);
+    await allow;
   });
 
   it('TenantsService lists, provisions with an admin email, and patches status', async () => {

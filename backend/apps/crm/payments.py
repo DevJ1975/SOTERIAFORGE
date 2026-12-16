@@ -20,6 +20,7 @@ from apps.audit.models import record
 from apps.gamification.models import CrewMembership
 from apps.learning.models import Enrollment
 from apps.mailer import content, outbox
+from apps.mailer.i18n import lang_for
 from apps.programs import services as programs
 from apps.programs.models import Registration, Seat
 from apps.tenants.library import PUBLIC_TENANT_ID
@@ -275,5 +276,7 @@ def _drop_untouched(enrollments) -> None:
 def _send_ready_email(member: Member, product: GhlProduct) -> None:
     if not member.email:
         return
-    message = content.purchase_ready(member.label, product.label, _base_url(member))
+    message = content.purchase_ready(
+        member.label, product.label, _base_url(member), lang=lang_for(member)
+    )
     outbox.send("purchase_ready", member.email, message, tenant=member.tenant, member=member)
