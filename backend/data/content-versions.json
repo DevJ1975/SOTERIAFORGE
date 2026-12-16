@@ -86,8 +86,8 @@
       "fingerprint": "5a80c98d72ccd6a68eef218aa3abc7ed23a3cefe348fafb294d13bccda295a5e"
     },
     "backend/data/library/general-industry/wvp_california": {
-      "version": "0.1.0",
-      "fingerprint": "c61b5a3d6ad566f209761d3bf8d1cc1bb41213277294e780170ef9c4a3c6b111"
+      "version": "0.2.0",
+      "fingerprint": "747055730a45fae89d4353f8ad8b04386973113db0c33c418fa6cf206bcd87de"
     },
     "content/packs/construction-core.json": {
       "version": "0.2.1",

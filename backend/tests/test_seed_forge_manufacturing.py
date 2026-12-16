@@ -402,3 +402,26 @@ def test_a_folder_with_no_course_games_says_so(lakewood, library_copy, tmp_path)
     renamed = root.rename(tmp_path / "copy-of-loto")
     out = seed(lakewood, renamed, "--games-url", GAMES)
     assert "No Unity games for copy-of-loto" in out
+
+
+def test_quiz_pictures_swap_course_pictures_for_stored_refs():
+    # Final-check photos are named like slide pictures ("picture:<name>"); the loader
+    # swaps in the stored asset ref, and drops a picture that wasn't stored so the
+    # question still reads in words.
+    from apps.standards.management.commands.seed_forklift_demo import quiz_pictures
+
+    raw = [
+        {
+            "id": "q1",
+            "image": {"src": "picture:counter", "alt": "A parts counter."},
+            "options": [
+                {"id": "a", "text": "Yes", "image": {"src": "picture:gone", "alt": "x"}},
+                {"id": "b", "text": "No"},
+            ],
+        }
+    ]
+    out = quiz_pictures(raw, {"counter": "asset:11111111-1111-1111-1111-111111111111"})
+    assert out[0]["image"]["src"] == "asset:11111111-1111-1111-1111-111111111111"
+    assert "image" not in out[0]["options"][0]
+    assert raw[0]["image"]["src"] == "picture:counter"  # course.json data untouched
+    assert "image" not in quiz_pictures(raw, {})[0]

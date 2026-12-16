@@ -4,6 +4,14 @@ What changed in this course, newest first, written for trainers. The version is 
 `"version"` in course.json. It stays 0.x until the course's review is signed off.
 How to add an entry and pick major, minor or patch: docs/course-versioning.md.
 
+## [0.2.0] - 2026-12-16
+
+<!-- PR 148 -->
+
+### Added
+
+- Most final-check questions now show a photo of the situation, and one has photo answers, for learners who read little. They appear once picture quizzes are switched on.
+
 ## [0.1.0] - 2026-12-16
 
 <!-- PR 148 -->

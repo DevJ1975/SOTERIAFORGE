@@ -40,6 +40,9 @@ written after the fact from the git history.
   another state; blank keeps today's behaviour, and enrolled learners and
   authors always see them. Courses can now set `validForMonths` in course.json
   so yearly courses expire and send reminders. (#148)
+- Course loader: final-check questions and answers in course.json can name a course
+  picture (`"image": {"src": "picture:<name>", "alt": ...}`); the loader swaps in the
+  stored picture, ready for picture quizzes (#154). (#148)
 - 2027 rule updates, light pass: Forge Manufacturing Lesson 7 (Lockout/Tagout) has a new
   "What's coming: OSHA's lockout update" slide with a Coach Ray clip, and Lessons 4 and 7 now
   cite NFPA 70E (2027 edition) for electrical safe work. New `docs/regulatory-watch.md` lists

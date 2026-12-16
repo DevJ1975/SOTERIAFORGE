@@ -31,6 +31,10 @@
       "feedback": {
         "correct": "Right. You have the right to a free copy from your employer.",
         "incorrect": "The plan must be available to you at no cost. Ask your plan contact. [Labor Code 6401.9(c)(1)(B)]"
+      },
+      "image": {
+        "src": "picture:plan_binder",
+        "alt": "A blue plan binder on a shelf beside a time clock."
       }
     },
     {
@@ -62,6 +66,10 @@
       "feedback": {
         "correct": "Right. The law says workers take part in finding and fixing hazards.",
         "incorrect": "Workers take part in the plan, including spotting hazards and suggesting fixes. [Labor Code 6401.9(c)(2)(B)]"
+      },
+      "image": {
+        "src": "picture:r_dark_lot",
+        "alt": "An employee parking lot at night, partly dark."
       }
     },
     {
@@ -93,6 +101,10 @@
       "feedback": {
         "correct": "Right. Workers and their representatives take part in reviews.",
         "incorrect": "Workers take part in reviewing the plan, especially after an incident. [Labor Code 6401.9(c)(2)(B)]"
+      },
+      "image": {
+        "src": "picture:breakroom",
+        "alt": "Workers sitting around a break room table."
       }
     },
     {
@@ -124,6 +136,10 @@
       "feedback": {
         "correct": "Right. A threat of violence counts, spoken, written or recorded.",
         "incorrect": "Threats count even when nobody is hurt, and even by phone. [Labor Code 6401.9(a)]"
+      },
+      "image": {
+        "src": "picture:t4_phone",
+        "alt": "A worker at a front desk on the phone, looking worried."
       }
     },
     {
@@ -155,6 +171,10 @@
       "feedback": {
         "correct": "Right. Customers, clients and visitors are Type 2.",
         "incorrect": "It's Type 2: violence from a customer, client, patient, student or visitor."
+      },
+      "image": {
+        "src": "picture:t2_cashier",
+        "alt": "An angry customer pointing at a worker behind a store counter."
       }
     },
     {
@@ -186,6 +206,10 @@
       "feedback": {
         "correct": "Right. Type 3 covers current and former coworkers, supervisors and managers.",
         "incorrect": "It's Type 3. Former workers count the same as current ones."
+      },
+      "image": {
+        "src": "picture:c_post",
+        "alt": "A worker in a hi-vis vest reading his phone, looking worried."
       }
     },
     {
@@ -217,6 +241,10 @@
       "feedback": {
         "correct": "Right. Type 1 is someone with no legitimate business being there.",
         "incorrect": "It's Type 1: someone with no legitimate business at the site."
+      },
+      "image": {
+        "src": "picture:t1_van",
+        "alt": "A stranger in dark clothes in a company lot at night."
       }
     },
     {
@@ -248,6 +276,10 @@
       "feedback": {
         "correct": "Right. Type 4 is someone with a personal relationship with the worker.",
         "incorrect": "It's Type 4. Threats from someone's personal life still count, and the plan covers them."
+      },
+      "image": {
+        "src": "picture:t4_phone",
+        "alt": "A worker at a front desk on the phone, looking worried."
       }
     },
     {
@@ -290,20 +322,36 @@
       "options": [
         {
           "id": "a",
-          "text": "Prop the back door for airflow"
+          "text": "Prop the back door for airflow",
+          "image": {
+            "src": "picture:r_propped_door",
+            "alt": "A back door held open with a brick."
+          }
         },
         {
           "id": "b",
           "text": "A second person on at night",
-          "isCorrect": true
+          "isCorrect": true,
+          "image": {
+            "src": "picture:r_two_counter",
+            "alt": "Two workers side by side at a night counter."
+          }
         },
         {
           "id": "c",
-          "text": "Keep more cash in the register"
+          "text": "Keep more cash in the register",
+          "image": {
+            "src": "picture:r_alone_cash",
+            "alt": "A worker counting cash at a register."
+          }
         },
         {
           "id": "d",
-          "text": "Turn off the lot lights to save power"
+          "text": "Turn off the lot lights to save power",
+          "image": {
+            "src": "picture:r_dark_lot",
+            "alt": "A dark parking lot at night."
+          }
         }
       ],
       "answerKey": [],
@@ -341,6 +389,10 @@
       "feedback": {
         "correct": "Right. Fixation on a coworker is a warning sign. Report it and let the plan act.",
         "incorrect": "You don't have to judge him. Fixation is a warning sign, so tell the plan contact."
+      },
+      "image": {
+        "src": "picture:t3_writeup",
+        "alt": "Two coworkers in a warehouse aisle, one of them upset."
       }
     },
     {
@@ -372,6 +424,10 @@
       "feedback": {
         "correct": "Right. A new hazard means the plan is reviewed and you get more training.",
         "incorrect": "A new or changed hazard brings a plan review and extra training. [Labor Code 6401.9(e)(3)]"
+      },
+      "image": {
+        "src": "picture:r_lone_counter",
+        "alt": "A public service counter at night with one worker on duty."
       }
     },
     {
@@ -403,6 +459,10 @@
       "feedback": {
         "correct": "Right. Keep the barrier, stay calm, and get help.",
         "incorrect": "Keep the window between you, keep your voice low, and get help if it doesn't settle."
+      },
+      "image": {
+        "src": "picture:counter",
+        "alt": "A worker behind a parts counter with a customer in front."
       },
       "critical": true
     },
@@ -531,6 +591,10 @@
       "feedback": {
         "correct": "Right. Empty, visible hands, and follow directions.",
         "incorrect": "Keep your hands empty and visible, and do what the officers say."
+      },
+      "image": {
+        "src": "picture:t2_reception",
+        "alt": "A visitor leaning over a reception desk toward the receptionist."
       }
     },
     {
@@ -562,6 +626,10 @@
       "feedback": {
         "correct": "Right. If it isn't settling, leave and get help.",
         "incorrect": "If it isn't settling, say you'll get help and go. Don't close the distance."
+      },
+      "image": {
+        "src": "picture:breakroom",
+        "alt": "Workers sitting around a break room table."
       },
       "critical": true
     },
@@ -595,6 +663,10 @@
         "correct": "Right. Report the exact words and let the plan act.",
         "incorrect": "A calm threat is still a threat. Report his exact words to the plan contact."
       },
+      "image": {
+        "src": "picture:t3_writeup",
+        "alt": "A worker and his lead facing each other in a warehouse aisle."
+      },
       "critical": true
     },
     {
@@ -626,6 +698,10 @@
       "feedback": {
         "correct": "Right. You can go around your supervisor, and to law enforcement.",
         "incorrect": "You can report to the plan contact or another manager, or go to law enforcement. [Labor Code 6401.9(c)(2)(F)]"
+      },
+      "image": {
+        "src": "picture:supervisor_talk",
+        "alt": "A worker and a supervisor talking in a quiet office."
       }
     },
     {
@@ -657,6 +733,10 @@
       "feedback": {
         "correct": "Right. Punishing you for reporting is illegal, and the Labor Commissioner takes complaints.",
         "incorrect": "That may be retaliation, which is illegal. You can file with the California Labor Commissioner. [Labor Code 6310]"
+      },
+      "image": {
+        "src": "picture:c_post",
+        "alt": "A worker in a hi-vis vest reading his phone, looking worried."
       }
     },
     {
@@ -688,6 +768,10 @@
       "feedback": {
         "correct": "Right. Keep the messages and report them.",
         "incorrect": "Keep the messages and report them. Threats about work count, whenever they're sent."
+      },
+      "image": {
+        "src": "picture:plan_binder",
+        "alt": "A blue plan binder on a shelf beside a time clock."
       }
     },
     {
@@ -719,6 +803,10 @@
       "feedback": {
         "correct": "Right. The log records circumstances like lighting or working alone, and leaves out who.",
         "incorrect": "The log records when, where, type, circumstances and what was done, with no names or personal details. [Labor Code 6401.9(d)]"
+      },
+      "image": {
+        "src": "picture:front_desk",
+        "alt": "A worker at a front office desk."
       }
     },
     {
@@ -750,6 +838,10 @@
       "feedback": {
         "correct": "Right. Free, within 15 calendar days. Follow up with your records contact.",
         "incorrect": "Records must be given free within 15 calendar days of your request. [Labor Code 6401.9(f)]"
+      },
+      "image": {
+        "src": "picture:plan_binder",
+        "alt": "A blue plan binder on a shelf beside a time clock."
       }
     },
     {
@@ -781,6 +873,10 @@
       "feedback": {
         "correct": "Right. At least 5 years, the same as hazard and investigation records.",
         "incorrect": "At least 5 years. Training records are kept at least 1 year. [Labor Code 6401.9(f)]"
+      },
+      "image": {
+        "src": "picture:r_call_button",
+        "alt": "A finger next to a red call button under a counter."
       }
     },
     {
@@ -812,6 +908,10 @@
       "feedback": {
         "correct": "Right. Training includes a chance to ask questions of someone who knows your site's plan.",
         "incorrect": "Your training includes interactive questions and answers with someone who knows the plan. [Labor Code 6401.9(e)(2)(F)]"
+      },
+      "image": {
+        "src": "picture:breakroom",
+        "alt": "A supervisor answering questions from a small group of workers."
       }
     },
     {

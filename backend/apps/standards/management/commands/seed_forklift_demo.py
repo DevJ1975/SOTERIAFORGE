@@ -299,6 +299,36 @@ def load_view(source: Path, spec: dict, pictures: dict[str, str]) -> dict | None
     return view
 
 
+def quiz_pictures(questions: list, pictures: dict[str, str]) -> list:
+    """The quiz questions with `picture:<name>` swapped for the stored picture's asset ref.
+
+    Final-check questions and their answers can carry a photo (`"image": {"src", "alt"}`)
+    for learners who read little. course.json names a picture from its own `pictures`
+    list; the quiz needs a real `asset:` ref. A picture that isn't stored (missing file,
+    or the early check before upload) is left off, so the question still reads in words.
+    Returns a copy; course.json's own data is untouched.
+    """
+    out = copy.deepcopy(questions)
+
+    def resolve(holder: dict) -> None:
+        image = holder.get("image")
+        if not isinstance(image, dict) or not str(image.get("src", "")).startswith(PICTURE_REF):
+            return
+        ref = pictures.get(image["src"].removeprefix(PICTURE_REF))
+        if ref:
+            image["src"] = ref
+        else:
+            holder.pop("image")
+
+    for question in out if isinstance(out, list) else []:
+        if isinstance(question, dict):
+            resolve(question)
+            for option in question.get("options") or []:
+                if isinstance(option, dict):
+                    resolve(option)
+    return out
+
+
 class Command(BaseCommand):
     help = "Load (or refresh) the forklift demo course for a tenant."
 
@@ -343,7 +373,9 @@ class Command(BaseCommand):
                 "Build it first (rust/README.md)."
             ) from err
         try:
-            questions = parse_questions(course_data["quiz"]["questions"])
+            # Checked now, before any upload; course pictures aren't stored yet, so this
+            # pass leaves question pictures out. They go back in once stored, below.
+            questions = parse_questions(quiz_pictures(course_data["quiz"]["questions"], {}))
         except (MalformedQuiz, KeyError) as err:
             raise CommandError(f"The demo quiz is malformed: {err}") from err
         scenarios = load_scenarios(root, course_data) if au_url else {}
@@ -403,6 +435,11 @@ class Command(BaseCommand):
                 card = store_asset(tenant_obj, card_file, prefix).ref if card_file else ""
             except storage.StorageUnavailable as err:
                 raise CommandError(f"Asset storage is unavailable: {err.detail}") from err
+
+        try:
+            questions = parse_questions(quiz_pictures(course_data["quiz"]["questions"], pictures))
+        except MalformedQuiz as err:
+            raise CommandError(f"The demo quiz is malformed: {err}") from err
 
         with transaction.atomic(), rls.bypass():
             quiz, _ = Quiz.objects.get_or_create(
