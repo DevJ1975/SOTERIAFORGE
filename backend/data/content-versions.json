@@ -86,8 +86,8 @@
       "fingerprint": "5a80c98d72ccd6a68eef218aa3abc7ed23a3cefe348fafb294d13bccda295a5e"
     },
     "backend/data/library/warehouse/dock_to_rack": {
-      "version": "0.1.0",
-      "fingerprint": "b88d546f0901bebcab6b910111c6817241bda4c98a30bc7378f548abb1ce949a"
+      "version": "0.2.0",
+      "fingerprint": "6f4a258c16bfd23b7ba122d806c51ea9e151a90f2f4e69789b2f9eed6d6f02fa"
     },
     "content/packs/construction-core.json": {
       "version": "0.2.1",

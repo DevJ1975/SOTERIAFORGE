@@ -1,7 +1,7 @@
 {
   "format": 1,
   "pack": "warehouse-safety",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "category": "warehouse",
   "courseKey": "warehouse-safety/dock-to-rack",
   "assetPrefix": "warehouse-d2r-",
@@ -89,6 +89,39 @@
     },
     "dock_hunt": {
       "file": "dock_hunt.jpg"
+    },
+    "trailer_nostand": {
+      "file": "trailer_nostand.jpg"
+    },
+    "trailer_hole": {
+      "file": "trailer_hole.jpg"
+    },
+    "trailer_dark": {
+      "file": "trailer_dark.jpg"
+    },
+    "wheel_chock": {
+      "file": "wheel_chock.jpg"
+    },
+    "hoodie_tucked": {
+      "file": "hoodie_tucked.jpg"
+    },
+    "jam_reach": {
+      "file": "jam_reach.jpg"
+    },
+    "baler_reach": {
+      "file": "baler_reach.jpg"
+    },
+    "conveyor_climb": {
+      "file": "conveyor_climb.jpg"
+    },
+    "pull_jack": {
+      "file": "pull_jack.jpg"
+    },
+    "reach_high": {
+      "file": "reach_high.jpg"
+    },
+    "bend_low": {
+      "file": "bend_low.jpg"
     },
     "pit_rear_swing": {
       "file": "rear_swing.jpg",
@@ -1490,7 +1523,9 @@
                 "isCorrect": false,
                 "feedback": "Trucks come around rack ends with no warning. Use the walkway."
               }
-            ]
+            ],
+            "imageUrl": "picture:pit_aisle_scan",
+            "imageAlt": "A busy warehouse aisle with forklifts and a marked walkway."
           },
           {
             "id": "buds",
@@ -1514,7 +1549,9 @@
                 "isCorrect": false,
                 "feedback": "Pick aisles have trucks too. Keep both ears open."
               }
-            ]
+            ],
+            "imageUrl": "picture:story_huddle",
+            "imageAlt": "Workers at the start-of-shift huddle on the warehouse floor."
           },
           {
             "id": "door4",
@@ -1538,9 +1575,12 @@
                 "isCorrect": false,
                 "feedback": "Don't touch the dock controls unless you're trained, and never enter on red."
               }
-            ]
+            ],
+            "imageUrl": "picture:story_redlight",
+            "imageAlt": "A dock door with its red light on and the trailer door open."
           }
-        ]
+        ],
+        "mode": "story"
       }
     },
     "pit_hunt": {
@@ -1680,7 +1720,9 @@
                 "isCorrect": false,
                 "feedback": "Leave it. Get a trained driver."
               }
-            ]
+            ],
+            "imageUrl": "picture:pallet_jack",
+            "imageAlt": "An electric pallet jack in a warehouse aisle."
           },
           {
             "id": "picker",
@@ -1704,9 +1746,12 @@
                 "isCorrect": false,
                 "feedback": "Shouting doesn't stop a falling box. Wait it out."
               }
-            ]
+            ],
+            "imageUrl": "picture:order_picker",
+            "imageAlt": "An order picker raised high in a narrow aisle."
           }
-        ]
+        ],
+        "mode": "story"
       }
     },
     "dock_hunt": {
@@ -1775,47 +1820,54 @@
       "title": "Go in, or stop?",
       "config": {
         "kind": "sort_buckets",
-        "title": "You've been trained to work the dock. Is it safe to go into the trailer, or do you stop and get your lead?",
+        "title": "Go into the trailer, or stop? Drag each photo.",
         "passMark": 75,
         "cards": [
           {
             "id": "green",
-            "label": "Light green, plate flat on the trailer floor"
+            "label": "Green light, plate flat",
+            "imageUrl": "picture:restraint_light"
           },
           {
             "id": "chocked",
-            "label": "Door with no lock or light: wheels chocked, brakes set, and your lead says go"
+            "label": "Chocked, lead says go",
+            "imageUrl": "picture:wheel_chock"
           },
           {
             "id": "red",
-            "label": "Light red, but the driver says he's not going anywhere"
+            "label": "Red light",
+            "imageUrl": "picture:story_redlight"
           },
           {
             "id": "gap",
-            "label": "A gap is opening under the plate"
+            "label": "Gap at the plate",
+            "imageUrl": "picture:story_creep"
           },
           {
             "id": "soft",
-            "label": "A soft, broken board near the trailer door"
+            "label": "Broken floor board",
+            "imageUrl": "picture:trailer_hole"
           },
           {
             "id": "nostand",
-            "label": "No tractor, no jack stand, and your site requires one"
+            "label": "No tractor, no stand",
+            "imageUrl": "picture:trailer_nostand"
           },
           {
             "id": "dark",
-            "label": "No light inside the trailer"
+            "label": "Dark inside",
+            "imageUrl": "picture:trailer_dark"
           }
         ],
         "buckets": [
           {
             "id": "go",
-            "label": "OK to go in",
+            "label": "✅ Go in",
             "correctCardIds": ["green", "chocked"]
           },
           {
             "id": "stop",
-            "label": "Stop and get your lead",
+            "label": "🛑 Stop. Get your lead",
             "correctCardIds": ["red", "gap", "soft", "nostand", "dark"]
           }
         ]
@@ -1850,7 +1902,9 @@
                 "isCorrect": false,
                 "feedback": "Never go into the yard behind a moving trailer. Stay out and tell your lead."
               }
-            ]
+            ],
+            "imageUrl": "picture:story_redlight",
+            "imageAlt": "A dock door with its red light on."
           },
           {
             "id": "jump",
@@ -1874,9 +1928,12 @@
                 "isCorrect": false,
                 "feedback": "That's still a drop from the edge. Use the stairs or ramp."
               }
-            ]
+            ],
+            "imageUrl": "picture:ws_dock_edge",
+            "imageAlt": "An open dock door with a striped edge and a drop to the yard."
           }
-        ]
+        ],
+        "mode": "story"
       }
     },
     "rack_hunt": {
@@ -2024,7 +2081,9 @@
                 "isCorrect": false,
                 "feedback": "Straightening hides the damage and weakens the steel. Report it."
               }
-            ]
+            ],
+            "imageUrl": "picture:mh_rack_damage",
+            "imageAlt": "A rack upright bent near the floor."
           },
           {
             "id": "climb",
@@ -2048,9 +2107,12 @@
                 "isCorrect": false,
                 "feedback": "Pulling from above your head can bring the load down on you. Get the ladder."
               }
-            ]
+            ],
+            "imageUrl": "picture:rack_climb",
+            "imageAlt": "A worker climbing the beams of a pallet rack."
           }
-        ]
+        ],
+        "mode": "story"
       }
     },
     "aisle_hunt": {
@@ -2206,7 +2268,9 @@
                 "isCorrect": false,
                 "feedback": "Careful isn't a guardrail. Close it and report it."
               }
-            ]
+            ],
+            "imageUrl": "picture:mezz_gate",
+            "imageAlt": "A pallet gate at the edge of a mezzanine."
           },
           {
             "id": "wrap",
@@ -2230,56 +2294,66 @@
                 "isCorrect": false,
                 "feedback": "It just moves the trip hazard and adds fuel under the rack. Bin it."
               }
-            ]
+            ],
+            "imageUrl": "picture:ws_housekeeping",
+            "imageAlt": "Workers clearing scrap from a marked aisle."
           }
-        ]
+        ],
+        "mode": "story"
       }
     },
     "line_sort": {
       "title": "Stop and call, or go ahead?",
       "config": {
         "kind": "sort_buckets",
-        "title": "On the conveyor line: go ahead, or stop and call for help?",
+        "title": "On the conveyor line: safe, or stop? Drag each photo.",
         "passMark": 75,
         "cards": [
           {
             "id": "find",
-            "label": "Finding the e-stops before the shift starts"
+            "label": "Find the e-stop",
+            "imageUrl": "picture:mh_conveyor"
           },
           {
             "id": "stop",
-            "label": "Hitting the e-stop when a box jams at the merge"
+            "label": "Jam: hit the stop",
+            "imageUrl": "picture:conveyor_jam"
           },
           {
             "id": "tie",
-            "label": "Tucking your hoodie strings in before you work the line"
+            "label": "Strings tucked in",
+            "imageUrl": "picture:hoodie_tucked"
           },
           {
             "id": "flick",
-            "label": "Flicking a jammed box free while the rollers turn"
+            "label": "Hand in moving rollers",
+            "imageUrl": "picture:jam_reach"
           },
           {
             "id": "guard",
-            "label": "Running the line with a guard lying on the floor"
+            "label": "Guard off, line running",
+            "imageUrl": "picture:mg_nip"
           },
           {
             "id": "baler",
-            "label": "Reaching into the baler to straighten a box"
+            "label": "Reaching into the baler",
+            "imageUrl": "picture:baler_reach"
           },
           {
             "id": "climb",
-            "label": "Climbing over a running conveyor to save a walk"
+            "label": "Climbing the conveyor",
+            "imageUrl": "picture:conveyor_climb"
           }
         ],
         "buckets": [
           {
             "id": "ok",
-            "label": "Go ahead",
+            "label": "✅ Safe",
             "correctCardIds": ["find", "stop", "tie"]
           },
           {
             "id": "no",
-            "label": "Don't. Stop and call",
+            "label": "🛑 Stop. Call for help",
             "correctCardIds": ["flick", "guard", "baler", "climb"]
           }
         ]
@@ -2314,7 +2388,9 @@
                 "isCorrect": false,
                 "feedback": "Still reaching into a running machine. Stop the line first."
               }
-            ]
+            ],
+            "imageUrl": "picture:conveyor_jam",
+            "imageAlt": "A carton jammed at a conveyor merge."
           },
           {
             "id": "baler",
@@ -2338,9 +2414,12 @@
                 "isCorrect": false,
                 "feedback": "The gate stays closed and latched. Don't run it untrained."
               }
-            ]
+            ],
+            "imageUrl": "picture:baler",
+            "imageAlt": "A vertical cardboard baler."
           }
-        ]
+        ],
+        "mode": "story"
       }
     },
     "exit_hunt": {
@@ -2484,7 +2563,9 @@
                 "isCorrect": false,
                 "feedback": "Gaps don't fix height. Keep 18 inches clear."
               }
-            ]
+            ],
+            "imageUrl": "picture:sprinkler_bad",
+            "imageAlt": "Cartons stacked up close to the sprinkler heads."
           },
           {
             "id": "swollen",
@@ -2508,57 +2589,61 @@
                 "isCorrect": false,
                 "feedback": "Moving it yourself can start a fire in your hands. Follow your site's procedure."
               }
-            ]
+            ],
+            "imageUrl": "picture:lithium",
+            "imageAlt": "A swollen lithium battery pack on the floor."
           }
-        ]
+        ],
+        "mode": "story"
       }
     },
     "factors": {
       "title": "Which risk factor is it?",
       "config": {
         "kind": "sort_buckets",
-        "title": "Warehouse tasks: which risk factor is it?",
+        "title": "What strains the body here? Drag each photo.",
         "passMark": 75,
         "cards": [
           {
             "id": "jack",
-            "label": "Pulling a manual pallet jack with a full load"
+            "label": "Pulling a heavy load",
+            "imageUrl": "picture:pull_jack"
           },
           {
             "id": "case",
-            "label": "Lifting 50-pound cases off the floor"
+            "label": "Lifting a heavy box",
+            "imageUrl": "picture:mh_good_lift"
           },
           {
             "id": "scan",
-            "label": "Scanning and taping the same carton size all shift"
-          },
-          {
-            "id": "pick",
-            "label": "Picking 900 small items an hour"
+            "label": "Same motion all shift",
+            "imageUrl": "picture:er_repetition"
           },
           {
             "id": "top",
-            "label": "Reaching above your head into a top pick slot"
+            "label": "Reaching up high",
+            "imageUrl": "picture:reach_high"
           },
           {
             "id": "low",
-            "label": "Bending into a low tote on the floor"
+            "label": "Bending down low",
+            "imageUrl": "picture:bend_low"
           }
         ],
         "buckets": [
           {
             "id": "force",
-            "label": "Force",
+            "label": "💪 Force",
             "correctCardIds": ["jack", "case"]
           },
           {
             "id": "rep",
-            "label": "Repetition",
-            "correctCardIds": ["scan", "pick"]
+            "label": "🔁 Repetition",
+            "correctCardIds": ["scan"]
           },
           {
             "id": "posture",
-            "label": "Awkward posture",
+            "label": "↕️ Awkward posture",
             "correctCardIds": ["top", "low"]
           }
         ]
@@ -2593,7 +2678,9 @@
                 "isCorrect": false,
                 "feedback": "A brace can hide the problem. Report it."
               }
-            ]
+            ],
+            "imageUrl": "picture:er_report_early",
+            "imageAlt": "A worker showing their wrist to a supervisor."
           },
           {
             "id": "heat",
@@ -2617,9 +2704,12 @@
                 "isCorrect": false,
                 "feedback": "This is an emergency. Get help and cool them down."
               }
-            ]
+            ],
+            "imageUrl": "picture:heat_dock",
+            "imageAlt": "A hot loading dock in summer."
           }
-        ]
+        ],
+        "mode": "story"
       }
     },
     "calls8": {
@@ -2651,7 +2741,9 @@
                 "isCorrect": false,
                 "feedback": "Don't handle leaking chemicals unless you're trained. Report it."
               }
-            ]
+            ],
+            "imageUrl": "picture:leak",
+            "imageAlt": "A crushed carton dripping liquid onto the floor."
           },
           {
             "id": "vest",
@@ -2675,9 +2767,12 @@
                 "isCorrect": false,
                 "feedback": "A vest around your waist isn't visible. Keep it on."
               }
-            ]
+            ],
+            "imageUrl": "picture:heat_dock",
+            "imageAlt": "A worker in a hi-vis vest on a hot dock."
           }
-        ]
+        ],
+        "mode": "story"
       }
     }
   },
@@ -4002,7 +4097,7 @@
           "title": "Docks and trailers",
           "deck": "l2",
           "minutes": 7,
-          "tags": ["WH.2", "29 CFR 1910.178(k)", "29 CFR 1910.26"],
+          "tags": ["WH.2", "29 CFR 1910.178(k)", "29 CFR 1910.178(m)(7)", "29 CFR 1910.26"],
           "xp": 20
         },
         {

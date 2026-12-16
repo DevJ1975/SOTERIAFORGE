@@ -116,6 +116,26 @@ def calls(title, scenarios):
     }
 
 
+def photo(id: str, key: str, label: str) -> dict:
+    """A sort card that is mostly picture. Many warehouse learners read little English,
+    so the photo carries the meaning and the label is a few words at most."""
+    return {"id": id, "label": label, "imageUrl": f"picture:{key}"}
+
+
+def as_story(game: dict, beats: dict) -> dict:
+    """Play a scenario game one scene at a time, each with its photo (story mode), so a
+    learner who reads slowly sees the situation before reading the choices.
+    `beats` maps scenario id -> (picture key, description for screen readers)."""
+    config = game["config"]
+    config["mode"] = "story"
+    for scenario in config["scenarios"]:
+        key, alt = beats[scenario["id"]]
+        scenario["imageUrl"] = f"picture:{key}"
+        scenario["imageAlt"] = alt
+    assert set(beats) == {sc["id"] for sc in config["scenarios"]}
+    return game
+
+
 def borrowed_game(topic: str, key: str, title: str, **changes) -> dict:
     """A reviewed game from a library lesson, its pictures re-keyed for this course."""
     game = copy.deepcopy(load(topic)["games"][key])
@@ -133,6 +153,9 @@ NEW_PICTURES = [
     "trailer_inside", "jack_stand", "pallet_jack", "order_picker", "amr", "flue_space",
     "sprinkler_bad", "rack_climb", "mezz_gate", "rolling_ladder", "baler", "conveyor_jam",
     "charging", "lithium", "leak", "heat_dock", "dock_hunt",
+    # Photo cards for the sorting games (added for learners who read little).
+    "trailer_nostand", "trailer_hole", "trailer_dark", "wheel_chock", "hoodie_tucked",
+    "jam_reach", "baler_reach", "conveyor_climb", "pull_jack", "reach_high", "bend_low",
 ]  # fmt: skip
 
 BORROWED_PICTURES = {
@@ -718,25 +741,22 @@ g2_sort = {
     "title": "Go in, or stop?",
     "config": {
         "kind": "sort_buckets",
-        "title": "You've been trained to work the dock. Is it safe to go into the trailer, or do you stop and get your lead?",
+        "title": "Go into the trailer, or stop? Drag each photo.",
         "passMark": 75,
         "cards": [
-            {"id": "green", "label": "Light green, plate flat on the trailer floor"},
-            {
-                "id": "chocked",
-                "label": "Door with no lock or light: wheels chocked, brakes set, and your lead says go",
-            },
-            {"id": "red", "label": "Light red, but the driver says he's not going anywhere"},
-            {"id": "gap", "label": "A gap is opening under the plate"},
-            {"id": "soft", "label": "A soft, broken board near the trailer door"},
-            {"id": "nostand", "label": "No tractor, no jack stand, and your site requires one"},
-            {"id": "dark", "label": "No light inside the trailer"},
+            photo("green", "restraint_light", "Green light, plate flat"),
+            photo("chocked", "wheel_chock", "Chocked, lead says go"),
+            photo("red", "story_redlight", "Red light"),
+            photo("gap", "story_creep", "Gap at the plate"),
+            photo("soft", "trailer_hole", "Broken floor board"),
+            photo("nostand", "trailer_nostand", "No tractor, no stand"),
+            photo("dark", "trailer_dark", "Dark inside"),
         ],
         "buckets": [
-            {"id": "go", "label": "OK to go in", "correctCardIds": ["green", "chocked"]},
+            {"id": "go", "label": "✅ Go in", "correctCardIds": ["green", "chocked"]},
             {
                 "id": "stop",
-                "label": "Stop and get your lead",
+                "label": "🛑 Stop. Get your lead",
                 "correctCardIds": ["red", "gap", "soft", "nostand", "dark"],
             },
         ],
@@ -1228,22 +1248,22 @@ g5_sort = {
     "title": "Stop and call, or go ahead?",
     "config": {
         "kind": "sort_buckets",
-        "title": "On the conveyor line: go ahead, or stop and call for help?",
+        "title": "On the conveyor line: safe, or stop? Drag each photo.",
         "passMark": 75,
         "cards": [
-            {"id": "find", "label": "Finding the e-stops before the shift starts"},
-            {"id": "stop", "label": "Hitting the e-stop when a box jams at the merge"},
-            {"id": "tie", "label": "Tucking your hoodie strings in before you work the line"},
-            {"id": "flick", "label": "Flicking a jammed box free while the rollers turn"},
-            {"id": "guard", "label": "Running the line with a guard lying on the floor"},
-            {"id": "baler", "label": "Reaching into the baler to straighten a box"},
-            {"id": "climb", "label": "Climbing over a running conveyor to save a walk"},
+            photo("find", "mh_conveyor", "Find the e-stop"),
+            photo("stop", "conveyor_jam", "Jam: hit the stop"),
+            photo("tie", "hoodie_tucked", "Strings tucked in"),
+            photo("flick", "jam_reach", "Hand in moving rollers"),
+            photo("guard", "mg_nip", "Guard off, line running"),
+            photo("baler", "baler_reach", "Reaching into the baler"),
+            photo("climb", "conveyor_climb", "Climbing the conveyor"),
         ],
         "buckets": [
-            {"id": "ok", "label": "Go ahead", "correctCardIds": ["find", "stop", "tie"]},
+            {"id": "ok", "label": "✅ Safe", "correctCardIds": ["find", "stop", "tie"]},
             {
                 "id": "no",
-                "label": "Don't. Stop and call",
+                "label": "🛑 Stop. Call for help",
                 "correctCardIds": ["flick", "guard", "baler", "climb"],
             },
         ],
@@ -1639,20 +1659,19 @@ g7_sort = {
     "title": "Which risk factor is it?",
     "config": {
         "kind": "sort_buckets",
-        "title": "Warehouse tasks: which risk factor is it?",
+        "title": "What strains the body here? Drag each photo.",
         "passMark": 75,
         "cards": [
-            {"id": "jack", "label": "Pulling a manual pallet jack with a full load"},
-            {"id": "case", "label": "Lifting 50-pound cases off the floor"},
-            {"id": "scan", "label": "Scanning and taping the same carton size all shift"},
-            {"id": "pick", "label": "Picking 900 small items an hour"},
-            {"id": "top", "label": "Reaching above your head into a top pick slot"},
-            {"id": "low", "label": "Bending into a low tote on the floor"},
+            photo("jack", "pull_jack", "Pulling a heavy load"),
+            photo("case", "mh_good_lift", "Lifting a heavy box"),
+            photo("scan", "er_repetition", "Same motion all shift"),
+            photo("top", "reach_high", "Reaching up high"),
+            photo("low", "bend_low", "Bending down low"),
         ],
         "buckets": [
-            {"id": "force", "label": "Force", "correctCardIds": ["jack", "case"]},
-            {"id": "rep", "label": "Repetition", "correctCardIds": ["scan", "pick"]},
-            {"id": "posture", "label": "Awkward posture", "correctCardIds": ["top", "low"]},
+            {"id": "force", "label": "💪 Force", "correctCardIds": ["jack", "case"]},
+            {"id": "rep", "label": "🔁 Repetition", "correctCardIds": ["scan"]},
+            {"id": "posture", "label": "↕️ Awkward posture", "correctCardIds": ["top", "low"]},
         ],
     },
 }
@@ -2432,6 +2451,49 @@ def lesson(type_, title, minutes, tags, **ref):
 
 
 decks = {"l0": l0, "l1": l1, "l2": l2, "l3": l3, "l4": l4, "l5": l5, "l6": l6, "l7": l7, "l8": l8}
+# Every "what do you do?" game plays as a photo story: one scene at a time, picture first.
+STORY_BEATS = {
+    "story": (g_story, {
+        "rate": ("pit_aisle_scan", "A busy warehouse aisle with forklifts and a marked walkway."),
+        "buds": ("story_huddle", "Workers at the start-of-shift huddle on the warehouse floor."),
+        "door4": ("story_redlight", "A dock door with its red light on and the trailer door open."),
+    }),
+    "calls1": (g1_calls, {
+        "move": ("pallet_jack", "An electric pallet jack in a warehouse aisle."),
+        "picker": ("order_picker", "An order picker raised high in a narrow aisle."),
+    }),
+    "calls2": (g2_calls, {
+        "early": ("story_redlight", "A dock door with its red light on."),
+        "jump": ("ws_dock_edge", "An open dock door with a striped edge and a drop to the yard."),
+    }),
+    "calls3": (g3_calls, {
+        "upright": ("mh_rack_damage", "A rack upright bent near the floor."),
+        "climb": ("rack_climb", "A worker climbing the beams of a pallet rack."),
+    }),
+    "calls4": (g4_calls, {
+        "gate": ("mezz_gate", "A pallet gate at the edge of a mezzanine."),
+        "wrap": ("ws_housekeeping", "Workers clearing scrap from a marked aisle."),
+    }),
+    "calls5": (g5_calls, {
+        "jam": ("conveyor_jam", "A carton jammed at a conveyor merge."),
+        "baler": ("baler", "A vertical cardboard baler."),
+    }),
+    "calls6": (g6_calls, {
+        "top": ("sprinkler_bad", "Cartons stacked up close to the sprinkler heads."),
+        "swollen": ("lithium", "A swollen lithium battery pack on the floor."),
+    }),
+    "calls7": (g7_calls, {
+        "wrist": ("er_report_early", "A worker showing their wrist to a supervisor."),
+        "heat": ("heat_dock", "A hot loading dock in summer."),
+    }),
+    "calls8": (g8_calls, {
+        "leak": ("leak", "A crushed carton dripping liquid onto the floor."),
+        "vest": ("heat_dock", "A worker in a hi-vis vest on a hot dock."),
+    }),
+}  # fmt: skip
+for game, beats in STORY_BEATS.values():
+    as_story(game, beats)
+
 games = {
     "story": g_story,
     "pit_hunt": borrowed_game("pit", "hunt", "Scan the intersection"),
@@ -2456,7 +2518,7 @@ modules = [
         lesson("game", "Do or don't", 2, ["WH.1"], game="pit_dodont"),
         lesson("game", "Two calls on the floor", 3, ["WH.1"], game="calls1")]},
     {"title": "Lesson 2 · Docks and trailers", "lessons": [
-        lesson("slides", "Docks and trailers", 7, ["WH.2", "29 CFR 1910.178(k)", "29 CFR 1910.26"], deck="l2"),
+        lesson("slides", "Docks and trailers", 7, ["WH.2", "29 CFR 1910.178(k)", "29 CFR 1910.178(m)(7)", "29 CFR 1910.26"], deck="l2"),
         lesson("game", "Walk the shipping dock", 3, ["WH.2"], game="dock_hunt"),
         lesson("game", "Go in, or stop?", 2, ["WH.2"], game="dock_sort"),
         lesson("game", "Two calls on the floor", 3, ["WH.2"], game="calls2")]},
@@ -2492,7 +2554,7 @@ modules = [
 course = {
     "format": 1,
     "pack": "warehouse-safety",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "category": "warehouse",
     "courseKey": "warehouse-safety/dock-to-rack",
     "assetPrefix": "warehouse-d2r-",
@@ -2539,9 +2601,12 @@ def check(c: dict) -> None:
             if ref:
                 used.add(ref[8:])
     for g in c["games"].values():
-        ref = g["config"].get("imageUrl", "")
-        if ref.startswith("picture:"):
-            used.add(ref[8:])
+        # The hunt's own picture, plus every photo card and story scene.
+        faces = [g["config"]] + g["config"].get("cards", []) + g["config"].get("scenarios", [])
+        for face in faces:
+            ref = face.get("imageUrl", "")
+            if ref.startswith("picture:"):
+                used.add(ref[8:])
     missing = used - set(c["pictures"])
     unused = set(c["pictures"]) - used - {"cover"}
     assert not missing, f"pictures used but not listed: {missing}"

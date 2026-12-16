@@ -4,6 +4,14 @@ What changed in this course, newest first, written for trainers. The version is 
 `"version"` in course.json. It stays 0.x until the course's review is signed off.
 How to add an entry and pick major, minor or patch: docs/course-versioning.md.
 
+## [0.2.0] - 2026-12-16
+
+<!-- PR 151 -->
+
+### Changed
+
+- Easier for low readers: the three sorting games are now photo drag-and-drop with picture buckets, and every 'what do you do?' game shows one photo scene at a time.
+
 ## [0.1.0] - 2026-12-16
 
 <!-- PR 151 -->
