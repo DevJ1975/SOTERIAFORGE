@@ -123,3 +123,104 @@ def test_staff_cannot_sign_off_their_own_floor_check(floor):
         format="json",
     )
     assert res.status_code == 400
+
+
+def test_offline_queue_cannot_complete_a_floor_check(floor):
+    pytest.importorskip("forge_sync")
+    import time
+    import uuid
+
+    course, _, check = floor
+    learner = as_("learner")
+    learner.post(f"/api/courses/{course.pk}/enroll")
+    item = {
+        "id": str(uuid.uuid4()),
+        "kind": "completion",
+        "lessonId": str(check.pk),
+        "recordedAt": int(time.time() * 1000) - 60_000,
+        "payload": {},
+    }
+    res = learner.post("/api/sync/batch", {"items": [item]}, format="json")
+    assert res.status_code == 200
+    (result,) = res.json()["results"]
+    assert (result["status"], result["code"]) == ("reject", "notAllowed")
+    assert not LessonProgress.objects.filter(lesson=check, completed_at__isnull=False).exists()
+
+
+def test_learner_cannot_write_a_fake_signoff_into_runtime(floor):
+    course, _, check = floor
+    learner = as_("learner")
+    learner.post(f"/api/courses/{course.pk}/enroll")
+    fake = {"cmi": {"signoff": {"at": "2026-12-16T00:00:00Z", "byName": "Boss", "note": ""}}}
+    assert learner.put(f"/api/lessons/{check.pk}/runtime", fake, format="json").status_code == 409
+    # Still waiting on the supervisor's list.
+    assert len(as_("teacher").get("/api/floor-checks").json()) == 1
+
+
+def test_a_floor_check_with_no_checklist_cannot_be_signed(floor):
+    course, _, check = floor
+    check.key_points = []
+    check.save()
+    as_("learner").post(f"/api/courses/{course.pk}/enroll")
+    teacher = as_("teacher")
+    row = teacher.get("/api/floor-checks").json()[0]
+    res = teacher.post(
+        f"/api/floor-checks/{check.pk}", {"memberId": row["memberId"], "checks": []}, format="json"
+    )
+    assert res.status_code == 409
+    assert not LessonProgress.objects.filter(lesson=check, completed_at__isnull=False).exists()
+
+
+def test_a_refresher_puts_the_floor_check_back_on_the_list(floor):
+    from apps.learning.progress import start_new_cycle
+
+    course, video, check = floor
+    learner = as_("learner")
+    learner.post(f"/api/courses/{course.pk}/enroll")
+    learner.post(f"/api/lessons/{video.pk}/complete", {}, format="json")
+    teacher = as_("teacher")
+    member_id = teacher.get("/api/floor-checks").json()[0]["memberId"]
+    teacher.post(
+        f"/api/floor-checks/{check.pk}",
+        {"memberId": member_id, "checks": [True, True, True]},
+        format="json",
+    )
+    assert teacher.get("/api/floor-checks").json() == []
+    start_new_cycle(Enrollment.objects.get(course=course, member_id=member_id))
+    assert [r["memberId"] for r in teacher.get("/api/floor-checks").json()] == [member_id]
+
+
+def test_only_enrolled_members_and_signoff_lessons(floor, lakewood):
+    course, video, check = floor
+    teacher = as_("teacher")
+    stranger = make_member(lakewood, "stranger")
+    # Not enrolled: nothing to sign off.
+    res = teacher.post(
+        f"/api/floor-checks/{check.pk}",
+        {"memberId": str(stranger.pk), "checks": [True, True, True]},
+        format="json",
+    )
+    assert res.status_code == 404
+    # A video lesson isn't a floor check.
+    as_("learner").post(f"/api/courses/{course.pk}/enroll")
+    member_id = teacher.get("/api/floor-checks").json()[0]["memberId"]
+    res = teacher.post(
+        f"/api/floor-checks/{video.pk}",
+        {"memberId": member_id, "checks": [True, True, True]},
+        format="json",
+    )
+    assert res.status_code == 404
+
+
+def test_other_tenants_cannot_see_or_sign(floor, acme):
+    course, _, check = floor
+    as_("learner").post(f"/api/courses/{course.pk}/enroll")
+    make_member(acme, "boss", Role.TENANT_ADMIN)
+    boss = as_("boss")
+    assert boss.get("/api/floor-checks").json() == []
+    res = boss.post(
+        f"/api/floor-checks/{check.pk}",
+        {"memberId": str(Enrollment.objects.get(course=course).member_id), "checks": [True] * 3},
+        format="json",
+    )
+    assert res.status_code == 404

@@ -571,6 +571,10 @@ class LessonRuntimeView(APIView):
         lesson = get_lesson(request, lesson_id)
         if hasattr(lesson, "binding"):
             raise Conflict("Save this SCORM lesson through its active launch.")
+        if lesson.content_type == SIGNOFF:
+            # The runtime of a floor check holds the supervisor's sign-off record; the
+            # learner must not be able to write (or wipe) it.
+            raise Conflict("Your supervisor signs this lesson off after the floor check.")
         enrollment = require_enrollment(request, lesson.module.course)
         body = RuntimeSerializer(data=request.data)
         body.is_valid(raise_exception=True)

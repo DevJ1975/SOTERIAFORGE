@@ -118,11 +118,17 @@ class FloorCheckListView(StaffOnly, APIView):
             for enrollment in enrollments:
                 if enrollment.course_id != course.pk:
                     continue
+                # Done means completed. The runtime record only describes the sign-off;
+                # it never decides whether one happened.
                 done = progress.get((enrollment.pk, lesson.pk))
-                signoff = (done.runtime or {}).get("signoff") if done else None
-                if done is not None and done.completed_at is not None and not signoff:
-                    # Completed some other way (an admin fix, an import): show it as done.
-                    signoff = {"at": done.completed_at.isoformat(), "byName": "", "note": ""}
+                signoff = None
+                if done is not None and done.completed_at is not None:
+                    signoff = (done.runtime or {}).get("signoff") or {
+                        # Completed some other way (an admin fix, an import).
+                        "at": done.completed_at.isoformat(),
+                        "byName": "",
+                        "note": "",
+                    }
                 if (status == "pending" and signoff) or (status == "done" and not signoff):
                     continue
                 rows.append(
@@ -166,6 +172,9 @@ class FloorCheckSignOffView(StaffOnly, APIView):
             # The point of a floor check is a second pair of eyes.
             raise ValidationError({"memberId": ["Someone else must sign off your floor check."]})
         items = checklist(lesson)
+        if not items:
+            # Nothing to check means nothing was checked: don't let an empty list pass.
+            raise Conflict("This floor check has no checklist yet. Add its key points first.")
         if len(data["checks"]) != len(items) or not all(data["checks"]):
             raise ValidationError({"checks": ["Check every item before signing off."]})
         enrollment = get_object_or_404(
