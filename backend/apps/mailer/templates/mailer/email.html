@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ c.lang }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,7 +17,7 @@
     </td></tr>
     <tr><td style="padding:8px 32px 0 32px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#1D2939;">
       <h1 style="margin:0 0 16px 0;font-size:22px;line-height:28px;font-weight:700;">{{ c.heading }}</h1>
-      {% if c.greeting_name %}<p style="margin:0 0 12px 0;font-size:16px;line-height:24px;">Hi {{ c.greeting_name }},</p>{% endif %}
+      {% if c.greeting_name %}<p style="margin:0 0 12px 0;font-size:16px;line-height:24px;">{% if c.lang == "es" %}Hola, {{ c.greeting_name }}:{% else %}Hi {{ c.greeting_name }},{% endif %}</p>{% endif %}
       {% for p in c.paragraphs %}<p style="margin:0 0 12px 0;font-size:16px;line-height:24px;">{{ p }}</p>{% endfor %}
       {% if c.code %}<p style="margin:20px 0;font-size:32px;line-height:40px;font-weight:700;letter-spacing:8px;font-family:'SFMono-Regular',Menlo,Consolas,monospace;">{{ c.code }}</p>{% endif %}
       {% if c.items %}<ul style="margin:0 0 12px 0;padding-left:20px;font-size:15px;line-height:22px;">{% for item in c.items %}<li style="margin:0 0 4px 0;">{{ item }}</li>{% endfor %}</ul>{% endif %}
@@ -27,13 +27,14 @@
           <a href="{{ c.action.url }}" style="display:inline-block;padding:12px 22px;font-size:16px;font-weight:600;color:#FFFFFF;text-decoration:none;border-radius:8px;">{{ c.action.label }}</a>
         </td>
       </tr></table>
-      <p style="margin:0 0 12px 0;font-size:13px;line-height:20px;color:#667085;">Button not working? Paste this into your browser:<br><a href="{{ c.action.url }}" style="color:#667085;word-break:break-all;">{{ c.action.url }}</a></p>
+      <p style="margin:0 0 12px 0;font-size:13px;line-height:20px;color:#667085;">{% if c.lang == "es" %}¿No funciona el botón? Pegue esto en su navegador:{% else %}Button not working? Paste this into your browser:{% endif %}<br><a href="{{ c.action.url }}" style="color:#667085;word-break:break-all;">{{ c.action.url }}</a></p>
       {% endif %}
       {% for f in c.fine_print %}<p style="margin:0 0 8px 0;font-size:13px;line-height:20px;color:#667085;">{{ f }}</p>{% endfor %}
     </td></tr>
     <tr><td style="padding:20px 32px 28px 32px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:12px;line-height:18px;color:#98A2B3;border-top:1px solid #EAECF0;">
-      {% if brand.org %}Sent by Soteria Forge for {{ brand.org }}.{% else %}Sent by Soteria Forge.{% endif %}
-      Questions? <a href="mailto:{{ support }}" style="color:#98A2B3;">{{ support }}</a>
+      {% if c.lang == "es" %}{% if brand.org %}Enviado por Soteria Forge para {{ brand.org }}.{% else %}Enviado por Soteria Forge.{% endif %}
+      ¿Preguntas?{% else %}{% if brand.org %}Sent by Soteria Forge for {{ brand.org }}.{% else %}Sent by Soteria Forge.{% endif %}
+      Questions?{% endif %} <a href="mailto:{{ support }}" style="color:#98A2B3;">{{ support }}</a>
     </td></tr>
   </table>
 </td></tr>

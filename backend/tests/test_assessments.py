@@ -337,3 +337,95 @@ def test_matching_questions_must_be_answerable(key, message):
     (error,) = answerable_errors([{**MATCHING, "answerKey": key}])
     assert message in error
     assert answerable_errors([MATCHING]) == []
+
+
+# --- Critical questions and question banks -----------------------------------
+
+
+def mcq(qid, objective="", critical=False):
+    q = {
+        "id": qid,
+        "type": "mcq",
+        "prompt": f"Question {qid}?",
+        "points": 1,
+        "options": [
+            {"id": "right", "text": "Right", "isCorrect": True},
+            {"id": "wrong", "text": "Wrong"},
+        ],
+        "objective": objective,
+    }
+    if critical:
+        q["critical"] = True
+    return q
+
+
+def right(*ids):
+    return [{"questionId": i, "selectedOptionIds": ["right"]} for i in ids]
+
+
+def test_a_wrong_critical_answer_fails_whatever_the_score(content, learner):
+    content.graded.questions = [mcq(f"q{i}") for i in range(9)] + [mcq("eyes", critical=True)]
+    content.graded.pass_threshold = 80
+    content.graded.save()
+    answers = right(*[f"q{i}" for i in range(9)]) + [
+        {"questionId": "eyes", "selectedOptionIds": ["wrong"]}
+    ]
+    result = submit(learner, content.exam, answers).json()
+    assert (result["scorePct"], result["passed"]) == (90, False)
+    eyes = next(m for m in result["perQuestion"] if m["questionId"] == "eyes")
+    assert eyes == {"questionId": "eyes", "correct": False, "awardedPoints": 0, "critical": True}
+    # Ordinary questions keep the shape they always had.
+    assert "critical" not in result["perQuestion"][0]
+
+    passed = submit(learner, content.exam, right(*[f"q{i}" for i in range(9)], "eyes")).json()
+    assert passed["passed"] is True
+
+
+def test_learners_are_told_which_questions_are_critical(content, learner):
+    content.graded.questions = [mcq("q1"), mcq("eyes", critical=True)]
+    content.graded.save()
+    shown = learner.get(f"/api/lessons/{content.exam.pk}").json()["quiz"]["questions"]
+    assert [q.get("critical", False) for q in shown] == [False, True]
+    assert "isCorrect" not in shown[1]["options"][0]
+
+
+@pytest.fixture
+def bank(content):
+    content.graded.questions = [mcq("eyes", "O1", critical=True)] + [
+        mcq(f"{o}-{n}", o) for o in ("O1", "O2", "O3") for n in range(4)
+    ]
+    content.graded.draw_count = 5
+    content.graded.max_attempts = None
+    content.graded.save()
+    return content
+
+
+def shown_ids(client, lesson):
+    return [q["id"] for q in client.get(f"/api/lessons/{lesson.pk}").json()["quiz"]["questions"]]
+
+
+def test_a_bank_draws_critical_questions_and_spreads_objectives(bank, learner):
+    first = shown_ids(learner, bank.exam)
+    assert len(first) == 5 and "eyes" in first
+    assert {i.split("-")[0] for i in first if i != "eyes"} == {"O1", "O2", "O3"}
+    assert shown_ids(learner, bank.exam) == first  # a reload shows the same draw
+
+    result = submit(learner, bank.exam, right(*first)).json()
+    assert (result["totalPoints"], result["passed"]) == (5, True)
+    second = shown_ids(learner, bank.exam)
+    assert len(second) == 5 and "eyes" in second and second != first
+
+
+def test_answers_to_questions_this_attempt_did_not_ask_are_refused(bank, learner):
+    asked = set(shown_ids(learner, bank.exam))
+    other = next(q["id"] for q in bank.graded.questions if q["id"] not in asked)
+    refused = submit(learner, bank.exam, right(other))
+    assert refused.status_code == 409
+    assert not QuizAttempt.objects.exists()
+
+
+def test_staff_set_the_draw_count(people, content):
+    teacher = as_("teacher")
+    url = f"/api/quizzes/{content.graded.pk}"
+    assert teacher.patch(url, {"drawCount": 15}, format="json").json()["drawCount"] == 15
+    assert teacher.patch(url, {"drawCount": 0}, format="json").status_code == 400

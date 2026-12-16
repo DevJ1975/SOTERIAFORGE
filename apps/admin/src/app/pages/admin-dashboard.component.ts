@@ -150,6 +150,12 @@ export class AdminDashboardComponent {
       link: '/members',
     },
     {
+      title: 'Announcements',
+      description:
+        'Message your people. It shows in the Forge app and can pop up as a notification on their phone or iPad.',
+      link: '/announcements',
+    },
+    {
       title: 'Courses',
       description: 'Create and assign courses to learners.',
       link: '/courses',
@@ -174,6 +180,12 @@ export class AdminDashboardComponent {
       description:
         'Record the workplace forklift evaluation on a real truck, from a phone. Your organization certifies; Forge keeps the record.',
       link: '/practical',
+    },
+    {
+      title: 'Floor checks',
+      description:
+        'Sign off the on-the-job check that ends a course (HazCom and others). Tick each item you saw, from a phone.',
+      link: '/floor-checks',
     },
     {
       title: 'Training matrix',
@@ -239,6 +251,12 @@ export class AdminDashboardComponent {
       description:
         'Answer questions and problems your learners send from their portal, and track each ticket to done.',
       link: '/support',
+    },
+    {
+      title: 'Ideas board',
+      description:
+        'Ideas your people post to make work safer and better: answer them, set a status, join duplicates.',
+      link: '/ideas',
     },
     {
       title: 'Error log',

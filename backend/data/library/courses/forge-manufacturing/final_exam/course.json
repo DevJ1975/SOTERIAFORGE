@@ -1,7 +1,7 @@
 {
   "format": 1,
   "pack": "forge-manufacturing",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "category": "general-industry",
   "assetPrefix": "forge-mfg-exam-",
   "title": "Forge Manufacturing · Final Exam",
@@ -833,7 +833,7 @@
         "options": [
           {
             "id": "a",
-            "text": "The price"
+            "text": "The date the container was opened"
           },
           {
             "id": "b",
@@ -842,11 +842,11 @@
           },
           {
             "id": "c",
-            "text": "The plant manager's name"
+            "text": "The SDS revision number"
           },
           {
             "id": "d",
-            "text": "The expiration of the warranty"
+            "text": "The name of the last person who used it"
           }
         ],
         "answerKey": [],

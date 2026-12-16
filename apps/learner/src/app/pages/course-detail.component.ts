@@ -17,7 +17,11 @@ import {
   type ApiLessonSummary,
   type ContentType,
 } from '@assurance/lms-core';
-import { SfIconComponent, SfProgressRingComponent } from '@assurance/ui';
+import {
+  SfCourseChangelogComponent,
+  SfIconComponent,
+  SfProgressRingComponent,
+} from '@assurance/ui';
 import { OfflineCourses } from '../offline/offline-courses.service';
 import { formatBytes, offlineLessonTag } from '../offline/offline-labels';
 
@@ -29,18 +33,34 @@ const CONTENT_TYPE_LABELS: Record<ContentType, string> = {
   game: 'Game',
   unity: 'Simulation',
   slides: 'Slides',
+  signoff: 'Floor check',
 };
 
 /** Course outline: progress, modules (with labels such as "Week 5") and their lessons. */
 @Component({
   selector: 'assurance-learner-course-detail',
   standalone: true,
-  imports: [RouterLink, SfIconComponent, SfProgressRingComponent, TutorChatComponent],
+  imports: [
+    RouterLink,
+    SfCourseChangelogComponent,
+    SfIconComponent,
+    SfProgressRingComponent,
+    TutorChatComponent,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="cd" aria-labelledby="cd-heading">
       <nav aria-label="Course navigation">
-        <a class="sf-btn sf-btn--ghost cd__back" routerLink="/courses"> &larr; Back to courses </a>
+        <!-- Opened from a course folder (?folder=<slug>): go back to that folder. -->
+        @if (folder(); as slug) {
+          <a class="sf-btn sf-btn--ghost cd__back" [routerLink]="['/courses/folders', slug]">
+            &larr; Back to the folder
+          </a>
+        } @else {
+          <a class="sf-btn sf-btn--ghost cd__back" routerLink="/courses">
+            &larr; Back to courses
+          </a>
+        }
       </nav>
 
       @if (loading()) {
@@ -73,6 +93,18 @@ const CONTENT_TYPE_LABELS: Record<ContentType, string> = {
             </p>
           </div>
         </header>
+
+        @if (c.version) {
+          <!-- Version and "What's new": the newest notes, or everything since the
+               version this learner finished (docs/course-versioning.md). -->
+          <div class="sf-card cd__version">
+            <sf-course-changelog
+              [version]="c.version"
+              [changelog]="c.changelog"
+              [completedVersion]="c.enrollment?.completedVersion ?? ''"
+            />
+          </div>
+        }
 
         <section
           class="sf-card cd__offline"
@@ -219,6 +251,9 @@ const CONTENT_TYPE_LABELS: Record<ContentType, string> = {
         gap: var(--sf-space-1, 0.25rem) var(--sf-space-4, 1rem);
         margin: var(--sf-space-3, 0.75rem) 0 0;
       }
+      .cd__version {
+        padding: var(--sf-space-4, 1rem);
+      }
       .cd__module {
         display: grid;
         gap: var(--sf-space-3, 0.75rem);
@@ -363,6 +398,8 @@ const CONTENT_TYPE_LABELS: Record<ContentType, string> = {
 export class CourseDetailComponent implements OnInit {
   /** Route param, bound via withComponentInputBinding. */
   readonly id = input.required<string>();
+  /** Query param set by the folder page, so "Back" returns there instead of the catalog. */
+  readonly folder = input<string>();
 
   private readonly api = inject(LearningApi);
   private readonly auth = inject(AuthService);

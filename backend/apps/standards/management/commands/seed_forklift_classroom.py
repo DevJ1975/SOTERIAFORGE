@@ -35,6 +35,7 @@ from apps.accounts.models import Member, Role
 from apps.assessments.grading import MalformedQuiz, parse_questions
 from apps.assessments.models import Quiz
 from apps.audit.models import record
+from apps.learning import versioning
 from apps.learning.models import Course, Lesson, Module, PublishStatus
 from apps.standards import storage
 from apps.standards.models import Binding, Launch, Package
@@ -53,6 +54,8 @@ from apps.standards.slides.forklift import (
 )
 from apps.tenants import rls
 from apps.tenants.models import Tenant
+
+from .seed_forklift_demo import refile
 
 LESSON_TITLE = "Classroom slides"
 QUIZ_MODULE = "Knowledge quiz"
@@ -164,6 +167,10 @@ class Command(BaseCommand):
                 )
                 course.description = course_description(total, passing)
                 course.tags = ["forklift", "osha-1910.178", "classroom", "instructor-led"]
+                try:
+                    versioning.stamp(course, Path(source))
+                except versioning.VersionError as err:
+                    raise CommandError(f"Version files in {source}: {err}") from err
                 if publish:
                     course.status = PublishStatus.PUBLISHED
                 course.save()
@@ -237,6 +244,7 @@ class Command(BaseCommand):
             f"({len(created)} new packages), quiz {total} questions, pass "
             f"{passing}/{total} ({course.status})"
         )
+        refile(self, tenant_obj)
 
     def _author(self, tenant: Tenant, email: str | None) -> Member:
         staff = Member.objects.filter(tenant=tenant, status=Member.Status.ACTIVE)

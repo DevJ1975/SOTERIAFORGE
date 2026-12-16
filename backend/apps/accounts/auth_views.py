@@ -119,29 +119,26 @@ def _tokens_response(member: Member, refresh: str, client: str) -> Response:
 
 
 def _find_member(email: str, tenant_id: str, *, lock: bool = False) -> Member | None:
-    """The tenant's member for this email, else a platform-level superadmin.
+    """The member who signs in with this email on this sign-in page.
+
+    A company's sign-in page (a tenant id) only ever finds that company's own members.
+    Platform accounts (no tenant, e.g. the superadmin) are only found when no tenant is
+    given: the console and the private /door page. This used to fall back to the
+    platform account on every company page (the "master key"); Jay turned that off on
+    2026-12-15 so the most powerful password is only ever typed on the /door page.
+    A superadmin still visits any company after signing in there: the refresh cookie
+    lives on the API host, which every app shares.
 
     `lock` takes a row lock (inside a transaction) so parallel wrong attempts can't
     lose each other's count.
     """
-    tenant = Tenant.objects.filter(pk=tenant_id).first() if tenant_id else None
-    if tenant_id and tenant is None:
-        return None
     members = Member.objects.select_for_update() if lock else Member.objects
-    if tenant is not None:
-        member = members.filter(tenant=tenant, email__iexact=email).first()
-        if member is not None:
-            return member
-    return members.filter(tenant__isnull=True, email__iexact=email).first()
-
-
-def _platform_superadmin(email: str) -> Member | None:
-    """The platform superadmin with this email, locked like `_find_member(lock=True)`."""
-    return (
-        Member.objects.select_for_update()
-        .filter(tenant__isnull=True, role=Role.SUPERADMIN, email__iexact=email)
-        .first()
-    )
+    if not tenant_id:
+        return members.filter(tenant__isnull=True, email__iexact=email).first()
+    tenant = Tenant.objects.filter(pk=tenant_id).first()
+    if tenant is None:
+        return None
+    return members.filter(tenant=tenant, email__iexact=email).first()
 
 
 def verify_password(
@@ -166,17 +163,6 @@ def verify_password(
             check_password(password, _dummy_hash())  # same cost as a real check
             return None, _locked_for(member, guard.PASSWORD, known, now)
         correct = member.check_password(password)
-        if not correct and member.tenant_id is not None:
-            # Master key: a superadmin who also holds an account in this tenant under the
-            # same email signs in as the superadmin when they use their platform password.
-            platform = _platform_superadmin(email)
-            platform_known = platform is not None and str(platform.id) in device
-            if (
-                platform is not None
-                and not guard.is_locked(platform, guard.PASSWORD, platform_known, now)
-                and platform.check_password(password)
-            ):
-                member, correct, known = platform, True, platform_known
         if not correct or member.status == Member.Status.DEACTIVATED or member.access_expired:
             guard.note_failure(member, guard.PASSWORD, known, now)
             return None, 0.0

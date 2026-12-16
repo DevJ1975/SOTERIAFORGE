@@ -41,6 +41,19 @@ export const appRoutes: Routes = [
     loadComponent: () => import('./pages/invites.component').then((m) => m.InvitesComponent),
   },
   {
+    // Email log: how sending is set up, every email sent or queued, test send, do-not-send list.
+    path: 'email',
+    canActivate: [authGuard, superadminGuard],
+    loadComponent: () => import('./pages/email.component').then((m) => m.EmailComponent),
+  },
+  {
+    // Soteria Forge to every company (or chosen ones): app Messages + push notifications.
+    path: 'announcements',
+    canActivate: [authGuard, superadminGuard],
+    loadComponent: () =>
+      import('./pages/announcements.component').then((m) => m.PlatformAnnouncementsComponent),
+  },
+  {
     path: 'analytics',
     canActivate: [authGuard, superadminGuard],
     loadComponent: () => import('./pages/analytics.component').then((m) => m.AnalyticsComponent),
@@ -80,6 +93,40 @@ export const appRoutes: Routes = [
     data: { backLabel: 'Support tickets' },
     loadComponent: () =>
       import('./pages/support/support-lib.pages').then((m) => m.SupportThreadComponent),
+  },
+  {
+    // Ideas from every organization's board (apps/suggestions). Opens on "This app"
+    // feedback: that is the part about our product. Other topics are one menu away.
+    path: 'ideas',
+    canActivate: [authGuard, superadminGuard],
+    data: {
+      heading: 'Ideas and app feedback',
+      showTenant: true,
+      defaultCategory: 'app',
+      lede: 'Ideas from every organization’s Ideas board. “This app” is feedback about Soteria Forge; answers you write show as Soteria Forge.',
+    },
+    loadComponent: () =>
+      import('./pages/support/support-lib.pages').then((m) => m.IdeasManageComponent),
+  },
+  {
+    path: 'ideas/guide',
+    canActivate: [authGuard, superadminGuard],
+    data: {
+      topic: 'ideas',
+      audience: 'staff',
+      backLink: '/ideas',
+      backLabel: 'Ideas and app feedback',
+      assetBase: 'assets/ideas-guide',
+    },
+    loadComponent: () =>
+      import('./pages/support/support-lib.pages').then((m) => m.SupportGuideComponent),
+  },
+  {
+    path: 'ideas/:id',
+    canActivate: [authGuard, superadminGuard],
+    data: { backLabel: 'Ideas and app feedback' },
+    loadComponent: () =>
+      import('./pages/support/support-lib.pages').then((m) => m.IdeaDetailComponent),
   },
   {
     // Error log (apps/errorlog): server errors and app crashes, kept per tenant.

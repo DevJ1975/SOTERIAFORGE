@@ -1,6 +1,6 @@
 """Logging helpers shared by Django's LOGGING and uvicorn's --log-config.
 
-Railway (like most log collectors) marks everything on stderr as an error, so
+Docker and most log collectors marks everything on stderr as an error, so
 informational lines go to stdout and only warnings and errors go to stderr.
 """
 

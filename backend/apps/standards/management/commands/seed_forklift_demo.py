@@ -59,6 +59,7 @@ from apps.builder.models import Deck, DeckVersion, SlideClip, SlideNarration
 from apps.games import sim
 from apps.games.models import Game
 from apps.games.validation import card_game_errors
+from apps.learning import versioning
 from apps.learning.models import Course, Lesson, Module, PublishStatus
 from apps.library.packs import (
     ImportReport,
@@ -409,6 +410,8 @@ class Command(BaseCommand):
             )
             quiz.questions = questions
             quiz.pass_threshold = course_data["quiz"]["passThreshold"]
+            # A question bank: each attempt asks `drawCount` of the questions.
+            quiz.draw_count = course_data["quiz"].get("drawCount")
             quiz.max_attempts = None
             quiz.save()
 
@@ -422,9 +425,13 @@ class Command(BaseCommand):
                         games[key] = None
                         continue
                     config["imageUrl"] = ref
-                # Picture cards (a sort board of photos): a card whose picture is missing
-                # keeps its label and loses the picture.
-                for face in config.get("cards", []):
+                # Picture cards (a sort board of photos, the faces of a match game, the
+                # beats of a story): one whose picture is missing keeps its words and
+                # loses the picture.
+                faces = list(config.get("cards", [])) + list(config.get("scenarios", []))
+                for pair in config.get("pairs", []):
+                    faces += [pair.get("question", {}), pair.get("answer", {})]
+                for face in faces:
                     image = face.get("imageUrl", "")
                     if image.startswith(PICTURE_REF):
                         ref = pictures.get(image.removeprefix(PICTURE_REF))
@@ -438,9 +445,7 @@ class Command(BaseCommand):
                 game, _ = Game.objects.get_or_create(tenant=tenant_obj, title=spec["title"])
                 game.config = config
                 game.asset_refs = [config["imageUrl"]] if config.get("imageUrl") else []
-                game.asset_refs += [
-                    c["imageUrl"] for c in config.get("cards", []) if c.get("imageUrl")
-                ]
+                game.asset_refs += [f["imageUrl"] for f in faces if f.get("imageUrl")]
                 game.save()
                 games[key] = game
 
@@ -453,6 +458,21 @@ class Command(BaseCommand):
             course.summary = course_data.get("summary", "")
             course.cover_ref = card
             course.tags = course_data["tags"]
+            # Only when the course file says, so a reseed doesn't undo an admin's own
+            # setting: how long the certificate lasts (the training matrix reopens the
+            # course after), and other courses this one covers (finishing it completes them).
+            if "validForMonths" in course_data:
+                course.valid_for_months = course_data["validForMonths"]
+            if "alsoCompletes" in course_data:
+                course.also_completes = course_data["alsoCompletes"]
+            if "followUps" in course_data:
+                course.follow_ups = course_data["followUps"]
+            # The content's version and changelog (course.json "version" + CHANGELOG.md),
+            # so learners' completions record which version they took.
+            try:
+                versioning.stamp(course, root)
+            except versioning.VersionError as err:
+                raise CommandError(f"Version files in {root}: {err}") from err
             if publish:
                 course.status = PublishStatus.PUBLISHED
             course.save()
@@ -512,6 +532,11 @@ class Command(BaseCommand):
                     lesson.asset_ref = str(games[spec["game"]].pk) if kind == "game" else ""
                     lesson.quiz = quiz if kind == "quiz" else None
                     lesson.content_key = spec.get("key", lesson.content_key)
+                    # A "signoff" lesson (supervisor floor check) is its checklist: the
+                    # key points the supervisor ticks before signing it off.
+                    # Only when the spec has them, so a reseed keeps an admin's own points.
+                    if "keyPoints" in spec:
+                        lesson.key_points = spec["keyPoints"]
                     if kind == "slides":
                         slides = course_data["decks"][spec["deck"]]
                         lesson.transcript = "\n\n".join(
@@ -571,6 +596,7 @@ class Command(BaseCommand):
             f"'{course.title}' for {tenant}: {counts['lessons']} lessons, "
             f"{counts['slides']} slides, {len(pictures)} pictures, {len(clips)} narration "
             f"clips, {len(videos)} videos ({course.status})"
+            + (f", version {course.content_version}" if course.content_version else "")
         )
         if counts["arcade"]:
             self.stdout.write(
@@ -583,3 +609,18 @@ class Command(BaseCommand):
             self.stdout.write(
                 self.style.WARNING(f"Missing from {media}: " + ", ".join(sorted(missing)))
             )
+        refile(self, tenant_obj)
+
+
+def refile(command, tenant) -> None:
+    """Run the folder filing after a course loader, so a new course lands in its folder.
+
+    A problem with the folders (say the folders file is missing) is reported, not
+    raised: the course itself loaded fine and shouldn't look like it failed.
+    """
+    from .seed_course_folders import file_courses
+
+    try:
+        file_courses(tenant, command.stdout)
+    except CommandError as err:
+        command.stdout.write(command.style.WARNING(f"Course folders not updated: {err}"))

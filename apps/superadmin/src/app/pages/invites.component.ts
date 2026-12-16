@@ -39,11 +39,22 @@ const ROLE_HINTS: Record<string, string> = {
 };
 
 const EMAIL_NOTES: Record<string, string> = {
-  sent: 'The invite email went out. You can also send the link yourself.',
-  queued: 'The email is queued and will be retried. Send the link yourself to be sure.',
+  sent: 'The invite email went out. Nothing else to do: they set a password from the email.',
+  queued:
+    'The invite email is queued and goes out within a few minutes (Forge retries on its own). Nothing else to do.',
   not_configured:
     'Email isn’t set up on the server yet, so no email went out. Copy the link and send it yourself (text, chat or your own email).',
   skipped: 'No email sent. Copy the link and send it yourself.',
+  no_email: 'They have no email address. Copy the link and send it yourself.',
+};
+
+/** What the newest invite email did, in a word or two, for the waiting list. */
+export const INVITE_EMAIL_LABELS: Record<string, string> = {
+  queued: 'email queued',
+  sent: 'email sent',
+  failed: 'email failed',
+  suppressed: 'email blocked (address bounced before)',
+  bounced: 'email bounced',
 };
 
 /** Superadmin: invite anyone to any organization, and reset the demo. */
@@ -111,6 +122,15 @@ const EMAIL_NOTES: Record<string, string> = {
             }
           </fieldset>
 
+          <label class="invites__field invites__field--short">
+            <span>Email language</span>
+            <select name="emailLanguage" [(ngModel)]="emailLanguage" data-testid="language">
+              <option value="">Organization default</option>
+              <option value="en">English</option>
+              <option value="es">Español</option>
+            </select>
+          </label>
+
           @if (role === 'demo_tester') {
             <label class="invites__field invites__field--short">
               <span>Access lasts</span>
@@ -149,32 +169,41 @@ const EMAIL_NOTES: Record<string, string> = {
           <div class="invites__result" data-testid="result">
             <p class="invites__result-head">
               <i class="pi pi-check-circle" aria-hidden="true"></i>
-              Invite ready for <strong>{{ r.member.displayName || r.member.email }}</strong> as
+              {{ emailed(r.email) ? 'Invite emailed to' : 'Invite ready for' }}
+              <strong>{{ r.member.displayName || r.member.email }}</strong> as
               {{ rowRole(r.member) }}.
             </p>
-            <p class="invites__note">{{ emailNote(r.email) }}</p>
-            <label class="invites__field">
-              <span>Invite link (works once)</span>
-              <div class="invites__copy">
-                <input pInputText readonly [value]="r.inviteLink" (focus)="selectAll($event)" />
-                <p-button
-                  [label]="copied() ? 'Copied' : 'Copy link'"
-                  [icon]="copied() ? 'pi pi-check' : 'pi pi-copy'"
-                  (onClick)="copy(r.inviteLink)"
-                  data-testid="copy"
-                />
-              </div>
-            </label>
-            <label class="invites__field">
-              <span>Message to paste</span>
-              <textarea readonly rows="7" (focus)="selectAll($event)">{{ message(r) }}</textarea>
-            </label>
-            <p-button
-              label="Copy message"
-              icon="pi pi-copy"
-              severity="secondary"
-              (onClick)="copy(message(r))"
-            />
+            <p class="invites__note" data-testid="email-note">{{ emailNote(r.email) }}</p>
+            <!--
+              When Forge emailed the invite, the copy-and-paste link is only a fallback
+              (spam folder, typo), so it starts folded away. Without an email it's the
+              only way to reach them, so it stays open.
+            -->
+            <details class="invites__fallback" [open]="!emailed(r.email)" data-testid="fallback">
+              <summary>Send the link yourself instead</summary>
+              <label class="invites__field">
+                <span>Invite link (works once)</span>
+                <div class="invites__copy">
+                  <input pInputText readonly [value]="r.inviteLink" (focus)="selectAll($event)" />
+                  <p-button
+                    [label]="copied() ? 'Copied' : 'Copy link'"
+                    [icon]="copied() ? 'pi pi-check' : 'pi pi-copy'"
+                    (onClick)="copy(r.inviteLink)"
+                    data-testid="copy"
+                  />
+                </div>
+              </label>
+              <label class="invites__field">
+                <span>Message to paste</span>
+                <textarea readonly rows="7" (focus)="selectAll($event)">{{ message(r) }}</textarea>
+              </label>
+              <p-button
+                label="Copy message"
+                icon="pi pi-copy"
+                severity="secondary"
+                (onClick)="copy(message(r))"
+              />
+            </details>
           </div>
         }
       </div>
@@ -190,9 +219,38 @@ const EMAIL_NOTES: Record<string, string> = {
                 <div class="invites__who">
                   <strong>{{ row.displayName || row.email }}</strong>
                   <small>{{ row.email }} · {{ rowRole(row) }} · {{ statusLabel(row) }}</small>
+                  @if (row.status === 'invited' && row.inviteEmail; as sent) {
+                    <small
+                      class="invites__email"
+                      [class.invites__email--bad]="
+                        sent.status !== 'sent' && sent.status !== 'queued'
+                      "
+                      [title]="sent.error"
+                      data-testid="invite-email"
+                    >
+                      <i
+                        class="pi"
+                        [class.pi-envelope]="sent.status === 'sent'"
+                        [class.pi-clock]="sent.status === 'queued'"
+                        [class.pi-exclamation-triangle]="
+                          sent.status !== 'sent' && sent.status !== 'queued'
+                        "
+                        aria-hidden="true"
+                      ></i>
+                      {{ emailLabel(sent.status) }} {{ sent.at | date: 'MMM d, h:mm a' }}
+                    </small>
+                  }
                 </div>
                 <div class="invites__actions">
                   @if (row.status === 'invited') {
+                    <p-button
+                      label="Resend email"
+                      size="small"
+                      icon="pi pi-send"
+                      [loading]="resending() === row.id"
+                      (onClick)="resend(row)"
+                      data-testid="resend"
+                    />
                     <p-button
                       label="New link"
                       size="small"
@@ -300,6 +358,16 @@ const EMAIL_NOTES: Record<string, string> = {
         border: 1px solid var(--sf-line, #e3e6ea);
         border-radius: 0.75rem;
         padding: 1.25rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .invites__fallback summary {
+        cursor: pointer;
+        color: var(--sf-muted, #5b6470);
+        margin-bottom: 0.75rem;
+      }
+      .invites__fallback[open] {
         display: flex;
         flex-direction: column;
         gap: 1rem;
@@ -467,6 +535,15 @@ const EMAIL_NOTES: Record<string, string> = {
         min-width: 0;
         overflow-wrap: anywhere;
       }
+      .invites__email {
+        display: inline-flex;
+        gap: 0.35rem;
+        align-items: center;
+        color: #1d6b3a !important;
+      }
+      .invites__email--bad {
+        color: #b00020 !important;
+      }
       .invites__actions {
         display: flex;
         gap: 0.4rem;
@@ -516,6 +593,8 @@ export class InvitesComponent implements OnInit {
   protected readonly resetting = signal(false);
   protected readonly resetDone = signal<DemoResetResult | null>(null);
   protected readonly resetError = signal<string | null>(null);
+  /** The row whose "Resend email" is on its way. */
+  protected readonly resending = signal<string | null>(null);
 
   protected readonly roles = computed(
     () => this.list()?.roles ?? (['tenant_admin', 'instructor', 'learner'] as InviteRole[]),
@@ -530,6 +609,7 @@ export class InvitesComponent implements OnInit {
   protected role: InviteRole = 'learner';
   protected accessDays = 14;
   protected sendEmail = true;
+  protected emailLanguage: '' | 'en' | 'es' = '';
   protected keepTesters = true;
   protected confirm = '';
 
@@ -574,6 +654,15 @@ export class InvitesComponent implements OnInit {
     return EMAIL_NOTES[outcome] ?? '';
   }
 
+  /** Whether Forge took care of emailing the invite (sent now, or queued to retry). */
+  protected emailed(outcome: string): boolean {
+    return outcome === 'sent' || outcome === 'queued';
+  }
+
+  protected emailLabel(status: string): string {
+    return INVITE_EMAIL_LABELS[status] ?? status;
+  }
+
   protected message(r: InviteLink): string {
     const org = this.tenantName();
     const name = r.member.displayName ? `Hi ${r.member.displayName.split(' ')[0]},` : 'Hi,';
@@ -616,9 +705,15 @@ export class InvitesComponent implements OnInit {
         role: this.role,
         sendEmail: this.sendEmail,
         accessDays: this.role === 'demo_tester' ? this.accessDays : undefined,
+        emailLanguage: this.emailLanguage,
       });
       this.result.set(result);
-      this.form?.resetForm({ role: this.role, sendEmail: this.sendEmail, days: this.accessDays });
+      this.form?.resetForm({
+        role: this.role,
+        sendEmail: this.sendEmail,
+        days: this.accessDays,
+        emailLanguage: this.emailLanguage,
+      });
       this.email = '';
       this.displayName = '';
       await this.refresh();
@@ -637,6 +732,22 @@ export class InvitesComponent implements OnInit {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) {
       this.error.set(apiErrorMessage(err, 'Couldn’t make a new link'));
+    }
+  }
+
+  /** Email them a fresh link (the old one stops working) and show it to copy too. */
+  protected async resend(row: InviteRow): Promise<void> {
+    this.error.set(null);
+    this.copied.set(false);
+    this.resending.set(row.id);
+    try {
+      this.result.set(await this.api.newLink(this.tenantId(), row.id, true));
+      await this.refresh();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (err) {
+      this.error.set(apiErrorMessage(err, 'Couldn’t resend the invite'));
+    } finally {
+      this.resending.set(null);
     }
   }
 

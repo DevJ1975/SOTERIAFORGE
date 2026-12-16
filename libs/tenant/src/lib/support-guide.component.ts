@@ -3,8 +3,17 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, signal } f
 import { RouterLink } from '@angular/router';
 import { orDefault } from './support-inputs';
 import { type GuideAudience, type GuideLang, SUPPORT_GUIDES } from './support-guide-content';
+import { IDEAS_GUIDES } from './ideas-guide-content';
 
-/** The step-by-step support guide, with a screenshot per step, in English or Spanish. */
+/** Which how-to guide this page shows. Routes pass it as `data: { topic }`. */
+export type GuideTopic = 'support' | 'ideas';
+
+const GUIDES = { support: SUPPORT_GUIDES, ideas: IDEAS_GUIDES } as const;
+
+/**
+ * A step-by-step how-to guide, with a screenshot per step, in English or Spanish.
+ * Started as the support guide; the Ideas board guide uses the same page (`topic`).
+ */
 @Component({
   selector: 'assurance-support-guide',
   standalone: true,
@@ -138,6 +147,9 @@ export class SupportGuideComponent {
   readonly audience = input<GuideAudience, GuideAudience | undefined>('learner', {
     transform: (v) => v ?? 'learner',
   });
+  readonly topic = input<GuideTopic, GuideTopic | undefined>('support', {
+    transform: (v) => v ?? 'support',
+  });
   readonly backLink = input('/support', { transform: orDefault('/support') });
   readonly backLabel = input('Support', { transform: orDefault('Support') });
   readonly assetBase = input('assets/support-guide', {
@@ -147,5 +159,5 @@ export class SupportGuideComponent {
   protected readonly lang = signal<GuideLang>(
     (inject(DOCUMENT).documentElement.lang || '').startsWith('es') ? 'es' : 'en',
   );
-  protected readonly guide = computed(() => SUPPORT_GUIDES[this.audience()][this.lang()]);
+  protected readonly guide = computed(() => GUIDES[this.topic()][this.audience()][this.lang()]);
 }

@@ -40,7 +40,12 @@ describe('SortBoardComponent', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [SortBoardComponent],
-      providers: [{ provide: SfxService, useValue: { preload: jest.fn(), play: jest.fn() } }],
+      providers: [
+        {
+          provide: SfxService,
+          useValue: { preload: jest.fn(), play: jest.fn(), playStreak: jest.fn(), panFor: () => 0 },
+        },
+      ],
     });
     fixture = TestBed.createComponent(SortBoardComponent);
     fixture.componentRef.setInput('config', config);
@@ -151,5 +156,42 @@ describe('SortBoardComponent', () => {
   it('has no accessibility violations', async () => {
     dragTo('Forks', bucket(0));
     expect(await axe(el)).toHaveNoViolations();
+  });
+});
+
+describe('SortBoardComponent — label layout (Label Bench)', () => {
+  it('draws the label parts in label order and puts the "off" tray outside the label', () => {
+    TestBed.configureTestingModule({
+      imports: [SortBoardComponent],
+      providers: [
+        {
+          provide: SfxService,
+          useValue: { preload: jest.fn(), play: jest.fn(), playStreak: jest.fn(), panFor: () => 0 },
+        },
+      ],
+    });
+    const fixture = TestBed.createComponent(SortBoardComponent);
+    fixture.componentRef.setInput('config', {
+      kind: 'sort_buckets',
+      layout: 'label',
+      title: 'Label Bench',
+      cards: [
+        { id: 'n', label: 'DG-40' },
+        { id: 'd', label: 'DANGER' },
+        { id: 'p', label: 'Price' },
+      ],
+      buckets: [
+        { id: 'off', zone: 'off', label: 'Not on the label', correctCardIds: ['p'] },
+        { id: 'sig', zone: 'signal', label: 'Signal word', correctCardIds: ['d'] },
+        { id: 'prod', zone: 'product', label: 'Product identifier', correctCardIds: ['n'] },
+      ],
+    } as SortBucketsConfig);
+    fixture.detectChanges();
+    const el: HTMLElement = fixture.nativeElement;
+    const zones = Array.from(el.querySelectorAll('.sb__buckets--label .sb__bucket')).map((b) =>
+      b.getAttribute('data-zone'),
+    );
+    expect(zones).toEqual(['product', 'signal']);
+    expect(el.querySelector('.sb__leftovers .sb__bucket')?.getAttribute('data-zone')).toBe('off');
   });
 });

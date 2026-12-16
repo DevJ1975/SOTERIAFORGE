@@ -14,7 +14,6 @@ import {
   type ActivityGrader,
   type ActivityResponses,
   type CardGameConfig,
-  type SortBucketsConfig,
   type GameResult,
 } from '@assurance/games';
 import { LearningApi, apiErrorMessage, type ApiCompletion } from '@assurance/lms-core';
@@ -152,7 +151,7 @@ export class GameLessonComponent {
         if (asset) this.imageUrl.set((await this.api.assetUrl(asset[1])).url);
       }
       this.config.set(config);
-      if (config.kind === 'sort_buckets') void this.loadCardPictures(gameId, config);
+      void this.loadCardPictures(gameId, config);
     } catch (e) {
       this.error.set(
         e instanceof HttpErrorResponse && e.status === 404
@@ -162,15 +161,16 @@ export class GameLessonComponent {
     }
   }
 
-  /** Picture cards: the board shows at once with labels, and each picture fills in as
-   * its signed URL arrives. A picture that won't load leaves its card with the label. */
-  private async loadCardPictures(gameId: string, config: SortBucketsConfig): Promise<void> {
+  /** Pictures on cards (a sort board's cards, a match game's faces, a story's beats):
+   * the activity shows at once with labels, and each picture fills in as its signed URL
+   * arrives. A picture that won't load leaves its card with the label. */
+  private async loadCardPictures(gameId: string, config: CardGameConfig): Promise<void> {
     const pictures = await Promise.all(
-      config.cards.map(async (card) => {
-        const asset = ASSET_REF.exec(card.imageUrl ?? '');
+      pictureRefs(config).map(async ([id, ref]) => {
+        const asset = ASSET_REF.exec(ref);
         if (!asset) return null;
         try {
-          return [card.id, (await this.api.assetUrl(asset[1])).url] as const;
+          return [id, (await this.api.assetUrl(asset[1])).url] as const;
         } catch {
           return null;
         }
@@ -219,4 +219,20 @@ export class GameLessonComponent {
     this.notPassed.set(null);
     this.round.update((n) => n + 1);
   }
+}
+
+/** Every picture an activity puts on a card, keyed by the id the player looks it up by. */
+function pictureRefs(config: CardGameConfig): Array<readonly [string, string]> {
+  const refs: Array<readonly [string, string]> = [];
+  const add = (id: string, ref: string | undefined) => {
+    if (ref) refs.push([id, ref] as const);
+  };
+  if (config.kind === 'sort_buckets') config.cards.forEach((c) => add(c.id, c.imageUrl));
+  if (config.kind === 'match_pairs')
+    config.pairs.forEach((p) => {
+      add(p.question.id, p.question.imageUrl);
+      add(p.answer.id, p.answer.imageUrl);
+    });
+  if (config.kind === 'scenario_cards') config.scenarios.forEach((s) => add(s.id, s.imageUrl));
+  return refs;
 }

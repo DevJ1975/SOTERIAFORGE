@@ -29,7 +29,135 @@ written after the fact from the git history.
 
 ### Added
 
+- Drag-and-drop games and quizzes feel premium: cards you can drag with a finger on phones (lift, tilt, edge scroll), glowing drop boxes, landing sparks, a card-by-card reveal with a climbing chime, a score ring with three.js confetti, and eight new sounds through a Web Audio mixer. Reduced motion turns the movement off (#153)
+- Learner lesson page: "Ask a qualified person" link opens a support ticket to the company's training team with the lesson named in the subject (OSHA expects online training to give access to a qualified person). (#144)
+- Course credits and follow-ups: a course can list other courses it covers (`alsoCompletes`; finishing it marks them finished with their own certificate, audit `learning.course.credited`, no lesson XP) and follow-up courses to enroll the learner in when they finish, optionally only for one US state (`followUps`, using the new site profile field "US state of this site"). HazCom uses them to cover Forge Manufacturing Lesson 6 and to switch on its California add-on. The seeder also reads `validForMonths` (certificate length). Migration learning 0017. (#144)
+- Supervisor floor checks: a new "signoff" lesson type whose key points are an on-the-job checklist. Learners can't finish it themselves; staff tick every item and sign it off from the admin app's new Floor checks page (phone-friendly), which completes the lesson and writes `learning.lesson.signed_off` to the audit log. Learner web and iPad lesson pages show "ask your supervisor" or who signed it and when. Migration learning 0016. (#144)
+- 2027 rule updates, light pass: Forge Manufacturing Lesson 7 (Lockout/Tagout) has a new
+  "What's coming: OSHA's lockout update" slide with a Coach Ray clip, and Lessons 4 and 7 now
+  cite NFPA 70E (2027 edition) for electrical safe work. New `docs/regulatory-watch.md` lists
+  course wording that waits on a rule (lockout update, respirator medical evaluation, Cal/OSHA
+  first aid, NFPA 70E) with ready-to-swap replacement wording. (#146)
+- Every course loaded from Forge's content files (Forklift, Forge Manufacturing lessons and
+  final exam, HazCom Right to Know and California, content packs) now has a version and a
+  plain-language changelog, back-filled from past changes. Forge records the version each
+  learner finished (completions, certificates, certificate check, xAPI, data export).
+  Admins get a Versions panel with "What's changed", finishes by version and "Reopen for
+  retraining" after a major change; learners see "What's new". CI fails when course
+  content changes without a version bump (`scripts/content/version.py`,
+  `docs/course-versioning.md`). (#136)
+- Email for invites and notices: every email in English or Spanish (per person or per organization), invites say "emailed" with the copy-and-paste link folded away, invite email status and Resend in the console and admin People page, a console Email page (log, test send, retry, do-not-send list), passkey change notices, support and Ideas notices through the mail queue, and GoHighLevel bounce checks (#139).
+- Announcements with push: company admins message their people (admin app,
+  Announcements) and Soteria Forge messages every company or chosen ones
+  (console). The iPhone/iPad app gets a Messages tab with an unread badge, a
+  "new message" card on Home, and opens the message from a tapped
+  notification. The app also checks `GET /api/app/ios` for an "update
+  available" card or a required update (`FORGE_IOS_*` settings), and the VPS
+  now retries unsent pushes every minute. (#143)
+- Forge iPad app: sidebar layout on iPad (tab bar on iPhone, Command-1 to 4 to
+  switch), a Home screen with the course to resume, streak, level and due
+  training, an Account screen, and every sign-in path: Face ID / Touch ID
+  passkeys (add and remove them in Account), email code, password with
+  "forgot password" and two-step codes, and shared-iPad PIN. Passkeys need
+  `FORGE_APPLE_APP_IDS` on the storefront once the Apple Team ID exists. (#133)
+- Forge iPad app plays every lesson type itself: slide decks with recorded
+  narration (auto-play toggle and read-along script), pictures, video clips and
+  on-slide questions; video lessons (uploaded files and Vimeo/YouTube);
+  check-mode and graded quizzes (all six question types); the five card games;
+  SCORM, cmi5 and Unity as before. Adds the award sheet, seat time, key points
+  and transcript, "Next lesson", training programs (course folders) on My
+  training, and saves pictures, narration and uploaded videos for offline use. (#133)
+- iPad and iPhone app: My progress (level, streak, crew leaderboard, certificate PDFs,
+  badges with shareable signed credentials), the Arcade (daily challenge, cabinets,
+  season standings, joining the public boards) and profile pictures (the 18 preset
+  avatars or a photo). The wallet card follows once PR 108 lands. (#133)
+- iPad and iPhone app: Help & support (open and follow support tickets, reply or close
+  them, the help center in an in-app Safari sheet), a first-login tour in English and
+  Spanish (replay with "Take the tour"), and the Trainovations intro before the app opens
+  (Skip intro, a still logo with Reduce Motion), brought over from PR 69. (#133)
+- iPad and iPhone app polish: more than one app window on iPad (Split View, Stage
+  Manager), section titles announced as headings in VoiceOver, and Command-N for a new
+  support ticket. (#133)
+- HazCom Phase 3, two 3D Unity games in real-looking rooms (Poly Haven CC0 models, real
+  GHS labels and signs, Coach Ray voice, a Trainovations banner on the wall): the
+  Chemical Storeroom hazard hunt (10 spots, 2 life-safety) and the Glove Locker (6 jobs, 9
+  glove bins, "no gloves" at the drill press is life-safety). Both added to HazCom
+  Lesson 7 as Unity lessons. Rooms are built on the Mac from layout files
+  (Soteria Forge > HazCom 3D). The Glove Chooser drill-press feedback no longer says
+  "the right glove for one job is the wrong one for the next" (it read as a glove swap).
+
+- HazCom Phase 2 activities: Marco's Shift (a branching story with photos), SDS Explorer
+  (find answers in a full 16-section SDS), Label Bench (build a shipping label and a
+  spray-bottle label), and Pictogram Blitz (timed match with real GHS pictograms). Quizzes
+  can now mark must-know questions (a miss fails the attempt at any score) and draw a fresh
+  set of questions from a bank on each attempt ("Questions per attempt" in the quiz editor).
+- Learner Courses page groups courses into three program folders (Forklift Operator, Forge Manufacturing, Hazard Communication), each with a captioned preview video; a folder page lists its courses in teaching order with progress, time, assigned/due tags and one Continue button. Load with `manage.py seed_course_folders --tenant <id>` (the course loaders also run it). New API `GET /api/course-folders`, tables `learning_coursefolder` / `learning_coursefolderentry` (RLS). (#132)
+- Course folders: shorter card summaries, "Before you start" notes shown as one point per line, and folder pages now called "Training program" everywhere, after a joint adult-learning and safety review (#132)
 - This changelog. Every pull request now adds a line here.
+- Standalone course "Hazard Communication: Your Right to Know" (10 short lessons,
+  10 games, Coach Ray narration, eyewash video, 15-question final check) and a
+  California add-on (Cal/OSHA 5194, Prop 65 at work). Draft, for trainer review.
+  New site profile field: where the written HazCom program is kept. (#130)
+- HazCom "Right to Know" is more hands-on: 12 questions answered on the slides
+  with Coach Ray's coaching, a site scavenger hunt (filled from the site
+  profile), Danger-or-Warning and NFPA-vs-GHS flip cards, a pictogram picture
+  sort, dust and nitrogen-room photo hunts, Glove Chooser (read SDS section 8),
+  Senses check, and a scenario-based final with an eyewash-steps ordering
+  question. Content only, no code changes.
+- Ideas board for learners (Ideas in the learner menu): post ideas about safety
+  at your site, training, the workplace or the app, vote, comment, and follow
+  the status (New, Under review, Planned, Done, Not now). Anonymous posts hide
+  the name from everyone, admins included. Safety ideas remind people that a
+  hazard right now goes to a supervisor, not the board. Admins answer, set the
+  status, join duplicates and hide posts under Ideas board; the console sees
+  app feedback from every company. A named idea marked Done earns 100 XP.
+  Step-by-step guide with screenshots (EN/ES) at /ideas/guide and
+  `docs/ideas-board.md`. (#135)
+
+### Changed
+
+- iPhone app: the sign-in screen no longer offers "Set up a shared iPad" on phones
+  (shared mode is for site iPads; MDM-managed phones still work). (#143)
+- iPad and iPhone app: Unity games and other cmi5 lessons fill the screen on iPad with
+  touch controls, play sound with the silent switch on, keep their downloaded files
+  between runs on personal devices, don't bounce or pop the text magnifier under a
+  drag, and show "Try again" instead of a blank screen if iOS stops a game that ran out
+  of memory. (#143)
+- Old planning documents (Railway go-live, Capacitor app, native parity, Rust
+  rewrite, platform plan) moved to `docs/archive/`; `docs/deployment.md` now
+  describes the VPS only. (#126)
+
+### Removed
+
+- Railway and AWS leftovers: `.railway/`, `infra/aws/`, the Railway MCP tools and
+  `RAILWAY_*` settings. `FORGE_PUBLIC_URL` sets the API's public address. (#126)
+- The old Capacitor iPhone/iPad shell (`mobile/`, `apps/learner/ios`, the native
+  build and Keychain vault in `libs/auth`). Forge Immersive replaces it; the web
+  apps are unchanged. (#126)
+
+### Security
+
+- The superadmin password no longer works on a company's own sign-in page; use
+  the console or `/door`. The assistant (MCP) sign-in keeps its organization box.
+  (#127)
+- HSTS now tells browsers to use HTTPS for the API for a year instead of an hour.
+  (#127)
+- The OpenAPI schema at `/api/schema` needs a signed-in superadmin. (#127)
+
+### Fixed
+
+- Loading the HazCom course without `--games-url` no longer reports its 3D games
+  as "Left out": they wait for the games build with a plain note, and the
+  backend seed check is green again. (#142)
+- Forge iPhone/iPad app: answers and completions saved offline are no longer
+  lost when someone signs out of a shared iPad without a connection; each
+  person's queue is kept separately and sent at their next sign-in. A brief
+  server outage during sign-in refresh no longer signs the learner out. The
+  app now talks to `api.soteriaforge.online` by default. (#133)
+- Forge Manufacturing Lesson 6 (Hazard Communication): eye splashes go to the
+  eyewash before the SDS, spill PPE comes from SDS section 6, the chemical-area
+  scan counts the unlabeled jugs, and the quiz has real distractors (CSP
+  review, signed off by Jay). Spanish copy still to update. (#128)
 
 ### Fixed
 

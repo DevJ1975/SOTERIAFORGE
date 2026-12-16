@@ -12,9 +12,13 @@ from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 
 # Keep aligned with CONTENT_TYPES in libs/shared/src/lib/constants.ts.
-CONTENT_TYPES = ["video", "scorm", "cmi5", "quiz", "game", "unity", "slides"]
+CONTENT_TYPES = ["video", "scorm", "cmi5", "quiz", "game", "unity", "slides", "signoff"]
 # Launched as cmi5 Assignable Units; only their xAPI statements complete them.
 AU_CONTENT_TYPES = {"cmi5", "unity"}
+# A supervisor's floor check: the learner shows the skills on the job and a staff member
+# ticks the checklist (the lesson's key points) and signs it off. Only that sign-off
+# completes the lesson (apps/learning/floor_checks.py); the learner can't mark it done.
+SIGNOFF = "signoff"
 
 
 class PublishStatus(models.TextChoices):
@@ -39,10 +43,26 @@ class Course(models.Model):
     # How long a completion certificate stays current, e.g. 36 for a three-year forklift
     # certification. Blank: certificates never expire. See apps/learning/certificates.py.
     valid_for_months = models.PositiveSmallIntegerField(null=True, blank=True)
+    # Titles of other courses in the same tenant that finishing this one also completes,
+    # e.g. the full HazCom course covers Forge Manufacturing's short HazCom lesson, so a
+    # learner never has to take both (progress.credit_other_courses).
+    also_completes = models.JSONField(default=list, blank=True)
+    # Courses to enroll a learner in when they finish this one, optionally only at sites
+    # in a given US state: [{"course": "<title>", "whenState": "CA"}]. HazCom uses it to
+    # switch on its California add-on for California sites (progress.start_follow_ups).
+    follow_ups = models.JSONField(default=list, blank=True)
     # Provenance (apps/library/packs.py): the content pack entry this course came from,
     # kept on library copies so a tenant can see when the library has a newer version.
     content_key = models.CharField(max_length=200, blank=True, default="", db_index=True)
+    # The content's version ("0.4.0"), from the content folder's VERSION file (seeded
+    # courses) or the pack's version (library copies). Blank for courses built in the
+    # admin app. See apps/learning/versioning.py for what the numbers mean.
     content_version = models.CharField(max_length=40, blank=True, default="")
+    # What changed in each version, newest first, as versioning.ContentVersion.changelog
+    # builds it from the folder's CHANGELOG.md: [{"version", "date", "kind",
+    # "changes": [{"section", "items"}]}]. Stored so the apps can show "What's changed"
+    # without the content folder (it isn't on every server).
+    changelog = models.JSONField(default=list, blank=True)
     created_by = models.ForeignKey(
         "accounts.Member", on_delete=models.PROTECT, null=True, blank=True, related_name="+"
     )
@@ -145,6 +165,12 @@ class Enrollment(models.Model):
         default=0, validators=[MinValueValidator(0), MaxValueValidator(100)]
     )
     completed_at = models.DateTimeField(null=True, blank=True)
+    # The course's content_version when this pass finished: the version the learner was
+    # actually trained on. Kept even after the course moves on, so a records request or
+    # an audit can show it, and so the admin app can list who finished before a safety
+    # change (versioning.retraining_due). Blank while unfinished, and for passes finished
+    # before versions were recorded.
+    completed_version = models.CharField(max_length=40, blank=True, default="")
     last_activity_at = models.DateTimeField(null=True, blank=True)
     # Which pass through the course this is. A refresher (recertification) archives the
     # finished pass in `CompletionRecord` and starts the next cycle (progress.start_new_cycle).
@@ -182,6 +208,8 @@ class CompletionRecord(models.Model):
     # [{"lessonId", "score", "completedAt"}] as they stood when the cycle closed.
     lessons = models.JSONField(default=list, blank=True)
     reason = models.CharField(max_length=40, blank=True, default="")
+    # The course version this archived pass was finished on (Enrollment.completed_version).
+    course_version = models.CharField(max_length=40, blank=True, default="")
     archived_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -215,6 +243,9 @@ class IssuedCertificate(models.Model):
     code = models.CharField(max_length=12, unique=True)
     recipient = models.CharField(max_length=300)
     course_title = models.CharField(max_length=300)
+    # The course version the learner finished, printed small on the certificate and shown
+    # on the public check page. Blank for courses without a version.
+    course_version = models.CharField(max_length=40, blank=True, default="")
     completed_at = models.DateTimeField()
     # Null: never expires.
     expires_on = models.DateField(null=True, blank=True, db_index=True)
@@ -292,3 +323,71 @@ class SyncReceipt(models.Model):
 
     def __str__(self) -> str:
         return f"{self.kind} {self.item_id}"
+
+
+class CourseFolder(models.Model):
+    """A shelf on the learner's Courses page that holds related courses in order.
+
+    Why this exists: Forge Manufacturing is fourteen one-lesson courses plus a final exam,
+    and forklift and HazCom each come as several courses too. Shown as one flat list the
+    learner sees twenty-odd cards sorted by title ("Lesson 10" before "Lesson 2"). A folder
+    puts them back together the way they were designed: one card with a short preview
+    video, and inside it the courses in teaching order with the learner's progress.
+
+    A folder only groups. Each course keeps its own enrollment, completion, certificate,
+    xAPI statements, offline copy and training-matrix requirement, so nothing downstream
+    has to know folders exist. Folders are per tenant (row-level security like every other
+    table here); `manage.py seed_course_folders` loads the standard three.
+    """
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    tenant = models.ForeignKey("tenants.Tenant", on_delete=models.PROTECT)
+    # Stable name used in the learner's URL (/courses/folders/<slug>) and by the seed
+    # command to find the folder again when it is re-run.
+    slug = models.SlugField(max_length=80)
+    title = models.CharField(max_length=200)
+    # One or two sentences for the folder card.
+    summary = models.CharField(max_length=300, blank=True, default="")
+    # "Before you start": shown at the top of the folder. Used for the things an adult
+    # learner should know up front, e.g. that the forklift courses don't certify anyone.
+    intro = models.TextField(max_length=2000, blank=True, default="")
+    # The preview: a short muted video ("asset:<id>") and the still shown before it plays,
+    # or instead of it when the learner asked for reduced motion.
+    trailer_ref = models.CharField(max_length=1024, blank=True, default="")
+    poster_ref = models.CharField(max_length=1024, blank=True, default="")
+    # Folders show in this order, before any course that isn't in a folder.
+    order = models.PositiveIntegerField(default=0)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["order", "title"]
+        constraints = [
+            models.UniqueConstraint(fields=["tenant", "slug"], name="course_folder_slug_unique"),
+        ]
+
+    def __str__(self) -> str:
+        return self.title
+
+
+class CourseFolderEntry(models.Model):
+    """One course in a folder, at its place in the teaching order."""
+
+    tenant = models.ForeignKey("tenants.Tenant", on_delete=models.PROTECT)
+    folder = models.ForeignKey(CourseFolder, on_delete=models.CASCADE, related_name="entries")
+    # Deleting a course just takes it out of its folder; the folder never blocks it.
+    course = models.ForeignKey(Course, on_delete=models.CASCADE, related_name="+")
+    order = models.PositiveIntegerField(default=0)
+    # A short tag on the course's row: "Start here", "California sites", "Refresher"...
+    note = models.CharField(max_length=60, blank=True, default="")
+
+    class Meta:
+        ordering = ["order", "id"]
+        constraints = [
+            # A course sits in one folder at most, so the Courses page never shows it twice
+            # and "which folder is this in" always has one answer.
+            models.UniqueConstraint(fields=["course"], name="course_folder_entry_once"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.folder_id} / {self.course_id}"

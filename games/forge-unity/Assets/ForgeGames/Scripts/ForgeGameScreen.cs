@@ -30,6 +30,12 @@ namespace SoteriaForge.Games
         private float _flash;
         private Color _flashColor;
 
+        /// <summary>
+        /// True for a screen with a 3D world behind it (the HazCom storeroom, the glove
+        /// locker): while playing, the canvas isn't painted black so the world shows.
+        /// </summary>
+        protected virtual bool ShowsWorld => false;
+
         /// <summary>The background art for this template's briefing.</summary>
         protected abstract string BriefingArt { get; }
 
@@ -54,7 +60,7 @@ namespace SoteriaForge.Games
         protected virtual void Start()
         {
             Session = ForgeGameSession.Current != null ? ForgeGameSession.Current : FindAnyObjectByType<ForgeGameSession>();
-            Session.Ended += outcome => { Final = outcome; Stage = Phase.Results; };
+            Session.Ended += outcome => { Final = outcome; Stage = Phase.Results; OnEnded(outcome); };
             var lesson = ForgeLesson.Current;
             if (lesson != null) lesson.Relaunched += () => SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
@@ -84,7 +90,7 @@ namespace SoteriaForge.Games
 
         private void OnGUI()
         {
-            var canvas = G.Begin();
+            var canvas = G.Begin(!(ShowsWorld && Stage == Phase.Playing));
             switch (Stage)
             {
                 case Phase.Loading:
@@ -142,6 +148,9 @@ namespace SoteriaForge.Games
 
         /// <summary>Called when the learner starts the shift.</summary>
         protected virtual void OnBegin() { }
+
+        /// <summary>Called once when the run ends (Coach Ray's verdict line goes here).</summary>
+        protected virtual void OnEnded(GameOutcome outcome) { }
 
         private void DrawHud(Rect canvas)
         {

@@ -1,0 +1,48 @@
+{
+  "id": "hazcom_right_to_know.gloves3d",
+  "format": 3,
+  "passScore": 80,
+  "parTimeMs": 120000,
+  "minDurationMs": 12000,
+  "game": {
+    "template": "switchboard",
+    "sockets": [
+      "nitrile",
+      "butyl",
+      "neoprene",
+      "viton",
+      "latex",
+      "cotton",
+      "leather",
+      "cut",
+      "none"
+    ],
+    "calls": [
+      {
+        "id": "acetone",
+        "to": "butyl"
+      },
+      {
+        "id": "caustic",
+        "to": "neoprene"
+      },
+      {
+        "id": "toluene",
+        "to": "viton"
+      },
+      {
+        "id": "oil",
+        "to": "nitrile"
+      },
+      {
+        "id": "sheet-metal",
+        "to": "cut"
+      },
+      {
+        "id": "drill",
+        "to": "none",
+        "critical": true
+      }
+    ]
+  }
+}

@@ -8,7 +8,10 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LearningApi, apiErrorMessage } from '@assurance/lms-core';
-import type { ApiCourse, ApiMyEnrollment } from '@assurance/lms-core';
+import type { ApiCourse, ApiCourseFolder, ApiMyEnrollment } from '@assurance/lms-core';
+import { SfIconComponent } from '@assurance/ui';
+import { buildFolderViews, filedCourseIds, formatMinutes } from './folders/course-folders';
+import { FolderTrailerComponent } from './folders/folder-trailer.component';
 
 interface CourseItem {
   course: ApiCourse;
@@ -22,7 +25,7 @@ function isoDateToLocal(isoString: string): string {
 @Component({
   selector: 'assurance-learner-courses',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, SfIconComponent, FolderTrailerComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="courses" aria-labelledby="courses-heading">
@@ -37,8 +40,69 @@ function isoDateToLocal(isoString: string): string {
       } @else if (items().length === 0) {
         <p class="courses__status sf-sub">No published courses available yet.</p>
       } @else {
+        <!--
+          Folders first: related courses (Forge Manufacturing's fourteen lessons, the
+          forklift set, HazCom) are one card each, with a short preview, instead of a long
+          flat list sorted by title. Courses in no folder follow as before.
+        -->
+        @if (folders().length) {
+          <h2 class="sf-h2 courses__section-h" id="folders-h">Training programs</h2>
+          <ul class="courses__list courses__list--folders" aria-labelledby="folders-h">
+            @for (v of folders(); track v.folder.id) {
+              <li class="courses__item courses__folder sf-card">
+                <assurance-folder-trailer
+                  [trailerRef]="v.folder.trailerRef"
+                  [trailerKind]="v.folder.trailerKind"
+                  [posterRef]="v.folder.posterRef"
+                  [label]="v.folder.title"
+                />
+                <p class="courses__eyebrow">
+                  <sf-icon name="courses" size="sm" />
+                  {{ v.courses.length }} {{ v.courses.length === 1 ? 'course' : 'courses' }}
+                  @if (minutes(v.minutes); as time) {
+                    <span aria-hidden="true">·</span> about {{ time }}
+                  }
+                </p>
+                <h3 class="sf-h3 courses__title">{{ v.folder.title }}</h3>
+                @if (v.folder.summary) {
+                  <p class="courses__desc courses__desc--clamped">{{ v.folder.summary }}</p>
+                }
+                @if (v.assignedOpen[0]; as first) {
+                  <div class="courses__assigned">
+                    <span class="sf-tag">Assigned</span>
+                    @if (first.enrollment?.dueAt) {
+                      <span class="courses__due-date sf-sub"
+                        >Due: {{ formatDueDate(first.enrollment?.dueAt ?? '') }}</span
+                      >
+                    }
+                  </div>
+                }
+                @if (v.started) {
+                  <p class="courses__progress sf-sub">
+                    {{ v.done }} of {{ v.courses.length }} done
+                    <progress
+                      class="courses__bar"
+                      max="100"
+                      [value]="v.progressPct"
+                      [attr.aria-label]="'Progress for ' + v.folder.title"
+                    ></progress>
+                  </p>
+                }
+                <a
+                  [routerLink]="['/courses/folders', v.folder.slug]"
+                  class="courses__link sf-btn sf-btn--primary"
+                  [attr.aria-label]="(v.started ? 'Continue ' : 'Open ') + v.folder.title"
+                  >{{ v.started ? 'Continue' : 'Open' }} →</a
+                >
+              </li>
+            }
+          </ul>
+          @if (looseItems().length) {
+            <h2 class="sf-h2 courses__section-h" id="more-h">More courses</h2>
+          }
+        }
         <ul class="courses__list">
-          @for (item of items(); track item.course.id) {
+          @for (item of looseItems(); track item.course.id) {
             <li class="courses__item sf-card">
               @if (covers()[item.course.id]; as src) {
                 @if (item.course.coverKind === 'video') {
@@ -57,7 +121,12 @@ function isoDateToLocal(isoString: string): string {
                   <img class="courses__cover" [src]="src" alt="" />
                 }
               }
-              <h2 class="sf-h3">{{ item.course.title }}</h2>
+              <!-- Under the "More courses" heading the titles are one level down. -->
+              @if (folders().length) {
+                <h3 class="sf-h3 courses__title">{{ item.course.title }}</h3>
+              } @else {
+                <h2 class="sf-h3 courses__title">{{ item.course.title }}</h2>
+              }
               @if (item.course.summary || item.course.description) {
                 <p class="courses__desc" [class.courses__desc--clamped]="!item.course.summary">
                   {{ item.course.summary || item.course.description }}
@@ -160,6 +229,24 @@ function isoDateToLocal(isoString: string): string {
       .courses__error {
         margin-top: 1rem;
       }
+      .courses__section-h {
+        margin: 1.75rem 0 0;
+      }
+      .courses__eyebrow {
+        margin: 0.25rem 0 0;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.35rem;
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--sf-ember-dark, #ae3a14);
+      }
+      .courses__title {
+        margin: 0;
+      }
     `,
   ],
 })
@@ -170,6 +257,7 @@ export class CoursesComponent implements OnInit {
   protected readonly error = signal<string | null>(null);
   private readonly courses = signal<ApiCourse[]>([]);
   private readonly enrollments = signal<ApiMyEnrollment[]>([]);
+  private readonly folderList = signal<ApiCourseFolder[]>([]);
   /** Signed URLs of the course cards' pictures and videos, by course id. */
   protected readonly covers = signal<Record<string, string>>({});
 
@@ -180,6 +268,21 @@ export class CoursesComponent implements OnInit {
       enrollment: byCourse.get(course.id) ?? null,
     }));
   });
+
+  /** The folders with this learner's progress, in the order the tenant set. */
+  protected readonly folders = computed(() =>
+    buildFolderViews(this.folderList(), this.courses(), this.enrollments()),
+  );
+
+  /** Courses in no folder: listed after the folders, as plain cards. */
+  protected readonly looseItems = computed(() => {
+    const filed = filedCourseIds(this.folders());
+    return this.items().filter((i) => !filed.has(i.course.id));
+  });
+
+  protected minutes(value: number | null): string {
+    return formatMinutes(value);
+  }
 
   protected formatDueDate(iso: string): string {
     return isoDateToLocal(iso);
@@ -193,12 +296,16 @@ export class CoursesComponent implements OnInit {
     this.loading.set(true);
     this.error.set(null);
     try {
-      const [courses, enrollments] = await Promise.all([
+      const [courses, enrollments, folders] = await Promise.all([
         this.api.courses(),
         this.api.myEnrollments(),
+        // Folders are a nicety: if they can't load (an older server, or offline with no
+        // saved copy) the page falls back to every course as its own card.
+        this.api.courseFolders().catch(() => [] as ApiCourseFolder[]),
       ]);
       this.courses.set(courses);
       this.enrollments.set(enrollments);
+      this.folderList.set(folders);
       void this.loadCovers(courses);
     } catch (err) {
       this.error.set(apiErrorMessage(err, 'Could not load courses. Please try again.'));

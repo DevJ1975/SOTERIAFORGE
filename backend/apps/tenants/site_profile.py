@@ -37,10 +37,25 @@ SLOTS: dict[str, tuple[str, str, str]] = {
         "ask your supervisor where they're kept",
         "e.g. The SDS binder in the maintenance office, or the SDS app",
     ),
+    # Added for the standalone HazCom course: workers have a right to see the written
+    # program (1910.1200(e)), so the course tells them where it is kept.
+    "hazcom_program_location": (
+        "Where the written HazCom program is kept",
+        "ask your supervisor where it's kept",
+        "e.g. Blue binder in the EHS office, or the HazCom page on the intranet",
+    ),
     "spill_kit": (
         "Spill kit locations",
         "ask your supervisor where they're kept",
         "e.g. Yellow cabinets by docks 2 and 6",
+    ),
+    # Not shown in course text: it switches on state add-ons, e.g. a California site's
+    # learners get "Hazard Communication: California" after Your Right to Know
+    # (Course.follow_ups, apps/learning/progress.py).
+    "site_state": (
+        "US state of this site (two letters)",
+        "",
+        "e.g. CA. Turns on state add-on courses such as HazCom California.",
     ),
     "rescue_number": (
         "Confined space rescue call",
@@ -62,6 +77,12 @@ def problems(values: dict) -> list[str]:
             found.append(f"'{key}' must be text.")
         elif len(" ".join(value.split())) > MAX_LENGTH:
             found.append(f"'{key}' is longer than {MAX_LENGTH} characters.")
+        elif (
+            key == "site_state"
+            and value.strip()
+            and not re.fullmatch(r"[A-Za-z]{2}", value.strip())
+        ):
+            found.append("Write the state as two letters, for example CA.")
     return found
 
 
@@ -70,6 +91,8 @@ def clean(values: dict) -> dict[str, str]:
     if found := problems(values):
         raise ValueError(found[0])
     tidy = {key: " ".join(value.split()) for key, value in values.items()}
+    if "site_state" in tidy:
+        tidy["site_state"] = tidy["site_state"].upper()
     return {key: value for key, value in tidy.items() if value}
 
 

@@ -4,7 +4,7 @@ import { SfIconComponent, type SfIconName } from '@assurance/ui';
 
 /**
  * Placeholder for rail destinations whose screens are scheduled in later
- * phases of docs/forge-platform-plan.md (Engage = 5, Progress = 3, ...).
+ * phases of docs/archive/forge-platform-plan.md (Engage = 5, Progress = 3, ...).
  * Inputs are bound from route `data` via `withComponentInputBinding()`.
  */
 @Component({

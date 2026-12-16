@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { HttpErrorResponse } from '@angular/common/http';
 import { provideRouter } from '@angular/router';
 import { LearningApi, type ApiLessonQuiz, type ApiQuestion } from '@assurance/lms-core';
+import { SfxService } from '@assurance/sfx';
 import { KnowledgeCheckComponent } from './knowledge-check.component';
 
 const q1 = {
@@ -57,7 +58,8 @@ function quiz(over: Partial<ApiLessonQuiz> = {}): ApiLessonQuiz {
 }
 
 describe('KnowledgeCheckComponent', () => {
-  let api: { check: jest.Mock; submitQuiz: jest.Mock };
+  let api: { check: jest.Mock; submitQuiz: jest.Mock; lesson: jest.Mock };
+  let sfx: { play: jest.Mock; playStreak: jest.Mock; preload: jest.Mock; panFor: () => number };
   let fixture: ComponentFixture<KnowledgeCheckComponent>;
 
   const el = (): HTMLElement => fixture.nativeElement;
@@ -78,10 +80,15 @@ describe('KnowledgeCheckComponent', () => {
   }
 
   beforeEach(() => {
-    api = { check: jest.fn(), submitQuiz: jest.fn() };
+    api = { check: jest.fn(), submitQuiz: jest.fn(), lesson: jest.fn() };
+    sfx = { play: jest.fn(), playStreak: jest.fn(), preload: jest.fn(), panFor: () => 0 };
     TestBed.configureTestingModule({
       imports: [KnowledgeCheckComponent],
-      providers: [provideRouter([]), { provide: LearningApi, useValue: api }],
+      providers: [
+        provideRouter([]),
+        { provide: LearningApi, useValue: api },
+        { provide: SfxService, useValue: sfx },
+      ],
     });
   });
 
@@ -203,6 +210,36 @@ describe('KnowledgeCheckComponent', () => {
     click('.kc__actions button');
     await flush();
     expect(el().querySelector('[role="alert"]')?.textContent).toContain('Could not check');
+  });
+
+  it('graded mode: a missed must-know question is called out, and a retry fetches a new draw', async () => {
+    const critical = { ...q1, critical: true };
+    create(quiz({ mode: 'graded', questions: [critical], drawn: true }));
+    expect(el().querySelector('.kc__critical')?.textContent).toContain('Must know');
+    click('.sf-option', 1);
+    api.submitQuiz.mockResolvedValue({
+      earnedPoints: 0,
+      totalPoints: 1,
+      scorePct: 0,
+      passed: false,
+      perQuestion: [{ questionId: 'q1', correct: false, awardedPoints: 0, critical: true }],
+      attemptsUsed: 1,
+      attemptsRemaining: null,
+      completion: null,
+    });
+    click('.kc__actions button');
+    await flush();
+    expect(el().querySelector('.kc__critical-note')?.textContent).toContain('must-know');
+
+    const next = { ...q1, id: 'q9', prompt: 'A fresh question' };
+    api.lesson.mockResolvedValue({
+      quiz: quiz({ mode: 'graded', questions: [next], drawn: true }),
+    });
+    click('.kc__actions button'); // Try again
+    await flush();
+    expect(api.lesson).toHaveBeenCalledWith('les-1');
+    expect(el().textContent).toContain('A fresh question');
+    expect(el().querySelector('.kc__critical-note')).toBeNull();
   });
 
   it('graded mode submits once and shows server results', async () => {
@@ -362,5 +399,30 @@ describe('KnowledgeCheckComponent', () => {
   it('a resend after a 4xx answer uses a new Idempotency-Key', async () => {
     const [first, resend] = await submitAfterFailure(400);
     expect(resend).not.toBe(first);
+  });
+
+  it('chimes higher for each first-try right answer in a row, and resets on a miss', async () => {
+    create(quiz({ questions: [q1, { ...q1, id: 'q1b' }, { ...q1, id: 'q1c' }] }));
+    const answer = async (correct: boolean, id: string) => {
+      api.check.mockResolvedValueOnce({
+        questionId: id,
+        correct,
+        firstTry: true,
+        solved: correct,
+        feedback: '',
+        completion: null,
+      });
+      click('.sf-option');
+      click('.sf-btn--primary');
+      await flush();
+    };
+    await answer(true, 'q1');
+    click('.sf-btn--primary'); // Next question
+    await answer(true, 'q1b');
+    expect(sfx.playStreak.mock.calls.map(([n]) => n)).toEqual([1, 2]);
+    click('.sf-btn--primary');
+    await answer(false, 'q1c');
+    expect(sfx.play).toHaveBeenCalledWith('incorrect', expect.anything());
+    expect(el().textContent).not.toContain('in a row');
   });
 });

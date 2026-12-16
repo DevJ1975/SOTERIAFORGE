@@ -1,5 +1,5 @@
 """Soteria Forge API settings. Everything environment-specific comes from env vars
-(service variables on Railway, task-definition variables and secrets on AWS, `.env`
+(the server's deploy/vps/.env, `.env`
 locally)."""
 
 import hashlib
@@ -32,12 +32,6 @@ if not SECRET_KEY:
     SECRET_KEY = "dev-only-insecure-key"  # noqa: S105
 
 ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1")
-# Railway sets RAILWAY_PUBLIC_DOMAIN on services with a public domain.
-if os.environ.get("RAILWAY_PUBLIC_DOMAIN"):
-    ALLOWED_HOSTS.append(os.environ["RAILWAY_PUBLIC_DOMAIN"])
-# Railway's deploy health check sends this Host header; without it /healthz is a 400.
-if os.environ.get("RAILWAY_ENVIRONMENT_NAME"):
-    ALLOWED_HOSTS.append("healthcheck.railway.app")
 # Only Django admin uses cookies/CSRF (the API authenticates with Django access tokens),
 # and it must be served over https on the same host.
 CSRF_TRUSTED_ORIGINS = env_list("CSRF_TRUSTED_ORIGINS")
@@ -71,8 +65,10 @@ INSTALLED_APPS = [
     "apps.programs",
     "apps.workforce",
     "apps.crm",
+    "apps.notify",
     "apps.mailer",
     "apps.support",
+    "apps.suggestions",
     "apps.errorlog",
     # Before oauth2_provider so its templates (consent page) override the toolkit's.
     "apps.mcp",
@@ -214,7 +210,7 @@ REST_FRAMEWORK = {
         # A tenant admin's "test connection" to their own LRS makes an outbound request.
         "lrs_check": os.environ.get("FORGE_LRS_CHECK_RATE", "30/hour"),
     },
-    # Proxies in front of the API that append to X-Forwarded-For (Railway's edge: 1).
+    # Proxies in front of the API that append to X-Forwarded-For (the server's Traefik proxy: 1).
     # The client is the address that many hops back; a client-sent header can't spoof it.
     "NUM_PROXIES": int(os.environ.get("FORGE_TRUSTED_PROXIES", "1")),
 }
@@ -235,6 +231,13 @@ SPECTACULAR_SETTINGS = {
         "ReasonsEnum": ["inactive", "overdue", "behind", "low_scores", "missed_sessions"],
         "CoachAgentEnum": "apps.coach.profiles.Agent.choices",
         "RoleEnum": "apps.accounts.models.Role",
+        # Email languages (apps/mailer/content.py LANGS); "" (tenant default) is a BlankEnum.
+        "EmailLanguageEnum": "apps.mailer.content.LANGS",
+        # The Ideas board has its own "category" choices; name them so they
+        # do not collide with the support ticket categories, which keep their
+        # original CategoryEnum name so the published schema does not change.
+        "IdeaCategoryEnum": "apps.suggestions.models.Category",
+        "CategoryEnum": "apps.support.models.Category",
         "AssignableRoleEnum": "apps.accounts.models.ASSIGNABLE_ROLES",
         "BadgeKindEnum": "apps.gamification.models.Badge.Kind",
         "CoachReviewStatusEnum": "apps.coach.models.Exchange.ReviewStatus",
@@ -249,7 +252,7 @@ SPECTACULAR_SETTINGS = {
 }
 
 # Angular apps: learner on <tenant>.<root>, superadmin on app.<root>, the storefront on
-# the apex, and admin on <tenant>.<admin root> (docs/railway-go-live-plan.md, D2). Each
+# the apex, and admin on <tenant>.<admin root> (docs/archive/railway-go-live-plan.md, D2). Each
 # pattern allows exactly one label under its root.
 ROOT_DOMAIN = os.environ.get("FORGE_ROOT_DOMAIN", "soteriaforge.com")
 
@@ -259,7 +262,7 @@ FORGE_MATRIX_ENGINE = os.environ.get("FORGE_MATRIX_ENGINE", "auto")
 ADMIN_ROOT_DOMAIN = os.environ.get("FORGE_ADMIN_ROOT_DOMAIN", f"admin.{ROOT_DOMAIN}")
 # Platform hosts that never run our apps (SCORM content, static files, the API itself)
 # are left out: a script there must not be able to spend the refresh cookie. Keep
-# SCORM content on a separate registrable domain anyway (railway-go-live-plan D9).
+# SCORM content on a separate registrable domain anyway (docs/archive/railway-go-live-plan.md, D9).
 CORS_UNTRUSTED_LABELS = ("api", "content", "static", "assets", "cdn", "media", "files")
 _untrusted = "|".join(CORS_UNTRUSTED_LABELS)
 CORS_ALLOWED_ORIGIN_REGEXES = [
@@ -267,10 +270,8 @@ CORS_ALLOWED_ORIGIN_REGEXES = [
     for domain in (ROOT_DOMAIN, ADMIN_ROOT_DOMAIN)
 ]
 CORS_ALLOWED_ORIGINS = env_list("CORS_EXTRA_ORIGINS")
-# The iPhone / iPad app (Capacitor, apps/learner/capacitor.config.ts) serves the learner
-# app from capacitor://localhost. It signs in with bearer tokens and keeps the refresh
-# token in the iOS Keychain (client "mobile"), so it never relies on the cookie.
-CORS_ALLOWED_ORIGINS += ["capacitor://localhost"]
+# The native Forge Immersive apps (apple/) call the API directly, so they need no CORS
+# origin. The old Capacitor shell's capacitor://localhost was retired with it.
 # Bearer token + the host-resolved tenant (apps/accounts/authentication.py), and the
 # client marker the refresh endpoint requires alongside its cookie.
 # `x-experience-api-version` is sent by cmi5 Assignable Units (apps/standards/cmi5.py).
@@ -411,6 +412,10 @@ SUPPORT_NOTIFY_EMAILS = [
 # see and answer them in the admin app).
 SUPPORT_NOTIFY_TENANT_ADMINS = env_bool("FORGE_SUPPORT_NOTIFY_TENANT_ADMINS")
 
+# Ideas board (apps/suggestions): email a company's admins about every new Safety idea
+# (other categories wait on the board). On by default; "false" turns it off.
+SUGGESTIONS_SAFETY_EMAIL_ADMINS = env_bool("FORGE_SUGGESTIONS_SAFETY_EMAIL_ADMINS", True)
+
 # --- Error log (apps/errorlog) -----------------------------------------------------
 # Server errors and app crashes, kept per tenant; purge_expired deletes older entries.
 ERROR_LOG_RETENTION_DAYS = int(os.environ.get("FORGE_ERROR_LOG_RETENTION_DAYS", "90"))
@@ -479,8 +484,26 @@ ZOOM_SDK_CLIENT_SECRET = os.environ.get("ZOOM_SDK_CLIENT_SECRET", "")
 # The Zoom user (id or email) who hosts every class meeting; "me" is the account owner.
 ZOOM_HOST_USER = os.environ.get("ZOOM_HOST_USER", "").strip() or "me"
 
+# Push notifications to the Forge Immersive apps (docs/forge-immersive.md, "Phase 8"): an APNs
+# auth key (.p8) from the Apple Developer account. Off (messages skipped) until all are set.
+APNS_KEY_ID = os.environ.get("APNS_KEY_ID", "")
+APNS_TEAM_ID = os.environ.get("APNS_TEAM_ID", "")
+APNS_KEY = os.environ.get("APNS_KEY", "").replace("\\n", "\n")
+# Send right after the commit from a background thread; `send_push` (cron) catches up.
+PUSH_SEND_ON_COMMIT = env_bool("PUSH_SEND_ON_COMMIT", True)
+
+# The iPhone/iPad app's update check (GET /api/app/ios). Set FORGE_IOS_LATEST_VERSION when
+# a new build is on the App Store (the app shows "Update available"), and raise
+# FORGE_IOS_MINIMUM_VERSION only when older builds must stop (an API change they can't
+# handle): below it the app shows "Update required" and nothing else. Versions are the
+# app's marketing version ("1.4" or "1.4.2"). Empty = no prompt.
+FORGE_IOS_LATEST_VERSION = os.environ.get("FORGE_IOS_LATEST_VERSION", "").strip()
+FORGE_IOS_MINIMUM_VERSION = os.environ.get("FORGE_IOS_MINIMUM_VERSION", "").strip()
+FORGE_IOS_STORE_URL = os.environ.get("FORGE_IOS_STORE_URL", "").strip()
+FORGE_IOS_UPDATE_NOTE = os.environ.get("FORGE_IOS_UPDATE_NOTE", "").strip()
+
 # Ask Forge (course tutor). COACH_PROVIDER picks where the models run:
-# - "ollama": the local pilot, loopback-only; Railway cannot reach a Mac's localhost.
+# - "ollama": the local pilot, loopback-only; the server cannot reach a Mac's localhost.
 # - "gateway": an OpenAI-compatible hosted API, by default Vercel AI Gateway.
 COACH_ENABLED = env_bool("COACH_ENABLED")
 COACH_PROVIDER = os.environ.get("COACH_PROVIDER", "").strip().lower() or "ollama"
@@ -526,6 +549,11 @@ OTIS_VOICE_MODEL = os.environ.get("OTIS_VOICE_MODEL", "eleven_flash_v2_5")
 STANDARDS_ENABLED = env_bool("STANDARDS_ENABLED")
 STANDARDS_CONTENT_ORIGIN = os.environ.get("STANDARDS_CONTENT_ORIGIN", "")
 STANDARDS_APP_ORIGINS = env_list("STANDARDS_APP_ORIGINS")
+# The iPhone and iPad app hosts SCORM lessons in a page it serves itself under this origin
+# (never fetched over the network), so the SCORM player accepts it like the web apps.
+STANDARDS_NATIVE_ORIGIN = os.environ.get(
+    "STANDARDS_NATIVE_ORIGIN", "https://native-app.soteriaforge.com"
+).rstrip("/")
 # Also allow each tenant's own learner/admin sites for its launches (apps/standards/origins.py).
 STANDARDS_TENANT_ORIGINS = env_bool("STANDARDS_TENANT_ORIGINS", True)
 STANDARDS_LAUNCH_TTL = 7200
@@ -571,11 +599,7 @@ GHL_WEBHOOK_SECRET = os.environ.get("GHL_WEBHOOK_SECRET", "")
 
 # --- MCP server + OAuth 2.1 (apps/mcp, docs/forge-mcp.md) ---------------------
 # The API's public origin: the OAuth issuer, and the MCP resource is <origin>/mcp.
-PUBLIC_URL = os.environ.get("FORGE_PUBLIC_URL", "").rstrip("/") or (
-    f"https://{os.environ['RAILWAY_PUBLIC_DOMAIN']}"
-    if os.environ.get("RAILWAY_PUBLIC_DOMAIN")
-    else "http://localhost:8000"
-)
+PUBLIC_URL = os.environ.get("FORGE_PUBLIC_URL", "").rstrip("/") or "http://localhost:8000"
 MCP_ISSUER_URL = PUBLIC_URL
 MCP_RESOURCE_URL = f"{PUBLIC_URL}/mcp"
 # OAuth clients may only redirect to these hosts (https), or to loopback (http).
@@ -626,15 +650,12 @@ OAUTH2_PROVIDER = {
 SILENCED_SYSTEM_CHECKS = [
     "oauth2_provider.W008",
     # HSTS stays host-only and unpreloaded until every host is confirmed HTTPS-only
-    # (docs/railway-go-live-plan.md, F12). Preload is hard to undo.
+    # (docs/archive/railway-go-live-plan.md, F12). Preload is hard to undo.
     "security.W005",
     "security.W021",
 ]
 
-# Release and code tools (platform superadmins). Tokens are Railway service variables.
-RAILWAY_API_TOKEN = os.environ.get("RAILWAY_API_TOKEN", "")
-RAILWAY_PROJECT_ID = os.environ.get("RAILWAY_PROJECT_ID", "")  # set by Railway
-RAILWAY_SERVICE_ID = os.environ.get("RAILWAY_SERVICE_ID", "")  # set by Railway
+# Release and code tools (platform superadmins). The token is a server setting.
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "")
 GITHUB_REPO = os.environ.get("GITHUB_REPO", "DevJ1975/SOTERIAFORGE")
 FORGE_STAGING_BRANCH = os.environ.get("FORGE_STAGING_BRANCH", "feat/angular-22-upgrade")
@@ -651,8 +672,13 @@ SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 SECURE_SSL_REDIRECT = not DEBUG
 # Health checks probe over plain HTTP inside the platform's network.
 SECURE_REDIRECT_EXEMPT = [r"^healthz$"]
-# Start short; raise to 31536000 once every API host is confirmed HTTPS-only.
-SECURE_HSTS_SECONDS = int(os.environ.get("SECURE_HSTS_SECONDS", "0" if DEBUG else "3600"))
+# HSTS tells browsers to only ever use HTTPS for the API host. It started at one hour
+# while hosting moved; since the VPS cutover (2026-12-10) every host has a Let's Encrypt
+# certificate and plain HTTP only redirects, so it is now a year, the value browsers and
+# scanners expect. We still don't add includeSubDomains or preload here: the API host
+# has no subdomains, and preload is very hard to take back. Set SECURE_HSTS_SECONDS=0 in
+# the server's .env to switch it off in an emergency (browsers that saw it keep it).
+SECURE_HSTS_SECONDS = int(os.environ.get("SECURE_HSTS_SECONDS", "0" if DEBUG else "31536000"))
 SESSION_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_SECURE = not DEBUG
 SECURE_CONTENT_TYPE_NOSNIFF = True
@@ -669,7 +695,7 @@ LOGGING = {
         "json": {"()": "forge.logging.JsonFormatter"},
         "text": {"format": "%(asctime)s %(levelname)s %(name)s %(message)s"},
     },
-    # Info to stdout, warnings and errors to stderr (Railway shows stderr as errors).
+    # Info to stdout, warnings and errors to stderr (log collectors show stderr as errors).
     "handlers": {
         **split_handlers("json" if LOG_FORMAT == "json" else "text"),
         "null": {"class": "logging.NullHandler"},
@@ -690,8 +716,7 @@ if os.environ.get("SENTRY_DSN"):
 
     sentry_sdk.init(
         dsn=os.environ["SENTRY_DSN"],
-        environment=os.environ.get("FORGE_ENVIRONMENT")
-        or os.environ.get("RAILWAY_ENVIRONMENT_NAME", "local"),
+        environment=os.environ.get("FORGE_ENVIRONMENT", "local"),
         send_default_pii=False,  # FERPA: no learner PII in error reports
         before_send=sentry_before_send,  # request bodies, auth headers, tokens
         traces_sample_rate=float(os.environ.get("SENTRY_TRACES_SAMPLE_RATE", "0")),

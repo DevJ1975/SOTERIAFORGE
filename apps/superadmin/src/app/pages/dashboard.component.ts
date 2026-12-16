@@ -76,6 +76,12 @@ export class SuperadminDashboardComponent {
       link: '/invites',
     },
     {
+      title: 'Announcements',
+      description:
+        'Message every company at once (or the ones you pick): app updates, outages, new courses. Pops up in the Forge app.',
+      link: '/announcements',
+    },
+    {
       title: 'Global Course Library',
       description: 'Curate and publish courses available across all tenants.',
       link: '/library',
@@ -89,6 +95,12 @@ export class SuperadminDashboardComponent {
       title: 'Support tickets',
       description: 'Learner tickets from every organization: answer them and track each to done.',
       link: '/support',
+    },
+    {
+      title: 'Ideas and app feedback',
+      description:
+        'Feedback about the app from every organization’s Ideas board, plus their other ideas.',
+      link: '/ideas',
     },
     {
       title: 'Error log',

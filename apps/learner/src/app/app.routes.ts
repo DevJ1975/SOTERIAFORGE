@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
 import { authGuard, tenantGuard } from '@assurance/auth';
 import {
-  EmailCodeSignInComponent,
   ForbiddenComponent,
   ForgotPasswordComponent,
   LoginComponent,
@@ -9,7 +8,6 @@ import {
   SetPasswordComponent,
 } from '@assurance/auth-ui';
 import type { SfCrumb } from '@assurance/ui';
-import { environment } from '../environments/environment';
 import { dispatchLaunchGuard } from './pages/dispatch/dispatch-launch';
 import type { LessonComponent } from './pages/lesson/lesson.component';
 
@@ -30,12 +28,10 @@ const placeholder = () =>
   import('./pages/forge-placeholder.component').then((m) => m.ForgePlaceholderPageComponent);
 
 export const appRoutes: Routes = [
-  // The iPhone / iPad app signs in with a work email and an emailed code: there is no
-  // tenant subdomain to scope a password sign-in to. On the web, field employees
-  // without email sign in with a username and PIN.
+  // Field employees without email sign in with a username and PIN.
   {
     path: 'login',
-    component: environment.native ? EmailCodeSignInComponent : LoginComponent,
+    component: LoginComponent,
     data: { sfShell: 'none', pinSignIn: true },
   },
   { path: 'forgot-password', component: ForgotPasswordComponent, data: { sfShell: 'none' } },
@@ -64,6 +60,13 @@ export const appRoutes: Routes = [
     canActivate: [authGuard, tenantGuard],
     data: { crumbs: crumb('Courses') },
     loadComponent: () => import('./pages/courses.component').then((m) => m.CoursesComponent),
+  },
+  {
+    path: 'courses/folders/:slug',
+    canActivate: [authGuard, tenantGuard],
+    data: { crumbs: [{ label: 'Courses', link: '/courses' }, { label: 'Training program' }] },
+    loadComponent: () =>
+      import('./pages/folders/course-folder.component').then((m) => m.CourseFolderComponent),
   },
   {
     path: 'courses/:id',
@@ -148,6 +151,40 @@ export const appRoutes: Routes = [
     data: { crumbs: [{ label: 'Support', link: '/support' }, { label: 'Ticket' }] },
     loadComponent: () =>
       import('./pages/support/support-lib.pages').then((m) => m.SupportThreadComponent),
+  },
+  {
+    // The Ideas board (apps/suggestions): everyone's ideas at the company, post one,
+    // the how-to guide, and one idea. `id` binds to the detail page's input.
+    path: 'ideas',
+    canActivate: [authGuard, tenantGuard],
+    data: { crumbs: crumb('Ideas') },
+    loadComponent: () => import('./pages/ideas/ideas.pages').then((m) => m.IdeasBoardComponent),
+  },
+  {
+    path: 'ideas/new',
+    canActivate: [authGuard, tenantGuard],
+    data: { crumbs: [{ label: 'Ideas', link: '/ideas' }, { label: 'Post an idea' }] },
+    loadComponent: () => import('./pages/ideas/ideas.pages').then((m) => m.IdeaNewComponent),
+  },
+  {
+    path: 'ideas/guide',
+    canActivate: [authGuard, tenantGuard],
+    data: {
+      crumbs: [{ label: 'Ideas', link: '/ideas' }, { label: 'How it works' }],
+      topic: 'ideas',
+      audience: 'learner',
+      backLink: '/ideas',
+      backLabel: 'Ideas',
+      assetBase: 'assets/ideas-guide',
+    },
+    loadComponent: () =>
+      import('./pages/support/support-lib.pages').then((m) => m.SupportGuideComponent),
+  },
+  {
+    path: 'ideas/:id',
+    canActivate: [authGuard, tenantGuard],
+    data: { crumbs: [{ label: 'Ideas', link: '/ideas' }, { label: 'Idea' }] },
+    loadComponent: () => import('./pages/ideas/ideas.pages').then((m) => m.IdeaDetailComponent),
   },
   {
     path: 'analytics',

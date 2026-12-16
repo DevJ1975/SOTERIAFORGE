@@ -2,6 +2,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   ElementRef,
   Injector,
   afterNextRender,
@@ -13,6 +14,13 @@ import {
 } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { RouterLink } from '@angular/router';
+import {
+  FxBurstService,
+  ScoreRingComponent,
+  prefersReducedMotion,
+  startDragLift,
+} from '@assurance/games';
+import { SfxService } from '@assurance/sfx';
 import {
   LearningApi,
   apiErrorMessage,
@@ -37,6 +45,12 @@ const SUPPORTED: readonly ApiQuestion['type'][] = [
  * Knowledge check for a lesson quiz. `check` mode takes one question at a time with
  * server feedback and unlimited retries; `graded` mode submits every answer once.
  * The server decides correctness and scores; this component never grades.
+ *
+ * The feel is a game show, not a form: options lift under the finger, a right answer
+ * glows and throws sparks with a chime that climbs for each one in a row, a wrong one
+ * gives a gentle shake, ordering items can be dragged, and a graded attempt ends on a
+ * score ring that counts up. All of it is extra to the words: every result is still
+ * written and announced, and reduced motion turns the movement off.
  */
 @Component({
   selector: 'assurance-knowledge-check',
@@ -44,17 +58,30 @@ const SUPPORTED: readonly ApiQuestion['type'][] = [
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="kc" [attr.aria-labelledby]="'kc-title-' + lessonId()">
-      <h2 class="sf-h3" [id]="'kc-title-' + lessonId()">{{ quiz().title || 'Knowledge check' }}</h2>
+      <h2 class="sf-h3" [id]="'kc-title-' + lessonId()">
+        {{ activeQuiz().title || 'Knowledge check' }}
+      </h2>
 
-      @if (quiz().questions.length === 0) {
+      @if (activeQuiz().questions.length === 0) {
         <p class="sf-sub">This quiz has no questions yet.</p>
-      } @else if (quiz().mode === 'graded') {
+      } @else if (activeQuiz().mode === 'graded') {
         <div class="kc__live" role="status" aria-live="polite">
           @if (attempt(); as result) {
             <div class="kc__result">
+              <forge-score-ring
+                class="kc__ring"
+                [score]="result.scorePct"
+                [passed]="result.passed"
+              />
               <p class="sf-h3 kc__after" tabindex="-1">
                 {{ result.passed ? 'Passed' : 'Not passed' }} · {{ result.scorePct }}%
               </p>
+              @if (criticalMissed().length) {
+                <p class="kc__critical-note" role="note">
+                  You missed a must-know question. Those have to be right to pass, whatever the
+                  score.
+                </p>
+              }
               <p class="sf-sub">
                 {{ result.earnedPoints }} of {{ result.totalPoints }} points. Attempts used:
                 {{ result.attemptsUsed }}
@@ -67,7 +94,7 @@ const SUPPORTED: readonly ApiQuestion['type'][] = [
         </div>
         @if (attempt()) {
           <ol class="kc__list">
-            @for (q of quiz().questions; track q.id) {
+            @for (q of activeQuiz().questions; track q.id) {
               <li>
                 <span class="kc__qprompt">{{ q.prompt }}</span>
                 <span class="sf-tag" [class.sf-tag--success]="perQuestion()[q.id]?.correct">{{
@@ -78,7 +105,7 @@ const SUPPORTED: readonly ApiQuestion['type'][] = [
           </ol>
         } @else {
           <ol class="kc__list">
-            @for (q of quiz().questions; track q.id) {
+            @for (q of activeQuiz().questions; track q.id) {
               <li>
                 <ng-container
                   *ngTemplateOutlet="questionTpl; context: { $implicit: q, index: $index }"
@@ -117,16 +144,28 @@ const SUPPORTED: readonly ApiQuestion['type'][] = [
         }
       } @else {
         @if (current(); as q) {
-          <p class="sf-sub" aria-live="polite">
-            Question {{ position() }} of {{ quiz().questions.length }}
-          </p>
+          <div class="kc__progress">
+            <p class="sf-sub" aria-live="polite">
+              Question {{ position() }} of {{ activeQuiz().questions.length }}
+            </p>
+            <span class="kc__bar" aria-hidden="true">
+              <i [style.width.%]="solvedPct()"></i>
+            </span>
+            @if (streak() >= 2) {
+              <span class="kc__streak" aria-hidden="true">🔥 {{ streak() }} in a row</span>
+            }
+          </div>
           <ng-container *ngTemplateOutlet="questionTpl; context: { $implicit: q, index: 0 }" />
           @if (error()) {
             <p class="kc__error" role="alert">{{ error() }}</p>
           }
           <div class="kc__live" aria-live="polite" role="status">
             @if (result(); as r) {
-              <div class="sf-feedback" [class.kc__feedback--wrong]="!r.correct">
+              <div
+                class="sf-feedback kc__feedback"
+                [class.kc__feedback--right]="r.correct"
+                [class.kc__feedback--wrong]="!r.correct"
+              >
                 <strong>{{ headline(r) }}</strong>
                 @if (r.feedback) {
                   <span> {{ r.feedback }}</span>
@@ -178,7 +217,12 @@ const SUPPORTED: readonly ApiQuestion['type'][] = [
 
     <ng-template #questionTpl let-q let-index="index">
       <fieldset class="kc__q" [disabled]="locked()">
-        <legend class="kc__qprompt" tabindex="-1">{{ q.prompt }}</legend>
+        <legend class="kc__qprompt" tabindex="-1">
+          @if (q.critical) {
+            <span class="sf-tag kc__critical">Must know</span>
+          }
+          {{ q.prompt }}
+        </legend>
         @if (!isSupported(q)) {
           <p class="kc__note" role="note">
             This question type ({{ q.type }}) is not supported yet in this app. Ask your instructor
@@ -196,15 +240,24 @@ const SUPPORTED: readonly ApiQuestion['type'][] = [
           />
         } @else if (q.type === 'ordering') {
           <p class="sf-sub kc__hint" [id]="'kc-hint-' + q.id">
-            Use Move up and Move down to put the items in the right order.
+            Drag the handle, or use Move up and Move down, to put the items in the right order.
           </p>
           <ol class="kc__order" [attr.aria-describedby]="'kc-hint-' + q.id">
             @for (id of orderOf(q); track id; let k = $index, last = $last) {
               <li
                 class="kc__order-item"
+                [attr.data-drop-zone]="q.id + '::' + k"
                 [class.is-correct]="markCorrect(q.id)"
                 [class.is-wrong]="markWrong(q.id)"
+                [class.is-landed]="landed() === q.id + '::' + id"
               >
+                <span
+                  class="kc__grip"
+                  aria-hidden="true"
+                  title="Drag to reorder"
+                  (pointerdown)="dragOrder($event, q, id)"
+                  >⠿</span
+                >
                 <span class="sf-option__key" aria-hidden="true">{{ k + 1 }}</span>
                 <span class="kc__order-text" [id]="'kc-item-' + q.id + '-' + id">{{
                   optionText(q, id)
@@ -272,6 +325,7 @@ const SUPPORTED: readonly ApiQuestion['type'][] = [
                 (keydown)="onOptionKey($event, q, k)"
                 [class.is-correct]="markCorrect(q.id)"
                 [class.is-wrong]="markWrong(q.id)"
+                [attr.data-option]="q.id + '::' + o.id"
                 (click)="toggle(q, o.id)"
               >
                 <span class="sf-option__key" aria-hidden="true">{{ letter(k) }}</span>
@@ -292,6 +346,183 @@ const SUPPORTED: readonly ApiQuestion['type'][] = [
         display: flex;
         flex-direction: column;
         gap: var(--sf-space-4);
+      }
+      /* ---- Premium layer: progress, lifting options, right/wrong moments ---- */
+      .kc__progress {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--sf-space-2) var(--sf-space-3);
+      }
+      .kc__progress .sf-sub {
+        margin: 0;
+      }
+      .kc__bar {
+        flex: 1 1 8rem;
+        max-width: 16rem;
+        height: 8px;
+        border-radius: 999px;
+        background: var(--sf-line, #e6e1d8);
+        overflow: hidden;
+      }
+      .kc__bar i {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, var(--sf-ember, #dc481b), var(--sf-amber, #f5b82e));
+        transition: width 520ms cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .kc__streak {
+        font-size: var(--sf-text-sm);
+        font-weight: var(--sf-weight-bold, 700);
+        color: var(--sf-ember, #dc481b);
+        animation: kc-pop 360ms cubic-bezier(0.2, 1.6, 0.4, 1);
+      }
+      .kc .sf-option {
+        position: relative;
+        background: linear-gradient(180deg, #ffffff 0%, #fbf9f5 100%);
+        box-shadow:
+          0 1px 0 rgb(255 255 255 / 0.9) inset,
+          0 1px 3px rgb(27 30 35 / 0.06);
+        transition:
+          transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1),
+          box-shadow 160ms ease,
+          border-color 160ms ease,
+          background-color 160ms ease;
+      }
+      .kc .sf-option:not(:disabled):hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgb(27 30 35 / 0.1);
+      }
+      .kc .sf-option:not(:disabled):active {
+        transform: scale(0.985);
+      }
+      .kc .sf-option .sf-option__key {
+        transition:
+          background-color 160ms ease,
+          color 160ms ease,
+          transform 220ms cubic-bezier(0.2, 1.6, 0.4, 1);
+      }
+      .kc .sf-option[aria-checked='true'] .sf-option__key {
+        background: var(--sf-ember, #dc481b);
+        border-color: var(--sf-ember, #dc481b);
+        color: #fff;
+        transform: scale(1.08);
+      }
+      .kc .sf-option[aria-checked='true'] {
+        box-shadow:
+          0 0 0 3px rgb(220 72 27 / 0.12),
+          0 6px 16px rgb(220 72 27 / 0.12);
+      }
+      .kc .sf-option[aria-checked='true'].is-correct {
+        animation: kc-right 520ms cubic-bezier(0.2, 1.4, 0.4, 1);
+        box-shadow:
+          0 0 0 3px rgb(30 158 106 / 0.18),
+          0 8px 20px rgb(30 158 106 / 0.18);
+      }
+      .kc .sf-option[aria-checked='true'].is-wrong,
+      .kc__order-item.is-wrong,
+      .kc__match-row.is-wrong {
+        animation: kc-shake 420ms ease;
+      }
+      .kc__feedback {
+        animation: kc-rise 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .kc__feedback--right {
+        border-left: 4px solid var(--sf-success, #1e9e6a);
+      }
+      .kc__feedback--wrong {
+        border-left: 4px solid var(--sf-danger, #b42318);
+      }
+      .kc__grip {
+        display: inline-grid;
+        place-items: center;
+        width: 2rem;
+        min-height: 44px;
+        margin: calc(var(--sf-space-2) * -1) 0;
+        color: var(--sf-muted, #6b7280);
+        font-size: 1.25rem;
+        cursor: grab;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      .kc__order-item {
+        transition:
+          transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
+          box-shadow 200ms ease;
+      }
+      .kc__order-item.fx-lifted {
+        opacity: 0.35;
+        border-style: dashed;
+      }
+      .kc__order-item.is-landed {
+        animation: kc-pop 360ms cubic-bezier(0.2, 1.4, 0.4, 1);
+      }
+      .kc__ring {
+        float: right;
+        margin: 0 0 var(--sf-space-3) var(--sf-space-4);
+      }
+      .kc__result {
+        overflow: hidden;
+        animation: kc-rise 360ms cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      @keyframes kc-right {
+        0% {
+          transform: scale(1);
+        }
+        40% {
+          transform: scale(1.03);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+      @keyframes kc-shake {
+        20% {
+          transform: translateX(-6px);
+        }
+        40% {
+          transform: translateX(6px);
+        }
+        60% {
+          transform: translateX(-3px);
+        }
+        80% {
+          transform: translateX(2px);
+        }
+      }
+      @keyframes kc-pop {
+        0% {
+          transform: scale(0.9);
+        }
+        60% {
+          transform: scale(1.04);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+      @keyframes kc-rise {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+      }
+      @media (max-width: 30rem) {
+        .kc__ring {
+          float: none;
+          display: block;
+          margin: 0 auto var(--sf-space-3);
+          width: max-content;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .kc *,
+        .kc {
+          animation: none !important;
+          transition: none !important;
+        }
       }
       .kc__list {
         list-style: none;
@@ -341,6 +572,15 @@ const SUPPORTED: readonly ApiQuestion['type'][] = [
         display: block;
         margin-bottom: var(--sf-space-2);
         font-size: var(--sf-text-sm);
+      }
+      .kc__critical {
+        margin-right: 0.5rem;
+        background: var(--sf-color-danger-soft, #fde8e8);
+        color: var(--sf-color-danger, #b42318);
+      }
+      .kc__critical-note {
+        color: var(--sf-color-danger, #b42318);
+        font-weight: 600;
       }
       .kc__input {
         width: 100%;
@@ -440,17 +680,44 @@ const SUPPORTED: readonly ApiQuestion['type'][] = [
       }
     `,
   ],
-  imports: [NgTemplateOutlet, RouterLink],
+  imports: [NgTemplateOutlet, RouterLink, ScoreRingComponent],
 })
 export class KnowledgeCheckComponent {
   private readonly api = inject(LearningApi);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly injector = inject(Injector);
+  private readonly sfx = inject(SfxService);
+  private readonly fx = inject(FxBurstService);
+  /** Effect timers, cleared if the learner leaves mid-celebration. */
+  private readonly timers = new Set<ReturnType<typeof setTimeout>>();
+
+  constructor() {
+    inject(DestroyRef).onDestroy(() => this.timers.forEach(clearTimeout));
+  }
+
+  private later(fn: () => void, ms: number): void {
+    const t = setTimeout(() => {
+      this.timers.delete(t);
+      fn();
+    }, ms);
+    this.timers.add(t);
+  }
 
   readonly lessonId = input.required<string>();
   /** When set, blocking messages link back to the course. */
   readonly courseId = input<string>('');
   readonly quiz = input.required<ApiLessonQuiz>();
+  /**
+   * A question bank asks different questions on each attempt, so "Try again" fetches the
+   * next attempt's draw from the server. Null until then: the lesson's own quiz.
+   */
+  private readonly nextDraw = signal<ApiLessonQuiz | null>(null);
+  /** The quiz on screen: the next draw once fetched, else the lesson's. */
+  readonly activeQuiz = computed(() => this.nextDraw() ?? this.quiz());
+  /** The critical questions this attempt got wrong (they fail it whatever the score). */
+  readonly criticalMissed = computed(() =>
+    (this.attempt()?.perQuestion ?? []).filter((p) => p.critical && !p.correct),
+  );
   /** Emitted whenever the server reports lesson completion. */
   readonly completed = output<ApiCompletion>();
 
@@ -474,6 +741,17 @@ export class KnowledgeCheckComponent {
   /** Check mode: question id the learner chose to revisit, else first unsolved. */
   private readonly cursor = signal<string | null>(null);
   readonly attempt = signal<ApiAttemptResult | null>(null);
+  /** First-try-or-not, right answers in a row in check mode (for the climbing chime). */
+  readonly streak = signal(0);
+  /** An ordering item that just dropped into place, for its settle animation. */
+  readonly landed = signal<string | null>(null);
+
+  /** Share of the check's questions solved so far, for the progress bar. */
+  readonly solvedPct = computed(() => {
+    const qs = this.activeQuiz().questions;
+    if (!qs.length) return 0;
+    return (qs.filter((q) => this.isSolved(q.id)).length / qs.length) * 100;
+  });
 
   readonly perQuestion = computed(() => {
     const map: Record<string, { correct: boolean }> = {};
@@ -482,11 +760,11 @@ export class KnowledgeCheckComponent {
   });
 
   private isSolved(id: string): boolean {
-    return this.solvedNow().has(id) || !!this.quiz().answered[id]?.solved;
+    return this.solvedNow().has(id) || !!this.activeQuiz().answered[id]?.solved;
   }
 
   readonly current = computed<ApiQuestion | null>(() => {
-    const qs = this.quiz().questions;
+    const qs = this.activeQuiz().questions;
     const cursor = this.cursor();
     if (cursor) return qs.find((q) => q.id === cursor) ?? null;
     return qs.find((q) => !this.isSolved(q.id)) ?? null;
@@ -494,27 +772,31 @@ export class KnowledgeCheckComponent {
 
   readonly position = computed(() => {
     const cur = this.current();
-    return cur ? this.quiz().questions.findIndex((q) => q.id === cur.id) + 1 : 0;
+    return cur ? this.activeQuiz().questions.findIndex((q) => q.id === cur.id) + 1 : 0;
   });
 
   readonly hasNext = computed(() => {
     const cur = this.current();
-    return !!cur && this.quiz().questions.some((q) => q.id !== cur.id && !this.isSolved(q.id));
+    return (
+      !!cur && this.activeQuiz().questions.some((q) => q.id !== cur.id && !this.isSolved(q.id))
+    );
   });
 
   /** Choices are read-only while a request is in flight or after a solved/passed state. */
   readonly locked = computed(() => {
     if (this.busy()) return true;
-    if (this.quiz().mode === 'graded') return false;
+    if (this.activeQuiz().mode === 'graded') return false;
     return !!this.result()?.solved;
   });
 
   readonly allAnswered = computed(() =>
-    this.quiz().questions.every((q) => !this.isSupported(q) || this.hasAnswer(q)),
+    this.activeQuiz().questions.every((q) => !this.isSupported(q) || this.hasAnswer(q)),
   );
 
   /** Questions this app cannot answer block completion and must not burn attempts. */
-  readonly hasUnsupported = computed(() => this.quiz().questions.some((q) => !this.isSupported(q)));
+  readonly hasUnsupported = computed(() =>
+    this.activeQuiz().questions.some((q) => !this.isSupported(q)),
+  );
 
   /** Move focus after the next render; used when the focused control is removed. */
   private focusSoon(selector: string): void {
@@ -600,10 +882,48 @@ export class KnowledgeCheckComponent {
     return q.options.find((o) => o.id === id)?.text ?? '';
   }
 
+  /**
+   * Drag an ordering item by its grip (mouse or finger). The item moves through the
+   * list live as it passes the others; Move up / Move down stay for keyboards.
+   */
+  dragOrder(event: PointerEvent, q: ApiQuestion, id: string): void {
+    if (this.locked()) return;
+    const row = (event.currentTarget as HTMLElement).closest('li');
+    if (!row) return;
+    const prefix = `${q.id}::`;
+    startDragLift(event, row as HTMLElement, {
+      onLift: () => this.sfx.play('pickup', { vary: 0.05 }),
+      onOver: (zone) => {
+        if (!zone?.startsWith(prefix)) return;
+        const to = Number(zone.slice(prefix.length));
+        const order = [...this.orderOf(q)];
+        const from = order.indexOf(id);
+        if (from < 0 || to === from || Number.isNaN(to)) return;
+        order.splice(from, 1);
+        order.splice(to, 0, id);
+        this.orders.update((o) => ({ ...o, [q.id]: order }));
+        this.result.set(null);
+        this.sfx.play('hover', { volume: 0.4, vary: 0.1 });
+      },
+      onDrop: () => {
+        const order = this.orderOf(q);
+        this.moved.update((m) => ({
+          ...m,
+          [q.id]: `${this.optionText(q, id)} moved to position ${order.indexOf(id) + 1} of ${order.length}.`,
+        }));
+        this.sfx.play('snap', { volume: 0.6 });
+        this.landed.set(`${q.id}::${id}`);
+        this.later(() => this.landed.set(null), 400);
+        return true;
+      },
+    });
+  }
+
   move(q: ApiQuestion, index: number, by: -1 | 1): void {
     const order = [...this.orderOf(q)];
     const to = index + by;
     if (to < 0 || to >= order.length) return;
+    this.sfx.play('snap', { volume: 0.5, vary: 0.05 });
     [order[index], order[to]] = [order[to], order[index]];
     this.orders.update((o) => ({ ...o, [q.id]: order }));
     this.moved.update((m) => ({
@@ -649,6 +969,7 @@ export class KnowledgeCheckComponent {
   }
 
   toggle(q: ApiQuestion, optionId: string): void {
+    this.sfx.play('select', { vary: 0.04 });
     this.selections.update((s) => {
       const cur = s[q.id] ?? [];
       if (q.type === 'multi_select') {
@@ -684,29 +1005,86 @@ export class KnowledgeCheckComponent {
     if (this.busy() || !this.canCheck(q)) return;
     this.busy.set(true);
     this.error.set(null);
-    try {
-      const res = await this.api.check(this.lessonId(), this.answerFor(q));
-      this.result.set(res);
-      if (res.solved) {
-        this.solvedNow.update((s) => new Set(s).add(q.id));
-        if (!this.cursor()) this.cursor.set(q.id); // stay on this question until "Next"
-        this.focusSoon('.kc__after'); // the Check button is replaced by Next / done
-      }
-      if (res.completion) this.completed.emit(res.completion);
-    } catch (e) {
-      this.error.set(apiErrorMessage(e, 'Could not check your answer. Please try again.'));
-    } finally {
-      this.busy.set(false);
+    // Handled at once with `.then(ok, err)`: zone.js reports a rejection that a plain
+    // `await` only picks up a tick later, and the score ring's animation frames give
+    // it the chance to (the same gotcha as the sort board's grader).
+    const outcome = await this.api.check(this.lessonId(), this.answerFor(q)).then(
+      (res) => ({ res, failure: null }),
+      (failure: unknown) => ({ res: null, failure: failure ?? new Error('check failed') }),
+    );
+    this.busy.set(false);
+    const res = outcome.res;
+    if (!res) {
+      this.error.set(
+        apiErrorMessage(outcome.failure, 'Could not check your answer. Please try again.'),
+      );
+      return;
+    }
+    this.result.set(res);
+    this.celebrateCheck(q, res);
+    if (res.solved) {
+      this.solvedNow.update((s) => new Set(s).add(q.id));
+      if (!this.cursor()) this.cursor.set(q.id); // stay on this question until "Next"
+      this.focusSoon('.kc__after'); // the Check button is replaced by Next / done
+    }
+    if (res.completion) this.completed.emit(res.completion);
+  }
+
+  /**
+   * The moment after "Check answer": a right answer chimes (a step higher for each
+   * first-try answer in a row) and throws sparks from the chosen option; the last one
+   * throws confetti. A wrong one is a soft low note and a shake. Never the only signal:
+   * the feedback text says the same.
+   */
+  private celebrateCheck(q: ApiQuestion, res: ApiCheckResult): void {
+    if (!res.correct) {
+      this.streak.set(0);
+      this.sfx.play('incorrect', { volume: 0.7 });
+      return;
+    }
+    this.streak.update((n) => (res.firstTry ? n + 1 : 1));
+    this.sfx.playStreak(this.streak());
+    const chosen = (this.selections()[q.id] ?? [])[0];
+    const target =
+      (chosen &&
+        Array.from(this.host.nativeElement.querySelectorAll('[data-option]')).find(
+          (el) => el.getAttribute('data-option') === `${q.id}::${chosen}`,
+        )) ||
+      this.host.nativeElement.querySelector('fieldset.kc__q');
+    this.fx.burstFrom(target, 'correct');
+    if (res.solved && !this.hasNext()) {
+      // Whole check done.
+      this.later(
+        () => {
+          this.sfx.play('lesson-complete');
+          this.fx.burstFrom(this.host.nativeElement.querySelector('.kc__progress'), 'confetti');
+        },
+        prefersReducedMotion() ? 0 : 350,
+      );
     }
   }
 
   next(): void {
+    this.sfx.play('whoosh', { volume: 0.5 });
     this.cursor.set(null);
     this.result.set(null);
     this.focusSoon('legend.kc__qprompt');
   }
 
-  retry(): void {
+  async retry(): Promise<void> {
+    if (this.activeQuiz().drawn) {
+      // A new attempt gets a new draw; answering the old one would be refused.
+      this.busy.set(true);
+      try {
+        const lesson = await this.api.lesson(this.lessonId());
+        if (lesson.quiz) this.nextDraw.set(lesson.quiz);
+      } catch (e) {
+        this.error.set(apiErrorMessage(e, 'Could not load the next questions. Please try again.'));
+        return;
+      } finally {
+        this.busy.set(false);
+      }
+    }
     this.attempt.set(null);
     this.selections.set({});
     this.texts.set({});
@@ -722,13 +1100,14 @@ export class KnowledgeCheckComponent {
     this.busy.set(true);
     this.error.set(null);
     try {
-      const responses = this.quiz()
+      const responses = this.activeQuiz()
         .questions.filter((q) => this.isSupported(q))
         .map((q) => this.answerFor(q));
       // Resending the same answers after a lost response reuses the key, so the server
       // returns the attempt it already graded instead of spending another one.
       const body = JSON.stringify(responses);
       if (this.pending?.body !== body) this.pending = { key: crypto.randomUUID(), body };
+      this.sfx.play('submit', { volume: 0.7 });
       const res = await this.api.submitQuiz(this.lessonId(), responses, this.pending.key);
       this.pending = null;
       this.attempt.set(res);

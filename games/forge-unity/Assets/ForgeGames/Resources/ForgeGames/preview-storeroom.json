@@ -1,0 +1,63 @@
+{
+  "id": "hazcom_right_to_know.storeroom",
+  "format": 3,
+  "passScore": 80,
+  "parTimeMs": 150000,
+  "minDurationMs": 24000,
+  "game": {
+    "template": "hazard_hunt",
+    "reasons": [
+      "incompatible",
+      "ignition",
+      "unlabeled",
+      "food-container",
+      "leak",
+      "no-sds",
+      "high-corrosive",
+      "faded-label",
+      "blocked-gear"
+    ],
+    "tags": 8,
+    "spots": [
+      {
+        "id": "bleach-acid",
+        "reason": "incompatible",
+        "critical": true
+      },
+      {
+        "id": "gas-can",
+        "reason": "ignition",
+        "critical": true
+      },
+      {
+        "id": "spray-bottle",
+        "reason": "unlabeled"
+      },
+      {
+        "id": "drink-jug",
+        "reason": "food-container"
+      },
+      {
+        "id": "leaking-drum",
+        "reason": "leak"
+      },
+      {
+        "id": "sds-holder",
+        "reason": "no-sds"
+      },
+      {
+        "id": "top-shelf-corrosive",
+        "reason": "high-corrosive"
+      },
+      {
+        "id": "extinguisher"
+      },
+      {
+        "id": "labeled-bottle"
+      },
+      {
+        "id": "dented-drum"
+      }
+    ]
+  }
+}

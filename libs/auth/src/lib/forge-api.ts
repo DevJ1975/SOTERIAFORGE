@@ -63,7 +63,7 @@ export const forgeApiInterceptor: HttpInterceptorFn = (req, next) => {
 
 /**
  * The signed-in user as the Forge API sees them (membership, role, tenant).
- * Postgres is the source of truth for roles (docs/forge-platform-plan.md §2).
+ * Postgres is the source of truth for roles (docs/archive/forge-platform-plan.md §2).
  */
 @Injectable({ providedIn: 'root' })
 export class ForgeSession {

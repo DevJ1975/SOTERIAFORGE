@@ -1,9 +1,11 @@
 import uuid
+from datetime import datetime, time
 
 from django.db import IntegrityError, transaction
 from django.db.models import Prefetch
 from django.db.models.deletion import ProtectedError
 from django.shortcuts import get_object_or_404
+from django.utils import timezone
 from drf_spectacular.utils import extend_schema
 from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
@@ -11,12 +13,20 @@ from rest_framework.views import APIView
 
 from apps.accounts.models import Member
 from apps.accounts.permissions import TENANT_STAFF, HasTenantRole, IsActiveMember
-from apps.assessments.grading import MalformedQuiz, parse_questions, public_question
-from apps.assessments.models import CheckAnswer, Quiz
+from apps.assessments.grading import (
+    MalformedQuiz,
+    draw,
+    draw_seed,
+    parse_questions,
+    public_question,
+)
+from apps.assessments.models import CheckAnswer, Quiz, QuizAttempt
 from apps.audit.models import record
 from apps.games import activity
 from apps.games.models import Game
+from apps.notify import push
 
+from . import versioning
 from .access import (
     Conflict,
     acting_tenant,
@@ -28,6 +38,7 @@ from .access import (
 )
 from .models import (
     AU_CONTENT_TYPES,
+    SIGNOFF,
     Enrollment,
     Lesson,
     LessonProgress,
@@ -35,7 +46,7 @@ from .models import (
     PublishStatus,
 )
 from .offline import course_offline
-from .progress import add_seat_time, complete_lesson, touch
+from .progress import add_seat_time, complete_lesson, start_new_cycle, touch
 from .serializers import (
     ActivityResultSerializer,
     ActivitySubmitSerializer,
@@ -47,11 +58,14 @@ from .serializers import (
     CourseOfflineSummarySerializer,
     CourseOutlineSerializer,
     CourseSerializer,
+    CourseVersionsSerializer,
     EnrollmentSerializer,
     LessonDetailSerializer,
     LessonWriteSerializer,
     ModuleSerializer,
     MyEnrollmentSerializer,
+    RetrainResultSerializer,
+    RetrainSerializer,
     RuntimeSerializer,
     SeatTimeResultSerializer,
     SeatTimeSerializer,
@@ -88,6 +102,7 @@ def outline(course, enrollment: Enrollment | None) -> dict:
     )
     return {
         **CourseSerializer(course).data,
+        "changelog": course.changelog,
         "modules": [
             {
                 **ModuleSerializer(m).data,
@@ -145,6 +160,108 @@ class CourseDetailView(AuthorWrites, APIView):
                     new=course.status,
                 )
         return Response(CourseSerializer(course).data)
+
+
+def retraining_due(course) -> list[Enrollment]:
+    """Finished passes on an older major version than the course's current one: the
+    learners trained before a safety or assessment change (versioning.retraining_due).
+    Oldest completion first, so the longest-out-of-date are at the top."""
+    finished = (
+        Enrollment.objects.filter(course=course, completed_at__isnull=False)
+        .exclude(completed_version="")
+        .select_related("member")
+        .order_by("completed_at")
+    )
+    return [
+        e
+        for e in finished
+        if versioning.retraining_due(e.completed_version, course.content_version)
+    ]
+
+
+class CourseVersionsView(APIView):
+    """A course's version, its changelog, how many learners finished each version, and
+    who should retrain after a major (safety or assessment) change. Staff only: it
+    names learners."""
+
+    permission_classes = [IsActiveMember, HasTenantRole]
+    tenant_roles = TENANT_STAFF
+
+    @extend_schema(responses=CourseVersionsSerializer)
+    def get(self, request, course_id):
+        course = get_course(request, course_id)
+        counts: dict[str, int] = {}
+        for version in Enrollment.objects.filter(
+            course=course, completed_at__isnull=False
+        ).values_list("completed_version", flat=True):
+            counts[version] = counts.get(version, 0) + 1
+
+        def newest_first(version: str):
+            # Unknown ("" or odd) versions sort last.
+            try:
+                return (0, tuple(-n for n in versioning.parse_version(version)))
+            except versioning.VersionError:
+                return (1, ())
+
+        return Response(
+            {
+                "version": course.content_version,
+                "changelog": course.changelog,
+                "completions": [
+                    {"version": v, "learners": counts[v]} for v in sorted(counts, key=newest_first)
+                ],
+                "retrainingDue": [
+                    {
+                        "enrollmentId": e.pk,
+                        "memberId": e.member_id,
+                        "name": e.member.label,
+                        "completedAt": e.completed_at,
+                        "completedVersion": e.completed_version,
+                    }
+                    for e in retraining_due(course)
+                ],
+            }
+        )
+
+
+class CourseRetrainView(APIView):
+    """Reopen chosen learners' finished passes so they retake the course's current
+    version, due on `dueOn`. The finished pass is archived first (its certificate and
+    CompletionRecord keep the old version), exactly as a refresher does. Only passes
+    that are really due for retraining are reopened; anything else is counted as
+    skipped, so a stale list in the browser can't reopen a current pass."""
+
+    permission_classes = [IsActiveMember, HasTenantRole]
+    tenant_roles = TENANT_STAFF
+
+    @extend_schema(request=RetrainSerializer, responses=RetrainResultSerializer)
+    def post(self, request, course_id):
+        course = get_course(request, course_id)
+        body = RetrainSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        wanted = set(body.validated_data["enrollmentIds"])
+        due = {e.pk: e for e in retraining_due(course) if e.pk in wanted}
+        # Due at the end of the chosen day in the server's time zone, like matrix due dates.
+        due_at = timezone.make_aware(
+            datetime.combine(body.validated_data["dueOn"], time(23, 59, 59))
+        )
+        reopened = 0
+        with transaction.atomic():
+            for enrollment in due.values():
+                if start_new_cycle(
+                    enrollment, due_at=due_at, reason="content-update", actor=request.user
+                ):
+                    reopened += 1
+            record(
+                action="learning.course.retrain",
+                actor=request.user,
+                tenant=request.tenant,
+                target=course,
+                version=course.content_version,
+                reopened=reopened,
+                skipped=len(wanted) - reopened,
+            )
+        return Response({"reopened": reopened, "skipped": len(wanted) - reopened})
 
 
 class CourseOfflineView(APIView):
@@ -235,9 +352,19 @@ def lesson_detail(lesson: Lesson, enrollment: Enrollment | None) -> dict:
             else []
         )
         try:
-            questions = [public_question(q) for q in parse_questions(lesson.quiz.questions)]
+            bank = parse_questions(lesson.quiz.questions)
         except MalformedQuiz:
-            questions = []  # grading refuses it too; authors see the problem on save
+            bank = []  # grading refuses it too; authors see the problem on save
+        if lesson.quiz.draw_count and lesson.content_type == "quiz" and enrollment:
+            # A question bank: show this learner's next attempt's draw, the same one
+            # the attempt is graded on (apps.assessments.views.attempt_questions).
+            used = QuizAttempt.objects.filter(
+                enrollment=enrollment, quiz=lesson.quiz, cycle=enrollment.cycle
+            ).count()
+            bank = draw(
+                bank, lesson.quiz.draw_count, draw_seed(enrollment.pk, enrollment.cycle, used + 1)
+            )
+        questions = [public_question(q) for q in bank]
         quiz = {
             "id": str(lesson.quiz.pk),
             "title": lesson.quiz.title,
@@ -245,6 +372,7 @@ def lesson_detail(lesson: Lesson, enrollment: Enrollment | None) -> dict:
             "passThreshold": lesson.quiz.pass_threshold,
             "maxAttempts": lesson.quiz.max_attempts,
             "questions": questions,
+            "drawn": bool(lesson.quiz.draw_count and lesson.content_type == "quiz" and enrollment),
             "answered": {
                 a.question_id: {"firstCorrect": a.first_correct, "solved": a.solved_at is not None}
                 for a in answers
@@ -364,13 +492,14 @@ class AssignView(APIView):
             for member in members:
                 try:
                     with transaction.atomic():
-                        Enrollment.objects.create(
+                        enrollment = Enrollment.objects.create(
                             tenant=course.tenant,
                             course=course,
                             member=member,
                             assigned_by=request.user,
                             due_at=body.validated_data.get("dueAt"),
                         )
+                        push.training_assigned(enrollment)
                     assigned += 1
                 except IntegrityError:
                     skipped += 1
@@ -465,6 +594,9 @@ class LessonCompleteView(APIView):
             raise Conflict("Complete this lesson inside its player.")
         if lesson.quiz_id is not None:
             raise Conflict("Finish this lesson's quiz to complete it.")
+        if lesson.content_type == SIGNOFF:
+            # A floor check is done when a supervisor signs it off (floor_checks.py).
+            raise Conflict("Your supervisor signs this lesson off after the floor check.")
         if lesson.content_type == "game":
             # The server grades activities from the learner's answers (LessonActivityView).
             raise Conflict("Send this activity's answers to complete it.")
@@ -548,6 +680,10 @@ class LessonRuntimeView(APIView):
         lesson = get_lesson(request, lesson_id)
         if hasattr(lesson, "binding"):
             raise Conflict("Save this SCORM lesson through its active launch.")
+        if lesson.content_type == SIGNOFF:
+            # The runtime of a floor check holds the supervisor's sign-off record; the
+            # learner must not be able to write (or wipe) it.
+            raise Conflict("Your supervisor signs this lesson off after the floor check.")
         enrollment = require_enrollment(request, lesson.module.course)
         body = RuntimeSerializer(data=request.data)
         body.is_valid(raise_exception=True)

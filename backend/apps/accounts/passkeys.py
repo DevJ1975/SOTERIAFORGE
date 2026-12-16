@@ -257,9 +257,16 @@ class PasskeySignInOptionsView(_Public):
 
 
 def verify_sign_in(
-    request, challenge_id, credential: dict, tenant_id: str
+    request, challenge_id, credential: dict, tenant_id: str, *, any_tenant: bool = False
 ) -> tuple[Member | None, str]:
-    """`(member, "")` when the passkey checks out, else `(None, reason)`."""
+    """`(member, "")` when the passkey checks out, else `(None, reason)`.
+
+    `any_tenant` is for the Forge iPhone/iPad app on a personal device: it has no
+    tenant subdomain to tell us the organization before sign-in, so the passkey itself
+    decides (a passkey belongs to exactly one member, and that member to one tenant).
+    A tenant the app does send (a shared iPad set up for one organization) is still
+    enforced.
+    """
     rp_id, origin = rp_for(request)
     with rls.bypass(), transaction.atomic():
         challenge = _take_challenge(challenge_id, PasskeyChallenge.Purpose.SIGN_IN, rp_id)
@@ -307,7 +314,7 @@ def verify_sign_in(
             return None, "bad_signature"
         if tenant_id and member.tenant_id is not None and str(member.tenant_id) != tenant_id:
             return None, "wrong_tenant"
-        if not tenant_id and member.tenant_id is not None:
+        if not tenant_id and member.tenant_id is not None and not any_tenant:
             # The platform console (no tenant) only signs in platform admins.
             return None, "wrong_tenant"
         if (
@@ -347,7 +354,11 @@ class PasskeySignInView(_Public):
         data = body.validated_data
         tenant_id = (data.get("tenant") or request.META.get(TENANT_HEADER, "")).strip()
         member, reason = verify_sign_in(
-            request, data["challengeId"], _credential_dict(data["credential"]), tenant_id
+            request,
+            data["challengeId"],
+            _credential_dict(data["credential"]),
+            tenant_id,
+            any_tenant=data["client"] == "mobile",
         )
         if reason == "wrong_tenant":
             raise exceptions.PermissionDenied({"detail": WRONG_SITE, "code": "other_organization"})
@@ -479,7 +490,36 @@ class PasskeyRegisterView(_Self):
                 name=passkey.name,
                 synced=passkey.backed_up,
             )
+            _tell_owner(member, passkey.name, added=True)
         return Response(_summary(passkey), status=status.HTTP_201_CREATED)
+
+
+def _tell_owner(member, device: str, *, added: bool) -> None:
+    """Security notice to the account's own address, after the commit.
+
+    A new way to sign in is exactly what someone with a stolen password would add, so
+    the owner hears about every add and remove (urgent: it skips the hourly reserve).
+    """
+    if not member.email:
+        return
+    from apps.accounts.emails import _base_url
+    from apps.mailer import content, outbox
+    from apps.mailer.i18n import lang_for
+
+    message = content.passkey_changed(
+        member.label, device, added, _base_url(member) + "/", lang=lang_for(member)
+    )
+    kind = "passkey_added" if added else "passkey_removed"
+
+    def go() -> None:
+        try:
+            outbox.send(
+                kind, member.email, message, tenant=member.tenant, member=member, urgent=True
+            )
+        except Exception:  # noqa: BLE001 - the passkey change itself already happened
+            log.warning("passkey notice not queued", exc_info=True)
+
+    transaction.on_commit(go)
 
 
 class PasskeyDetailView(_Self):
@@ -522,5 +562,6 @@ class PasskeyDetailView(_Self):
                 target=passkey,
                 name=passkey.name,
             )
+            _tell_owner(member, passkey.name, added=False)
             passkey.delete()
         return Response(status=status.HTTP_204_NO_CONTENT)

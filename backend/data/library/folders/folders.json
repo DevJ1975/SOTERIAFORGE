@@ -1,0 +1,87 @@
+{
+  "_comment": "The standard course folders on the learner's Courses page. Loaded per tenant by `manage.py seed_course_folders`. Courses are matched by title: `title` entries first (in the order listed), then anything starting with a `titlePrefix`, in natural order so Lesson 2 comes before Lesson 10. A course goes in the first folder that names it.",
+  "folders": [
+    {
+      "slug": "forklift",
+      "title": "Forklift Operator",
+      "summary": "Learn the truck with Coach Ray, then practice warehouse and yard shifts in the simulator.",
+      "intro": "Take them in order: Coach Ray's short course, then the classroom, then the simulator shifts.\nYard and Rail is only for sites with outdoor yards, trailers or rail spurs.\nThese courses do not certify you to drive. Your employer trains you on the truck you will use and evaluates you at work before you drive on your own (OSHA 29 CFR 1910.178(l)).\nUntil then, don't drive a truck on your own, even to move it a few feet.",
+      "trailer": "media/forklift.mp4",
+      "poster": "media/forklift.jpg",
+      "courses": [
+        {
+          "title": "Forklift Operator: Demo",
+          "note": "Start here"
+        },
+        {
+          "title": "Forklift Operator: Classroom (Warehouse)",
+          "note": "Classroom"
+        },
+        {
+          "title": "Forklift Operator: Warehouse",
+          "note": "Simulator"
+        },
+        {
+          "title": "Forklift Operator: Yard and Rail",
+          "note": "Yard and rail sites"
+        },
+        {
+          "titlePrefix": "Forklift",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "slug": "forge-manufacturing",
+      "title": "Forge Manufacturing",
+      "summary": "Fourteen short plant-floor lessons, from exits and electrical to lockout and guarding, then a final exam.",
+      "intro": "Each lesson takes about 30 to 40 minutes and stands on its own, so you can take one a shift.\nThe list shows a recommended order. Your supervisor may set a different one.\nTake the final exam after you finish all fourteen.\nIf a lesson doesn't match how your site does it, follow your site's procedure and ask your supervisor.",
+      "trailer": "media/forge-manufacturing.mp4",
+      "poster": "media/forge-manufacturing.jpg",
+      "courses": [
+        {
+          "titlePrefix": "Forge Manufacturing · Lesson 1:",
+          "note": "Start here"
+        },
+        {
+          "titlePrefix": "Forge Manufacturing · Lesson",
+          "note": ""
+        },
+        {
+          "title": "Forge Manufacturing · Final Exam",
+          "note": "After all 14 lessons"
+        },
+        {
+          "titlePrefix": "Forge Manufacturing",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "slug": "hazcom",
+      "title": "Hazard Communication",
+      "summary": "Read labels and pictograms, find what you need on the safety data sheet, and know what to do if you're splashed.",
+      "intro": "Start with Your Right to Know.\nWork in California? Also take the California add-on.\nThe refresher is a quick reminder you can take any time.\nThis covers the topics in OSHA's Hazard Communication standard (29 CFR 1910.1200(h)). Your employer still trains you on the chemicals at your site and shows you where its safety data sheets are kept, and trains you again when a new hazard comes into your work area.",
+      "trailer": "media/hazcom.mp4",
+      "poster": "media/hazcom.jpg",
+      "courses": [
+        {
+          "title": "Hazard Communication: Your Right to Know",
+          "note": "Start here"
+        },
+        {
+          "title": "Hazard Communication: California",
+          "note": "California sites"
+        },
+        {
+          "title": "Hazard Communication: Read the Label",
+          "note": "Refresher"
+        },
+        {
+          "titlePrefix": "Hazard Communication",
+          "note": ""
+        }
+      ]
+    }
+  ]
+}

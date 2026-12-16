@@ -1,7 +1,15 @@
 from django.contrib import admin
 from django.utils import timezone
 
-from .models import Course, Enrollment, IssuedCertificate, Lesson, Module
+from .models import (
+    Course,
+    CourseFolder,
+    CourseFolderEntry,
+    Enrollment,
+    IssuedCertificate,
+    Lesson,
+    Module,
+)
 
 
 @admin.register(Course)
@@ -56,3 +64,18 @@ class IssuedCertificateAdmin(admin.ModelAdmin):
     def revoke(self, request, queryset):
         count = queryset.filter(revoked_at__isnull=True).update(revoked_at=timezone.now())
         self.message_user(request, f"{count} certificate(s) withdrawn.")
+
+
+class CourseFolderEntryInline(admin.TabularInline):
+    model = CourseFolderEntry
+    extra = 0
+    fields = ["course", "order", "note"]
+
+
+@admin.register(CourseFolder)
+class CourseFolderAdmin(admin.ModelAdmin):
+    """Folders are loaded by `seed_course_folders`; this is for small fixes by hand."""
+
+    list_display = ["title", "tenant", "slug", "order"]
+    list_filter = ["tenant"]
+    inlines = [CourseFolderEntryInline]
