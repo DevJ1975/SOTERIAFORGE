@@ -34,12 +34,12 @@ written after the fact from the git history.
   its own "Workplace Violence Prevention" folder and trailer. Five new Site
   profile fields fill in the site's own plan, contact, reporting, alarm and
   records steps. Draft for trainer review; how to run it:
-  `docs/workplace-violence-california.md`. (#PR)
+  `docs/workplace-violence-california.md`. (#148)
 - Site profile "State the site is in": courses tagged `region:CA` (this course
   and Hazard Communication: California) are hidden from learners at sites in
   another state; blank keeps today's behaviour, and enrolled learners and
   authors always see them. Courses can now set `validForMonths` in course.json
-  so yearly courses expire and send reminders. (#PR)
+  so yearly courses expire and send reminders. (#148)
 - Announcements with push: company admins message their people (admin app,
   Announcements) and Soteria Forge messages every company or chosen ones
   (console). The iPhone/iPad app gets a Messages tab with an unread badge, a
