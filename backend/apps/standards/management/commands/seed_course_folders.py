@@ -25,6 +25,7 @@ from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
 from apps.learning.models import Course, CourseFolder, CourseFolderEntry, PublishStatus
+from apps.standards.storage import StorageUnavailable
 from apps.tenants import rls
 from apps.tenants.models import Tenant
 
@@ -91,17 +92,36 @@ def file_courses(tenant: Tenant, stdout=None, root: Path = FOLDERS) -> dict[str,
     """Create or refresh the standard folders for `tenant`. Returns {slug: course count}."""
     spec = load_spec(root)
     counts: dict[str, int] = {}
+    # Work out which folders will have courses before touching storage: an empty
+    # folder is hidden from learners, so there is no point uploading its trailer.
+    with rls.bypass():
+        wanted = {
+            slug
+            for slug, picked in plan(spec, list(Course.objects.filter(tenant=tenant))).items()
+            if picked
+        }
     # Files go to the bucket first (slow, and not something to hold a transaction for).
     # store_asset reuses the asset when the same file is already stored, so re-runs are
     # quick and don't pile up copies.
+    media: dict[str, tuple[str, str] | None] = {}
     with rls.bypass():
-        media = {
-            f["slug"]: (
-                _media_ref(tenant, root, f.get("trailer")),
-                _media_ref(tenant, root, f.get("poster")),
-            )
-            for f in spec
-        }
+        for f in spec:
+            if f["slug"] not in wanted:
+                continue
+            try:
+                media[f["slug"]] = (
+                    _media_ref(tenant, root, f.get("trailer")),
+                    _media_ref(tenant, root, f.get("poster")),
+                )
+            except StorageUnavailable:
+                # No bucket (a dev box or a test run): file the courses anyway and keep
+                # whatever preview the folder already had. The folder card falls back to
+                # its plain look without a preview.
+                media[f["slug"]] = None
+                if stdout:
+                    stdout.write(
+                        f"Course folders: storage unavailable, {f['slug']} preview not uploaded"
+                    )
     with transaction.atomic(), rls.bypass():
         courses = list(Course.objects.filter(tenant=tenant))
         picks = plan(spec, courses)
@@ -126,7 +146,8 @@ def file_courses(tenant: Tenant, stdout=None, root: Path = FOLDERS) -> dict[str,
             folder.summary = folder_spec.get("summary", "")
             folder.intro = folder_spec.get("intro", "")
             folder.order = order
-            folder.trailer_ref, folder.poster_ref = media[folder_spec["slug"]]
+            if media.get(folder_spec["slug"]) is not None:
+                folder.trailer_ref, folder.poster_ref = media[folder_spec["slug"]]
             folder.save()
             folder.entries.all().delete()
             CourseFolderEntry.objects.bulk_create(
