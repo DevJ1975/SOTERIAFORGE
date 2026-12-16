@@ -32,6 +32,10 @@ written after the fact from the git history.
 - Public site: email-sized animated GIFs and the Forge logo PNG for the December 2026
   launch newsletter, under `assets/site/newsletter/2026-12/`. The GoHighLevel email
   points at these URLs, so they must be deployed before the newsletter is sent.
+- Coach Ray reads every Listen in the Hospitality Safety courses (game instructions, story
+  moments, the coaching after each choice, final check questions), and a story choice can
+  now carry its own recorded clip. Learners can't press Next on a narrated slide until
+  Coach Ray has finished it (they can pause and rewind, not skip ahead). (#159)
 - Report a problem from any page. A flag in the learner and admin top bars (and on
   lessons and sims in the iPhone/iPad app) opens six picture buttons (wrong answer,
   wrong words, video/sound, stuck, broken page, other) with Listen and EN/ES. The

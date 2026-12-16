@@ -272,6 +272,8 @@ function pictureRefs(config: CardGameConfig): Array<readonly [string, string]> {
       add(s.id, s.imageUrl);
       // A story beat's narration rides in the same map, keyed apart from its picture.
       add(`audio:${s.id}`, s.audioUrl);
+      // Each choice's coaching clip, keyed by beat and choice.
+      s.choices.forEach((c) => add(`audio:${s.id}:${c.id}`, c.audioUrl));
     });
   return refs;
 }

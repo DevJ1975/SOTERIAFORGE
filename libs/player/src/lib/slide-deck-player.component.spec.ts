@@ -113,6 +113,50 @@ describe('SlideDeckPlayerComponent', () => {
       expect(play).toHaveBeenCalledTimes(1);
     });
 
+    it('learners: holds Next until Coach Ray has finished the slide', () => {
+      const fixture = renderNarrated([
+        ['s1', '/a/s1.mp3'],
+        ['s2', '/a/s2.mp3'],
+      ]);
+      fixture.componentRef.setInput('holdForNarration', true);
+      fixture.detectChanges();
+      const el: HTMLElement = fixture.nativeElement;
+      const next = () => el.querySelector('.deck__btn--primary') as HTMLButtonElement;
+      expect(next().disabled).toBe(true);
+      expect(el.querySelector('.deck__wait')?.textContent).toContain('listen to Coach Ray');
+      // Arrow keys can't skip ahead either.
+      fixture.componentInstance.go(1);
+      fixture.detectChanges();
+      expect(el.textContent).toContain('Slide 1 of 3');
+      (el.querySelector('audio') as HTMLAudioElement).dispatchEvent(new Event('ended'));
+      fixture.detectChanges();
+      expect(next().disabled).toBe(false);
+      fixture.componentInstance.go(1);
+      fixture.detectChanges();
+      expect(el.textContent).toContain('Slide 2 of 3');
+      // Going back to a slide already heard doesn't lock it again.
+      fixture.componentInstance.go(-1);
+      fixture.detectChanges();
+      expect(next().disabled).toBe(false);
+    });
+
+    it('learners: a clip that fails to load does not trap them', () => {
+      const fixture = renderNarrated([['s1', '/a/s1.mp3']]);
+      fixture.componentRef.setInput('holdForNarration', true);
+      fixture.detectChanges();
+      const el: HTMLElement = fixture.nativeElement;
+      (el.querySelector('audio') as HTMLAudioElement).dispatchEvent(new Event('error'));
+      fixture.detectChanges();
+      expect((el.querySelector('.deck__btn--primary') as HTMLButtonElement).disabled).toBe(false);
+    });
+
+    it('preview: never holds Next for narration', () => {
+      const fixture = renderNarrated([['s1', '/a/s1.mp3']]);
+      expect(
+        (fixture.nativeElement.querySelector('.deck__btn--primary') as HTMLButtonElement).disabled,
+      ).toBe(false);
+    });
+
     it('has no player on a slide without a clip', () => {
       const fixture = renderNarrated([['s1', '/a/s1.mp3']]);
       fixture.componentInstance.go(1);

@@ -126,4 +126,26 @@ describe('StoryCardsComponent', () => {
     click('.st__choice', 'Eyewash now');
     expect(el.textContent).toContain('Now do it yourself: Eyewash Drill (3D), in Lesson 7.');
   });
+
+  it("Ray reads a choice's outcome and coaching when it has a clip", () => {
+    fixture.componentRef.setInput('images', {
+      'audio:b1': 'https://files.example/b1-ray.mp3',
+      'audio:b1:use': 'https://files.example/b1-use-ray.mp3',
+    });
+    fixture.detectChanges();
+    played.length = 0;
+    click('.st__choice', 'Use it');
+    expect(played).toEqual(['https://files.example/b1-use-ray.mp3']);
+    // His button now replays the coaching, not the beat.
+    click('.st__hear', 'Hear Coach Ray');
+    expect(played).toEqual([
+      'https://files.example/b1-use-ray.mp3',
+      'https://files.example/b1-use-ray.mp3',
+    ]);
+    // A choice without a clip falls back to Listen (device voice).
+    click('.st__action', '');
+    click('.st__choice', 'Set it aside');
+    expect(el.querySelector('.st__hear')).toBeNull();
+    expect(el.querySelector('assurance-read-aloud')).not.toBeNull();
+  });
 });

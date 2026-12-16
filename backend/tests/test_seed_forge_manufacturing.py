@@ -1,6 +1,7 @@
 """seed_forge_manufacturing: the Lesson 7 Lockout/Tagout prototype of Forge Manufacturing."""
 
 import json
+import re
 import shutil
 from io import StringIO
 from pathlib import Path
@@ -174,13 +175,21 @@ def test_the_course_manifest_names_every_library_lesson_once():
 @pytest.mark.parametrize("folder", LESSON_DIRS + STANDALONE_DIRS, ids=lambda p: p.name)
 def test_every_lesson_folder_is_valid(folder):
     data = json.loads((folder / "course.json").read_text(encoding="utf-8"))
-    for spec in data["games"].values():
-        assert card_game_errors(spec["config"]) == []
-    # Picture quizzes name `picture:<key>` from the course's own list; the loader swaps
-    # those for stored asset refs, so check the shape the grader will actually see.
+    # Pictures and Coach Ray clips are named `picture:<key>` from the course's own list;
+    # the loader swaps those for stored asset refs, so check the shape the grader and
+    # the game validator will actually see.
     refs = {
         key: f"asset:00000000-0000-0000-0000-{i:012d}" for i, key in enumerate(data["pictures"])
     }
+    for spec in data["games"].values():
+        config = json.loads(
+            re.sub(
+                r'"picture:([^"]+)"',
+                lambda m: json.dumps(refs.get(m.group(1), m.group(0).strip('"'))),
+                json.dumps(spec["config"]),
+            )
+        )
+        assert card_game_errors(config) == []
     parse_questions(quiz_pictures(data["quiz"]["questions"], refs))
     bank_file = folder / "exam-bank.json"
     if bank_file.exists():
@@ -221,6 +230,27 @@ def test_story_beats_carry_ray_narration(lakewood, tmp_path, settings):
     assert all(b["audioUrl"].startswith("asset:") for b in beats)
     assert {b["audioUrl"] for b in beats} <= set(game.asset_refs)
     assert [b["id"] for b in beats if b.get("practice")] == ["b4", "b5", "b6"]
+
+
+@pytest.mark.skipif(sim.forge_sim is None, reason="forge_sim wheel not installed")
+def test_coach_ray_reads_games_choices_and_final_questions(lakewood, tmp_path, settings):
+    # Hospitality: every Listen has Ray's recording. The game's instructions, each story
+    # choice's coaching and each final question load as stored files the app can sign.
+    settings.DEBUG = True
+    settings.STANDARDS_LOCAL_ROOT = str(tmp_path / "bucket")
+    folder = LIBRARY / "hospitality" / "nevada"
+    seed(lakewood, folder)
+    data = json.loads((folder / "course.json").read_text(encoding="utf-8"))
+    title = next(iter(data["games"].values()))["title"]
+    game = Game.objects.get(tenant=lakewood, title=title)
+    choices = [c for s in game.config["scenarios"] for c in s["choices"]]
+    assert game.config["audioUrl"].startswith("asset:")
+    assert all(c["audioUrl"].startswith("asset:") for c in choices)
+    assert {game.config["audioUrl"], *(c["audioUrl"] for c in choices)} <= set(game.asset_refs)
+    quiz = Lesson.objects.get(
+        tenant=lakewood, module__course__title=data["title"], quiz__isnull=False
+    ).quiz
+    assert all(str(q.get("audio", "")).startswith("asset:") for q in quiz.questions)
 
 
 @pytest.mark.skipif(sim.forge_sim is None, reason="forge_sim wheel not installed")

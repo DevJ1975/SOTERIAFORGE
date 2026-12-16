@@ -1,7 +1,7 @@
 {
   "format": 1,
   "pack": "hospitality",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "category": "hospitality",
   "assetPrefix": "hosp-hk-",
   "title": "Hospitality Safety: Housekeeping and Laundry",
@@ -64,6 +64,39 @@
     },
     "q_bucket": {
       "file": "q_bucket.jpg"
+    },
+    "hosp-hk-ray-g-hk_habits": {
+      "file": "hosp-hk-ray-g-hk_habits.mp3"
+    },
+    "hosp-hk-ray-g-hk_calls": {
+      "file": "hosp-hk-ray-g-hk_calls.mp3"
+    },
+    "hosp-hk-ray-b-hk_calls-chute": {
+      "file": "hosp-hk-ray-b-hk_calls-chute.mp3"
+    },
+    "hosp-hk-ray-c-hk_calls-chute-a": {
+      "file": "hosp-hk-ray-c-hk_calls-chute-a.mp3"
+    },
+    "hosp-hk-ray-c-hk_calls-chute-b": {
+      "file": "hosp-hk-ray-c-hk_calls-chute-b.mp3"
+    },
+    "hosp-hk-ray-b-hk_calls-ironer": {
+      "file": "hosp-hk-ray-b-hk_calls-ironer.mp3"
+    },
+    "hosp-hk-ray-c-hk_calls-ironer-a": {
+      "file": "hosp-hk-ray-c-hk_calls-ironer-a.mp3"
+    },
+    "hosp-hk-ray-c-hk_calls-ironer-b": {
+      "file": "hosp-hk-ray-c-hk_calls-ironer-b.mp3"
+    },
+    "hosp-hk-ray-b-hk_calls-wheel": {
+      "file": "hosp-hk-ray-b-hk_calls-wheel.mp3"
+    },
+    "hosp-hk-ray-c-hk_calls-wheel-a": {
+      "file": "hosp-hk-ray-c-hk_calls-wheel-a.mp3"
+    },
+    "hosp-hk-ray-c-hk_calls-wheel-b": {
+      "file": "hosp-hk-ray-c-hk_calls-wheel-b.mp3"
     }
   },
   "videos": {},
@@ -299,7 +332,8 @@
             "label": "Wears it out",
             "correctCardIds": ["reach", "kneel", "pull"]
           }
-        ]
+        ],
+        "audioUrl": "picture:hosp-hk-ray-g-hk_habits"
       }
     },
     "hk_calls": {
@@ -321,16 +355,19 @@
                 "text": "Press it down with her hands to fit more.",
                 "isCorrect": false,
                 "outcome": "A razor blade in a towel cuts through her glove.",
-                "feedback": "Hands in linen meet whatever's hiding there. Start a new bag."
+                "feedback": "Hands in linen meet whatever's hiding there. Start a new bag.",
+                "audioUrl": "picture:hosp-hk-ray-c-hk_calls-chute-a"
               },
               {
                 "id": "b",
                 "text": "Tie it off and start a second bag.",
                 "isCorrect": true,
                 "outcome": "Two light bags, nothing hidden touched.",
-                "feedback": "Right. Two light bags, never stuff by hand."
+                "feedback": "Right. Two light bags, never stuff by hand.",
+                "audioUrl": "picture:hosp-hk-ray-c-hk_calls-chute-b"
               }
-            ]
+            ],
+            "audioUrl": "picture:hosp-hk-ray-b-hk_calls-chute"
           },
           {
             "id": "ironer",
@@ -343,16 +380,19 @@
                 "text": "Reach in quickly while it's turning slowly.",
                 "isCorrect": false,
                 "outcome": "Her sleeve catches and pulls her hand toward the roll.",
-                "feedback": "Slow rollers still pull you in. Stop it and call the trained person."
+                "feedback": "Slow rollers still pull you in. Stop it and call the trained person.",
+                "audioUrl": "picture:hosp-hk-ray-c-hk_calls-ironer-a"
               },
               {
                 "id": "b",
                 "text": "Hit the stop and call the person trained to lock it out.",
                 "isCorrect": true,
                 "outcome": "The lead locks it out and clears it.",
-                "feedback": "Right. Jams get cleared with the machine locked out."
+                "feedback": "Right. Jams get cleared with the machine locked out.",
+                "audioUrl": "picture:hosp-hk-ray-c-hk_calls-ironer-b"
               }
-            ]
+            ],
+            "audioUrl": "picture:hosp-hk-ray-b-hk_calls-ironer"
           },
           {
             "id": "wheel",
@@ -365,18 +405,22 @@
                 "text": "Report it and swap carts if one's free.",
                 "isCorrect": true,
                 "outcome": "Engineering fixes the wheel the same day.",
-                "feedback": "Right. A sticky wheel doubles the push."
+                "feedback": "Right. A sticky wheel doubles the push.",
+                "audioUrl": "picture:hosp-hk-ray-c-hk_calls-wheel-a"
               },
               {
                 "id": "b",
                 "text": "Muscle through until the end of the week.",
                 "isCorrect": false,
                 "outcome": "By Friday her shoulder aches every push.",
-                "feedback": "Small strain every push adds up. Report it."
+                "feedback": "Small strain every push adds up. Report it.",
+                "audioUrl": "picture:hosp-hk-ray-c-hk_calls-wheel-b"
               }
-            ]
+            ],
+            "audioUrl": "picture:hosp-hk-ray-b-hk_calls-wheel"
           }
-        ]
+        ],
+        "audioUrl": "picture:hosp-hk-ray-g-hk_calls"
       }
     }
   },
@@ -414,7 +458,8 @@
         "feedback": {
           "correct": "Walk around so your back stays straight.",
           "incorrect": "Reaching across saves steps, but it twists your back with the load at arm's length."
-        }
+        },
+        "audio": "media:hosp-hk-ray-q-hk01.mp3"
       },
       {
         "id": "hk02",
@@ -461,7 +506,8 @@
         "feedback": {
           "correct": "Long handles cut the bending and reaching.",
           "incorrect": "A sponge works, but it puts you on your knees. The long handle does the reaching."
-        }
+        },
+        "audio": "media:hosp-hk-ray-q-hk02.mp3"
       },
       {
         "id": "hk03",
@@ -492,7 +538,8 @@
         "feedback": {
           "correct": "Switching tasks rests the muscles you just used.",
           "incorrect": "A balanced cart helps, but the reason is your body: same motion over and over is what injures."
-        }
+        },
+        "audio": "media:hosp-hk-ray-q-hk03.mp3"
       },
       {
         "id": "hk04",
@@ -523,7 +570,8 @@
         "feedback": {
           "correct": "Heavy low keeps it stable and keeps you seeing where you're going.",
           "incorrect": "Easy reach is tempting, but heavy items up top make the cart tip and block your view."
-        }
+        },
+        "audio": "media:hosp-hk-ray-q-hk04.mp3"
       },
       {
         "id": "hk05",
@@ -555,7 +603,8 @@
           "correct": "Two light bags, and hands never press linen.",
           "incorrect": "Packing it saves a trip, but needles and glass hide in linen."
         },
-        "critical": true
+        "critical": true,
+        "audio": "media:hosp-hk-ray-q-hk05.mp3"
       },
       {
         "id": "hk06",
@@ -586,7 +635,8 @@
         "feedback": {
           "correct": "Report it. A bad wheel doubles the force every push.",
           "incorrect": "Unloading helps a bit, but the wheel is the problem. Get it fixed."
-        }
+        },
+        "audio": "media:hosp-hk-ray-q-hk06.mp3"
       },
       {
         "id": "hk07",
@@ -618,7 +668,8 @@
           "correct": "Fully stopped before any reach.",
           "incorrect": "Slow drums still catch hands and sleeves. Stop it first."
         },
-        "critical": true
+        "critical": true,
+        "audio": "media:hosp-hk-ray-q-hk07.mp3"
       },
       {
         "id": "hk08",
@@ -654,7 +705,8 @@
         "image": {
           "src": "picture:laundry",
           "alt": "A flatwork ironer in a hotel laundry."
-        }
+        },
+        "audio": "media:hosp-hk-ray-q-hk08.mp3"
       },
       {
         "id": "hk09",
@@ -685,7 +737,8 @@
         "feedback": {
           "correct": "Lint is fuel. Clean traps prevent laundry fires.",
           "incorrect": "Soft towels are a bonus. The reason is fire."
-        }
+        },
+        "audio": "media:hosp-hk-ray-q-hk09.mp3"
       },
       {
         "id": "hk10",
@@ -721,7 +774,8 @@
         "image": {
           "src": "picture:laundry_chem",
           "alt": "A laundry worker changing a detergent drum on a dosing system."
-        }
+        },
+        "audio": "media:hosp-hk-ray-q-hk10.mp3"
       },
       {
         "id": "hk11",
@@ -752,7 +806,8 @@
         "feedback": {
           "correct": "Rinse with plenty of water right away, then report it.",
           "incorrect": "Wiping removes some, but the chemical keeps burning. Water, lots of it."
-        }
+        },
+        "audio": "media:hosp-hk-ray-q-hk11.mp3"
       },
       {
         "id": "hk12",
@@ -783,7 +838,8 @@
         "feedback": {
           "correct": "Every bottle is labeled before it leaves the closet.",
           "incorrect": "You know what's in it today, but the next person won't. Label it before it goes on the cart."
-        }
+        },
+        "audio": "media:hosp-hk-ray-q-hk12.mp3"
       }
     ]
   },

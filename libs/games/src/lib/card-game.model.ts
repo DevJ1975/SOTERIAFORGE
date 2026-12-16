@@ -91,6 +91,12 @@ export interface ScenarioCard {
      * outcome is the consequence; then the story rewinds to the same beat.
      */
     outcome?: string;
+    /**
+     * `mode: 'story'`: Coach Ray reading this choice's outcome and coaching (an `asset:`
+     * ref or URL). It plays when the learner picks the choice, so a learner who reads
+     * little hears why, in the same voice as the beat, not the device's.
+     */
+    audioUrl?: string;
   }>;
 }
 

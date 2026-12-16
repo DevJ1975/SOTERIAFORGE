@@ -61,6 +61,7 @@ Builders live in `scripts/content/hospitality/`:
 python3 scripts/content/hospitality/build_core.py     # front_to_back
 python3 scripts/content/hospitality/build_tracks.py   # housekeeping, kitchen, nevada
 python3 scripts/content/hospitality/make_media.py /mnt/project-files/hospitality
+python3 scripts/content/hospitality/voice.py apply /mnt/project-files/hospitality/voice
 python3 scripts/folders/build_trailers.py --only hospitality
 ```
 
@@ -69,6 +70,25 @@ take into one clip per slide (and uses `raw/SLIDE_<id>.mp3` for slides re-record
 review), draws the corrosion label in code and copies the GHS pictograms from HazCom.
 The raw ElevenLabs downloads are in the project files under `hospitality/raw/`. After a
 content change, bump the folder's version with `scripts/content/version.py`.
+
+### Coach Ray reads everything (Listen buttons)
+
+Learners who read little press Listen and should always hear Coach Ray, never the
+device's robot voice. `voice.py` covers every game's instructions, every story beat
+(situation and choices), every story choice (what happened and the coaching) and every
+final-check question with its answers: 173 clips across the four courses.
+
+- `voice.py scripts <dir>` writes the takes (`VOICE_<course>_<n>.txt`, about 2,600
+  characters each, clips joined by `[long pause]`).
+- Record each take once in ElevenLabs (voice `1S5D8qkOhodSWhgvRavU`, `eleven_v4`) and save
+  it as `VOICE_<course>_<n>.mp3` beside the text. Takes are in the project files under
+  `hospitality/voice/`.
+- `voice.py apply <dir>` cuts each take at its longest pauses and wires the clips in:
+  `config.audioUrl`, `scenario.audioUrl` and `choice.audioUrl` as `picture:<stem>`,
+  quiz `audio` as `media:<stem>.mp3`.
+
+If a game, story or question's words change, rerun `scripts`, re-record only the takes
+whose text changed, then `apply`.
 
 ## Reviews done (2026-12-16)
 
