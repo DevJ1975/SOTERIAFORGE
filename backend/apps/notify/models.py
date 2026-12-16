@@ -43,6 +43,7 @@ class PushMessage(models.Model):
         TRAINING_ASSIGNED = "training_assigned"
         TRAINING_DUE = "training_due"
         CLASS_STARTED = "class_started"
+        ANNOUNCEMENT = "announcement"
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     tenant = models.ForeignKey("tenants.Tenant", on_delete=models.CASCADE)
@@ -72,3 +73,50 @@ class PushMessage(models.Model):
 
     def __str__(self) -> str:
         return f"{self.kind} to {self.member_id}"
+
+
+class Announcement(models.Model):
+    """A message to everyone (or a group) in one company, shown in the app's Messages
+    and, when asked, sent as a push.
+
+    Two senders write these:
+    - the company's own admins, for their people ("Site closed Friday", "New forklift
+      course is assigned");
+    - Soteria Forge, from the console, for every company or the ones picked ("A new
+      version of the app is out", planned maintenance). A Forge message is stored as one
+      row per company (same `batch`), so every row stays tenant-owned under row-level
+      security like everything else, and a company's admins can see what Forge told
+      their people.
+    """
+
+    class Audience(models.TextChoices):
+        EVERYONE = "everyone", "Everyone"
+        LEARNERS = "learners", "Learners"
+        STAFF = "staff", "Admins and instructors"
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    tenant = models.ForeignKey("tenants.Tenant", on_delete=models.CASCADE)
+    # Rows written together by one Forge send share this id (the console lists by it).
+    batch = models.UUIDField(default=uuid.uuid4, db_index=True)
+    from_platform = models.BooleanField(default=False)
+    audience = models.CharField(max_length=10, choices=Audience, default=Audience.EVERYONE)
+    title = models.CharField(max_length=120)
+    body = models.TextField(max_length=1000)
+    # Optional "Open" button: an https page (the App Store listing, a policy, a form).
+    link = models.URLField(max_length=500, blank=True, default="")
+    sent_push = models.BooleanField(default=False)
+    # How many people had the app with notifications on when it was sent.
+    pushed_to = models.PositiveIntegerField(default=0)
+    created_by = models.ForeignKey(
+        "accounts.Member", null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    # Taken down by an admin: gone from the app, kept for the record.
+    removed_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        indexes = [models.Index(fields=["tenant", "created_at"])]
+        ordering = ["-created_at"]
+
+    def __str__(self) -> str:
+        return f"{self.title} ({self.tenant_id})"

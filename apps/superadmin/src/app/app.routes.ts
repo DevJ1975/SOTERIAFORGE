@@ -41,6 +41,13 @@ export const appRoutes: Routes = [
     loadComponent: () => import('./pages/invites.component').then((m) => m.InvitesComponent),
   },
   {
+    // Soteria Forge to every company (or chosen ones): app Messages + push notifications.
+    path: 'announcements',
+    canActivate: [authGuard, superadminGuard],
+    loadComponent: () =>
+      import('./pages/announcements.component').then((m) => m.PlatformAnnouncementsComponent),
+  },
+  {
     path: 'analytics',
     canActivate: [authGuard, superadminGuard],
     loadComponent: () => import('./pages/analytics.component').then((m) => m.AnalyticsComponent),

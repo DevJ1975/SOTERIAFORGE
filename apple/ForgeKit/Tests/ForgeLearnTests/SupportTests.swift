@@ -48,3 +48,58 @@ final class SupportTests: XCTestCase {
         XCTAssertEqual(options.priorities.count, 2)
     }
 }
+
+/// Messages (apps/notify/announcements.py) and the app version check (GET app/ios).
+final class AnnouncementTests: XCTestCase {
+    func testAMessageDecodes() throws {
+        let json = #"""
+        {"announcements":[{"id":"a1","title":"Shutdown Friday","body":"Plant closed.","link":"",
+          "fromForge":false,"audience":"everyone","createdAt":"2026-12-16T12:00:00.123456+00:00"},
+         {"id":"a2","title":"New app version","body":"Update today.","link":"https://example.com/notes",
+          "fromForge":true,"audience":"everyone","createdAt":"2026-12-16T11:00:00+00:00"}]}
+        """#
+        struct List: Decodable { let announcements: [Announcement] }
+        let list = try JSONDecoder().decode(List.self, from: Data(json.utf8)).announcements
+        XCTAssertNil(list[0].url)
+        XCTAssertNotNil(list[0].createdDate)
+        XCTAssertTrue(list[1].fromForge)
+        XCTAssertEqual(list[1].url?.host, "example.com")
+    }
+
+    func testANotificationOpensMessages() throws {
+        let one = try XCTUnwrap(URL(string: "forgeimmersive://messages?id=a1"))
+        XCTAssertEqual(AppLink(one), .messages(id: "a1"))
+        XCTAssertEqual(AppLink(try XCTUnwrap(URL(string: "forgeimmersive://messages"))), .messages(id: nil))
+    }
+
+    func testVersionsCompareNumberByNumber() {
+        XCTAssertEqual(AppVersion.compare("1.9", "1.10"), .orderedAscending)
+        XCTAssertEqual(AppVersion.compare("1.4", "1.4.0"), .orderedSame)
+        XCTAssertEqual(AppVersion.compare("2.0.1", "2.0"), .orderedDescending)
+    }
+
+    func testUpdateStatus() {
+        let info = AppVersionInfo(latestVersion: "1.4.0", minimumVersion: "1.2.0")
+        XCTAssertEqual(info.status(installed: "1.1.9"), .required)
+        XCTAssertEqual(info.status(installed: "1.3"), .available("1.4.0"))
+        XCTAssertEqual(info.status(installed: "1.4.0"), .current)
+        // Nothing set on the server: the app says nothing.
+        XCTAssertEqual(AppVersionInfo().status(installed: "0.1"), .current)
+    }
+
+    func testReadMessagesArePerPersonAndForgetOldOnes() throws {
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: "AnnouncementTests"))
+        defaults.removePersistentDomain(forName: "AnnouncementTests")
+        let inbox = [
+            Announcement(id: "a1", title: "t", body: "b", createdAt: ""),
+            Announcement(id: "a2", title: "t", body: "b", createdAt: ""),
+        ]
+        let ann = ReadMessages(member: "ann", defaults: defaults)
+        XCTAssertEqual(ann.unread(in: inbox), 2)
+        ann.markRead(["a1", "a2", "gone"], inbox: inbox)
+        XCTAssertEqual(ann.unread(in: inbox), 0)
+        XCTAssertEqual(ann.ids, ["a1", "a2"])
+        // Bo on the same shared iPad still has both unread.
+        XCTAssertEqual(ReadMessages(member: "bo", defaults: defaults).unread(in: inbox), 2)
+    }
+}

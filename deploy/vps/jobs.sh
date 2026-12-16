@@ -1,6 +1,7 @@
 #!/bin/sh
 # Background jobs for the single-server deploy (replaces Railway cron services).
-# Every minute: outgoing email queue (send_queued_email).
+# Every minute: outgoing email queue (send_queued_email) and app push notifications
+# (send_push: anything the send-on-commit thread missed, and retries with back-off).
 # Every 5 minutes: SCORM imports, video/media processing, GoHighLevel and xAPI forwarding.
 # Every 15 minutes: email bounces over IMAP (process_email_bounces).
 # Daily at 09:00 UTC: training matrix, certificate reminders, then retention purge (SOC 2 C1.2 evidence in the log).
@@ -19,6 +20,7 @@ tick=0
 last_daily=""
 while true; do
   run send_queued_email
+  run send_push
   if [ $((tick % 5)) -eq 0 ]; then
     echo "[jobs] $(date -u +%FT%TZ) 5-minute run"
     run process_scorm
