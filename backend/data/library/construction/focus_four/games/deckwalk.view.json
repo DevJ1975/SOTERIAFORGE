@@ -45,7 +45,7 @@
     "spots": [
       {
         "id": "open-edge",
-        "label": "Open edge on the south side",
+        "label": "Open edge on the north side",
         "defect": true,
         "finding": "Nothing between the deck and a six-storey drop: no rail, no net, no tie-off. Federal OSHA requires fall protection at 6 feet on a deck edge (1926.501(b)(1)); in California the trigger is 7½ feet at most edges (8 CCR 1670(a)). Keep everyone back, flag the area and get the rail up before work goes on near it."
       },
