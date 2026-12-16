@@ -6,6 +6,8 @@ import { HeroComponent } from '../components/hero.component';
 import { ParallaxDirective, RevealDirective, TiltDirective } from '../components/motion.directives';
 import { ROADMAP_FEATURE, ROADMAP_GAMES, ROADMAP_ITEMS } from '../core/roadmap-content';
 import { CASE_DOWNLOADS, FIRE_TRAINER, MANUFACTURING, REWARDS } from '../core/features-content';
+import { CATALOG_COURSES, STATUS_LABEL } from '../core/catalog-data';
+import { HAZCOM_SPOTLIGHT, LEARN_BY_SEEING, LIBRARY_INTRO } from '../core/library-content';
 import { LoopVideoComponent } from '../components/loop-video.component';
 import {
   LMS_COMPARE,
@@ -146,6 +148,114 @@ import { SeoService } from '../core/seo.service';
       </div>
     </section>
 
+    <!-- Course library: every course, released or coming, with its trailer. The list is
+         in core/catalog-data.ts so the /catalog page and this section never disagree. -->
+    <section class="band band--cream" id="library" aria-labelledby="lib-title">
+      <div class="site-wrap">
+        <div class="split lib-intro">
+          <div class="split__text" sfReveal>
+            <p class="eyebrow">The course library</p>
+            <h2 id="lib-title" class="section-title">
+              Safety courses, <span class="ember-text">ready to assign.</span>
+            </h2>
+            <p class="section-lede">{{ libraryIntro.lede }}</p>
+            <div class="center-ctas center-ctas--left">
+              <a class="site-btn site-btn--ember" routerLink="/demo">See them on a demo</a>
+              <a class="text-link" routerLink="/catalog">Open the course catalog →</a>
+            </div>
+          </div>
+          <figure class="split__media" sfReveal="120">
+            <div class="screen">
+              <sf-loop-video
+                [src]="libraryIntro.clip.src"
+                [label]="libraryIntro.clip.label"
+                [ratio]="libraryIntro.clip.ratio"
+              />
+            </div>
+            <figcaption class="lib-intro__cap">
+              What learners see: folders with a trailer for each course.
+            </figcaption>
+          </figure>
+        </div>
+
+        <h3 class="lib-heading" sfReveal>Available now</h3>
+        <ul class="lib-grid">
+          @for (c of coursesNow; track c.id; let i = $index) {
+            <li class="lib-card" [sfReveal]="(i % 2) * 90">
+              <div class="lib-card__media">
+                <sf-loop-video [src]="c.trailer" [label]="c.trailerLabel" ratio="16 / 9" />
+                <span class="lib-status lib-status--now">{{ statusLabel[c.status] }}</span>
+              </div>
+              <div class="lib-card__body">
+                <p class="lib-card__aud">{{ c.audience }}</p>
+                <h4>{{ c.title }}</h4>
+                <p>{{ c.description }}</p>
+                <ul class="lib-facts" aria-label="Course facts">
+                  @for (f of c.facts; track f) {
+                    <li>{{ f }}</li>
+                  }
+                </ul>
+                <p class="lib-card__covers">{{ c.covers }}</p>
+                <a class="text-link" routerLink="/demo" [queryParams]="{ course: c.id }"
+                  >Ask about this course →</a
+                >
+              </div>
+            </li>
+          }
+        </ul>
+
+        <h3 class="lib-heading" sfReveal>Coming soon</h3>
+        <p class="lib-sub" sfReveal>
+          Built and in final review. Customers get them as each one is released.
+        </p>
+        <ul class="lib-grid lib-grid--soon">
+          @for (c of coursesSoon; track c.id; let i = $index) {
+            <li class="lib-card" [sfReveal]="(i % 4) * 80">
+              <div class="lib-card__media">
+                <sf-loop-video [src]="c.trailer" [label]="c.trailerLabel" ratio="16 / 9" />
+                <span class="lib-status">{{ statusLabel[c.status] }}</span>
+              </div>
+              <div class="lib-card__body">
+                <p class="lib-card__aud">{{ c.audience }}</p>
+                <h4>{{ c.title }}</h4>
+                <p>{{ c.description }}</p>
+                <p class="lib-card__covers">{{ c.covers }}</p>
+              </div>
+            </li>
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- Low-literacy design: photo-first activities and read-aloud. A selling point. -->
+    <section class="band band--dark band--glow" id="learn-by-seeing" aria-labelledby="see-title">
+      <div class="site-wrap">
+        <div class="section-head" sfReveal>
+          <p class="eyebrow">Built for every reader</p>
+          <h2 id="see-title" class="section-title">
+            For crews who <span class="ember-text">learn by seeing.</span>
+          </h2>
+          <p class="section-lede">{{ seeing.lede }}</p>
+          <ul class="ticks see-points">
+            @for (pt of seeing.points; track pt) {
+              <li>{{ pt }}</li>
+            }
+          </ul>
+        </div>
+        <ul class="reward-grid see-grid">
+          @for (s of seeing.screens; track s.title; let i = $index) {
+            <li class="reward-card" [sfReveal]="(i % 2) * 120">
+              <div class="screen">
+                <sf-loop-video [src]="s.clip.src" [label]="s.clip.label" [ratio]="s.clip.ratio" />
+              </div>
+              <h3>{{ s.title }}</h3>
+              <p>{{ s.body }}</p>
+            </li>
+          }
+        </ul>
+      </div>
+    </section>
+
     <!-- New: Forge Manufacturing -->
     <section class="band band--cream" id="manufacturing" aria-labelledby="mfg-title">
       <div class="site-wrap">
@@ -190,6 +300,60 @@ import { SeoService } from '../core/seo.service';
           <div class="center-ctas center-ctas--left">
             <a class="site-btn site-btn--ember" routerLink="/demo">See it on a demo</a>
             <a class="text-link" routerLink="/catalog">Browse the course catalog →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- New: Hazard Communication -->
+    <section class="band band--white" id="hazcom" aria-labelledby="hz-title">
+      <div class="site-wrap">
+        <div class="section-head" sfReveal>
+          <p class="eyebrow">New course · Hazard Communication</p>
+          <h2 id="hz-title" class="section-title">
+            Your right to know, <span class="ember-text">learned hands-on.</span>
+          </h2>
+          <p class="section-lede">{{ hazcom.lede }}</p>
+        </div>
+        <div class="feature-duo" sfReveal="80">
+          <figure class="feature-duo__main">
+            <div class="screen screen--dark">
+              <div class="screen__bar" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <sf-loop-video
+                [src]="hazcom.slides.src"
+                [label]="hazcom.slides.label"
+                [ratio]="hazcom.slides.ratio"
+              />
+            </div>
+            <figcaption>Narrated slides with captions and the standard behind them.</figcaption>
+          </figure>
+          <figure class="feature-duo__side">
+            <div class="screen">
+              <sf-loop-video
+                [src]="hazcom.sort.src"
+                [label]="hazcom.sort.label"
+                [ratio]="hazcom.sort.ratio"
+              />
+            </div>
+            <figcaption>Drag each pictogram to the harm it warns about.</figcaption>
+          </figure>
+        </div>
+        <div class="feature-points" sfReveal="120">
+          <ul class="ticks">
+            @for (pt of hazcom.points; track pt) {
+              <li>{{ pt }}</li>
+            }
+          </ul>
+          <div class="center-ctas center-ctas--left">
+            <a
+              class="site-btn site-btn--ember"
+              routerLink="/demo"
+              [queryParams]="{ course: 'hazcom' }"
+              >See it on a demo</a
+            >
+            <a class="text-link" routerLink="/" fragment="library">See the whole library →</a>
           </div>
         </div>
       </div>
@@ -793,6 +957,12 @@ export class LandingComponent {
   protected readonly securityPoints = SECURITY_POINTS;
   protected readonly mfg = MANUFACTURING;
   protected readonly fire = FIRE_TRAINER;
+  protected readonly libraryIntro = LIBRARY_INTRO;
+  protected readonly coursesNow = CATALOG_COURSES.filter((c) => c.status === 'available');
+  protected readonly coursesSoon = CATALOG_COURSES.filter((c) => c.status === 'coming-soon');
+  protected readonly statusLabel = STATUS_LABEL;
+  protected readonly seeing = LEARN_BY_SEEING;
+  protected readonly hazcom = HAZCOM_SPOTLIGHT;
   protected readonly rewards = REWARDS;
   protected readonly caseDownloads = CASE_DOWNLOADS;
   protected readonly lmsSummary = LMS_SUMMARY;
@@ -860,7 +1030,8 @@ export class LandingComponent {
                 'Safety managers, EHS teams and training managers at warehouses, manufacturing plants, forklift fleets and construction companies',
             },
             featureList: [
-              'Safety course library: Forge Manufacturing (14 OSHA-aligned lessons), forklift and fire extinguisher training',
+              'Safety course library: Forge Manufacturing (14 OSHA-aligned lessons), forklift, Hazard Communication, Hospitality Safety and fire extinguisher training',
+              'Photo-first activities, picture questions and a Listen (read-aloud) button for learners who struggle to read',
               '3D forklift simulator and fire extinguisher trainer in the browser',
               'Course builder with narrated slides, video, quizzes and drag-and-drop activities',
               'SCORM and cmi5 import; xAPI statements to your own LRS',
@@ -894,6 +1065,31 @@ export class LandingComponent {
             image: abs('assets/site/features/mfg-slides.webp'),
           },
           {
+            '@type': 'Course',
+            '@id': `${o}/#course-hazcom`,
+            name: 'Hazard Communication: Your Right to Know',
+            description:
+              'Ten lessons on labels, pictograms, safety data sheets, exposure, PPE, storage and spills, with 3D storeroom, glove and eyewash games and a supervisor floor check. Covers the training topics in 29 CFR 1910.1200(h); a California add-on covers the topics in 8 CCR 5194.',
+            provider: { '@id': `${o}/#organization` },
+            inLanguage: 'en-US',
+            teaches: [
+              'Hazard communication (29 CFR 1910.1200)',
+              'GHS labels and pictograms',
+              'Safety data sheets',
+            ],
+            image: abs('assets/site/learn/hz-slides.webp'),
+          },
+          {
+            '@type': 'Course',
+            '@id': `${o}/#course-hospitality`,
+            name: 'Hospitality Safety: Front to Back of House',
+            description:
+              'Safety training for hotels, casinos, restaurants and venues: slips and trips, cleaning chemicals, needles and blood, alarms and exits, heat, threats and lifting, with housekeeping, kitchen and Nevada add-ons.',
+            provider: { '@id': `${o}/#organization` },
+            inLanguage: 'en-US',
+            image: abs('assets/site/courses/hospitality.webp'),
+          },
+          {
             '@type': 'FAQPage',
             '@id': `${o}/#faq`,
             mainEntity: LMS_FAQ.map((f) => ({
@@ -919,7 +1115,7 @@ export class LandingComponent {
             description: v.description,
             thumbnailUrl: abs(`${v.path}.webp`),
             contentUrl: abs(`${v.path}.mp4`),
-            uploadDate: '2026-12-12',
+            uploadDate: v.uploadDate ?? '2026-12-12',
             duration: v.duration,
             publisher: { '@id': `${o}/#organization` },
           })),

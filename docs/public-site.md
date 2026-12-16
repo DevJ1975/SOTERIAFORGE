@@ -30,6 +30,19 @@ The tour video is the Soteria Forge explainer (v2, 3:45) re-encoded for the web:
 track. To replace it, encode the new master the same way:
 `ffmpeg -i master.mp4 -vf scale=-2:720 -c:v libx264 -preset slow -crf 27 -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart soteria-forge-explainer.mp4`.
 
+### Course library and screen loops (2026-12-16)
+
+- The course list for the homepage `#library` section, `/catalog` and the demo form's
+  `?course=` prefill is `src/app/core/catalog-data.ts`. A course is "Available now" only
+  once it is merged to `main`; anything on a draft PR is "Coming soon", with no dates.
+  When a coming course merges, flip its `status` and that's the whole change.
+- Card trailers in `assets/site/courses/` are the learner-folder trailers from
+  `backend/data/library/folders/media/`, re-encoded at 560 px (webm + mp4 + webp poster).
+- Screen recordings in `assets/site/learn/` (`#learn-by-seeing`, `#hazcom`, library intro)
+  come from a local build; see `apps/storefront/scripts/screen-loops/README.md`.
+- Wording: "Covers the training topics in ...", never "meets" or "compliant"; no
+  OSHA 10/30 card. `catalog.component.spec.ts` checks both.
+
 ## Otis
 
 Otis only ever speaks in the Otis voice, "Otis (SoteriaOS)" on ElevenLabs

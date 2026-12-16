@@ -64,7 +64,7 @@ describe('ContactComponent', () => {
       company: 'Builders Inc',
       marketingOptIn: false,
       website: '',
-      interest: 'Powered Industrial Truck Safety',
+      interest: 'Forklift Operator',
     });
     req.flush({ received: true }, { status: 201, statusText: 'Created' });
     await flush();

@@ -38,7 +38,7 @@ export const LMS_COMPARE: readonly LmsCompareRow[] = [
     need: 'Safety courses',
     generic: 'Bring your own content or buy a separate library.',
     forge:
-      'Library included: Forge Manufacturing (14 lessons), forklift and fire extinguisher training, plus your own courses.',
+      'Library included: Forge Manufacturing (14 lessons), forklift, Hazard Communication, Hospitality Safety and fire extinguisher training, plus your own courses.',
   },
   {
     need: 'Hands-on practice',
@@ -97,7 +97,15 @@ export const LMS_FAQ: readonly LmsFaq[] = [
   },
   {
     q: 'Which OSHA topics does Soteria Forge cover?',
-    a: 'Forge Manufacturing has 14 lessons: OSHA rights, walking and working surfaces, exits and fire prevention, electrical, PPE, hazard communication, lockout/tagout, machine guarding, powered industrial trucks, materials handling, ergonomics, hazardous materials and combustible dust, confined spaces and safety programs. Each lesson is tagged to its 29 CFR 1910 section. There is also forklift training (1910.178) and a fire extinguisher trainer (1910.157).',
+    a: 'Forge Manufacturing has 14 lessons: OSHA rights, walking and working surfaces, exits and fire prevention, electrical, PPE, hazard communication, lockout/tagout, machine guarding, powered industrial trucks, materials handling, ergonomics, hazardous materials and combustible dust, confined spaces and safety programs. Each lesson is tagged to its 29 CFR 1910 section. There is also forklift training (1910.178), a fire extinguisher trainer (1910.157), a full Hazard Communication course (1910.1200) and Hospitality Safety for hotels, casinos and restaurants.',
+  },
+  {
+    q: 'Which safety courses are in the library?',
+    a: 'Available now: Forge Manufacturing, Forklift Operator, Hazard Communication: Your Right to Know (with a California add-on) and Hospitality Safety: Front to Back of House (with housekeeping, kitchen and Nevada add-ons). Coming soon: Heat Illness Prevention (with Nevada and California add-ons), Workplace Violence Prevention for California, Warehouse Safety: Dock to Rack and Construction Safety: Focus Four with 3D Site Walk simulators.',
+  },
+  {
+    q: 'Does Soteria Forge work for workers who struggle to read?',
+    a: 'Yes, that is how it is designed. Activities lead with photos that learners drag and sort, final checks use picture questions, and every activity and question has a Listen button that reads it aloud in English or Spanish. Story lessons show a photo for every moment, so learners can follow without reading long text.',
   },
   {
     q: 'Does Soteria Forge issue OSHA 10 or OSHA 30 cards?',
@@ -138,7 +146,7 @@ export const LMS_FAQ: readonly LmsFaq[] = [
 ];
 
 /** Date the home page copy last changed (WebPage.dateModified, sitemap lastmod). */
-export const SEO_UPDATED = '2026-12-12';
+export const SEO_UPDATED = '2026-12-16';
 
 /**
  * Real product screens, listed as SoftwareApplication.screenshot and in the image
@@ -216,6 +224,8 @@ export const SCREEN_LOOPS: readonly {
   name: string;
   description: string;
   duration: string;
+  /** When the clip was recorded; defaults to 2026-12-12, when the first loops went up. */
+  uploadDate?: string;
 }[] = [
   {
     path: 'assets/site/features/mfg-slides',
@@ -250,5 +260,61 @@ export const SCREEN_LOOPS: readonly {
     description:
       'A certificate with its QR code, the public certificate check showing Valid, and the learner’s mission badges.',
     duration: 'PT9S',
+  },
+  {
+    path: 'assets/site/learn/folders',
+    name: 'Soteria Forge course folders with trailers (screen recording)',
+    description:
+      'The learner Courses page: Forklift, Forge Manufacturing, Hazard Communication and Hospitality folders, each with its trailer.',
+    duration: 'PT9S',
+    uploadDate: '2026-12-16',
+  },
+  {
+    path: 'assets/site/learn/hz-slides',
+    name: 'Hazard Communication lesson: the six parts of a label (screen recording)',
+    description:
+      'Narrated slides with captions on the six parts of a shipping label, tied to 29 CFR 1910.1200(f)(1).',
+    duration: 'PT15S',
+    uploadDate: '2026-12-16',
+  },
+  {
+    path: 'assets/site/learn/hz-sort',
+    name: 'Hazard Communication pictogram sort (screen recording)',
+    description:
+      'A learner drags nine GHS pictograms into the kind of harm each warns about, then checks the answers.',
+    duration: 'PT20S',
+    uploadDate: '2026-12-16',
+  },
+  {
+    path: 'assets/site/learn/hz-shift',
+    name: 'Hazard Communication story lesson: Marco’s shift (screen recording)',
+    description:
+      'A photo story where the learner makes the calls Marco didn’t: read the label first, then wear splash goggles and a face shield.',
+    duration: 'PT12S',
+    uploadDate: '2026-12-16',
+  },
+  {
+    path: 'assets/site/learn/hosp-sort',
+    name: 'Hospitality Safety photo drag-and-drop: Never Mix (screen recording)',
+    description:
+      'A learner drags photos of cleaning products into safe after bleach and never with bleach.',
+    duration: 'PT13S',
+    uploadDate: '2026-12-16',
+  },
+  {
+    path: 'assets/site/learn/hosp-quiz',
+    name: 'Hospitality Safety picture questions with Listen (screen recording)',
+    description:
+      'Final check questions with photos and a Listen button that reads each question aloud.',
+    duration: 'PT11S',
+    uploadDate: '2026-12-16',
+  },
+  {
+    path: 'assets/site/learn/hosp-floor',
+    name: 'Hospitality Safety Floor Patrol photo hazard hunt (screen recording)',
+    description:
+      'A learner taps numbered spots in a hotel corridor and marks each one OK or a defect.',
+    duration: 'PT15S',
+    uploadDate: '2026-12-16',
   },
 ];

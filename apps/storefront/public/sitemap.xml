@@ -5,7 +5,7 @@
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://www.soteriaforge.online/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <video:video>
@@ -86,6 +86,55 @@
     <image:image>
       <image:loc>https://www.soteriaforge.online/assets/site/features/credentials.webp</image:loc>
     </image:image>
+    <video:video>
+      <video:thumbnail_loc>https://www.soteriaforge.online/assets/site/learn/folders.webp</video:thumbnail_loc>
+      <video:title>Soteria Forge course folders with trailers (screen recording)</video:title>
+      <video:description>The learner Courses page: Forklift, Forge Manufacturing, Hazard Communication and Hospitality folders, each with its trailer.</video:description>
+      <video:content_loc>https://www.soteriaforge.online/assets/site/learn/folders.mp4</video:content_loc>
+      <video:duration>9</video:duration>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.soteriaforge.online/assets/site/learn/hz-slides.webp</video:thumbnail_loc>
+      <video:title>Hazard Communication lesson: the six parts of a label (screen recording)</video:title>
+      <video:description>Narrated slides with captions on the six parts of a shipping label, tied to 29 CFR 1910.1200(f)(1).</video:description>
+      <video:content_loc>https://www.soteriaforge.online/assets/site/learn/hz-slides.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.soteriaforge.online/assets/site/learn/hz-sort.webp</video:thumbnail_loc>
+      <video:title>Hazard Communication pictogram sort (screen recording)</video:title>
+      <video:description>A learner drags nine GHS pictograms into the kind of harm each warns about, then checks the answers.</video:description>
+      <video:content_loc>https://www.soteriaforge.online/assets/site/learn/hz-sort.mp4</video:content_loc>
+      <video:duration>20</video:duration>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.soteriaforge.online/assets/site/learn/hz-shift.webp</video:thumbnail_loc>
+      <video:title>Hazard Communication story lesson: Marco’s shift (screen recording)</video:title>
+      <video:description>A photo story where the learner makes the calls Marco didn’t: read the label first, then wear splash goggles and a face shield.</video:description>
+      <video:content_loc>https://www.soteriaforge.online/assets/site/learn/hz-shift.mp4</video:content_loc>
+      <video:duration>12</video:duration>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.soteriaforge.online/assets/site/learn/hosp-sort.webp</video:thumbnail_loc>
+      <video:title>Hospitality Safety photo drag-and-drop: Never Mix (screen recording)</video:title>
+      <video:description>A learner drags photos of cleaning products into safe after bleach and never with bleach.</video:description>
+      <video:content_loc>https://www.soteriaforge.online/assets/site/learn/hosp-sort.mp4</video:content_loc>
+      <video:duration>13</video:duration>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.soteriaforge.online/assets/site/learn/hosp-quiz.webp</video:thumbnail_loc>
+      <video:title>Hospitality Safety picture questions with Listen (screen recording)</video:title>
+      <video:description>Final check questions with photos and a Listen button that reads each question aloud.</video:description>
+      <video:content_loc>https://www.soteriaforge.online/assets/site/learn/hosp-quiz.mp4</video:content_loc>
+      <video:duration>11</video:duration>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.soteriaforge.online/assets/site/learn/hosp-floor.webp</video:thumbnail_loc>
+      <video:title>Hospitality Safety Floor Patrol photo hazard hunt (screen recording)</video:title>
+      <video:description>A learner taps numbered spots in a hotel corridor and marks each one OK or a defect.</video:description>
+      <video:content_loc>https://www.soteriaforge.online/assets/site/learn/hosp-floor.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+    </video:video>
   </url>
   <url>
     <loc>https://www.soteriaforge.online/demo</loc>
@@ -95,7 +144,7 @@
   </url>
   <url>
     <loc>https://www.soteriaforge.online/catalog</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

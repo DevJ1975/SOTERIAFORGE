@@ -18,7 +18,7 @@ Soteria Forge is made in Las Vegas, Nevada by Trainovation Technologies, LLC (Tr
 
 ## What is included
 
-- Safety courses: Library included: Forge Manufacturing (14 lessons), forklift and fire extinguisher training, plus your own courses.
+- Safety courses: Library included: Forge Manufacturing (14 lessons), forklift, Hazard Communication, Hospitality Safety and fire extinguisher training, plus your own courses.
 - Hands-on practice: 3D forklift and fire extinguisher simulators, plus sorting, matching and find-the-hazard activities.
 - Classroom training: Forge Immersive puts the scene on the training-room TV while the crew plays on their phones. Zoom live classes are built in.
 - Who takes what: A training matrix by position: the right courses enroll themselves, with 7-day, 1-day and overdue reminders.
@@ -43,7 +43,15 @@ A general-purpose LMS stores and tracks courses you bring. Soteria Forge also in
 
 ### Which OSHA topics does Soteria Forge cover?
 
-Forge Manufacturing has 14 lessons: OSHA rights, walking and working surfaces, exits and fire prevention, electrical, PPE, hazard communication, lockout/tagout, machine guarding, powered industrial trucks, materials handling, ergonomics, hazardous materials and combustible dust, confined spaces and safety programs. Each lesson is tagged to its 29 CFR 1910 section. There is also forklift training (1910.178) and a fire extinguisher trainer (1910.157).
+Forge Manufacturing has 14 lessons: OSHA rights, walking and working surfaces, exits and fire prevention, electrical, PPE, hazard communication, lockout/tagout, machine guarding, powered industrial trucks, materials handling, ergonomics, hazardous materials and combustible dust, confined spaces and safety programs. Each lesson is tagged to its 29 CFR 1910 section. There is also forklift training (1910.178), a fire extinguisher trainer (1910.157), a full Hazard Communication course (1910.1200) and Hospitality Safety for hotels, casinos and restaurants.
+
+### Which safety courses are in the library?
+
+Available now: Forge Manufacturing, Forklift Operator, Hazard Communication: Your Right to Know (with a California add-on) and Hospitality Safety: Front to Back of House (with housekeeping, kitchen and Nevada add-ons). Coming soon: Heat Illness Prevention (with Nevada and California add-ons), Workplace Violence Prevention for California, Warehouse Safety: Dock to Rack and Construction Safety: Focus Four with 3D Site Walk simulators.
+
+### Does Soteria Forge work for workers who struggle to read?
+
+Yes, that is how it is designed. Activities lead with photos that learners drag and sort, final checks use picture questions, and every activity and question has a Listen button that reads it aloud in English or Spanish. Story lessons show a photo for every moment, so learners can follow without reading long text.
 
 ### Does Soteria Forge issue OSHA 10 or OSHA 30 cards?
 

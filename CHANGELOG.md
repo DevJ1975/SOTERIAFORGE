@@ -29,6 +29,14 @@ written after the fact from the git history.
 
 ### Added
 
+- Public website: a course library section with every course and its trailer (Forge
+  Manufacturing, Forklift, Hazard Communication and Hospitality as available now; Heat
+  Illness, California Workplace Violence, Warehouse and Construction as coming soon), a
+  "For crews who learn by seeing" section on photo drag-and-drop, picture questions and
+  the Listen button, and a Hazard Communication spotlight, all with real screen recordings
+  of the learner app. The /catalog page now lists the same courses, the header's
+  "Manufacturing" link became "Courses", and the FAQ, sitemap and llms.txt name the new
+  courses. Scripts to re-record the clips are in apps/storefront/scripts/screen-loops. (#PR)
 - Hospitality Safety courses for hotels, casinos, restaurants and venues (draft for review):
   "Front to Back of House" for everyone, short Housekeeping and Laundry and Kitchen and
   Stewarding tracks, and a Nevada add-on, in a new "Hospitality Safety" learner folder with
