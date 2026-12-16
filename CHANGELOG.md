@@ -38,7 +38,7 @@ written after the fact from the git history.
   boxes. Works in the learner web app and the iPhone/iPad app; the admin quiz editor
   uploads pictures, descriptions and clips; the MCP quiz tools and content packs take them
   too. Pictures must be uploaded files or https links and need a description
-  (`docs/picture-quizzes-and-read-aloud.md`). (#PR)
+  (`docs/picture-quizzes-and-read-aloud.md`). (#154)
 - Drag-and-drop games and quizzes feel premium: cards you can drag with a finger on phones (lift, tilt, edge scroll), glowing drop boxes, landing sparks, a card-by-card reveal with a climbing chime, a score ring with three.js confetti, and eight new sounds through a Web Audio mixer. Reduced motion turns the movement off (#153)
 
 - 2027 rule updates, light pass: Forge Manufacturing Lesson 7 (Lockout/Tagout) has a new
