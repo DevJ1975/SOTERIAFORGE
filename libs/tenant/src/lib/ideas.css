@@ -1,0 +1,626 @@
+/*
+ * Ideas board pages (board, post, one idea, admin list). One stylesheet because the
+ * four pages share cards, the vote button and form fields.
+ *
+ * Phone rules (iPhone Duo folded is 466 pt wide): one column of cards, filters wrap,
+ * every tap target is at least 44 px, form text is 16 px so iOS doesn't zoom in.
+ */
+
+.ideas,
+.inew,
+.idetail {
+  max-width: 48rem;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+}
+.ideas__bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+.ideas h1,
+.inew h1 {
+  margin: 0;
+}
+.ideas__lede {
+  color: var(--sf-ink-2, #555);
+}
+.ideas__lede a,
+.ideas__guide,
+.ideas__back {
+  display: inline-block;
+  min-height: 44px;
+  line-height: 44px;
+  font-weight: 600;
+}
+.ideas__back {
+  color: var(--sf-ember-on-soft, #a3330f);
+  text-decoration: none;
+}
+.ideas__error {
+  color: var(--sf-danger, #b00020);
+}
+.ideas__empty {
+  padding: var(--sf-space-5, 1.25rem);
+  border: 1px dashed var(--sf-line, #e5e0d6);
+  border-radius: var(--sf-radius-md, 12px);
+}
+
+/* "Everyone's ideas / My ideas" switch. */
+.ideas__tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+}
+.ideas__tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1.5px solid var(--sf-line, #e5e0d6);
+  border-radius: 999px;
+  background: var(--sf-surface, #fff);
+  font: inherit;
+  cursor: pointer;
+}
+.ideas__tabs [aria-selected='true'] {
+  background: var(--sf-charcoal, #1f1f1f);
+  border-color: var(--sf-charcoal, #1f1f1f);
+  color: #fff;
+  font-weight: 600;
+}
+.ideas__badge,
+.ideas__count {
+  min-width: 1.4rem;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--sf-ember, #dc481b);
+  color: #fff;
+  font-size: var(--sf-text-xs, 0.75rem);
+  font-weight: 700;
+  text-align: center;
+}
+.ideas__count {
+  background: var(--sf-ink-2, #555);
+}
+
+.ideas__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: end;
+  margin: 1rem 0;
+}
+.ideas__filters label {
+  display: grid;
+  gap: 0.25rem;
+  flex: 1 1 9rem;
+  font-size: var(--sf-text-sm, 0.875rem);
+}
+.ideas__q {
+  flex: 2 1 14rem !important;
+}
+.ideas__filters select,
+.ideas__filters input {
+  min-height: 44px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 0.75rem;
+  border: 1.5px solid var(--sf-line, #e5e0d6);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 16px;
+  background: var(--sf-surface, #fff);
+}
+.ideas__filters .sf-btn {
+  min-height: 44px;
+}
+
+/* One idea in a list: vote button on the left, the rest is a link. */
+.ideas__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--sf-space-2, 0.5rem);
+}
+.icard {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: var(--sf-space-3, 0.75rem);
+  border: 1px solid var(--sf-line, #e5e0d6);
+  border-radius: var(--sf-radius-md, 12px);
+  background: var(--sf-surface, #fff);
+}
+.icard:hover,
+.icard:focus-within {
+  border-color: var(--sf-ember, #dc481b);
+}
+.icard--muted {
+  opacity: 0.75;
+}
+.icard__main {
+  display: grid;
+  gap: 0.25rem;
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+}
+.icard__top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+  align-items: center;
+}
+.icard__num {
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: var(--sf-text-sm, 0.875rem);
+  color: var(--sf-ink-2, #555);
+}
+.icard__cat,
+.icard__tenant {
+  font-size: var(--sf-text-xs, 0.75rem);
+  font-weight: 600;
+  color: var(--sf-ink-2, #555);
+}
+.icard__cat[data-category='safety'] {
+  color: var(--sf-danger, #b00020);
+}
+.icard__new {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--sf-ember, #dc481b);
+  color: #fff;
+  font-size: var(--sf-text-xs, 0.75rem);
+  font-weight: 600;
+}
+.icard__title {
+  font-weight: var(--sf-weight-semibold, 600);
+  overflow-wrap: anywhere;
+}
+.icard__safety {
+  display: block;
+  margin: 0.25rem 0;
+  padding: 0.35rem 0.6rem;
+  border-left: 3px solid var(--sf-danger, #b00020);
+  background: #fdecee;
+  color: #7a0016;
+  font-size: var(--sf-text-xs, 0.75rem);
+  font-weight: 600;
+}
+.icard__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  align-items: center;
+  font-size: var(--sf-text-xs, 0.75rem);
+  color: var(--sf-ink-2, #555);
+}
+.icard__flag {
+  font-weight: 600;
+  color: var(--sf-ink, #222);
+}
+
+/* The vote button: an up arrow over the count. Filled ember once you've voted. */
+.ivote {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-width: 48px;
+  min-height: 52px;
+  padding: 4px 6px;
+  border: 1.5px solid var(--sf-line, #e5e0d6);
+  border-radius: 10px;
+  background: var(--sf-surface, #fff);
+  color: var(--sf-ink, #222);
+  font: inherit;
+  line-height: 1.1;
+  cursor: pointer;
+}
+.ivote--on {
+  background: var(--sf-ember, #dc481b);
+  border-color: var(--sf-ember, #dc481b);
+  color: #fff;
+}
+.ivote:disabled {
+  cursor: default;
+}
+.ivote--static {
+  cursor: default;
+  background: var(--sf-cream, #f7f3ec);
+}
+.ivote__n {
+  font-weight: 700;
+}
+.ivote--big {
+  min-width: 60px;
+  min-height: 64px;
+  font-size: 1.1rem;
+}
+
+/* Post an idea. */
+.inew__form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.inew__cats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.inew__cats legend {
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+.inew__cat {
+  position: relative;
+  display: grid;
+  gap: 0.15rem;
+  min-height: 44px;
+  padding: 0.75rem 0.75rem 0.75rem 2.5rem;
+  border: 1.5px solid var(--sf-line, #e5e0d6);
+  border-radius: 12px;
+  background: var(--sf-surface, #fff);
+  cursor: pointer;
+}
+.inew__cat input {
+  position: absolute;
+  left: 0.85rem;
+  top: 0.95rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+  accent-color: var(--sf-ember, #dc481b);
+}
+.inew__cat--on {
+  border-color: var(--sf-ember, #dc481b);
+  background: var(--sf-ember-soft, #fde4da);
+}
+.inew__cat-name {
+  font-weight: 600;
+}
+.inew__cat-help {
+  font-size: var(--sf-text-sm, 0.875rem);
+  color: var(--sf-ink-2, #555);
+}
+.inew__field {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+}
+.inew__field input,
+.inew__field textarea,
+.inew__field select {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0.65rem 0.75rem;
+  border: 1.5px solid var(--sf-line, #e5e0d6);
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 400;
+  font-size: 16px;
+  background: var(--sf-surface, #fff);
+}
+.inew__optional {
+  font-weight: 400;
+  color: var(--sf-ink-2, #555);
+}
+.inew__anon {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 0.75rem;
+  border-radius: 12px;
+  background: var(--sf-cream, #f7f3ec);
+  cursor: pointer;
+}
+.inew__anon input {
+  flex: 0 0 auto;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.15rem;
+  accent-color: var(--sf-ember, #dc481b);
+}
+.inew__anon-help {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: var(--sf-text-sm, 0.875rem);
+  color: var(--sf-ink-2, #555);
+}
+.inew__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+.inew__actions .sf-btn {
+  min-height: 44px;
+}
+
+/* The urgent-hazard callout (wording in ideas-safety.ts). */
+.isafety {
+  padding: 0.9rem 1rem;
+  border: 2px solid var(--sf-danger, #b00020);
+  border-radius: 12px;
+  background: #fdecee;
+  color: #4a000d;
+}
+.isafety__title {
+  margin: 0 0 0.5rem;
+  font-weight: 700;
+}
+.isafety ul {
+  margin: 0 0 0.5rem;
+  padding-left: 1.2rem;
+}
+.isafety li + li {
+  margin-top: 0.3rem;
+}
+.isafety__footer {
+  margin: 0;
+  font-size: var(--sf-text-sm, 0.875rem);
+}
+
+/* One idea. */
+.idetail__head {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+.idetail__num {
+  margin: 0;
+  font-size: var(--sf-text-sm, 0.875rem);
+  color: var(--sf-ink-2, #555);
+}
+.idetail h1 {
+  margin: 0.25rem 0 0.5rem;
+  font-size: clamp(1.25rem, 4vw, 1.75rem);
+  overflow-wrap: anywhere;
+}
+.idetail__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  margin: 0;
+  font-size: var(--sf-text-sm, 0.875rem);
+  color: var(--sf-ink-2, #555);
+}
+.idetail__help {
+  margin: 0.75rem 0;
+  color: var(--sf-ink-2, #555);
+}
+.idetail__body {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.idetail__notice {
+  padding: 0.75rem;
+  border-radius: 12px;
+  background: var(--sf-cream, #f7f3ec);
+}
+.idetail__own {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  align-items: center;
+}
+.idetail__own .sf-btn {
+  min-height: 44px;
+}
+.idetail__own-help,
+.idetail__merged {
+  font-size: var(--sf-text-sm, 0.875rem);
+  color: var(--sf-ink-2, #555);
+}
+.idetail__response {
+  margin: 1rem 0;
+  padding: 0.9rem 1rem;
+  border-left: 4px solid var(--sf-ember, #dc481b);
+  border-radius: 0 12px 12px 0;
+  background: var(--sf-ember-soft, #fde4da);
+}
+.idetail__response p {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.idetail__response .idetail__response-who {
+  margin-bottom: 0.35rem;
+  font-size: var(--sf-text-xs, 0.75rem);
+  font-weight: 600;
+}
+.idetail__h2 {
+  margin-top: 1.5rem;
+  font-size: 1.1rem;
+}
+.idetail__nocomments {
+  color: var(--sf-ink-2, #555);
+}
+.idetail__comment {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.idetail__comment label[for] {
+  font-weight: 600;
+}
+.idetail__comment textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.75rem;
+  border: 1.5px solid var(--sf-line, #e5e0d6);
+  border-radius: 12px;
+  font: inherit;
+  font-size: 16px;
+  background: var(--sf-surface, #fff);
+}
+.idetail__anon {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  min-height: 44px;
+}
+.idetail__anon input {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--sf-ember, #dc481b);
+}
+
+/* Admin panel on an idea. */
+.imod {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+  padding: 1rem;
+  border: 1.5px dashed var(--sf-ink-2, #555);
+  border-radius: 14px;
+  background: var(--sf-surface, #fff);
+}
+.imod h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.imod__hint {
+  margin: 0;
+  font-size: var(--sf-text-sm, 0.875rem);
+  color: var(--sf-ink-2, #555);
+}
+.imod__more {
+  display: grid;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--sf-line, #e5e0d6);
+}
+.imod__more summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  cursor: pointer;
+}
+.imod__more[open] > * + * {
+  margin-top: 0.5rem;
+}
+.imod__more .sf-btn {
+  min-height: 44px;
+}
+
+/* Comments. Official (admin) answers sit on the right in ember, like support replies. */
+.icomments {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+.icomment {
+  max-width: 85%;
+  padding: 0.75rem 1rem;
+  border-radius: 14px;
+  background: var(--sf-surface, #fff);
+  border: 1px solid var(--sf-line, #e5e0d6);
+}
+.icomment--staff {
+  justify-self: end;
+  background: var(--sf-ember-soft, #fde4da);
+  border-color: transparent;
+}
+.icomment--event {
+  justify-self: center;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.icomment--hidden {
+  opacity: 0.55;
+  border-style: dashed;
+}
+.icomment__who {
+  margin: 0 0 0.25rem;
+  font-size: var(--sf-text-xs, 0.75rem);
+  color: var(--sf-ink-2, #555);
+}
+.icomment__tag {
+  margin-left: 0.25rem;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--sf-ember, #dc481b);
+  color: #fff;
+  font-weight: 600;
+}
+.icomment__body {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.icomment__status {
+  margin: 0.25rem 0 0;
+  font-size: var(--sf-text-xs, 0.75rem);
+  font-style: italic;
+  color: var(--sf-ink-2, #555);
+}
+.icomment__hide {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sf-ink-2, #555);
+  font: inherit;
+  font-size: var(--sf-text-xs, 0.75rem);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.ideas__filtertoggle {
+  display: none;
+}
+
+/* Folded iPhone Duo and other narrow phones. */
+@media (max-width: 30rem) {
+  .ideas__filtertoggle {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin: 0.25rem 0;
+    padding: 0 1rem;
+    border: 1.5px solid var(--sf-line, #e5e0d6);
+    border-radius: 10px;
+    background: var(--sf-surface, #fff);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .ideas__filters--closed {
+    display: none;
+  }
+  .icomment {
+    max-width: 95%;
+  }
+  .inew__actions .sf-btn,
+  .ideas__bar .sf-btn {
+    flex: 1 1 100%;
+    text-align: center;
+  }
+  .ideas__filters label {
+    flex: 1 1 40%;
+  }
+  .ivote--big {
+    min-width: 52px;
+  }
+}

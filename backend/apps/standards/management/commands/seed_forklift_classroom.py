@@ -55,6 +55,8 @@ from apps.standards.slides.forklift import (
 from apps.tenants import rls
 from apps.tenants.models import Tenant
 
+from .seed_forklift_demo import refile
+
 LESSON_TITLE = "Classroom slides"
 QUIZ_MODULE = "Knowledge quiz"
 OPTION_IDS = "abcdefgh"
@@ -242,6 +244,7 @@ class Command(BaseCommand):
             f"({len(created)} new packages), quiz {total} questions, pass "
             f"{passing}/{total} ({course.status})"
         )
+        refile(self, tenant_obj)
 
     def _author(self, tenant: Tenant, email: str | None) -> Member:
         staff = Member.objects.filter(tenant=tenant, status=Member.Status.ACTIVE)

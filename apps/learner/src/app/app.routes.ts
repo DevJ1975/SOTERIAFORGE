@@ -65,6 +65,13 @@ export const appRoutes: Routes = [
     loadComponent: () => import('./pages/courses.component').then((m) => m.CoursesComponent),
   },
   {
+    path: 'courses/folders/:slug',
+    canActivate: [authGuard, tenantGuard],
+    data: { crumbs: [{ label: 'Courses', link: '/courses' }, { label: 'Training program' }] },
+    loadComponent: () =>
+      import('./pages/folders/course-folder.component').then((m) => m.CourseFolderComponent),
+  },
+  {
     path: 'courses/:id',
     canActivate: [authGuard, tenantGuard],
     data: { crumbs: [{ label: 'Courses', link: '/courses' }, { label: 'Course' }] },
@@ -147,6 +154,40 @@ export const appRoutes: Routes = [
     data: { crumbs: [{ label: 'Support', link: '/support' }, { label: 'Ticket' }] },
     loadComponent: () =>
       import('./pages/support/support-lib.pages').then((m) => m.SupportThreadComponent),
+  },
+  {
+    // The Ideas board (apps/suggestions): everyone's ideas at the company, post one,
+    // the how-to guide, and one idea. `id` binds to the detail page's input.
+    path: 'ideas',
+    canActivate: [authGuard, tenantGuard],
+    data: { crumbs: crumb('Ideas') },
+    loadComponent: () => import('./pages/ideas/ideas.pages').then((m) => m.IdeasBoardComponent),
+  },
+  {
+    path: 'ideas/new',
+    canActivate: [authGuard, tenantGuard],
+    data: { crumbs: [{ label: 'Ideas', link: '/ideas' }, { label: 'Post an idea' }] },
+    loadComponent: () => import('./pages/ideas/ideas.pages').then((m) => m.IdeaNewComponent),
+  },
+  {
+    path: 'ideas/guide',
+    canActivate: [authGuard, tenantGuard],
+    data: {
+      crumbs: [{ label: 'Ideas', link: '/ideas' }, { label: 'How it works' }],
+      topic: 'ideas',
+      audience: 'learner',
+      backLink: '/ideas',
+      backLabel: 'Ideas',
+      assetBase: 'assets/ideas-guide',
+    },
+    loadComponent: () =>
+      import('./pages/support/support-lib.pages').then((m) => m.SupportGuideComponent),
+  },
+  {
+    path: 'ideas/:id',
+    canActivate: [authGuard, tenantGuard],
+    data: { crumbs: [{ label: 'Ideas', link: '/ideas' }, { label: 'Idea' }] },
+    loadComponent: () => import('./pages/ideas/ideas.pages').then((m) => m.IdeaDetailComponent),
   },
   {
     path: 'analytics',

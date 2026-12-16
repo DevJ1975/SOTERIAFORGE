@@ -3034,6 +3034,35 @@
                 }
             }
         },
+        "/api/course-folders": {
+            "get": {
+                "operationId": "course_folders_list",
+                "description": "Any active member of the tenant: the folders on their Courses page.",
+                "tags": [
+                    "course-folders"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/CourseFolder"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/courses": {
             "get": {
                 "operationId": "courses_list",
@@ -8982,6 +9011,495 @@
                 }
             }
         },
+        "/api/suggestions": {
+            "get": {
+                "operationId": "suggestions_list",
+                "description": "GET: the company's board. POST: a new idea.\n\n`?mine=1` lists the caller's own ideas instead (including hidden and merged ones,\nso they can see what happened to them).",
+                "tags": [
+                    "suggestions"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "post": {
+                "operationId": "suggestions_create",
+                "description": "GET: the company's board. POST: a new idea.\n\n`?mine=1` lists the caller's own ideas instead (including hidden and merged ones,\nso they can see what happened to them).",
+                "tags": [
+                    "suggestions"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/IdeaCreateRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/IdeaCreateRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/IdeaCreateRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/suggestions/{id}": {
+            "get": {
+                "operationId": "suggestions_retrieve",
+                "description": "One idea with its comments (GET), the author's edit (PATCH) or withdrawal (DELETE).",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "suggestions"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "patch": {
+                "operationId": "suggestions_update",
+                "description": "One idea with its comments (GET), the author's edit (PATCH) or withdrawal (DELETE).",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "suggestions"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedIdeaEditRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedIdeaEditRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedIdeaEditRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "suggestions_destroy",
+                "description": "One idea with its comments (GET), the author's edit (PATCH) or withdrawal (DELETE).",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "suggestions"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/suggestions/{id}/comments": {
+            "post": {
+                "operationId": "suggestions_comment",
+                "description": "Add a comment. Moderators' comments are marked as official answers.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "suggestions"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/IdeaCommentRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/IdeaCommentRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/IdeaCommentRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/suggestions/{id}/comments/{comment_id}/hide": {
+            "post": {
+                "operationId": "suggestions_comment_hide",
+                "description": "Moderators hide (or un-hide) a comment that doesn't belong on the board.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "comment_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "suggestions"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/suggestions/{id}/moderate": {
+            "post": {
+                "operationId": "suggestions_moderate",
+                "description": "Moderators: set the status, write the public response, hide, or merge.\n\nEvery change is in one request so the admin page can send \"Planned + here's why\"\nas one action, and the author gets one email instead of two.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "suggestions"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/IdeaModerateRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/IdeaModerateRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/IdeaModerateRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/suggestions/{id}/vote": {
+            "post": {
+                "operationId": "suggestions_vote",
+                "description": "Vote for an idea (`{\"vote\": true}`) or take the vote back (`false`). Idempotent.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "suggestions"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/IdeaVoteRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/IdeaVoteRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/IdeaVoteRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/suggestions/manage": {
+            "get": {
+                "operationId": "suggestions_manage",
+                "description": "The moderators' list: every idea including hidden and merged ones, with counts.\n\nTenant admins see their own company. A superadmin sees every company's ideas, or\none company's with `?tenant=`; the console always sends a tenant header, so that\nheader does not scope this list (same rule as the support inbox).",
+                "tags": [
+                    "suggestions"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/suggestions/options": {
+            "get": {
+                "operationId": "suggestions_options",
+                "description": "Categories and statuses with their labels, and whether the caller moderates.",
+                "tags": [
+                    "suggestions"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/support/inbox": {
             "get": {
                 "operationId": "support_inbox_retrieve",
@@ -13604,6 +14122,75 @@
                     "version"
                 ]
             },
+            "CourseFolder": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "slug": {
+                        "type": "string"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "summary": {
+                        "type": "string"
+                    },
+                    "intro": {
+                        "type": "string"
+                    },
+                    "trailerRef": {
+                        "type": "string"
+                    },
+                    "trailerKind": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "posterRef": {
+                        "type": "string"
+                    },
+                    "courses": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/CourseFolderEntry"
+                        }
+                    }
+                },
+                "required": [
+                    "courses",
+                    "id",
+                    "intro",
+                    "posterRef",
+                    "slug",
+                    "summary",
+                    "title",
+                    "trailerKind",
+                    "trailerRef"
+                ]
+            },
+            "CourseFolderEntry": {
+                "type": "object",
+                "properties": {
+                    "courseId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "note": {
+                        "type": "string"
+                    },
+                    "minutes": {
+                        "type": "integer",
+                        "nullable": true
+                    }
+                },
+                "required": [
+                    "courseId",
+                    "minutes",
+                    "note"
+                ]
+            },
             "CourseOffline": {
                 "type": "object",
                 "properties": {
@@ -15167,6 +15754,114 @@
                 },
                 "required": [
                     "text"
+                ]
+            },
+            "IdeaCategoryEnum": {
+                "enum": [
+                    "safety",
+                    "training",
+                    "workplace",
+                    "app"
+                ],
+                "type": "string",
+                "description": "* `safety` - Safety at my site\n* `training` - Training or a course idea\n* `workplace` - Making work better\n* `app` - This app"
+            },
+            "IdeaCommentRequest": {
+                "type": "object",
+                "properties": {
+                    "body": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 2000
+                    },
+                    "anonymous": {
+                        "type": "boolean",
+                        "default": false
+                    }
+                },
+                "required": [
+                    "body"
+                ]
+            },
+            "IdeaCreateRequest": {
+                "type": "object",
+                "properties": {
+                    "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 150
+                    },
+                    "body": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 3000
+                    },
+                    "category": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/IdeaCategoryEnum"
+                            }
+                        ],
+                        "default": "workplace"
+                    },
+                    "location": {
+                        "type": "string",
+                        "default": "",
+                        "maxLength": 120
+                    },
+                    "anonymous": {
+                        "type": "boolean",
+                        "default": false
+                    }
+                },
+                "required": [
+                    "body",
+                    "title"
+                ]
+            },
+            "IdeaModerateRequest": {
+                "type": "object",
+                "properties": {
+                    "status": {
+                        "$ref": "#/components/schemas/IdeaModerateStatusEnum"
+                    },
+                    "response": {
+                        "type": "string",
+                        "maxLength": 3000
+                    },
+                    "hidden": {
+                        "type": "boolean"
+                    },
+                    "hiddenReason": {
+                        "type": "string",
+                        "maxLength": 300
+                    },
+                    "mergeInto": {
+                        "type": "integer",
+                        "minimum": 1
+                    }
+                }
+            },
+            "IdeaModerateStatusEnum": {
+                "enum": [
+                    "new",
+                    "under_review",
+                    "planned",
+                    "done",
+                    "not_now"
+                ],
+                "type": "string",
+                "description": "* `new` - New\n* `under_review` - Under review\n* `planned` - Planned\n* `done` - Done\n* `not_now` - Not now"
+            },
+            "IdeaVoteRequest": {
+                "type": "object",
+                "properties": {
+                    "vote": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "vote"
                 ]
             },
             "IdentifyByEnum": {
@@ -17675,6 +18370,28 @@
                     "riveAssetRef": {
                         "type": "string",
                         "maxLength": 1024
+                    }
+                }
+            },
+            "PatchedIdeaEditRequest": {
+                "type": "object",
+                "properties": {
+                    "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 150
+                    },
+                    "body": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 3000
+                    },
+                    "category": {
+                        "$ref": "#/components/schemas/IdeaCategoryEnum"
+                    },
+                    "location": {
+                        "type": "string",
+                        "maxLength": 120
                     }
                 }
             },

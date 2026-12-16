@@ -91,6 +91,12 @@ export class SuperadminDashboardComponent {
       link: '/support',
     },
     {
+      title: 'Ideas and app feedback',
+      description:
+        'Feedback about the app from every organization’s Ideas board, plus their other ideas.',
+      link: '/ideas',
+    },
+    {
       title: 'Error log',
       description: 'Server errors and app crashes from every organization, with tracebacks.',
       link: '/errors',

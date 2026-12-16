@@ -17,6 +17,7 @@ class XpSource(models.TextChoices):
     ENGAGE_HUNT = "engage_hunt", "Threat Hunt solved in a live class"
     SLIDE_QUESTION = "slide_question", "Slide question right first time"
     GAME_MILESTONE = "game_milestone", "Game score milestone reached"
+    SUGGESTION_DONE = "suggestion_done", "Idea on the Ideas board marked Done"
 
 
 class XpEvent(models.Model):

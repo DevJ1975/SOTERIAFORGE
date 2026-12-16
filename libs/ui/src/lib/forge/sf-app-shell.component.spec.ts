@@ -80,6 +80,7 @@ describe('SfAppShellComponent', () => {
       'Arcade',
       'Analytics',
       'History',
+      'Ideas',
       'Support',
     ]);
     // Icons inside labelled links are decorative.

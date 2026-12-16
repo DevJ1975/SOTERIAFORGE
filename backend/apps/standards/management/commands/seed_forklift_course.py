@@ -45,6 +45,8 @@ from apps.standards.models import Scenario
 from apps.tenants import rls
 from apps.tenants.models import Tenant
 
+from .seed_forklift_demo import refile
+
 # A copy of the simulator's export (ForkliftSim > Forge > Export course data, 2026-11-27),
 # so the server can load the courses without the simulator's files.
 DATA = Path(settings.BASE_DIR) / "data" / "forklift_course"
@@ -346,3 +348,4 @@ class Command(BaseCommand):
             f"Arcade: {len(cabinets)} forklift cabinets "
             f"({'ranked' if ranked else 'practice until a reviewer signs them off'})"
         )
+        refile(self, tenant_obj)

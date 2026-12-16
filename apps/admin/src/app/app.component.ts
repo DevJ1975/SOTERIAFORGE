@@ -28,6 +28,7 @@ export const ADMIN_SECTIONS: readonly SfSectionLink[] = [
   { label: 'Arcade', link: '/arcade' },
   { label: 'Knowledge', link: '/knowledge' },
   { label: 'Coach review', link: '/coach-review' },
+  { label: 'Ideas board', link: '/ideas' },
   { label: 'Analytics', link: '/analytics' },
   { label: 'Client report', link: '/client-report' },
   { label: 'SCORM', link: '/standards' },
