@@ -9,20 +9,35 @@ import {
   signal,
 } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
-import { BuilderApi, type Deck, LearningApi, type SlideAnswer } from '@assurance/lms-core';
+import {
+  BuilderApi,
+  type Deck,
+  LearningApi,
+  type PublishedDeck,
+  type SlideAnswer,
+} from '@assurance/lms-core';
 import { SlideDeckPlayerComponent, type SlideGrader } from '@assurance/player';
+import { ImmersiveLessonComponent } from './immersive/immersive-lesson.component';
 
 /**
  * A course builder lesson: plays the published slide deck, then offers to finish.
- * Questions on the slides are graded by the server, which pays their XP.
+ * Questions on the slides are graded by the server, which pays their XP. A Forge
+ * Immersive lesson (format 2) plays in the immersive player instead.
  */
 @Component({
   selector: 'assurance-slides-lesson',
   standalone: true,
-  imports: [SlideDeckPlayerComponent],
+  imports: [SlideDeckPlayerComponent, ImmersiveLessonComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    @if (deck(); as d) {
+    @if (immersive(); as p) {
+      <assurance-immersive-lesson
+        [lessonId]="lessonId()"
+        [published]="p"
+        finishLabel="I've finished the lesson"
+        (finished)="finished.emit()"
+      />
+    } @else if (deck(); as d) {
       <assurance-slide-deck-player
         [deck]="d"
         [pictures]="pictures()"
@@ -51,6 +66,8 @@ export class SlidesLessonComponent {
   private readonly learning = inject(LearningApi);
 
   protected readonly deck = signal<Deck | null>(null);
+  /** A Forge Immersive lesson (format 2), played by the immersive player. */
+  protected readonly immersive = signal<PublishedDeck | null>(null);
   protected readonly error = signal<string | null>(null);
   protected readonly pictures = signal<ReadonlyMap<string, string>>(new Map());
   protected readonly answers = signal<SlideAnswer[]>([]);
@@ -71,13 +88,20 @@ export class SlidesLessonComponent {
 
   private async load(lessonId: string): Promise<void> {
     this.deck.set(null);
+    this.immersive.set(null);
     this.error.set(null);
     this.answers.set([]);
     this.narration.set(new Map());
     this.clips.set(new Map());
     try {
+      const published = await this.builder.published(lessonId);
+      if (lessonId !== this.lessonId()) return;
+      if (published.deck.format === 2) {
+        this.immersive.set(published);
+        return;
+      }
       const [{ deck, narration, clips }, answers] = await Promise.all([
-        this.builder.published(lessonId),
+        published,
         // Not enrolled yet (403) or nothing answered: start fresh.
         this.builder.answers(lessonId).catch(() => [] as SlideAnswer[]),
       ]);

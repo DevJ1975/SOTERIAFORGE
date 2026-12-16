@@ -5,6 +5,10 @@ tenant's own learner and admin sites (https://<tenant>.<root>, https://<tenant>.
 root>) count for that tenant's launches, so a new customer's lessons work without a
 settings change (STANDARDS_TENANT_ORIGINS, on by default). The content origin and the
 platform hosts that never run our apps are never app origins.
+
+The iPhone/iPad app is the odd one out: it hosts the SCORM player inside a WKWebView page
+it serves itself under STANDARDS_NATIVE_ORIGIN (a made-up https origin that is never
+fetched over the network), so that origin is always allowed, for every tenant.
 """
 
 from urllib.parse import urlsplit
@@ -19,6 +23,9 @@ def _content_origin() -> str:
 
 def app_origins(tenant_id: str | None = None) -> list[str]:
     origins = list(settings.STANDARDS_APP_ORIGINS)
+    native = settings.STANDARDS_NATIVE_ORIGIN
+    if native and native not in origins:
+        origins.append(native)
     if not (tenant_id and settings.STANDARDS_TENANT_ORIGINS):
         return origins
     if tenant_id in settings.CORS_UNTRUSTED_LABELS or "." in tenant_id:

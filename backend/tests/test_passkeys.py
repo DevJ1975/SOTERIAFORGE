@@ -14,6 +14,7 @@ import cbor2
 import pytest
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import ec
+from django.conf import settings
 from django.test import override_settings
 from django.utils import timezone
 from rest_framework.test import APIClient
@@ -223,6 +224,39 @@ def test_mobile_client_gets_refresh_and_device_tokens(learner):
     )
     assert res.status_code == 200
     assert res.data["refresh"] and res.data["device"]
+
+
+def test_ipad_app_signs_in_without_knowing_the_tenant(learner, lakewood):
+    # The Forge iPhone/iPad app on a personal device has no tenant subdomain. iOS signs
+    # the passkey for "https://<rp id>" (the app's associated domain), and the passkey
+    # itself says which organization the member belongs to.
+    device = Authenticator()
+    add_passkey(learner, device)
+    app_origin = f"https://{settings.PASSKEY_RP_ID}"
+    client = APIClient()
+    client.credentials(HTTP_ORIGIN=app_origin)
+    start = client.post("/api/auth/passkeys/sign-in/options", {}, format="json")
+    assert start.status_code == 200, start.content
+
+    def finish(**extra):
+        return client.post(
+            "/api/auth/passkeys/sign-in",
+            {
+                "challengeId": start.data["challengeId"],
+                "credential": device.get(start.data["publicKey"], app_origin),
+                **extra,
+            },
+            format="json",
+        )
+
+    res = finish(client="mobile")
+    assert res.status_code == 200, res.content
+    assert res.data["refresh"]
+
+    # The web console still refuses a tenant member without a tenant (see above), and a
+    # shared iPad set up for another organization still refuses this passkey.
+    start = client.post("/api/auth/passkeys/sign-in/options", {}, format="json")
+    assert finish(client="mobile", tenant="lakewood").status_code == 403
 
 
 def test_name_defaults_from_the_device(learner):
