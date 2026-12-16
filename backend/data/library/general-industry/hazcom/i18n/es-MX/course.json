@@ -260,7 +260,7 @@
             "items": [
               "Recipiente nuevo, etiqueta nueva.",
               "Nombre del producto y sus peligros.",
-              "Excepción: tú lo llenas y lo usas, de inmediato."
+              "Excepción: tú lo llenas, se queda contigo y lo terminas en este turno."
             ]
           },
           {
@@ -271,7 +271,7 @@
           }
         ],
         "narration": {
-          "script": "Cuando vacías del recipiente original a una botella atomizadora o a una cubeta, ese recipiente nuevo también necesita etiqueta. Tu planta puede usar su propia etiqueta interna, siempre que muestre el nombre del producto y los peligros. La única excepción es un recipiente portátil que tú llenas y usas, de inmediato, en el mismo turno.",
+          "script": "Cuando vacías del recipiente original a una botella atomizadora o a una cubeta, ese recipiente nuevo también necesita etiqueta. Tu planta puede usar su propia etiqueta interna, siempre que muestre el nombre del producto y los peligros. La única excepción es un recipiente portátil que tú mismo llenas, que se queda contigo, y que tú terminas de usar durante el turno.",
           "voice": "eleven:7DjUUzW7cLU7MpcphGek"
         }
       },
@@ -296,7 +296,8 @@
               "Sección 5: combate de incendios.",
               "Sección 6: derrames.",
               "Sección 7: manejo y almacenamiento.",
-              "Sección 8: EPP y límites de exposición."
+              "Sección 8: EPP y límites de exposición.",
+              "Sección 10: con qué reacciona."
             ]
           },
           {
@@ -307,7 +308,7 @@
           }
         ],
         "narration": {
-          "script": "La hoja de datos de seguridad es la historia completa de un químico, en dieciséis secciones, siempre en el mismo orden. No tienes que leerla toda. La sección dos te dice los peligros. La sección cuatro es primeros auxilios. La sección cinco es combate de incendios. La sección seis es qué hacer con un derrame. La sección siete es manejo y almacenamiento seguros. Y la sección ocho te dice el EPP.",
+          "script": "La hoja de datos de seguridad es la historia completa de un químico, en dieciséis secciones, siempre en el mismo orden. No tienes que leerla toda. La sección dos te dice los peligros. La sección cuatro es primeros auxilios. La sección cinco es combate de incendios. La sección seis es qué hacer con un derrame. La sección siete es manejo y almacenamiento seguros. La sección ocho te dice el EPP. Y antes de combinar cualquier cosa, la sección diez te dice con qué reacciona.",
           "voice": "eleven:7DjUUzW7cLU7MpcphGek"
         }
       },
@@ -327,15 +328,15 @@
             "type": "bullets",
             "id": "b5-b",
             "items": [
-              "Sabe dónde están las HDS.",
-              "Practica encontrar una rápido.",
-              "Disponibles en todos los turnos, sin pedir permiso.",
-              "Tus HDS: {{site.sds_location}}."
+              "¿Salpicadura en los ojos? Primero el lavaojos. Enjuaga al menos 15 minutos.",
+              "Otra persona saca la HDS, sección 4, y pide ayuda.",
+              "Sabe dónde están tus HDS: {{site.sds_location}}.",
+              "Disponibles en todos los turnos, sin pedir permiso."
             ]
           }
         ],
         "narration": {
-          "script": "Sabe dónde están tus hojas de datos de seguridad, en papel, en un quiosco o en una aplicación, y practica encontrar una. Si a alguien le salpica, quieres llegar a la sección cuatro en menos de un minuto, no en diez. Tu empleador tiene que tenerlas fácilmente disponibles en todos los turnos, sin que tengas que pedir permiso.",
+          "script": "Si a alguien le cae químico en los ojos, no te pongas a buscar papeles. Llévalo al lavaojos y empieza a enjuagar de inmediato, con los párpados abiertos, por lo menos quince minutos o lo que diga la HDS. Mientras se enjuaga, otra persona saca la HDS, lee la sección cuatro, primeros auxilios, y pide ayuda. Por eso practicas encontrar una HDS rápido, en papel, en un quiosco o en una aplicación, antes de necesitarla. Tu empleador tiene que tenerlas disponibles en todos los turnos, sin que tengas que pedir permiso.",
           "voice": "eleven:7DjUUzW7cLU7MpcphGek"
         }
       },
@@ -385,14 +386,14 @@
             "type": "bullets",
             "id": "c1-b",
             "items": [
-              "Pequeño, conocido, con capacitación: límpialo según la sección 6 de la HDS.",
-              "EPP de la sección 8 de la HDS.",
-              "Grande, desconocido, echando humo o con lesionados: sal y repórtalo."
+              "Pequeño, conocido, con capacitación, y tu planta lo permite: límpialo con la sección 6 de la HDS.",
+              "El EPP para derrames está en la sección 6. Puede mandarte a la sección 8.",
+              "Grande, desconocido, echando humo, o alguien lastimado: sal, no dejes pasar a nadie, y repórtalo."
             ]
           }
         ],
         "narration": {
-          "script": "Si un derrame es pequeño, conoces el químico y tienes capacitación, puedes limpiarlo usando la sección seis de la HDS y el kit para derrames de tu planta. Usa el EPP de la sección ocho. Si es grande, no sabes qué es, está echando humo, o hay alguien lastimado, sal del área, mantén a la gente alejada, y repórtalo.",
+          "script": "Si un derrame es pequeño, sabes qué es, tienes capacitación, y el procedimiento de tu planta te lo permite, puedes limpiarlo con el kit para derrames. Sigue la sección seis de la HDS, medidas en caso de derrame. Ahí dice el equipo de protección para un derrame, y puede mandarte a la sección ocho. Si es grande, no sabes qué es, está echando humo, o hay alguien lastimado, sal, mantén a la gente alejada, y repórtalo.",
           "voice": "eleven:7DjUUzW7cLU7MpcphGek"
         }
       },
@@ -415,12 +416,14 @@
               "Respirarlo, piel y ojos, tragarlo, cortadas.",
               "Usa la ventilación.",
               "Usa el EPP que indica la HDS.",
-              "Lávate antes de comer, beber o fumar."
+              "Lávate antes de comer, beber o fumar.",
+              "Señales de una fuga: olor, neblina, charco, siseo, alarma.",
+              "Que no huela no quiere decir que sea seguro. Sal, avisa, reporta."
             ]
           }
         ],
         "narration": {
-          "script": "La exposición ocurre de cuatro formas: al respirarlo, por contacto con la piel y los ojos, al tragarlo, y por cortadas. La HDS y la etiqueta te dicen los controles. Usa la ventilación, ponte los guantes y la protección para los ojos que indican, lávate las manos antes de comer, beber o fumar, y no metas comida a las áreas de químicos.",
+          "script": "La exposición ocurre de cuatro formas: al respirarlo, por contacto con la piel y los ojos, al tragarlo, y por cortadas. La HDS y la etiqueta te dicen los controles. Usa la ventilación, ponte los guantes y la protección para los ojos que indican, lávate las manos antes de comer, beber o fumar, y no metas comida a las áreas de químicos. Conoce las señales de una fuga: un olor nuevo, una neblina, un charco, un siseo, o la alarma de un monitor. Algunos gases no huelen a nada, y tu nariz deja de notar otros después de unos minutos, así que no oler nada nunca quiere decir que sea seguro. Si notas una señal, no te pongas a buscar de dónde viene. Sal, avisa a la gente cerca de ti, y repórtalo.",
           "voice": "eleven:7DjUUzW7cLU7MpcphGek"
         }
       },
@@ -487,7 +490,7 @@
         "kind": "inspect_hotspots",
         "title": "Toca cada punto. Corrige y reporta lo que rompe las reglas, y deja lo que está bien.",
         "imageUrl": "picture:chem_scan",
-        "imageAlt": "Un área de almacenamiento de químicos con un tambo etiquetado, un lavaojos parcialmente bloqueado, una botella atomizadora sin etiqueta, un galón abierto, una carpeta de HDS y un kit para derrames.",
+        "imageAlt": "Un área de almacenamiento de químicos con un tambo etiquetado, un lavaojos parcialmente bloqueado, una botella atomizadora sin etiqueta, un galón abierto, galones y una cubeta sin etiqueta en la repisa de abajo, una carpeta de HDS y un kit para derrames.",
         "removeLabel": "Corregir o reportar",
         "proceedLabel": "Está bien",
         "passMark": 80,
@@ -498,7 +501,7 @@
             "x": 12,
             "y": 62,
             "defect": false,
-            "finding": "Etiqueta de embarque original con nombre del producto, pictogramas e indicaciones de peligro, legible. Está bien."
+            "finding": "Etiqueta de embarque original, completa y hacia el frente, con sus pictogramas a la vista. Está bien."
           },
           {
             "id": "eyewash",
@@ -523,6 +526,14 @@
             "y": 28,
             "defect": true,
             "finding": "La tapa está quitada y puesta a un lado. Los recipientes se mantienen cerrados cuando no se usan, para que los vapores no salgan y no haya derrames."
+          },
+          {
+            "id": "bottom",
+            "label": "Galones y cubeta de la repisa de abajo",
+            "x": 53,
+            "y": 78,
+            "defect": true,
+            "finding": "Estos dos galones y la cubeta no tienen etiqueta. Nadie sabe qué tienen. No los uses. Repórtalos para que los identifiquen y etiqueten, o los desechen. [1910.1200(f)(6)]"
           },
           {
             "id": "sds",
@@ -773,8 +784,8 @@
         ],
         "answerKey": [],
         "feedback": {
-          "correct": "Peligro es para los peligros más graves.",
-          "incorrect": "Peligro quiere decir más grave. Atención quiere decir menos grave."
+          "correct": "Peligro es para los peligros más graves. Las etiquetas GHS solo usan Peligro o Atención.",
+          "incorrect": "Peligro quiere decir más grave. Atención quiere decir menos grave. Las etiquetas GHS solo usan Peligro o Atención."
         }
       },
       {
@@ -815,7 +826,7 @@
         "options": [
           {
             "id": "a",
-            "text": "Nada."
+            "text": "Nada, si regresa al mismo carrito."
           },
           {
             "id": "b",
@@ -824,17 +835,17 @@
           },
           {
             "id": "c",
-            "text": "Solo tus iniciales."
+            "text": "Tus iniciales y la fecha."
           },
           {
             "id": "d",
-            "text": "Un pedazo de cinta."
+            "text": "La palabra \"Limpiador\"."
           }
         ],
         "answerKey": [],
         "feedback": {
           "correct": "Los recipientes secundarios que otros van a usar necesitan etiqueta.",
-          "incorrect": "Solo un recipiente que tú llenas y usas de inmediato se queda sin etiqueta. [1910.1200(f)]"
+          "incorrect": "Solo un recipiente que tú mismo llenas, que se queda contigo y que terminas durante el turno se queda sin etiqueta. [1910.1200(f)]"
         }
       },
       {
@@ -875,20 +886,20 @@
         "options": [
           {
             "id": "a",
-            "text": "Agua y jabón"
+            "text": "Un concentrado para pisos y agua, como indica su etiqueta"
           },
           {
             "id": "b",
-            "text": "Cloro y un limpiador ácido",
+            "text": "Cloro y un desincrustante ácido",
             "isCorrect": true
           },
           {
             "id": "c",
-            "text": "Dos enjuagues de agua"
+            "text": "Jabón de manos y agua"
           },
           {
             "id": "d",
-            "text": "Jabón de manos y agua"
+            "text": "Dos galones del mismo desengrasante"
           }
         ],
         "answerKey": [],

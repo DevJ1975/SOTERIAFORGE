@@ -16,15 +16,15 @@
         },
         {
           "id": "b",
-          "text": "El precio"
+          "text": "La fecha en que se abrió el recipiente"
         },
         {
           "id": "c",
-          "text": "El nombre del gerente de planta"
+          "text": "El número de revisión de la HDS"
         },
         {
           "id": "d",
-          "text": "El vencimiento de la garantía"
+          "text": "El nombre de la última persona que lo usó"
         }
       ],
       "answerKey": [],
@@ -153,8 +153,8 @@
       ],
       "answerKey": [],
       "feedback": {
-        "correct": "Los recipientes secundarios llevan una etiqueta interna, a menos que tú lo llenes y lo uses de inmediato. [1910.1200(f)]",
-        "incorrect": "Los recipientes secundarios llevan una etiqueta interna, a menos que tú lo llenes y lo uses de inmediato. [1910.1200(f)]"
+        "correct": "Los recipientes secundarios llevan una etiqueta interna, a menos que tú mismo lo llenes, se quede contigo y lo termines durante el turno. [1910.1200(f)]",
+        "incorrect": "Los recipientes secundarios llevan una etiqueta interna, a menos que tú mismo lo llenes, se quede contigo y lo termines durante el turno. [1910.1200(f)]"
       }
     },
     {
@@ -290,7 +290,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Las metas de ventas de la empresa"
+          "text": "Una copia de cada HDS firmada por cada trabajador"
         },
         {
           "id": "b",
@@ -299,11 +299,11 @@
         },
         {
           "id": "c",
-          "text": "Los domicilios de los empleados"
+          "text": "Los resultados de exposición de cada trabajador"
         },
         {
           "id": "d",
-          "text": "Una lista de precios de proveedores"
+          "text": "El teléfono de la oficina de área de OSHA"
         }
       ],
       "answerKey": [],

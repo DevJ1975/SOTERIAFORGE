@@ -833,7 +833,7 @@
         "options": [
           {
             "id": "a",
-            "text": "El precio"
+            "text": "La fecha en que se abrió el recipiente"
           },
           {
             "id": "b",
@@ -842,11 +842,11 @@
           },
           {
             "id": "c",
-            "text": "El nombre del gerente de planta"
+            "text": "El número de revisión de la HDS"
           },
           {
             "id": "d",
-            "text": "El vencimiento de la garantía"
+            "text": "El nombre de la última persona que lo usó"
           }
         ],
         "answerKey": [],

@@ -259,7 +259,7 @@
             "items": [
               "New container, new label.",
               "Product name and its hazards.",
-              "Exception: you fill it and use it yourself, right away."
+              "Exception: you fill it, it stays with you, and you use it up this shift."
             ]
           },
           {
@@ -270,7 +270,7 @@
           }
         ],
         "narration": {
-          "script": "When you pour from the original container into a spray bottle or a pail, that new container needs a label too. Your plant may use its own workplace label, as long as it shows the product name and the hazards. The only exception is a portable container you fill and use yourself, right away, on the same shift.",
+          "script": "When you pour from the original container into a spray bottle or a pail, that new container needs a label too. Your plant may use its own workplace label, as long as it shows the product name and the hazards. The only exception is a portable container you fill yourself, keep with you, and use up yourself during the shift.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
         }
       },
@@ -295,7 +295,8 @@
               "Section 5: firefighting.",
               "Section 6: spills.",
               "Section 7: handling and storage.",
-              "Section 8: PPE and exposure limits."
+              "Section 8: PPE and exposure limits.",
+              "Section 10: what it reacts with."
             ]
           },
           {
@@ -306,7 +307,7 @@
           }
         ],
         "narration": {
-          "script": "The safety data sheet is the full story on a chemical, in sixteen sections, always in the same order. You don't have to read all of it. Section two tells you the hazards. Section four is first aid. Section five is firefighting. Section six is what to do about a spill. Section seven is safe handling and storage. And section eight tells you the PPE.",
+          "script": "The safety data sheet is the full story on a chemical, in sixteen sections, always in the same order. You don't have to read all of it. Section two tells you the hazards. Section four is first aid. Section five is firefighting. Section six is what to do about a spill. Section seven is safe handling and storage. Section eight tells you the PPE. And before you ever combine anything, section ten tells you what it reacts with.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
         }
       },
@@ -326,15 +327,15 @@
             "type": "bullets",
             "id": "b5-b",
             "items": [
-              "Know where the SDS are kept.",
-              "Practice finding one fast.",
-              "Available every shift, no permission needed.",
-              "Your SDSs: {{site.sds_location}}."
+              "Splash in the eyes? Eyewash first. Flush at least 15 minutes.",
+              "Someone else pulls the SDS, section 4, and calls for help.",
+              "Know where your SDSs are: {{site.sds_location}}.",
+              "Available every shift, no permission needed."
             ]
           }
         ],
         "narration": {
-          "script": "Know where your safety data sheets live, on paper, on a kiosk, or in an app, and practice finding one. If someone gets splashed, you want section four in under a minute, not ten. Your employer has to make them readily available on every shift, without you having to ask permission.",
+          "script": "If chemical gets in someone's eyes, don't go looking for paperwork. Get them to the eyewash and start flushing right away, eyelids held open, for at least fifteen minutes or as long as the SDS says. While they flush, someone else pulls the SDS, reads section four, first aid, and calls for help. That's why you practice finding an SDS fast, on paper, a kiosk or an app, before you ever need it. Your employer has to keep them available on every shift, without you asking permission.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
         }
       },
@@ -384,14 +385,14 @@
             "type": "bullets",
             "id": "c1-b",
             "items": [
-              "Small, known, trained: clean it up per SDS 6.",
-              "PPE from SDS 8.",
-              "Big, unknown, fuming or injury: leave and call it in."
+              "Small, known, trained, and your plant lets you: clean it up using SDS section 6.",
+              "Spill PPE is in section 6. It may point you to section 8.",
+              "Big, unknown, fuming, or anyone hurt: get out, keep others out, call it in."
             ]
           }
         ],
         "narration": {
-          "script": "If a spill is small, you know the chemical, and you've been trained, you can clean it up using the SDS section six and your plant's spill kit. Wear the PPE from section eight. If it's big, you don't know what it is, it's fuming, or anyone is hurt, get out of the area, keep people away, and call it in.",
+          "script": "If a spill is small, you know what it is, you've been trained, and your plant's procedure lets you, you can clean it up with the spill kit. Follow section six of the SDS, accidental release. It tells you the protective gear for a spill, and it may send you to section eight. If it's big, you don't know what it is, it's fuming, or anyone is hurt, get out, keep people away, and call it in.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
         }
       },
@@ -414,12 +415,14 @@
               "Breathing, skin and eyes, swallowing, cuts.",
               "Use the ventilation.",
               "Wear the PPE the SDS calls for.",
-              "Wash before you eat, drink or smoke."
+              "Wash before you eat, drink or smoke.",
+              "Signs of a leak: odor, haze, puddle, hiss, alarm.",
+              "No smell doesn't mean safe. Leave, warn, report."
             ]
           }
         ],
         "narration": {
-          "script": "Exposure happens four ways: breathing it, skin and eye contact, swallowing it, and through cuts. The SDS and label tell you the controls. Use the ventilation, wear the gloves and eye protection they call for, wash your hands before you eat, drink or smoke, and keep food out of chemical areas.",
+          "script": "Exposure happens four ways: breathing it, skin and eye contact, swallowing it, and through cuts. The SDS and label tell you the controls. Use the ventilation, wear the gloves and eye protection they call for, wash your hands before you eat, drink or smoke, and keep food out of chemical areas. Know the signs of a release: a new smell, a haze, a puddle, a hiss, or a monitor alarm. Some gases have no smell, and your nose stops noticing others after a few minutes, so no smell never means safe. If you notice a sign, don't go looking for the source. Leave, warn the people near you, and report it.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
         }
       },
@@ -486,7 +489,7 @@
         "kind": "inspect_hotspots",
         "title": "Tap each spot. Fix and report what breaks the rules, and leave what's right.",
         "imageUrl": "picture:chem_scan",
-        "imageAlt": "A chemical storage area with a labeled drum, a partly blocked eyewash, an unlabeled spray bottle, an open jug, an SDS binder and a spill kit.",
+        "imageAlt": "A chemical storage area with a labeled drum, a partly blocked eyewash, an unlabeled spray bottle, an open jug, unlabeled jugs and a pail on the bottom shelf, an SDS binder and a spill kit.",
         "removeLabel": "Fix or report",
         "proceedLabel": "It's fine",
         "passMark": 80,
@@ -497,7 +500,7 @@
             "x": 12,
             "y": 62,
             "defect": false,
-            "finding": "Original shipping label with product name, pictograms and hazard statements, readable. Fine."
+            "finding": "Original shipping label, intact and facing out, with its pictograms showing. Fine."
           },
           {
             "id": "eyewash",
@@ -522,6 +525,14 @@
             "y": 28,
             "defect": true,
             "finding": "The cap is off and sitting beside it. Containers stay closed when not in use, so vapors stay in and spills don't happen."
+          },
+          {
+            "id": "bottom",
+            "label": "Bottom shelf jugs and pail",
+            "x": 53,
+            "y": 78,
+            "defect": true,
+            "finding": "These two jugs and the pail have no labels. Nobody knows what's in them. Don't use them. Report them so they get identified and labeled, or disposed of. [1910.1200(f)(6)]"
           },
           {
             "id": "sds",
@@ -772,8 +783,8 @@
         ],
         "answerKey": [],
         "feedback": {
-          "correct": "Danger is for the more severe hazards.",
-          "incorrect": "Danger means more severe. Warning means less severe."
+          "correct": "Danger is for the more severe hazards. GHS labels use only Danger or Warning.",
+          "incorrect": "Danger means more severe. Warning means less severe. GHS labels use only Danger or Warning."
         }
       },
       {
@@ -814,7 +825,7 @@
         "options": [
           {
             "id": "a",
-            "text": "Nothing."
+            "text": "Nothing, if it goes back on the same cart."
           },
           {
             "id": "b",
@@ -823,17 +834,17 @@
           },
           {
             "id": "c",
-            "text": "Just your initials."
+            "text": "Your initials and the date."
           },
           {
             "id": "d",
-            "text": "A piece of tape."
+            "text": "The word \"Cleaner\"."
           }
         ],
         "answerKey": [],
         "feedback": {
           "correct": "Secondary containers others will use need a label.",
-          "incorrect": "Only a container you fill and use yourself right away skips the label. [1910.1200(f)]"
+          "incorrect": "Only a container you fill yourself, keep with you and use up during the shift skips the label. [1910.1200(f)]"
         }
       },
       {
@@ -874,20 +885,20 @@
         "options": [
           {
             "id": "a",
-            "text": "Water and soap"
+            "text": "A floor cleaner concentrate and water, as its label directs"
           },
           {
             "id": "b",
-            "text": "Bleach and an acid cleaner",
+            "text": "Bleach and an acid descaler",
             "isCorrect": true
           },
           {
             "id": "c",
-            "text": "Two rinses of water"
+            "text": "Hand soap and water"
           },
           {
             "id": "d",
-            "text": "Hand soap and water"
+            "text": "Two jugs of the same degreaser"
           }
         ],
         "answerKey": [],
