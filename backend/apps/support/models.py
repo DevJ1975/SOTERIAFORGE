@@ -31,6 +31,23 @@ class Category(models.TextChoices):
     APP = "app", "iPhone or iPad app"
     LIVE_CLASS = "live_class", "Live class or Zoom"
     CERTIFICATES = "certificates", "Reports or certificates"
+    # Filed by the "Report a problem" button, which captures where the learner was.
+    PROBLEM = "problem", "Problem on a page"
+    OTHER = "other", "Something else"
+
+
+class ProblemReason(models.TextChoices):
+    """The one-tap reasons on the Report a problem sheet.
+
+    Kept to a handful of picture buttons on purpose: many learners read little, so the
+    reason has to be something they can point at, not something they have to write.
+    """
+
+    WRONG_ANSWER = "wrong_answer", "The answer is wrong"
+    WORDS = "words", "Words are wrong or hard to read"
+    MEDIA = "media", "Video or sound won't play"
+    STUCK = "stuck", "Stuck: can't go on"
+    BROKEN = "broken", "The page looks broken"
     OTHER = "other", "Something else"
 
 
@@ -78,6 +95,12 @@ class Ticket(models.Model):
     status = models.CharField(max_length=20, choices=Status, default=Status.OPEN)
     # Where the learner was: the browser or app they wrote from (helps reproduce).
     device = models.CharField(max_length=300, blank=True, default="")
+    # Problem reports only (category "problem"): the reason tapped, and where the
+    # learner was when they tapped it (page, course, lesson, slide, question, content
+    # version, screen size...). See views.ProblemView for the keys. This is what lets
+    # support jump straight to the spot instead of asking "which lesson was it?".
+    reason = models.CharField(max_length=20, choices=ProblemReason, blank=True, default="")
+    context = models.JSONField(default=dict, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     # Newest message by anyone (sorts the lists).

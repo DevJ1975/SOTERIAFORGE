@@ -22,6 +22,7 @@ from apps.mailer import content, outbox
 from apps.mailer.i18n import lang_for
 from apps.tenants import rls
 
+from . import problems
 from .models import Category, Priority, Ticket
 
 log = logging.getLogger(__name__)
@@ -113,3 +114,31 @@ def requester_about(ticket: Ticket, event: str, body: str) -> None:
         lang=lang,
     )
     _queue("support_reply", member.email, message, ticket, member)
+
+
+def problem_reported(ticket: Ticket, note: str, who: str) -> None:
+    """Tell the support desk at once that someone reported a problem, with the spot.
+
+    Same people as a new ticket. The email lists course, lesson, slide, content version
+    and device, and links both to the ticket and straight to the page it came from,
+    so whoever reads it on a phone knows what to fix before opening anything.
+    """
+    link = f"https://app.{settings.ROOT_DOMAIN}/support/{ticket.number}"
+    spot = problems.spot_url(ticket.context, ticket.requester)
+    reason = problems.reason_label(ticket.reason)
+    for email, member in _staff(ticket):
+        lang = lang_for(member, ticket.tenant) if member else "en"
+        message = content.problem_report(
+            member.label if member else "",
+            ticket.number,
+            ticket.subject,
+            who=who,
+            reason=reason,
+            note=note,
+            details=problems.details(ticket.context),
+            spot=spot,
+            link=link,
+            urgent=ticket.priority == Priority.HIGH,
+            lang=lang,
+        )
+        _queue("support_staff", email, message, ticket, member)

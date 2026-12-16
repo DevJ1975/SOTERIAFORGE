@@ -238,6 +238,10 @@ SPECTACULAR_SETTINGS = {
         # original CategoryEnum name so the published schema does not change.
         "IdeaCategoryEnum": "apps.suggestions.models.Category",
         "CategoryEnum": "apps.support.models.Category",
+        # Report a problem reasons get their own name, and the coach review queue keeps
+        # its ReasonEnum name (two "reason" fields would otherwise rename it).
+        "ReasonEnum": ["thumbs_down", "abstained", "blocked"],
+        "ProblemReasonEnum": "apps.support.models.ProblemReason",
         "AssignableRoleEnum": "apps.accounts.models.ASSIGNABLE_ROLES",
         "BadgeKindEnum": "apps.gamification.models.Badge.Kind",
         "CoachReviewStatusEnum": "apps.coach.models.Exchange.ReviewStatus",

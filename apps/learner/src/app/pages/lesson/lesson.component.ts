@@ -25,6 +25,7 @@ import {
   type ApiLesson,
   type ApiLessonSummary,
 } from '@assurance/lms-core';
+import { ReportProblemService } from '@assurance/tenant';
 import { SfIconComponent } from '@assurance/ui';
 import { AwardOverlayComponent } from './award-overlay.component';
 import { KnowledgeCheckComponent } from './knowledge-check.component';
@@ -57,7 +58,17 @@ const GAME_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <article class="ls" aria-labelledby="ls-title">
+    <!-- data-report-*: what the Report a problem button sends about this spot
+         (libs/tenant report-context.ts). The server looks up the course from the
+         lesson, with its content version. -->
+    <article
+      class="ls"
+      aria-labelledby="ls-title"
+      data-report-ctx
+      [attr.data-report-course-id]="courseId()"
+      [attr.data-report-lesson-id]="lessonId()"
+      [attr.data-report-page-title]="lesson()?.title ?? null"
+    >
       <a class="sf-btn sf-btn--ghost sf-btn--sm ls__back" [routerLink]="['/courses', courseId()]">
         Back to course
       </a>
@@ -131,6 +142,7 @@ const GAME_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
                 <assurance-slides-lesson
                   [lessonId]="l.id"
                   [questions]="l.quiz?.questions ?? []"
+                  [startAt]="startSlide()"
                   (finished)="markComplete()"
                 />
               }
@@ -219,6 +231,15 @@ const GAME_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
             >Ask a qualified person</a
           >
           at your company.
+        </p>
+        <!-- Something wrong with the content itself (a wrong answer, a video that won't
+             play)? The same sheet as the flag in the top bar, which sends the exact
+             lesson and slide to Soteria Forge support. -->
+        <p class="ls__ask">
+          Something wrong on this page?
+          <button type="button" class="ls__report" (click)="reportProblem.open()">
+            Report a problem
+          </button>
         </p>
 
         @if (l.keyPoints.length > 0) {
@@ -400,6 +421,16 @@ const GAME_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
         margin: 0;
         color: var(--sf-ink-2, inherit);
       }
+      .ls__report {
+        min-height: 44px;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--sf-link, var(--sf-ember, inherit));
+        font: inherit;
+        text-decoration: underline;
+        cursor: pointer;
+      }
       .ls__signed {
         display: flex;
         align-items: center;
@@ -520,6 +551,16 @@ export class LessonComponent {
   /** Route params (withComponentInputBinding). */
   readonly courseId = input.required<string>();
   readonly lessonId = input.required<string>();
+  /**
+   * `?slide=7` opens a slide lesson on slide 7 (1-based). The "go to the spot" link in
+   * a problem report uses it, so support lands on the exact slide that was reported.
+   */
+  readonly slide = input<string | undefined>(undefined);
+  protected readonly startSlide = computed(() => {
+    const n = Number.parseInt(this.slide() ?? '', 10);
+    return Number.isFinite(n) && n > 0 ? n - 1 : 0;
+  });
+  protected readonly reportProblem = inject(ReportProblemService);
   /** `?challenge=daily` from the Arcade: play today's shared daily-challenge run. */
   readonly challenge = input<'daily' | undefined, string | undefined>(undefined, {
     transform: (value) => (value === 'daily' ? 'daily' : undefined),
