@@ -377,7 +377,7 @@ struct LessonPlayerView: View {
                             plan: plan,
                             audience: .device,
                             marks: hunting ? taps : [],
-                            onTap: hunting ? { tap in if taps.count < 60 { taps.append(tap) } } : nil
+                            onTap: hunting ? { @MainActor @Sendable tap in if taps.count < 60 { taps.append(tap) } } : nil
                         )
                         .padding(8)
                     } panel: {

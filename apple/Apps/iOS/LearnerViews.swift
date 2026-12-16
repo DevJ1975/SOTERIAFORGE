@@ -192,7 +192,7 @@ struct FollowView: View {
                             plan: plan,
                             audience: .device,
                             marks: huntOpen ? taps : [],
-                            onTap: huntOpen ? { tap in addTap(tap) } : nil
+                            onTap: huntOpen ? { @MainActor @Sendable tap in addTap(tap) } : nil
                         )
                         .padding(8)
                     } else if session.ended {
