@@ -65,6 +65,13 @@ export const appRoutes: Routes = [
     loadComponent: () => import('./pages/courses.component').then((m) => m.CoursesComponent),
   },
   {
+    path: 'courses/folders/:slug',
+    canActivate: [authGuard, tenantGuard],
+    data: { crumbs: [{ label: 'Courses', link: '/courses' }, { label: 'Folder' }] },
+    loadComponent: () =>
+      import('./pages/folders/course-folder.component').then((m) => m.CourseFolderComponent),
+  },
+  {
     path: 'courses/:id',
     canActivate: [authGuard, tenantGuard],
     data: { crumbs: [{ label: 'Courses', link: '/courses' }, { label: 'Course' }] },

@@ -292,3 +292,71 @@ class SyncReceipt(models.Model):
 
     def __str__(self) -> str:
         return f"{self.kind} {self.item_id}"
+
+
+class CourseFolder(models.Model):
+    """A shelf on the learner's Courses page that holds related courses in order.
+
+    Why this exists: Forge Manufacturing is fourteen one-lesson courses plus a final exam,
+    and forklift and HazCom each come as several courses too. Shown as one flat list the
+    learner sees twenty-odd cards sorted by title ("Lesson 10" before "Lesson 2"). A folder
+    puts them back together the way they were designed: one card with a short preview
+    video, and inside it the courses in teaching order with the learner's progress.
+
+    A folder only groups. Each course keeps its own enrollment, completion, certificate,
+    xAPI statements, offline copy and training-matrix requirement, so nothing downstream
+    has to know folders exist. Folders are per tenant (row-level security like every other
+    table here); `manage.py seed_course_folders` loads the standard three.
+    """
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    tenant = models.ForeignKey("tenants.Tenant", on_delete=models.PROTECT)
+    # Stable name used in the learner's URL (/courses/folders/<slug>) and by the seed
+    # command to find the folder again when it is re-run.
+    slug = models.SlugField(max_length=80)
+    title = models.CharField(max_length=200)
+    # One or two sentences for the folder card.
+    summary = models.CharField(max_length=300, blank=True, default="")
+    # "Before you start": shown at the top of the folder. Used for the things an adult
+    # learner should know up front, e.g. that the forklift courses don't certify anyone.
+    intro = models.TextField(max_length=2000, blank=True, default="")
+    # The preview: a short muted video ("asset:<id>") and the still shown before it plays,
+    # or instead of it when the learner asked for reduced motion.
+    trailer_ref = models.CharField(max_length=1024, blank=True, default="")
+    poster_ref = models.CharField(max_length=1024, blank=True, default="")
+    # Folders show in this order, before any course that isn't in a folder.
+    order = models.PositiveIntegerField(default=0)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["order", "title"]
+        constraints = [
+            models.UniqueConstraint(fields=["tenant", "slug"], name="course_folder_slug_unique"),
+        ]
+
+    def __str__(self) -> str:
+        return self.title
+
+
+class CourseFolderEntry(models.Model):
+    """One course in a folder, at its place in the teaching order."""
+
+    tenant = models.ForeignKey("tenants.Tenant", on_delete=models.PROTECT)
+    folder = models.ForeignKey(CourseFolder, on_delete=models.CASCADE, related_name="entries")
+    # Deleting a course just takes it out of its folder; the folder never blocks it.
+    course = models.ForeignKey(Course, on_delete=models.CASCADE, related_name="+")
+    order = models.PositiveIntegerField(default=0)
+    # A short tag on the course's row: "Start here", "California sites", "Refresher"...
+    note = models.CharField(max_length=60, blank=True, default="")
+
+    class Meta:
+        ordering = ["order", "id"]
+        constraints = [
+            # A course sits in one folder at most, so the Courses page never shows it twice
+            # and "which folder is this in" always has one answer.
+            models.UniqueConstraint(fields=["course"], name="course_folder_entry_once"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.folder_id} / {self.course_id}"
