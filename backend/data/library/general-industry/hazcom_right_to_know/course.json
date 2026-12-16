@@ -4860,6 +4860,17 @@
           "minutes": 7,
           "xp": 50,
           "tags": ["HAZCOM.7"]
+        },
+        {
+          "type": "unity",
+          "title": "Spill Bay 1 (3D)",
+          "run": "hazcom_right_to_know.spillbay",
+          "key": "forge-games/hazcom_right_to_know.spillbay",
+          "scenario": "games/spillbay.game.json",
+          "view": "games/spillbay.view.json",
+          "minutes": 6,
+          "xp": 50,
+          "tags": ["HAZCOM.7"]
         }
       ]
     },

@@ -139,8 +139,9 @@ Both share `ForgeGameScreen`: Coach Ray's briefing, the HUD (status lamp, score,
 gauge), the scorecard (stars at 70, 90 and 100) and **What you learned**, which lists
 every miss and wrong call first, each with the lesson's finding. In the Editor, with no
 cmi5 launch, the session plays `Resources/ForgeGames/preview-hunt` (or `preview-bench`;
-set **Preview Game** on the Forge Game object). Conveyor Sort and Shift Call screens, and a
-flat Switchboard screen, come next; until then the router says the game is coming.
+set **Preview Game** on the Forge Game object). Conveyor Sort and flat Shift Call screens,
+and a flat Switchboard screen, come next; until then the router says the game is coming.
+(Shift Call already plays in a 3D room, below.)
 
 ### 3D rooms
 
@@ -173,6 +174,15 @@ PascalCase), switches the games camera off and adds the 3D screen for the templa
 [{at, text}], stop, keepLabel, stopLabel, label}`): at each prompt the clock holds and
   the learner keeps going or takes the `stop` trap. `config.voice` names Ray's `intro`,
   `pass`, `critical` and `not-yet` clips, and `config.handover` words an inherited job.
+- **Shift Call in a room** (`ShiftCallRoomView`, HazCom Spill Bay 1): the beats play in
+  the seed's order, one at a time. Each starts from the layout beat `reset`, then
+  `<beat>-setup`; WATCH logs `start` and runs the beat's clock, which plays
+  `config.beats[].moments` (`{at, beat}`, ms after start, layout beats such as `s3-a`:
+  the puddle reaches the drain). STOP (button or space bar) logs `stop`; without it the
+  question comes up at `askAt`. The learner picks a choice (`{id, text}`), bets 1 to 3
+  hats and makes the call; a right call plays `<beat>-done` (the drain gets its cover).
+  Each beat has a `name` for the debrief, `scene`, `question` and `lesson` text.
+  `config.voice` names Ray's clips as above.
 
 Coach Ray's lines for the rooms are in `Resources/ForgeAudio/Ray` (`ForgeGameAudio.Voice`).
 The rooms are built from layout files in `Assets/ForgeGames/Hazcom3D/*.layout.json` by
@@ -181,7 +191,7 @@ Haven CC0, fetched by `Tools~/hazcom3d/fetch_polyhaven.py` (git-ignored, ~90 MB)
 imported with glTFast. `Tools~/hazcom3d/preview/render.mjs` renders a layout with three.js
 to check placement without Unity. **Build Games WebGL** adds every built room to the build;
 a build without the room shows "coming" instead of the 3D screen. Preview in the Editor:
-set **Preview Game** to `preview-storeroom`, `preview-gloves`, `preview-labels` or `preview-eyewash`.
+set **Preview Game** to `preview-storeroom`, `preview-gloves`, `preview-labels`, `preview-eyewash` or `preview-spillbay`.
 
 Ids can't contain `:` because the log uses it to separate a verb from its arguments.
 

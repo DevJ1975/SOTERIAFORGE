@@ -19,6 +19,7 @@ on the labeled bottle is the real Ecolab Industrial Degreaser the SDS Explorer u
 from __future__ import annotations
 
 import io
+import math
 import random
 import sys
 from pathlib import Path
@@ -455,6 +456,63 @@ def label_check() -> None:
     sds_chart()
 
 
+def spill_bay() -> None:
+    """Spill Bay 1 decals: the floor drain, its rubber cover from the spill kit, an
+    absorbent sock ring, the spreading degreaser pool, the spill kit's drum label and
+    the "for 2nd shift" note on the unlabeled spray bottle."""
+    # Floor drain: a square cast grate with slots, set in the concrete.
+    w = h = 512
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rectangle([40, 40, w - 41, h - 41], fill=(58, 58, 60, 255), outline=(35, 35, 37, 255), width=14)
+    for i in range(9):
+        x = 90 + i * 38
+        d.rounded_rectangle([x, 90, x + 18, h - 91], 8, fill=(12, 12, 13, 255))
+    worn(im, 0.8, 51).save(OUT / "floor-drain.png")
+    # Drain cover: a black rubber mat, a little bigger than the grate.
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([10, 10, w - 11, h - 11], 40, fill=(24, 24, 26, 255))
+    d.rounded_rectangle([36, 36, w - 37, h - 37], 30, outline=(40, 40, 44, 255), width=6)
+    im.save(OUT / "drain-cover.png")
+    # Absorbent sock ring: a fat gray-white tube laid in a loop.
+    w, h = 1024, 640
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([40, 40, w - 41, h - 41], outline=(196, 198, 194, 255), width=58)
+    d.ellipse([58, 58, w - 59, h - 59], outline=(170, 172, 168, 255), width=8)
+    rnd = random.Random(9)
+    for _ in range(40):  # the mesh's stitching
+        a = rnd.random() * 6.283
+        cx, cy = w / 2 + (w / 2 - 69) * math.cos(a), h / 2 + (h / 2 - 69) * math.sin(a)
+        d.line([(cx - 10, cy - 10), (cx + 10, cy + 10)], fill=(150, 152, 148, 255), width=4)
+    im.save(OUT / "sock-ring.png")
+    # The degreaser pool: thin, faintly blue, glossy in the shader.
+    rnd = random.Random(12)
+    w, h = 1024, 512
+    mask = Image.new("L", (w, h))
+    md = ImageDraw.Draw(mask)
+    for _ in range(40):
+        x, y = rnd.randrange(120, 900), rnd.randrange(150, 360)
+        r = rnd.randrange(40, 110)
+        md.ellipse([x - r, y - r * 0.6, x + r, y + r * 0.6], fill=255)
+    mask = mask.filter(ImageFilter.GaussianBlur(12)).point(lambda v: min(255, int(v * 0.8)))
+    im = Image.new("RGBA", (w, h), (30, 40, 52, 0))
+    im.putalpha(mask)
+    im.save(OUT / "spill-pool.png")
+    # Spill kit drum label.
+    w, h = 900, 520
+    im = Image.new("RGBA", (w, h), (250, 204, 21, 255))
+    d = ImageDraw.Draw(im)
+    d.rectangle([12, 12, w - 13, h - 13], outline="black", width=10)
+    d.text((70, 60), "SPILL KIT", font=F(150), fill="black")
+    for i, line in enumerate(["Absorbent socks & pads", "Drain cover · disposal bags",
+                              "For trained responders"]):
+        d.text((74, 250 + i * 76), line, font=F(54, REG), fill="black")
+    worn(im, 0.6, 53).save(OUT / "spill-kit.png")
+    sticky("spill-note.png", ["for 2nd", "shift"])
+
+
 def main() -> None:
     eco = "Ecolab Inc. · Grapevine, TX 76051 · 1-866-999-7484"
     ghs_label("label-degreaser-bottle.png", "INDUSTRIAL DEGREASER", "DANGER", ["corrosion"],
@@ -492,6 +550,7 @@ def main() -> None:
     banner()
     label_check()
     eyewash_sign()
+    spill_bay()
     print("labels written to", OUT)
 
 

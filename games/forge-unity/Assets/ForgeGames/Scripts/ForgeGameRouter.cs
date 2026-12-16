@@ -78,6 +78,8 @@ namespace SoteriaForge.Games
                 case "switchboard": gameObject.AddComponent<GloveLockerView>(); break;
                 // The bench finds the room itself (ForgeWorld.Current) and plays its beats.
                 case "procedure_bench": gameObject.AddComponent<ProcedureBenchView>(); break;
+                // Shift Call only plays in a room so far (HazCom Spill Bay 1).
+                case "shift_call": gameObject.AddComponent<ShiftCallRoomView>(); break;
                 default: _missing = template + " in 3D"; _loading = false; yield break;
             }
             enabled = false;

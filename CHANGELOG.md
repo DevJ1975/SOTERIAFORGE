@@ -33,6 +33,10 @@ written after the fact from the git history.
   an SDS chart (wrong signal word, missing hazard, no label, marker scrawl, torn). (#141)
 - HazCom Eyewash Drill (3D) in Lesson 7: help Dee through a chemical eye splash in order, with a
   sped-up 15-minute flush that asks to stop early, a handover variant and Coach Ray. (#141)
+- HazCom Spill Bay 1 (3D) in Lesson 7: six spill moments play out in a storeroom bay (a
+  fuming leak, someone walking into it, the drain, paper towels, acid "to neutralize it",
+  an unlabeled bottle). Hit STOP, make the call, bet hard hats; two calls are
+  life-safety. First 3D Shift Call screen. (#141)
 - HazCom Phase 3, two 3D Unity games in real-looking rooms (Poly Haven CC0 models, real
   GHS labels and signs, Coach Ray voice, a Trainovations banner on the wall): the
   Chemical Storeroom hazard hunt (10 spots, 2 life-safety) and the Glove Locker (6 jobs, 9

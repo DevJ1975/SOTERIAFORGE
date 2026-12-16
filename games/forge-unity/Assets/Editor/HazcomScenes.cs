@@ -36,7 +36,7 @@ namespace SoteriaForge.EditorTools
         private const string SceneDir = "Assets/Scenes";
 
         /// <summary>The rooms, by layout file name.</summary>
-        public static readonly string[] Layouts = { "storeroom", "glove-locker", "label-check", "eyewash" };
+        public static readonly string[] Layouts = { "storeroom", "glove-locker", "label-check", "eyewash", "spill-bay" };
 
         /// <summary>Scene paths of the rooms that have been built (for the WebGL build).</summary>
         public static string[] BuiltScenes() =>
