@@ -29,6 +29,13 @@ written after the fact from the git history.
 
 ### Added
 
+- Hospitality Safety courses for hotels, casinos, restaurants and venues (draft for review):
+  "Front to Back of House" for everyone, short Housekeeping and Laundry and Kitchen and
+  Stewarding tracks, and a Nevada add-on, in a new "Hospitality Safety" learner folder with
+  a preview trailer. Mostly photo games for learners who read little. New site profile
+  fields for who handles needles and blood, the panic button, the safety committee and the
+  nearest eyewash. The loader now swaps quiz photos and read-aloud clips for stored files.
+  See docs/hospitality-courses.md. (#PR)
 - Picture quizzes and read-aloud, for learners who read little or not at all. Any quiz
   question can show a photo, answers can be photos (a big tile grid), and a matching
   question with photos becomes photo drag-and-drop (drag the word onto the picture, or
