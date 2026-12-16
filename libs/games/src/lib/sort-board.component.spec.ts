@@ -40,7 +40,12 @@ describe('SortBoardComponent', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [SortBoardComponent],
-      providers: [{ provide: SfxService, useValue: { preload: jest.fn(), play: jest.fn() } }],
+      providers: [
+        {
+          provide: SfxService,
+          useValue: { preload: jest.fn(), play: jest.fn(), playStreak: jest.fn(), panFor: () => 0 },
+        },
+      ],
     });
     fixture = TestBed.createComponent(SortBoardComponent);
     fixture.componentRef.setInput('config', config);
@@ -158,7 +163,12 @@ describe('SortBoardComponent — label layout (Label Bench)', () => {
   it('draws the label parts in label order and puts the "off" tray outside the label', () => {
     TestBed.configureTestingModule({
       imports: [SortBoardComponent],
-      providers: [{ provide: SfxService, useValue: { preload: jest.fn(), play: jest.fn() } }],
+      providers: [
+        {
+          provide: SfxService,
+          useValue: { preload: jest.fn(), play: jest.fn(), playStreak: jest.fn(), panFor: () => 0 },
+        },
+      ],
     });
     const fixture = TestBed.createComponent(SortBoardComponent);
     fixture.componentRef.setInput('config', {
