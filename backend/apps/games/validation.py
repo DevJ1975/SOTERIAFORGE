@@ -3,7 +3,13 @@
 so authors see the same text from the admin editor, the API and the MCP tools.
 """
 
+import re
+
 from .models import CARD_GAME_KINDS
+
+# A game's read-aloud clip: an uploaded file or an https link (same rule as quiz media,
+# apps/assessments/grading.py MEDIA_REF).
+MEDIA_REF = re.compile(r"^(asset:[0-9a-fA-F-]{36}|https://\S+)$")
 
 
 def _text(value) -> bool:
@@ -81,6 +87,8 @@ def _sort_buckets(cfg: dict) -> list[str]:
             errors.append(f"sort_buckets.buckets[{i}]: id is required")
         if not _text(bucket.get("label")):
             errors.append(f"sort_buckets.buckets[{i}]: label is required")
+        if bucket.get("imageUrl") and not _text(bucket.get("imageAlt")):
+            errors.append(f"sort_buckets.buckets[{i}]: a bucket picture needs imageAlt")
         correct = bucket.get("correctCardIds")
         for card_id in correct if isinstance(correct, list) else []:
             if card_id not in card_ids:
@@ -89,6 +97,11 @@ def _sort_buckets(cfg: dict) -> list[str]:
                 )
     if not _unique(card_ids):
         errors.append("sort_buckets: card ids must be unique")
+    for i, card in enumerate(cards):
+        # A picture-only card hides its word for learners who don't read; it still
+        # needs the picture, and the label stays as its spoken / screen-reader name.
+        if card.get("pictureOnly") and not _text(card.get("imageUrl")):
+            errors.append(f"sort_buckets.cards[{i}]: pictureOnly needs imageUrl")
     if cfg.get("layout") == "label":
         # Label Bench: each bucket is a part of the drawn label (LABEL_ZONES in
         # libs/games/src/lib/card-game.model.ts), used once.
@@ -206,4 +219,7 @@ def card_game_errors(config: dict) -> list[str]:
         not isinstance(mark, int) or isinstance(mark, bool) or not 0 <= mark <= 100
     ):
         errors.append(f"{kind}: passMark must be a whole number from 0 to 100")
+    audio = config.get("audioUrl")
+    if audio is not None and not (isinstance(audio, str) and MEDIA_REF.match(audio)):
+        errors.append(f"{kind}: audioUrl must be an uploaded file (asset:<id>) or an https link")
     return errors + _RULES[kind](config)

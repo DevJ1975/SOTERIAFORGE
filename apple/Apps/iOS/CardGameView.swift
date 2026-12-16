@@ -29,6 +29,9 @@ struct CardGameView: View {
         VStack(alignment: .leading, spacing: BrandMetric.space3) {
             if let config, let kind = config.knownKind {
                 Text(config.title).font(BrandFont.sectionTitle).foregroundStyle(theme.ink).accessibilityAddTraits(.isHeader)
+                // Hear the title, how to play and every card's name (Coach Ray's clip when
+                // the game has one), for learners who read little.
+                ListenButton(key: "game-\(gameId)", text: config.speech, clip: config.audioUrl, what: "the instructions")
                 Group {
                     switch kind {
                     case .flipReveal: FlipRevealGame(config: config, submit: submit)
@@ -262,30 +265,135 @@ private struct SortBucketsGame: View {
     let marks: [String: ActivityResult.Item]
     let submit: (ActivityResponses) -> Void
     @State private var placements: [String: String] = [:]
+    @State private var picked: String?
 
+    /// Photo sort board (the web's sort-board.component.ts): drag a card onto its box,
+    /// or tap the card, then tap the box. Tapping works with VoiceOver, Switch Control
+    /// and gloves, so dragging is never the only way. Cards and boxes show their
+    /// pictures; a picture-only card hides its word for learners who don't read.
     var body: some View {
         let cards = config.cards ?? []
         let buckets = config.buckets ?? []
-        VStack(alignment: .leading, spacing: BrandMetric.space2) {
-            Text("Choose where each card belongs.").font(BrandFont.small).foregroundStyle(theme.ink2)
-            ForEach(cards) { card in
-                HStack {
-                    Text(card.label).font(BrandFont.body).foregroundStyle(theme.ink)
-                    Spacer()
-                    Picker(card.label, selection: Binding(get: { placements[card.id] ?? "" }, set: { placements[card.id] = $0.isEmpty ? nil : $0 })) {
-                        Text("Choose…").tag("")
-                        ForEach(buckets) { Text($0.label).tag($0.id) }
-                    }
-                    .pickerStyle(.menu)
-                    .tint(theme.ember)
+        VStack(alignment: .leading, spacing: BrandMetric.space3) {
+            Text("Drag each card into its box. Or tap a card, then tap the box.")
+                .font(BrandFont.small).foregroundStyle(theme.ink2)
+            let waiting = cards.filter { placements[$0.id] == nil }
+            if !waiting.isEmpty {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 130), spacing: BrandMetric.space2)], spacing: BrandMetric.space2) {
+                    ForEach(waiting) { card in cardTile(card) }
                 }
-                .padding(BrandMetric.space2)
-                .background(theme.cream, in: RoundedRectangle(cornerRadius: BrandMetric.radiusSm))
-                .overlay(markEdge(marks[card.id]))
             }
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 160), spacing: BrandMetric.space2)], spacing: BrandMetric.space2) {
+                ForEach(buckets) { bucket in bucketBox(bucket, cards: cards.filter { placements[$0.id] == bucket.id }) }
+            }
+            Text("\(placements.count) of \(cards.count) placed").font(BrandFont.caption).foregroundStyle(theme.muted)
             Button("Check my sort") { submit(ActivityResponses(placements: placements)) }
                 .buttonStyle(.forgePrimary)
                 .disabled(placements.count < cards.count)
+        }
+    }
+
+    private func cardTile(_ card: CardGameConfig.Card) -> some View {
+        let on = picked == card.id
+        let hideWord = card.pictureOnly == true && card.imageUrl != nil
+        return Button { picked = on ? nil : card.id } label: {
+            VStack(spacing: BrandMetric.space1) {
+                if let ref = card.imageUrl {
+                    GamePicture(ref: ref).aspectRatio(4 / 3, contentMode: .fit)
+                }
+                if !hideWord {
+                    Text(card.label).font(BrandFont.bodyMedium).foregroundStyle(theme.ink)
+                        .multilineTextAlignment(.center)
+                }
+            }
+            .padding(BrandMetric.space2)
+            .frame(maxWidth: .infinity, minHeight: 56)
+            .background(on ? theme.emberSoft : theme.cream, in: RoundedRectangle(cornerRadius: BrandMetric.radiusSm))
+            .overlay(RoundedRectangle(cornerRadius: BrandMetric.radiusSm).stroke(on ? theme.ember : .clear, lineWidth: 3))
+            .overlay(markEdge(marks[card.id]))
+        }
+        .buttonStyle(.plain)
+        .draggable(card.id)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(card.label))
+        .accessibilityAddTraits(on ? [.isButton, .isSelected] : .isButton)
+    }
+
+    private func bucketBox(_ bucket: CardGameConfig.Bucket, cards placed: [CardGameConfig.Card]) -> some View {
+        VStack(alignment: .leading, spacing: BrandMetric.space2) {
+            Button {
+                guard let card = picked else { return }
+                placements[card] = bucket.id
+                picked = nil
+            } label: {
+                VStack(spacing: BrandMetric.space1) {
+                    if let ref = bucket.imageUrl {
+                        GamePicture(ref: ref).frame(maxHeight: 110)
+                    }
+                    Text(bucket.label).font(BrandFont.bodyMedium).foregroundStyle(theme.ink)
+                }
+                .frame(maxWidth: .infinity, minHeight: 56)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(Text(picked.map { _ in "Put it in \(bucket.label)" } ?? bucket.label))
+            ForEach(placed) { card in
+                Button {
+                    // Take it back out to the cards still to sort.
+                    placements[card.id] = nil
+                } label: {
+                    HStack(spacing: BrandMetric.space1) {
+                        if let ref = card.imageUrl { GamePicture(ref: ref).frame(width: 44, height: 44) }
+                        if !(card.pictureOnly == true && card.imageUrl != nil) {
+                            Text(card.label).font(BrandFont.small).foregroundStyle(theme.ink)
+                        }
+                        Spacer(minLength: 0)
+                        Image(systemName: "arrow.uturn.backward").foregroundStyle(theme.muted)
+                    }
+                    .padding(BrandMetric.space1)
+                    .frame(minHeight: 48)
+                    .background(theme.surface, in: RoundedRectangle(cornerRadius: BrandMetric.radiusSm))
+                    .overlay(markEdge(marks[card.id]))
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(Text("\(card.label), in \(bucket.label). Take it out."))
+            }
+        }
+        .padding(BrandMetric.space2)
+        .frame(maxWidth: .infinity, minHeight: 120, alignment: .top)
+        .background(
+            RoundedRectangle(cornerRadius: BrandMetric.radiusMd)
+                .strokeBorder(theme.line, style: StrokeStyle(lineWidth: 2, dash: [6]))
+        )
+        .dropDestination(for: String.self) { ids, _ in
+            guard let id = ids.first, (config.cards ?? []).contains(where: { $0.id == id }) else { return false }
+            placements[id] = bucket.id
+            picked = nil
+            return true
+        }
+    }
+}
+
+/// A game picture from an `asset:` ref (saved file or signed link) or a web address.
+/// Decorative: the card or box label is its spoken name.
+private struct GamePicture: View {
+    @Environment(AppModel.self) private var app
+    @Environment(\.forgeTheme) private var theme
+    let ref: String
+    @State private var url: URL?
+
+    var body: some View {
+        AsyncImage(url: url) { phase in
+            if case .success(let image) = phase {
+                image.resizable().aspectRatio(contentMode: .fit)
+            } else {
+                theme.cream
+            }
+        }
+        .clipShape(RoundedRectangle(cornerRadius: BrandMetric.radiusSm))
+        .accessibilityHidden(true)
+        .task(id: ref) {
+            url = ref.hasPrefix("asset:") ? try? await app.assets.url(for: ref) : URL(string: ref)
         }
     }
 }
