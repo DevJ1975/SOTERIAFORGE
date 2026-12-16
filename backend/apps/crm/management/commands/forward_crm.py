@@ -7,6 +7,7 @@ from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 from django.utils import timezone
 
+from apps.crm import order_sync
 from apps.crm.ghl import Client, GhlError
 from apps.crm.models import CrmEvent
 from apps.crm.sync import HANDLERS, Skip
@@ -18,9 +19,29 @@ BATCH = 50
 
 
 class Command(BaseCommand):
-    help = "Send up to 50 due CRM outbox events to GoHighLevel (run from a cron)."
+    help = (
+        "Send up to 50 due CRM outbox events to GoHighLevel, then apply new paid and "
+        "refunded GHL orders (run from a cron)."
+    )
 
     def handle(self, *args, **options):
+        self._events()
+        self._orders()
+
+    def _orders(self):
+        """Paid orders unlock Forge, refunds take access back. Needs only the token."""
+        if not (settings.GHL_TOKEN and settings.GHL_LOCATION_ID):
+            return
+        try:
+            with requests.Session() as session:
+                counts = order_sync.sync(Client(session))
+        except GhlError as error:
+            logger.error("GHL order sync failed: %s", error)
+            self.stdout.write(f"Order sync failed: {error}")
+            return
+        self.stdout.write("Order sync: " + ", ".join(f"{k} {v}" for k, v in counts.items()))
+
+    def _events(self):
         due = CrmEvent.objects.filter(delivered_at__isnull=True)
         if not settings.GHL_ENABLED:
             # Erasures queued before the sync was switched off still need sending.

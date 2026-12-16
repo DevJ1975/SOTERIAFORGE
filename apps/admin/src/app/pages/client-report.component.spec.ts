@@ -172,6 +172,7 @@ describe('ClientReportComponent', () => {
   const client = jest.fn();
   const clientExport = jest.fn();
   const certificates = jest.fn();
+  const expiringCertificates = jest.fn();
   const courses = jest.fn();
   const cohorts = jest.fn();
   const el = () => fixture.nativeElement as HTMLElement;
@@ -189,7 +190,10 @@ describe('ClientReportComponent', () => {
       imports: [ClientReportComponent],
       providers: [
         provideRouter([]),
-        { provide: ReportsApi, useValue: { client, clientExport, certificates } },
+        {
+          provide: ReportsApi,
+          useValue: { client, clientExport, certificates, expiringCertificates },
+        },
         { provide: LearningApi, useValue: { courses } },
         { provide: GamificationAdminApi, useValue: { cohorts } },
       ],
@@ -206,6 +210,7 @@ describe('ClientReportComponent', () => {
     certificates
       .mockReset()
       .mockResolvedValue({ blob: new Blob(['x']), filename: 'lakewood-certificates.pdf' });
+    expiringCertificates.mockReset().mockResolvedValue([]);
     courses.mockReset().mockResolvedValue([{ id: 'c1', title: 'Forklift Operator' }]);
     cohorts.mockReset().mockResolvedValue([]);
   });
@@ -228,13 +233,48 @@ describe('ClientReportComponent', () => {
     expect(chips).toEqual(['Expired', 'Overdue', 'Compliant']);
   });
 
+  it('lists certifications that expire soon, linked to their public check', async () => {
+    expiringCertificates.mockResolvedValue([
+      {
+        code: '7K3M-Q9TD-2HXW',
+        enrollmentId: 'e1',
+        memberId: 'm1',
+        recipient: 'Maria Delgado',
+        course: 'Forklift Operator',
+        completedOn: '2023-12-10',
+        expiresOn: '2027-01-20',
+        daysLeft: 41,
+        verifyUrl: 'https://soteriaforge.online/verify/7K3M-Q9TD-2HXW',
+      },
+    ]);
+    await create();
+    expect(expiringCertificates).toHaveBeenCalledWith(90);
+    expect(text()).toContain('Expiring certifications (1)');
+    const link = el().querySelector<HTMLAnchorElement>('a[href*="/verify/"]');
+    expect(link?.textContent).toContain('7K3M-Q9TD-2HXW');
+  });
+
   it('filters the roster by status', async () => {
     await create();
     fixture.componentInstance.statusFilter.set('compliant');
     fixture.detectChanges();
-    const rows = el().querySelectorAll('table:last-of-type tbody tr');
+    const tables = el().querySelectorAll('table');
+    const rows = tables[tables.length - 1].querySelectorAll('tbody tr');
     expect(rows).toHaveLength(1);
     expect(rows[0].textContent).toContain('Ada Lane');
+  });
+
+  it('puts every table in a sideways scroller so narrow phones never overflow', async () => {
+    await create();
+    const tables = Array.from(el().querySelectorAll('table'));
+    expect(tables.length).toBeGreaterThan(0);
+    for (const table of tables) {
+      const box = table.parentElement as HTMLElement;
+      expect(box.classList).toContain('cr__scroll');
+      // Keyboard users can scroll it too.
+      expect(box.getAttribute('tabindex')).toBe('0');
+      expect(box.getAttribute('aria-labelledby')).toBe(table.getAttribute('aria-labelledby'));
+    }
   });
 
   it('downloads the chosen formats with the current scope', async () => {

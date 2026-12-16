@@ -1,8 +1,10 @@
 """Certificates of Completion as PDF: one for a learner, or a batch for an admin.
 
-A certificate is drawn from a completed `Enrollment` every time, so nothing extra is
-stored. The layout is done by the Rust module `forge_report` (rust/forge-report) when it
-is installed; otherwise by reportlab, with the same content in a simpler frame.
+A certificate is drawn from a completed `Enrollment` and its `IssuedCertificate`
+(apps/learning/certificates.py), which holds the check code printed on it and in its QR
+code, and the date it stops being current. The layout is done by the Rust module
+`forge_report` (rust/forge-report) when it is installed; otherwise by reportlab, with the
+same content in a simpler frame.
 """
 
 import io
@@ -11,6 +13,8 @@ import logging
 import re
 
 from django.utils import timezone
+
+from apps.learning import certificates as issued
 
 from .client_export import DEFAULT_ACCENT, accent, forge_report
 
@@ -21,28 +25,47 @@ HEADING = "Certificate of Completion"
 MAX_BATCH = 2000
 
 
+def _day(value) -> str:
+    return value.strftime("%d %B %Y")
+
+
 def _completed_on(enrollment) -> str:
-    return timezone.localtime(enrollment.completed_at).date().strftime("%d %B %Y")
+    return _day(timezone.localtime(enrollment.completed_at).date())
 
 
-def entry(enrollment) -> dict:
-    """One certificate (select_related member, course)."""
-    return {
-        "recipient": enrollment.member.label,
-        "course": enrollment.course.title,
-        "completedOn": _completed_on(enrollment),
-        "certificateId": str(enrollment.pk),
+def entry(enrollment, cert=None) -> dict:
+    """One certificate (select_related member, course). `cert` is its IssuedCertificate."""
+    if cert is None:
+        return {
+            "recipient": enrollment.member.label,
+            "course": enrollment.course.title,
+            "completedOn": _completed_on(enrollment),
+            "certificateId": str(enrollment.pk),
+        }
+    shown = issued.display_code(cert.code)
+    item = {
+        "recipient": cert.recipient,
+        "course": cert.course_title,
+        "completedOn": _day(timezone.localtime(cert.completed_at).date()),
+        "certificateId": shown,
+        "verify": f"Check this certificate at {issued.verify_url().split('://', 1)[-1]}"
+        f" with code {shown}, or scan the QR code.",
+        "qr": issued.verify_url(cert.code),
     }
+    if cert.expires_on:
+        item["expiresOn"] = _day(cert.expires_on)
+    return item
 
 
 def spec(tenant, enrollments) -> dict:
+    found = issued.issue_many(enrollments)
     return {
         "accent": accent(tenant),
         "title": f"{tenant.name} {HEADING}",
         "author": "Soteria Forge",
         "issuer": tenant.name,
         "heading": HEADING,
-        "certificates": [entry(e) for e in enrollments],
+        "certificates": [entry(e, found.get(e.pk)) for e in enrollments],
     }
 
 
@@ -58,7 +81,8 @@ def filename(tenant, enrollments) -> str:
 
 def render(tenant, enrollments, logo: bytes | None = None) -> bytes:
     document = spec(tenant, enrollments)
-    if forge_report is not None:
+    # An older wheel refuses the QR and expiry fields (its spec denies unknown fields).
+    if forge_report is not None and getattr(forge_report, "CERTIFICATE_SPEC", 1) >= 2:
         try:
             return forge_report.certificates_pdf(json.dumps(document), logo)
         except forge_report.RenderError:
@@ -68,6 +92,9 @@ def render(tenant, enrollments, logo: bytes | None = None) -> bytes:
 
 def python_pdf(document: dict, logo: bytes | None = None) -> bytes:
     """The reportlab fallback: same content, plainer frame."""
+    from reportlab.graphics import renderPDF
+    from reportlab.graphics.barcode.qr import QrCodeWidget
+    from reportlab.graphics.shapes import Drawing
     from reportlab.lib import colors
     from reportlab.lib.pagesizes import landscape, letter
     from reportlab.lib.utils import ImageReader
@@ -130,13 +157,39 @@ def python_pdf(document: dict, logo: bytes | None = None) -> bytes:
         canvas.setFillColor(brand)
         canvas.setFont("Helvetica-Bold", size)
         canvas.drawCentredString(centre, y, cert["course"])
+        middle, step = centre, 230
+        if cert.get("qr"):
+            # Bottom right, inside the inner rule and clear of the corner; columns move left.
+            size, qx, qy = 72, width - 30 - 38 - 72, 50
+            widget = QrCodeWidget(cert["qr"], barLevel="M", barBorder=2)
+            x0, y0, x1, y1 = widget.getBounds()
+            drawing = Drawing(
+                size, size, transform=[size / (x1 - x0), 0, 0, size / (y1 - y0), 0, 0]
+            )
+            drawing.add(widget)
+            canvas.setFillColor(colors.white)
+            canvas.rect(qx, qy, size, size, stroke=0, fill=1)
+            renderPDF.draw(drawing, canvas, qx, qy)
+            canvas.setFillColor(grey)
+            canvas.setFont("Helvetica", 6.5)
+            canvas.drawCentredString(qx + size / 2, qy - 10, "SCAN TO VERIFY")
+            middle, step = (30 + qx) / 2, 190
+        second = (
+            ("VALID UNTIL", cert["expiresOn"])
+            if cert.get("expiresOn")
+            else ("ISSUED BY", document["issuer"])
+        )
         columns = [
             ("DATE OF COMPLETION", cert["completedOn"]),
-            ("ISSUED BY", document["issuer"]),
+            second,
             ("CERTIFICATE ID", cert["certificateId"]),
         ]
+        if cert.get("verify"):
+            canvas.setFillColor(grey)
+            canvas.setFont("Helvetica", 7.5)
+            canvas.drawCentredString(middle, 48, cert["verify"])
         for index, (label, value) in enumerate(columns):
-            x = centre + (index - 1) * 230
+            x = middle + (index - 1) * step
             canvas.setFillColor(ink)
             canvas.setFont("Helvetica", 8.5 if index == 2 else 11)
             canvas.drawCentredString(x, 98, value)

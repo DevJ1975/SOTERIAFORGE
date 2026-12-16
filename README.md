@@ -23,13 +23,13 @@ spec's recommended defaults and are revisited in their phases.
 
 - **Frontend:** Angular 22 (standalone, signals, new control flow, `@defer`,
   SSR for storefront), Nx monorepo, NgRx SignalStore, PrimeNG, PWA.
-- **Backend/data:** Django 6 + DRF on Railway, Postgres (+ pgvector),
+- **Backend/data:** Django 6 + DRF, Postgres (+ pgvector),
   S3-compatible bucket for media. See `backend/`.
 - **Standards:** SCORM 1.2/2004 (`scorm-again`), xAPI, cmi5, Open Badges 3.0.
 - **AI:** course tutor on Django (pgvector retrieval), per-tenant isolated sources.
 - **Interactive:** Rive, Phaser/PixiJS, Unity WebGL via cmi5.
-- **Hosting:** Railway (Angular apps, Django API, SCORM content origin, Postgres,
-  bucket); see `docs/railway-go-live-plan.md`. AWS (`infra/aws/`) is next.
+- **Hosting:** one VPS running Docker Compose behind Coolify's Traefik (Angular apps,
+  Django API, SCORM content origin, Postgres, file storage); see `deploy/vps/README.md`.
 
 ## Workspace layout
 

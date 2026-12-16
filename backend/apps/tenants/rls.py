@@ -28,6 +28,33 @@ def _set(name: str, value: str) -> None:
         cur.execute("SELECT set_config(%s, %s, false)", [name, value])
 
 
+def _swap(tenant: str | None, bypass: str | None) -> tuple[str, str]:
+    """Read both settings and, in the same statement, set the ones that are not None.
+
+    One round trip instead of a read plus a write for each setting. The reads in a
+    SELECT list see the values from before the writes, so the pair returned is the
+    state being replaced.
+    """
+    with connection.cursor() as cur:
+        cur.execute(
+            "SELECT current_setting(%s, true), current_setting(%s, true), "
+            "CASE WHEN %s::text IS NULL THEN NULL ELSE set_config(%s, %s::text, false) END, "
+            "CASE WHEN %s::text IS NULL THEN NULL ELSE set_config(%s, %s::text, false) END",
+            [
+                TENANT_SETTING,
+                BYPASS_SETTING,
+                tenant,
+                TENANT_SETTING,
+                tenant,
+                bypass,
+                BYPASS_SETTING,
+                bypass,
+            ],
+        )
+        row = cur.fetchone()
+    return row[0] or "", row[1] or ""
+
+
 def _get(name: str) -> str:
     with connection.cursor() as cur:
         cur.execute("SELECT current_setting(%s, true)", [name])
@@ -45,8 +72,7 @@ def set_bypass(on: bool) -> None:
 @contextmanager
 def bypass() -> Iterator[None]:
     """Temporarily see every tenant's rows (platform-level lookups only)."""
-    previous = _get(BYPASS_SETTING)
-    set_bypass(True)
+    previous = _swap(None, "on")[1]
     try:
         yield
     finally:
@@ -56,14 +82,11 @@ def bypass() -> Iterator[None]:
 @contextmanager
 def request_scope() -> Iterator[None]:
     """Start a request with no tenant and no bypass; restore the previous state after."""
-    previous = (_get(TENANT_SETTING), _get(BYPASS_SETTING))
-    set_tenant(None)
-    set_bypass(False)
+    previous = _swap("", "off")
     try:
         yield
     finally:
-        _set(TENANT_SETTING, previous[0])
-        _set(BYPASS_SETTING, previous[1])
+        _swap(*previous)
 
 
 def policy_sql(table: str) -> tuple[str, str]:

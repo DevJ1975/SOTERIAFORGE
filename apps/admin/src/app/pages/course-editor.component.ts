@@ -92,6 +92,38 @@ import { LessonFormComponent, type PickerOption } from './lesson-form.component'
           }
         </div>
 
+        <!-- Certificate validity -->
+        <div class="course-editor__offline">
+          <h2>Certificate validity</h2>
+          <label class="course-editor__checkbox-label" for="valid-for-months">
+            Certificates stay current for
+            <input
+              pInputText
+              id="valid-for-months"
+              type="number"
+              min="1"
+              max="120"
+              inputmode="numeric"
+              class="course-editor__months"
+              [(ngModel)]="validForMonths"
+              placeholder="never expire"
+              [disabled]="savingValidity()"
+              (change)="saveValidity()"
+            />
+            months
+          </label>
+          <p class="course-editor__hint">
+            For training that must be renewed, like forklift operation (36 months). Learners and
+            admins are reminded 90, 60 and 30 days before a certificate expires. Leave blank if
+            certificates never expire. Changes apply to certificates issued from now on.
+          </p>
+          @if (saveValidityError()) {
+            <p class="course-editor__error">{{ saveValidityError() }}</p>
+          } @else if (validitySaved()) {
+            <p class="course-editor__assign-result" role="status">Certificate validity saved.</p>
+          }
+        </div>
+
         <!-- Add Module Form -->
         <div class="course-editor__add-module">
           <h2>Add Module</h2>
@@ -349,8 +381,12 @@ import { LessonFormComponent, type PickerOption } from './lesson-form.component'
         padding: 1.25rem;
         margin-top: 1.5rem;
       }
+      .course-editor__months {
+        width: 6rem;
+      }
       .course-editor__checkbox-label {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         gap: 0.5rem;
         min-height: 44px;
@@ -477,6 +513,12 @@ export class CourseEditorComponent implements OnInit {
   protected readonly publishing = signal(false);
   protected readonly publishError = signal<string | null>(null);
 
+  // Certificate validity in months (null: never expires).
+  protected validForMonths: number | null = null;
+  protected readonly savingValidity = signal(false);
+  protected readonly saveValidityError = signal<string | null>(null);
+  protected readonly validitySaved = signal(false);
+
   // Offline availability (MO-07)
   protected availableOffline = false;
   protected readonly savingOffline = signal(false);
@@ -531,6 +573,7 @@ export class CourseEditorComponent implements OnInit {
       const c = await this.api.course(courseId);
       this.course.set(c);
       this.availableOffline = c.availableOffline;
+      this.validForMonths = c.validForMonths ?? null;
     } catch (err) {
       this.loadError.set(authoringErrorMessage(err, 'Failed to load course'));
       return;
@@ -690,6 +733,32 @@ export class CourseEditorComponent implements OnInit {
       index + delta,
     );
     if (ids) await this.mutate(() => this.api.reorderLessons(ids), 'Failed to reorder lessons');
+  }
+
+  /** Persist how many months the course's certificates stay current (blank: forever). */
+  protected async saveValidity(): Promise<void> {
+    const current = this.course();
+    if (!current) return;
+    const raw = this.validForMonths as number | string | null;
+    const months = raw === null || raw === '' ? null : Math.round(Number(raw));
+    if (months !== null && (!Number.isFinite(months) || months < 1 || months > 120)) {
+      this.saveValidityError.set('Enter a number of months from 1 to 120, or leave it blank.');
+      return;
+    }
+    this.savingValidity.set(true);
+    this.saveValidityError.set(null);
+    this.validitySaved.set(false);
+    try {
+      await this.api.updateCourse(current.id, { validForMonths: months });
+      this.course.set({ ...current, validForMonths: months });
+      this.validForMonths = months;
+      this.validitySaved.set(true);
+    } catch (err) {
+      this.validForMonths = current.validForMonths ?? null;
+      this.saveValidityError.set(authoringErrorMessage(err, 'Failed to save certificate validity'));
+    } finally {
+      this.savingValidity.set(false);
+    }
   }
 
   /** Persist the `availableOffline` author opt-in (MO-07). */

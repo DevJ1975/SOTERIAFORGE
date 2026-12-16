@@ -20,6 +20,7 @@ class XpSource(models.TextChoices):
     HAZARD_BOARD = "hazard_board", "Hazard Board clue answered right"
     LESSON_BEAT = "lesson_beat", "Forge Immersive activity right first time"
     CREW_GAME = "crew_game", "Crew game played in a live class"
+    GAME_MILESTONE = "game_milestone", "Game score milestone reached"
 
 
 class XpEvent(models.Model):
@@ -154,6 +155,10 @@ class BadgeRule(models.TextChoices):
     STREAK_DAYS = "streak_days", "Pulse streak (days)"
     LEVEL = "level", "Level reached"
     XP_TOTAL = "xp_total", "Total XP"
+    ARCADE_GAMES = "arcade_games", "Arcade cabinets played (ranked)"
+    ARCADE_CLEAN = "arcade_clean", "Arcade clean runs (different cabinets)"
+    ARCADE_BEST_SCORE = "arcade_best_score", "Arcade best score"
+    ARCADE_DAILIES = "arcade_dailies", "Arcade daily challenges played"
     MANUAL = "manual", "Instructor sign-off"
 
 

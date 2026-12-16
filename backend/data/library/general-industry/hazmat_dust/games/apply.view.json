@@ -1,0 +1,62 @@
+{
+  "id": "hazmat_dust.apply",
+  "lang": "en",
+  "title": "Lesson 12: two calls on the floor",
+  "kind": "scenario_cards",
+  "config": {
+    "kind": "scenario_cards",
+    "title": "Two calls on the floor. What do you do?",
+    "passMark": 100,
+    "scenarios": [
+      {
+        "id": "blow",
+        "prompt": "End of shift. A coworker grabs the air hose to blow the sawdust off the beams and machines. 'Fastest way to clean,' he says.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Help him, it'll be done in five minutes.",
+            "isCorrect": false,
+            "feedback": "Blowing dust makes a cloud, which is one side of the explosion pentagon."
+          },
+          {
+            "id": "b",
+            "text": "Suggest the approved vacuum instead, and mention the dust buildup up high.",
+            "isCorrect": true,
+            "feedback": "Right. Vacuum it so it never becomes a cloud, and get the high spots cleaned."
+          },
+          {
+            "id": "c",
+            "text": "Open the doors and blow it outside.",
+            "isCorrect": false,
+            "feedback": "It still makes a cloud inside first. Use the approved vacuum."
+          }
+        ]
+      },
+      {
+        "id": "pour",
+        "prompt": "You need to fill a safety can with solvent from a drum. The grounding clamp is hanging loose on the rack.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Pour quickly. It's only a gallon.",
+            "isCorrect": false,
+            "feedback": "Pouring builds static. One spark can light the vapor."
+          },
+          {
+            "id": "b",
+            "text": "Clamp the bonding and grounding wires to bare metal, then pour.",
+            "isCorrect": true,
+            "feedback": "Right. Bond and ground first, every time."
+          },
+          {
+            "id": "c",
+            "text": "Pour it into an open bucket instead.",
+            "isCorrect": false,
+            "feedback": "An open bucket releases even more vapor. Use the safety can, bonded and grounded."
+          }
+        ]
+      }
+    ]
+  },
+  "pictures": {}
+}

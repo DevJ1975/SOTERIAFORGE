@@ -26,6 +26,7 @@ from apps.gamification.models import XpSource
 from apps.learning.access import Conflict, acting_tenant, get_lesson, require_enrollment
 from apps.learning.models import Lesson
 from apps.learning.progress import lock_enrollment, touch
+from apps.tenants import site_profile
 
 from . import deck as rules
 from . import immersive
@@ -277,6 +278,8 @@ class PublishedDeckView(APIView):
                 }
             )
         doc = rules.learner(deck.published.doc)  # no answers, notes or hidden slides
+        # Generic courses name plant facts as {{site.<slot>}}: fill in this tenant's.
+        doc = site_profile.fill(doc, lesson.tenant.site_profile)
         slide_ids = {s.get("id") for s in doc.get("slides", [])}
         narration = {
             n.slide_id: f"asset:{n.asset_id}"
@@ -338,9 +341,9 @@ class AnswersView(APIView):
     def get(self, request, lesson_id):
         lesson, version = self._published(request, lesson_id)
         enrollment = require_enrollment(request, lesson.module.course)
-        answers = SlideAnswer.objects.filter(enrollment=enrollment, lesson=lesson).order_by(
-            "first_answered_at"
-        )
+        answers = SlideAnswer.objects.filter(
+            enrollment=enrollment, lesson=lesson, cycle=enrollment.cycle
+        ).order_by("first_answered_at")
         return Response([answer_body(a, version.doc) for a in answers])
 
     @extend_schema(request=AnswerSerializer, responses=AnswerResultSerializer)
@@ -359,7 +362,12 @@ class AnswersView(APIView):
             now = timezone.now()
             answer = (
                 SlideAnswer.objects.select_for_update()
-                .filter(enrollment=enrollment, lesson=lesson, block_id=block_id)
+                .filter(
+                    enrollment=enrollment,
+                    lesson=lesson,
+                    block_id=block_id,
+                    cycle=enrollment.cycle,
+                )
                 .first()
             )
             award = None
@@ -374,6 +382,7 @@ class AnswersView(APIView):
                     first_correct=correct,
                     first_answered_at=now,
                     solved_at=now if correct else None,
+                    cycle=enrollment.cycle,
                 )
                 if correct and graded["xp"] > 0:
                     award = award_xp(

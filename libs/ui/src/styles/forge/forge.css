@@ -11,7 +11,7 @@
 .sf-icon--sm { width: 18px; height: 18px; }
 
 /* ---------- Buttons ---------- */
-.sf-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--sf-space-2); height: var(--sf-control-height); padding: 0 var(--sf-space-5); border-radius: var(--sf-radius-md); border: 1px solid transparent; font: inherit; font-size: var(--sf-text-base); font-weight: var(--sf-weight-semibold); cursor: pointer; text-decoration: none; transition: background var(--sf-dur-fast) var(--sf-ease), box-shadow var(--sf-dur-fast) var(--sf-ease), transform var(--sf-dur-fast) var(--sf-ease); }
+.sf-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--sf-space-2); min-height: var(--sf-control-height); padding: 4px var(--sf-space-5); text-align: center; line-height: 1.2; border-radius: var(--sf-radius-md); border: 1px solid transparent; font: inherit; font-size: var(--sf-text-base); font-weight: var(--sf-weight-semibold); cursor: pointer; text-decoration: none; transition: background var(--sf-dur-fast) var(--sf-ease), box-shadow var(--sf-dur-fast) var(--sf-ease), transform var(--sf-dur-fast) var(--sf-ease); }
 .sf-btn:focus-visible { outline: 3px solid rgba(220, 72, 27, 0.45); outline-offset: 2px; }
 .sf-btn:active { transform: translateY(1px); }
 .sf-btn:disabled, .sf-btn[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; transform: none; }
@@ -25,8 +25,8 @@
 .sf-btn--ghost { background: transparent; color: var(--sf-ember-on-soft); }
 .sf-btn--ghost:hover { background: var(--sf-ember-soft); }
 .sf-btn--danger { background: var(--sf-danger); color: #fff; }
-.sf-btn--sm { height: 36px; padding: 0 var(--sf-space-4); font-size: var(--sf-text-sm); border-radius: 10px; }
-.sf-btn--icon { width: var(--sf-control-height); padding: 0; }
+.sf-btn--sm { min-height: 36px; padding: 4px var(--sf-space-4); font-size: var(--sf-text-sm); border-radius: 10px; }
+.sf-btn--icon { width: var(--sf-control-height); height: var(--sf-control-height); padding: 0; }
 .sf-btn--pulse { box-shadow: 0 0 0 5px rgba(220, 72, 27, 0.25); } /* "Ask Forge" attention state */
 
 /* ---------- Tags, pills, chips ---------- */

@@ -1,0 +1,33 @@
+{
+  "id": "hazcom.sds",
+  "format": 3,
+  "passScore": 80,
+  "parTimeMs": 40000,
+  "minDurationMs": 4000,
+  "game": {
+    "template": "switchboard",
+    "sockets": ["s2-a", "s4-a", "s6-a", "s7-a", "s8-a"],
+    "calls": [
+      {
+        "id": "s2",
+        "to": "s2-a"
+      },
+      {
+        "id": "s4",
+        "to": "s4-a"
+      },
+      {
+        "id": "s6",
+        "to": "s6-a"
+      },
+      {
+        "id": "s7",
+        "to": "s7-a"
+      },
+      {
+        "id": "s8",
+        "to": "s8-a"
+      }
+    ]
+  }
+}

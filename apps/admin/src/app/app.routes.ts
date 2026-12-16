@@ -38,6 +38,12 @@ export const appRoutes: Routes = [
     loadComponent: () => import('./pages/branding.component').then((m) => m.BrandingComponent),
   },
   {
+    path: 'site-profile',
+    canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin', 'instructor')],
+    loadComponent: () =>
+      import('./pages/site-profile.component').then((m) => m.SiteProfileComponent),
+  },
+  {
     path: 'courses',
     canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin', 'instructor')],
     loadChildren: () => import('./courses.routes').then((m) => m.courseRoutes),
@@ -77,6 +83,11 @@ export const appRoutes: Routes = [
     path: 'standards',
     canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin', 'instructor')],
     loadComponent: () => import('./pages/standards.component').then((m) => m.StandardsComponent),
+  },
+  {
+    path: 'lrs',
+    canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin')],
+    loadComponent: () => import('./pages/lrs.component').then((m) => m.LrsComponent),
   },
   {
     path: 'reports',
@@ -122,6 +133,34 @@ export const appRoutes: Routes = [
       import('./pages/training-matrix.component').then((m) => m.TrainingMatrixComponent),
   },
   {
+    // Support tickets from learners (apps/support): inbox, how-to guide, one ticket.
+    path: 'support',
+    canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin')],
+    loadComponent: () =>
+      import('./pages/support/support-lib.pages').then((m) => m.SupportInboxComponent),
+  },
+  {
+    path: 'support/guide',
+    canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin')],
+    data: { audience: 'staff', backLabel: 'Support tickets' },
+    loadComponent: () =>
+      import('./pages/support/support-lib.pages').then((m) => m.SupportGuideComponent),
+  },
+  {
+    path: 'support/:number',
+    canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin')],
+    data: { backLabel: 'Support tickets' },
+    loadComponent: () =>
+      import('./pages/support/support-lib.pages').then((m) => m.SupportThreadComponent),
+  },
+  {
+    // Error log (apps/errorlog): server errors and app crashes, kept per tenant.
+    path: 'errors',
+    canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin')],
+    loadComponent: () =>
+      import('./pages/support/support-lib.pages').then((m) => m.ErrorLogComponent),
+  },
+  {
     path: 'audit',
     component: AuditLogComponent,
     canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin')],
@@ -130,6 +169,17 @@ export const appRoutes: Routes = [
     path: 'access-review',
     component: AccessReviewComponent,
     canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin')],
+  },
+  {
+    // In-app wiki: step-by-step guides with screenshots and FAQs (EN/ES).
+    path: 'wiki',
+    canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin', 'instructor')],
+    loadComponent: () => import('./pages/wiki.page').then((m) => m.WikiPageComponent),
+  },
+  {
+    path: 'wiki/:slug',
+    canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin', 'instructor')],
+    loadComponent: () => import('./pages/wiki.page').then((m) => m.WikiPageComponent),
   },
   { path: '**', redirectTo: '' },
 ];

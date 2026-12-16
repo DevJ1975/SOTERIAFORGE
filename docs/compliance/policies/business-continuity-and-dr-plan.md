@@ -20,7 +20,7 @@
   re-imported from source packages.
 - **Code and infrastructure**: GitHub (the repository and `.railway/railway.ts`).
 - **Secrets**: Railway variables; the list of names (not values) is kept in
-  `docs/railway-go-live-plan.md`. `FORGE_FIELD_ENCRYPTION_KEY` and
+  `docs/archive/railway-go-live-plan.md`. `FORGE_FIELD_ENCRYPTION_KEY` and
   `DJANGO_SECRET_KEY` are also kept in the Company password manager, because
   authenticator seeds can't be read without them.
 

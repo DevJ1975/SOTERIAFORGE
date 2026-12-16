@@ -1,0 +1,34 @@
+{
+  "id": "exit_fire.classes",
+  "format": 3,
+  "passScore": 80,
+  "parTimeMs": 40000,
+  "minDurationMs": 4000,
+  "game": {
+    "template": "switchboard",
+    "sockets": ["a-a", "b-a", "c-a", "d-a", "k-a"],
+    "calls": [
+      {
+        "id": "a",
+        "to": "a-a"
+      },
+      {
+        "id": "b",
+        "to": "b-a"
+      },
+      {
+        "id": "c",
+        "to": "c-a",
+        "critical": true
+      },
+      {
+        "id": "d",
+        "to": "d-a"
+      },
+      {
+        "id": "k",
+        "to": "k-a"
+      }
+    ]
+  }
+}

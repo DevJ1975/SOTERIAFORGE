@@ -243,6 +243,32 @@ def test_signed_in_member_changes_their_password(learner):
     assert refresh(client).status_code == 401  # the earlier session ended
 
 
+def test_the_app_gets_its_new_refresh_token_back_after_a_password_change(learner):
+    _, res = login("ada@example.com", tenant="acme")
+    api = client_for(res.data["access"], tenant="acme")
+    web = api.post(
+        "/api/auth/password",
+        {"current": PASSWORD, "password": "a brand new passphrase"},
+        format="json",
+    )
+    assert "refresh" not in web.data  # the browser keeps it in the cookie
+    api = client_for(web.data["access"], tenant="acme")
+    app = api.post(
+        "/api/auth/password",
+        {
+            "current": "a brand new passphrase",
+            "password": "another new passphrase",
+            "client": "mobile",
+        },
+        format="json",
+    )
+    assert app.status_code == 200 and app.data["refresh"]
+    again = APIClient().post(
+        "/api/auth/refresh", {"refresh": app.data["refresh"], "client": "mobile"}, format="json"
+    )
+    assert again.status_code == 200, again.data
+
+
 def test_eight_characters_is_long_enough(learner):
     APIClient().post(
         "/api/auth/password-reset", {"email": "ada@example.com", "tenant": "acme"}, format="json"

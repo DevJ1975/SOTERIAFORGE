@@ -1,0 +1,62 @@
+{
+  "id": "osha.apply",
+  "lang": "en",
+  "title": "Lesson 1: two calls on the floor",
+  "kind": "scenario_cards",
+  "config": {
+    "kind": "scenario_cards",
+    "title": "Two situations from the floor. What's the best move?",
+    "passMark": 100,
+    "scenarios": [
+      {
+        "id": "blocked",
+        "prompt": "Night shift. The exit door by the shipping dock is blocked by a stack of pallets again. A new coworker says, 'Don't say anything, they'll put you on weekends.' What do you do?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Leave it. Day shift will move the pallets.",
+            "isCorrect": false,
+            "feedback": "A blocked exit can trap everyone on your shift tonight. Exit routes must be kept clear at all times. [29 CFR 1910.37(a)(3)]"
+          },
+          {
+            "id": "b",
+            "text": "Report it to your supervisor or through the plant system now. If it isn't fixed, contact OSHA. You can't legally be punished for reporting.",
+            "isCorrect": true,
+            "feedback": "Right. Start with your plant's reporting path. If nothing changes, OSHA takes complaints, and Section 11(c) protects you from payback."
+          },
+          {
+            "id": "c",
+            "text": "Post a photo on social media so management gets the message.",
+            "isCorrect": false,
+            "feedback": "That doesn't get the door cleared tonight. Report it through the plant system or to OSHA, where it gets acted on."
+          }
+        ]
+      },
+      {
+        "id": "payback",
+        "prompt": "Two weeks after you reported a missing machine guard, you're moved from days to the overnight shift. Nobody gives a reason. What should you know?",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Nothing can be done; shift assignments are up to the company.",
+            "isCorrect": false,
+            "feedback": "Moving someone to a worse shift as payback for a safety report is retaliation, and it's illegal. [OSH Act 11(c)]"
+          },
+          {
+            "id": "b",
+            "text": "You have 30 days from the move to file a Section 11(c) whistleblower complaint with OSHA.",
+            "isCorrect": true,
+            "feedback": "Right. File within 30 days. Write down dates and what was said, and keep copies of your report."
+          },
+          {
+            "id": "c",
+            "text": "Wait a few months to see if it gets better, then file.",
+            "isCorrect": false,
+            "feedback": "The 11(c) window is 30 days from the retaliation. Waiting can cost you the complaint."
+          }
+        ]
+      }
+    ]
+  },
+  "pictures": {}
+}

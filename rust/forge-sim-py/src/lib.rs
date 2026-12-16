@@ -47,10 +47,19 @@ fn validate_scenario(scenario: &str) -> PyResult<()> {
     forge_sim::validate_scenario_json(scenario).map_err(raise)
 }
 
+/// plan(game: str, seed: int) -> str
+///
+/// What a seed decides for a format 3 game (play order, waves, inherited job), as JSON.
+#[pyfunction]
+fn plan(game: &str, seed: u64) -> PyResult<String> {
+    forge_sim::plan_json(game, &seed.to_string()).map_err(raise)
+}
+
 #[pymodule(name = "forge_sim")]
 fn forge_sim_module(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(replay, m)?)?;
     m.add_function(wrap_pyfunction!(validate_scenario, m)?)?;
+    m.add_function(wrap_pyfunction!(plan, m)?)?;
     m.add("RULES_VERSION", forge_sim::RULES_VERSION)?;
     m.add("ScenarioError", m.py().get_type::<ScenarioError>())?;
     m.add("ActionLogError", m.py().get_type::<ActionLogError>())?;

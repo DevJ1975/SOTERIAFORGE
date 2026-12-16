@@ -35,7 +35,8 @@ from .models import (
     Module,
     PublishStatus,
 )
-from .progress import complete_lesson, touch
+from .offline import course_offline
+from .progress import add_seat_time, complete_lesson, touch
 from .serializers import (
     ActivityResultSerializer,
     ActivitySubmitSerializer,
@@ -43,6 +44,8 @@ from .serializers import (
     AssignSerializer,
     CompleteSerializer,
     CompletionSerializer,
+    CourseOfflineSerializer,
+    CourseOfflineSummarySerializer,
     CourseOutlineSerializer,
     CourseSerializer,
     EnrollmentSerializer,
@@ -51,6 +54,8 @@ from .serializers import (
     ModuleSerializer,
     MyEnrollmentSerializer,
     RuntimeSerializer,
+    SeatTimeResultSerializer,
+    SeatTimeSerializer,
     lesson_summary,
 )
 
@@ -143,6 +148,28 @@ class CourseDetailView(AuthorWrites, APIView):
         return Response(CourseSerializer(course).data)
 
 
+class CourseOfflineView(APIView):
+    """What of a course plays with no connection, and the files the app keeps for it."""
+
+    permission_classes = [IsActiveMember]
+
+    @extend_schema(responses=CourseOfflineSerializer)
+    def get(self, request, course_id):
+        return Response(course_offline(get_course(request, course_id)))
+
+
+class CoursesOfflineView(APIView):
+    """Admin: which of the tenant's courses are fully offline-ready, and what isn't."""
+
+    permission_classes = [IsActiveMember, HasTenantRole]
+    tenant_roles = TENANT_STAFF
+
+    @extend_schema(responses=CourseOfflineSummarySerializer(many=True))
+    def get(self, request):
+        courses = visible_courses(request).order_by("title")
+        return Response([course_offline(c, with_assets=False) for c in courses])
+
+
 class ModuleCreateView(AuthorWrites, APIView):
     @extend_schema(request=ModuleSerializer, responses={201: ModuleSerializer})
     def post(self, request, course_id):
@@ -204,7 +231,9 @@ def lesson_detail(lesson: Lesson, enrollment: Enrollment | None) -> dict:
     quiz = None
     if lesson.quiz is not None:
         answers = (
-            CheckAnswer.objects.filter(enrollment=enrollment, lesson=lesson) if enrollment else []
+            CheckAnswer.objects.filter(enrollment=enrollment, lesson=lesson, cycle=enrollment.cycle)
+            if enrollment
+            else []
         )
         try:
             questions = [public_question(q) for q in parse_questions(lesson.quiz.questions)]
@@ -446,6 +475,24 @@ class LessonCompleteView(APIView):
         body.is_valid(raise_exception=True)
         result = complete_lesson(enrollment, lesson, score=body.validated_data.get("score"))
         return Response(result.as_json())
+
+
+class LessonSeatTimeView(APIView):
+    """Seat time: the lesson player reports the seconds a lesson was open and in view.
+
+    Sent every 30 seconds or so while the page is visible. The server caps each beat by
+    the wall clock (apps/learning/progress.py `add_seat_time`), so the total can be
+    trusted for contact-hour records.
+    """
+
+    @extend_schema(request=SeatTimeSerializer, responses=SeatTimeResultSerializer)
+    def post(self, request, lesson_id):
+        lesson = get_lesson(request, lesson_id)
+        enrollment = require_enrollment(request, lesson.module.course)
+        body = SeatTimeSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        total = add_seat_time(enrollment, lesson, body.validated_data["seconds"])
+        return Response({"secondsSpent": total})
 
 
 def lesson_game_id(lesson: Lesson) -> uuid.UUID | None:

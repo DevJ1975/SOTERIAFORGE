@@ -1,5 +1,5 @@
 """Soteria Forge API settings. Everything environment-specific comes from env vars
-(service variables on Railway, task-definition variables and secrets on AWS, `.env`
+(the server's deploy/vps/.env, `.env`
 locally)."""
 
 import hashlib
@@ -32,12 +32,6 @@ if not SECRET_KEY:
     SECRET_KEY = "dev-only-insecure-key"  # noqa: S105
 
 ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1")
-# Railway sets RAILWAY_PUBLIC_DOMAIN on services with a public domain.
-if os.environ.get("RAILWAY_PUBLIC_DOMAIN"):
-    ALLOWED_HOSTS.append(os.environ["RAILWAY_PUBLIC_DOMAIN"])
-# Railway's deploy health check sends this Host header; without it /healthz is a 400.
-if os.environ.get("RAILWAY_ENVIRONMENT_NAME"):
-    ALLOWED_HOSTS.append("healthcheck.railway.app")
 # Only Django admin uses cookies/CSRF (the API authenticates with Django access tokens),
 # and it must be served over https on the same host.
 CSRF_TRUSTED_ORIGINS = env_list("CSRF_TRUSTED_ORIGINS")
@@ -72,6 +66,9 @@ INSTALLED_APPS = [
     "apps.workforce",
     "apps.crm",
     "apps.notify",
+    "apps.mailer",
+    "apps.support",
+    "apps.errorlog",
     # Before oauth2_provider so its templates (consent page) override the toolkit's.
     "apps.mcp",
     "oauth2_provider",
@@ -122,12 +119,20 @@ if any(m in os.environ.get("DATABASE_URL", "") for m in (":6543", "pgbouncer=tru
         "DATABASE_URL points at a transaction-mode pooler; row-level security needs "
         "a direct or session-mode Postgres connection"
     )
+# The API runs under ASGI (uvicorn), where Django runs each sync view in a fresh
+# executor thread. A persistent connection (CONN_MAX_AGE > 0) stays open in that
+# thread's local storage after the request, so idle connections pile up until
+# Postgres refuses new ones ("remaining connection slots are reserved", seen on the
+# VPS 2026-12-11 with 87 idle forge_app connections). Django's docs say to disable
+# persistent connections in async mode, so close each connection at the end of the
+# request by default. DB_CONN_MAX_AGE can raise it for a purely sync (WSGI) process.
+DB_CONN_MAX_AGE = int(os.environ.get("DB_CONN_MAX_AGE", "0"))
 DATABASES = {
     "default": dj_database_url.config(
         env="DATABASE_URL",
         default="postgres://forge:forge@localhost:5433/forge",
-        conn_max_age=60,
-        conn_health_checks=True,
+        conn_max_age=DB_CONN_MAX_AGE,
+        conn_health_checks=DB_CONN_MAX_AGE > 0,
     )
 }
 # AWS: an RDS-managed secret holds the owner's username/password as separate values,
@@ -191,14 +196,20 @@ REST_FRAMEWORK = {
         "pin_login": os.environ.get("FORGE_PIN_LOGIN_RATE", "30/min"),
         "public_sign_up": os.environ.get("FORGE_PUBLIC_SIGN_UP_RATE", "10/hour"),
         "public_lead": os.environ.get("FORGE_PUBLIC_LEAD_RATE", "10/hour"),
+        "public_otis": os.environ.get("FORGE_PUBLIC_OTIS_RATE", "40/hour"),
+        "public_verify": os.environ.get("FORGE_PUBLIC_VERIFY_RATE", "60/hour"),
         "password_login": os.environ.get("FORGE_PASSWORD_LOGIN_RATE", "30/min"),
         "password_reset": os.environ.get("FORGE_PASSWORD_RESET_RATE", "10/hour"),
         "mfa_verify": os.environ.get("FORGE_MFA_VERIFY_RATE", "30/min"),
+        "passkey_sign_in": os.environ.get("FORGE_PASSKEY_SIGN_IN_RATE", "30/min"),
+        "superadmin_door": os.environ.get("FORGE_SUPERADMIN_DOOR_RATE", "10/hour"),
         "tenant_lookup": os.environ.get("FORGE_TENANT_LOOKUP_RATE", "10/min"),
         "email_code_start": os.environ.get("FORGE_EMAIL_CODE_START_RATE", "10/hour"),
         "email_code_verify": os.environ.get("FORGE_EMAIL_CODE_VERIFY_RATE", "30/min"),
+        # A tenant admin's "test connection" to their own LRS makes an outbound request.
+        "lrs_check": os.environ.get("FORGE_LRS_CHECK_RATE", "30/hour"),
     },
-    # Proxies in front of the API that append to X-Forwarded-For (Railway's edge: 1).
+    # Proxies in front of the API that append to X-Forwarded-For (the server's Traefik proxy: 1).
     # The client is the address that many hops back; a client-sent header can't spoof it.
     "NUM_PROXIES": int(os.environ.get("FORGE_TRUSTED_PROXIES", "1")),
 }
@@ -214,6 +225,9 @@ SPECTACULAR_SETTINGS = {
         "TenantStatusEnum": "apps.tenants.models.Tenant.Status",
         "MemberStatusEnum": "apps.accounts.models.Member.Status",
         "PublishStatusEnum": "apps.learning.models.PublishStatus",
+        "OfflineReasonEnum": "apps.learning.serializers.OFFLINE_REASONS",
+        "OfflineAvailabilityEnum": "apps.learning.serializers.OFFLINE_AVAILABILITY",
+        "ReasonsEnum": ["inactive", "overdue", "behind", "low_scores", "missed_sessions"],
         "CoachAgentEnum": "apps.coach.profiles.Agent.choices",
         "RoleEnum": "apps.accounts.models.Role",
         "AssignableRoleEnum": "apps.accounts.models.ASSIGNABLE_ROLES",
@@ -230,7 +244,7 @@ SPECTACULAR_SETTINGS = {
 }
 
 # Angular apps: learner on <tenant>.<root>, superadmin on app.<root>, the storefront on
-# the apex, and admin on <tenant>.<admin root> (docs/railway-go-live-plan.md, D2). Each
+# the apex, and admin on <tenant>.<admin root> (docs/archive/railway-go-live-plan.md, D2). Each
 # pattern allows exactly one label under its root.
 ROOT_DOMAIN = os.environ.get("FORGE_ROOT_DOMAIN", "soteriaforge.com")
 
@@ -240,7 +254,7 @@ FORGE_MATRIX_ENGINE = os.environ.get("FORGE_MATRIX_ENGINE", "auto")
 ADMIN_ROOT_DOMAIN = os.environ.get("FORGE_ADMIN_ROOT_DOMAIN", f"admin.{ROOT_DOMAIN}")
 # Platform hosts that never run our apps (SCORM content, static files, the API itself)
 # are left out: a script there must not be able to spend the refresh cookie. Keep
-# SCORM content on a separate registrable domain anyway (railway-go-live-plan D9).
+# SCORM content on a separate registrable domain anyway (docs/archive/railway-go-live-plan.md, D9).
 CORS_UNTRUSTED_LABELS = ("api", "content", "static", "assets", "cdn", "media", "files")
 _untrusted = "|".join(CORS_UNTRUSTED_LABELS)
 CORS_ALLOWED_ORIGIN_REGEXES = [
@@ -265,6 +279,16 @@ CORS_ALLOW_CREDENTIALS = True
 CORS_EXPOSE_HEADERS = ["Content-Disposition"]
 if DEBUG:
     CORS_ALLOWED_ORIGIN_REGEXES.append(r"^http://([a-z0-9-]+\.)?localhost(:\d+)?$")
+
+# --- Passkeys: Face ID / Touch ID / Windows Hello (apps/accounts/passkeys.py) ---
+# Passkeys belong to the root domain, so one passkey works on every Forge site under it:
+# <tenant>.<root>, <tenant>.admin.<root> and app.<root>. The API only accepts a passkey
+# answer from those app origins (the CORS allow-list above), never from content/files.
+PASSKEYS_ENABLED = env_bool("FORGE_PASSKEYS_ENABLED", True)
+PASSKEY_RP_ID = os.environ.get("FORGE_PASSKEY_RP_ID", ROOT_DOMAIN)
+PASSKEY_RP_NAME = os.environ.get("FORGE_PASSKEY_RP_NAME", "Soteria Forge")
+PASSKEY_CHALLENGE_TTL = int(os.environ.get("FORGE_PASSKEY_CHALLENGE_TTL_SECONDS", "300"))
+PASSKEYS_PER_MEMBER = int(os.environ.get("FORGE_PASSKEYS_PER_MEMBER", "10"))
 
 # --- Sign-in (apps/accounts/auth_views.py) ------------------------------------
 AUTH_ACCESS_TTL = int(os.environ.get("AUTH_ACCESS_TTL_SECONDS", "900"))
@@ -316,6 +340,11 @@ MFA_ENFORCED = env_bool("FORGE_MFA_ENFORCED", True)
 # authenticator seeds. Derived from DJANGO_SECRET_KEY when unset; set it explicitly
 # in production so rotating the secret key doesn't strand enrolled authenticators.
 FIELD_ENCRYPTION_KEY = os.environ.get("FORGE_FIELD_ENCRYPTION_KEY", "")
+# The private superadmin sign-in page (apps/accounts/door.py), reached at
+# https://app.<root>/door#<key>. Empty turns it off. The key only shows the page:
+# the superadmin's password and authenticator code are still needed.
+SUPERADMIN_DOOR_KEY = os.environ.get("FORGE_SUPERADMIN_DOOR_KEY", "").strip()
+SUPERADMIN_DOOR_MIN_KEY_LENGTH = 32
 # Kept in step with MIN_PASSWORD_LENGTH in libs/auth-ui set-password.component.ts.
 PASSWORD_MIN_LENGTH = int(os.environ.get("FORGE_PASSWORD_MIN_LENGTH", "8"))
 AUTH_PASSWORD_VALIDATORS = [
@@ -328,25 +357,99 @@ AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 ]
 
-# --- Email (password reset and invites) ----------------------------------------
+# --- Email -------------------------------------------------------------------------
+# FORGE_EMAIL_TRANSPORT: "smtp" (below) or "ghl" (GoHighLevel LC Email through the
+# GHL_TOKEN / GHL_LOCATION_ID integration; every recipient becomes a GHL contact).
+EMAIL_TRANSPORT = os.environ.get("FORGE_EMAIL_TRANSPORT", "smtp").strip().lower()
+if EMAIL_TRANSPORT not in ("smtp", "ghl"):
+    raise ImproperlyConfigured("FORGE_EMAIL_TRANSPORT must be smtp or ghl")
+# Every email goes through apps.mailer (queue, retries, throttle, bounces); see
+# docs/email.md. Production sends through the Bluehost mailbox no-reply@<root> over
+# SMTP: EMAIL_BACKEND=django.core.mail.backends.smtp.EmailBackend plus EMAIL_HOST,
+# EMAIL_PORT (465 + EMAIL_USE_SSL=true, or 587 + EMAIL_USE_TLS=true), EMAIL_HOST_USER
+# (the full mailbox address) and EMAIL_HOST_PASSWORD. Unset, emails print to the log.
 _mail_backend = os.environ.get("EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend")
+# Read here, passed through MAILERS (Django refuses the old EMAIL_HOST* settings with it).
+_mail_host = os.environ.get("EMAIL_HOST", "")
+_mail_user = os.environ.get("EMAIL_HOST_USER", "")
+_mail_password = os.environ.get("EMAIL_HOST_PASSWORD", "")
+# For messages only (send_test_email).
+MAIL_HOST_LABEL = _mail_host
+_mail_ssl = env_bool("EMAIL_USE_SSL", False)
 MAILERS = {
     "default": {
         "BACKEND": _mail_backend,
         "OPTIONS": (
             {
-                "host": os.environ.get("EMAIL_HOST", ""),
-                "port": int(os.environ.get("EMAIL_PORT", "587")),
-                "username": os.environ.get("EMAIL_HOST_USER", ""),
-                "password": os.environ.get("EMAIL_HOST_PASSWORD", ""),
-                "use_tls": env_bool("EMAIL_USE_TLS", True),
+                "host": _mail_host,
+                "port": int(os.environ.get("EMAIL_PORT", "465" if _mail_ssl else "587")),
+                "username": _mail_user,
+                "password": _mail_password,
+                # Implicit TLS (465) and STARTTLS (587) can't both be on.
+                "use_ssl": _mail_ssl,
+                "use_tls": False if _mail_ssl else env_bool("EMAIL_USE_TLS", True),
+                "timeout": int(os.environ.get("EMAIL_TIMEOUT_SECONDS", "20")),
             }
             if _mail_backend.endswith("smtp.EmailBackend")
             else {}
         ),
     }
 }
+# Support tickets (apps/support): who is emailed about every new ticket and learner
+# reply. Comma-separated. The platform support desk answers every tenant's tickets.
+SUPPORT_NOTIFY_EMAILS = [
+    e.strip() for e in os.environ.get("FORGE_SUPPORT_NOTIFY_EMAIL", "").split(",") if e.strip()
+]
+# Also email each tenant's own admins about their tenant's tickets (they can always
+# see and answer them in the admin app).
+SUPPORT_NOTIFY_TENANT_ADMINS = env_bool("FORGE_SUPPORT_NOTIFY_TENANT_ADMINS")
+
+# --- Error log (apps/errorlog) -----------------------------------------------------
+# Server errors and app crashes, kept per tenant; purge_expired deletes older entries.
+ERROR_LOG_RETENTION_DAYS = int(os.environ.get("FORGE_ERROR_LOG_RETENTION_DAYS", "90"))
 DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", f"Soteria Forge <no-reply@{ROOT_DOMAIN}>")
+# GHL sends "from" this instead of DEFAULT_FROM_EMAIL when set; the address must be on
+# a sending domain verified in GHL (Settings > Email Services).
+GHL_EMAIL_FROM = os.environ.get("GHL_EMAIL_FROM", "")
+# Tag on contacts GHL creates for Forge email, to keep them out of marketing lists.
+GHL_EMAIL_CONTACT_TAG = os.environ.get("GHL_EMAIL_CONTACT_TAG", "forge-transactional")
+# Replies go to a person, not the no-reply mailbox (support@ forwards via ImprovMX).
+EMAIL_REPLY_TO = os.environ.get("FORGE_EMAIL_REPLY_TO", f"support@{ROOT_DOMAIN}")
+EMAIL_LOGO_URL = os.environ.get(
+    "FORGE_EMAIL_LOGO_URL", f"https://app.{ROOT_DOMAIN}/assets/forge/logo/forge-shield-180.png"
+)
+# Sending limits, kept under the mail host's (Bluehost Professional Email: 200/hour and
+# 500/day per mailbox; cPanel mail: 200/hour per domain). 0 = no limit.
+EMAIL_PER_HOUR = int(os.environ.get("FORGE_EMAIL_PER_HOUR", "180"))
+EMAIL_PER_DAY = int(os.environ.get("FORGE_EMAIL_PER_DAY", "480"))
+# Reminders, digests and certificates stop this many short of a limit, so password
+# resets, invites and sign-in codes still go out on a busy hour.
+EMAIL_URGENT_RESERVE = int(os.environ.get("FORGE_EMAIL_URGENT_RESERVE", "30"))
+EMAIL_MAX_ATTEMPTS = int(os.environ.get("FORGE_EMAIL_MAX_ATTEMPTS", "8"))
+# How long to stop sending after the mail host says a limit was exceeded.
+EMAIL_LIMIT_PAUSE_MINUTES = int(os.environ.get("FORGE_EMAIL_LIMIT_PAUSE_MINUTES", "30"))
+EMAIL_LOG_RETENTION_DAYS = int(os.environ.get("FORGE_EMAIL_LOG_RETENTION_DAYS", "90"))
+# Email learners their Certificate of Completion (PDF attached) when they finish a course.
+EMAIL_CERTIFICATES = env_bool("FORGE_EMAIL_CERTIFICATES", True)
+# Public page a certificate's QR code opens (the storefront's /verify/<code> page).
+CERTIFICATE_VERIFY_URL = os.environ.get(
+    "FORGE_CERTIFICATE_VERIFY_URL", f"https://{ROOT_DOMAIN}/verify"
+).rstrip("/")
+# Days before a certificate expires that the learner and tenant admins are reminded.
+CERTIFICATE_REMIND_DAYS = sorted(
+    {
+        int(d)
+        for d in os.environ.get("FORGE_CERTIFICATE_REMIND_DAYS", "90,60,30").split(",")
+        if d.strip().isdigit() and int(d) > 0
+    },
+    reverse=True,
+)
+# Bounce notices are read from the sending mailbox over IMAP (empty host = off).
+EMAIL_BOUNCE_IMAP_HOST = os.environ.get("EMAIL_BOUNCE_IMAP_HOST", "")
+EMAIL_BOUNCE_IMAP_PORT = int(os.environ.get("EMAIL_BOUNCE_IMAP_PORT", "993"))
+EMAIL_BOUNCE_IMAP_USER = os.environ.get("EMAIL_BOUNCE_IMAP_USER", _mail_user)
+EMAIL_BOUNCE_IMAP_PASSWORD = os.environ.get("EMAIL_BOUNCE_IMAP_PASSWORD", _mail_password)
+EMAIL_BOUNCE_IMAP_FOLDER = os.environ.get("EMAIL_BOUNCE_IMAP_FOLDER", "INBOX")
 
 # Browser-facing WebSocket URL and server-side HTTP API URL may differ in containers.
 LIVEKIT_URL = os.environ.get("LIVEKIT_URL", "")
@@ -378,7 +481,7 @@ APNS_KEY = os.environ.get("APNS_KEY", "").replace("\\n", "\n")
 PUSH_SEND_ON_COMMIT = env_bool("PUSH_SEND_ON_COMMIT", True)
 
 # Ask Forge (course tutor). COACH_PROVIDER picks where the models run:
-# - "ollama": the local pilot, loopback-only; Railway cannot reach a Mac's localhost.
+# - "ollama": the local pilot, loopback-only; the server cannot reach a Mac's localhost.
 # - "gateway": an OpenAI-compatible hosted API, by default Vercel AI Gateway.
 COACH_ENABLED = env_bool("COACH_ENABLED")
 COACH_PROVIDER = os.environ.get("COACH_PROVIDER", "").strip().lower() or "ollama"
@@ -413,6 +516,14 @@ if COACH_PROVIDER == "gateway":
         f"gateway:{COACH_GATEWAY_URL}:{COACH_GATEWAY_EMBED_MODEL}".encode()
     ).hexdigest()
 
+# Otis on the public website (apps/coach/site_guide.py). Needs COACH_PROVIDER=gateway.
+OTIS_PUBLIC_ENABLED = env_bool("OTIS_PUBLIC_ENABLED")
+# Otis's spoken answers on the website (ElevenLabs). Off while the key is empty. The
+# default voice is "Otis (SoteriaOS)", the Otis voice used across Soteria products.
+OTIS_VOICE_API_KEY = os.environ.get("OTIS_VOICE_API_KEY", "")
+OTIS_VOICE_ID = os.environ.get("OTIS_VOICE_ID", "GcBJF9PZXmF5livgmIHw")
+OTIS_VOICE_MODEL = os.environ.get("OTIS_VOICE_MODEL", "eleven_flash_v2_5")
+
 STANDARDS_ENABLED = env_bool("STANDARDS_ENABLED")
 STANDARDS_CONTENT_ORIGIN = os.environ.get("STANDARDS_CONTENT_ORIGIN", "")
 STANDARDS_APP_ORIGINS = env_list("STANDARDS_APP_ORIGINS")
@@ -421,6 +532,8 @@ STANDARDS_APP_ORIGINS = env_list("STANDARDS_APP_ORIGINS")
 STANDARDS_NATIVE_ORIGIN = os.environ.get(
     "STANDARDS_NATIVE_ORIGIN", "https://native-app.soteriaforge.com"
 ).rstrip("/")
+# Also allow each tenant's own learner/admin sites for its launches (apps/standards/origins.py).
+STANDARDS_TENANT_ORIGINS = env_bool("STANDARDS_TENANT_ORIGINS", True)
 STANDARDS_LAUNCH_TTL = 7200
 # cmi5 / Unity lessons: how long one launch may keep reporting statements.
 CMI5_SESSION_TTL = 4 * 3600
@@ -464,11 +577,7 @@ GHL_WEBHOOK_SECRET = os.environ.get("GHL_WEBHOOK_SECRET", "")
 
 # --- MCP server + OAuth 2.1 (apps/mcp, docs/forge-mcp.md) ---------------------
 # The API's public origin: the OAuth issuer, and the MCP resource is <origin>/mcp.
-PUBLIC_URL = os.environ.get("FORGE_PUBLIC_URL", "").rstrip("/") or (
-    f"https://{os.environ['RAILWAY_PUBLIC_DOMAIN']}"
-    if os.environ.get("RAILWAY_PUBLIC_DOMAIN")
-    else "http://localhost:8000"
-)
+PUBLIC_URL = os.environ.get("FORGE_PUBLIC_URL", "").rstrip("/") or "http://localhost:8000"
 MCP_ISSUER_URL = PUBLIC_URL
 MCP_RESOURCE_URL = f"{PUBLIC_URL}/mcp"
 # OAuth clients may only redirect to these hosts (https), or to loopback (http).
@@ -519,15 +628,12 @@ OAUTH2_PROVIDER = {
 SILENCED_SYSTEM_CHECKS = [
     "oauth2_provider.W008",
     # HSTS stays host-only and unpreloaded until every host is confirmed HTTPS-only
-    # (docs/railway-go-live-plan.md, F12). Preload is hard to undo.
+    # (docs/archive/railway-go-live-plan.md, F12). Preload is hard to undo.
     "security.W005",
     "security.W021",
 ]
 
-# Release and code tools (platform superadmins). Tokens are Railway service variables.
-RAILWAY_API_TOKEN = os.environ.get("RAILWAY_API_TOKEN", "")
-RAILWAY_PROJECT_ID = os.environ.get("RAILWAY_PROJECT_ID", "")  # set by Railway
-RAILWAY_SERVICE_ID = os.environ.get("RAILWAY_SERVICE_ID", "")  # set by Railway
+# Release and code tools (platform superadmins). The token is a server setting.
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "")
 GITHUB_REPO = os.environ.get("GITHUB_REPO", "DevJ1975/SOTERIAFORGE")
 FORGE_STAGING_BRANCH = os.environ.get("FORGE_STAGING_BRANCH", "feat/angular-22-upgrade")
@@ -544,8 +650,13 @@ SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 SECURE_SSL_REDIRECT = not DEBUG
 # Health checks probe over plain HTTP inside the platform's network.
 SECURE_REDIRECT_EXEMPT = [r"^healthz$"]
-# Start short; raise to 31536000 once every API host is confirmed HTTPS-only.
-SECURE_HSTS_SECONDS = int(os.environ.get("SECURE_HSTS_SECONDS", "0" if DEBUG else "3600"))
+# HSTS tells browsers to only ever use HTTPS for the API host. It started at one hour
+# while hosting moved; since the VPS cutover (2026-12-10) every host has a Let's Encrypt
+# certificate and plain HTTP only redirects, so it is now a year, the value browsers and
+# scanners expect. We still don't add includeSubDomains or preload here: the API host
+# has no subdomains, and preload is very hard to take back. Set SECURE_HSTS_SECONDS=0 in
+# the server's .env to switch it off in an emergency (browsers that saw it keep it).
+SECURE_HSTS_SECONDS = int(os.environ.get("SECURE_HSTS_SECONDS", "0" if DEBUG else "31536000"))
 SESSION_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_SECURE = not DEBUG
 SECURE_CONTENT_TYPE_NOSNIFF = True
@@ -562,7 +673,7 @@ LOGGING = {
         "json": {"()": "forge.logging.JsonFormatter"},
         "text": {"format": "%(asctime)s %(levelname)s %(name)s %(message)s"},
     },
-    # Info to stdout, warnings and errors to stderr (Railway shows stderr as errors).
+    # Info to stdout, warnings and errors to stderr (log collectors show stderr as errors).
     "handlers": {
         **split_handlers("json" if LOG_FORMAT == "json" else "text"),
         "null": {"class": "logging.NullHandler"},
@@ -583,8 +694,7 @@ if os.environ.get("SENTRY_DSN"):
 
     sentry_sdk.init(
         dsn=os.environ["SENTRY_DSN"],
-        environment=os.environ.get("FORGE_ENVIRONMENT")
-        or os.environ.get("RAILWAY_ENVIRONMENT_NAME", "local"),
+        environment=os.environ.get("FORGE_ENVIRONMENT", "local"),
         send_default_pii=False,  # FERPA: no learner PII in error reports
         before_send=sentry_before_send,  # request bodies, auth headers, tokens
         traces_sample_rate=float(os.environ.get("SENTRY_TRACES_SAMPLE_RATE", "0")),

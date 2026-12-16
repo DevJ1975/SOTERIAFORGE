@@ -317,11 +317,13 @@ impl Route {
         }
     }
 
-    /// `auto` becomes `employee` for staff with an email, else `supervisor`.
+    /// `auto` becomes `employee` for staff with an email, else `supervisor`. `employee`
+    /// for someone without an email also becomes `supervisor`: there is nobody else to
+    /// tell, and a silent notice is worse than one to the supervisor.
     pub fn resolve(self, employee_has_email: bool) -> Route {
         match self {
-            Route::Auto if employee_has_email => Route::Employee,
-            Route::Auto => Route::Supervisor,
+            Route::Auto | Route::Employee if employee_has_email => Route::Employee,
+            Route::Auto | Route::Employee => Route::Supervisor,
             other => other,
         }
     }

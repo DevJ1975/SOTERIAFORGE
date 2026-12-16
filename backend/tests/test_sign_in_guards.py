@@ -187,12 +187,12 @@ def test_spraying_one_pin_across_usernames_pauses_pin_sign_in(admin, small_budge
     assert "paused" in paused.data["detail"]
     assert victim.pk  # nobody's lock was needed to stop the spray
     assert AuditEntry.objects.filter(tenant=acme, action="auth.pin.paused").count() == 1
-    assert len(mail.outbox) == 1
-    assert set(mail.outbox[0].to) == {"boss@example.com", "boss2@example.com"}
+    # One email per admin (each counts against the mail host's limit on its own).
+    assert sorted(m.to[0] for m in mail.outbox) == ["boss2@example.com", "boss@example.com"]
 
     pin_login("a.four", "000001")
     assert AuditEntry.objects.filter(tenant=acme, action="auth.pin.paused").count() == 1
-    assert len(mail.outbox) == 1  # one alert per window
+    assert len(mail.outbox) == 2  # one alert per window
 
 
 def test_the_pause_spares_known_devices_and_other_tenants(admin, small_budget, lakewood):

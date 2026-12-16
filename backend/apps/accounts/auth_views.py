@@ -119,29 +119,26 @@ def _tokens_response(member: Member, refresh: str, client: str) -> Response:
 
 
 def _find_member(email: str, tenant_id: str, *, lock: bool = False) -> Member | None:
-    """The tenant's member for this email, else a platform-level superadmin.
+    """The member who signs in with this email on this sign-in page.
+
+    A company's sign-in page (a tenant id) only ever finds that company's own members.
+    Platform accounts (no tenant, e.g. the superadmin) are only found when no tenant is
+    given: the console and the private /door page. This used to fall back to the
+    platform account on every company page (the "master key"); Jay turned that off on
+    2026-12-15 so the most powerful password is only ever typed on the /door page.
+    A superadmin still visits any company after signing in there: the refresh cookie
+    lives on the API host, which every app shares.
 
     `lock` takes a row lock (inside a transaction) so parallel wrong attempts can't
     lose each other's count.
     """
-    tenant = Tenant.objects.filter(pk=tenant_id).first() if tenant_id else None
-    if tenant_id and tenant is None:
-        return None
     members = Member.objects.select_for_update() if lock else Member.objects
-    if tenant is not None:
-        member = members.filter(tenant=tenant, email__iexact=email).first()
-        if member is not None:
-            return member
-    return members.filter(tenant__isnull=True, email__iexact=email).first()
-
-
-def _platform_superadmin(email: str) -> Member | None:
-    """The platform superadmin with this email, locked like `_find_member(lock=True)`."""
-    return (
-        Member.objects.select_for_update()
-        .filter(tenant__isnull=True, role=Role.SUPERADMIN, email__iexact=email)
-        .first()
-    )
+    if not tenant_id:
+        return members.filter(tenant__isnull=True, email__iexact=email).first()
+    tenant = Tenant.objects.filter(pk=tenant_id).first()
+    if tenant is None:
+        return None
+    return members.filter(tenant=tenant, email__iexact=email).first()
 
 
 def verify_password(
@@ -166,18 +163,7 @@ def verify_password(
             check_password(password, _dummy_hash())  # same cost as a real check
             return None, _locked_for(member, guard.PASSWORD, known, now)
         correct = member.check_password(password)
-        if not correct and member.tenant_id is not None:
-            # Master key: a superadmin who also holds an account in this tenant under the
-            # same email signs in as the superadmin when they use their platform password.
-            platform = _platform_superadmin(email)
-            platform_known = platform is not None and str(platform.id) in device
-            if (
-                platform is not None
-                and not guard.is_locked(platform, guard.PASSWORD, platform_known, now)
-                and platform.check_password(password)
-            ):
-                member, correct, known = platform, True, platform_known
-        if not correct or member.status == Member.Status.DEACTIVATED:
+        if not correct or member.status == Member.Status.DEACTIVATED or member.access_expired:
             guard.note_failure(member, guard.PASSWORD, known, now)
             return None, 0.0
         fields = guard.reset_fields(member, guard.PASSWORD)
@@ -301,6 +287,9 @@ class MfaVerifySerializer(serializers.Serializer):
     challenge = serializers.CharField()
     code = serializers.CharField(max_length=32, trim_whitespace=True)
     client = serializers.ChoiceField(choices=["web", "mobile"], default="web")
+    # Native apps send their device token here too, so finishing a sign-in with a code
+    # adds this member to it instead of starting a new one (web: the cookie).
+    device = serializers.CharField(required=False, allow_blank=True, max_length=4096)
 
 
 def verify_mfa_challenge(challenge: str, code: str) -> tuple[Member | None, float]:
@@ -419,7 +408,7 @@ class RefreshView(_Public):
                 {"detail": "Session refreshed elsewhere. Retry."},
                 status=status.HTTP_409_CONFLICT,
             )
-        if rotated is None or rotated[0].status != Member.Status.ACTIVE:
+        if rotated is None or not rotated[0].is_active:
             response = Response({"detail": "Signed out."}, status=status.HTTP_401_UNAUTHORIZED)
             _clear_refresh_cookie(response)
             return response
@@ -499,7 +488,7 @@ class PasswordResetConfirmView(_Public):
             with rls.bypass(), transaction.atomic():
                 link = tokens.consume_one_time(body.validated_data["token"])
                 member = link.member
-                if member.status == Member.Status.DEACTIVATED:
+                if member.status == Member.Status.DEACTIVATED or member.access_expired:
                     raise tokens.InvalidToken
                 member.set_password(_checked_password(body.validated_data["password"], member))
                 guard.reset_fields(member, guard.PASSWORD)
@@ -524,6 +513,13 @@ class PasswordResetConfirmView(_Public):
 class PasswordChangeSerializer(serializers.Serializer):
     current = serializers.CharField(trim_whitespace=False)
     password = serializers.CharField(trim_whitespace=False)
+    # Native apps can't read the cookie: they need the new refresh token in the body,
+    # or they're signed out at the next refresh (revoke_all ended their old one).
+    client = serializers.ChoiceField(choices=["web", "mobile"], default="web")
+
+
+class SessionsRevokeSerializer(serializers.Serializer):
+    client = serializers.ChoiceField(choices=["web", "mobile"], default="web")
 
 
 class PasswordChangeView(APIView):
@@ -547,14 +543,16 @@ class PasswordChangeView(APIView):
             )
             refresh = tokens.issue_refresh(member)
         # Other sessions end; this one continues on a fresh pair.
-        return _tokens_response(member, refresh, "web")
+        return _tokens_response(member, refresh, body.validated_data["client"])
 
 
 class SessionsRevokeView(APIView):
     """Sign out every other device; this session continues on a fresh pair."""
 
-    @extend_schema(request=None, responses=TokenResponseSerializer)
+    @extend_schema(request=SessionsRevokeSerializer, responses=TokenResponseSerializer)
     def post(self, request):
+        body = SessionsRevokeSerializer(data=request.data or {})
+        body.is_valid(raise_exception=True)
         member = request.user
         with rls.bypass(), transaction.atomic():
             tokens.revoke_all(member)
@@ -562,4 +560,4 @@ class SessionsRevokeView(APIView):
                 action="auth.sessions.revoked", actor=member, tenant=member.tenant, target=member
             )
             refresh = tokens.issue_refresh(member)
-        return _tokens_response(member, refresh, "web")
+        return _tokens_response(member, refresh, body.validated_data["client"])

@@ -1,0 +1,378 @@
+{
+  "lesson": "GI.FIRE",
+  "status": "draft for Jay's review",
+  "items": [
+    {
+      "id": "fire-01",
+      "objective": "GI.FIRE.1",
+      "type": "mcq",
+      "prompt": "How must an exit door open from the inside?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Without a key, tool or special knowledge",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "With a key kept by the supervisor"
+        },
+        {
+          "id": "c",
+          "text": "Only with a badge"
+        },
+        {
+          "id": "d",
+          "text": "Only during the day shift"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Exit doors open from the inside with no key, tool or special knowledge. [1910.36(d)(1)]",
+        "incorrect": "Exit doors open from the inside with no key, tool or special knowledge. [1910.36(d)(1)]"
+      }
+    },
+    {
+      "id": "fire-02",
+      "objective": "GI.FIRE.1",
+      "type": "mcq",
+      "prompt": "What is the minimum width of an exit route?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "18 inches"
+        },
+        {
+          "id": "b",
+          "text": "28 inches",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "36 inches"
+        },
+        {
+          "id": "d",
+          "text": "44 inches"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Exit routes must be at least 28 inches wide at all points. [1910.36(g)(2)]",
+        "incorrect": "Exit routes must be at least 28 inches wide at all points. [1910.36(g)(2)]"
+      }
+    },
+    {
+      "id": "fire-03",
+      "objective": "GI.FIRE.1",
+      "type": "mcq",
+      "prompt": "A storeroom door could be mistaken for an exit, but it isn't one. What does OSHA require?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing"
+        },
+        {
+          "id": "b",
+          "text": "A lock"
+        },
+        {
+          "id": "c",
+          "text": "A sign marking it Not an Exit, or its actual use",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "A fire extinguisher beside it"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Doors that could be mistaken for exits are marked Not an Exit or with their actual use. [1910.37(b)(5)]",
+        "incorrect": "Doors that could be mistaken for exits are marked Not an Exit or with their actual use. [1910.37(b)(5)]"
+      }
+    },
+    {
+      "id": "fire-04",
+      "objective": "GI.FIRE.2",
+      "type": "mcq",
+      "prompt": "When must an emergency action plan be in writing?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Always, for every employer"
+        },
+        {
+          "id": "b",
+          "text": "Only for chemical plants"
+        },
+        {
+          "id": "c",
+          "text": "Only after a fire"
+        },
+        {
+          "id": "d",
+          "text": "When the employer has more than 10 employees",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Employers with more than 10 employees keep the plan in writing; smaller ones may tell it to workers. [1910.38(b)]",
+        "incorrect": "Employers with more than 10 employees keep the plan in writing; smaller ones may tell it to workers. [1910.38(b)]"
+      }
+    },
+    {
+      "id": "fire-05",
+      "objective": "GI.FIRE.2",
+      "type": "mcq",
+      "prompt": "Which is a required part of an emergency action plan?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Procedures to account for all employees after evacuation",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "The plant's sales figures"
+        },
+        {
+          "id": "c",
+          "text": "A list of approved vendors"
+        },
+        {
+          "id": "d",
+          "text": "The cafeteria menu"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "The plan covers reporting, evacuation, critical shutdown, accounting for employees, rescue duties and contacts. [1910.38(c)]",
+        "incorrect": "The plan covers reporting, evacuation, critical shutdown, accounting for employees, rescue duties and contacts. [1910.38(c)]"
+      }
+    },
+    {
+      "id": "fire-06",
+      "objective": "GI.FIRE.2",
+      "type": "mcq",
+      "prompt": "When must your employer review the emergency action plan with you?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Only once, ever"
+        },
+        {
+          "id": "b",
+          "text": "When you start, when your responsibilities change, and when the plan changes",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Only after an evacuation"
+        },
+        {
+          "id": "d",
+          "text": "Only if you ask"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "The plan is reviewed at initial assignment and whenever your duties or the plan change. [1910.38(f)]",
+        "incorrect": "The plan is reviewed at initial assignment and whenever your duties or the plan change. [1910.38(f)]"
+      }
+    },
+    {
+      "id": "fire-07",
+      "objective": "GI.FIRE.3",
+      "type": "mcq",
+      "prompt": "An energized electric motor catches fire. What class of fire is it?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Class A"
+        },
+        {
+          "id": "b",
+          "text": "Class B"
+        },
+        {
+          "id": "c",
+          "text": "Class C",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Class D"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Energized electrical equipment is Class C. Never use water on it.",
+        "incorrect": "Energized electrical equipment is Class C. Never use water on it."
+      }
+    },
+    {
+      "id": "fire-08",
+      "objective": "GI.FIRE.3",
+      "type": "mcq",
+      "prompt": "Which order is PASS?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Point, Aim, Spray, Stop"
+        },
+        {
+          "id": "b",
+          "text": "Push, Aim, Squeeze, Shake"
+        },
+        {
+          "id": "c",
+          "text": "Pull, Alert, Spray, Sweep"
+        },
+        {
+          "id": "d",
+          "text": "Pull, Aim at the base, Squeeze, Sweep",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Pull the pin, Aim at the base, Squeeze the handle, Sweep side to side.",
+        "incorrect": "Pull the pin, Aim at the base, Squeeze the handle, Sweep side to side."
+      }
+    },
+    {
+      "id": "fire-09",
+      "objective": "GI.FIRE.3",
+      "type": "mcq",
+      "prompt": "When should you get out instead of fighting a fire?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "When smoke is filling the room or the fire is spreading",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "When the fire is in a small trash can and you're trained"
+        },
+        {
+          "id": "c",
+          "text": "When the alarm has already been raised"
+        },
+        {
+          "id": "d",
+          "text": "When the exit is behind you"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "If it's spreading, the room is filling with smoke, or any safety condition is missing, get out.",
+        "incorrect": "If it's spreading, the room is filling with smoke, or any safety condition is missing, get out."
+      }
+    },
+    {
+      "id": "fire-10",
+      "objective": "GI.FIRE.3",
+      "type": "mcq",
+      "prompt": "If your employer expects you to use portable extinguishers, how often must you be trained?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Only once, when hired"
+        },
+        {
+          "id": "b",
+          "text": "When hired and at least once a year",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Every five years"
+        },
+        {
+          "id": "d",
+          "text": "Only if there's a fire"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Training is given at initial employment and at least annually. [1910.157(g)(1)-(2)]",
+        "incorrect": "Training is given at initial employment and at least annually. [1910.157(g)(1)-(2)]"
+      }
+    },
+    {
+      "id": "fire-11",
+      "objective": "GI.FIRE.4",
+      "type": "mcq",
+      "prompt": "Where do oily rags belong?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "In the regular trash"
+        },
+        {
+          "id": "b",
+          "text": "On the workbench until shift end"
+        },
+        {
+          "id": "c",
+          "text": "In a metal can with a self-closing lid, emptied daily",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "In a cardboard box"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Oily rags can heat up and ignite on their own. Use a self-closing metal can.",
+        "incorrect": "Oily rags can heat up and ignite on their own. Use a self-closing metal can."
+      }
+    },
+    {
+      "id": "fire-12",
+      "objective": "GI.FIRE.4",
+      "type": "mcq",
+      "prompt": "How long does a fire watch stay after hot work ends?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Until the welder leaves"
+        },
+        {
+          "id": "b",
+          "text": "5 minutes"
+        },
+        {
+          "id": "c",
+          "text": "Until the next shift"
+        },
+        {
+          "id": "d",
+          "text": "At least 30 minutes",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "The fire watch stays at least half an hour after hot work to catch smoldering fires. [1910.252(a)(2)(iii)(B)]",
+        "incorrect": "The fire watch stays at least half an hour after hot work to catch smoldering fires. [1910.252(a)(2)(iii)(B)]"
+      }
+    }
+  ]
+}

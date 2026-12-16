@@ -1,0 +1,47 @@
+{
+  "id": "exit_fire.fight",
+  "format": 3,
+  "passScore": 75,
+  "parTimeMs": 42000,
+  "minDurationMs": 5600,
+  "game": {
+    "template": "conveyor_sort",
+    "bins": ["fight", "out"],
+    "items": [
+      {
+        "id": "small",
+        "to": "fight"
+      },
+      {
+        "id": "wall",
+        "to": "out",
+        "critical": true
+      },
+      {
+        "id": "smoke",
+        "to": "out",
+        "critical": true
+      },
+      {
+        "id": "unknown",
+        "to": "out"
+      },
+      {
+        "id": "blocked",
+        "to": "out",
+        "critical": true
+      },
+      {
+        "id": "rag",
+        "to": "fight"
+      },
+      {
+        "id": "water",
+        "to": "out",
+        "critical": true
+      }
+    ],
+    "waves": 3,
+    "holdSlots": 1
+  }
+}

@@ -2,8 +2,9 @@
 
 Boards read across tenants by design. Every table with a tenant column is still under
 row-level security like the rest of the schema; the cross-tenant reads live only in
-`boards.py`, inside `rls.bypass()`, and select only what a board may show: scores, a
-handle the member chose, and a label the tenant chose. Member ids are kept for upserts
+`boards.py`, inside `rls.bypass()`, and select only what a board may show: scores, the
+player's first initial and last name (only for members who chose to be shown, in a
+tenant that allows it), and a label the tenant chose. Member ids are kept for upserts
 and never returned. `ArcadeGame` has no tenant: it describes library content.
 
 The ranking rules (docs/arcade.md):
@@ -72,24 +73,28 @@ class TenantArcade(models.Model):
 
 
 class ArcadeProfile(models.Model):
-    """A member's own choice to appear on public boards under a handle (tenant-owned, RLS)."""
+    """A member's own choice to appear on the cross-company boards as "J. Lee"
+    (apps/arcade/names.py), tenant-owned, RLS. `handle` is from before names: a game name
+    the member chose. New profiles leave it blank."""
 
     member = models.OneToOneField(
         "accounts.Member", primary_key=True, on_delete=models.CASCADE, related_name="arcade"
     )
     tenant = models.ForeignKey("tenants.Tenant", on_delete=models.PROTECT)
-    handle = models.CharField(max_length=16)
+    handle = models.CharField(max_length=16, blank=True, default="")
     # Self-attested: the member model has no birth date, and minors stay off boards.
     adult_confirmed_at = models.DateTimeField()
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         constraints = [
-            models.UniqueConstraint(Lower("handle"), name="arcade_handle_unique"),
+            models.UniqueConstraint(
+                Lower("handle"), condition=~Q(handle=""), name="arcade_handle_unique"
+            ),
         ]
 
     def __str__(self) -> str:
-        return self.handle
+        return self.handle or str(self.member_id)
 
 
 class ArcadeBest(models.Model):
@@ -100,7 +105,7 @@ class ArcadeBest(models.Model):
     season = models.CharField(max_length=12)
     member = models.ForeignKey("accounts.Member", on_delete=models.CASCADE, related_name="+")
     tenant = models.ForeignKey("tenants.Tenant", on_delete=models.CASCADE, related_name="+")
-    handle = models.CharField(max_length=16, blank=True, default="")
+    handle = models.CharField(max_length=40, blank=True, default="")  # the shown name
     visible = models.BooleanField(default=False)  # on the public board
     ranked_attempts = models.PositiveSmallIntegerField(default=0)
     practice_runs = models.PositiveIntegerField(default=0)
@@ -141,7 +146,7 @@ class ArcadeStanding(models.Model):
     season = models.CharField(max_length=12)
     member = models.ForeignKey("accounts.Member", on_delete=models.CASCADE, related_name="+")
     tenant = models.ForeignKey("tenants.Tenant", on_delete=models.CASCADE, related_name="+")
-    handle = models.CharField(max_length=16, blank=True, default="")
+    handle = models.CharField(max_length=40, blank=True, default="")  # the shown name
     visible = models.BooleanField(default=False)
     league = models.BooleanField(default=False)
     points = models.PositiveIntegerField(default=0)

@@ -2,15 +2,29 @@ from django.conf import settings
 from django.contrib import admin
 from django.urls import include, path
 from drf_spectacular.views import SpectacularAPIView
+from rest_framework.permissions import BasePermission
 
+from apps.accounts.permissions import IsActiveMember
 from apps.accounts.views import healthz
 from apps.gamification.verify_page import credential_page
+
+
+class _IsSuperadmin(BasePermission):
+    def has_permission(self, request, view) -> bool:
+        return bool(getattr(request.user, "is_superadmin", False))
+
+
+# The OpenAPI schema maps every endpoint and field in the API. Nothing in the apps
+# fetches it (CI and the zod contract test build it with `manage.py spectacular`), so
+# on a live server only a signed-in superadmin may read it. Building it also takes a
+# couple of seconds of CPU, which we'd rather not hand to anyone who asks.
+schema_view = SpectacularAPIView.as_view(permission_classes=[IsActiveMember, _IsSuperadmin])
 
 urlpatterns = [
     path("healthz", healthz),
     # Public, human-readable check for a badge credential (docs/open-badges.md).
     path("credentials/<uuid:award_id>", credential_page, name="credential-page"),
-    path("api/schema", SpectacularAPIView.as_view(), name="schema"),
+    path("api/schema", schema_view, name="schema"),
     path("api/", include("apps.accounts.urls")),
     path("api/", include("apps.tenants.urls")),
     path("api/engage/", include("apps.engage.urls")),
@@ -30,6 +44,8 @@ urlpatterns = [
     path("api/", include("apps.workforce.urls")),
     path("api/", include("apps.crm.urls")),
     path("api/", include("apps.notify.urls")),
+    path("api/", include("apps.support.urls")),
+    path("api/", include("apps.errorlog.urls")),
     path("api/", include("apps.audit.urls")),
     # OAuth 2.1 for the MCP endpoint; /mcp itself is routed in forge/asgi.py.
     path("", include("apps.mcp.urls")),

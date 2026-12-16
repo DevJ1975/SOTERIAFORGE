@@ -1,4 +1,4 @@
-"""Separate content-only Railway service; never mount package routes on the API."""
+"""Separate content-only service; never mount package routes on the API."""
 
 from .settings import *  # noqa: F403
 

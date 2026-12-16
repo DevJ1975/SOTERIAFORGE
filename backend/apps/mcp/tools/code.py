@@ -2,7 +2,7 @@
 
 Changes always arrive as a pull request on a new `mcp/...` branch. Nothing here can
 push to an existing branch, merge, or touch CI and infrastructure config
-(.github/, .railway/): a person reviews and merges every change on GitHub.
+(.github/, deploy/): a person reviews and merges every change on GitHub.
 """
 
 import posixpath
@@ -24,7 +24,7 @@ READ = ToolAnnotations(read_only_hint=True, open_world_hint=True)
 PROPOSE = ToolAnnotations(read_only_hint=False, destructive_hint=False, open_world_hint=True)
 
 BRANCH_PREFIX = "mcp/"
-BLOCKED_DIRS = (".github/", ".railway/", ".git/")
+BLOCKED_DIRS = (".github/", "deploy/", ".git/")
 BLOCKED_NAME = re.compile(r"(^|/)\.env(\..*)?$|\.(pem|key|p12)$")
 MAX_FILES = 50
 MAX_FILE_BYTES = 400_000

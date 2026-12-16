@@ -15,6 +15,7 @@ from .dispatch_views import (
     DispatchSessionView,
     DispatchView,
 )
+from .lrs_views import LrsCheckView, LrsRetryView, LrsView
 from .views import (
     AttachView,
     CommitView,
@@ -33,6 +34,10 @@ urlpatterns = [
     path("lessons/<uuid:lesson_id>/launch", LaunchView.as_view()),
     path("launches/<uuid:launch_id>/commit", CommitView.as_view()),
     path("deliveries", DeliveryView.as_view()),
+    # The tenant's own LRS (tenant admins).
+    path("lrs", LrsView.as_view()),
+    path("lrs/check", LrsCheckView.as_view()),
+    path("lrs/retry", LrsRetryView.as_view()),
     # Packages for a tenant's own LMS (docs/scorm-cmi5.md, "Exporting to an LMS").
     path("dispatches", DispatchesView.as_view()),
     path("dispatches/<uuid:dispatch_id>", DispatchView.as_view()),

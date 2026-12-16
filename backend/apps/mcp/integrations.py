@@ -1,9 +1,8 @@
-"""Thin clients for the release and code tools: Railway's GraphQL API and GitHub's REST API.
+"""Thin client for the release and code tools: GitHub's REST API.
 
-Tokens are service variables (never in code): RAILWAY_API_TOKEN (an account or
-workspace token) and GITHUB_TOKEN (fine-grained, this repo only: Contents and
-Pull requests read/write, no Workflows). Missing tokens disable the tools that
-need them with a clear message instead of failing at import.
+The token is a server setting (never in code): GITHUB_TOKEN, fine-grained, this repo
+only: Contents and Pull requests read/write, no Workflows. Without it the tools that
+need it answer with a clear message instead of failing at import.
 """
 
 import base64
@@ -18,112 +17,6 @@ TIMEOUT = httpx.Timeout(20.0)
 
 class IntegrationError(ValidationError):
     """Shown to the caller as a tool error."""
-
-
-# --- Railway -----------------------------------------------------------------
-
-RAILWAY_API = "https://backboard.railway.com/graphql/v2"
-
-
-def railway(query: str, **variables: Any) -> dict:
-    if not settings.RAILWAY_API_TOKEN:
-        raise IntegrationError("Release tools are off: set RAILWAY_API_TOKEN on the API service.")
-    response = httpx.post(
-        RAILWAY_API,
-        json={"query": query, "variables": variables},
-        headers={"Authorization": f"Bearer {settings.RAILWAY_API_TOKEN}"},
-        timeout=TIMEOUT,
-    )
-    if response.status_code != 200:
-        raise IntegrationError(f"Railway API returned HTTP {response.status_code}.")
-    body = response.json()
-    if body.get("errors"):
-        raise IntegrationError(
-            "Railway: " + "; ".join(e.get("message", "?") for e in body["errors"])
-        )
-    return body["data"]
-
-
-def railway_environment_id(name: str) -> str:
-    data = railway(
-        "query($id: String!) { project(id: $id) { environments { edges { node { id name } } } } }",
-        id=_railway_project(),
-    )
-    for edge in data["project"]["environments"]["edges"]:
-        if edge["node"]["name"] == name:
-            return edge["node"]["id"]
-    raise IntegrationError(f"No Railway environment named {name!r}.")
-
-
-def railway_deployments(environment: str, limit: int = 5) -> list[dict]:
-    data = railway(
-        """query($input: DeploymentListInput!, $first: Int) {
-             deployments(input: $input, first: $first) {
-               edges { node { id status createdAt staticUrl meta } }
-             }
-           }""",
-        input={
-            "projectId": _railway_project(),
-            "environmentId": railway_environment_id(environment),
-            "serviceId": _railway_service(),
-        },
-        first=limit,
-    )
-    deployments = []
-    for edge in data["deployments"]["edges"]:
-        node = edge["node"]
-        meta = node.get("meta") or {}
-        deployments.append(
-            {
-                "id": node["id"],
-                "status": node["status"],
-                "createdAt": node["createdAt"],
-                "url": node.get("staticUrl"),
-                "branch": meta.get("branch"),
-                "commit": (meta.get("commitHash") or "")[:12] or None,
-                "commitMessage": (meta.get("commitMessage") or "").split("\n", 1)[0] or None,
-            }
-        )
-    return deployments
-
-
-def railway_logs(deployment_id: str, *, build: bool, limit: int) -> list[str]:
-    field = "buildLogs" if build else "deploymentLogs"
-    data = railway(
-        f"query($id: String!, $limit: Int) {{ {field}(deploymentId: $id, limit: $limit) "
-        "{ timestamp message severity } }",
-        id=deployment_id,
-        limit=limit,
-    )
-    return [
-        f"{line['timestamp']} {line.get('severity') or ''} {line['message']}"
-        for line in data[field]
-    ]
-
-
-def railway_redeploy(environment: str) -> None:
-    railway(
-        "mutation($env: String!, $svc: String!) { serviceInstanceRedeploy(environmentId: $env, "
-        "serviceId: $svc) }",
-        env=railway_environment_id(environment),
-        svc=_railway_service(),
-    )
-
-
-def _railway_project() -> str:
-    if not settings.RAILWAY_PROJECT_ID:
-        raise IntegrationError(
-            "RAILWAY_PROJECT_ID isn't set (Railway sets it on deployed services)."
-        )
-    return settings.RAILWAY_PROJECT_ID
-
-
-def _railway_service() -> str:
-    if not settings.RAILWAY_SERVICE_ID:
-        raise IntegrationError(
-            "RAILWAY_SERVICE_ID isn't set (Railway sets it on deployed services)."
-        )
-    return settings.RAILWAY_SERVICE_ID
 
 
 # --- GitHub ------------------------------------------------------------------

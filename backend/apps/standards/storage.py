@@ -1,4 +1,4 @@
-"""Private object storage: Amazon S3 or an S3-compatible bucket (Railway Bucket, R2).
+"""Private object storage: Amazon S3 or an S3-compatible bucket (versitygw on the server, R2).
 
 Local filesystem is opt-in in DEBUG only.
 """
@@ -159,6 +159,18 @@ def put_stream(key: str, stream, content_type: str) -> None:
         )
     except (BotoCoreError, ClientError) as error:
         logger.error("Object upload failed: %s", type(error).__name__)
+        raise StorageUnavailable() from error
+
+
+def open_stream(key: str):
+    """A binary file-like object for one stored object, read in chunks (close it after)."""
+    root = local_root()
+    try:
+        if root:
+            return _within(root, key).open("rb")
+        return client().get_object(Bucket=settings.STANDARDS_S3_BUCKET, Key=key)["Body"]
+    except (OSError, BotoCoreError, ClientError) as error:
+        logger.error("Object stream failed: %s", type(error).__name__)
         raise StorageUnavailable() from error
 
 

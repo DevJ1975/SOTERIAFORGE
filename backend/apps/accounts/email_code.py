@@ -71,6 +71,7 @@ def _members_for(email: str):
             email__iexact=email,
         )
         .exclude(status=Member.Status.DEACTIVATED)
+        .exclude(access_expires_at__lte=timezone.now())
         .order_by("tenant__name")
     )
 
@@ -137,7 +138,10 @@ class EmailCodeStartView(_Public):
                 record(
                     action="auth.email_code.sent", actor=None, tenant=member.tenant, target=member
                 )
-        send_sign_in_code_email(email, code, settings.AUTH_EMAIL_CODE_TTL // 60)
+        # One organization: its branding. Several: plain Soteria Forge.
+        tenants = {m.tenant_id for m in learners}
+        tenant = learners[0].tenant if len(tenants) == 1 else None
+        send_sign_in_code_email(email, code, settings.AUTH_EMAIL_CODE_TTL // 60, tenant=tenant)
 
 
 # --- verify ----------------------------------------------------------------------
@@ -247,22 +251,23 @@ class EmailCodeChooseView(_Public):
             raise exceptions.AuthenticationFailed("Sign in again.") from exc
         now = timezone.now()
         with rls.bypass(), transaction.atomic():
-            # The ticket works once: the code row it names must be verified and unused.
-            claimed = EmailSignInCode.objects.filter(
-                pk=ticket["c"], email=ticket["e"], verified_at__isnull=False, used_at__isnull=True
-            ).update(used_at=now)
-            if not claimed:
-                raise exceptions.AuthenticationFailed("Sign in again.")
             member = (
                 _members_for(ticket["e"])
                 .filter(tenant_id=body.validated_data["tenant"].strip(), role__in=CODE_ROLES)
                 .first()
             )
             if member is None:
+                # Checked before the ticket is spent, so a wrong pick can be retried.
                 return Response(
                     {"detail": "That company isn't one of yours."},
                     status=status.HTTP_400_BAD_REQUEST,
                 )
+            # The ticket works once: the code row it names must be verified and unused.
+            claimed = EmailSignInCode.objects.filter(
+                pk=ticket["c"], email=ticket["e"], verified_at__isnull=False, used_at__isnull=True
+            ).update(used_at=now)
+            if not claimed:
+                raise exceptions.AuthenticationFailed("Sign in again.")
             _activate(member)
             refresh = tokens.issue_refresh(member)
         return _tokens_response(member, refresh, body.validated_data["client"])

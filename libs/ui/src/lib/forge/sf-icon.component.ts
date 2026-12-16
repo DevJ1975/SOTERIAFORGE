@@ -30,6 +30,19 @@ export const SF_ICON_NAMES = [
   'badge-analyst',
   'badge-shield',
   'badge-shield-check',
+  'badge-hardhat',
+  'badge-crane',
+  'badge-clipboard',
+  'badge-flame-shield',
+  'badge-chevrons',
+  'badge-star-ring',
+  'badge-stack',
+  'badge-gear',
+  'badge-joystick',
+  'badge-cabinet',
+  'badge-sparkle-check',
+  'badge-target',
+  'badge-calendar-bolt',
   'lock',
   'flame',
   'clock',
@@ -37,6 +50,7 @@ export const SF_ICON_NAMES = [
   'file-pdf',
   'arrow-right',
   'close',
+  'support',
 ] as const;
 
 export type SfIconName = (typeof SF_ICON_NAMES)[number];

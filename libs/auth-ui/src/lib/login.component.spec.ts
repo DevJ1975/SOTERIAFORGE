@@ -229,3 +229,74 @@ describe('LoginComponent with PIN sign-in', () => {
     expect(cmp.pin).toBe('');
   });
 });
+
+describe('LoginComponent on the private superadmin page', () => {
+  const auth = {
+    checkSuperadminDoor: jest.fn(),
+    signInThroughDoor: jest.fn(),
+    signInWithPassword: jest.fn(),
+  };
+
+  async function open(fragment: string | null) {
+    Object.values(auth).forEach((fn) => fn.mockReset());
+    TestBed.resetTestingModule();
+    await TestBed.configureTestingModule({
+      imports: [LoginComponent, transloco()],
+      providers: [
+        provideRouter([]),
+        { provide: AuthService, useValue: auth },
+        {
+          provide: ActivatedRoute,
+          useValue: {
+            snapshot: {
+              data: { superadminDoor: true },
+              fragment,
+              queryParamMap: { get: () => null },
+            },
+          },
+        },
+      ],
+    }).compileComponents();
+    return TestBed.createComponent(LoginComponent);
+  }
+
+  it('shows no form without the key, and never asks the API', async () => {
+    const fixture = await open(null);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(auth.checkSuperadminDoor).not.toHaveBeenCalled();
+    expect(fixture.nativeElement.querySelector('form')).toBeNull();
+  });
+
+  it('shows no form when the API says the key is wrong', async () => {
+    const fixture = await open('wrong');
+    auth.checkSuperadminDoor.mockResolvedValue(false);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(auth.checkSuperadminDoor).toHaveBeenCalledWith('wrong');
+    expect(fixture.nativeElement.querySelector('form')).toBeNull();
+  });
+
+  it('signs in through the door with the key once it is right', async () => {
+    const fixture = await open('the-key');
+    auth.checkSuperadminDoor.mockResolvedValue(true);
+    auth.signInThroughDoor.mockResolvedValue('signed-in');
+    jest.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('form')).not.toBeNull();
+    const cmp = fixture.componentInstance as unknown as {
+      email: string;
+      password: string;
+      submit: () => Promise<void>;
+    };
+    cmp.email = 'root@example.com';
+    cmp.password = 'pw';
+    await cmp.submit();
+    expect(auth.signInThroughDoor).toHaveBeenCalledWith('the-key', 'root@example.com', 'pw');
+    expect(auth.signInWithPassword).not.toHaveBeenCalled();
+  });
+});

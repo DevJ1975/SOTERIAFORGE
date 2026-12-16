@@ -1,0 +1,58 @@
+{
+  "id": "electrical.who",
+  "lang": "en",
+  "title": "Lesson 4: your job or the electrician's",
+  "kind": "sort_buckets",
+  "config": {
+    "kind": "sort_buckets",
+    "title": "You're an operator, not an electrician. Your job, or call a qualified person?",
+    "passMark": 75,
+    "cards": [
+      {
+        "id": "inspect",
+        "label": "Check your cord and plug before the shift"
+      },
+      {
+        "id": "gfci",
+        "label": "Press test on the GFCI in your washdown area"
+      },
+      {
+        "id": "clear",
+        "label": "Move boxes out from in front of a panel"
+      },
+      {
+        "id": "tag",
+        "label": "Tag a frayed cord out of service"
+      },
+      {
+        "id": "open",
+        "label": "Open a control cabinet to find a loose wire"
+      },
+      {
+        "id": "reset",
+        "label": "Reset a breaker that's tripped three times today"
+      },
+      {
+        "id": "rewire",
+        "label": "Replace a broken plug end on a cord"
+      },
+      {
+        "id": "test",
+        "label": "Test a panel for voltage before work"
+      }
+    ],
+    "buckets": [
+      {
+        "id": "mine",
+        "label": "My job",
+        "correctCardIds": ["inspect", "gfci", "clear", "tag"]
+      },
+      {
+        "id": "qual",
+        "label": "Call a qualified person",
+        "correctCardIds": ["open", "reset", "rewire", "test"]
+      }
+    ]
+  },
+  "pictures": {}
+}

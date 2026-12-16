@@ -1,0 +1,54 @@
+{
+  "id": "exit_fire.fight",
+  "lang": "en",
+  "title": "Lesson 3: fight or get out",
+  "kind": "sort_buckets",
+  "config": {
+    "kind": "sort_buckets",
+    "title": "You're trained on extinguishers. Fight it, or get out?",
+    "passMark": 75,
+    "cards": [
+      {
+        "id": "small",
+        "label": "Trash can fire just started, alarm pulled, ABC extinguisher in hand, exit behind you"
+      },
+      {
+        "id": "wall",
+        "label": "Fire climbing the wall toward the ceiling"
+      },
+      {
+        "id": "smoke",
+        "label": "Smoke is filling the room"
+      },
+      {
+        "id": "unknown",
+        "label": "You can't tell what's burning"
+      },
+      {
+        "id": "blocked",
+        "label": "The fire is between you and the only exit"
+      },
+      {
+        "id": "rag",
+        "label": "Small rag fire on a bench, alarm raised, right extinguisher, clear way out"
+      },
+      {
+        "id": "water",
+        "label": "Electrical panel fire and the only extinguisher is water"
+      }
+    ],
+    "buckets": [
+      {
+        "id": "fight",
+        "label": "Fight it (trained, small, safe)",
+        "correctCardIds": ["small", "rag"]
+      },
+      {
+        "id": "out",
+        "label": "Get out and let the alarm work",
+        "correctCardIds": ["wall", "smoke", "unknown", "blocked", "water"]
+      }
+    ]
+  },
+  "pictures": {}
+}

@@ -1,0 +1,62 @@
+{
+  "id": "confined_spaces.apply",
+  "lang": "en",
+  "title": "Lesson 13: two calls on the floor",
+  "kind": "scenario_cards",
+  "config": {
+    "kind": "scenario_cards",
+    "title": "Two calls on the floor. What do you do?",
+    "passMark": 100,
+    "scenarios": [
+      {
+        "id": "tool",
+        "prompt": "You drop a wrench through the open hatch of a posted tank. It's only six feet down, and the ladder's right there.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Climb down quickly and grab it.",
+            "isCorrect": false,
+            "feedback": "Posted means stay out. You can't see or smell bad air."
+          },
+          {
+            "id": "b",
+            "text": "Leave it, and tell your supervisor so it can be retrieved under a permit.",
+            "isCorrect": true,
+            "feedback": "Right. A wrench isn't worth your life. Entry needs a permit, testing and an attendant."
+          },
+          {
+            "id": "c",
+            "text": "Lean in head first and reach for it.",
+            "isCorrect": false,
+            "feedback": "Putting your head in counts as entry, and bad air can drop you instantly."
+          }
+        ]
+      },
+      {
+        "id": "down",
+        "prompt": "You're near a vault when you see a coworker slumped at the bottom of it, not moving.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Climb in to pull him out.",
+            "isCorrect": false,
+            "feedback": "About six in ten confined space deaths are would-be rescuers. If the air dropped him, it will drop you."
+          },
+          {
+            "id": "b",
+            "text": "Stay out, call your plant's rescue number, and keep others out.",
+            "isCorrect": true,
+            "feedback": "Right. Call rescue, keep others out, and tell responders what you saw."
+          },
+          {
+            "id": "c",
+            "text": "Hold your breath and go in fast.",
+            "isCorrect": false,
+            "feedback": "Holding your breath won't save you in a space with no oxygen. Stay out and call."
+          }
+        ]
+      }
+    ]
+  },
+  "pictures": {}
+}

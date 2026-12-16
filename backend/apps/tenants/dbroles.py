@@ -1,7 +1,7 @@
 """The runtime database role.
 
 Postgres superusers (and roles with BYPASSRLS) skip row-level security even when
-it is FORCEd, and Railway's default `postgres` user is a superuser. So the web
+it is FORCEd, and a hosted database's default `postgres` user is a superuser. So the web
 process connects as `forge_app`: no superuser, no BYPASSRLS, DML only, and
 append-only on the audit log. Migrations keep using the owner (DB_USE_OWNER=1).
 """
@@ -54,6 +54,13 @@ def ensure_app_role(role: str = APP_ROLE, password: str | None = None) -> None:
                 sql.Identifier(table), ident
             )
         )
+    # The demo reset's only way to clear a demo tenant's XP (tenants migration 0008).
+    statements.append(
+        sql.SQL(
+            "DO $$ BEGIN IF to_regprocedure('forge_demo_purge(text)') IS NOT NULL "
+            "THEN GRANT EXECUTE ON FUNCTION forge_demo_purge(text) TO {}; END IF; END $$"
+        ).format(ident)
+    )
     with connection.cursor() as cur:
         raw = cur.connection  # psycopg connection, for client-side composition
         for stmt in statements:

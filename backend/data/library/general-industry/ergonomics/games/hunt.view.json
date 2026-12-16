@@ -1,0 +1,68 @@
+{
+  "id": "ergonomics.hunt",
+  "lang": "en",
+  "title": "Lesson 11: check the workstation",
+  "kind": "inspect_hotspots",
+  "config": {
+    "kind": "inspect_hotspots",
+    "title": "Tap each thing you see. Flag what's hard on the body, and leave what's right.",
+    "imageUrl": "picture:station_scan",
+    "imageAlt": "An assembly workstation where a worker hunches over a low bench below a high parts bin, beside an anti-fatigue mat, a tool balancer and an adjustable bench.",
+    "removeLabel": "Flag it",
+    "proceedLabel": "It's fine",
+    "passMark": 80,
+    "spots": [
+      {
+        "id": "overhead",
+        "label": "Bins on the top shelf",
+        "x": 24,
+        "y": 6,
+        "defect": true,
+        "finding": "Parts are stored above shoulder height, so every pick is an overhead reach. Move the parts in front of the worker, about elbow height, tilted toward them."
+      },
+      {
+        "id": "hunch",
+        "label": "Worker's back",
+        "x": 50,
+        "y": 25,
+        "defect": true,
+        "finding": "The bench is too low for this worker, so they lean and hunch over it all shift. Raise the work to about elbow height."
+      },
+      {
+        "id": "low_bins",
+        "label": "Bins under the bench",
+        "x": 26,
+        "y": 74,
+        "defect": true,
+        "finding": "Frequently used parts sit near the floor, so every grab means bending. Keep the parts used most in the easy-reach zone."
+      },
+      {
+        "id": "mat",
+        "label": "Floor mat",
+        "x": 55,
+        "y": 92,
+        "defect": false,
+        "finding": "Anti-fatigue mat for standing work. Fine."
+      },
+      {
+        "id": "balancer",
+        "label": "Tool on a cable",
+        "x": 74,
+        "y": 12,
+        "defect": false,
+        "finding": "A tool balancer holds the driver's weight so your hand doesn't have to. Fine."
+      },
+      {
+        "id": "adjust",
+        "label": "Bench with a crank",
+        "x": 90,
+        "y": 50,
+        "defect": false,
+        "finding": "A height-adjustable bench. Crank it to elbow height for whoever is working there. Fine."
+      }
+    ]
+  },
+  "pictures": {
+    "station_scan": "station_scan.jpg"
+  }
+}

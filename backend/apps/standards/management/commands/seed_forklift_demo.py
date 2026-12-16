@@ -23,6 +23,18 @@ files were missing.
 Without `--au-url` the three Coach Ray lessons are left out (they need the simulator's
 Forge WebGL build on its own origin), and the command says so.
 
+A simulator lesson can also be an arcade cabinet (docs/arcade.md). Give it a stable
+`key` (its content key), a forge-sim `scenario` file in the source folder, and `arcade`:
+
+    {"type": "unity", "title": "Fire check", "run": "check",
+     "key": "fire/pass-check", "scenario": "fire-check.scenario.json",
+     "arcade": {"category": "general-industry"}, ...}
+
+The lesson is then scored by the server's replay of its action log and listed in the
+arcade. It is ranked only when the course carries an approved `review` (status approved,
+reviewer, credential, reviewedOn), the same gate as a content pack; otherwise it plays as
+practice.
+
 Idempotent: matched by tenant + title (lessons by module + title, assets by file name).
 The course is created as a draft; `--publish` publishes it. A simulator course is part of
 formal instruction only: the description says it does not certify an operator.
@@ -37,19 +49,30 @@ from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 from rest_framework.exceptions import APIException, ValidationError
 
+from apps.arcade import registry
 from apps.assessments.grading import MalformedQuiz, parse_questions
 from apps.assessments.models import Quiz
 from apps.assets import service as assets
 from apps.assets.models import Asset
 from apps.builder import deck as rules
 from apps.builder.models import Deck, DeckVersion, SlideClip, SlideNarration
+from apps.games import sim
 from apps.games.models import Game
 from apps.games.validation import card_game_errors
 from apps.learning.models import Course, Lesson, Module, PublishStatus
+from apps.library.packs import (
+    ImportReport,
+    PackError,
+    _import_lesson,
+    compile_pack,
+    review_approved,
+)
 from apps.standards import storage
+from apps.standards.models import Scenario
 from apps.tenants import rls
 from apps.tenants.models import Tenant
 
+SEED_PACK = "seed"  # ArcadeGame.pack for cabinets loaded by this command, not a content pack
 DATA = Path(settings.BASE_DIR) / "data" / "forklift_demo"
 ASSET_PREFIX = "forklift-demo-"
 PICTURE_REF = "picture:"
@@ -71,9 +94,91 @@ def load_course(source: Path) -> dict:
         raise CommandError(f"{path} is not valid JSON: {err}") from err
 
 
-def store_asset(tenant: Tenant, path: Path) -> Asset:
+ARCADE_CATEGORIES = ("construction", "general-industry", "equipment", "cross-industry")
+
+
+def load_scenarios(source: Path, course: dict) -> dict[str, dict]:
+    """The forge-sim scenario of each simulator lesson that names one, checked against
+    the installed rules, by lesson title."""
+    out = {}
+    for module in course["modules"]:
+        for spec in module["lessons"]:
+            name = spec.get("scenario")
+            if not name:
+                if spec.get("arcade"):
+                    raise CommandError(f"'{spec['title']}': an arcade lesson needs a scenario.")
+                continue
+            if spec["type"] != "unity":
+                raise CommandError(f"'{spec['title']}': only simulator lessons have a scenario.")
+            if not spec.get("key"):
+                raise CommandError(f"'{spec['title']}': a scored lesson needs a content key.")
+            arcade = spec.get("arcade")
+            if arcade and arcade.get("category") not in ARCADE_CATEGORIES:
+                raise CommandError(
+                    f"'{spec['title']}': arcade category must be one of "
+                    + ", ".join(ARCADE_CATEGORIES)
+                )
+            path = source / name
+            try:
+                scenario = json.loads(path.read_text(encoding="utf-8"))
+            except FileNotFoundError as err:
+                raise CommandError(f"Missing {path}.") from err
+            except json.JSONDecodeError as err:
+                raise CommandError(f"{path} is not valid JSON: {err}") from err
+            try:
+                sim.validate_scenario(scenario)
+            except sim.SimUnavailable as err:
+                raise CommandError(
+                    "forge_sim isn't installed here, so the scored lessons can't be checked."
+                ) from err
+            except ValidationError as err:
+                raise CommandError(f"forge-sim rejects {name}: {err.detail}") from err
+            out[spec["title"]] = scenario
+    return out
+
+
+def compile_procedures(course: dict) -> dict[str, list]:
+    """Each `procedure` lesson's pack-format spec compiled with the content-pack compiler
+    (apps.library.packs), by lesson title: the simulator run for the Unity player and its
+    text version, checked against forge-sim. Raises CommandError on the first problem."""
+    out = {}
+    for module in course["modules"]:
+        for spec in module["lessons"]:
+            if spec["type"] != "procedure":
+                continue
+            lesson = dict(spec["procedure"], kind="procedure")
+            pack = {
+                "format": 1,
+                "pack": course.get("pack", SEED_PACK),
+                "version": str(course.get("version", "0")),
+                "title": course["title"],
+                "category": course.get("category", "general-industry"),
+                "review": course.get("review") or {"status": "draft"},
+                "courses": [
+                    {
+                        "slug": "seed",
+                        "title": course["title"],
+                        "description": course.get("description", ""),
+                        "modules": [
+                            {"slug": "seed", "title": module["title"], "lessons": [lesson]}
+                        ],
+                    }
+                ],
+            }
+            try:
+                out[spec["title"]] = list(compile_pack(pack).lessons())
+            except PackError as err:
+                raise CommandError(f"'{spec['title']}': {err.detail}") from err
+            except sim.SimUnavailable as err:
+                raise CommandError(
+                    "forge_sim isn't installed here, so the procedure lessons can't be checked."
+                ) from err
+    return out
+
+
+def store_asset(tenant: Tenant, path: Path, prefix: str = ASSET_PREFIX) -> Asset:
     """The tenant asset for a media file: reused when already stored at this size."""
-    filename = ASSET_PREFIX + path.name
+    filename = prefix + path.name
     size = path.stat().st_size
     existing = Asset.objects.filter(tenant=tenant, filename=filename, size=size).first()
     if existing:
@@ -173,8 +278,35 @@ def publish_deck(tenant: Tenant, lesson: Lesson, doc: dict) -> int:
     return version.number
 
 
+def load_view(source: Path, spec: dict, pictures: dict[str, str]) -> dict | None:
+    """A Forge game's screen file (`view`, beside its scenario), its pictures mapped from
+    library files to the asset refs just stored. A picture that wasn't stored is left out.
+    """
+    name = spec.get("view")
+    if not name:
+        return None
+    path = source / name
+    try:
+        view = json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError as err:
+        raise CommandError(f"'{spec['title']}': missing {path}.") from err
+    except json.JSONDecodeError as err:
+        raise CommandError(f"{path} is not valid JSON: {err}") from err
+    view["pictures"] = {
+        key: pictures[key] for key in (view.get("pictures") or {}) if key in pictures
+    }
+    return view
+
+
 class Command(BaseCommand):
     help = "Load (or refresh) the forklift demo course for a tenant."
+
+    def adapt_course(self, source: Path, course: dict, *, au_url: str) -> dict:
+        """A hook for courses built on this loader: change `course.json` before loading."""
+        return course
+
+    def after_lessons(self, tenant: Tenant, course: Course, course_data: dict) -> None:
+        """A hook run once the lessons are loaded, in the same transaction."""
 
     def add_arguments(self, parser):
         parser.add_argument("--tenant", required=True, help="Tenant id (slug)")
@@ -187,13 +319,21 @@ class Command(BaseCommand):
         parser.add_argument(
             "--source", default=str(DATA), help="Folder with course.json and media/"
         )
+        parser.add_argument(
+            "--player-url",
+            default="",
+            help="The Forge player's WebGL build index.html (the one content packs use), for "
+            "`procedure` lessons. Without it they load as their text version only.",
+        )
         parser.add_argument("--publish", action="store_true", help="Publish the course")
 
-    def handle(self, *args, tenant, au_url, source, publish, **options):
+    def handle(self, *args, tenant, au_url, source, publish, player_url="", **options):
         root = Path(source)
-        course_data = load_course(root)
-        if au_url and ("?" in au_url or not au_url.startswith(("https://", "http://"))):
-            raise CommandError("--au-url must be an absolute URL with no query string.")
+        course_data = self.adapt_course(root, load_course(root), au_url=au_url)
+        for name, url in (("--au-url", au_url), ("--player-url", player_url)):
+            if url and ("?" in url or not url.startswith(("https://", "http://"))):
+                raise CommandError(f"{name} must be an absolute URL with no query string.")
+        prefix = course_data.get("assetPrefix", ASSET_PREFIX)
         try:
             rules.format_version()
         except APIException as err:
@@ -205,6 +345,9 @@ class Command(BaseCommand):
             questions = parse_questions(course_data["quiz"]["questions"])
         except (MalformedQuiz, KeyError) as err:
             raise CommandError(f"The demo quiz is malformed: {err}") from err
+        scenarios = load_scenarios(root, course_data) if au_url else {}
+        procedures = compile_procedures(course_data)
+        ranked = review_approved(course_data.get("review"))
 
         media = root / "media"
         missing = []
@@ -243,20 +386,20 @@ class Command(BaseCommand):
                 raise CommandError(f"No tenant with id '{tenant}'.") from err
             try:
                 pictures = {
-                    key: store_asset(tenant_obj, path).ref
+                    key: store_asset(tenant_obj, path, prefix).ref
                     for key, path in picture_files.items()
                     if path
                 }
                 clips = {
-                    slide_id: store_asset(tenant_obj, path)
+                    slide_id: store_asset(tenant_obj, path, prefix)
                     for slide_id, path in clip_files.items()
                     if path
                 }
                 videos = {
-                    slide_id: store_asset(tenant_obj, path)
+                    slide_id: store_asset(tenant_obj, path, prefix)
                     for slide_id, path in video_files.items()
                 }
-                card = store_asset(tenant_obj, card_file).ref if card_file else ""
+                card = store_asset(tenant_obj, card_file, prefix).ref if card_file else ""
             except storage.StorageUnavailable as err:
                 raise CommandError(f"Asset storage is unavailable: {err.detail}") from err
 
@@ -279,12 +422,25 @@ class Command(BaseCommand):
                         games[key] = None
                         continue
                     config["imageUrl"] = ref
+                # Picture cards (a sort board of photos): a card whose picture is missing
+                # keeps its label and loses the picture.
+                for face in config.get("cards", []):
+                    image = face.get("imageUrl", "")
+                    if image.startswith(PICTURE_REF):
+                        ref = pictures.get(image.removeprefix(PICTURE_REF))
+                        if ref:
+                            face["imageUrl"] = ref
+                        else:
+                            face.pop("imageUrl")
                 errors = card_game_errors(config)
                 if errors:
                     raise CommandError(f"Activity '{spec['title']}' is invalid: {errors[0]}")
                 game, _ = Game.objects.get_or_create(tenant=tenant_obj, title=spec["title"])
                 game.config = config
                 game.asset_refs = [config["imageUrl"]] if config.get("imageUrl") else []
+                game.asset_refs += [
+                    c["imageUrl"] for c in config.get("cards", []) if c.get("imageUrl")
+                ]
                 game.save()
                 games[key] = game
 
@@ -301,15 +457,40 @@ class Command(BaseCommand):
                 course.status = PublishStatus.PUBLISHED
             course.save()
 
-            counts = {"lessons": 0, "slides": 0, "skipped": []}
+            counts = {"lessons": 0, "slides": 0, "skipped": [], "arcade": []}
             for module_order, module_data in enumerate(course_data["modules"], start=1):
                 module, _ = Module.objects.get_or_create(
                     tenant=tenant_obj, course=course, title=module_data["title"]
                 )
                 module.order = module_order
                 module.save()
-                for order, spec in enumerate(module_data["lessons"], start=1):
+                order = 0
+                for spec in module_data["lessons"]:
+                    order += 1
                     kind = spec["type"]
+                    if kind == "procedure":
+                        for compiled in procedures[spec["title"]]:
+                            if compiled.scenario is not None and not player_url:
+                                counts["skipped"].append(
+                                    f"{compiled.title} (no --player-url; its text version is in)"
+                                )
+                                continue
+                            _import_lesson(
+                                compiled,
+                                module=module,
+                                tenant=tenant_obj,
+                                au_url=player_url,
+                                actor=None,
+                                report=ImportReport(SEED_PACK, "", False, publish, ranked),
+                                scenario_model=Scenario,
+                            )
+                            Lesson.objects.filter(
+                                tenant=tenant_obj, module=module, content_key=compiled.key
+                            ).update(order=order)
+                            order += 1
+                            counts["lessons"] += 1
+                        order -= 1
+                        continue
                     if kind == "unity" and not au_url:
                         counts["skipped"].append(f"{spec['title']} (no --au-url)")
                         continue
@@ -330,6 +511,7 @@ class Command(BaseCommand):
                     lesson.external_url = f"{au_url}?run={spec['run']}" if kind == "unity" else ""
                     lesson.asset_ref = str(games[spec["game"]].pk) if kind == "game" else ""
                     lesson.quiz = quiz if kind == "quiz" else None
+                    lesson.content_key = spec.get("key", lesson.content_key)
                     if kind == "slides":
                         slides = course_data["decks"][spec["deck"]]
                         lesson.transcript = "\n\n".join(
@@ -358,13 +540,43 @@ class Command(BaseCommand):
                                     defaults={"tenant": tenant_obj, "asset": video},
                                 )
                         counts["slides"] += len(slides)
+                    scenario = scenarios.get(spec["title"])
+                    if scenario is not None:
+                        Scenario.objects.update_or_create(
+                            lesson=lesson,
+                            defaults={
+                                "tenant": tenant_obj,
+                                "data": scenario,
+                                "view": load_view(root, spec, pictures),
+                            },
+                        )
+                        if spec.get("arcade"):
+                            registry.register(
+                                key=lesson.content_key,
+                                title=spec["arcade"].get("title", spec["title"]),
+                                category=spec["arcade"]["category"],
+                                kind="procedure",
+                                ranked=ranked,
+                                scenario=scenario,
+                                pack=SEED_PACK,
+                                version=str(course_data.get("version", "")),
+                            )
+                            counts["arcade"].append(lesson.content_key)
+                    elif kind == "unity":
+                        Scenario.objects.filter(lesson=lesson).delete()
                     counts["lessons"] += 1
+            self.after_lessons(tenant_obj, course, course_data)
 
         self.stdout.write(
             f"'{course.title}' for {tenant}: {counts['lessons']} lessons, "
             f"{counts['slides']} slides, {len(pictures)} pictures, {len(clips)} narration "
             f"clips, {len(videos)} videos ({course.status})"
         )
+        if counts["arcade"]:
+            self.stdout.write(
+                f"Arcade: {', '.join(counts['arcade'])} "
+                f"({'ranked' if ranked else 'practice until a reviewer signs it off'})"
+            )
         if counts["skipped"]:
             self.stdout.write(self.style.WARNING("Left out: " + ", ".join(counts["skipped"])))
         if missing:

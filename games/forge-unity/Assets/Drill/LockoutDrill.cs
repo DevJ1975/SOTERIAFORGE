@@ -5,7 +5,7 @@ using UnityEngine;
 namespace SoteriaForge.Drill
 {
     /// <summary>
-    /// Pipeline test scenario, not training content: put six lockout/tagout steps in
+    /// Pipeline test scenario, not training content: put seven lockout/tagout steps in
     /// order. It exists to prove launch, reporting and completion end to end, and is
     /// deliberately plain (IMGUI, no art).
     /// </summary>
@@ -19,22 +19,23 @@ namespace SoteriaForge.Drill
         // The order taught for hazardous-energy control (OSHA 29 CFR 1910.147).
         private static readonly string[] Steps =
         {
+            "Prepare: read the procedure and identify every energy source",
             "Notify affected employees",
             "Shut down the equipment",
             "Isolate every energy source",
             "Apply locks and tags",
             "Release stored energy",
-            "Verify isolation: try to start",
+            "Verify: try to start, check gauges at zero, then return controls to off",
         };
 
         // Step ids in lockout-drill.scenario.json, in the same order as `Steps`.
         private static readonly string[] StepIds =
         {
-            "notify", "shutdown", "isolate", "lock-tag", "release", "verify",
+            "prepare", "notify", "shutdown", "isolate", "lock-tag", "release", "verify",
         };
 
         // Shown shuffled, in a fixed order so every learner sees the same drill.
-        private static readonly int[] Display = { 3, 0, 5, 2, 4, 1 };
+        private static readonly int[] Display = { 3, 0, 6, 2, 5, 1, 4 };
 
         private readonly HashSet<int> _done = new HashSet<int>();
         private int _next;

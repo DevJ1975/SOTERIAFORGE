@@ -60,19 +60,40 @@ interface PlatformSection {
 export class SuperadminDashboardComponent {
   protected readonly sections: PlatformSection[] = [
     {
+      title: 'Wiki & FAQ',
+      description: 'Step-by-step console guides with pictures, and answers to common questions.',
+      link: '/wiki',
+    },
+    {
       title: 'Tenants',
-      description: 'Manage tenant organisations, provisioning, and configuration. (Phase 1+)',
+      description: 'Manage tenant organisations, provisioning, and configuration.',
       link: '/tenants',
     },
     {
+      title: 'Invite people',
+      description:
+        'Invite anyone to any organization with a role, by email or a link you paste. Reset the demo.',
+      link: '/invites',
+    },
+    {
       title: 'Global Course Library',
-      description: 'Curate and publish courses available across all tenants. (Phase 1+)',
+      description: 'Curate and publish courses available across all tenants.',
       link: '/library',
     },
     {
       title: 'Cross-tenant Analytics',
-      description: 'Platform-wide usage metrics, completion rates, and learner trends. (Phase 1+)',
+      description: 'Platform-wide usage metrics, completion rates, and learner trends.',
       link: '/analytics',
+    },
+    {
+      title: 'Support tickets',
+      description: 'Learner tickets from every organization: answer them and track each to done.',
+      link: '/support',
+    },
+    {
+      title: 'Error log',
+      description: 'Server errors and app crashes from every organization, with tracebacks.',
+      link: '/errors',
     },
     {
       title: 'Audit log',
@@ -91,11 +112,11 @@ export class SuperadminDashboardComponent {
     },
     {
       title: 'Feature Flags',
-      description: 'Toggle features per tenant or globally for staged rollouts. (Phase 1+)',
+      description: 'Toggle features per tenant or globally for staged rollouts.',
     },
     {
       title: 'Billing',
-      description: 'Subscription plans, invoices, and seat usage across tenants. (Phase 1+)',
+      description: 'Subscription plans, invoices, and seat usage across tenants.',
     },
   ];
 }

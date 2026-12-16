@@ -136,6 +136,15 @@ export class MemberAdminService {
     );
   }
 
+  /**
+   * Lost or stolen device: clears the member's authenticator app and passkeys
+   * (fingerprint / face sign-in) and signs them out everywhere. They sign in with
+   * their password and set things up again.
+   */
+  resetMemberSignIn(memberId: string): Promise<unknown> {
+    return firstValueFrom(this.http.post(this.url(`members/${memberId}/mfa/reset`), {}));
+  }
+
   deactivateMember(memberId: string): Promise<ApiMember> {
     return this.setMemberStatus(memberId, 'deactivated');
   }
@@ -177,6 +186,8 @@ export interface EnrollmentReportRow {
   completedAt: string | null;
   dueAt: string | null;
   lastActivityAt: string | null;
+  /** Seat time across the course's lessons, in whole minutes. */
+  minutesSpent: number;
 }
 
 /** Optional scope for the staff analytics endpoints. */
@@ -359,6 +370,21 @@ export interface ClientReport {
   trends: ClientTrendRow[];
 }
 
+/** A certificate that expires soon or has expired (newest per enrollment). */
+export interface ExpiringCertificate {
+  code: string;
+  enrollmentId: string;
+  memberId: string;
+  recipient: string;
+  course: string;
+  completedOn: string;
+  expiresOn: string;
+  /** Negative once expired. */
+  daysLeft: number;
+  /** The public check page for this certificate. */
+  verifyUrl: string;
+}
+
 /** A downloaded export: the file and the name the server gave it. */
 export interface ReportFile {
   blob: Blob;
@@ -532,6 +558,15 @@ export class ReportsApi {
       filename: attachmentName(response.headers.get('Content-Disposition'), 'pdf'),
     };
   }
+
+  /** Certificates expiring within `days` (default 90) or already expired. Tenant staff. */
+  async expiringCertificates(days = 90): Promise<ExpiringCertificate[]> {
+    return firstValueFrom(
+      this.http.get<ExpiringCertificate[]>(this.url('certificates/expiring'), {
+        params: { days: String(days) },
+      }),
+    );
+  }
 }
 
 /** A tenant's branding (own tenant_admin or superadmin writes). */
@@ -555,5 +590,37 @@ export class BrandingService {
 
   updateBranding(tenantId: string, branding: Branding): Promise<unknown> {
     return firstValueFrom(this.http.put(this.url(`tenants/${tenantId}/branding`), branding));
+  }
+}
+
+/** One plant fact that courses fill in as `{{site.<key>}}` (GET/PUT /api/tenants/:id/site-profile). */
+export interface SiteProfileSlot {
+  key: string;
+  label: string;
+  /** Shown to learners while the tenant leaves this blank. */
+  default: string;
+  hint: string;
+  /** The tenant's own value; blank means the generic default is used. */
+  value: string;
+}
+
+/** A tenant's site profile (staff read; tenant admins and superadmins write). */
+@Injectable({ providedIn: 'root' })
+export class SiteProfileService {
+  private readonly http = inject(HttpClient);
+  private readonly base = inject(ASSURANCE_ENV).apiBaseUrl;
+
+  private url(tenantId: string): string {
+    if (!this.base) throw new Error('The Forge API is not configured.');
+    return forgeApiUrl(this.base, `/api/tenants/${tenantId}/site-profile`);
+  }
+
+  get(tenantId: string): Promise<SiteProfileSlot[]> {
+    return firstValueFrom(this.http.get<SiteProfileSlot[]>(this.url(tenantId)));
+  }
+
+  /** Saves every value at once; blanks go back to the generic default. */
+  save(tenantId: string, values: Record<string, string>): Promise<SiteProfileSlot[]> {
+    return firstValueFrom(this.http.put<SiteProfileSlot[]>(this.url(tenantId), { values }));
   }
 }

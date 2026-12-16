@@ -1,0 +1,69 @@
+{
+  "id": "electrical.match",
+  "lang": "en",
+  "title": "Lesson 4: match the protection",
+  "kind": "match_pairs",
+  "config": {
+    "kind": "match_pairs",
+    "title": "Match each hazard to what protects you.",
+    "passMark": 80,
+    "pairs": [
+      {
+        "id": "wet",
+        "question": {
+          "id": "wet-q",
+          "label": "Washdown area outlet"
+        },
+        "answer": {
+          "id": "wet-a",
+          "label": "GFCI that trips when current leaks"
+        }
+      },
+      {
+        "id": "panel",
+        "question": {
+          "id": "panel-q",
+          "label": "Electrical panel"
+        },
+        "answer": {
+          "id": "panel-a",
+          "label": "3 feet of clear space in front"
+        }
+      },
+      {
+        "id": "lines",
+        "question": {
+          "id": "lines-q",
+          "label": "Overhead power lines"
+        },
+        "answer": {
+          "id": "lines-a",
+          "label": "Stay at least 10 feet away"
+        }
+      },
+      {
+        "id": "ladder",
+        "question": {
+          "id": "ladder-q",
+          "label": "Ladder near electrical work"
+        },
+        "answer": {
+          "id": "ladder-a",
+          "label": "Fiberglass, not metal"
+        }
+      },
+      {
+        "id": "fault",
+        "question": {
+          "id": "fault-q",
+          "label": "Ground fault in a tool"
+        },
+        "answer": {
+          "id": "fault-a",
+          "label": "Intact ground pin on the plug"
+        }
+      }
+    ]
+  },
+  "pictures": {}
+}

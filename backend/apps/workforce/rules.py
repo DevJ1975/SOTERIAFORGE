@@ -200,7 +200,8 @@ def py_reminder(f: Facts, today: date, remind_days: list[int], refresher_sent):
 
 
 def py_route_of(route: str, employee_has_email: bool) -> str:
-    if route == _AUTO:
+    # No email to send to: the supervisor stands in, whatever the route says.
+    if route in (_AUTO, _EMPLOYEE):
         return _EMPLOYEE if employee_has_email else _SUPERVISOR
     return route
 

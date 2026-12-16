@@ -33,7 +33,7 @@ describe('LegalComponent', () => {
     expect(el.querySelector('h1')?.textContent).toBe(PRIVACY_POLICY.title);
     const headings = Array.from(el.querySelectorAll('h2')).map((h) => h.textContent);
     for (const s of PRIVACY_POLICY.sections) expect(headings).toContain(s.heading);
-    expect(el.querySelector('a[href="mailto:hello@example.test"]')).not.toBeNull();
+    expect(el.querySelector('a[href="mailto:support@soteriaforge.online"]')).not.toBeNull();
     expect(el.querySelectorAll('li').length).toBeGreaterThan(0);
   });
 

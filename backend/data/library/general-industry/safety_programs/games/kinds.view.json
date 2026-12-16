@@ -1,0 +1,55 @@
+{
+  "id": "safety_programs.kinds",
+  "lang": "en",
+  "title": "Lesson 14: near miss, hazard or injury",
+  "kind": "sort_buckets",
+  "config": {
+    "kind": "sort_buckets",
+    "title": "Sort each event. All of them get reported.",
+    "passMark": 75,
+    "cards": [
+      {
+        "id": "slip",
+        "label": "You slip on oil but catch yourself"
+      },
+      {
+        "id": "load",
+        "label": "A load shifts on the forks, nothing falls on anyone"
+      },
+      {
+        "id": "cord",
+        "label": "A frayed cord on a grinder"
+      },
+      {
+        "id": "exit",
+        "label": "Boxes blocking an exit door"
+      },
+      {
+        "id": "cut",
+        "label": "A cut finger that needs a bandage"
+      },
+      {
+        "id": "strain",
+        "label": "A sore back after lifting a part"
+      }
+    ],
+    "buckets": [
+      {
+        "id": "near",
+        "label": "Near miss",
+        "correctCardIds": ["slip", "load"]
+      },
+      {
+        "id": "haz",
+        "label": "Hazard",
+        "correctCardIds": ["cord", "exit"]
+      },
+      {
+        "id": "inj",
+        "label": "Injury",
+        "correctCardIds": ["cut", "strain"]
+      }
+    ]
+  },
+  "pictures": {}
+}

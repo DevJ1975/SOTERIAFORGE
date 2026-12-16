@@ -2,6 +2,7 @@
 //!
 //! ```csharp
 //! [DllImport(Lib)] static extern IntPtr forge_sim_replay(byte[] scenario, byte[] seed, byte[] actions);
+//! [DllImport(Lib)] static extern IntPtr forge_sim_plan(byte[] game, byte[] seed);
 //! [DllImport(Lib)] static extern void forge_sim_free(IntPtr text);
 //! ```
 //! `Lib` is `"__Internal"` on iOS and WebGL (static link) and `"forge_sim_ffi"` elsewhere.
@@ -36,6 +37,26 @@ pub unsafe extern "C" fn forge_sim_replay(
         _ => failure(&SimError::BadLog("arguments must be non-null UTF-8".into())),
     };
     // JSON text never holds a NUL byte (serde_json escapes it), so this can't fail.
+    CString::new(reply).map_or(std::ptr::null_mut(), CString::into_raw)
+}
+
+/// What a seed decides for a format 3 game: play order, waves, inherited job.
+/// Returns `{"ok": <Plan>}` or `{"error": ...}`, like [`forge_sim_replay`].
+///
+/// # Safety
+/// Each argument must be null or point to a NUL-terminated string that stays valid
+/// for the duration of the call.
+#[no_mangle]
+pub unsafe extern "C" fn forge_sim_plan(game: *const c_char, seed: *const c_char) -> *mut c_char {
+    // SAFETY: the caller upholds this function's contract for both pointers.
+    let args = unsafe { (text(game), text(seed)) };
+    let reply = match args {
+        (Some(game), Some(seed)) => match forge_sim::plan_json(game, seed) {
+            Ok(plan) => format!("{{\"ok\":{plan}}}"),
+            Err(error) => failure(&error),
+        },
+        _ => failure(&SimError::BadLog("arguments must be non-null UTF-8".into())),
+    };
     CString::new(reply).map_or(std::ptr::null_mut(), CString::into_raw)
 }
 
@@ -122,6 +143,23 @@ mod tests {
         let head = format!(r#"{{"ok":{{"rulesVersion":{},"#, forge_sim::RULES_VERSION);
         assert!(reply.starts_with(&head), "{reply}");
         assert!(reply.contains(r#""passed":true"#));
+    }
+
+    #[test]
+    fn plans_a_game_through_the_c_abi() {
+        let game = r#"{"id":"g","format":3,"passScore":80,"game":{"template":"switchboard","sockets":["a","b"],"calls":[{"id":"x","to":"a"},{"id":"y","to":"b"}]}}"#;
+        let (g, d) = (CString::new(game).unwrap(), CString::new("7").unwrap());
+        // SAFETY: valid NUL-terminated strings; the result is freed exactly once.
+        let reply = unsafe {
+            let raw = forge_sim_plan(g.as_ptr(), d.as_ptr());
+            let reply = CStr::from_ptr(raw).to_str().unwrap().to_owned();
+            forge_sim_free(raw);
+            reply
+        };
+        assert!(
+            reply.starts_with(r#"{"ok":{"template":"switchboard","#),
+            "{reply}"
+        );
     }
 
     #[test]

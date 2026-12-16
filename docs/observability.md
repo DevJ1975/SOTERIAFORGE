@@ -17,7 +17,7 @@
 
 - `@assurance/ui` provides `provideObservability(sink?)`: a custom Angular
   `ErrorHandler` that forwards uncaught errors + telemetry events to a pluggable
-  `TelemetrySink` (default: console). The learner, admin and superadmin apps use
+  `TelemetrySink` (default: console). The learner, admin, superadmin and storefront apps use
   `SentryTelemetrySink` (libs/ui, no SDK dependency) when the build sets
   `FORGE_SENTRY_DSN` (a Railway service variable on each frontend; the DSN is public
   by design). Events carry the error, page path, app tag and `FORGE_ENVIRONMENT`;

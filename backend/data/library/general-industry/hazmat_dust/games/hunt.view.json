@@ -1,0 +1,76 @@
+{
+  "id": "hazmat_dust.hunt",
+  "lang": "en",
+  "title": "Lesson 12: scan the shop",
+  "kind": "inspect_hotspots",
+  "config": {
+    "kind": "inspect_hotspots",
+    "title": "Tap each thing you see. Flag what could burn or blow up, and leave what's right.",
+    "imageUrl": "picture:dust_scan",
+    "imageAlt": "A wood shop with a worker blowing dust with an air gun, dust on a beam, an open gas can near a sparking grinder, a vacuum and a flammable cabinet.",
+    "removeLabel": "Flag it",
+    "proceedLabel": "It's fine",
+    "passMark": 80,
+    "spots": [
+      {
+        "id": "airgun",
+        "label": "Worker with the air hose",
+        "x": 11,
+        "y": 32,
+        "defect": true,
+        "finding": "Blowing dust with compressed air throws it into a cloud, which is one side of the explosion pentagon. Use an approved vacuum instead."
+      },
+      {
+        "id": "beam",
+        "label": "Dust on the steel beam",
+        "x": 50,
+        "y": 7,
+        "defect": true,
+        "finding": "A thick layer of dust on the beam. If something shakes it loose, it becomes the fuel for a secondary explosion. Clean up high, often."
+      },
+      {
+        "id": "floor",
+        "label": "Sawdust on the floor",
+        "x": 24,
+        "y": 74,
+        "defect": true,
+        "finding": "Piles of fine sawdust around the machine. Keep it cleaned up with the vacuum or the machine's collection system."
+      },
+      {
+        "id": "gascan",
+        "label": "Red gas can",
+        "x": 43,
+        "y": 77,
+        "defect": true,
+        "finding": "An open, non-safety gas can right beside a grinder throwing sparks. Flammables go in approved safety cans, closed, and away from ignition."
+      },
+      {
+        "id": "grinder",
+        "label": "Grinder throwing sparks",
+        "x": 50,
+        "y": 48,
+        "defect": true,
+        "finding": "A grinder throwing sparks in a wood shop with sawdust on the floor and beams. Grinding here is hot work: it needs a permit, the dust cleaned up first, and a fire watch. Stop it and report it. [1910.252(a)]"
+      },
+      {
+        "id": "vacuum",
+        "label": "Yellow vacuum",
+        "x": 74,
+        "y": 58,
+        "defect": true,
+        "finding": "An ordinary shop vac can spark or build static and set off the dust it picks up. Combustible dust needs a vacuum rated for it. Check the label, and if it isn't rated, don't use it on this dust."
+      },
+      {
+        "id": "cabinet",
+        "label": "Flammable storage cabinet",
+        "x": 90,
+        "y": 45,
+        "defect": false,
+        "finding": "A flammable storage cabinet with its doors closed. That's where the gas can belongs. Fine."
+      }
+    ]
+  },
+  "pictures": {
+    "dust_scan": "dust_scan.jpg"
+  }
+}

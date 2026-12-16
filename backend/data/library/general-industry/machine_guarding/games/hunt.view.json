@@ -1,0 +1,60 @@
+{
+  "id": "machine_guarding.hunt",
+  "lang": "en",
+  "title": "Lesson 8: inspect the grinder",
+  "kind": "inspect_hotspots",
+  "config": {
+    "kind": "inspect_hotspots",
+    "title": "Tap each part. Flag what's missing or out of adjustment, and leave what's right.",
+    "imageUrl": "picture:grinder_scan",
+    "imageAlt": "A pedestal bench grinder. The left wheel has no eye shield, no tongue guard and a far-set work rest; the right wheel is properly guarded.",
+    "removeLabel": "Flag it",
+    "proceedLabel": "It's fine",
+    "passMark": 80,
+    "spots": [
+      {
+        "id": "rest_left",
+        "label": "Left work rest",
+        "x": 21,
+        "y": 31,
+        "defect": true,
+        "finding": "The rest sits far from the wheel. A part can jam in the gap and pull your hand in. Adjust it to within 1/8 inch. [1910.215(a)(4)]"
+      },
+      {
+        "id": "top_left",
+        "label": "Top of the left wheel",
+        "x": 28,
+        "y": 14,
+        "defect": true,
+        "finding": "No tongue guard and no eye shield. The top of the wheel is exposed if it shatters. Set the tongue guard within 1/4 inch. [1910.215(b)(9)] Put the eye shield back too, and wear safety glasses either way. [1910.133]"
+      },
+      {
+        "id": "shield_right",
+        "label": "Right eye shield",
+        "x": 68,
+        "y": 13,
+        "defect": false,
+        "finding": "Clear eye shield in place over the right wheel. Still wear safety glasses. Fine."
+      },
+      {
+        "id": "rest_right",
+        "label": "Right work rest",
+        "x": 67,
+        "y": 37,
+        "defect": false,
+        "finding": "Rest set close to the wheel. Fine."
+      },
+      {
+        "id": "base",
+        "label": "Pedestal",
+        "x": 53,
+        "y": 90,
+        "defect": false,
+        "finding": "Bolted to the floor so it can't walk or tip. Fine."
+      }
+    ]
+  },
+  "pictures": {
+    "grinder_scan": "grinder_scan.jpg"
+  }
+}

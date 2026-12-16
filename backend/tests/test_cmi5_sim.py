@@ -12,6 +12,7 @@ import pytest
 
 from apps.audit.models import AuditEntry
 from apps.games import sim
+from apps.gamification.models import XpEvent
 from apps.learning.models import LessonProgress
 from apps.standards.cmi5 import COMPLETED, FAILED, INITIALIZED, PASSED
 from apps.standards.models import AuSession, AuStatement, Scenario
@@ -106,6 +107,9 @@ def test_a_replayed_pass_completes_the_lesson_with_the_servers_score(sim_lesson)
     session = as_("learner").get(f"/api/standards/cmi5/sessions/{launched['id']}").data
     assert (session["success"], session["score"]) == (True, 80)
     assert session["completion"]["firstCompletion"] is True
+    # 80 reaches the 70 milestone: its XP is paid once and shown with the completion.
+    assert session["completion"]["milestoneXp"] == 10
+    assert XpEvent.objects.filter(source="game_milestone").count() == 1
     outcome = AuSession.objects.get(pk=launched["id"]).outcome
     assert outcome["violations"][0]["step"] == "shutdown"
     replay = AuStatement.objects.get(verb=PASSED).payload["result"]["extensions"][REPLAY]
@@ -116,23 +120,25 @@ def test_a_replayed_pass_completes_the_lesson_with_the_servers_score(sim_lesson)
 
 def test_a_tampered_score_is_discarded_and_audited(sim_lesson):
     launched, client = started(sim_lesson)
-    # The client claims a perfect pass; its own log shows two steps never done.
+    # The client claims a perfect pass; its own log shows the last steps never done.
     forged = judged(launched, PASSED, STEPS[:4], scaled=1)
+    earned = sum(step["points"] for step in SCENARIO["steps"][:4])
     assert send(client, forged).status_code == 200
     assert completed(sim_lesson) is None
     session = as_("learner").get(f"/api/standards/cmi5/sessions/{launched['id']}").data
-    assert (session["success"], session["score"], session["completion"]) == (False, 60, None)
+    assert (session["success"], session["score"], session["completion"]) == (False, earned, None)
+    assert not XpEvent.objects.filter(source="game_milestone").exists()
     # The stored statement says what happened, not what was claimed.
     stored = AuStatement.objects.get(statement_id=forged["id"])
     assert stored.verb == FAILED and stored.payload["verb"]["id"] == FAILED
     assert stored.payload["result"]["success"] is False
-    assert stored.payload["result"]["score"] == {"scaled": 0.6}
+    assert stored.payload["result"]["score"] == {"scaled": earned / 100}
     assert stored.payload["result"]["extensions"][REPLAY]["claimed"] == {
         "passed": True,
         "score": 100,
     }
     entry = AuditEntry.objects.get(action="standards.cmi5.score_mismatch")
-    assert entry.details["replayed"] == {"passed": False, "score": 60}
+    assert entry.details["replayed"] == {"passed": False, "score": earned}
     # Sending the same statement again is still a retry, not a second verdict.
     assert send(client, forged).status_code == 200
     assert AuditEntry.objects.filter(action="standards.cmi5.score_mismatch").count() == 1
@@ -165,3 +171,113 @@ def test_no_log_no_verdict_and_completed_alone_completes_nothing(sim_lesson):
 def test_without_the_rules_a_simulator_lesson_does_not_launch(sim_lesson, monkeypatch):
     monkeypatch.setattr(sim, "forge_sim", None)
     assert launch(sim_lesson).status_code == 503
+
+
+# A Forge game (format 3) from the shared library: the Lesson 3 exit hazard hunt.
+HUNT = Path(__file__).parents[1] / "data/library/general-industry/exit_fire/games"
+
+
+def test_a_forge_game_launch_carries_its_screen_with_picture_urls(lesson, settings, tmp_path):
+    from apps.assets.models import Asset
+
+    if sim.rules_version() < 3:
+        pytest.skip("forge_sim is older than the Forge games (rules version 3)")
+    settings.DEBUG = True
+    settings.STANDARDS_LOCAL_ROOT = str(tmp_path)
+    game = json.loads((HUNT / "hunt.game.json").read_text())
+    view = json.loads((HUNT / "hunt.view.json").read_text())
+    assert as_("teacher").put(scenario_url(lesson), game, format="json").status_code == 200
+    (ref,) = view["pictures"]
+    picture = Asset.objects.create(
+        tenant=lesson.tenant,
+        key="k/hunt.jpg",
+        filename="hunt.jpg",
+        content_type="image/jpeg",
+        size=9,
+    )
+    Scenario.objects.update(view={**view, "pictures": {ref: picture.ref, "gone": "asset:nope"}})
+    launched, client = started(lesson)
+    data = client.get("/api/standards/xapi/activities/state", {"stateId": "LMS.LaunchData"}).data
+    parameters = json.loads(data["launchParameters"])
+    assert parameters["scenario"] == game
+    assert parameters["media"] == ""
+    shown = parameters["view"]
+    assert (shown["title"], shown["config"]) == (view["title"], view["config"])
+    # Each picture is a short-lived URL the game downloads; a missing asset is left out.
+    assert list(shown["pictures"]) == [ref]
+    assert f"/api/assets/{picture.pk}/content?sig=" in shown["pictures"][ref]
+
+
+def test_a_drill_launch_has_no_game_screen(sim_lesson):
+    launched, client = started(sim_lesson)
+    data = client.get("/api/standards/xapi/activities/state", {"stateId": "LMS.LaunchData"}).data
+    assert "view" not in json.loads(data["launchParameters"])
+
+
+def forge_game(lesson):
+    if sim.rules_version() < 3:
+        pytest.skip("forge_sim is older than the Forge games (rules version 3)")
+    game = json.loads((HUNT / "hunt.game.json").read_text())
+    view = json.loads((HUNT / "hunt.view.json").read_text())
+    assert as_("teacher").put(scenario_url(lesson), game, format="json").status_code == 200
+    return game, view
+
+
+def launch_parameters(lesson):
+    launched, client = started(lesson)
+    data = client.get("/api/standards/xapi/activities/state", {"stateId": "LMS.LaunchData"}).data
+    return json.loads(data["launchParameters"])
+
+
+def test_a_forge_game_never_shows_another_tenants_picture(lesson, settings, tmp_path, acme):
+    from apps.assets.models import Asset
+
+    _game, view = forge_game(lesson)
+    settings.DEBUG = True
+    settings.STANDARDS_LOCAL_ROOT = str(tmp_path)
+    foreign = Asset.objects.create(
+        tenant=acme, key="k/x.jpg", filename="x.jpg", content_type="image/jpeg", size=9
+    )
+    Scenario.objects.update(view={**view, "pictures": {"exit_corridor": foreign.ref}})
+    assert launch_parameters(lesson)["view"]["pictures"] == {}
+
+
+@pytest.mark.parametrize(
+    "broken",
+    [
+        {"pictures": ["asset:x"]},  # a list, not a map
+        {"pictures": {"a": 7, "b": None, "c": "https://x.test/p.jpg", "d": "asset:"}},
+        {"pictures": None},
+    ],
+)
+def test_a_malformed_view_still_launches(lesson, broken):
+    _game, view = forge_game(lesson)
+    Scenario.objects.update(view={**view, **broken})
+    shown = launch_parameters(lesson)["view"]
+    assert shown["pictures"] == {}
+    assert shown["config"] == view["config"]
+
+
+def test_a_forge_game_with_no_view_launches_with_none(lesson):
+    forge_game(lesson)
+    parameters = launch_parameters(lesson)
+    assert parameters["view"] is None
+    assert parameters["media"] == ""
+
+
+def test_replacing_a_game_drops_the_old_games_screen(lesson):
+    game, view = forge_game(lesson)
+    Scenario.objects.update(view=view)
+    # Saving the same game keeps its screen; a different game must not show it.
+    assert as_("teacher").put(scenario_url(lesson), game, format="json").status_code == 200
+    assert Scenario.objects.get(lesson=lesson).view == view
+    other = json.loads((HUNT.parent.parent / "loto/games/breakout.game.json").read_text())
+    assert as_("teacher").put(scenario_url(lesson), other, format="json").status_code == 200
+    assert Scenario.objects.get(lesson=lesson).view is None
+
+
+def test_a_forge_game_refuses_a_player_presentation(lesson):
+    game, _view = forge_game(lesson)
+    body = {"scenario": game, "presentation": {"player": 1, "kind": "procedure"}}
+    response = as_("teacher").put(scenario_url(lesson), body, format="json")
+    assert response.status_code == 400

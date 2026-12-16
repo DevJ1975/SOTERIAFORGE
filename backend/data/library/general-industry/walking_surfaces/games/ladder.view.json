@@ -1,0 +1,58 @@
+{
+  "id": "walking_surfaces.ladder",
+  "lang": "en",
+  "title": "Lesson 2: use it or tag it",
+  "kind": "sort_buckets",
+  "config": {
+    "kind": "sort_buckets",
+    "title": "Pre-use ladder check: is each one OK to use, or does it get tagged out?",
+    "passMark": 75,
+    "cards": [
+      {
+        "id": "clean",
+        "label": "Rails straight, rungs tight, feet on, steps clean"
+      },
+      {
+        "id": "bent",
+        "label": "Side rail bent near the third rung"
+      },
+      {
+        "id": "foot",
+        "label": "One rubber foot missing"
+      },
+      {
+        "id": "oil",
+        "label": "Oil on the steps (clean it first, then use)"
+      },
+      {
+        "id": "spreader",
+        "label": "Spreader bar won't lock"
+      },
+      {
+        "id": "label",
+        "label": "Rated 300 lb; you plus tools weigh 240 lb"
+      },
+      {
+        "id": "crack",
+        "label": "Cracked fiberglass rail"
+      },
+      {
+        "id": "rated",
+        "label": "Rated 200 lb; you plus tools weigh 260 lb"
+      }
+    ],
+    "buckets": [
+      {
+        "id": "use",
+        "label": "OK to use",
+        "correctCardIds": ["clean", "oil", "label"]
+      },
+      {
+        "id": "tag",
+        "label": "Tag it out, or pick another ladder",
+        "correctCardIds": ["bent", "foot", "spreader", "crack", "rated"]
+      }
+    ]
+  },
+  "pictures": {}
+}

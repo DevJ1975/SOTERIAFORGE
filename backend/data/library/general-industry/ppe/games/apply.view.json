@@ -1,0 +1,62 @@
+{
+  "id": "ppe.apply",
+  "lang": "en",
+  "title": "Lesson 5: two calls on the floor",
+  "kind": "scenario_cards",
+  "config": {
+    "kind": "scenario_cards",
+    "title": "Two calls on the floor. What do you do?",
+    "passMark": 100,
+    "scenarios": [
+      {
+        "id": "beard",
+        "prompt": "You're assigned to the paint booth for a week. You've been fit tested on a half-face respirator, but you've grown a beard since.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Wear the respirator and tighten the straps extra.",
+            "isCorrect": false,
+            "feedback": "Facial hair where the seal sits stops a tight-fitting respirator from sealing, no matter how tight the straps are. [1910.134(g)(1)(i)(A)]"
+          },
+          {
+            "id": "b",
+            "text": "Tell your supervisor before you start. Shave where it seals, or get a different type of respirator.",
+            "isCorrect": true,
+            "feedback": "Right. No seal, no protection. Options include shaving or a loose-fitting powered air-purifying respirator."
+          },
+          {
+            "id": "c",
+            "text": "Skip the respirator. The booth has a fan.",
+            "isCorrect": false,
+            "feedback": "If the respirator is required, the fan isn't enough on its own. Talk to your supervisor first."
+          }
+        ]
+      },
+      {
+        "id": "glove",
+        "prompt": "Your chemical gloves have a small split at the fingertip. The crib is across the plant and the job takes five minutes.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Use them. It's only five minutes.",
+            "isCorrect": false,
+            "feedback": "Damaged PPE isn't used. Chemicals can soak in through a split in seconds. [1910.132(e)]"
+          },
+          {
+            "id": "b",
+            "text": "Wrap tape around the split.",
+            "isCorrect": false,
+            "feedback": "Tape isn't a repair for chemical gloves. Get a new pair."
+          },
+          {
+            "id": "c",
+            "text": "Toss them and get a new pair before you start.",
+            "isCorrect": true,
+            "feedback": "Right. Damaged PPE gets replaced, not patched. Five minutes is worth your skin."
+          }
+        ]
+      }
+    ]
+  },
+  "pictures": {}
+}

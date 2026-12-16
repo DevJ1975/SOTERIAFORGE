@@ -1,0 +1,35 @@
+{
+  "id": "ergonomics.hunt",
+  "format": 3,
+  "passScore": 80,
+  "parTimeMs": 90000,
+  "minDurationMs": 4800,
+  "game": {
+    "template": "hazard_hunt",
+    "reasons": ["overhead", "hunch", "low_bins"],
+    "tags": 4,
+    "spots": [
+      {
+        "id": "overhead",
+        "reason": "overhead"
+      },
+      {
+        "id": "hunch",
+        "reason": "hunch"
+      },
+      {
+        "id": "low_bins",
+        "reason": "low_bins"
+      },
+      {
+        "id": "mat"
+      },
+      {
+        "id": "balancer"
+      },
+      {
+        "id": "adjust"
+      }
+    ]
+  }
+}

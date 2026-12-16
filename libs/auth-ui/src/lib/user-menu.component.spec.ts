@@ -63,4 +63,27 @@ describe('UserMenuComponent', () => {
     expect(auth.signOutUser).toHaveBeenCalled();
     expect(nav).toHaveBeenCalledWith('/login');
   });
+
+  it('has an Account menu for narrow screens with Security and Sign out', async () => {
+    const nav = jest.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
+    const el = fixture.nativeElement as HTMLElement;
+    const menu = el.querySelector('details.user-menu__more') as HTMLDetailsElement;
+    expect(menu.querySelector('summary')?.getAttribute('aria-label')).toBe('Account menu');
+    expect(menu.querySelector('a.user-menu__pop-item')?.getAttribute('href')).toBe('/security');
+    menu.open = true;
+    (menu.querySelector('button.user-menu__pop-item') as HTMLButtonElement).click();
+    await fixture.whenStable();
+    expect(menu.open).toBe(false);
+    expect(auth.signOutUser).toHaveBeenCalled();
+    expect(nav).toHaveBeenCalledWith('/login');
+  });
+
+  it('closes the Account menu on a tap outside it', () => {
+    const menu = (fixture.nativeElement as HTMLElement).querySelector(
+      'details',
+    ) as HTMLDetailsElement;
+    menu.open = true;
+    document.body.click();
+    expect(menu.open).toBe(false);
+  });
 });

@@ -6,7 +6,8 @@ import { firstValueFrom } from 'rxjs';
 /*
  * Forge Arcade endpoints (backend/apps/arcade, docs/arcade.md). Boards are computed on the
  * server from replayed simulator runs; nothing here can change a score. Boards show
- * handles members chose and labels tenants chose: never a name or an email.
+ * players who chose to be on them as first initial and last name ("J. Lee"), and labels
+ * tenants chose: never a full name or an email. Board rows keep the field name `handle`.
  */
 
 export type ArcadeSeason = 'current' | 'daily' | string;
@@ -114,6 +115,10 @@ export interface ApiDaily {
 }
 
 export interface ApiArcadeProfile {
+  /** How the member appears on boards ("J. Lee"); "" when their profile has no name. */
+  name: string;
+  joined: boolean;
+  /** The name on the boards, or null when not shown. */
   handle: string | null;
   onBoards: boolean;
   tenantAllowsBoards: boolean;
@@ -167,11 +172,9 @@ export class ArcadeApi {
     return firstValueFrom(this.http.get<ApiArcadeProfile>(this.url('me')));
   }
 
-  /** Join the public boards under a handle. `confirmAdult` must be true. */
-  join(handle: string, confirmAdult: boolean): Promise<ApiArcadeProfile> {
-    return firstValueFrom(
-      this.http.put<ApiArcadeProfile>(this.url('me'), { handle, confirmAdult }),
-    );
+  /** Join the boards as first initial and last name. `confirmAdult` must be true. */
+  join(confirmAdult: boolean): Promise<ApiArcadeProfile> {
+    return firstValueFrom(this.http.put<ApiArcadeProfile>(this.url('me'), { confirmAdult }));
   }
 
   /** Leave the public boards; `erase` also deletes your arcade results. */

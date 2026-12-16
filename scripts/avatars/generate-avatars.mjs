@@ -5,6 +5,14 @@
  *
  * The slugs must match PRESET_AVATARS in backend/apps/accounts/avatars.py and
  * AVATAR_PRESETS in libs/shared/src/lib/avatars.ts.
+ *
+ * Each preset is written twice:
+ * - `<slug>.svg`: still artwork (the picker grid, anywhere many avatars show at once).
+ * - `live/<slug>.svg`: the same picture with a small CSS idle loop inside the SVG
+ *   (people blink and breathe, icons have one moving part). It runs inside the image
+ *   document, so it costs one compositor layer per avatar on screen and needs no JS.
+ *   The loop sits behind `prefers-reduced-motion: no-preference`; the app also swaps
+ *   to the still file when the learner asks for reduced motion.
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -14,6 +22,7 @@ const OUT = join(
   dirname(fileURLToPath(import.meta.url)),
   '../../apps/learner/public/assets/avatars',
 );
+const LIVE_OUT = join(OUT, 'live');
 
 // ---- colour helpers --------------------------------------------------------
 const hex = (n) => n.toString(16).padStart(2, '0');
@@ -62,8 +71,11 @@ function bgGradient(bg) {
 }
 
 function svg(name, bg, body, opts = {}) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="${name}"><title>${name}</title><defs><clipPath id="c"><circle cx="64" cy="64" r="64"/></clipPath>${bgGradient(bg)}</defs>${badge(bg, opts)}<g clip-path="url(#c)">${body}</g></svg>\n`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="${name}"><title>${name}</title><defs><clipPath id="c"><circle cx="64" cy="64" r="64"/></clipPath>${bgGradient(bg)}</defs>${STYLE_SLOT}${badge(bg, opts)}<g clip-path="url(#c)"><g class="art">${body}</g></g></svg>\n`;
 }
+
+/** Marker replaced by the idle-loop <style> in live files, and by nothing in stills. */
+const STYLE_SLOT = '<!--live-->';
 
 // ---- person parts ----------------------------------------------------------
 const TORSO = 'M10 132 C12 106 34 96 64 96 C94 96 116 106 118 132 Z';
@@ -99,8 +111,8 @@ function face(
 <path d="M85.5 61 C85.5 76 76 85 64 85 C74 80 80 72 81 58Z" fill="${dark}" opacity=".35"/>
 ${cheeks ? `<circle cx="52" cy="70" r="3.5" fill="#e0675a" opacity=".18"/><circle cx="76" cy="70" r="3.5" fill="#e0675a" opacity=".18"/>` : ''}
 <path d="M51 56.5 Q55.5 54 60 56.5 M68 56.5 Q72.5 54 77 56.5" fill="none" stroke="${brows}" stroke-width="2.6" stroke-linecap="round"/>
-<circle cx="56" cy="62.5" r="2.6" fill="#1B1E23"/><circle cx="72" cy="62.5" r="2.6" fill="#1B1E23"/>
-<circle cx="56.9" cy="61.6" r=".8" fill="#fff"/><circle cx="72.9" cy="61.6" r=".8" fill="#fff"/>
+<g class="eyes"><circle cx="56" cy="62.5" r="2.6" fill="#1B1E23"/><circle cx="72" cy="62.5" r="2.6" fill="#1B1E23"/>
+<circle cx="56.9" cy="61.6" r=".8" fill="#fff"/><circle cx="72.9" cy="61.6" r=".8" fill="#fff"/></g>
 <path d="M64 63 Q61.5 69 64.5 70" fill="none" stroke="${dark}" stroke-width="1.8" stroke-linecap="round"/>
 ${m}
 ${soot ? `<path d="M48 68 q4 2 8 0 M73 66 q3 3 7 1" stroke="#3a3330" stroke-width="2.5" stroke-linecap="round" opacity=".45" fill="none"/>` : ''}
@@ -118,7 +130,7 @@ ${sticker ? `<rect x="72" y="33" width="9" height="7" rx="1.5" fill="#2E6FD6" tr
 <rect x="33" y="50" width="62" height="7" rx="3.5" fill="${lo}"/><rect x="33" y="50" width="62" height="3" rx="1.5" fill="${color}"/>
 ${
   lamp
-    ? `<path d="M64 34 L40 4 L88 4Z" fill="#FFF3B0" opacity=".25"/><rect x="56" y="34" width="16" height="12" rx="3" fill="#2b2f36"/><circle cx="64" cy="40" r="4.5" fill="#FFE27A"/><circle cx="64" cy="40" r="2" fill="#fff"/>`
+    ? `<path class="beam" d="M64 34 L40 4 L88 4Z" fill="#FFF3B0" opacity=".25"/><rect x="56" y="34" width="16" height="12" rx="3" fill="#2b2f36"/><circle cx="64" cy="40" r="4.5" fill="#FFE27A"/><circle cx="64" cy="40" r="2" fill="#fff"/>`
     : ''
 }`;
 }
@@ -140,7 +152,7 @@ ${hardHat(HAT.yellow)}`,
     svg(
       'Welder with helmet flipped up',
       '#3A2F2A',
-      `<g fill="#FFB347"><circle cx="18" cy="40" r="1.8"/><circle cx="24" cy="30" r="1.2"/><circle cx="108" cy="36" r="1.6"/><circle cx="104" cy="26" r="1.1"/><circle cx="14" cy="56" r="1.1"/><circle cx="114" cy="52" r="1.3"/></g>
+      `<g class="sparks" fill="#FFB347"><circle cx="18" cy="40" r="1.8"/><circle cx="24" cy="30" r="1.2"/><circle cx="108" cy="36" r="1.6"/><circle cx="104" cy="26" r="1.1"/><circle cx="14" cy="56" r="1.1"/><circle cx="114" cy="52" r="1.3"/></g>
 <path d="M14 40 L26 34 M110 34 L100 40" stroke="#FFD27A" stroke-width="1.2" stroke-linecap="round"/>
 ${torso('#7A4B2A')}<path d="M48 97 L64 112 L80 97 L76 96 L64 106 L52 96Z" fill="#5c3820"/>
 <path d="M30 112 h14 v10 h-14z" fill="#5c3820" opacity=".7"/>
@@ -196,7 +208,7 @@ ${face(SKIN.light, { brows: '#5a3218', mouth: 'smile', glasses: true })}
 <path d="M43 54 C46 44 58 42 64 46 C70 42 82 44 85 54 C84 44 76 38 64 38 C52 38 44 44 43 54Z" fill="#6b3a1f"/>
 ${hardHat(HAT.white, { stripe: '#2E6FD6' })}
 <g transform="rotate(-8 96 112)"><rect x="84" y="98" width="26" height="32" rx="3" fill="#8B5A2B"/><rect x="87" y="103" width="20" height="25" rx="1.5" fill="#fff"/><rect x="91" y="96" width="12" height="6" rx="2" fill="#B8BEC6"/>
-<path d="M90 109 l2 2 l4-4 M90 116 l2 2 l4-4" stroke="#1E9E6A" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M98 110 h6 M98 117 h6 M90 123 h14" stroke="#9AA3AF" stroke-width="1.4"/></g>`,
+<path class="ticks" d="M90 109 l2 2 l4-4 M90 116 l2 2 l4-4" stroke="#1E9E6A" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M98 110 h6 M98 117 h6 M90 123 h14" stroke="#9AA3AF" stroke-width="1.4"/></g>`,
     ),
 
   mechanic: () =>
@@ -225,20 +237,20 @@ ${neck(SKIN.tan)}${face(SKIN.tan, { brows: '#2a1d16', mouth: 'flat' })}
 <path d="M42 56 C42 64 43 68 45 70 L46 58Z M86 56 C86 64 85 68 83 70 L82 58Z" fill="#15100c"/>
 ${face(SKIN.light, { brows: '#15100c', mouth: 'smile' })}
 ${hardHat(HAT.blue, { lamp: true })}
-<path d="M18 92 L28 76 L24 76 L32 62" stroke="#FFE27A" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`,
+<path class="zap" d="M18 92 L28 76 L24 76 L32 62" stroke="#FFE27A" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`,
     ),
 
   'hazmat-tech': () =>
     svg(
       'Hazmat technician in a respirator',
       '#2D4A3A',
-      `<g opacity=".3" fill="none" stroke="#F7C21B" stroke-width="2"><circle cx="20" cy="30" r="7"/><circle cx="108" cy="28" r="5"/></g>
+      `<g class="bubbles" opacity=".3" fill="none" stroke="#F7C21B" stroke-width="2"><circle cx="20" cy="30" r="7"/><circle cx="108" cy="28" r="5"/></g>
 ${torso('#F2D21B')}<path d="M64 98 V132" stroke="#b39a10" stroke-width="2"/>
 <path d="M34 72 C30 40 44 22 64 22 C84 22 98 40 94 72 C92 90 82 100 64 100 C46 100 36 90 34 72Z" fill="#F2D21B"/>
 <path d="M34 72 C30 40 44 22 64 22 C52 28 42 42 42 70 C42 84 48 94 56 99 C44 96 36 86 34 72Z" fill="#fff" opacity=".2"/>
 <ellipse cx="64" cy="62" rx="21" ry="24" fill="${SKIN.olive}"/>
 <rect x="44" y="50" width="40" height="16" rx="7" fill="#9fd3e8" fill-opacity=".55" stroke="#2b2f36" stroke-width="3"/>
-<circle cx="56" cy="58" r="2.6" fill="#1B1E23"/><circle cx="72" cy="58" r="2.6" fill="#1B1E23"/>
+<g class="eyes"><circle cx="56" cy="58" r="2.6" fill="#1B1E23"/><circle cx="72" cy="58" r="2.6" fill="#1B1E23"/></g>
 <path d="M50 52 l6 10" stroke="#fff" stroke-width="2" opacity=".6"/>
 <path d="M46 72 C46 66 54 64 64 64 C74 64 82 66 82 72 C82 82 74 88 64 88 C54 88 46 82 46 72Z" fill="#5a5f68"/>
 <circle cx="45" cy="80" r="8" fill="#C2185B"/><circle cx="83" cy="80" r="8" fill="#C2185B"/>
@@ -291,8 +303,8 @@ const icons = {
     svg(
       'Gears',
       '#2B2F36',
-      `<path d="${gearPath(54, 70, 34, 27, 10)}" fill="#F69A3C"/><circle cx="54" cy="70" r="18" fill="#DC481B"/><circle cx="54" cy="70" r="8" fill="#2B2F36"/>
-<path d="${gearPath(92, 40, 20, 15, 8)}" fill="#C9CED6"/><circle cx="92" cy="40" r="9" fill="#8A929C"/><circle cx="92" cy="40" r="4" fill="#2B2F36"/>
+      `<g class="gear-a"><path d="${gearPath(54, 70, 34, 27, 10)}" fill="#F69A3C"/><circle cx="54" cy="70" r="18" fill="#DC481B"/><circle cx="54" cy="70" r="8" fill="#2B2F36"/></g>
+<g class="gear-b"><path d="${gearPath(92, 40, 20, 15, 8)}" fill="#C9CED6"/><circle cx="92" cy="40" r="9" fill="#8A929C"/><circle cx="92" cy="40" r="4" fill="#2B2F36"/></g>
 <path d="M40 56 A20 20 0 0 1 60 52" stroke="#FFE6B0" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>`,
       { stripes: true },
     ),
@@ -303,7 +315,7 @@ const icons = {
       '#1B1E23',
       `<path d="M64 20 L108 98 H20Z" fill="#F7C21B" stroke="#1B1E23" stroke-width="5" stroke-linejoin="round"/>
 <path d="M64 31 L99 93 H29Z" fill="none" stroke="#1B1E23" stroke-width="2.5" stroke-linejoin="round"/>
-<rect x="59" y="46" width="10" height="28" rx="4" fill="#1B1E23"/><circle cx="64" cy="84" r="5.5" fill="#1B1E23"/>
+<g class="mark"><rect x="59" y="46" width="10" height="28" rx="4" fill="#1B1E23"/><circle cx="64" cy="84" r="5.5" fill="#1B1E23"/></g>
 <path d="M0 108 L20 128 M16 108 L36 128 M32 108 L52 128 M48 108 L68 128 M64 108 L84 128 M80 108 L100 128 M96 108 L116 128 M112 108 L132 128" stroke="#F7C21B" stroke-width="6"/>`,
     ),
 
@@ -313,8 +325,8 @@ const icons = {
       '#3A4A5C',
       `<rect x="0" y="100" width="128" height="28" fill="#1B1E23" opacity=".35"/>
 <rect x="84" y="28" width="6" height="68" fill="#2b2f36"/><rect x="92" y="28" width="6" height="68" fill="#3a3f48"/>
-<rect x="96" y="58" width="6" height="34" fill="#5a5f68"/><path d="M98 92 H120 V97 H98Z" fill="#C9CED6"/>
-<rect x="100" y="44" width="22" height="14" fill="#B5652E"/><path d="M100 51 H122" stroke="#8a4a22" stroke-width="1.5"/><rect x="100" y="58" width="22" height="3" fill="#8a4a22"/>
+<g class="lift"><rect x="96" y="58" width="6" height="34" fill="#5a5f68"/><path d="M98 92 H120 V97 H98Z" fill="#C9CED6"/>
+<rect x="100" y="44" width="22" height="14" fill="#B5652E"/><path d="M100 51 H122" stroke="#8a4a22" stroke-width="1.5"/><rect x="100" y="58" width="22" height="3" fill="#8a4a22"/></g>
 <path d="M30 92 V62 C30 58 32 56 36 56 H62 L78 74 V92Z" fill="#F7C21B"/>
 <path d="M44 56 V34 H72 L80 56" fill="none" stroke="#1B1E23" stroke-width="4" stroke-linejoin="round"/>
 <path d="M48 60 H62 L72 72 H48Z" fill="#9fd3e8" opacity=".75"/>
@@ -329,13 +341,13 @@ const icons = {
     svg(
       'Crane hook',
       '#4C5B66',
-      `<path d="M58 0 V28 M70 0 V28" stroke="#AEB4BC" stroke-width="3"/>
+      `<g class="hook"><path d="M58 0 V28 M70 0 V28" stroke="#AEB4BC" stroke-width="3"/>
 <rect x="48" y="26" width="32" height="24" rx="5" fill="#F7C21B"/><circle cx="64" cy="38" r="6" fill="#1B1E23"/><circle cx="64" cy="38" r="2.5" fill="#AEB4BC"/>
 <path d="M50 30 L78 46 M50 46 L78 30" stroke="#1B1E23" stroke-width="0"/>
 <rect x="60" y="50" width="8" height="12" fill="#8A929C"/>
 <path d="M64 62 V88 C64 102 54 110 44 104 C36 99 36 88 44 84" fill="none" stroke="#C9CED6" stroke-width="11" stroke-linecap="round"/>
 <path d="M64 62 V88 C64 102 54 110 44 104" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".35"/>
-<path d="M40 82 L50 88" stroke="#DC481B" stroke-width="5" stroke-linecap="round"/>
+<path d="M40 82 L50 88" stroke="#DC481B" stroke-width="5" stroke-linecap="round"/></g>
 <path d="M14 116 h100" stroke="#F7C21B" stroke-width="6" stroke-dasharray="10 8"/>`,
     ),
 
@@ -348,7 +360,7 @@ const icons = {
 <path d="M57 31 C58 46 58 66 58 82 H70 C70 66 70 46 71 31 C68 30 60 30 57 31Z" fill="#c99a10"/>
 <path d="M16 80 H112 C116 80 116 92 110 92 H18 C12 92 12 80 16 80Z" fill="#c99a10"/><path d="M16 80 H112 V84 H16Z" fill="#F7C21B"/>
 <path d="M30 66 H98" stroke="#DC481B" stroke-width="5"/>
-<path d="M54 50 l6 -8 M48 58 l4 -5" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".5"/>`,
+<path class="glint" d="M54 50 l6 -8 M48 58 l4 -5" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".5"/>`,
       { stripes: true },
     ),
 
@@ -359,7 +371,7 @@ const icons = {
       `<path d="M64 14 L102 28 V60 C102 86 86 104 64 114 C42 104 26 86 26 60 V28Z" fill="#DC481B"/>
 <path d="M64 14 L102 28 V60 C102 86 86 104 64 114Z" fill="#AE3A14"/>
 <path d="M64 22 L95 33 V60 C95 81 82 96 64 105 C46 96 33 81 33 60 V33Z" fill="none" stroke="#FFE6B0" stroke-width="2" opacity=".6"/>
-<g transform="rotate(45 64 64)"><rect x="60" y="40" width="8" height="44" rx="3" fill="#E9ECEF"/><path d="M54 40 a10 10 0 1 1 20 0 l-5 0 v-6 h-10 v6Z" fill="#E9ECEF"/><path d="M54 88 a10 10 0 1 0 20 0 l-5 0 v6 h-10 v-6Z" fill="#E9ECEF"/></g>
+<g class="wrench"><g transform="rotate(45 64 64)"><rect x="60" y="40" width="8" height="44" rx="3" fill="#E9ECEF"/><path d="M54 40 a10 10 0 1 1 20 0 l-5 0 v-6 h-10 v6Z" fill="#E9ECEF"/><path d="M54 88 a10 10 0 1 0 20 0 l-5 0 v6 h-10 v-6Z" fill="#E9ECEF"/></g></g>
 <path d="M64 52 l10.4 6 v12 l-10.4 6 l-10.4 -6 v-12Z" fill="#2b2f36"/><circle cx="64" cy="64" r="4.5" fill="#AEB4BC"/>`,
     ),
 
@@ -369,7 +381,7 @@ const icons = {
       '#1B1E23',
       `<circle cx="64" cy="64" r="44" fill="#F7C21B"/><circle cx="64" cy="64" r="44" fill="none" stroke="#1B1E23" stroke-width="4"/>
 <circle cx="64" cy="64" r="38" fill="none" stroke="#1B1E23" stroke-width="1.5" stroke-dasharray="4 4"/>
-<path d="M70 22 L42 70 H60 L54 106 L88 54 H68Z" fill="#1B1E23" stroke="#1B1E23" stroke-width="2" stroke-linejoin="round"/>
+<path class="bolt" d="M70 22 L42 70 H60 L54 106 L88 54 H68Z" fill="#1B1E23" stroke="#1B1E23" stroke-width="2" stroke-linejoin="round"/>
 <path d="M69 30 L48 66" stroke="#5a5f68" stroke-width="2" stroke-linecap="round"/>`,
     ),
 
@@ -377,8 +389,8 @@ const icons = {
     svg(
       'Fire extinguisher',
       '#3B2A2A',
-      `<path d="M98 30 C104 40 100 46 104 52 C110 46 108 36 104 30 C112 36 116 48 110 58 C104 68 90 66 88 56 C86 46 96 42 98 30Z" fill="#F69A3C" opacity=".7"/>
-<path d="M98 44 C100 50 98 54 102 58 C96 60 92 56 94 50Z" fill="#FFE6B0" opacity=".8"/>
+      `<g class="flame"><path d="M98 30 C104 40 100 46 104 52 C110 46 108 36 104 30 C112 36 116 48 110 58 C104 68 90 66 88 56 C86 46 96 42 98 30Z" fill="#F69A3C" opacity=".7"/>
+<path d="M98 44 C100 50 98 54 102 58 C96 60 92 56 94 50Z" fill="#FFE6B0" opacity=".8"/></g>
 <rect x="46" y="44" width="34" height="68" rx="12" fill="#D63A2B"/>
 <rect x="46" y="44" width="10" height="68" rx="5" fill="#fff" opacity=".18"/>
 <rect x="50" y="66" width="26" height="22" rx="2" fill="#fff"/><path d="M54 72 h18 M54 77 h18 M54 82 h12" stroke="#1B1E23" stroke-width="1.6"/>
@@ -389,10 +401,65 @@ const icons = {
     ),
 };
 
+// ---- idle loops (live/<slug>.svg) ------------------------------------------
+// Every loop is long and mostly still, so a screen of avatars never looks busy.
+// transform-box: fill-box makes transform-origin relative to the shape itself. It is
+// set only on the moving groups: on a shape with its own transform="rotate(a x y)" it
+// would move the shape.
+const BASE_CSS = `.art,.eyes,.gear-a,.gear-b,.hook,.wrench,.flame,.lift,.bubbles circle{transform-box:fill-box}`;
+const PERSON_CSS = `
+.art{animation:breathe 4.6s ease-in-out infinite}
+.eyes{transform-origin:center;animation:blink 5.8s infinite}
+@keyframes breathe{50%{transform:translateY(1.2px)}}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}95.5%{transform:scaleY(.1)}}`;
+
+/** Extra moving part per preset, on top of PERSON_CSS for people. */
+const LIVE_CSS = {
+  'crew-lead': `.eyes{animation-delay:-1.3s}`,
+  welder: `.sparks circle{animation:twinkle 1.6s ease-in-out infinite}.sparks circle:nth-child(2n){animation-delay:-.8s}.sparks circle:nth-child(3n){animation-delay:-.4s}
+@keyframes twinkle{50%{opacity:.15}}`,
+  lineman: `.eyes{animation-delay:-2.6s}`,
+  'forklift-operator': `.eyes{animation-delay:-3.4s}`,
+  'safety-lead': `.ticks{stroke-dasharray:10;animation:tick 6s ease-out infinite}
+@keyframes tick{0%{stroke-dashoffset:10}12%,100%{stroke-dashoffset:0}}`,
+  mechanic: `.eyes{animation-delay:-4.1s}`,
+  electrician: `.zap{animation:zap 3.2s steps(1) infinite}.beam{animation:beam 3.6s ease-in-out infinite}
+@keyframes zap{0%,40%,48%,100%{opacity:1}42%,46%{opacity:.2}}
+@keyframes beam{50%{opacity:.5}}`,
+  'hazmat-tech': `.bubbles circle{transform-origin:center;animation:bub 3.4s ease-in-out infinite}.bubbles circle+circle{animation-delay:-1.7s}
+@keyframes bub{50%{transform:translateY(-3px) scale(1.15)}}`,
+  miner: `.beam{animation:beam 3.6s ease-in-out infinite}.eyes{animation-delay:-2s}
+@keyframes beam{50%{opacity:.5}}`,
+  ironworker: `.eyes{animation-delay:-.7s}`,
+  'gear-works': `.gear-a{transform-origin:center;animation:spin 14s linear infinite}.gear-b{transform-origin:center;animation:spin 8.4s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}`,
+  'hazard-sign': `.mark{animation:flash 2.4s ease-in-out infinite}
+@keyframes flash{50%{opacity:.35}}`,
+  forklift: `.lift{animation:lift 4.8s ease-in-out infinite}
+@keyframes lift{0%,15%,85%,100%{transform:translateY(0)}45%,55%{transform:translateY(-10px)}}`,
+  'crane-hook': `.hook{transform-origin:50% 0;animation:sway 4.4s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}`,
+  'hard-hat': `.glint{animation:glint 4s ease-in-out infinite}
+@keyframes glint{0%,60%,100%{opacity:.15}75%{opacity:1}}`,
+  'wrench-shield': `.wrench{transform-origin:center;animation:turn 5s ease-in-out infinite}
+@keyframes turn{0%,70%,100%{transform:rotate(0)}80%{transform:rotate(-14deg)}90%{transform:rotate(6deg)}}`,
+  'high-voltage': `.bolt{animation:zap 3s steps(1) infinite}
+@keyframes zap{0%,30%,36%,100%{opacity:1}32%,34%{opacity:.35}}`,
+  'fire-extinguisher': `.flame{transform-origin:50% 100%;animation:flick .9s ease-in-out infinite alternate}
+@keyframes flick{to{transform:scale(.92,1.08)}}`,
+};
+
+function liveStyle(slug) {
+  const css = BASE_CSS + (slug in people ? PERSON_CSS : '') + (LIVE_CSS[slug] ?? '');
+  const tight = css.replace(/\n\s*/g, '');
+  return `<style>@media (prefers-reduced-motion:no-preference){${tight}}</style>`;
+}
+
 const all = { ...people, ...icons };
-mkdirSync(OUT, { recursive: true });
+mkdirSync(LIVE_OUT, { recursive: true });
 for (const [slug, make] of Object.entries(all)) {
   const body = make().replace(/\n\s*/g, '').replace(/>\s+</g, '><');
-  writeFileSync(join(OUT, `${slug}.svg`), body + '\n');
+  writeFileSync(join(OUT, `${slug}.svg`), body.replace(STYLE_SLOT, '') + '\n');
+  writeFileSync(join(LIVE_OUT, `${slug}.svg`), body.replace(STYLE_SLOT, liveStyle(slug)) + '\n');
 }
-console.log(`Wrote ${Object.keys(all).length} avatars to ${OUT}`);
+console.log(`Wrote ${Object.keys(all).length} avatars (still + live) to ${OUT}`);

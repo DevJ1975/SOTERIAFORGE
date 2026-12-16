@@ -13,7 +13,7 @@
         "outputPath": "dist/apps/admin",
         "index": "apps/admin/src/index.html",
         "browser": "apps/admin/src/main.ts",
-        "polyfills": ["zone.js"],
+        "polyfills": ["zone.js", "libs/shared/src/zod-jitless.ts"],
         "tsConfig": "apps/admin/tsconfig.app.json",
         "assets": [
           {
@@ -22,8 +22,28 @@
           },
           {
             "glob": "**/*",
+            "input": "libs/tenant/src/assets/support-guide",
+            "output": "assets/support-guide"
+          },
+          {
+            "glob": "**/*",
+            "input": "libs/tenant/src/assets/wiki/admin",
+            "output": "assets/wiki/admin"
+          },
+          {
+            "glob": "**/*",
             "input": "libs/ui/src/assets/forge/logo",
             "output": "assets/forge/logo"
+          },
+          {
+            "glob": "**/*",
+            "input": "libs/ui/src/assets/forge/intro",
+            "output": "assets/forge/intro"
+          },
+          {
+            "glob": "*.svg",
+            "input": "libs/ui/src/assets/forge/icons",
+            "output": "assets/forge/icons"
           }
         ],
         "styles": ["libs/ui/src/styles/forge/index.css", "apps/admin/src/styles.scss"],
@@ -31,6 +51,11 @@
       },
       "configurations": {
         "production": {
+          "optimization": {
+            "scripts": true,
+            "styles": { "minify": true, "inlineCritical": false },
+            "fonts": true
+          },
           "budgets": [
             {
               "type": "initial",

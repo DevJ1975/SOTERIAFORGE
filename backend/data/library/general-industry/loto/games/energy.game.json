@@ -1,0 +1,47 @@
+{
+  "id": "loto.energy",
+  "format": 3,
+  "passScore": 75,
+  "parTimeMs": 48000,
+  "minDurationMs": 6400,
+  "game": {
+    "template": "conveyor_sort",
+    "bins": ["live", "stored"],
+    "items": [
+      {
+        "id": "disconnect",
+        "to": "live"
+      },
+      {
+        "id": "airline",
+        "to": "live"
+      },
+      {
+        "id": "hydpump",
+        "to": "live"
+      },
+      {
+        "id": "steam",
+        "to": "live"
+      },
+      {
+        "id": "raised",
+        "to": "stored"
+      },
+      {
+        "id": "spring",
+        "to": "stored"
+      },
+      {
+        "id": "flywheel",
+        "to": "stored"
+      },
+      {
+        "id": "trapped",
+        "to": "stored"
+      }
+    ],
+    "waves": 3,
+    "holdSlots": 1
+  }
+}

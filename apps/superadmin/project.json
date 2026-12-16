@@ -13,7 +13,7 @@
         "outputPath": "dist/apps/superadmin",
         "index": "apps/superadmin/src/index.html",
         "browser": "apps/superadmin/src/main.ts",
-        "polyfills": ["zone.js"],
+        "polyfills": ["zone.js", "libs/shared/src/zod-jitless.ts"],
         "tsConfig": "apps/superadmin/tsconfig.app.json",
         "assets": [
           {
@@ -22,8 +22,23 @@
           },
           {
             "glob": "**/*",
+            "input": "libs/tenant/src/assets/support-guide",
+            "output": "assets/support-guide"
+          },
+          {
+            "glob": "**/*",
+            "input": "libs/tenant/src/assets/wiki/console",
+            "output": "assets/wiki/console"
+          },
+          {
+            "glob": "**/*",
             "input": "libs/ui/src/assets/forge/logo",
             "output": "assets/forge/logo"
+          },
+          {
+            "glob": "**/*",
+            "input": "libs/ui/src/assets/forge/intro",
+            "output": "assets/forge/intro"
           }
         ],
         "styles": ["libs/ui/src/styles/forge/index.css", "apps/superadmin/src/styles.scss"],
@@ -31,6 +46,11 @@
       },
       "configurations": {
         "production": {
+          "optimization": {
+            "scripts": true,
+            "styles": { "minify": true, "inlineCritical": false },
+            "fonts": true
+          },
           "budgets": [
             {
               "type": "initial",

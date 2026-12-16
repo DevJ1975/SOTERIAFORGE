@@ -7,7 +7,9 @@ import { LessonComponent } from './lesson.component';
 import { ManagedScormPlayerComponent, StandardsApi } from '@assurance/standards';
 import { By } from '@angular/platform-browser';
 import { HttpErrorResponse } from '@angular/common/http';
+import { signal } from '@angular/core';
 import { CompletionOutbox } from '../../services/completion-outbox.service';
+import { SyncQueue } from '../../sync/sync-queue.service';
 
 function lesson(over: Partial<ApiLesson> = {}): ApiLesson {
   return {
@@ -122,6 +124,12 @@ describe('LessonComponent', () => {
         { provide: AuthService, useValue: { principal: () => ({ uid: 'u1' }) } },
         { provide: TenantService, useValue: { tenantId: () => 'acme' } },
         { provide: CoachApi, useValue: coach },
+        // The offline sync queue needs WebAssembly; here it declines, so an offline
+        // completion lands in the outbox's own store (the same count either way).
+        {
+          provide: SyncQueue,
+          useValue: { pending: signal([]), enqueue: jest.fn(async () => null) },
+        },
       ],
     });
   });

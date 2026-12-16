@@ -1,16 +1,16 @@
 [project]
 name = "forge-backend"
 version = "0.1.0"
-description = "Soteria Forge API: Django on Railway (see docs/forge-platform-plan.md)"
+description = "Soteria Forge API: Django on Railway (see docs/archive/forge-platform-plan.md)"
 requires-python = ">=3.13,<3.14"
 dependencies = [
-  "django~=6.1.2",
+  "django~=6.1.4",
   "djangorestframework~=3.18.3",
   "drf-spectacular~=0.30.0",
   "django-cors-headers~=4.9",
   "dj-database-url~=3.1.2",
   "psycopg[binary]~=3.3.6",
-  "uvicorn~=0.38",
+  "uvicorn[standard]~=0.38",
   "whitenoise~=6.11",
   "sentry-sdk[django]~=2.43",
   "livekit-api~=1.0",
@@ -28,6 +28,7 @@ dependencies = [
   "cryptography~=50.0",
   "segno~=1.6",
   "redis~=7.0",
+  "webauthn~=3.0",
 ]
 
 [dependency-groups]

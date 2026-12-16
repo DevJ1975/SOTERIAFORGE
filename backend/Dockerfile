@@ -30,10 +30,10 @@ RUN uv sync --frozen --no-dev --no-install-project
 RUN rm -rf /usr/local/lib/python3.13/site-packages/pip /usr/local/lib/python3.13/site-packages/pip-* /usr/local/bin/pip*
 
 COPY . .
-# The Rust modules (simulator scoring, course builder rules, media), pinned by SHA-256 in
+# The Rust modules (simulator scoring, course builder rules, media, package import), pinned by SHA-256 in
 # rust-wheels.lock. Skipped when there is no lock; those features then answer 503.
 RUN python install_rust_wheels.py rust-wheels.lock \
- && python -c "import importlib.util as u; print('forge_sim', bool(u.find_spec('forge_sim')), 'forge_deck', bool(u.find_spec('forge_deck')), 'forge_media', bool(u.find_spec('forge_media')))"
+ && python -c "import importlib.util as u; print('forge_sim', bool(u.find_spec('forge_sim')), 'forge_deck', bool(u.find_spec('forge_deck')), 'forge_media', bool(u.find_spec('forge_media')), 'forge_package', bool(u.find_spec('forge_package')))"
 COPY --from=scorm-runtime /runtime/node_modules/scorm-again/dist/scorm-again.min.js /app/runtime/node_modules/scorm-again/dist/scorm-again.min.js
 RUN DJANGO_SECRET_KEY=collectstatic-only python manage.py collectstatic --noinput
 
@@ -48,4 +48,4 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
 # PORT comes from the platform (Railway injects it; set it in an AWS task definition).
 # Proxy headers let Django see the original https scheme behind the load balancer.
 # WEB_KEEP_ALIVE must exceed an AWS load balancer's idle timeout (60s) to avoid 502s.
-CMD ["sh", "-c", "exec uvicorn forge.asgi:application --host 0.0.0.0 --port ${PORT:-8000} --workers ${WEB_CONCURRENCY:-2} --timeout-keep-alive ${WEB_KEEP_ALIVE:-5} --proxy-headers --forwarded-allow-ips='*' --log-config forge/uvicorn_logging.json"]
+CMD ["sh", "-c", "exec uvicorn forge.asgi:application --host 0.0.0.0 --port ${PORT:-8000} --workers ${WEB_CONCURRENCY:-2} --ws none --timeout-keep-alive ${WEB_KEEP_ALIVE:-5} --proxy-headers --forwarded-allow-ips='*' --log-config forge/uvicorn_logging.json"]

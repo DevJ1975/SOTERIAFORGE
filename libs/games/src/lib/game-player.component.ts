@@ -34,6 +34,7 @@ import { SortBoardComponent } from './sort-board.component';
         <assurance-sort-board
           [config]="sort()"
           [grader]="grader()"
+          [cardImages]="cardImages()"
           (completed)="completed.emit($event)"
         />
       }
@@ -47,6 +48,8 @@ export class GamePlayerComponent {
   readonly config = input.required<CardGameConfig>();
   /** The resolved picture URL when an `inspect_hotspots` config points at an `asset:` ref. */
   readonly imageUrl = input<string | null>(null);
+  /** Resolved picture URLs of a sort board's picture cards, by card id. */
+  readonly cardImages = input<Readonly<Record<string, string>>>({});
   /**
    * Grades sort boards and inspections, which learners play without the answer key.
    * The learner app passes one that asks the server; without one they grade locally.

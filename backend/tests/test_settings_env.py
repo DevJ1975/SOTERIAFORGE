@@ -1,6 +1,6 @@
 """forge.settings reads the environment at import: each case loads it in a fresh process.
 
-Covers the Railway service variables (docs/railway-go-live-plan.md section 5) and pins
+Covers the Railway service variables (docs/archive/railway-go-live-plan.md section 5) and pins
 the AWS branches the Railway work must not break.
 """
 
@@ -22,8 +22,6 @@ CLEARED = {
     "DJANGO_SECRET_KEY",
     "DJANGO_ALLOWED_HOSTS",
     "DJANGO_SETTINGS_MODULE",
-    "RAILWAY_PUBLIC_DOMAIN",
-    "RAILWAY_ENVIRONMENT_NAME",
     "DATABASE_URL",
     "DB_HOST",
     "DB_PORT",
@@ -34,6 +32,7 @@ CLEARED = {
     "DB_APP_USER",
     "DB_APP_PASSWORD",
     "DB_USE_OWNER",
+    "DB_CONN_MAX_AGE",
     "FORGE_PUBLIC_URL",
     "FORGE_ROOT_DOMAIN",
     "FORGE_ADMIN_ROOT_DOMAIN",
@@ -62,6 +61,8 @@ print(json.dumps({
     "ALLOWED_HOSTS": s.ALLOWED_HOSTS,
     "DB": {k: db.get(k) for k in ("HOST", "PORT", "NAME", "USER", "PASSWORD")},
     "DB_OPTIONS": db.get("OPTIONS", {}),
+    "CONN_MAX_AGE": db.get("CONN_MAX_AGE"),
+    "CONN_HEALTH_CHECKS": db.get("CONN_HEALTH_CHECKS"),
     "PUBLIC_URL": s.PUBLIC_URL,
     "MCP_RESOURCE_URL": s.MCP_RESOURCE_URL,
     "CORS_REGEXES": s.CORS_ALLOWED_ORIGIN_REGEXES,
@@ -108,6 +109,20 @@ def matches(regexes: list[str], origin: str) -> bool:
     return any(re.match(r, origin) for r in regexes)
 
 
+def test_connections_close_after_each_request_by_default():
+    # Under ASGI each sync view runs in a fresh thread; a persistent connection would
+    # stay open in that thread and exhaust Postgres (VPS outage 2026-12-11).
+    loaded = load(PRODUCTION)
+    assert loaded["CONN_MAX_AGE"] == 0
+    assert loaded["CONN_HEALTH_CHECKS"] is False
+
+
+def test_persistent_connections_only_when_asked():
+    loaded = load({**PRODUCTION, "DB_CONN_MAX_AGE": "60"})
+    assert loaded["CONN_MAX_AGE"] == 60
+    assert loaded["CONN_HEALTH_CHECKS"] is True
+
+
 def test_secret_key_is_required_with_debug_off():
     result = run({"DATABASE_URL": PRODUCTION["DATABASE_URL"]})
     assert result.returncode != 0
@@ -128,23 +143,7 @@ def test_anything_else_is_debug_off(value):
     assert load({**PRODUCTION, "DJANGO_DEBUG": value})["DEBUG"] is False
 
 
-def test_allowed_hosts_add_the_railway_domain_and_health_check_host():
-    s = load(
-        {
-            **PRODUCTION,
-            "DJANGO_ALLOWED_HOSTS": " api.staging.soteriaforge.com , ,",
-            "RAILWAY_PUBLIC_DOMAIN": "api-staging-12cc.up.railway.app",
-            "RAILWAY_ENVIRONMENT_NAME": "staging",
-        }
-    )
-    assert s["ALLOWED_HOSTS"] == [
-        "api.staging.soteriaforge.com",
-        "api-staging-12cc.up.railway.app",
-        "healthcheck.railway.app",
-    ]
-
-
-def test_allowed_hosts_stay_as_given_off_railway():
+def test_allowed_hosts_stay_as_given():
     s = load({**PRODUCTION, "DJANGO_ALLOWED_HOSTS": "api.soteriaforge.com"})
     assert s["ALLOWED_HOSTS"] == ["api.soteriaforge.com"]
 
@@ -198,18 +197,10 @@ def test_database_url_wins_over_aws_parts():
     assert s["DB"]["HOST"] == "db"
 
 
-def test_public_url_prefers_the_custom_origin_then_the_railway_domain():
-    custom = load(
-        {
-            **PRODUCTION,
-            "FORGE_PUBLIC_URL": "https://api.staging.soteriaforge.com/",
-            "RAILWAY_PUBLIC_DOMAIN": "api-staging-12cc.up.railway.app",
-        }
-    )
+def test_public_url_is_the_custom_origin_or_localhost():
+    custom = load({**PRODUCTION, "FORGE_PUBLIC_URL": "https://api.staging.soteriaforge.com/"})
     assert custom["PUBLIC_URL"] == "https://api.staging.soteriaforge.com"
     assert custom["MCP_RESOURCE_URL"] == "https://api.staging.soteriaforge.com/mcp"
-    railway = load({**PRODUCTION, "RAILWAY_PUBLIC_DOMAIN": "api-staging-12cc.up.railway.app"})
-    assert railway["PUBLIC_URL"] == "https://api-staging-12cc.up.railway.app"
     assert load(PRODUCTION)["PUBLIC_URL"] == "http://localhost:8000"
 
 
@@ -250,20 +241,16 @@ def test_extra_origins_and_csrf_origins_are_lists():
             "CSRF_TRUSTED_ORIGINS": "https://api.soteriaforge.com",
         }
     )
-    assert s["CORS_ORIGINS"] == [
-        "https://preview.example.app",
-        "https://lms.example.edu",
-    ]
+    assert s["CORS_ORIGINS"] == ["https://preview.example.app", "https://lms.example.edu"]
     assert s["CSRF_TRUSTED_ORIGINS"] == ["https://api.soteriaforge.com"]
 
 
 def test_https_is_enforced_with_debug_off():
     s = load(PRODUCTION)
     assert s["SECURE_SSL_REDIRECT"] and s["SESSION_COOKIE_SECURE"] and s["CSRF_COOKIE_SECURE"]
-    assert s["SECURE_HSTS_SECONDS"] == 3600
-    assert load({**PRODUCTION, "SECURE_HSTS_SECONDS": "31536000"})["SECURE_HSTS_SECONDS"] == (
-        31536000
-    )
+    assert s["SECURE_HSTS_SECONDS"] == 31536000  # a year
+    # The emergency switch: 0 stops sending the header.
+    assert load({**PRODUCTION, "SECURE_HSTS_SECONDS": "0"})["SECURE_HSTS_SECONDS"] == 0
 
 
 def test_badge_key_turns_escaped_newlines_into_real_ones():

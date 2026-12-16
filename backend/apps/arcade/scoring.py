@@ -27,6 +27,7 @@ from .models import (
     LeagueStanding,
     TenantArcade,
 )
+from .names import board_name
 
 log = logging.getLogger(__name__)
 
@@ -53,12 +54,13 @@ def implausible(session, outcome: dict, actions: list[dict], now) -> str | None:
 
 
 def _visibility(member, tenant_id) -> tuple[str, bool, bool]:
-    """(handle, on public boards, counts for the league)."""
+    """(name shown, on public boards, counts for the league). Shown only when the tenant
+    allows individuals on boards and the member chose to be on them, as "J. Lee"."""
     settings_row = TenantArcade.objects.filter(tenant_id=tenant_id).first()
-    profile = ArcadeProfile.objects.filter(member=member).first()
+    joined = ArcadeProfile.objects.filter(member=member).exists()
     individuals = bool(settings_row and settings_row.individuals)
-    handle = profile.handle if profile and individuals else ""
-    return handle, bool(handle), bool(settings_row and settings_row.league)
+    name = board_name(member.display_name) if joined and individuals else ""
+    return name, bool(name), bool(settings_row and settings_row.league)
 
 
 def _better(score: int, mistakes: int, best: ArcadeBest) -> bool:
@@ -164,6 +166,7 @@ def _record(session, outcome, actions):
             now=now,
         )
     return {
+        "badges": _badges_earned(session.tenant, member, now),
         "ranked": True,
         "season": season,
         "attempt": best.ranked_attempts,
@@ -174,6 +177,26 @@ def _record(session, outcome, actions):
         "points": best.points(),
         "cleanBonus": CLEAN_BONUS if best.clean else 0,
     }
+
+
+def _badges_earned(tenant, member, now) -> list[dict]:
+    """Award the arcade badges (and any other rule) this run reached, for the debrief.
+
+    A failure here never loses the run: it is logged and the badges wait for the next
+    completion or run, which evaluates again.
+    """
+    from apps.gamification import badges
+
+    try:
+        with transaction.atomic():
+            earned = badges.evaluate(tenant=tenant, member=member, now=now)
+    except DatabaseError:
+        log.exception("arcade: could not evaluate badges for member %s", member.pk)
+        return []
+    return [
+        {"id": str(b.pk), "key": b.key, "name": b.name, "icon": b.icon, "kind": b.kind}
+        for b in earned
+    ]
 
 
 def _add_to_standing(

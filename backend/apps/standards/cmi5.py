@@ -32,12 +32,15 @@ from rest_framework.exceptions import APIException, PermissionDenied, Validation
 
 from apps.audit.models import record as audit
 from apps.games import sim
+from apps.gamification.awards import award_game_milestones
 from apps.learning.access import Conflict
 from apps.learning.models import AU_CONTENT_TYPES, PublishStatus
 from apps.learning.progress import complete_lesson, touch
+from apps.tenants import rls
 
 from . import events
 from .models import AuSession, AuStatement
+from .origins import app_origins
 
 # Paths an AU calls from its own origin (see apps.py for the CORS rule).
 AU_PATHS = ("/api/standards/xapi/", "/api/standards/cmi5/fetch/")
@@ -118,7 +121,7 @@ def au_url_for(lesson, request) -> str:
     own = {
         request.build_absolute_uri("/").rstrip("/"),
         request.headers.get("Origin", ""),
-        *settings.STANDARDS_APP_ORIGINS,
+        *app_origins(request.tenant.pk if request.tenant else None),
     }
     if origin in own:
         raise Conflict("Host this content on its own origin, not on the app or API.")
@@ -287,7 +290,53 @@ def fetch_matches(session: AuSession, secret: str) -> bool:
 
 
 # --- launch data -----------------------------------------------------------------
-def launch_data(session: AuSession) -> dict:
+GAME_FORMAT = 3  # forge-sim's Forge games (docs/forge-games-rules.md)
+
+
+def game_view(session: AuSession, request=None) -> dict | None:
+    """A Forge game's screen (title, labels, findings, pictures) for its launch.
+
+    Read from the lesson as it is now: it changes only what the screen says, never the
+    score. Each picture ref becomes a short-lived URL, so the game needs no "media"
+    folder. A picture whose asset is gone is left out (the game shows its label).
+    """
+    scenario = getattr(session.lesson, "sim_scenario", None)
+    view = getattr(scenario, "view", None)
+    if not isinstance(view, dict):
+        return None
+    from apps.assets.models import ASSET_REF_PREFIX, Asset
+    from apps.assets.views import signed_url
+
+    named = view.get("pictures")
+    refs = {
+        key: ref.removeprefix(ASSET_REF_PREFIX)
+        for key, ref in (named.items() if isinstance(named, dict) else ())
+        if isinstance(ref, str) and ref.startswith(ASSET_REF_PREFIX)
+    }
+    with rls.bypass():
+        assets = {
+            str(a.pk): a
+            for a in Asset.objects.filter(tenant_id=session.tenant_id, pk__in=_uuids(refs))
+        }
+    pictures = {}
+    for key, pk in refs.items():
+        asset = assets.get(pk)
+        if asset is not None and request is not None:
+            pictures[key] = signed_url(request, asset)
+    return {**view, "pictures": pictures}
+
+
+def _uuids(refs: dict) -> list[str]:
+    out = []
+    for value in refs.values():
+        try:
+            out.append(str(uuid.UUID(value)))
+        except ValueError:
+            continue
+    return out
+
+
+def launch_data(session: AuSession, request=None) -> dict:
     """The `LMS.LaunchData` state document an AU reads before `initialized`."""
     data = {
         "contextTemplate": {
@@ -315,6 +364,11 @@ def launch_data(session: AuSession) -> dict:
                 "presentation": session.presentation,
                 "faultId": sim.replay(session.scenario, session.seed, [])["faultId"],
                 "challenge": session.challenge or None,
+                **(
+                    {"view": game_view(session, request), "media": ""}
+                    if session.scenario.get("format") == GAME_FORMAT
+                    else {}
+                ),
             }
         )
     return data
@@ -445,6 +499,7 @@ def _judge(session: AuSession, verb: str, statement: dict) -> dict:
         session.completion = complete_lesson(
             session.enrollment, session.lesson, score=session.score
         ).as_json()
+        _pay_milestones(session)
     return {
         **statement,
         "verb": {**statement["verb"], "id": PASSED if outcome["passed"] else FAILED},
@@ -514,7 +569,21 @@ def _apply_verb(session: AuSession, verb: str, statement: dict, now: datetime) -
         # the first of them earned, so the host app can still show it.
         completion.update(firstCompletion=True, award=first.get("award"))
     session.completion = completion
+    _pay_milestones(session)
     return statement
+
+
+def _pay_milestones(session: AuSession) -> None:
+    """Game score milestones (apps/gamification/awards.py) for a judged or passed run.
+
+    The XP paid is added to the completion the host app reads as `milestoneXp`."""
+    if session.success is False or session.lesson.content_type != "unity":
+        return
+    xp = award_game_milestones(
+        enrollment=session.enrollment, lesson=session.lesson, score=session.score
+    )
+    if xp and session.completion is not None:
+        session.completion = {**session.completion, "milestoneXp": xp}
 
 
 def record(session: AuSession, statements: list, statement_id: str | None = None) -> list[str]:

@@ -1,0 +1,68 @@
+{
+  "id": "ppe.hunt",
+  "lang": "en",
+  "title": "Lesson 5: check the operator",
+  "kind": "inspect_hotspots",
+  "config": {
+    "kind": "inspect_hotspots",
+    "title": "Tap each piece of gear. Fix what's wrong for grinding, and leave what's right.",
+    "imageUrl": "picture:ppe_check",
+    "imageAlt": "An operator in front of a bench grinder wearing a hard hat with safety glasses pushed up on it, no face shield, earplugs around the neck, a hi-vis vest, gloves and safety boots.",
+    "removeLabel": "Fix it",
+    "proceedLabel": "It's fine",
+    "passMark": 80,
+    "spots": [
+      {
+        "id": "glasses",
+        "label": "Safety glasses",
+        "x": 45,
+        "y": 4,
+        "defect": true,
+        "finding": "The glasses are up on the hard hat. PPE on your head isn't PPE. Glasses go over your eyes the whole time you're grinding. [1910.133(a)(1)]"
+      },
+      {
+        "id": "face",
+        "label": "Face",
+        "x": 45,
+        "y": 13,
+        "defect": true,
+        "finding": "No face shield. Grinding throws sparks and fragments, so wear a face shield over your safety glasses."
+      },
+      {
+        "id": "plugs",
+        "label": "Earplugs",
+        "x": 47,
+        "y": 23,
+        "defect": true,
+        "finding": "The plugs are hanging around the neck. Roll them, pull your ear up and back, insert and hold. Plugs on a cord protect nothing."
+      },
+      {
+        "id": "vest",
+        "label": "Hi-vis vest",
+        "x": 45,
+        "y": 38,
+        "defect": false,
+        "finding": "Hi-vis vest on and closed. Fine."
+      },
+      {
+        "id": "gloves",
+        "label": "Gloves",
+        "x": 37,
+        "y": 54,
+        "defect": true,
+        "finding": "Knit gloves at a bench grinder. The wheel can catch a glove and pull your hand in. Gloves come off at the grinder unless your plant's grinder rule names a snug glove for it."
+      },
+      {
+        "id": "boots",
+        "label": "Safety-toe boots",
+        "x": 46,
+        "y": 91,
+        "defect": false,
+        "finding": "Leather safety-toe boots for dropped parts. Fine."
+      }
+    ]
+  },
+  "pictures": {
+    "ppe_check": "ppe_check.jpg"
+  }
+}

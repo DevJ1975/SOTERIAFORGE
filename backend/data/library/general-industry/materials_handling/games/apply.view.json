@@ -1,0 +1,62 @@
+{
+  "id": "materials_handling.apply",
+  "lang": "en",
+  "title": "Lesson 10: two calls on the floor",
+  "kind": "scenario_cards",
+  "config": {
+    "kind": "scenario_cards",
+    "title": "Two calls on the floor. What do you do?",
+    "passMark": 100,
+    "scenarios": [
+      {
+        "id": "upright",
+        "prompt": "You notice a rack upright bent at the bottom, with fresh scrape marks. Your next pick is on the second level of that bay.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Make the pick carefully and keep going.",
+            "isCorrect": false,
+            "feedback": "A bent upright can let the whole bay come down. Don't load or unload it."
+          },
+          {
+            "id": "b",
+            "text": "Stay out of that bay and report it to your supervisor now.",
+            "isCorrect": true,
+            "feedback": "Right. Report it so the bay can be closed and inspected."
+          },
+          {
+            "id": "c",
+            "text": "Straighten it with a pry bar.",
+            "isCorrect": false,
+            "feedback": "Damaged racks are repaired or replaced by the right people, not bent back."
+          }
+        ]
+      },
+      {
+        "id": "motor",
+        "prompt": "You need to move a 70-pound motor from the floor to a bench. A cart and a lift table are across the room.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Lift it yourself, fast, to get it over with.",
+            "isCorrect": false,
+            "feedback": "A heavy load from the floor is exactly how backs get hurt. Plan the lift and use equipment."
+          },
+          {
+            "id": "b",
+            "text": "Get the lift table or cart, or get help, and plan the move.",
+            "isCorrect": true,
+            "feedback": "Right. Use the equipment, and get help if you need it."
+          },
+          {
+            "id": "c",
+            "text": "Drag it across the floor by the cord.",
+            "isCorrect": false,
+            "feedback": "That damages the motor and strains your back. Use the cart or lift table."
+          }
+        ]
+      }
+    ]
+  },
+  "pictures": {}
+}

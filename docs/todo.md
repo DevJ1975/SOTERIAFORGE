@@ -1,9 +1,34 @@
 # To do
 
-Last updated 2026-11-21. Context: Firebase is being replaced by Django, and courseware
+Last updated 2026-12-15. Context: Firebase is being replaced by Django, and courseware
 is authored by Claude through MCP (see `docs/forge-mcp.md`).
 
 ## For you
+
+### Go-live leftovers (added 2026-12-15)
+
+Copy-paste steps for all four server items: [Forge go-live Phase 1: Coolify steps](https://claude.ai/artifact/PA3pVkAP7M5FBpHng9ZYoL).
+
+- [ ] **Deploy the speed work (PR 123)** at a quiet hour: in the Coolify terminal,
+      check `deploy/vps/.env` exists, then `bash deploy/vps/deploy.sh`. The database
+      restarts for a few seconds. Claude can run this if you sign in to Coolify in its browser.
+- [ ] **Off-server backups:** create a Backblaze B2 account, private bucket and
+      bucket-only key, then `set-secret.sh BACKUP_B2_KEY_ID` / `BACKUP_B2_APP_KEY` and
+      `backup-setup.sh <bucket>`. Save the keys and the two printed encryption values in
+      a password manager item "Forge backup keys".
+- [ ] **Uptime alerts:** create a Better Stack account, 7 monitors and 3 heartbeats,
+      then `set-secret.sh` the three heartbeat URLs.
+- [ ] **Close the Coolify ports** (8000, 6001, 6002, 8080) to your own internet address
+      (test first, then make permanent). Claude can type it if you sign in and give your address.
+- [ ] **Rebuild the forklift sim in Unity** (ForkliftSim > Build > Soteria Forge course)
+      so phones get the lighter ASTC texture file, then add
+      `WebGL-Forge.astc.data.unityweb` to the course package. The patch is already in
+      `Assets/Editor/BuildTools.cs` on your Mac (not committed).
+- [ ] **Answer the 8 open questions** in the
+      [code cleanup plan](https://claude.ai/artifact/7aB47567gZcEAGnGKNR5ZA) to unlock
+      the rest of the cleanup and speed work.
+
+### Earlier items
 
 - [ ] **Create a Railway Bucket** (S3-compatible) and add its variables to the API
       service (`STANDARDS_S3_ENDPOINT`, `_BUCKET`, `_ACCESS_KEY`, `_SECRET_KEY`, `_REGION`).
@@ -22,9 +47,9 @@ is authored by Claude through MCP (see `docs/forge-mcp.md`).
       (Vercel → Settings → Git). The frontends run on Railway; until then
       `vercel.json` and `backend/vercel.json` keep them from building. Then delete both
       files.
-- [ ] **Configure email** for password-reset and invite links on the API: `EMAIL_BACKEND`
-      (SMTP), `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`,
-      `DEFAULT_FROM_EMAIL`. Until then emails only print to the server log.
+- [ ] **Configure email** (Bluehost mailbox no-reply@, DNS SPF/DKIM/DMARC, SMTP settings,
+      `send_queued_email` + `process_email_bounces` crons): see docs/email.md. Until then
+      emails only print to the server log.
 - [ ] **Create the first real superadmin:**
       `manage.py grant_superadmin --email you@…` then `manage.py set_member_password --email you@…`.
 - [ ] **Decide:** keep admin's manual lesson/quiz editors alongside Claude authoring, or

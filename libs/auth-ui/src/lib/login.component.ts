@@ -1,10 +1,17 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  OnInit,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
 import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
-import { AuthService, authErrorMessageKey } from '@assurance/auth';
+import { AuthService, authErrorMessageKey, passkeysSupported } from '@assurance/auth';
 import { AuthShellComponent } from './auth-shell.component';
 
 /**
@@ -17,6 +24,14 @@ import { AuthShellComponent } from './auth-shell.component';
  * Routes that set `data: { pinSignIn: true }` (the learner portal) also offer
  * "Username & PIN" for field employees without email. `?mode=pin` opens that tab
  * directly, so a shared kiosk can bookmark it.
+ *
+ * Routes that set `data: { superadminDoor: true }` (the superadmin console's private
+ * `/door#<key>` page) read the key from the URL fragment, which browsers never send
+ * to a server, ask the API whether it is right, and show "page not found" unless it
+ * is. The key only shows the form: the password and authenticator code still apply.
+ *
+ * Browsers with passkey support also get "Sign in with a passkey" (Face ID, Touch ID,
+ * Windows Hello, a phone). Not on the PIN tab (shared tablets) or the door page.
  */
 /** PIN sign-in has its own wording for these (a 429 there is the tenant-wide pause). */
 const PIN_ERRORS: Record<string, string> = {
@@ -75,6 +90,12 @@ const PIN_ERRORS: Record<string, string> = {
         <button type="button" class="auth-form__link auth-form__link--button" (click)="restart()">
           {{ 'auth.backToSignIn' | transloco }}
         </button>
+      } @else if (door && doorState() !== 'open') {
+        <p class="auth-form__hint" role="status">
+          {{
+            (doorState() === 'checking' ? 'auth.door.checking' : 'auth.door.notFound') | transloco
+          }}
+        </p>
       } @else {
         @if (idle) {
           <p class="auth-form__hint" role="status">{{ 'auth.idleSignedOut' | transloco }}</p>
@@ -192,8 +213,33 @@ const PIN_ERRORS: Record<string, string> = {
           />
         </form>
 
+        @if (offerPasskey()) {
+          <div class="auth-passkey">
+            <span class="auth-passkey__or" aria-hidden="true">{{
+              'auth.passkeys.or' | transloco
+            }}</span>
+            <p-button
+              type="button"
+              severity="secondary"
+              icon="pi pi-key"
+              styleClass="auth-passkey__button"
+              [label]="'auth.passkeys.signIn' | transloco"
+              [loading]="passkeyLoading()"
+              [disabled]="loading() || passkeyLoading()"
+              (onClick)="signInWithPasskey()"
+            />
+            <p class="auth-form__hint auth-passkey__hint">
+              {{ 'auth.passkeys.signInHint' | transloco }}
+            </p>
+          </div>
+        }
+
         @if (mode() === 'pin') {
           <p class="auth-form__hint auth-form__hint--below">{{ 'auth.forgotPin' | transloco }}</p>
+        } @else if (door) {
+          <p class="auth-form__hint auth-form__hint--below">
+            {{ 'auth.door.audited' | transloco }}
+          </p>
         } @else {
           <a class="auth-form__link" routerLink="/forgot-password">
             {{ 'auth.forgotPassword' | transloco }}
@@ -267,6 +313,34 @@ const PIN_ERRORS: Record<string, string> = {
         cursor: pointer;
         text-decoration: underline;
       }
+      .auth-passkey {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        margin-top: 0.75rem;
+      }
+      .auth-passkey__or {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 0.8125rem;
+        opacity: 0.7;
+      }
+      .auth-passkey__or::before,
+      .auth-passkey__or::after {
+        content: '';
+        flex: 1;
+        border-top: 1px solid currentColor;
+        opacity: 0.35;
+      }
+      :host ::ng-deep .auth-passkey__button {
+        width: 100%;
+        min-height: 44px;
+      }
+      .auth-passkey__hint {
+        font-size: 0.8125rem;
+        opacity: 0.8;
+      }
       .auth-form__link {
         display: inline-flex;
         align-items: center;
@@ -278,7 +352,7 @@ const PIN_ERRORS: Record<string, string> = {
     `,
   ],
 })
-export class LoginComponent {
+export class LoginComponent implements OnInit {
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
@@ -291,6 +365,13 @@ export class LoginComponent {
     this.pinSignIn && this.route.snapshot.queryParamMap.get('mode') === 'pin' ? 'pin' : 'email',
   );
 
+  /** The private superadmin page (`/door#<key>`). */
+  protected readonly door = this.route.snapshot.data?.['superadminDoor'] === true;
+  private readonly doorKey = this.door ? (this.route.snapshot.fragment ?? '').trim() : '';
+  protected readonly doorState = signal<'checking' | 'open' | 'closed'>(
+    this.door ? 'checking' : 'open',
+  );
+
   protected email = '';
   protected password = '';
   protected username = '';
@@ -301,7 +382,29 @@ export class LoginComponent {
   /** `password` first; `code` when the account has an authenticator app. */
   protected readonly step = signal<'password' | 'code'>('password');
   protected readonly loading = signal(false);
+  protected readonly passkeyLoading = signal(false);
   protected readonly error = signal<string | null>(null);
+  /**
+   * "Sign in with a passkey" (Face ID / Touch ID): email sign-in on a browser that
+   * supports passkeys. Never on the PIN tab (shared tablets) or the private door page.
+   */
+  private readonly passkeysOk = passkeysSupported();
+  protected readonly offerPasskey = computed(
+    () => this.passkeysOk && !this.door && this.mode() === 'email',
+  );
+
+  async ngOnInit(): Promise<void> {
+    if (!this.door) return;
+    if (!this.doorKey) {
+      this.doorState.set('closed');
+      return;
+    }
+    try {
+      this.doorState.set((await this.auth.checkSuperadminDoor(this.doorKey)) ? 'open' : 'closed');
+    } catch {
+      this.doorState.set('closed');
+    }
+  }
 
   protected setMode(mode: 'email' | 'pin'): void {
     this.mode.set(mode);
@@ -325,7 +428,9 @@ export class LoginComponent {
         await this.continue();
         return;
       }
-      const result = await this.auth.signInWithPassword(this.email, this.password);
+      const result = this.door
+        ? await this.auth.signInThroughDoor(this.doorKey, this.email, this.password)
+        : await this.auth.signInWithPassword(this.email, this.password);
       if (result === 'mfa-required') {
         this.password = '';
         this.step.set('code');
@@ -338,6 +443,19 @@ export class LoginComponent {
       if (pinMode) this.pin = '';
     } finally {
       this.loading.set(false);
+    }
+  }
+
+  protected async signInWithPasskey(): Promise<void> {
+    this.passkeyLoading.set(true);
+    this.error.set(null);
+    try {
+      await this.auth.signInWithPasskey();
+      await this.continue();
+    } catch (err) {
+      this.error.set(this.transloco.translate(authErrorMessageKey(err)));
+    } finally {
+      this.passkeyLoading.set(false);
     }
   }
 

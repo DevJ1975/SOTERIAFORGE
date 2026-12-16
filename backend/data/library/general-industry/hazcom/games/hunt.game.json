@@ -1,0 +1,39 @@
+{
+  "id": "hazcom.hunt",
+  "format": 3,
+  "passScore": 80,
+  "parTimeMs": 105000,
+  "minDurationMs": 5600,
+  "game": {
+    "template": "hazard_hunt",
+    "reasons": ["eyewash", "bottle", "jug", "bottom"],
+    "tags": 5,
+    "spots": [
+      {
+        "id": "drum"
+      },
+      {
+        "id": "eyewash",
+        "reason": "eyewash"
+      },
+      {
+        "id": "bottle",
+        "reason": "bottle"
+      },
+      {
+        "id": "jug",
+        "reason": "jug"
+      },
+      {
+        "id": "bottom",
+        "reason": "bottom"
+      },
+      {
+        "id": "sds"
+      },
+      {
+        "id": "kit"
+      }
+    ]
+  }
+}

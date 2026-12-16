@@ -1,6 +1,8 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
+  NgZone,
   computed,
   effect,
   ElementRef,
@@ -27,6 +29,7 @@ import { SfIconComponent } from '@assurance/ui';
 import { AwardOverlayComponent } from './award-overlay.component';
 import { KnowledgeCheckComponent } from './knowledge-check.component';
 import { CompletionOutbox } from '../../services/completion-outbox.service';
+import { SeatTimer } from '../../services/seat-timer';
 import { ManagedCmi5PlayerComponent, ManagedScormPlayerComponent } from '@assurance/standards';
 import { GameLessonComponent } from './game-lesson.component';
 import { SlidesLessonComponent } from './slides-lesson.component';
@@ -272,7 +275,11 @@ const GAME_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 
         @if (completion()?.award; as award) {
           @if (!awardSeen()) {
-            <assurance-award-overlay [award]="award" (closed)="awardSeen.set(true)" />
+            <assurance-award-overlay
+              [award]="award"
+              [courseCompleted]="!!completion()?.completed"
+              (closed)="awardSeen.set(true)"
+            />
           }
         }
 
@@ -387,10 +394,11 @@ const GAME_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
         outline: 3px solid rgba(220, 72, 27, 0.45);
         outline-offset: 4px;
       }
+      /* Sits above the phone tab bar and the home indicator (iPhone Duo folded). */
       .ls__otis {
         position: fixed;
-        right: 1rem;
-        bottom: 1rem;
+        right: max(1rem, env(safe-area-inset-right, 0px));
+        bottom: calc(1rem + var(--sf-shell-bottom-inset, env(safe-area-inset-bottom, 0px)));
         z-index: 40;
         display: flex;
         flex-direction: column;
@@ -399,7 +407,7 @@ const GAME_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
       }
       .ls__otis-panel {
         width: min(26rem, calc(100vw - 2rem));
-        height: min(38rem, calc(100dvh - 8rem));
+        height: min(38rem, calc(100dvh - 8rem - var(--sf-shell-bottom-inset, 0px)));
         overflow: hidden;
         border-radius: 1rem;
         background: var(--sf-surface, #fff);
@@ -490,6 +498,11 @@ export class LessonComponent {
   readonly assetError = signal<string | null>(null);
 
   private loadSeq = 0;
+  /** Seat time: visible minutes on this lesson, reported to the server. */
+  // Its 30-second timer runs outside Angular's zone so it never keeps the app "unstable".
+  private readonly seatTimer = inject(NgZone).runOutsideAngular(
+    () => new SeatTimer(this.api, inject(DestroyRef)),
+  );
 
   constructor() {
     effect(() => {
@@ -502,6 +515,7 @@ export class LessonComponent {
   async load(): Promise<void> {
     const seq = ++this.loadSeq;
     const lessonId = this.lessonId();
+    this.seatTimer.stop(); // report the previous lesson's time before switching
     this.loading.set(true);
     this.error.set(null);
     this.lesson.set(null);
@@ -522,7 +536,9 @@ export class LessonComponent {
     if (lessonRes.status === 'rejected') {
       this.outline.set(outlineRes.status === 'fulfilled' ? outlineRes.value : null);
       this.error.set(
-        apiErrorMessage(lessonRes.reason, 'Could not load this lesson. Please try again.'),
+        typeof navigator !== 'undefined' && navigator.onLine === false
+          ? "You're offline and this lesson isn't saved on this device. It needs a connection."
+          : apiErrorMessage(lessonRes.reason, 'Could not load this lesson. Please try again.'),
       );
       this.loading.set(false);
       return;
@@ -546,6 +562,9 @@ export class LessonComponent {
     this.outline.set(outline);
     this.lesson.set(lessonRes.value);
     this.loading.set(false);
+    // Only enrolled learners get credit; staff previewing a course don't.
+    if (outline?.enrollment) this.seatTimer.start(lessonId);
+    else this.seatTimer.stop();
     void this.resolveAsset();
     if (this.hasShownLesson) {
       // Navigating between lessons destroys the clicked link; restore focus to the new title.

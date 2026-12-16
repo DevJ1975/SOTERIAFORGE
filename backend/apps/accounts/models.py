@@ -5,6 +5,7 @@ from django.contrib.auth.hashers import check_password, make_password
 from django.db import models
 from django.db.models import Q
 from django.db.models.functions import Lower
+from django.utils import timezone
 
 from apps.tenants.models import Tenant
 
@@ -74,6 +75,12 @@ class Member(models.Model):
     # When they ticked "send me training news and offers" (unticked by default). Only
     # these members get the marketing tag in the CRM (apps/crm); null means no consent.
     marketing_opt_in_at = models.DateTimeField(null=True, blank=True)
+    # A prospect trying a sales demo tenant (plan "demo"), invited by a superadmin. They
+    # get a tenant admin's view but can't add, change or remove people, and need no
+    # authenticator app (the tenant holds only made-up data). See apps/tenants/demo.py.
+    demo_tester = models.BooleanField(default=False)
+    # Sign-in stops working after this (demo testers); null means no end date.
+    access_expires_at = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -143,7 +150,11 @@ class Member(models.Model):
 
     @property
     def is_active(self) -> bool:
-        return self.status == self.Status.ACTIVE
+        return self.status == self.Status.ACTIVE and not self.access_expired
+
+    @property
+    def access_expired(self) -> bool:
+        return self.access_expires_at is not None and self.access_expires_at <= timezone.now()
 
     @property
     def is_superadmin(self) -> bool:
@@ -298,3 +309,55 @@ class EmailSignInCode(models.Model):
 
     def __str__(self) -> str:
         return f"sign-in code for {self.email}"
+
+
+class Passkey(models.Model):
+    """A passkey (WebAuthn credential): Face ID, Touch ID, Windows Hello, a phone or a
+    security key. Signs a member in without a password (`apps.accounts.passkeys`).
+
+    Only the public key is stored; the private key never leaves the member's device
+    (or their iCloud Keychain / Google Password Manager, which syncs it).
+    """
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    member = models.ForeignKey(Member, on_delete=models.CASCADE, related_name="passkeys")
+    credential_id = models.BinaryField(unique=True)
+    public_key = models.BinaryField()
+    sign_count = models.BigIntegerField(default=0)
+    # e.g. ["internal", "hybrid"]: hints the browser uses to find the passkey.
+    transports = models.JSONField(default=list, blank=True)
+    # Authenticator model id (all zeros for Apple passkeys); helps name the device.
+    aaguid = models.CharField(max_length=36, blank=True, default="")
+    # Synced passkeys (iCloud Keychain, Google) are backed up; security keys are not.
+    backed_up = models.BooleanField(default=False)
+    name = models.CharField(max_length=60)
+    created_at = models.DateTimeField(auto_now_add=True)
+    last_used_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["created_at"]
+
+    def __str__(self) -> str:
+        return f"passkey {self.name} for {self.member_id}"
+
+
+class PasskeyChallenge(models.Model):
+    """A one-time WebAuthn challenge. Kept in Postgres so each can be used once, on
+    whichever API instance the answer reaches. `purge_expired` deletes old rows."""
+
+    class Purpose(models.TextChoices):
+        REGISTER = "register"
+        SIGN_IN = "sign_in"
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    purpose = models.CharField(max_length=10, choices=Purpose)
+    challenge = models.BinaryField()
+    # The member adding a passkey (registration only).
+    member = models.ForeignKey(Member, on_delete=models.CASCADE, null=True, blank=True)
+    rp_id = models.CharField(max_length=253)
+    created_at = models.DateTimeField(auto_now_add=True)
+    expires_at = models.DateTimeField()
+    used_at = models.DateTimeField(null=True, blank=True)
+
+    def __str__(self) -> str:
+        return f"{self.purpose} challenge {self.id}"

@@ -52,9 +52,9 @@ describe('SeoService', () => {
     expect(meta.getTag("property='og:title'")?.content).toBe('OG Title');
     expect(meta.getTag("property='og:description'")?.content).toBe('OG Desc');
     expect(meta.getTag("property='og:type'")?.content).toBe('website');
-    expect(meta.getTag("property='og:url'")?.content).toBe('https://soteria.example/catalog');
+    expect(meta.getTag("property='og:url'")?.content).toBe('https://www.soteria.example/catalog');
     expect(meta.getTag("property='og:image'")?.content).toBe(
-      'https://soteria.example/assets/cover.png',
+      'https://www.soteria.example/assets/cover.png',
     );
   });
 
@@ -63,7 +63,7 @@ describe('SeoService', () => {
     expect(meta.getTag("name='twitter:card'")?.content).toBe('summary_large_image');
     expect(meta.getTag("name='twitter:title'")?.content).toBe('TW');
     expect(meta.getTag("name='twitter:description'")?.content).toBe('TWD');
-    expect(meta.getTag("name='twitter:image'")?.content).toContain('https://soteria.example/');
+    expect(meta.getTag("name='twitter:image'")?.content).toContain('https://www.soteria.example/');
   });
 
   it('writes a single canonical <link> derived from rootDomain + path', () => {
@@ -71,7 +71,7 @@ describe('SeoService', () => {
     const links = doc.head.querySelectorAll("link[rel='canonical']");
     expect(links.length).toBe(1);
     expect((links[0] as HTMLLinkElement).getAttribute('href')).toBe(
-      'https://soteria.example/catalog',
+      'https://www.soteria.example/catalog',
     );
   });
 
@@ -81,14 +81,14 @@ describe('SeoService', () => {
     const links = doc.head.querySelectorAll("link[rel='canonical']");
     expect(links.length).toBe(1);
     expect((links[0] as HTMLLinkElement).getAttribute('href')).toBe(
-      'https://soteria.example/catalog',
+      'https://www.soteria.example/catalog',
     );
   });
 
   it('falls back to a default OG image when none is provided', () => {
     service.setSeo({ title: 'X', description: 'Y', path: '/' });
     expect(meta.getTag("property='og:image'")?.content).toBe(
-      'https://soteria.example/assets/og-default.png',
+      'https://www.soteria.example/assets/site/og-image.jpg',
     );
   });
 
@@ -100,5 +100,26 @@ describe('SeoService', () => {
       image: 'https://cdn.example.com/a.png',
     });
     expect(meta.getTag("property='og:image'")?.content).toBe('https://cdn.example.com/a.png');
+  });
+
+  it('writes site-wide and page JSON-LD, escaped, and clears the page data on the next page', () => {
+    service.setSeo({
+      title: 'J',
+      description: 'D',
+      path: '/support',
+      jsonLd: { '@type': 'FAQPage', name: '</script><b>x' },
+    });
+    const site = doc.head.querySelector("script[data-sf-ld='site']");
+    const page = doc.head.querySelector("script[data-sf-ld='page']");
+    expect(site?.getAttribute('type')).toBe('application/ld+json');
+    expect(JSON.parse(site?.textContent ?? '{}')['@graph'][0].url).toBe(
+      'https://www.soteria.example/',
+    );
+    expect(page?.textContent).not.toContain('</script>');
+    expect(JSON.parse(page?.textContent ?? '{}').name).toBe('</script><b>x');
+
+    service.setSeo({ title: 'K', description: 'D', path: '/' });
+    expect(doc.head.querySelector("script[data-sf-ld='page']")).toBeNull();
+    expect(doc.head.querySelectorAll("script[data-sf-ld='site']").length).toBe(1);
   });
 });

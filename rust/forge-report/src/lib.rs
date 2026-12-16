@@ -10,6 +10,7 @@ mod image;
 mod metrics;
 mod pdf;
 mod pptx;
+mod qr;
 mod report_pdf;
 pub mod spec;
 mod text;
@@ -19,6 +20,10 @@ use std::fmt;
 
 /// Bumped when the spec format changes in a way Django must know about.
 pub const SPEC_VERSION: u32 = 1;
+
+/// The certificate spec's own version. 2 added `expiresOn` and `qr`; Django sends them
+/// only to a module that reports 2 or more (an older wheel refuses unknown fields).
+pub const CERTIFICATE_SPEC: u32 = 2;
 
 #[derive(Debug)]
 pub enum Error {

@@ -104,6 +104,10 @@ and emails, SSNs and phone numbers are redacted from the text before it is saved
   codes (the mobile app's work-email sign-in; email address + hashed code): 30 days after
   expiry. Django sessions and OAuth tokens: until expiry. All by the daily
   `purge_expired` job.
+- Outgoing email log (`mailer.OutboundEmail`: address, subject, status): bodies are
+  blanked once sent or given up on; rows deleted after 90 days by `purge_expired`, and
+  at once on erasure. The do-not-send list (`mailer.EmailSuppression`) keeps bounced
+  addresses until removed by hand.
 - xAPI statements, the audit log and Engage attendance/responses/notes have **no
   retention limit yet**. The audit log cannot be purged by the application role at all.
 
@@ -124,6 +128,13 @@ export/erasure, content and grading actions, release tools) append to the audit 
 (`backend/apps/audit`), written server-side only. Append-only is enforced three ways:
 the model refuses update/delete, a Postgres trigger blocks UPDATE/DELETE, and the
 runtime role `forge_app` has no UPDATE/DELETE/TRUNCATE grant on the table.
+
+The XP ledger and practical evaluations are write-once the same way (trigger, and no
+DELETE grant on XP). The one exception is a sales demo tenant (plan `demo`, made only by
+`manage.py seed_showcase`, holding made-up people): the superadmin "Reset demo" button
+clears its history through `forge_demo_purge(tenant)`, a SECURITY DEFINER function that
+refuses any other tenant, and the triggers allow the delete only inside it. The API
+refuses to switch a tenant to the `demo` plan. Each reset is audited (`tenant.demo.reset`).
 
 ## Posture toward SOC 2 / ISO 27001 / FedRAMP (GovCon)
 

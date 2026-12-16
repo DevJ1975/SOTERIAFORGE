@@ -84,6 +84,14 @@ export interface DebriefLine {
             {{ arcadeReason(a.reason) }}
           }
         </p>
+        @if (a.badges?.length) {
+          <p class="au-debrief__arcade" role="status">
+            <span class="au-debrief__tag au-debrief__tag--badge">
+              {{ a.badges!.length === 1 ? 'Badge earned' : 'Badges earned' }}
+            </span>
+            {{ badgeNames(a.badges!) }}
+          </p>
+        }
       }
       @if (skills().length) {
         <h4 class="au-debrief__sub">Skills to work on</h4>
@@ -107,7 +115,8 @@ export interface DebriefLine {
       .au-debrief__arcade {
         margin: var(--sf-space-3) 0 0;
       }
-      .au-debrief__tag--arcade {
+      .au-debrief__tag--arcade,
+      .au-debrief__tag--badge {
         margin-right: var(--sf-space-2);
       }
       .au-debrief__title--pass {
@@ -179,6 +188,10 @@ export interface DebriefLine {
 })
 export class AuDebriefComponent {
   readonly session = input.required<AuSession>();
+
+  protected badgeNames(badges: { name: string }[]): string {
+    return badges.map((b) => b.name).join(' · ');
+  }
 
   /** Plain words for why a run didn't count on the arcade boards. */
   protected arcadeReason(reason: string | undefined): string {

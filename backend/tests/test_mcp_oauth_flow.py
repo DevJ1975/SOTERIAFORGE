@@ -232,3 +232,25 @@ def test_sign_in_refuses_admins_who_must_enrol_first(client, lakewood, settings)
     member_with_password(lakewood, "boss", role=Role.TENANT_ADMIN)
     res = sign_in_page(client, "boss")
     assert res.status_code == 401 and b"two-step sign-in" in res.content
+
+
+def test_platform_admin_picks_an_organization_to_act_in(client, lakewood, settings):
+    # The "org" box on this page is how a platform admin chooses where the assistant
+    # works. Company sign-in pages refuse the platform password, but this page keeps it.
+    settings.MFA_ENFORCED = False
+    root = Member.objects.create(tenant=None, email="root@example.com", role=Role.SUPERADMIN)
+    root.set_password(PASSWORD)
+    root.save()
+    response = sign_in_page(client, "root", org="lakewood")
+    assert response.status_code == 302, response.content
+
+
+def test_a_company_account_with_the_same_email_wins(client, lakewood):
+    # Someone at the company who shares the platform admin's email signs in as
+    # themselves; the platform password does nothing for them here.
+    root = Member.objects.create(tenant=None, email="root@example.com", role=Role.SUPERADMIN)
+    root.set_password("the platform password")
+    root.save()
+    member_with_password(lakewood, "root", role=Role.LEARNER)
+    assert sign_in_page(client, "root", password="the platform password").status_code == 401
+    assert sign_in_page(client, "root").status_code == 302

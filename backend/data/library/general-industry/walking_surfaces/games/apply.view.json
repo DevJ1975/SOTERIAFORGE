@@ -1,0 +1,62 @@
+{
+  "id": "walking_surfaces.apply",
+  "lang": "en",
+  "title": "Lesson 2: two calls on the floor",
+  "kind": "scenario_cards",
+  "config": {
+    "kind": "scenario_cards",
+    "title": "Two calls on the floor. What do you do?",
+    "passMark": 100,
+    "scenarios": [
+      {
+        "id": "chain",
+        "prompt": "You're sent up to the mezzanine to pull cartons. The chain across the pallet loading gap is unhooked and the gap is open to the floor 10 feet below. The cartons you need are right next to it.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Work fast and stay a step away from the gap.",
+            "isCorrect": false,
+            "feedback": "One step back is all it takes. An open edge 4 feet or more up needs protection before you work there. [1910.28(b)(1)]"
+          },
+          {
+            "id": "b",
+            "text": "Close the gate or hook the chain before you start, and report that it was open. A single chain isn't a full guardrail, so ask for a pallet safety gate.",
+            "isCorrect": true,
+            "feedback": "Right. Close the edge first, then work. Reporting it gets the cause fixed, not just today's gap."
+          },
+          {
+            "id": "c",
+            "text": "Ask a coworker to stand behind you and grab you if you slip.",
+            "isCorrect": false,
+            "feedback": "A person isn't fall protection. Close the gap with the chain, gate or guardrail first."
+          }
+        ]
+      },
+      {
+        "id": "stepladder",
+        "prompt": "You need to reach a sensor about 9 feet up. The only step ladder nearby is a 6-footer, and the sensor is just out of reach unless you stand on the top cap.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Stand on the top cap, just for a minute.",
+            "isCorrect": false,
+            "feedback": "The top cap and top step aren't for standing. That's how ladders tip. Get the right ladder or a lift."
+          },
+          {
+            "id": "b",
+            "text": "Put the step ladder on a pallet to make it taller.",
+            "isCorrect": false,
+            "feedback": "Ladders go on level, stable footing, never on boxes or pallets."
+          },
+          {
+            "id": "c",
+            "text": "Get a taller ladder or a work platform that reaches without standing on the top.",
+            "isCorrect": true,
+            "feedback": "Right. Pick the ladder for the job, and inspect it before you climb."
+          }
+        ]
+      }
+    ]
+  },
+  "pictures": {}
+}

@@ -80,19 +80,29 @@ def complete_lesson(
     with transaction.atomic():
         enrollment = lock_enrollment(enrollment)
         now = timezone.now()
+        if enrollment.progress_pct == 0 and enrollment.completed_at is None:
+            # The first progress in this pass, e.g. an offline completion replayed
+            # before any lesson was opened online. Queued once per pass.
+            events.course_started_event(enrollment)
         progress, _ = LessonProgress.objects.get_or_create(
             enrollment=enrollment, lesson=lesson, defaults={"tenant_id": enrollment.tenant_id}
         )
         first = progress.completed_at is None
         if first:
             progress.completed_at = now
-        if score is not None:
+        if score is not None and (first or progress.score is None or score > progress.score):
+            # A later pass (a quiz retake, a replayed completion) never lowers the score
+            # already on record: the learner keeps their best.
             progress.score = score
         progress.save()
 
         total, done = course_progress(enrollment)
-        enrollment.progress_pct = min(100, int(done * 100 / total + 0.5))  # Math.round
-        course_finished = enrollment.progress_pct == 100 and enrollment.completed_at is None
+        all_done = done >= total
+        # Math.round, except that 100 means every place is done: 199 of 200 rounds to
+        # 100 but must not finish the course (or issue its certificate).
+        pct = int(done * 100 / total + 0.5)
+        enrollment.progress_pct = 100 if all_done else min(99, pct)
+        course_finished = all_done and enrollment.completed_at is None
         if course_finished:
             enrollment.completed_at = now
         enrollment.last_activity_at = now
@@ -116,7 +126,12 @@ def complete_lesson(
                 score=score,
             )
         if course_finished:
+            from . import certificates
+
+            certificates.issue(enrollment)
             events.course_completed_event(enrollment)
+            finished = enrollment
+            transaction.on_commit(lambda: email_certificate(finished))
             record(
                 action="learning.course.completed",
                 actor=enrollment.member,
@@ -128,6 +143,10 @@ def complete_lesson(
 
 
 def touch(enrollment: Enrollment) -> None:
+    """Note activity in the course. Activity before any progress starts the pass (an
+    xAPI `attempted`, queued once per pass when an LRS is connected)."""
+    if enrollment.progress_pct == 0 and enrollment.completed_at is None:
+        events.course_started_event(enrollment)
     Enrollment.objects.filter(pk=enrollment.pk).update(
         last_activity_at=timezone.now(), updated_at=timezone.now()
     )
@@ -181,3 +200,68 @@ def start_new_cycle(enrollment: Enrollment, *, due_at=None, reason: str = "refre
             reason=reason,
         )
     return archived
+
+
+def email_certificate(enrollment: Enrollment) -> None:
+    """Email the learner their Certificate of Completion (PDF attached when sent)."""
+    from django.conf import settings
+
+    from apps.accounts.emails import _base_url
+    from apps.mailer import content, outbox
+
+    member = enrollment.member
+    if not (settings.EMAIL_CERTIFICATES and member.email):
+        return
+    from . import certificates
+
+    completed_on = timezone.localtime(enrollment.completed_at).date().strftime("%B %-d, %Y")
+    from apps.tenants import rls
+
+    with rls.bypass():  # runs after commit, sometimes outside a tenant's request
+        cert = certificates.issue(enrollment)
+    message = content.certificate(
+        member.label,
+        enrollment.course.title,
+        completed_on,
+        _base_url(member) + "/",
+        expires_on=cert.expires_on.strftime("%B %-d, %Y") if cert and cert.expires_on else "",
+        code=certificates.display_code(cert.code) if cert else "",
+        verify_link=certificates.verify_url(),
+    )
+    outbox.send(
+        "certificate",
+        member.email,
+        message,
+        tenant=enrollment.tenant,
+        member=member,
+        attachment={"certificate": str(enrollment.pk)},
+    )
+
+
+# A heartbeat may claim at most this many seconds, and never more than the time since
+# the previous beat (plus a little slack for network delay).
+MAX_BEAT_SECONDS = 60
+BEAT_SLACK_SECONDS = 5
+
+
+def add_seat_time(enrollment: Enrollment, lesson: Lesson, seconds: int, *, now=None) -> int:
+    """Credit `seconds` of time on a lesson; returns the lesson's new total.
+
+    Capped so a client can't claim more time than has passed: a beat counts for at most
+    MAX_BEAT_SECONDS, and at most the seconds since the previous beat (plus slack). Two
+    tabs on one lesson therefore share one clock instead of adding up.
+    """
+    now = now or timezone.now()
+    with transaction.atomic():
+        progress, _ = LessonProgress.objects.select_for_update().get_or_create(
+            enrollment=enrollment, lesson=lesson, defaults={"tenant_id": enrollment.tenant_id}
+        )
+        credit = max(0, min(int(seconds), MAX_BEAT_SECONDS))
+        if progress.last_beat_at is not None:
+            since = (now - progress.last_beat_at).total_seconds() + BEAT_SLACK_SECONDS
+            credit = min(credit, max(0, int(since)))
+        progress.seconds_spent += credit
+        progress.last_beat_at = now
+        progress.save(update_fields=["seconds_spent", "last_beat_at", "updated_at"])
+    touch(enrollment)
+    return progress.seconds_spent

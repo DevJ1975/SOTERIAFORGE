@@ -29,6 +29,16 @@ from .models import (
 
 log = logging.getLogger(__name__)
 
+DEMO_TESTER_MESSAGE = (
+    "Demo testers can look around and try everything, but can't add, change or remove people."
+)
+
+
+def forbid_demo_tester(actor: Member | None) -> None:
+    """People admin is off for demo testers: the demo's sign-in sheet has to keep working."""
+    if actor is not None and actor.demo_tester:
+        raise PermissionDenied(DEMO_TESTER_MESSAGE)
+
 
 def invite(
     actor: Member, tenant: Tenant, *, email: str, role: str, display_name: str = ""
@@ -37,6 +47,7 @@ def invite(
 
     The caller sends the email (`send_invite`) once the transaction has committed.
     """
+    forbid_demo_tester(actor)
     if role not in ASSIGNABLE_ROLES:
         raise ValidationError({"role": [f"Role must be one of: {', '.join(ASSIGNABLE_ROLES)}."]})
     try:
@@ -69,6 +80,7 @@ def send_invite(member: Member, raw: str) -> None:
 
 def set_role(actor: Member, tenant: Tenant, target: Member, new_role: str) -> Member:
     """Change `target`'s role (audited). Superadmin is never assignable here."""
+    forbid_demo_tester(actor)
     if new_role not in ASSIGNABLE_ROLES:
         raise ValidationError({"role": [f"Role must be one of: {', '.join(ASSIGNABLE_ROLES)}."]})
     if target.pk == actor.pk:
@@ -93,6 +105,7 @@ def set_role(actor: Member, tenant: Tenant, target: Member, new_role: str) -> Me
 
 def set_status(actor: Member, tenant: Tenant, target: Member, new_status: str) -> Member:
     """Deactivate a member (ending their sessions) or reactivate them (audited)."""
+    forbid_demo_tester(actor)
     if new_status not in (Member.Status.ACTIVE, Member.Status.DEACTIVATED):
         raise ValidationError({"status": ["Status must be active or deactivated."]})
     if target.pk == actor.pk:
@@ -165,6 +178,7 @@ def add_pin_member(
     Returns the member and the PIN in plain text; it is shown to the admin once and
     stored only as a hash. `pin` is generated when not given.
     """
+    forbid_demo_tester(actor)
     username = (username or suggest_username(tenant, display_name)).strip().lower()
     if not USERNAME_RE.fullmatch(username):
         raise ValidationError(
@@ -209,6 +223,7 @@ def set_pin(
 
     Returns the PIN in plain text for the admin to hand over.
     """
+    forbid_demo_tester(actor)
     if target.role != Role.LEARNER:
         raise ValidationError({"pin": ["Only learners can sign in with a PIN."]})
     if not target.username:
@@ -233,6 +248,7 @@ def set_pin(
 
 def clear_pin(actor: Member, tenant: Tenant, target: Member) -> Member:
     """Turn PIN sign-in off for a member who also has an email (audited)."""
+    forbid_demo_tester(actor)
     if not target.email:
         raise ValidationError({"pin": ["This member signs in only with a PIN."]})
     target.pin = ""

@@ -2,7 +2,7 @@
 
 from django.conf import settings
 from django.core import signing
-from django.http import FileResponse, Http404
+from django.http import FileResponse, Http404, StreamingHttpResponse
 from django.shortcuts import get_object_or_404
 from drf_spectacular.utils import OpenApiParameter, extend_schema, extend_schema_serializer
 from rest_framework import serializers
@@ -135,6 +135,36 @@ class AssetUrlView(APIView):
             raise Http404
         url = signed_url(request, asset, variant=variant)
         return Response({"url": url, "expiresIn": URL_TTL_SECONDS})
+
+
+DOWNLOAD_CHUNK = 256 * 1024
+
+
+class AssetFileView(APIView):
+    """The file itself, through the API, so the learner app can keep a copy on the device
+    for offline lessons (signed storage URLs are on another host the app can't read from
+    script). Any active member of the tenant, like `.../url`; lesson content only."""
+
+    @extend_schema(responses={(200, "application/octet-stream"): bytes})
+    def get(self, request, asset_id):
+        asset = get_object_or_404(
+            Asset, tenant=acting_tenant(request), pk=asset_id, purpose=Asset.Purpose.CONTENT
+        )
+        stream = storage.open_stream(asset.key)
+
+        def chunks():
+            try:
+                while block := stream.read(DOWNLOAD_CHUNK):
+                    yield block
+            finally:
+                stream.close()
+
+        response = StreamingHttpResponse(chunks(), content_type=asset.content_type)
+        response["Content-Length"] = str(asset.size)
+        response["Content-Disposition"] = "attachment"
+        response["X-Content-Type-Options"] = "nosniff"
+        response["Cache-Control"] = "private, no-store"
+        return response
 
 
 class AssetContentView(APIView):

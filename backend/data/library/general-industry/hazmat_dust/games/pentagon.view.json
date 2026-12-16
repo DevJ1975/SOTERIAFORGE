@@ -1,0 +1,69 @@
+{
+  "id": "hazmat_dust.pentagon",
+  "lang": "en",
+  "title": "Lesson 12: build the pentagon",
+  "kind": "match_pairs",
+  "config": {
+    "kind": "match_pairs",
+    "title": "Match each side of the dust explosion pentagon to an example.",
+    "passMark": 80,
+    "pairs": [
+      {
+        "id": "fuel",
+        "question": {
+          "id": "fuel-q",
+          "label": "Fuel"
+        },
+        "answer": {
+          "id": "fuel-a",
+          "label": "Fine wood dust on the rafters"
+        }
+      },
+      {
+        "id": "oxy",
+        "question": {
+          "id": "oxy-q",
+          "label": "Oxygen"
+        },
+        "answer": {
+          "id": "oxy-a",
+          "label": "The air in the room"
+        }
+      },
+      {
+        "id": "ign",
+        "question": {
+          "id": "ign-q",
+          "label": "Ignition"
+        },
+        "answer": {
+          "id": "ign-a",
+          "label": "Sparks from a grinder"
+        }
+      },
+      {
+        "id": "disp",
+        "question": {
+          "id": "disp-q",
+          "label": "Dispersion"
+        },
+        "answer": {
+          "id": "disp-a",
+          "label": "Dust blown into a cloud"
+        }
+      },
+      {
+        "id": "conf",
+        "question": {
+          "id": "conf-q",
+          "label": "Confinement"
+        },
+        "answer": {
+          "id": "conf-a",
+          "label": "Inside a duct or a building"
+        }
+      }
+    ]
+  },
+  "pictures": {}
+}

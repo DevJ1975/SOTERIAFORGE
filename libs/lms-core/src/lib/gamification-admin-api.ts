@@ -59,6 +59,10 @@ export type BadgeRule =
   | 'streak_days'
   | 'level'
   | 'xp_total'
+  | 'arcade_games'
+  | 'arcade_clean'
+  | 'arcade_best_score'
+  | 'arcade_dailies'
   | 'manual';
 
 export interface ApiBadgeDefinition {

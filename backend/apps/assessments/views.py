@@ -96,7 +96,12 @@ class LessonCheckView(APIView):
             now = timezone.now()
             answer = (
                 CheckAnswer.objects.select_for_update()
-                .filter(enrollment=enrollment, lesson=lesson, question_id=question["id"])
+                .filter(
+                    enrollment=enrollment,
+                    lesson=lesson,
+                    question_id=question["id"],
+                    cycle=enrollment.cycle,
+                )
                 .first()
             )
             first_try = answer is None
@@ -111,6 +116,7 @@ class LessonCheckView(APIView):
                     first_correct=correct,
                     first_answered_at=now,
                     solved_at=now if correct else None,
+                    cycle=enrollment.cycle,
                 )
             else:
                 answer.attempts += 1
@@ -118,7 +124,9 @@ class LessonCheckView(APIView):
                     answer.solved_at = now
                 answer.save()
 
-            answers = CheckAnswer.objects.filter(enrollment=enrollment, lesson=lesson)
+            answers = CheckAnswer.objects.filter(
+                enrollment=enrollment, lesson=lesson, cycle=enrollment.cycle
+            )
             solved = set(
                 answers.filter(solved_at__isnull=False).values_list("question_id", flat=True)
             )

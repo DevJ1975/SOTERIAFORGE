@@ -54,11 +54,14 @@ class CheckAnswer(models.Model):
     first_answered_at = models.DateTimeField()
     attempts = models.PositiveIntegerField(default=1)
     solved_at = models.DateTimeField(null=True, blank=True)
+    # The enrollment's cycle: a refresher retake answers every check afresh.
+    cycle = models.PositiveSmallIntegerField(default=1)
 
     class Meta:
         constraints = [
             models.UniqueConstraint(
-                fields=["enrollment", "lesson", "question_id"], name="check_answer_unique"
+                fields=["enrollment", "lesson", "question_id", "cycle"],
+                name="check_answer_cycle_unique",
             )
         ]
 

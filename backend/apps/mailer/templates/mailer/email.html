@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>{{ c.subject }}</title>
+</head>
+<body style="margin:0;padding:0;background:#F2F4F7;-webkit-text-size-adjust:100%;">
+{% if c.preheader %}<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">{{ c.preheader }}&#8203;&nbsp;&#8203;&nbsp;&#8203;&nbsp;</div>{% endif %}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F2F4F7;">
+<tr><td align="center" style="padding:24px 12px;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;background:#FFFFFF;border-radius:12px;overflow:hidden;">
+    <tr><td style="height:6px;background:{{ brand.color }};font-size:0;line-height:0;">&nbsp;</td></tr>
+    <tr><td style="padding:28px 32px 8px 32px;">
+      <img src="{{ brand.logo_url }}" alt="{% if brand.org %}{{ brand.org }}{% else %}Soteria Forge{% endif %}" height="48" style="display:block;height:48px;max-width:200px;border:0;">
+    </td></tr>
+    <tr><td style="padding:8px 32px 0 32px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#1D2939;">
+      <h1 style="margin:0 0 16px 0;font-size:22px;line-height:28px;font-weight:700;">{{ c.heading }}</h1>
+      {% if c.greeting_name %}<p style="margin:0 0 12px 0;font-size:16px;line-height:24px;">Hi {{ c.greeting_name }},</p>{% endif %}
+      {% for p in c.paragraphs %}<p style="margin:0 0 12px 0;font-size:16px;line-height:24px;">{{ p }}</p>{% endfor %}
+      {% if c.code %}<p style="margin:20px 0;font-size:32px;line-height:40px;font-weight:700;letter-spacing:8px;font-family:'SFMono-Regular',Menlo,Consolas,monospace;">{{ c.code }}</p>{% endif %}
+      {% if c.items %}<ul style="margin:0 0 12px 0;padding-left:20px;font-size:15px;line-height:22px;">{% for item in c.items %}<li style="margin:0 0 4px 0;">{{ item }}</li>{% endfor %}</ul>{% endif %}
+      {% if c.action %}
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:20px 0 8px 0;"><tr>
+        <td style="border-radius:8px;background:{{ brand.color }};">
+          <a href="{{ c.action.url }}" style="display:inline-block;padding:12px 22px;font-size:16px;font-weight:600;color:#FFFFFF;text-decoration:none;border-radius:8px;">{{ c.action.label }}</a>
+        </td>
+      </tr></table>
+      <p style="margin:0 0 12px 0;font-size:13px;line-height:20px;color:#667085;">Button not working? Paste this into your browser:<br><a href="{{ c.action.url }}" style="color:#667085;word-break:break-all;">{{ c.action.url }}</a></p>
+      {% endif %}
+      {% for f in c.fine_print %}<p style="margin:0 0 8px 0;font-size:13px;line-height:20px;color:#667085;">{{ f }}</p>{% endfor %}
+    </td></tr>
+    <tr><td style="padding:20px 32px 28px 32px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:12px;line-height:18px;color:#98A2B3;border-top:1px solid #EAECF0;">
+      {% if brand.org %}Sent by Soteria Forge for {{ brand.org }}.{% else %}Sent by Soteria Forge.{% endif %}
+      Questions? <a href="mailto:{{ support }}" style="color:#98A2B3;">{{ support }}</a>
+    </td></tr>
+  </table>
+</td></tr>
+</table>
+</body>
+</html>

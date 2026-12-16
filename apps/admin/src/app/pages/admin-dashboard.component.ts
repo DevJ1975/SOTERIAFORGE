@@ -139,28 +139,34 @@ export class AdminDashboardComponent {
 
   protected readonly sections = signal<AdminSection[]>([
     {
+      title: 'Wiki & FAQ',
+      description:
+        'Step-by-step guides with pictures for every page here, and answers to common questions. English and Spanish.',
+      link: '/wiki',
+    },
+    {
       title: 'Members',
-      description: 'Manage tenant members, roles, and invitations (Phase 1+).',
+      description: 'Manage tenant members, roles, and invitations.',
       link: '/members',
     },
     {
       title: 'Courses',
-      description: 'Create and assign courses to learners (Phase 1+).',
+      description: 'Create and assign courses to learners.',
       link: '/courses',
     },
     {
       title: 'Branding',
-      description: 'Customize tenant colours, logos, and domain (Phase 1+).',
+      description: 'Customize tenant colours, logos, and domain.',
       link: '/branding',
     },
     {
       title: 'Quizzes',
-      description: 'Build and manage quizzes for courses (Phase 4).',
+      description: 'Build and manage quizzes for courses.',
       link: '/quizzes',
     },
     {
       title: 'Games',
-      description: 'Create and configure no-code card games for courses (Phase 5).',
+      description: 'Create and configure no-code card games for courses.',
       link: '/games',
     },
     {
@@ -192,7 +198,7 @@ export class AdminDashboardComponent {
     },
     {
       title: 'AI Knowledge Base',
-      description: 'Upload documents for AI-powered Q&A (Phase 1+).',
+      description: 'Upload documents for AI-powered Q&A.',
       link: '/knowledge',
     },
     {
@@ -218,9 +224,27 @@ export class AdminDashboardComponent {
       link: '/standards',
     },
     {
+      title: 'Send records to your LMS (xAPI)',
+      description:
+        "Connect your company's Learning Record Store and Forge sends starts, completions, quiz scores and simulator results to it.",
+      link: '/lrs',
+    },
+    {
       title: 'Reports',
-      description: 'Export completion, compliance, and usage reports (Phase 1+).',
+      description: 'Export completion, compliance, and usage reports.',
       link: '/reports',
+    },
+    {
+      title: 'Support tickets',
+      description:
+        'Answer questions and problems your learners send from their portal, and track each ticket to done.',
+      link: '/support',
+    },
+    {
+      title: 'Error log',
+      description:
+        'See every error your people ran into in Forge (server problems and app crashes), newest first.',
+      link: '/errors',
     },
     {
       title: 'Audit log',

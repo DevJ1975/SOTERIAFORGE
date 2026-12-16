@@ -1,0 +1,69 @@
+{
+  "id": "materials_handling.gear",
+  "lang": "en",
+  "title": "Lesson 10: right tool for the job",
+  "kind": "match_pairs",
+  "config": {
+    "kind": "match_pairs",
+    "title": "Match each job to the best way to move it.",
+    "passMark": 80,
+    "pairs": [
+      {
+        "id": "stack",
+        "question": {
+          "id": "stack-q",
+          "label": "Ten boxes of copier paper"
+        },
+        "answer": {
+          "id": "stack-a",
+          "label": "Hand truck"
+        }
+      },
+      {
+        "id": "pallet",
+        "question": {
+          "id": "pallet-q",
+          "label": "A full pallet across the floor"
+        },
+        "answer": {
+          "id": "pallet-a",
+          "label": "Pallet jack"
+        }
+      },
+      {
+        "id": "die",
+        "question": {
+          "id": "die-q",
+          "label": "A 600-pound steel die"
+        },
+        "answer": {
+          "id": "die-a",
+          "label": "Overhead hoist with an inspected sling"
+        }
+      },
+      {
+        "id": "crate",
+        "question": {
+          "id": "crate-q",
+          "label": "A long, awkward crate"
+        },
+        "answer": {
+          "id": "crate-a",
+          "label": "Team lift with one leader"
+        }
+      },
+      {
+        "id": "box",
+        "question": {
+          "id": "box-q",
+          "label": "A 15-pound box at waist height"
+        },
+        "answer": {
+          "id": "box-a",
+          "label": "Lift close to your body"
+        }
+      }
+    ]
+  },
+  "pictures": {}
+}

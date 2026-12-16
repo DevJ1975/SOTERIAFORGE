@@ -119,7 +119,9 @@ def is_enabled(member: Member) -> bool:
 
 
 def is_required(member: Member) -> bool:
-    return member.role in settings.MFA_REQUIRED_ROLES
+    # Demo testers only see a made-up demo tenant's data; an authenticator app would
+    # stand between a prospect and the demo.
+    return member.role in settings.MFA_REQUIRED_ROLES and not member.demo_tester
 
 
 def enrolment_pending(member: Member) -> bool:

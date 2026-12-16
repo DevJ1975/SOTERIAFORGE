@@ -169,6 +169,28 @@ fn certificates_one_page_each_and_logo_once() {
 }
 
 #[test]
+fn certificate_with_qr_and_expiry() {
+    let spec = serde_json::json!({
+        "accent": "DC481B",
+        "title": "Certificate",
+        "issuer": "Acme",
+        "certificates": [{
+            "recipient": "Ada Lovelace",
+            "course": "Forklift operator",
+            "completedOn": "05 December 2026",
+            "expiresOn": "05 December 2029",
+            "certificateId": "ABCD-EFGH-JKMN",
+            "verify": "Check it at soteriaforge.online/verify",
+            "qr": "https://soteriaforge.online/verify/ABCD-EFGH-JKMN"
+        }]
+    })
+    .to_string();
+    let pdf = forge_report::certificates_pdf(&spec, None).unwrap();
+    assert_eq!(pages(&pdf), 1);
+    assert_eq!(forge_report::CERTIFICATE_SPEC, 2);
+}
+
+#[test]
 fn bad_input_is_an_error_not_a_panic() {
     assert!(forge_report::report_pdf("{}", None).is_err());
     assert!(forge_report::report_pptx("not json", None).is_err());

@@ -199,3 +199,218 @@ def test_snake_case_fields_and_a_name_field_work_too(seat_price):
     )
     assert res.data == {"status": "applied"}, res.data
     assert Member.objects.get(email="kim@example.com").display_name == "Kim"
+
+
+# --- pulling orders from GHL (no workflow or webhook secret needed) --------------------
+class FakeGhl:
+    """Stands in for the GHL client: orders by payment status, and their details."""
+
+    def __init__(self):
+        self.paid, self.refunded, self.details = [], [], {}
+        self.invoices = {"paid": [], "refunded": [], "void": []}
+
+    def add_invoice(self, invoice_id, price_id="price-seat", qty=1, status="paid"):
+        self.invoices[status].append(
+            {
+                "_id": invoice_id,
+                "amountPaid": 497 * qty,
+                "contactDetails": {
+                    "email": "ops@acme.example",
+                    "name": "Avery Ops",
+                    "companyName": "Acme",
+                },
+                "invoiceItems": [{"priceId": price_id, "qty": qty, "name": "Seat"}],
+            }
+        )
+
+    def list_invoices(self, *, status, start, offset=0, limit=100):
+        rows = self.invoices.get(status, [])
+        return rows[offset : offset + limit], len(rows)
+
+    def add(self, order_id, price_id="price-seat", email="sam@example.com", qty=1):
+        self.paid.append({"_id": order_id})
+        self.details[order_id] = {
+            "_id": order_id,
+            "amount": 497,
+            "contactSnapshot": {"email": email, "firstName": "Sam", "lastName": "Ruiz"},
+            "items": [
+                {"qty": 1, "price": {"_id": "upsell"}},
+                {"qty": qty, "price": {"_id": price_id}},
+            ],
+        }
+
+    def list_orders(self, *, payment_status, start, offset=0, limit=100):
+        rows = self.paid if payment_status == "paid" else self.refunded
+        return rows[offset : offset + limit], len(rows)
+
+    def get_order(self, order_id):
+        return self.details[order_id]
+
+
+def test_order_sync_applies_paid_orders_once_and_revokes_refunds(seat_price):
+    from apps.crm import order_sync
+
+    ghl = FakeGhl()
+    ghl.add("ord-a")
+    counts = order_sync.sync(ghl)
+    assert counts["applied"] == 1
+    payment = GhlPayment.objects.get(order_id="ord-a")
+    assert payment.status == "applied"
+    assert payment.ghl_price_id == "price-seat"  # the mapped item, not the first
+    assert payment.amount_cents == 49700
+    assert Seat.objects.count() == 1
+    assert Member.objects.filter(email="sam@example.com").exists()
+
+    assert order_sync.sync(ghl)["applied"] == 0  # already applied, not fetched again
+
+    ghl.refunded.append({"_id": "ord-a"})
+    assert order_sync.sync(ghl)["revoked"] == 1
+    assert GhlPayment.objects.get(order_id="ord-a").status == "revoked"
+    assert not Seat.objects.exists()
+    assert order_sync.sync(ghl)["revoked"] == 0
+
+
+def test_order_sync_leaves_unmapped_orders_for_later(offering):
+    from apps.crm import order_sync
+
+    ghl = FakeGhl()
+    ghl.add("ord-b", price_id="price-later")
+    assert order_sync.sync(ghl)["unmatched"] == 1
+    call_command(
+        "ghl_products", "set", "price-later", "--label", "Seat", "--offering", offering["id"]
+    )
+    assert order_sync.sync(ghl)["applied"] == 1
+
+
+def test_order_sync_ignores_refunds_it_never_granted(seat_price):
+    from apps.crm import order_sync
+
+    ghl = FakeGhl()
+    ghl.refunded.append({"_id": "ord-elsewhere"})
+    assert order_sync.sync(ghl)["revoked"] == 0
+    assert not GhlPayment.objects.exists()
+
+
+def test_a_paid_invoice_seats_the_company_and_a_refund_takes_it_back(team_price):
+    from apps.crm import order_sync
+
+    ghl = FakeGhl()
+    ghl.add_invoice("inv-1", price_id="price-team")
+    # GHL also records an order for the paid invoice; it must not count twice.
+    ghl.paid.append({"_id": "ord-from-inv", "sourceType": "invoice"})
+    assert order_sync.sync(ghl)["applied"] == 1
+    payment = GhlPayment.objects.get()
+    assert payment.order_id == "invoice:inv-1"
+    assert payment.amount_cents == 49700
+    registration = Registration.objects.get()
+    assert registration.company_name == "Acme"
+    assert registration.seats == 3
+    assert order_sync.sync(ghl)["applied"] == 0
+
+    ghl.invoices["refunded"].append({"_id": "inv-1"})
+    assert order_sync.sync(ghl)["revoked"] == 1
+    assert Registration.objects.get().status == "cancelled"
+
+
+# --- repeat purchases: same buyer, same class -----------------------------------
+def test_a_second_seat_for_the_same_class_tops_up_instead_of_failing(seat_price):
+    assert hook(orderId="ord-1").data == {"status": "applied"}
+    res = hook(orderId="ord-2", company="Pat's Crew")
+    assert res.data == {"status": "applied"}, GhlPayment.objects.get(order_id="ord-2").detail
+    registration = Registration.objects.get()
+    # Two places now: Pat keeps theirs and can hand the second one out from the portal.
+    assert (registration.kind, registration.seats, registration.company_name) == (
+        "company",
+        2,
+        "Pat's Crew",
+    )
+    assert Seat.objects.filter(registration=registration).count() == 1
+    assert GhlPayment.objects.get(order_id="ord-2").seats_granted == 1
+
+
+def roomy(product):
+    product.offering.capacity = 50
+    product.offering.save()
+
+
+def test_a_second_team_pack_adds_its_seats(team_price):
+    roomy(team_price)
+    hook(orderId="ord-a", priceId="price-team", company="Builders Inc")
+    assert hook(orderId="ord-b", priceId="price-team", quantity="2").data == {"status": "applied"}
+    registration = Registration.objects.get()
+    assert (registration.kind, registration.seats, registration.company_name) == (
+        "company",
+        9,
+        "Builders Inc",
+    )
+
+
+def test_refunding_a_top_up_takes_back_only_its_seats(team_price):
+    roomy(team_price)
+    hook(orderId="ord-a", priceId="price-team")
+    hook(orderId="ord-b", priceId="price-team")
+    assert Registration.objects.get().seats == 6
+    assert hook(event="refunded", orderId="ord-b").data == {"status": "revoked"}
+    registration = Registration.objects.get()
+    assert (registration.status, registration.seats) == ("confirmed", 3)
+    # Refunding the last paid order cancels the registration as before.
+    hook(event="refunded", orderId="ord-a")
+    assert Registration.objects.get().status == "cancelled"
+
+
+def test_a_refunded_top_up_keeps_places_already_filled(seat_price):
+    hook(orderId="ord-1")
+    hook(orderId="ord-2")
+    registration = Registration.objects.get()
+    friend = Member.objects.create(
+        tenant_id="academy", email="sam@example.com", role="learner", status="active"
+    )
+    Seat.objects.create(
+        tenant_id="academy",
+        offering=registration.offering,
+        registration=registration,
+        member=friend,
+    )
+    hook(event="refunded", orderId="ord-2")
+    registration.refresh_from_db()
+    assert registration.seats == 2  # both places are in use, so neither is taken away
+    assert "remove by hand" in GhlPayment.objects.get(order_id="ord-2").detail
+
+
+def test_buying_again_after_a_refund_reopens_the_registration(seat_price):
+    hook(orderId="ord-1")
+    hook(event="refunded", orderId="ord-1")
+    member = Member.objects.get(email="pat@example.com")
+    assert hook(orderId="ord-2").data == {"status": "applied"}
+    registration = Registration.objects.get()
+    assert (registration.status, registration.seats, registration.kind) == (
+        "confirmed",
+        1,
+        "individual",
+    )
+    assert Seat.objects.filter(registration=registration, member=member).exists()
+    assert Enrollment.objects.filter(member=member).exists()
+
+
+def test_paying_for_a_class_already_signed_up_for_adopts_the_registration(seat_price):
+    hook(orderId="ord-1")
+    # As if Pat had registered in the portal without a paid order behind it.
+    GhlPayment.objects.filter(order_id="ord-1").delete()
+    assert hook(orderId="ord-2").data == {"status": "applied"}
+    registration = Registration.objects.get()
+    assert (registration.seats, registration.kind) == (1, "individual")
+    assert GhlPayment.objects.get(order_id="ord-2").registration == registration
+
+
+def test_a_renewed_course_survives_the_old_order_being_cancelled(db):
+    course = Course.objects.create(tenant_id="academy", title="Forklift", status="published")
+    call_command(
+        "ghl_products", "set", "price-sim", "--label", "ForkliftSim", "--course", str(course.pk)
+    )
+    assert hook(priceId="price-sim", orderId="sub-1").data == {"status": "applied"}
+    assert hook(priceId="price-sim", orderId="sub-2").data == {"status": "applied"}
+    assert Enrollment.objects.filter(course=course).count() == 1
+    hook(event="cancelled", orderId="sub-1")
+    assert Enrollment.objects.filter(course=course).exists()  # sub-2 still pays for it
+    hook(event="cancelled", orderId="sub-2")
+    assert not Enrollment.objects.filter(course=course).exists()

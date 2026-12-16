@@ -3,7 +3,16 @@ import { isPlatformBrowser } from '@angular/common';
 import type { CustomClaims, Principal } from '@assurance/shared';
 import { ASSURANCE_ENV } from './assurance-environment';
 import { type ForgeMe, forgeApiUrl } from './forge-me';
-import { NATIVE_TOKEN_VAULT, type TenantChoice } from './native-session';
+import { type TenantChoice } from './tenant-choice';
+import {
+  type Passkey,
+  type PasskeyList,
+  creationOptionsFromJson,
+  credentialToJson,
+  passkeyCancelled,
+  passkeysSupported,
+  requestOptionsFromJson,
+} from './passkeys';
 import { TenantService } from './tenant.service';
 
 /**
@@ -19,6 +28,8 @@ const OFFLINE_IDB_DATABASES = [
   'assurance.completion-outbox',
   'assurance.sync-queue',
   'assurance.downloads',
+  // Learner pages kept for offline courses (apps/learner offline-api.interceptor).
+  'assurance.offline-courses',
 ] as const;
 
 /** Cache Storage bucket used for downloaded offline content (see `download.service`). */
@@ -51,8 +62,6 @@ export class AuthError extends Error {
 interface TokenResponse {
   access: string;
   expiresIn: number;
-  /** Only for `client: "mobile"` (the app keeps it in the Keychain). */
-  refresh?: string;
 }
 
 /** What `/api/auth/email/verify` answers when the email is in several tenants. */
@@ -71,6 +80,12 @@ export type EmailCodeResult =
 interface MfaChallengeResponse {
   mfaRequired: true;
   challenge: string;
+}
+
+/** The API's passkey options: a one-time challenge id and the WebAuthn options JSON. */
+interface PasskeyOptions {
+  challengeId: string;
+  publicKey: Record<string, unknown>;
 }
 
 /** `signInWithPassword` either finishes or needs a code (`verifyMfaCode`). */
@@ -93,9 +108,6 @@ export class AuthService {
   private readonly tenant = inject(TenantService);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly cleanups = inject(SIGN_OUT_CLEANUP, { optional: true }) ?? [];
-  /** Set in the iPhone / iPad app: refresh tokens go to the Keychain, not a cookie. */
-  private readonly vault = inject(NATIVE_TOKEN_VAULT, { optional: true });
-  private readonly clientKind: 'web' | 'mobile' = this.vault ? 'mobile' : 'web';
 
   private access: { token: string; expiresAt: number } | null = null;
   /** Pending second sign-in step, from a correct password. */
@@ -155,6 +167,25 @@ export class AuthService {
   }
 
   /**
+   * Whether `key` opens the private superadmin sign-in page (`/door#<key>`).
+   * False for a wrong key or when the page is turned off; throws when rate limited.
+   */
+  async checkSuperadminDoor(key: string): Promise<boolean> {
+    const res = await this.call('/api/auth/door/check', { key });
+    if (res.status === 204) return true;
+    if (res.status === 404) return false;
+    throw await this.failure(res, 'auth/unavailable');
+  }
+
+  /**
+   * Sign in a platform superadmin through the private page. Same answers as
+   * `signInWithPassword`, including the authenticator step.
+   */
+  async signInThroughDoor(key: string, email: string, password: string): Promise<SignInResult> {
+    return this.signIn('/api/auth/door/login', { key, email, password });
+  }
+
+  /**
    * Learner sign-in for field employees without email: the username and 4-digit PIN
    * a tenant admin handed out. Scoped to the host-resolved tenant, like email sign-in.
    */
@@ -175,6 +206,128 @@ export class AuthService {
     }
     await this.finishSignIn(body as TokenResponse);
     return 'signed-in';
+  }
+
+  /**
+   * Sign in with a passkey: Face ID, Touch ID, Windows Hello or a phone. The browser
+   * shows its own prompt and lists the passkeys saved for Forge on this device; the
+   * face or finger check is the second factor, so there is never a code step.
+   * Throws `auth/passkey-cancelled` when the prompt is closed.
+   */
+  async signInWithPasskey(): Promise<void> {
+    const tenant = this.tenant.tenantId() ?? '';
+    const start = await this.call('/api/auth/passkeys/sign-in/options', { tenant });
+    if (!start.ok) throw await this.failure(start, 'auth/passkey-failed');
+    const { challengeId, publicKey } = (await start.json()) as PasskeyOptions;
+    const credential = await this.askDevice(() =>
+      navigator.credentials.get({ publicKey: requestOptionsFromJson(publicKey) }),
+    );
+    const res = await this.call('/api/auth/passkeys/sign-in', {
+      challengeId,
+      credential: credentialToJson(credential),
+      tenant,
+    });
+    if (res.status === 403) {
+      const body = (await res.json().catch(() => ({}))) as { code?: string; detail?: string };
+      throw new AuthError(
+        body.code === 'other_organization' ? 'auth/passkey-other-org' : 'auth/passkey-failed',
+        body.detail ?? 'auth/passkey-failed',
+        403,
+      );
+    }
+    if (!res.ok) {
+      const err = await this.failure(res, 'auth/passkey-failed');
+      throw err.status === 401 ? new AuthError('auth/passkey-failed', err.message, 401) : err;
+    }
+    await this.finishSignIn((await res.json()) as TokenResponse);
+  }
+
+  /** This member's passkeys, and whether they can add one. */
+  async listPasskeys(): Promise<PasskeyList> {
+    const res = await this.authed('GET', '/api/auth/passkeys');
+    if (!res.ok) throw await this.failure(res, 'auth/internal-error');
+    return (await res.json()) as PasskeyList;
+  }
+
+  /**
+   * Save a passkey for this device (the browser asks for Face ID / Touch ID). Accounts
+   * with a password confirm it first, so a borrowed session alone can't add one.
+   */
+  async addPasskey(password: string, name = ''): Promise<Passkey> {
+    const start = await this.authed('POST', '/api/auth/passkeys/register/options', { password });
+    if (!start.ok) throw await this.fieldFailure(start);
+    const { challengeId, publicKey } = (await start.json()) as PasskeyOptions;
+    const credential = await this.askDevice(() =>
+      navigator.credentials.create({ publicKey: creationOptionsFromJson(publicKey) }),
+    );
+    const res = await this.authed('POST', '/api/auth/passkeys/register', {
+      challengeId,
+      credential: credentialToJson(credential),
+      name,
+    });
+    if (!res.ok) throw await this.fieldFailure(res);
+    return (await res.json()) as Passkey;
+  }
+
+  async renamePasskey(id: string, name: string): Promise<Passkey> {
+    const res = await this.authed('PATCH', `/api/auth/passkeys/${encodeURIComponent(id)}`, {
+      name,
+    });
+    if (!res.ok) throw await this.fieldFailure(res);
+    return (await res.json()) as Passkey;
+  }
+
+  async removePasskey(id: string): Promise<void> {
+    const res = await this.authed('DELETE', `/api/auth/passkeys/${encodeURIComponent(id)}`);
+    if (!res.ok) throw await this.failure(res, 'auth/internal-error');
+  }
+
+  /** Runs the browser's passkey prompt; a closed prompt becomes `auth/passkey-cancelled`. */
+  private async askDevice(prompt: () => Promise<Credential | null>): Promise<PublicKeyCredential> {
+    if (!passkeysSupported()) throw new AuthError('auth/passkey-unsupported');
+    let credential: Credential | null;
+    try {
+      credential = await prompt();
+    } catch (err) {
+      if (passkeyCancelled(err)) throw new AuthError('auth/passkey-cancelled');
+      if ((err as { name?: string })?.name === 'InvalidStateError') {
+        throw new AuthError('auth/passkey-exists', 'This device already has your passkey.', 400);
+      }
+      throw new AuthError('auth/passkey-failed', String((err as Error)?.message ?? err));
+    }
+    if (!credential) throw new AuthError('auth/passkey-cancelled');
+    return credential as PublicKeyCredential;
+  }
+
+  /** A signed-in JSON call to the API (tenant header included). */
+  private async authed(method: string, path: string, body?: object): Promise<Response> {
+    const token = await this.getAccessToken();
+    if (!token || !this.env.apiBaseUrl) throw new AuthError('auth/invalid-credential');
+    const headers: Record<string, string> = {
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json',
+      'X-Forge-Client': 'web',
+    };
+    const tenantId = this.tenant.tenantId();
+    if (tenantId) headers['X-Forge-Tenant'] = tenantId;
+    try {
+      return await fetch(forgeApiUrl(this.env.apiBaseUrl, path), {
+        method,
+        headers,
+        body: body === undefined ? undefined : JSON.stringify(body),
+      });
+    } catch {
+      throw new AuthError('auth/network-request-failed', 'Network error.');
+    }
+  }
+
+  /** A 400's first reason as the message (`{"password": [...]}` or `{"detail": ...}`). */
+  private async fieldFailure(res: Response): Promise<AuthError> {
+    if (res.status !== 400 && res.status !== 403) return this.failure(res, 'auth/internal-error');
+    const body = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+    const first = Object.values(body).flat()[0];
+    const code = 'password' in body ? 'auth/wrong-password-confirm' : 'auth/passkey-failed';
+    return new AuthError(code, typeof first === 'string' ? first : code, res.status);
   }
 
   /** Second sign-in step: a code from the authenticator app, or a recovery code. */
@@ -231,7 +384,8 @@ export class AuthService {
       ticket: this.tenantTicket,
       tenant: tenantId,
     });
-    this.tenantTicket = null;
+    // A company that isn't theirs (400) leaves the ticket usable for another pick.
+    if (res.status !== 400) this.tenantTicket = null;
     if (!res.ok) throw await this.failure(res, 'auth/invalid-credential');
     await this.finishSignIn((await res.json()) as TokenResponse);
   }
@@ -248,7 +402,7 @@ export class AuthService {
     const headers: Record<string, string> = {
       Authorization: `Bearer ${token}`,
       'Content-Type': 'application/json',
-      'X-Forge-Client': this.clientKind,
+      'X-Forge-Client': 'web',
     };
     const tenantId = this.tenant.tenantId();
     if (tenantId) headers['X-Forge-Tenant'] = tenantId;
@@ -256,19 +410,51 @@ export class AuthService {
       method: 'POST',
       credentials: 'include',
       headers,
-      body: JSON.stringify(this.vault ? { client: 'mobile' } : {}),
+      body: JSON.stringify({}),
     });
     if (!res.ok) throw await this.failure(res, 'auth/internal-error');
-    await this.persist((await res.json()) as TokenResponse);
+    this.store((await res.json()) as TokenResponse);
+  }
+
+  /**
+   * Changes this member's password. Every other session ends; this one continues on
+   * the fresh pair the API returns (in the body for the app, which can't read cookies).
+   * A rejected password throws an AuthError whose message is the API's reason.
+   */
+  async changePassword(current: string, password: string): Promise<void> {
+    const token = await this.getAccessToken();
+    if (!token || !this.env.apiBaseUrl) throw new AuthError('auth/invalid-credential');
+    const headers: Record<string, string> = {
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json',
+      'X-Forge-Client': 'web',
+    };
+    const tenantId = this.tenant.tenantId();
+    if (tenantId) headers['X-Forge-Tenant'] = tenantId;
+    const res = await fetch(forgeApiUrl(this.env.apiBaseUrl, '/api/auth/password'), {
+      method: 'POST',
+      credentials: 'include',
+      headers,
+      body: JSON.stringify({ current, password }),
+    });
+    if (res.status === 400) {
+      const body = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+      const first = Object.values(body).flat()[0];
+      throw new AuthError(
+        'auth/weak-password',
+        typeof first === 'string' ? first : 'auth/weak-password',
+        400,
+      );
+    }
+    if (!res.ok) throw await this.failure(res, 'auth/internal-error');
+    this.store((await res.json()) as TokenResponse);
   }
 
   private async finishSignIn(body: TokenResponse): Promise<void> {
-    await this.persist(body);
+    this.store(body);
     await this.loadMe();
     const me = this.meState();
     if (!me) throw new AuthError('auth/user-disabled', 'Not allowed in', 403);
-    // In the app the tenant comes from who signed in, not from a subdomain.
-    if (this.env.native) this.tenant.setDeviceTenant(me.tenant?.id ?? me.member.tenantId ?? null);
   }
 
   /** Self-service sign-up isn't offered; members are invited. */
@@ -309,14 +495,12 @@ export class AuthService {
   async signOutUser(): Promise<void> {
     try {
       if (this.isBrowser && this.env.apiBaseUrl) {
-        const refresh = this.vault ? await this.vault.get() : null;
-        await this.call('/api/auth/logout', refresh ? { refresh } : {});
+        await this.call('/api/auth/logout', {});
       }
     } catch {
       // Offline: the local session still ends below.
     }
     this.clearSession();
-    await this.forgetDevice();
     // Shared-device hygiene: purge this user's local offline data so the next
     // user cannot read it. Best-effort and never throws (FIX-10).
     await this.clearLocalOfflineData();
@@ -405,7 +589,6 @@ export class AuthService {
     // cookie on every use, so parallel refreshes would trip reuse detection).
     this.refreshing ??= (async () => {
       try {
-        if (this.vault) return await this.refreshFromVault();
         let res = await this.call('/api/auth/refresh', {});
         if (res.status === 409) {
           // Another tab rotated the cookie a moment ago; the browser now holds the
@@ -425,41 +608,6 @@ export class AuthService {
       }
     })();
     return this.refreshing;
-  }
-
-  /** App: trade the Keychain's refresh token for a new pair (one app, no tab races). */
-  private async refreshFromVault(): Promise<string | null> {
-    const refresh = await this.vault!.get();
-    if (!refresh) {
-      this.clearSession();
-      return null;
-    }
-    const res = await this.call('/api/auth/refresh', { refresh });
-    if (res.status === 401) {
-      // Revoked, expired or the account was disabled: forget it for good.
-      this.clearSession();
-      await this.forgetDevice();
-      return null;
-    }
-    if (!res.ok) return null; // server trouble: keep the saved token for next time
-    return this.persist((await res.json()) as TokenResponse);
-  }
-
-  /** Stores a token pair; in the app the refresh token goes to the Keychain. */
-  private async persist(body: TokenResponse): Promise<string> {
-    if (this.vault && body.refresh) await this.vault.set(body.refresh);
-    return this.store(body);
-  }
-
-  /** App: drop the saved refresh token and the remembered tenant. */
-  private async forgetDevice(): Promise<void> {
-    if (!this.vault) return;
-    try {
-      await this.vault.clear();
-    } catch {
-      // Keychain unavailable: the server already ended the session.
-    }
-    this.tenant.setDeviceTenant(null);
   }
 
   private async loadMe(): Promise<void> {
@@ -499,8 +647,8 @@ export class AuthService {
       return await fetch(forgeApiUrl(this.env.apiBaseUrl, path), {
         method: 'POST',
         credentials: 'include',
-        headers: { 'Content-Type': 'application/json', 'X-Forge-Client': this.clientKind },
-        body: JSON.stringify(this.vault ? { client: 'mobile', ...body } : body),
+        headers: { 'Content-Type': 'application/json', 'X-Forge-Client': 'web' },
+        body: JSON.stringify(body),
       });
     } catch {
       throw new AuthError('auth/network-request-failed', 'Network error.');

@@ -248,7 +248,7 @@
         "/api/arcade/me": {
             "get": {
                 "operationId": "arcade_me_retrieve",
-                "description": "The member's own arcade identity. Joining is their choice alone; leaving takes\nthem off every board at once (`?erase=1` also deletes their arcade results).",
+                "description": "The member's own place on the cross-company boards, shown as \"J. Lee\" (first\ninitial and last name). Joining is their choice alone; leaving takes them off every\nboard at once (`?erase=1` also deletes their arcade results).",
                 "tags": [
                     "arcade"
                 ],
@@ -273,7 +273,7 @@
             },
             "put": {
                 "operationId": "arcade_me_update",
-                "description": "The member's own arcade identity. Joining is their choice alone; leaving takes\nthem off every board at once (`?erase=1` also deletes their arcade results).",
+                "description": "The member's own place on the cross-company boards, shown as \"J. Lee\" (first\ninitial and last name). Joining is their choice alone; leaving takes them off every\nboard at once (`?erase=1` also deletes their arcade results).",
                 "tags": [
                     "arcade"
                 ],
@@ -318,7 +318,7 @@
             },
             "delete": {
                 "operationId": "arcade_me_destroy",
-                "description": "The member's own arcade identity. Joining is their choice alone; leaving takes\nthem off every board at once (`?erase=1` also deletes their arcade results).",
+                "description": "The member's own place on the cross-company boards, shown as \"J. Lee\" (first\ninitial and last name). Joining is their choice alone; leaving takes them off every\nboard at once (`?erase=1` also deletes their arcade results).",
                 "tags": [
                     "arcade"
                 ],
@@ -487,6 +487,44 @@
                             "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/Asset"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/assets/{asset_id}/file": {
+            "get": {
+                "operationId": "assets_file_retrieve",
+                "description": "The file itself, through the API, so the learner app can keep a copy on the device\nfor offline lessons (signed storage URLs are on another host the app can't read from\nscript). Any active member of the tenant, like `.../url`; lesson content only.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "asset_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "assets"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/octet-stream": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "binary"
                                 }
                             }
                         },
@@ -674,6 +712,90 @@
                             "text/csv": {
                                 "schema": {
                                     "type": "string"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/auth/door/check": {
+            "post": {
+                "operationId": "auth_door_check_create",
+                "description": "Whether the page's key is right, so it can show the form (204) or a 404.",
+                "tags": [
+                    "auth"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DoorKeyRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DoorKeyRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DoorKeyRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {}
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    },
+                    "404": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/auth/door/login": {
+            "post": {
+                "operationId": "auth_door_login_create",
+                "description": "Sign in a platform superadmin through the private page.\n\nAnswers like `auth/login`: tokens, or an MFA challenge for `auth/mfa/verify`.\nOnly members with no tenant and the superadmin role get in; anyone else gets the\nsame wrong-password answer.",
+                "tags": [
+                    "auth"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DoorLoginRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DoorLoginRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DoorLoginRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {}
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LoginResponse"
                                 }
                             }
                         },
@@ -1111,6 +1233,293 @@
                 }
             }
         },
+        "/api/auth/passkeys": {
+            "get": {
+                "operationId": "auth_passkeys_retrieve",
+                "tags": [
+                    "auth"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PasskeyList"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/auth/passkeys/{passkey_id}": {
+            "patch": {
+                "operationId": "auth_passkeys_partial_update",
+                "description": "Rename or remove one of your own passkeys.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "passkey_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "auth"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedPasskeyRenameRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedPasskeyRenameRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedPasskeyRenameRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Passkey"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "auth_passkeys_destroy",
+                "description": "Rename or remove one of your own passkeys.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "passkey_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "auth"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/auth/passkeys/register": {
+            "post": {
+                "operationId": "auth_passkeys_register_create",
+                "description": "Finish adding a passkey with the browser's answer.",
+                "tags": [
+                    "auth"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PasskeyRegisterRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PasskeyRegisterRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PasskeyRegisterRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Passkey"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/auth/passkeys/register/options": {
+            "post": {
+                "operationId": "auth_passkeys_register_options_create",
+                "description": "Start adding a passkey for this device (asks for the password when there is one).",
+                "tags": [
+                    "auth"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PasskeyRegisterOptionsRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PasskeyRegisterOptionsRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PasskeyRegisterOptionsRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PasskeyOptionsResponse"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/auth/passkeys/sign-in": {
+            "post": {
+                "operationId": "auth_passkeys_sign_in_create",
+                "description": "Step 2: the browser's signed answer; returns the usual token pair.",
+                "tags": [
+                    "auth"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PasskeySignInRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PasskeySignInRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PasskeySignInRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {}
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TokenResponse"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/auth/passkeys/sign-in/options": {
+            "post": {
+                "operationId": "auth_passkeys_sign_in_options_create",
+                "description": "Step 1: a challenge for the browser's passkey prompt (any passkey on the device).",
+                "tags": [
+                    "auth"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PasskeySignInOptionsRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PasskeySignInOptionsRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PasskeySignInOptionsRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {}
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PasskeyOptionsResponse"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/auth/password": {
             "post": {
                 "operationId": "auth_password_create",
@@ -1328,6 +1737,25 @@
                 "tags": [
                     "auth"
                 ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SessionsRevokeRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SessionsRevokeRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SessionsRevokeRequest"
+                            }
+                        }
+                    }
+                },
                 "security": [
                     {
                         "accessToken": []
@@ -3144,6 +3572,72 @@
                             "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/Module"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/courses/{course_id}/offline": {
+            "get": {
+                "operationId": "courses_offline_retrieve",
+                "description": "What of a course plays with no connection, and the files the app keeps for it.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "course_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "courses"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CourseOffline"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/courses/offline": {
+            "get": {
+                "operationId": "courses_offline_list",
+                "description": "Admin: which of the tenant's courses are fully offline-ready, and what isn't.",
+                "tags": [
+                    "courses"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/CourseOfflineSummary"
+                                    }
                                 }
                             }
                         },
@@ -5374,6 +5868,109 @@
                 }
             }
         },
+        "/api/errors": {
+            "get": {
+                "operationId": "errors_list",
+                "tags": [
+                    "errors"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/errors/{id}": {
+            "get": {
+                "operationId": "errors_retrieve",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "errors"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/errors/report": {
+            "post": {
+                "operationId": "errors_report_create",
+                "description": "A web app reports an uncaught error. Signed-out pages may report too.",
+                "tags": [
+                    "errors"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ReportRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ReportRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ReportRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    },
+                    {}
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
         "/api/games": {
             "get": {
                 "operationId": "games_list",
@@ -6058,6 +6655,63 @@
                 "responses": {
                     "204": {
                         "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/lessons/{lesson_id}/time": {
+            "post": {
+                "operationId": "lessons_time_create",
+                "description": "Seat time: the lesson player reports the seconds a lesson was open and in view.\n\nSent every 30 seconds or so while the page is visible. The server caps each beat by\nthe wall clock (apps/learning/progress.py `add_seat_time`), so the total can be\ntrusted for contact-hour records.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "lesson_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "lessons"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SeatTimeRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SeatTimeRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SeatTimeRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SeatTimeResult"
+                                }
+                            }
+                        },
+                        "description": ""
                     }
                 }
             }
@@ -7951,10 +8605,44 @@
                 }
             }
         },
+        "/api/public/certificates/{code}": {
+            "get": {
+                "operationId": "public_certificate_check",
+                "description": "Anyone with a certificate's code (from its QR code) can see whether it is real and\ncurrent: the learner's name, the course, the issuer and the dates. Nothing else.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "code",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "public"
+                ],
+                "security": [
+                    {}
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CertificateCheck"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/public/leads": {
             "post": {
                 "operationId": "public_leads_create",
-                "description": "Someone asks about Forge for their team. Stored here, then synced to the CRM.",
+                "description": "A demo or support request from the website. Stored here, then synced to the CRM.",
                 "tags": [
                     "public"
                 ],
@@ -8042,6 +8730,50 @@
                             "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/RegistrationResult"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/public/otis": {
+            "post": {
+                "operationId": "public_otis_create",
+                "description": "A website visitor asks Otis about Soteria Forge.",
+                "tags": [
+                    "public"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/OtisAskRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/OtisAskRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/OtisAskRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {}
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OtisReply"
                                 }
                             }
                         },
@@ -8441,6 +9173,44 @@
                                 "schema": {
                                     "type": "string",
                                     "format": "binary"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/reports/certificates/expiring": {
+            "get": {
+                "operationId": "reports_certificates_expiring",
+                "description": "Certificates expiring within `days` (default 90, max 730) or already expired.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "days",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "tags": [
+                    "reports"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/ExpiringCertificate"
+                                    }
                                 }
                             }
                         },
@@ -9281,6 +10051,145 @@
                 }
             }
         },
+        "/api/standards/lrs": {
+            "get": {
+                "operationId": "standards_lrs_retrieve",
+                "description": "The tenant's own LRS. Tenant admins only.",
+                "tags": [
+                    "standards"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LrsSettings"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "put": {
+                "operationId": "standards_lrs_update",
+                "description": "The tenant's own LRS. Tenant admins only.",
+                "tags": [
+                    "standards"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LrsInputRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LrsInputRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LrsInputRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LrsSettings"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "standards_lrs_destroy",
+                "description": "The tenant's own LRS. Tenant admins only.",
+                "tags": [
+                    "standards"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/standards/lrs/check": {
+            "post": {
+                "operationId": "standards_lrs_check_create",
+                "description": "Test the saved connection again (reads one statement; writes nothing).",
+                "tags": [
+                    "standards"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LrsSettings"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/standards/lrs/retry": {
+            "post": {
+                "operationId": "standards_lrs_retry_create",
+                "description": "Send failed statements again on the next delivery run.",
+                "tags": [
+                    "standards"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LrsSettings"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/standards/packages": {
             "get": {
                 "operationId": "standards_packages_list",
@@ -9463,6 +10372,223 @@
                             "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/AttachResult"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/support/inbox": {
+            "get": {
+                "operationId": "support_inbox_retrieve",
+                "description": "Tickets to answer. `?status=` a status or `active` (default: not resolved or\nclosed) or `all`; `?q=` matches number, subject or requester; superadmins may\nadd `?tenant=` to see one tenant's.",
+                "tags": [
+                    "support"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/support/options": {
+            "get": {
+                "operationId": "support_options_retrieve",
+                "description": "Categories, priorities and statuses with their labels (for forms and filters).",
+                "tags": [
+                    "support"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/support/tickets": {
+            "get": {
+                "operationId": "support_tickets_list",
+                "tags": [
+                    "support"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "post": {
+                "operationId": "support_tickets_create",
+                "tags": [
+                    "support"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CreateRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CreateRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CreateRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/support/tickets/{number}": {
+            "get": {
+                "operationId": "support_tickets_retrieve",
+                "description": "One ticket with its conversation. Opening it marks staff replies as read.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "number",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "support"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/support/tickets/{number}/replies": {
+            "post": {
+                "operationId": "support_tickets_replies_create",
+                "description": "Add a message and/or change the status.\n\nA staff reply without a status moves the ticket to \"Waiting on you\". A learner's\nreply reopens a waiting, resolved or closed ticket. A learner may close their own.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "number",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "support"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ReplyRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ReplyRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ReplyRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
                                 }
                             }
                         },
@@ -9779,6 +10905,328 @@
                             "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/Tenant"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/tenants/{tenant_id}/demo-reset": {
+            "post": {
+                "operationId": "tenants_demo_reset_create",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "tenant_id",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "tenants"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DemoResetRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DemoResetRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DemoResetRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DemoResetResult"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/tenants/{tenant_id}/invites": {
+            "get": {
+                "operationId": "tenants_invites_retrieve",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "tenant_id",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "tenants"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InviteList"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "post": {
+                "operationId": "tenants_invites_create",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "tenant_id",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "tenants"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SuperInviteRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SuperInviteRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SuperInviteRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InviteLink"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/tenants/{tenant_id}/invites/{member_id}": {
+            "delete": {
+                "operationId": "tenants_invites_destroy",
+                "description": "Take back an unaccepted invite (deleted) or end a demo tester's access.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "member_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "tenant_id",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "tenants"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/tenants/{tenant_id}/invites/{member_id}/link": {
+            "post": {
+                "operationId": "tenants_invites_link_create",
+                "description": "A new invite link for someone who hasn't accepted yet (the old one stops).",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "member_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "tenant_id",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "tenants"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InviteLink"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/tenants/{tenant_id}/site-profile": {
+            "get": {
+                "operationId": "tenants_site_profile_list",
+                "description": "A tenant's site profile: the plant facts courses fill in (`{{site.<slot>}}`).\n\nRead by the tenant's staff (admins and instructors), written by its admins; a\nsuperadmin can do both for any tenant.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "tenant_id",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "tenants"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/SiteProfileSlot"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "put": {
+                "operationId": "tenants_site_profile_update",
+                "description": "A tenant's site profile: the plant facts courses fill in (`{{site.<slot>}}`).\n\nRead by the tenant's staff (admins and instructors), written by its admins; a\nsuperadmin can do both for any tenant.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "tenant_id",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "tenants"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SiteProfileUpdateRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SiteProfileUpdateRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SiteProfileUpdateRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/SiteProfileSlot"
+                                    }
                                 }
                             }
                         },
@@ -10408,6 +11856,16 @@
     },
     "components": {
         "schemas": {
+            "AccessDaysEnum": {
+                "enum": [
+                    3,
+                    7,
+                    14,
+                    30
+                ],
+                "type": "integer",
+                "description": "* `3` - 3\n* `7` - 7\n* `14` - 14\n* `30` - 30"
+            },
             "AccessReview": {
                 "type": "object",
                 "properties": {
@@ -12236,6 +13694,72 @@
                     }
                 }
             },
+            "CategoryEnum": {
+                "enum": [
+                    "signing_in",
+                    "lesson",
+                    "app",
+                    "live_class",
+                    "certificates",
+                    "other"
+                ],
+                "type": "string",
+                "description": "* `signing_in` - Signing in\n* `lesson` - A lesson or the simulator\n* `app` - iPhone or iPad app\n* `live_class` - Live class or Zoom\n* `certificates` - Reports or certificates\n* `other` - Something else"
+            },
+            "CertificateCheck": {
+                "type": "object",
+                "properties": {
+                    "status": {
+                        "$ref": "#/components/schemas/CertificateCheckStatusEnum"
+                    },
+                    "code": {
+                        "type": "string"
+                    },
+                    "recipient": {
+                        "type": "string"
+                    },
+                    "course": {
+                        "type": "string"
+                    },
+                    "issuer": {
+                        "type": "string"
+                    },
+                    "completedOn": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "expiresOn": {
+                        "type": "string",
+                        "format": "date",
+                        "nullable": true
+                    },
+                    "renewedUntil": {
+                        "type": "string",
+                        "format": "date",
+                        "nullable": true
+                    }
+                },
+                "required": [
+                    "code",
+                    "completedOn",
+                    "course",
+                    "expiresOn",
+                    "issuer",
+                    "recipient",
+                    "renewedUntil",
+                    "status"
+                ]
+            },
+            "CertificateCheckStatusEnum": {
+                "enum": [
+                    "current",
+                    "expired",
+                    "revoked",
+                    "renewed"
+                ],
+                "type": "string",
+                "description": "* `current` - current\n* `expired` - expired\n* `revoked` - revoked\n* `renewed` - renewed"
+            },
             "CheckAnswerRequest": {
                 "type": "object",
                 "description": "One knowledge-check answer: `{questionId, selectedOptionIds | text | order}`.",
@@ -13771,6 +15295,12 @@
                     "availableOffline": {
                         "type": "boolean"
                     },
+                    "validForMonths": {
+                        "type": "integer",
+                        "maximum": 120,
+                        "minimum": 1,
+                        "nullable": true
+                    },
                     "createdAt": {
                         "type": "string",
                         "format": "date-time",
@@ -13793,7 +15323,135 @@
                     "summary",
                     "tags",
                     "title",
-                    "updatedAt"
+                    "updatedAt",
+                    "validForMonths"
+                ]
+            },
+            "CourseOffline": {
+                "type": "object",
+                "properties": {
+                    "courseId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string"
+                    },
+                    "offlineReady": {
+                        "type": "boolean",
+                        "description": "Every lesson plays with no connection (answers aside)."
+                    },
+                    "lessonCount": {
+                        "type": "integer"
+                    },
+                    "fullLessons": {
+                        "type": "integer"
+                    },
+                    "partialLessons": {
+                        "type": "integer"
+                    },
+                    "onlineLessons": {
+                        "type": "integer"
+                    },
+                    "answersNeedConnection": {
+                        "type": "boolean"
+                    },
+                    "fileCount": {
+                        "type": "integer"
+                    },
+                    "totalBytes": {
+                        "type": "integer"
+                    },
+                    "lessons": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/OfflineLesson"
+                        }
+                    },
+                    "assets": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/OfflineAsset"
+                        }
+                    }
+                },
+                "required": [
+                    "answersNeedConnection",
+                    "assets",
+                    "courseId",
+                    "fileCount",
+                    "fullLessons",
+                    "lessonCount",
+                    "lessons",
+                    "offlineReady",
+                    "onlineLessons",
+                    "partialLessons",
+                    "status",
+                    "title",
+                    "totalBytes"
+                ]
+            },
+            "CourseOfflineSummary": {
+                "type": "object",
+                "properties": {
+                    "courseId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string"
+                    },
+                    "offlineReady": {
+                        "type": "boolean",
+                        "description": "Every lesson plays with no connection (answers aside)."
+                    },
+                    "lessonCount": {
+                        "type": "integer"
+                    },
+                    "fullLessons": {
+                        "type": "integer"
+                    },
+                    "partialLessons": {
+                        "type": "integer"
+                    },
+                    "onlineLessons": {
+                        "type": "integer"
+                    },
+                    "answersNeedConnection": {
+                        "type": "boolean"
+                    },
+                    "fileCount": {
+                        "type": "integer"
+                    },
+                    "totalBytes": {
+                        "type": "integer"
+                    },
+                    "lessons": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/OfflineLesson"
+                        }
+                    }
+                },
+                "required": [
+                    "answersNeedConnection",
+                    "courseId",
+                    "fileCount",
+                    "fullLessons",
+                    "lessonCount",
+                    "lessons",
+                    "offlineReady",
+                    "onlineLessons",
+                    "partialLessons",
+                    "status",
+                    "title",
+                    "totalBytes"
                 ]
             },
             "CourseOutline": {
@@ -13838,6 +15496,12 @@
                     "availableOffline": {
                         "type": "boolean"
                     },
+                    "validForMonths": {
+                        "type": "integer",
+                        "maximum": 120,
+                        "minimum": 1,
+                        "nullable": true
+                    },
                     "createdAt": {
                         "type": "string",
                         "format": "date-time",
@@ -13876,7 +15540,8 @@
                     "summary",
                     "tags",
                     "title",
-                    "updatedAt"
+                    "updatedAt",
+                    "validForMonths"
                 ]
             },
             "CourseRef": {
@@ -13929,10 +15594,51 @@
                     },
                     "availableOffline": {
                         "type": "boolean"
+                    },
+                    "validForMonths": {
+                        "type": "integer",
+                        "maximum": 120,
+                        "minimum": 1,
+                        "nullable": true
                     }
                 },
                 "required": [
                     "title"
+                ]
+            },
+            "CreateRequest": {
+                "type": "object",
+                "properties": {
+                    "subject": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                    },
+                    "body": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 5000
+                    },
+                    "category": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/CategoryEnum"
+                            }
+                        ],
+                        "default": "other"
+                    },
+                    "priority": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/PriorityEnum"
+                            }
+                        ],
+                        "default": "normal"
+                    }
+                },
+                "required": [
+                    "body",
+                    "subject"
                 ]
             },
             "CreatedCourse": {
@@ -14113,6 +15819,61 @@
                     "totalXp"
                 ]
             },
+            "DemoResetRequest": {
+                "type": "object",
+                "properties": {
+                    "confirm": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "keepTesters": {
+                        "type": "boolean",
+                        "default": true
+                    }
+                },
+                "required": [
+                    "confirm"
+                ]
+            },
+            "DemoResetResult": {
+                "type": "object",
+                "properties": {
+                    "resetAt": {
+                        "type": "string"
+                    },
+                    "people": {
+                        "type": "integer"
+                    },
+                    "passwordsRestored": {
+                        "type": "integer"
+                    },
+                    "peopleRemoved": {
+                        "type": "integer"
+                    },
+                    "peopleDeactivated": {
+                        "type": "integer"
+                    },
+                    "hiddenCourses": {
+                        "type": "integer"
+                    },
+                    "enrollmentsWithHistory": {
+                        "type": "integer"
+                    },
+                    "cleared": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "cleared",
+                    "enrollmentsWithHistory",
+                    "hiddenCourses",
+                    "passwordsRestored",
+                    "people",
+                    "peopleDeactivated",
+                    "peopleRemoved",
+                    "resetAt"
+                ]
+            },
             "DisableRequest": {
                 "type": "object",
                 "properties": {
@@ -14255,6 +16016,55 @@
                     "lmsOrigins",
                     "progressPct",
                     "scorePct"
+                ]
+            },
+            "DoorKeyRequest": {
+                "type": "object",
+                "properties": {
+                    "key": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 256
+                    }
+                },
+                "required": [
+                    "key"
+                ]
+            },
+            "DoorLoginRequest": {
+                "type": "object",
+                "properties": {
+                    "key": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 256
+                    },
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "minLength": 1
+                    },
+                    "password": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "client": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/ClientEnum"
+                            }
+                        ],
+                        "default": "web"
+                    },
+                    "device": {
+                        "type": "string",
+                        "maxLength": 4096
+                    }
+                },
+                "required": [
+                    "email",
+                    "key",
+                    "password"
                 ]
             },
             "Draft": {
@@ -14604,6 +16414,9 @@
                         "type": "string",
                         "format": "date-time",
                         "nullable": true
+                    },
+                    "minutesSpent": {
+                        "type": "integer"
                     }
                 },
                 "required": [
@@ -14615,6 +16428,7 @@
                     "lastActivityAt",
                     "memberId",
                     "memberName",
+                    "minutesSpent",
                     "progressPct"
                 ]
             },
@@ -14817,6 +16631,53 @@
                     "expiresIn",
                     "path",
                     "ticket"
+                ]
+            },
+            "ExpiringCertificate": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string"
+                    },
+                    "enrollmentId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "memberId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "recipient": {
+                        "type": "string"
+                    },
+                    "course": {
+                        "type": "string"
+                    },
+                    "completedOn": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "expiresOn": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "daysLeft": {
+                        "type": "integer"
+                    },
+                    "verifyUrl": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "code",
+                    "completedOn",
+                    "course",
+                    "daysLeft",
+                    "enrollmentId",
+                    "expiresOn",
+                    "memberId",
+                    "recipient",
+                    "verifyUrl"
                 ]
             },
             "FollowModeEnum": {
@@ -15180,6 +17041,14 @@
                     "text"
                 ]
             },
+            "IdentifyByEnum": {
+                "enum": [
+                    "account",
+                    "email"
+                ],
+                "type": "string",
+                "description": "* `account` - Account\n* `email` - Email"
+            },
             "ImmersiveDraft": {
                 "type": "object",
                 "properties": {
@@ -15292,6 +17161,68 @@
                     "ok"
                 ]
             },
+            "InviteLink": {
+                "type": "object",
+                "properties": {
+                    "member": {
+                        "$ref": "#/components/schemas/InviteRow"
+                    },
+                    "inviteLink": {
+                        "type": "string"
+                    },
+                    "signInUrl": {
+                        "type": "string"
+                    },
+                    "email": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "email",
+                    "inviteLink",
+                    "member",
+                    "signInUrl"
+                ]
+            },
+            "InviteList": {
+                "type": "object",
+                "properties": {
+                    "tenantId": {
+                        "type": "string"
+                    },
+                    "isDemo": {
+                        "type": "boolean"
+                    },
+                    "roles": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "emailDelivers": {
+                        "type": "boolean"
+                    },
+                    "lastResetAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    },
+                    "invites": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/InviteRow"
+                        }
+                    }
+                },
+                "required": [
+                    "emailDelivers",
+                    "invites",
+                    "isDemo",
+                    "lastResetAt",
+                    "roles",
+                    "tenantId"
+                ]
+            },
             "InviteRequest": {
                 "type": "object",
                 "properties": {
@@ -15326,6 +17257,102 @@
                 "required": [
                     "inviteLink",
                     "member"
+                ]
+            },
+            "InviteRow": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "readOnly": true
+                    },
+                    "uid": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "tenantId": {
+                        "type": "string",
+                        "readOnly": true,
+                        "nullable": true
+                    },
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "readOnly": true
+                    },
+                    "username": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "hasPin": {
+                        "type": "boolean",
+                        "readOnly": true
+                    },
+                    "pinLocked": {
+                        "type": "boolean",
+                        "readOnly": true
+                    },
+                    "displayName": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "avatar": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "role": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/RoleEnum"
+                            }
+                        ],
+                        "readOnly": true
+                    },
+                    "status": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/MemberStatusEnum"
+                            }
+                        ],
+                        "readOnly": true
+                    },
+                    "demoTester": {
+                        "type": "boolean",
+                        "readOnly": true
+                    },
+                    "accessExpiresAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "readOnly": true,
+                        "nullable": true
+                    },
+                    "signInUrl": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "invitedAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "readOnly": true
+                    }
+                },
+                "required": [
+                    "accessExpiresAt",
+                    "avatar",
+                    "demoTester",
+                    "displayName",
+                    "email",
+                    "hasPin",
+                    "id",
+                    "invitedAt",
+                    "pinLocked",
+                    "role",
+                    "signInUrl",
+                    "status",
+                    "tenantId",
+                    "uid",
+                    "username"
                 ]
             },
             "Issue": {
@@ -15497,9 +17524,25 @@
                     "url"
                 ]
             },
+            "LeadKindEnum": {
+                "enum": [
+                    "demo",
+                    "support"
+                ],
+                "type": "string",
+                "description": "* `demo` - Demo\n* `support` - Support"
+            },
             "LeadRequest": {
                 "type": "object",
                 "properties": {
+                    "kind": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/LeadKindEnum"
+                            }
+                        ],
+                        "default": "demo"
+                    },
                     "name": {
                         "type": "string",
                         "minLength": 1,
@@ -15512,7 +17555,7 @@
                     },
                     "company": {
                         "type": "string",
-                        "minLength": 1,
+                        "default": "",
                         "maxLength": 200
                     },
                     "phone": {
@@ -15551,7 +17594,6 @@
                     }
                 },
                 "required": [
-                    "company",
                     "email",
                     "name"
                 ]
@@ -16027,6 +18069,144 @@
                     }
                 }
             },
+            "LrsCheck": {
+                "type": "object",
+                "properties": {
+                    "ok": {
+                        "type": "boolean",
+                        "nullable": true
+                    },
+                    "message": {
+                        "type": "string"
+                    },
+                    "checkedAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    }
+                },
+                "required": [
+                    "checkedAt",
+                    "message",
+                    "ok"
+                ]
+            },
+            "LrsDelivery": {
+                "type": "object",
+                "properties": {
+                    "pending": {
+                        "type": "integer"
+                    },
+                    "failing": {
+                        "type": "integer"
+                    },
+                    "delivered": {
+                        "type": "integer"
+                    },
+                    "lastDeliveredAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    },
+                    "oldestPendingAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    },
+                    "lastError": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "delivered",
+                    "failing",
+                    "lastDeliveredAt",
+                    "lastError",
+                    "oldestPendingAt",
+                    "pending"
+                ]
+            },
+            "LrsInputRequest": {
+                "type": "object",
+                "properties": {
+                    "endpoint": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 500
+                    },
+                    "key": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 300
+                    },
+                    "secret": {
+                        "type": "string",
+                        "maxLength": 1000
+                    },
+                    "enabled": {
+                        "type": "boolean",
+                        "default": true
+                    },
+                    "identifyBy": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/IdentifyByEnum"
+                            }
+                        ],
+                        "default": "account"
+                    }
+                },
+                "required": [
+                    "endpoint",
+                    "key"
+                ]
+            },
+            "LrsSettings": {
+                "type": "object",
+                "properties": {
+                    "connected": {
+                        "type": "boolean"
+                    },
+                    "endpoint": {
+                        "type": "string"
+                    },
+                    "key": {
+                        "type": "string"
+                    },
+                    "hasSecret": {
+                        "type": "boolean"
+                    },
+                    "enabled": {
+                        "type": "boolean"
+                    },
+                    "identifyBy": {
+                        "$ref": "#/components/schemas/IdentifyByEnum"
+                    },
+                    "lastCheck": {
+                        "$ref": "#/components/schemas/LrsCheck"
+                    },
+                    "delivery": {
+                        "$ref": "#/components/schemas/LrsDelivery"
+                    },
+                    "events": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "required": [
+                    "connected",
+                    "delivery",
+                    "enabled",
+                    "endpoint",
+                    "events",
+                    "hasSecret",
+                    "identifyBy",
+                    "key",
+                    "lastCheck"
+                ]
+            },
             "MatchingColumns": {
                 "type": "object",
                 "properties": {
@@ -16273,10 +18453,22 @@
                             }
                         ],
                         "readOnly": true
+                    },
+                    "demoTester": {
+                        "type": "boolean",
+                        "readOnly": true
+                    },
+                    "accessExpiresAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "readOnly": true,
+                        "nullable": true
                     }
                 },
                 "required": [
+                    "accessExpiresAt",
                     "avatar",
+                    "demoTester",
                     "displayName",
                     "email",
                     "hasPin",
@@ -16424,6 +18616,10 @@
                             }
                         ],
                         "default": "web"
+                    },
+                    "device": {
+                        "type": "string",
+                        "maxLength": 4096
                     }
                 },
                 "required": [
@@ -16846,6 +19042,97 @@
                     "startsOn"
                 ]
             },
+            "OfflineAsset": {
+                "type": "object",
+                "properties": {
+                    "ref": {
+                        "type": "string"
+                    },
+                    "size": {
+                        "type": "integer"
+                    },
+                    "contentType": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "contentType",
+                    "ref",
+                    "size"
+                ]
+            },
+            "OfflineAvailabilityEnum": {
+                "enum": [
+                    "full",
+                    "partial",
+                    "none"
+                ],
+                "type": "string",
+                "description": "* `full` - full\n* `partial` - partial\n* `none` - none"
+            },
+            "OfflineLesson": {
+                "type": "object",
+                "properties": {
+                    "lessonId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "contentType": {
+                        "type": "string"
+                    },
+                    "availability": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/OfflineAvailabilityEnum"
+                            }
+                        ],
+                        "description": "full: plays with no connection. partial: plays, but some slides stream a video or hold a game. none: needs a connection to open.\n\n* `full` - full\n* `partial` - partial\n* `none` - none"
+                    },
+                    "reasons": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/OfflineReasonEnum"
+                        },
+                        "description": "What needs a connection: vimeo, youtube, link (another site), package (SCORM), simulation, quiz, game, not_published."
+                    },
+                    "answersNeedConnection": {
+                        "type": "boolean",
+                        "description": "Knowledge check, slide questions or games: answered online (server-graded)."
+                    },
+                    "assetRefs": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "required": [
+                    "answersNeedConnection",
+                    "assetRefs",
+                    "availability",
+                    "contentType",
+                    "lessonId",
+                    "reasons",
+                    "title"
+                ]
+            },
+            "OfflineReasonEnum": {
+                "enum": [
+                    "vimeo",
+                    "youtube",
+                    "link",
+                    "package",
+                    "simulation",
+                    "quiz",
+                    "game",
+                    "not_published"
+                ],
+                "type": "string",
+                "description": "* `vimeo` - vimeo\n* `youtube` - youtube\n* `link` - link\n* `package` - package\n* `simulation` - simulation\n* `quiz` - quiz\n* `game` - game\n* `not_published` - not_published"
+            },
             "OfflineSyncResult": {
                 "type": "object",
                 "properties": {
@@ -16966,6 +19253,40 @@
                     "label"
                 ]
             },
+            "OtisAskRequest": {
+                "type": "object",
+                "properties": {
+                    "messages": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/TurnRequest"
+                        }
+                    },
+                    "voice": {
+                        "type": "boolean",
+                        "default": false,
+                        "description": "Also return the reply as speech."
+                    }
+                },
+                "required": [
+                    "messages"
+                ]
+            },
+            "OtisReply": {
+                "type": "object",
+                "properties": {
+                    "reply": {
+                        "type": "string"
+                    },
+                    "audio": {
+                        "type": "string",
+                        "description": "The reply in Otis's voice, as a data:audio/mpeg URL."
+                    }
+                },
+                "required": [
+                    "reply"
+                ]
+            },
             "PackImportRequest": {
                 "type": "object",
                 "properties": {
@@ -17072,6 +19393,140 @@
                     "title"
                 ]
             },
+            "Passkey": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "synced": {
+                        "type": "boolean"
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "lastUsedAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    }
+                },
+                "required": [
+                    "createdAt",
+                    "id",
+                    "lastUsedAt",
+                    "name",
+                    "synced"
+                ]
+            },
+            "PasskeyList": {
+                "type": "object",
+                "properties": {
+                    "passkeys": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Passkey"
+                        }
+                    },
+                    "canAdd": {
+                        "type": "boolean"
+                    },
+                    "reason": {
+                        "type": "string"
+                    },
+                    "needsPassword": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "canAdd",
+                    "needsPassword",
+                    "passkeys",
+                    "reason"
+                ]
+            },
+            "PasskeyOptionsResponse": {
+                "type": "object",
+                "properties": {
+                    "challengeId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "publicKey": {}
+                },
+                "required": [
+                    "challengeId",
+                    "publicKey"
+                ]
+            },
+            "PasskeyRegisterOptionsRequest": {
+                "type": "object",
+                "properties": {
+                    "password": {
+                        "type": "string"
+                    }
+                }
+            },
+            "PasskeyRegisterRequest": {
+                "type": "object",
+                "properties": {
+                    "challengeId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "credential": {},
+                    "name": {
+                        "type": "string",
+                        "maxLength": 60
+                    }
+                },
+                "required": [
+                    "challengeId",
+                    "credential"
+                ]
+            },
+            "PasskeySignInOptionsRequest": {
+                "type": "object",
+                "properties": {
+                    "tenant": {
+                        "type": "string"
+                    }
+                }
+            },
+            "PasskeySignInRequest": {
+                "type": "object",
+                "properties": {
+                    "challengeId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "credential": {},
+                    "tenant": {
+                        "type": "string"
+                    },
+                    "client": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/ClientEnum"
+                            }
+                        ],
+                        "default": "web"
+                    },
+                    "device": {
+                        "type": "string",
+                        "maxLength": 4096
+                    }
+                },
+                "required": [
+                    "challengeId",
+                    "credential"
+                ]
+            },
             "PasswordChangeRequest": {
                 "type": "object",
                 "properties": {
@@ -17082,6 +19537,14 @@
                     "password": {
                         "type": "string",
                         "minLength": 1
+                    },
+                    "client": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/ClientEnum"
+                            }
+                        ],
+                        "default": "web"
                     }
                 },
                 "required": [
@@ -17200,6 +19663,12 @@
                     },
                     "availableOffline": {
                         "type": "boolean"
+                    },
+                    "validForMonths": {
+                        "type": "integer",
+                        "maximum": 120,
+                        "minimum": 1,
+                        "nullable": true
                     }
                 }
             },
@@ -17412,6 +19881,16 @@
                     },
                     "status": {
                         "$ref": "#/components/schemas/OfferingStatusEnum"
+                    }
+                }
+            },
+            "PatchedPasskeyRenameRequest": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 60
                     }
                 }
             },
@@ -17853,21 +20332,23 @@
                 "type": "string",
                 "description": "* `crew-lead` - crew-lead\n* `welder` - welder\n* `lineman` - lineman\n* `forklift-operator` - forklift-operator\n* `safety-lead` - safety-lead\n* `mechanic` - mechanic\n* `electrician` - electrician\n* `hazmat-tech` - hazmat-tech\n* `miner` - miner\n* `ironworker` - ironworker\n* `gear-works` - gear-works\n* `hazard-sign` - hazard-sign\n* `forklift` - forklift\n* `crane-hook` - crane-hook\n* `hard-hat` - hard-hat\n* `wrench-shield` - wrench-shield\n* `high-voltage` - high-voltage\n* `fire-extinguisher` - fire-extinguisher"
             },
+            "PriorityEnum": {
+                "enum": [
+                    "normal",
+                    "high"
+                ],
+                "type": "string",
+                "description": "* `normal` - Normal\n* `high` - It stops my work"
+            },
             "ProfileRequest": {
                 "type": "object",
                 "properties": {
-                    "handle": {
-                        "type": "string",
-                        "minLength": 1,
-                        "maxLength": 16
-                    },
                     "confirmAdult": {
                         "type": "boolean"
                     }
                 },
                 "required": [
-                    "confirmAdult",
-                    "handle"
+                    "confirmAdult"
                 ]
             },
             "ProgramAdmin": {
@@ -18737,6 +21218,63 @@
                 "type": "string",
                 "description": "* `confirmed` - Confirmed\n* `cancelled` - Cancelled"
             },
+            "ReplyRequest": {
+                "type": "object",
+                "properties": {
+                    "body": {
+                        "type": "string",
+                        "default": "",
+                        "maxLength": 5000
+                    },
+                    "status": {
+                        "$ref": "#/components/schemas/ReplyStatusEnum"
+                    }
+                }
+            },
+            "ReplyStatusEnum": {
+                "enum": [
+                    "open",
+                    "in_progress",
+                    "waiting",
+                    "resolved",
+                    "closed"
+                ],
+                "type": "string",
+                "description": "* `open` - Open\n* `in_progress` - Working on it\n* `waiting` - Waiting on you\n* `resolved` - Resolved\n* `closed` - Closed"
+            },
+            "ReportRequest": {
+                "type": "object",
+                "properties": {
+                    "app": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 20
+                    },
+                    "errorType": {
+                        "type": "string",
+                        "maxLength": 120
+                    },
+                    "message": {
+                        "type": "string",
+                        "maxLength": 2000
+                    },
+                    "stack": {
+                        "type": "string",
+                        "maxLength": 20000
+                    },
+                    "path": {
+                        "type": "string",
+                        "maxLength": 2000
+                    },
+                    "release": {
+                        "type": "string",
+                        "maxLength": 60
+                    }
+                },
+                "required": [
+                    "app"
+                ]
+            },
             "Requirement": {
                 "type": "object",
                 "properties": {
@@ -19061,10 +21599,14 @@
                     "streak_days",
                     "level",
                     "xp_total",
+                    "arcade_games",
+                    "arcade_clean",
+                    "arcade_best_score",
+                    "arcade_dailies",
                     "manual"
                 ],
                 "type": "string",
-                "description": "* `lessons_completed` - Lessons completed\n* `course_completed` - Courses completed\n* `quizzes_passed` - Graded quizzes passed\n* `streak_days` - Pulse streak (days)\n* `level` - Level reached\n* `xp_total` - Total XP\n* `manual` - Instructor sign-off"
+                "description": "* `lessons_completed` - Lessons completed\n* `course_completed` - Courses completed\n* `quizzes_passed` - Graded quizzes passed\n* `streak_days` - Pulse streak (days)\n* `level` - Level reached\n* `xp_total` - Total XP\n* `arcade_games` - Arcade cabinets played (ranked)\n* `arcade_clean` - Arcade clean runs (different cabinets)\n* `arcade_best_score` - Arcade best score\n* `arcade_dailies` - Arcade daily challenges played\n* `manual` - Instructor sign-off"
             },
             "RuntimeRequest": {
                 "type": "object",
@@ -19193,6 +21735,31 @@
                 },
                 "required": [
                     "accept"
+                ]
+            },
+            "SeatTimeRequest": {
+                "type": "object",
+                "description": "A player heartbeat: seconds the lesson was open and in view since the last one.",
+                "properties": {
+                    "seconds": {
+                        "type": "integer",
+                        "maximum": 600,
+                        "minimum": 1
+                    }
+                },
+                "required": [
+                    "seconds"
+                ]
+            },
+            "SeatTimeResult": {
+                "type": "object",
+                "properties": {
+                    "secondsSpent": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "secondsSpent"
                 ]
             },
             "Section": {
@@ -19396,6 +21963,19 @@
                 "type": "string",
                 "description": "* `live` - live\n* `ended` - ended"
             },
+            "SessionsRevokeRequest": {
+                "type": "object",
+                "properties": {
+                    "client": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/ClientEnum"
+                            }
+                        ],
+                        "default": "web"
+                    }
+                }
+            },
             "SettingsRequest": {
                 "type": "object",
                 "properties": {
@@ -19486,6 +22066,48 @@
                     "credential",
                     "jwt",
                     "verifyUrl"
+                ]
+            },
+            "SiteProfileSlot": {
+                "type": "object",
+                "properties": {
+                    "key": {
+                        "type": "string"
+                    },
+                    "label": {
+                        "type": "string"
+                    },
+                    "default": {
+                        "type": "string"
+                    },
+                    "hint": {
+                        "type": "string"
+                    },
+                    "value": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "default",
+                    "hint",
+                    "key",
+                    "label",
+                    "value"
+                ]
+            },
+            "SiteProfileUpdateRequest": {
+                "type": "object",
+                "properties": {
+                    "values": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "string",
+                            "maxLength": 400
+                        }
+                    }
+                },
+                "required": [
+                    "values"
                 ]
             },
             "SkillDefinition": {
@@ -19813,6 +22435,49 @@
                     "visibleSlides",
                     "words"
                 ]
+            },
+            "SuperInviteRequest": {
+                "type": "object",
+                "properties": {
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "minLength": 1
+                    },
+                    "displayName": {
+                        "type": "string",
+                        "maxLength": 200
+                    },
+                    "role": {
+                        "$ref": "#/components/schemas/SuperInviteRoleEnum"
+                    },
+                    "sendEmail": {
+                        "type": "boolean",
+                        "default": true
+                    },
+                    "accessDays": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/AccessDaysEnum"
+                            }
+                        ],
+                        "default": 14
+                    }
+                },
+                "required": [
+                    "email",
+                    "role"
+                ]
+            },
+            "SuperInviteRoleEnum": {
+                "enum": [
+                    "tenant_admin",
+                    "instructor",
+                    "learner",
+                    "demo_tester"
+                ],
+                "type": "string",
+                "description": "* `tenant_admin` - tenant_admin\n* `instructor` - instructor\n* `learner` - learner\n* `demo_tester` - demo_tester"
             },
             "SyncBatchRequest": {
                 "type": "object",
@@ -20307,6 +22972,31 @@
                 ],
                 "type": "string",
                 "description": "* `counterbalance_sit_down` - Counterbalance sit-down\n* `stand_up_reach` - Stand-up reach\n* `order_picker` - Order picker\n* `powered_pallet_jack` - Pallet jack (powered)\n* `rough_terrain` - Rough terrain\n* `other` - Other"
+            },
+            "TurnRequest": {
+                "type": "object",
+                "properties": {
+                    "role": {
+                        "$ref": "#/components/schemas/TurnRoleEnum"
+                    },
+                    "content": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 600
+                    }
+                },
+                "required": [
+                    "content",
+                    "role"
+                ]
+            },
+            "TurnRoleEnum": {
+                "enum": [
+                    "user",
+                    "assistant"
+                ],
+                "type": "string",
+                "description": "* `user` - user\n* `assistant` - assistant"
             },
             "VerifyRequestRequest": {
                 "type": "object",

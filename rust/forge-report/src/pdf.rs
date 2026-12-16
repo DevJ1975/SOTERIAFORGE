@@ -66,6 +66,18 @@ impl Pen {
         self.c.fill_nonzero();
     }
 
+    /// Fill many rectangles in one colour as a single path (QR code modules).
+    pub fn fill_rects(&mut self, rects: &[(f32, f32, f32, f32)], color: Rgb) {
+        if rects.is_empty() {
+            return;
+        }
+        self.c.set_fill_rgb(color.0, color.1, color.2);
+        for &(x, y, w, h) in rects {
+            self.c.rect(x, y, w, h);
+        }
+        self.c.fill_nonzero();
+    }
+
     pub fn stroke_rect(&mut self, x: f32, y: f32, w: f32, h: f32, width: f32, color: Rgb) {
         self.c.set_line_width(width);
         self.c.set_stroke_rgb(color.0, color.1, color.2);

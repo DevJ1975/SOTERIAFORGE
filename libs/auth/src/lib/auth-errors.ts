@@ -25,6 +25,16 @@ export function authErrorMessageKey(err: unknown): string {
       return 'auth.mfa.invalidCode';
     case 'auth/invalid-email-code':
       return 'auth.emailCode.invalidCode';
+    case 'auth/passkey-cancelled':
+      return 'auth.passkeys.cancelled';
+    case 'auth/passkey-unsupported':
+      return 'auth.passkeys.unsupported';
+    case 'auth/passkey-exists':
+      return 'auth.passkeys.exists';
+    case 'auth/passkey-failed':
+      return 'auth.passkeys.failed';
+    case 'auth/passkey-other-org':
+      return 'auth.passkeys.otherOrg';
     case 'auth/invalid-action-code':
       return 'auth.errors.invalidLink';
     default:

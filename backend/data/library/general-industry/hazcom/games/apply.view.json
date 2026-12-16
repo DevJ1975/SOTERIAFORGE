@@ -1,0 +1,62 @@
+{
+  "id": "hazcom.apply",
+  "lang": "en",
+  "title": "Lesson 6: two calls on the floor",
+  "kind": "scenario_cards",
+  "config": {
+    "kind": "scenario_cards",
+    "title": "Two calls on the floor. What do you do?",
+    "passMark": 100,
+    "scenarios": [
+      {
+        "id": "mix",
+        "prompt": "A drain won't come clean. A coworker says, 'Pour the acid descaler in with the bleach. Double strength.'",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Do it. Stronger is better.",
+            "isCorrect": false,
+            "feedback": "Mixing acids with bleach releases toxic chlorine gas. Never mix chemicals unless the label or procedure says to."
+          },
+          {
+            "id": "b",
+            "text": "Don't mix them. Check the SDS, use one product as directed, and ask your lead if it still won't clean.",
+            "isCorrect": true,
+            "feedback": "Right. Section 10 lists what it reacts with, and Section 7 lists what it can't be stored with. When in doubt, ask before you pour."
+          },
+          {
+            "id": "c",
+            "text": "Mix them, but open a door first.",
+            "isCorrect": false,
+            "feedback": "Ventilation doesn't make a toxic gas safe. Don't mix them."
+          }
+        ]
+      },
+      {
+        "id": "bottle",
+        "prompt": "You find a spray bottle of clear liquid with no label on your line at the start of shift.",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Smell it to figure out what it is.",
+            "isCorrect": false,
+            "feedback": "Never smell an unknown chemical. You could be breathing something toxic."
+          },
+          {
+            "id": "b",
+            "text": "Use it. It's probably water.",
+            "isCorrect": false,
+            "feedback": "Probably isn't good enough. Unlabeled means unknown."
+          },
+          {
+            "id": "c",
+            "text": "Don't use it. Set it aside and tell your supervisor.",
+            "isCorrect": true,
+            "feedback": "Right. Every container needs a label. Your supervisor can identify it or have it disposed of properly."
+          }
+        ]
+      }
+    ]
+  },
+  "pictures": {}
+}

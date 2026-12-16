@@ -23,8 +23,9 @@ from apps.accounts.services import invite_link
 from apps.audit.models import record
 from apps.gamification.badges import ensure_default_badges
 
+from . import site_profile
 from .library import LIBRARY_TENANT_ID, PUBLIC_TENANT_ID
-from .models import Tenant, tenant_slug
+from .models import DEMO_PLAN, Tenant, tenant_slug
 from .modules import MODULE_KEYS, MODULES, default_modules, normalize
 
 log = logging.getLogger(__name__)
@@ -146,6 +147,58 @@ class TenantBrandingUpdateView(APIView):
         return Response(TenantSerializer(tenant).data)
 
 
+class SiteProfileSlotSerializer(serializers.Serializer):
+    key = serializers.CharField()
+    label = serializers.CharField()
+    default = serializers.CharField()
+    hint = serializers.CharField()
+    value = serializers.CharField(allow_blank=True)
+
+
+class SiteProfileUpdateSerializer(serializers.Serializer):
+    values = serializers.DictField(child=serializers.CharField(allow_blank=True, max_length=400))
+
+
+class TenantSiteProfileView(APIView):
+    """A tenant's site profile: the plant facts courses fill in (`{{site.<slot>}}`).
+
+    Read by the tenant's staff (admins and instructors), written by its admins; a
+    superadmin can do both for any tenant.
+    """
+
+    permission_classes = [IsActiveMember]
+
+    def _check(self, request, tenant_id, roles):
+        user = request.user
+        if not user.is_superadmin and not (user.role in roles and user.tenant_id == tenant_id):
+            raise PermissionDenied("Only this tenant's admins can change its site profile.")
+
+    @extend_schema(responses=SiteProfileSlotSerializer(many=True))
+    def get(self, request, tenant_id):
+        self._check(request, tenant_id, (Role.TENANT_ADMIN, Role.INSTRUCTOR))
+        tenant = get_object_or_404(Tenant, pk=tenant_id)
+        return Response(site_profile.describe(tenant.site_profile))
+
+    @extend_schema(
+        request=SiteProfileUpdateSerializer, responses=SiteProfileSlotSerializer(many=True)
+    )
+    def put(self, request, tenant_id):
+        self._check(request, tenant_id, (Role.TENANT_ADMIN,))
+        body = SiteProfileUpdateSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        if found := site_profile.problems(body.validated_data["values"]):
+            raise ValidationError({"values": found})
+        values = site_profile.clean(body.validated_data["values"])
+        with transaction.atomic():
+            tenant = get_object_or_404(Tenant.objects.select_for_update(), pk=tenant_id)
+            tenant.site_profile = values
+            tenant.save(update_fields=["site_profile", "updated_at"])
+            record(
+                action="tenant.site_profile.set", actor=request.user, tenant=tenant, target=tenant
+            )
+        return Response(site_profile.describe(tenant.site_profile))
+
+
 class SuperadminView(APIView):
     permission_classes = [IsActiveMember]
 
@@ -188,6 +241,11 @@ class ProvisionSerializer(serializers.Serializer):
     adminName = serializers.CharField(max_length=200, required=False, allow_blank=True)
     # Switched-on modules; every module when left out. Courses are always on.
     modules = _modules_field(required=False)
+
+    def validate_plan(self, value):
+        if value == DEMO_PLAN:
+            raise ValidationError("Demo tenants are made with manage.py seed_showcase.")
+        return value
 
     def validate_id(self, value):
         if value in RESERVED_TENANT_IDS:
@@ -301,6 +359,11 @@ class TenantDetailView(SuperadminView):
         fields["modules"] = "modules"
         with transaction.atomic():
             tenant = get_object_or_404(Tenant.objects.select_for_update(), pk=tenant_id)
+            if data.get("plan") == DEMO_PLAN and tenant.plan != DEMO_PLAN:
+                # A demo tenant's history can be wiped (Reset demo): never a customer's.
+                raise ValidationError(
+                    {"plan": ["A tenant can't be turned into a demo; seed a new demo tenant."]}
+                )
             changed = {}
             for key, attr in fields.items():
                 if key in data and getattr(tenant, attr) != data[key]:
