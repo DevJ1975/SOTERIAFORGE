@@ -91,7 +91,12 @@ export const RESERVED_SUBDOMAINS = [
   'assets',
   'staging',
   'content',
+  // trainer.<root> is the Forge Engage trainer portal, shared by every company.
+  'trainer',
 ] as const;
+
+/** The host label of the Forge Engage trainer portal (trainer.<root domain>). */
+export const TRAINER_PORTAL_LABEL = 'trainer';
 
 /** xAPI verbs emitted by the platform (ADL + custom). */
 export const XAPI_VERBS = {

@@ -229,14 +229,60 @@ def test_different_members_get_different_identities(classroom, people, provision
     assert teacher["sub"] != learner["sub"]
 
 
-def test_tenant_admin_may_share_their_screen_but_a_learner_may_not(classroom, lakewood, provision):
+def test_instructor_may_share_their_screen_but_admin_and_learner_may_not(
+    classroom, lakewood, provision
+):
+    # Screen sharing comes with hosting, and since 2026-12-16 only instructors (and
+    # superadmins) host. A tenant admin who joins a class joins as a participant.
     make_member(lakewood, "boss", Role.TENANT_ADMIN)
+    teacher = signed_in("teacher").post(f"{BASE}/{classroom.pk}/join").json()
     admin = signed_in("boss").post(f"{BASE}/{classroom.pk}/join").json()
     learner = signed_in("learner").post(f"{BASE}/{classroom.pk}/join").json()
-    assert admin["canScreenShare"] is True
-    assert "screen_share" in decode(admin["token"])["video"]["canPublishSources"]
-    assert learner["canScreenShare"] is False
-    assert "screen_share" not in decode(learner["token"])["video"]["canPublishSources"]
+    assert teacher["canScreenShare"] is True
+    assert "screen_share" in decode(teacher["token"])["video"]["canPublishSources"]
+    for seat in (admin, learner):
+        assert seat["canScreenShare"] is False
+        assert "screen_share" not in decode(seat["token"])["video"]["canPublishSources"]
+
+
+# --- Who may create and run a class (Jay, 2026-12-16) --------------------------------
+def test_tenant_admin_cannot_create_a_classroom(lakewood, people):
+    make_member(lakewood, "boss", Role.TENANT_ADMIN)
+    response = signed_in("boss").post(BASE, {"title": "Mine"}, format="json")
+    assert response.status_code == 403
+    assert not Classroom.objects.exists()
+
+
+def test_tenant_admin_cannot_start_a_session(classroom, lakewood, provision):
+    make_member(lakewood, "boss", Role.TENANT_ADMIN)
+    response = signed_in("boss").post(f"{BASE}/{classroom.pk}/sessions", {}, format="json")
+    assert response.status_code == 403
+
+
+def test_learner_cannot_start_a_session(classroom, provision):
+    response = signed_in("learner").post(f"{BASE}/{classroom.pk}/sessions", {}, format="json")
+    assert response.status_code == 403
+
+
+def test_superadmin_creates_a_classroom_in_the_tenant_they_act_in(lakewood, people):
+    Member.objects.create(tenant=None, email="root@example.com", role=Role.SUPERADMIN)
+    client = client_for(sign_in("root"), tenant="lakewood")
+    response = client.post(BASE, {"title": "Platform demo"}, format="json")
+    assert response.status_code == 201
+    assert Classroom.objects.get(pk=response.json()["id"]).tenant_id == "lakewood"
+
+
+def test_tenant_admin_still_sees_every_room_and_reads_attendance(classroom, lakewood, provision):
+    # Admins answer for training records, so they keep oversight: they list the rooms
+    # (cohort-limited ones too) and read who attended, without hosting.
+    make_member(lakewood, "boss", Role.TENANT_ADMIN)
+    session = signed_in("teacher").post(f"{BASE}/{classroom.pk}/sessions", {}, format="json")
+    assert session.status_code == 201
+    sid = session.json()["id"]
+    boss = signed_in("boss")
+    assert [r["id"] for r in boss.get(BASE).json()] == [str(classroom.pk)]
+    assert boss.get(f"/api/engage/sessions/{sid}/attendance").status_code == 200
+    assert boss.post(f"/api/engage/sessions/{sid}/end").status_code == 403
 
 
 def test_superadmin_acting_in_another_tenant_cannot_join_this_tenants_room(classroom, provision):

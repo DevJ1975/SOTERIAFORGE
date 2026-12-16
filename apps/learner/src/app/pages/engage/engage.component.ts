@@ -10,6 +10,7 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ForgeSession } from '@assurance/auth';
+import { mayRunClasses } from '../../trainer/trainer-portal';
 import { type ApiCohort, GamificationAdminApi } from '@assurance/lms-core';
 import { ClassroomTrackComponent } from './classroom-track.component';
 import { crewFirst, debriefStage, huddleStage, pageCount, pageOf } from './engage-session.model';
@@ -123,7 +124,7 @@ import { SessionZoomComponent } from './session-zoom.component';
           <p>Screen sharing is unavailable in this browser. Use desktop Chrome over HTTPS.</p>
         }
 
-        <div class="room" [class.room--session]="!!live.state() || session.canAuthor()">
+        <div class="room" [class.room--session]="!!live.state() || canHost()">
           <div class="main">
             @if (onZoom()) {
               @for (id of zoomSession(); track id) {
@@ -211,7 +212,7 @@ import { SessionZoomComponent } from './session-zoom.component';
             }
           </div>
 
-          @if (live.state() || session.canAuthor()) {
+          @if (live.state() || canHost()) {
             <aside class="side" aria-label="Live session">
               @if (live.state(); as s) {
                 @if (s.status === 'live') {
@@ -221,7 +222,7 @@ import { SessionZoomComponent } from './session-zoom.component';
                   <assurance-session-crew [crew]="crew" />
                 }
               }
-              @if (session.canAuthor() || live.isHost()) {
+              @if (canHost() || live.isHost()) {
                 @if (live.state()) {
                   <button
                     type="button"
@@ -237,7 +238,7 @@ import { SessionZoomComponent } from './session-zoom.component';
           }
         </div>
       } @else {
-        @if (session.canAuthor()) {
+        @if (canHost()) {
           <form (ngSubmit)="create()" class="create">
             <label for="classroom-title">New classroom title</label>
             <input
@@ -480,6 +481,12 @@ export class EngageComponent implements OnInit {
   protected readonly classroom = inject(EngageService);
   protected readonly live = inject(EngageSessionStore);
   protected readonly session = inject(ForgeSession);
+  /**
+   * Creates classrooms and gets the host panel: instructors and superadmins only, the
+   * same rule the API enforces (ENGAGE_HOSTS). Not `canAuthor`, which also covers
+   * company admins: they can build courses, but a live class is run by a trainer.
+   */
+  protected readonly canHost = computed(() => mayRunClasses(this.session.role()));
   private readonly cohortApi = inject(GamificationAdminApi);
   // A signal, not a plain field: clearing it after an async create must repaint this OnPush view.
   protected readonly title = signal('');

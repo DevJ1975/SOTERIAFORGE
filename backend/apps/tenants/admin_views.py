@@ -226,6 +226,8 @@ RESERVED_TENANT_IDS = frozenset(
         "assets",
         "staging",
         "content",
+        # trainer.<root>: the Forge Engage trainer portal (one host for every company).
+        "trainer",
         LIBRARY_TENANT_ID,
         PUBLIC_TENANT_ID,
     }

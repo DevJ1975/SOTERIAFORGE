@@ -62,7 +62,7 @@ describe('EngageComponent video provider', () => {
         provideHttpClient(),
         provideHttpClientTesting(),
         { provide: ASSURANCE_ENV, useValue: { apiBaseUrl: 'https://api.example.com' } },
-        { provide: ForgeSession, useValue: { canAuthor: signal(false) } },
+        { provide: ForgeSession, useValue: { canAuthor: signal(false), role: signal('learner') } },
         { provide: GamificationAdminApi, useValue: { cohorts: jest.fn() } },
         { provide: CLASSROOM_ROOM_FACTORY, useValue: makeRoom },
         { provide: ZOOM_SDK_LOADER, useValue: loader },

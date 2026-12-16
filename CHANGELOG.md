@@ -29,6 +29,10 @@ written after the fact from the git history.
 
 ### Added
 
+- Forge Engage trainer portal at trainer.soteriaforge.online: trainers pick their company
+  once (Tenant ID or Forge address, with its logo to confirm), sign in, and get live
+  classes only. Learners and company admins who land there are sent to their company's
+  own site. English and Spanish. See docs/forge-engage-trainer-portal.md. (#TBD)
 - Hospitality Safety courses for hotels, casinos, restaurants and venues (draft for review):
   "Front to Back of House" for everyone, short Housekeeping and Laundry and Kitchen and
   Stewarding tracks, and a Nevada add-on, in a new "Hospitality Safety" learner folder with
@@ -150,6 +154,10 @@ written after the fact from the git history.
 
 ### Changed
 
+- Only instructors and superadmins can create a Forge Engage classroom or start and run a
+  live session (Jay, 2026-12-16). Company admins keep seeing every classroom, reading
+  attendance and building hazard boards and game sets, and join classes as participants.
+  "trainer" is now a reserved company id. (#TBD)
 - HazCom (Your Right to Know + California): safety reviewer fixes. Nitrogen lesson now says the
   cylinder label does warn in words ("May displace oxygen..."); the training degreaser is a
   fictional brand with 555 numbers (no real company or emergency line); California says

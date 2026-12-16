@@ -72,3 +72,9 @@ class HasTenantRole(BasePermission):
 
 
 TENANT_STAFF = (Role.TENANT_ADMIN, Role.INSTRUCTOR)
+
+# Who may create and run a Forge Engage live class (superadmins pass HasTenantRole
+# on their own). Jay's rule, 2026-12-16: a class is run by a trainer, so a tenant
+# admin who teaches gets the Instructor role for it. Admins keep read access to
+# attendance and can still author the hazard boards and game sets a class plays.
+ENGAGE_HOSTS = (Role.INSTRUCTOR,)

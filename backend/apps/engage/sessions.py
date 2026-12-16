@@ -12,7 +12,7 @@ from django.db.models import F, Sum
 from django.utils import timezone
 from rest_framework.exceptions import PermissionDenied
 
-from apps.accounts.permissions import TENANT_STAFF
+from apps.accounts.permissions import ENGAGE_HOSTS, TENANT_STAFF
 from apps.gamification.models import Crew, CrewMembership
 
 from . import board, crew_games, events, immersive, media
@@ -20,18 +20,29 @@ from .models import Activity, Attendance, Classroom, HuddleNote, Response, Sessi
 
 
 def is_host(member) -> bool:
-    return member.is_superadmin or member.role in TENANT_STAFF
+    """May create classrooms, start sessions and drive them: instructors and superadmins.
+
+    Tenant admins used to count here too. They no longer do (ENGAGE_HOSTS), so an
+    admin who joins a class joins it as a participant, without host controls.
+    """
+    return member.is_superadmin or member.role in ENGAGE_HOSTS
+
+
+def sees_every_room(member) -> bool:
+    """Hosts, plus tenant admins: an admin answers for the training records, so they
+    may look into (and join) any classroom of their tenant, cohort-limited or not."""
+    return is_host(member) or member.role in TENANT_STAFF
 
 
 def may_join(member, classroom: Classroom) -> bool:
-    if is_host(member) or classroom.cohort_id is None:
+    if sees_every_room(member) or classroom.cohort_id is None:
         return True
     return CrewMembership.objects.filter(cohort_id=classroom.cohort_id, member=member).exists()
 
 
 def visible_classrooms(request):
     rooms = Classroom.objects.filter(tenant=request.tenant).select_related("cohort")
-    if is_host(request.user):
+    if sees_every_room(request.user):
         return rooms
     mine = CrewMembership.objects.filter(member=request.user).values("cohort_id")
     return rooms.filter(cohort__isnull=True) | rooms.filter(cohort_id__in=mine)
