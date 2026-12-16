@@ -37,6 +37,8 @@ written after the fact from the git history.
   fuming leak, someone walking into it, the drain, paper towels, acid "to neutralize it",
   an unlabeled bottle). Hit STOP, make the call, bet hard hats; two calls are
   life-safety. First 3D Shift Call screen. (#141)
+- HazCom: "Supervisor floor check" is now the course's last lesson (type signoff, six-item
+  on-the-job checklist); the supervisor's sign-off completes the course. Needs #144. (#141)
 - Marco's Shift: Coach Ray reads every beat (with a "Hear Coach Ray" replay), and the
   label, eyewash and spill beats end with "Now do it yourself" pointing to the hands-on
   lesson. Story beats can carry `audioUrl` and `practice`. (#141)

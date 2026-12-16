@@ -4939,6 +4939,39 @@
           "minutes": 10,
           "tags": ["HAZCOM"],
           "xp": 50
+        },
+        {
+          "type": "signoff",
+          "title": "Supervisor floor check",
+          "minutes": 15,
+          "tags": ["HAZCOM.9", "29 CFR 1910.1200(h)(3)"],
+          "xp": 50,
+          "keyPoints": [
+            {
+              "title": "Finds the SDS for three chemicals used in this area",
+              "body": "Shows where the sheets are kept and opens each one. Write the three names in the note."
+            },
+            {
+              "title": "Explains one real container label",
+              "body": "The signal word, one pictogram and one precautionary statement, in their own words."
+            },
+            {
+              "title": "Walks to the nearest eyewash and says how to use it",
+              "body": "Push the paddle, hold the eyelids open, flush for at least 15 minutes (or longer if the SDS says so), then get checked."
+            },
+            {
+              "title": "Walks to the spill kit and says when to use it and when to leave",
+              "body": "Only spills they are trained and allowed to clean up here. Anything bigger, unknown, fuming or near a drain: leave, warn others, report."
+            },
+            {
+              "title": "Names one way a release would be noticed in this area",
+              "body": "A smell, a sound, a puddle, a cloud, a symptom."
+            },
+            {
+              "title": "Says who to ask about a chemical",
+              "body": "The program contact or supervisor for this area."
+            }
+          ]
         }
       ]
     }
