@@ -14,6 +14,7 @@ import { OfflineCourses } from './offline-courses.service';
 /** The learner pages the app keeps so a saved course opens with no connection. */
 const KEPT_PAGES = [
   /^\/api\/courses$/,
+  /^\/api\/course-folders$/,
   /^\/api\/enrollments\/me$/,
   /^\/api\/courses\/[0-9a-f-]{36}$/i,
   /^\/api\/courses\/[0-9a-f-]{36}\/offline$/i,

@@ -1,7 +1,7 @@
 import { TestBed, ComponentFixture } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { LearningApi } from '@assurance/lms-core';
-import type { ApiCourse, ApiMyEnrollment } from '@assurance/lms-core';
+import type { ApiCourse, ApiCourseFolder, ApiMyEnrollment } from '@assurance/lms-core';
 import { CoursesComponent } from './courses.component';
 
 const course = (id: string, title: string): ApiCourse => ({
@@ -41,13 +41,19 @@ async function flush(fixture: ComponentFixture<CoursesComponent>): Promise<void>
 }
 
 describe('CoursesComponent', () => {
-  const api = { courses: jest.fn(), myEnrollments: jest.fn(), assetUrl: jest.fn() };
+  const api = {
+    courses: jest.fn(),
+    myEnrollments: jest.fn(),
+    assetUrl: jest.fn(),
+    courseFolders: jest.fn(),
+  };
   let fixture: ComponentFixture<CoursesComponent>;
 
   beforeEach(async () => {
     jest.clearAllMocks();
     api.courses.mockResolvedValue([course('c1', 'Intro to Testing')]);
     api.myEnrollments.mockResolvedValue([]);
+    api.courseFolders.mockResolvedValue([]);
     await TestBed.configureTestingModule({
       imports: [CoursesComponent],
       providers: [provideRouter([]), { provide: LearningApi, useValue: api }],
@@ -132,5 +138,61 @@ describe('CoursesComponent', () => {
     (el.querySelector('[role="alert"] button') as HTMLButtonElement).click();
     await flush(fixture);
     expect(text()).toContain('Intro to Testing');
+  });
+
+  describe('course folders', () => {
+    const folder = (over: Partial<ApiCourseFolder> = {}): ApiCourseFolder => ({
+      id: '00000000-0000-0000-0000-0000000000f1',
+      slug: 'forge-manufacturing',
+      title: 'Forge Manufacturing',
+      summary: 'Fourteen short lessons.',
+      intro: '',
+      trailerRef: '',
+      trailerKind: '',
+      posterRef: '',
+      courses: [
+        { courseId: 'm1', note: 'Start here', minutes: 30 },
+        { courseId: 'm2', note: '', minutes: 40 },
+      ],
+      ...over,
+    });
+
+    beforeEach(() => {
+      api.courses.mockResolvedValue([
+        course('m2', 'Forge Manufacturing · Lesson 2: Falls'),
+        course('m1', 'Forge Manufacturing · Lesson 1: OSHA'),
+        course('c9', 'AI Cyber Defender'),
+      ]);
+      api.courseFolders.mockResolvedValue([folder()]);
+    });
+
+    it('shows one card per folder and lists the other courses after it', async () => {
+      await flush(fixture);
+      const el = fixture.nativeElement as HTMLElement;
+      expect(text()).toContain('Training programs');
+      expect(text()).toContain('2 courses');
+      expect(text()).toContain('about 1 h 10 min');
+      expect(text()).toContain('More courses');
+      // The lessons in the folder no longer get their own cards.
+      expect(text()).not.toContain('Lesson 2: Falls');
+      const links = [...el.querySelectorAll('a')].map((a) => a.getAttribute('href'));
+      expect(links).toEqual(['/courses/folders/forge-manufacturing', '/courses/c9']);
+    });
+
+    it('shows progress and Continue once the learner has started', async () => {
+      api.myEnrollments.mockResolvedValue([
+        enrollment('m1', { completedAt: '2026-02-01T00:00:00Z', progressPct: 100 }),
+      ]);
+      await flush(fixture);
+      expect(text()).toContain('1 of 2 done');
+      expect(text()).toContain('Continue');
+    });
+
+    it('falls back to a flat list when folders cannot load', async () => {
+      api.courseFolders.mockRejectedValue(new Error('404'));
+      await flush(fixture);
+      expect(text()).not.toContain('Training programs');
+      expect(text()).toContain('Lesson 2: Falls');
+    });
   });
 });

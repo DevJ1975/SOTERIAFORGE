@@ -583,3 +583,18 @@ class Command(BaseCommand):
             self.stdout.write(
                 self.style.WARNING(f"Missing from {media}: " + ", ".join(sorted(missing)))
             )
+        refile(self, tenant_obj)
+
+
+def refile(command, tenant) -> None:
+    """Run the folder filing after a course loader, so a new course lands in its folder.
+
+    A problem with the folders (say the folders file is missing) is reported, not
+    raised: the course itself loaded fine and shouldn't look like it failed.
+    """
+    from .seed_course_folders import file_courses
+
+    try:
+        file_courses(tenant, command.stdout)
+    except CommandError as err:
+        command.stdout.write(command.style.WARNING(f"Course folders not updated: {err}"))
