@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
+  ElementRef,
   OnInit,
   computed,
   inject,
@@ -20,6 +21,7 @@ import {
   type SortBucketsConfig,
   validateCardGameConfig,
 } from './card-game.model';
+import { FxBurstService } from './fx/fx-burst.service';
 
 interface MatchCell {
   /** `${pairId}:q` or `${pairId}:a` — stable, unique. */
@@ -100,6 +102,8 @@ interface MatchCell {
                     class="acg__card"
                     [class.acg__card--matched]="isMatched(cell)"
                     [class.acg__card--selected]="isSelected(cell)"
+                    [class.acg__card--miss]="missed().includes(cell.id)"
+                    [attr.data-cell]="cell.id"
                     [attr.aria-pressed]="isSelected(cell)"
                     [attr.aria-label]="isMatched(cell) ? cell.label + ' (matched)' : cell.label"
                     [disabled]="isMatched(cell) || done() || timeUp()"
@@ -211,9 +215,17 @@ interface MatchCell {
         width: 100%;
         min-height: 5rem;
         padding: 0.75rem;
-        border: 1px solid var(--assurance-border, #d1d5db);
-        border-radius: var(--assurance-radius, 0.5rem);
-        background: #fff;
+        border: 1px solid rgb(27 30 35 / 0.12);
+        border-radius: 12px;
+        background: linear-gradient(180deg, #ffffff 0%, #faf7f1 100%);
+        box-shadow:
+          0 1px 0 rgb(255 255 255 / 0.9) inset,
+          0 2px 4px rgb(27 30 35 / 0.08),
+          0 6px 14px rgb(27 30 35 / 0.05);
+        transition:
+          transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+          box-shadow 180ms ease,
+          border-color 180ms ease;
         cursor: pointer;
         display: flex;
         flex-direction: column;
@@ -222,11 +234,60 @@ interface MatchCell {
         font: inherit;
       }
       .acg__card--selected {
-        outline: 3px solid var(--assurance-primary, #0b5fff);
+        outline: 3px solid var(--sf-amber, #f5b82e);
+        outline-offset: 1px;
+        transform: translateY(-3px) scale(1.03);
+        box-shadow:
+          0 0 0 6px rgb(245 184 46 / 0.2),
+          0 12px 24px rgb(27 30 35 / 0.14);
       }
       .acg__card--matched {
-        background: #ecfdf5;
-        border-color: #10b981;
+        color: var(--sf-ink, #1b1e23);
+        opacity: 1;
+        cursor: default;
+        background: linear-gradient(180deg, #f0fbf6, #e1f5eb);
+        border-color: #1e9e6a;
+        animation: acg-match 520ms cubic-bezier(0.2, 1.4, 0.4, 1);
+      }
+      .acg__card--miss {
+        animation: acg-miss 420ms ease;
+        border-color: #dc2626;
+      }
+      @keyframes acg-match {
+        0% {
+          transform: scale(1);
+        }
+        40% {
+          transform: scale(1.08) rotate(-1deg);
+          box-shadow: 0 0 0 8px rgb(30 158 106 / 0.2);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+      @keyframes acg-miss {
+        20% {
+          transform: translateX(-6px);
+        }
+        40% {
+          transform: translateX(6px);
+        }
+        60% {
+          transform: translateX(-3px);
+        }
+        80% {
+          transform: translateX(2px);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .acg__card,
+        .acg__card--selected,
+        .acg__card--matched,
+        .acg__card--miss {
+          animation: none;
+          transition: none;
+          transform: none;
+        }
       }
       /* A picture face (a pictogram): shown whole, above its label. */
       .acg__face-img {
@@ -328,6 +389,12 @@ export class AccessibleCardGameComponent implements OnInit {
 
   private readonly sfx = inject(SfxService);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly fx = inject(FxBurstService);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  /** Matches in a row, so each one chimes a step higher. */
+  private streak = 0;
+  /** The two cells of a wrong pair, shaking for a moment. */
+  protected readonly missed = signal<string[]>([]);
 
   protected readonly configError = signal<string | null>(null);
   protected readonly announce = signal('');
@@ -512,7 +579,12 @@ export class AccessibleCardGameComponent implements OnInit {
       this.matched.set(next);
       this.announce.set(`Matched ${firstCell.label} with ${cell.label}.`);
       const totalPairs = this.match().pairs.length;
-      if (next.size < totalPairs) this.sfx.play('match');
+      this.streak++;
+      // Each match in a row chimes a whole tone higher (capped at an octave).
+      const rate = Math.pow(2, Math.min(this.streak - 1, 6) / 6);
+      if (next.size < totalPairs) this.sfx.play('match', { rate });
+      this.fx.burstFrom(this.cellEl(firstCell.id), 'correct');
+      this.fx.burstFrom(this.cellEl(cell.id), 'correct');
       if (next.size === totalPairs) {
         this.stopClock();
         const score = Math.min(100, Math.round((totalPairs / this.attempts()) * 100));
@@ -530,9 +602,22 @@ export class AccessibleCardGameComponent implements OnInit {
         );
       }
     } else {
+      this.streak = 0;
       this.sfx.play('incorrect');
+      this.missed.set([firstCell.id, cell.id]);
+      setTimeout(() => this.missed.set([]), 450);
       this.announce.set(`${firstCell.label} and ${cell.label} do not match. Try again.`);
     }
+  }
+
+  private cellEl(id: string): Element | null {
+    // Cell ids are config ids plus ':q'/':a'; compare attributes rather than build a
+    // selector, so no id can break the query.
+    return (
+      Array.from(this.host.nativeElement.querySelectorAll('[data-cell]')).find(
+        (el) => el.getAttribute('data-cell') === id,
+      ) ?? null
+    );
   }
 
   // ---- sort_buckets -------------------------------------------------------
@@ -603,6 +688,7 @@ export class AccessibleCardGameComponent implements OnInit {
     this.doneMessage.set(message);
     this.announce.set(message);
     this.sfx.play('lesson-complete');
+    if ((result.score ?? 0) >= 80) this.fx.burstFrom(this.host.nativeElement, 'confetti');
     this.completed.emit(result);
   }
 }
