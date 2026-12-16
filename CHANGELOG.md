@@ -29,6 +29,11 @@ written after the fact from the git history.
 
 ### Added
 
+- HazCom Phase 2 activities: Marco's Shift (a branching story with photos), SDS Explorer
+  (find answers in a full 16-section SDS), Label Bench (build a shipping label and a
+  spray-bottle label), and Pictogram Blitz (timed match with real GHS pictograms). Quizzes
+  can now mark must-know questions (a miss fails the attempt at any score) and draw a fresh
+  set of questions from a bank on each attempt ("Questions per attempt" in the quiz editor).
 - This changelog. Every pull request now adds a line here.
 - Standalone course "Hazard Communication: Your Right to Know" (10 short lessons,
   10 games, Coach Ray narration, eyewash video, 15-question final check) and a

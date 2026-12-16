@@ -60,7 +60,19 @@ const CHOICE_TYPES: readonly QuestionType[] = ['mcq', 'multi_select', 'true_fals
                 aria-label="Maximum attempts"
               />
             </label>
+            <label>
+              Questions per attempt (blank for all)
+              <p-inputNumber
+                [(ngModel)]="editDrawCount"
+                [min]="1"
+                aria-label="Questions drawn per attempt"
+              />
+            </label>
           </div>
+          <p class="quiz-editor__hint">
+            Set questions per attempt to use these questions as a bank: each attempt draws
+            that many, spread across objectives, and always includes the must-know ones.
+          </p>
           <p-button
             label="Save Settings"
             severity="secondary"
@@ -117,6 +129,14 @@ const CHOICE_TYPES: readonly QuestionType[] = ['mcq', 'multi_select', 'true_fals
               <span class="quiz-editor__question-points"
                 >{{ q.points }} pt{{ q.points !== 1 ? 's' : '' }}</span
               >
+              <label class="quiz-editor__critical">
+                <input
+                  type="checkbox"
+                  [checked]="!!q.critical"
+                  (change)="setCritical(q, $any($event.target).checked)"
+                />
+                Must know (a wrong answer fails the attempt)
+              </label>
               <p-button
                 icon="pi pi-trash"
                 severity="danger"
@@ -277,6 +297,16 @@ const CHOICE_TYPES: readonly QuestionType[] = ['mcq', 'multi_select', 'true_fals
         padding: 0.1rem 0.4rem;
         font-size: 0.75rem;
       }
+      .quiz-editor__critical {
+        display: inline-flex;
+        gap: 0.35rem;
+        align-items: center;
+        font-size: 0.85rem;
+      }
+      .quiz-editor__hint {
+        font-size: 0.85rem;
+        color: var(--p-text-muted-color, #555);
+      }
       .quiz-editor__question-points {
         color: #6b7280;
         font-size: 0.875rem;
@@ -350,6 +380,7 @@ export class QuizEditorComponent {
 
   protected editPassThreshold = 70;
   protected editMaxAttempts: number | null = null;
+  protected editDrawCount: number | null = null;
 
   constructor() {
     effect(() => {
@@ -368,6 +399,7 @@ export class QuizEditorComponent {
       this.quiz.set(q);
       this.editPassThreshold = q.passThreshold;
       this.editMaxAttempts = q.maxAttempts;
+      this.editDrawCount = q.drawCount ?? null;
     } catch (err) {
       this.loadError.set(authoringErrorMessage(err, 'Failed to load quiz'));
     } finally {
@@ -399,6 +431,13 @@ export class QuizEditorComponent {
     this.newQuestionType = null;
     this.newQuestionPrompt = '';
     this.newQuestionPoints = 1;
+  }
+
+  protected setCritical(question: QuizQuestion, critical: boolean): void {
+    const current = this.quiz();
+    if (!current) return;
+    const updated = current.questions.map((q) => (q.id === question.id ? { ...q, critical } : q));
+    this.quiz.set({ ...current, questions: updated });
   }
 
   protected removeQuestion(questionId: string): void {
@@ -468,11 +507,13 @@ export class QuizEditorComponent {
       const saved = await this.api.updateQuiz(current.id, {
         passThreshold: this.editPassThreshold,
         maxAttempts: this.editMaxAttempts,
+        drawCount: this.editDrawCount,
       });
       this.quiz.set({
         ...current,
         passThreshold: saved.passThreshold,
         maxAttempts: saved.maxAttempts,
+        drawCount: saved.drawCount,
       });
     } catch (err) {
       this.saveSettingsError.set(authoringErrorMessage(err, 'Failed to save settings'));
@@ -493,6 +534,7 @@ export class QuizEditorComponent {
         questions: current.questions,
         passThreshold: this.editPassThreshold,
         maxAttempts: this.editMaxAttempts,
+        drawCount: this.editDrawCount,
       });
       this.quiz.set(saved);
       this.saveSuccess.set(true);

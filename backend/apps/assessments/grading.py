@@ -46,6 +46,12 @@ class QuestionSerializer(serializers.Serializer):
     options = OptionSerializer(many=True, default=list)
     answerKey = serializers.ListField(child=serializers.CharField(), default=list)
     feedback = FeedbackSerializer(required=False)
+    # A must-know question: getting it wrong fails the attempt whatever the score, the
+    # way a critical miss fails a Forge game (life-safety items such as "eyewash first").
+    critical = serializers.BooleanField(default=False)
+    # The course objective it tests (e.g. "HAZCOM.4"). A drawn quiz spreads its
+    # questions across objectives; see `draw`.
+    objective = serializers.CharField(max_length=100, required=False, allow_blank=True)
 
 
 class QuestionListSerializer(serializers.ListSerializer):
@@ -88,6 +94,7 @@ class QuestionResult:
     questionId: str  # noqa: N815 (API field name)
     correct: bool
     awardedPoints: int  # noqa: N815
+    critical: bool = False
 
 
 @dataclass(frozen=True)
@@ -99,7 +106,15 @@ class Grade:
     per_question: list[QuestionResult]
 
     def per_question_json(self) -> list[dict]:
-        return [asdict(r) for r in self.per_question]
+        # `critical` only appears on critical questions, so ordinary quizzes keep the
+        # exact shape they always had.
+        out = []
+        for r in self.per_question:
+            mark = asdict(r)
+            if not mark["critical"]:
+                del mark["critical"]
+            out.append(mark)
+        return out
 
 
 def _rules():
@@ -173,7 +188,31 @@ def is_correct(question: dict, response: dict | None) -> bool:
 
 def grade(questions: list[dict], responses: list[dict], pass_threshold: int) -> Grade:
     """Grade an attempt. `questions` come from `parse_questions`, `responses` from
-    `ResponseSerializer`. Raises MalformedQuiz if the grader refuses the quiz."""
+    `ResponseSerializer`. Raises MalformedQuiz if the grader refuses the quiz.
+
+    The score comes from the Rust grader (or its Python copy). Critical questions are
+    applied on top, here, so every grader version agrees: one wrong critical answer
+    fails the attempt even at 100% of the rest. Each per-question result says whether
+    the question was critical, so the player can say which one sank the attempt."""
+    result = _grade_score(questions, responses, pass_threshold)
+    critical = {q["id"] for q in questions if q.get("critical")}
+    if not critical:
+        return result
+    marks = [
+        QuestionResult(m.questionId, m.correct, m.awardedPoints, m.questionId in critical)
+        for m in result.per_question
+    ]
+    missed = any(m.critical and not m.correct for m in marks)
+    return Grade(
+        result.earned_points,
+        result.total_points,
+        result.score_pct,
+        result.passed and not missed,
+        marks,
+    )
+
+
+def _grade_score(questions: list[dict], responses: list[dict], pass_threshold: int) -> Grade:
     rules = _rules()
     if rules is None:
         return _grade_py(questions, responses, pass_threshold)
@@ -227,6 +266,10 @@ def public_question(question: dict) -> dict:
         "points": question["points"],
         "options": options,
     }
+    if question.get("critical"):
+        # Learners are told which questions they must get right, as games brief their
+        # critical steps up front. It isn't the answer, only how much it matters.
+        public["critical"] = True
     if question["type"] == "ordering":
         by_id = {o["id"]: o for o in options}
         order = _stable_shuffle(question["id"], [o["id"] for o in options])
@@ -237,3 +280,40 @@ def public_question(question: dict) -> dict:
         right = list(dict.fromkeys(b for _, b in pairs))
         public["matching"] = {"left": left, "right": _stable_shuffle(question["id"], right)}
     return public
+
+
+def draw(questions: list[dict], count: int | None, seed: str) -> list[dict]:
+    """The questions one attempt asks, when the quiz is a bank (`Quiz.draw_count`).
+
+    - Every critical question is always asked: a learner can't pass by luck of the
+      draw without the life-safety ones.
+    - The rest are taken one objective at a time, round robin, so a 15-of-40 draw
+      covers every objective before it repeats one.
+    - The order within each objective comes from a hash of `seed`, so the same
+      attempt always gets the same questions (a reload, or the server grading what
+      the learner saw) and the next attempt gets different ones.
+
+    The questions come back in bank order, so lessons read in a sensible sequence.
+    """
+    if not count or count >= len(questions):
+        return list(questions)
+
+    def key(q: dict) -> str:
+        return hashlib.sha256(f"{seed}\x00{q['id']}".encode()).hexdigest()
+
+    chosen = {q["id"] for q in questions if q.get("critical")}
+    pools: dict[str, list[dict]] = {}
+    for q in sorted((q for q in questions if q["id"] not in chosen), key=key):
+        pools.setdefault(q.get("objective") or "", []).append(q)
+    objectives = sorted(pools, key=lambda o: key({"id": f"objective:{o}"}))
+    while len(chosen) < count and any(pools.values()):
+        for objective in objectives:
+            if pools[objective] and len(chosen) < count:
+                chosen.add(pools[objective].pop(0)["id"])
+    return [q for q in questions if q["id"] in chosen]
+
+
+def draw_seed(enrollment_id, cycle: int, attempt_number: int) -> str:
+    """The seed for one attempt's draw: the learner's enrollment, the training cycle
+    (a yearly refresher starts a new one) and which try this is within it."""
+    return f"{enrollment_id}:{cycle}:{attempt_number}"

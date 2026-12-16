@@ -86,6 +86,8 @@ export const apiQuestion = z.object({
   options: z.array(z.object({ id: z.string(), text: z.string() })),
   /** Matching only: answer with `"left:right"` strings in `selectedOptionIds`. */
   matching: z.object({ left: z.array(z.string()), right: z.array(z.string()) }).optional(),
+  /** A must-know question: a wrong answer fails the attempt whatever the score. */
+  critical: z.boolean().optional(),
 });
 export type ApiQuestion = z.infer<typeof apiQuestion>;
 
@@ -97,6 +99,8 @@ export const apiLessonQuiz = z.object({
   passThreshold: int,
   maxAttempts: int.nullable(),
   questions: z.array(apiQuestion),
+  /** The questions are this attempt's draw from a bank; the next attempt gets others. */
+  drawn: z.boolean().optional(),
   answered: z.record(z.string(), z.object({ firstCorrect: z.boolean(), solved: z.boolean() })),
 });
 export type ApiLessonQuiz = z.infer<typeof apiLessonQuiz>;
@@ -226,7 +230,13 @@ export const apiAttemptResult = z.object({
   scorePct: int,
   passed: z.boolean(),
   perQuestion: z.array(
-    z.object({ questionId: z.string(), correct: z.boolean(), awardedPoints: int }),
+    z.object({
+      questionId: z.string(),
+      correct: z.boolean(),
+      awardedPoints: int,
+      /** Present (true) on critical questions only. */
+      critical: z.boolean().optional(),
+    }),
   ),
   attemptsUsed: int,
   attemptsRemaining: int.nullable(),

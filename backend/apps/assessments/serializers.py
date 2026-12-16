@@ -19,6 +19,9 @@ class QuizSerializer(serializers.ModelSerializer):
     maxAttempts = serializers.IntegerField(
         source="max_attempts", min_value=1, allow_null=True, required=False
     )
+    drawCount = serializers.IntegerField(
+        source="draw_count", min_value=1, allow_null=True, required=False
+    )
     createdAt = serializers.DateTimeField(source="created_at", read_only=True)
     updatedAt = serializers.DateTimeField(source="updated_at", read_only=True)
 
@@ -30,6 +33,7 @@ class QuizSerializer(serializers.ModelSerializer):
             "questions",
             "passThreshold",
             "maxAttempts",
+            "drawCount",
             "createdAt",
             "updatedAt",
         ]

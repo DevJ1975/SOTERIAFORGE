@@ -57,7 +57,7 @@ function quiz(over: Partial<ApiLessonQuiz> = {}): ApiLessonQuiz {
 }
 
 describe('KnowledgeCheckComponent', () => {
-  let api: { check: jest.Mock; submitQuiz: jest.Mock };
+  let api: { check: jest.Mock; submitQuiz: jest.Mock; lesson: jest.Mock };
   let fixture: ComponentFixture<KnowledgeCheckComponent>;
 
   const el = (): HTMLElement => fixture.nativeElement;
@@ -78,7 +78,7 @@ describe('KnowledgeCheckComponent', () => {
   }
 
   beforeEach(() => {
-    api = { check: jest.fn(), submitQuiz: jest.fn() };
+    api = { check: jest.fn(), submitQuiz: jest.fn(), lesson: jest.fn() };
     TestBed.configureTestingModule({
       imports: [KnowledgeCheckComponent],
       providers: [provideRouter([]), { provide: LearningApi, useValue: api }],
@@ -203,6 +203,36 @@ describe('KnowledgeCheckComponent', () => {
     click('.kc__actions button');
     await flush();
     expect(el().querySelector('[role="alert"]')?.textContent).toContain('Could not check');
+  });
+
+  it('graded mode: a missed must-know question is called out, and a retry fetches a new draw', async () => {
+    const critical = { ...q1, critical: true };
+    create(quiz({ mode: 'graded', questions: [critical], drawn: true }));
+    expect(el().querySelector('.kc__critical')?.textContent).toContain('Must know');
+    click('.sf-option', 1);
+    api.submitQuiz.mockResolvedValue({
+      earnedPoints: 0,
+      totalPoints: 1,
+      scorePct: 0,
+      passed: false,
+      perQuestion: [{ questionId: 'q1', correct: false, awardedPoints: 0, critical: true }],
+      attemptsUsed: 1,
+      attemptsRemaining: null,
+      completion: null,
+    });
+    click('.kc__actions button');
+    await flush();
+    expect(el().querySelector('.kc__critical-note')?.textContent).toContain('must-know');
+
+    const next = { ...q1, id: 'q9', prompt: 'A fresh question' };
+    api.lesson.mockResolvedValue({
+      quiz: quiz({ mode: 'graded', questions: [next], drawn: true }),
+    });
+    click('.kc__actions button'); // Try again
+    await flush();
+    expect(api.lesson).toHaveBeenCalledWith('les-1');
+    expect(el().textContent).toContain('A fresh question');
+    expect(el().querySelector('.kc__critical-note')).toBeNull();
   });
 
   it('graded mode submits once and shows server results', async () => {

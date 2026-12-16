@@ -15,7 +15,15 @@ from apps.learning.access import Conflict, acting_tenant, get_lesson, require_en
 from apps.learning.progress import Completion, complete_lesson, lock_enrollment, touch
 from apps.standards import events
 
-from .grading import MalformedQuiz, grade, is_correct, parse_questions, percent
+from .grading import (
+    MalformedQuiz,
+    draw,
+    draw_seed,
+    grade,
+    is_correct,
+    parse_questions,
+    percent,
+)
 from .models import CheckAnswer, Quiz, QuizAttempt
 from .serializers import (
     AttemptResultSerializer,
@@ -60,6 +68,14 @@ class QuizDetailView(StaffOnly, APIView):
         body = QuizSerializer(self._quiz(request, quiz_id), data=request.data, partial=True)
         body.is_valid(raise_exception=True)
         return Response(QuizSerializer(body.save()).data)
+
+
+def attempt_questions(quiz: Quiz, questions: list[dict], enrollment, number: int) -> list[dict]:
+    """The questions attempt `number` (1-based, within the enrollment's current cycle)
+    asks: all of them, or that attempt's draw from the bank. The lesson page shows the
+    same draw (apps.learning.views.lesson_detail), so the server grades exactly what
+    the learner saw."""
+    return draw(questions, quiz.draw_count, draw_seed(enrollment.pk, enrollment.cycle, number))
 
 
 def gradable_questions(quiz: Quiz) -> list[dict]:
@@ -215,7 +231,7 @@ class LessonAttemptView(APIView):
         body.is_valid(raise_exception=True)
         responses = [dict(r) for r in body.validated_data["responses"]]
         quiz = lesson.quiz
-        result = grade(gradable_questions(quiz), responses, quiz.pass_threshold)
+        bank = gradable_questions(quiz)
 
         with transaction.atomic():
             enrollment = lock_enrollment(enrollment)
@@ -247,6 +263,15 @@ class LessonAttemptView(APIView):
             used = attempts.filter(cycle=enrollment.cycle).count()
             if quiz.max_attempts is not None and used >= quiz.max_attempts:
                 raise Conflict("No quiz attempts remaining.")
+            # Graded here, under the lock, because a drawn quiz's questions depend on
+            # which attempt this is.
+            questions = attempt_questions(quiz, bank, enrollment, used + 1)
+            asked = {q["id"] for q in questions}
+            if any(r["questionId"] not in asked for r in responses):
+                # Answers to questions this attempt didn't ask: the page was open across
+                # attempts (another device, an old tab). Reloading shows the right ones.
+                raise Conflict("The questions for this attempt changed. Reload the quiz.")
+            result = grade(questions, responses, quiz.pass_threshold)
             last = attempts.order_by("-number").values_list("number", flat=True).first() or 0
             attempt = QuizAttempt.objects.create(
                 tenant=enrollment.tenant,

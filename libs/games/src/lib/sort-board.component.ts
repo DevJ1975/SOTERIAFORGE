@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -12,6 +13,7 @@ import { SfxService } from '@assurance/sfx';
 import { type ActivityGrade, type ActivityGrader, localGrader } from './activity-grade';
 import {
   type CardAsset,
+  LABEL_ZONES,
   type GameResult,
   type SortBucketsConfig,
   validateCardGameConfig,
@@ -31,6 +33,7 @@ import {
  */
 @Component({
   selector: 'assurance-sort-board',
+  imports: [NgTemplateOutlet],
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -83,7 +86,12 @@ import {
                   (click)="pick(card)"
                 >
                   @if (imageFor(card); as src) {
-                    <img class="sb__img" [src]="src" alt="" />
+                    <img
+                      class="sb__img"
+                      [class.sb__img--contain]="card.imageFit === 'contain'"
+                      [src]="src"
+                      alt=""
+                    />
                   }
                   {{ card.label }}
                 </button>
@@ -94,53 +102,72 @@ import {
           </ul>
         </div>
 
-        <div class="sb__buckets">
-          @for (bucket of config().buckets; track bucket.id) {
-            <div
-              class="sb__bucket"
-              [class.sb__zone--over]="over() === bucket.id"
-              (dragover)="allow($event, bucket.id)"
-              (dragleave)="over.set(null)"
-              (drop)="drop($event, bucket.id)"
-            >
-              <button
-                type="button"
-                class="sb__zone-btn"
-                [disabled]="!picked() || done()"
-                [attr.aria-label]="bucketLabel(bucket.label)"
-                (click)="place(bucket.id)"
-              >
-                {{ bucket.label }}
-              </button>
-              <ul class="sb__cards" role="list">
-                @for (card of cardsIn(bucket.id); track card.id) {
-                  <li>
-                    <button
-                      type="button"
-                      class="sb__card"
-                      [class.sb__card--picked]="picked() === card.id"
-                      [class.sb__card--right]="done() && isRight(card.id)"
-                      [class.sb__card--wrong]="done() && !isRight(card.id)"
-                      [attr.aria-pressed]="picked() === card.id"
-                      [attr.draggable]="!done()"
-                      [disabled]="done()"
-                      (dragstart)="drag($event, card)"
-                      (click)="pick(card)"
-                    >
-                      @if (imageFor(card); as src) {
-                        <img class="sb__img" [src]="src" alt="" />
-                      }
-                      {{ card.label }}
-                      @if (done()) {
-                        <span class="sb__mark">{{ isRight(card.id) ? '✓' : '✗' }}</span>
-                      }
-                    </button>
-                  </li>
-                }
-              </ul>
-            </div>
+        <!-- Label Bench draws the parts of one label inside a border, and the leftovers
+             tray sits below it, outside the label. -->
+        <div class="sb__buckets" [class.sb__buckets--label]="isLabel()">
+          @for (bucket of mainBuckets(); track bucket.id) {
+            <ng-container *ngTemplateOutlet="bucketBox; context: { $implicit: bucket }" />
           }
         </div>
+        @if (trayBuckets().length) {
+          <div class="sb__leftovers">
+            @for (bucket of trayBuckets(); track bucket.id) {
+              <ng-container *ngTemplateOutlet="bucketBox; context: { $implicit: bucket }" />
+            }
+          </div>
+        }
+
+        <ng-template #bucketBox let-bucket>
+          <div
+            class="sb__bucket"
+            [attr.data-zone]="isLabel() ? bucket.zone : null"
+            [class.sb__zone--over]="over() === bucket.id"
+            (dragover)="allow($event, bucket.id)"
+            (dragleave)="over.set(null)"
+            (drop)="drop($event, bucket.id)"
+          >
+            <button
+              type="button"
+              class="sb__zone-btn"
+              [disabled]="!picked() || done()"
+              [attr.aria-label]="bucketLabel(bucket.label)"
+              (click)="place(bucket.id)"
+            >
+              {{ bucket.label }}
+            </button>
+            <ul class="sb__cards" role="list">
+              @for (card of cardsIn(bucket.id); track card.id) {
+                <li>
+                  <button
+                    type="button"
+                    class="sb__card"
+                    [class.sb__card--picked]="picked() === card.id"
+                    [class.sb__card--right]="done() && isRight(card.id)"
+                    [class.sb__card--wrong]="done() && !isRight(card.id)"
+                    [attr.aria-pressed]="picked() === card.id"
+                    [attr.draggable]="!done()"
+                    [disabled]="done()"
+                    (dragstart)="drag($event, card)"
+                    (click)="pick(card)"
+                  >
+                    @if (imageFor(card); as src) {
+                      <img
+                        class="sb__img"
+                        [class.sb__img--contain]="card.imageFit === 'contain'"
+                        [src]="src"
+                        alt=""
+                      />
+                    }
+                    {{ card.label }}
+                    @if (done()) {
+                      <span class="sb__mark">{{ isRight(card.id) ? '✓' : '✗' }}</span>
+                    }
+                  </button>
+                </li>
+              }
+            </ul>
+          </div>
+        </ng-template>
 
         @if (!done()) {
           @if (gradeError()) {
@@ -173,6 +200,49 @@ import {
         border-radius: 6px;
         margin: 0 auto 0.375rem;
         pointer-events: none;
+      }
+      /* Symbols (a pictogram diamond) are shown whole rather than cropped like photos. */
+      .sb__img--contain {
+        aspect-ratio: 1;
+        max-width: 6rem;
+        object-fit: contain;
+        background: #fff;
+      }
+      /* Label Bench: the boxes become the parts of one shipping label, top to bottom,
+         with a tray below it for the cards that don't belong on a label. */
+      .sb__buckets.sb__buckets--label {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        border: 3px solid #111;
+        border-radius: 4px;
+        background: #fff;
+        padding: 0;
+      }
+      .sb__buckets--label .sb__bucket {
+        min-height: 4.5rem;
+        border: 0;
+        border-bottom: 1px dashed #9ca3af;
+        border-radius: 0;
+        background: #fff;
+      }
+      .sb__buckets--label .sb__bucket[data-zone='signal'] .sb__zone-btn {
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .sb__buckets--label .sb__bucket[data-zone='pictograms'] .sb__cards {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      .sb__leftovers {
+        margin-top: 1rem;
+      }
+      .sb__leftovers .sb__bucket {
+        border: 2px dashed #9ca3af;
+        border-radius: 6px;
+        background: #f3f4f6;
       }
       .sb__title {
         margin: 0 0 0.25rem;
@@ -380,6 +450,29 @@ export class SortBoardComponent implements OnInit {
   protected cardsIn(bucketId: string): CardAsset[] {
     const p = this.placement();
     return this.config().cards.filter((c) => (p.get(c.id) ?? '') === bucketId);
+  }
+
+  /** Label Bench: the buckets drawn as one shipping label (`layout: 'label'`). */
+  protected readonly isLabel = computed(() => this.config().layout === 'label');
+
+  /** The boxes drawn in the main area: every bucket, or a label's parts in label order. */
+  protected readonly mainBuckets = computed(() => {
+    const buckets = this.config().buckets;
+    if (!this.isLabel()) return buckets;
+    return buckets
+      .filter((b) => b.zone !== 'off')
+      .sort((a, b) => this.zoneOrder(a.zone) - this.zoneOrder(b.zone));
+  });
+
+  /** Label Bench's tray for the cards that don't belong on the label. */
+  protected readonly trayBuckets = computed(() =>
+    this.isLabel() ? this.config().buckets.filter((b) => b.zone === 'off') : [],
+  );
+
+  /** A label zone's place, top to bottom; the leftovers tray comes last. */
+  protected zoneOrder(zone: string | undefined): number {
+    const i = (LABEL_ZONES as readonly string[]).indexOf(zone ?? '');
+    return i < 0 ? LABEL_ZONES.length : i;
   }
 
   /** The card's picture: a resolved asset, or an image URL the config carries directly. */
