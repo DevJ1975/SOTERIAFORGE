@@ -91,6 +91,8 @@ written after the fact from the git history.
 
 ### Changed
 
+- iPhone app: the sign-in screen no longer offers "Set up a shared iPad" on phones
+  (shared mode is for site iPads; MDM-managed phones still work). (#143)
 - Old planning documents (Railway go-live, Capacitor app, native parity, Rust
   rewrite, platform plan) moved to `docs/archive/`; `docs/deployment.md` now
   describes the VPS only. (#126)
