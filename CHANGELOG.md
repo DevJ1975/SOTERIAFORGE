@@ -29,6 +29,8 @@ written after the fact from the git history.
 
 ### Added
 
+- Drag-and-drop games and quizzes feel premium: cards you can drag with a finger on phones (lift, tilt, edge scroll), glowing drop boxes, landing sparks, a card-by-card reveal with a climbing chime, a score ring with three.js confetti, and eight new sounds through a Web Audio mixer. Reduced motion turns the movement off (#153)
+
 - Every course loaded from Forge's content files (Forklift, Forge Manufacturing lessons and
   final exam, HazCom Right to Know and California, content packs) now has a version and a
   plain-language changelog, back-filled from past changes. Forge records the version each
