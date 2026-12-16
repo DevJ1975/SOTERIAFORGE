@@ -128,6 +128,7 @@ written after the fact from the git history.
 
 ### Fixed
 
+- Learner Home: the Continue button says "Start" on a course the learner hasn't begun, instead of "Resume" (#150)
 - The header and the access review page show plain role names ("Company admin", "Instructor") instead of codes like "Tenant_admin" (#150)
 - Browser tests: the e2e check on main is green again (the sign-in button is matched by its exact name now that a passkey button sits beside it; the offline media test opens the Forklift folder; the console test signs in at app.localhost) (#150)
 - Forge iPhone/iPad app: answers and completions saved offline are no longer
