@@ -15,6 +15,7 @@ from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
 from rest_framework.exceptions import ValidationError
 
+from apps.learning import versioning
 from apps.library.packs import import_pack
 from apps.tenants import rls
 from apps.tenants.library import LIBRARY_TENANT_ID
@@ -43,8 +44,18 @@ class Command(BaseCommand):
                 except (OSError, json.JSONDecodeError) as err:
                     raise CommandError(f"{path}: {err}") from err
                 try:
+                    # <pack>.CHANGELOG.md beside the pack, when there is one.
+                    content = versioning.pack_version(path)
+                except versioning.VersionError as err:
+                    raise CommandError(f"{path}: {err}") from err
+                try:
                     report = import_pack(
-                        pack, tenant=target, au_url=au_url, publish=publish, dry_run=dry_run
+                        pack,
+                        tenant=target,
+                        au_url=au_url,
+                        publish=publish,
+                        dry_run=dry_run,
+                        changelog=content.changelog if content else None,
                     ).as_json()
                 except ValidationError as err:
                     raise CommandError(f"{path}: {err.detail}") from err

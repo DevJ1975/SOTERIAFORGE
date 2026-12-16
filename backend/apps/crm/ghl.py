@@ -172,6 +172,13 @@ class Client:
         data = self._call("POST", "/conversations/messages", body)
         return str(data.get("emailMessageId") or data.get("messageId") or "")
 
+    def get_email(self, email_message_id: str) -> dict:
+        """One sent email's record, including its delivery `status` (delivered, opened,
+        bounced, failed...). Needs the token scope conversations/message.readonly.
+        """
+        data = self._call("GET", f"/conversations/messages/email/{email_message_id}")
+        return data.get("emailMessage") or data
+
     def upload_attachments(self, contact_id: str, files: list[tuple[str, bytes, str]]) -> list[str]:
         """Upload files (name, bytes, mimetype) for a message; returns their URLs."""
         data = self._call(

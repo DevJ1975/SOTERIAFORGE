@@ -41,7 +41,13 @@ def forbid_demo_tester(actor: Member | None) -> None:
 
 
 def invite(
-    actor: Member, tenant: Tenant, *, email: str, role: str, display_name: str = ""
+    actor: Member,
+    tenant: Tenant,
+    *,
+    email: str,
+    role: str,
+    display_name: str = "",
+    email_language: str = "",
 ) -> tuple[Member, str]:
     """Add `email` to `tenant` as an invited member; returns it and the raw invite token.
 
@@ -57,6 +63,7 @@ def invite(
                 email=email,
                 role=role,
                 display_name=display_name,
+                email_language=email_language if email_language in ("en", "es") else "",
                 status=Member.Status.INVITED,
             )
     except IntegrityError as exc:
@@ -70,12 +77,53 @@ def invite_link(member: Member, raw: str) -> str:
     return f"{_base_url(member)}/accept-invite?token={raw}"
 
 
-def send_invite(member: Member, raw: str) -> None:
-    """Email the invite link; a delivery failure is logged, not raised."""
+def send_invite(member: Member, raw: str) -> str:
+    """Email the invite link; returns what happened, never raises.
+
+    "sent" (it left the server), "queued" (the mail queue will retry it),
+    "not_configured" (no mail host yet: the copied link is the way in) or
+    "no_email" (nothing to send to).
+    """
+    from apps.mailer import outbox
+
+    if not member.email:
+        return "no_email"
     try:
-        send_link_email(member, OneTimeToken.Purpose.INVITE, raw)
-    except Exception:
+        # Without a mail host it still goes through the queue (and prints to the log
+        # in development), but nobody receives it.
+        sent = send_link_email(member, OneTimeToken.Purpose.INVITE, raw)
+    except Exception:  # the link still works; they can pass it on by hand
         log.exception("Could not send invite email")
+        return "queued"
+    if not outbox.delivers():
+        return "not_configured"
+    return "sent" if sent is not None and sent.status == "sent" else "queued"
+
+
+def last_invite_email(member: Member) -> dict | None:
+    """The newest invite email to this person: {status, at, error}, or None.
+
+    Shown next to invited people in the admin People page and the console, so an admin
+    can see whether the email went out before chasing the person.
+    """
+    from apps.mailer.models import OutboundEmail
+    from apps.tenants import rls
+
+    # Email rows carry the tenant, but a superadmin reads them from the console.
+    with rls.bypass():
+        row = (
+            OutboundEmail.objects.filter(member=member, kind="invite")
+            .order_by("-created_at")
+            .values("status", "created_at", "sent_at", "last_error")
+            .first()
+        )
+    if row is None:
+        return None
+    return {
+        "status": row["status"],
+        "at": row["sent_at"] or row["created_at"],
+        "error": row["last_error"],
+    }
 
 
 def set_role(actor: Member, tenant: Tenant, target: Member, new_role: str) -> Member:
