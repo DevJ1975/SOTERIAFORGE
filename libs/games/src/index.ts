@@ -7,6 +7,8 @@ export * from './lib/activity-grade';
 export * from './lib/accessible-card-game.component';
 export * from './lib/hotspot-inspection.component';
 export * from './lib/sort-board.component';
+export * from './lib/story-cards.component';
+export * from './lib/document-hunt.component';
 export * from './lib/game-player.component';
 
 // Game engine components

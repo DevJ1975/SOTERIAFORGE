@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   OnInit,
   computed,
   inject,
@@ -25,6 +26,9 @@ interface MatchCell {
   id: string;
   pairId: string;
   label: string;
+  /** The face's own id, which keys its resolved picture in `images`. */
+  faceId: string;
+  imageUrl?: string;
 }
 
 /**
@@ -75,6 +79,19 @@ interface MatchCell {
           }
 
           @case ('match_pairs') {
+            @if (timeLimit()) {
+              <p class="acg__clock" [class.acg__clock--low]="secondsLeft() <= 10" aria-live="off">
+                <span aria-hidden="true">⏱</span> {{ secondsLeft() }}s
+              </p>
+            }
+            @if (timeUp()) {
+              <div class="acg__timeup" role="alert">
+                <p>Time's up. {{ matchedCount() }} of {{ match().pairs.length }} matched.</p>
+                <button type="button" class="acg__action" (click)="restartMatch()">
+                  Play again
+                </button>
+              </div>
+            }
             <ul class="acg__grid" role="list">
               @for (cell of matchCells(); track cell.id) {
                 <li>
@@ -85,9 +102,12 @@ interface MatchCell {
                     [class.acg__card--selected]="isSelected(cell)"
                     [attr.aria-pressed]="isSelected(cell)"
                     [attr.aria-label]="isMatched(cell) ? cell.label + ' (matched)' : cell.label"
-                    [disabled]="isMatched(cell) || done()"
+                    [disabled]="isMatched(cell) || done() || timeUp()"
                     (click)="pick(cell)"
                   >
+                    @if (faceImage(cell); as src) {
+                      <img class="acg__face-img" [src]="src" alt="" />
+                    }
                     {{ cell.label }}
                   </button>
                 </li>
@@ -208,6 +228,35 @@ interface MatchCell {
         background: #ecfdf5;
         border-color: #10b981;
       }
+      /* A picture face (a pictogram): shown whole, above its label. */
+      .acg__face-img {
+        display: block;
+        width: 100%;
+        max-width: 5rem;
+        aspect-ratio: 1;
+        object-fit: contain;
+        margin: 0 auto;
+        pointer-events: none;
+      }
+      .acg__clock {
+        margin: 0 0 0.5rem;
+        font-size: 1.25rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+      .acg__clock--low {
+        color: #b42318;
+      }
+      .acg__timeup {
+        margin: 0 0 0.75rem;
+        padding: 0.75rem 1rem;
+        border-radius: var(--assurance-radius, 0.5rem);
+        background: #fff4e5;
+      }
+      .acg__timeup p {
+        margin: 0;
+        font-weight: 600;
+      }
       .acg__card-reveal {
         font-size: 0.8125rem;
         color: var(--assurance-color-text-muted, #6b7280);
@@ -273,9 +322,12 @@ interface MatchCell {
 })
 export class AccessibleCardGameComponent implements OnInit {
   readonly config = input.required<CardGameConfig>();
+  /** Resolved pictures for picture faces, by face id (the host resolves `asset:` refs). */
+  readonly images = input<Readonly<Record<string, string>>>({});
   readonly completed = output<GameResult>();
 
   private readonly sfx = inject(SfxService);
+  private readonly destroyRef = inject(DestroyRef);
 
   protected readonly configError = signal<string | null>(null);
   protected readonly announce = signal('');
@@ -289,6 +341,17 @@ export class AccessibleCardGameComponent implements OnInit {
   private readonly matched = signal<ReadonlySet<string>>(new Set());
   private readonly firstPickId = signal<string | null>(null);
   private readonly attempts = signal(0);
+  protected readonly matchedCount = computed(() => this.matched().size);
+  // A timed round (Pictogram Blitz): `timeLimitSeconds` on the config.
+  protected readonly timeLimit = computed(() => {
+    const cfg = this.config();
+    return cfg.kind === 'match_pairs' && (cfg.timeLimitSeconds ?? 0) > 0
+      ? (cfg.timeLimitSeconds as number)
+      : 0;
+  });
+  protected readonly secondsLeft = signal(0);
+  protected readonly timeUp = signal(false);
+  private clock: ReturnType<typeof setInterval> | null = null;
   // sort_buckets
   protected readonly placement = signal<Record<string, string>>({});
   // scenario_cards
@@ -318,8 +381,10 @@ export class AccessibleCardGameComponent implements OnInit {
       return;
     }
     this.sfx.preload(['card-flip', 'select', 'match', 'correct', 'incorrect', 'lesson-complete']);
+    this.destroyRef.onDestroy(() => this.stopClock());
     if (cfg.kind === 'match_pairs') {
       this.matchCells.set(this.buildMatchCells(cfg));
+      this.startClock();
     } else if (cfg.kind === 'sort_buckets') {
       this.placement.set(Object.fromEntries(cfg.cards.map((c) => [c.id, ''])));
     } else if (cfg.kind === 'scenario_cards') {
@@ -356,8 +421,18 @@ export class AccessibleCardGameComponent implements OnInit {
   private buildMatchCells(cfg: MatchPairsConfig): MatchCell[] {
     const cells: MatchCell[] = [];
     for (const p of cfg.pairs) {
-      cells.push({ id: `${p.id}:q`, pairId: p.id, label: p.question.label });
-      cells.push({ id: `${p.id}:a`, pairId: p.id, label: p.answer.label });
+      for (const [side, face] of [
+        ['q', p.question],
+        ['a', p.answer],
+      ] as const) {
+        cells.push({
+          id: `${p.id}:${side}`,
+          pairId: p.id,
+          label: face.label,
+          faceId: face.id,
+          imageUrl: face.imageUrl,
+        });
+      }
     }
     if (cfg.shuffle !== false) {
       for (let i = cells.length - 1; i > 0; i--) {
@@ -367,6 +442,47 @@ export class AccessibleCardGameComponent implements OnInit {
     }
     return cells;
   }
+  /** The face's picture: one the host resolved, or a URL the config carries directly. */
+  protected faceImage(cell: MatchCell): string | null {
+    const resolved = this.images()[cell.faceId];
+    if (resolved) return resolved;
+    const url = cell.imageUrl ?? '';
+    return /^(https:\/\/|data:image\/)/.test(url) ? url : null;
+  }
+
+  // The clock runs only for a timed round. Running out ends the round unfinished: nothing
+  // is sent to the server, and "Play again" deals a fresh board.
+  private startClock(): void {
+    this.stopClock();
+    const limit = this.timeLimit();
+    if (!limit) return;
+    this.secondsLeft.set(limit);
+    this.timeUp.set(false);
+    this.clock = setInterval(() => {
+      const left = this.secondsLeft() - 1;
+      this.secondsLeft.set(Math.max(0, left));
+      if (left === 10) this.announce.set('Ten seconds left.');
+      if (left <= 0) {
+        this.stopClock();
+        this.timeUp.set(true);
+        this.firstPickId.set(null);
+        this.sfx.play('incorrect');
+      }
+    }, 1000);
+  }
+  private stopClock(): void {
+    if (this.clock !== null) clearInterval(this.clock);
+    this.clock = null;
+  }
+  protected restartMatch(): void {
+    this.matched.set(new Set());
+    this.attempts.set(0);
+    this.firstPickId.set(null);
+    this.matchCells.set(this.buildMatchCells(this.match()));
+    this.announce.set('New round. The clock is running.');
+    this.startClock();
+  }
+
   protected isMatched(cell: MatchCell): boolean {
     return this.matched().has(cell.pairId);
   }
@@ -374,7 +490,7 @@ export class AccessibleCardGameComponent implements OnInit {
     return this.firstPickId() === cell.id;
   }
   protected pick(cell: MatchCell): void {
-    if (this.done() || this.isMatched(cell)) return;
+    if (this.done() || this.timeUp() || this.isMatched(cell)) return;
     const first = this.firstPickId();
     if (first === cell.id) {
       this.firstPickId.set(null);
@@ -398,6 +514,7 @@ export class AccessibleCardGameComponent implements OnInit {
       const totalPairs = this.match().pairs.length;
       if (next.size < totalPairs) this.sfx.play('match');
       if (next.size === totalPairs) {
+        this.stopClock();
         const score = Math.min(100, Math.round((totalPairs / this.attempts()) * 100));
         this.finish(
           {
@@ -407,7 +524,9 @@ export class AccessibleCardGameComponent implements OnInit {
             score,
             responses: { attempts: this.attempts() },
           },
-          `All pairs matched — ${score}%.`,
+          this.timeLimit()
+            ? `All pairs matched with ${this.secondsLeft()} seconds to spare — ${score}%.`
+            : `All pairs matched — ${score}%.`,
         );
       }
     } else {

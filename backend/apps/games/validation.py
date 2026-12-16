@@ -64,6 +64,9 @@ def _match_pairs(cfg: dict) -> list[str]:
     return errors
 
 
+LABEL_ZONES = ("product", "signal", "pictograms", "hazards", "precautions", "supplier", "off")
+
+
 def _sort_buckets(cfg: dict) -> list[str]:
     errors = []
     cards = _items(cfg.get("cards"))
@@ -86,6 +89,17 @@ def _sort_buckets(cfg: dict) -> list[str]:
                 )
     if not _unique(card_ids):
         errors.append("sort_buckets: card ids must be unique")
+    if cfg.get("layout") == "label":
+        # Label Bench: each bucket is a part of the drawn label (LABEL_ZONES in
+        # libs/games/src/lib/card-game.model.ts), used once.
+        zones = [b.get("zone") for b in buckets]
+        if any(z not in LABEL_ZONES for z in zones):
+            errors.append(
+                "sort_buckets: in label layout every bucket needs a zone "
+                f"({', '.join(LABEL_ZONES)})"
+            )
+        elif len(set(zones)) != len(zones):
+            errors.append("sort_buckets: in label layout each zone is used once")
     return errors
 
 
@@ -111,6 +125,37 @@ def _scenario_cards(cfg: dict) -> list[str]:
                 errors.append(f"{where}.choices[{j}]: id is required")
             if not _text(choice.get("text")):
                 errors.append(f"{where}.choices[{j}]: text is required")
+    if cfg.get("mode") not in (None, "cards", "story", "document"):
+        errors.append("scenario_cards: mode must be cards, story or document")
+    if cfg.get("mode") == "document":
+        errors.extend(_document(cfg, scenarios))
+    return errors
+
+
+def _document(cfg: dict, scenarios: list) -> list[str]:
+    """SDS Explorer: the learner taps a section of the document, so every choice must
+    be one of its sections."""
+    doc = cfg.get("document")
+    sections = _items(doc.get("sections")) if isinstance(doc, dict) else []
+    if not isinstance(doc, dict) or not _text(doc.get("title")) or not sections:
+        return ["scenario_cards: document mode needs a document with a title and sections"]
+    errors = []
+    for i, section in enumerate(sections):
+        lines = section.get("lines")
+        if not _text(section.get("id")) or not _text(section.get("title")):
+            errors.append(f"scenario_cards.document.sections[{i}]: id and title are required")
+        if not isinstance(lines, list) or not all(isinstance(x, str) for x in lines):
+            errors.append(f"scenario_cards.document.sections[{i}]: lines must be text")
+    ids = [s.get("id") for s in sections]
+    if not _unique(ids):
+        errors.append("scenario_cards.document: section ids must be unique")
+    for i, scenario in enumerate(scenarios):
+        for choice in _items(scenario.get("choices")):
+            if choice.get("id") not in ids:
+                errors.append(
+                    f'scenario_cards.scenarios[{i}]: choice "{choice.get("id")}" '
+                    "is not a document section"
+                )
     return errors
 
 

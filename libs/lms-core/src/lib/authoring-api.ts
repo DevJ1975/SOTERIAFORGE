@@ -87,12 +87,14 @@ export interface ApiQuiz {
   questions: QuizQuestion[];
   passThreshold: number;
   maxAttempts: number | null;
+  /** Ask each attempt this many questions drawn from the bank; null asks them all. */
+  drawCount: number | null;
   createdAt: string;
   updatedAt: string;
 }
 
 export type QuizInput = Partial<
-  Pick<ApiQuiz, 'title' | 'questions' | 'passThreshold' | 'maxAttempts'>
+  Pick<ApiQuiz, 'title' | 'questions' | 'passThreshold' | 'maxAttempts' | 'drawCount'>
 >;
 
 export interface ApiGame {

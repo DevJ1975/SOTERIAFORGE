@@ -44,17 +44,25 @@ const SUPPORTED: readonly ApiQuestion['type'][] = [
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="kc" [attr.aria-labelledby]="'kc-title-' + lessonId()">
-      <h2 class="sf-h3" [id]="'kc-title-' + lessonId()">{{ quiz().title || 'Knowledge check' }}</h2>
+      <h2 class="sf-h3" [id]="'kc-title-' + lessonId()">
+        {{ activeQuiz().title || 'Knowledge check' }}
+      </h2>
 
-      @if (quiz().questions.length === 0) {
+      @if (activeQuiz().questions.length === 0) {
         <p class="sf-sub">This quiz has no questions yet.</p>
-      } @else if (quiz().mode === 'graded') {
+      } @else if (activeQuiz().mode === 'graded') {
         <div class="kc__live" role="status" aria-live="polite">
           @if (attempt(); as result) {
             <div class="kc__result">
               <p class="sf-h3 kc__after" tabindex="-1">
                 {{ result.passed ? 'Passed' : 'Not passed' }} · {{ result.scorePct }}%
               </p>
+              @if (criticalMissed().length) {
+                <p class="kc__critical-note" role="note">
+                  You missed a must-know question. Those have to be right to pass, whatever the
+                  score.
+                </p>
+              }
               <p class="sf-sub">
                 {{ result.earnedPoints }} of {{ result.totalPoints }} points. Attempts used:
                 {{ result.attemptsUsed }}
@@ -67,7 +75,7 @@ const SUPPORTED: readonly ApiQuestion['type'][] = [
         </div>
         @if (attempt()) {
           <ol class="kc__list">
-            @for (q of quiz().questions; track q.id) {
+            @for (q of activeQuiz().questions; track q.id) {
               <li>
                 <span class="kc__qprompt">{{ q.prompt }}</span>
                 <span class="sf-tag" [class.sf-tag--success]="perQuestion()[q.id]?.correct">{{
@@ -78,7 +86,7 @@ const SUPPORTED: readonly ApiQuestion['type'][] = [
           </ol>
         } @else {
           <ol class="kc__list">
-            @for (q of quiz().questions; track q.id) {
+            @for (q of activeQuiz().questions; track q.id) {
               <li>
                 <ng-container
                   *ngTemplateOutlet="questionTpl; context: { $implicit: q, index: $index }"
@@ -118,7 +126,7 @@ const SUPPORTED: readonly ApiQuestion['type'][] = [
       } @else {
         @if (current(); as q) {
           <p class="sf-sub" aria-live="polite">
-            Question {{ position() }} of {{ quiz().questions.length }}
+            Question {{ position() }} of {{ activeQuiz().questions.length }}
           </p>
           <ng-container *ngTemplateOutlet="questionTpl; context: { $implicit: q, index: 0 }" />
           @if (error()) {
@@ -178,7 +186,12 @@ const SUPPORTED: readonly ApiQuestion['type'][] = [
 
     <ng-template #questionTpl let-q let-index="index">
       <fieldset class="kc__q" [disabled]="locked()">
-        <legend class="kc__qprompt" tabindex="-1">{{ q.prompt }}</legend>
+        <legend class="kc__qprompt" tabindex="-1">
+          @if (q.critical) {
+            <span class="sf-tag kc__critical">Must know</span>
+          }
+          {{ q.prompt }}
+        </legend>
         @if (!isSupported(q)) {
           <p class="kc__note" role="note">
             This question type ({{ q.type }}) is not supported yet in this app. Ask your instructor
@@ -342,6 +355,15 @@ const SUPPORTED: readonly ApiQuestion['type'][] = [
         margin-bottom: var(--sf-space-2);
         font-size: var(--sf-text-sm);
       }
+      .kc__critical {
+        margin-right: 0.5rem;
+        background: var(--sf-color-danger-soft, #fde8e8);
+        color: var(--sf-color-danger, #b42318);
+      }
+      .kc__critical-note {
+        color: var(--sf-color-danger, #b42318);
+        font-weight: 600;
+      }
       .kc__input {
         width: 100%;
         min-height: 44px;
@@ -451,6 +473,17 @@ export class KnowledgeCheckComponent {
   /** When set, blocking messages link back to the course. */
   readonly courseId = input<string>('');
   readonly quiz = input.required<ApiLessonQuiz>();
+  /**
+   * A question bank asks different questions on each attempt, so "Try again" fetches the
+   * next attempt's draw from the server. Null until then: the lesson's own quiz.
+   */
+  private readonly nextDraw = signal<ApiLessonQuiz | null>(null);
+  /** The quiz on screen: the next draw once fetched, else the lesson's. */
+  readonly activeQuiz = computed(() => this.nextDraw() ?? this.quiz());
+  /** The critical questions this attempt got wrong (they fail it whatever the score). */
+  readonly criticalMissed = computed(() =>
+    (this.attempt()?.perQuestion ?? []).filter((p) => p.critical && !p.correct),
+  );
   /** Emitted whenever the server reports lesson completion. */
   readonly completed = output<ApiCompletion>();
 
@@ -482,11 +515,11 @@ export class KnowledgeCheckComponent {
   });
 
   private isSolved(id: string): boolean {
-    return this.solvedNow().has(id) || !!this.quiz().answered[id]?.solved;
+    return this.solvedNow().has(id) || !!this.activeQuiz().answered[id]?.solved;
   }
 
   readonly current = computed<ApiQuestion | null>(() => {
-    const qs = this.quiz().questions;
+    const qs = this.activeQuiz().questions;
     const cursor = this.cursor();
     if (cursor) return qs.find((q) => q.id === cursor) ?? null;
     return qs.find((q) => !this.isSolved(q.id)) ?? null;
@@ -494,27 +527,31 @@ export class KnowledgeCheckComponent {
 
   readonly position = computed(() => {
     const cur = this.current();
-    return cur ? this.quiz().questions.findIndex((q) => q.id === cur.id) + 1 : 0;
+    return cur ? this.activeQuiz().questions.findIndex((q) => q.id === cur.id) + 1 : 0;
   });
 
   readonly hasNext = computed(() => {
     const cur = this.current();
-    return !!cur && this.quiz().questions.some((q) => q.id !== cur.id && !this.isSolved(q.id));
+    return (
+      !!cur && this.activeQuiz().questions.some((q) => q.id !== cur.id && !this.isSolved(q.id))
+    );
   });
 
   /** Choices are read-only while a request is in flight or after a solved/passed state. */
   readonly locked = computed(() => {
     if (this.busy()) return true;
-    if (this.quiz().mode === 'graded') return false;
+    if (this.activeQuiz().mode === 'graded') return false;
     return !!this.result()?.solved;
   });
 
   readonly allAnswered = computed(() =>
-    this.quiz().questions.every((q) => !this.isSupported(q) || this.hasAnswer(q)),
+    this.activeQuiz().questions.every((q) => !this.isSupported(q) || this.hasAnswer(q)),
   );
 
   /** Questions this app cannot answer block completion and must not burn attempts. */
-  readonly hasUnsupported = computed(() => this.quiz().questions.some((q) => !this.isSupported(q)));
+  readonly hasUnsupported = computed(() =>
+    this.activeQuiz().questions.some((q) => !this.isSupported(q)),
+  );
 
   /** Move focus after the next render; used when the focused control is removed. */
   private focusSoon(selector: string): void {
@@ -706,7 +743,20 @@ export class KnowledgeCheckComponent {
     this.focusSoon('legend.kc__qprompt');
   }
 
-  retry(): void {
+  async retry(): Promise<void> {
+    if (this.activeQuiz().drawn) {
+      // A new attempt gets a new draw; answering the old one would be refused.
+      this.busy.set(true);
+      try {
+        const lesson = await this.api.lesson(this.lessonId());
+        if (lesson.quiz) this.nextDraw.set(lesson.quiz);
+      } catch (e) {
+        this.error.set(apiErrorMessage(e, 'Could not load the next questions. Please try again.'));
+        return;
+      } finally {
+        this.busy.set(false);
+      }
+    }
     this.attempt.set(null);
     this.selections.set({});
     this.texts.set({});
@@ -722,7 +772,7 @@ export class KnowledgeCheckComponent {
     this.busy.set(true);
     this.error.set(null);
     try {
-      const responses = this.quiz()
+      const responses = this.activeQuiz()
         .questions.filter((q) => this.isSupported(q))
         .map((q) => this.answerFor(q));
       // Resending the same answers after a lost response reuses the key, so the server

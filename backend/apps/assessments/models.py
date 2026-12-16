@@ -20,6 +20,10 @@ class Quiz(models.Model):
         default=70, validators=[MinValueValidator(0), MaxValueValidator(100)]
     )
     max_attempts = models.PositiveSmallIntegerField(null=True, blank=True)
+    # Ask each attempt this many questions drawn from `questions` (a question bank).
+    # Empty: every question, every time. Critical questions are always in the draw;
+    # see grading.draw.
+    draw_count = models.PositiveSmallIntegerField(null=True, blank=True)
     created_by = models.ForeignKey(
         "accounts.Member", on_delete=models.PROTECT, null=True, blank=True, related_name="+"
     )
