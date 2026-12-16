@@ -33,3 +33,17 @@ def test_every_3d_game_has_its_game_and_view_files():
             name = key.removeprefix("forge-games/hazcom_right_to_know.")
             assert (games_dir / f"{name}.game.json").exists(), key
             assert (games_dir / f"{name}.view.json").exists(), key
+
+
+def test_it_covers_lesson_6_and_switches_on_california_by_title():
+    # The seeder matches these by course title, so a renamed course would silently
+    # break the credit or the add-on.
+    course = json.loads(COURSE.read_text())
+    library = COURSE.parent.parent
+
+    def title(folder):
+        return json.loads((library / folder / "course.json").read_text())["title"]
+
+    assert course["validForMonths"] == 12
+    assert course["alsoCompletes"] == [title("hazcom")]
+    assert course["followUps"] == [{"course": title("hazcom_california"), "whenState": "CA"}]

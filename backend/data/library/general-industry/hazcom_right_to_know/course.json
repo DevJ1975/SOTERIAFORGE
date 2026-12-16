@@ -4988,5 +4988,12 @@
       ]
     }
   ],
-  "validForMonths": 12
+  "validForMonths": 12,
+  "alsoCompletes": ["Forge Manufacturing · Lesson 6: Hazard Communication"],
+  "followUps": [
+    {
+      "course": "Hazard Communication: California",
+      "whenState": "CA"
+    }
+  ]
 }

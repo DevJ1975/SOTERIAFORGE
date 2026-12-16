@@ -37,6 +37,8 @@ written after the fact from the git history.
   fuming leak, someone walking into it, the drain, paper towels, acid "to neutralize it",
   an unlabeled bottle). Hit STOP, make the call, bet hard hats; two calls are
   life-safety. First 3D Shift Call screen. (#141)
+- HazCom: certificate good for 12 months (yearly refresher), finishing it completes Forge
+  Manufacturing Lesson 6, and California sites get the California add-on next. Needs #144. (#141)
 - HazCom: "Supervisor floor check" is now the course's last lesson (type signoff, six-item
   on-the-job checklist); the supervisor's sign-off completes the course. Needs #144. (#141)
 - Marco's Shift: Coach Ray reads every beat (with a "Hear Coach Ray" replay), and the
