@@ -20,6 +20,10 @@ export const quizQuestion = baseQuestion.extend({
   feedback: z
     .object({ correct: z.string().optional(), incorrect: z.string().optional() })
     .optional(),
+  /** Must-know: a wrong answer fails the attempt whatever the score. */
+  critical: z.boolean().optional(),
+  /** The course objective it tests; a drawn quiz spreads its questions across them. */
+  objective: z.string().max(100).optional(),
 });
 export type QuizQuestion = z.infer<typeof quizQuestion>;
 
@@ -31,6 +35,8 @@ export const quiz = auditable.extend({
   questions: z.array(quizQuestion).default([]),
   passThreshold: z.number().min(0).max(100).default(70),
   maxAttempts: count.optional(),
+  /** Ask each attempt this many questions drawn from the bank (critical ones always). */
+  drawCount: count.optional(),
   randomize: z.boolean().default(false),
   scoring: z.enum(['percent', 'points']).default('percent'),
 });

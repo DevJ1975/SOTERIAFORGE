@@ -46,9 +46,13 @@ written after the fact from the git history.
   badges with shareable signed credentials), the Arcade (daily challenge, cabinets,
   season standings, joining the public boards) and profile pictures (the 18 preset
   avatars or a photo). The wallet card follows once PR 108 lands. (#133)
+- HazCom Phase 2 activities: Marco's Shift (a branching story with photos), SDS Explorer
+  (find answers in a full 16-section SDS), Label Bench (build a shipping label and a
+  spray-bottle label), and Pictogram Blitz (timed match with real GHS pictograms). Quizzes
+  can now mark must-know questions (a miss fails the attempt at any score) and draw a fresh
+  set of questions from a bank on each attempt ("Questions per attempt" in the quiz editor).
 - Learner Courses page groups courses into three program folders (Forklift Operator, Forge Manufacturing, Hazard Communication), each with a captioned preview video; a folder page lists its courses in teaching order with progress, time, assigned/due tags and one Continue button. Load with `manage.py seed_course_folders --tenant <id>` (the course loaders also run it). New API `GET /api/course-folders`, tables `learning_coursefolder` / `learning_coursefolderentry` (RLS). (#132)
 - Course folders: shorter card summaries, "Before you start" notes shown as one point per line, and folder pages now called "Training program" everywhere, after a joint adult-learning and safety review (#132)
-
 - This changelog. Every pull request now adds a line here.
 - Standalone course "Hazard Communication: Your Right to Know" (10 short lessons,
   10 games, Coach Ray narration, eyewash video, 15-question final check) and a
@@ -60,6 +64,15 @@ written after the fact from the git history.
   sort, dust and nitrogen-room photo hunts, Glove Chooser (read SDS section 8),
   Senses check, and a scenario-based final with an eyewash-steps ordering
   question. Content only, no code changes.
+- Ideas board for learners (Ideas in the learner menu): post ideas about safety
+  at your site, training, the workplace or the app, vote, comment, and follow
+  the status (New, Under review, Planned, Done, Not now). Anonymous posts hide
+  the name from everyone, admins included. Safety ideas remind people that a
+  hazard right now goes to a supervisor, not the board. Admins answer, set the
+  status, join duplicates and hide posts under Ideas board; the console sees
+  app feedback from every company. A named idea marked Done earns 100 XP.
+  Step-by-step guide with screenshots (EN/ES) at /ideas/guide and
+  `docs/ideas-board.md`. (#135)
 
 ### Changed
 

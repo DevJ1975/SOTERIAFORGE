@@ -6,7 +6,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ("gamification", "0009_xp_live_sources"),
+        ("gamification", "0010_xp_live_sources"),
     ]
 
     operations = [

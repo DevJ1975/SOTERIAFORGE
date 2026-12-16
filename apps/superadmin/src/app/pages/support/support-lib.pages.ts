@@ -2,6 +2,8 @@
 // them without making the whole library a lazy import.
 export {
   ErrorLogComponent,
+  IdeaDetailComponent,
+  IdeasManageComponent,
   SupportGuideComponent,
   SupportInboxComponent,
   SupportThreadComponent,

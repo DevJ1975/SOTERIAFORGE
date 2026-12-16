@@ -267,6 +267,10 @@ class PublicQuestionSerializer(serializers.Serializer):
     matching = MatchingColumnsSerializer(
         required=False, help_text='Matching only. Answer with "left:right" option ids.'
     )
+    critical = serializers.BooleanField(
+        required=False,
+        help_text="Sent (true) only for a must-know question: missing it fails the attempt.",
+    )
 
 
 class AnsweredSerializer(serializers.Serializer):
@@ -282,6 +286,11 @@ class LessonQuizSerializer(serializers.Serializer):
     maxAttempts = serializers.IntegerField(allow_null=True)
     questions = PublicQuestionSerializer(many=True)
     answered = serializers.DictField(child=AnsweredSerializer())
+    # Optional in the schema so older clients and saved fixtures still parse.
+    drawn = serializers.BooleanField(
+        required=False,
+        help_text="The questions are this attempt's draw from a bank; refetch for a retry.",
+    )
 
 
 class LessonProgressSerializer(serializers.Serializer):

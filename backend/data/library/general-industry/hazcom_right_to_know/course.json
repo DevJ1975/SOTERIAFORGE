@@ -118,6 +118,27 @@
     },
     "ghs_env": {
       "file": "ghs_env.jpg"
+    },
+    "ghs_corr": {
+      "file": "ghs_corr.jpg"
+    },
+    "story_b1": {
+      "file": "story_b1.jpg"
+    },
+    "story_b2": {
+      "file": "story_b2.jpg"
+    },
+    "story_b3": {
+      "file": "story_b3.jpg"
+    },
+    "story_b4": {
+      "file": "story_b4.jpg"
+    },
+    "story_b5": {
+      "file": "story_b5.jpg"
+    },
+    "story_b6": {
+      "file": "story_b6.jpg"
     }
   },
   "videos": {},
@@ -1407,75 +1428,131 @@
       }
     },
     "builder": {
-      "title": "Label Builder",
+      "title": "Label Bench",
       "config": {
         "kind": "sort_buckets",
-        "title": "Build a shipping label. Which of these must be on it?",
-        "passMark": 75,
+        "layout": "label",
+        "passMark": 80,
+        "title": "Build the shipping label for Ecolab Industrial Degreaser. Drag each piece to its place on the label. What doesn't belong goes in the tray.",
         "cards": [
           {
             "id": "name",
-            "label": "Product name"
+            "label": "Ecolab Industrial Degreaser"
           },
           {
-            "id": "word",
-            "label": "Signal word"
+            "id": "danger",
+            "label": "DANGER"
           },
           {
-            "id": "picto",
-            "label": "Pictograms"
+            "id": "corr",
+            "label": "Corrosion pictogram",
+            "imageUrl": "picture:ghs_corr",
+            "imageFit": "contain"
           },
           {
-            "id": "hst",
-            "label": "Hazard statements"
+            "id": "h314",
+            "label": "Causes severe skin burns and eye damage."
           },
           {
-            "id": "pst",
-            "label": "Precautionary statements"
+            "id": "h290",
+            "label": "May be corrosive to metals."
+          },
+          {
+            "id": "p280",
+            "label": "Wear protective gloves, protective clothing, eye protection and face protection."
+          },
+          {
+            "id": "p310",
+            "label": "IF IN EYES: Rinse cautiously with water for several minutes. Immediately call a POISON CENTER/doctor."
           },
           {
             "id": "co",
-            "label": "Company name, address and phone"
+            "label": "Ecolab Inc. · 4050 Corporate Dr., #100, Grapevine, Texas 76051 · 1-866-999-7484"
           },
           {
-            "id": "date",
-            "label": "The date the container was opened"
+            "id": "caution",
+            "label": "CAUTION"
           },
           {
-            "id": "user",
-            "label": "Who used it last"
+            "id": "flame",
+            "label": "Flame pictogram",
+            "imageUrl": "picture:ghs_flame",
+            "imageFit": "contain"
+          },
+          {
+            "id": "hflam",
+            "label": "Highly flammable liquid and vapor."
           },
           {
             "id": "price",
-            "label": "The price"
+            "label": "Price: $42.00"
+          },
+          {
+            "id": "opened",
+            "label": "Opened 3/14 by J.R."
           }
         ],
         "buckets": [
           {
-            "id": "must",
-            "label": "Must be on the label",
-            "correctCardIds": ["name", "word", "picto", "hst", "pst", "co"]
+            "id": "product",
+            "zone": "product",
+            "label": "Product identifier",
+            "correctCardIds": ["name"]
           },
           {
-            "id": "not",
-            "label": "Not required",
-            "correctCardIds": ["date", "user", "price"]
+            "id": "signal",
+            "zone": "signal",
+            "label": "Signal word",
+            "correctCardIds": ["danger"]
+          },
+          {
+            "id": "pictograms",
+            "zone": "pictograms",
+            "label": "Pictograms",
+            "correctCardIds": ["corr"]
+          },
+          {
+            "id": "hazards",
+            "zone": "hazards",
+            "label": "Hazard statements",
+            "correctCardIds": ["h314", "h290"]
+          },
+          {
+            "id": "precautions",
+            "zone": "precautions",
+            "label": "Precautionary statements",
+            "correctCardIds": ["p280", "p310"]
+          },
+          {
+            "id": "supplier",
+            "zone": "supplier",
+            "label": "Name, address and phone of the maker",
+            "correctCardIds": ["co"]
+          },
+          {
+            "id": "off",
+            "zone": "off",
+            "label": "Doesn't belong on this label",
+            "correctCardIds": ["caution", "flame", "hflam", "price", "opened"]
           }
         ]
       }
     },
     "pictos": {
-      "title": "Pictogram Match",
+      "title": "Pictogram Blitz",
       "config": {
         "kind": "match_pairs",
-        "title": "Match each pictogram to what it warns you about.",
         "passMark": 80,
+        "timeLimitSeconds": 120,
+        "title": "Pictogram Blitz: match all nine pictograms to what they warn about before the clock runs out.",
         "pairs": [
           {
             "id": "flame",
             "question": {
               "id": "flame-q",
-              "label": "Flame"
+              "label": "Flame",
+              "imageUrl": "picture:ghs_flame",
+              "imageFit": "contain"
             },
             "answer": {
               "id": "flame-a",
@@ -1483,54 +1560,77 @@
             }
           },
           {
-            "id": "ox",
+            "id": "oxid",
             "question": {
-              "id": "ox-q",
-              "label": "Flame over circle"
+              "id": "oxid-q",
+              "label": "Flame over circle",
+              "imageUrl": "picture:ghs_oxid",
+              "imageFit": "contain"
             },
             "answer": {
-              "id": "ox-a",
+              "id": "oxid-a",
               "label": "Oxidizer that feeds a fire"
+            }
+          },
+          {
+            "id": "explos",
+            "question": {
+              "id": "explos-q",
+              "label": "Exploding bomb",
+              "imageUrl": "picture:ghs_explos",
+              "imageFit": "contain"
+            },
+            "answer": {
+              "id": "explos-a",
+              "label": "Can explode"
+            }
+          },
+          {
+            "id": "gas",
+            "question": {
+              "id": "gas-q",
+              "label": "Gas cylinder",
+              "imageUrl": "picture:ghs_gas",
+              "imageFit": "contain"
+            },
+            "answer": {
+              "id": "gas-a",
+              "label": "Gas under pressure"
             }
           },
           {
             "id": "corr",
             "question": {
               "id": "corr-q",
-              "label": "Corrosion"
+              "label": "Corrosion",
+              "imageUrl": "picture:ghs_corr",
+              "imageFit": "contain"
             },
             "answer": {
               "id": "corr-a",
-              "label": "Destroys skin, eyes and metal"
-            }
-          },
-          {
-            "id": "cyl",
-            "question": {
-              "id": "cyl-q",
-              "label": "Gas cylinder"
-            },
-            "answer": {
-              "id": "cyl-a",
-              "label": "Gas under pressure"
+              "label": "Burns skin and eyes, eats metal"
             }
           },
           {
             "id": "skull",
             "question": {
               "id": "skull-q",
-              "label": "Skull and crossbones"
+              "label": "Skull and crossbones",
+              "imageUrl": "picture:ghs_skull",
+              "imageFit": "contain"
             },
             "answer": {
               "id": "skull-a",
-              "label": "Can kill in small amounts"
+              "label": "Small amounts can kill"
             }
           },
           {
             "id": "health",
             "question": {
               "id": "health-q",
-              "label": "Health hazard"
+              "label": "Health hazard",
+              "imageUrl": "picture:ghs_health",
+              "imageFit": "contain"
             },
             "answer": {
               "id": "health-a",
@@ -1541,11 +1641,26 @@
             "id": "excl",
             "question": {
               "id": "excl-q",
-              "label": "Exclamation mark"
+              "label": "Exclamation mark",
+              "imageUrl": "picture:ghs_excl",
+              "imageFit": "contain"
             },
             "answer": {
               "id": "excl-a",
               "label": "Irritant, less severe harm"
+            }
+          },
+          {
+            "id": "env",
+            "question": {
+              "id": "env-q",
+              "label": "Environment",
+              "imageUrl": "picture:ghs_env",
+              "imageFit": "contain"
+            },
+            "answer": {
+              "id": "env-a",
+              "label": "Harms fish and wildlife"
             }
           }
         ]
@@ -2582,11 +2697,1117 @@
           }
         ]
       }
+    },
+    "sdsx": {
+      "title": "SDS Explorer",
+      "config": {
+        "kind": "scenario_cards",
+        "mode": "document",
+        "passMark": 75,
+        "title": "Someone needs an answer from this SDS. Tap the section that has it.",
+        "document": {
+          "title": "SAFETY DATA SHEET: Ecolab Industrial Degreaser",
+          "subtitle": "Ecolab Inc. · Issued 04/16/2026 · Shortened for training. Use your site's current copy.",
+          "sections": [
+            {
+              "id": "s1",
+              "number": 1,
+              "title": "Product and company identification",
+              "lines": [
+                "Product name: INDUSTRIAL DEGREASER. Recommended use: degreaser. Reserved for industrial and professional use.",
+                "Company: Ecolab Inc., 4050 Corporate Dr., #100, Grapevine, Texas 76051. 1-866-999-7484.",
+                "Emergency health information: 1-866-897-8061 (US/Canada).",
+                "Issuing date: 04/16/2026."
+              ]
+            },
+            {
+              "id": "s2",
+              "number": 2,
+              "title": "Hazards identification",
+              "lines": [
+                "As sold: corrosive to metals, Category 1. Skin corrosion, Category 1C. Serious eye damage, Category 1.",
+                "Signal word: Danger. Pictogram: corrosion.",
+                "Hazard statements: May be corrosive to metals. Causes severe skin burns and eye damage.",
+                "Precautionary statements include: Wear protective gloves, protective clothing, eye protection and face protection. IF IN EYES: Rinse cautiously with water for several minutes. Immediately call a POISON CENTER/doctor. Store locked up."
+              ]
+            },
+            {
+              "id": "s3",
+              "number": 3,
+              "title": "Composition/information on ingredients",
+              "lines": [
+                "Sodium dodecylbenzene sulfonate (25155-30-0): 3 to 7%.",
+                "2-(2-butoxyethoxy)ethanol (112-34-5): 1 to 5%.",
+                "Tetrasodium EDTA (64-02-8): 1 to 5%.",
+                "Sodium hydroxide (1310-73-2): 0.1 to 1%."
+              ]
+            },
+            {
+              "id": "s4",
+              "number": 4,
+              "title": "First aid measures",
+              "lines": [
+                "Eye contact: Rinse immediately with plenty of water, also under the eyelids, for at least 15 minutes. Remove contact lenses, if present and easy to do. Continue rinsing. Get medical attention immediately.",
+                "Skin contact: Wash off immediately with plenty of water for at least 15 minutes. Get medical attention immediately.",
+                "If swallowed: Rinse mouth with water. Do NOT induce vomiting. Get medical attention immediately.",
+                "If inhaled: Remove to fresh air. Get medical attention if symptoms occur."
+              ]
+            },
+            {
+              "id": "s5",
+              "number": 5,
+              "title": "Fire-fighting measures",
+              "lines": [
+                "Not flammable or combustible.",
+                "Use extinguishing measures that are appropriate to local circumstances and the surrounding environment."
+              ]
+            },
+            {
+              "id": "s6",
+              "number": 6,
+              "title": "Accidental release measures",
+              "lines": [
+                "Keep people away from and upwind of the spill. Avoid contact with skin and eyes. Clean-up is conducted by trained personnel only. Refer to protective measures listed in sections 7 and 8.",
+                "Do not allow contact with soil, surface or ground water.",
+                "Stop the leak if safe to do so. Contain with non-combustible absorbent (sand, earth, vermiculite) and place in a container for disposal. For large spills, dike the material so runoff does not reach a waterway."
+              ]
+            },
+            {
+              "id": "s7",
+              "number": 7,
+              "title": "Handling and storage",
+              "lines": [
+                "Do not get in eyes, on skin, or on clothing. Use only with adequate ventilation. Wash hands thoroughly after handling.",
+                "Do not store near acids. Store in suitable labeled containers. Storage temperature 0 to 50 °C."
+              ]
+            },
+            {
+              "id": "s8",
+              "number": 8,
+              "title": "Exposure controls/personal protection",
+              "lines": [
+                "Sodium hydroxide: 2 mg/m3 (OSHA Z-1 TWA; ACGIH and NIOSH ceiling).",
+                "Eye protection: Wear eye protection and/or face protection.",
+                "Hand protection: standard glove type. Discard and replace gloves at any sign of degradation or chemical breakthrough.",
+                "Skin protection: suitable protective gloves, safety goggles and protective clothing."
+              ]
+            },
+            {
+              "id": "s9",
+              "number": 9,
+              "title": "Physical and chemical properties",
+              "lines": [
+                "Clear, dark violet liquid with a solvent odor. pH 11.8 to 13.4.",
+                "Flash point: not applicable. Soluble in water."
+              ]
+            },
+            {
+              "id": "s10",
+              "number": 10,
+              "title": "Stability and reactivity",
+              "lines": [
+                "Stable under normal conditions. No dangerous reaction known under conditions of normal use.",
+                "Incompatible materials: acids."
+              ]
+            },
+            {
+              "id": "s11",
+              "number": 11,
+              "title": "Toxicological information",
+              "lines": [
+                "Likely routes of exposure: inhalation, eye contact, skin contact.",
+                "Causes serious eye damage and severe skin burns. Swallowing causes digestive tract burns. May cause nose, throat and lung irritation.",
+                "Chronic exposure: health injuries are not known or expected under normal use."
+              ]
+            },
+            {
+              "id": "s12",
+              "number": 12,
+              "title": "Ecological information",
+              "lines": ["As sold: harmful to aquatic life."]
+            },
+            {
+              "id": "s13",
+              "number": 13,
+              "title": "Disposal considerations",
+              "lines": [
+                "Do not contaminate ponds, waterways or ditches with the chemical or used container.",
+                "Dispose of in an approved waste disposal facility under local, state and federal rules. RCRA hazardous waste: D002 (corrosive)."
+              ]
+            },
+            {
+              "id": "s14",
+              "number": 14,
+              "title": "Transport information",
+              "lines": [
+                "DOT: UN3266, Corrosive liquid, basic, inorganic, n.o.s. (sodium hydroxide, EDTA), Class 8, Packing Group III."
+              ]
+            },
+            {
+              "id": "s15",
+              "number": 15,
+              "title": "Regulatory information",
+              "lines": [
+                "SARA 311/312 hazards: corrosive to metals, skin corrosion, serious eye damage. Contains no chemicals listed under California Prop. 65."
+              ]
+            },
+            {
+              "id": "s16",
+              "number": 16,
+              "title": "Other information",
+              "lines": ["This training copy is shortened. Always use your site's current SDS."]
+            }
+          ]
+        },
+        "scenarios": [
+          {
+            "id": "eye",
+            "prompt": "Dee got a splash in the eye. While she's at the eyewash, what does the SDS say about how long to flush?",
+            "choices": [
+              {
+                "id": "s1",
+                "text": "Section 1",
+                "isCorrect": false
+              },
+              {
+                "id": "s2",
+                "text": "Section 2",
+                "isCorrect": false
+              },
+              {
+                "id": "s3",
+                "text": "Section 3",
+                "isCorrect": false
+              },
+              {
+                "id": "s4",
+                "text": "Section 4",
+                "isCorrect": true,
+                "feedback": "Section 4, first aid: at least 15 minutes, eyelids open, then medical. Eyewash first, SDS second."
+              },
+              {
+                "id": "s5",
+                "text": "Section 5",
+                "isCorrect": false
+              },
+              {
+                "id": "s6",
+                "text": "Section 6",
+                "isCorrect": false
+              },
+              {
+                "id": "s7",
+                "text": "Section 7",
+                "isCorrect": false
+              },
+              {
+                "id": "s8",
+                "text": "Section 8",
+                "isCorrect": false
+              },
+              {
+                "id": "s9",
+                "text": "Section 9",
+                "isCorrect": false
+              },
+              {
+                "id": "s10",
+                "text": "Section 10",
+                "isCorrect": false
+              },
+              {
+                "id": "s11",
+                "text": "Section 11",
+                "isCorrect": false
+              },
+              {
+                "id": "s12",
+                "text": "Section 12",
+                "isCorrect": false
+              },
+              {
+                "id": "s13",
+                "text": "Section 13",
+                "isCorrect": false
+              },
+              {
+                "id": "s14",
+                "text": "Section 14",
+                "isCorrect": false
+              },
+              {
+                "id": "s15",
+                "text": "Section 15",
+                "isCorrect": false
+              },
+              {
+                "id": "s16",
+                "text": "Section 16",
+                "isCorrect": false
+              }
+            ]
+          },
+          {
+            "id": "spill",
+            "prompt": "A jug tipped over. Who is allowed to clean it up, and how is it contained?",
+            "choices": [
+              {
+                "id": "s1",
+                "text": "Section 1",
+                "isCorrect": false
+              },
+              {
+                "id": "s2",
+                "text": "Section 2",
+                "isCorrect": false
+              },
+              {
+                "id": "s3",
+                "text": "Section 3",
+                "isCorrect": false
+              },
+              {
+                "id": "s4",
+                "text": "Section 4",
+                "isCorrect": false
+              },
+              {
+                "id": "s5",
+                "text": "Section 5",
+                "isCorrect": false
+              },
+              {
+                "id": "s6",
+                "text": "Section 6",
+                "isCorrect": true,
+                "feedback": "Section 6: trained personnel only, keep it out of drains and waterways, contain it with non-combustible absorbent. It sends you to sections 7 and 8 for the PPE."
+              },
+              {
+                "id": "s7",
+                "text": "Section 7",
+                "isCorrect": false
+              },
+              {
+                "id": "s8",
+                "text": "Section 8",
+                "isCorrect": false
+              },
+              {
+                "id": "s9",
+                "text": "Section 9",
+                "isCorrect": false
+              },
+              {
+                "id": "s10",
+                "text": "Section 10",
+                "isCorrect": false
+              },
+              {
+                "id": "s11",
+                "text": "Section 11",
+                "isCorrect": false
+              },
+              {
+                "id": "s12",
+                "text": "Section 12",
+                "isCorrect": false
+              },
+              {
+                "id": "s13",
+                "text": "Section 13",
+                "isCorrect": false
+              },
+              {
+                "id": "s14",
+                "text": "Section 14",
+                "isCorrect": false
+              },
+              {
+                "id": "s15",
+                "text": "Section 15",
+                "isCorrect": false
+              },
+              {
+                "id": "s16",
+                "text": "Section 16",
+                "isCorrect": false
+              }
+            ]
+          },
+          {
+            "id": "ppe",
+            "prompt": "What eye and hand protection does this product call for?",
+            "choices": [
+              {
+                "id": "s1",
+                "text": "Section 1",
+                "isCorrect": false
+              },
+              {
+                "id": "s2",
+                "text": "Section 2",
+                "isCorrect": false
+              },
+              {
+                "id": "s3",
+                "text": "Section 3",
+                "isCorrect": false
+              },
+              {
+                "id": "s4",
+                "text": "Section 4",
+                "isCorrect": false
+              },
+              {
+                "id": "s5",
+                "text": "Section 5",
+                "isCorrect": false
+              },
+              {
+                "id": "s6",
+                "text": "Section 6",
+                "isCorrect": false
+              },
+              {
+                "id": "s7",
+                "text": "Section 7",
+                "isCorrect": false
+              },
+              {
+                "id": "s8",
+                "text": "Section 8",
+                "isCorrect": true,
+                "feedback": "Section 8: eye and/or face protection, goggles and protective gloves. It only says 'standard glove type', so if that isn't clear, ask before you start."
+              },
+              {
+                "id": "s9",
+                "text": "Section 9",
+                "isCorrect": false
+              },
+              {
+                "id": "s10",
+                "text": "Section 10",
+                "isCorrect": false
+              },
+              {
+                "id": "s11",
+                "text": "Section 11",
+                "isCorrect": false
+              },
+              {
+                "id": "s12",
+                "text": "Section 12",
+                "isCorrect": false
+              },
+              {
+                "id": "s13",
+                "text": "Section 13",
+                "isCorrect": false
+              },
+              {
+                "id": "s14",
+                "text": "Section 14",
+                "isCorrect": false
+              },
+              {
+                "id": "s15",
+                "text": "Section 15",
+                "isCorrect": false
+              },
+              {
+                "id": "s16",
+                "text": "Section 16",
+                "isCorrect": false
+              }
+            ]
+          },
+          {
+            "id": "fire",
+            "prompt": "A coworker asks if it can catch fire.",
+            "choices": [
+              {
+                "id": "s1",
+                "text": "Section 1",
+                "isCorrect": false
+              },
+              {
+                "id": "s2",
+                "text": "Section 2",
+                "isCorrect": false
+              },
+              {
+                "id": "s3",
+                "text": "Section 3",
+                "isCorrect": false
+              },
+              {
+                "id": "s4",
+                "text": "Section 4",
+                "isCorrect": false
+              },
+              {
+                "id": "s5",
+                "text": "Section 5",
+                "isCorrect": true,
+                "feedback": "Section 5 says not flammable or combustible, and section 9 shows the flash point is not applicable."
+              },
+              {
+                "id": "s6",
+                "text": "Section 6",
+                "isCorrect": false
+              },
+              {
+                "id": "s7",
+                "text": "Section 7",
+                "isCorrect": false
+              },
+              {
+                "id": "s8",
+                "text": "Section 8",
+                "isCorrect": false
+              },
+              {
+                "id": "s9",
+                "text": "Section 9",
+                "isCorrect": true,
+                "feedback": "Section 5 says not flammable or combustible, and section 9 shows the flash point is not applicable."
+              },
+              {
+                "id": "s10",
+                "text": "Section 10",
+                "isCorrect": false
+              },
+              {
+                "id": "s11",
+                "text": "Section 11",
+                "isCorrect": false
+              },
+              {
+                "id": "s12",
+                "text": "Section 12",
+                "isCorrect": false
+              },
+              {
+                "id": "s13",
+                "text": "Section 13",
+                "isCorrect": false
+              },
+              {
+                "id": "s14",
+                "text": "Section 14",
+                "isCorrect": false
+              },
+              {
+                "id": "s15",
+                "text": "Section 15",
+                "isCorrect": false
+              },
+              {
+                "id": "s16",
+                "text": "Section 16",
+                "isCorrect": false
+              }
+            ]
+          },
+          {
+            "id": "phone",
+            "prompt": "It's 2 a.m. and you need the maker's emergency health number.",
+            "choices": [
+              {
+                "id": "s1",
+                "text": "Section 1",
+                "isCorrect": true,
+                "feedback": "Section 1 lists the emergency health information line: 1-866-897-8061."
+              },
+              {
+                "id": "s2",
+                "text": "Section 2",
+                "isCorrect": false
+              },
+              {
+                "id": "s3",
+                "text": "Section 3",
+                "isCorrect": false
+              },
+              {
+                "id": "s4",
+                "text": "Section 4",
+                "isCorrect": false
+              },
+              {
+                "id": "s5",
+                "text": "Section 5",
+                "isCorrect": false
+              },
+              {
+                "id": "s6",
+                "text": "Section 6",
+                "isCorrect": false
+              },
+              {
+                "id": "s7",
+                "text": "Section 7",
+                "isCorrect": false
+              },
+              {
+                "id": "s8",
+                "text": "Section 8",
+                "isCorrect": false
+              },
+              {
+                "id": "s9",
+                "text": "Section 9",
+                "isCorrect": false
+              },
+              {
+                "id": "s10",
+                "text": "Section 10",
+                "isCorrect": false
+              },
+              {
+                "id": "s11",
+                "text": "Section 11",
+                "isCorrect": false
+              },
+              {
+                "id": "s12",
+                "text": "Section 12",
+                "isCorrect": false
+              },
+              {
+                "id": "s13",
+                "text": "Section 13",
+                "isCorrect": false
+              },
+              {
+                "id": "s14",
+                "text": "Section 14",
+                "isCorrect": false
+              },
+              {
+                "id": "s15",
+                "text": "Section 15",
+                "isCorrect": false
+              },
+              {
+                "id": "s16",
+                "text": "Section 16",
+                "isCorrect": false
+              }
+            ]
+          },
+          {
+            "id": "store",
+            "prompt": "There's room on the shelf next to the acid descaler. Can it go there?",
+            "choices": [
+              {
+                "id": "s1",
+                "text": "Section 1",
+                "isCorrect": false
+              },
+              {
+                "id": "s2",
+                "text": "Section 2",
+                "isCorrect": false
+              },
+              {
+                "id": "s3",
+                "text": "Section 3",
+                "isCorrect": false
+              },
+              {
+                "id": "s4",
+                "text": "Section 4",
+                "isCorrect": false
+              },
+              {
+                "id": "s5",
+                "text": "Section 5",
+                "isCorrect": false
+              },
+              {
+                "id": "s6",
+                "text": "Section 6",
+                "isCorrect": false
+              },
+              {
+                "id": "s7",
+                "text": "Section 7",
+                "isCorrect": true,
+                "feedback": "No. Section 7 says do not store near acids, and section 10 lists acids as incompatible."
+              },
+              {
+                "id": "s8",
+                "text": "Section 8",
+                "isCorrect": false
+              },
+              {
+                "id": "s9",
+                "text": "Section 9",
+                "isCorrect": false
+              },
+              {
+                "id": "s10",
+                "text": "Section 10",
+                "isCorrect": true,
+                "feedback": "No. Section 7 says do not store near acids, and section 10 lists acids as incompatible."
+              },
+              {
+                "id": "s11",
+                "text": "Section 11",
+                "isCorrect": false
+              },
+              {
+                "id": "s12",
+                "text": "Section 12",
+                "isCorrect": false
+              },
+              {
+                "id": "s13",
+                "text": "Section 13",
+                "isCorrect": false
+              },
+              {
+                "id": "s14",
+                "text": "Section 14",
+                "isCorrect": false
+              },
+              {
+                "id": "s15",
+                "text": "Section 15",
+                "isCorrect": false
+              },
+              {
+                "id": "s16",
+                "text": "Section 16",
+                "isCorrect": false
+              }
+            ]
+          },
+          {
+            "id": "chronic",
+            "prompt": "A coworker asks if using it every day will cause long-term health problems.",
+            "choices": [
+              {
+                "id": "s1",
+                "text": "Section 1",
+                "isCorrect": false
+              },
+              {
+                "id": "s2",
+                "text": "Section 2",
+                "isCorrect": false
+              },
+              {
+                "id": "s3",
+                "text": "Section 3",
+                "isCorrect": false
+              },
+              {
+                "id": "s4",
+                "text": "Section 4",
+                "isCorrect": false
+              },
+              {
+                "id": "s5",
+                "text": "Section 5",
+                "isCorrect": false
+              },
+              {
+                "id": "s6",
+                "text": "Section 6",
+                "isCorrect": false
+              },
+              {
+                "id": "s7",
+                "text": "Section 7",
+                "isCorrect": false
+              },
+              {
+                "id": "s8",
+                "text": "Section 8",
+                "isCorrect": false
+              },
+              {
+                "id": "s9",
+                "text": "Section 9",
+                "isCorrect": false
+              },
+              {
+                "id": "s10",
+                "text": "Section 10",
+                "isCorrect": false
+              },
+              {
+                "id": "s11",
+                "text": "Section 11",
+                "isCorrect": true,
+                "feedback": "Section 11: long-term injuries are not known or expected under normal use. The danger is burns to eyes and skin."
+              },
+              {
+                "id": "s12",
+                "text": "Section 12",
+                "isCorrect": false
+              },
+              {
+                "id": "s13",
+                "text": "Section 13",
+                "isCorrect": false
+              },
+              {
+                "id": "s14",
+                "text": "Section 14",
+                "isCorrect": false
+              },
+              {
+                "id": "s15",
+                "text": "Section 15",
+                "isCorrect": false
+              },
+              {
+                "id": "s16",
+                "text": "Section 16",
+                "isCorrect": false
+              }
+            ]
+          },
+          {
+            "id": "drain",
+            "prompt": "Half a bucket is left at the end of the shift. Can it go down the storm drain?",
+            "choices": [
+              {
+                "id": "s1",
+                "text": "Section 1",
+                "isCorrect": false
+              },
+              {
+                "id": "s2",
+                "text": "Section 2",
+                "isCorrect": false
+              },
+              {
+                "id": "s3",
+                "text": "Section 3",
+                "isCorrect": false
+              },
+              {
+                "id": "s4",
+                "text": "Section 4",
+                "isCorrect": false
+              },
+              {
+                "id": "s5",
+                "text": "Section 5",
+                "isCorrect": false
+              },
+              {
+                "id": "s6",
+                "text": "Section 6",
+                "isCorrect": false
+              },
+              {
+                "id": "s7",
+                "text": "Section 7",
+                "isCorrect": false
+              },
+              {
+                "id": "s8",
+                "text": "Section 8",
+                "isCorrect": false
+              },
+              {
+                "id": "s9",
+                "text": "Section 9",
+                "isCorrect": false
+              },
+              {
+                "id": "s10",
+                "text": "Section 10",
+                "isCorrect": false
+              },
+              {
+                "id": "s11",
+                "text": "Section 11",
+                "isCorrect": false
+              },
+              {
+                "id": "s12",
+                "text": "Section 12",
+                "isCorrect": false
+              },
+              {
+                "id": "s13",
+                "text": "Section 13",
+                "isCorrect": true,
+                "feedback": "Section 13: keep it out of waterways and send it to an approved waste facility. As sold it's a corrosive hazardous waste (D002)."
+              },
+              {
+                "id": "s14",
+                "text": "Section 14",
+                "isCorrect": false
+              },
+              {
+                "id": "s15",
+                "text": "Section 15",
+                "isCorrect": false
+              },
+              {
+                "id": "s16",
+                "text": "Section 16",
+                "isCorrect": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "wplabel": {
+      "title": "Label the spray bottle",
+      "config": {
+        "kind": "sort_buckets",
+        "layout": "label",
+        "passMark": 80,
+        "title": "You poured Ecolab Industrial Degreaser into a spray bottle for second shift. Build its workplace label.",
+        "cards": [
+          {
+            "id": "name",
+            "label": "Ecolab Industrial Degreaser"
+          },
+          {
+            "id": "corr",
+            "label": "Corrosion pictogram",
+            "imageUrl": "picture:ghs_corr",
+            "imageFit": "contain"
+          },
+          {
+            "id": "burns",
+            "label": "Causes severe skin and eye burns."
+          },
+          {
+            "id": "cleaner",
+            "label": "Cleaner"
+          },
+          {
+            "id": "who",
+            "label": "Who filled it"
+          },
+          {
+            "id": "price",
+            "label": "The price"
+          }
+        ],
+        "buckets": [
+          {
+            "id": "product",
+            "zone": "product",
+            "label": "Product name (the same as the SDS)",
+            "correctCardIds": ["name"]
+          },
+          {
+            "id": "hazards",
+            "zone": "hazards",
+            "label": "Its hazards: words, pictures or symbols",
+            "correctCardIds": ["corr", "burns"]
+          },
+          {
+            "id": "off",
+            "zone": "off",
+            "label": "Not enough, or not required",
+            "correctCardIds": ["cleaner", "who", "price"]
+          }
+        ]
+      }
+    },
+    "shift": {
+      "title": "Marco's shift",
+      "config": {
+        "kind": "scenario_cards",
+        "mode": "story",
+        "passMark": 80,
+        "title": "Marco's shift: make the calls he didn't. A wrong call rewinds the moment.",
+        "scenarios": [
+          {
+            "id": "b1",
+            "prompt": "10 p.m. Your lead hands Marco a new degreaser. \"Same as the old stuff. Just use it.\"",
+            "imageUrl": "picture:story_b1",
+            "imageAlt": "Marco at his cleaning cart holding a new white jug while his lead walks away.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Use it the way he used the old one.",
+                "isCorrect": false,
+                "outcome": "Twenty minutes in, his gloves feel slippery and his wrist starts to burn. The new product is far stronger.",
+                "feedback": "New product, new hazards. Read the label before the job, every time."
+              },
+              {
+                "id": "b",
+                "text": "Read the label first, and ask where its SDS is.",
+                "isCorrect": true,
+                "outcome": "DANGER, the corrosion pictogram, and 'causes severe skin burns and eye damage'. Not the old stuff at all.",
+                "feedback": "That's your right to know. Thirty seconds on the label tells you what the job needs."
+              },
+              {
+                "id": "c",
+                "text": "Smell it to see if it's the same.",
+                "isCorrect": false,
+                "outcome": "A sharp sting in his nose and throat. Smell tells you nothing about how strong it is.",
+                "feedback": "Never sniff a chemical to identify it. Read the label."
+              }
+            ]
+          },
+          {
+            "id": "b2",
+            "prompt": "The label says: wear eye protection and face protection. The goggles are at the PPE station across the room.",
+            "imageUrl": "picture:story_b2",
+            "imageAlt": "Marco reading the jug's label; goggles and a face shield hang on a PPE station behind him.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "It's a quick job. Skip them this once.",
+                "isCorrect": false,
+                "outcome": "The brush flicks back. A few drops catch him in the eye. This is how the night in Lesson 0 started.",
+                "feedback": "Quick jobs are when it happens. If the label says goggles, it's goggles."
+              },
+              {
+                "id": "b",
+                "text": "Walk over and put on splash goggles and the face shield.",
+                "isCorrect": true,
+                "outcome": "Two minutes. When the brush flicks back, the drops hit the shield.",
+                "feedback": "Right. Wear what the label says, for the whole job."
+              },
+              {
+                "id": "c",
+                "text": "Use the safety glasses already on his head.",
+                "isCorrect": false,
+                "outcome": "A splash runs down his forehead and in around the side of the lens.",
+                "feedback": "Safety glasses have gaps. A corrosive needs splash goggles, and this label adds a face shield."
+              }
+            ]
+          },
+          {
+            "id": "b3",
+            "prompt": "Before he starts: where's the nearest eyewash, and can he get there with his eyes shut?",
+            "imageUrl": "picture:story_b3",
+            "imageAlt": "A plumbed eyewash station on the wall with a green sign; a pallet sits near the walkway.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "He'll find it if he ever needs it.",
+                "isCorrect": false,
+                "outcome": "If he needs it, he won't be able to see. Last time it took him thirty feet and a coworker to find it.",
+                "feedback": "Find the eyewash before the job, not after the splash."
+              },
+              {
+                "id": "b",
+                "text": "Walk to it now, and get the pallet moved out of the path.",
+                "isCorrect": true,
+                "outcome": "Ten seconds away, nothing in the way. He knows the route.",
+                "feedback": "Right. Know the way before you need it, and keep the path clear."
+              },
+              {
+                "id": "c",
+                "text": "Check where the SDS binder is instead.",
+                "isCorrect": false,
+                "outcome": "The binder is good to know, but in a splash the eyewash is what saves the eye.",
+                "feedback": "Eyewash first. The SDS comes after someone is flushing."
+              }
+            ]
+          },
+          {
+            "id": "b4",
+            "prompt": "He fills a spray bottle from the jug and leaves it on the cart for second shift.",
+            "imageUrl": "picture:story_b4",
+            "imageAlt": "Gloved hands pouring the degreaser into a blank spray bottle over a spill tray.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Leave it as is. Everyone knows what's in it.",
+                "isCorrect": false,
+                "outcome": "Second shift thinks it's the mild cleaner and sprays it bare-handed.",
+                "feedback": "Nobody knows what's in an unlabeled bottle. That's why the rule exists."
+              },
+              {
+                "id": "b",
+                "text": "Write 'cleaner' on it in marker.",
+                "isCorrect": false,
+                "outcome": "'Cleaner' could be anything. Second shift still doesn't know it burns.",
+                "feedback": "A workplace label needs the product name and its hazards."
+              },
+              {
+                "id": "c",
+                "text": "Label it with the product name and its hazards.",
+                "isCorrect": true,
+                "outcome": "Second shift reads 'Industrial Degreaser, causes severe skin and eye burns' and grabs goggles and gloves.",
+                "feedback": "Right. Someone else will use it, so it gets a workplace label."
+              }
+            ]
+          },
+          {
+            "id": "b5",
+            "prompt": "A hose kicks back and sprays Dee in the face. She's squeezing her eyes shut.",
+            "imageUrl": "picture:story_b5",
+            "imageAlt": "Dee with her eyes shut and hands away from her face while Marco reaches for her arm; an eyewash is on the wall behind.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Run for the SDS binder to see what to do.",
+                "isCorrect": false,
+                "outcome": "By the time he's back, Dee has been rubbing her eyes for a minute and a half.",
+                "feedback": "Eyewash first. Seconds count with a caustic. Someone else gets the SDS."
+              },
+              {
+                "id": "b",
+                "text": "Walk her to the eyewash now, hold her eyelids open, and yell for someone to call for help.",
+                "isCorrect": true,
+                "outcome": "Dee flushes a full 15 minutes while the lead calls it in and brings SDS section 4 to the medic.",
+                "feedback": "Right. Don't rub, eyewash now, eyelids open, a full 15 minutes, then medical."
+              },
+              {
+                "id": "c",
+                "text": "Hand her a wet rag to wipe her eyes.",
+                "isCorrect": false,
+                "outcome": "Wiping grinds the chemical in. Her eye is still burning.",
+                "feedback": "Never wipe or rub. Only the eyewash flushes it out."
+              }
+            ]
+          },
+          {
+            "id": "b6",
+            "prompt": "End of shift. A jug has tipped under the cart and a small puddle is creeping toward the floor drain.",
+            "imageUrl": "picture:story_b6",
+            "imageAlt": "A tipped jug leaking a small puddle toward a floor drain; Marco stands back with a radio.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Hose it down the drain to get it off the floor.",
+                "isCorrect": false,
+                "outcome": "Corrosive degreaser goes straight into the sewer, a release your site may have to report.",
+                "feedback": "Never wash a spill into a drain."
+              },
+              {
+                "id": "b",
+                "text": "Stay back, call it in, and follow the site spill procedure. Clean up only if he's trained, allowed and wearing the PPE the SDS calls for.",
+                "isCorrect": true,
+                "outcome": "The lead brings the spill kit. Marco is trained, so he puts on the PPE the SDS calls for and they dike it before the drain.",
+                "feedback": "Right. Small, known, trained, equipped and allowed. Otherwise leave it and call it in."
+              },
+              {
+                "id": "c",
+                "text": "Leave it for day shift.",
+                "isCorrect": false,
+                "outcome": "It reaches the drain overnight, and someone slips in it at 6 a.m.",
+                "feedback": "A spill doesn't wait for the next shift. Call it in now."
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   "quiz": {
     "title": "Final check",
     "passThreshold": 80,
+    "drawCount": 15,
     "questions": [
       {
         "id": "f01",
@@ -2770,9 +3991,10 @@
         ],
         "answerKey": [],
         "feedback": {
-          "correct": "Section 6, accidental release, covers spill cleanup and its PPE.",
-          "incorrect": "Section 6, accidental release, covers spill cleanup and its PPE."
-        }
+          "correct": "Start at section 6, accidental release: it covers spill cleanup and lists its PPE or points you to section 8 for it.",
+          "incorrect": "Start at section 6, accidental release: it covers spill cleanup and lists its PPE or points you to section 8 for it."
+        },
+        "critical": true
       },
       {
         "id": "f07",
@@ -2958,7 +4180,8 @@
         "feedback": {
           "correct": "Acids and bleach release toxic gas if they meet. SDS section 7 lists what can't be stored together.",
           "incorrect": "Acids and bleach release toxic gas if they meet. SDS section 7 lists what can't be stored together."
-        }
+        },
+        "critical": true
       },
       {
         "id": "f13",
@@ -3054,6 +4277,287 @@
         "feedback": {
           "correct": "Right. Eyewash first, eyelids open, a full fifteen minutes, then medical. Every time.",
           "incorrect": "Eyewash first: don't rub, push the paddle, eyelids open and roll the eyes, a full 15 minutes while someone calls for help, then medical."
+        },
+        "critical": true
+      },
+      {
+        "id": "n01",
+        "objective": "HAZCOM.7",
+        "type": "mcq",
+        "prompt": "Degreaser splashes into your eye and it stings badly. What do your hands do?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Rub the eye to work the drops out"
+          },
+          {
+            "id": "b",
+            "text": "Wipe the eye with your glove, then rinse"
+          },
+          {
+            "id": "c",
+            "text": "Cover the eye with your palm until it eases"
+          },
+          {
+            "id": "d",
+            "text": "Stay off your eyes while you get to the eyewash",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Rubbing or wiping grinds the chemical in. Hands off, straight to the eyewash, eyelids held open.",
+          "incorrect": "Rubbing or wiping grinds the chemical in. Hands off, straight to the eyewash, eyelids held open."
+        },
+        "critical": true
+      },
+      {
+        "id": "n02",
+        "objective": "HAZCOM.4",
+        "type": "mcq",
+        "prompt": "SDS section 4 says: \"Eyes: Immediately flush with plenty of water for at least 15 minutes. Get medical attention immediately.\" Your coworker has flushed for 5 minutes and says it feels fine. What now?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Stop, since the pain has gone"
+          },
+          {
+            "id": "b",
+            "text": "Switch to eye drops from the first-aid kit"
+          },
+          {
+            "id": "c",
+            "text": "Keep flushing to the full 15 minutes, then medical",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Go back to work and keep an eye on it"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Feeling better isn't the end point. A full 15 minutes, then medical, as section 4 says.",
+          "incorrect": "Feeling better isn't the end point. A full 15 minutes, then medical, as section 4 says."
+        }
+      },
+      {
+        "id": "n03",
+        "objective": "HAZCOM.4",
+        "type": "mcq",
+        "prompt": "SDS section 10 says: \"Incompatible materials: acids, aluminum, zinc.\" You're about to soak parts in an aluminum tray. What do you do?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Go ahead, since metal trays are tough"
+          },
+          {
+            "id": "b",
+            "text": "Thin the product with extra water first"
+          },
+          {
+            "id": "c",
+            "text": "Shorten the soak to a few minutes"
+          },
+          {
+            "id": "d",
+            "text": "Use a tray made of something else and tell your lead",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Section 10 lists what it reacts with. Caustic on aluminum gives off hydrogen gas.",
+          "incorrect": "Section 10 lists what it reacts with. Caustic on aluminum gives off hydrogen gas."
+        }
+      },
+      {
+        "id": "n04",
+        "objective": "HAZCOM.2",
+        "type": "mcq",
+        "prompt": "Two jugs carry the same pictogram. One says DANGER, the other says WARNING. Which needs more care?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "The WARNING jug, since warnings come first"
+          },
+          {
+            "id": "b",
+            "text": "The DANGER jug, since it's the more severe hazard",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Both are the same, since the pictogram matches"
+          },
+          {
+            "id": "d",
+            "text": "Neither, unless the SDS says so"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Same pictogram, different signal word. Danger is the more severe hazard. Read both.",
+          "incorrect": "Same pictogram, different signal word. Danger is the more severe hazard. Read both."
+        }
+      },
+      {
+        "id": "n05",
+        "objective": "HAZCOM.3",
+        "type": "mcq",
+        "prompt": "A drum's label shows the skull and crossbones. What does that tell you?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Small amounts can kill, so follow the label and SDS exactly",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "It mainly harms fish and wildlife"
+          },
+          {
+            "id": "c",
+            "text": "It catches fire easily near heat"
+          },
+          {
+            "id": "d",
+            "text": "It's stored under pressure"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Skull and crossbones is acute toxicity: small amounts can kill.",
+          "incorrect": "Skull and crossbones is acute toxicity: small amounts can kill."
+        }
+      },
+      {
+        "id": "n06",
+        "objective": "HAZCOM.5",
+        "type": "mcq",
+        "prompt": "A coworker labeled a spray bottle 'cleaner' in marker. Is that enough?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "No, it needs the product name and its hazards",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Yes, since it says what it's for"
+          },
+          {
+            "id": "c",
+            "text": "Yes, if it gets used up today"
+          },
+          {
+            "id": "d",
+            "text": "Only if the bottle is a standard color"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "A workplace label needs the product identifier and its hazards. [1910.1200(f)(6)]",
+          "incorrect": "A workplace label needs the product identifier and its hazards. [1910.1200(f)(6)]"
+        }
+      },
+      {
+        "id": "n07",
+        "objective": "HAZCOM.6",
+        "type": "mcq",
+        "prompt": "You're spraying degreaser inside a tank and start to cough. What do you do first?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Stop, get out to fresh air and report it",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Put on a dust mask and finish up"
+          },
+          {
+            "id": "c",
+            "text": "Speed up to finish before it gets worse"
+          },
+          {
+            "id": "d",
+            "text": "Open the tank drain to let it air out"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Coughing means you're breathing it in. Out first, then report. A dust mask doesn't stop chemical mist.",
+          "incorrect": "Coughing means you're breathing it in. Out first, then report. A dust mask doesn't stop chemical mist."
+        }
+      },
+      {
+        "id": "n08",
+        "objective": "HAZCOM.1",
+        "type": "mcq",
+        "prompt": "On second shift the SDS binder is locked in an office. What's right?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "SDSs must be reachable on every shift, so tell your supervisor",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "That's fine, you can read it tomorrow"
+          },
+          {
+            "id": "c",
+            "text": "Only supervisors need to see them"
+          },
+          {
+            "id": "d",
+            "text": "Ask a coworker to guess instead"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Safety data sheets must be readily accessible to workers on every shift. [1910.1200(g)(8)]",
+          "incorrect": "Safety data sheets must be readily accessible to workers on every shift. [1910.1200(g)(8)]"
+        }
+      },
+      {
+        "id": "n09",
+        "objective": "HAZCOM.8",
+        "type": "mcq",
+        "prompt": "A new shipment of a product you know has a label that looks different from last year's. What do you do?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Read the new label, since makers are updating them",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Throw it out, since it may be fake"
+          },
+          {
+            "id": "c",
+            "text": "Go by the old label, since you know it"
+          },
+          {
+            "id": "d",
+            "text": "Ignore it, since labels never change"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Makers are updating labels under the 2024 rule. The new label is the one to follow.",
+          "incorrect": "Makers are updating labels under the 2024 rule. The new label is the one to follow."
         }
       }
     ]
@@ -3069,6 +4573,14 @@
           "minutes": 3,
           "tags": ["HAZCOM.0", "29 CFR 1910.1200(h)"],
           "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Marco's shift",
+          "game": "shift",
+          "minutes": 5,
+          "tags": ["HAZCOM.0"],
+          "xp": 25
         }
       ]
     },
@@ -3106,9 +4618,9 @@
         },
         {
           "type": "game",
-          "title": "Label Builder",
+          "title": "Label Bench",
           "game": "builder",
-          "minutes": 3,
+          "minutes": 4,
           "tags": ["HAZCOM.2"],
           "xp": 25
         },
@@ -3135,7 +4647,7 @@
         },
         {
           "type": "game",
-          "title": "Pictogram Match",
+          "title": "Pictogram Blitz",
           "game": "pictos",
           "minutes": 3,
           "tags": ["HAZCOM.3"],
@@ -3185,6 +4697,14 @@
           "minutes": 4,
           "tags": ["HAZCOM.4"],
           "xp": 25
+        },
+        {
+          "type": "game",
+          "title": "SDS Explorer",
+          "game": "sdsx",
+          "minutes": 5,
+          "tags": ["HAZCOM.4"],
+          "xp": 25
         }
       ]
     },
@@ -3204,6 +4724,14 @@
           "title": "Which number is worst?",
           "game": "worst",
           "minutes": 2,
+          "tags": ["HAZCOM.5"],
+          "xp": 25
+        },
+        {
+          "type": "game",
+          "title": "Label the spray bottle",
+          "game": "wplabel",
+          "minutes": 3,
           "tags": ["HAZCOM.5"],
           "xp": 25
         },
