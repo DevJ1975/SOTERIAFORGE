@@ -127,11 +127,28 @@ describe('InvitesComponent', () => {
       role: 'demo_tester',
       sendEmail: true,
       accessDays: 7,
+      emailLanguage: '',
     });
     const result = fixture.nativeElement.querySelector('[data-testid="result"]') as HTMLElement;
     expect(result.textContent).toContain('Email isn’t set up');
     expect((result.querySelector('input') as HTMLInputElement).value).toBe(created.inviteLink);
     expect(result.querySelector('textarea')?.value).toContain('our demo company');
+  });
+
+  it('shows whether the invite email went out and resends it', async () => {
+    const waiting = {
+      ...created.member,
+      demoTester: false,
+      inviteEmail: { status: 'failed' as const, at: '2026-12-16T03:00:00Z', error: 'HTTP 422' },
+    };
+    invitesApi.list.mockImplementation(async () => ({ ...list(false), invites: [waiting] }));
+    const fixture = await create();
+    const el: HTMLElement = fixture.nativeElement;
+    expect(el.querySelector('[data-testid="invite-email"]')?.textContent).toContain('email failed');
+    (el.querySelector('[data-testid="resend"] button') as HTMLButtonElement).click();
+    await fixture.whenStable();
+    expect(invitesApi.newLink).toHaveBeenCalledWith('acme', 'm1', true);
+    invitesApi.list.mockImplementation(async (id: string) => list(id === 'demo'));
   });
 
   it('resets the demo only with the typed confirmation', async () => {

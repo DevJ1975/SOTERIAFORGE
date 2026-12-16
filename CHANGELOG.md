@@ -29,6 +29,7 @@ written after the fact from the git history.
 
 ### Added
 
+- Email for invites and notices: every email in English or Spanish (per person or per organization), invite email status and Resend in the console and admin People page, a console Email page (log, test send, retry, do-not-send list), passkey change notices, support and Ideas notices through the mail queue, and GoHighLevel bounce checks.
 - HazCom Phase 2 activities: Marco's Shift (a branching story with photos), SDS Explorer
   (find answers in a full 16-section SDS), Label Bench (build a shipping label and a
   spray-bottle label), and Pictogram Blitz (timed match with real GHS pictograms). Quizzes

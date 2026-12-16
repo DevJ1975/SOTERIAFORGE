@@ -230,6 +230,8 @@ SPECTACULAR_SETTINGS = {
         "ReasonsEnum": ["inactive", "overdue", "behind", "low_scores", "missed_sessions"],
         "CoachAgentEnum": "apps.coach.profiles.Agent.choices",
         "RoleEnum": "apps.accounts.models.Role",
+        # Email languages (apps/mailer/content.py LANGS); "" (tenant default) is a BlankEnum.
+        "EmailLanguageEnum": "apps.mailer.content.LANGS",
         # The Ideas board has its own "category" choices; name them so they
         # do not collide with the support ticket categories, which keep their
         # original CategoryEnum name so the published schema does not change.

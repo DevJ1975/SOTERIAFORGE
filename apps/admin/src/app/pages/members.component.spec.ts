@@ -30,6 +30,9 @@ interface Internals {
   reactivate(m: typeof alice): Promise<void>;
   exportData(m: typeof alice): Promise<void>;
   inviteLink(): string | null;
+  inviteNote(): string | null;
+  resendInvite(m: unknown): Promise<void>;
+  changeLanguage(m: typeof alice, language: string): Promise<void>;
   actionError(): string | null;
 }
 
@@ -79,12 +82,58 @@ describe('MembersComponent', () => {
       email: 'bob@example.com',
       role: 'learner',
       displayName: undefined,
+      emailLanguage: '',
     });
-    req.flush({ member: alice, inviteLink: 'https://acme.test/accept-invite?token=t' });
+    req.flush({
+      member: alice,
+      inviteLink: 'https://acme.test/accept-invite?token=t',
+      email: 'sent',
+    });
     await Promise.resolve();
     http.expectOne('http://api.test/api/members').flush([alice]);
     await done;
     expect(comp.inviteLink()).toBe('https://acme.test/accept-invite?token=t');
+    expect(comp.inviteNote()).toContain('Invite emailed');
+  });
+
+  it('shows the invite email status and resends the invite', async () => {
+    const pat = {
+      ...alice,
+      id: 'm2',
+      email: 'pat@example.com',
+      status: 'invited',
+      inviteEmail: { status: 'failed', at: '2026-12-16T03:00:00Z', error: 'HTTP 422' },
+    };
+    const { fixture, comp } = await load([pat]);
+    const el: HTMLElement = fixture.nativeElement;
+    expect(el.querySelector('[data-testid="invite-email"]')?.textContent).toContain(
+      'Invite email failed',
+    );
+    const done = comp.resendInvite(pat);
+    const req = http.expectOne('http://api.test/api/members/m2/invite/resend');
+    expect(req.request.method).toBe('POST');
+    req.flush({
+      member: pat,
+      inviteLink: 'https://acme.test/accept-invite?token=new',
+      email: 'queued',
+    });
+    await Promise.resolve();
+    http.expectOne('http://api.test/api/members').flush([pat]);
+    await done;
+    expect(comp.inviteLink()).toBe('https://acme.test/accept-invite?token=new');
+    expect(comp.inviteNote()).toContain('queued');
+  });
+
+  it("sets a person's email language with PUT members/{id}/email-language", async () => {
+    const { comp } = await load([alice]);
+    const done = comp.changeLanguage(alice, 'es');
+    const req = http.expectOne('http://api.test/api/members/m1/email-language');
+    expect(req.request.method).toBe('PUT');
+    expect(req.request.body).toEqual({ emailLanguage: 'es' });
+    req.flush({ ...alice, emailLanguage: 'es' });
+    await Promise.resolve();
+    http.expectOne('http://api.test/api/members').flush([alice]);
+    await done;
   });
 
   it('changes a role with PATCH members/{id}/role', async () => {

@@ -44,6 +44,11 @@ class BrandingSerializer(serializers.Serializer):
     colors = serializers.DictField(child=serializers.CharField(max_length=100), required=False)
     fontFamily = serializers.CharField(max_length=200, required=False, allow_blank=True)
     emailFromName = serializers.CharField(max_length=100, required=False, allow_blank=True)
+    # Default language for this organization's emails ("" = English). A person's own
+    # choice on the People page wins (apps/mailer/i18n.lang_for).
+    emailLanguage = serializers.ChoiceField(  # noqa: N815
+        choices=["", "en", "es"], required=False, allow_blank=True
+    )
 
     def validate_logoUrl(self, value):
         return self._https(value)

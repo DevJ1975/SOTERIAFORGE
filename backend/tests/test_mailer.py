@@ -520,3 +520,49 @@ def test_erasure_reports_when_ghl_is_unreachable(db, ghl_mail):
 
     ghl_mail.replies["/contacts/search/duplicate?locationId=loc-1&email=dana%40x.test"] = (503, {})
     assert ghl_transport.forget("dana@x.test") is False
+
+
+# --- GoHighLevel delivery check (bounces) -----------------------------------------
+
+
+def _sent_via_ghl(acme, uid: str) -> OutboundEmail:
+    send_link_email(make_member(acme, uid), OneTimeToken.Purpose.RESET, "t")
+    return OutboundEmail.objects.get(to_email__startswith=uid)
+
+
+def test_ghl_bounce_marks_the_email_and_stops_emailing_the_address(acme, ghl_mail):
+    from apps.mailer import ghl_transport
+
+    row = _sent_via_ghl(acme, "dana")
+    ghl_mail.replies["/conversations/messages/email/em-1"] = (
+        200,
+        {"emailMessage": {"id": "em-1", "status": "bounced", "error": "550 no such user"}},
+    )
+    assert ghl_transport.delivery_check() == (1, 1)
+    row.refresh_from_db()
+    assert row.status == OutboundEmail.Status.BOUNCED and "550" in row.last_error
+    assert EmailSuppression.objects.filter(email=row.to_email.lower()).exists()
+
+
+def test_ghl_delivered_email_is_not_asked_about_again(acme, ghl_mail):
+    from apps.mailer import ghl_transport
+
+    _sent_via_ghl(acme, "dana")
+    ghl_mail.replies["/conversations/messages/email/em-1"] = (
+        200,
+        {"emailMessage": {"id": "em-1", "status": "opened"}},
+    )
+    assert ghl_transport.delivery_check() == (1, 0)
+    assert ghl_transport.delivery_check() == (0, 0)
+    assert ghl_mail.paths().count("/conversations/messages/email/em-1") == 1
+    assert not EmailSuppression.objects.exists()
+
+
+def test_ghl_check_stops_when_the_token_lacks_the_read_scope(acme, ghl_mail):
+    from apps.mailer import ghl_transport
+
+    _sent_via_ghl(acme, "dana")
+    _sent_via_ghl(acme, "erin")
+    ghl_mail.replies["/conversations/messages/email/em-1"] = (401, {"message": "scope"})
+    assert ghl_transport.delivery_check() == (0, 0)
+    assert ghl_mail.paths().count("/conversations/messages/email/em-1") == 1

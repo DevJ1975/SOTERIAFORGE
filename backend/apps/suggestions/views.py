@@ -529,7 +529,7 @@ class CommentsView(APIView):
                 updates["staff_updated_at"] = now
             Suggestion.objects.filter(pk=idea.pk).update(**updates)
             if moderator:
-                notify.author_about(idea, "Your company commented on your idea.", data["body"])
+                notify.author_about(idea, [("comment", data["body"])])
         return Response(comment_json(comment, member, moderator=moderator), status=201)
 
 
@@ -596,14 +596,11 @@ class ModerateView(APIView):
         with rls.bypass(), transaction.atomic():
             idea = Suggestion.objects.select_for_update().get(pk=idea.pk)
             old_status = idea.status
-            tell_author = []  # lines for the author's email
+            tell_author = []  # what changed, for the author's email: (what, value)
 
             if "mergeInto" in data:
                 target = self._merge(idea, data["mergeInto"], member)
-                tell_author.append(
-                    f"It's the same idea as #{target.number} ({target.title}), so we "
-                    f"joined them. Your vote moved there; follow #{target.number} for news."
-                )
+                tell_author.append(("merged", (target.number, target.title)))
 
             new_status = data.get("status", idea.status)
             if new_status != old_status:
@@ -617,7 +614,7 @@ class ModerateView(APIView):
                     status_change=new_status,
                 )
                 idea.comment_count += 1
-                tell_author.append(f"Its status is now: {Status(new_status).label}.")
+                tell_author.append(("status", new_status))
                 audit(
                     action="suggestions.status",
                     actor=member,
@@ -633,7 +630,7 @@ class ModerateView(APIView):
                 idea.response_by = staff_name(member) if idea.response else ""
                 idea.responded_at = now if idea.response else None
                 if idea.response:
-                    tell_author.append(f"Response: {idea.response}")
+                    tell_author.append(("response", idea.response))
 
             if "hidden" in data and data["hidden"] != idea.hidden:
                 idea.hidden = data["hidden"]
@@ -647,8 +644,7 @@ class ModerateView(APIView):
                     reason=idea.hidden_reason,
                 )
                 if idea.hidden:
-                    reason = f" Reason: {idea.hidden_reason}" if idea.hidden_reason else ""
-                    tell_author.append(f"An admin took it off the board.{reason}")
+                    tell_author.append(("hidden", idea.hidden_reason))
 
             if tell_author:
                 idea.staff_updated_at = now
@@ -658,7 +654,7 @@ class ModerateView(APIView):
             if idea.status == Status.DONE and old_status != Status.DONE:
                 award_done_xp(idea)
             if tell_author:
-                notify.author_about(idea, "There's news about your idea.", "\n\n".join(tell_author))
+                notify.author_about(idea, tell_author)
             # Still inside the bypass: a superadmin's console may be scoped to another
             # tenant, and the merged-into idea is read lazily here.
             out = suggestion_json(

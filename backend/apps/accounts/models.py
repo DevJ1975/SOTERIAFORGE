@@ -81,6 +81,11 @@ class Member(models.Model):
     demo_tester = models.BooleanField(default=False)
     # Sign-in stops working after this (demo testers); null means no end date.
     access_expires_at = models.DateTimeField(null=True, blank=True)
+    # Language of the emails Forge sends them: "en", "es", or "" for the tenant's
+    # default (see apps/mailer/i18n.py).
+    email_language = models.CharField(
+        max_length=2, blank=True, default="", choices=[("en", "English"), ("es", "Español")]
+    )
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

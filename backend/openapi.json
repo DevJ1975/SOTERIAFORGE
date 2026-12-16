@@ -5703,8 +5703,65 @@
                                 "schema": {
                                     "type": "array",
                                     "items": {
-                                        "$ref": "#/components/schemas/Member"
+                                        "$ref": "#/components/schemas/MemberRow"
                                     }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/members/{member_id}/email-language": {
+            "put": {
+                "operationId": "members_email_language_update",
+                "description": "Set the language of the emails Forge sends someone (People page).",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "member_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "members"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/EmailLanguageRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/EmailLanguageRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/EmailLanguageRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Member"
                                 }
                             }
                         },
@@ -5789,6 +5846,43 @@
                 "responses": {
                     "200": {
                         "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/members/{member_id}/invite/resend": {
+            "post": {
+                "operationId": "members_invite_resend_create",
+                "description": "Email someone who hasn't accepted yet a fresh invite link (\"Resend invite\").\n\nThe old link stops working. The answer carries the new link too, for when the\nemail doesn't arrive (a typo in the address, a spam folder).",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "member_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "members"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/InviteResult"
+                                }
+                            }
+                        },
+                        "description": ""
                     }
                 }
             }
@@ -6274,6 +6368,181 @@
                             }
                         },
                         "description": ""
+                    }
+                }
+            }
+        },
+        "/api/platform/email": {
+            "get": {
+                "operationId": "platform_email_retrieve",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "kind",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "q",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Part of the address"
+                    },
+                    {
+                        "in": "query",
+                        "name": "status",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "tenant",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "tags": [
+                    "platform"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EmailLog"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/platform/email/{email_id}/retry": {
+            "post": {
+                "operationId": "platform_email_retry_create",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "email_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "platform"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EmailRow"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/platform/email/test": {
+            "post": {
+                "operationId": "platform_email_test_create",
+                "tags": [
+                    "platform"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/TestEmailRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/TestEmailRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/TestEmailRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/EmailRow"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/platform/email/unsuppress": {
+            "post": {
+                "operationId": "platform_email_unsuppress_create",
+                "tags": [
+                    "platform"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AddressRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AddressRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AddressRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
                     }
                 }
             }
@@ -10123,7 +10392,7 @@
         "/api/tenants/{tenant_id}/invites/{member_id}/link": {
             "post": {
                 "operationId": "tenants_invites_link_create",
-                "description": "A new invite link for someone who hasn't accepted yet (the old one stops).",
+                "description": "A new invite link for someone who hasn't accepted yet (the old one stops).\n\nWith `sendEmail` the new link is emailed too: the console's \"Resend email\".",
                 "parameters": [
                     {
                         "in": "path",
@@ -10146,6 +10415,25 @@
                 "tags": [
                     "tenants"
                 ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/NewLinkRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/NewLinkRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/NewLinkRequest"
+                            }
+                        }
+                    }
+                },
                 "security": [
                     {
                         "accessToken": []
@@ -11119,6 +11407,19 @@
                 },
                 "required": [
                     "responses"
+                ]
+            },
+            "AddressRequest": {
+                "type": "object",
+                "properties": {
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "minLength": 1
+                    }
+                },
+                "required": [
+                    "email"
                 ]
             },
             "AdvanceRequest": {
@@ -12365,6 +12666,16 @@
                     "emailFromName": {
                         "type": "string",
                         "maxLength": 100
+                    },
+                    "emailLanguage": {
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/EmailLanguageEnum"
+                            },
+                            {
+                                "$ref": "#/components/schemas/BlankEnum"
+                            }
+                        ]
                     }
                 }
             },
@@ -14912,6 +15223,201 @@
                     }
                 }
             },
+            "EmailCounts": {
+                "type": "object",
+                "properties": {
+                    "sentLastHour": {
+                        "type": "integer"
+                    },
+                    "sentToday": {
+                        "type": "integer"
+                    },
+                    "queued": {
+                        "type": "integer"
+                    },
+                    "failedThisWeek": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "failedThisWeek",
+                    "queued",
+                    "sentLastHour",
+                    "sentToday"
+                ]
+            },
+            "EmailLanguageEnum": {
+                "enum": [
+                    "en",
+                    "es"
+                ],
+                "type": "string",
+                "description": "* `` - \n* `en` - en\n* `es` - es"
+            },
+            "EmailLanguageRequest": {
+                "type": "object",
+                "properties": {
+                    "emailLanguage": {
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/EmailLanguageEnum"
+                            },
+                            {
+                                "$ref": "#/components/schemas/BlankEnum"
+                            }
+                        ]
+                    }
+                },
+                "required": [
+                    "emailLanguage"
+                ]
+            },
+            "EmailLog": {
+                "type": "object",
+                "properties": {
+                    "setup": {
+                        "$ref": "#/components/schemas/EmailSetup"
+                    },
+                    "counts": {
+                        "$ref": "#/components/schemas/EmailCounts"
+                    },
+                    "kinds": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "suppressed": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": {}
+                        }
+                    },
+                    "emails": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/EmailRow"
+                        }
+                    }
+                },
+                "required": [
+                    "counts",
+                    "emails",
+                    "kinds",
+                    "setup",
+                    "suppressed"
+                ]
+            },
+            "EmailRow": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "sentAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    },
+                    "tenantId": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "tenantName": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "kind": {
+                        "type": "string"
+                    },
+                    "to": {
+                        "type": "string"
+                    },
+                    "subject": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string"
+                    },
+                    "attempts": {
+                        "type": "integer"
+                    },
+                    "lastError": {
+                        "type": "string"
+                    },
+                    "urgent": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "attempts",
+                    "createdAt",
+                    "id",
+                    "kind",
+                    "lastError",
+                    "sentAt",
+                    "status",
+                    "subject",
+                    "tenantId",
+                    "tenantName",
+                    "to",
+                    "urgent"
+                ]
+            },
+            "EmailSetup": {
+                "type": "object",
+                "properties": {
+                    "transport": {
+                        "type": "string"
+                    },
+                    "host": {
+                        "type": "string"
+                    },
+                    "fromAddress": {
+                        "type": "string"
+                    },
+                    "replyTo": {
+                        "type": "string"
+                    },
+                    "delivers": {
+                        "type": "boolean"
+                    },
+                    "perHour": {
+                        "type": "integer"
+                    },
+                    "perDay": {
+                        "type": "integer"
+                    },
+                    "pausedUntil": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    },
+                    "supportNotify": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "required": [
+                    "delivers",
+                    "fromAddress",
+                    "host",
+                    "pausedUntil",
+                    "perDay",
+                    "perHour",
+                    "replyTo",
+                    "supportNotify",
+                    "transport"
+                ]
+            },
             "Employee": {
                 "type": "object",
                 "properties": {
@@ -15778,6 +16284,27 @@
                     "ok"
                 ]
             },
+            "InviteEmail": {
+                "type": "object",
+                "description": "The newest invite email to someone: queued / sent / failed / suppressed / bounced.",
+                "properties": {
+                    "status": {
+                        "type": "string"
+                    },
+                    "at": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "error": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "at",
+                    "error",
+                    "status"
+                ]
+            },
             "InviteLink": {
                 "type": "object",
                 "properties": {
@@ -15854,6 +16381,17 @@
                     "displayName": {
                         "type": "string",
                         "maxLength": 200
+                    },
+                    "emailLanguage": {
+                        "default": "",
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/EmailLanguageEnum"
+                            },
+                            {
+                                "$ref": "#/components/schemas/BlankEnum"
+                            }
+                        ]
                     }
                 },
                 "required": [
@@ -15869,9 +16407,13 @@
                     },
                     "inviteLink": {
                         "type": "string"
+                    },
+                    "email": {
+                        "type": "string"
                     }
                 },
                 "required": [
+                    "email",
                     "inviteLink",
                     "member"
                 ]
@@ -15944,6 +16486,10 @@
                         "readOnly": true,
                         "nullable": true
                     },
+                    "emailLanguage": {
+                        "type": "string",
+                        "readOnly": true
+                    },
                     "signInUrl": {
                         "type": "string",
                         "readOnly": true
@@ -15951,6 +16497,15 @@
                     "invitedAt": {
                         "type": "string",
                         "format": "date-time",
+                        "readOnly": true
+                    },
+                    "inviteEmail": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/InviteEmail"
+                            }
+                        ],
+                        "nullable": true,
                         "readOnly": true
                     }
                 },
@@ -15960,8 +16515,10 @@
                     "demoTester",
                     "displayName",
                     "email",
+                    "emailLanguage",
                     "hasPin",
                     "id",
+                    "inviteEmail",
                     "invitedAt",
                     "pinLocked",
                     "role",
@@ -17013,6 +17570,10 @@
                         "format": "date-time",
                         "readOnly": true,
                         "nullable": true
+                    },
+                    "emailLanguage": {
+                        "type": "string",
+                        "readOnly": true
                     }
                 },
                 "required": [
@@ -17021,6 +17582,7 @@
                     "demoTester",
                     "displayName",
                     "email",
+                    "emailLanguage",
                     "hasPin",
                     "id",
                     "pinLocked",
@@ -17086,6 +17648,107 @@
                     "name",
                     "progress",
                     "state"
+                ]
+            },
+            "MemberRow": {
+                "type": "object",
+                "description": "A row of the admin People page: adds the invite email's fate for invited people.",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "readOnly": true
+                    },
+                    "uid": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "tenantId": {
+                        "type": "string",
+                        "readOnly": true,
+                        "nullable": true
+                    },
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "readOnly": true
+                    },
+                    "username": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "hasPin": {
+                        "type": "boolean",
+                        "readOnly": true
+                    },
+                    "pinLocked": {
+                        "type": "boolean",
+                        "readOnly": true
+                    },
+                    "displayName": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "avatar": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "role": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/RoleEnum"
+                            }
+                        ],
+                        "readOnly": true
+                    },
+                    "status": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/MemberStatusEnum"
+                            }
+                        ],
+                        "readOnly": true
+                    },
+                    "demoTester": {
+                        "type": "boolean",
+                        "readOnly": true
+                    },
+                    "accessExpiresAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "readOnly": true,
+                        "nullable": true
+                    },
+                    "emailLanguage": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "inviteEmail": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/InviteEmail"
+                            }
+                        ],
+                        "nullable": true,
+                        "readOnly": true
+                    }
+                },
+                "required": [
+                    "accessExpiresAt",
+                    "avatar",
+                    "demoTester",
+                    "displayName",
+                    "email",
+                    "emailLanguage",
+                    "hasPin",
+                    "id",
+                    "inviteEmail",
+                    "pinLocked",
+                    "role",
+                    "status",
+                    "tenantId",
+                    "uid",
+                    "username"
                 ]
             },
             "MemberStatusEnum": {
@@ -17417,6 +18080,15 @@
                     "nextLesson",
                     "progressPct"
                 ]
+            },
+            "NewLinkRequest": {
+                "type": "object",
+                "properties": {
+                    "sendEmail": {
+                        "type": "boolean",
+                        "default": false
+                    }
+                }
             },
             "NextLesson": {
                 "type": "object",
@@ -20826,6 +21498,17 @@
                             }
                         ],
                         "default": 14
+                    },
+                    "emailLanguage": {
+                        "default": "",
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/EmailLanguageEnum"
+                            },
+                            {
+                                "$ref": "#/components/schemas/BlankEnum"
+                            }
+                        ]
                     }
                 },
                 "required": [
@@ -21225,6 +21908,27 @@
                     "modules",
                     "name",
                     "status"
+                ]
+            },
+            "TestEmailRequest": {
+                "type": "object",
+                "properties": {
+                    "to": {
+                        "type": "string",
+                        "format": "email",
+                        "minLength": 1
+                    },
+                    "language": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/EmailLanguageEnum"
+                            }
+                        ],
+                        "default": "en"
+                    }
+                },
+                "required": [
+                    "to"
                 ]
             },
             "TokenResponse": {

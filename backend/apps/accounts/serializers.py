@@ -1,4 +1,5 @@
 from django.utils import timezone
+from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 
 from apps.tenants.models import Tenant
@@ -34,6 +35,8 @@ class MemberSerializer(serializers.ModelSerializer):
     accessExpiresAt = serializers.DateTimeField(  # noqa: N815
         source="access_expires_at", read_only=True, allow_null=True
     )
+    # Language of the emails Forge sends them: "en", "es", "" = the tenant's default.
+    emailLanguage = serializers.CharField(source="email_language", read_only=True)  # noqa: N815
 
     class Meta:
         model = Member
@@ -51,6 +54,7 @@ class MemberSerializer(serializers.ModelSerializer):
             "status",
             "demoTester",
             "accessExpiresAt",
+            "emailLanguage",
         ]
         read_only_fields = fields
 
@@ -101,3 +105,30 @@ class AvatarPhotoSerializer(serializers.Serializer):
 class RoleChangeSerializer(serializers.Serializer):
     # Superadmin is granted out-of-band (manage.py grant_superadmin), never here.
     role = serializers.ChoiceField(choices=ASSIGNABLE_ROLES)
+
+
+class InviteEmailSerializer(serializers.Serializer):
+    """The newest invite email to someone: queued / sent / failed / suppressed / bounced."""
+
+    status = serializers.CharField()
+    at = serializers.DateTimeField()
+    error = serializers.CharField(allow_blank=True)
+
+
+class MemberRowSerializer(MemberSerializer):
+    """A row of the admin People page: adds the invite email's fate for invited people."""
+
+    inviteEmail = serializers.SerializerMethodField()  # noqa: N815
+
+    class Meta(MemberSerializer.Meta):
+        fields = [*MemberSerializer.Meta.fields, "inviteEmail"]
+        read_only_fields = fields
+
+    @extend_schema_field(InviteEmailSerializer(allow_null=True))
+    def get_inviteEmail(self, obj: Member) -> dict | None:  # noqa: N802
+        # One query per invited person; everyone else skips it (most of the list).
+        if obj.status != Member.Status.INVITED:
+            return None
+        from .services import last_invite_email
+
+        return last_invite_email(obj)
