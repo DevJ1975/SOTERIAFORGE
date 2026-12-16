@@ -11,7 +11,7 @@ import { RouterLink } from '@angular/router';
 import { LearningApi, apiErrorMessage } from '@assurance/lms-core';
 import type { ApiCourse, ApiCourseFolder, ApiMyEnrollment } from '@assurance/lms-core';
 import { SfIconComponent } from '@assurance/ui';
-import { buildFolderViews, formatMinutes, type FolderCourse } from './course-folders';
+import { buildFolderViews, formatMinutes, introLines, type FolderCourse } from './course-folders';
 import { FolderTrailerComponent } from './folder-trailer.component';
 
 /**
@@ -58,7 +58,7 @@ import { FolderTrailerComponent } from './folder-trailer.component';
             [large]="true"
           />
           <div class="cf__hero-body">
-            <p class="cf__eyebrow"><sf-icon name="courses" size="sm" /> Course folder</p>
+            <p class="cf__eyebrow"><sf-icon name="courses" size="sm" /> Training program</p>
             <h1 class="sf-h1" id="cf-heading">{{ v.folder.title }}</h1>
             @if (v.folder.summary) {
               <p class="cf__summary">{{ v.folder.summary }}</p>
@@ -98,7 +98,17 @@ import { FolderTrailerComponent } from './folder-trailer.component';
         @if (v.folder.intro) {
           <aside class="cf__intro sf-card" aria-labelledby="cf-intro-h">
             <h2 class="sf-h3" id="cf-intro-h">Before you start</h2>
-            <p>{{ v.folder.intro }}</p>
+            <!-- One point per line reads faster than a paragraph on a phone. -->
+            @let lines = introLines(v.folder.intro);
+            @if (lines.length > 1) {
+              <ul>
+                @for (line of lines; track $index) {
+                  <li>{{ line }}</li>
+                }
+              </ul>
+            } @else {
+              <p>{{ lines[0] }}</p>
+            }
           </aside>
         }
 
@@ -239,8 +249,14 @@ import { FolderTrailerComponent } from './folder-trailer.component';
       .cf__intro h2 {
         margin: 0 0 0.35rem;
       }
-      .cf__intro p {
+      .cf__intro p,
+      .cf__intro ul {
         margin: 0;
+      }
+      .cf__intro ul {
+        padding-left: 1.2rem;
+        display: grid;
+        gap: 0.35rem;
       }
       .cf__intro {
         border-left: 4px solid var(--sf-ember, #dc481b);
@@ -359,6 +375,9 @@ export class CourseFolderComponent implements OnInit {
         (v) => v.folder.slug === this.slug(),
       ) ?? null,
   );
+
+  /** Exposed to the template so the intro can render as bullets. */
+  protected readonly introLines = introLines;
 
   ngOnInit(): void {
     void this.load();

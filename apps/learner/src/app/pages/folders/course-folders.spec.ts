@@ -1,5 +1,5 @@
 import type { ApiCourse, ApiCourseFolder, ApiMyEnrollment } from '@assurance/lms-core';
-import { buildFolderViews, formatMinutes, shortTitle } from './course-folders';
+import { buildFolderViews, formatMinutes, introLines, shortTitle } from './course-folders';
 
 const course = (id: string, title: string): ApiCourse => ({
   id,
@@ -115,5 +115,15 @@ describe('course folders', () => {
     );
     expect(view.next).toBeNull();
     expect(view.progressPct).toBe(100);
+  });
+});
+
+describe('introLines', () => {
+  it('splits on new lines and drops blank ones', () => {
+    expect(introLines('Start here.\n\n  Then this.  \n')).toEqual(['Start here.', 'Then this.']);
+  });
+
+  it('keeps a one-line note as one line', () => {
+    expect(introLines('Just one thing.')).toEqual(['Just one thing.']);
   });
 });

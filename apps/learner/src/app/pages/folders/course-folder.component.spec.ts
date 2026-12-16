@@ -24,7 +24,7 @@ const folder: ApiCourseFolder = {
   slug: 'forklift',
   title: 'Forklift Operator',
   summary: 'Learn the truck.',
-  intro: 'These courses do not certify you to drive.',
+  intro: 'Take them in order.\nThese courses do not certify you to drive.',
   trailerRef: '',
   trailerKind: '',
   posterRef: '',
@@ -72,6 +72,9 @@ describe('CourseFolderComponent', () => {
     expect(titles).toEqual(['Demo', 'Warehouse']);
     expect(el().textContent).toContain('Before you start');
     expect(el().textContent).toContain('do not certify');
+    // One point per line in folders.json becomes one bullet on the page.
+    expect(el().querySelectorAll('.cf__intro li').length).toBe(2);
+    expect(el().querySelector('.cf__eyebrow')?.textContent).toContain('Training program');
     expect(el().textContent).toContain('About 2 h 45 min in all');
     expect(el().querySelector('.cf__cta')?.textContent).toContain('Start: Demo');
   });

@@ -127,3 +127,17 @@ export function buildFolderViews(
 export function filedCourseIds(views: readonly FolderView[]): Set<string> {
   return new Set(views.flatMap((v) => v.courses.map((c) => c.course.id)));
 }
+
+/**
+ * Split a folder's "Before you start" note into its lines.
+ *
+ * Authors write one point per line in folders.json. Adults scan rather
+ * than read a block of text on a phone, so the folder page shows each
+ * line as its own bullet. A single-line note stays a plain paragraph.
+ */
+export function introLines(intro: string): string[] {
+  return intro
+    .split('\n')
+    .map((line) => line.trim())
+    .filter((line) => line.length > 0);
+}
