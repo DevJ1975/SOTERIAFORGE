@@ -150,7 +150,14 @@ export class LoopVideoComponent implements AfterViewInit, OnDestroy {
 
   private play(): void {
     const v = this.video().nativeElement;
-    v.play().then(
+    // Older browsers (and jsdom in the unit tests) return nothing from play() instead of
+    // a promise, so only wait on it when there is one.
+    const started = v.play() as Promise<void> | undefined;
+    if (!started || typeof started.then !== 'function') {
+      this.playing.set(!v.paused);
+      return;
+    }
+    started.then(
       () => this.playing.set(true),
       () => this.playing.set(false),
     );
