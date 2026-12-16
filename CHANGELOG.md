@@ -29,6 +29,7 @@ written after the fact from the git history.
 
 ### Added
 
+- Email for invites and notices: every email in English or Spanish (per person or per organization), invites say "emailed" with the copy-and-paste link folded away, invite email status and Resend in the console and admin People page, a console Email page (log, test send, retry, do-not-send list), passkey change notices, support and Ideas notices through the mail queue, and GoHighLevel bounce checks (#139).
 - Announcements with push: company admins message their people (admin app,
   Announcements) and Soteria Forge messages every company or chosen ones
   (console). The iPhone/iPad app gets a Messages tab with an unread badge, a
@@ -131,6 +132,9 @@ written after the fact from the git history.
 - Learner Home: the Continue button says "Start" on a course the learner hasn't begun, instead of "Resume" (#150)
 - The header and the access review page show plain role names ("Company admin", "Instructor") instead of codes like "Tenant_admin" (#150)
 - Browser tests: the e2e check on main is green again (the sign-in button is matched by its exact name now that a passkey button sits beside it; the offline media test opens the Forklift folder; the console test signs in at app.localhost) (#150)
+- Loading the HazCom course without `--games-url` no longer reports its 3D games
+  as "Left out": they wait for the games build with a plain note, and the
+  backend seed check is green again. (#142)
 - Forge iPhone/iPad app: answers and completions saved offline are no longer
   lost when someone signs out of a shared iPad without a connection; each
   person's queue is kept separately and sent at their next sign-in. A brief

@@ -7,6 +7,7 @@ mail, so they still go out when the hourly sending limit is nearly used up.
 from django.conf import settings
 
 from apps.mailer import content, outbox
+from apps.mailer.i18n import lang_for
 
 from .models import Member, OneTimeToken
 
@@ -32,21 +33,26 @@ def send_link_email(member: Member, purpose: str, raw_token: str):
     invite = purpose == OneTimeToken.Purpose.INVITE
     path = "accept-invite" if invite else "reset-password"
     link = f"{_base_url(member)}/{path}?token={raw_token}"
+    lang = lang_for(member)
     if invite:
         org = member.tenant.name if member.tenant else ""
-        message, kind = content.invite(member.label, org, link), "invite"
+        message, kind = content.invite(member.label, org, link, lang=lang), "invite"
     else:
-        message, kind = content.password_reset(member.label, link), "password_reset"
+        message, kind = content.password_reset(member.label, link, lang=lang), "password_reset"
     return outbox.send(
         kind, member.email, message, tenant=member.tenant, member=member, urgent=True
     )
 
 
-def send_sign_in_code_email(email: str, code: str, minutes: int, tenant=None) -> None:
-    """The 6-digit code for signing in to the mobile app with a work email."""
-    outbox.send(
-        "sign_in_code", email, content.sign_in_code(code, minutes), tenant=tenant, urgent=True
-    )
+def send_sign_in_code_email(
+    email: str, code: str, minutes: int, tenant=None, member: Member | None = None
+) -> None:
+    """The 6-digit code for signing in to the mobile app with a work email.
+
+    `member` is known when the email matches one account; it picks the language.
+    """
+    message = content.sign_in_code(code, minutes, lang=lang_for(member, tenant))
+    outbox.send("sign_in_code", email, message, tenant=tenant, urgent=True)
 
 
 def send_use_password_email(email: str) -> None:

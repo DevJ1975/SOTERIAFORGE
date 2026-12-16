@@ -486,7 +486,36 @@ class PasskeyRegisterView(_Self):
                 name=passkey.name,
                 synced=passkey.backed_up,
             )
+            _tell_owner(member, passkey.name, added=True)
         return Response(_summary(passkey), status=status.HTTP_201_CREATED)
+
+
+def _tell_owner(member, device: str, *, added: bool) -> None:
+    """Security notice to the account's own address, after the commit.
+
+    A new way to sign in is exactly what someone with a stolen password would add, so
+    the owner hears about every add and remove (urgent: it skips the hourly reserve).
+    """
+    if not member.email:
+        return
+    from apps.accounts.emails import _base_url
+    from apps.mailer import content, outbox
+    from apps.mailer.i18n import lang_for
+
+    message = content.passkey_changed(
+        member.label, device, added, _base_url(member) + "/", lang=lang_for(member)
+    )
+    kind = "passkey_added" if added else "passkey_removed"
+
+    def go() -> None:
+        try:
+            outbox.send(
+                kind, member.email, message, tenant=member.tenant, member=member, urgent=True
+            )
+        except Exception:  # noqa: BLE001 - the passkey change itself already happened
+            log.warning("passkey notice not queued", exc_info=True)
+
+    transaction.on_commit(go)
 
 
 class PasskeyDetailView(_Self):
@@ -529,5 +558,6 @@ class PasskeyDetailView(_Self):
                 target=passkey,
                 name=passkey.name,
             )
+            _tell_owner(member, passkey.name, added=False)
             passkey.delete()
         return Response(status=status.HTTP_204_NO_CONTENT)

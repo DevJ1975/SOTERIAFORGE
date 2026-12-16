@@ -20,6 +20,7 @@ from apps.engage.models import Classroom
 from apps.gamification.models import Cohort, Crew, CrewMembership, Section
 from apps.learning.models import Enrollment
 from apps.mailer import content, outbox
+from apps.mailer.i18n import lang_for
 from apps.tenants.library import PUBLIC_TENANT_ID
 from apps.tenants.models import Tenant
 
@@ -395,6 +396,7 @@ def _send_seat_invite(invite: SeatInvite) -> None:
         registration.offering.program.title,
         registration.offering.name,
         _base_url(member),
+        lang=lang_for(member),
     )
     outbox.send("seat_invite", member.email, message, tenant=member.tenant, member=member)
 
