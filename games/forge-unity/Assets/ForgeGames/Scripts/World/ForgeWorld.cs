@@ -47,6 +47,9 @@ namespace SoteriaForge.Games
         [Tooltip("What the room does when a step or trap happens, by step id.")]
         public List<Beat> Beats = new List<Beat>();
 
+        [Tooltip("Pictures for on-screen choices (hazard hunt reasons), found by file name.")]
+        public List<Texture2D> Icons = new List<Texture2D>();
+
         [Tooltip("A looping room sound (Resources/ForgeAudio/Sfx name), or empty.")]
         public string RoomTone = "room-hum";
 
@@ -60,6 +63,10 @@ namespace SoteriaForge.Games
         public ForgeStandPoint Stand(string id) => Stands.Find(s => s.Id == id);
 
         public ForgeSpot3D Spot(string id) => Spots.Find(s => s.Id == id);
+
+        /// <summary>A choice picture by name ("reason-bad-footing"), or null if this room has none.</summary>
+        public Texture2D Icon(string name) =>
+            string.IsNullOrEmpty(name) ? null : Icons.Find(t => t != null && t.name == name);
 
         /// <summary>Play the room's beat for a step or trap id, if it has one.</summary>
         public void PlayBeat(string id)

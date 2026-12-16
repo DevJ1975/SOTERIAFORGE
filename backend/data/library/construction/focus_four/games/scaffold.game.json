@@ -1,0 +1,66 @@
+{
+  "id": "focus_four.scaffold",
+  "format": 3,
+  "passScore": 80,
+  "parTimeMs": 180000,
+  "minDurationMs": 30000,
+  "game": {
+    "template": "hazard_hunt",
+    "reasons": [
+      "bad-footing",
+      "no-guardrail",
+      "plank-tip",
+      "deck-gap",
+      "brace-loose",
+      "damaged-part",
+      "falling-objects",
+      "no-access"
+    ],
+    "tags": 8,
+    "spots": [
+      {
+        "id": "block-leg",
+        "reason": "bad-footing",
+        "critical": true
+      },
+      {
+        "id": "end-rail",
+        "reason": "no-guardrail",
+        "critical": true
+      },
+      {
+        "id": "plank-tip",
+        "reason": "plank-tip",
+        "critical": true
+      },
+      {
+        "id": "plank-gap",
+        "reason": "deck-gap"
+      },
+      {
+        "id": "brace-loose",
+        "reason": "brace-loose"
+      },
+      {
+        "id": "bent-leg",
+        "reason": "damaged-part"
+      },
+      {
+        "id": "edge-material",
+        "reason": "falling-objects"
+      },
+      {
+        "id": "sill-good"
+      },
+      {
+        "id": "planks-lap"
+      },
+      {
+        "id": "wall-side"
+      },
+      {
+        "id": "ladder"
+      }
+    ]
+  }
+}

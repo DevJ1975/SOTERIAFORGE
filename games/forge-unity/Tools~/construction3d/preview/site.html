@@ -36,7 +36,7 @@
 
       const q = new URLSearchParams(location.search);
       // Only a known layout name: never a path or another host.
-      const layoutName = ['edge-work'].find((n) => n === q.get('layout')) ?? 'edge-work';
+      const layoutName = ['edge-work', 'scaffold-inspection'].find((n) => n === q.get('layout')) ?? 'edge-work';
       const layout = await (
         await fetch(`/project/Assets/ForgeGames/Construction3D/${layoutName}.layout.json`)
       ).json();
@@ -103,11 +103,19 @@
         scene.add(sun, sun.target);
       }
 
-      const matCache = {};
+      const scans = {},
+        clones = [];
       // A Poly Haven surface tiled every `tile` meters over a face `u` by `v` meters.
-      function tiled(name, u, v, tile) {
+      // `tint` multiplies the scan's colour, as the Unity builder does with a surfaced
+      // box's "color": one plywood scan gives clean planks, grey old ones and mudsills.
+      function tiled(name, u, v, tile, tint) {
         const load = (f, srgb) => {
-          const t = track(tex.load(`${PH}/Textures/${name}/${name}_${f}_2k.jpg`));
+          // One download and one decode per file: a scaffold is 60 plank and block boxes
+          // on the same plywood scan, and loading it afresh for each ran the software
+          // renderer out of memory. Clones share the picture; only the repeat differs.
+          const url = `${PH}/Textures/${name}/${name}_${f}_2k.jpg`;
+          const t = (scans[url] ??= track(tex.load(url))).clone();
+          clones.push(t);
           t.wrapS = t.wrapT = THREE.RepeatWrapping;
           t.repeat.set(Math.max(u / tile, 0.05), Math.max(v / tile, 0.05));
           if (srgb) t.colorSpace = THREE.SRGBColorSpace;
@@ -115,6 +123,7 @@
         };
         const arm = load('arm');
         return new THREE.MeshStandardMaterial({
+          color: tint ? new THREE.Color(...tint) : 0xffffff,
           map: load('diff', true),
           normalMap: load('nor_gl'),
           roughnessMap: arm,
@@ -163,7 +172,9 @@
         const gs = room.groundSize ?? 240;
         const g = new THREE.Mesh(new THREE.PlaneGeometry(gs, gs), tiled(room.ground ?? 'dry_ground_01', gs, gs, room.groundTile ?? 4));
         g.rotation.x = -Math.PI / 2;
-        g.position.y = -levels * storey;
+        // groundY: a site at grade (Scaffold Inspection) has no floors below, so the
+        // layout says where the open ground sits: a hair under the pad, never level with it.
+        g.position.y = room.groundY ?? -levels * storey;
         g.receiveShadow = true;
         scene.add(g);
       }
@@ -197,7 +208,7 @@
       for (const b of layout.boxes || []) {
         const [sx, sy, sz] = b.size;
         const mat = b.surface
-          ? tiled(b.surface, Math.max(sx, sz), Math.max(sy, Math.min(sx, sz)), b.tile ?? 1)
+          ? tiled(b.surface, Math.max(sx, sz), Math.max(sy, Math.min(sx, sz)), b.tile ?? 1, b.color)
           : new THREE.MeshStandardMaterial({ color: new THREE.Color(...(b.color || [0.6, 0.6, 0.6])), roughness: 1 - (b.smooth ?? 0.2) });
         const p = U(b.pos);
         p.y += sy / 2;
@@ -272,6 +283,7 @@
         cam.lookAt(q.get('at') ? v('at') : new THREE.Vector3(0, 0, 0));
       }
       await Promise.all(pending);
+      for (const t of clones) t.needsUpdate = true; // a clone made before its picture arrived
       renderer.render(scene, cam);
       document.title = 'ready';
     </script>

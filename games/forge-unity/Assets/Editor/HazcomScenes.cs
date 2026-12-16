@@ -45,7 +45,7 @@ namespace SoteriaForge.EditorTools
         /// and menu so the HazCom rooms can be rebuilt without touching them, but they go
         /// through the same builder: an open "site" is a room with no walls (see Site).
         /// </summary>
-        public static readonly string[] SiteLayouts = { "Construction3D/edge-work" };
+        public static readonly string[] SiteLayouts = { "Construction3D/edge-work", "Construction3D/scaffold-inspection" };
 
         /// <summary>Scene paths of the rooms that have been built (for the WebGL build).</summary>
         public static string[] BuiltScenes() =>
@@ -217,6 +217,7 @@ namespace SoteriaForge.EditorTools
             world.TagMaterial = Lit($"{outDir}/danger-tag.mat", Color.white, 0.3f, Art("danger-tag"), cutout: true);
             world.CardMaterial = Lit($"{outDir}/job-card.mat", new Color(0.95f, 0.94f, 0.88f), 0.15f, null);
             world.RoomTone = (string)layout["tone"] ?? "room-hum";
+            Icons(world);
 
             var path = $"{SceneDir}/{sceneName}.unity";
             EditorSceneManager.SaveScene(scene, path);
@@ -278,7 +279,10 @@ namespace SoteriaForge.EditorTools
         /// surface; "slab" its thickness; "holes" [[x, z, width, depth], ...] openings cut
         /// through it; "levelsBelow" and "storey" for the building under it; "structure"
         /// the surface of the floors and columns below; "columns" [[x, z], ...] for that
-        /// grid; "ground" and "groundTile" for the earth at the bottom.
+        /// grid; "ground" and "groundTile" for the earth at the bottom; "groundY" to say
+        /// where that earth sits when there is no building underneath (Scaffold
+        /// Inspection stands at grade: the "deck" is its compacted pad and the open
+        /// ground lies 2 cm under it, so the two never share a plane and flicker).
         /// </summary>
         private static void Site(Transform root, JObject room, Vector3 size, string outDir)
         {
@@ -338,7 +342,7 @@ namespace SoteriaForge.EditorTools
             g.name = "Ground";
             Object.DestroyImmediate(g.GetComponent<Collider>());
             g.transform.SetParent(site, false);
-            g.transform.SetPositionAndRotation(new Vector3(0, -levels * storey, 0), Quaternion.Euler(90, 0, 0));
+            g.transform.SetPositionAndRotation(new Vector3(0, (float?)room["groundY"] ?? -levels * storey, 0), Quaternion.Euler(90, 0, 0));
             g.transform.localScale = new Vector3(groundSize, groundSize, 1f);
             var gr = g.GetComponent<MeshRenderer>();
             gr.sharedMaterial = ground;
@@ -924,6 +928,25 @@ namespace SoteriaForge.EditorTools
                 }
             }
             return AssetDatabase.LoadAssetAtPath<Texture2D>(outPath);
+        }
+
+        /// <summary>
+        /// Hand the room its picture choices: every PNG in the art folder's icons/
+        /// (drawn by Tools~/construction3d/build_signs.py). Some learners can't read
+        /// well, so a hunt's "what's wrong here?" list shows a picture with each reason.
+        /// The pictures ride on the room and not in Resources because they belong to
+        /// its art set, and a room with no icons folder simply gets none: its hunt
+        /// shows the words-only list it always did.
+        /// </summary>
+        private static void Icons(ForgeWorld world)
+        {
+            var dir = $"{ArtDir}/icons";
+            if (!Directory.Exists(dir)) return;
+            foreach (var file in Directory.GetFiles(dir, "*.png").OrderBy(f => f))
+            {
+                var tex = Art("icons/" + Path.GetFileNameWithoutExtension(file));
+                if (tex != null) world.Icons.Add(tex);
+            }
         }
 
         /// <summary>Art from Art/Hazcom3D, imported clamped and with real alpha (labels, tags, puddle).</summary>

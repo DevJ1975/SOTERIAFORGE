@@ -34,7 +34,11 @@ namespace SoteriaForge.Games
         }
 
         private readonly List<Spot> _spots = new List<Spot>();
-        private readonly List<(string id, string text)> _reasons = new List<(string, string)>();
+        private readonly List<(string id, string text, Texture2D icon)> _reasons = new List<(string, string, Texture2D)>();
+        // True when every reason came with a picture: the picker then shows picture
+        // tiles instead of a list of sentences (see DrawReasonTiles).
+        private bool _pictures;
+        private Texture2D _tagIcon, _fineIcon;
         private ForgeWorld _world;
         private ForgeCameraRig _rig;
         private Spot _open, _hover;
@@ -76,11 +80,25 @@ namespace SoteriaForge.Games
             }
             // Reason wording comes from the view; the order is shuffled per run so the
             // right answer isn't always in the same place on the list.
+            // A reason may also name a picture ("icon": "reason-bad-footing"), which the
+            // room carries (ForgeWorld.Icons). Optional: views written before pictures
+            // have no "icon" and play exactly as they did.
             var text = new Dictionary<string, string>();
-            foreach (JObject r in config["reasons"] as JArray ?? new JArray()) text[(string)r["id"]] = (string)r["text"];
+            var icon = new Dictionary<string, Texture2D>();
+            foreach (JObject r in config["reasons"] as JArray ?? new JArray())
+            {
+                text[(string)r["id"]] = (string)r["text"];
+                icon[(string)r["id"]] = _world != null ? _world.Icon((string)r["icon"]) : null;
+            }
             var shuffle = new System.Random();
             foreach (var id in ((JArray)game["reasons"]).Select(r => (string)r).OrderBy(_ => shuffle.Next()))
-                _reasons.Add((id, text.TryGetValue(id, out var t) ? t : id));
+                _reasons.Add((id, text.TryGetValue(id, out var t) ? t : id, icon.TryGetValue(id, out var i) ? i : null));
+            _pictures = _reasons.Count > 0 && _reasons.All(r => r.icon != null);
+            if (_world != null)
+            {
+                _tagIcon = _world.Icon((string)config["removeIcon"]);
+                _fineIcon = _world.Icon((string)config["proceedIcon"]);
+            }
             if (_rig != null && _world.Stands.Count > 0) _rig.Stand(_world.Stands[0], true);
         }
 
@@ -163,7 +181,9 @@ namespace SoteriaForge.Games
 
         private void DrawSpotPanel(Rect canvas)
         {
-            var h = _choosing ? 130 + 58 * _reasons.Count : 250;
+            if (_choosing && _pictures && _open.Tagged == null) { DrawReasonTiles(canvas); return; }
+            var twoPictures = _tagIcon != null && _fineIcon != null && !_choosing && _open.Tagged == null;
+            var h = _choosing ? 130 + 58 * _reasons.Count : twoPictures ? 360 : 250;
             _panel = new Rect(canvas.width - 520, Mathf.Max(76, (canvas.height - h) / 2f - 20), 500, Mathf.Min(h, canvas.height - 150));
             var inner = G.Panel(_panel, true);
             GUI.Label(new Rect(inner.x, inner.y, inner.width, 40), _open.Label.ToUpperInvariant(), G.Heading);
@@ -178,6 +198,13 @@ namespace SoteriaForge.Games
                 GUI.Label(new Rect(inner.x, inner.y + 44, inner.width, 90),
                     "Would this hurt someone? Hang a tag and say why, or step back if it's fine.", G.Body);
                 if (TagsLeft == 0) GUI.Label(new Rect(inner.x, inner.y + 120, inner.width, 30), "You're out of tags.", G.Small);
+                if (twoPictures)
+                {
+                    // The two answers as pictures over their buttons (a red tag, a green
+                    // tick), so the choice doesn't hang on reading the button.
+                    GUI.DrawTexture(new Rect(inner.x + 59, inner.yMax - 180, 112, 112), _tagIcon, ScaleMode.ScaleToFit);
+                    GUI.DrawTexture(new Rect(inner.xMax - 171, inner.yMax - 180, 112, 112), _fineIcon, ScaleMode.ScaleToFit);
+                }
                 if (G.Button(new Rect(inner.x, inner.yMax - 58, 230, 54), ((string)Session.Config["removeLabel"] ?? "Hang a tag").ToUpperInvariant(), true, TagsLeft > 0))
                     StartChoosing();
                 if (G.Button(new Rect(inner.xMax - 230, inner.yMax - 58, 230, 54), ((string)Session.Config["proceedLabel"] ?? "It's fine").ToUpperInvariant(), false))
@@ -190,6 +217,36 @@ namespace SoteriaForge.Games
             {
                 if (G.Card(new Rect(inner.x, y, inner.width, 52), $"{i + 1}.  {_reasons[i].text}", G.Red)) { Hang(_reasons[i].id); return; }
                 y += 58;
+            }
+            if (G.Button(new Rect(inner.xMax - 160, inner.yMax - 46, 160, 44), "BACK", false)) _choosing = false;
+        }
+
+        /// <summary>
+        /// "What's wrong here?" as picture tiles, two across: a big pictogram with one to
+        /// four words beside it, numbered for the 1-9 keys. Used when the view gives
+        /// every reason an icon (the construction Site Walk does). Jay's rule: some
+        /// learners can't read well, so the picture carries the choice, the label only
+        /// confirms it, and Ray's voice has already explained what to look for.
+        /// </summary>
+        private void DrawReasonTiles(Rect canvas)
+        {
+            // Sized so eight reasons (four rows) fit the 720-high canvas with the heading and BACK.
+            const float tileW = 232f, tileH = 108f, gap = 8f;
+            var rows = (_reasons.Count + 1) / 2;
+            var h = 118 + rows * (tileH + gap) + 42;
+            _panel = new Rect(canvas.width - 530, Mathf.Max(70, (canvas.height - h) / 2f - 10), 510, Mathf.Min(h, canvas.height - 84));
+            var inner = G.Panel(_panel, true);
+            GUI.Label(new Rect(inner.x, inner.y, inner.width, 40), _open.Label.ToUpperInvariant(), G.Heading);
+            GUI.Label(new Rect(inner.x, inner.y + 38, inner.width, 30), "What's wrong? Pick the picture.", G.Body);
+            for (var i = 0; i < _reasons.Count; i++)
+            {
+                var r = new Rect(inner.x + (i % 2) * (tileW + gap), inner.y + 74 + (i / 2) * (tileH + gap), tileW, tileH);
+                // The card is the button; the picture and words are drawn over it and
+                // don't take the click.
+                var clicked = G.Card(r, "", G.Red);
+                GUI.DrawTexture(new Rect(r.x + 14, r.y + 8, 92, 92), _reasons[i].icon, ScaleMode.ScaleToFit);
+                GUI.Label(new Rect(r.x + 114, r.y + 8, tileW - 120, 92), $"{i + 1}. {_reasons[i].text}", G.Body);
+                if (clicked) { Hang(_reasons[i].id); return; }
             }
             if (G.Button(new Rect(inner.xMax - 160, inner.yMax - 46, 160, 44), "BACK", false)) _choosing = false;
         }
