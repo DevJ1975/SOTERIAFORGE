@@ -94,7 +94,9 @@ def test_natural_order_puts_lesson_2_before_lesson_10():
 def test_the_seed_files_each_course_in_teaching_order(lakewood, catalog, media):
     counts = file_courses(lakewood, root=media)
 
-    assert counts == {"forklift": 3, "forge-manufacturing": 5, "hazcom": 2}
+    # Every folder in folders.json gets a count, even one with no courses yet: the
+    # hospitality folder (PR 157) has none in this catalog, so it reports 0 and stays hidden.
+    assert counts == {"forklift": 3, "forge-manufacturing": 5, "hazcom": 2, "hospitality": 0}
     assert titles("forge-manufacturing") == [
         MFG.format(n=1),
         MFG.format(n=2),
