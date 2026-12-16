@@ -35,7 +35,8 @@
       const q = new URLSearchParams(location.search);
       // Only a plain layout name (storeroom, glove-locker): never a path or another host.
       const layoutName =
-        ['storeroom', 'glove-locker'].find((n) => n === q.get('layout')) ?? 'storeroom';
+        ['storeroom', 'glove-locker', 'label-check'].find((n) => n === q.get('layout')) ??
+        'storeroom';
       const layout = await (
         await fetch(`/project/Assets/ForgeGames/Hazcom3D/${layoutName}.layout.json`)
       ).json();
@@ -230,7 +231,7 @@
       cam.rotation.y = Math.PI - deg(yaw);
       cam.rotation.x = -deg(pitch);
       if (q.get('spot')) {
-        // The close-up the game uses: 0.9 m from the spot, from the stand's side, slightly above.
+        // The close-up the game uses: 0.9 m (or the spot's own `close`) from the spot, from the stand's side, slightly above.
         const sp = layout.spots.find((s) => s.id === q.get('spot'));
         const box = new THREE.Box3();
         sp.props.forEach((id) => box.expandByObject(byId[id]));
@@ -239,7 +240,11 @@
         cam.position.copy(
           c
             .clone()
-            .add(dir.multiplyScalar(0.9))
+            .add(
+              dir.multiplyScalar(
+                sp.close ?? Math.max(0.9, 2.4 * Math.max(box.max.x - c.x, box.max.z - c.z)),
+              ),
+            )
             .add(new THREE.Vector3(0, 0.15, 0)),
         );
         cam.lookAt(c);

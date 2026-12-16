@@ -1,0 +1,53 @@
+{
+  "id": "hazcom_right_to_know.labelcheck",
+  "format": 3,
+  "passScore": 80,
+  "parTimeMs": 120000,
+  "minDurationMs": 19200,
+  "game": {
+    "template": "hazard_hunt",
+    "reasons": [
+      "wrong-word",
+      "missing-hazard",
+      "no-label",
+      "not-a-label",
+      "unreadable",
+      "no-nfpa",
+      "no-expiry"
+    ],
+    "tags": 6,
+    "spots": [
+      {
+        "id": "degreaser-jug",
+        "reason": "wrong-word"
+      },
+      {
+        "id": "degreaser-bottle"
+      },
+      {
+        "id": "ipa-gallon",
+        "reason": "missing-hazard"
+      },
+      {
+        "id": "ipa-bottle"
+      },
+      {
+        "id": "plain-bottle",
+        "reason": "no-label",
+        "critical": true
+      },
+      {
+        "id": "naoh-ok"
+      },
+      {
+        "id": "naoh-torn",
+        "reason": "unreadable"
+      },
+      {
+        "id": "spirits-can",
+        "reason": "not-a-label",
+        "critical": true
+      }
+    ]
+  }
+}

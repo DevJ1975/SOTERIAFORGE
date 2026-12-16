@@ -301,6 +301,142 @@ def banner() -> None:
     im.save(OUT / "banner-trainovations.png")
 
 
+# --- Label Check (Lesson 2, 3D): labels sized to be read on a bottle in a close-up ---------
+
+def ghs_tall(name: str, product: str, word: str, pictos: list[str], hazards: list[str],
+             footer: str, size=(800, 900), seed=1, wear=0.8) -> Image.Image:
+    """A label laid out for a narrow container (spray bottle, jug): name, pictograms,
+    signal word, hazard statements, then who made it. Big type, because the learner
+    reads it from about a foot away in the close-up. Returns the image (also saved)."""
+    w, h = size
+    im = Image.new("RGBA", (w, h), "white")
+    d = ImageDraw.Draw(im)
+    d.rectangle([5, 5, w - 6, h - 6], outline="black", width=6)
+    y = 26
+    for part in wrap(d, product, F(76), w - 60):
+        d.text((30, y), part, font=F(76), fill="black")
+        y += 84
+    y += 8
+    px = min(250, (w - 60 - 20 * (len(pictos) - 1)) // max(1, len(pictos)))
+    for i, key in enumerate(pictos):
+        pic = svg(key, px)
+        im.paste(pic, (30 + i * (px + 20), y), pic)
+    y += (px if pictos else 0) + 14
+    d.text((30, y), word, font=F(96), fill="black")
+    y += 112
+    for line in hazards:
+        for part in wrap(d, line, F(44), w - 60):
+            d.text((30, y), part, font=F(44), fill="black")
+            y += 52
+    d.text((30, h - 54), footer, font=F(28, REG), fill="#333")
+    im = worn(im, wear, seed)
+    im.save(OUT / name)
+    return im
+
+
+def torn(src: Image.Image, name: str, seed=7) -> None:
+    """The same label after a year of hands and spills: torn away down to a ragged strip
+    and what is left washed out, so the name, signal word and hazards can't be read."""
+    rnd = random.Random(seed)
+    w, h = src.size
+    alpha = src.getchannel("A").copy()
+    ad = ImageDraw.Draw(alpha)
+    # Ragged tear running down-left to right, removing name, pictogram and signal word
+    # on most of the width.
+    pts, x = [(0, 0), (w, 0)], w
+    while x > 0:
+        pts.append((x, int(h * (0.66 + 0.14 * (x / w)) + rnd.randrange(-26, 26))))
+        x -= rnd.randrange(30, 70)
+    pts.append((0, int(h * 0.68)))
+    ad.polygon(pts, fill=0)
+    faded = Image.blend(src.convert("RGB"), Image.new("RGB", (w, h), (236, 232, 220)), 0.8)
+    # A long brown run mark across what is left of the hazard statements.
+    stain = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(stain).polygon([(w * 0.2, 0), (w * 0.42, 0), (w * 0.5, h), (w * 0.24, h)], fill=150)
+    stain = stain.filter(ImageFilter.GaussianBlur(28))
+    faded = Image.composite(Image.new("RGB", (w, h), (150, 120, 80)), faded, stain)
+    out = faded.convert("RGBA")
+    out.putalpha(alpha)
+    out.save(OUT / name)
+
+
+def marker(name: str, text: str, size=(512, 300), seed=3) -> None:
+    """Black marker straight on the container: not a label (no name, no hazards)."""
+    im = Image.new("RGBA", size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    font = F(190, FONTS / "FreeSansBoldOblique.ttf") if (FONTS / "FreeSansBoldOblique.ttf").exists() else F(190)
+    d.text((60, 40), text, font=font, fill=(15, 15, 20, 235))
+    im.rotate(-4, resample=Image.BICUBIC).save(OUT / name)
+
+
+def sticky(name: str, lines: list[str]) -> None:
+    """A yellow sticky note left on the bench."""
+    w = h = 400
+    im = Image.new("RGBA", (w, h), (252, 230, 90, 255))
+    d = ImageDraw.Draw(im)
+    font = F(64, FONTS / "FreeSansBoldOblique.ttf") if (FONTS / "FreeSansBoldOblique.ttf").exists() else F(64)
+    for i, line in enumerate(lines):
+        d.text((34, 60 + i * 86), line, font=font, fill=(30, 40, 120))
+    shade = Image.new("L", (w, h))
+    ImageDraw.Draw(shade).rectangle([0, 0, w, 40], fill=40)
+    im = Image.composite(Image.new("RGBA", (w, h), (200, 170, 40, 255)), im, shade)
+    im.save(OUT / name)
+
+
+SDS_CHART = [
+    # (product, signal word, pictograms) as section 2 of each SDS gives them.
+    ("Industrial Degreaser", "DANGER", ["corrosion"]),
+    ("Isopropyl Alcohol 99%", "DANGER", ["flame", "exclamation"]),
+    ("Sodium Hydroxide 25%", "DANGER", ["corrosion"]),
+    ("Mineral Spirits", "DANGER", ["flame", "health_hazard"]),
+]
+
+
+def sds_chart() -> None:
+    """The wall chart over the label bench: what section 2 of each SDS says, so the
+    learner checks the label against the SDS, not against memory."""
+    w, h = 1600, 1000
+    im = Image.new("RGBA", (w, h), "white")
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, w, 120], fill=SAFETY_GREEN)
+    d.text((40, 22), "CHECK THE LABEL AGAINST THE SDS", font=F(72), fill="white")
+    d.text((40, 140), "Section 2 of each SDS says:", font=F(46, REG), fill="black")
+    y = 210
+    for product, word, pictos in SDS_CHART:
+        d.line([(40, y - 8), (w - 40, y - 8)], fill="#999", width=3)
+        d.text((40, y + 34), product, font=F(56), fill="black")
+        d.text((820, y + 34), word, font=F(56), fill="black")
+        for i, key in enumerate(pictos):
+            pic = svg(key, 130)
+            im.paste(pic, (1150 + i * 150, y), pic)
+        y += 150
+    d.text((40, h - 150), "Every label needs the product name and its hazards.", font=F(40), fill="black")
+    d.text((40, h - 92), "HazCom does not require an NFPA diamond or an expiry date.", font=F(40, REG), fill="black")
+    worn(im, 0.5, 21).save(OUT / "sign-sds-chart.png")
+
+
+def label_check() -> None:
+    eco = "Workplace label · made in-house"
+    ex = "Example Chemical Co. · 555-0100"
+    # Right: the in-house degreaser label and both IPA spray labels match the chart.
+    ghs_tall("lc-degreaser-ok.png", "INDUSTRIAL DEGREASER", "DANGER", ["corrosion"],
+             ["Causes severe skin burns and eye damage."], eco, seed=31)
+    ghs_tall("lc-ipa-ok.png", "ISOPROPYL ALCOHOL 99%", "DANGER", ["flame", "exclamation"],
+             ["Highly flammable liquid and vapor.", "Causes serious eye irritation."], ex, seed=32)
+    naoh = ghs_tall("lc-naoh-ok.png", "SODIUM HYDROXIDE 25%", "DANGER", ["corrosion"],
+                    ["Causes severe skin burns and eye damage."], ex, seed=33, wear=1.6)
+    # Wrong: the signal word plays the hazard down (the SDS says DANGER).
+    ghs_tall("lc-degreaser-warning.png", "INDUSTRIAL DEGREASER", "WARNING", ["corrosion"],
+             ["Causes severe skin burns and eye damage."], eco, seed=34)
+    # Wrong: the flame and the fire hazard are missing, the label only warns about eyes.
+    ghs_tall("lc-ipa-no-flame.png", "ISOPROPYL ALCOHOL 99%", "DANGER", ["exclamation"],
+             ["Causes serious eye irritation.", "May cause drowsiness or dizziness."], ex, seed=35)
+    torn(naoh, "lc-naoh-torn.png")
+    marker("lc-can-ms.png", "MS")
+    sticky("lc-sticky.png", ["for 2nd", "shift  - J"])
+    sds_chart()
+
+
 def main() -> None:
     eco = "Ecolab Inc. · Grapevine, TX 76051 · 1-866-999-7484"
     ghs_label("label-degreaser-bottle.png", "INDUSTRIAL DEGREASER", "DANGER", ["corrosion"],
@@ -336,6 +472,7 @@ def main() -> None:
     puddle()
     scrawl()
     banner()
+    label_check()
     print("labels written to", OUT)
 
 

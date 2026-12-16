@@ -154,6 +154,11 @@ PascalCase), switches the games camera off and adds the 3D screen for the templa
   hunt. The reason list comes from `config.reasons` (`{id, text}`), shuffled per run. A
   hung tag is a real DANGER tag on the spot. No verdicts until the debrief. Keyboard: Tab
   to the next spot from here, 1-9 to pick a reason, Enter to tag, Esc to step back.
+  Two rooms use it: the Chemical Storeroom and Label Check (HazCom Lesson 2, labels checked
+  against an SDS chart on the wall). A view can name its own Ray clips in `config.voice`
+  (`intro`, `ugly`, `two-left`, `last-tag`, `pass`, `critical`, `not-yet`); missing ones
+  fall back to the storeroom's. A layout spot can set `close` (meters) for a nearer
+  close-up, so a bottle label can be read.
 - **Switchboard in a room** (`GloveLockerView`, the HazCom Glove Locker): job cards
   (`config.calls`: `{id, job, excerpt, feedback}`) come off the bench one at a time; tap
   the bin (`config.sockets`: `{id, label, detail}`, matched to the room's spots by id) or
@@ -168,7 +173,7 @@ Haven CC0, fetched by `Tools~/hazcom3d/fetch_polyhaven.py` (git-ignored, ~90 MB)
 imported with glTFast. `Tools~/hazcom3d/preview/render.mjs` renders a layout with three.js
 to check placement without Unity. **Build Games WebGL** adds every built room to the build;
 a build without the room shows "coming" instead of the 3D screen. Preview in the Editor:
-set **Preview Game** to `preview-storeroom` or `preview-gloves`.
+set **Preview Game** to `preview-storeroom`, `preview-gloves` or `preview-labels`.
 
 Ids can't contain `:` because the log uses it to separate a verb from its arguments.
 

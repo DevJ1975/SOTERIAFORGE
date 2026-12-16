@@ -36,7 +36,7 @@ namespace SoteriaForge.EditorTools
         private const string SceneDir = "Assets/Scenes";
 
         /// <summary>The rooms, by layout file name.</summary>
-        public static readonly string[] Layouts = { "storeroom", "glove-locker" };
+        public static readonly string[] Layouts = { "storeroom", "glove-locker", "label-check" };
 
         /// <summary>Scene paths of the rooms that have been built (for the WebGL build).</summary>
         public static string[] BuiltScenes() =>
@@ -332,6 +332,7 @@ namespace SoteriaForge.EditorTools
             place.Stand = (string)s["stand"] ?? "";
             place.Center = bounds.center;
             place.Radius = Mathf.Max(0.12f, Mathf.Max(bounds.extents.x, bounds.extents.z));
+            place.Close = (float?)s["close"] ?? 0f;
             return place;
         }
 

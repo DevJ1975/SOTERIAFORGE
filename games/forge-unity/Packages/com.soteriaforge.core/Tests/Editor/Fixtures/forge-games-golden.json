@@ -15910,6 +15910,876 @@
         "format": 3,
         "game": {
           "reasons": [
+            "wrong-word",
+            "missing-hazard",
+            "no-label",
+            "not-a-label",
+            "unreadable",
+            "no-nfpa",
+            "no-expiry"
+          ],
+          "spots": [
+            {
+              "id": "degreaser-jug",
+              "reason": "wrong-word"
+            },
+            {
+              "id": "degreaser-bottle"
+            },
+            {
+              "id": "ipa-gallon",
+              "reason": "missing-hazard"
+            },
+            {
+              "id": "ipa-bottle"
+            },
+            {
+              "critical": true,
+              "id": "plain-bottle",
+              "reason": "no-label"
+            },
+            {
+              "id": "naoh-ok"
+            },
+            {
+              "id": "naoh-torn",
+              "reason": "unreadable"
+            },
+            {
+              "critical": true,
+              "id": "spirits-can",
+              "reason": "not-a-label"
+            }
+          ],
+          "tags": 6,
+          "template": "hazard_hunt"
+        },
+        "id": "hazcom_right_to_know.labelcheck",
+        "minDurationMs": 19200,
+        "parTimeMs": 120000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "tag:degreaser-jug:wrong-word",
+          "t": 1500
+        },
+        {
+          "step": "tag:ipa-gallon:missing-hazard",
+          "t": 3000
+        },
+        {
+          "step": "tag:plain-bottle:no-label",
+          "t": 4500
+        },
+        {
+          "step": "tag:naoh-torn:unreadable",
+          "t": 6000
+        },
+        {
+          "step": "tag:spirits-can:not-a-label",
+          "t": 7500
+        }
+      ],
+      "name": "hazcom_right_to_know.labelcheck seed 1",
+      "outcome": {
+        "arcadePoints": 1000,
+        "critical": null,
+        "faultId": null,
+        "hats": 0,
+        "items": [
+          {
+            "chose": "wrong-word",
+            "critical": false,
+            "id": "degreaser-jug",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "degreaser-bottle",
+            "verdict": "correct"
+          },
+          {
+            "chose": "missing-hazard",
+            "critical": false,
+            "id": "ipa-gallon",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "ipa-bottle",
+            "verdict": "correct"
+          },
+          {
+            "chose": "no-label",
+            "critical": true,
+            "id": "plain-bottle",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "naoh-ok",
+            "verdict": "correct"
+          },
+          {
+            "chose": "unreadable",
+            "critical": false,
+            "id": "naoh-torn",
+            "verdict": "correct"
+          },
+          {
+            "chose": "not-a-label",
+            "critical": true,
+            "id": "spirits-can",
+            "verdict": "correct"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 0,
+        "passed": false,
+        "score": 100,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": null,
+        "inherited": null,
+        "order": [],
+        "template": "hazard_hunt",
+        "waves": []
+      },
+      "seed": "1"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "reasons": [
+            "wrong-word",
+            "missing-hazard",
+            "no-label",
+            "not-a-label",
+            "unreadable",
+            "no-nfpa",
+            "no-expiry"
+          ],
+          "spots": [
+            {
+              "id": "degreaser-jug",
+              "reason": "wrong-word"
+            },
+            {
+              "id": "degreaser-bottle"
+            },
+            {
+              "id": "ipa-gallon",
+              "reason": "missing-hazard"
+            },
+            {
+              "id": "ipa-bottle"
+            },
+            {
+              "critical": true,
+              "id": "plain-bottle",
+              "reason": "no-label"
+            },
+            {
+              "id": "naoh-ok"
+            },
+            {
+              "id": "naoh-torn",
+              "reason": "unreadable"
+            },
+            {
+              "critical": true,
+              "id": "spirits-can",
+              "reason": "not-a-label"
+            }
+          ],
+          "tags": 6,
+          "template": "hazard_hunt"
+        },
+        "id": "hazcom_right_to_know.labelcheck",
+        "minDurationMs": 19200,
+        "parTimeMs": 120000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "tag:degreaser-jug:missing-hazard",
+          "t": 700
+        },
+        {
+          "step": "tag:plain-bottle:no-label",
+          "t": 1400
+        },
+        {
+          "step": "tag:naoh-torn:wrong-word",
+          "t": 2100
+        },
+        {
+          "step": "tag:spirits-can:not-a-label",
+          "t": 2800
+        },
+        {
+          "step": "tag:degreaser-bottle:wrong-word",
+          "t": 3500
+        }
+      ],
+      "name": "hazcom_right_to_know.labelcheck seed 1 messy",
+      "outcome": {
+        "arcadePoints": 500,
+        "critical": null,
+        "faultId": null,
+        "hats": 0,
+        "items": [
+          {
+            "chose": "missing-hazard",
+            "critical": false,
+            "id": "degreaser-jug",
+            "verdict": "partial"
+          },
+          {
+            "chose": "wrong-word",
+            "critical": false,
+            "id": "degreaser-bottle",
+            "verdict": "wrong"
+          },
+          {
+            "critical": false,
+            "id": "ipa-gallon",
+            "verdict": "missed"
+          },
+          {
+            "critical": false,
+            "id": "ipa-bottle",
+            "verdict": "correct"
+          },
+          {
+            "chose": "no-label",
+            "critical": true,
+            "id": "plain-bottle",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "naoh-ok",
+            "verdict": "correct"
+          },
+          {
+            "chose": "wrong-word",
+            "critical": false,
+            "id": "naoh-torn",
+            "verdict": "partial"
+          },
+          {
+            "chose": "not-a-label",
+            "critical": true,
+            "id": "spirits-can",
+            "verdict": "correct"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 1,
+        "passed": false,
+        "score": 50,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": null,
+        "inherited": null,
+        "order": [],
+        "template": "hazard_hunt",
+        "waves": []
+      },
+      "seed": "1"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "reasons": [
+            "wrong-word",
+            "missing-hazard",
+            "no-label",
+            "not-a-label",
+            "unreadable",
+            "no-nfpa",
+            "no-expiry"
+          ],
+          "spots": [
+            {
+              "id": "degreaser-jug",
+              "reason": "wrong-word"
+            },
+            {
+              "id": "degreaser-bottle"
+            },
+            {
+              "id": "ipa-gallon",
+              "reason": "missing-hazard"
+            },
+            {
+              "id": "ipa-bottle"
+            },
+            {
+              "critical": true,
+              "id": "plain-bottle",
+              "reason": "no-label"
+            },
+            {
+              "id": "naoh-ok"
+            },
+            {
+              "id": "naoh-torn",
+              "reason": "unreadable"
+            },
+            {
+              "critical": true,
+              "id": "spirits-can",
+              "reason": "not-a-label"
+            }
+          ],
+          "tags": 6,
+          "template": "hazard_hunt"
+        },
+        "id": "hazcom_right_to_know.labelcheck",
+        "minDurationMs": 19200,
+        "parTimeMs": 120000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "tag:degreaser-jug:wrong-word",
+          "t": 1500
+        },
+        {
+          "step": "tag:ipa-gallon:missing-hazard",
+          "t": 3000
+        },
+        {
+          "step": "tag:plain-bottle:no-label",
+          "t": 4500
+        },
+        {
+          "step": "tag:naoh-torn:unreadable",
+          "t": 6000
+        },
+        {
+          "step": "tag:spirits-can:not-a-label",
+          "t": 7500
+        }
+      ],
+      "name": "hazcom_right_to_know.labelcheck seed 42",
+      "outcome": {
+        "arcadePoints": 1000,
+        "critical": null,
+        "faultId": null,
+        "hats": 0,
+        "items": [
+          {
+            "chose": "wrong-word",
+            "critical": false,
+            "id": "degreaser-jug",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "degreaser-bottle",
+            "verdict": "correct"
+          },
+          {
+            "chose": "missing-hazard",
+            "critical": false,
+            "id": "ipa-gallon",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "ipa-bottle",
+            "verdict": "correct"
+          },
+          {
+            "chose": "no-label",
+            "critical": true,
+            "id": "plain-bottle",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "naoh-ok",
+            "verdict": "correct"
+          },
+          {
+            "chose": "unreadable",
+            "critical": false,
+            "id": "naoh-torn",
+            "verdict": "correct"
+          },
+          {
+            "chose": "not-a-label",
+            "critical": true,
+            "id": "spirits-can",
+            "verdict": "correct"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 0,
+        "passed": false,
+        "score": 100,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": null,
+        "inherited": null,
+        "order": [],
+        "template": "hazard_hunt",
+        "waves": []
+      },
+      "seed": "42"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "reasons": [
+            "wrong-word",
+            "missing-hazard",
+            "no-label",
+            "not-a-label",
+            "unreadable",
+            "no-nfpa",
+            "no-expiry"
+          ],
+          "spots": [
+            {
+              "id": "degreaser-jug",
+              "reason": "wrong-word"
+            },
+            {
+              "id": "degreaser-bottle"
+            },
+            {
+              "id": "ipa-gallon",
+              "reason": "missing-hazard"
+            },
+            {
+              "id": "ipa-bottle"
+            },
+            {
+              "critical": true,
+              "id": "plain-bottle",
+              "reason": "no-label"
+            },
+            {
+              "id": "naoh-ok"
+            },
+            {
+              "id": "naoh-torn",
+              "reason": "unreadable"
+            },
+            {
+              "critical": true,
+              "id": "spirits-can",
+              "reason": "not-a-label"
+            }
+          ],
+          "tags": 6,
+          "template": "hazard_hunt"
+        },
+        "id": "hazcom_right_to_know.labelcheck",
+        "minDurationMs": 19200,
+        "parTimeMs": 120000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "tag:degreaser-jug:missing-hazard",
+          "t": 700
+        },
+        {
+          "step": "tag:plain-bottle:no-label",
+          "t": 1400
+        },
+        {
+          "step": "tag:naoh-torn:wrong-word",
+          "t": 2100
+        },
+        {
+          "step": "tag:spirits-can:not-a-label",
+          "t": 2800
+        },
+        {
+          "step": "tag:degreaser-bottle:wrong-word",
+          "t": 3500
+        }
+      ],
+      "name": "hazcom_right_to_know.labelcheck seed 42 messy",
+      "outcome": {
+        "arcadePoints": 500,
+        "critical": null,
+        "faultId": null,
+        "hats": 0,
+        "items": [
+          {
+            "chose": "missing-hazard",
+            "critical": false,
+            "id": "degreaser-jug",
+            "verdict": "partial"
+          },
+          {
+            "chose": "wrong-word",
+            "critical": false,
+            "id": "degreaser-bottle",
+            "verdict": "wrong"
+          },
+          {
+            "critical": false,
+            "id": "ipa-gallon",
+            "verdict": "missed"
+          },
+          {
+            "critical": false,
+            "id": "ipa-bottle",
+            "verdict": "correct"
+          },
+          {
+            "chose": "no-label",
+            "critical": true,
+            "id": "plain-bottle",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "naoh-ok",
+            "verdict": "correct"
+          },
+          {
+            "chose": "wrong-word",
+            "critical": false,
+            "id": "naoh-torn",
+            "verdict": "partial"
+          },
+          {
+            "chose": "not-a-label",
+            "critical": true,
+            "id": "spirits-can",
+            "verdict": "correct"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 1,
+        "passed": false,
+        "score": 50,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": null,
+        "inherited": null,
+        "order": [],
+        "template": "hazard_hunt",
+        "waves": []
+      },
+      "seed": "42"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "reasons": [
+            "wrong-word",
+            "missing-hazard",
+            "no-label",
+            "not-a-label",
+            "unreadable",
+            "no-nfpa",
+            "no-expiry"
+          ],
+          "spots": [
+            {
+              "id": "degreaser-jug",
+              "reason": "wrong-word"
+            },
+            {
+              "id": "degreaser-bottle"
+            },
+            {
+              "id": "ipa-gallon",
+              "reason": "missing-hazard"
+            },
+            {
+              "id": "ipa-bottle"
+            },
+            {
+              "critical": true,
+              "id": "plain-bottle",
+              "reason": "no-label"
+            },
+            {
+              "id": "naoh-ok"
+            },
+            {
+              "id": "naoh-torn",
+              "reason": "unreadable"
+            },
+            {
+              "critical": true,
+              "id": "spirits-can",
+              "reason": "not-a-label"
+            }
+          ],
+          "tags": 6,
+          "template": "hazard_hunt"
+        },
+        "id": "hazcom_right_to_know.labelcheck",
+        "minDurationMs": 19200,
+        "parTimeMs": 120000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "tag:degreaser-jug:wrong-word",
+          "t": 1500
+        },
+        {
+          "step": "tag:ipa-gallon:missing-hazard",
+          "t": 3000
+        },
+        {
+          "step": "tag:plain-bottle:no-label",
+          "t": 4500
+        },
+        {
+          "step": "tag:naoh-torn:unreadable",
+          "t": 6000
+        },
+        {
+          "step": "tag:spirits-can:not-a-label",
+          "t": 7500
+        }
+      ],
+      "name": "hazcom_right_to_know.labelcheck seed 7777",
+      "outcome": {
+        "arcadePoints": 1000,
+        "critical": null,
+        "faultId": null,
+        "hats": 0,
+        "items": [
+          {
+            "chose": "wrong-word",
+            "critical": false,
+            "id": "degreaser-jug",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "degreaser-bottle",
+            "verdict": "correct"
+          },
+          {
+            "chose": "missing-hazard",
+            "critical": false,
+            "id": "ipa-gallon",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "ipa-bottle",
+            "verdict": "correct"
+          },
+          {
+            "chose": "no-label",
+            "critical": true,
+            "id": "plain-bottle",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "naoh-ok",
+            "verdict": "correct"
+          },
+          {
+            "chose": "unreadable",
+            "critical": false,
+            "id": "naoh-torn",
+            "verdict": "correct"
+          },
+          {
+            "chose": "not-a-label",
+            "critical": true,
+            "id": "spirits-can",
+            "verdict": "correct"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 0,
+        "passed": false,
+        "score": 100,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": null,
+        "inherited": null,
+        "order": [],
+        "template": "hazard_hunt",
+        "waves": []
+      },
+      "seed": "7777"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "reasons": [
+            "wrong-word",
+            "missing-hazard",
+            "no-label",
+            "not-a-label",
+            "unreadable",
+            "no-nfpa",
+            "no-expiry"
+          ],
+          "spots": [
+            {
+              "id": "degreaser-jug",
+              "reason": "wrong-word"
+            },
+            {
+              "id": "degreaser-bottle"
+            },
+            {
+              "id": "ipa-gallon",
+              "reason": "missing-hazard"
+            },
+            {
+              "id": "ipa-bottle"
+            },
+            {
+              "critical": true,
+              "id": "plain-bottle",
+              "reason": "no-label"
+            },
+            {
+              "id": "naoh-ok"
+            },
+            {
+              "id": "naoh-torn",
+              "reason": "unreadable"
+            },
+            {
+              "critical": true,
+              "id": "spirits-can",
+              "reason": "not-a-label"
+            }
+          ],
+          "tags": 6,
+          "template": "hazard_hunt"
+        },
+        "id": "hazcom_right_to_know.labelcheck",
+        "minDurationMs": 19200,
+        "parTimeMs": 120000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "tag:degreaser-jug:missing-hazard",
+          "t": 700
+        },
+        {
+          "step": "tag:plain-bottle:no-label",
+          "t": 1400
+        },
+        {
+          "step": "tag:naoh-torn:wrong-word",
+          "t": 2100
+        },
+        {
+          "step": "tag:spirits-can:not-a-label",
+          "t": 2800
+        },
+        {
+          "step": "tag:degreaser-bottle:wrong-word",
+          "t": 3500
+        }
+      ],
+      "name": "hazcom_right_to_know.labelcheck seed 7777 messy",
+      "outcome": {
+        "arcadePoints": 500,
+        "critical": null,
+        "faultId": null,
+        "hats": 0,
+        "items": [
+          {
+            "chose": "missing-hazard",
+            "critical": false,
+            "id": "degreaser-jug",
+            "verdict": "partial"
+          },
+          {
+            "chose": "wrong-word",
+            "critical": false,
+            "id": "degreaser-bottle",
+            "verdict": "wrong"
+          },
+          {
+            "critical": false,
+            "id": "ipa-gallon",
+            "verdict": "missed"
+          },
+          {
+            "critical": false,
+            "id": "ipa-bottle",
+            "verdict": "correct"
+          },
+          {
+            "chose": "no-label",
+            "critical": true,
+            "id": "plain-bottle",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "naoh-ok",
+            "verdict": "correct"
+          },
+          {
+            "chose": "wrong-word",
+            "critical": false,
+            "id": "naoh-torn",
+            "verdict": "partial"
+          },
+          {
+            "chose": "not-a-label",
+            "critical": true,
+            "id": "spirits-can",
+            "verdict": "correct"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 1,
+        "passed": false,
+        "score": 50,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": null,
+        "inherited": null,
+        "order": [],
+        "template": "hazard_hunt",
+        "waves": []
+      },
+      "seed": "7777"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "reasons": [
             "incompatible",
             "ignition",
             "unlabeled",

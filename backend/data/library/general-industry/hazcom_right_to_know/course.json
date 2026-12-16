@@ -4625,6 +4625,17 @@
           "xp": 25
         },
         {
+          "type": "unity",
+          "title": "Label Check (3D)",
+          "run": "hazcom_right_to_know.labelcheck",
+          "key": "forge-games/hazcom_right_to_know.labelcheck",
+          "scenario": "games/labelcheck.game.json",
+          "view": "games/labelcheck.view.json",
+          "minutes": 5,
+          "xp": 50,
+          "tags": ["HAZCOM.2"]
+        },
+        {
           "type": "game",
           "title": "Danger or Warning?",
           "game": "signals",
