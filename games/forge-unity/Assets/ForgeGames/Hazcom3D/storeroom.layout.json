@@ -1,0 +1,490 @@
+{
+  "about": "Chemical Storeroom (HazCom 3D hazard hunt). Unity coordinates in meters: x right, y up, z forward from the door. A prop's pos.y is the surface it sits on (the builder lifts the model so its base rests there). rotY in degrees; models face +z unrotated. Spot ids match the game file (backend/data/library/general-industry/hazcom_right_to_know/games/storeroom.game.json). Read by Assets/Editor/HazcomScenes.cs and by Tools~/hazcom3d/preview (three.js check render).",
+  "scene": "HazcomStoreroom",
+  "room": {
+    "size": [8, 3.2, 6],
+    "floor": "concrete_floor_worn_001",
+    "walls": "concrete_wall_004",
+    "floorTile": 2.0,
+    "wallTile": 2.5,
+    "hdri": "empty_warehouse_01"
+  },
+  "materials": {
+    "plain-white-plastic": {
+      "color": [0.93, 0.93, 0.9],
+      "smooth": 0.55,
+      "texture": false
+    },
+    "blue-liquid-jug": {
+      "color": [0.55, 0.72, 1.0],
+      "smooth": 0.6,
+      "texture": true
+    }
+  },
+  "props": [
+    {
+      "id": "shelf-a",
+      "model": "steel_frame_shelves_01",
+      "pos": [-1.5, 0, 2.7],
+      "rotY": 180,
+      "scale": 0.1
+    },
+    {
+      "id": "shelf-b",
+      "model": "steel_frame_shelves_01",
+      "pos": [-0.3, 0, 2.7],
+      "rotY": 180,
+      "scale": 0.1
+    },
+    {
+      "id": "bleach",
+      "model": "bleach_bottle",
+      "pos": [-1.62, 0.64, 2.62],
+      "rotY": 170
+    },
+    {
+      "id": "drain",
+      "model": "drain_cleaner",
+      "pos": [-1.5, 0.64, 2.62],
+      "rotY": 185
+    },
+    {
+      "id": "filler-a1",
+      "model": "cardboard_box_01",
+      "pos": [-1.1, 0.64, 2.72],
+      "rotY": 95,
+      "scale": 0.8
+    },
+    {
+      "id": "naoh",
+      "model": "multi_cleaner_5_litre",
+      "pos": [-1.75, 2.14, 2.38],
+      "rotY": 200
+    },
+    {
+      "id": "filler-a2",
+      "model": "multi_cleaner_5_litre",
+      "pos": [-1.3, 2.14, 2.72],
+      "rotY": 180
+    },
+    {
+      "id": "crate",
+      "model": "plastic_crate_01",
+      "pos": [-1.45, 0.13, 2.65],
+      "rotY": 90
+    },
+    {
+      "id": "labeled-spray",
+      "model": "multi_cleaner_bottle",
+      "pos": [-1.45, 0.16, 2.6],
+      "rotY": 180,
+      "override": "plain-white-plastic"
+    },
+    {
+      "id": "filler-a3",
+      "model": "cardboard_box_01",
+      "pos": [-1.65, 1.14, 2.72],
+      "rotY": 90,
+      "scale": 0.9
+    },
+    {
+      "id": "filler-a4",
+      "model": "industrial_pastic_container",
+      "pos": [-1.2, 1.14, 2.72],
+      "rotY": 180
+    },
+    {
+      "id": "milk-jug",
+      "model": "plastic_bottle_gallon",
+      "pos": [-0.45, 1.14, 2.6],
+      "rotY": 160,
+      "override": "blue-liquid-jug"
+    },
+    {
+      "id": "filler-b1",
+      "model": "cardboard_box_01",
+      "pos": [-0.05, 1.14, 2.72],
+      "rotY": 90,
+      "scale": 0.85
+    },
+    {
+      "id": "filler-b2",
+      "model": "plastic_crate_01",
+      "pos": [-0.3, 0.64, 2.68],
+      "rotY": 90
+    },
+    {
+      "id": "filler-b3",
+      "model": "cardboard_box_01",
+      "pos": [-0.3, 0.13, 2.7],
+      "rotY": 90
+    },
+    {
+      "id": "filler-b4",
+      "model": "plastic_container",
+      "pos": [-0.5, 1.65, 2.7],
+      "rotY": 180
+    },
+    {
+      "id": "filler-b5",
+      "model": "all_purpose_cleaner",
+      "pos": [-0.05, 1.65, 2.66],
+      "rotY": 175
+    },
+    {
+      "id": "chest-cart",
+      "model": "tool_cart",
+      "pos": [1.6, 0, 2.55],
+      "rotY": 180
+    },
+    {
+      "id": "tool-chest",
+      "model": "metal_tool_chest",
+      "pos": [1.55, 0.96, 2.6],
+      "rotY": 180
+    },
+    {
+      "id": "extinguisher",
+      "model": "korean_fire_extinguisher_01",
+      "pos": [3.87, 0, -0.7],
+      "rotY": -90
+    },
+    {
+      "id": "drum-leak",
+      "model": "Barrel_02",
+      "pos": [3.3, 0, 0.6],
+      "rotY": -100
+    },
+    {
+      "id": "drum-ok",
+      "model": "barrel_03",
+      "pos": [3.25, 0.15, 1.95],
+      "rotY": -80
+    },
+    {
+      "id": "rack-left",
+      "model": "worn_metal_rack",
+      "pos": [-3.65, 0, 0.75],
+      "rotY": 90
+    },
+    {
+      "id": "filler-l1",
+      "model": "cardboard_box_01",
+      "pos": [-3.6, 0.92, 0.9],
+      "rotY": 0,
+      "scale": 0.8
+    },
+    {
+      "id": "filler-l2",
+      "model": "plastic_crate_01",
+      "pos": [-3.62, 0.43, 0.55],
+      "rotY": 0
+    },
+    {
+      "id": "filler-l3",
+      "model": "metal_jerrycan_green",
+      "pos": [-3.62, 0.06, 0.9],
+      "rotY": 90
+    },
+    {
+      "id": "work-cart",
+      "model": "tool_cart",
+      "pos": [-3.15, 0, -0.75],
+      "rotY": 90
+    },
+    {
+      "id": "spray",
+      "model": "all_purpose_cleaner",
+      "pos": [-3.05, 0.96, -0.95],
+      "rotY": 75,
+      "override": "plain-white-plastic"
+    },
+    {
+      "id": "rag-box",
+      "model": "cardboard_box_01",
+      "pos": [-2.7, 0, 1.7],
+      "rotY": 20
+    },
+    {
+      "id": "gas-can",
+      "model": "metal_jerrycan",
+      "pos": [-2.7, 0.34, 1.7],
+      "rotY": 60
+    },
+    {
+      "id": "lamp",
+      "model": "hanging_industrial_lamp",
+      "pos": [-2.6, 2.55, 1.65],
+      "rotY": 0,
+      "hang": true,
+      "emissive": [1.0, 0.72, 0.42, 3.0]
+    },
+    {
+      "id": "tube-1",
+      "model": "mounted_fluorescent_lights",
+      "pos": [-1.5, 3.15, 0.5],
+      "rotY": 0,
+      "hang": true,
+      "emissive": [0.95, 1.0, 0.98, 2.0]
+    },
+    {
+      "id": "tube-2",
+      "model": "mounted_fluorescent_lights",
+      "pos": [1.5, 3.15, 0.5],
+      "rotY": 0,
+      "hang": true,
+      "emissive": [0.95, 1.0, 0.98, 2.0]
+    },
+    {
+      "id": "tube-3",
+      "model": "mounted_fluorescent_lights",
+      "pos": [-1.5, 3.15, -1.8],
+      "rotY": 0,
+      "hang": true,
+      "emissive": [0.95, 1.0, 0.98, 2.0]
+    },
+    {
+      "id": "tube-4",
+      "model": "mounted_fluorescent_lights",
+      "pos": [1.5, 3.15, -1.8],
+      "rotY": 0,
+      "hang": true,
+      "emissive": [0.95, 1.0, 0.98, 2.0]
+    }
+  ],
+  "boxes": [
+    {
+      "id": "spill-pallet",
+      "pos": [3.25, 0, 1.95],
+      "size": [0.9, 0.15, 0.9],
+      "color": [0.95, 0.75, 0.08],
+      "smooth": 0.35
+    },
+    {
+      "id": "spill-grate",
+      "pos": [3.25, 0.15, 1.95],
+      "size": [0.84, 0.01, 0.84],
+      "color": [0.12, 0.12, 0.12],
+      "smooth": 0.2
+    },
+    {
+      "id": "flam-cabinet",
+      "pos": [-3.62, 0, 2.3],
+      "size": [0.6, 1.65, 1.1],
+      "color": [0.95, 0.78, 0.1],
+      "smooth": 0.45
+    },
+    {
+      "id": "sds-holder-back",
+      "pos": [1.6, 1.32, 2.97],
+      "size": [0.36, 0.42, 0.02],
+      "color": [0.15, 0.45, 0.25],
+      "smooth": 0.4
+    },
+    {
+      "id": "sds-holder-pocket",
+      "pos": [1.6, 1.32, 2.91],
+      "size": [0.36, 0.26, 0.1],
+      "color": [0.15, 0.45, 0.25],
+      "smooth": 0.4,
+      "open": "top"
+    },
+    {
+      "id": "rag",
+      "pos": [-2.78, 0.8, 1.72],
+      "size": [0.06, 0.16, 0.05],
+      "color": [0.55, 0.12, 0.1],
+      "smooth": 0.05,
+      "rotZ": 25
+    }
+  ],
+  "decals": [
+    {
+      "id": "label-naoh",
+      "tex": "label-naoh-25",
+      "pos": [-1.75, 2.3, 2.325],
+      "rotY": 200,
+      "size": [0.18, 0.096]
+    },
+    {
+      "id": "label-drain",
+      "tex": "label-drain-acid",
+      "pos": [-1.5, 0.73, 2.585],
+      "rotY": 185,
+      "size": [0.13, 0.092]
+    },
+    {
+      "id": "label-spray-ok",
+      "tex": "label-degreaser-bottle",
+      "pos": [-1.45, 0.3, 2.55],
+      "rotY": 180,
+      "size": [0.08, 0.043]
+    },
+    {
+      "id": "label-ipa",
+      "tex": "label-ipa-drum",
+      "pos": [2.93, 0.75, 1.95],
+      "rotY": -90,
+      "size": [0.36, 0.19]
+    },
+    {
+      "id": "label-leak",
+      "tex": "label-mineral-spirits",
+      "pos": [3.05, 0.55, 0.6],
+      "rotY": -90,
+      "size": [0.3, 0.16]
+    },
+    {
+      "id": "jug-scrawl",
+      "tex": "jug-scrawl",
+      "pos": [-0.45, 1.3, 2.53],
+      "rotY": 160,
+      "size": [0.12, 0.06],
+      "cutout": true
+    },
+    {
+      "id": "puddle",
+      "tex": "puddle",
+      "pos": [2.95, 0.004, 0.35],
+      "floor": true,
+      "size": [1.3, 1.3],
+      "cutout": true,
+      "wet": true
+    },
+    {
+      "id": "plate-extinguisher",
+      "tex": "plate-extinguisher",
+      "pos": [3.621, 0.06, -0.7],
+      "rotY": -90,
+      "size": [0.275, 0.1]
+    },
+    {
+      "id": "sign-extinguisher",
+      "tex": "sign-extinguisher",
+      "pos": [3.98, 1.25, -0.7],
+      "rotY": -90,
+      "size": [0.24, 0.32]
+    },
+    {
+      "id": "sign-sds",
+      "tex": "sign-sds",
+      "pos": [1.6, 1.8, 2.97],
+      "rotY": 180,
+      "size": [0.6, 0.2]
+    },
+    {
+      "id": "banner",
+      "tex": "banner-trainovations",
+      "pos": [-0.4, 2.62, 2.975],
+      "rotY": 180,
+      "size": [2.1, 0.56]
+    }
+  ],
+  "lights": [
+    {
+      "pos": [-1.5, 3.0, 0.5],
+      "intensity": 3.0,
+      "range": 7,
+      "color": [1.0, 0.97, 0.92]
+    },
+    {
+      "pos": [1.5, 3.0, 0.5],
+      "intensity": 3.0,
+      "range": 7,
+      "color": [1.0, 0.97, 0.92]
+    },
+    {
+      "pos": [-1.5, 3.0, -1.8],
+      "intensity": 2.4,
+      "range": 6,
+      "color": [1.0, 0.97, 0.92]
+    },
+    {
+      "pos": [1.5, 3.0, -1.8],
+      "intensity": 2.4,
+      "range": 6,
+      "color": [1.0, 0.97, 0.92]
+    },
+    {
+      "pos": [-2.6, 1.15, 1.65],
+      "intensity": 1.2,
+      "range": 2.5,
+      "color": [1.0, 0.7, 0.4]
+    }
+  ],
+  "stands": [
+    {
+      "id": "door",
+      "label": "Doorway",
+      "pos": [0, 1.6, -2.4],
+      "yaw": 0,
+      "pitch": 8
+    },
+    {
+      "id": "left",
+      "label": "Left aisle",
+      "pos": [-1.3, 1.6, -0.4],
+      "yaw": -70,
+      "pitch": 12
+    },
+    {
+      "id": "right",
+      "label": "Right aisle",
+      "pos": [1.3, 1.6, -0.4],
+      "yaw": 60,
+      "pitch": 20
+    }
+  ],
+  "spots": [
+    {
+      "id": "bleach-acid",
+      "props": ["bleach", "drain"],
+      "stand": "door"
+    },
+    {
+      "id": "gas-can",
+      "props": ["gas-can", "rag"],
+      "stand": "left"
+    },
+    {
+      "id": "spray-bottle",
+      "props": ["spray"],
+      "stand": "left"
+    },
+    {
+      "id": "drink-jug",
+      "props": ["milk-jug"],
+      "stand": "door"
+    },
+    {
+      "id": "leaking-drum",
+      "props": ["drum-leak"],
+      "stand": "right"
+    },
+    {
+      "id": "sds-holder",
+      "props": ["sds-holder-back", "sds-holder-pocket"],
+      "stand": "door"
+    },
+    {
+      "id": "top-shelf-corrosive",
+      "props": ["naoh"],
+      "stand": "door"
+    },
+    {
+      "id": "extinguisher",
+      "props": ["extinguisher"],
+      "stand": "right"
+    },
+    {
+      "id": "labeled-bottle",
+      "props": ["labeled-spray", "crate"],
+      "stand": "door"
+    },
+    {
+      "id": "dented-drum",
+      "props": ["drum-ok", "spill-pallet"],
+      "stand": "right"
+    }
+  ]
+}

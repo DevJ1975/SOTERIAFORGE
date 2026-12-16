@@ -1,0 +1,117 @@
+<!doctype html>
+<html>
+<!-- A quick three.js render of a HazCom 3D layout, to check placement and look without
+     opening Unity. Same layout file and Poly Haven assets as the Unity scene builder
+     (Assets/Editor/HazcomScenes.cs); Unity's baked lighting will look better than this.
+     Served and screenshotted by render.mjs. Unity coordinates are mirrored on x here
+     (Unity is left-handed, three.js right-handed). -->
+<head>
+<meta charset="utf-8">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
+
+const q = new URLSearchParams(location.search);
+const layout = await (await fetch(`/project/Assets/ForgeGames/Hazcom3D/${q.get('layout')}.layout.json`)).json();
+const PH = '/project/Assets/ForgeGames/ThirdParty/PolyHaven';
+const ART = '/project/Assets/ForgeGames/Art/Hazcom3D';
+const W = +(q.get('w') || 1280), H = +(q.get('h') || 720);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H);
+renderer.toneMapping = THREE.NeutralToneMapping;
+renderer.toneMappingExposure = +(q.get('exposure') || 1.0);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const tex = new THREE.TextureLoader();
+// Textures load in the background: collect them and wait before the one render.
+const pending = [];
+const track = t => { pending.push(new Promise(r => { const i = setInterval(() => { if (t.image && (t.image.complete ?? true)) { clearInterval(i); r(); } }, 50); })); return t; };
+const deg = d => d * Math.PI / 180;
+const U = ([x, y, z]) => new THREE.Vector3(-x, y, z);
+
+// Ambient light from the HDRI, like Unity's skybox ambient (kept low: it's indoors).
+const pmrem = new THREE.PMREMGenerator(renderer);
+const hdr = await new RGBELoader().loadAsync(`${PH}/HDRIs/${layout.room.hdri}_1k.hdr`);
+scene.environment = pmrem.fromEquirectangular(hdr).texture;
+scene.environmentIntensity = 0.35;
+
+function tiled(name, rx, ry) {
+  const load = (f, srgb) => { const t = track(tex.load(`${PH}/Textures/${name}/${name}_${f}_2k.jpg`)); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t; };
+  const arm = load('arm');
+  return new THREE.MeshStandardMaterial({ map: load('diff', true), normalMap: load('nor_gl'), roughnessMap: arm, metalnessMap: arm, aoMap: arm, metalness: 1 });
+}
+const [rw, rh, rd] = layout.room.size;
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(rw, rd), tiled(layout.room.floor, rw / layout.room.floorTile, rd / layout.room.floorTile));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+const ceil = new THREE.Mesh(new THREE.PlaneGeometry(rw, rd), new THREE.MeshStandardMaterial({ color: 0x8a8a86, roughness: 0.9 }));
+ceil.rotation.x = Math.PI / 2; ceil.position.y = rh; scene.add(ceil);
+for (const [px, pz, ry, len] of [[0, rd / 2, Math.PI, rw], [0, -rd / 2, 0, rw], [rw / 2, 0, -Math.PI / 2, rd], [-rw / 2, 0, Math.PI / 2, rd]]) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(len, rh), tiled(layout.room.walls, len / layout.room.wallTile, rh / layout.room.wallTile));
+  m.position.set(-px, rh / 2, pz); m.rotation.y = ry === Math.PI / 2 ? -Math.PI / 2 : ry === -Math.PI / 2 ? Math.PI / 2 : ry; m.receiveShadow = true; scene.add(m);
+}
+
+// Material overrides from the layout: a tint and smoothness, with or without the scan's own color map.
+const overrides = Object.fromEntries(Object.entries(layout.materials || {}).map(([k, o]) => [k, m => {
+  if (!o.texture) m.map = null;
+  m.color.setRGB(...o.color); m.roughness = 1 - o.smooth; m.metalness = 0; m.roughnessMap = null; m.metalnessMap = null;
+}]));
+const gltf = new GLTFLoader();
+const byId = {};
+await Promise.all(layout.props.map(async p => {
+  const g = (await gltf.loadAsync(`${PH}/Models/${p.model}/${p.model}_1k.gltf`)).scene;
+  const s = p.scale || 1; g.scale.setScalar(s);
+  const box = new THREE.Box3().setFromObject(g);
+  const pos = U(p.pos);
+  pos.y += p.hang ? -box.max.y : -box.min.y;
+  g.position.copy(pos); g.rotation.y = -deg(p.rotY || 0);
+  g.traverse(o => { if (o.isMesh && p.hide && p.hide.includes(o.material.name)) o.visible = false; if (o.isMesh) { o.castShadow = !p.hang; o.receiveShadow = true;
+    if (p.override) { o.material = o.material.clone(); overrides[p.override](o.material); }
+    if (p.emissive) { o.material = o.material.clone(); o.material.emissive = new THREE.Color(...p.emissive.slice(0, 3)); o.material.emissiveIntensity = p.emissive[3]; } } });
+  scene.add(g); byId[p.id] = g;
+}));
+for (const b of layout.boxes || []) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(...b.size), new THREE.MeshStandardMaterial({ color: new THREE.Color(...b.color), roughness: 1 - b.smooth }));
+  const p = U(b.pos); p.y += b.size[1] / 2; m.position.copy(p); m.rotation.z = -deg(b.rotZ || 0);
+  m.castShadow = m.receiveShadow = true; scene.add(m); byId[b.id] = m;
+}
+for (const d of layout.decals || []) {
+  const t = track(tex.load(`${ART}/${d.tex}.png`)); t.colorSpace = THREE.SRGBColorSpace;
+  const mat = new THREE.MeshStandardMaterial({ map: t, transparent: !!d.cutout, alphaTest: d.cutout ? 0.3 : 0, roughness: d.wet ? 0.05 : 0.6, depthWrite: !d.cutout, polygonOffset: true, polygonOffsetFactor: -2 });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(...d.size), mat);
+  m.position.copy(U(d.pos));
+  if (d.floor) m.rotation.x = -Math.PI / 2; else m.rotation.y = -deg(d.rotY || 0);
+  m.receiveShadow = true; scene.add(m);
+}
+for (const l of layout.lights || []) {
+  const light = new THREE.PointLight(new THREE.Color(...l.color), l.intensity * (+(q.get('lightScale') || 6)), l.range * 1.5, 2);
+  light.position.copy(U(l.pos)); light.castShadow = l.intensity > 2; light.shadow.mapSize.set(1024, 1024); light.shadow.bias = -0.002; scene.add(light);
+}
+
+const cam = new THREE.PerspectiveCamera(55, W / H, 0.05, 50);
+const stand = layout.stands.find(s => s.id === (q.get('stand') || layout.stands[0].id));
+const yaw = stand.yaw + +(q.get('yaw') || 0), pitch = stand.pitch + +(q.get('pitch') || 0);
+cam.position.copy(U(stand.pos)); cam.rotation.order = 'YXZ';
+cam.rotation.y = Math.PI - deg(yaw); cam.rotation.x = -deg(pitch);
+if (q.get('spot')) {
+  // The close-up the game uses: 0.9 m from the spot, from the stand's side, slightly above.
+  const sp = layout.spots.find(s => s.id === q.get('spot'));
+  const box = new THREE.Box3(); sp.props.forEach(id => box.expandByObject(byId[id]));
+  const c = box.getCenter(new THREE.Vector3());
+  const dir = cam.position.clone().sub(c).setY(0).normalize();
+  cam.position.copy(c.clone().add(dir.multiplyScalar(0.9)).add(new THREE.Vector3(0, 0.15, 0)));
+  cam.lookAt(c);
+}
+await Promise.all(pending);
+renderer.render(scene, cam);
+document.title = 'ready';
+</script>
+</body>
+</html>
