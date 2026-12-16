@@ -15,7 +15,7 @@ const C = 'http://granite.localhost:4200/courses/75d4ab03-7060-4c98-b0c0-4197e53
           .getByRole('button', { name: /Next/ })
           .first()
           .click()
-          .catch(() => {});
+          .catch(() => undefined); // the button may already be gone; recording carries on
       }
       await p.waitForTimeout(3000);
     },
@@ -32,7 +32,7 @@ const C = 'http://granite.localhost:4200/courses/75d4ab03-7060-4c98-b0c0-4197e53
       await listens
         .nth(1)
         .click()
-        .catch(() => {});
+        .catch(() => undefined); // the button may already be gone; recording carries on
       await p.waitForTimeout(2000);
       const opts = p.locator('section.sf-card button', {
         hasText: /Ask for the SDS and a quick briefing/,
@@ -55,7 +55,7 @@ const C = 'http://granite.localhost:4200/courses/75d4ab03-7060-4c98-b0c0-4197e53
         .locator('section.sf-card button', { hasText: /In its labeled spot/ })
         .first()
         .click()
-        .catch(() => {});
+        .catch(() => undefined); // the button may already be gone; recording carries on
       await p.waitForTimeout(2000);
       const html = await p.locator('section.sf-card').innerText();
       console.log(html.slice(0, 600));

@@ -79,7 +79,7 @@ const C = 'http://granite.localhost:4200/courses/15efa9f0-02f8-48a7-8441-2b8901e
         .locator('button', { hasText: 'Listen' })
         .nth(1)
         .click()
-        .catch(() => {});
+        .catch(() => undefined); // the button may already be gone; recording carries on
       await p.waitForTimeout(3500);
       await p
         .locator('button', { hasText: /Goggles and gloves, even for a quick refill/ })

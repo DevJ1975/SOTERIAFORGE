@@ -11,7 +11,8 @@ async function smooth(p, dy, ms) {
           const k = Math.min(1, (t - t0) / ms);
           const e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
           scrollTo(0, y0 + dy * e);
-          k < 1 ? requestAnimationFrame(f) : r();
+          if (k < 1) requestAnimationFrame(f);
+          else r();
         }
         requestAnimationFrame(f);
       }),
@@ -61,7 +62,7 @@ async function smooth(p, dy, ms) {
         .locator('button', { hasText: 'Listen' })
         .nth(0)
         .click()
-        .catch(() => {});
+        .catch(() => undefined); // the button may already be gone; recording carries on
       await p.waitForTimeout(3000);
       await p
         .locator('button', { hasText: /Goggles and gloves, even for a quick refill/ })

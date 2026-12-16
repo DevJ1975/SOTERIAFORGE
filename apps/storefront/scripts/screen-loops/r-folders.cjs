@@ -9,7 +9,8 @@ async function smooth(p, dy, ms) {
           const k = Math.min(1, (t - t0) / ms);
           const e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
           scrollTo(0, y0 + dy * e);
-          k < 1 ? requestAnimationFrame(f) : r();
+          if (k < 1) requestAnimationFrame(f);
+          else r();
         }
         requestAnimationFrame(f);
       }),
