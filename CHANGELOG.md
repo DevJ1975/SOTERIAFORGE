@@ -38,14 +38,22 @@ written after the fact from the git history.
   an unlabeled bottle). Hit STOP, make the call, bet hard hats; two calls are
   life-safety. First 3D Shift Call screen. (#141)
 - HazCom: certificate good for 12 months (yearly refresher), finishing it completes Forge
-  Manufacturing Lesson 6, and California sites get the California add-on next. Needs #144. (#141)
+  Manufacturing Lesson 6, and California sites get the California add-on next. (#141)
 - HazCom: written performance objectives, one per lesson tag (course.json `objectives`), and
   the opening "What this course gives you" slide now lists things a worker does, not "know".
 - HazCom: "Supervisor floor check" is now the course's last lesson (type signoff, six-item
-  on-the-job checklist); the supervisor's sign-off completes the course. Needs #144. (#141)
+  on-the-job checklist); the supervisor's sign-off completes the course. (#141)
 - Marco's Shift: Coach Ray reads every beat (with a "Hear Coach Ray" replay), and the
   label, eyewash and spill beats end with "Now do it yourself" pointing to the hands-on
   lesson. Story beats can carry `audioUrl` and `practice`. (#141)
+- Learner lesson page: "Ask a qualified person" link opens a support ticket to the company's training team with the lesson named in the subject (OSHA expects online training to give access to a qualified person). (#144)
+- Course credits and follow-ups: a course can list other courses it covers (`alsoCompletes`; finishing it marks them finished with their own certificate, audit `learning.course.credited`, no lesson XP) and follow-up courses to enroll the learner in when they finish, optionally only for one US state (`followUps`, using the new site profile field "US state of this site"). HazCom uses them to cover Forge Manufacturing Lesson 6 and to switch on its California add-on. The seeder also reads `validForMonths` (certificate length). Migration learning 0017. (#144)
+- Supervisor floor checks: a new "signoff" lesson type whose key points are an on-the-job checklist. Learners can't finish it themselves; staff tick every item and sign it off from the admin app's new Floor checks page (phone-friendly), which completes the lesson and writes `learning.lesson.signed_off` to the audit log. Learner web and iPad lesson pages show "ask your supervisor" or who signed it and when. Migration learning 0016. (#144)
+- 2027 rule updates, light pass: Forge Manufacturing Lesson 7 (Lockout/Tagout) has a new
+  "What's coming: OSHA's lockout update" slide with a Coach Ray clip, and Lessons 4 and 7 now
+  cite NFPA 70E (2027 edition) for electrical safe work. New `docs/regulatory-watch.md` lists
+  course wording that waits on a rule (lockout update, respirator medical evaluation, Cal/OSHA
+  first aid, NFPA 70E) with ready-to-swap replacement wording. (#146)
 - Every course loaded from Forge's content files (Forklift, Forge Manufacturing lessons and
   final exam, HazCom Right to Know and California, content packs) now has a version and a
   plain-language changelog, back-filled from past changes. Forge records the version each

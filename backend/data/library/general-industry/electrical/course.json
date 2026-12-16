@@ -1,7 +1,7 @@
 {
   "format": 1,
   "pack": "forge-manufacturing",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "category": "general-industry",
   "assetPrefix": "forge-mfg-l04-",
   "title": "Forge Manufacturing · Lesson 4: Electrical Safety",
@@ -199,7 +199,7 @@
             "type": "callout",
             "id": "b1-c",
             "tone": "rule",
-            "text": "29 CFR 1910.332 and 1910.399 definition of qualified person."
+            "text": "29 CFR 1910.332 and 1910.399 definition of qualified person. Many employers build this training on NFPA 70E (2027 edition), the industry standard for electrical safe work."
           }
         ],
         "narration": {
@@ -388,7 +388,7 @@
             "type": "callout",
             "id": "c1-c",
             "tone": "rule",
-            "text": "29 CFR 1910.333(a) and (b)."
+            "text": "29 CFR 1910.333(a) and (b). Industry standard: NFPA 70E (2027 edition), Article 120, electrically safe work condition."
           }
         ],
         "narration": {

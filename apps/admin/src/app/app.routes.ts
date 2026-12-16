@@ -134,6 +134,12 @@ export const appRoutes: Routes = [
     loadComponent: () => import('./pages/practical.component').then((m) => m.PracticalComponent),
   },
   {
+    path: 'floor-checks',
+    canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin', 'instructor')],
+    loadComponent: () =>
+      import('./pages/floor-checks.component').then((m) => m.FloorChecksComponent),
+  },
+  {
     path: 'training-matrix',
     canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin', 'instructor')],
     loadComponent: () =>

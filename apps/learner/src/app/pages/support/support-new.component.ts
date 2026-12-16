@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import {
   type NewTicket,
   type SupportOption,
@@ -136,6 +136,7 @@ import {
 export class SupportNewComponent implements OnInit {
   private readonly api = inject(SupportService);
   private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
 
   protected readonly categories = signal<SupportOption<TicketCategory>[]>([
     { value: 'other', label: 'Something else' },
@@ -145,10 +146,19 @@ export class SupportNewComponent implements OnInit {
   protected draft: NewTicket = { subject: '', body: '', category: 'other', priority: 'normal' };
 
   async ngOnInit(): Promise<void> {
+    // "Ask a qualified person" on a lesson opens this form with the lesson named in the
+    // subject (?subject=...&category=lesson), so the training team knows what it's about.
+    const query = this.route.snapshot.queryParamMap;
+    const subject = query.get('subject');
+    if (subject) this.draft.subject = subject.slice(0, 200);
+    const wanted = query.get('category');
     try {
       const options = await this.api.options();
       this.categories.set(options.categories);
-      this.draft.category = options.categories[0]?.value ?? 'other';
+      this.draft.category =
+        options.categories.find((c) => c.value === wanted)?.value ??
+        options.categories[0]?.value ??
+        'other';
     } catch {
       // The fallback "Something else" still lets them send.
     }
