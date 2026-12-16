@@ -240,6 +240,13 @@ export class PlatformAnnouncementsComponent implements OnInit {
 
   protected async send(): Promise<void> {
     if (this.busy()) return;
+    // This reaches customers' phones across companies: one last look first.
+    const where =
+      this.scope === 'some'
+        ? `${this.picked.size} ${this.picked.size === 1 ? 'company' : 'companies'}`
+        : 'every active company';
+    const how = this.form.push ? ' with a notification' : '';
+    if (!window.confirm(`Send "${this.form.title.trim()}" to ${where}${how}?`)) return;
     this.busy.set(true);
     this.error.set('');
     this.notice.set('');

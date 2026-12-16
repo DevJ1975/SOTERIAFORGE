@@ -230,6 +230,10 @@ export class AnnouncementsComponent implements OnInit {
 
   protected async send(): Promise<void> {
     if (this.busy()) return;
+    // A push can't be called back once it's on people's phones: one last look first.
+    const who = AUDIENCES[this.form.audience].toLowerCase();
+    const how = this.form.push ? 'as a notification and in Messages' : 'in Messages';
+    if (!window.confirm(`Send "${this.form.title.trim()}" to ${who} ${how}?`)) return;
     this.busy.set(true);
     this.error.set('');
     this.notice.set('');
@@ -256,6 +260,7 @@ export class AnnouncementsComponent implements OnInit {
 
   protected async remove(row: Announcement): Promise<void> {
     if (this.busy()) return;
+    if (!window.confirm(`Remove "${row.title}" from everyone's Messages?`)) return;
     this.busy.set(true);
     this.error.set('');
     this.notice.set('');

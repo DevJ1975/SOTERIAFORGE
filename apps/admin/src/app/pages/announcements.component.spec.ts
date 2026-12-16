@@ -49,7 +49,10 @@ describe('AnnouncementsComponent', () => {
     await settle();
   }
 
-  beforeEach(() => jest.resetAllMocks());
+  beforeEach(() => {
+    jest.resetAllMocks();
+    jest.spyOn(window, 'confirm').mockReturnValue(true);
+  });
 
   it('sends one and says how many people were notified', async () => {
     await create([]);
@@ -95,5 +98,15 @@ describe('AnnouncementsComponent', () => {
     await settle();
     expect(api.remove).toHaveBeenCalledWith('a1');
     expect(el().textContent).toContain('Notifications already delivered stay on phones.');
+  });
+
+  it('sends nothing when the admin cancels', async () => {
+    await create([]);
+    await type('input[name="title"]', 'x');
+    await type('textarea[name="body"]', 'y');
+    jest.spyOn(window, 'confirm').mockReturnValue(false);
+    el().querySelector('form')!.dispatchEvent(new Event('submit'));
+    await settle();
+    expect(api.send).not.toHaveBeenCalled();
   });
 });

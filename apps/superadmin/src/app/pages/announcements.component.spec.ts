@@ -25,6 +25,7 @@ describe('PlatformAnnouncementsComponent', () => {
 
   beforeEach(async () => {
     jest.resetAllMocks();
+    jest.spyOn(window, 'confirm').mockReturnValue(true);
     api.platformSends.mockResolvedValue([]);
     tenants.list.mockResolvedValue([
       { id: 'acme', name: 'Acme', status: 'active' },
