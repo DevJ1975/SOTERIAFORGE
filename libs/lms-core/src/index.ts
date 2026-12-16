@@ -11,3 +11,4 @@ export * from './lib/deck-edit';
 export * from './lib/shrink-image';
 export * from './lib/profile-api';
 export * from './lib/programs-api';
+export * from './lib/announcements-api';
