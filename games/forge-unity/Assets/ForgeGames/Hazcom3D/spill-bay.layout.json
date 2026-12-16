@@ -2,11 +2,7 @@
   "about": "Spill Bay 1 (HazCom Lesson 7, 3D shift call). Same conventions as storeroom.layout.json. Six beats (games/spillbay.game.json) replay in one storeroom bay, in shuffled order, so every beat starts from `reset` and then its own `<beat>-setup`; `<beat>-a` and `<beat>-b` are the moments the view plays on its clock (config.beats[].moments) and `<beat>-done` shows the right call carried out. People are photo cut-outs (ElevenLabs stills, background removed).",
   "scene": "HazcomSpillBay",
   "room": {
-    "size": [
-      7,
-      3.0,
-      5.5
-    ],
+    "size": [7, 3.0, 5.5],
     "floor": "concrete_floor_worn_001",
     "walls": "concrete_wall_004",
     "floorTile": 2.0,
@@ -15,29 +11,17 @@
   },
   "materials": {
     "kit-yellow": {
-      "color": [
-        0.98,
-        0.78,
-        0.08
-      ],
+      "color": [0.98, 0.78, 0.08],
       "smooth": 0.45,
       "texture": false
     },
     "jug-blue": {
-      "color": [
-        0.12,
-        0.3,
-        0.72
-      ],
+      "color": [0.12, 0.3, 0.72],
       "smooth": 0.5,
       "texture": false
     },
     "plain-white-plastic": {
-      "color": [
-        0.93,
-        0.93,
-        0.9
-      ],
+      "color": [0.93, 0.93, 0.9],
       "smooth": 0.55,
       "texture": false
     }
@@ -46,194 +30,116 @@
     {
       "id": "shelf-a",
       "model": "steel_frame_shelves_01",
-      "pos": [
-        -2.2,
-        0,
-        2.45
-      ],
+      "pos": [-2.2, 0, 2.45],
       "rotY": 180,
       "scale": 0.1
     },
     {
       "id": "shelf-b",
       "model": "steel_frame_shelves_01",
-      "pos": [
-        -1.0,
-        0,
-        2.45
-      ],
+      "pos": [-1.0, 0, 2.45],
       "rotY": 180,
       "scale": 0.1
     },
     {
       "id": "jug-1",
       "model": "multi_cleaner_5_litre",
-      "pos": [
-        -2.4,
-        0.64,
-        2.35
-      ],
+      "pos": [-2.4, 0.64, 2.35],
       "rotY": 190,
       "override": "jug-blue"
     },
     {
       "id": "jug-2",
       "model": "multi_cleaner_5_litre",
-      "pos": [
-        -2.05,
-        0.64,
-        2.35
-      ],
+      "pos": [-2.05, 0.64, 2.35],
       "rotY": 175,
       "override": "jug-blue"
     },
     {
       "id": "box-1",
       "model": "cardboard_box_01",
-      "pos": [
-        -1.1,
-        0.64,
-        2.45
-      ],
+      "pos": [-1.1, 0.64, 2.45],
       "rotY": 90,
       "scale": 0.8
     },
     {
       "id": "crate-1",
       "model": "plastic_crate_01",
-      "pos": [
-        -0.85,
-        2.14,
-        2.45
-      ],
+      "pos": [-0.85, 2.14, 2.45],
       "rotY": 180
     },
     {
       "id": "leak-drum",
       "model": "barrel_03",
-      "pos": [
-        0.25,
-        0,
-        2.3
-      ],
+      "pos": [0.25, 0, 2.3],
       "rotY": 200
     },
     {
       "id": "kit-drum",
       "model": "Barrel_02",
-      "pos": [
-        2.75,
-        0,
-        2.15
-      ],
+      "pos": [2.75, 0, 2.15],
       "rotY": 180,
       "override": "kit-yellow"
     },
     {
       "id": "cart",
       "model": "tool_cart",
-      "pos": [
-        -1.75,
-        0,
-        0.55
-      ],
+      "pos": [-1.75, 0, 0.55],
       "rotY": 80
     },
     {
       "id": "split-jug",
       "model": "plastic_bottle_gallon",
-      "pos": [
-        -1.1,
-        0,
-        0.35
-      ],
+      "pos": [-1.1, 0, 0.35],
       "rotY": 120,
       "override": "plain-white-plastic"
     },
     {
       "id": "spray",
       "model": "multi_cleaner_bottle",
-      "pos": [
-        -1.75,
-        0.92,
-        0.5
-      ],
+      "pos": [-1.75, 0.92, 0.5],
       "rotY": 200,
       "override": "jug-blue"
     },
     {
       "id": "wet-1",
       "model": "WetFloorSign_01",
-      "pos": [
-        -1.9,
-        0,
-        -0.35
-      ],
+      "pos": [-1.9, 0, -0.35],
       "rotY": 160
     },
     {
       "id": "wet-2",
       "model": "WetFloorSign_01",
-      "pos": [
-        1.0,
-        0,
-        -0.35
-      ],
+      "pos": [1.0, 0, -0.35],
       "rotY": 200
     },
     {
       "id": "broom",
       "model": "plastic_broom",
-      "pos": [
-        3.3,
-        0,
-        0.9
-      ],
+      "pos": [3.3, 0, 0.9],
       "rotY": -90
     },
     {
       "id": "hand-truck",
       "model": "hand_truck",
-      "pos": [
-        3.0,
-        0,
-        -0.6
-      ],
+      "pos": [3.0, 0, -0.6],
       "rotY": -120
     },
     {
       "id": "tube-1",
       "model": "mounted_fluorescent_lights",
-      "pos": [
-        -1.4,
-        2.95,
-        1.0
-      ],
+      "pos": [-1.4, 2.95, 1.0],
       "rotY": 0,
       "hang": true,
-      "emissive": [
-        0.95,
-        1.0,
-        0.98,
-        2.0
-      ]
+      "emissive": [0.95, 1.0, 0.98, 2.0]
     },
     {
       "id": "tube-2",
       "model": "mounted_fluorescent_lights",
-      "pos": [
-        1.4,
-        2.95,
-        1.0
-      ],
+      "pos": [1.4, 2.95, 1.0],
       "rotY": 0,
       "hang": true,
-      "emissive": [
-        0.95,
-        1.0,
-        0.98,
-        2.0
-      ]
+      "emissive": [0.95, 1.0, 0.98, 2.0]
     }
   ],
   "boxes": [],
@@ -241,32 +147,18 @@
     {
       "id": "drain",
       "tex": "floor-drain",
-      "pos": [
-        1.45,
-        0.003,
-        0.45
-      ],
+      "pos": [1.45, 0.003, 0.45],
       "rotY": 180,
-      "size": [
-        0.4,
-        0.4
-      ],
+      "size": [0.4, 0.4],
       "floor": true,
       "cutout": true
     },
     {
       "id": "leak-puddle",
       "tex": "puddle",
-      "pos": [
-        0.25,
-        0.004,
-        1.75
-      ],
+      "pos": [0.25, 0.004, 1.75],
       "rotY": 180,
-      "size": [
-        1.1,
-        1.1
-      ],
+      "size": [1.1, 1.1],
       "floor": true,
       "cutout": true,
       "wet": true
@@ -274,16 +166,9 @@
     {
       "id": "pool-1",
       "tex": "spill-pool",
-      "pos": [
-        -0.75,
-        0.004,
-        0.4
-      ],
+      "pos": [-0.75, 0.004, 0.4],
       "rotY": 180,
-      "size": [
-        1.2,
-        0.6
-      ],
+      "size": [1.2, 0.6],
       "floor": true,
       "cutout": true,
       "wet": true
@@ -291,16 +176,9 @@
     {
       "id": "pool-2",
       "tex": "spill-pool",
-      "pos": [
-        -0.35,
-        0.005,
-        0.42
-      ],
+      "pos": [-0.35, 0.005, 0.42],
       "rotY": 180,
-      "size": [
-        2.0,
-        0.95
-      ],
+      "size": [2.0, 0.95],
       "floor": true,
       "cutout": true,
       "wet": true
@@ -308,16 +186,9 @@
     {
       "id": "pool-3",
       "tex": "spill-pool",
-      "pos": [
-        0.3,
-        0.006,
-        0.45
-      ],
+      "pos": [0.3, 0.006, 0.45],
       "rotY": 180,
-      "size": [
-        2.9,
-        1.2
-      ],
+      "size": [2.9, 1.2],
       "floor": true,
       "cutout": true,
       "wet": true
@@ -325,271 +196,144 @@
     {
       "id": "drain-cover",
       "tex": "drain-cover",
-      "pos": [
-        1.45,
-        0.008,
-        0.45
-      ],
+      "pos": [1.45, 0.008, 0.45],
       "rotY": 180,
-      "size": [
-        0.55,
-        0.55
-      ],
+      "size": [0.55, 0.55],
       "floor": true,
       "cutout": true
     },
     {
       "id": "sock-ring",
       "tex": "sock-ring",
-      "pos": [
-        -0.35,
-        0.009,
-        0.42
-      ],
+      "pos": [-0.35, 0.009, 0.42],
       "rotY": 180,
-      "size": [
-        2.3,
-        1.25
-      ],
+      "size": [2.3, 1.25],
       "floor": true,
       "cutout": true
     },
     {
       "id": "kit-label",
       "tex": "spill-kit",
-      "pos": [
-        2.56,
-        0.62,
-        1.86
-      ],
+      "pos": [2.56, 0.62, 1.86],
       "rotY": 180,
-      "size": [
-        0.5,
-        0.29
-      ]
+      "size": [0.5, 0.29]
     },
     {
       "id": "spray-note",
       "tex": "spill-note",
-      "pos": [
-        -1.69,
-        1.02,
-        0.43
-      ],
+      "pos": [-1.69, 1.02, 0.43],
       "rotY": 200,
-      "size": [
-        0.085,
-        0.085
-      ]
+      "size": [0.085, 0.085]
     },
     {
       "id": "spray-label",
       "tex": "lc-degreaser-ok",
-      "pos": [
-        -1.69,
-        1.0,
-        0.43
-      ],
+      "pos": [-1.69, 1.0, 0.43],
       "rotY": 200,
-      "size": [
-        0.08,
-        0.09
-      ]
+      "size": [0.08, 0.09]
     },
     {
       "id": "luis",
       "tex": "spill-luis",
-      "pos": [
-        1.1,
-        0.85,
-        1.45
-      ],
+      "pos": [1.1, 0.85, 1.45],
       "rotY": 200,
-      "size": [
-        0.685,
-        1.7
-      ],
+      "size": [0.685, 1.7],
       "cutout": true
     },
     {
       "id": "walker-far",
       "tex": "spill-walker",
-      "pos": [
-        2.4,
-        0.85,
-        1.6
-      ],
+      "pos": [2.4, 0.85, 1.6],
       "rotY": 180,
-      "size": [
-        0.741,
-        1.7
-      ],
+      "size": [0.741, 1.7],
       "cutout": true
     },
     {
       "id": "walker-near",
       "tex": "spill-walker",
-      "pos": [
-        1.25,
-        0.85,
-        -0.1
-      ],
+      "pos": [1.25, 0.85, -0.1],
       "rotY": 180,
-      "size": [
-        0.741,
-        1.7
-      ],
+      "size": [0.741, 1.7],
       "cutout": true
     },
     {
       "id": "mike",
       "tex": "spill-mike",
-      "pos": [
-        -0.95,
-        0.85,
-        -0.15
-      ],
+      "pos": [-0.95, 0.85, -0.15],
       "rotY": 170,
-      "size": [
-        0.758,
-        1.7
-      ],
+      "size": [0.758, 1.7],
       "cutout": true
     },
     {
       "id": "jordan-far",
       "tex": "spill-jordan",
-      "pos": [
-        2.3,
-        0.85,
-        1.3
-      ],
+      "pos": [2.3, 0.85, 1.3],
       "rotY": 180,
-      "size": [
-        0.693,
-        1.7
-      ],
+      "size": [0.693, 1.7],
       "cutout": true
     },
     {
       "id": "jordan-near",
       "tex": "spill-jordan",
-      "pos": [
-        0.55,
-        0.85,
-        0.95
-      ],
+      "pos": [0.55, 0.85, 0.95],
       "rotY": 190,
-      "size": [
-        0.693,
-        1.7
-      ],
+      "size": [0.693, 1.7],
       "cutout": true
     },
     {
       "id": "sign-sds",
       "tex": "sign-sds",
-      "pos": [
-        -3.49,
-        1.6,
-        1.0
-      ],
+      "pos": [-3.49, 1.6, 1.0],
       "rotY": 90,
-      "size": [
-        0.6,
-        0.2
-      ]
+      "size": [0.6, 0.2]
     },
     {
       "id": "banner",
       "tex": "banner-trainovations",
-      "pos": [
-        0.9,
-        2.5,
-        2.725
-      ],
+      "pos": [0.9, 2.5, 2.725],
       "rotY": 180,
-      "size": [
-        1.9,
-        0.507
-      ]
+      "size": [1.9, 0.507]
     }
   ],
   "lights": [
     {
-      "pos": [
-        -1.4,
-        2.85,
-        1.2
-      ],
+      "pos": [-1.4, 2.85, 1.2],
       "intensity": 3.0,
       "range": 7,
-      "color": [
-        1.0,
-        0.97,
-        0.92
-      ]
+      "color": [1.0, 0.97, 0.92]
     },
     {
-      "pos": [
-        1.4,
-        2.85,
-        1.2
-      ],
+      "pos": [1.4, 2.85, 1.2],
       "intensity": 3.0,
       "range": 7,
-      "color": [
-        1.0,
-        0.97,
-        0.92
-      ]
+      "color": [1.0, 0.97, 0.92]
     },
     {
-      "pos": [
-        0,
-        2.85,
-        -1.2
-      ],
+      "pos": [0, 2.85, -1.2],
       "intensity": 2.0,
       "range": 6,
-      "color": [
-        1.0,
-        0.97,
-        0.92
-      ]
+      "color": [1.0, 0.97, 0.92]
     }
   ],
   "stands": [
     {
       "id": "bay",
       "label": "Bay",
-      "pos": [
-        0,
-        1.65,
-        -2.1
-      ],
+      "pos": [0, 1.65, -2.1],
       "yaw": 0,
       "pitch": 12
     },
     {
       "id": "floor",
       "label": "Floor",
-      "pos": [
-        0.2,
-        1.7,
-        -1.2
-      ],
+      "pos": [0.2, 1.7, -1.2],
       "yaw": 8,
       "pitch": 34
     },
     {
       "id": "cart",
       "label": "Cart",
-      "pos": [
-        -1.42,
-        1.38,
-        -0.2
-      ],
+      "pos": [-1.42, 1.38, -0.2],
       "yaw": -26,
       "pitch": 27
     }
@@ -643,137 +387,71 @@
       "show": []
     },
     "s1-a": {
-      "show": [
-        "leak-puddle"
-      ]
+      "show": ["leak-puddle"]
     },
     "s1-b": {
-      "show": [
-        "luis"
-      ]
+      "show": ["luis"]
     },
     "s1-done": {
-      "hide": [
-        "luis"
-      ]
+      "hide": ["luis"]
     },
     "s2-setup": {
-      "show": [
-        "pool-1",
-        "split-jug"
-      ]
+      "show": ["pool-1", "split-jug"]
     },
     "s2-a": {
-      "show": [
-        "walker-far"
-      ]
+      "show": ["walker-far"]
     },
     "s2-b": {
-      "hide": [
-        "walker-far"
-      ],
-      "show": [
-        "walker-near"
-      ]
+      "hide": ["walker-far"],
+      "show": ["walker-near"]
     },
     "s2-done": {
-      "hide": [
-        "walker-near"
-      ],
-      "show": [
-        "wet-1",
-        "wet-2"
-      ]
+      "hide": ["walker-near"],
+      "show": ["wet-1", "wet-2"]
     },
     "s3-setup": {
-      "show": [
-        "pool-1",
-        "split-jug",
-        "wet-1",
-        "wet-2"
-      ],
+      "show": ["pool-1", "split-jug", "wet-1", "wet-2"],
       "stand": "floor"
     },
     "s3-a": {
-      "show": [
-        "pool-2"
-      ]
+      "show": ["pool-2"]
     },
     "s3-b": {
-      "show": [
-        "pool-3"
-      ]
+      "show": ["pool-3"]
     },
     "s3-done": {
-      "show": [
-        "drain-cover",
-        "sock-ring"
-      ],
-      "hide": [
-        "pool-3"
-      ]
+      "show": ["drain-cover", "sock-ring"],
+      "hide": ["pool-3"]
     },
     "s4-setup": {
-      "show": [
-        "pool-2",
-        "split-jug",
-        "wet-1",
-        "wet-2",
-        "drain-cover"
-      ]
+      "show": ["pool-2", "split-jug", "wet-1", "wet-2", "drain-cover"]
     },
     "s4-a": {
-      "show": [
-        "mike"
-      ]
+      "show": ["mike"]
     },
     "s4-done": {
-      "hide": [
-        "mike"
-      ]
+      "hide": ["mike"]
     },
     "s5-setup": {
-      "show": [
-        "pool-2",
-        "split-jug",
-        "wet-1",
-        "wet-2",
-        "drain-cover",
-        "sock-ring"
-      ]
+      "show": ["pool-2", "split-jug", "wet-1", "wet-2", "drain-cover", "sock-ring"]
     },
     "s5-a": {
-      "show": [
-        "jordan-far"
-      ]
+      "show": ["jordan-far"]
     },
     "s5-b": {
-      "hide": [
-        "jordan-far"
-      ],
-      "show": [
-        "jordan-near"
-      ]
+      "hide": ["jordan-far"],
+      "show": ["jordan-near"]
     },
     "s5-done": {
-      "hide": [
-        "jordan-near"
-      ]
+      "hide": ["jordan-near"]
     },
     "s6-setup": {
-      "show": [
-        "spray",
-        "spray-note"
-      ],
+      "show": ["spray", "spray-note"],
       "stand": "cart"
     },
     "s6-done": {
-      "hide": [
-        "spray-note"
-      ],
-      "show": [
-        "spray-label"
-      ]
+      "hide": ["spray-note"],
+      "show": ["spray-label"]
     }
   }
 }
