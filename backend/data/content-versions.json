@@ -86,20 +86,20 @@
       "fingerprint": "5a80c98d72ccd6a68eef218aa3abc7ed23a3cefe348fafb294d13bccda295a5e"
     },
     "backend/data/library/hospitality/front_to_back": {
-      "version": "0.1.0",
-      "fingerprint": "050332ee3e36652ab275f464e810ace209c68c8649f8b6618358577cb4bae90a"
+      "version": "0.2.0",
+      "fingerprint": "d66b4a75fafb55a271817a2b54c721b4cc0d168fa6f06a71be1a24e437b392d0"
     },
     "backend/data/library/hospitality/housekeeping": {
-      "version": "0.1.0",
-      "fingerprint": "e8e406ef075a790b36ce71963a68a9247fdd30042ac15a356b2809743a89c8a6"
+      "version": "0.2.0",
+      "fingerprint": "9398b5331c2932fb348c2c577b7623a6d858b7443454395a1ff5e8c558fccba3"
     },
     "backend/data/library/hospitality/kitchen": {
-      "version": "0.1.0",
-      "fingerprint": "a82e677d95276ddfedaf645e0cb63e25dd4f18652a097e4ef15171b5062d9ba6"
+      "version": "0.2.0",
+      "fingerprint": "de8605ad8c732d2fdc6a2841e5959e85a5a4d78464ec7a2f69f0d923865db87a"
     },
     "backend/data/library/hospitality/nevada": {
-      "version": "0.1.0",
-      "fingerprint": "9df4a59b1b673bc8fc3482ff74b8da9401dc136d30a5839cfa82325446f5a82a"
+      "version": "0.2.0",
+      "fingerprint": "9dec020d066825d154ba93754ca512bbaf3e16ffd1a51f578f4adf7efce520c9"
     },
     "content/packs/construction-core.json": {
       "version": "0.2.1",

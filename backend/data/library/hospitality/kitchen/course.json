@@ -1,7 +1,7 @@
 {
   "format": 1,
   "pack": "hospitality",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "category": "hospitality",
   "assetPrefix": "hosp-kt-",
   "title": "Hospitality Safety: Kitchen and Stewarding",
@@ -76,6 +76,33 @@
     },
     "dish_concentrate": {
       "file": "dish_concentrate.jpg"
+    },
+    "hosp-kt-ray-g-kt_fire": {
+      "file": "hosp-kt-ray-g-kt_fire.mp3"
+    },
+    "hosp-kt-ray-b-kt_fire-flare": {
+      "file": "hosp-kt-ray-b-kt_fire-flare.mp3"
+    },
+    "hosp-kt-ray-c-kt_fire-flare-a": {
+      "file": "hosp-kt-ray-c-kt_fire-flare-a.mp3"
+    },
+    "hosp-kt-ray-c-kt_fire-flare-b": {
+      "file": "hosp-kt-ray-c-kt_fire-flare-b.mp3"
+    },
+    "hosp-kt-ray-c-kt_fire-flare-c": {
+      "file": "hosp-kt-ray-c-kt_fire-flare-c.mp3"
+    },
+    "hosp-kt-ray-b-kt_fire-spread": {
+      "file": "hosp-kt-ray-b-kt_fire-spread.mp3"
+    },
+    "hosp-kt-ray-c-kt_fire-spread-a": {
+      "file": "hosp-kt-ray-c-kt_fire-spread-a.mp3"
+    },
+    "hosp-kt-ray-c-kt_fire-spread-b": {
+      "file": "hosp-kt-ray-c-kt_fire-spread-b.mp3"
+    },
+    "hosp-kt-ray-g-kt_sort": {
+      "file": "hosp-kt-ray-g-kt_sort.mp3"
     }
   },
   "videos": {},
@@ -272,23 +299,27 @@
                 "text": "Throw a cup of water on it.",
                 "isCorrect": false,
                 "outcome": "The water flashes to steam and throws burning oil across the line.",
-                "feedback": "Water on grease explodes. Never water."
+                "feedback": "Water on grease explodes. Never water.",
+                "audioUrl": "picture:hosp-kt-ray-c-kt_fire-flare-a"
               },
               {
                 "id": "b",
                 "text": "Slide a lid on it and turn off the heat.",
                 "isCorrect": true,
                 "outcome": "The flame goes out under the lid.",
-                "feedback": "Right. Smother it and kill the heat."
+                "feedback": "Right. Smother it and kill the heat.",
+                "audioUrl": "picture:hosp-kt-ray-c-kt_fire-flare-b"
               },
               {
                 "id": "c",
                 "text": "Carry the pan to the sink.",
                 "isCorrect": false,
                 "outcome": "Burning oil sloshes onto his hand.",
-                "feedback": "Moving a burning pan spreads it. Lid on, heat off."
+                "feedback": "Moving a burning pan spreads it. Lid on, heat off.",
+                "audioUrl": "picture:hosp-kt-ray-c-kt_fire-flare-c"
               }
-            ]
+            ],
+            "audioUrl": "picture:hosp-kt-ray-b-kt_fire-flare"
           },
           {
             "id": "spread",
@@ -301,18 +332,22 @@
                 "text": "Pull the hood system or use the Class K, and call out 'fire'.",
                 "isCorrect": true,
                 "outcome": "The hood system floods the line and the fire is out.",
-                "feedback": "Right. Hood system or Class K, and alert everyone."
+                "feedback": "Right. Hood system or Class K, and alert everyone.",
+                "audioUrl": "picture:hosp-kt-ray-c-kt_fire-spread-a"
               },
               {
                 "id": "b",
                 "text": "Use the red ABC extinguisher from the hall.",
                 "isCorrect": false,
                 "outcome": "It knocks the flame back but it reignites.",
-                "feedback": "Cooking oil fires need Class K or the hood system."
+                "feedback": "Cooking oil fires need Class K or the hood system.",
+                "audioUrl": "picture:hosp-kt-ray-c-kt_fire-spread-b"
               }
-            ]
+            ],
+            "audioUrl": "picture:hosp-kt-ray-b-kt_fire-spread"
           }
-        ]
+        ],
+        "audioUrl": "picture:hosp-kt-ray-g-kt_fire"
       }
     },
     "kt_sort": {
@@ -370,7 +405,8 @@
             "label": "Shortcut that hurts",
             "correctCardIds": ["sinkknife", "wetpad", "catch"]
           }
-        ]
+        ],
+        "audioUrl": "picture:hosp-kt-ray-g-kt_sort"
       }
     }
   },
@@ -409,7 +445,8 @@
           "correct": "Let it fall. A knife is cheaper than a hand.",
           "incorrect": "Catching it is a reflex, but it's how deep hand cuts happen."
         },
-        "critical": true
+        "critical": true,
+        "audio": "media:hosp-kt-ray-q-kt01.mp3"
       },
       {
         "id": "kt02",
@@ -456,7 +493,8 @@
         "feedback": {
           "correct": "A hidden knife in a sink cuts the next hand in.",
           "incorrect": "A knife on the board is fine for a moment. A knife you can't see is the danger."
-        }
+        },
+        "audio": "media:hosp-kt-ray-q-kt02.mp3"
       },
       {
         "id": "kt03",
@@ -487,7 +525,8 @@
         "feedback": {
           "correct": "Federal child labor rules bar under-18s from slicers, even cleaning. [29 CFR 570.61]",
           "incorrect": "Unplugging is right for adults, but the rule for under-18s is no slicer at all. [29 CFR 570.61]"
-        }
+        },
+        "audio": "media:hosp-kt-ray-q-kt03.mp3"
       },
       {
         "id": "kt04",
@@ -519,7 +558,8 @@
           "correct": "Off and unplugged, then clean with the guard on.",
           "incorrect": "Setting thickness to zero is part of it, but it must be off and unplugged first."
         },
-        "critical": true
+        "critical": true,
+        "audio": "media:hosp-kt-ray-q-kt04.mp3"
       },
       {
         "id": "kt05",
@@ -555,7 +595,8 @@
         "image": {
           "src": "picture:grease_fire",
           "alt": "A grease fire in a sauté pan."
-        }
+        },
+        "audio": "media:hosp-kt-ray-q-kt05.mp3"
       },
       {
         "id": "kt06",
@@ -602,7 +643,8 @@
         "feedback": {
           "correct": "Dry pads. Water turns to steam and burns.",
           "incorrect": "A wet towel feels protective, but heat turns the water to steam in your hand."
-        }
+        },
+        "audio": "media:hosp-kt-ray-q-kt06.mp3"
       },
       {
         "id": "kt07",
@@ -633,7 +675,8 @@
         "feedback": {
           "correct": "Cooled oil, filter cart, long gloves.",
           "incorrect": "Hot oil pours easier, but it causes the worst kitchen burns."
-        }
+        },
+        "audio": "media:hosp-kt-ray-q-kt07.mp3"
       },
       {
         "id": "kt08",
@@ -664,7 +707,8 @@
         "feedback": {
           "correct": "Call it out before you pass.",
           "incorrect": "They usually do see you. The call covers the time they don't."
-        }
+        },
+        "audio": "media:hosp-kt-ray-q-kt08.mp3"
       },
       {
         "id": "kt09",
@@ -696,7 +740,8 @@
           "correct": "Drain first, then you can see the glass.",
           "incorrect": "Careful hands still can't see glass under suds. Drain it."
         },
-        "critical": true
+        "critical": true,
+        "audio": "media:hosp-kt-ray-q-kt09.mp3"
       },
       {
         "id": "kt10",
@@ -732,7 +777,8 @@
         "image": {
           "src": "picture:dish_concentrate",
           "alt": "A steward reaching for dish machine concentrate."
-        }
+        },
+        "audio": "media:hosp-kt-ray-q-kt10.mp3"
       },
       {
         "id": "kt11",
@@ -763,7 +809,8 @@
         "feedback": {
           "correct": "A marked box keeps the next person's hand safe.",
           "incorrect": "Bags rip and cut whoever lifts them. Use the marked box."
-        }
+        },
+        "audio": "media:hosp-kt-ray-q-kt11.mp3"
       },
       {
         "id": "kt12",
@@ -798,7 +845,8 @@
         "image": {
           "src": "picture:walkin",
           "alt": "A walk-in cooler door with an inside release."
-        }
+        },
+        "audio": "media:hosp-kt-ray-q-kt12.mp3"
       }
     ]
   },
