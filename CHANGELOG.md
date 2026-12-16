@@ -111,6 +111,15 @@ written after the fact from the git history.
 
 ### Changed
 
+- HazCom (Your Right to Know + California): safety reviewer fixes. Nitrogen lesson now says the
+  cylinder label does warn in words ("May displace oxygen..."); the training degreaser is a
+  fictional brand with 555 numbers (no real company or emergency line); California says
+  retaliation is illegal instead of promising "nobody can punish you"; one rule for spills near
+  a drain (call it in, cover it only if trained and safe) across the slide, quiz and floor check;
+  15-minute flush now comes from SDS section 4, not an assumed site rule; 911 first for a
+  swallowed chemical with serious symptoms; fixed a keyed answer that was also right (first aid
+  is on the label too), the CAUTION and tank questions, frost wording and the (f)(7) citation.
+  Six Coach Ray clips re-recorded. (#141)
 - iPhone app: the sign-in screen no longer offers "Set up a shared iPad" on phones
   (shared mode is for site iPads; MDM-managed phones still work). (#143)
 - iPad and iPhone app: Unity games and other cmi5 lessons fill the screen on iPad with

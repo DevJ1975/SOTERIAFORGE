@@ -12,8 +12,9 @@ Run from games/forge-unity (needs Pillow and cairosvg, plus the unpacked npm pac
     python3 "Tools~/hazcom3d/build_labels.py" /tmp/package/assets
 
 Writes PNGs to Assets/ForgeGames/Art/Hazcom3D/ (committed: they're small and the scenes
-need them). The hazard statements match the real products' SDS classifications; the brand
-on the labeled bottle is the real Ecolab Industrial Degreaser the SDS Explorer uses.
+need them). The hazard statements match the real products' SDS classifications. The degreaser
+bottle carries the fictional Northgate brand the SDS Explorer uses (CSP review 2026-12-16:
+no real company's name or phone number on the training product).
 """
 
 from __future__ import annotations
@@ -514,12 +515,12 @@ def spill_bay() -> None:
 
 
 def main() -> None:
-    eco = "Ecolab Inc. · Grapevine, TX 76051 · 1-866-999-7484"
+    eco = "Northgate Chemical Co. · Springfield, IL · (312) 555-0100"
     ghs_label("label-degreaser-bottle.png", "INDUSTRIAL DEGREASER", "DANGER", ["corrosion"],
               ["Causes severe skin burns and eye damage.", "May be corrosive to metals."],
               ["Wear gloves, goggles and a face shield. Do not breathe mist.",
                "Eyes: rinse with water for 15 minutes at the eyewash. Get medical help."],
-              "Workplace label · from Ecolab Industrial Degreaser · SDS in the binder", seed=11)
+              "Workplace label · from Northgate Industrial Degreaser · SDS in the binder", seed=11)
     ghs_label("label-naoh-25.png", "SODIUM HYDROXIDE 25%", "DANGER", ["corrosion"],
               ["Causes severe skin burns and eye damage.", "May be corrosive to metals."],
               ["Wear neoprene gloves, splash goggles and a face shield.",
