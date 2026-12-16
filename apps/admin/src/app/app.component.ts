@@ -18,6 +18,7 @@ export const ADMIN_SECTIONS: readonly SfSectionLink[] = [
   { label: 'Home', link: '/', exact: true },
   { label: 'Wiki & FAQ', link: '/wiki' },
   { label: 'Members', link: '/members' },
+  { label: 'Announcements', link: '/announcements' },
   { label: 'Courses', link: '/courses' },
   { label: 'Quizzes', link: '/quizzes' },
   { label: 'Games', link: '/games' },

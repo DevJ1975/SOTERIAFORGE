@@ -21,6 +21,7 @@ from apps.accounts.emails import _base_url
 from apps.accounts.models import Member, Role
 from apps.mailer import content, outbox
 from apps.mailer.i18n import lang_for, long_date
+from apps.notify import push
 
 from . import rules, services
 from .models import (
@@ -48,6 +49,9 @@ def _deliver(tenant, recipient: Member, kind: str, key: str, message: content.Co
             outbox.send(
                 f"training_{kind}", recipient.email, message, tenant=tenant, member=recipient
             )
+            # Same notice on the learner's phone or iPad, if they use the Forge app.
+            # It rides the same transaction, so a duplicate key skips both.
+            push.training_due(tenant.pk, recipient, key=key, subject=message.subject)
         return True
     except IntegrityError:  # already sent
         return False

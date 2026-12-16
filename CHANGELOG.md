@@ -30,6 +30,45 @@ written after the fact from the git history.
 ### Added
 
 - Email for invites and notices: every email in English or Spanish (per person or per organization), invites say "emailed" with the copy-and-paste link folded away, invite email status and Resend in the console and admin People page, a console Email page (log, test send, retry, do-not-send list), passkey change notices, support and Ideas notices through the mail queue, and GoHighLevel bounce checks (#139).
+- Announcements with push: company admins message their people (admin app,
+  Announcements) and Soteria Forge messages every company or chosen ones
+  (console). The iPhone/iPad app gets a Messages tab with an unread badge, a
+  "new message" card on Home, and opens the message from a tapped
+  notification. The app also checks `GET /api/app/ios` for an "update
+  available" card or a required update (`FORGE_IOS_*` settings), and the VPS
+  now retries unsent pushes every minute. (#143)
+- Forge iPad app: sidebar layout on iPad (tab bar on iPhone, Command-1 to 4 to
+  switch), a Home screen with the course to resume, streak, level and due
+  training, an Account screen, and every sign-in path: Face ID / Touch ID
+  passkeys (add and remove them in Account), email code, password with
+  "forgot password" and two-step codes, and shared-iPad PIN. Passkeys need
+  `FORGE_APPLE_APP_IDS` on the storefront once the Apple Team ID exists. (#133)
+- Forge iPad app plays every lesson type itself: slide decks with recorded
+  narration (auto-play toggle and read-along script), pictures, video clips and
+  on-slide questions; video lessons (uploaded files and Vimeo/YouTube);
+  check-mode and graded quizzes (all six question types); the five card games;
+  SCORM, cmi5 and Unity as before. Adds the award sheet, seat time, key points
+  and transcript, "Next lesson", training programs (course folders) on My
+  training, and saves pictures, narration and uploaded videos for offline use. (#133)
+- iPad and iPhone app: My progress (level, streak, crew leaderboard, certificate PDFs,
+  badges with shareable signed credentials), the Arcade (daily challenge, cabinets,
+  season standings, joining the public boards) and profile pictures (the 18 preset
+  avatars or a photo). The wallet card follows once PR 108 lands. (#133)
+- iPad and iPhone app: Help & support (open and follow support tickets, reply or close
+  them, the help center in an in-app Safari sheet), a first-login tour in English and
+  Spanish (replay with "Take the tour"), and the Trainovations intro before the app opens
+  (Skip intro, a still logo with Reduce Motion), brought over from PR 69. (#133)
+- iPad and iPhone app polish: more than one app window on iPad (Split View, Stage
+  Manager), section titles announced as headings in VoiceOver, and Command-N for a new
+  support ticket. (#133)
+- HazCom Phase 3, two 3D Unity games in real-looking rooms (Poly Haven CC0 models, real
+  GHS labels and signs, Coach Ray voice, a Trainovations banner on the wall): the
+  Chemical Storeroom hazard hunt (10 spots, 2 life-safety) and the Glove Locker (6 jobs, 9
+  glove bins, "no gloves" at the drill press is life-safety). Both added to HazCom
+  Lesson 7 as Unity lessons. Rooms are built on the Mac from layout files
+  (Soteria Forge > HazCom 3D). The Glove Chooser drill-press feedback no longer says
+  "the right glove for one job is the wrong one for the next" (it read as a glove swap).
+
 - HazCom Phase 2 activities: Marco's Shift (a branching story with photos), SDS Explorer
   (find answers in a full 16-section SDS), Label Bench (build a shipping label and a
   spray-bottle label), and Pictogram Blitz (timed match with real GHS pictograms). Quizzes
@@ -60,6 +99,13 @@ written after the fact from the git history.
 
 ### Changed
 
+- iPhone app: the sign-in screen no longer offers "Set up a shared iPad" on phones
+  (shared mode is for site iPads; MDM-managed phones still work). (#143)
+- iPad and iPhone app: Unity games and other cmi5 lessons fill the screen on iPad with
+  touch controls, play sound with the silent switch on, keep their downloaded files
+  between runs on personal devices, don't bounce or pop the text magnifier under a
+  drag, and show "Try again" instead of a blank screen if iOS stops a game that ran out
+  of memory. (#143)
 - Old planning documents (Railway go-live, Capacitor app, native parity, Rust
   rewrite, platform plan) moved to `docs/archive/`; `docs/deployment.md` now
   describes the VPS only. (#126)
@@ -83,6 +129,11 @@ written after the fact from the git history.
 
 ### Fixed
 
+- Forge iPhone/iPad app: answers and completions saved offline are no longer
+  lost when someone signs out of a shared iPad without a connection; each
+  person's queue is kept separately and sent at their next sign-in. A brief
+  server outage during sign-in refresh no longer signs the learner out. The
+  app now talks to `api.soteriaforge.online` by default. (#133)
 - Forge Manufacturing Lesson 6 (Hazard Communication): eye splashes go to the
   eyewash before the SDS, spill PPE comes from SDS section 6, the chemical-area
   scan counts the unlabeled jugs, and the quiz has real distractors (CSP

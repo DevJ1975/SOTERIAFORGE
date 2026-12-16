@@ -36,5 +36,6 @@ backend/data/forklift_course/
 backend/tests/fixtures/forklift_classroom/
 
 apps/learner/src/app/sync/wasm/
+apps/learner/src/app/pages/lesson/immersive/wasm/
 # Google Search Console ownership file: must stay byte-for-byte as Google issued it
 apps/storefront/public/google*.html

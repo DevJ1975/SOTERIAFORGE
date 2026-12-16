@@ -139,8 +139,36 @@ Both share `ForgeGameScreen`: Coach Ray's briefing, the HUD (status lamp, score,
 gauge), the scorecard (stars at 70, 90 and 100) and **What you learned**, which lists
 every miss and wrong call first, each with the lesson's finding. In the Editor, with no
 cmi5 launch, the session plays `Resources/ForgeGames/preview-hunt` (or `preview-bench`;
-set **Preview Game** on the Forge Game object). Conveyor Sort, Switchboard and Shift Call
-screens come next; until then the router says the game is coming.
+set **Preview Game** on the Forge Game object). Conveyor Sort and Shift Call screens, and a
+flat Switchboard screen, come next; until then the router says the game is coming.
+
+### 3D rooms
+
+A view can name a 3D room in `config.scene` (for example `hazcom-storeroom`). The router
+then loads that Unity scene on top of the games scene (`HazcomStoreroom`: the key in
+PascalCase), switches the games camera off and adds the 3D screen for the template:
+
+- **Hazard Hunt in a room** (`StoreroomHuntView`): the learner stands at fixed points
+  (buttons, or the arrow keys), drags to look around (60 degrees either way, 20 up or
+  down) and taps anything to lean in and read it. Same rules and tag counter as the flat
+  hunt. The reason list comes from `config.reasons` (`{id, text}`), shuffled per run. A
+  hung tag is a real DANGER tag on the spot. No verdicts until the debrief. Keyboard: Tab
+  to the next spot from here, 1-9 to pick a reason, Enter to tag, Esc to step back.
+- **Switchboard in a room** (`GloveLockerView`, the HazCom Glove Locker): job cards
+  (`config.calls`: `{id, job, excerpt, feedback}`) come off the bench one at a time; tap
+  the bin (`config.sockets`: `{id, label, detail}`, matched to the room's spots by id) or
+  press its number, confirm, and the card is clipped under the bin. A job with a spot
+  `job-<id>` in the room gets a **Look at the machine** close-up. Cards left on the bench
+  at the end are missed.
+
+Coach Ray's lines for the rooms are in `Resources/ForgeAudio/Ray` (`ForgeGameAudio.Voice`).
+The rooms are built from layout files in `Assets/ForgeGames/Hazcom3D/*.layout.json` by
+**Soteria Forge > HazCom 3D > Build Rooms**, then **Bake Lighting**; the models are Poly
+Haven CC0, fetched by `Tools~/hazcom3d/fetch_polyhaven.py` (git-ignored, ~90 MB) and
+imported with glTFast. `Tools~/hazcom3d/preview/render.mjs` renders a layout with three.js
+to check placement without Unity. **Build Games WebGL** adds every built room to the build;
+a build without the room shows "coming" instead of the 3D screen. Preview in the Editor:
+set **Preview Game** to `preview-storeroom` or `preview-gloves`.
 
 Ids can't contain `:` because the log uses it to separate a verb from its arguments.
 
