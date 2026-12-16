@@ -208,6 +208,18 @@ def test_story_beats_carry_ray_narration(lakewood, tmp_path, settings):
     assert [b["id"] for b in beats if b.get("practice")] == ["b4", "b5", "b6"]
 
 
+@pytest.mark.skipif(sim.forge_sim is None, reason="forge_sim wheel not installed")
+def test_hazcom_certificate_lasts_a_year(lakewood, tmp_path, settings):
+    # The plan's yearly refresher: the certificate runs 12 months, then the training
+    # matrix reopens the course.
+    settings.DEBUG = True
+    settings.STANDARDS_LOCAL_ROOT = str(tmp_path / "bucket")
+    folder = LIBRARY / "general-industry" / "hazcom_right_to_know"
+    seed(lakewood, folder)
+    title = json.loads((folder / "course.json").read_text(encoding="utf-8"))["title"]
+    assert Course.objects.get(tenant=lakewood, title=title).valid_for_months == 12
+
+
 EXAM = COURSE / MANIFEST["finalExam"]
 
 

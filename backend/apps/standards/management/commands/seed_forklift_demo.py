@@ -461,6 +461,11 @@ class Command(BaseCommand):
             course.summary = course_data.get("summary", "")
             course.cover_ref = card
             course.tags = course_data["tags"]
+            # How long the certificate stays current (the training matrix reopens the
+            # course as a refresher when it runs out). Only when the course file says so,
+            # so a reseed doesn't undo an admin's own choice.
+            if "validForMonths" in course_data:
+                course.valid_for_months = course_data["validForMonths"]
             if publish:
                 course.status = PublishStatus.PUBLISHED
             course.save()
