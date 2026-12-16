@@ -1,10 +1,16 @@
 from django.urls import path
 
-from . import folders, sync, views
+from . import floor_checks, folders, sync, views
 
 urlpatterns = [
     path("sync/batch", sync.SyncBatchView.as_view(), name="sync-batch"),
     path("courses", views.CourseListView.as_view(), name="courses"),
+    path("floor-checks", floor_checks.FloorCheckListView.as_view(), name="floor-checks"),
+    path(
+        "floor-checks/<uuid:lesson_id>",
+        floor_checks.FloorCheckSignOffView.as_view(),
+        name="floor-check-signoff",
+    ),
     path("course-folders", folders.CourseFolderListView.as_view(), name="course-folders"),
     path("courses/offline", views.CoursesOfflineView.as_view(), name="courses-offline"),
     path("courses/<uuid:course_id>", views.CourseDetailView.as_view(), name="course"),

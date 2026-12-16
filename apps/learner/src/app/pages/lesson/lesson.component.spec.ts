@@ -201,6 +201,41 @@ describe('LessonComponent', () => {
     },
   );
 
+  it('tells the learner a floor check is signed off by their supervisor, with no button', async () => {
+    api.lesson.mockResolvedValue(lesson({ contentType: 'signoff', externalUrl: '' }));
+    await create();
+    expect(el().textContent).toContain('Ask your supervisor for your floor check');
+    expect(el().textContent).toContain('Validate input');
+    expect(el().textContent).not.toContain('Mark as complete');
+  });
+
+  it('offers to ask a qualified person about the lesson', async () => {
+    api.lesson.mockResolvedValue(lesson({ contentType: 'video' }));
+    await create();
+    const link = el().querySelector('.ls__ask a') as HTMLAnchorElement;
+    expect(link.textContent).toContain('Ask a qualified person');
+    expect(link.getAttribute('href')).toContain('/support/new?subject=Question%20about');
+    expect(link.getAttribute('href')).toContain('category=lesson');
+  });
+
+  it('shows who signed off a finished floor check', async () => {
+    api.lesson.mockResolvedValue(
+      lesson({
+        contentType: 'signoff',
+        externalUrl: '',
+        progress: {
+          completedAt: '2026-12-16T15:00:00Z',
+          score: null,
+          runtime: { signoff: { at: '2026-12-16T15:00:00Z', byName: 'Tom Trainer', note: 'Nice' } },
+        },
+      }),
+    );
+    await create();
+    expect(el().textContent).toContain('by Tom Trainer');
+    expect(el().textContent).toContain('Nice');
+    expect(el().textContent).not.toContain('Ask your supervisor');
+  });
+
   it('plays an uploaded video from a signed URL', async () => {
     const id = '0b6f2c1e-3d4a-4f5b-8c9d-1e2f3a4b5c6d';
     api.lesson.mockResolvedValue(
