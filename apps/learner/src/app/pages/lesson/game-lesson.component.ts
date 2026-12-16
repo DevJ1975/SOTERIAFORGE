@@ -257,6 +257,11 @@ function pictureRefs(config: CardGameConfig): Array<readonly [string, string]> {
       add(p.question.id, p.question.imageUrl);
       add(p.answer.id, p.answer.imageUrl);
     });
-  if (config.kind === 'scenario_cards') config.scenarios.forEach((s) => add(s.id, s.imageUrl));
+  if (config.kind === 'scenario_cards')
+    config.scenarios.forEach((s) => {
+      add(s.id, s.imageUrl);
+      // A story beat's narration rides in the same map, keyed apart from its picture.
+      add(`audio:${s.id}`, s.audioUrl);
+    });
   return refs;
 }

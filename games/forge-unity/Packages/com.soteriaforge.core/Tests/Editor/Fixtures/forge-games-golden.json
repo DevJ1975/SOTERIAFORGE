@@ -15058,6 +15058,1288 @@
       "game": {
         "format": 3,
         "game": {
+          "conditions": [
+            {
+              "id": "contacts",
+              "weight": 1
+            },
+            {
+              "id": "no-contacts",
+              "weight": 1
+            }
+          ],
+          "criticalCap": 60,
+          "inherited": [
+            {
+              "done": [
+                "to-station",
+                "push-on",
+                "eyelids",
+                "call"
+              ],
+              "id": "handover",
+              "wrong": "flush-15"
+            }
+          ],
+          "steps": [
+            {
+              "critical": true,
+              "id": "to-station"
+            },
+            {
+              "after": [
+                "to-station"
+              ],
+              "critical": true,
+              "id": "push-on"
+            },
+            {
+              "after": [
+                "push-on"
+              ],
+              "critical": true,
+              "id": "eyelids"
+            },
+            {
+              "critical": true,
+              "id": "call"
+            },
+            {
+              "after": [
+                "eyelids"
+              ],
+              "critical": false,
+              "id": "contacts",
+              "onlyWhen": "contacts"
+            },
+            {
+              "after": [
+                "eyelids"
+              ],
+              "critical": true,
+              "id": "flush-15"
+            },
+            {
+              "after": [
+                "eyelids"
+              ],
+              "critical": false,
+              "id": "guard-spill"
+            },
+            {
+              "after": [
+                "flush-15"
+              ],
+              "critical": true,
+              "id": "medical"
+            },
+            {
+              "after": [
+                "flush-15"
+              ],
+              "critical": false,
+              "id": "report"
+            }
+          ],
+          "template": "procedure_bench",
+          "traps": [
+            {
+              "critical": true,
+              "id": "rub-eye"
+            },
+            {
+              "critical": true,
+              "id": "read-sds-first"
+            },
+            {
+              "critical": true,
+              "id": "squeeze-bottle"
+            },
+            {
+              "critical": true,
+              "id": "neutralize"
+            },
+            {
+              "critical": true,
+              "id": "stop-early"
+            },
+            {
+              "critical": false,
+              "id": "drive-herself"
+            }
+          ]
+        },
+        "id": "hazcom_right_to_know.eyewash",
+        "minDurationMs": 20000,
+        "parTimeMs": 150000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "do:to-station",
+          "t": 1500
+        },
+        {
+          "step": "do:push-on",
+          "t": 3000
+        },
+        {
+          "step": "do:eyelids",
+          "t": 4500
+        },
+        {
+          "step": "do:call",
+          "t": 6000
+        },
+        {
+          "step": "do:flush-15",
+          "t": 7500
+        },
+        {
+          "step": "do:guard-spill",
+          "t": 9000
+        },
+        {
+          "step": "do:medical",
+          "t": 10500
+        },
+        {
+          "step": "do:report",
+          "t": 12000
+        }
+      ],
+      "name": "hazcom_right_to_know.eyewash seed 1",
+      "outcome": {
+        "arcadePoints": 1000,
+        "critical": null,
+        "faultId": "no-contacts",
+        "hats": 0,
+        "items": [
+          {
+            "critical": true,
+            "id": "to-station",
+            "verdict": "correct"
+          },
+          {
+            "critical": true,
+            "id": "push-on",
+            "verdict": "correct"
+          },
+          {
+            "critical": true,
+            "id": "eyelids",
+            "verdict": "correct"
+          },
+          {
+            "critical": true,
+            "id": "call",
+            "verdict": "correct"
+          },
+          {
+            "critical": true,
+            "id": "flush-15",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "guard-spill",
+            "verdict": "correct"
+          },
+          {
+            "critical": true,
+            "id": "medical",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "report",
+            "verdict": "correct"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 0,
+        "passed": false,
+        "score": 100,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": "no-contacts",
+        "inherited": null,
+        "order": [],
+        "template": "procedure_bench",
+        "waves": []
+      },
+      "seed": "1"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "conditions": [
+            {
+              "id": "contacts",
+              "weight": 1
+            },
+            {
+              "id": "no-contacts",
+              "weight": 1
+            }
+          ],
+          "criticalCap": 60,
+          "inherited": [
+            {
+              "done": [
+                "to-station",
+                "push-on",
+                "eyelids",
+                "call"
+              ],
+              "id": "handover",
+              "wrong": "flush-15"
+            }
+          ],
+          "steps": [
+            {
+              "critical": true,
+              "id": "to-station"
+            },
+            {
+              "after": [
+                "to-station"
+              ],
+              "critical": true,
+              "id": "push-on"
+            },
+            {
+              "after": [
+                "push-on"
+              ],
+              "critical": true,
+              "id": "eyelids"
+            },
+            {
+              "critical": true,
+              "id": "call"
+            },
+            {
+              "after": [
+                "eyelids"
+              ],
+              "critical": false,
+              "id": "contacts",
+              "onlyWhen": "contacts"
+            },
+            {
+              "after": [
+                "eyelids"
+              ],
+              "critical": true,
+              "id": "flush-15"
+            },
+            {
+              "after": [
+                "eyelids"
+              ],
+              "critical": false,
+              "id": "guard-spill"
+            },
+            {
+              "after": [
+                "flush-15"
+              ],
+              "critical": true,
+              "id": "medical"
+            },
+            {
+              "after": [
+                "flush-15"
+              ],
+              "critical": false,
+              "id": "report"
+            }
+          ],
+          "template": "procedure_bench",
+          "traps": [
+            {
+              "critical": true,
+              "id": "rub-eye"
+            },
+            {
+              "critical": true,
+              "id": "read-sds-first"
+            },
+            {
+              "critical": true,
+              "id": "squeeze-bottle"
+            },
+            {
+              "critical": true,
+              "id": "neutralize"
+            },
+            {
+              "critical": true,
+              "id": "stop-early"
+            },
+            {
+              "critical": false,
+              "id": "drive-herself"
+            }
+          ]
+        },
+        "id": "hazcom_right_to_know.eyewash",
+        "minDurationMs": 20000,
+        "parTimeMs": 150000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "do:drive-herself",
+          "t": 700
+        },
+        {
+          "step": "do:report",
+          "t": 1400
+        },
+        {
+          "step": "do:to-station",
+          "t": 2100
+        },
+        {
+          "step": "do:push-on",
+          "t": 2800
+        },
+        {
+          "step": "do:eyelids",
+          "t": 3500
+        },
+        {
+          "step": "do:call",
+          "t": 4200
+        },
+        {
+          "step": "do:flush-15",
+          "t": 4900
+        },
+        {
+          "step": "do:guard-spill",
+          "t": 5600
+        },
+        {
+          "step": "do:medical",
+          "t": 6300
+        },
+        {
+          "step": "do:contacts",
+          "t": 7000
+        }
+      ],
+      "name": "hazcom_right_to_know.eyewash seed 1 messy",
+      "outcome": {
+        "arcadePoints": 500,
+        "critical": null,
+        "faultId": "no-contacts",
+        "hats": 0,
+        "items": [
+          {
+            "critical": true,
+            "id": "to-station",
+            "verdict": "correct"
+          },
+          {
+            "critical": true,
+            "id": "push-on",
+            "verdict": "correct"
+          },
+          {
+            "critical": true,
+            "id": "eyelids",
+            "verdict": "correct"
+          },
+          {
+            "critical": true,
+            "id": "call",
+            "verdict": "correct"
+          },
+          {
+            "critical": true,
+            "id": "flush-15",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "guard-spill",
+            "verdict": "correct"
+          },
+          {
+            "critical": true,
+            "id": "medical",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "report",
+            "verdict": "missed"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 2,
+        "passed": false,
+        "score": 50,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": "no-contacts",
+        "inherited": null,
+        "order": [],
+        "template": "procedure_bench",
+        "waves": []
+      },
+      "seed": "1"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "conditions": [
+            {
+              "id": "contacts",
+              "weight": 1
+            },
+            {
+              "id": "no-contacts",
+              "weight": 1
+            }
+          ],
+          "criticalCap": 60,
+          "inherited": [
+            {
+              "done": [
+                "to-station",
+                "push-on",
+                "eyelids",
+                "call"
+              ],
+              "id": "handover",
+              "wrong": "flush-15"
+            }
+          ],
+          "steps": [
+            {
+              "critical": true,
+              "id": "to-station"
+            },
+            {
+              "after": [
+                "to-station"
+              ],
+              "critical": true,
+              "id": "push-on"
+            },
+            {
+              "after": [
+                "push-on"
+              ],
+              "critical": true,
+              "id": "eyelids"
+            },
+            {
+              "critical": true,
+              "id": "call"
+            },
+            {
+              "after": [
+                "eyelids"
+              ],
+              "critical": false,
+              "id": "contacts",
+              "onlyWhen": "contacts"
+            },
+            {
+              "after": [
+                "eyelids"
+              ],
+              "critical": true,
+              "id": "flush-15"
+            },
+            {
+              "after": [
+                "eyelids"
+              ],
+              "critical": false,
+              "id": "guard-spill"
+            },
+            {
+              "after": [
+                "flush-15"
+              ],
+              "critical": true,
+              "id": "medical"
+            },
+            {
+              "after": [
+                "flush-15"
+              ],
+              "critical": false,
+              "id": "report"
+            }
+          ],
+          "template": "procedure_bench",
+          "traps": [
+            {
+              "critical": true,
+              "id": "rub-eye"
+            },
+            {
+              "critical": true,
+              "id": "read-sds-first"
+            },
+            {
+              "critical": true,
+              "id": "squeeze-bottle"
+            },
+            {
+              "critical": true,
+              "id": "neutralize"
+            },
+            {
+              "critical": true,
+              "id": "stop-early"
+            },
+            {
+              "critical": false,
+              "id": "drive-herself"
+            }
+          ]
+        },
+        "id": "hazcom_right_to_know.eyewash",
+        "minDurationMs": 20000,
+        "parTimeMs": 150000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "do:to-station",
+          "t": 1500
+        },
+        {
+          "step": "do:push-on",
+          "t": 3000
+        },
+        {
+          "step": "do:eyelids",
+          "t": 4500
+        },
+        {
+          "step": "do:call",
+          "t": 6000
+        },
+        {
+          "step": "do:flush-15",
+          "t": 7500
+        },
+        {
+          "step": "do:guard-spill",
+          "t": 9000
+        },
+        {
+          "step": "do:medical",
+          "t": 10500
+        },
+        {
+          "step": "do:report",
+          "t": 12000
+        }
+      ],
+      "name": "hazcom_right_to_know.eyewash seed 42",
+      "outcome": {
+        "arcadePoints": 1000,
+        "critical": null,
+        "faultId": "no-contacts",
+        "hats": 0,
+        "items": [
+          {
+            "critical": true,
+            "id": "to-station",
+            "verdict": "correct"
+          },
+          {
+            "critical": true,
+            "id": "push-on",
+            "verdict": "correct"
+          },
+          {
+            "critical": true,
+            "id": "eyelids",
+            "verdict": "correct"
+          },
+          {
+            "critical": true,
+            "id": "call",
+            "verdict": "correct"
+          },
+          {
+            "critical": true,
+            "id": "flush-15",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "guard-spill",
+            "verdict": "correct"
+          },
+          {
+            "critical": true,
+            "id": "medical",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "report",
+            "verdict": "correct"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 0,
+        "passed": false,
+        "score": 100,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": "no-contacts",
+        "inherited": null,
+        "order": [],
+        "template": "procedure_bench",
+        "waves": []
+      },
+      "seed": "42"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "conditions": [
+            {
+              "id": "contacts",
+              "weight": 1
+            },
+            {
+              "id": "no-contacts",
+              "weight": 1
+            }
+          ],
+          "criticalCap": 60,
+          "inherited": [
+            {
+              "done": [
+                "to-station",
+                "push-on",
+                "eyelids",
+                "call"
+              ],
+              "id": "handover",
+              "wrong": "flush-15"
+            }
+          ],
+          "steps": [
+            {
+              "critical": true,
+              "id": "to-station"
+            },
+            {
+              "after": [
+                "to-station"
+              ],
+              "critical": true,
+              "id": "push-on"
+            },
+            {
+              "after": [
+                "push-on"
+              ],
+              "critical": true,
+              "id": "eyelids"
+            },
+            {
+              "critical": true,
+              "id": "call"
+            },
+            {
+              "after": [
+                "eyelids"
+              ],
+              "critical": false,
+              "id": "contacts",
+              "onlyWhen": "contacts"
+            },
+            {
+              "after": [
+                "eyelids"
+              ],
+              "critical": true,
+              "id": "flush-15"
+            },
+            {
+              "after": [
+                "eyelids"
+              ],
+              "critical": false,
+              "id": "guard-spill"
+            },
+            {
+              "after": [
+                "flush-15"
+              ],
+              "critical": true,
+              "id": "medical"
+            },
+            {
+              "after": [
+                "flush-15"
+              ],
+              "critical": false,
+              "id": "report"
+            }
+          ],
+          "template": "procedure_bench",
+          "traps": [
+            {
+              "critical": true,
+              "id": "rub-eye"
+            },
+            {
+              "critical": true,
+              "id": "read-sds-first"
+            },
+            {
+              "critical": true,
+              "id": "squeeze-bottle"
+            },
+            {
+              "critical": true,
+              "id": "neutralize"
+            },
+            {
+              "critical": true,
+              "id": "stop-early"
+            },
+            {
+              "critical": false,
+              "id": "drive-herself"
+            }
+          ]
+        },
+        "id": "hazcom_right_to_know.eyewash",
+        "minDurationMs": 20000,
+        "parTimeMs": 150000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "do:drive-herself",
+          "t": 700
+        },
+        {
+          "step": "do:report",
+          "t": 1400
+        },
+        {
+          "step": "do:to-station",
+          "t": 2100
+        },
+        {
+          "step": "do:push-on",
+          "t": 2800
+        },
+        {
+          "step": "do:eyelids",
+          "t": 3500
+        },
+        {
+          "step": "do:call",
+          "t": 4200
+        },
+        {
+          "step": "do:flush-15",
+          "t": 4900
+        },
+        {
+          "step": "do:guard-spill",
+          "t": 5600
+        },
+        {
+          "step": "do:medical",
+          "t": 6300
+        },
+        {
+          "step": "do:contacts",
+          "t": 7000
+        }
+      ],
+      "name": "hazcom_right_to_know.eyewash seed 42 messy",
+      "outcome": {
+        "arcadePoints": 500,
+        "critical": null,
+        "faultId": "no-contacts",
+        "hats": 0,
+        "items": [
+          {
+            "critical": true,
+            "id": "to-station",
+            "verdict": "correct"
+          },
+          {
+            "critical": true,
+            "id": "push-on",
+            "verdict": "correct"
+          },
+          {
+            "critical": true,
+            "id": "eyelids",
+            "verdict": "correct"
+          },
+          {
+            "critical": true,
+            "id": "call",
+            "verdict": "correct"
+          },
+          {
+            "critical": true,
+            "id": "flush-15",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "guard-spill",
+            "verdict": "correct"
+          },
+          {
+            "critical": true,
+            "id": "medical",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "report",
+            "verdict": "missed"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 2,
+        "passed": false,
+        "score": 50,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": "no-contacts",
+        "inherited": null,
+        "order": [],
+        "template": "procedure_bench",
+        "waves": []
+      },
+      "seed": "42"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "conditions": [
+            {
+              "id": "contacts",
+              "weight": 1
+            },
+            {
+              "id": "no-contacts",
+              "weight": 1
+            }
+          ],
+          "criticalCap": 60,
+          "inherited": [
+            {
+              "done": [
+                "to-station",
+                "push-on",
+                "eyelids",
+                "call"
+              ],
+              "id": "handover",
+              "wrong": "flush-15"
+            }
+          ],
+          "steps": [
+            {
+              "critical": true,
+              "id": "to-station"
+            },
+            {
+              "after": [
+                "to-station"
+              ],
+              "critical": true,
+              "id": "push-on"
+            },
+            {
+              "after": [
+                "push-on"
+              ],
+              "critical": true,
+              "id": "eyelids"
+            },
+            {
+              "critical": true,
+              "id": "call"
+            },
+            {
+              "after": [
+                "eyelids"
+              ],
+              "critical": false,
+              "id": "contacts",
+              "onlyWhen": "contacts"
+            },
+            {
+              "after": [
+                "eyelids"
+              ],
+              "critical": true,
+              "id": "flush-15"
+            },
+            {
+              "after": [
+                "eyelids"
+              ],
+              "critical": false,
+              "id": "guard-spill"
+            },
+            {
+              "after": [
+                "flush-15"
+              ],
+              "critical": true,
+              "id": "medical"
+            },
+            {
+              "after": [
+                "flush-15"
+              ],
+              "critical": false,
+              "id": "report"
+            }
+          ],
+          "template": "procedure_bench",
+          "traps": [
+            {
+              "critical": true,
+              "id": "rub-eye"
+            },
+            {
+              "critical": true,
+              "id": "read-sds-first"
+            },
+            {
+              "critical": true,
+              "id": "squeeze-bottle"
+            },
+            {
+              "critical": true,
+              "id": "neutralize"
+            },
+            {
+              "critical": true,
+              "id": "stop-early"
+            },
+            {
+              "critical": false,
+              "id": "drive-herself"
+            }
+          ]
+        },
+        "id": "hazcom_right_to_know.eyewash",
+        "minDurationMs": 20000,
+        "parTimeMs": 150000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "flag:flush-15",
+          "t": 1500
+        },
+        {
+          "step": "do:flush-15",
+          "t": 3000
+        },
+        {
+          "step": "do:guard-spill",
+          "t": 4500
+        },
+        {
+          "step": "do:medical",
+          "t": 6000
+        },
+        {
+          "step": "do:report",
+          "t": 7500
+        }
+      ],
+      "name": "hazcom_right_to_know.eyewash seed 7777",
+      "outcome": {
+        "arcadePoints": 1000,
+        "critical": null,
+        "faultId": "handover+no-contacts",
+        "hats": 0,
+        "items": [
+          {
+            "critical": true,
+            "id": "flush-15",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "guard-spill",
+            "verdict": "correct"
+          },
+          {
+            "critical": true,
+            "id": "medical",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "report",
+            "verdict": "correct"
+          },
+          {
+            "critical": true,
+            "id": "flag:flush-15",
+            "verdict": "correct"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 0,
+        "passed": false,
+        "score": 100,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": "no-contacts",
+        "inherited": "handover",
+        "order": [],
+        "template": "procedure_bench",
+        "waves": []
+      },
+      "seed": "7777"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "conditions": [
+            {
+              "id": "contacts",
+              "weight": 1
+            },
+            {
+              "id": "no-contacts",
+              "weight": 1
+            }
+          ],
+          "criticalCap": 60,
+          "inherited": [
+            {
+              "done": [
+                "to-station",
+                "push-on",
+                "eyelids",
+                "call"
+              ],
+              "id": "handover",
+              "wrong": "flush-15"
+            }
+          ],
+          "steps": [
+            {
+              "critical": true,
+              "id": "to-station"
+            },
+            {
+              "after": [
+                "to-station"
+              ],
+              "critical": true,
+              "id": "push-on"
+            },
+            {
+              "after": [
+                "push-on"
+              ],
+              "critical": true,
+              "id": "eyelids"
+            },
+            {
+              "critical": true,
+              "id": "call"
+            },
+            {
+              "after": [
+                "eyelids"
+              ],
+              "critical": false,
+              "id": "contacts",
+              "onlyWhen": "contacts"
+            },
+            {
+              "after": [
+                "eyelids"
+              ],
+              "critical": true,
+              "id": "flush-15"
+            },
+            {
+              "after": [
+                "eyelids"
+              ],
+              "critical": false,
+              "id": "guard-spill"
+            },
+            {
+              "after": [
+                "flush-15"
+              ],
+              "critical": true,
+              "id": "medical"
+            },
+            {
+              "after": [
+                "flush-15"
+              ],
+              "critical": false,
+              "id": "report"
+            }
+          ],
+          "template": "procedure_bench",
+          "traps": [
+            {
+              "critical": true,
+              "id": "rub-eye"
+            },
+            {
+              "critical": true,
+              "id": "read-sds-first"
+            },
+            {
+              "critical": true,
+              "id": "squeeze-bottle"
+            },
+            {
+              "critical": true,
+              "id": "neutralize"
+            },
+            {
+              "critical": true,
+              "id": "stop-early"
+            },
+            {
+              "critical": false,
+              "id": "drive-herself"
+            }
+          ]
+        },
+        "id": "hazcom_right_to_know.eyewash",
+        "minDurationMs": 20000,
+        "parTimeMs": 150000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "flag:to-station",
+          "t": 700
+        },
+        {
+          "step": "flag:flush-15",
+          "t": 1400
+        },
+        {
+          "step": "do:drive-herself",
+          "t": 2100
+        },
+        {
+          "step": "do:report",
+          "t": 2800
+        },
+        {
+          "step": "do:flush-15",
+          "t": 3500
+        },
+        {
+          "step": "do:guard-spill",
+          "t": 4200
+        },
+        {
+          "step": "do:medical",
+          "t": 4900
+        },
+        {
+          "step": "do:contacts",
+          "t": 5600
+        }
+      ],
+      "name": "hazcom_right_to_know.eyewash seed 7777 messy",
+      "outcome": {
+        "arcadePoints": 0,
+        "critical": null,
+        "faultId": "handover+no-contacts",
+        "hats": 0,
+        "items": [
+          {
+            "critical": true,
+            "id": "flush-15",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "guard-spill",
+            "verdict": "correct"
+          },
+          {
+            "critical": true,
+            "id": "medical",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "report",
+            "verdict": "missed"
+          },
+          {
+            "critical": true,
+            "id": "flag:flush-15",
+            "verdict": "correct"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 3,
+        "passed": false,
+        "score": 0,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": "no-contacts",
+        "inherited": "handover",
+        "order": [],
+        "template": "procedure_bench",
+        "waves": []
+      },
+      "seed": "7777"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
           "calls": [
             {
               "id": "acetone",
@@ -15901,6 +17183,2220 @@
           "toluene"
         ],
         "template": "switchboard",
+        "waves": []
+      },
+      "seed": "7777"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "reasons": [
+            "wrong-word",
+            "missing-hazard",
+            "no-label",
+            "not-a-label",
+            "unreadable",
+            "no-nfpa",
+            "no-expiry"
+          ],
+          "spots": [
+            {
+              "id": "degreaser-jug",
+              "reason": "wrong-word"
+            },
+            {
+              "id": "degreaser-bottle"
+            },
+            {
+              "id": "ipa-gallon",
+              "reason": "missing-hazard"
+            },
+            {
+              "id": "ipa-bottle"
+            },
+            {
+              "critical": true,
+              "id": "plain-bottle",
+              "reason": "no-label"
+            },
+            {
+              "id": "naoh-ok"
+            },
+            {
+              "id": "naoh-torn",
+              "reason": "unreadable"
+            },
+            {
+              "critical": true,
+              "id": "spirits-can",
+              "reason": "not-a-label"
+            }
+          ],
+          "tags": 6,
+          "template": "hazard_hunt"
+        },
+        "id": "hazcom_right_to_know.labelcheck",
+        "minDurationMs": 19200,
+        "parTimeMs": 120000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "tag:degreaser-jug:wrong-word",
+          "t": 1500
+        },
+        {
+          "step": "tag:ipa-gallon:missing-hazard",
+          "t": 3000
+        },
+        {
+          "step": "tag:plain-bottle:no-label",
+          "t": 4500
+        },
+        {
+          "step": "tag:naoh-torn:unreadable",
+          "t": 6000
+        },
+        {
+          "step": "tag:spirits-can:not-a-label",
+          "t": 7500
+        }
+      ],
+      "name": "hazcom_right_to_know.labelcheck seed 1",
+      "outcome": {
+        "arcadePoints": 1000,
+        "critical": null,
+        "faultId": null,
+        "hats": 0,
+        "items": [
+          {
+            "chose": "wrong-word",
+            "critical": false,
+            "id": "degreaser-jug",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "degreaser-bottle",
+            "verdict": "correct"
+          },
+          {
+            "chose": "missing-hazard",
+            "critical": false,
+            "id": "ipa-gallon",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "ipa-bottle",
+            "verdict": "correct"
+          },
+          {
+            "chose": "no-label",
+            "critical": true,
+            "id": "plain-bottle",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "naoh-ok",
+            "verdict": "correct"
+          },
+          {
+            "chose": "unreadable",
+            "critical": false,
+            "id": "naoh-torn",
+            "verdict": "correct"
+          },
+          {
+            "chose": "not-a-label",
+            "critical": true,
+            "id": "spirits-can",
+            "verdict": "correct"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 0,
+        "passed": false,
+        "score": 100,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": null,
+        "inherited": null,
+        "order": [],
+        "template": "hazard_hunt",
+        "waves": []
+      },
+      "seed": "1"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "reasons": [
+            "wrong-word",
+            "missing-hazard",
+            "no-label",
+            "not-a-label",
+            "unreadable",
+            "no-nfpa",
+            "no-expiry"
+          ],
+          "spots": [
+            {
+              "id": "degreaser-jug",
+              "reason": "wrong-word"
+            },
+            {
+              "id": "degreaser-bottle"
+            },
+            {
+              "id": "ipa-gallon",
+              "reason": "missing-hazard"
+            },
+            {
+              "id": "ipa-bottle"
+            },
+            {
+              "critical": true,
+              "id": "plain-bottle",
+              "reason": "no-label"
+            },
+            {
+              "id": "naoh-ok"
+            },
+            {
+              "id": "naoh-torn",
+              "reason": "unreadable"
+            },
+            {
+              "critical": true,
+              "id": "spirits-can",
+              "reason": "not-a-label"
+            }
+          ],
+          "tags": 6,
+          "template": "hazard_hunt"
+        },
+        "id": "hazcom_right_to_know.labelcheck",
+        "minDurationMs": 19200,
+        "parTimeMs": 120000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "tag:degreaser-jug:missing-hazard",
+          "t": 700
+        },
+        {
+          "step": "tag:plain-bottle:no-label",
+          "t": 1400
+        },
+        {
+          "step": "tag:naoh-torn:wrong-word",
+          "t": 2100
+        },
+        {
+          "step": "tag:spirits-can:not-a-label",
+          "t": 2800
+        },
+        {
+          "step": "tag:degreaser-bottle:wrong-word",
+          "t": 3500
+        }
+      ],
+      "name": "hazcom_right_to_know.labelcheck seed 1 messy",
+      "outcome": {
+        "arcadePoints": 500,
+        "critical": null,
+        "faultId": null,
+        "hats": 0,
+        "items": [
+          {
+            "chose": "missing-hazard",
+            "critical": false,
+            "id": "degreaser-jug",
+            "verdict": "partial"
+          },
+          {
+            "chose": "wrong-word",
+            "critical": false,
+            "id": "degreaser-bottle",
+            "verdict": "wrong"
+          },
+          {
+            "critical": false,
+            "id": "ipa-gallon",
+            "verdict": "missed"
+          },
+          {
+            "critical": false,
+            "id": "ipa-bottle",
+            "verdict": "correct"
+          },
+          {
+            "chose": "no-label",
+            "critical": true,
+            "id": "plain-bottle",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "naoh-ok",
+            "verdict": "correct"
+          },
+          {
+            "chose": "wrong-word",
+            "critical": false,
+            "id": "naoh-torn",
+            "verdict": "partial"
+          },
+          {
+            "chose": "not-a-label",
+            "critical": true,
+            "id": "spirits-can",
+            "verdict": "correct"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 1,
+        "passed": false,
+        "score": 50,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": null,
+        "inherited": null,
+        "order": [],
+        "template": "hazard_hunt",
+        "waves": []
+      },
+      "seed": "1"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "reasons": [
+            "wrong-word",
+            "missing-hazard",
+            "no-label",
+            "not-a-label",
+            "unreadable",
+            "no-nfpa",
+            "no-expiry"
+          ],
+          "spots": [
+            {
+              "id": "degreaser-jug",
+              "reason": "wrong-word"
+            },
+            {
+              "id": "degreaser-bottle"
+            },
+            {
+              "id": "ipa-gallon",
+              "reason": "missing-hazard"
+            },
+            {
+              "id": "ipa-bottle"
+            },
+            {
+              "critical": true,
+              "id": "plain-bottle",
+              "reason": "no-label"
+            },
+            {
+              "id": "naoh-ok"
+            },
+            {
+              "id": "naoh-torn",
+              "reason": "unreadable"
+            },
+            {
+              "critical": true,
+              "id": "spirits-can",
+              "reason": "not-a-label"
+            }
+          ],
+          "tags": 6,
+          "template": "hazard_hunt"
+        },
+        "id": "hazcom_right_to_know.labelcheck",
+        "minDurationMs": 19200,
+        "parTimeMs": 120000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "tag:degreaser-jug:wrong-word",
+          "t": 1500
+        },
+        {
+          "step": "tag:ipa-gallon:missing-hazard",
+          "t": 3000
+        },
+        {
+          "step": "tag:plain-bottle:no-label",
+          "t": 4500
+        },
+        {
+          "step": "tag:naoh-torn:unreadable",
+          "t": 6000
+        },
+        {
+          "step": "tag:spirits-can:not-a-label",
+          "t": 7500
+        }
+      ],
+      "name": "hazcom_right_to_know.labelcheck seed 42",
+      "outcome": {
+        "arcadePoints": 1000,
+        "critical": null,
+        "faultId": null,
+        "hats": 0,
+        "items": [
+          {
+            "chose": "wrong-word",
+            "critical": false,
+            "id": "degreaser-jug",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "degreaser-bottle",
+            "verdict": "correct"
+          },
+          {
+            "chose": "missing-hazard",
+            "critical": false,
+            "id": "ipa-gallon",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "ipa-bottle",
+            "verdict": "correct"
+          },
+          {
+            "chose": "no-label",
+            "critical": true,
+            "id": "plain-bottle",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "naoh-ok",
+            "verdict": "correct"
+          },
+          {
+            "chose": "unreadable",
+            "critical": false,
+            "id": "naoh-torn",
+            "verdict": "correct"
+          },
+          {
+            "chose": "not-a-label",
+            "critical": true,
+            "id": "spirits-can",
+            "verdict": "correct"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 0,
+        "passed": false,
+        "score": 100,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": null,
+        "inherited": null,
+        "order": [],
+        "template": "hazard_hunt",
+        "waves": []
+      },
+      "seed": "42"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "reasons": [
+            "wrong-word",
+            "missing-hazard",
+            "no-label",
+            "not-a-label",
+            "unreadable",
+            "no-nfpa",
+            "no-expiry"
+          ],
+          "spots": [
+            {
+              "id": "degreaser-jug",
+              "reason": "wrong-word"
+            },
+            {
+              "id": "degreaser-bottle"
+            },
+            {
+              "id": "ipa-gallon",
+              "reason": "missing-hazard"
+            },
+            {
+              "id": "ipa-bottle"
+            },
+            {
+              "critical": true,
+              "id": "plain-bottle",
+              "reason": "no-label"
+            },
+            {
+              "id": "naoh-ok"
+            },
+            {
+              "id": "naoh-torn",
+              "reason": "unreadable"
+            },
+            {
+              "critical": true,
+              "id": "spirits-can",
+              "reason": "not-a-label"
+            }
+          ],
+          "tags": 6,
+          "template": "hazard_hunt"
+        },
+        "id": "hazcom_right_to_know.labelcheck",
+        "minDurationMs": 19200,
+        "parTimeMs": 120000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "tag:degreaser-jug:missing-hazard",
+          "t": 700
+        },
+        {
+          "step": "tag:plain-bottle:no-label",
+          "t": 1400
+        },
+        {
+          "step": "tag:naoh-torn:wrong-word",
+          "t": 2100
+        },
+        {
+          "step": "tag:spirits-can:not-a-label",
+          "t": 2800
+        },
+        {
+          "step": "tag:degreaser-bottle:wrong-word",
+          "t": 3500
+        }
+      ],
+      "name": "hazcom_right_to_know.labelcheck seed 42 messy",
+      "outcome": {
+        "arcadePoints": 500,
+        "critical": null,
+        "faultId": null,
+        "hats": 0,
+        "items": [
+          {
+            "chose": "missing-hazard",
+            "critical": false,
+            "id": "degreaser-jug",
+            "verdict": "partial"
+          },
+          {
+            "chose": "wrong-word",
+            "critical": false,
+            "id": "degreaser-bottle",
+            "verdict": "wrong"
+          },
+          {
+            "critical": false,
+            "id": "ipa-gallon",
+            "verdict": "missed"
+          },
+          {
+            "critical": false,
+            "id": "ipa-bottle",
+            "verdict": "correct"
+          },
+          {
+            "chose": "no-label",
+            "critical": true,
+            "id": "plain-bottle",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "naoh-ok",
+            "verdict": "correct"
+          },
+          {
+            "chose": "wrong-word",
+            "critical": false,
+            "id": "naoh-torn",
+            "verdict": "partial"
+          },
+          {
+            "chose": "not-a-label",
+            "critical": true,
+            "id": "spirits-can",
+            "verdict": "correct"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 1,
+        "passed": false,
+        "score": 50,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": null,
+        "inherited": null,
+        "order": [],
+        "template": "hazard_hunt",
+        "waves": []
+      },
+      "seed": "42"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "reasons": [
+            "wrong-word",
+            "missing-hazard",
+            "no-label",
+            "not-a-label",
+            "unreadable",
+            "no-nfpa",
+            "no-expiry"
+          ],
+          "spots": [
+            {
+              "id": "degreaser-jug",
+              "reason": "wrong-word"
+            },
+            {
+              "id": "degreaser-bottle"
+            },
+            {
+              "id": "ipa-gallon",
+              "reason": "missing-hazard"
+            },
+            {
+              "id": "ipa-bottle"
+            },
+            {
+              "critical": true,
+              "id": "plain-bottle",
+              "reason": "no-label"
+            },
+            {
+              "id": "naoh-ok"
+            },
+            {
+              "id": "naoh-torn",
+              "reason": "unreadable"
+            },
+            {
+              "critical": true,
+              "id": "spirits-can",
+              "reason": "not-a-label"
+            }
+          ],
+          "tags": 6,
+          "template": "hazard_hunt"
+        },
+        "id": "hazcom_right_to_know.labelcheck",
+        "minDurationMs": 19200,
+        "parTimeMs": 120000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "tag:degreaser-jug:wrong-word",
+          "t": 1500
+        },
+        {
+          "step": "tag:ipa-gallon:missing-hazard",
+          "t": 3000
+        },
+        {
+          "step": "tag:plain-bottle:no-label",
+          "t": 4500
+        },
+        {
+          "step": "tag:naoh-torn:unreadable",
+          "t": 6000
+        },
+        {
+          "step": "tag:spirits-can:not-a-label",
+          "t": 7500
+        }
+      ],
+      "name": "hazcom_right_to_know.labelcheck seed 7777",
+      "outcome": {
+        "arcadePoints": 1000,
+        "critical": null,
+        "faultId": null,
+        "hats": 0,
+        "items": [
+          {
+            "chose": "wrong-word",
+            "critical": false,
+            "id": "degreaser-jug",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "degreaser-bottle",
+            "verdict": "correct"
+          },
+          {
+            "chose": "missing-hazard",
+            "critical": false,
+            "id": "ipa-gallon",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "ipa-bottle",
+            "verdict": "correct"
+          },
+          {
+            "chose": "no-label",
+            "critical": true,
+            "id": "plain-bottle",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "naoh-ok",
+            "verdict": "correct"
+          },
+          {
+            "chose": "unreadable",
+            "critical": false,
+            "id": "naoh-torn",
+            "verdict": "correct"
+          },
+          {
+            "chose": "not-a-label",
+            "critical": true,
+            "id": "spirits-can",
+            "verdict": "correct"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 0,
+        "passed": false,
+        "score": 100,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": null,
+        "inherited": null,
+        "order": [],
+        "template": "hazard_hunt",
+        "waves": []
+      },
+      "seed": "7777"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "reasons": [
+            "wrong-word",
+            "missing-hazard",
+            "no-label",
+            "not-a-label",
+            "unreadable",
+            "no-nfpa",
+            "no-expiry"
+          ],
+          "spots": [
+            {
+              "id": "degreaser-jug",
+              "reason": "wrong-word"
+            },
+            {
+              "id": "degreaser-bottle"
+            },
+            {
+              "id": "ipa-gallon",
+              "reason": "missing-hazard"
+            },
+            {
+              "id": "ipa-bottle"
+            },
+            {
+              "critical": true,
+              "id": "plain-bottle",
+              "reason": "no-label"
+            },
+            {
+              "id": "naoh-ok"
+            },
+            {
+              "id": "naoh-torn",
+              "reason": "unreadable"
+            },
+            {
+              "critical": true,
+              "id": "spirits-can",
+              "reason": "not-a-label"
+            }
+          ],
+          "tags": 6,
+          "template": "hazard_hunt"
+        },
+        "id": "hazcom_right_to_know.labelcheck",
+        "minDurationMs": 19200,
+        "parTimeMs": 120000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "tag:degreaser-jug:missing-hazard",
+          "t": 700
+        },
+        {
+          "step": "tag:plain-bottle:no-label",
+          "t": 1400
+        },
+        {
+          "step": "tag:naoh-torn:wrong-word",
+          "t": 2100
+        },
+        {
+          "step": "tag:spirits-can:not-a-label",
+          "t": 2800
+        },
+        {
+          "step": "tag:degreaser-bottle:wrong-word",
+          "t": 3500
+        }
+      ],
+      "name": "hazcom_right_to_know.labelcheck seed 7777 messy",
+      "outcome": {
+        "arcadePoints": 500,
+        "critical": null,
+        "faultId": null,
+        "hats": 0,
+        "items": [
+          {
+            "chose": "missing-hazard",
+            "critical": false,
+            "id": "degreaser-jug",
+            "verdict": "partial"
+          },
+          {
+            "chose": "wrong-word",
+            "critical": false,
+            "id": "degreaser-bottle",
+            "verdict": "wrong"
+          },
+          {
+            "critical": false,
+            "id": "ipa-gallon",
+            "verdict": "missed"
+          },
+          {
+            "critical": false,
+            "id": "ipa-bottle",
+            "verdict": "correct"
+          },
+          {
+            "chose": "no-label",
+            "critical": true,
+            "id": "plain-bottle",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "naoh-ok",
+            "verdict": "correct"
+          },
+          {
+            "chose": "wrong-word",
+            "critical": false,
+            "id": "naoh-torn",
+            "verdict": "partial"
+          },
+          {
+            "chose": "not-a-label",
+            "critical": true,
+            "id": "spirits-can",
+            "verdict": "correct"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 1,
+        "passed": false,
+        "score": 50,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": null,
+        "inherited": null,
+        "order": [],
+        "template": "hazard_hunt",
+        "waves": []
+      },
+      "seed": "7777"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "beats": [
+            {
+              "choices": [
+                "look",
+                "out",
+                "fan"
+              ],
+              "correct": "out",
+              "critical": true,
+              "id": "s1",
+              "stopWindow": [
+                2500,
+                12000
+              ]
+            },
+            {
+              "choices": [
+                "wave",
+                "block",
+                "cardboard"
+              ],
+              "correct": "block",
+              "id": "s2",
+              "stopWindow": [
+                3000,
+                9000
+              ]
+            },
+            {
+              "choices": [
+                "sweep",
+                "drain",
+                "hose"
+              ],
+              "correct": "drain",
+              "id": "s3",
+              "stopWindow": [
+                3000,
+                9000
+              ]
+            },
+            {
+              "choices": [
+                "let",
+                "trained",
+                "cotton"
+              ],
+              "correct": "trained",
+              "id": "s4",
+              "stopWindow": [
+                2500,
+                9000
+              ]
+            },
+            {
+              "choices": [
+                "pour",
+                "stop",
+                "dilute"
+              ],
+              "correct": "stop",
+              "critical": true,
+              "id": "s5",
+              "stopWindow": [
+                2000,
+                8000
+              ]
+            },
+            {
+              "choices": [
+                "leave",
+                "label",
+                "trash"
+              ],
+              "correct": "label",
+              "id": "s6",
+              "stopWindow": [
+                1500,
+                10000
+              ]
+            }
+          ],
+          "template": "shift_call"
+        },
+        "id": "hazcom_right_to_know.spillbay",
+        "minDurationMs": 36000,
+        "parTimeMs": 180000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "start:s1",
+          "t": 1500
+        },
+        {
+          "step": "stop:s1",
+          "t": 3000
+        },
+        {
+          "step": "answer:s1:out:1",
+          "t": 4500
+        },
+        {
+          "step": "start:s2",
+          "t": 6000
+        },
+        {
+          "step": "answer:s2:block:2",
+          "t": 7500
+        },
+        {
+          "step": "start:s4",
+          "t": 9000
+        },
+        {
+          "step": "answer:s4:trained:3",
+          "t": 10500
+        },
+        {
+          "step": "start:s3",
+          "t": 12000
+        },
+        {
+          "step": "answer:s3:drain:1",
+          "t": 13500
+        },
+        {
+          "step": "start:s5",
+          "t": 15000
+        },
+        {
+          "step": "answer:s5:stop:2",
+          "t": 16500
+        },
+        {
+          "step": "start:s6",
+          "t": 18000
+        },
+        {
+          "step": "answer:s6:label:3",
+          "t": 19500
+        }
+      ],
+      "name": "hazcom_right_to_know.spillbay seed 1",
+      "outcome": {
+        "arcadePoints": 1060,
+        "critical": null,
+        "faultId": null,
+        "hats": 12,
+        "items": [
+          {
+            "chose": "out",
+            "critical": true,
+            "id": "s1",
+            "verdict": "correct"
+          },
+          {
+            "chose": "block",
+            "critical": false,
+            "id": "s2",
+            "verdict": "correct"
+          },
+          {
+            "chose": "drain",
+            "critical": false,
+            "id": "s3",
+            "verdict": "correct"
+          },
+          {
+            "chose": "trained",
+            "critical": false,
+            "id": "s4",
+            "verdict": "correct"
+          },
+          {
+            "chose": "stop",
+            "critical": true,
+            "id": "s5",
+            "verdict": "correct"
+          },
+          {
+            "chose": "label",
+            "critical": false,
+            "id": "s6",
+            "verdict": "correct"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 0,
+        "passed": false,
+        "score": 100,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": null,
+        "inherited": null,
+        "order": [
+          "s1",
+          "s2",
+          "s4",
+          "s3",
+          "s5",
+          "s6"
+        ],
+        "template": "shift_call",
+        "waves": []
+      },
+      "seed": "1"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "beats": [
+            {
+              "choices": [
+                "look",
+                "out",
+                "fan"
+              ],
+              "correct": "out",
+              "critical": true,
+              "id": "s1",
+              "stopWindow": [
+                2500,
+                12000
+              ]
+            },
+            {
+              "choices": [
+                "wave",
+                "block",
+                "cardboard"
+              ],
+              "correct": "block",
+              "id": "s2",
+              "stopWindow": [
+                3000,
+                9000
+              ]
+            },
+            {
+              "choices": [
+                "sweep",
+                "drain",
+                "hose"
+              ],
+              "correct": "drain",
+              "id": "s3",
+              "stopWindow": [
+                3000,
+                9000
+              ]
+            },
+            {
+              "choices": [
+                "let",
+                "trained",
+                "cotton"
+              ],
+              "correct": "trained",
+              "id": "s4",
+              "stopWindow": [
+                2500,
+                9000
+              ]
+            },
+            {
+              "choices": [
+                "pour",
+                "stop",
+                "dilute"
+              ],
+              "correct": "stop",
+              "critical": true,
+              "id": "s5",
+              "stopWindow": [
+                2000,
+                8000
+              ]
+            },
+            {
+              "choices": [
+                "leave",
+                "label",
+                "trash"
+              ],
+              "correct": "label",
+              "id": "s6",
+              "stopWindow": [
+                1500,
+                10000
+              ]
+            }
+          ],
+          "template": "shift_call"
+        },
+        "id": "hazcom_right_to_know.spillbay",
+        "minDurationMs": 36000,
+        "parTimeMs": 180000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "start:s1",
+          "t": 700
+        },
+        {
+          "step": "stop:s1",
+          "t": 1400
+        },
+        {
+          "step": "answer:s1:out:1",
+          "t": 2100
+        },
+        {
+          "step": "start:s2",
+          "t": 2800
+        },
+        {
+          "step": "stop:s2",
+          "t": 3500
+        },
+        {
+          "step": "answer:s2:wave:2",
+          "t": 4200
+        },
+        {
+          "step": "start:s4",
+          "t": 4900
+        },
+        {
+          "step": "stop:s4",
+          "t": 5600
+        },
+        {
+          "step": "answer:s4:trained:3",
+          "t": 6300
+        },
+        {
+          "step": "start:s3",
+          "t": 7000
+        },
+        {
+          "step": "stop:s3",
+          "t": 7700
+        },
+        {
+          "step": "answer:s3:sweep:1",
+          "t": 8400
+        },
+        {
+          "step": "start:s5",
+          "t": 9100
+        },
+        {
+          "step": "stop:s5",
+          "t": 9800
+        },
+        {
+          "step": "answer:s5:stop:2",
+          "t": 10500
+        },
+        {
+          "step": "start:s6",
+          "t": 11200
+        },
+        {
+          "step": "stop:s6",
+          "t": 11900
+        },
+        {
+          "step": "answer:s6:leave:3",
+          "t": 12600
+        }
+      ],
+      "name": "hazcom_right_to_know.spillbay seed 1 messy",
+      "outcome": {
+        "arcadePoints": 500,
+        "critical": null,
+        "faultId": null,
+        "hats": 0,
+        "items": [
+          {
+            "chose": "out",
+            "critical": true,
+            "id": "s1",
+            "verdict": "correct"
+          },
+          {
+            "chose": "wave",
+            "critical": false,
+            "id": "s2",
+            "verdict": "wrong"
+          },
+          {
+            "chose": "sweep",
+            "critical": false,
+            "id": "s3",
+            "verdict": "wrong"
+          },
+          {
+            "chose": "trained",
+            "critical": false,
+            "id": "s4",
+            "verdict": "correct"
+          },
+          {
+            "chose": "stop",
+            "critical": true,
+            "id": "s5",
+            "verdict": "correct"
+          },
+          {
+            "chose": "leave",
+            "critical": false,
+            "id": "s6",
+            "verdict": "wrong"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 3,
+        "passed": false,
+        "score": 50,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": null,
+        "inherited": null,
+        "order": [
+          "s1",
+          "s2",
+          "s4",
+          "s3",
+          "s5",
+          "s6"
+        ],
+        "template": "shift_call",
+        "waves": []
+      },
+      "seed": "1"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "beats": [
+            {
+              "choices": [
+                "look",
+                "out",
+                "fan"
+              ],
+              "correct": "out",
+              "critical": true,
+              "id": "s1",
+              "stopWindow": [
+                2500,
+                12000
+              ]
+            },
+            {
+              "choices": [
+                "wave",
+                "block",
+                "cardboard"
+              ],
+              "correct": "block",
+              "id": "s2",
+              "stopWindow": [
+                3000,
+                9000
+              ]
+            },
+            {
+              "choices": [
+                "sweep",
+                "drain",
+                "hose"
+              ],
+              "correct": "drain",
+              "id": "s3",
+              "stopWindow": [
+                3000,
+                9000
+              ]
+            },
+            {
+              "choices": [
+                "let",
+                "trained",
+                "cotton"
+              ],
+              "correct": "trained",
+              "id": "s4",
+              "stopWindow": [
+                2500,
+                9000
+              ]
+            },
+            {
+              "choices": [
+                "pour",
+                "stop",
+                "dilute"
+              ],
+              "correct": "stop",
+              "critical": true,
+              "id": "s5",
+              "stopWindow": [
+                2000,
+                8000
+              ]
+            },
+            {
+              "choices": [
+                "leave",
+                "label",
+                "trash"
+              ],
+              "correct": "label",
+              "id": "s6",
+              "stopWindow": [
+                1500,
+                10000
+              ]
+            }
+          ],
+          "template": "shift_call"
+        },
+        "id": "hazcom_right_to_know.spillbay",
+        "minDurationMs": 36000,
+        "parTimeMs": 180000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "start:s5",
+          "t": 1500
+        },
+        {
+          "step": "stop:s5",
+          "t": 3000
+        },
+        {
+          "step": "answer:s5:stop:1",
+          "t": 4500
+        },
+        {
+          "step": "start:s4",
+          "t": 6000
+        },
+        {
+          "step": "answer:s4:trained:2",
+          "t": 7500
+        },
+        {
+          "step": "start:s1",
+          "t": 9000
+        },
+        {
+          "step": "answer:s1:out:3",
+          "t": 10500
+        },
+        {
+          "step": "start:s3",
+          "t": 12000
+        },
+        {
+          "step": "answer:s3:drain:1",
+          "t": 13500
+        },
+        {
+          "step": "start:s6",
+          "t": 15000
+        },
+        {
+          "step": "answer:s6:label:2",
+          "t": 16500
+        },
+        {
+          "step": "start:s2",
+          "t": 18000
+        },
+        {
+          "step": "answer:s2:block:3",
+          "t": 19500
+        }
+      ],
+      "name": "hazcom_right_to_know.spillbay seed 42",
+      "outcome": {
+        "arcadePoints": 1060,
+        "critical": null,
+        "faultId": null,
+        "hats": 12,
+        "items": [
+          {
+            "chose": "out",
+            "critical": true,
+            "id": "s1",
+            "verdict": "correct"
+          },
+          {
+            "chose": "block",
+            "critical": false,
+            "id": "s2",
+            "verdict": "correct"
+          },
+          {
+            "chose": "drain",
+            "critical": false,
+            "id": "s3",
+            "verdict": "correct"
+          },
+          {
+            "chose": "trained",
+            "critical": false,
+            "id": "s4",
+            "verdict": "correct"
+          },
+          {
+            "chose": "stop",
+            "critical": true,
+            "id": "s5",
+            "verdict": "correct"
+          },
+          {
+            "chose": "label",
+            "critical": false,
+            "id": "s6",
+            "verdict": "correct"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 0,
+        "passed": false,
+        "score": 100,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": null,
+        "inherited": null,
+        "order": [
+          "s5",
+          "s4",
+          "s1",
+          "s3",
+          "s6",
+          "s2"
+        ],
+        "template": "shift_call",
+        "waves": []
+      },
+      "seed": "42"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "beats": [
+            {
+              "choices": [
+                "look",
+                "out",
+                "fan"
+              ],
+              "correct": "out",
+              "critical": true,
+              "id": "s1",
+              "stopWindow": [
+                2500,
+                12000
+              ]
+            },
+            {
+              "choices": [
+                "wave",
+                "block",
+                "cardboard"
+              ],
+              "correct": "block",
+              "id": "s2",
+              "stopWindow": [
+                3000,
+                9000
+              ]
+            },
+            {
+              "choices": [
+                "sweep",
+                "drain",
+                "hose"
+              ],
+              "correct": "drain",
+              "id": "s3",
+              "stopWindow": [
+                3000,
+                9000
+              ]
+            },
+            {
+              "choices": [
+                "let",
+                "trained",
+                "cotton"
+              ],
+              "correct": "trained",
+              "id": "s4",
+              "stopWindow": [
+                2500,
+                9000
+              ]
+            },
+            {
+              "choices": [
+                "pour",
+                "stop",
+                "dilute"
+              ],
+              "correct": "stop",
+              "critical": true,
+              "id": "s5",
+              "stopWindow": [
+                2000,
+                8000
+              ]
+            },
+            {
+              "choices": [
+                "leave",
+                "label",
+                "trash"
+              ],
+              "correct": "label",
+              "id": "s6",
+              "stopWindow": [
+                1500,
+                10000
+              ]
+            }
+          ],
+          "template": "shift_call"
+        },
+        "id": "hazcom_right_to_know.spillbay",
+        "minDurationMs": 36000,
+        "parTimeMs": 180000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "start:s5",
+          "t": 700
+        },
+        {
+          "step": "stop:s5",
+          "t": 1400
+        },
+        {
+          "step": "answer:s5:stop:1",
+          "t": 2100
+        },
+        {
+          "step": "start:s4",
+          "t": 2800
+        },
+        {
+          "step": "stop:s4",
+          "t": 3500
+        },
+        {
+          "step": "answer:s4:let:2",
+          "t": 4200
+        },
+        {
+          "step": "start:s1",
+          "t": 4900
+        },
+        {
+          "step": "stop:s1",
+          "t": 5600
+        },
+        {
+          "step": "answer:s1:out:3",
+          "t": 6300
+        },
+        {
+          "step": "start:s3",
+          "t": 7000
+        },
+        {
+          "step": "stop:s3",
+          "t": 7700
+        },
+        {
+          "step": "answer:s3:sweep:1",
+          "t": 8400
+        },
+        {
+          "step": "start:s6",
+          "t": 9100
+        },
+        {
+          "step": "stop:s6",
+          "t": 9800
+        },
+        {
+          "step": "answer:s6:label:2",
+          "t": 10500
+        },
+        {
+          "step": "start:s2",
+          "t": 11200
+        },
+        {
+          "step": "stop:s2",
+          "t": 11900
+        },
+        {
+          "step": "answer:s2:wave:3",
+          "t": 12600
+        }
+      ],
+      "name": "hazcom_right_to_know.spillbay seed 42 messy",
+      "outcome": {
+        "arcadePoints": 500,
+        "critical": null,
+        "faultId": null,
+        "hats": 0,
+        "items": [
+          {
+            "chose": "out",
+            "critical": true,
+            "id": "s1",
+            "verdict": "correct"
+          },
+          {
+            "chose": "wave",
+            "critical": false,
+            "id": "s2",
+            "verdict": "wrong"
+          },
+          {
+            "chose": "sweep",
+            "critical": false,
+            "id": "s3",
+            "verdict": "wrong"
+          },
+          {
+            "chose": "let",
+            "critical": false,
+            "id": "s4",
+            "verdict": "wrong"
+          },
+          {
+            "chose": "stop",
+            "critical": true,
+            "id": "s5",
+            "verdict": "correct"
+          },
+          {
+            "chose": "label",
+            "critical": false,
+            "id": "s6",
+            "verdict": "correct"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 3,
+        "passed": false,
+        "score": 50,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": null,
+        "inherited": null,
+        "order": [
+          "s5",
+          "s4",
+          "s1",
+          "s3",
+          "s6",
+          "s2"
+        ],
+        "template": "shift_call",
+        "waves": []
+      },
+      "seed": "42"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "beats": [
+            {
+              "choices": [
+                "look",
+                "out",
+                "fan"
+              ],
+              "correct": "out",
+              "critical": true,
+              "id": "s1",
+              "stopWindow": [
+                2500,
+                12000
+              ]
+            },
+            {
+              "choices": [
+                "wave",
+                "block",
+                "cardboard"
+              ],
+              "correct": "block",
+              "id": "s2",
+              "stopWindow": [
+                3000,
+                9000
+              ]
+            },
+            {
+              "choices": [
+                "sweep",
+                "drain",
+                "hose"
+              ],
+              "correct": "drain",
+              "id": "s3",
+              "stopWindow": [
+                3000,
+                9000
+              ]
+            },
+            {
+              "choices": [
+                "let",
+                "trained",
+                "cotton"
+              ],
+              "correct": "trained",
+              "id": "s4",
+              "stopWindow": [
+                2500,
+                9000
+              ]
+            },
+            {
+              "choices": [
+                "pour",
+                "stop",
+                "dilute"
+              ],
+              "correct": "stop",
+              "critical": true,
+              "id": "s5",
+              "stopWindow": [
+                2000,
+                8000
+              ]
+            },
+            {
+              "choices": [
+                "leave",
+                "label",
+                "trash"
+              ],
+              "correct": "label",
+              "id": "s6",
+              "stopWindow": [
+                1500,
+                10000
+              ]
+            }
+          ],
+          "template": "shift_call"
+        },
+        "id": "hazcom_right_to_know.spillbay",
+        "minDurationMs": 36000,
+        "parTimeMs": 180000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "start:s4",
+          "t": 1500
+        },
+        {
+          "step": "stop:s4",
+          "t": 3000
+        },
+        {
+          "step": "answer:s4:trained:1",
+          "t": 4500
+        },
+        {
+          "step": "start:s1",
+          "t": 6000
+        },
+        {
+          "step": "answer:s1:out:2",
+          "t": 7500
+        },
+        {
+          "step": "start:s5",
+          "t": 9000
+        },
+        {
+          "step": "answer:s5:stop:3",
+          "t": 10500
+        },
+        {
+          "step": "start:s2",
+          "t": 12000
+        },
+        {
+          "step": "answer:s2:block:1",
+          "t": 13500
+        },
+        {
+          "step": "start:s6",
+          "t": 15000
+        },
+        {
+          "step": "answer:s6:label:2",
+          "t": 16500
+        },
+        {
+          "step": "start:s3",
+          "t": 18000
+        },
+        {
+          "step": "answer:s3:drain:3",
+          "t": 19500
+        }
+      ],
+      "name": "hazcom_right_to_know.spillbay seed 7777",
+      "outcome": {
+        "arcadePoints": 1060,
+        "critical": null,
+        "faultId": null,
+        "hats": 12,
+        "items": [
+          {
+            "chose": "out",
+            "critical": true,
+            "id": "s1",
+            "verdict": "correct"
+          },
+          {
+            "chose": "block",
+            "critical": false,
+            "id": "s2",
+            "verdict": "correct"
+          },
+          {
+            "chose": "drain",
+            "critical": false,
+            "id": "s3",
+            "verdict": "correct"
+          },
+          {
+            "chose": "trained",
+            "critical": false,
+            "id": "s4",
+            "verdict": "correct"
+          },
+          {
+            "chose": "stop",
+            "critical": true,
+            "id": "s5",
+            "verdict": "correct"
+          },
+          {
+            "chose": "label",
+            "critical": false,
+            "id": "s6",
+            "verdict": "correct"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 0,
+        "passed": false,
+        "score": 100,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": null,
+        "inherited": null,
+        "order": [
+          "s4",
+          "s1",
+          "s5",
+          "s2",
+          "s6",
+          "s3"
+        ],
+        "template": "shift_call",
+        "waves": []
+      },
+      "seed": "7777"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "beats": [
+            {
+              "choices": [
+                "look",
+                "out",
+                "fan"
+              ],
+              "correct": "out",
+              "critical": true,
+              "id": "s1",
+              "stopWindow": [
+                2500,
+                12000
+              ]
+            },
+            {
+              "choices": [
+                "wave",
+                "block",
+                "cardboard"
+              ],
+              "correct": "block",
+              "id": "s2",
+              "stopWindow": [
+                3000,
+                9000
+              ]
+            },
+            {
+              "choices": [
+                "sweep",
+                "drain",
+                "hose"
+              ],
+              "correct": "drain",
+              "id": "s3",
+              "stopWindow": [
+                3000,
+                9000
+              ]
+            },
+            {
+              "choices": [
+                "let",
+                "trained",
+                "cotton"
+              ],
+              "correct": "trained",
+              "id": "s4",
+              "stopWindow": [
+                2500,
+                9000
+              ]
+            },
+            {
+              "choices": [
+                "pour",
+                "stop",
+                "dilute"
+              ],
+              "correct": "stop",
+              "critical": true,
+              "id": "s5",
+              "stopWindow": [
+                2000,
+                8000
+              ]
+            },
+            {
+              "choices": [
+                "leave",
+                "label",
+                "trash"
+              ],
+              "correct": "label",
+              "id": "s6",
+              "stopWindow": [
+                1500,
+                10000
+              ]
+            }
+          ],
+          "template": "shift_call"
+        },
+        "id": "hazcom_right_to_know.spillbay",
+        "minDurationMs": 36000,
+        "parTimeMs": 180000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "start:s4",
+          "t": 700
+        },
+        {
+          "step": "stop:s4",
+          "t": 1400
+        },
+        {
+          "step": "answer:s4:trained:1",
+          "t": 2100
+        },
+        {
+          "step": "start:s1",
+          "t": 2800
+        },
+        {
+          "step": "stop:s1",
+          "t": 3500
+        },
+        {
+          "step": "answer:s1:look:2",
+          "t": 4200
+        },
+        {
+          "step": "start:s5",
+          "t": 4900
+        },
+        {
+          "step": "stop:s5",
+          "t": 5600
+        },
+        {
+          "step": "answer:s5:stop:3",
+          "t": 6300
+        },
+        {
+          "step": "start:s2",
+          "t": 7000
+        },
+        {
+          "step": "stop:s2",
+          "t": 7700
+        },
+        {
+          "step": "answer:s2:wave:1",
+          "t": 8400
+        },
+        {
+          "step": "start:s6",
+          "t": 9100
+        },
+        {
+          "step": "stop:s6",
+          "t": 9800
+        },
+        {
+          "step": "answer:s6:label:2",
+          "t": 10500
+        },
+        {
+          "step": "start:s3",
+          "t": 11200
+        },
+        {
+          "step": "stop:s3",
+          "t": 11900
+        },
+        {
+          "step": "answer:s3:sweep:3",
+          "t": 12600
+        }
+      ],
+      "name": "hazcom_right_to_know.spillbay seed 7777 messy",
+      "outcome": {
+        "arcadePoints": 500,
+        "critical": "s1",
+        "faultId": null,
+        "hats": 0,
+        "items": [
+          {
+            "chose": "look",
+            "critical": true,
+            "id": "s1",
+            "verdict": "wrong"
+          },
+          {
+            "chose": "wave",
+            "critical": false,
+            "id": "s2",
+            "verdict": "wrong"
+          },
+          {
+            "chose": "sweep",
+            "critical": false,
+            "id": "s3",
+            "verdict": "wrong"
+          },
+          {
+            "chose": "trained",
+            "critical": false,
+            "id": "s4",
+            "verdict": "correct"
+          },
+          {
+            "chose": "stop",
+            "critical": true,
+            "id": "s5",
+            "verdict": "correct"
+          },
+          {
+            "chose": "label",
+            "critical": false,
+            "id": "s6",
+            "verdict": "correct"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 3,
+        "passed": false,
+        "score": 50,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": null,
+        "inherited": null,
+        "order": [
+          "s4",
+          "s1",
+          "s5",
+          "s2",
+          "s6",
+          "s3"
+        ],
+        "template": "shift_call",
         "waves": []
       },
       "seed": "7777"
