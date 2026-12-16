@@ -410,6 +410,8 @@ class Command(BaseCommand):
             )
             quiz.questions = questions
             quiz.pass_threshold = course_data["quiz"]["passThreshold"]
+            # A question bank: each attempt asks `drawCount` of the questions.
+            quiz.draw_count = course_data["quiz"].get("drawCount")
             quiz.max_attempts = None
             quiz.save()
 
@@ -423,9 +425,13 @@ class Command(BaseCommand):
                         games[key] = None
                         continue
                     config["imageUrl"] = ref
-                # Picture cards (a sort board of photos): a card whose picture is missing
-                # keeps its label and loses the picture.
-                for face in config.get("cards", []):
+                # Picture cards (a sort board of photos, the faces of a match game, the
+                # beats of a story): one whose picture is missing keeps its words and
+                # loses the picture.
+                faces = list(config.get("cards", [])) + list(config.get("scenarios", []))
+                for pair in config.get("pairs", []):
+                    faces += [pair.get("question", {}), pair.get("answer", {})]
+                for face in faces:
                     image = face.get("imageUrl", "")
                     if image.startswith(PICTURE_REF):
                         ref = pictures.get(image.removeprefix(PICTURE_REF))
@@ -439,9 +445,7 @@ class Command(BaseCommand):
                 game, _ = Game.objects.get_or_create(tenant=tenant_obj, title=spec["title"])
                 game.config = config
                 game.asset_refs = [config["imageUrl"]] if config.get("imageUrl") else []
-                game.asset_refs += [
-                    c["imageUrl"] for c in config.get("cards", []) if c.get("imageUrl")
-                ]
+                game.asset_refs += [f["imageUrl"] for f in faces if f.get("imageUrl")]
                 game.save()
                 games[key] = game
 

@@ -13,8 +13,14 @@ from rest_framework.views import APIView
 
 from apps.accounts.models import Member
 from apps.accounts.permissions import TENANT_STAFF, HasTenantRole, IsActiveMember
-from apps.assessments.grading import MalformedQuiz, parse_questions, public_question
-from apps.assessments.models import CheckAnswer, Quiz
+from apps.assessments.grading import (
+    MalformedQuiz,
+    draw,
+    draw_seed,
+    parse_questions,
+    public_question,
+)
+from apps.assessments.models import CheckAnswer, Quiz, QuizAttempt
 from apps.audit.models import record
 from apps.games import activity
 from apps.games.models import Game
@@ -344,9 +350,19 @@ def lesson_detail(lesson: Lesson, enrollment: Enrollment | None) -> dict:
             else []
         )
         try:
-            questions = [public_question(q) for q in parse_questions(lesson.quiz.questions)]
+            bank = parse_questions(lesson.quiz.questions)
         except MalformedQuiz:
-            questions = []  # grading refuses it too; authors see the problem on save
+            bank = []  # grading refuses it too; authors see the problem on save
+        if lesson.quiz.draw_count and lesson.content_type == "quiz" and enrollment:
+            # A question bank: show this learner's next attempt's draw, the same one
+            # the attempt is graded on (apps.assessments.views.attempt_questions).
+            used = QuizAttempt.objects.filter(
+                enrollment=enrollment, quiz=lesson.quiz, cycle=enrollment.cycle
+            ).count()
+            bank = draw(
+                bank, lesson.quiz.draw_count, draw_seed(enrollment.pk, enrollment.cycle, used + 1)
+            )
+        questions = [public_question(q) for q in bank]
         quiz = {
             "id": str(lesson.quiz.pk),
             "title": lesson.quiz.title,
@@ -354,6 +370,7 @@ def lesson_detail(lesson: Lesson, enrollment: Enrollment | None) -> dict:
             "passThreshold": lesson.quiz.pass_threshold,
             "maxAttempts": lesson.quiz.max_attempts,
             "questions": questions,
+            "drawn": bool(lesson.quiz.draw_count and lesson.content_type == "quiz" and enrollment),
             "answered": {
                 a.question_id: {"firstCorrect": a.first_correct, "solved": a.solved_at is not None}
                 for a in answers

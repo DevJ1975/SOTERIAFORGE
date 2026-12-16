@@ -237,3 +237,52 @@ describe('AccessibleCardGameComponent — sound effects', () => {
     expect(play.mock.calls.map(([id]) => id)).toEqual(['correct', 'incorrect']);
   });
 });
+
+describe('AccessibleCardGameComponent — timed match (Pictogram Blitz)', () => {
+  afterEach(() => jest.useRealTimers());
+
+  it('runs out the clock, blocks picks, sends nothing, and Play again deals a new round', () => {
+    jest.useFakeTimers();
+    const { fixture, cmp, result } = render({ ...matchCfg, timeLimitSeconds: 3 } as CardGameConfig);
+    const el: HTMLElement = fixture.nativeElement;
+    expect(el.querySelector('.acg__clock')?.textContent).toContain('3s');
+
+    jest.advanceTimersByTime(3000);
+    fixture.detectChanges();
+    expect(el.querySelector('.acg__timeup')).not.toBeNull();
+
+    const cells = (cmp as unknown as { matchCells: () => Array<{ pairId: string }> }).matchCells();
+    const pick = (cmp as unknown as { pick: (c: unknown) => void }).pick.bind(cmp);
+    cells.forEach((c) => pick(c));
+    expect(result()).toBeUndefined();
+
+    (el.querySelector('.acg__timeup button') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(el.querySelector('.acg__timeup')).toBeNull();
+    expect(el.querySelector('.acg__clock')?.textContent).toContain('3s');
+  });
+
+  it('shows a picture face the host resolved', () => {
+    const fixture = TestBed.createComponent(AccessibleCardGameComponent);
+    fixture.componentRef.setInput('config', {
+      ...matchCfg,
+      pairs: [
+        {
+          id: 'p1',
+          question: {
+            id: 'q1',
+            label: 'Flame',
+            imageUrl: 'picture:ghs_flame',
+            imageFit: 'contain',
+          },
+          answer: { id: 'a1', label: 'Flammable' },
+        },
+        matchCfg.kind === 'match_pairs' ? matchCfg.pairs[1] : (undefined as never),
+      ],
+    } as CardGameConfig);
+    fixture.componentRef.setInput('images', { q1: 'https://files.example/flame.jpg' });
+    fixture.detectChanges();
+    const img = (fixture.nativeElement as HTMLElement).querySelector('img');
+    expect(img?.getAttribute('src')).toBe('https://files.example/flame.jpg');
+  });
+});

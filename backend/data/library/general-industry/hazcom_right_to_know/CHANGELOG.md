@@ -4,6 +4,21 @@ What changed in this course, newest first, written for trainers. The version is 
 `"version"` in course.json. It stays 0.x until the course's review is signed off.
 How to add an entry and pick major, minor or patch: docs/course-versioning.md.
 
+## [0.3.0] - 2026-12-16
+
+<!-- PR 134 (Phase 2 templates) -->
+
+### Added
+
+- Lesson 0: "Marco's Shift", a six-step branching story with photos. Learners make Marco's calls on a real shift.
+- Lesson 2: "Label Bench" replaces Label Builder. Learners build a shipping label from parts, and in Lesson 5 a label for a spray bottle.
+- Lesson 3: "Pictogram Blitz", a two-minute match of the real GHS pictograms to what they mean.
+- Lesson 4: "SDS Explorer". Learners find answers in a real 16-section safety data sheet (an industrial degreaser).
+
+### Changed
+
+- Final check: each attempt now draws 15 questions from a bank of 24, so a retake gets a fresh set. Four must-know questions fail the attempt if missed, whatever the score. Pass mark still 80%.
+
 ## [0.2.0] - 2026-12-15
 
 <!-- PR 131 (Phase 1 interactivity) -->
