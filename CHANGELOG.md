@@ -36,7 +36,7 @@ written after the fact from the git history.
   the Listen button, and a Hazard Communication spotlight, all with real screen recordings
   of the learner app. The /catalog page now lists the same courses, the header's
   "Manufacturing" link became "Courses", and the FAQ, sitemap and llms.txt name the new
-  courses. Scripts to re-record the clips are in apps/storefront/scripts/screen-loops. (#PR)
+  courses. Scripts to re-record the clips are in apps/storefront/scripts/screen-loops. (#158)
 - Hospitality Safety courses for hotels, casinos, restaurants and venues (draft for review):
   "Front to Back of House" for everyone, short Housekeeping and Laundry and Kitchen and
   Stewarding tracks, and a Nevada add-on, in a new "Hospitality Safety" learner folder with
