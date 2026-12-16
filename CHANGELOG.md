@@ -35,7 +35,7 @@ written after the fact from the git history.
   report is a support ticket that already knows the page, course with its content
   version, lesson, slide or question, game, latest sim run and device; the support desk
   is emailed at once with a "Go to the spot" link that opens the lesson on that slide.
-  How-to in `docs/report-a-problem.md` (#PRNUM)
+  How-to in `docs/report-a-problem.md` (#155)
 
 - Picture quizzes and read-aloud, for learners who read little or not at all. Any quiz
   question can show a photo, answers can be photos (a big tile grid), and a matching
