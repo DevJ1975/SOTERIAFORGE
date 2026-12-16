@@ -32,6 +32,10 @@ export function transitionClass(transition: Transition | undefined, forward: boo
  * position slider and the script as its caption. The clip starts by itself when the
  * learner moves to the slide (browsers allow that after a click or key press; on the
  * first slide the learner presses play). Captions are on by default; "CC" hides them.
+ *
+ * With `holdForNarration` (learners, not the author preview) a narrated slide also holds
+ * Next until Coach Ray has finished it: the learner can pause, replay and drag back, but
+ * not drag past what they have heard. A clip that fails to load never traps them.
  */
 @Component({
   selector: 'assurance-slide-deck-player',
@@ -65,7 +69,8 @@ export function transitionClass(transition: Transition | undefined, forward: boo
               [src]="src"
               (play)="playing.set(true)"
               (pause)="playing.set(false)"
-              (ended)="playing.set(false)"
+              (ended)="onEnded()"
+              (error)="markHeard()"
               (timeupdate)="onTime($event)"
               (loadedmetadata)="onTime($event)"
             ></audio>
@@ -153,8 +158,8 @@ export function transitionClass(transition: Transition | undefined, forward: boo
               type="button"
               class="deck__btn deck__btn--primary"
               (click)="go(1)"
-              [disabled]="waiting()"
-              [attr.aria-describedby]="waiting() ? 'deck-wait' : null"
+              [disabled]="blocked()"
+              [attr.aria-describedby]="blocked() ? 'deck-wait' : null"
             >
               Next →
             </button>
@@ -163,8 +168,8 @@ export function transitionClass(transition: Transition | undefined, forward: boo
               type="button"
               class="deck__btn deck__btn--primary"
               (click)="finished.emit()"
-              [disabled]="waiting()"
-              [attr.aria-describedby]="waiting() ? 'deck-wait' : null"
+              [disabled]="blocked()"
+              [attr.aria-describedby]="blocked() ? 'deck-wait' : null"
             >
               {{ finishLabel() }}
             </button>
@@ -172,6 +177,14 @@ export function transitionClass(transition: Transition | undefined, forward: boo
         </div>
         @if (waiting()) {
           <p id="deck-wait" class="deck__wait">Answer the question to carry on.</p>
+        } @else if (listening()) {
+          <p id="deck-wait" class="deck__wait">
+            {{
+              playing()
+                ? 'Listen to Coach Ray to the end to carry on.'
+                : 'Press play and listen to Coach Ray to carry on.'
+            }}
+          </p>
         }
       </div>
     } @else {
@@ -481,6 +494,8 @@ export class SlideDeckPlayerComponent {
   readonly answers = input<readonly SlideAnswer[]>([]);
   /** Grades answers (the server, for learners). None: the preview grades in the browser. */
   readonly grader = input<SlideGrader | null>(null);
+  /** Hold Next on a narrated slide until its clip has played to the end (learners). */
+  readonly holdForNarration = input(false);
   readonly finished = output<void>();
 
   private readonly given = signal<ReadonlyMap<string, SlideAnswer>>(new Map());
@@ -498,6 +513,19 @@ export class SlideDeckPlayerComponent {
     const answers = this.answerMap();
     return !!slide?.blocks.some((b) => b.type === 'question' && !answers.get(b.id)?.solved);
   });
+
+  /** Slides whose narration the learner has heard to the end in this visit. */
+  private readonly heard = signal<ReadonlySet<string>>(new Set());
+  /** The furthest point heard in the current clip; the slider can't go past it. */
+  private readonly reached = signal(0);
+  /** The current slide is narrated and the learner hasn't heard it all yet. Slides before
+   * the one the deck reopened on were finished on an earlier visit, so they don't hold. */
+  protected readonly listening = computed(() => {
+    const slide = this.current();
+    if (!this.holdForNarration() || !slide || !this.audioSrc()) return false;
+    return this.index() >= this.startAt() && !this.heard().has(slide.id);
+  });
+  protected readonly blocked = computed(() => this.waiting() || this.listening());
 
   protected readonly slides = computed(() => this.deck().slides.filter((s) => !s.hidden));
   private readonly position = signal<number | null>(null);
@@ -549,6 +577,7 @@ export class SlideDeckPlayerComponent {
       untracked(() => {
         this.time.set(0);
         this.duration.set(0);
+        this.reached.set(0);
         this.playing.set(false);
       });
       if (!el || !src || this.position() === null) return;
@@ -565,7 +594,7 @@ export class SlideDeckPlayerComponent {
   }
 
   go(by: -1 | 1): void {
-    if (by > 0 && this.waiting()) return;
+    if (by > 0 && this.blocked()) return;
     const next = this.index() + by;
     if (next < 0 || next >= this.slides().length) return;
     this.forward.set(by > 0);
@@ -579,16 +608,36 @@ export class SlideDeckPlayerComponent {
     else el.pause();
   }
 
+  protected onEnded(): void {
+    this.playing.set(false);
+    this.markHeard();
+  }
+
+  /** Counts the current slide's narration as heard (it ended, or it can't play). */
+  protected markHeard(): void {
+    const slide = this.current();
+    if (slide) this.heard.update((s) => new Set(s).add(slide.id));
+  }
+
   protected onTime(event: Event): void {
     const el = event.target as HTMLAudioElement;
-    this.time.set(el.currentTime || 0);
+    const now = el.currentTime || 0;
+    this.time.set(now);
+    // Normal playback creeps forward a fraction of a second per update; anything bigger
+    // is a jump, which doesn't count as heard.
+    if (now <= this.reached() + 1.5) this.reached.set(Math.max(this.reached(), now));
     if (Number.isFinite(el.duration)) this.duration.set(el.duration);
   }
 
   protected seek(event: Event): void {
     const el = this.audio()?.nativeElement;
-    const to = Number((event.target as HTMLInputElement).value);
+    let to = Number((event.target as HTMLInputElement).value);
     if (!el || !Number.isFinite(to)) return;
+    // Until the slide is heard, the learner can go back but not skip ahead.
+    if (this.listening()) {
+      to = Math.min(to, this.reached());
+      (event.target as HTMLInputElement).value = String(to);
+    }
     el.currentTime = to;
     this.time.set(to);
   }

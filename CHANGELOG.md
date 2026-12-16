@@ -29,6 +29,10 @@ written after the fact from the git history.
 
 ### Added
 
+- Coach Ray reads every Listen in the Hospitality Safety courses (game instructions, story
+  moments, the coaching after each choice, final check questions), and a story choice can
+  now carry its own recorded clip. Learners can't press Next on a narrated slide until
+  Coach Ray has finished it (they can pause and rewind, not skip ahead). (#PR)
 - Hospitality Safety courses for hotels, casinos, restaurants and venues (draft for review):
   "Front to Back of House" for everyone, short Housekeeping and Laundry and Kitchen and
   Stewarding tracks, and a Nevada add-on, in a new "Hospitality Safety" learner folder with

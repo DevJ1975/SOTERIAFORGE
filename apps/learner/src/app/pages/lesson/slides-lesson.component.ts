@@ -42,6 +42,7 @@ import { ImmersiveLessonComponent } from './immersive/immersive-lesson.component
         [deck]="d"
         [pictures]="pictures()"
         [narration]="narration()"
+        [holdForNarration]="true"
         [clips]="clips()"
         [questionLabel]="questionLabel"
         [answers]="answers()"
