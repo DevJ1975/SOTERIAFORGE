@@ -59,6 +59,7 @@ from apps.builder.models import Deck, DeckVersion, SlideClip, SlideNarration
 from apps.games import sim
 from apps.games.models import Game
 from apps.games.validation import card_game_errors
+from apps.learning import versioning
 from apps.learning.models import Course, Lesson, Module, PublishStatus
 from apps.library.packs import (
     ImportReport,
@@ -461,6 +462,21 @@ class Command(BaseCommand):
             course.summary = course_data.get("summary", "")
             course.cover_ref = card
             course.tags = course_data["tags"]
+            # Only when the course file says, so a reseed doesn't undo an admin's own
+            # setting: how long the certificate lasts (the training matrix reopens the
+            # course after), and other courses this one covers (finishing it completes them).
+            if "validForMonths" in course_data:
+                course.valid_for_months = course_data["validForMonths"]
+            if "alsoCompletes" in course_data:
+                course.also_completes = course_data["alsoCompletes"]
+            if "followUps" in course_data:
+                course.follow_ups = course_data["followUps"]
+            # The content's version and changelog (course.json "version" + CHANGELOG.md),
+            # so learners' completions record which version they took.
+            try:
+                versioning.stamp(course, root)
+            except versioning.VersionError as err:
+                raise CommandError(f"Version files in {root}: {err}") from err
             if publish:
                 course.status = PublishStatus.PUBLISHED
             course.save()
@@ -520,6 +536,11 @@ class Command(BaseCommand):
                     lesson.asset_ref = str(games[spec["game"]].pk) if kind == "game" else ""
                     lesson.quiz = quiz if kind == "quiz" else None
                     lesson.content_key = spec.get("key", lesson.content_key)
+                    # A "signoff" lesson (supervisor floor check) is its checklist: the
+                    # key points the supervisor ticks before signing it off.
+                    # Only when the spec has them, so a reseed keeps an admin's own points.
+                    if "keyPoints" in spec:
+                        lesson.key_points = spec["keyPoints"]
                     if kind == "slides":
                         slides = course_data["decks"][spec["deck"]]
                         lesson.transcript = "\n\n".join(
@@ -579,6 +600,7 @@ class Command(BaseCommand):
             f"'{course.title}' for {tenant}: {counts['lessons']} lessons, "
             f"{counts['slides']} slides, {len(pictures)} pictures, {len(clips)} narration "
             f"clips, {len(videos)} videos ({course.status})"
+            + (f", version {course.content_version}" if course.content_version else "")
         )
         if counts["arcade"]:
             self.stdout.write(

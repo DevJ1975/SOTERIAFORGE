@@ -4,7 +4,8 @@
 - `POST /api/tenants/<id>/invites`: invite someone with a role. The answer carries the
   invite link to copy and paste, and whether an email went out (it doesn't while no mail
   host is set up, so the link is the way in).
-- `POST /api/tenants/<id>/invites/<member>/link`: a fresh link (the old one stops working).
+- `POST /api/tenants/<id>/invites/<member>/link`: a fresh link (the old one stops working),
+  emailed to them too when the body says `{"sendEmail": true}` ("Resend email").
 - `DELETE /api/tenants/<id>/invites/<member>`: take back an invite, or end a demo
   tester's access.
 - `POST /api/tenants/<id>/demo-reset`: the "Reset demo" button (demo tenants only).
@@ -19,16 +20,15 @@ from django.conf import settings
 from django.db import transaction
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
-from drf_spectacular.utils import extend_schema
+from drf_spectacular.utils import extend_schema, extend_schema_field
 from rest_framework import serializers, status
 from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
 
 from apps.accounts import services as member_services
 from apps.accounts import tokens
-from apps.accounts.emails import send_link_email
 from apps.accounts.models import ASSIGNABLE_ROLES, Member, OneTimeToken, Role
-from apps.accounts.serializers import MemberSerializer
+from apps.accounts.serializers import InviteEmailSerializer, MemberSerializer
 from apps.audit.models import record
 from apps.mailer import outbox
 
@@ -60,13 +60,18 @@ def sign_in_url(member: Member) -> str:
 class InviteRowSerializer(MemberSerializer):
     signInUrl = serializers.SerializerMethodField()  # noqa: N815
     invitedAt = serializers.DateTimeField(source="created_at", read_only=True)  # noqa: N815
+    inviteEmail = serializers.SerializerMethodField()  # noqa: N815
 
     class Meta(MemberSerializer.Meta):
-        fields = [*MemberSerializer.Meta.fields, "signInUrl", "invitedAt"]
+        fields = [*MemberSerializer.Meta.fields, "signInUrl", "invitedAt", "inviteEmail"]
         read_only_fields = fields
 
     def get_signInUrl(self, obj: Member) -> str:  # noqa: N802
         return sign_in_url(obj)
+
+    @extend_schema_field(InviteEmailSerializer(allow_null=True))
+    def get_inviteEmail(self, obj: Member) -> dict | None:  # noqa: N802
+        return member_services.last_invite_email(obj)
 
 
 class InviteListSerializer(serializers.Serializer):
@@ -85,6 +90,15 @@ class SuperInviteSerializer(serializers.Serializer):
     sendEmail = serializers.BooleanField(default=True)  # noqa: N815
     # Demo testers only: how long their access lasts.
     accessDays = serializers.ChoiceField(choices=DEMO_TESTER_DAYS, default=14)  # noqa: N815
+    # Language of the emails they get: "" = the tenant's default (else English).
+    emailLanguage = serializers.ChoiceField(  # noqa: N815
+        choices=["", "en", "es"], default="", required=False
+    )
+
+
+class NewLinkSerializer(serializers.Serializer):
+    # True: also email the new link ("Resend email"). False: only show it to copy.
+    sendEmail = serializers.BooleanField(default=False)  # noqa: N815
 
 
 class InviteLinkSerializer(serializers.Serializer):
@@ -98,13 +112,7 @@ class InviteLinkSerializer(serializers.Serializer):
 def _email_outcome(member: Member, raw: str, send: bool) -> str:
     if not send:
         return "skipped"
-    if not outbox.delivers():
-        return "not_configured"
-    try:
-        sent = send_link_email(member, OneTimeToken.Purpose.INVITE, raw)
-    except Exception:  # the link still works; they can pass it on by hand
-        return "queued"
-    return "sent" if sent is not None and sent.status == "sent" else "queued"
+    return member_services.send_invite(member, raw)
 
 
 def _link_answer(member: Member, raw: str, email: str, code=status.HTTP_200_OK) -> Response:
@@ -165,6 +173,7 @@ class TenantInvitesView(SuperadminView):
                 email=data["email"],
                 role=Role.TENANT_ADMIN if tester else data["role"],
                 display_name=data.get("displayName", ""),
+                email_language=data.get("emailLanguage", ""),
             )
             if tester:
                 member.demo_tester = True
@@ -224,9 +233,14 @@ class TenantInviteDetailView(SuperadminView):
 
 
 class TenantInviteLinkView(SuperadminView):
-    @extend_schema(request=None, responses=InviteLinkSerializer)
+    @extend_schema(request=NewLinkSerializer, responses=InviteLinkSerializer)
     def post(self, request, tenant_id, member_id):
-        """A new invite link for someone who hasn't accepted yet (the old one stops)."""
+        """A new invite link for someone who hasn't accepted yet (the old one stops).
+
+        With `sendEmail` the new link is emailed too: the console's "Resend email".
+        """
+        body = NewLinkSerializer(data=request.data or {})
+        body.is_valid(raise_exception=True)
         with transaction.atomic(), rls.bypass():
             member = _invited(tenant_id, member_id)
             if member.status != Member.Status.INVITED:
@@ -239,8 +253,11 @@ class TenantInviteLinkView(SuperadminView):
                 actor=request.user,
                 tenant=member.tenant,
                 target=member,
+                emailed=body.validated_data["sendEmail"],
             )
-        return _link_answer(member, raw, "skipped")
+        # After the commit, so the emailed link is the one that works.
+        email = _email_outcome(member, raw, body.validated_data["sendEmail"])
+        return _link_answer(member, raw, email)
 
 
 class DemoResetSerializer(serializers.Serializer):

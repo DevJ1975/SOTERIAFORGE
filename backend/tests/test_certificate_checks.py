@@ -103,6 +103,7 @@ def test_public_check_shows_status_without_signing_in(setup):
         "code",
         "recipient",
         "course",
+        "courseVersion",
         "issuer",
         "completedOn",
         "expiresOn",

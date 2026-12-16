@@ -52,11 +52,33 @@ written after the fact from the git history.
   fuming leak, someone walking into it, the drain, paper towels, acid "to neutralize it",
   an unlabeled bottle). Hit STOP, make the call, bet hard hats; two calls are
   life-safety. First 3D Shift Call screen. (#141)
+- HazCom: certificate good for 12 months (yearly refresher), finishing it completes Forge
+  Manufacturing Lesson 6, and California sites get the California add-on next. (#141)
+- HazCom: written performance objectives, one per lesson tag (course.json `objectives`), and
+  the opening "What this course gives you" slide now lists things a worker does, not "know".
 - HazCom: "Supervisor floor check" is now the course's last lesson (type signoff, six-item
-  on-the-job checklist); the supervisor's sign-off completes the course. Needs #144. (#141)
+  on-the-job checklist); the supervisor's sign-off completes the course. (#141)
 - Marco's Shift: Coach Ray reads every beat (with a "Hear Coach Ray" replay), and the
   label, eyewash and spill beats end with "Now do it yourself" pointing to the hands-on
   lesson. Story beats can carry `audioUrl` and `practice`. (#141)
+- Drag-and-drop games and quizzes feel premium: cards you can drag with a finger on phones (lift, tilt, edge scroll), glowing drop boxes, landing sparks, a card-by-card reveal with a climbing chime, a score ring with three.js confetti, and eight new sounds through a Web Audio mixer. Reduced motion turns the movement off (#153)
+- Learner lesson page: "Ask a qualified person" link opens a support ticket to the company's training team with the lesson named in the subject (OSHA expects online training to give access to a qualified person). (#144)
+- Course credits and follow-ups: a course can list other courses it covers (`alsoCompletes`; finishing it marks them finished with their own certificate, audit `learning.course.credited`, no lesson XP) and follow-up courses to enroll the learner in when they finish, optionally only for one US state (`followUps`, using the new site profile field "US state of this site"). HazCom uses them to cover Forge Manufacturing Lesson 6 and to switch on its California add-on. The seeder also reads `validForMonths` (certificate length). Migration learning 0017. (#144)
+- Supervisor floor checks: a new "signoff" lesson type whose key points are an on-the-job checklist. Learners can't finish it themselves; staff tick every item and sign it off from the admin app's new Floor checks page (phone-friendly), which completes the lesson and writes `learning.lesson.signed_off` to the audit log. Learner web and iPad lesson pages show "ask your supervisor" or who signed it and when. Migration learning 0016. (#144)
+- 2027 rule updates, light pass: Forge Manufacturing Lesson 7 (Lockout/Tagout) has a new
+  "What's coming: OSHA's lockout update" slide with a Coach Ray clip, and Lessons 4 and 7 now
+  cite NFPA 70E (2027 edition) for electrical safe work. New `docs/regulatory-watch.md` lists
+  course wording that waits on a rule (lockout update, respirator medical evaluation, Cal/OSHA
+  first aid, NFPA 70E) with ready-to-swap replacement wording. (#146)
+- Every course loaded from Forge's content files (Forklift, Forge Manufacturing lessons and
+  final exam, HazCom Right to Know and California, content packs) now has a version and a
+  plain-language changelog, back-filled from past changes. Forge records the version each
+  learner finished (completions, certificates, certificate check, xAPI, data export).
+  Admins get a Versions panel with "What's changed", finishes by version and "Reopen for
+  retraining" after a major change; learners see "What's new". CI fails when course
+  content changes without a version bump (`scripts/content/version.py`,
+  `docs/course-versioning.md`). (#136)
+- Email for invites and notices: every email in English or Spanish (per person or per organization), invites say "emailed" with the copy-and-paste link folded away, invite email status and Resend in the console and admin People page, a console Email page (log, test send, retry, do-not-send list), passkey change notices, support and Ideas notices through the mail queue, and GoHighLevel bounce checks (#139).
 - Announcements with push: company admins message their people (admin app,
   Announcements) and Soteria Forge messages every company or chosen ones
   (console). The iPhone/iPad app gets a Messages tab with an unread badge, a
@@ -165,6 +187,9 @@ written after the fact from the git history.
 
 ### Fixed
 
+- Loading the HazCom course without `--games-url` no longer reports its 3D games
+  as "Left out": they wait for the games build with a plain note, and the
+  backend seed check is green again. (#142)
 - Forge iPhone/iPad app: answers and completions saved offline are no longer
   lost when someone signs out of a shared iPad without a connection; each
   person's queue is kept separately and sent at their next sign-in. A brief

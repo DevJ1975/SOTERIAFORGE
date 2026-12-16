@@ -2,7 +2,14 @@ import { TestBed } from '@angular/core/testing';
 import { SFX_AUDIO_FACTORY, SFX_BASE_URL, SfxService } from './sfx.service';
 
 function fakeAudio(url: string) {
-  return { url, currentTime: 5, volume: 1, preload: '', play: jest.fn(() => Promise.resolve()) };
+  return {
+    url,
+    currentTime: 5,
+    volume: 1,
+    playbackRate: 1,
+    preload: '',
+    play: jest.fn(() => Promise.resolve()),
+  };
 }
 
 describe('SfxService', () => {
@@ -80,5 +87,23 @@ describe('SfxService', () => {
     sfx.preload(['match', 'incorrect']);
     expect(created.map((a) => a.url)).toEqual(['/s/match.mp3', '/s/incorrect.mp3']);
     expect(created.every((a) => a.play.mock.calls.length === 0)).toBe(true);
+  });
+
+  it('pitches the streak chime up a major-scale step per right answer, capped at an octave', () => {
+    const sfx = setup();
+    sfx.playStreak(1);
+    expect(created[0].playbackRate).toBeCloseTo(1);
+    sfx.playStreak(3);
+    expect(created[0].playbackRate).toBeCloseTo(Math.pow(2, 4 / 12));
+    sfx.playStreak(40);
+    expect(created[0].playbackRate).toBeCloseTo(2);
+  });
+
+  it('applies a per-play volume and keeps a varied pitch near the original', () => {
+    const sfx = setup();
+    sfx.play('pickup', { volume: 0.5, vary: 0.05 });
+    expect(created[0].volume).toBeCloseTo(0.3);
+    expect(created[0].playbackRate).toBeGreaterThanOrEqual(0.95);
+    expect(created[0].playbackRate).toBeLessThanOrEqual(1.05);
   });
 });

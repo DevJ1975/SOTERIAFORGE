@@ -14,6 +14,8 @@ import { TableModule } from 'primeng/table';
 import { SelectModule } from 'primeng/select';
 import {
   type ApiMember,
+  type EmailLanguage,
+  type InviteEmailOutcome,
   MemberAdminService,
   type PinResult,
   adminErrorMessage,
@@ -23,6 +25,32 @@ import { type Role, ROLES } from '@assurance/shared';
 const INVITE_ROLES: readonly Role[] = ROLES.filter(
   (r) => r !== 'superadmin' && r !== 'b2c_customer',
 );
+
+/** Email language choices. '' follows the organization's default (Branding). */
+export const LANGUAGE_OPTIONS: { label: string; value: EmailLanguage }[] = [
+  { label: 'Organization default', value: '' },
+  { label: 'English', value: 'en' },
+  { label: 'Español', value: 'es' },
+];
+
+/** Shown under an invited person's status: did the invite email get there? */
+export const INVITE_EMAIL_LABELS: Record<string, string> = {
+  queued: 'Invite email queued',
+  sent: 'Invite email sent',
+  failed: 'Invite email failed',
+  suppressed: 'Invite email blocked (address bounced before)',
+  bounced: 'Invite email bounced',
+};
+
+/** What the admin sees right after inviting or resending. */
+export const INVITE_OUTCOME_NOTES: Record<InviteEmailOutcome, string> = {
+  sent: 'Invite emailed. The link below works too, if you want to send it yourself.',
+  queued:
+    'The invite email is queued and goes out within a few minutes. You can also send the link below yourself.',
+  not_configured:
+    'Email isn’t set up on the server yet, so nothing was emailed. Send them the link below.',
+  no_email: 'They have no email address. Send them the link below.',
+};
 
 @Component({
   selector: 'assurance-admin-members',
@@ -57,6 +85,12 @@ const INVITE_ROLES: readonly Role[] = ROLES.filter(
             placeholder="Select role"
             aria-label="Role"
           />
+          <p-select
+            [options]="languageOptions"
+            [(ngModel)]="inviteLanguage"
+            aria-label="Email language"
+            data-testid="invite-language"
+          />
           <p-button
             label="Invite"
             [loading]="inviting()"
@@ -67,11 +101,19 @@ const INVITE_ROLES: readonly Role[] = ROLES.filter(
         @if (inviteError()) {
           <p class="members__error">{{ inviteError() }}</p>
         }
+        @if (inviteNote()) {
+          <p class="members__hint" data-testid="invite-note">{{ inviteNote() }}</p>
+        }
         @if (inviteLink()) {
-          <div class="members__invite-link">
-            <strong>Invite link:</strong>
+          <!-- Folded away when Forge emailed it: the link is then only a fallback. -->
+          <details
+            class="members__invite-link"
+            [open]="!inviteEmailed()"
+            data-testid="invite-fallback"
+          >
+            <summary>Send the link yourself instead</summary>
             <a [href]="inviteLink()" target="_blank" rel="noopener">{{ inviteLink() }}</a>
-          </div>
+          </details>
         }
       </div>
 
@@ -208,9 +250,43 @@ const INVITE_ROLES: readonly Role[] = ROLES.filter(
                   aria-label="Change role"
                 />
               </td>
-              <td>{{ m.status }}</td>
+              <td>
+                {{ m.status }}
+                @if (m.status === 'invited' && m.inviteEmail) {
+                  <div
+                    class="members__mail members__mail--{{ m.inviteEmail.status }}"
+                    data-testid="invite-email"
+                    [attr.title]="m.inviteEmail.error || null"
+                  >
+                    {{ inviteEmailLabel(m.inviteEmail.status) }}
+                  </div>
+                }
+                @if (m.email) {
+                  <select
+                    class="members__lang"
+                    [ngModel]="m.emailLanguage ?? ''"
+                    (ngModelChange)="changeLanguage(m, $event)"
+                    aria-label="Email language"
+                    data-testid="member-language"
+                  >
+                    @for (o of languageOptions; track o.value) {
+                      <option [value]="o.value">{{ o.label }}</option>
+                    }
+                  </select>
+                }
+              </td>
               <td>
                 <div class="members__row-actions">
+                  @if (m.status === 'invited' && m.email) {
+                    <p-button
+                      label="Resend invite"
+                      icon="pi pi-send"
+                      size="small"
+                      [loading]="resending() === m.id"
+                      (onClick)="resendInvite(m)"
+                      data-testid="resend-invite"
+                    />
+                  }
                   @if (m.status === 'deactivated') {
                     <p-button
                       label="Reactivate"
@@ -344,6 +420,30 @@ const INVITE_ROLES: readonly Role[] = ROLES.filter(
       .members__pin-result code {
         font-size: 1.125rem;
       }
+      .members__mail {
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+      .members__mail--sent {
+        color: #166534;
+      }
+      .members__mail--queued {
+        color: #92400e;
+      }
+      .members__mail--failed,
+      .members__mail--bounced,
+      .members__mail--suppressed {
+        color: #b00020;
+      }
+      .members__lang {
+        display: block;
+        margin-top: 0.25rem;
+        font-size: 0.8rem;
+        border: 1px solid #d1d5db;
+        border-radius: 0.25rem;
+        padding: 0.1rem 0.25rem;
+        background: #fff;
+      }
       .members__invite-link {
         margin-top: 0.75rem;
         padding: 0.5rem;
@@ -359,6 +459,7 @@ export class MembersComponent implements OnInit {
   private readonly platformId = inject(PLATFORM_ID);
 
   protected readonly roleOptions = INVITE_ROLES.map((r) => ({ label: r, value: r }));
+  protected readonly languageOptions = LANGUAGE_OPTIONS;
 
   protected readonly members = signal<ApiMember[]>([]);
   protected readonly loading = signal(false);
@@ -371,6 +472,13 @@ export class MembersComponent implements OnInit {
   protected readonly inviting = signal(false);
   protected readonly inviteError = signal<string | null>(null);
   protected readonly inviteLink = signal<string | null>(null);
+  protected inviteLanguage: EmailLanguage = '';
+  /** Whether the invite email went out, shown above the link. */
+  protected readonly inviteNote = signal<string | null>(null);
+  /** Whether the last invite was emailed (sent or queued), so the link is only a fallback. */
+  protected readonly inviteEmailed = signal(false);
+  /** The member whose invite is being resent (spinner on their button). */
+  protected readonly resending = signal<string | null>(null);
 
   protected workerName = '';
   protected workerUsername = '';
@@ -402,13 +510,17 @@ export class MembersComponent implements OnInit {
     this.inviting.set(true);
     this.inviteError.set(null);
     this.inviteLink.set(null);
+    this.inviteNote.set(null);
     try {
       const result = await this.memberAdmin.inviteMember({
         email: this.inviteEmail,
         role: this.inviteRole,
         displayName: this.inviteDisplayName || undefined,
+        emailLanguage: this.inviteLanguage,
       });
       this.inviteLink.set(result.inviteLink);
+      this.inviteNote.set(result.email ? INVITE_OUTCOME_NOTES[result.email] : null);
+      this.inviteEmailed.set(result.email === 'sent' || result.email === 'queued');
       this.inviteEmail = '';
       this.inviteDisplayName = '';
       this.inviteRole = null;
@@ -455,6 +567,37 @@ export class MembersComponent implements OnInit {
 
   protected async clearPin(member: ApiMember): Promise<void> {
     await this.run(() => this.memberAdmin.clearMemberPin(member.id), 'Could not turn off the PIN');
+  }
+
+  /**
+   * A new invite link, emailed again (wrong spam folder, expired link, typo fixed).
+   * The old link stops working, so the new one is shown at the top to copy too.
+   */
+  protected async resendInvite(member: ApiMember): Promise<void> {
+    this.resending.set(member.id);
+    this.inviteError.set(null);
+    try {
+      const result = await this.memberAdmin.resendInvite(member.id);
+      this.inviteLink.set(result.inviteLink);
+      this.inviteNote.set(result.email ? INVITE_OUTCOME_NOTES[result.email] : null);
+      this.inviteEmailed.set(result.email === 'sent' || result.email === 'queued');
+      await this.loadMembers();
+    } catch (err) {
+      this.actionError.set(adminErrorMessage(err, 'Could not resend the invite'));
+    } finally {
+      this.resending.set(null);
+    }
+  }
+
+  protected async changeLanguage(member: ApiMember, language: EmailLanguage): Promise<void> {
+    await this.run(
+      () => this.memberAdmin.setMemberEmailLanguage(member.id, language),
+      'Could not change the email language',
+    );
+  }
+
+  protected inviteEmailLabel(status: string): string {
+    return INVITE_EMAIL_LABELS[status] ?? status;
   }
 
   protected async changeRole(member: ApiMember, role: Role): Promise<void> {

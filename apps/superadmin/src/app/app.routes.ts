@@ -41,6 +41,12 @@ export const appRoutes: Routes = [
     loadComponent: () => import('./pages/invites.component').then((m) => m.InvitesComponent),
   },
   {
+    // Email log: how sending is set up, every email sent or queued, test send, do-not-send list.
+    path: 'email',
+    canActivate: [authGuard, superadminGuard],
+    loadComponent: () => import('./pages/email.component').then((m) => m.EmailComponent),
+  },
+  {
     // Soteria Forge to every company (or chosen ones): app Messages + push notifications.
     path: 'announcements',
     canActivate: [authGuard, superadminGuard],

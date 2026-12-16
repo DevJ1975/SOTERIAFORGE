@@ -103,13 +103,21 @@ Type the person’s Email address and, if you like, a Display name.
 
 Pick a role: learner (takes training), instructor (builds content, runs classes, records evaluations) or tenant_admin (everything in this app, including other people’s roles).
 
-Click Invite.
+Pick the email language: Organization default (set on Branding), English or Español. Then click Invite.
 
-**3. Send the invite link**
+**3. The invite is emailed for you**
 
-An Invite link appears under the form. When the server’s email is set up, the person also gets it by email. You can copy the link and send it yourself, for example by text message.
+Forge emails the invite on its own and the note under the form says so: there is nothing else to do. To send it yourself too (for example by text message), open "Send the link yourself instead" and copy the link.
 
 The person opens the link, chooses a password (at least 8 characters) and is signed in. Until then their status shows invited.
+
+**4. Check the invite email, or send it again**
+
+Under an invited person’s status you see what happened to the email: Invite email sent, queued (it goes out within minutes), failed, or blocked (the address bounced before).
+
+Click Resend invite to make a fresh link and email it again (the old link stops working). The new link also appears at the top to copy. Under the status you can change which language that person’s emails use.
+
+![An invited person with “Invite email sent”, the email language menu and the Resend invite button](../libs/tenant/src/assets/wiki/admin/members-resend.png)
 
 - Invite links last 7 days. If one runs out, the person clicks "Forgot password?" on the sign-in page and types their email: they get a fresh invite link (this needs the server’s email to be working).
 - Admins must set up two-step sign-in the first time they sign in. Learners and instructors can turn it on themselves.
@@ -169,7 +177,7 @@ Click Export data to download everything Forge holds about that person as a file
 
 #### Questions
 
-**Someone says their invite link doesn’t work.** Invite links last 7 days. Ask them to click "Forgot password?" on the sign-in page and type their email: Forge sends a fresh invite link. If emails are not arriving, open a support ticket.
+**Someone says their invite link doesn’t work.** Invite links last 7 days. On Members, the line under their status says whether the email was sent or failed. Ask them to check spam, then click Resend invite; you can also copy the new link and send it yourself. If emails still don’t arrive, open a support ticket.
 
 **A worker forgot their PIN or it says PIN locked.** On Members, click Reset PIN in their row. The new PIN is shown once: hand it over straight away. Learners see "Forgot your PIN? Ask your supervisor." on the sign-in page.
 
@@ -317,6 +325,33 @@ Under Certificate validity, type how many months certificates stay current, for 
 Learners and admins get reminders 90, 60 and 30 days before a certificate expires. Expiring certificates also show in the Compliance & competency report.
 
 - Every certificate has a code and a QR code. Anyone can scan it, or type the code at soteriaforge.online/verify, to check it is real and in date.
+
+### See what changed in a course and send learners back for retraining
+
+_Courses loaded from Forge’s library have a version and a changelog. See who finished which version, and reopen the course for people trained on an older one after a safety change._ Page: `/courses`.
+
+**1. Open the Versions panel**
+
+Open the course (Courses, Edit) and scroll to the bottom. Courses from Forge’s library (Forklift, Forge Manufacturing, HazCom and the library lessons) have a Versions panel. Courses you built yourself don’t.
+
+What’s changed lists every version, newest first. Major means a safety step or the test changed. Minor means new or reworded material. Patch means typo or layout fixes. A version below 1.0 is a draft waiting for trainer sign-off.
+
+![The Versions panel: current version, what changed, finishes by version and the retraining list](../libs/tenant/src/assets/wiki/admin/course-versions.png)
+
+**2. Check who finished which version**
+
+Finished, by version shows how many learners finished each version. "Before versions were recorded" counts people who finished before Forge kept track.
+
+Each certificate also says which version the learner took, and so does the certificate check page.
+
+**3. Reopen the course for retraining**
+
+After a major change, the people who finished an older major version are listed under Retraining. Tick who should retake it, or Select all.
+
+Pick a Due date (30 days ahead unless you change it) and press Reopen. Their earlier certificate and records stay as they were, and the course shows up again on their home page with the due date.
+
+- Learners see the version on the course page, with a What’s new list. Someone who finished an older version sees what changed since then.
+- Nobody is listed for retraining on a draft (0.x) course or after a minor or patch change.
 
 ### Put your own plant’s facts into lessons (site profile)
 
@@ -669,7 +704,7 @@ _Make the learner portal look like your company._ Page: `/branding`.
 
 **1. Logo, icon and font**
 
-Click Branding. Paste a Logo URL and a Favicon URL (web addresses of the pictures), type a Font Family if you have one, and the Email From Name learners see on emails.
+Click Branding. Paste a Logo URL and a Favicon URL (web addresses of the pictures), type a Font Family if you have one, and the Email From Name learners see on emails. Email language sets the language of everyone’s emails (invites, resets, reminders); a person’s own choice on Members wins.
 
 ![The Branding page with logo, favicon, font, email name and colours](../libs/tenant/src/assets/wiki/admin/branding.png)
 
@@ -852,7 +887,7 @@ Organization: pick from the list. Demo organizations end in "· demo". Type thei
 
 Role: Admin runs the organization in the admin app. Instructor / supervisor teaches live classes, signs off practicals and sees their crews. Learner takes courses in the learner app. Demo tester is only offered for a demo organization (step 3).
 
-Leave "Also email the invite" ticked. While email isn’t set up on the server, the note under it says so and nothing is sent; you copy the link instead. Click Create invite.
+Email language: Organization default follows the organization’s Branding setting; pick English or Español to choose for this person. Leave "Also email the invite" ticked (the note under it says so if email isn’t set up on the server; then you copy the link instead). Click Create invite.
 
 ![The Invite people form for the demo organization with Demo tester picked and Access lasts 7 days](../libs/tenant/src/assets/wiki/console/invite-demo-tester.png)
 
@@ -862,9 +897,9 @@ Pick the demo organization, then Demo tester, and choose Access lasts: 3, 7, 14 
 
 A demo tester sees the admin app (dashboards, matrix, reports, courses) and can use the learner app. They can’t add, change or remove people, so the demo logins on your sign-in sheet keep working. They don’t need an authenticator app, because the demo holds only made-up people. After their days run out they can’t sign in; click End access to stop it sooner.
 
-**4. Copy the link and send it**
+**4. Forge emails it (copying the link is optional)**
 
-After Create invite you see whether an email went out, the Invite link (it works once) with a Copy link button, and a ready-made Message to paste with a Copy message button.
+After Create invite Forge emails the invite on its own and says "Invite emailed to …": there is nothing else to do. Only if you want to send it yourself (or email isn’t set up), open "Send the link yourself instead" for the Invite link (it works once) with Copy link, and a ready-made Message to paste with Copy message.
 
 Paste it into a text, iMessage, Teams or your own email. The message says where to sign in afterwards: admins and demo testers at the organization’s admin address (for the demo, demo.admin.soteriaforge.online), learners at its learner address (demo.soteriaforge.online).
 
@@ -872,10 +907,45 @@ Paste it into a text, iMessage, Teams or your own email. The message says where 
 
 **5. People who haven’t accepted yet**
 
-Under Waiting to accept (and demo testers, for the demo) you see each person. New link makes a fresh link if they lost theirs; the old link stops working. Cancel invite takes back an invite they haven’t used. End access ends a demo tester’s access now.
+Under Waiting to accept (and demo testers, for the demo) you see each person and what happened to their invite email: email sent, email queued (it goes out within minutes), email failed, or email blocked (the address bounced before).
+
+Resend email makes a fresh link and emails it again. New link makes a fresh link without emailing, for you to send. Either way the old link stops working. Cancel invite takes back an invite they haven’t used. End access ends a demo tester’s access now. To see every email Forge sent, open Email in the menu (guide "Check that emails go out").
+
+![Waiting to accept, with each person’s invite email status and the Resend email, New link and Cancel invite buttons](../libs/tenant/src/assets/wiki/console/invite-email-status.png)
 
 - If you invite an email that already has an account there, Forge tells you so. Use New link, or if they already set a password, they click "Forgot password?" on the sign-in page.
 - You can’t invite another superadmin from here. Superadmin is a platform role, not a tenant role.
+
+### Check that emails go out (Email page)
+
+_See how sending is set up, send a test email, find any email Forge sent to anyone, and unblock an address that bounced._ Page: `/email`.
+
+**1. Open Email and check the setup**
+
+Click Email in the console menu. The green Sending tag means email works. Not delivering means the server has no mail set up (emails are only written to the server log); Paused means the mail provider asked us to slow down and sending starts again at the time shown. Nothing is lost while paused.
+
+Below are where mail goes out through, the From address, where replies go, the hourly and daily limits, who hears about new support tickets, and counts for the last hour, the last 24 hours, the queue and failures this week.
+
+![The Email page setup card: Sending, GoHighLevel, the From address, limits, counts and the Send test email form](../libs/tenant/src/assets/wiki/console/email-setup.png)
+
+**2. Send a test email**
+
+Type an address under Send a test email to, pick English or Español, and click Send test email. The line underneath says Sent, or the error from the mail provider.
+
+**3. Find an email someone didn’t get**
+
+Under Sent and queued, filter by status, organization or kind (invite, password reset, certificate, reminder and so on), or type part of their address and click Search. Each row shows when, to whom, what, which organization and what happened, with the error if it failed.
+
+Queued emails are retried every minute on their own; Try now sends one straight away. Bodies are never shown, because they hold sign-in links and codes. For an invite, use Resend email on Invite people instead.
+
+![The Sent and queued list with filters, statuses and a Try now button, and the do-not-send list below](../libs/tenant/src/assets/wiki/console/email-log.png)
+
+**4. Unblock an address**
+
+The Do-not-send list holds addresses that bounced or complained; Forge skips them so our emails keep landing in inboxes. Once the person has fixed their mailbox (or you fixed a typo), click Allow again.
+
+- Emails go out in the person’s language: their own choice on the admin People page, else their organization’s Branding setting, else English.
+- Every kind of email goes through this one list, so if something wasn’t received, look here first.
 
 ### Reset the sales demo
 
@@ -909,7 +979,7 @@ Kept as they are: support tickets, the error log, the email log and the audit tr
 
 **Does suspending a tenant delete anything?** No. Suspend and Archive only block sign-in and hide the data. Activate brings everything back exactly as it was.
 
-**The first admin never got their invite email.** Invite links last 7 days and are sent by the server’s outgoing email. Open Invite people, pick their organization and find them under Waiting to accept. Click New link and send the link yourself (text, chat or your own email). Once email works, they can also click "Forgot password?" on their admin sign-in page.
+**The first admin never got their invite email.** Open Invite people, pick their organization and find them under Waiting to accept: the line under their name says whether the email was sent, failed or blocked. Ask them to check spam, then click Resend email. If it still doesn’t arrive, click New link and send the link yourself (text, chat or your own email). The Email page shows every email and its error.
 
 ## Global course library
 

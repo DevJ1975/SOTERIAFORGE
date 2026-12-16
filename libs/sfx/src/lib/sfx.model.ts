@@ -22,6 +22,16 @@ export const SFX_IDS = [
   'unlock',
   'pass',
   'fail',
+  // Drag-and-drop and quiz set (2026-12-16): the physical sounds of handling cards,
+  // plus the big moments. See scripts/sfx/manifest.json for what each is for.
+  'pickup',
+  'drop',
+  'snap',
+  'hover',
+  'whoosh',
+  'perfect',
+  'tally',
+  'shimmer',
 ] as const;
 
 export type SfxId = (typeof SFX_IDS)[number];

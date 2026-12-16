@@ -175,3 +175,78 @@ fn every_library_game_validates_and_a_perfect_run_passes() {
         }
     }
 }
+
+/// HazCom Spill Bay 1: the two life-safety calls (walking toward a fuming leak, adding
+/// acid to a spill) fail the shift however well the rest goes, and a STOP inside a
+/// moment's window is accepted.
+#[test]
+fn spill_bay_critical_calls_fail_the_shift() {
+    let path = Path::new(env!("CARGO_MANIFEST_DIR")).join(
+        "../../backend/data/library/general-industry/hazcom_right_to_know/games/spillbay.game.json",
+    );
+    let text = std::fs::read_to_string(path).unwrap();
+    let game: Value = serde_json::from_str(&text).unwrap();
+    let beats = game["game"]["beats"].as_array().unwrap();
+    let critical: Vec<&str> = beats
+        .iter()
+        .filter(|b| b["critical"] == true)
+        .map(|b| b["id"].as_str().unwrap())
+        .collect();
+    assert_eq!(critical, ["s1", "s5"]);
+
+    let seed = "7";
+    let plan: Value = serde_json::from_str(&plan_json(&text, seed).unwrap()).unwrap();
+    let min = game["minDurationMs"].as_u64().unwrap_or(0);
+    let run = |wrong_on: Option<&str>, stop: bool| -> Value {
+        let mut steps = vec![];
+        for id in ids(&plan["order"]) {
+            let beat = beats.iter().find(|b| b["id"] == id.as_str()).unwrap();
+            let right = beat["correct"].as_str().unwrap();
+            let pick = if wrong_on == Some(id.as_str()) {
+                beat["choices"]
+                    .as_array()
+                    .unwrap()
+                    .iter()
+                    .map(|c| c.as_str().unwrap())
+                    .find(|c| *c != right)
+                    .unwrap()
+            } else {
+                right
+            };
+            let from = beat["stopWindow"][0].as_u64().unwrap();
+            steps.push((format!("start:{id}"), 0));
+            if stop {
+                steps.push((format!("stop:{id}"), from + 500));
+            }
+            steps.push((format!("answer:{id}:{pick}:2"), from + 1000));
+        }
+        // Space the moments out so the shift takes at least its minimum time.
+        let gap = min / steps.len().max(1) as u64 + 15_000;
+        let mut t = 0;
+        let log: Vec<Value> = steps
+            .iter()
+            .map(|(s, offset)| {
+                if s.starts_with("start:") {
+                    t += gap;
+                }
+                json!({"t": t + offset, "step": s})
+            })
+            .collect();
+        serde_json::from_str(&replay_json(&text, seed, &json!(log).to_string()).unwrap()).unwrap()
+    };
+
+    let clean = run(None, true);
+    assert_eq!(
+        (clean["passed"].clone(), clean["critical"].clone()),
+        (json!(true), Value::Null),
+        "{clean}"
+    );
+    for id in ["s1", "s5"] {
+        let out = run(Some(id), true);
+        assert_eq!(out["passed"], false, "{id}: {out}");
+        assert_eq!(out["critical"], id, "{id}: {out}");
+    }
+    // A wrong call on an ordinary moment costs hats but doesn't fail on its own.
+    let out = run(Some("s6"), true);
+    assert!(out["critical"].is_null(), "{out}");
+}
