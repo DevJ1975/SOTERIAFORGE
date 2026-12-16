@@ -217,6 +217,31 @@ describe('DashboardComponent (Forge Home)', () => {
     expect(el.querySelector('assurance-home-pulse-card')?.textContent).toContain('ready');
   });
 
+  it('says Start, not Resume, on a course the learner has not begun', async () => {
+    mockApi.myEnrollments.mockResolvedValue([
+      enrollment({
+        id: 'fresh',
+        courseId: 'c3',
+        lastActivityAt: null,
+        course: { id: 'c3', title: 'Day One' },
+        nextLesson: {
+          id: 'l1',
+          title: 'Welcome',
+          moduleTitle: 'Start',
+          moduleLabel: '',
+          estimatedMinutes: null,
+        },
+        progressPct: 0,
+      }),
+    ]);
+    await settle();
+    const button = el.querySelector(
+      'assurance-home-continue-card a.sf-btn--primary',
+    ) as HTMLAnchorElement;
+    expect(button.textContent).toContain('Start Welcome');
+    expect(button.textContent).not.toContain('Resume');
+  });
+
   it('builds subtitle and time left from the next lesson', async () => {
     mockApi.myEnrollments.mockResolvedValue([enrollment({})]);
     await settle();

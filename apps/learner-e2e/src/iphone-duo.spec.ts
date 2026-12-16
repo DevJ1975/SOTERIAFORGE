@@ -71,7 +71,7 @@ test.describe('iPhone Duo: learner sign-in page', () => {
     test(`fits ${name} (${viewport.width}×${viewport.height})`, async ({ page }) => {
       await page.setViewportSize(viewport);
       await page.goto('/login');
-      await expect(page.getByRole('button', { name: /sign.?in/i })).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Sign in', exact: true })).toBeVisible();
       await expectNoSidewaysScroll(page);
     });
   }
@@ -87,7 +87,7 @@ test.describe('iPhone Duo: learner sign-in page', () => {
     await page.goto('/login');
     for (const viewport of [DUO.unfolded, DUO.folded, DUO['unfolded, upright'], DUO.folded]) {
       await page.setViewportSize(viewport);
-      await expect(page.getByRole('button', { name: /sign.?in/i })).toBeInViewport();
+      await expect(page.getByRole('button', { name: 'Sign in', exact: true })).toBeInViewport();
       await expectNoSidewaysScroll(page);
     }
   });
@@ -103,7 +103,7 @@ test.describe('iPhone Duo: signed-in learner', () => {
     await page.goto('/login');
     await page.getByLabel(/email/i).fill('learner@demo.test');
     await page.getByLabel(/password/i).fill(PASSWORD);
-    await page.getByRole('button', { name: /sign.?in/i }).click();
+    await page.getByRole('button', { name: 'Sign in', exact: true }).click();
     await page.waitForURL((url) => !url.pathname.startsWith('/login'));
   }
 
@@ -230,7 +230,10 @@ const others = [
   },
   {
     app: 'superadmin',
-    base: process.env['FORGE_E2E_SUPERADMIN_URL'] ?? 'http://localhost:4202',
+    // app.localhost, not plain localhost: in dev the bare host resolves to the public
+    // "academy" company, and a superadmin can't sign in on a company page any more
+    // (the master key only works on /door). "app" is a reserved name, so no company.
+    base: process.env['FORGE_E2E_SUPERADMIN_URL'] ?? 'http://app.localhost:4202',
     email: 'root@soteriaforge.test',
     pages: ['/', '/tenants', '/analytics', '/audit', '/access-review'],
   },
@@ -253,7 +256,7 @@ for (const { app, base, email, pages } of others) {
           await page.goto(`${base}/login`);
           await page.getByLabel(/email/i).fill(email);
           await page.getByLabel(/password/i).fill(PASSWORD);
-          await page.getByRole('button', { name: /sign.?in/i }).click();
+          await page.getByRole('button', { name: 'Sign in', exact: true }).click();
           await page.waitForURL((url) => !url.pathname.startsWith('/login'));
         }
         for (const path of pages) {

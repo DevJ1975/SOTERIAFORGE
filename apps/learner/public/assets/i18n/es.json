@@ -122,6 +122,13 @@
       "exists": "Este dispositivo ya tiene una llave de acceso para tu cuenta.",
       "failed": "Esa llave de acceso no funcionó. Inténtalo de nuevo o inicia sesión con tu contraseña.",
       "otherOrg": "Esa llave de acceso pertenece a otra organización. Inicia sesión en el sitio Forge de tu organización."
+    },
+    "roles": {
+      "superadmin": "Personal de Soteria Forge",
+      "tenant_admin": "Administrador de la empresa",
+      "instructor": "Instructor",
+      "learner": "Participante",
+      "b2c_customer": "Participante"
     }
   },
   "common": {
