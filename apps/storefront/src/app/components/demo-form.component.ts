@@ -14,7 +14,7 @@ import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angula
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { STOREFRONT_ENV } from '../../environments/storefront-environment';
-import { PLACEHOLDER_COURSES } from '../core/catalog-data';
+import { findCourse } from '../core/catalog-data';
 import { missingFields, rescueTyped, typedValues } from '../core/form-rescue';
 
 export const TEAM_SIZES = ['1-10', '11-50', '51-200', '201-1000', '1000+'] as const;
@@ -171,7 +171,7 @@ export class DemoFormComponent implements OnInit {
   });
 
   ngOnInit(): void {
-    const course = PLACEHOLDER_COURSES.find((c) => c.id === this.course());
+    const course = findCourse(this.course());
     if (course) {
       this.form.controls.message.setValue(`We're interested in "${course.title}".`);
     }
@@ -196,7 +196,7 @@ export class DemoFormComponent implements OnInit {
       return;
     }
     this.state.set('sending');
-    const course = PLACEHOLDER_COURSES.find((c) => c.id === this.course());
+    const course = findCourse(this.course());
     const interest = (course?.title ?? this.picked().join(', ')).slice(0, 200);
     try {
       await firstValueFrom(
