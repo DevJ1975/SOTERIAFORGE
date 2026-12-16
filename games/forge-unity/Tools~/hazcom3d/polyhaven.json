@@ -1,0 +1,44 @@
+{
+  "about": "Real scanned 3D assets for the HazCom 3D games, from Poly Haven (CC0: free for any use, no attribution required; we credit them anyway in CREDITS.md). fetch_polyhaven.py downloads them into Assets/ForgeGames/ThirdParty/PolyHaven/ (git-ignored).",
+  "models": {
+    "resolution": "1k",
+    "ids": [
+      "steel_frame_shelves_01",
+      "steel_frame_shelves_02",
+      "worn_metal_rack",
+      "Barrel_02",
+      "barrel_03",
+      "metal_jerrycan",
+      "plastic_bottle_gallon",
+      "bleach_bottle",
+      "drain_cleaner",
+      "all_purpose_cleaner",
+      "multi_cleaner_5_litre",
+      "multi_cleaner_bottle",
+      "cardboard_box_01",
+      "plastic_crate_01",
+      "korean_fire_extinguisher_01",
+      "metal_tool_chest",
+      "tool_cart",
+      "hanging_industrial_lamp",
+      "mounted_fluorescent_lights",
+      "binder_notebook",
+      "clipboard",
+      "garden_gloves_01",
+      "drill_press_01",
+      "metal_office_desk",
+      "industrial_storage_cart",
+      "metal_jerrycan_green",
+      "plastic_container",
+      "industrial_pastic_container"
+    ]
+  },
+  "textures": {
+    "resolution": "2k",
+    "ids": ["concrete_floor_worn_001", "concrete_wall_004"]
+  },
+  "hdris": {
+    "resolution": "1k",
+    "ids": ["empty_warehouse_01", "small_workshop"]
+  }
+}

@@ -8,6 +8,8 @@ BASE = dict(
     STANDARDS_CONTENT_ORIGIN="https://content.soteriaforge.online",
     ROOT_DOMAIN="soteriaforge.online",
     ADMIN_ROOT_DOMAIN="admin.soteriaforge.online",
+    # Off here so the lists below stay about the web apps; the iPad app has its own test.
+    STANDARDS_NATIVE_ORIGIN="",
 )
 
 
@@ -32,3 +34,14 @@ def test_content_and_platform_hosts_never_count_as_apps():
 @override_settings(**{**BASE, "STANDARDS_TENANT_ORIGINS": False})
 def test_fixed_list_only_when_turned_off():
     assert app_origins("acme") == ["http://demo.localhost:4200"]
+
+
+@override_settings(**{**BASE, "STANDARDS_NATIVE_ORIGIN": "https://native-app.example"})
+def test_the_ipad_app_origin_counts_for_every_tenant():
+    # The iPhone/iPad app hosts the SCORM player in a page it serves itself, so its
+    # made-up origin has to be allowed whichever organization the launch belongs to,
+    # and even when per-tenant origins are turned off.
+    assert "https://native-app.example" in app_origins("acme")
+    assert "https://native-app.example" in app_origins(None)
+    with override_settings(STANDARDS_TENANT_ORIGINS=False):
+        assert app_origins("acme") == ["http://demo.localhost:4200", "https://native-app.example"]

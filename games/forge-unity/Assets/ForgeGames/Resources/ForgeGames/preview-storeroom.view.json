@@ -1,0 +1,113 @@
+{
+  "id": "hazcom_right_to_know.storeroom",
+  "lang": "en",
+  "title": "Chemical Storeroom",
+  "kind": "hazard_hunt",
+  "config": {
+    "scene": "hazcom-storeroom",
+    "title": "Night shift asked you to walk the chemical storeroom before the morning crew comes in. Look at every shelf, drum and corner. Hang a DANGER tag on anything that would hurt someone and say why. You have one spare tag, so don't tag what's fine.",
+    "removeLabel": "Hang a tag",
+    "proceedLabel": "It's fine",
+    "reasons": [
+      {
+        "id": "incompatible",
+        "text": "Chemicals that react are stored together"
+      },
+      {
+        "id": "ignition",
+        "text": "Flammable left open or near heat"
+      },
+      {
+        "id": "unlabeled",
+        "text": "No label on the container"
+      },
+      {
+        "id": "food-container",
+        "text": "Chemical in a food or drink container"
+      },
+      {
+        "id": "leak",
+        "text": "Leaking, with nothing to catch it"
+      },
+      {
+        "id": "no-sds",
+        "text": "The SDS isn't where workers can get it"
+      },
+      {
+        "id": "high-corrosive",
+        "text": "Corrosive stored above eye level"
+      },
+      {
+        "id": "faded-label",
+        "text": "Label can't be read"
+      },
+      {
+        "id": "blocked-gear",
+        "text": "Emergency gear is blocked"
+      }
+    ],
+    "spots": [
+      {
+        "id": "bleach-acid",
+        "label": "Bleach next to the drain cleaner",
+        "defect": true,
+        "finding": "Bleach is touching a jug of acid drain cleaner. If they leak or get mixed, they give off chlorine gas, which can kill in a closed room. SDS section 7 lists what to keep apart. Separate them and tell your supervisor."
+      },
+      {
+        "id": "gas-can",
+        "label": "Open gas can under the work light",
+        "defect": true,
+        "finding": "A gas can with the cap off and a rag in the spout, sitting on cardboard under a hot lamp. Gasoline vapor is heavier than air and spreads along the floor to a spark. Cap it, move it to the flammables cabinet and report it."
+      },
+      {
+        "id": "spray-bottle",
+        "label": "Spray bottle with no label",
+        "defect": true,
+        "finding": "Nobody can tell what's in this bottle or how it can hurt you. Every container in the workplace needs at least the product name and its hazards. Don't use it: report it."
+      },
+      {
+        "id": "drink-jug",
+        "label": "Blue liquid in a milk jug",
+        "defect": true,
+        "finding": "A chemical poured into a milk jug. Someone can mistake it for a drink, and the jug isn't made to hold it. Never put chemicals in food or drink containers."
+      },
+      {
+        "id": "leaking-drum",
+        "label": "Drum with a wet streak",
+        "defect": true,
+        "finding": "The drum is weeping onto bare concrete with nothing under it. Stay out of the puddle, check the label and SDS section 6, and report it so it goes on a spill pallet."
+      },
+      {
+        "id": "sds-holder",
+        "label": "Empty SDS holder",
+        "defect": true,
+        "finding": "The SDS binder belongs here, but it's locked in the tool chest. Workers must be able to get the SDS on every shift without asking for a key. Report it so it goes back."
+      },
+      {
+        "id": "top-shelf-corrosive",
+        "label": "Corrosive jug on the top shelf",
+        "defect": true,
+        "finding": "A corrosive jug hanging over the edge of the top shelf. If it falls or drips when you reach up, it lands on your face. Keep corrosives low, below eye level."
+      },
+      {
+        "id": "extinguisher",
+        "label": "Fire extinguisher on its stand",
+        "defect": false,
+        "finding": "On its stand with a sign above it, nothing in front, pin and inspection tag in place. That's fine."
+      },
+      {
+        "id": "labeled-bottle",
+        "label": "Labeled spray bottle in the crate",
+        "defect": false,
+        "finding": "A secondary bottle with the product name, signal word, pictogram and hazards. That's a proper workplace label. Fine."
+      },
+      {
+        "id": "dented-drum",
+        "label": "Dirty, dented drum on the spill pallet",
+        "defect": false,
+        "finding": "Ugly isn't the same as unsafe. The dent is shallow and away from the seams and rims, nothing is weeping, the bung is closed, the label is readable and it sits on a spill pallet. Fine. A dent at a seam or rim, or any weeping, would be a tag."
+      }
+    ]
+  },
+  "pictures": {}
+}

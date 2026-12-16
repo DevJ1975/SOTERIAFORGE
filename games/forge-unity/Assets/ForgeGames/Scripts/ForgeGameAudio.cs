@@ -51,9 +51,10 @@ namespace SoteriaForge.Games
         private static readonly string[] Layers = { "music-1-calm", "music-2-build", "music-3-intense" };
         private readonly Dictionary<string, AudioClip> _clips = new Dictionary<string, AudioClip>();
         private readonly AudioSource[] _music = new AudioSource[3];
-        private AudioSource _effects, _loop;
+        private AudioSource _effects, _loop, _voice;
         private int _intensity = -1;
         private Coroutine _fade;
+        private bool _fadeRunning;
 
         private void Awake()
         {
@@ -62,6 +63,8 @@ namespace SoteriaForge.Games
             DontDestroyOnLoad(gameObject);
             _effects = gameObject.AddComponent<AudioSource>();
             _effects.playOnAwake = false;
+            _voice = gameObject.AddComponent<AudioSource>();
+            _voice.playOnAwake = false;
             _loop = gameObject.AddComponent<AudioSource>();
             _loop.loop = true;
             _loop.playOnAwake = false;
@@ -96,6 +99,33 @@ namespace SoteriaForge.Games
             _effects.PlayOneShot(clip, volume * EffectsVolume);
         }
 
+        /// <summary>
+        /// Coach Ray says a line from Resources/ForgeAudio/Ray (for example
+        /// "ray-store-intro"). A new line cuts off the one before, so Ray never talks
+        /// over himself, and the music dips under him while he speaks.
+        /// </summary>
+        public void Voice(string line, float volume = 1f)
+        {
+            var clip = Resources.Load<AudioClip>("ForgeAudio/Ray/" + line);
+            if (clip == null) { Debug.LogWarning($"[Forge] no Ray line {line}"); return; }
+            _voice.Stop();
+            _voice.clip = clip;
+            _voice.volume = volume;
+            _voice.Play();
+        }
+
+        /// <summary>True while Ray is talking.</summary>
+        public bool Speaking => _voice != null && _voice.isPlaying;
+
+        private void Update()
+        {
+            // Duck the music to a third while Ray speaks, back up when he's done.
+            if (_intensity < 0 || _fadeRunning) return;
+            var target = (Speaking ? MusicVolume / 3f : MusicVolume);
+            var source = _music[_intensity];
+            source.volume = Mathf.MoveTowards(source.volume, target, Time.unscaledDeltaTime * MusicVolume * 2f);
+        }
+
         /// <summary>Start or stop a looping bed (the conveyor's rumble).</summary>
         public void Loop(string cue, float volume = 0.5f)
         {
@@ -118,12 +148,14 @@ namespace SoteriaForge.Games
             }
             _intensity = level;
             if (_fade != null) StopCoroutine(_fade);
+            _fadeRunning = false;
             _fade = StartCoroutine(FadeTo(level));
         }
 
         public void StopMusic()
         {
             if (_fade != null) StopCoroutine(_fade);
+            _fadeRunning = false;
             foreach (var source in _music) source.Stop();
             _intensity = -1;
         }
@@ -132,6 +164,7 @@ namespace SoteriaForge.Games
         {
             var from = new float[3];
             for (var i = 0; i < 3; i++) from[i] = _music[i].volume;
+            _fadeRunning = true;
             for (var t = 0f; t < Crossfade; t += Time.unscaledDeltaTime)
             {
                 var k = t / Crossfade;
@@ -140,6 +173,7 @@ namespace SoteriaForge.Games
                 yield return null;
             }
             for (var i = 0; i < 3; i++) _music[i].volume = i == level ? MusicVolume : 0f;
+            _fadeRunning = false;
         }
     }
 }

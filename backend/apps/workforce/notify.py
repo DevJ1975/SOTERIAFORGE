@@ -20,6 +20,8 @@ from django.db import IntegrityError, transaction
 from apps.accounts.emails import _base_url
 from apps.accounts.models import Member, Role
 from apps.mailer import content, outbox
+from apps.mailer.i18n import lang_for, long_date
+from apps.notify import push
 
 from . import rules, services
 from .models import (
@@ -47,6 +49,9 @@ def _deliver(tenant, recipient: Member, kind: str, key: str, message: content.Co
             outbox.send(
                 f"training_{kind}", recipient.email, message, tenant=tenant, member=recipient
             )
+            # Same notice on the learner's phone or iPad, if they use the Forge app.
+            # It rides the same transaction, so a duplicate key skips both.
+            push.training_due(tenant.pk, recipient, key=key, subject=message.subject)
         return True
     except IntegrityError:  # already sent
         return False
@@ -101,37 +106,71 @@ def _most_urgent_first(trainings, today: date) -> list[TrainingAssignment]:
 NOTIFIABLE = (Member.Status.ACTIVE, Member.Status.INVITED)
 
 
-def _wording(kind: str, training: TrainingAssignment, employee: Member, *, to_supervisor: bool):
+def _wording(
+    kind: str, training: TrainingAssignment, employee: Member, *, to_supervisor: bool, lang="en"
+):
+    """(subject, line) of a reminder, in `lang` ("en" or "es")."""
     course = training.course.title
+    due = long_date(training.effective_due_on, lang)
+    if lang == "es":
+        # "Your" / "Ana's" reads as "Su" / "de Ana" in Spanish: the owner moves to the end.
+        de = f" de {employee.label}" if to_supervisor else ""
+        su = "La" if to_supervisor else "Su"
+        if kind == "refresher":
+            return (
+                f"Repaso abierto: {course}",
+                f'{su} certificación{de} de "{course}" está por renovarse. El curso está '
+                f"abierto otra vez y el repaso vence el {due}.",
+            )
+        if kind == "overdue":
+            return (
+                f"Vencida: {course}",
+                f'{su} capacitación obligatoria{de} "{course}" vencía el {due} y aún no '
+                "está terminada.",
+            )
+        if kind == "expired":
+            return (
+                f"Certificación vencida: {course}",
+                f'{su} certificación{de} de "{course}" venció el '
+                f"{long_date(services.expires_on(training), lang)}. Se requiere un repaso.",
+            )
+        if kind == "expiring":
+            return (
+                f"Repaso próximo: {course}",
+                f'{su} certificación{de} de "{course}" vence el '
+                f"{long_date(services.expires_on(training), lang)}. Planee el repaso ahora.",
+            )
+        return (
+            f"Capacitación para el {due}: {course}",
+            f'{su} capacitación obligatoria{de} "{course}" vence el {due}.',
+        )
     who = f"{employee.label}'s" if to_supervisor else "Your"
-    due = training.effective_due_on
     if kind == "refresher":
         return (
             f"Refresher open: {course}",
             f'{who} certification for "{course}" is coming up for renewal. The course is open '
-            f"again and the refresher is due by {due:%B %-d, %Y}.",
+            f"again and the refresher is due by {due}.",
         )
     if kind == "overdue":
         return (
             f"Overdue: {course}",
-            f'{who} required training "{course}" was due on {due:%B %-d, %Y} '
-            "and isn't finished yet.",
+            f'{who} required training "{course}" was due on {due} and isn\'t finished yet.',
         )
     if kind == "expired":
         return (
             f"Certification expired: {course}",
             f'{who} certification for "{course}" expired on '
-            f"{services.expires_on(training):%B %-d, %Y}. A refresher is required.",
+            f"{long_date(services.expires_on(training), lang)}. A refresher is required.",
         )
     if kind == "expiring":
         return (
             f"Refresher coming up: {course}",
             f'{who} certification for "{course}" expires on '
-            f"{services.expires_on(training):%B %-d, %Y}. Plan the refresher now.",
+            f"{long_date(services.expires_on(training), lang)}. Plan the refresher now.",
         )
     return (
-        f"Training due {due:%b %-d}: {course}",
-        f'{who} required training "{course}" is due on {due:%B %-d, %Y}.',
+        f"Training due {training.effective_due_on:%b %-d}: {course}",
+        f'{who} required training "{course}" is due on {due}.',
     )
 
 
@@ -193,15 +232,19 @@ def send_reminders(tenant, today: date) -> int:
             bool(boss and boss.email),
         )
         if to_employee:
-            subject, line = _wording(kind, training, employee, to_supervisor=False)
-            message = content.training_notice(employee.label, subject, line, link, team=False)
+            lang = lang_for(employee, tenant)
+            subject, line = _wording(kind, training, employee, to_supervisor=False, lang=lang)
+            message = content.training_notice(
+                employee.label, subject, line, link, team=False, lang=lang
+            )
             if _deliver(tenant, employee, kind, f"emp:{base}", message):
                 sent += 1
 
         if to_supervisor:
-            subject, line = _wording(kind, training, employee, to_supervisor=True)
+            lang = lang_for(boss, tenant)
+            subject, line = _wording(kind, training, employee, to_supervisor=True, lang=lang)
             message = content.training_notice(
-                boss.label, subject, line, _base_url(boss) + "/my-team", team=True
+                boss.label, subject, line, _base_url(boss) + "/my-team", team=True, lang=lang
             )
             if _deliver(tenant, boss, kind, f"sup:{boss.pk}:{base}", message):
                 sent += 1
@@ -234,7 +277,11 @@ def _admin_digest(tenant, today: date) -> int:
     ).exclude(email="")
     for admin in admins:
         message = content.training_digest(
-            admin.label, len(overdue), items, f"{_base_url(admin)}/training-matrix"
+            admin.label,
+            len(overdue),
+            items,
+            f"{_base_url(admin)}/training-matrix",
+            lang=lang_for(admin, tenant),
         )
         key = f"digest:{tenant.pk}:{admin.pk}:{week}"
         if _deliver(tenant, admin, "digest", key, message):

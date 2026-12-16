@@ -13,6 +13,7 @@ export default [
       '**/.venv',
       '**/staticfiles',
       'apps/learner/src/app/sync/wasm/**',
+      'apps/learner/src/app/pages/lesson/immersive/wasm/**',
     ],
   },
   {

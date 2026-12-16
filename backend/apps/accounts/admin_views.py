@@ -10,7 +10,7 @@ from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from drf_spectacular.utils import extend_schema
 from rest_framework import serializers, status
-from rest_framework.exceptions import PermissionDenied
+from rest_framework.exceptions import PermissionDenied, ValidationError
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -37,7 +37,7 @@ from apps.workforce.models import EmployeeProfile, PositionAssignment, TrainingA
 
 from . import avatars, services, tokens
 from .emails import pin_sign_in_url
-from .models import ASSIGNABLE_ROLES, Member, Role
+from .models import ASSIGNABLE_ROLES, Member, OneTimeToken, Role
 from .permissions import HasTenantRole, IsActiveMember
 from .serializers import MemberSerializer
 
@@ -51,6 +51,10 @@ class InviteSerializer(serializers.Serializer):
     email = serializers.EmailField()
     role = serializers.ChoiceField(choices=ASSIGNABLE_ROLES)
     displayName = serializers.CharField(max_length=200, required=False, allow_blank=True)
+    # Language of the emails they get: "" = this organization's default (else English).
+    emailLanguage = serializers.ChoiceField(  # noqa: N815
+        choices=["", "en", "es"], default="", required=False
+    )
 
 
 class InviteResultSerializer(serializers.Serializer):
@@ -58,6 +62,8 @@ class InviteResultSerializer(serializers.Serializer):
     # The same link the email carries, so an admin can pass it on while email
     # delivery isn't configured.
     inviteLink = serializers.CharField()
+    # "sent", "queued" (the mail queue will retry), "not_configured" (no mail host).
+    email = serializers.CharField()
 
 
 class InviteView(TenantAdminView):
@@ -75,15 +81,80 @@ class InviteView(TenantAdminView):
                 email=data["email"],
                 role=data["role"],
                 display_name=data.get("displayName", ""),
+                email_language=data.get("emailLanguage", ""),
             )
-        services.send_invite(member, raw)
+        email = services.send_invite(member, raw)
         return Response(
             {
                 "member": MemberSerializer(member).data,
                 "inviteLink": services.invite_link(member, raw),
+                "email": email,
             },
             status=status.HTTP_201_CREATED,
         )
+
+
+class ResendInviteView(TenantAdminView):
+    """Email someone who hasn't accepted yet a fresh invite link ("Resend invite").
+
+    The old link stops working. The answer carries the new link too, for when the
+    email doesn't arrive (a typo in the address, a spam folder).
+    """
+
+    @extend_schema(request=None, responses=InviteResultSerializer)
+    def post(self, request, member_id):
+        services.forbid_demo_tester(request.user)
+        with transaction.atomic():
+            member = get_object_or_404(
+                Member.objects.select_for_update(), pk=member_id, tenant=request.tenant
+            )
+            if member.status != Member.Status.INVITED:
+                raise ValidationError(
+                    "They've accepted already. They can use Forgot password to get back in."
+                )
+            if not member.email:
+                raise ValidationError("They have no email address to send to.")
+            raw = tokens.issue_one_time(member, OneTimeToken.Purpose.INVITE)
+            record(
+                action="member.invite.reissued",
+                actor=request.user,
+                tenant=request.tenant,
+                target=member,
+                emailed=True,
+            )
+        # After the commit, so the emailed link is the one that works.
+        email = services.send_invite(member, raw)
+        response = Response(
+            {
+                "member": MemberSerializer(member).data,
+                "inviteLink": services.invite_link(member, raw),
+                "email": email,
+            }
+        )
+        response["Cache-Control"] = "no-store"  # the link signs someone up
+        return response
+
+
+class EmailLanguageSerializer(serializers.Serializer):
+    # "" = this organization's default (else English).
+    emailLanguage = serializers.ChoiceField(choices=["", "en", "es"])  # noqa: N815
+
+
+class MemberEmailLanguageView(TenantAdminView):
+    """Set the language of the emails Forge sends someone (People page)."""
+
+    @extend_schema(request=EmailLanguageSerializer, responses=MemberSerializer)
+    def put(self, request, member_id):
+        body = EmailLanguageSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        services.forbid_demo_tester(request.user)
+        with transaction.atomic():
+            member = get_object_or_404(
+                Member.objects.select_for_update(), pk=member_id, tenant=request.tenant
+            )
+            member.email_language = body.validated_data["emailLanguage"]
+            member.save(update_fields=["email_language", "updated_at"])
+        return Response(MemberSerializer(member).data)
 
 
 class PinMemberSerializer(serializers.Serializer):

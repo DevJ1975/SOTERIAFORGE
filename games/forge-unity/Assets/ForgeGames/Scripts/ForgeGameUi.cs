@@ -37,18 +37,44 @@ namespace SoteriaForge.Games
             return tex;
         }
 
-        /// <summary>Scale the canvas to the screen (letterboxed). Call first in OnGUI.</summary>
-        public static Rect Begin()
+        /// <summary>
+        /// Scale the canvas to the screen (letterboxed). Call first in OnGUI. Pass
+        /// clear: false when a 3D world is behind the screen, so it isn't painted over.
+        /// </summary>
+        public static Rect Begin(bool clear = true)
         {
-            var scale = Mathf.Min(Screen.width / W, Screen.height / H);
-            var offset = new Vector2((Screen.width - W * scale) / 2f, (Screen.height - H * scale) / 2f);
-            GUI.color = Color.black;
-            GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), White);
+            var scale = Scale;
+            var offset = Offset;
+            if (clear)
+            {
+                GUI.color = Color.black;
+                GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), White);
+            }
             GUI.color = Color.white;
             GUI.matrix = Matrix4x4.TRS(offset, Quaternion.identity, new Vector3(scale, scale, 1f));
             EnsureStyles();
             return new Rect(0, 0, W, H);
         }
+
+        /// <summary>How many screen pixels one canvas unit is.</summary>
+        public static float Scale => Mathf.Min(Screen.width / W, Screen.height / H);
+
+        /// <summary>Where the canvas's top-left corner sits on the screen (the letterbox).</summary>
+        public static Vector2 Offset => new Vector2((Screen.width - W * Scale) / 2f, (Screen.height - H * Scale) / 2f);
+
+        /// <summary>
+        /// A canvas point (IMGUI, y down) as a screen point (y up), for a camera ray:
+        /// the 3D games pick what was tapped with Camera.ScreenPointToRay.
+        /// </summary>
+        public static Vector2 CanvasToScreen(Vector2 p)
+        {
+            var s = Offset + p * Scale;
+            return new Vector2(s.x, Screen.height - s.y);
+        }
+
+        /// <summary>A screen point (y up) as a canvas point, to draw a label over a 3D object.</summary>
+        public static Vector2 ScreenToCanvas(Vector3 screen) =>
+            (new Vector2(screen.x, Screen.height - screen.y) - Offset) / Scale;
 
         public static Texture2D White => _white != null ? _white : (_white = Solid(Color.white));
 
