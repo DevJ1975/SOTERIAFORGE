@@ -97,7 +97,7 @@ public enum AppVersion {
 /// Which messages this person has opened, kept on the device per person (a shared iPad
 /// has several). The server doesn't track reads: it would be one more thing for a
 /// company to ask about, and the badge is the only place it matters.
-public struct ReadMessages: Sendable {
+public struct ReadMessages {
     private let key: String
     private let defaults: UserDefaults
 
