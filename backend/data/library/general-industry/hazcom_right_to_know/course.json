@@ -94,6 +94,30 @@
     },
     "floor_check": {
       "file": "floor_check.jpg"
+    },
+    "ghs_flame": {
+      "file": "ghs_flame.jpg"
+    },
+    "ghs_oxid": {
+      "file": "ghs_oxid.jpg"
+    },
+    "ghs_explos": {
+      "file": "ghs_explos.jpg"
+    },
+    "ghs_gas": {
+      "file": "ghs_gas.jpg"
+    },
+    "ghs_skull": {
+      "file": "ghs_skull.jpg"
+    },
+    "ghs_health": {
+      "file": "ghs_health.jpg"
+    },
+    "ghs_excl": {
+      "file": "ghs_excl.jpg"
+    },
+    "ghs_env": {
+      "file": "ghs_env.jpg"
     }
   },
   "videos": {},
@@ -259,6 +283,52 @@
           "script": "When a new chemical shows up in your area with a hazard you haven't been trained on, you get trained on it before you use it. That can be a short briefing from your supervisor with the safety data sheet in hand. If someone hands you a product you've never seen and says, 'Just use it like the old one,' ask for the SDS first.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
         }
+      },
+      {
+        "id": "l1_4",
+        "title": "Your scavenger hunt",
+        "layout": "content",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "bullets",
+            "id": "l1_4-b",
+            "items": [
+              "Find each one before your next shift.",
+              "Your supervisor checks them on the floor check."
+            ]
+          },
+          {
+            "type": "acknowledge",
+            "id": "l1_4-a1",
+            "text": "Safety data sheets: {{site.sds_location}}. I'll find them before my next shift."
+          },
+          {
+            "type": "acknowledge",
+            "id": "l1_4-a2",
+            "text": "Written program: {{site.hazcom_program_location}}. I'll find it before my next shift."
+          },
+          {
+            "type": "acknowledge",
+            "id": "l1_4-a3",
+            "text": "I'll walk from my workstation to the nearest eyewash and time it. It should take about 10 seconds."
+          },
+          {
+            "type": "acknowledge",
+            "id": "l1_4-a4",
+            "text": "My contact for chemical questions: {{site.safety_contact}}."
+          },
+          {
+            "type": "callout",
+            "id": "l1_4-c",
+            "tone": "tip",
+            "text": "You don't need permission to look at the SDS or the program."
+          }
+        ],
+        "narration": {
+          "script": "Here's your hunt. Before your next shift, find four things at your own site. Where the safety data sheets are. Where the written program is kept. The nearest eyewash to where you work, and how long it takes you to walk there. And who to ask when you have a question about a chemical. Check each one off when you know it. Your supervisor will ask you to show them on the floor check.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
       }
     ],
     "l2": [
@@ -319,6 +389,28 @@
               "Caution on a container? Check the SDS.",
               "Wall signs are a different system."
             ]
+          },
+          {
+            "type": "question",
+            "id": "l2_2-q",
+            "prompt": "A container's label says CAUTION in big letters. What do you do?",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Treat it as the mildest hazard there is"
+              },
+              {
+                "id": "b",
+                "text": "Check the SDS: it's probably an old or consumer label"
+              },
+              {
+                "id": "c",
+                "text": "Use it without PPE, Caution means it's safe"
+              }
+            ],
+            "correct": ["b"],
+            "explain": "GHS labels only use Danger or Warning. Caution on a container usually means an older or consumer label, so the safety data sheet tells you the real hazard.",
+            "xp": 10
           }
         ],
         "narration": {
@@ -352,6 +444,28 @@
             "id": "l2_3-c",
             "tone": "hazard",
             "text": "Eyes: eyewash first. Someone else gets the SDS."
+          },
+          {
+            "type": "question",
+            "id": "l2_3-q",
+            "prompt": "The label says rinse eyes 'for several minutes.' Our rule says a full 15 minutes at the eyewash. Which do you follow?",
+            "choices": [
+              {
+                "id": "a",
+                "text": "The label, it's the law"
+              },
+              {
+                "id": "b",
+                "text": "The longer one: a full 15 minutes at the eyewash"
+              },
+              {
+                "id": "c",
+                "text": "Whichever is quicker"
+              }
+            ],
+            "correct": ["b"],
+            "explain": "The label gives the minimum. When the label and your site's rule differ, follow the longer, safer one, and tell your supervisor.",
+            "xp": 10
           }
         ],
         "narration": {
@@ -411,6 +525,32 @@
             "id": "l3_1-c",
             "tone": "rule",
             "text": "29 CFR 1910.1200 Appendix C."
+          },
+          {
+            "type": "question",
+            "id": "l3_1-q",
+            "prompt": "Which pictogram warns that a product can make a fire burn hotter, so it stays away from flammables?",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Flame"
+              },
+              {
+                "id": "b",
+                "text": "Flame over a circle"
+              },
+              {
+                "id": "c",
+                "text": "Exploding bomb"
+              },
+              {
+                "id": "d",
+                "text": "Gas cylinder"
+              }
+            ],
+            "correct": ["b"],
+            "explain": "Flame over a circle is an oxidizer. It feeds a fire with oxygen, so it never gets stored with flammables.",
+            "xp": 10
           }
         ],
         "narration": {
@@ -472,6 +612,28 @@
             "id": "l3_3-c",
             "tone": "rule",
             "text": "29 CFR 1910.1200(h)(3)(ii)."
+          },
+          {
+            "type": "question",
+            "id": "l3_3-q",
+            "prompt": "Why can a nitrogen leak catch you off guard?",
+            "choices": [
+              {
+                "id": "a",
+                "text": "It has no smell, and losing your oxygen has no pictogram"
+              },
+              {
+                "id": "b",
+                "text": "It always sets off the fire alarm"
+              },
+              {
+                "id": "c",
+                "text": "It smells like rotten eggs, but only at first"
+              }
+            ],
+            "correct": ["a"],
+            "explain": "Nitrogen pushes the oxygen out of a room with no smell and no warning. The cylinder shows the gas-under-pressure symbol, but nothing on it says 'this can suffocate you'. Read the words.",
+            "xp": 10
           }
         ],
         "narration": {
@@ -512,6 +674,32 @@
             "id": "l4_1-c",
             "tone": "rule",
             "text": "29 CFR 1910.1200(g)(2) and Appendix D."
+          },
+          {
+            "type": "question",
+            "id": "l4_1-q",
+            "prompt": "A drum is leaking and you're trained to clean it up. Which SDS section tells you how, and what PPE to wear for the cleanup?",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Section 2"
+              },
+              {
+                "id": "b",
+                "text": "Section 4"
+              },
+              {
+                "id": "c",
+                "text": "Section 6"
+              },
+              {
+                "id": "d",
+                "text": "Section 8"
+              }
+            ],
+            "correct": ["c"],
+            "explain": "Section 6, accidental release, covers spill cleanup and the PPE for it. Section 8 is the PPE for normal use, and a spill can need more.",
+            "xp": 10
           }
         ],
         "narration": {
@@ -574,6 +762,28 @@
             "id": "l4_3-c",
             "tone": "hazard",
             "text": "Poison Control: 1-800-222-1222."
+          },
+          {
+            "type": "question",
+            "id": "l4_3-q",
+            "prompt": "A coworker gets splashed in the eyes. What happens first?",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Someone finds the SDS and reads section 4"
+              },
+              {
+                "id": "b",
+                "text": "They get to the eyewash right now"
+              },
+              {
+                "id": "c",
+                "text": "You call the supplier"
+              }
+            ],
+            "correct": ["b"],
+            "explain": "Seconds count. Eyewash first, eyelids open, a full fifteen minutes. Someone else pulls section 4 and calls for help.",
+            "xp": 10
           }
         ],
         "narration": {
@@ -609,6 +819,28 @@
             "id": "l5_1-c",
             "tone": "rule",
             "text": "29 CFR 1910.1200(f)(6) and (f)(8)."
+          },
+          {
+            "type": "question",
+            "id": "l5_1-q",
+            "prompt": "You fill a spray bottle and leave it on the cart for second shift. What does it need?",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Nothing, you filled it"
+              },
+              {
+                "id": "b",
+                "text": "A label with the product name and its hazards"
+              },
+              {
+                "id": "c",
+                "text": "Your initials and today's date"
+              }
+            ],
+            "correct": ["b"],
+            "explain": "Someone else will pick it up, so it needs a workplace label: the product name and its hazards. Only a container you fill and use up yourself, on your shift, can skip it.",
+            "xp": 10
           }
         ],
         "narration": {
@@ -642,6 +874,28 @@
             "id": "l5_2-c",
             "tone": "hazard",
             "text": "On the diamond, 4 is worst. On the label, Category 1 is worst."
+          },
+          {
+            "type": "question",
+            "id": "l5_2-q",
+            "prompt": "The NFPA diamond on a storeroom door has a 4 in the red box. What does that tell you?",
+            "choices": [
+              {
+                "id": "a",
+                "text": "A mild fire hazard"
+              },
+              {
+                "id": "b",
+                "text": "A severe fire hazard"
+              },
+              {
+                "id": "c",
+                "text": "The same as GHS Category 4"
+              }
+            ],
+            "correct": ["b"],
+            "explain": "On the diamond and HMIS bars, 4 is the worst. On a GHS label and SDS it runs the other way: Category 1 is the worst.",
+            "xp": 10
           }
         ],
         "narration": {
@@ -740,6 +994,28 @@
             "id": "l6_2-c",
             "tone": "rule",
             "text": "29 CFR 1910.1200(h)(3)(i)."
+          },
+          {
+            "type": "question",
+            "id": "l6_2-q",
+            "prompt": "The solvent smell faded after ten minutes. Is the vapor gone?",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Yes, no smell means it's gone"
+              },
+              {
+                "id": "b",
+                "text": "Not necessarily: your nose gets used to a smell"
+              },
+              {
+                "id": "c",
+                "text": "Yes, if a door is open"
+              }
+            ],
+            "correct": ["b"],
+            "explain": "Your nose gets used to a smell in minutes, and some gases never had one. A fading smell is not an all-clear. Leave, warn, report.",
+            "xp": 10
           }
         ],
         "narration": {
@@ -805,6 +1081,28 @@
             "id": "l7_1-c",
             "tone": "tip",
             "text": "Not every glove stops every chemical. Nitrile is a poor match for acetone; the SDS names the right material."
+          },
+          {
+            "type": "question",
+            "id": "l7_1-q",
+            "prompt": "Section 8 of the acetone SDS names butyl rubber gloves. All you have on the bench is nitrile. What do you do?",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Use the nitrile, a glove is a glove"
+              },
+              {
+                "id": "b",
+                "text": "Get butyl gloves before you start"
+              },
+              {
+                "id": "c",
+                "text": "Wear two pairs of nitrile"
+              }
+            ],
+            "correct": ["b"],
+            "explain": "Acetone gets through nitrile in minutes, and two pairs only buy you a few more. Use the glove material the SDS names.",
+            "xp": 10
           }
         ],
         "narration": {
@@ -897,6 +1195,33 @@
             "id": "l7_4-c",
             "tone": "rule",
             "text": "Emergency response: 29 CFR 1910.120."
+          },
+          {
+            "type": "question",
+            "id": "l7_4-q",
+            "prompt": "When do you leave a spill and call it in? Choose all that apply.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "You don't know what it is"
+              },
+              {
+                "id": "b",
+                "text": "It's fuming"
+              },
+              {
+                "id": "c",
+                "text": "It's spreading toward a floor drain"
+              },
+              {
+                "id": "d",
+                "text": "It's a small spill of a cleaner you know, you're trained, you have the PPE and your site allows it"
+              }
+            ],
+            "correct": ["a", "b", "c"],
+            "explain": "Unknown, fuming, heading for a drain, or anyone hurt: leave, keep people back, and call it in. Only a small, known spill you're trained, equipped and allowed to handle is yours to clean up.",
+            "xp": 10,
+            "multiple": true
           }
         ],
         "narration": {
@@ -932,6 +1257,28 @@
             "id": "l8_1-c",
             "tone": "rule",
             "text": "29 CFR 1910.1200(f)(12), as revised May 2024."
+          },
+          {
+            "type": "question",
+            "id": "l8_1-q",
+            "prompt": "You open a box of tiny lab vials. Each vial has only a short label. Where is the full label?",
+            "choices": [
+              {
+                "id": "a",
+                "text": "There isn't one"
+              },
+              {
+                "id": "b",
+                "text": "On the outer box, so keep the box"
+              },
+              {
+                "id": "c",
+                "text": "Only on the SDS"
+              }
+            ],
+            "correct": ["b"],
+            "explain": "Very small containers can carry a short label, with the full label on the outer package. Keep the box until the last vial is used up.",
+            "xp": 10
           }
         ],
         "narration": {
@@ -1746,6 +2093,495 @@
           }
         ]
       }
+    },
+    "signals": {
+      "title": "Danger or Warning?",
+      "config": {
+        "kind": "flip_reveal",
+        "title": "Read the hazard statement. Danger or Warning? Flip to check.",
+        "cards": [
+          {
+            "id": "fatal",
+            "label": "Fatal if inhaled.",
+            "revealText": "Danger. The most severe toxic hazards get Danger and the skull and crossbones."
+          },
+          {
+            "id": "burns",
+            "label": "Causes severe skin burns and eye damage.",
+            "revealText": "Danger. Corrosives that burn skin and eyes get Danger and the corrosion pictogram."
+          },
+          {
+            "id": "hiflam",
+            "label": "Highly flammable liquid and vapor.",
+            "revealText": "Danger. Acetone is one. The flame pictogram goes with it."
+          },
+          {
+            "id": "flam",
+            "label": "Flammable liquid and vapor.",
+            "revealText": "Warning. Still catches fire, just less easily than a 'highly flammable' liquid."
+          },
+          {
+            "id": "irrit",
+            "label": "Causes skin irritation.",
+            "revealText": "Warning, with the exclamation mark. Less severe, but still wear the gloves the label calls for."
+          },
+          {
+            "id": "cancer",
+            "label": "May cause cancer.",
+            "revealText": "Danger, with the health hazard pictogram."
+          },
+          {
+            "id": "suspect",
+            "label": "Suspected of causing cancer.",
+            "revealText": "Warning, with the same health hazard pictogram. Same symbol, different signal word: read both."
+          }
+        ]
+      }
+    },
+    "pictosort": {
+      "title": "What the pictogram means for you",
+      "config": {
+        "kind": "sort_buckets",
+        "title": "Sort each pictogram by the kind of harm it warns about.",
+        "passMark": 75,
+        "cards": [
+          {
+            "id": "flame",
+            "label": "Flame",
+            "imageUrl": "picture:ghs_flame"
+          },
+          {
+            "id": "oxid",
+            "label": "Flame over circle",
+            "imageUrl": "picture:ghs_oxid"
+          },
+          {
+            "id": "explos",
+            "label": "Exploding bomb",
+            "imageUrl": "picture:ghs_explos"
+          },
+          {
+            "id": "gas",
+            "label": "Gas cylinder",
+            "imageUrl": "picture:ghs_gas"
+          },
+          {
+            "id": "skull",
+            "label": "Skull and crossbones",
+            "imageUrl": "picture:ghs_skull"
+          },
+          {
+            "id": "health",
+            "label": "Health hazard",
+            "imageUrl": "picture:ghs_health"
+          },
+          {
+            "id": "excl",
+            "label": "Exclamation mark",
+            "imageUrl": "picture:ghs_excl"
+          },
+          {
+            "id": "env",
+            "label": "Environment",
+            "imageUrl": "picture:ghs_env"
+          }
+        ],
+        "buckets": [
+          {
+            "id": "phys",
+            "label": "Fire, explosion or pressure: keep heat and sparks away",
+            "correctCardIds": ["flame", "oxid", "explos", "gas"]
+          },
+          {
+            "id": "body",
+            "label": "Harms your body: follow the label and SDS for PPE",
+            "correctCardIds": ["skull", "health", "excl"]
+          },
+          {
+            "id": "envr",
+            "label": "Harms fish and wildlife: keep it out of drains",
+            "correctCardIds": ["env"]
+          }
+        ]
+      }
+    },
+    "dusthunt": {
+      "title": "Dust hunt",
+      "config": {
+        "kind": "inspect_hotspots",
+        "title": "No fire pictogram on these bags. Tap each spot: report what could start a dust explosion, and leave what's fine.",
+        "imageUrl": "picture:dust_grinder",
+        "imageAlt": "A dusty work area: a bench grinder, dust hanging in the light, dust on wall rails and ledges, open paper bags of fine powder on a pallet, and a closed steel cabinet.",
+        "removeLabel": "Report it",
+        "proceedLabel": "It's fine",
+        "passMark": 80,
+        "spots": [
+          {
+            "id": "grinder",
+            "label": "Bench grinder",
+            "x": 23,
+            "y": 36,
+            "defect": true,
+            "finding": "A grinder throws sparks. Right next to fine dust, that's the spark that sets off a dust cloud. Report it."
+          },
+          {
+            "id": "haze",
+            "label": "Dust in the air",
+            "x": 44,
+            "y": 20,
+            "defect": true,
+            "finding": "Dust hanging in the air. A cloud of fine dust plus a spark can explode. Stop and report it."
+          },
+          {
+            "id": "ledges",
+            "label": "Dust on the wall rails",
+            "x": 52,
+            "y": 33,
+            "defect": true,
+            "finding": "Settled dust on ledges and rails. One bump or blast of air throws it into a cloud. It needs cleaning up the safe way, not with compressed air."
+          },
+          {
+            "id": "bags",
+            "label": "Open bags of powder",
+            "x": 74,
+            "y": 52,
+            "defect": true,
+            "finding": "Open bags spilling fine powder. There's no fire pictogram, so read the words: the SDS may say it can form combustible dust in air. Close them up and report the spill."
+          },
+          {
+            "id": "cabinet",
+            "label": "Steel cabinet",
+            "x": 88,
+            "y": 52,
+            "defect": false,
+            "finding": "A closed steel cabinet. Fine."
+          }
+        ]
+      }
+    },
+    "worst": {
+      "title": "Which number is worst?",
+      "config": {
+        "kind": "flip_reveal",
+        "title": "Diamond, bar or label? Flip to see what the number means.",
+        "cards": [
+          {
+            "id": "nfpa4",
+            "label": "NFPA diamond: 4 in the red box",
+            "revealText": "Severe fire hazard. On NFPA and HMIS, 4 is the worst."
+          },
+          {
+            "id": "hmis3",
+            "label": "HMIS bar: 3 in the red box",
+            "revealText": "Serious fire hazard, one step below the worst."
+          },
+          {
+            "id": "nfpa0",
+            "label": "NFPA diamond: 0 in the blue box",
+            "revealText": "Lowest NFPA health rating. The diamond is for fires and emergencies, so still read the SDS for everyday exposure."
+          },
+          {
+            "id": "ghs1",
+            "label": "GHS: Category 1 on an SDS",
+            "revealText": "The most severe in its hazard class. On GHS, the numbers run the other way."
+          },
+          {
+            "id": "ghs4",
+            "label": "GHS: Category 4, acute toxicity",
+            "revealText": "The least severe acute toxicity category, with Warning and the exclamation mark. Harmful, not harmless."
+          }
+        ]
+      }
+    },
+    "senses": {
+      "title": "Senses check",
+      "config": {
+        "kind": "scenario_cards",
+        "title": "What are your senses telling you? What do you do?",
+        "passMark": 80,
+        "scenarios": [
+          {
+            "id": "frost",
+            "prompt": "On a warm afternoon you see frost building up on a fitting of a gas line.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "It's normal for gas lines.",
+                "isCorrect": false,
+                "feedback": "Frost on a warm day means gas is escaping and chilling the fitting."
+              },
+              {
+                "id": "b",
+                "text": "Leave, warn the people around you and report it.",
+                "isCorrect": true,
+                "feedback": "Right. Frost is a sign you can see. Leave, warn, report."
+              },
+              {
+                "id": "c",
+                "text": "Knock the frost off to get a better look.",
+                "isCorrect": false,
+                "feedback": "Don't go closer. Finding the leak is a job for people trained and equipped for it."
+              }
+            ]
+          },
+          {
+            "id": "hiss",
+            "prompt": "You hear a steady hiss near the cylinder rack, but you can't see anything wrong.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Lean in and listen to find it.",
+                "isCorrect": false,
+                "feedback": "Never go looking for the source. Some gases take your oxygen without a smell."
+              },
+              {
+                "id": "b",
+                "text": "Ignore it if you can't see anything.",
+                "isCorrect": false,
+                "feedback": "Most leaks can't be seen. A hiss is a warning."
+              },
+              {
+                "id": "c",
+                "text": "Leave, warn others and report it.",
+                "isCorrect": true,
+                "feedback": "Right. Trust your ears. Leave, warn, report."
+              }
+            ]
+          },
+          {
+            "id": "dizzy",
+            "prompt": "Two coworkers by the dip tank say they have headaches and feel dizzy.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Get everyone, you included, away to fresh air, report it, and don't go back in.",
+                "isCorrect": true,
+                "feedback": "Right. Symptoms in people are a warning sign of a release. Move away together and let trained people find the source."
+              },
+              {
+                "id": "b",
+                "text": "Tell them to drink water and keep working.",
+                "isCorrect": false,
+                "feedback": "Headaches and dizziness near a tank can mean vapor. Get away from it."
+              },
+              {
+                "id": "c",
+                "text": "Go check the tank lid yourself.",
+                "isCorrect": false,
+                "feedback": "If it's vapor, you'll breathe it too. Leave and report."
+              }
+            ]
+          },
+          {
+            "id": "collapse",
+            "prompt": "A coworker collapses inside a small room with a nitrogen manifold.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Run in and drag them out.",
+                "isCorrect": false,
+                "feedback": "Rescuers die this way. The same air that dropped them will drop you."
+              },
+              {
+                "id": "b",
+                "text": "Stay out, call for emergency help and keep others out.",
+                "isCorrect": true,
+                "feedback": "Right. Call for help that's trained and equipped to go in. Don't become the second victim."
+              },
+              {
+                "id": "c",
+                "text": "Hold your breath and go in fast.",
+                "isCorrect": false,
+                "feedback": "Without oxygen you can pass out in seconds, breath held or not."
+              }
+            ]
+          },
+          {
+            "id": "sheen",
+            "prompt": "A puddle with a rainbow sheen is spreading from under a drum toward a floor drain.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Hose it into the drain to get it off the floor.",
+                "isCorrect": false,
+                "feedback": "Never send a spill down a drain."
+              },
+              {
+                "id": "b",
+                "text": "Report it now so it's stopped before it reaches the drain.",
+                "isCorrect": true,
+                "feedback": "Right. Call it in fast. Protect the drain only if you're trained and your site allows it."
+              },
+              {
+                "id": "c",
+                "text": "Leave it, it's just oil.",
+                "isCorrect": false,
+                "feedback": "Oil on the floor is a slip hazard, and oil in a drain is an environmental release."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "n2room": {
+      "title": "Nitrogen room check",
+      "config": {
+        "kind": "inspect_hotspots",
+        "title": "You're about to walk past this room. Tap each spot: report what's wrong, and leave what's fine.",
+        "imageUrl": "picture:nitrogen_room",
+        "imageAlt": "A small room with a row of green nitrogen cylinders chained to the wall, a manifold with a frosted fitting, a pressure gauge, a floor drain and an open door.",
+        "removeLabel": "Report it",
+        "proceedLabel": "It's fine",
+        "passMark": 80,
+        "spots": [
+          {
+            "id": "frost",
+            "label": "Frosted fitting",
+            "x": 36,
+            "y": 17,
+            "defect": true,
+            "finding": "Frost on a fitting in a warm room means gas is escaping. Nitrogen has no smell. Don't go in: warn others and report it."
+          },
+          {
+            "id": "chains",
+            "label": "Cylinders on the wall",
+            "x": 48,
+            "y": 45,
+            "defect": false,
+            "finding": "Cylinders chained upright to the wall. Fine."
+          },
+          {
+            "id": "door",
+            "label": "Doorway",
+            "x": 92,
+            "y": 45,
+            "defect": true,
+            "finding": "No warning sign at the door. A room where nitrogen can build up should warn people before they walk in, and many sites add an oxygen alarm. Report it."
+          },
+          {
+            "id": "gauge",
+            "label": "Pressure gauge",
+            "x": 70,
+            "y": 17,
+            "defect": false,
+            "finding": "A pressure gauge on the manifold. Fine."
+          },
+          {
+            "id": "drain",
+            "label": "Floor drain",
+            "x": 67,
+            "y": 84,
+            "defect": false,
+            "finding": "A floor drain. Not a concern with a gas like nitrogen. Fine."
+          }
+        ]
+      }
+    },
+    "gloves": {
+      "title": "Glove Chooser",
+      "config": {
+        "kind": "scenario_cards",
+        "title": "Read section 8 of the SDS. Pick the right protection.",
+        "passMark": 75,
+        "scenarios": [
+          {
+            "id": "acetone",
+            "prompt": "SDS section 8, acetone: \"Hand protection: butyl rubber gloves. Nitrile and natural rubber are not recommended.\"",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Nitrile gloves",
+                "isCorrect": false,
+                "feedback": "The SDS says no. Acetone gets through nitrile in minutes."
+              },
+              {
+                "id": "b",
+                "text": "Butyl rubber gloves",
+                "isCorrect": true,
+                "feedback": "Right. Use the material section 8 names."
+              },
+              {
+                "id": "c",
+                "text": "Cotton work gloves",
+                "isCorrect": false,
+                "feedback": "Cotton soaks it up and holds it against your skin."
+              }
+            ]
+          },
+          {
+            "id": "caustic",
+            "prompt": "SDS section 8, sodium hydroxide solution: \"Hand protection: nitrile or neoprene gloves. Eye and face: chemical splash goggles and a face shield.\"",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Nitrile gloves and safety glasses",
+                "isCorrect": false,
+                "feedback": "Safety glasses leave gaps a splash gets through. Section 8 says goggles and a face shield."
+              },
+              {
+                "id": "b",
+                "text": "Nitrile gloves, splash goggles and a face shield",
+                "isCorrect": true,
+                "feedback": "Right. A corrosive splash can blind you. Goggles under a face shield."
+              },
+              {
+                "id": "c",
+                "text": "Leather work gloves and goggles",
+                "isCorrect": false,
+                "feedback": "Leather isn't on the list, and caustic eats through it."
+              }
+            ]
+          },
+          {
+            "id": "toluene",
+            "prompt": "SDS section 8, toluene: \"Hand protection: Viton or polyvinyl alcohol (PVA) gloves. PVA breaks down in water.\"",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Viton gloves",
+                "isCorrect": true,
+                "feedback": "Right. And keep PVA away from water-based jobs."
+              },
+              {
+                "id": "b",
+                "text": "Nitrile gloves, they're chemical gloves",
+                "isCorrect": false,
+                "feedback": "Not on this SDS. 'Chemical glove' doesn't mean every chemical."
+              },
+              {
+                "id": "c",
+                "text": "Latex gloves",
+                "isCorrect": false,
+                "feedback": "Not on the list. Solvents like toluene get through latex fast."
+              }
+            ]
+          },
+          {
+            "id": "drill",
+            "prompt": "You degreased a part with chemical gloves on. Now you're drilling it on the drill press.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Keep the chemical gloves on, they protect your hands.",
+                "isCorrect": false,
+                "feedback": "A spinning chuck can grab a glove and pull your hand in."
+              },
+              {
+                "id": "b",
+                "text": "Take the gloves off, plus rings, and roll up loose sleeves before you run the drill.",
+                "isCorrect": true,
+                "feedback": "Right. At rotating equipment, gloves come off. The right glove for one job is the wrong one for the next."
+              },
+              {
+                "id": "c",
+                "text": "Switch to tight cotton gloves.",
+                "isCorrect": false,
+                "feedback": "Any glove can be caught by a spinning spindle."
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   "quiz": {
@@ -1756,291 +2592,229 @@
         "id": "f01",
         "objective": "HAZCOM.1",
         "type": "mcq",
-        "prompt": "Who has the right to see the safety data sheets at work?",
+        "prompt": "First night on a new line. A degreaser you've never used is on your cart, and your lead says, 'Use it like the old stuff.' What do you do?",
         "points": 1,
         "options": [
           {
             "id": "a",
-            "text": "Only supervisors"
+            "text": "Use it like the old stuff"
           },
           {
             "id": "b",
-            "text": "Only the safety team"
+            "text": "Wear two pairs of gloves and go"
           },
           {
             "id": "c",
-            "text": "Any worker, on any shift",
+            "text": "Ask for the SDS and a quick briefing before you use it",
             "isCorrect": true
           },
           {
             "id": "d",
-            "text": "Only after an accident"
+            "text": "Wait until day shift to use it"
           }
         ],
         "answerKey": [],
         "feedback": {
-          "correct": "Safety data sheets must be readily accessible to workers on every shift. [1910.1200(g)(8)]",
-          "incorrect": "Safety data sheets must be readily accessible to workers on every shift. [1910.1200(g)(8)]"
+          "correct": "A new hazard in your area means training before you use it. [1910.1200(h)(1)]",
+          "incorrect": "A new hazard in your area means training before you use it. [1910.1200(h)(1)]"
         }
       },
       {
         "id": "f02",
-        "objective": "HAZCOM.1",
+        "objective": "HAZCOM.2",
         "type": "mcq",
-        "prompt": "A new chemical with a hazard you haven't been trained on arrives in your area. What should happen first?",
+        "prompt": "A drum's label is torn. You can read '...ANGER' and half a flame. What do you do?",
         "points": 1,
         "options": [
           {
             "id": "a",
-            "text": "You use it like the product it replaced"
+            "text": "Use it, it's probably the usual solvent"
           },
           {
             "id": "b",
-            "text": "You wait for the yearly refresher"
-          },
-          {
-            "id": "c",
-            "text": "You get trained on its hazards before you use it",
+            "text": "Don't use it; report it so the label is replaced from the SDS",
             "isCorrect": true
           },
           {
+            "id": "c",
+            "text": "Write 'solvent' on it in marker"
+          },
+          {
             "id": "d",
-            "text": "Nothing, if the label is on it"
+            "text": "Smell it to work out what it is"
           }
         ],
         "answerKey": [],
         "feedback": {
-          "correct": "Training is required when a new hazard is introduced into your work area. [1910.1200(h)(1)]",
-          "incorrect": "Training is required when a new hazard is introduced into your work area. [1910.1200(h)(1)]"
+          "correct": "A label you can't read is no label. Don't guess. [1910.1200(f)(9)]",
+          "incorrect": "A label you can't read is no label. Don't guess. [1910.1200(f)(9)]"
         }
       },
       {
         "id": "f03",
         "objective": "HAZCOM.2",
         "type": "mcq",
-        "prompt": "Which of these must be on a chemical maker's shipping label?",
+        "prompt": "A jug on the shelf says CAUTION and nothing else you recognize. What's your next step?",
         "points": 1,
         "options": [
           {
             "id": "a",
-            "text": "The date the container was opened"
+            "text": "Treat it as harmless"
           },
           {
             "id": "b",
-            "text": "The name of the last person who used it"
+            "text": "Check the SDS: it's probably an old or consumer label",
+            "isCorrect": true
           },
           {
             "id": "c",
-            "text": "The price"
+            "text": "Treat it as the most severe hazard and leave the building"
           },
           {
             "id": "d",
-            "text": "A signal word",
-            "isCorrect": true
+            "text": "Pour it into a labeled bottle"
           }
         ],
         "answerKey": [],
         "feedback": {
-          "correct": "The six required elements: product identifier, signal word, hazard statements, pictograms, precautionary statements, and the responsible party's name, address and phone. [1910.1200(f)(1)]",
-          "incorrect": "The six required elements: product identifier, signal word, hazard statements, pictograms, precautionary statements, and the responsible party's name, address and phone. [1910.1200(f)(1)]"
+          "correct": "GHS labels only use Danger or Warning. The SDS tells you the real hazard.",
+          "incorrect": "GHS labels only use Danger or Warning. The SDS tells you the real hazard."
         }
       },
       {
         "id": "f04",
-        "objective": "HAZCOM.2",
+        "objective": "HAZCOM.3",
         "type": "mcq",
-        "prompt": "Which signal word means the more severe hazard on a GHS label?",
+        "prompt": "You're working next to a grinder. Bags of fine aluminum powder nearby show no flame pictogram. What's the hidden hazard?",
         "points": 1,
         "options": [
           {
             "id": "a",
-            "text": "Warning"
+            "text": "None, with no flame it can't burn"
           },
           {
             "id": "b",
-            "text": "Caution"
+            "text": "Gas under pressure"
           },
           {
             "id": "c",
-            "text": "Notice"
+            "text": "Radiation"
           },
           {
             "id": "d",
-            "text": "Danger",
+            "text": "A dust cloud that can explode if it meets a spark",
             "isCorrect": true
           }
         ],
         "answerKey": [],
         "feedback": {
-          "correct": "Danger is for the more severe hazards, Warning for the less severe. GHS labels never use Caution or Notice.",
-          "incorrect": "Danger is for the more severe hazards, Warning for the less severe. GHS labels never use Caution or Notice."
+          "correct": "Combustible dust may have no pictogram. Read the words on the label and SDS.",
+          "incorrect": "Combustible dust may have no pictogram. Read the words on the label and SDS."
         }
       },
       {
         "id": "f05",
-        "objective": "HAZCOM.2",
+        "objective": "HAZCOM.3",
         "type": "mcq",
-        "prompt": "A drum's label is torn and you can't read the product name. What do you do?",
+        "prompt": "You're storing a drum marked with the flame over a circle. Where does it not go?",
         "points": 1,
         "options": [
           {
             "id": "a",
-            "text": "Don't use it; report it so the label gets replaced",
+            "text": "Next to the flammables",
             "isCorrect": true
           },
           {
             "id": "b",
-            "text": "Use it if it looks like the usual product"
+            "text": "Away from heat"
           },
           {
             "id": "c",
-            "text": "Smell it to identify it"
+            "text": "In its labeled spot"
           },
           {
             "id": "d",
-            "text": "Write your best guess on it"
+            "text": "On a containment tray"
           }
         ],
         "answerKey": [],
         "feedback": {
-          "correct": "A label you can't read is no label. Labels must stay legible. [1910.1200(f)(9)]",
-          "incorrect": "A label you can't read is no label. Labels must stay legible. [1910.1200(f)(9)]"
+          "correct": "Flame over a circle is an oxidizer: it feeds a fire. Keep it away from flammables.",
+          "incorrect": "Flame over a circle is an oxidizer: it feeds a fire. Keep it away from flammables."
         }
       },
       {
         "id": "f06",
-        "objective": "HAZCOM.3",
+        "objective": "HAZCOM.4",
         "type": "mcq",
-        "prompt": "What does the flame over a circle pictogram mean?",
+        "prompt": "A drum is leaking and you're trained to clean it up. Where do you find the PPE for the cleanup?",
         "points": 1,
         "options": [
           {
             "id": "a",
-            "text": "Oxidizer that can feed a fire",
+            "text": "SDS section 6",
             "isCorrect": true
           },
           {
             "id": "b",
-            "text": "Flammable"
+            "text": "SDS section 2"
           },
           {
             "id": "c",
-            "text": "Explosive"
+            "text": "SDS section 11"
           },
           {
             "id": "d",
-            "text": "Gas under pressure"
+            "text": "The product name on the label"
           }
         ],
         "answerKey": [],
         "feedback": {
-          "correct": "Flame over circle marks oxidizers, which make fires burn hotter.",
-          "incorrect": "Flame over circle marks oxidizers, which make fires burn hotter."
+          "correct": "Section 6, accidental release, covers spill cleanup and its PPE.",
+          "incorrect": "Section 6, accidental release, covers spill cleanup and its PPE."
         }
       },
       {
         "id": "f07",
-        "objective": "HAZCOM.3",
+        "objective": "HAZCOM.4",
         "type": "mcq",
-        "prompt": "Nitrogen is hissing from a fitting in a small room. Why is it dangerous?",
+        "prompt": "A coworker swallowed some cleaner from an unlabeled cup. What do you do?",
         "points": 1,
         "options": [
           {
             "id": "a",
-            "text": "It's highly flammable"
+            "text": "Make them vomit right away"
           },
           {
             "id": "b",
-            "text": "It's corrosive to skin"
+            "text": "Give them milk and wait"
           },
           {
             "id": "c",
-            "text": "It's only dangerous if you swallow it"
+            "text": "Call for help and Poison Control, then check SDS section 4",
+            "isCorrect": true
           },
           {
             "id": "d",
-            "text": "It pushes out oxygen with no smell or warning",
-            "isCorrect": true
+            "text": "Read SDS section 2 first"
           }
         ],
         "answerKey": [],
         "feedback": {
-          "correct": "Nitrogen is a simple asphyxiant: no smell, no warning, and it can kill quickly.",
-          "incorrect": "Nitrogen is a simple asphyxiant: no smell, no warning, and it can kill quickly."
+          "correct": "Don't induce vomiting unless section 4 or Poison Control (1-800-222-1222) says to.",
+          "incorrect": "Don't induce vomiting unless section 4 or Poison Control (1-800-222-1222) says to."
         }
       },
       {
         "id": "f08",
-        "objective": "HAZCOM.4",
-        "type": "mcq",
-        "prompt": "Which SDS section gives first aid steps?",
-        "points": 1,
-        "options": [
-          {
-            "id": "a",
-            "text": "Section 4",
-            "isCorrect": true
-          },
-          {
-            "id": "b",
-            "text": "Section 2"
-          },
-          {
-            "id": "c",
-            "text": "Section 8"
-          },
-          {
-            "id": "d",
-            "text": "Section 11"
-          }
-        ],
-        "answerKey": [],
-        "feedback": {
-          "correct": "Section 4 is first-aid measures.",
-          "incorrect": "Section 4 is first-aid measures."
-        }
-      },
-      {
-        "id": "f09",
-        "objective": "HAZCOM.4",
-        "type": "mcq",
-        "prompt": "Which SDS section tells you how to clean up a spill, including the PPE for it?",
-        "points": 1,
-        "options": [
-          {
-            "id": "a",
-            "text": "Section 6",
-            "isCorrect": true
-          },
-          {
-            "id": "b",
-            "text": "Section 8"
-          },
-          {
-            "id": "c",
-            "text": "Section 2"
-          },
-          {
-            "id": "d",
-            "text": "Section 13"
-          }
-        ],
-        "answerKey": [],
-        "feedback": {
-          "correct": "Section 6, accidental release measures, covers spill cleanup and its PPE.",
-          "incorrect": "Section 6, accidental release measures, covers spill cleanup and its PPE."
-        }
-      },
-      {
-        "id": "f10",
         "objective": "HAZCOM.5",
         "type": "mcq",
-        "prompt": "You pour a cleaner into a spray bottle for second shift. What must the bottle have?",
+        "prompt": "You fill a spray bottle with degreaser and leave it on the cart for second shift. What must the bottle have?",
         "points": 1,
         "options": [
           {
             "id": "a",
-            "text": "Nothing"
+            "text": "Nothing, you filled it"
           },
           {
             "id": "b",
@@ -2048,173 +2822,238 @@
           },
           {
             "id": "c",
-            "text": "Today's date only"
+            "text": "A label with the product name and its hazards",
+            "isCorrect": true
           },
           {
             "id": "d",
-            "text": "A label with the product name and its hazards",
+            "text": "Today's date only"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Someone else will use it, so it needs a workplace label. [1910.1200(f)(6)]",
+          "incorrect": "Someone else will use it, so it needs a workplace label. [1910.1200(f)(6)]"
+        }
+      },
+      {
+        "id": "f09",
+        "objective": "HAZCOM.5",
+        "type": "mcq",
+        "prompt": "The NFPA diamond on the storeroom door shows a 4 in the red box. What does that mean?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "A mild fire hazard"
+          },
+          {
+            "id": "b",
+            "text": "The same as GHS Category 4"
+          },
+          {
+            "id": "c",
+            "text": "The room was inspected 4 times"
+          },
+          {
+            "id": "d",
+            "text": "A severe fire hazard inside",
             "isCorrect": true
           }
         ],
         "answerKey": [],
         "feedback": {
-          "correct": "A secondary container someone else will use needs a workplace label. [1910.1200(f)(6)]",
-          "incorrect": "A secondary container someone else will use needs a workplace label. [1910.1200(f)(6)]"
+          "correct": "On NFPA and HMIS, 4 is the worst. On GHS, Category 1 is the worst.",
+          "incorrect": "On NFPA and HMIS, 4 is the worst. On GHS, Category 1 is the worst."
+        }
+      },
+      {
+        "id": "f10",
+        "objective": "HAZCOM.6",
+        "type": "mcq",
+        "prompt": "A sweet solvent smell near the tank fades after ten minutes. What does that tell you?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "The vapor is gone"
+          },
+          {
+            "id": "b",
+            "text": "The ventilation fixed it"
+          },
+          {
+            "id": "c",
+            "text": "Your nose may have gotten used to it; the vapor may still be there",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "It was never dangerous"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Your nose adapts in minutes. A fading smell is not an all-clear. Leave, warn, report.",
+          "incorrect": "Your nose adapts in minutes. A fading smell is not an all-clear. Leave, warn, report."
         }
       },
       {
         "id": "f11",
-        "objective": "HAZCOM.5",
+        "objective": "HAZCOM.6",
         "type": "mcq",
-        "prompt": "An HMIS label shows a 4 in the red (flammability) box. What does that mean?",
+        "prompt": "The gas monitor on your collar alarms while you're working in a pit. What do you do?",
         "points": 1,
         "options": [
           {
             "id": "a",
-            "text": "Severe fire hazard",
-            "isCorrect": true
+            "text": "Reset it and finish the job"
           },
           {
             "id": "b",
-            "text": "Mild fire hazard"
+            "text": "Wait a minute to see if it stops"
           },
           {
             "id": "c",
-            "text": "It's 4 years old"
+            "text": "Call the monitor's maker"
           },
           {
             "id": "d",
-            "text": "Category 4 under GHS"
+            "text": "Get out now, then report it",
+            "isCorrect": true
           }
         ],
         "answerKey": [],
         "feedback": {
-          "correct": "In HMIS and NFPA, 4 is the most severe. In GHS, Category 1 is the most severe.",
-          "incorrect": "In HMIS and NFPA, 4 is the most severe. In GHS, Category 1 is the most severe."
+          "correct": "Out first, report second. Never silence an alarm and keep working.",
+          "incorrect": "Out first, report second. Never silence an alarm and keep working."
         }
       },
       {
         "id": "f12",
-        "objective": "HAZCOM.6",
+        "objective": "HAZCOM.7",
         "type": "mcq",
-        "prompt": "You suspect a chemical leak. What do you do?",
+        "prompt": "The acids shelf is full and there's room next to the bleach. What do you do?",
         "points": 1,
         "options": [
           {
             "id": "a",
-            "text": "Find the source and fix it"
+            "text": "Put it next to the bleach for now"
           },
           {
             "id": "b",
-            "text": "Leave, warn others, and report it",
-            "isCorrect": true
+            "text": "Put it on the floor by the shelf"
           },
           {
             "id": "c",
-            "text": "Keep working and watch"
+            "text": "Put it on top of the flammables cabinet"
           },
           {
             "id": "d",
-            "text": "Open a window and stay"
+            "text": "Ask where it goes; acids never go with bleach",
+            "isCorrect": true
           }
         ],
         "answerKey": [],
         "feedback": {
-          "correct": "Leave, warn, report. Never go looking for the source.",
-          "incorrect": "Leave, warn, report. Never go looking for the source."
+          "correct": "Acids and bleach release toxic gas if they meet. SDS section 7 lists what can't be stored together.",
+          "incorrect": "Acids and bleach release toxic gas if they meet. SDS section 7 lists what can't be stored together."
         }
       },
       {
         "id": "f13",
         "objective": "HAZCOM.7",
         "type": "mcq",
-        "prompt": "Where should acids be stored?",
+        "prompt": "A jug you don't recognize is fuming on the floor. What do you do?",
         "points": 1,
         "options": [
           {
             "id": "a",
-            "text": "Next to bleach to save space"
+            "text": "Cover it with absorbent pads"
           },
           {
             "id": "b",
-            "text": "On the floor"
+            "text": "Carry it outside"
           },
           {
             "id": "c",
-            "text": "Away from bleach and other oxidizers",
+            "text": "Leave, keep people out and call it in",
             "isCorrect": true
           },
           {
             "id": "d",
-            "text": "Anywhere with a lid"
+            "text": "Smell it to work out what it is"
           }
         ],
         "answerKey": [],
         "feedback": {
-          "correct": "Acids and bleach release toxic gas if they mix. SDS section 7 lists incompatibles.",
-          "incorrect": "Acids and bleach release toxic gas if they mix. SDS section 7 lists incompatibles."
+          "correct": "Unknown and fuming is not yours to clean up. Leave, isolate, report.",
+          "incorrect": "Unknown and fuming is not yours to clean up. Leave, isolate, report."
         }
       },
       {
         "id": "f14",
-        "objective": "HAZCOM.7",
+        "objective": "HAZCOM.8",
         "type": "mcq",
-        "prompt": "A small spill of a known chemical happens. When may you clean it up?",
+        "prompt": "You open a box of tiny lab vials. Each vial has only a short label. Where is the full label?",
         "points": 1,
         "options": [
           {
             "id": "a",
-            "text": "Always, it's small"
+            "text": "On the outer box, so keep it",
+            "isCorrect": true
           },
           {
             "id": "b",
-            "text": "Only if your supervisor is out"
+            "text": "There isn't one"
           },
           {
             "id": "c",
-            "text": "Never"
+            "text": "Only on the SDS"
           },
           {
             "id": "d",
-            "text": "Only if you're trained, have the SDS section 6 PPE, and your site allows it",
-            "isCorrect": true
+            "text": "On the shelf"
           }
         ],
         "answerKey": [],
         "feedback": {
-          "correct": "Small, known, trained, equipped and allowed. Otherwise leave and call it in.",
-          "incorrect": "Small, known, trained, equipped and allowed. Otherwise leave and call it in."
+          "correct": "Very small containers may carry a short label with the full label on the outer package. [1910.1200(f)(12)]",
+          "incorrect": "Very small containers may carry a short label with the full label on the outer package. [1910.1200(f)(12)]"
         }
       },
       {
         "id": "f15",
         "objective": "HAZCOM.7",
-        "type": "mcq",
-        "prompt": "How long should you flush an eye splash at the eyewash?",
+        "type": "ordering",
         "points": 1,
+        "prompt": "A coworker is splashed in the eyes with a caustic cleaner. Put the steps in order.",
         "options": [
           {
             "id": "a",
-            "text": "30 seconds"
+            "text": "Don't rub. Get to the eyewash right away."
           },
           {
             "id": "b",
-            "text": "Until it stops hurting"
+            "text": "Push the paddle so the water flows."
           },
           {
             "id": "c",
-            "text": "2 minutes"
+            "text": "Hold the eyelids open and roll the eyes so the water reaches everywhere."
           },
           {
             "id": "d",
-            "text": "A full 15 minutes",
-            "isCorrect": true
+            "text": "Keep flushing a full 15 minutes while someone calls for help and pulls SDS section 4."
+          },
+          {
+            "id": "e",
+            "text": "Get checked by medical."
           }
         ],
-        "answerKey": [],
+        "answerKey": ["a", "b", "c", "d", "e"],
         "feedback": {
-          "correct": "A full 15 minutes with the eyelids held open (ANSI Z358.1 guidance; SDS section 4 may say more).",
-          "incorrect": "A full 15 minutes with the eyelids held open (ANSI Z358.1 guidance; SDS section 4 may say more)."
+          "correct": "Right. Eyewash first, eyelids open, a full fifteen minutes, then medical. Every time.",
+          "incorrect": "Eyewash first: don't rub, push the paddle, eyelids open and roll the eyes, a full 15 minutes while someone calls for help, then medical."
         }
       }
     ]
@@ -2240,7 +3079,7 @@
           "type": "slides",
           "title": "Your right to know, and your site's program",
           "deck": "l1",
-          "minutes": 5,
+          "minutes": 7,
           "tags": ["HAZCOM.1", "29 CFR 1910.1200(e)", "29 CFR 1910.1200(h)(2)"],
           "xp": 20
         },
@@ -2261,7 +3100,7 @@
           "type": "slides",
           "title": "Reading a shipping label",
           "deck": "l2",
-          "minutes": 6,
+          "minutes": 7,
           "tags": ["HAZCOM.2", "29 CFR 1910.1200(f)(1)"],
           "xp": 20
         },
@@ -2270,6 +3109,14 @@
           "title": "Label Builder",
           "game": "builder",
           "minutes": 3,
+          "tags": ["HAZCOM.2"],
+          "xp": 25
+        },
+        {
+          "type": "game",
+          "title": "Danger or Warning?",
+          "game": "signals",
+          "minutes": 2,
           "tags": ["HAZCOM.2"],
           "xp": 25
         }
@@ -2282,7 +3129,7 @@
           "type": "slides",
           "title": "The pictograms and hazards with none",
           "deck": "l3",
-          "minutes": 6,
+          "minutes": 7,
           "tags": ["HAZCOM.3", "29 CFR 1910.1200(h)(3)(ii)"],
           "xp": 20
         },
@@ -2296,8 +3143,24 @@
         },
         {
           "type": "game",
+          "title": "What the pictogram means for you",
+          "game": "pictosort",
+          "minutes": 3,
+          "tags": ["HAZCOM.3"],
+          "xp": 25
+        },
+        {
+          "type": "game",
           "title": "Hazards with no pictogram",
           "game": "nopicto",
+          "minutes": 3,
+          "tags": ["HAZCOM.3"],
+          "xp": 25
+        },
+        {
+          "type": "game",
+          "title": "Dust hunt",
+          "game": "dusthunt",
           "minutes": 3,
           "tags": ["HAZCOM.3"],
           "xp": 25
@@ -2311,7 +3174,7 @@
           "type": "slides",
           "title": "The safety data sheet, all 16 sections",
           "deck": "l4",
-          "minutes": 6,
+          "minutes": 7,
           "tags": ["HAZCOM.4", "29 CFR 1910.1200(g)"],
           "xp": 20
         },
@@ -2332,9 +3195,17 @@
           "type": "slides",
           "title": "Workplace labels, diamonds and placards",
           "deck": "l5",
-          "minutes": 5,
+          "minutes": 6,
           "tags": ["HAZCOM.5", "29 CFR 1910.1200(f)(6)"],
           "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Which number is worst?",
+          "game": "worst",
+          "minutes": 2,
+          "tags": ["HAZCOM.5"],
+          "xp": 25
         },
         {
           "type": "game",
@@ -2361,7 +3232,7 @@
           "type": "slides",
           "title": "Four ways in, and how you know it's leaking",
           "deck": "l6",
-          "minutes": 5,
+          "minutes": 6,
           "tags": ["HAZCOM.6", "29 CFR 1910.1200(h)(3)(i)"],
           "xp": 20
         },
@@ -2369,6 +3240,22 @@
           "type": "game",
           "title": "Is something leaking?",
           "game": "leak",
+          "minutes": 3,
+          "tags": ["HAZCOM.6"],
+          "xp": 25
+        },
+        {
+          "type": "game",
+          "title": "Senses check",
+          "game": "senses",
+          "minutes": 4,
+          "tags": ["HAZCOM.6"],
+          "xp": 25
+        },
+        {
+          "type": "game",
+          "title": "Nitrogen room check",
+          "game": "n2room",
           "minutes": 3,
           "tags": ["HAZCOM.6"],
           "xp": 25
@@ -2382,9 +3269,17 @@
           "type": "slides",
           "title": "Controls, eyewash, storage and spills",
           "deck": "l7",
-          "minutes": 7,
+          "minutes": 8,
           "tags": ["HAZCOM.7", "29 CFR 1910.1200(h)(3)(iii)"],
           "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Glove Chooser",
+          "game": "gloves",
+          "minutes": 4,
+          "tags": ["HAZCOM.7"],
+          "xp": 25
         },
         {
           "type": "game",

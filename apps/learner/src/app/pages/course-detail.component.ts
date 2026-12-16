@@ -40,7 +40,16 @@ const CONTENT_TYPE_LABELS: Record<ContentType, string> = {
   template: `
     <section class="cd" aria-labelledby="cd-heading">
       <nav aria-label="Course navigation">
-        <a class="sf-btn sf-btn--ghost cd__back" routerLink="/courses"> &larr; Back to courses </a>
+        <!-- Opened from a course folder (?folder=<slug>): go back to that folder. -->
+        @if (folder(); as slug) {
+          <a class="sf-btn sf-btn--ghost cd__back" [routerLink]="['/courses/folders', slug]">
+            &larr; Back to the folder
+          </a>
+        } @else {
+          <a class="sf-btn sf-btn--ghost cd__back" routerLink="/courses">
+            &larr; Back to courses
+          </a>
+        }
       </nav>
 
       @if (loading()) {
@@ -363,6 +372,8 @@ const CONTENT_TYPE_LABELS: Record<ContentType, string> = {
 export class CourseDetailComponent implements OnInit {
   /** Route param, bound via withComponentInputBinding. */
   readonly id = input.required<string>();
+  /** Query param set by the folder page, so "Back" returns there instead of the catalog. */
+  readonly folder = input<string>();
 
   private readonly api = inject(LearningApi);
   private readonly auth = inject(AuthService);

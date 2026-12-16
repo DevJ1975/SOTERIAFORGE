@@ -7,6 +7,7 @@ import type {
   ApiCheckResult,
   ApiCompletion,
   ApiCourse,
+  ApiCourseFolder,
   ApiCourseOffline,
   ApiCourseOfflineSummary,
   ApiCourseOutline,
@@ -31,6 +32,7 @@ export type {
   ApiCheckResult,
   ApiCompletion,
   ApiCourse,
+  ApiCourseFolder,
   ApiCourseOffline,
   ApiCourseOfflineSummary,
   ApiCourseOutline,
@@ -78,6 +80,11 @@ export class LearningApi {
 
   courses(): Promise<ApiCourse[]> {
     return firstValueFrom(this.http.get<ApiCourse[]>(this.url('courses')));
+  }
+
+  /** The Courses page's folders (Forklift, Forge Manufacturing, HazCom...), in order. */
+  courseFolders(): Promise<ApiCourseFolder[]> {
+    return firstValueFrom(this.http.get<ApiCourseFolder[]>(this.url('course-folders')));
   }
 
   course(courseId: string): Promise<ApiCourseOutline> {

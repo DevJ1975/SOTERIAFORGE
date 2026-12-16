@@ -35,11 +35,20 @@ written after the fact from the git history.
   passkeys (add and remove them in Account), email code, password with
   "forgot password" and two-step codes, and shared-iPad PIN. Passkeys need
   `FORGE_APPLE_APP_IDS` on the storefront once the Apple Team ID exists. (#133)
+- Learner Courses page groups courses into three program folders (Forklift Operator, Forge Manufacturing, Hazard Communication), each with a captioned preview video; a folder page lists its courses in teaching order with progress, time, assigned/due tags and one Continue button. Load with `manage.py seed_course_folders --tenant <id>` (the course loaders also run it). New API `GET /api/course-folders`, tables `learning_coursefolder` / `learning_coursefolderentry` (RLS). (#132)
+- Course folders: shorter card summaries, "Before you start" notes shown as one point per line, and folder pages now called "Training program" everywhere, after a joint adult-learning and safety review (#132)
+
 - This changelog. Every pull request now adds a line here.
 - Standalone course "Hazard Communication: Your Right to Know" (10 short lessons,
   10 games, Coach Ray narration, eyewash video, 15-question final check) and a
   California add-on (Cal/OSHA 5194, Prop 65 at work). Draft, for trainer review.
   New site profile field: where the written HazCom program is kept. (#130)
+- HazCom "Right to Know" is more hands-on: 12 questions answered on the slides
+  with Coach Ray's coaching, a site scavenger hunt (filled from the site
+  profile), Danger-or-Warning and NFPA-vs-GHS flip cards, a pictogram picture
+  sort, dust and nitrogen-room photo hunts, Glove Chooser (read SDS section 8),
+  Senses check, and a scenario-based final with an eyewash-steps ordering
+  question. Content only, no code changes.
 
 ### Changed
 

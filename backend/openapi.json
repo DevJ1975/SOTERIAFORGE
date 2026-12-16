@@ -3255,6 +3255,35 @@
                 }
             }
         },
+        "/api/course-folders": {
+            "get": {
+                "operationId": "course_folders_list",
+                "description": "Any active member of the tenant: the folders on their Courses page.",
+                "tags": [
+                    "course-folders"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/CourseFolder"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/courses": {
             "get": {
                 "operationId": "courses_list",
@@ -15325,6 +15354,75 @@
                     "title",
                     "updatedAt",
                     "validForMonths"
+                ]
+            },
+            "CourseFolder": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "slug": {
+                        "type": "string"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "summary": {
+                        "type": "string"
+                    },
+                    "intro": {
+                        "type": "string"
+                    },
+                    "trailerRef": {
+                        "type": "string"
+                    },
+                    "trailerKind": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "posterRef": {
+                        "type": "string"
+                    },
+                    "courses": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/CourseFolderEntry"
+                        }
+                    }
+                },
+                "required": [
+                    "courses",
+                    "id",
+                    "intro",
+                    "posterRef",
+                    "slug",
+                    "summary",
+                    "title",
+                    "trailerKind",
+                    "trailerRef"
+                ]
+            },
+            "CourseFolderEntry": {
+                "type": "object",
+                "properties": {
+                    "courseId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "note": {
+                        "type": "string"
+                    },
+                    "minutes": {
+                        "type": "integer",
+                        "nullable": true
+                    }
+                },
+                "required": [
+                    "courseId",
+                    "minutes",
+                    "note"
                 ]
             },
             "CourseOffline": {

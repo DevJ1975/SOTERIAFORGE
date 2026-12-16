@@ -164,7 +164,11 @@ def test_running_it_again_changes_nothing(lakewood, source):
         DeckVersion.objects.count(),
         SlideNarration.objects.count(),
     )
-    assert before[0] == 33 and before[3] == 3 and before[4] == 18
+    # 33 of the assets are the course's own media. The loader also files the course
+    # into the learner "Forklift Operator" folder, which stores that folder's preview
+    # video and poster (prefix "folders/"); those are counted separately.
+    course_media = Asset.objects.exclude(filename__startswith="folders/").count()
+    assert course_media == 33 and before[3] == 3 and before[4] == 18
     assert all(d.published.number == 1 for d in Deck.objects.all())
 
 

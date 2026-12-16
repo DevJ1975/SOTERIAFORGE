@@ -288,7 +288,37 @@ export const apiCourseOffline = apiCourseOfflineSummary.extend({
 });
 export type ApiCourseOffline = z.infer<typeof apiCourseOffline>;
 
+/**
+ * A folder on the learner's Courses page (`GET /api/course-folders`): related courses in
+ * teaching order, with a short muted preview video. Only grouping: each course keeps its
+ * own enrollment, progress and certificate, which the app reads from the course calls.
+ */
+export const apiCourseFolder = z.object({
+  id: uuid,
+  slug: z.string(),
+  title: z.string(),
+  summary: z.string(),
+  /** "Before you start": what an adult learner should know up front. */
+  intro: z.string(),
+  /** The preview ("asset:<id>") and its kind ("video", "image" or ""). */
+  trailerRef: z.string(),
+  trailerKind: z.string(),
+  /** Still shown before the preview plays, and instead of it with reduced motion. */
+  posterRef: z.string(),
+  courses: z.array(
+    z.object({
+      courseId: uuid,
+      /** A short tag: "Start here", "California sites", "Refresher"... */
+      note: z.string(),
+      /** Sum of the course's lesson estimates; null when none are set. */
+      minutes: int.nullable(),
+    }),
+  ),
+});
+export type ApiCourseFolder = z.infer<typeof apiCourseFolder>;
+
 export const LEARNING_API_CONTRACT = {
+  CourseFolder: apiCourseFolder,
   Course: apiCourse,
   CourseOutline: apiCourseOutline,
   LessonDetail: apiLesson,
