@@ -36,7 +36,7 @@ written after the fact from the git history.
   Admins get a Versions panel with "What's changed", finishes by version and "Reopen for
   retraining" after a major change; learners see "What's new". CI fails when course
   content changes without a version bump (`scripts/content/version.py`,
-  `docs/course-versioning.md`). (#PR)
+  `docs/course-versioning.md`). (#136)
 - Learner Courses page groups courses into three program folders (Forklift Operator, Forge Manufacturing, Hazard Communication), each with a captioned preview video; a folder page lists its courses in teaching order with progress, time, assigned/due tags and one Continue button. Load with `manage.py seed_course_folders --tenant <id>` (the course loaders also run it). New API `GET /api/course-folders`, tables `learning_coursefolder` / `learning_coursefolderentry` (RLS). (#132)
 - Course folders: shorter card summaries, "Before you start" notes shown as one point per line, and folder pages now called "Training program" everywhere, after a joint adult-learning and safety review (#132)
 
