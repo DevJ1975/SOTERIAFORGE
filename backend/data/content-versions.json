@@ -26,8 +26,8 @@
       "fingerprint": "9342ed6082cf342d60ac95b7485341f9cce50d09ceebe223eac1570249c7395d"
     },
     "backend/data/library/general-industry/electrical": {
-      "version": "0.3.1",
-      "fingerprint": "8dcbe11bc8c8b22934eb60634fdcaa2c85b7492d93322eb14ee9f9e8e4f5c31e"
+      "version": "0.4.0",
+      "fingerprint": "4d49b6ee4e8febd0c4226eb54e769202fa42b3dfb757dc7000aff5c1343b4bf9"
     },
     "backend/data/library/general-industry/ergonomics": {
       "version": "0.1.1",
@@ -54,8 +54,8 @@
       "fingerprint": "95b9c0a30c0a836d807fa0aebd363ae249b24477ccc74cf923c9f528cf1ff18e"
     },
     "backend/data/library/general-industry/loto": {
-      "version": "0.2.1",
-      "fingerprint": "e81e13e2610d9b760f211fc0907dad30dbcec3764e0251be418745a045e357e7"
+      "version": "0.3.0",
+      "fingerprint": "c898f7c75735dea26fa3a7190f2d77457bb3dc83bef930455431c9cabd94b911"
     },
     "backend/data/library/general-industry/machine_guarding": {
       "version": "0.2.1",
