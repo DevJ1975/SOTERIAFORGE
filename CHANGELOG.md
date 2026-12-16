@@ -51,7 +51,7 @@ written after the fact from the git history.
   status, join duplicates and hide posts under Ideas board; the console sees
   app feedback from every company. A named idea marked Done earns 100 XP.
   Step-by-step guide with screenshots (EN/ES) at /ideas/guide and
-  `docs/ideas-board.md`. (#PRNUM)
+  `docs/ideas-board.md`. (#135)
 
 ### Changed
 
