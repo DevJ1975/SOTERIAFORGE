@@ -89,7 +89,8 @@ written after the fact from the git history.
 - The OpenAPI schema at `/api/schema` needs a signed-in superadmin. (#127)
 
 ### Fixed
-- Loading the HazCom course without `--games-url` no longer reports its 3D games as "Left out": they are left for the games build with a plain note, and the backend seed check is green again (#PRNUM)
+
+- Loading the HazCom course without `--games-url` no longer reports its 3D games as "Left out": they are left for the games build with a plain note, and the backend seed check is green again (#142)
 
 - Forge Manufacturing Lesson 6 (Hazard Communication): eye splashes go to the
   eyewash before the SDS, spill PPE comes from SDS section 6, the chemical-area
