@@ -34,7 +34,7 @@ written after the fact from the git history.
   Nevada (R131-24) and California (sections 3395/3396) add-ons, a new Heat
   folder on the learner Courses page, and four site-profile fields (water
   locations, cool-down area, heat plan coordinator, where the heat plan is
-  kept). Seed with `seed_forge_manufacturing --source` for each folder. (#PR)
+  kept). Seed with `seed_forge_manufacturing --source` for each folder. (#149)
 - Announcements with push: company admins message their people (admin app,
   Announcements) and Soteria Forge messages every company or chosen ones
   (console). The iPhone/iPad app gets a Messages tab with an unread badge, a
