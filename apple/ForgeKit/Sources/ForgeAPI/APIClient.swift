@@ -72,7 +72,8 @@ public struct Endpoint: Sendable {
 }
 
 public actor APIClient {
-    public let baseURL: URL
+    // Immutable and Sendable, so other modules may read it without awaiting the actor.
+    nonisolated public let baseURL: URL
     public private(set) var tenant: String?
     private let session: URLSession
     private let store: TokenStore
