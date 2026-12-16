@@ -35,7 +35,8 @@ written after the fact from the git history.
   report is a support ticket that already knows the page, course with its content
   version, lesson, slide or question, game, latest sim run and device; the support desk
   is emailed at once with a "Go to the spot" link that opens the lesson on that slide.
-  How-to in `docs/report-a-problem.md` (#155)
+  How-to in `docs/report-a-problem.md`. Also updates the course-folders test for the new
+  Hospitality folder (from #157), which broke the backend job on main. (#155)
 - Hospitality Safety courses for hotels, casinos, restaurants and venues (draft for review):
   "Front to Back of House" for everyone, short Housekeeping and Laundry and Kitchen and
   Stewarding tracks, and a Nevada add-on, in a new "Hospitality Safety" learner folder with
