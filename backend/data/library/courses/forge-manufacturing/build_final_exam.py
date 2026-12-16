@@ -40,6 +40,14 @@ def pick(items: list[dict], n: int) -> list[dict]:
     return out
 
 
+def current_version() -> str:
+    """The version in the exam file as it stands (0.1.0 for a first build)."""
+    path = HERE / "final_exam" / "course.json"
+    if not path.is_file():
+        return "0.1.0"
+    return json.loads(path.read_text(encoding="utf-8")).get("version", "0.1.0")
+
+
 def build() -> dict:
     questions, objectives = [], []
     for name in MANDATORY + ELECTIVE:
@@ -63,7 +71,9 @@ def build() -> dict:
     return {
         "format": 1,
         "pack": "forge-manufacturing",
-        "version": "0.1.0",
+        # The exam's version is bumped by scripts/content/version.py (with a changelog
+        # entry), not by this script, so a rebuild keeps whatever version is there now.
+        "version": current_version(),
         "category": "general-industry",
         "assetPrefix": "forge-mfg-exam-",
         "title": TITLE,

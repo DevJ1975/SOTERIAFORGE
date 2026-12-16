@@ -314,6 +314,7 @@ class DataExportView(APIView):
                     "course__title",
                     "progress_pct",
                     "completed_at",
+                    "completed_version",
                     "due_at",
                     "created_at",
                 )
@@ -321,7 +322,12 @@ class DataExportView(APIView):
             # Earlier passes through a course, archived when a refresher reopened it.
             "completionHistory": list(
                 CompletionRecord.objects.filter(enrollment__in=enrollments).values(
-                    "enrollment__course__title", "cycle", "completed_at", "lessons", "reason"
+                    "enrollment__course__title",
+                    "cycle",
+                    "completed_at",
+                    "course_version",
+                    "lessons",
+                    "reason",
                 )
             ),
             # Certificates as issued, with the code anyone can check them by.
@@ -330,6 +336,7 @@ class DataExportView(APIView):
                     "code",
                     "recipient",
                     "course_title",
+                    "course_version",
                     "completed_at",
                     "expires_on",
                     "revoked_at",

@@ -749,6 +749,89 @@ const ARTICLES: readonly WikiArticle[] = [
     },
   },
   {
+    slug: 'course-versions',
+    category: 'content',
+    route: '/courses',
+    keywords: [
+      'version',
+      'changelog',
+      "what's changed",
+      'retraining',
+      'retrain',
+      'versión',
+      'cambios',
+      'reentrenamiento',
+    ],
+    en: {
+      title: 'See what changed in a course and send learners back for retraining',
+      summary:
+        'Courses loaded from Forge’s library have a version and a changelog. See who finished which version, and reopen the course for people trained on an older one after a safety change.',
+      steps: [
+        {
+          title: '1. Open the Versions panel',
+          text: [
+            'Open the course (Courses, Edit) and scroll to the bottom. Courses from Forge’s library (Forklift, Forge Manufacturing, HazCom and the library lessons) have a Versions panel. Courses you built yourself don’t.',
+            'What’s changed lists every version, newest first. Major means a safety step or the test changed. Minor means new or reworded material. Patch means typo or layout fixes. A version below 1.0 is a draft waiting for trainer sign-off.',
+          ],
+          shot: 'course-versions.png',
+          alt: 'The Versions panel: current version, what changed, finishes by version and the retraining list',
+        },
+        {
+          title: '2. Check who finished which version',
+          text: [
+            'Finished, by version shows how many learners finished each version. "Before versions were recorded" counts people who finished before Forge kept track.',
+            'Each certificate also says which version the learner took, and so does the certificate check page.',
+          ],
+        },
+        {
+          title: '3. Reopen the course for retraining',
+          text: [
+            'After a major change, the people who finished an older major version are listed under Retraining. Tick who should retake it, or Select all.',
+            'Pick a Due date (30 days ahead unless you change it) and press Reopen. Their earlier certificate and records stay as they were, and the course shows up again on their home page with the due date.',
+          ],
+        },
+      ],
+      tips: [
+        'Learners see the version on the course page, with a What’s new list. Someone who finished an older version sees what changed since then.',
+        'Nobody is listed for retraining on a draft (0.x) course or after a minor or patch change.',
+      ],
+    },
+    es: {
+      title: 'Mira qué cambió en un curso y envía a los alumnos a reentrenamiento',
+      summary:
+        'Los cursos de la biblioteca de Forge tienen una versión y una lista de cambios. Mira quién terminó cada versión y reabre el curso para quienes se formaron con una anterior después de un cambio de seguridad.',
+      steps: [
+        {
+          title: '1. Abre el panel de versiones',
+          text: [
+            'Abre el curso (Courses, Edit) y baja hasta el final. Los cursos de la biblioteca de Forge (Montacargas, Forge Manufacturing, HazCom y las lecciones de la biblioteca) tienen el panel "Versiones". Los cursos que creaste tú no lo tienen.',
+            'La lista de cambios muestra cada versión, la más nueva primero. "Major" significa que cambió un paso de seguridad o la prueba. "Minor" significa material nuevo o redactado de otra forma. "Patch" significa correcciones de ortografía o diseño. Una versión menor que 1.0 es un borrador que espera la aprobación del instructor.',
+          ],
+          shot: 'course-versions.png',
+          alt: 'El panel de versiones: versión actual, cambios, terminados por versión y la lista de reentrenamiento',
+        },
+        {
+          title: '2. Revisa quién terminó cada versión',
+          text: [
+            'La sección de terminados por versión muestra cuántos alumnos terminaron cada versión. "Antes de que se registraran versiones" cuenta a quienes terminaron antes de que Forge las registrara.',
+            'Cada certificado también dice qué versión tomó el alumno, igual que la página de verificación del certificado.',
+          ],
+        },
+        {
+          title: '3. Reabre el curso para reentrenamiento',
+          text: [
+            'Después de un cambio mayor, quienes terminaron una versión mayor anterior aparecen en la lista de reentrenamiento. Marca quién debe volver a tomarlo, o "Seleccionar todos".',
+            'Elige la fecha límite (30 días después, salvo que la cambies) y pulsa "Reabrir". Su certificado y registros anteriores se conservan, y el curso vuelve a aparecer en su página de inicio con la fecha límite.',
+          ],
+        },
+      ],
+      tips: [
+        'Los alumnos ven la versión en la página del curso, con una lista de novedades. Quien terminó una versión anterior ve qué cambió desde entonces.',
+        'Nadie aparece para reentrenamiento en un curso borrador (0.x) ni después de un cambio menor o de corrección.',
+      ],
+    },
+  },
+  {
     slug: 'site-profile',
     category: 'content',
     route: '/site-profile',
