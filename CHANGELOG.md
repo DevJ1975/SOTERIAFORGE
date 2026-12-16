@@ -29,7 +29,7 @@ written after the fact from the git history.
 
 ### Added
 
-- Supervisor floor checks: a new "signoff" lesson type whose key points are an on-the-job checklist. Learners can't finish it themselves; staff tick every item and sign it off from the admin app's new Floor checks page (phone-friendly), which completes the lesson and writes `learning.lesson.signed_off` to the audit log. Learner web and iPad lesson pages show "ask your supervisor" or who signed it and when. Migration learning 0015. (#PR)
+- Supervisor floor checks: a new "signoff" lesson type whose key points are an on-the-job checklist. Learners can't finish it themselves; staff tick every item and sign it off from the admin app's new Floor checks page (phone-friendly), which completes the lesson and writes `learning.lesson.signed_off` to the audit log. Learner web and iPad lesson pages show "ask your supervisor" or who signed it and when. Migration learning 0015. (#144)
 - Forge iPad app: sidebar layout on iPad (tab bar on iPhone, Command-1 to 4 to
   switch), a Home screen with the course to resume, streak, level and due
   training, an Account screen, and every sign-in path: Face ID / Touch ID
