@@ -40,6 +40,7 @@ written after the fact from the git history.
   another state; blank keeps today's behaviour, and enrolled learners and
   authors always see them. Courses can now set `validForMonths` in course.json
   so yearly courses expire and send reminders. (#148)
+- Email for invites and notices: every email in English or Spanish (per person or per organization), invites say "emailed" with the copy-and-paste link folded away, invite email status and Resend in the console and admin People page, a console Email page (log, test send, retry, do-not-send list), passkey change notices, support and Ideas notices through the mail queue, and GoHighLevel bounce checks (#139).
 - Announcements with push: company admins message their people (admin app,
   Announcements) and Soteria Forge messages every company or chosen ones
   (console). The iPhone/iPad app gets a Messages tab with an unread badge, a
@@ -139,6 +140,9 @@ written after the fact from the git history.
 
 ### Fixed
 
+- Loading the HazCom course without `--games-url` no longer reports its 3D games
+  as "Left out": they wait for the games build with a plain note, and the
+  backend seed check is green again. (#142)
 - Forge iPhone/iPad app: answers and completions saved offline are no longer
   lost when someone signs out of a shared iPad without a connection; each
   person's queue is kept separately and sent at their next sign-in. A brief

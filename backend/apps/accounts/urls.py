@@ -5,9 +5,11 @@ from .admin_views import (
     DataErasureView,
     DataExportView,
     InviteView,
+    MemberEmailLanguageView,
     MemberPinView,
     MemberStatusView,
     PinMemberView,
+    ResendInviteView,
 )
 from .auth_views import (
     LoginView,
@@ -88,6 +90,16 @@ urlpatterns = [
     ),
     path("members", MemberListView.as_view(), name="member-list"),
     path("members/invite", InviteView.as_view(), name="member-invite"),
+    path(
+        "members/<uuid:member_id>/invite/resend",
+        ResendInviteView.as_view(),
+        name="member-invite-resend",
+    ),
+    path(
+        "members/<uuid:member_id>/email-language",
+        MemberEmailLanguageView.as_view(),
+        name="member-email-language",
+    ),
     path("members/pin", PinMemberView.as_view(), name="member-pin-create"),
     path("members/<uuid:member_id>/pin", MemberPinView.as_view(), name="member-pin"),
     path("members/<uuid:member_id>/role", MemberRoleView.as_view(), name="member-role"),
