@@ -208,6 +208,19 @@ const GAME_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
           }
         </section>
 
+        <!-- OSHA expects online training to give access to a qualified person for
+             questions (e.g. HazCom letters of interpretation). This opens a ticket to the
+             learner's own training team, with the lesson named in the subject. -->
+        <p class="ls__ask">
+          Question about this lesson?
+          <a
+            routerLink="/support/new"
+            [queryParams]="{ subject: 'Question about: ' + l.title, category: 'lesson' }"
+            >Ask a qualified person</a
+          >
+          at your company.
+        </p>
+
         @if (l.keyPoints.length > 0) {
           <section class="sf-card" aria-labelledby="ls-kp">
             <h2 class="sf-h3" id="ls-kp">Key points</h2>
@@ -382,6 +395,10 @@ const GAME_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
         max-height: 28rem;
         border-radius: var(--sf-radius-md);
         background: #000;
+      }
+      .ls__ask {
+        margin: 0;
+        color: var(--sf-ink-2, inherit);
       }
       .ls__signed {
         display: flex;

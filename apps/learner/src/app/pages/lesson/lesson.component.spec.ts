@@ -209,6 +209,15 @@ describe('LessonComponent', () => {
     expect(el().textContent).not.toContain('Mark as complete');
   });
 
+  it('offers to ask a qualified person about the lesson', async () => {
+    api.lesson.mockResolvedValue(lesson({ contentType: 'video' }));
+    await create();
+    const link = el().querySelector('.ls__ask a') as HTMLAnchorElement;
+    expect(link.textContent).toContain('Ask a qualified person');
+    expect(link.getAttribute('href')).toContain('/support/new?subject=Question%20about');
+    expect(link.getAttribute('href')).toContain('category=lesson');
+  });
+
   it('shows who signed off a finished floor check', async () => {
     api.lesson.mockResolvedValue(
       lesson({
