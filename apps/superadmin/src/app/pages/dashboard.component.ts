@@ -97,6 +97,12 @@ export class SuperadminDashboardComponent {
       link: '/ideas',
     },
     {
+      title: 'Announcements',
+      description:
+        'Send news from Soteria Forge to every member of every organization: a notification on the app and a card under Updates.',
+      link: '/announcements',
+    },
+    {
       title: 'Error log',
       description: 'Server errors and app crashes from every organization, with tracebacks.',
       link: '/errors',

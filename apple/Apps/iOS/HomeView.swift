@@ -49,6 +49,18 @@ struct HomeView: View {
             .background(theme.cream.ignoresSafeArea())
             .navigationTitle("Home")
             .toolbar(sizeClass == .regular ? .hidden : .automatic, for: .navigationBar)
+            .toolbar {
+                // On iPhone, Updates sits under More: a bell here (with the unread count)
+                // gets people to it. The iPad sidebar shows Updates itself.
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { go(.updates) } label: {
+                        Image(systemName: app.updatesUnread > 0 ? "bell.badge.fill" : "bell")
+                    }
+                    .accessibilityLabel(
+                        app.updatesUnread > 0 ? "Updates, \(app.updatesUnread) unread" : "Updates"
+                    )
+                }
+            }
             .navigationDestination(for: String.self) { courseId in
                 CourseDetailView(courseId: courseId)
             }

@@ -150,6 +150,12 @@ export class AdminDashboardComponent {
       link: '/members',
     },
     {
+      title: 'Announcements',
+      description:
+        'Send news to everyone in your organization: a notification on the iPhone and iPad app, and a card under Updates.',
+      link: '/announcements',
+    },
+    {
       title: 'Courses',
       description: 'Create and assign courses to learners.',
       link: '/courses',
