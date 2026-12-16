@@ -47,3 +47,19 @@ def test_it_covers_lesson_6_and_switches_on_california_by_title():
     assert course["validForMonths"] == 12
     assert course["alsoCompletes"] == [title("hazcom")]
     assert course["followUps"] == [{"course": title("hazcom_california"), "whenState": "CA"}]
+
+
+def test_every_objective_is_taught_and_every_tag_has_an_objective():
+    # Adult-learning review: written objectives, one per HAZCOM tag, so the final and the
+    # floor check can be checked against them. A tag with no objective (or the reverse)
+    # means the course and its spec have drifted apart.
+    course = json.loads(COURSE.read_text())
+    objectives = {o["tag"]: o["text"] for o in course["objectives"]}
+    assert all(text.strip() for text in objectives.values())
+    taught = {
+        tag
+        for _, spec in lessons()
+        for tag in spec.get("tags", [])
+        if tag.startswith("HAZCOM.") and tag != "HAZCOM.0"
+    }
+    assert taught == set(objectives)

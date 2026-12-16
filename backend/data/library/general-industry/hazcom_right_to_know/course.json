@@ -201,10 +201,12 @@
             "type": "bullets",
             "id": "l0_2-b",
             "items": [
-              "Read any label and safety data sheet.",
-              "Know the hazards at your workstation.",
-              "Spot a leak and know what to do.",
-              "Protect yourself, every shift."
+              "Ask for the SDS before you use a new product.",
+              "Read a label: signal word, hazard, precaution.",
+              "Find the SDS section that answers your question.",
+              "Smell, hiss or frost? Leave, warn, report.",
+              "Flush the full 15 minutes at the eyewash.",
+              "Show your supervisor at your own workstation."
             ]
           },
           {
@@ -4994,6 +4996,44 @@
     {
       "course": "Hazard Communication: California",
       "whenState": "CA"
+    }
+  ],
+  "objectives": [
+    {
+      "tag": "HAZCOM.1",
+      "text": "When handed a product you have not used, ask for its SDS and a briefing before using it."
+    },
+    {
+      "tag": "HAZCOM.2",
+      "text": "Given a container label, name its signal word, one hazard and one precaution, and refuse a container whose label is missing, unreadable or wrong."
+    },
+    {
+      "tag": "HAZCOM.3",
+      "text": "Given a pictogram, choose the precaution it calls for; given a gas or dust situation, name the hazard that has no pictogram."
+    },
+    {
+      "tag": "HAZCOM.4",
+      "text": "Given an SDS and a question (first aid, spill PPE, normal-use PPE, what it reacts with), find the section that answers it."
+    },
+    {
+      "tag": "HAZCOM.5",
+      "text": "Decide whether a filled container needs a workplace label, and read a 4 on an NFPA or HMIS rating as the most severe."
+    },
+    {
+      "tag": "HAZCOM.6",
+      "text": "Given a sign of a release (a fading smell, frost, a hiss, coworker symptoms, an alarm), leave, warn and report instead of investigating."
+    },
+    {
+      "tag": "HAZCOM.7",
+      "text": "Choose the glove and eye protection an SDS names, do the eyewash steps in order, and decide whether a spill is yours to clean up."
+    },
+    {
+      "tag": "HAZCOM.8",
+      "text": "Given a very small container with a short label, find the full label and keep it."
+    },
+    {
+      "tag": "HAZCOM.9",
+      "text": "In your own area, find the SDS for three chemicals you use, read one label aloud, and walk to the eyewash and spill kit."
     }
   ]
 }
