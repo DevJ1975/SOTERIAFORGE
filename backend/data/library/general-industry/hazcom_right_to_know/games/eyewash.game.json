@@ -1,0 +1,100 @@
+{
+  "id": "hazcom_right_to_know.eyewash",
+  "format": 3,
+  "passScore": 80,
+  "parTimeMs": 150000,
+  "minDurationMs": 20000,
+  "game": {
+    "template": "procedure_bench",
+    "criticalCap": 60,
+    "steps": [
+      {
+        "id": "to-station",
+        "critical": true
+      },
+      {
+        "id": "push-on",
+        "critical": true,
+        "after": ["to-station"]
+      },
+      {
+        "id": "eyelids",
+        "critical": true,
+        "after": ["push-on"]
+      },
+      {
+        "id": "call",
+        "critical": true
+      },
+      {
+        "id": "contacts",
+        "critical": false,
+        "after": ["eyelids"],
+        "onlyWhen": "contacts"
+      },
+      {
+        "id": "flush-15",
+        "critical": true,
+        "after": ["eyelids"]
+      },
+      {
+        "id": "guard-spill",
+        "critical": false,
+        "after": ["eyelids"]
+      },
+      {
+        "id": "medical",
+        "critical": true,
+        "after": ["flush-15"]
+      },
+      {
+        "id": "report",
+        "critical": false,
+        "after": ["flush-15"]
+      }
+    ],
+    "traps": [
+      {
+        "id": "rub-eye",
+        "critical": true
+      },
+      {
+        "id": "read-sds-first",
+        "critical": true
+      },
+      {
+        "id": "squeeze-bottle",
+        "critical": true
+      },
+      {
+        "id": "neutralize",
+        "critical": true
+      },
+      {
+        "id": "stop-early",
+        "critical": true
+      },
+      {
+        "id": "drive-herself",
+        "critical": false
+      }
+    ],
+    "conditions": [
+      {
+        "id": "contacts",
+        "weight": 1
+      },
+      {
+        "id": "no-contacts",
+        "weight": 1
+      }
+    ],
+    "inherited": [
+      {
+        "id": "handover",
+        "done": ["to-station", "push-on", "eyelids", "call"],
+        "wrong": "flush-15"
+      }
+    ]
+  }
+}

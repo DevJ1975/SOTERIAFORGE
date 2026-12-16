@@ -35,8 +35,9 @@
       const q = new URLSearchParams(location.search);
       // Only a plain layout name (storeroom, glove-locker): never a path or another host.
       const layoutName =
-        ['storeroom', 'glove-locker', 'label-check'].find((n) => n === q.get('layout')) ??
-        'storeroom';
+        ['storeroom', 'glove-locker', 'label-check', 'eyewash'].find(
+          (n) => n === q.get('layout'),
+        ) ?? 'storeroom';
       const layout = await (
         await fetch(`/project/Assets/ForgeGames/Hazcom3D/${layoutName}.layout.json`)
       ).json();
@@ -207,6 +208,7 @@
         else m.rotation.y = -deg(d.rotY || 0);
         m.receiveShadow = true;
         scene.add(m);
+        byId[d.id] = m;
       }
       for (const l of layout.lights || []) {
         const light = new THREE.PointLight(
@@ -250,6 +252,14 @@
         cam.lookAt(c);
       }
       await Promise.all(pending);
+      // The room as the game shows it: "hidden" objects off, then each beat named in
+      // ?beat=a,b played in order (show/hide), like ForgeWorld.PlayBeat.
+      for (const id of layout.hidden || []) if (byId[id]) byId[id].visible = false;
+      for (const b of (q.get('beat') || '').split(',').filter(Boolean)) {
+        const beat = (layout.beats || {})[b] || {};
+        for (const id of beat.hide || []) if (byId[id]) byId[id].visible = false;
+        for (const id of beat.show || []) if (byId[id]) byId[id].visible = true;
+      }
       renderer.render(scene, cam);
       document.title = 'ready';
     </script>

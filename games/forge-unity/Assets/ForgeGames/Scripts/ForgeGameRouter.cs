@@ -76,6 +76,8 @@ namespace SoteriaForge.Games
             {
                 case "hazard_hunt": gameObject.AddComponent<StoreroomHuntView>(); break;
                 case "switchboard": gameObject.AddComponent<GloveLockerView>(); break;
+                // The bench finds the room itself (ForgeWorld.Current) and plays its beats.
+                case "procedure_bench": gameObject.AddComponent<ProcedureBenchView>(); break;
                 default: _missing = template + " in 3D"; _loading = false; yield break;
             }
             enabled = false;

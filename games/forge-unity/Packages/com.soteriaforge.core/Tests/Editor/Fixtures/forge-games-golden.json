@@ -15058,6 +15058,1288 @@
       "game": {
         "format": 3,
         "game": {
+          "conditions": [
+            {
+              "id": "contacts",
+              "weight": 1
+            },
+            {
+              "id": "no-contacts",
+              "weight": 1
+            }
+          ],
+          "criticalCap": 60,
+          "inherited": [
+            {
+              "done": [
+                "to-station",
+                "push-on",
+                "eyelids",
+                "call"
+              ],
+              "id": "handover",
+              "wrong": "flush-15"
+            }
+          ],
+          "steps": [
+            {
+              "critical": true,
+              "id": "to-station"
+            },
+            {
+              "after": [
+                "to-station"
+              ],
+              "critical": true,
+              "id": "push-on"
+            },
+            {
+              "after": [
+                "push-on"
+              ],
+              "critical": true,
+              "id": "eyelids"
+            },
+            {
+              "critical": true,
+              "id": "call"
+            },
+            {
+              "after": [
+                "eyelids"
+              ],
+              "critical": false,
+              "id": "contacts",
+              "onlyWhen": "contacts"
+            },
+            {
+              "after": [
+                "eyelids"
+              ],
+              "critical": true,
+              "id": "flush-15"
+            },
+            {
+              "after": [
+                "eyelids"
+              ],
+              "critical": false,
+              "id": "guard-spill"
+            },
+            {
+              "after": [
+                "flush-15"
+              ],
+              "critical": true,
+              "id": "medical"
+            },
+            {
+              "after": [
+                "flush-15"
+              ],
+              "critical": false,
+              "id": "report"
+            }
+          ],
+          "template": "procedure_bench",
+          "traps": [
+            {
+              "critical": true,
+              "id": "rub-eye"
+            },
+            {
+              "critical": true,
+              "id": "read-sds-first"
+            },
+            {
+              "critical": true,
+              "id": "squeeze-bottle"
+            },
+            {
+              "critical": true,
+              "id": "neutralize"
+            },
+            {
+              "critical": true,
+              "id": "stop-early"
+            },
+            {
+              "critical": false,
+              "id": "drive-herself"
+            }
+          ]
+        },
+        "id": "hazcom_right_to_know.eyewash",
+        "minDurationMs": 20000,
+        "parTimeMs": 150000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "do:to-station",
+          "t": 1500
+        },
+        {
+          "step": "do:push-on",
+          "t": 3000
+        },
+        {
+          "step": "do:eyelids",
+          "t": 4500
+        },
+        {
+          "step": "do:call",
+          "t": 6000
+        },
+        {
+          "step": "do:flush-15",
+          "t": 7500
+        },
+        {
+          "step": "do:guard-spill",
+          "t": 9000
+        },
+        {
+          "step": "do:medical",
+          "t": 10500
+        },
+        {
+          "step": "do:report",
+          "t": 12000
+        }
+      ],
+      "name": "hazcom_right_to_know.eyewash seed 1",
+      "outcome": {
+        "arcadePoints": 1000,
+        "critical": null,
+        "faultId": "no-contacts",
+        "hats": 0,
+        "items": [
+          {
+            "critical": true,
+            "id": "to-station",
+            "verdict": "correct"
+          },
+          {
+            "critical": true,
+            "id": "push-on",
+            "verdict": "correct"
+          },
+          {
+            "critical": true,
+            "id": "eyelids",
+            "verdict": "correct"
+          },
+          {
+            "critical": true,
+            "id": "call",
+            "verdict": "correct"
+          },
+          {
+            "critical": true,
+            "id": "flush-15",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "guard-spill",
+            "verdict": "correct"
+          },
+          {
+            "critical": true,
+            "id": "medical",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "report",
+            "verdict": "correct"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 0,
+        "passed": false,
+        "score": 100,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": "no-contacts",
+        "inherited": null,
+        "order": [],
+        "template": "procedure_bench",
+        "waves": []
+      },
+      "seed": "1"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "conditions": [
+            {
+              "id": "contacts",
+              "weight": 1
+            },
+            {
+              "id": "no-contacts",
+              "weight": 1
+            }
+          ],
+          "criticalCap": 60,
+          "inherited": [
+            {
+              "done": [
+                "to-station",
+                "push-on",
+                "eyelids",
+                "call"
+              ],
+              "id": "handover",
+              "wrong": "flush-15"
+            }
+          ],
+          "steps": [
+            {
+              "critical": true,
+              "id": "to-station"
+            },
+            {
+              "after": [
+                "to-station"
+              ],
+              "critical": true,
+              "id": "push-on"
+            },
+            {
+              "after": [
+                "push-on"
+              ],
+              "critical": true,
+              "id": "eyelids"
+            },
+            {
+              "critical": true,
+              "id": "call"
+            },
+            {
+              "after": [
+                "eyelids"
+              ],
+              "critical": false,
+              "id": "contacts",
+              "onlyWhen": "contacts"
+            },
+            {
+              "after": [
+                "eyelids"
+              ],
+              "critical": true,
+              "id": "flush-15"
+            },
+            {
+              "after": [
+                "eyelids"
+              ],
+              "critical": false,
+              "id": "guard-spill"
+            },
+            {
+              "after": [
+                "flush-15"
+              ],
+              "critical": true,
+              "id": "medical"
+            },
+            {
+              "after": [
+                "flush-15"
+              ],
+              "critical": false,
+              "id": "report"
+            }
+          ],
+          "template": "procedure_bench",
+          "traps": [
+            {
+              "critical": true,
+              "id": "rub-eye"
+            },
+            {
+              "critical": true,
+              "id": "read-sds-first"
+            },
+            {
+              "critical": true,
+              "id": "squeeze-bottle"
+            },
+            {
+              "critical": true,
+              "id": "neutralize"
+            },
+            {
+              "critical": true,
+              "id": "stop-early"
+            },
+            {
+              "critical": false,
+              "id": "drive-herself"
+            }
+          ]
+        },
+        "id": "hazcom_right_to_know.eyewash",
+        "minDurationMs": 20000,
+        "parTimeMs": 150000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "do:drive-herself",
+          "t": 700
+        },
+        {
+          "step": "do:report",
+          "t": 1400
+        },
+        {
+          "step": "do:to-station",
+          "t": 2100
+        },
+        {
+          "step": "do:push-on",
+          "t": 2800
+        },
+        {
+          "step": "do:eyelids",
+          "t": 3500
+        },
+        {
+          "step": "do:call",
+          "t": 4200
+        },
+        {
+          "step": "do:flush-15",
+          "t": 4900
+        },
+        {
+          "step": "do:guard-spill",
+          "t": 5600
+        },
+        {
+          "step": "do:medical",
+          "t": 6300
+        },
+        {
+          "step": "do:contacts",
+          "t": 7000
+        }
+      ],
+      "name": "hazcom_right_to_know.eyewash seed 1 messy",
+      "outcome": {
+        "arcadePoints": 500,
+        "critical": null,
+        "faultId": "no-contacts",
+        "hats": 0,
+        "items": [
+          {
+            "critical": true,
+            "id": "to-station",
+            "verdict": "correct"
+          },
+          {
+            "critical": true,
+            "id": "push-on",
+            "verdict": "correct"
+          },
+          {
+            "critical": true,
+            "id": "eyelids",
+            "verdict": "correct"
+          },
+          {
+            "critical": true,
+            "id": "call",
+            "verdict": "correct"
+          },
+          {
+            "critical": true,
+            "id": "flush-15",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "guard-spill",
+            "verdict": "correct"
+          },
+          {
+            "critical": true,
+            "id": "medical",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "report",
+            "verdict": "missed"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 2,
+        "passed": false,
+        "score": 50,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": "no-contacts",
+        "inherited": null,
+        "order": [],
+        "template": "procedure_bench",
+        "waves": []
+      },
+      "seed": "1"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "conditions": [
+            {
+              "id": "contacts",
+              "weight": 1
+            },
+            {
+              "id": "no-contacts",
+              "weight": 1
+            }
+          ],
+          "criticalCap": 60,
+          "inherited": [
+            {
+              "done": [
+                "to-station",
+                "push-on",
+                "eyelids",
+                "call"
+              ],
+              "id": "handover",
+              "wrong": "flush-15"
+            }
+          ],
+          "steps": [
+            {
+              "critical": true,
+              "id": "to-station"
+            },
+            {
+              "after": [
+                "to-station"
+              ],
+              "critical": true,
+              "id": "push-on"
+            },
+            {
+              "after": [
+                "push-on"
+              ],
+              "critical": true,
+              "id": "eyelids"
+            },
+            {
+              "critical": true,
+              "id": "call"
+            },
+            {
+              "after": [
+                "eyelids"
+              ],
+              "critical": false,
+              "id": "contacts",
+              "onlyWhen": "contacts"
+            },
+            {
+              "after": [
+                "eyelids"
+              ],
+              "critical": true,
+              "id": "flush-15"
+            },
+            {
+              "after": [
+                "eyelids"
+              ],
+              "critical": false,
+              "id": "guard-spill"
+            },
+            {
+              "after": [
+                "flush-15"
+              ],
+              "critical": true,
+              "id": "medical"
+            },
+            {
+              "after": [
+                "flush-15"
+              ],
+              "critical": false,
+              "id": "report"
+            }
+          ],
+          "template": "procedure_bench",
+          "traps": [
+            {
+              "critical": true,
+              "id": "rub-eye"
+            },
+            {
+              "critical": true,
+              "id": "read-sds-first"
+            },
+            {
+              "critical": true,
+              "id": "squeeze-bottle"
+            },
+            {
+              "critical": true,
+              "id": "neutralize"
+            },
+            {
+              "critical": true,
+              "id": "stop-early"
+            },
+            {
+              "critical": false,
+              "id": "drive-herself"
+            }
+          ]
+        },
+        "id": "hazcom_right_to_know.eyewash",
+        "minDurationMs": 20000,
+        "parTimeMs": 150000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "do:to-station",
+          "t": 1500
+        },
+        {
+          "step": "do:push-on",
+          "t": 3000
+        },
+        {
+          "step": "do:eyelids",
+          "t": 4500
+        },
+        {
+          "step": "do:call",
+          "t": 6000
+        },
+        {
+          "step": "do:flush-15",
+          "t": 7500
+        },
+        {
+          "step": "do:guard-spill",
+          "t": 9000
+        },
+        {
+          "step": "do:medical",
+          "t": 10500
+        },
+        {
+          "step": "do:report",
+          "t": 12000
+        }
+      ],
+      "name": "hazcom_right_to_know.eyewash seed 42",
+      "outcome": {
+        "arcadePoints": 1000,
+        "critical": null,
+        "faultId": "no-contacts",
+        "hats": 0,
+        "items": [
+          {
+            "critical": true,
+            "id": "to-station",
+            "verdict": "correct"
+          },
+          {
+            "critical": true,
+            "id": "push-on",
+            "verdict": "correct"
+          },
+          {
+            "critical": true,
+            "id": "eyelids",
+            "verdict": "correct"
+          },
+          {
+            "critical": true,
+            "id": "call",
+            "verdict": "correct"
+          },
+          {
+            "critical": true,
+            "id": "flush-15",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "guard-spill",
+            "verdict": "correct"
+          },
+          {
+            "critical": true,
+            "id": "medical",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "report",
+            "verdict": "correct"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 0,
+        "passed": false,
+        "score": 100,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": "no-contacts",
+        "inherited": null,
+        "order": [],
+        "template": "procedure_bench",
+        "waves": []
+      },
+      "seed": "42"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "conditions": [
+            {
+              "id": "contacts",
+              "weight": 1
+            },
+            {
+              "id": "no-contacts",
+              "weight": 1
+            }
+          ],
+          "criticalCap": 60,
+          "inherited": [
+            {
+              "done": [
+                "to-station",
+                "push-on",
+                "eyelids",
+                "call"
+              ],
+              "id": "handover",
+              "wrong": "flush-15"
+            }
+          ],
+          "steps": [
+            {
+              "critical": true,
+              "id": "to-station"
+            },
+            {
+              "after": [
+                "to-station"
+              ],
+              "critical": true,
+              "id": "push-on"
+            },
+            {
+              "after": [
+                "push-on"
+              ],
+              "critical": true,
+              "id": "eyelids"
+            },
+            {
+              "critical": true,
+              "id": "call"
+            },
+            {
+              "after": [
+                "eyelids"
+              ],
+              "critical": false,
+              "id": "contacts",
+              "onlyWhen": "contacts"
+            },
+            {
+              "after": [
+                "eyelids"
+              ],
+              "critical": true,
+              "id": "flush-15"
+            },
+            {
+              "after": [
+                "eyelids"
+              ],
+              "critical": false,
+              "id": "guard-spill"
+            },
+            {
+              "after": [
+                "flush-15"
+              ],
+              "critical": true,
+              "id": "medical"
+            },
+            {
+              "after": [
+                "flush-15"
+              ],
+              "critical": false,
+              "id": "report"
+            }
+          ],
+          "template": "procedure_bench",
+          "traps": [
+            {
+              "critical": true,
+              "id": "rub-eye"
+            },
+            {
+              "critical": true,
+              "id": "read-sds-first"
+            },
+            {
+              "critical": true,
+              "id": "squeeze-bottle"
+            },
+            {
+              "critical": true,
+              "id": "neutralize"
+            },
+            {
+              "critical": true,
+              "id": "stop-early"
+            },
+            {
+              "critical": false,
+              "id": "drive-herself"
+            }
+          ]
+        },
+        "id": "hazcom_right_to_know.eyewash",
+        "minDurationMs": 20000,
+        "parTimeMs": 150000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "do:drive-herself",
+          "t": 700
+        },
+        {
+          "step": "do:report",
+          "t": 1400
+        },
+        {
+          "step": "do:to-station",
+          "t": 2100
+        },
+        {
+          "step": "do:push-on",
+          "t": 2800
+        },
+        {
+          "step": "do:eyelids",
+          "t": 3500
+        },
+        {
+          "step": "do:call",
+          "t": 4200
+        },
+        {
+          "step": "do:flush-15",
+          "t": 4900
+        },
+        {
+          "step": "do:guard-spill",
+          "t": 5600
+        },
+        {
+          "step": "do:medical",
+          "t": 6300
+        },
+        {
+          "step": "do:contacts",
+          "t": 7000
+        }
+      ],
+      "name": "hazcom_right_to_know.eyewash seed 42 messy",
+      "outcome": {
+        "arcadePoints": 500,
+        "critical": null,
+        "faultId": "no-contacts",
+        "hats": 0,
+        "items": [
+          {
+            "critical": true,
+            "id": "to-station",
+            "verdict": "correct"
+          },
+          {
+            "critical": true,
+            "id": "push-on",
+            "verdict": "correct"
+          },
+          {
+            "critical": true,
+            "id": "eyelids",
+            "verdict": "correct"
+          },
+          {
+            "critical": true,
+            "id": "call",
+            "verdict": "correct"
+          },
+          {
+            "critical": true,
+            "id": "flush-15",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "guard-spill",
+            "verdict": "correct"
+          },
+          {
+            "critical": true,
+            "id": "medical",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "report",
+            "verdict": "missed"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 2,
+        "passed": false,
+        "score": 50,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": "no-contacts",
+        "inherited": null,
+        "order": [],
+        "template": "procedure_bench",
+        "waves": []
+      },
+      "seed": "42"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "conditions": [
+            {
+              "id": "contacts",
+              "weight": 1
+            },
+            {
+              "id": "no-contacts",
+              "weight": 1
+            }
+          ],
+          "criticalCap": 60,
+          "inherited": [
+            {
+              "done": [
+                "to-station",
+                "push-on",
+                "eyelids",
+                "call"
+              ],
+              "id": "handover",
+              "wrong": "flush-15"
+            }
+          ],
+          "steps": [
+            {
+              "critical": true,
+              "id": "to-station"
+            },
+            {
+              "after": [
+                "to-station"
+              ],
+              "critical": true,
+              "id": "push-on"
+            },
+            {
+              "after": [
+                "push-on"
+              ],
+              "critical": true,
+              "id": "eyelids"
+            },
+            {
+              "critical": true,
+              "id": "call"
+            },
+            {
+              "after": [
+                "eyelids"
+              ],
+              "critical": false,
+              "id": "contacts",
+              "onlyWhen": "contacts"
+            },
+            {
+              "after": [
+                "eyelids"
+              ],
+              "critical": true,
+              "id": "flush-15"
+            },
+            {
+              "after": [
+                "eyelids"
+              ],
+              "critical": false,
+              "id": "guard-spill"
+            },
+            {
+              "after": [
+                "flush-15"
+              ],
+              "critical": true,
+              "id": "medical"
+            },
+            {
+              "after": [
+                "flush-15"
+              ],
+              "critical": false,
+              "id": "report"
+            }
+          ],
+          "template": "procedure_bench",
+          "traps": [
+            {
+              "critical": true,
+              "id": "rub-eye"
+            },
+            {
+              "critical": true,
+              "id": "read-sds-first"
+            },
+            {
+              "critical": true,
+              "id": "squeeze-bottle"
+            },
+            {
+              "critical": true,
+              "id": "neutralize"
+            },
+            {
+              "critical": true,
+              "id": "stop-early"
+            },
+            {
+              "critical": false,
+              "id": "drive-herself"
+            }
+          ]
+        },
+        "id": "hazcom_right_to_know.eyewash",
+        "minDurationMs": 20000,
+        "parTimeMs": 150000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "flag:flush-15",
+          "t": 1500
+        },
+        {
+          "step": "do:flush-15",
+          "t": 3000
+        },
+        {
+          "step": "do:guard-spill",
+          "t": 4500
+        },
+        {
+          "step": "do:medical",
+          "t": 6000
+        },
+        {
+          "step": "do:report",
+          "t": 7500
+        }
+      ],
+      "name": "hazcom_right_to_know.eyewash seed 7777",
+      "outcome": {
+        "arcadePoints": 1000,
+        "critical": null,
+        "faultId": "handover+no-contacts",
+        "hats": 0,
+        "items": [
+          {
+            "critical": true,
+            "id": "flush-15",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "guard-spill",
+            "verdict": "correct"
+          },
+          {
+            "critical": true,
+            "id": "medical",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "report",
+            "verdict": "correct"
+          },
+          {
+            "critical": true,
+            "id": "flag:flush-15",
+            "verdict": "correct"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 0,
+        "passed": false,
+        "score": 100,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": "no-contacts",
+        "inherited": "handover",
+        "order": [],
+        "template": "procedure_bench",
+        "waves": []
+      },
+      "seed": "7777"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "conditions": [
+            {
+              "id": "contacts",
+              "weight": 1
+            },
+            {
+              "id": "no-contacts",
+              "weight": 1
+            }
+          ],
+          "criticalCap": 60,
+          "inherited": [
+            {
+              "done": [
+                "to-station",
+                "push-on",
+                "eyelids",
+                "call"
+              ],
+              "id": "handover",
+              "wrong": "flush-15"
+            }
+          ],
+          "steps": [
+            {
+              "critical": true,
+              "id": "to-station"
+            },
+            {
+              "after": [
+                "to-station"
+              ],
+              "critical": true,
+              "id": "push-on"
+            },
+            {
+              "after": [
+                "push-on"
+              ],
+              "critical": true,
+              "id": "eyelids"
+            },
+            {
+              "critical": true,
+              "id": "call"
+            },
+            {
+              "after": [
+                "eyelids"
+              ],
+              "critical": false,
+              "id": "contacts",
+              "onlyWhen": "contacts"
+            },
+            {
+              "after": [
+                "eyelids"
+              ],
+              "critical": true,
+              "id": "flush-15"
+            },
+            {
+              "after": [
+                "eyelids"
+              ],
+              "critical": false,
+              "id": "guard-spill"
+            },
+            {
+              "after": [
+                "flush-15"
+              ],
+              "critical": true,
+              "id": "medical"
+            },
+            {
+              "after": [
+                "flush-15"
+              ],
+              "critical": false,
+              "id": "report"
+            }
+          ],
+          "template": "procedure_bench",
+          "traps": [
+            {
+              "critical": true,
+              "id": "rub-eye"
+            },
+            {
+              "critical": true,
+              "id": "read-sds-first"
+            },
+            {
+              "critical": true,
+              "id": "squeeze-bottle"
+            },
+            {
+              "critical": true,
+              "id": "neutralize"
+            },
+            {
+              "critical": true,
+              "id": "stop-early"
+            },
+            {
+              "critical": false,
+              "id": "drive-herself"
+            }
+          ]
+        },
+        "id": "hazcom_right_to_know.eyewash",
+        "minDurationMs": 20000,
+        "parTimeMs": 150000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "flag:to-station",
+          "t": 700
+        },
+        {
+          "step": "flag:flush-15",
+          "t": 1400
+        },
+        {
+          "step": "do:drive-herself",
+          "t": 2100
+        },
+        {
+          "step": "do:report",
+          "t": 2800
+        },
+        {
+          "step": "do:flush-15",
+          "t": 3500
+        },
+        {
+          "step": "do:guard-spill",
+          "t": 4200
+        },
+        {
+          "step": "do:medical",
+          "t": 4900
+        },
+        {
+          "step": "do:contacts",
+          "t": 5600
+        }
+      ],
+      "name": "hazcom_right_to_know.eyewash seed 7777 messy",
+      "outcome": {
+        "arcadePoints": 0,
+        "critical": null,
+        "faultId": "handover+no-contacts",
+        "hats": 0,
+        "items": [
+          {
+            "critical": true,
+            "id": "flush-15",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "guard-spill",
+            "verdict": "correct"
+          },
+          {
+            "critical": true,
+            "id": "medical",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "report",
+            "verdict": "missed"
+          },
+          {
+            "critical": true,
+            "id": "flag:flush-15",
+            "verdict": "correct"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 3,
+        "passed": false,
+        "score": 0,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": "no-contacts",
+        "inherited": "handover",
+        "order": [],
+        "template": "procedure_bench",
+        "waves": []
+      },
+      "seed": "7777"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
           "calls": [
             {
               "id": "acetone",

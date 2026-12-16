@@ -415,6 +415,24 @@ def sds_chart() -> None:
     worn(im, 0.5, 21).save(OUT / "sign-sds-chart.png")
 
 
+def eyewash_sign() -> None:
+    """Emergency equipment location sign: white on safety green (ANSI Z535.2 style),
+    over the eyewash station in the Eyewash Drill room."""
+    w, h = 900, 500
+    im = Image.new("RGBA", (w, h), SAFETY_GREEN)
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([14, 14, w - 15, h - 15], 18, outline="white", width=8)
+    # A simple eye with spray under it, drawn rather than borrowed.
+    cx, cy = 200, 210
+    d.ellipse([cx - 120, cy - 62, cx + 120, cy + 62], outline="white", width=14)
+    d.ellipse([cx - 42, cy - 42, cx + 42, cy + 42], fill="white")
+    for i in range(-3, 4):
+        d.line([(cx + i * 28, cy + 100), (cx + i * 40, cy + 160)], fill="white", width=10)
+    for i, line in enumerate(["EMERGENCY", "EYEWASH", "STATION"]):
+        d.text((370, 100 + i * 105), line, font=F(76), fill="white")
+    worn(im, 0.4, 41).save(OUT / "sign-eyewash.png")
+
+
 def label_check() -> None:
     eco = "Workplace label · made in-house"
     ex = "Example Chemical Co. · 555-0100"
@@ -473,6 +491,7 @@ def main() -> None:
     scrawl()
     banner()
     label_check()
+    eyewash_sign()
     print("labels written to", OUT)
 
 

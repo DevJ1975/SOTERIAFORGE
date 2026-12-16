@@ -4832,6 +4832,17 @@
           "tags": ["HAZCOM.7"]
         },
         {
+          "type": "unity",
+          "title": "Eyewash Drill (3D)",
+          "run": "hazcom_right_to_know.eyewash",
+          "key": "forge-games/hazcom_right_to_know.eyewash",
+          "scenario": "games/eyewash.game.json",
+          "view": "games/eyewash.view.json",
+          "minutes": 5,
+          "xp": 50,
+          "tags": ["HAZCOM.7"]
+        },
+        {
           "type": "game",
           "title": "Spill calls",
           "game": "spill",

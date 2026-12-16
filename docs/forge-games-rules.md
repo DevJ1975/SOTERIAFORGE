@@ -165,6 +165,14 @@ PascalCase), switches the games camera off and adds the 3D screen for the templa
   press its number, confirm, and the card is clipped under the bin. A job with a spot
   `job-<id>` in the room gets a **Look at the machine** close-up. Cards left on the bench
   at the end are missed.
+- **Procedure Bench in a room** (`ProcedureBenchView`, the HazCom Eyewash Drill): the same
+  bench, with the deck on the right and the room in the middle. A layout's `beats` (keyed
+  by step or trap id) show and hide objects and can move the camera to a stand when that
+  step is done (push the paddle: the water comes on); `hidden` objects start switched off.
+  `config.timer` runs a sped-up clock on one step (`{step, minutes, seconds, prompts:
+[{at, text}], stop, keepLabel, stopLabel, label}`): at each prompt the clock holds and
+  the learner keeps going or takes the `stop` trap. `config.voice` names Ray's `intro`,
+  `pass`, `critical` and `not-yet` clips, and `config.handover` words an inherited job.
 
 Coach Ray's lines for the rooms are in `Resources/ForgeAudio/Ray` (`ForgeGameAudio.Voice`).
 The rooms are built from layout files in `Assets/ForgeGames/Hazcom3D/*.layout.json` by
@@ -173,7 +181,7 @@ Haven CC0, fetched by `Tools~/hazcom3d/fetch_polyhaven.py` (git-ignored, ~90 MB)
 imported with glTFast. `Tools~/hazcom3d/preview/render.mjs` renders a layout with three.js
 to check placement without Unity. **Build Games WebGL** adds every built room to the build;
 a build without the room shows "coming" instead of the 3D screen. Preview in the Editor:
-set **Preview Game** to `preview-storeroom`, `preview-gloves` or `preview-labels`.
+set **Preview Game** to `preview-storeroom`, `preview-gloves`, `preview-labels` or `preview-eyewash`.
 
 Ids can't contain `:` because the log uses it to separate a verb from its arguments.
 

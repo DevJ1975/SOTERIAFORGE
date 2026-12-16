@@ -36,7 +36,7 @@ namespace SoteriaForge.EditorTools
         private const string SceneDir = "Assets/Scenes";
 
         /// <summary>The rooms, by layout file name.</summary>
-        public static readonly string[] Layouts = { "storeroom", "glove-locker", "label-check" };
+        public static readonly string[] Layouts = { "storeroom", "glove-locker", "label-check", "eyewash" };
 
         /// <summary>Scene paths of the rooms that have been built (for the WebGL build).</summary>
         public static string[] BuiltScenes() =>
@@ -157,6 +157,23 @@ namespace SoteriaForge.EditorTools
                 spot.transform.SetParent(spots, true);
                 world.Spots.Add(spot);
             }
+
+            // Beats: what the room does when a step happens (Eyewash Drill: the water comes
+            // on, Dee moves to the station). "hidden" objects start switched off and a beat
+            // shows them. They are switched off after the build so the bake ignores them:
+            // keep them small, unlit-by-bake things like the cut-out figures and the water.
+            foreach (var beat in layout["beats"] as JObject ?? new JObject())
+            {
+                var b = (JObject)beat.Value;
+                var entry = new ForgeWorld.Beat { Id = beat.Key, Stand = (string)b["stand"] ?? "" };
+                foreach (var id in b["show"] as JArray ?? new JArray())
+                    if (byId.TryGetValue((string)id, out var go)) entry.Show.Add(go);
+                foreach (var id in b["hide"] as JArray ?? new JArray())
+                    if (byId.TryGetValue((string)id, out var go)) entry.Hide.Add(go);
+                world.Beats.Add(entry);
+            }
+            foreach (var id in layout["hidden"] as JArray ?? new JArray())
+                if (byId.TryGetValue((string)id, out var go)) go.SetActive(false);
 
             world.Rig = Camera(root, world.Stands.FirstOrDefault());
             world.TagMaterial = Lit($"{outDir}/danger-tag.mat", Color.white, 0.3f, Art("danger-tag"), cutout: true);

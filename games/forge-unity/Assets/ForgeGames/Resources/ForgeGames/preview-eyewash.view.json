@@ -1,0 +1,133 @@
+{
+  "id": "hazcom_right_to_know.eyewash",
+  "lang": "en",
+  "title": "Eyewash Drill",
+  "kind": "procedure_bench",
+  "config": {
+    "scene": "hazcom-eyewash",
+    "title": "Eyewash Drill",
+    "briefing": "You're at the next bench in the maintenance shop. Dee is mixing Industrial Degreaser when it splashes up into her eyes. She cries out and can't open them. The eyewash station is about 10 seconds away. Pick what you do, in order.",
+    "handover": "You walk up as a coworker is leaving. He says he got Dee to the eyewash and called it in, and he let her stop after about 4 minutes because she said it felt better.",
+    "steps": [
+      {
+        "id": "to-station",
+        "label": "Guide Dee to the eyewash station right away. She can't see: walk her there.",
+        "why": "Seconds count with a corrosive. The flush starts before anything else, including the SDS."
+      },
+      {
+        "id": "push-on",
+        "label": "Push the paddle so the water comes on",
+        "why": "The paddle turns on both streams and keeps them on, so your hands are free to help."
+      },
+      {
+        "id": "eyelids",
+        "label": "Help her keep her eyelids open in the water",
+        "why": "Eyelids clamp shut from the pain. The water has to reach the eye itself, so they have to be held open."
+      },
+      {
+        "id": "call",
+        "label": "Yell for help. Send someone to call it in and bring the SDS.",
+        "why": "Get help on the way while you stay with her. You don't leave her to make the call yourself."
+      },
+      {
+        "id": "contacts",
+        "label": "Contacts: she takes them out if they come out easily, and keeps flushing",
+        "why": "Only after the flush has started, and never stop the water to do it."
+      },
+      {
+        "id": "flush-15",
+        "label": "Keep flushing at least 15 minutes, longer if the SDS or the medic says so",
+        "why": "Feeling better isn't the same as clean. A corrosive keeps working on the eye after the pain eases."
+      },
+      {
+        "id": "guard-spill",
+        "label": "Keep people away from the spill until someone trained cleans it up",
+        "why": "Clean up only if you're trained, allowed and wearing the PPE in SDS section 8. Otherwise keep it blocked off and wait for the spill team. Dee comes first."
+      },
+      {
+        "id": "medical",
+        "label": "After the flush, Dee gets checked by medical. Send the SDS with her.",
+        "why": "Every chemical eye splash gets checked, even if it feels fine. SDS section 4 tells the medic what it was."
+      },
+      {
+        "id": "report",
+        "label": "Tell your supervisor what happened",
+        "why": "So the splash gets looked into and doesn't happen to the next person."
+      }
+    ],
+    "hazards": [
+      {
+        "id": "rub-eye",
+        "label": "Tell her to rub her eye to get it out",
+        "critical": true,
+        "feedback": "Rubbing grinds the chemical into the eye. Hands off, straight to the water."
+      },
+      {
+        "id": "read-sds-first",
+        "label": "Read the SDS first so you know what to do",
+        "critical": true,
+        "feedback": "Water first, SDS second. Every second you read, the chemical keeps burning. Someone else brings the SDS."
+      },
+      {
+        "id": "squeeze-bottle",
+        "label": "Rinse with the squeeze bottle at the bench instead of walking to the station",
+        "critical": true,
+        "feedback": "A squeeze bottle can start the rinse on the way, but it can't give a 15-minute flush. Get to the station."
+      },
+      {
+        "id": "neutralize",
+        "label": "Splash vinegar in her eye to neutralize the degreaser",
+        "critical": true,
+        "feedback": "Never put anything but clean water in an eye. Neutralizers make heat and more damage."
+      },
+      {
+        "id": "stop-early",
+        "label": "Let her stop when she says it feels better",
+        "critical": true,
+        "feedback": "It can feel better long before it's clean. At least 15 minutes, every time."
+      },
+      {
+        "id": "drive-herself",
+        "label": "Let Dee drive herself to the clinic once the flush is done",
+        "critical": false,
+        "feedback": "Her eye may be blurry or swollen. Get her a ride or the medic."
+      }
+    ],
+    "faults": [
+      {
+        "id": "contacts",
+        "briefing": "Dee wears contact lenses."
+      },
+      {
+        "id": "no-contacts",
+        "briefing": "Dee doesn't wear contacts."
+      }
+    ],
+    "timer": {
+      "step": "flush-15",
+      "minutes": 15,
+      "seconds": 30,
+      "label": "FLUSHING",
+      "stop": "stop-early",
+      "keepLabel": "KEEP FLUSHING",
+      "stopLabel": "LET HER STOP",
+      "prompts": [
+        {
+          "at": 3,
+          "text": "It feels a lot better. Can I stop now?"
+        },
+        {
+          "at": 9,
+          "text": "I can see fine now. Can we be done?"
+        }
+      ]
+    },
+    "voice": {
+      "intro": "ray-eyewash-intro",
+      "pass": "ray-eyewash-pass",
+      "critical": "ray-eyewash-critical",
+      "not-yet": "ray-eyewash-not-yet"
+    }
+  },
+  "pictures": {}
+}
