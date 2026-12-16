@@ -39,6 +39,7 @@ from .access import (
 )
 from .models import (
     AU_CONTENT_TYPES,
+    SIGNOFF,
     Enrollment,
     Lesson,
     LessonProgress,
@@ -594,6 +595,9 @@ class LessonCompleteView(APIView):
             raise Conflict("Complete this lesson inside its player.")
         if lesson.quiz_id is not None:
             raise Conflict("Finish this lesson's quiz to complete it.")
+        if lesson.content_type == SIGNOFF:
+            # A floor check is done when a supervisor signs it off (floor_checks.py).
+            raise Conflict("Your supervisor signs this lesson off after the floor check.")
         if lesson.content_type == "game":
             # The server grades activities from the learner's answers (LessonActivityView).
             raise Conflict("Send this activity's answers to complete it.")
@@ -677,6 +681,10 @@ class LessonRuntimeView(APIView):
         lesson = get_lesson(request, lesson_id)
         if hasattr(lesson, "binding"):
             raise Conflict("Save this SCORM lesson through its active launch.")
+        if lesson.content_type == SIGNOFF:
+            # The runtime of a floor check holds the supervisor's sign-off record; the
+            # learner must not be able to write (or wipe) it.
+            raise Conflict("Your supervisor signs this lesson off after the floor check.")
         enrollment = require_enrollment(request, lesson.module.course)
         body = RuntimeSerializer(data=request.data)
         body.is_valid(raise_exception=True)

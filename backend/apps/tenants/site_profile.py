@@ -49,14 +49,15 @@ SLOTS: dict[str, tuple[str, str, str]] = {
         "ask your supervisor where they're kept",
         "e.g. Yellow cabinets by docks 2 and 6",
     ),
-    # Which state the site is in, as a two-letter code. Courses tagged `region:<code>`
-    # (California's workplace violence and HazCom add-ons) are only listed where this
-    # matches, so a Nevada plant isn't asked to take California-only training. Left blank,
-    # every course stays listed, which suits companies with sites in several states.
+    # Not shown in course text: it switches on state add-ons, e.g. a California site's
+    # learners get "Hazard Communication: California" after Your Right to Know
+    # (Course.follow_ups, apps/learning/progress.py). Courses tagged `region:<code>`
+    # (California's workplace violence course) are only listed where this matches;
+    # left blank, every course stays listed.
     "site_state": (
-        "State the site is in (two letters)",
+        "US state of this site (two letters)",
         "",
-        "e.g. CA. Leave blank if you have sites in more than one state.",
+        "e.g. CA. Turns on state add-on courses such as HazCom California.",
     ),
     # The next five fill in the California workplace violence course. Labor Code 6401.9(e)
     # wants the training to be about the employer's own plan, so the course says where it
@@ -93,7 +94,6 @@ SLOTS: dict[str, tuple[str, str, str]] = {
     ),
 }
 MAX_LENGTH = 200
-STATE = re.compile(r"[A-Za-z]{2}")
 TOKEN = re.compile(r"\{\{\s*site\.([a-z_]+)\s*\}\}")
 
 
@@ -107,8 +107,12 @@ def problems(values: dict) -> list[str]:
             found.append(f"'{key}' must be text.")
         elif len(" ".join(value.split())) > MAX_LENGTH:
             found.append(f"'{key}' is longer than {MAX_LENGTH} characters.")
-        elif key == "site_state" and value.strip() and not STATE.fullmatch(value.strip()):
-            found.append("State must be a two-letter code, like CA.")
+        elif (
+            key == "site_state"
+            and value.strip()
+            and not re.fullmatch(r"[A-Za-z]{2}", value.strip())
+        ):
+            found.append("Write the state as two letters, for example CA.")
     return found
 
 
@@ -117,7 +121,7 @@ def clean(values: dict) -> dict[str, str]:
     if found := problems(values):
         raise ValueError(found[0])
     tidy = {key: " ".join(value.split()) for key, value in values.items()}
-    if tidy.get("site_state"):
+    if "site_state" in tidy:
         tidy["site_state"] = tidy["site_state"].upper()
     return {key: value for key, value in tidy.items() if value}
 

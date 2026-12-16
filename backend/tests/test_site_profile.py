@@ -38,12 +38,10 @@ def test_clean_keeps_known_slots_and_drops_blanks():
         site_profile.clean({"spill_kit": "x" * 201})
 
 
-def test_site_state_is_two_letters_and_stored_upper_case():
-    assert site_profile.clean({"site_state": " ca "}) == {"site_state": "CA"}
+def test_state_reads_the_site_state_upper_case():
+    # Course listing (apps/learning/access.py) compares this to `region:<code>` tags.
     assert site_profile.state({"site_state": "ca"}) == "CA"
     assert site_profile.state({}) == ""
-    with pytest.raises(ValueError, match="two-letter"):
-        site_profile.clean({"site_state": "California"})
 
 
 def test_every_token_in_forge_manufacturing_names_a_slot():
@@ -121,3 +119,9 @@ def test_learners_see_their_plants_values_in_the_deck(lakewood):
     Tenant.objects.filter(pk=lakewood.pk).update(site_profile={"assembly_point": "the flagpole"})
     played = learner.get(f"{base}/published").json()["deck"]["slides"][0]["blocks"][0]["text"]
     assert played == "Meet at the flagpole."
+
+
+def test_site_state_is_two_letters_and_upper_cased():
+    assert site_profile.problems({"site_state": "California"})
+    assert site_profile.clean({"site_state": " ca "}) == {"site_state": "CA"}
+    assert site_profile.clean({"site_state": ""}) == {}
