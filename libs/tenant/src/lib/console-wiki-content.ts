@@ -634,9 +634,9 @@ const ARTICLES: readonly WikiArticle[] = [
           ],
         },
         {
-          title: '4. Copy the link and send it',
+          title: '4. Forge emails it (copying the link is optional)',
           text: [
-            'After Create invite you see whether an email went out, the Invite link (it works once) with a Copy link button, and a ready-made Message to paste with a Copy message button.',
+            'After Create invite Forge emails the invite on its own and says "Invite emailed to …": there is nothing else to do. Only if you want to send it yourself (or email isn’t set up), open "Send the link yourself instead" for the Invite link (it works once) with Copy link, and a ready-made Message to paste with Copy message.',
             'Paste it into a text, iMessage, Teams or your own email. The message says where to sign in afterwards: admins and demo testers at the organization’s admin address (for the demo, demo.admin.soteriaforge.online), learners at its learner address (demo.soteriaforge.online).',
           ],
           shot: 'invite-link.png',
@@ -688,9 +688,9 @@ const ARTICLES: readonly WikiArticle[] = [
           ],
         },
         {
-          title: '4. Copia el enlace y envíalo',
+          title: '4. Forge lo envía por correo (copiar el enlace es opcional)',
           text: [
-            'Después de "Create invite" ves si salió un correo, el "Invite link" (funciona una vez) con el botón "Copy link", y un "Message to paste" listo con el botón "Copy message".',
+            'Después de "Create invite", Forge envía la invitación por correo solo y dice "Invite emailed to …": no tienes que hacer nada más. Solo si quieres enviarla tú (o el correo no está configurado), abre "Send the link yourself instead" para ver el "Invite link" (funciona una vez) con "Copy link" y un "Message to paste" listo con "Copy message".',
             'Pégalo en un mensaje de texto, iMessage, Teams o tu propio correo. El mensaje dice dónde entrar después: administradores y probadores en la dirección de administración de la organización (para la demo, demo.admin.soteriaforge.online), alumnos en su dirección de alumnos (demo.soteriaforge.online).',
           ],
           shot: 'invite-link.png',

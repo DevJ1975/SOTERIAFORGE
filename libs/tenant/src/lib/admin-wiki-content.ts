@@ -142,9 +142,9 @@ const ARTICLES: readonly WikiArticle[] = [
           ],
         },
         {
-          title: '3. Send the invite link',
+          title: '3. The invite is emailed for you',
           text: [
-            'An Invite link appears under the form. When the server’s email is set up, the person also gets it by email. You can copy the link and send it yourself, for example by text message.',
+            'Forge emails the invite on its own and the note under the form says so: there is nothing else to do. To send it yourself too (for example by text message), open "Send the link yourself instead" and copy the link.',
             'The person opens the link, chooses a password (at least 8 characters) and is signed in. Until then their status shows invited.',
           ],
         },
@@ -184,9 +184,9 @@ const ARTICLES: readonly WikiArticle[] = [
           ],
         },
         {
-          title: '3. Envía el enlace de invitación',
+          title: '3. La invitación se envía por correo sola',
           text: [
-            'Aparece un "Invite link" debajo del formulario. Cuando el correo del servidor está configurado, la persona también lo recibe por correo. Puedes copiar el enlace y enviarlo tú, por ejemplo por mensaje de texto.',
+            'Forge envía la invitación por correo solo y la nota debajo del formulario lo confirma: no tienes que hacer nada más. Para enviarla tú también (por ejemplo por mensaje de texto), abre "Send the link yourself instead" y copia el enlace.',
             'La persona abre el enlace, elige una contraseña (mínimo 8 caracteres) y queda dentro. Mientras tanto su estado dice invited.',
           ],
         },

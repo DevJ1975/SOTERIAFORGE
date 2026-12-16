@@ -31,6 +31,7 @@ interface Internals {
   exportData(m: typeof alice): Promise<void>;
   inviteLink(): string | null;
   inviteNote(): string | null;
+  inviteEmailed(): boolean;
   resendInvite(m: unknown): Promise<void>;
   changeLanguage(m: typeof alice, language: string): Promise<void>;
   actionError(): string | null;
@@ -94,6 +95,7 @@ describe('MembersComponent', () => {
     await done;
     expect(comp.inviteLink()).toBe('https://acme.test/accept-invite?token=t');
     expect(comp.inviteNote()).toContain('Invite emailed');
+    expect(comp.inviteEmailed()).toBe(true);
   });
 
   it('shows the invite email status and resends the invite', async () => {

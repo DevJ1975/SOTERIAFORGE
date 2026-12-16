@@ -105,9 +105,9 @@ Pick a role: learner (takes training), instructor (builds content, runs classes,
 
 Pick the email language: Organization default (set on Branding), English or Español. Then click Invite.
 
-**3. Send the invite link**
+**3. The invite is emailed for you**
 
-An Invite link appears under the form. When the server’s email is set up, the person also gets it by email. You can copy the link and send it yourself, for example by text message.
+Forge emails the invite on its own and the note under the form says so: there is nothing else to do. To send it yourself too (for example by text message), open "Send the link yourself instead" and copy the link.
 
 The person opens the link, chooses a password (at least 8 characters) and is signed in. Until then their status shows invited.
 
@@ -870,9 +870,9 @@ Pick the demo organization, then Demo tester, and choose Access lasts: 3, 7, 14 
 
 A demo tester sees the admin app (dashboards, matrix, reports, courses) and can use the learner app. They can’t add, change or remove people, so the demo logins on your sign-in sheet keep working. They don’t need an authenticator app, because the demo holds only made-up people. After their days run out they can’t sign in; click End access to stop it sooner.
 
-**4. Copy the link and send it**
+**4. Forge emails it (copying the link is optional)**
 
-After Create invite you see whether an email went out, the Invite link (it works once) with a Copy link button, and a ready-made Message to paste with a Copy message button.
+After Create invite Forge emails the invite on its own and says "Invite emailed to …": there is nothing else to do. Only if you want to send it yourself (or email isn’t set up), open "Send the link yourself instead" for the Invite link (it works once) with Copy link, and a ready-made Message to paste with Copy message.
 
 Paste it into a text, iMessage, Teams or your own email. The message says where to sign in afterwards: admins and demo testers at the organization’s admin address (for the demo, demo.admin.soteriaforge.online), learners at its learner address (demo.soteriaforge.online).
 

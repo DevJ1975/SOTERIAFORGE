@@ -39,8 +39,9 @@ const ROLE_HINTS: Record<string, string> = {
 };
 
 const EMAIL_NOTES: Record<string, string> = {
-  sent: 'The invite email went out. You can also send the link yourself.',
-  queued: 'The email is queued and will be retried. Send the link yourself to be sure.',
+  sent: 'The invite email went out. Nothing else to do: they set a password from the email.',
+  queued:
+    'The invite email is queued and goes out within a few minutes (Forge retries on its own). Nothing else to do.',
   not_configured:
     'Email isn’t set up on the server yet, so no email went out. Copy the link and send it yourself (text, chat or your own email).',
   skipped: 'No email sent. Copy the link and send it yourself.',
@@ -168,32 +169,41 @@ export const INVITE_EMAIL_LABELS: Record<string, string> = {
           <div class="invites__result" data-testid="result">
             <p class="invites__result-head">
               <i class="pi pi-check-circle" aria-hidden="true"></i>
-              Invite ready for <strong>{{ r.member.displayName || r.member.email }}</strong> as
+              {{ emailed(r.email) ? 'Invite emailed to' : 'Invite ready for' }}
+              <strong>{{ r.member.displayName || r.member.email }}</strong> as
               {{ rowRole(r.member) }}.
             </p>
-            <p class="invites__note">{{ emailNote(r.email) }}</p>
-            <label class="invites__field">
-              <span>Invite link (works once)</span>
-              <div class="invites__copy">
-                <input pInputText readonly [value]="r.inviteLink" (focus)="selectAll($event)" />
-                <p-button
-                  [label]="copied() ? 'Copied' : 'Copy link'"
-                  [icon]="copied() ? 'pi pi-check' : 'pi pi-copy'"
-                  (onClick)="copy(r.inviteLink)"
-                  data-testid="copy"
-                />
-              </div>
-            </label>
-            <label class="invites__field">
-              <span>Message to paste</span>
-              <textarea readonly rows="7" (focus)="selectAll($event)">{{ message(r) }}</textarea>
-            </label>
-            <p-button
-              label="Copy message"
-              icon="pi pi-copy"
-              severity="secondary"
-              (onClick)="copy(message(r))"
-            />
+            <p class="invites__note" data-testid="email-note">{{ emailNote(r.email) }}</p>
+            <!--
+              When Forge emailed the invite, the copy-and-paste link is only a fallback
+              (spam folder, typo), so it starts folded away. Without an email it's the
+              only way to reach them, so it stays open.
+            -->
+            <details class="invites__fallback" [open]="!emailed(r.email)" data-testid="fallback">
+              <summary>Send the link yourself instead</summary>
+              <label class="invites__field">
+                <span>Invite link (works once)</span>
+                <div class="invites__copy">
+                  <input pInputText readonly [value]="r.inviteLink" (focus)="selectAll($event)" />
+                  <p-button
+                    [label]="copied() ? 'Copied' : 'Copy link'"
+                    [icon]="copied() ? 'pi pi-check' : 'pi pi-copy'"
+                    (onClick)="copy(r.inviteLink)"
+                    data-testid="copy"
+                  />
+                </div>
+              </label>
+              <label class="invites__field">
+                <span>Message to paste</span>
+                <textarea readonly rows="7" (focus)="selectAll($event)">{{ message(r) }}</textarea>
+              </label>
+              <p-button
+                label="Copy message"
+                icon="pi pi-copy"
+                severity="secondary"
+                (onClick)="copy(message(r))"
+              />
+            </details>
           </div>
         }
       </div>
@@ -348,6 +358,16 @@ export const INVITE_EMAIL_LABELS: Record<string, string> = {
         border: 1px solid var(--sf-line, #e3e6ea);
         border-radius: 0.75rem;
         padding: 1.25rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .invites__fallback summary {
+        cursor: pointer;
+        color: var(--sf-muted, #5b6470);
+        margin-bottom: 0.75rem;
+      }
+      .invites__fallback[open] {
         display: flex;
         flex-direction: column;
         gap: 1rem;
@@ -632,6 +652,11 @@ export class InvitesComponent implements OnInit {
 
   protected emailNote(outcome: string): string {
     return EMAIL_NOTES[outcome] ?? '';
+  }
+
+  /** Whether Forge took care of emailing the invite (sent now, or queued to retry). */
+  protected emailed(outcome: string): boolean {
+    return outcome === 'sent' || outcome === 'queued';
   }
 
   protected emailLabel(status: string): string {

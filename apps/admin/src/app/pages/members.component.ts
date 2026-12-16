@@ -105,10 +105,15 @@ export const INVITE_OUTCOME_NOTES: Record<InviteEmailOutcome, string> = {
           <p class="members__hint" data-testid="invite-note">{{ inviteNote() }}</p>
         }
         @if (inviteLink()) {
-          <div class="members__invite-link">
-            <strong>Invite link:</strong>
+          <!-- Folded away when Forge emailed it: the link is then only a fallback. -->
+          <details
+            class="members__invite-link"
+            [open]="!inviteEmailed()"
+            data-testid="invite-fallback"
+          >
+            <summary>Send the link yourself instead</summary>
             <a [href]="inviteLink()" target="_blank" rel="noopener">{{ inviteLink() }}</a>
-          </div>
+          </details>
         }
       </div>
 
@@ -470,6 +475,8 @@ export class MembersComponent implements OnInit {
   protected inviteLanguage: EmailLanguage = '';
   /** Whether the invite email went out, shown above the link. */
   protected readonly inviteNote = signal<string | null>(null);
+  /** Whether the last invite was emailed (sent or queued), so the link is only a fallback. */
+  protected readonly inviteEmailed = signal(false);
   /** The member whose invite is being resent (spinner on their button). */
   protected readonly resending = signal<string | null>(null);
 
@@ -513,6 +520,7 @@ export class MembersComponent implements OnInit {
       });
       this.inviteLink.set(result.inviteLink);
       this.inviteNote.set(result.email ? INVITE_OUTCOME_NOTES[result.email] : null);
+      this.inviteEmailed.set(result.email === 'sent' || result.email === 'queued');
       this.inviteEmail = '';
       this.inviteDisplayName = '';
       this.inviteRole = null;
@@ -572,6 +580,7 @@ export class MembersComponent implements OnInit {
       const result = await this.memberAdmin.resendInvite(member.id);
       this.inviteLink.set(result.inviteLink);
       this.inviteNote.set(result.email ? INVITE_OUTCOME_NOTES[result.email] : null);
+      this.inviteEmailed.set(result.email === 'sent' || result.email === 'queued');
       await this.loadMembers();
     } catch (err) {
       this.actionError.set(adminErrorMessage(err, 'Could not resend the invite'));

@@ -131,8 +131,25 @@ describe('InvitesComponent', () => {
     });
     const result = fixture.nativeElement.querySelector('[data-testid="result"]') as HTMLElement;
     expect(result.textContent).toContain('Email isn’t set up');
+    expect((result.querySelector('[data-testid="fallback"]') as HTMLDetailsElement).open).toBe(
+      true,
+    );
     expect((result.querySelector('input') as HTMLInputElement).value).toBe(created.inviteLink);
     expect(result.querySelector('textarea')?.value).toContain('our demo company');
+  });
+
+  it('says the invite was emailed and folds the copy-and-paste link away', async () => {
+    invitesApi.invite.mockImplementationOnce(async () => ({ ...created, email: 'sent' as const }));
+    const fixture = await create({ tenant: 'demo' });
+    const c = fixture.componentInstance as unknown as Internals;
+    c.email = 'pat@example.com';
+    await c.send();
+    fixture.detectChanges();
+    const result = fixture.nativeElement.querySelector('[data-testid="result"]') as HTMLElement;
+    expect(result.textContent).toContain('Invite emailed to');
+    expect(result.textContent).toContain('Nothing else to do');
+    const fallback = result.querySelector('[data-testid="fallback"]') as HTMLDetailsElement;
+    expect(fallback.open).toBe(false);
   });
 
   it('shows whether the invite email went out and resends it', async () => {
