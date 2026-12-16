@@ -55,10 +55,6 @@
   },
   "hdris": {
     "resolution": "1k",
-    "ids": [
-      "empty_warehouse_01",
-      "small_workshop",
-      "qwantani_noon_puresky"
-    ]
+    "ids": ["empty_warehouse_01", "small_workshop", "qwantani_noon_puresky"]
   }
 }

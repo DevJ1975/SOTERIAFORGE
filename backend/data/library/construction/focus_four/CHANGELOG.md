@@ -5,6 +5,7 @@ Draft versions (0.x) wait for trainer sign-off and never trigger retraining.
 ## 0.2.0
 
 ### Added
+
 - Lesson 2, Scaffolds. Four narrated slides (competent person check every shift, footing and bracing, planking and guardrails, California 7½ ft rails and the permit over 36 ft).
 - Scaffold Inspection, a 3D pre-shift check of a frame scaffold: tag 7 hazards (3 critical) and leave 4 rough-but-fine set-ups alone. Learners pick a picture for each reason, so it works for people who don't read well.
 - Two scaffold practice procedures from the construction pack.
@@ -12,6 +13,7 @@ Draft versions (0.x) wait for trainer sign-off and never trigger retraining.
 - Written objectives for every lesson.
 
 ### Changed
+
 - Never tying off to a guardrail is now taught as a rule everywhere, not a California rule.
 - California height triggers now cite 8 CCR 1670(a), with the 6 ft cases (residential framing, residential roofing, rebar in walls and columns) named and cited.
 - "Over dangerous equipment" replaces "anything that impales" for 1926.501(b)(8).
@@ -24,6 +26,7 @@ Draft versions (0.x) wait for trainer sign-off and never trigger retraining.
 ## 0.1.0
 
 ### Added
+
 - Lesson 1, Falls: Level Six. Five narrated slides with Coach Ray (when fall protection is required under federal OSHA, Nevada and California rules; guardrails, nets, covers and personal fall arrest; gear inspection, anchors and rescue).
 - Edge Work: Deck Walk, a 3D walk of an open concrete deck: tag 7 hazards (3 critical) and leave 4 good set-ups alone.
 - Three practice procedures from the construction pack: inspect and don a harness, cover a floor hole, set up an extension ladder.

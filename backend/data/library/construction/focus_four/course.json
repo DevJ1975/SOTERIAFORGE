@@ -97,7 +97,7 @@
           {
             "type": "callout",
             "id": "l1_1-c",
-            "tone": "info",
+            "tone": "hazard",
             "text": "2024: 389 construction deaths from falls, slips and trips, nearly all falls to a lower level. (BLS Census of Fatal Occupational Injuries)"
           }
         ],
@@ -109,7 +109,7 @@
       {
         "id": "l1_2",
         "title": "When you need fall protection",
-        "layout": "bullets",
+        "layout": "content",
         "transition": "slide",
         "blocks": [
           {
@@ -132,7 +132,7 @@
       {
         "id": "l1_3",
         "title": "Three ways to stop a fall",
-        "layout": "bullets",
+        "layout": "content",
         "transition": "slide",
         "blocks": [
           {
@@ -189,7 +189,7 @@
       {
         "id": "l1_5",
         "title": "Your walk",
-        "layout": "bullets",
+        "layout": "content",
         "transition": "slide",
         "blocks": [
           {
@@ -205,7 +205,7 @@
           {
             "type": "callout",
             "id": "l1_5-c",
-            "tone": "warning",
+            "tone": "rule",
             "text": "Until your floor check is signed, you don't work at an edge."
           }
         ],
@@ -302,7 +302,7 @@
       {
         "id": "l2_4",
         "title": "Your walk",
-        "layout": "bullets",
+        "layout": "content",
         "transition": "slide",
         "blocks": [
           {
@@ -677,11 +677,7 @@
           "view": "games/deckwalk.view.json",
           "minutes": 6,
           "xp": 50,
-          "tags": [
-            "FALLS.2",
-            "FALLS.3",
-            "FALLS.6"
-          ]
+          "tags": ["FALLS.2", "FALLS.3", "FALLS.6"]
         },
         {
           "type": "unity",
@@ -692,11 +688,7 @@
           "view": "games/firstweek.view.json",
           "minutes": 7,
           "xp": 60,
-          "tags": [
-            "FALLS.2",
-            "FALLS.3",
-            "FALLS.6"
-          ]
+          "tags": ["FALLS.2", "FALLS.3", "FALLS.6"]
         },
         {
           "type": "procedure",
@@ -837,10 +829,7 @@
             "title": "Guard an open floor hole",
             "minutes": 8,
             "xp": 40,
-            "cite": [
-              "29 CFR 1926.501(b)(4)",
-              "29 CFR 1926.502(i)"
-            ],
+            "cite": ["29 CFR 1926.501(b)(4)", "29 CFR 1926.502(i)"],
             "briefing": "Walking the second-floor deck, you find an uncovered opening left by the plumbers. The level below is more than 6 feet down. Your supervisor tells you to cover it.",
             "steps": [
               {
@@ -954,11 +943,7 @@
             "title": "Set up and climb an extension ladder",
             "minutes": 10,
             "xp": 40,
-            "cite": [
-              "29 CFR 1926.1053(b)(1)",
-              "29 CFR 1926.1053(b)(5)(i)",
-              "29 CFR 1926.1053(b)"
-            ],
+            "cite": ["29 CFR 1926.1053(b)(1)", "29 CFR 1926.1053(b)(5)(i)", "29 CFR 1926.1053(b)"],
             "briefing": "You need to get onto a low roof deck to set up material. You have an extension ladder from the gang box. Set it up and climb it.",
             "steps": [
               {
@@ -1083,20 +1068,14 @@
           "type": "quiz",
           "title": "Falls check",
           "minutes": 6,
-          "tags": [
-            "FALLS"
-          ],
+          "tags": ["FALLS"],
           "xp": 50
         },
         {
           "type": "signoff",
           "title": "Supervisor floor check: fall protection",
           "minutes": 15,
-          "tags": [
-            "FALLS",
-            "29 CFR 1926.503(a)(2)",
-            "29 CFR 1926.503(b)"
-          ],
+          "tags": ["FALLS", "29 CFR 1926.503(a)(2)", "29 CFR 1926.503(b)"],
           "xp": 50,
           "keyPoints": [
             {
@@ -1139,10 +1118,7 @@
           "title": "Before anyone climbs",
           "deck": "l2",
           "minutes": 5,
-          "tags": [
-            "SCAF.1",
-            "29 CFR 1926.454(a)"
-          ],
+          "tags": ["SCAF.1", "29 CFR 1926.454(a)"],
           "xp": 20
         },
         {
@@ -1154,11 +1130,7 @@
           "view": "games/scaffold.view.json",
           "minutes": 7,
           "xp": 60,
-          "tags": [
-            "SCAF.1",
-            "SCAF.2",
-            "29 CFR 1926.451"
-          ]
+          "tags": ["SCAF.1", "SCAF.2", "29 CFR 1926.451"]
         },
         {
           "type": "procedure",

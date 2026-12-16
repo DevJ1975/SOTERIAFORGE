@@ -36,7 +36,8 @@
 
       const q = new URLSearchParams(location.search);
       // Only a known layout name: never a path or another host.
-      const layoutName = ['edge-work', 'scaffold-inspection'].find((n) => n === q.get('layout')) ?? 'edge-work';
+      const layoutName =
+        ['edge-work', 'scaffold-inspection'].find((n) => n === q.get('layout')) ?? 'edge-work';
       const layout = await (
         await fetch(`/project/Assets/ForgeGames/Construction3D/${layoutName}.layout.json`)
       ).json();
@@ -97,7 +98,14 @@
         sun.position.copy(U(fwd.multiplyScalar(-40).toArray()));
         sun.castShadow = true;
         sun.shadow.mapSize.set(4096, 4096);
-        Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: 1, far: 120 });
+        Object.assign(sun.shadow.camera, {
+          left: -14,
+          right: 14,
+          top: 14,
+          bottom: -14,
+          near: 1,
+          far: 120,
+        });
         sun.shadow.bias = -0.0004;
         sun.shadow.normalBias = 0.02;
         scene.add(sun, sun.target);
@@ -144,9 +152,18 @@
       // go all the way through.
       const [w, , d] = room.size;
       const thick = room.slab ?? 0.25;
-      const holes = (room.holes || []).map(([x, z, hw, hd]) => [x - hw / 2, z - hd / 2, x + hw / 2, z + hd / 2]);
-      const xs = [...new Set([-w / 2, w / 2, ...holes.flatMap((h) => [h[0], h[2]])])].sort((a, b) => a - b);
-      const zs = [...new Set([-d / 2, d / 2, ...holes.flatMap((h) => [h[1], h[3]])])].sort((a, b) => a - b);
+      const holes = (room.holes || []).map(([x, z, hw, hd]) => [
+        x - hw / 2,
+        z - hd / 2,
+        x + hw / 2,
+        z + hd / 2,
+      ]);
+      const xs = [...new Set([-w / 2, w / 2, ...holes.flatMap((h) => [h[0], h[2]])])].sort(
+        (a, b) => a - b,
+      );
+      const zs = [...new Set([-d / 2, d / 2, ...holes.flatMap((h) => [h[1], h[3]])])].sort(
+        (a, b) => a - b,
+      );
       for (let i = 0; i < xs.length - 1; i++)
         for (let j = 0; j < zs.length - 1; j++) {
           const cx = (xs[i] + xs[i + 1]) / 2,
@@ -154,7 +171,11 @@
           if (holes.some((h) => cx > h[0] && cx < h[2] && cz > h[1] && cz < h[3])) continue;
           const sx = xs[i + 1] - xs[i],
             sz = zs[j + 1] - zs[j];
-          block([sx, thick, sz], U([cx, -thick / 2, cz]), tiled(room.floor, sx, sz, room.floorTile ?? 2));
+          block(
+            [sx, thick, sz],
+            U([cx, -thick / 2, cz]),
+            tiled(room.floor, sx, sz, room.floorTile ?? 2),
+          );
         }
       // The building below and the ground, as the builder makes them.
       const levels = room.levelsBelow ?? 0,
@@ -162,15 +183,20 @@
       const structure = room.structure ?? room.floor;
       const slabMat = tiled(structure, w, d, 3);
       const colMat = tiled(structure, 0.6, storey, 2.5);
-      for (let k = 1; k < levels; k++) block([w, thick, d], U([0, -k * storey - thick / 2, 0]), slabMat);
+      for (let k = 1; k < levels; k++)
+        block([w, thick, d], U([0, -k * storey - thick / 2, 0]), slabMat);
       for (let k = 0; k < levels; k++) {
         const top = -k * storey - thick,
           h = storey - thick;
-        for (const [x, z] of room.columns || []) block([0.6, h, 0.6], U([x, top - h / 2, z]), colMat);
+        for (const [x, z] of room.columns || [])
+          block([0.6, h, 0.6], U([x, top - h / 2, z]), colMat);
       }
       {
         const gs = room.groundSize ?? 240;
-        const g = new THREE.Mesh(new THREE.PlaneGeometry(gs, gs), tiled(room.ground ?? 'dry_ground_01', gs, gs, room.groundTile ?? 4));
+        const g = new THREE.Mesh(
+          new THREE.PlaneGeometry(gs, gs),
+          tiled(room.ground ?? 'dry_ground_01', gs, gs, room.groundTile ?? 4),
+        );
         g.rotation.x = -Math.PI / 2;
         // groundY: a site at grade (Scaffold Inspection) has no floors below, so the
         // layout says where the open ground sits: a hair under the pad, never level with it.
@@ -213,7 +239,10 @@
         const [sx, sy, sz] = b.size;
         const mat = b.surface
           ? tiled(b.surface, Math.max(sx, sz), Math.max(sy, Math.min(sx, sz)), b.tile ?? 1, b.color)
-          : new THREE.MeshStandardMaterial({ color: new THREE.Color(...(b.color || [0.6, 0.6, 0.6])), roughness: 1 - (b.smooth ?? 0.2) });
+          : new THREE.MeshStandardMaterial({
+              color: new THREE.Color(...(b.color || [0.6, 0.6, 0.6])),
+              roughness: 1 - (b.smooth ?? 0.2),
+            });
         const p = U(b.pos);
         p.y += sy / 2;
         const m = block(b.size, p, mat);
@@ -226,7 +255,11 @@
           b = U(t.to);
         const len = a.distanceTo(b);
         const key = t.color.join(',');
-        pipeMats[key] ??= new THREE.MeshStandardMaterial({ color: new THREE.Color(...t.color), metalness: t.metal ?? 0.6, roughness: 0.45 });
+        pipeMats[key] ??= new THREE.MeshStandardMaterial({
+          color: new THREE.Color(...t.color),
+          metalness: t.metal ?? 0.6,
+          roughness: 0.45,
+        });
         const m = new THREE.Mesh(new THREE.CylinderGeometry(t.r, t.r, len, 16), pipeMats[key]);
         m.position.copy(a.clone().add(b).multiplyScalar(0.5));
         m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize());
@@ -278,7 +311,12 @@
         const c = box.getCenter(new THREE.Vector3());
         const st = layout.stands.find((s) => s.id === sp.stand) ?? stand;
         const back = U(st.pos).sub(c).setY(0).normalize();
-        cam.position.copy(c.clone().add(back.multiplyScalar(sp.close ?? 0.9)).add(new THREE.Vector3(0, 0.15 + (sp.lift ?? 0), 0)));
+        cam.position.copy(
+          c
+            .clone()
+            .add(back.multiplyScalar(sp.close ?? 0.9))
+            .add(new THREE.Vector3(0, 0.15 + (sp.lift ?? 0), 0)),
+        );
         cam.lookAt(c);
       }
       if (q.get('eye')) {
