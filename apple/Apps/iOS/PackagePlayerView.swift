@@ -1,10 +1,17 @@
 import SwiftUI
 import WebKit
+import AVFoundation
 import ForgeBrand
 import ForgeLearn
 
 /// A SCORM, cmi5 or Unity lesson in the app. The content runs on its own origin in a web
 /// view, as it does on the web; progress is saved by the server, never on the device.
+///
+/// Unity games are WebGL builds, so they run in WebKit here exactly as they do in Safari:
+/// if a game plays in Safari on the same iPad, it plays here. What the app adds is what a
+/// browser tab would give for free: sound that plays with the silent switch on, the
+/// game's full-screen button, no page bounce under a drag, and a way back when iOS stops
+/// a game that used too much memory (the page would otherwise just go blank).
 struct PackagePlayerView: View {
     @Environment(AppModel.self) private var app
     @Environment(\.forgeTheme) private var theme
@@ -18,13 +25,36 @@ struct PackagePlayerView: View {
     @State private var status = "Opening the lesson…"
     @State private var error: String?
     @State private var auSession: String?
+    /// Set when the web content stopped: iOS ended it (memory) or the page didn't load.
+    @State private var stopped: String?
+    /// Bumped by "Try again" so the web view is built afresh with a new launch.
+    @State private var attempt = 0
 
     var body: some View {
         NavigationStack {
             Group {
-                if let content {
-                    PackageWebView(content: content, onCommit: commit)
-                        .ignoresSafeArea(edges: .bottom)
+                if let stopped {
+                    ContentUnavailableView {
+                        Label("The lesson stopped", systemImage: "exclamationmark.triangle")
+                    } description: {
+                        Text(stopped)
+                    } actions: {
+                        Button("Try again") { Task { await relaunch() } }
+                            .buttonStyle(.borderedProminent)
+                            .tint(theme.ember)
+                    }
+                } else if let content {
+                    PackageWebView(
+                        content: content,
+                        // Personal device: keep the game's downloaded files between runs, so
+                        // a 50 MB simulator isn't fetched again every time. A shared iPad keeps
+                        // nothing, so one person's lesson state never meets the next person's.
+                        keepsFiles: app.deviceTenant == nil && kind != .scorm,
+                        onCommit: commit,
+                        onStop: { stopped = $0 }
+                    )
+                    .id(attempt)
+                    .ignoresSafeArea(edges: .bottom)
                 } else if let error {
                     ContentUnavailableView("Can't open this lesson", systemImage: "exclamationmark.triangle", description: Text(error))
                 } else {
@@ -48,6 +78,11 @@ struct PackagePlayerView: View {
     }
 
     private func open() async {
+        // The launch intro leaves the audio session "ambient", which the silent switch
+        // mutes. Games and SCORM narration are part of the lesson, so play them like a
+        // video does: through the speaker even with the switch on.
+        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default)
+        try? AVAudioSession.sharedInstance().setActive(true)
         do {
             switch kind {
             case .scorm:
@@ -68,6 +103,16 @@ struct PackagePlayerView: View {
                 ? "This lesson needs a connection."
                 : "Ask your training admin to check this lesson."
         }
+    }
+
+    /// After the web content stopped: a fresh launch (a cmi5 session can't be resumed by
+    /// reloading the old URL once its token was used) in a new web view.
+    private func relaunch() async {
+        content = nil
+        stopped = nil
+        error = nil
+        attempt += 1
+        await open()
     }
 
     /// One SCORM save. The player keeps it until the ack, and resends it if needed.
@@ -100,24 +145,57 @@ enum WebContent: Equatable {
 
 struct PackageWebView: UIViewRepresentable {
     let content: WebContent
+    /// Keep downloaded files (Unity's data cache) between runs. Off on shared iPads.
+    var keepsFiles = false
     let onCommit: @MainActor (String, Int, Data) async -> Bool
+    /// The content stopped and can't carry on: the message to show instead.
+    var onStop: @MainActor (String) -> Void = { _ in }
 
-    func makeCoordinator() -> Coordinator { Coordinator(onCommit: onCommit) }
+    func makeCoordinator() -> Coordinator { Coordinator(onCommit: onCommit, onStop: onStop) }
 
     func makeUIView(context: Context) -> WKWebView {
         let config = WKWebViewConfiguration()
         config.allowsInlineMediaPlayback = true
         config.mediaTypesRequiringUserActionForPlayback = []
-        // Nothing from one lesson stays for the next person on a shared iPad.
-        config.websiteDataStore = .nonPersistent()
+        // Unity's full-screen button (requestFullscreen on the canvas). iPadOS honors it;
+        // an iPhone only allows video full screen, and the game already fills the sheet.
+        config.preferences.isElementFullscreenEnabled = true
+        config.websiteDataStore = keepsFiles ? .default() : .nonPersistent()
         config.userContentController.add(context.coordinator, name: "forge")
+        if case .direct = content {
+            // iPadOS browses as a Mac by default, and Unity's page template then draws the
+            // game as a fixed 960x600 box with a footer. As a tablet the template fills the
+            // window and the game turns on its touch controls, which is what an iPad needs.
+            config.defaultWebpagePreferences.preferredContentMode = .mobile
+            // A press-and-hold in a game is a control, not a request for the text
+            // magnifier or the "Save image" menu.
+            config.userContentController.addUserScript(WKUserScript(
+                source: """
+                const s = document.createElement('style');
+                s.textContent = 'html,body,canvas{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}';
+                document.documentElement.appendChild(s);
+                """,
+                injectionTime: .atDocumentEnd,
+                forMainFrameOnly: true
+            ))
+        }
         let view = WKWebView(frame: .zero, configuration: config)
+        view.navigationDelegate = context.coordinator
+        view.uiDelegate = context.coordinator
+        #if DEBUG
+        // Safari > Develop on a Mac can inspect a lesson in a debug build.
+        view.isInspectable = true
+        #endif
         context.coordinator.webView = view
         switch content {
         case .scorm(let launch, let url, let host):
             context.coordinator.launchId = launch.id
             view.loadHTMLString(Self.hostPage(launch: launch, url: url), baseURL: host)
         case .direct(let url):
+            // A game is a fixed stage: dragging the joystick mustn't scroll or bounce the page.
+            view.scrollView.isScrollEnabled = false
+            view.scrollView.bounces = false
+            view.scrollView.contentInsetAdjustmentBehavior = .never
             view.load(URLRequest(url: url))
         }
         return view
@@ -161,14 +239,43 @@ struct PackageWebView: UIViewRepresentable {
     }
 
     @MainActor
-    final class Coordinator: NSObject, WKScriptMessageHandler {
+    final class Coordinator: NSObject, WKScriptMessageHandler, WKNavigationDelegate, WKUIDelegate {
         let onCommit: @MainActor (String, Int, Data) async -> Bool
+        let onStop: @MainActor (String) -> Void
         weak var webView: WKWebView?
         var launchId = ""
         private var saving = false
 
-        init(onCommit: @escaping @MainActor (String, Int, Data) async -> Bool) {
+        init(onCommit: @escaping @MainActor (String, Int, Data) async -> Bool,
+             onStop: @escaping @MainActor (String) -> Void) {
             self.onCommit = onCommit
+            self.onStop = onStop
+        }
+
+        /// iOS ended the page's process, almost always because a WebGL game outgrew the
+        /// memory it allows a web page. Without this the lesson just turns blank.
+        func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+            onStop("This device ran short of memory for the lesson. Close other apps and try again. Your progress up to now is saved.")
+        }
+
+        /// The first page didn't load at all (no connection, or the game's host is down).
+        func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
+            let code = (error as NSError).code
+            // A cancelled load is the page moving on by itself, not a failure.
+            guard code != NSURLErrorCancelled else { return }
+            onStop(isOffline(error)
+                ? "The lesson needs a connection. Check your Wi-Fi and try again."
+                : "The lesson couldn't be loaded. Try again, or ask your training admin to check it.")
+        }
+
+        /// A link that opens a new tab (a reference sheet, a help page) goes to Safari
+        /// rather than replacing the lesson.
+        func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration,
+                     for navigationAction: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
+            if let url = navigationAction.request.url, ["https", "http"].contains(url.scheme) {
+                UIApplication.shared.open(url)
+            }
+            return nil
         }
 
         func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {

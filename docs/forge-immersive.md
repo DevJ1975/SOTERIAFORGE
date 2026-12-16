@@ -355,11 +355,12 @@ person's messages. The server (`apps/notify`) tells learners about:
 | Training is assigned (by an admin or the matrix)           | "New training"           | My training                  |
 | A training reminder email goes out (`run_training_matrix`) | the email's subject      | My training                  |
 | A class starts in a classroom with a cohort                | "Your class is starting" | Join a class, code filled in |
+| A company admin, or Soteria Forge, sends an announcement   | the announcement's title | Messages, on that message    |
 
 Messages go to an outbox (`PushMessage`, one per member and key, so re-runs send
 nothing twice). They are sent right after the commit from a background thread, and
-`python manage.py send_push` (add it as a Railway cron every 5 minutes) retries anything
-left, with backoff. A token Apple calls dead is switched off.
+`python manage.py send_push` (on the VPS, `deploy/vps/jobs.sh` runs it every minute)
+retries anything left, with backoff. A token Apple calls dead is switched off.
 
 **To switch it on**, in the Apple Developer account: Certificates, Identifiers & Profiles,
 Keys, add a key with Apple Push Notifications service, download the `.p8` file, then
@@ -371,6 +372,38 @@ set on the API service:
 
 Until then messages are marked skipped. The app id `com.soteriaforge.learner` needs the
 Push Notifications capability (the app's entitlements already ask for it).
+
+### Announcements (company and Forge-wide)
+
+- **A company's admins:** admin app, Announcements. Title, message, an optional https
+  link, who gets it (everyone, learners, or admins and instructors) and whether to send
+  it as a notification too. Ten a day per company, so people don't learn to ignore them.
+  Remove takes it out of everyone's Messages (a notification already on a phone stays).
+- **Soteria Forge:** console, Announcements. The same message copied into every active
+  company, or only the ones ticked, marked "From Soteria Forge" in the app. Not counted
+  against a company's own ten.
+- **In the app:** Messages (a tab on iPhone, in the iPad sidebar) lists them all with an
+  unread badge, and Home shows the newest unread one. Reads are kept on the device per
+  person, so a shared iPad keeps each person's badge separate.
+- API: `GET/POST /api/announcements` (`?manage=1` for an admin's full list),
+  `DELETE /api/announcements/<id>`, `GET/POST /api/platform/announcements` (superadmin).
+  Every send and removal is in the audit log.
+
+### App updates
+
+`GET /api/app/ios` (no sign-in) tells the app which version is current. The app asks on
+launch and whenever it comes back to the front. Set on the API service:
+
+- `FORGE_IOS_LATEST_VERSION`: e.g. `1.4.0`. Older builds get an "update available" card
+  on Home.
+- `FORGE_IOS_MINIMUM_VERSION`: older builds show a full-screen "Update Forge to keep
+  going" in front of everything (sign-in too). Use only when an old build would break.
+- `FORGE_IOS_STORE_URL`: the App Store page, for the Update button. Leave empty for
+  TestFlight or company-managed installs; the app then says where to look instead.
+- `FORGE_IOS_UPDATE_NOTE`: optional line shown with either.
+
+All empty (the default) and the app says nothing. To tell everyone about a new version
+with a notification as well, send a Forge announcement from the console.
 
 ### SCORM, cmi5 and Unity lessons in the app
 
