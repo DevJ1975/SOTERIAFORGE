@@ -102,7 +102,8 @@ namespace SoteriaForge.EditorTools
         /// <summary>
         /// The Forge games player: one scene for every format-3 game. With no cmi5 launch
         /// it plays the preview set on the session (Hazard Hunt by default; set
-        /// PreviewGame to "preview-bench" for Procedure Bench).
+        /// PreviewGame to "preview-bench" for Procedure Bench, "preview-storeroom" or
+        /// "preview-gloves" for the HazCom 3D rooms once they are built).
         /// </summary>
         [MenuItem("Soteria Forge/Create Games Scene")]
         public static void CreateGamesScene()
@@ -128,9 +129,14 @@ namespace SoteriaForge.EditorTools
             if (!File.Exists(GamesScene)) CreateGamesScene();
             PlayerSettings.WebGL.decompressionFallback = true;
             PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Brotli;
+            // The games scene first (the player opens it), then any 3D rooms that have
+            // been built (Soteria Forge > HazCom 3D > Build Rooms). A room missing from
+            // the build falls back to "coming soon" in the router, never a crash.
+            var scenes = new System.Collections.Generic.List<string> { GamesScene };
+            scenes.AddRange(HazcomScenes.BuiltScenes());
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
             {
-                scenes = new[] { GamesScene },
+                scenes = scenes.ToArray(),
                 locationPathName = "Builds/WebGL-Games",
                 target = BuildTarget.WebGL,
                 options = BuildOptions.None,
