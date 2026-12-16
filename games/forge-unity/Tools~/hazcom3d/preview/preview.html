@@ -34,7 +34,8 @@
 
       const q = new URLSearchParams(location.search);
       // Only a plain layout name (storeroom, glove-locker): never a path or another host.
-      const layoutName = /^[a-z0-9-]+$/.test(q.get('layout') || '') ? q.get('layout') : 'storeroom';
+      const layoutName =
+        ['storeroom', 'glove-locker'].find((n) => n === q.get('layout')) ?? 'storeroom';
       const layout = await (
         await fetch(`/project/Assets/ForgeGames/Hazcom3D/${layoutName}.layout.json`)
       ).json();

@@ -10,12 +10,27 @@ import { createRequire } from 'node:module';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const project = path.resolve(here, '../../..');
 const [threeDir, out, ...params] = process.argv.slice(2);
-// A request path joined onto a root, or null if it would escape the root ("../").
-const within = (root, rel) => {
-  const base = path.resolve(root);
-  const file = path.resolve(base, '.' + path.sep + rel);
-  return file === base || file.startsWith(base + path.sep) ? file : null;
+// The only files the page may load: the page itself, three.js, and the HazCom 3D
+// layouts, art and Poly Haven assets. Listed once at start; a request is looked up in
+// this list, never joined onto a folder, so no request path can reach another file.
+const served = new Map([['/', path.join(here, 'preview.html')]]);
+const walk = (dir, prefix) => {
+  if (!fs.existsSync(dir)) return;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const abs = path.join(dir, entry.name);
+    const url = `${prefix}/${entry.name}`;
+    if (entry.isDirectory()) walk(abs, url);
+    else served.set(url, abs);
+  }
 };
+walk(path.join(threeDir, 'build'), '/three/build');
+walk(path.join(threeDir, 'examples', 'jsm'), '/three/examples/jsm');
+for (const rel of [
+  'Assets/ForgeGames/Hazcom3D',
+  'Assets/ForgeGames/Art/Hazcom3D',
+  'Assets/ForgeGames/ThirdParty/PolyHaven',
+])
+  walk(path.join(project, rel), `/project/${rel}`);
 const types = {
   '.html': 'text/html',
   '.js': 'text/javascript',
@@ -31,15 +46,8 @@ const server = http
     } catch {
       url = '';
     }
-    const file =
-      url === '/'
-        ? path.join(here, 'preview.html')
-        : url.startsWith('/three/')
-          ? within(threeDir, url.slice(7))
-          : url.startsWith('/project/')
-            ? within(project, url.slice(9))
-            : null;
-    if (!file || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
+    const file = served.get(url);
+    if (!file) {
       res.writeHead(404);
       return res.end();
     }
