@@ -1,0 +1,1246 @@
+{
+  "lesson": "Hazard Communication: Your Right to Know",
+  "status": "draft for Jay's review",
+  "items": [
+    {
+      "id": "rtk-01",
+      "objective": "HAZCOM.1",
+      "type": "mcq",
+      "prompt": "Who has the right to see the safety data sheets at work?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Only supervisors"
+        },
+        {
+          "id": "b",
+          "text": "Only the safety team"
+        },
+        {
+          "id": "c",
+          "text": "Any worker, on any shift",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Only after an accident"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Safety data sheets must be readily accessible to workers on every shift. [1910.1200(g)(8)]",
+        "incorrect": "Safety data sheets must be readily accessible to workers on every shift. [1910.1200(g)(8)]"
+      }
+    },
+    {
+      "id": "rtk-02",
+      "objective": "HAZCOM.1",
+      "type": "mcq",
+      "prompt": "Which of these must your employer keep as part of the hazard communication program?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Each worker's medical records"
+        },
+        {
+          "id": "b",
+          "text": "A list of the hazardous chemicals at the site",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "A copy of every supplier invoice"
+        },
+        {
+          "id": "d",
+          "text": "A list of chemical prices"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "The written program includes a list of the hazardous chemicals present. [1910.1200(e)(1)(i)]",
+        "incorrect": "The written program includes a list of the hazardous chemicals present. [1910.1200(e)(1)(i)]"
+      }
+    },
+    {
+      "id": "rtk-03",
+      "objective": "HAZCOM.1",
+      "type": "mcq",
+      "prompt": "A new chemical with a hazard you haven't been trained on arrives in your area. What should happen first?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "You use it like the product it replaced"
+        },
+        {
+          "id": "b",
+          "text": "You wait for the yearly refresher"
+        },
+        {
+          "id": "c",
+          "text": "You get trained on its hazards before you use it",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Nothing, if the label is on it"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Training is required when a new hazard is introduced into your work area. [1910.1200(h)(1)]",
+        "incorrect": "Training is required when a new hazard is introduced into your work area. [1910.1200(h)(1)]"
+      }
+    },
+    {
+      "id": "rtk-04",
+      "objective": "HAZCOM.1",
+      "type": "mcq",
+      "prompt": "What does your site's written hazard communication program describe?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "The price of each chemical"
+        },
+        {
+          "id": "b",
+          "text": "How labels, safety data sheets and training are handled at the site",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Each worker's pay rate"
+        },
+        {
+          "id": "d",
+          "text": "The production schedule"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "The written program says how the site meets the labeling, SDS and training requirements. [1910.1200(e)(1)]",
+        "incorrect": "The written program says how the site meets the labeling, SDS and training requirements. [1910.1200(e)(1)]"
+      }
+    },
+    {
+      "id": "rtk-05",
+      "objective": "HAZCOM.2",
+      "type": "mcq",
+      "prompt": "Which of these must be on a chemical maker's shipping label?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "The date the container was opened"
+        },
+        {
+          "id": "b",
+          "text": "The name of the last person who used it"
+        },
+        {
+          "id": "c",
+          "text": "The price"
+        },
+        {
+          "id": "d",
+          "text": "A signal word",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "The six required elements: product identifier, signal word, hazard statements, pictograms, precautionary statements, and the responsible party's name, address and phone. [1910.1200(f)(1)]",
+        "incorrect": "The six required elements: product identifier, signal word, hazard statements, pictograms, precautionary statements, and the responsible party's name, address and phone. [1910.1200(f)(1)]"
+      }
+    },
+    {
+      "id": "rtk-06",
+      "objective": "HAZCOM.2",
+      "type": "mcq",
+      "prompt": "Which signal word means the more severe hazard on a GHS label?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Warning"
+        },
+        {
+          "id": "b",
+          "text": "Caution"
+        },
+        {
+          "id": "c",
+          "text": "Notice"
+        },
+        {
+          "id": "d",
+          "text": "Danger",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Danger is for the more severe hazards, Warning for the less severe. GHS labels never use Caution or Notice.",
+        "incorrect": "Danger is for the more severe hazards, Warning for the less severe. GHS labels never use Caution or Notice."
+      }
+    },
+    {
+      "id": "rtk-07",
+      "objective": "HAZCOM.2",
+      "type": "mcq",
+      "prompt": "A container's label says CAUTION. What does that tell you?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "It's the most severe hazard"
+        },
+        {
+          "id": "b",
+          "text": "It's safe to use without PPE"
+        },
+        {
+          "id": "c",
+          "text": "It's probably an old or consumer label, so check the SDS",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "It's a GHS label for mild hazards"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "GHS labels use only Danger or Warning. Caution on a container usually means an older or consumer label.",
+        "incorrect": "GHS labels use only Danger or Warning. Caution on a container usually means an older or consumer label."
+      }
+    },
+    {
+      "id": "rtk-08",
+      "objective": "HAZCOM.2",
+      "type": "mcq",
+      "prompt": "Which part of the label tells you how to protect yourself and what to do if you're exposed?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Precautionary statements",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Hazard statements"
+        },
+        {
+          "id": "c",
+          "text": "Product identifier"
+        },
+        {
+          "id": "d",
+          "text": "Supplier phone number"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Precautionary statements cover prevention, response, storage and disposal.",
+        "incorrect": "Precautionary statements cover prevention, response, storage and disposal."
+      }
+    },
+    {
+      "id": "rtk-09",
+      "objective": "HAZCOM.2",
+      "type": "mcq",
+      "prompt": "A drum's label is torn and you can't read the product name. What do you do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Don't use it; report it so the label gets replaced",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Use it if it looks like the usual product"
+        },
+        {
+          "id": "c",
+          "text": "Smell it to identify it"
+        },
+        {
+          "id": "d",
+          "text": "Write your best guess on it"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "A label you can't read is no label. Labels must stay legible. [1910.1200(f)(9)]",
+        "incorrect": "A label you can't read is no label. Labels must stay legible. [1910.1200(f)(9)]"
+      }
+    },
+    {
+      "id": "rtk-10",
+      "objective": "HAZCOM.2",
+      "type": "mcq",
+      "prompt": "The label says to rinse eyes 'for several minutes', but your site's rule says 15 minutes at the eyewash. What do you do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Follow the longer, safer one and tell your supervisor",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Follow the label, it's the law"
+        },
+        {
+          "id": "c",
+          "text": "Rinse for one minute"
+        },
+        {
+          "id": "d",
+          "text": "Read the SDS before rinsing"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "The label gives the minimum. Follow the longer, safer step.",
+        "incorrect": "The label gives the minimum. Follow the longer, safer step."
+      }
+    },
+    {
+      "id": "rtk-11",
+      "objective": "HAZCOM.3",
+      "type": "mcq",
+      "prompt": "What does the flame over a circle pictogram mean?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Oxidizer that can feed a fire",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Flammable"
+        },
+        {
+          "id": "c",
+          "text": "Explosive"
+        },
+        {
+          "id": "d",
+          "text": "Gas under pressure"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Flame over circle marks oxidizers, which make fires burn hotter.",
+        "incorrect": "Flame over circle marks oxidizers, which make fires burn hotter."
+      }
+    },
+    {
+      "id": "rtk-12",
+      "objective": "HAZCOM.3",
+      "type": "mcq",
+      "prompt": "What does the health hazard pictogram (a person with a starburst) warn about?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Mild skin irritation"
+        },
+        {
+          "id": "b",
+          "text": "Gas under pressure"
+        },
+        {
+          "id": "c",
+          "text": "Long-term harm like cancer or lung damage",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Harm to fish"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "The health hazard pictogram covers carcinogens, respiratory sensitizers, organ toxicity and similar long-term harm.",
+        "incorrect": "The health hazard pictogram covers carcinogens, respiratory sensitizers, organ toxicity and similar long-term harm."
+      }
+    },
+    {
+      "id": "rtk-13",
+      "objective": "HAZCOM.3",
+      "type": "mcq",
+      "prompt": "Which pictogram does OSHA not require on labels, though it may appear?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Flame"
+        },
+        {
+          "id": "b",
+          "text": "Corrosion"
+        },
+        {
+          "id": "c",
+          "text": "Environment",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Skull and crossbones"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "OSHA requires eight pictograms. The environment pictogram may appear but isn't required.",
+        "incorrect": "OSHA requires eight pictograms. The environment pictogram may appear but isn't required."
+      }
+    },
+    {
+      "id": "rtk-14",
+      "objective": "HAZCOM.3",
+      "type": "mcq",
+      "prompt": "Nitrogen is hissing from a fitting in a small room. Why is it dangerous?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "It's highly flammable"
+        },
+        {
+          "id": "b",
+          "text": "It's corrosive to skin"
+        },
+        {
+          "id": "c",
+          "text": "It's only dangerous if you swallow it"
+        },
+        {
+          "id": "d",
+          "text": "It pushes out oxygen with no smell or warning",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Nitrogen is a simple asphyxiant: no smell, no warning, and it can kill quickly.",
+        "incorrect": "Nitrogen is a simple asphyxiant: no smell, no warning, and it can kill quickly."
+      }
+    },
+    {
+      "id": "rtk-15",
+      "objective": "HAZCOM.3",
+      "type": "mcq",
+      "prompt": "A bag of fine powder shows only the exclamation mark, but the area near a grinder is dusty. What's the hidden hazard?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "None, it's only an irritant"
+        },
+        {
+          "id": "b",
+          "text": "Radiation"
+        },
+        {
+          "id": "c",
+          "text": "Combustible dust that can explode if a cloud meets a spark",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Gas under pressure"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Combustible dust may not have a pictogram. Read the words on the label and SDS.",
+        "incorrect": "Combustible dust may not have a pictogram. Read the words on the label and SDS."
+      }
+    },
+    {
+      "id": "rtk-16",
+      "objective": "HAZCOM.3",
+      "type": "mcq",
+      "prompt": "What does the corrosion pictogram tell you to have ready?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A fire extinguisher only"
+        },
+        {
+          "id": "b",
+          "text": "A dust mask"
+        },
+        {
+          "id": "c",
+          "text": "Nothing, it's only for metal"
+        },
+        {
+          "id": "d",
+          "text": "Goggles, the right gloves, and the eyewash",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Corrosives destroy skin and eyes. Eye and skin protection and the eyewash matter most.",
+        "incorrect": "Corrosives destroy skin and eyes. Eye and skin protection and the eyewash matter most."
+      }
+    },
+    {
+      "id": "rtk-17",
+      "objective": "HAZCOM.4",
+      "type": "mcq",
+      "prompt": "Which SDS section gives first aid steps?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Section 4",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Section 2"
+        },
+        {
+          "id": "c",
+          "text": "Section 8"
+        },
+        {
+          "id": "d",
+          "text": "Section 11"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Section 4 is first-aid measures.",
+        "incorrect": "Section 4 is first-aid measures."
+      }
+    },
+    {
+      "id": "rtk-18",
+      "objective": "HAZCOM.4",
+      "type": "mcq",
+      "prompt": "Which SDS section tells you how to clean up a spill, including the PPE for it?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Section 6",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Section 8"
+        },
+        {
+          "id": "c",
+          "text": "Section 2"
+        },
+        {
+          "id": "d",
+          "text": "Section 13"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Section 6, accidental release measures, covers spill cleanup and its PPE.",
+        "incorrect": "Section 6, accidental release measures, covers spill cleanup and its PPE."
+      }
+    },
+    {
+      "id": "rtk-19",
+      "objective": "HAZCOM.4",
+      "type": "mcq",
+      "prompt": "You need the right glove material for normal use. Which SDS section?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Section 4"
+        },
+        {
+          "id": "b",
+          "text": "Section 8",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Section 7"
+        },
+        {
+          "id": "d",
+          "text": "Section 10"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Section 8 covers exposure limits and personal protection.",
+        "incorrect": "Section 8 covers exposure limits and personal protection."
+      }
+    },
+    {
+      "id": "rtk-20",
+      "objective": "HAZCOM.4",
+      "type": "mcq",
+      "prompt": "You want to know whether a cleaner is safe to use on aluminum. Which SDS section?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Section 2"
+        },
+        {
+          "id": "b",
+          "text": "Section 5"
+        },
+        {
+          "id": "c",
+          "text": "Section 14"
+        },
+        {
+          "id": "d",
+          "text": "Section 10",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Section 10, stability and reactivity, lists what the chemical reacts with.",
+        "incorrect": "Section 10, stability and reactivity, lists what the chemical reacts with."
+      }
+    },
+    {
+      "id": "rtk-21",
+      "objective": "HAZCOM.4",
+      "type": "mcq",
+      "prompt": "A coworker swallowed some cleaner. What do you do first?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Make them vomit"
+        },
+        {
+          "id": "b",
+          "text": "Give them milk and wait"
+        },
+        {
+          "id": "c",
+          "text": "Call for help and Poison Control, then check SDS section 4",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Read section 2"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Don't induce vomiting unless section 4 or Poison Control (1-800-222-1222) says to.",
+        "incorrect": "Don't induce vomiting unless section 4 or Poison Control (1-800-222-1222) says to."
+      }
+    },
+    {
+      "id": "rtk-22",
+      "objective": "HAZCOM.4",
+      "type": "mcq",
+      "prompt": "A coworker is splashed in the eyes. What comes first?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "The eyewash, eyelids open, a full 15 minutes",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Read the SDS"
+        },
+        {
+          "id": "c",
+          "text": "Call the supplier"
+        },
+        {
+          "id": "d",
+          "text": "Rinse with a wet rag"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Eyewash first. Someone else pulls the SDS and calls for help.",
+        "incorrect": "Eyewash first. Someone else pulls the SDS and calls for help."
+      }
+    },
+    {
+      "id": "rtk-23",
+      "objective": "HAZCOM.5",
+      "type": "mcq",
+      "prompt": "You pour a cleaner into a spray bottle for second shift. What must the bottle have?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing"
+        },
+        {
+          "id": "b",
+          "text": "Your initials"
+        },
+        {
+          "id": "c",
+          "text": "Today's date only"
+        },
+        {
+          "id": "d",
+          "text": "A label with the product name and its hazards",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "A secondary container someone else will use needs a workplace label. [1910.1200(f)(6)]",
+        "incorrect": "A secondary container someone else will use needs a workplace label. [1910.1200(f)(6)]"
+      }
+    },
+    {
+      "id": "rtk-24",
+      "objective": "HAZCOM.5",
+      "type": "mcq",
+      "prompt": "When can a portable container skip the label?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "When it's under a gallon"
+        },
+        {
+          "id": "b",
+          "text": "When it's water-based"
+        },
+        {
+          "id": "c",
+          "text": "When it's kept in a cabinet"
+        },
+        {
+          "id": "d",
+          "text": "When you fill it yourself and use it up yourself on the same shift",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Only a portable container for your own immediate use is exempt. [1910.1200(f)(8)]",
+        "incorrect": "Only a portable container for your own immediate use is exempt. [1910.1200(f)(8)]"
+      }
+    },
+    {
+      "id": "rtk-25",
+      "objective": "HAZCOM.5",
+      "type": "mcq",
+      "prompt": "An HMIS label shows a 4 in the red (flammability) box. What does that mean?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Severe fire hazard",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Mild fire hazard"
+        },
+        {
+          "id": "c",
+          "text": "It's 4 years old"
+        },
+        {
+          "id": "d",
+          "text": "Category 4 under GHS"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "In HMIS and NFPA, 4 is the most severe. In GHS, Category 1 is the most severe.",
+        "incorrect": "In HMIS and NFPA, 4 is the most severe. In GHS, Category 1 is the most severe."
+      }
+    },
+    {
+      "id": "rtk-26",
+      "objective": "HAZCOM.5",
+      "type": "mcq",
+      "prompt": "On a GHS safety data sheet, which category is the most severe?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Category 2"
+        },
+        {
+          "id": "b",
+          "text": "Category 3"
+        },
+        {
+          "id": "c",
+          "text": "Category 4"
+        },
+        {
+          "id": "d",
+          "text": "Category 1",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "In GHS, Category 1 is the most severe, the opposite of NFPA and HMIS.",
+        "incorrect": "In GHS, Category 1 is the most severe, the opposite of NFPA and HMIS."
+      }
+    },
+    {
+      "id": "rtk-27",
+      "objective": "HAZCOM.5",
+      "type": "mcq",
+      "prompt": "A tank truck's placard is torn and doesn't match the paperwork. What do you do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Fix the placard yourself"
+        },
+        {
+          "id": "b",
+          "text": "Unload, it's the driver's problem"
+        },
+        {
+          "id": "c",
+          "text": "Remove the placard"
+        },
+        {
+          "id": "d",
+          "text": "Stop and tell your supervisor before unloading",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Placards are the shipper's and carrier's job. Stop and report a mismatch.",
+        "incorrect": "Placards are the shipper's and carrier's job. Stop and report a mismatch."
+      }
+    },
+    {
+      "id": "rtk-28",
+      "objective": "HAZCOM.6",
+      "type": "mcq",
+      "prompt": "Which is the most common way chemicals enter the body at work?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Breathing them in",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Swallowing"
+        },
+        {
+          "id": "c",
+          "text": "Through cuts"
+        },
+        {
+          "id": "d",
+          "text": "Through hair"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Inhalation is the most common route of exposure.",
+        "incorrect": "Inhalation is the most common route of exposure."
+      }
+    },
+    {
+      "id": "rtk-29",
+      "objective": "HAZCOM.6",
+      "type": "mcq",
+      "prompt": "A solvent smell fades after a few minutes. What does that mean?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Your nose may have gotten used to it; the vapor may still be there",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "The vapor is gone"
+        },
+        {
+          "id": "c",
+          "text": "The ventilation fixed it"
+        },
+        {
+          "id": "d",
+          "text": "It was never dangerous"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Olfactory fatigue: your nose adapts. Fading smell is not an all-clear.",
+        "incorrect": "Olfactory fatigue: your nose adapts. Fading smell is not an all-clear."
+      }
+    },
+    {
+      "id": "rtk-30",
+      "objective": "HAZCOM.6",
+      "type": "mcq",
+      "prompt": "You suspect a chemical leak. What do you do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Find the source and fix it"
+        },
+        {
+          "id": "b",
+          "text": "Leave, warn others, and report it",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Keep working and watch"
+        },
+        {
+          "id": "d",
+          "text": "Open a window and stay"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Leave, warn, report. Never go looking for the source.",
+        "incorrect": "Leave, warn, report. Never go looking for the source."
+      }
+    },
+    {
+      "id": "rtk-31",
+      "objective": "HAZCOM.6",
+      "type": "mcq",
+      "prompt": "Your personal gas monitor alarms. What's the first step?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Reset it"
+        },
+        {
+          "id": "b",
+          "text": "Call the manufacturer"
+        },
+        {
+          "id": "c",
+          "text": "Finish the task quickly"
+        },
+        {
+          "id": "d",
+          "text": "Get out of the area",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Out first, report second. Never silence it and keep working.",
+        "incorrect": "Out first, report second. Never silence it and keep working."
+      }
+    },
+    {
+      "id": "rtk-32",
+      "objective": "HAZCOM.6",
+      "type": "mcq",
+      "prompt": "Which of these can signal a release?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A clean, dry floor"
+        },
+        {
+          "id": "b",
+          "text": "A closed, labeled drum"
+        },
+        {
+          "id": "c",
+          "text": "A working exhaust fan"
+        },
+        {
+          "id": "d",
+          "text": "Coworkers with sudden headaches or burning eyes",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Symptoms in people nearby are a warning sign of a release.",
+        "incorrect": "Symptoms in people nearby are a warning sign of a release."
+      }
+    },
+    {
+      "id": "rtk-33",
+      "objective": "HAZCOM.7",
+      "type": "mcq",
+      "prompt": "Which comes first in protecting yourself?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Any pair of gloves"
+        },
+        {
+          "id": "b",
+          "text": "Controls like ventilation and closed lids",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "A dust mask"
+        },
+        {
+          "id": "d",
+          "text": "Working faster"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Controls that don't depend on you come first; PPE is the last line.",
+        "incorrect": "Controls that don't depend on you come first; PPE is the last line."
+      }
+    },
+    {
+      "id": "rtk-34",
+      "objective": "HAZCOM.7",
+      "type": "mcq",
+      "prompt": "Where should acids be stored?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Next to bleach to save space"
+        },
+        {
+          "id": "b",
+          "text": "On the floor"
+        },
+        {
+          "id": "c",
+          "text": "Away from bleach and other oxidizers",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Anywhere with a lid"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Acids and bleach release toxic gas if they mix. SDS section 7 lists incompatibles.",
+        "incorrect": "Acids and bleach release toxic gas if they mix. SDS section 7 lists incompatibles."
+      }
+    },
+    {
+      "id": "rtk-35",
+      "objective": "HAZCOM.7",
+      "type": "mcq",
+      "prompt": "A small spill of a known chemical happens. When may you clean it up?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Always, it's small"
+        },
+        {
+          "id": "b",
+          "text": "Only if your supervisor is out"
+        },
+        {
+          "id": "c",
+          "text": "Never"
+        },
+        {
+          "id": "d",
+          "text": "Only if you're trained, have the SDS section 6 PPE, and your site allows it",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Small, known, trained, equipped and allowed. Otherwise leave and call it in.",
+        "incorrect": "Small, known, trained, equipped and allowed. Otherwise leave and call it in."
+      }
+    },
+    {
+      "id": "rtk-36",
+      "objective": "HAZCOM.7",
+      "type": "mcq",
+      "prompt": "An unknown jug is fuming on the floor. What do you do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Cover it with absorbent"
+        },
+        {
+          "id": "b",
+          "text": "Move it outside"
+        },
+        {
+          "id": "c",
+          "text": "Smell it to identify it"
+        },
+        {
+          "id": "d",
+          "text": "Leave, keep people out, and call it in",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Unknown and fuming is not an incidental spill. Leave and report.",
+        "incorrect": "Unknown and fuming is not an incidental spill. Leave and report."
+      }
+    },
+    {
+      "id": "rtk-37",
+      "objective": "HAZCOM.7",
+      "type": "mcq",
+      "prompt": "How long should you flush an eye splash at the eyewash?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "30 seconds"
+        },
+        {
+          "id": "b",
+          "text": "Until it stops hurting"
+        },
+        {
+          "id": "c",
+          "text": "2 minutes"
+        },
+        {
+          "id": "d",
+          "text": "A full 15 minutes",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "A full 15 minutes with the eyelids held open (ANSI Z358.1 guidance; SDS section 4 may say more).",
+        "incorrect": "A full 15 minutes with the eyelids held open (ANSI Z358.1 guidance; SDS section 4 may say more)."
+      }
+    },
+    {
+      "id": "rtk-38",
+      "objective": "HAZCOM.7",
+      "type": "mcq",
+      "prompt": "Which gloves should you wear with a chemical?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Any gloves on hand"
+        },
+        {
+          "id": "b",
+          "text": "The material named in SDS section 8",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Cotton gloves"
+        },
+        {
+          "id": "d",
+          "text": "Two pairs of whatever's closest"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Not every glove stops every chemical. Use the material the SDS names.",
+        "incorrect": "Not every glove stops every chemical. Use the material the SDS names."
+      }
+    },
+    {
+      "id": "rtk-39",
+      "objective": "HAZCOM.8",
+      "type": "mcq",
+      "prompt": "Under the 2024 update, a 2 mL vial can carry a shorter label. Where is the full label?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "On the outer package",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Nowhere"
+        },
+        {
+          "id": "c",
+          "text": "Only on the SDS"
+        },
+        {
+          "id": "d",
+          "text": "On the shelf"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Very small containers may carry a short label with the full label on the outer package. Keep the box. [1910.1200(f)(12)]",
+        "incorrect": "Very small containers may carry a short label with the full label on the outer package. Keep the box. [1910.1200(f)(12)]"
+      }
+    },
+    {
+      "id": "rtk-40",
+      "objective": "HAZCOM.8",
+      "type": "mcq",
+      "prompt": "Who does most of the 2024 HazCom update apply to?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Chemical makers and importers",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Only office workers"
+        },
+        {
+          "id": "c",
+          "text": "Only truck drivers"
+        },
+        {
+          "id": "d",
+          "text": "Nobody yet"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Most changes are for manufacturers and importers; employers update labels, programs and training.",
+        "incorrect": "Most changes are for manufacturers and importers; employers update labels, programs and training."
+      }
+    }
+  ]
+}

@@ -30,6 +30,10 @@ written after the fact from the git history.
 ### Added
 
 - This changelog. Every pull request now adds a line here.
+- Standalone course "Hazard Communication: Your Right to Know" (10 short lessons,
+  10 games, Coach Ray narration, eyewash video, 15-question final check) and a
+  California add-on (Cal/OSHA 5194, Prop 65 at work). Draft, for trainer review.
+  New site profile field: where the written HazCom program is kept. (#130)
 
 ### Changed
 

@@ -37,6 +37,13 @@ SLOTS: dict[str, tuple[str, str, str]] = {
         "ask your supervisor where they're kept",
         "e.g. The SDS binder in the maintenance office, or the SDS app",
     ),
+    # Added for the standalone HazCom course: workers have a right to see the written
+    # program (1910.1200(e)), so the course tells them where it is kept.
+    "hazcom_program_location": (
+        "Where the written HazCom program is kept",
+        "ask your supervisor where it's kept",
+        "e.g. Blue binder in the EHS office, or the HazCom page on the intranet",
+    ),
     "spill_kit": (
         "Spill kit locations",
         "ask your supervisor where they're kept",
