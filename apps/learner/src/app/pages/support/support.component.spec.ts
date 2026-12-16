@@ -1,7 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { Router, provideRouter } from '@angular/router';
+import { ActivatedRoute, Router, convertToParamMap, provideRouter } from '@angular/router';
 import { ASSURANCE_ENV, type AssuranceEnvironment } from '@assurance/auth';
 import type { SupportTicket } from '@assurance/tenant';
 import { SupportNewComponent } from './support-new.component';
@@ -102,5 +102,34 @@ describe('Learner support pages', () => {
     req.flush(ticket({ status: 'open', unread: false }));
     await done;
     expect(nav).toHaveBeenCalledWith(['/support', '482917-000012']);
+  });
+
+  it('fills in the subject and topic when opened from a lesson', async () => {
+    const route = TestBed.inject(ActivatedRoute);
+    Object.defineProperty(route, 'snapshot', {
+      value: {
+        queryParamMap: convertToParamMap({
+          subject: 'Question about: SDS Sprint',
+          category: 'lesson',
+        }),
+      },
+    });
+    const fixture = TestBed.createComponent(SupportNewComponent);
+    fixture.detectChanges();
+    http.expectOne('http://api.test/api/support/options').flush({
+      categories: [
+        { value: 'other', label: 'Something else' },
+        { value: 'lesson', label: 'A lesson or the simulator' },
+      ],
+      priorities: [],
+      statuses: [],
+      canAnswer: false,
+    });
+    await fixture.whenStable();
+    const page = fixture.componentInstance as unknown as {
+      draft: { subject: string; category: string };
+    };
+    expect(page.draft.subject).toBe('Question about: SDS Sprint');
+    expect(page.draft.category).toBe('lesson');
   });
 });

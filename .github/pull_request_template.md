@@ -9,6 +9,7 @@
 ## Changelog
 
 - [ ] Added a line under **Unreleased** in `CHANGELOG.md` (see the top of that file for how)
+- [ ] Changed course content? Bumped its version and changelog with `python scripts/content/version.py bump` (see `docs/course-versioning.md`)
 
 ## Security & privacy checklist
 

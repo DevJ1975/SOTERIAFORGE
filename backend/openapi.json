@@ -3773,6 +3773,100 @@
                 }
             }
         },
+        "/api/courses/{course_id}/retrain": {
+            "post": {
+                "operationId": "courses_retrain_create",
+                "description": "Reopen chosen learners' finished passes so they retake the course's current\nversion, due on `dueOn`. The finished pass is archived first (its certificate and\nCompletionRecord keep the old version), exactly as a refresher does. Only passes\nthat are really due for retraining are reopened; anything else is counted as\nskipped, so a stale list in the browser can't reopen a current pass.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "course_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "courses"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RetrainRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RetrainRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RetrainRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RetrainResult"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/courses/{course_id}/versions": {
+            "get": {
+                "operationId": "courses_versions_retrieve",
+                "description": "A course's version, its changelog, how many learners finished each version, and\nwho should retrain after a major (safety or assessment) change. Staff only: it\nnames learners.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "course_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "courses"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CourseVersions"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/courses/offline": {
             "get": {
                 "operationId": "courses_offline_list",
@@ -6122,6 +6216,99 @@
                 ],
                 "responses": {
                     "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/floor-checks": {
+            "get": {
+                "operationId": "floor_checks_list",
+                "description": "Everyone enrolled in a course with a floor check, waiting or signed off.\n\n`?status=pending` (the default) lists the checks still to do; `done` lists the ones\nsigned off, newest first; `all` lists both.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "status",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "all",
+                                "done",
+                                "pending"
+                            ]
+                        }
+                    }
+                ],
+                "tags": [
+                    "floor-checks"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/FloorCheckRow"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/floor-checks/{lesson_id}": {
+            "post": {
+                "operationId": "floor_checks_create",
+                "description": "A supervisor signs off one learner's floor check, which completes the lesson.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "lesson_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "floor-checks"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/FloorCheckSignOffRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/FloorCheckSignOffRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/FloorCheckSignOffRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "201": {
                         "description": "No response body"
                     }
                 }
@@ -14804,6 +14991,9 @@
                     "course": {
                         "type": "string"
                     },
+                    "courseVersion": {
+                        "type": "string"
+                    },
                     "issuer": {
                         "type": "string"
                     },
@@ -14826,6 +15016,7 @@
                     "code",
                     "completedOn",
                     "course",
+                    "courseVersion",
                     "expiresOn",
                     "issuer",
                     "recipient",
@@ -14842,6 +15033,24 @@
                 ],
                 "type": "string",
                 "description": "* `current` - current\n* `expired` - expired\n* `revoked` - revoked\n* `renewed` - renewed"
+            },
+            "ChangeGroup": {
+                "type": "object",
+                "properties": {
+                    "section": {
+                        "$ref": "#/components/schemas/SectionEnum"
+                    },
+                    "items": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "required": [
+                    "items",
+                    "section"
+                ]
             },
             "CheckAnswerRequest": {
                 "type": "object",
@@ -16331,10 +16540,11 @@
                     "quiz",
                     "game",
                     "unity",
-                    "slides"
+                    "slides",
+                    "signoff"
                 ],
                 "type": "string",
-                "description": "* `video` - video\n* `scorm` - scorm\n* `cmi5` - cmi5\n* `quiz` - quiz\n* `game` - game\n* `unity` - unity\n* `slides` - slides"
+                "description": "* `video` - video\n* `scorm` - scorm\n* `cmi5` - cmi5\n* `quiz` - quiz\n* `game` - game\n* `unity` - unity\n* `slides` - slides\n* `signoff` - signoff"
             },
             "Course": {
                 "type": "object",
@@ -16384,6 +16594,10 @@
                         "minimum": 1,
                         "nullable": true
                     },
+                    "version": {
+                        "type": "string",
+                        "readOnly": true
+                    },
                     "createdAt": {
                         "type": "string",
                         "format": "date-time",
@@ -16407,7 +16621,8 @@
                     "tags",
                     "title",
                     "updatedAt",
-                    "validForMonths"
+                    "validForMonths",
+                    "version"
                 ]
             },
             "CourseFolder": {
@@ -16654,6 +16869,10 @@
                         "minimum": 1,
                         "nullable": true
                     },
+                    "version": {
+                        "type": "string",
+                        "readOnly": true
+                    },
                     "createdAt": {
                         "type": "string",
                         "format": "date-time",
@@ -16662,6 +16881,13 @@
                     "updatedAt": {
                         "type": "string",
                         "format": "date-time",
+                        "readOnly": true
+                    },
+                    "changelog": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Release"
+                        },
                         "readOnly": true
                     },
                     "modules": {
@@ -16681,6 +16907,7 @@
                 },
                 "required": [
                     "availableOffline",
+                    "changelog",
                     "coverKind",
                     "coverRef",
                     "createdAt",
@@ -16693,7 +16920,8 @@
                     "tags",
                     "title",
                     "updatedAt",
-                    "validForMonths"
+                    "validForMonths",
+                    "version"
                 ]
             },
             "CourseRef": {
@@ -16756,6 +16984,39 @@
                 },
                 "required": [
                     "title"
+                ]
+            },
+            "CourseVersions": {
+                "type": "object",
+                "description": "The admin app's \"Versions\" panel for one course.",
+                "properties": {
+                    "version": {
+                        "type": "string"
+                    },
+                    "changelog": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Release"
+                        }
+                    },
+                    "completions": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/VersionCount"
+                        }
+                    },
+                    "retrainingDue": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/RetrainLearner"
+                        }
+                    }
+                },
+                "required": [
+                    "changelog",
+                    "completions",
+                    "retrainingDue",
+                    "version"
                 ]
             },
             "CreateRequest": {
@@ -17699,6 +17960,10 @@
                         "readOnly": true,
                         "nullable": true
                     },
+                    "completedVersion": {
+                        "type": "string",
+                        "readOnly": true
+                    },
                     "lastActivityAt": {
                         "type": "string",
                         "format": "date-time",
@@ -17714,6 +17979,7 @@
                 "required": [
                     "assigned",
                     "completedAt",
+                    "completedVersion",
                     "courseId",
                     "createdAt",
                     "dueAt",
@@ -18025,6 +18291,78 @@
                     "memberId",
                     "recipient",
                     "verifyUrl"
+                ]
+            },
+            "FloorCheckRow": {
+                "type": "object",
+                "properties": {
+                    "lessonId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "lessonTitle": {
+                        "type": "string"
+                    },
+                    "courseId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "courseTitle": {
+                        "type": "string"
+                    },
+                    "memberId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "memberName": {
+                        "type": "string"
+                    },
+                    "checklist": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": {}
+                        }
+                    },
+                    "signoff": {
+                        "type": "object",
+                        "additionalProperties": {},
+                        "nullable": true
+                    }
+                },
+                "required": [
+                    "checklist",
+                    "courseId",
+                    "courseTitle",
+                    "lessonId",
+                    "lessonTitle",
+                    "memberId",
+                    "memberName",
+                    "signoff"
+                ]
+            },
+            "FloorCheckSignOffRequest": {
+                "type": "object",
+                "properties": {
+                    "memberId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "checks": {
+                        "type": "array",
+                        "items": {
+                            "type": "boolean"
+                        }
+                    },
+                    "note": {
+                        "type": "string",
+                        "default": "",
+                        "maxLength": 1000
+                    }
+                },
+                "required": [
+                    "checks",
+                    "memberId"
                 ]
             },
             "FollowModeEnum": {
@@ -20447,6 +20785,10 @@
                         "readOnly": true,
                         "nullable": true
                     },
+                    "completedVersion": {
+                        "type": "string",
+                        "readOnly": true
+                    },
                     "lastActivityAt": {
                         "type": "string",
                         "format": "date-time",
@@ -20473,6 +20815,7 @@
                 "required": [
                     "assigned",
                     "completedAt",
+                    "completedVersion",
                     "course",
                     "courseId",
                     "createdAt",
@@ -22943,6 +23286,43 @@
                 "type": "string",
                 "description": "* `confirmed` - Confirmed\n* `cancelled` - Cancelled"
             },
+            "Release": {
+                "type": "object",
+                "description": "One version in a course's changelog (versioning.Release.as_json).",
+                "properties": {
+                    "version": {
+                        "type": "string"
+                    },
+                    "date": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "kind": {
+                        "$ref": "#/components/schemas/ReleaseKindEnum"
+                    },
+                    "changes": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ChangeGroup"
+                        }
+                    }
+                },
+                "required": [
+                    "changes",
+                    "date",
+                    "kind",
+                    "version"
+                ]
+            },
+            "ReleaseKindEnum": {
+                "enum": [
+                    "major",
+                    "minor",
+                    "patch"
+                ],
+                "type": "string",
+                "description": "* `major` - major\n* `minor` - minor\n* `patch` - patch"
+            },
             "ReplyRequest": {
                 "type": "object",
                 "properties": {
@@ -23129,6 +23509,74 @@
                         "default": 30
                     }
                 }
+            },
+            "RetrainLearner": {
+                "type": "object",
+                "properties": {
+                    "enrollmentId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "memberId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "completedAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "completedVersion": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "completedAt",
+                    "completedVersion",
+                    "enrollmentId",
+                    "memberId",
+                    "name"
+                ]
+            },
+            "RetrainRequest": {
+                "type": "object",
+                "description": "Reopen finished passes for retraining after a major version.",
+                "properties": {
+                    "enrollmentIds": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "maxItems": 5000,
+                        "minItems": 1
+                    },
+                    "dueOn": {
+                        "type": "string",
+                        "format": "date"
+                    }
+                },
+                "required": [
+                    "dueOn",
+                    "enrollmentIds"
+                ]
+            },
+            "RetrainResult": {
+                "type": "object",
+                "properties": {
+                    "reopened": {
+                        "type": "integer"
+                    },
+                    "skipped": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "reopened",
+                    "skipped"
+                ]
             },
             "ReviewCitation": {
                 "type": "object",
@@ -23504,6 +23952,16 @@
                     "id",
                     "name"
                 ]
+            },
+            "SectionEnum": {
+                "enum": [
+                    "Added",
+                    "Changed",
+                    "Fixed",
+                    "Removed"
+                ],
+                "type": "string",
+                "description": "* `Added` - Added\n* `Changed` - Changed\n* `Fixed` - Fixed\n* `Removed` - Removed"
             },
             "SectionRequest": {
                 "type": "object",
@@ -24813,6 +25271,21 @@
                     "publishedAt",
                     "publishedBy",
                     "sha256"
+                ]
+            },
+            "VersionCount": {
+                "type": "object",
+                "properties": {
+                    "version": {
+                        "type": "string"
+                    },
+                    "learners": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "learners",
+                    "version"
                 ]
             },
             "Voice": {
