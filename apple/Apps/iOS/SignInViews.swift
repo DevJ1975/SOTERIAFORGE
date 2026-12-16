@@ -120,9 +120,14 @@ private struct PersonalSignInScreen: View {
                     .font(BrandFont.small)
             }
             SignInError()
-            Divider().padding(.vertical, BrandMetric.space1)
-            Button("Set up a shared iPad", action: setUpSharedDevice)
-                .font(BrandFont.small)
+            // Shared-device mode is for iPads that stay at a site (a break room, a training
+            // cart). A phone is personal, so the link would only confuse people there.
+            // An MDM-managed phone can still be put in shared mode with the managed config.
+            if UIDevice.current.userInterfaceIdiom == .pad {
+                Divider().padding(.vertical, BrandMetric.space1)
+                Button("Set up a shared iPad", action: setUpSharedDevice)
+                    .font(BrandFont.small)
+            }
         }
         .onAppear { if tenant.isEmpty { tenant = model.lastTenant } }
     }
