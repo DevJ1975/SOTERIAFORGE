@@ -31,6 +31,11 @@ written after the fact from the git history.
 
 - Drag-and-drop games and quizzes feel premium: cards you can drag with a finger on phones (lift, tilt, edge scroll), glowing drop boxes, landing sparks, a card-by-card reveal with a climbing chime, a score ring with three.js confetti, and eight new sounds through a Web Audio mixer. Reduced motion turns the movement off (#153)
 
+- 2027 rule updates, light pass: Forge Manufacturing Lesson 7 (Lockout/Tagout) has a new
+  "What's coming: OSHA's lockout update" slide with a Coach Ray clip, and Lessons 4 and 7 now
+  cite NFPA 70E (2027 edition) for electrical safe work. New `docs/regulatory-watch.md` lists
+  course wording that waits on a rule (lockout update, respirator medical evaluation, Cal/OSHA
+  first aid, NFPA 70E) with ready-to-swap replacement wording. (#146)
 - Every course loaded from Forge's content files (Forklift, Forge Manufacturing lessons and
   final exam, HazCom Right to Know and California, content packs) now has a version and a
   plain-language changelog, back-filled from past changes. Forge records the version each
