@@ -42,6 +42,10 @@ written after the fact from the git history.
   SCORM, cmi5 and Unity as before. Adds the award sheet, seat time, key points
   and transcript, "Next lesson", training programs (course folders) on My
   training, and saves pictures, narration and uploaded videos for offline use. (#133)
+- iPad and iPhone app: My progress (level, streak, crew leaderboard, certificate PDFs,
+  badges with shareable signed credentials), the Arcade (daily challenge, cabinets,
+  season standings, joining the public boards) and profile pictures (the 18 preset
+  avatars or a photo). The wallet card follows once PR 108 lands. (#133)
 - Learner Courses page groups courses into three program folders (Forklift Operator, Forge Manufacturing, Hazard Communication), each with a captioned preview video; a folder page lists its courses in teaching order with progress, time, assigned/due tags and one Continue button. Load with `manage.py seed_course_folders --tenant <id>` (the course loaders also run it). New API `GET /api/course-folders`, tables `learning_coursefolder` / `learning_coursefolderentry` (RLS). (#132)
 - Course folders: shorter card summaries, "Before you start" notes shown as one point per line, and folder pages now called "Training program" everywhere, after a joint adult-learning and safety review (#132)
 

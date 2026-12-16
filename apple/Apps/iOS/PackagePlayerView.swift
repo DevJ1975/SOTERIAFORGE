@@ -11,6 +11,8 @@ struct PackagePlayerView: View {
     @Environment(\.dismiss) private var dismiss
     let lesson: CourseOutline.LessonSummary
     let kind: PackageKind
+    /// "daily" when opened from the Arcade's daily challenge.
+    var challenge: String? = nil
 
     @State private var content: WebContent?
     @State private var status = "Opening the lesson…"
@@ -56,7 +58,7 @@ struct PackagePlayerView: View {
                 content = .scorm(launch: launch, url: url, hostOrigin: host)
                 status = "Progress is saved online."
             case .cmi5, .unity:
-                let launch = try await app.learn.cmi5Launch(lesson.id)
+                let launch = try await app.learn.cmi5Launch(lesson.id, challenge: challenge)
                 guard let url = launch.launchURL else { throw URLError(.badURL) }
                 auSession = launch.id
                 content = .direct(url)

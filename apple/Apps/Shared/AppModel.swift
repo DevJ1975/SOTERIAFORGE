@@ -247,6 +247,15 @@ final class AppModel {
         try? await learn.registerPush(token: pushToken, bundleId: bundle)
     }
 
+    /// The profile picture changed (Account): show it everywhere without asking the
+    /// server for the whole profile again.
+    func updateAvatar(_ avatar: AvatarState) {
+        guard case .signedIn(var me) = state else { return }
+        me.member.avatar = avatar.avatar
+        me.avatarUrl = avatar.avatarUrl
+        state = .signedIn(me)
+    }
+
     func signOut() async {
         leaveClass()
         // The next person on a shared iPad mustn't get this person's notifications.

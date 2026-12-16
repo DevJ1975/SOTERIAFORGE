@@ -86,8 +86,10 @@ extension LearnAPI {
         return try await client.send(Endpoint("POST", "standards/launches/\(launchId)/commit", body: body))
     }
 
-    public func cmi5Launch(_ lessonId: String) async throws -> AuLaunch {
-        try await client.send(try .post("standards/lessons/\(lessonId)/cmi5/launch", [String: String]()))
+    /// `challenge: "daily"` (from the Arcade) launches today's shared daily-challenge run.
+    public func cmi5Launch(_ lessonId: String, challenge: String? = nil) async throws -> AuLaunch {
+        let body = challenge.map { ["challenge": $0] } ?? [:]
+        return try await client.send(try .post("standards/lessons/\(lessonId)/cmi5/launch", body))
     }
 
     public func cmi5Session(_ sessionId: String) async throws -> AuSession {

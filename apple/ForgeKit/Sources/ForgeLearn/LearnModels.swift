@@ -44,6 +44,13 @@ public struct CourseOutline: Codable, Sendable, Equatable, Identifiable {
         public var completed: Bool?
         public var alternativeFor: String?
 
+        public init(id: String, title: String, contentType: String, estimatedMinutes: Int? = nil) {
+            self.id = id
+            self.title = title
+            self.contentType = contentType
+            self.estimatedMinutes = estimatedMinutes
+        }
+
         /// Slide lessons (format 1 decks and Forge Immersive lessons): the lessons that
         /// can be saved whole for offline use.
         public var playsInApp: Bool { contentType == "slides" }
@@ -207,8 +214,8 @@ extension MyEnrollment {
 }
 
 extension ISO8601DateFormatter {
-    nonisolated(unsafe) static let forge = ISO8601DateFormatter()
-    nonisolated(unsafe) static let forgeFractional: ISO8601DateFormatter = {
+    nonisolated(unsafe) public static let forge = ISO8601DateFormatter()
+    nonisolated(unsafe) public static let forgeFractional: ISO8601DateFormatter = {
         let f = ISO8601DateFormatter()
         f.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
         return f

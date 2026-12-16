@@ -4,8 +4,10 @@ import ForgeBrand
 import ForgeLearn
 
 /// The places a learner can go. Order here is the order in the sidebar and tab bar.
+/// On an iPhone the tab bar shows the first four and puts the rest under More, so the
+/// everyday places (and Join, for a scanned class code) come first.
 enum LearnerSection: String, CaseIterable, Identifiable, Hashable {
-    case home, training, join, account
+    case home, training, join, progress, arcade, account
 
     var id: String { rawValue }
 
@@ -14,6 +16,8 @@ enum LearnerSection: String, CaseIterable, Identifiable, Hashable {
         case .home: "Home"
         case .training: "My training"
         case .join: "Join a class"
+        case .progress: "My progress"
+        case .arcade: "Arcade"
         case .account: "Account"
         }
     }
@@ -23,6 +27,8 @@ enum LearnerSection: String, CaseIterable, Identifiable, Hashable {
         case .home: "house"
         case .training: "graduationcap"
         case .join: "dot.radiowaves.left.and.right"
+        case .progress: "chart.bar.fill"
+        case .arcade: "gamecontroller"
         case .account: "person.crop.circle"
         }
     }
@@ -119,6 +125,8 @@ struct LearnerShell: View {
         case .home: HomeView(me: me, go: { section = $0 })
         case .training: TrainingListView()
         case .join: JoinClassView(me: me, pendingLink: $pendingJoin)
+        case .progress: MyProgressView()
+        case .arcade: ArcadeView()
         case .account: AccountView(me: me)
         }
     }
@@ -132,11 +140,16 @@ private struct SidebarHeader: View {
     var body: some View {
         VStack(alignment: .leading, spacing: BrandMetric.space2) {
             BrandLockup(height: 28)
-            Text(me.member.displayName ?? me.member.username ?? "")
-                .font(BrandFont.bodyMedium)
-                .foregroundStyle(theme.ink)
-            if let tenant = me.tenant?.name {
-                Text(tenant).font(BrandFont.small).foregroundStyle(theme.muted)
+            HStack(spacing: BrandMetric.space2) {
+                AvatarImage(me: me, size: 36)
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(me.member.displayName ?? me.member.username ?? "")
+                        .font(BrandFont.bodyMedium)
+                        .foregroundStyle(theme.ink)
+                    if let tenant = me.tenant?.name {
+                        Text(tenant).font(BrandFont.small).foregroundStyle(theme.muted)
+                    }
+                }
             }
         }
         .textCase(nil)

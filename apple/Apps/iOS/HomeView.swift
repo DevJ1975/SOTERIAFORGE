@@ -158,6 +158,8 @@ struct HomeView: View {
                     .font(BrandFont.small)
                     .foregroundStyle(theme.ink2)
             }
+            Button("See my progress and badges") { go(.progress) }
+                .font(BrandFont.small)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .forgeCard()
@@ -210,7 +212,7 @@ struct HomeView: View {
 }
 
 /// Fourteen dots, oldest first, today last: filled on days with any XP.
-private struct StreakStrip: View {
+struct StreakStrip: View {
     @Environment(\.forgeTheme) private var theme
     let days: [Bool]
 

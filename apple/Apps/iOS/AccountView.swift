@@ -4,10 +4,8 @@ import ForgeAPI
 import ForgeAuth
 import ForgeBrand
 
-/// Account: who is signed in, Face ID sign-in (passkeys), and sign out.
-///
-/// The profile picture, certificates and badges join this screen in a later phase; the
-/// web app's Profile page (apps/learner/src/app/pages/profile.component.ts) is the model.
+/// Account: who is signed in, their profile picture, Face ID sign-in (passkeys), and
+/// sign out. Certificates and badges are on My progress.
 struct AccountView: View {
     @Environment(AppModel.self) private var app
     @Environment(\.forgeTheme) private var theme
@@ -18,10 +16,7 @@ struct AccountView: View {
             Form {
                 Section {
                     HStack(spacing: BrandMetric.space4) {
-                        Image(systemName: "person.crop.circle.fill")
-                            .font(.system(size: 52))
-                            .foregroundStyle(theme.ember)
-                            .accessibilityHidden(true)
+                        AvatarImage(me: me, size: 64)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(me.member.displayName ?? me.member.username ?? "You")
                                 .font(BrandFont.sectionTitle)
@@ -36,6 +31,8 @@ struct AccountView: View {
                     }
                     .padding(.vertical, BrandMetric.space2)
                 }
+
+                AvatarSection(me: me)
 
                 // A shared iPad is used by many people: personal passkeys don't belong on it.
                 if app.deviceTenant == nil {
