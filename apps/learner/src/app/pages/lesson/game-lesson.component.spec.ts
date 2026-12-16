@@ -68,7 +68,10 @@ describe('GameLessonComponent', () => {
       imports: [GameLessonComponent],
       providers: [
         { provide: LearningApi, useValue: api },
-        { provide: SfxService, useValue: { preload: jest.fn(), play: jest.fn() } },
+        {
+          provide: SfxService,
+          useValue: { preload: jest.fn(), play: jest.fn(), playStreak: jest.fn(), panFor: () => 0 },
+        },
       ],
     });
     const fixture = TestBed.createComponent(GameLessonComponent);
