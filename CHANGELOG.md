@@ -32,7 +32,7 @@ written after the fact from the git history.
 - Forge Engage trainer portal at trainer.soteriaforge.online: trainers pick their company
   once (Tenant ID or Forge address, with its logo to confirm), sign in, and get live
   classes only. Learners and company admins who land there are sent to their company's
-  own site. English and Spanish. See docs/forge-engage-trainer-portal.md. (#TBD)
+  own site. English and Spanish. See docs/forge-engage-trainer-portal.md. (#160)
 - Report a problem from any page. A flag in the learner and admin top bars (and on
   lessons and sims in the iPhone/iPad app) opens six picture buttons (wrong answer,
   wrong words, video/sound, stuck, broken page, other) with Listen and EN/ES. The
@@ -165,7 +165,7 @@ written after the fact from the git history.
 - Only instructors and superadmins can create a Forge Engage classroom or start and run a
   live session (Jay, 2026-12-16). Company admins keep seeing every classroom, reading
   attendance and building hazard boards and game sets, and join classes as participants.
-  "trainer" is now a reserved company id. (#TBD)
+  "trainer" is now a reserved company id. (#160)
 - HazCom (Your Right to Know + California): safety reviewer fixes. Nitrogen lesson now says the
   cylinder label does warn in words ("May displace oxygen..."); the training degreaser is a
   fictional brand with 555 numbers (no real company or emergency line); California says
