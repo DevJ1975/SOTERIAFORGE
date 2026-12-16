@@ -1,0 +1,334 @@
+<!doctype html>
+<html>
+  <!-- A quick three.js render of a Construction 3D (Site Walk) layout, to check placement
+     and look without opening Unity. It reads the same layout file and Poly Haven assets
+     as the Unity scene builder (Assets/Editor/HazcomScenes.cs, open-site mode), and
+     mirrors what that builder does with each key; Unity's baked light will look better.
+     Served and screenshotted by render.mjs. Unity coordinates are mirrored on x here
+     (Unity is left-handed, three.js right-handed), so every rotation about y or z flips
+     sign and rotations about x don't. -->
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #000;
+      }
+      canvas {
+        display: block;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/three/build/three.module.js",
+          "three/addons/": "/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <script type="module">
+      import * as THREE from 'three';
+      import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+      import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
+
+      const q = new URLSearchParams(location.search);
+      // Only a known layout name: never a path or another host.
+      const layoutName =
+        ['edge-work', 'scaffold-inspection'].find((n) => n === q.get('layout')) ?? 'edge-work';
+      const layout = await (
+        await fetch(`/project/Assets/ForgeGames/Construction3D/${layoutName}.layout.json`)
+      ).json();
+      const PH = '/project/Assets/ForgeGames/ThirdParty/PolyHaven';
+      const ART = '/project/Assets/ForgeGames/Art/Construction3D';
+      const W = +(q.get('w') || 1280),
+        H = +(q.get('h') || 720);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+      renderer.setSize(W, H);
+      renderer.toneMapping = THREE.NeutralToneMapping;
+      renderer.toneMappingExposure = +(q.get('exposure') || 1.0);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      document.body.appendChild(renderer.domElement);
+      const scene = new THREE.Scene();
+      const tex = new THREE.TextureLoader();
+      // Textures load in the background: collect them and wait before the one render.
+      const pending = [];
+      const track = (t) => {
+        pending.push(
+          new Promise((r) => {
+            const i = setInterval(() => {
+              if (t.image && (t.image.complete ?? true)) {
+                clearInterval(i);
+                r();
+              }
+            }, 50);
+          }),
+        );
+        return t;
+      };
+      const deg = (d) => (d * Math.PI) / 180;
+      const U = ([x, y, z]) => new THREE.Vector3(-x, y, z);
+      const room = layout.room;
+
+      // Open site: the HDRI is both the visible sky and the ambient light.
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const hdr = await new RGBELoader().loadAsync(`${PH}/HDRIs/${room.hdri}_1k.hdr`);
+      hdr.mapping = THREE.EquirectangularReflectionMapping;
+      scene.background = hdr;
+      scene.backgroundIntensity = room.skyExposure ?? 1;
+      scene.environment = pmrem.fromEquirectangular(hdr).texture;
+      scene.environmentIntensity = 0.7 * (room.ambient ?? 1);
+
+      // The sun: Unity's Euler(down, compass) shines along its forward (+z) vector.
+      {
+        const [down, compass] = room.sun?.euler ?? [50, 140];
+        const fwd = new THREE.Vector3(
+          Math.sin(deg(compass)) * Math.cos(deg(down)),
+          -Math.sin(deg(down)),
+          Math.cos(deg(compass)) * Math.cos(deg(down)),
+        );
+        const sun = new THREE.DirectionalLight(
+          new THREE.Color(...(room.sun?.color ?? [1, 0.95, 0.86])),
+          (room.sun?.intensity ?? 1.4) * 1.5,
+        );
+        sun.position.copy(U(fwd.multiplyScalar(-40).toArray()));
+        sun.castShadow = true;
+        sun.shadow.mapSize.set(4096, 4096);
+        Object.assign(sun.shadow.camera, {
+          left: -14,
+          right: 14,
+          top: 14,
+          bottom: -14,
+          near: 1,
+          far: 120,
+        });
+        sun.shadow.bias = -0.0004;
+        sun.shadow.normalBias = 0.02;
+        scene.add(sun, sun.target);
+      }
+
+      const scans = {},
+        clones = [];
+      // A Poly Haven surface tiled every `tile` meters over a face `u` by `v` meters.
+      // `tint` multiplies the scan's colour, as the Unity builder does with a surfaced
+      // box's "color": one plywood scan gives clean planks, grey old ones and mudsills.
+      function tiled(name, u, v, tile, tint) {
+        const load = (f, srgb) => {
+          // One download and one decode per file: a scaffold is 60 plank and block boxes
+          // on the same plywood scan, and loading it afresh for each ran the software
+          // renderer out of memory. Clones share the picture; only the repeat differs.
+          const url = `${PH}/Textures/${name}/${name}_${f}_2k.jpg`;
+          const t = (scans[url] ??= track(tex.load(url))).clone();
+          clones.push(t);
+          t.wrapS = t.wrapT = THREE.RepeatWrapping;
+          t.repeat.set(Math.max(u / tile, 0.05), Math.max(v / tile, 0.05));
+          if (srgb) t.colorSpace = THREE.SRGBColorSpace;
+          return t;
+        };
+        const arm = load('arm');
+        return new THREE.MeshStandardMaterial({
+          color: tint ? new THREE.Color(...tint) : 0xffffff,
+          map: load('diff', true),
+          normalMap: load('nor_gl'),
+          roughnessMap: arm,
+          metalnessMap: arm,
+          aoMap: arm,
+          metalness: 1,
+        });
+      }
+      const block = (size, pos, mat) => {
+        const m = new THREE.Mesh(new THREE.BoxGeometry(...size), mat);
+        m.position.copy(pos);
+        m.castShadow = m.receiveShadow = true;
+        scene.add(m);
+        return m;
+      };
+
+      // The deck: the same grid split as DeckMesh, one box per solid cell, so the holes
+      // go all the way through.
+      const [w, , d] = room.size;
+      const thick = room.slab ?? 0.25;
+      const holes = (room.holes || []).map(([x, z, hw, hd]) => [
+        x - hw / 2,
+        z - hd / 2,
+        x + hw / 2,
+        z + hd / 2,
+      ]);
+      const xs = [...new Set([-w / 2, w / 2, ...holes.flatMap((h) => [h[0], h[2]])])].sort(
+        (a, b) => a - b,
+      );
+      const zs = [...new Set([-d / 2, d / 2, ...holes.flatMap((h) => [h[1], h[3]])])].sort(
+        (a, b) => a - b,
+      );
+      for (let i = 0; i < xs.length - 1; i++)
+        for (let j = 0; j < zs.length - 1; j++) {
+          const cx = (xs[i] + xs[i + 1]) / 2,
+            cz = (zs[j] + zs[j + 1]) / 2;
+          if (holes.some((h) => cx > h[0] && cx < h[2] && cz > h[1] && cz < h[3])) continue;
+          const sx = xs[i + 1] - xs[i],
+            sz = zs[j + 1] - zs[j];
+          block(
+            [sx, thick, sz],
+            U([cx, -thick / 2, cz]),
+            tiled(room.floor, sx, sz, room.floorTile ?? 2),
+          );
+        }
+      // The building below and the ground, as the builder makes them.
+      const levels = room.levelsBelow ?? 0,
+        storey = room.storey ?? 3.6;
+      const structure = room.structure ?? room.floor;
+      const slabMat = tiled(structure, w, d, 3);
+      const colMat = tiled(structure, 0.6, storey, 2.5);
+      for (let k = 1; k < levels; k++)
+        block([w, thick, d], U([0, -k * storey - thick / 2, 0]), slabMat);
+      for (let k = 0; k < levels; k++) {
+        const top = -k * storey - thick,
+          h = storey - thick;
+        for (const [x, z] of room.columns || [])
+          block([0.6, h, 0.6], U([x, top - h / 2, z]), colMat);
+      }
+      {
+        const gs = room.groundSize ?? 240;
+        const g = new THREE.Mesh(
+          new THREE.PlaneGeometry(gs, gs),
+          tiled(room.ground ?? 'dry_ground_01', gs, gs, room.groundTile ?? 4),
+        );
+        g.rotation.x = -Math.PI / 2;
+        // groundY: a site at grade (Scaffold Inspection) has no floors below, so the
+        // layout says where the open ground sits: a hair under the pad, never level with it.
+        g.position.y = room.groundY ?? -levels * storey;
+        g.receiveShadow = true;
+        scene.add(g);
+      }
+
+      // Pieces with a "group" answer to the group's id too (a spot names "rail-east").
+      const byId = {};
+      const groupBoxes = {};
+      const addToGroup = (spec, obj) => {
+        if (spec.id) byId[spec.id] = obj;
+        if (spec.group) (groupBoxes[spec.group] ??= []).push(obj);
+      };
+
+      const gltf = new GLTFLoader();
+      await Promise.all(
+        layout.props.map(async (p) => {
+          const g = (await gltf.loadAsync(`${PH}/Models/${p.model}/${p.model}_1k.gltf`)).scene;
+          g.scale.setScalar(p.scale || 1);
+          g.rotation.set(deg(p.tilt || 0), -deg(p.rotY || 0), 0, 'YXZ');
+          g.updateMatrixWorld(true);
+          const box = new THREE.Box3().setFromObject(g);
+          const pos = U(p.pos);
+          pos.y += p.hang ? -box.max.y : -box.min.y;
+          g.position.copy(pos);
+          g.traverse((o) => {
+            if (o.isMesh) o.castShadow = o.receiveShadow = true;
+          });
+          scene.add(g);
+          addToGroup(p, g);
+        }),
+      );
+      // Things a role-play beat shows later (people, the bundle) start hidden in Unity,
+      // so they stay out of the hunt renders here too.
+      const hiddenIds = new Set(layout.hidden || []);
+      for (const b of layout.boxes || []) {
+        if (hiddenIds.has(b.id)) continue;
+        const [sx, sy, sz] = b.size;
+        const mat = b.surface
+          ? tiled(b.surface, Math.max(sx, sz), Math.max(sy, Math.min(sx, sz)), b.tile ?? 1, b.color)
+          : new THREE.MeshStandardMaterial({
+              color: new THREE.Color(...(b.color || [0.6, 0.6, 0.6])),
+              roughness: 1 - (b.smooth ?? 0.2),
+            });
+        const p = U(b.pos);
+        p.y += sy / 2;
+        const m = block(b.size, p, mat);
+        m.rotation.set(0, -deg(b.rotY || 0), -deg(b.rotZ || 0), 'YXZ');
+        addToGroup(b, m);
+      }
+      const pipeMats = {};
+      for (const t of layout.pipes || []) {
+        const a = U(t.from),
+          b = U(t.to);
+        const len = a.distanceTo(b);
+        const key = t.color.join(',');
+        pipeMats[key] ??= new THREE.MeshStandardMaterial({
+          color: new THREE.Color(...t.color),
+          metalness: t.metal ?? 0.6,
+          roughness: 0.45,
+        });
+        const m = new THREE.Mesh(new THREE.CylinderGeometry(t.r, t.r, len, 16), pipeMats[key]);
+        m.position.copy(a.clone().add(b).multiplyScalar(0.5));
+        m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize());
+        m.castShadow = m.receiveShadow = true;
+        scene.add(m);
+        addToGroup(t, m);
+      }
+      for (const dcl of layout.decals || []) {
+        if (hiddenIds.has(dcl.id)) continue;
+        const t = track(tex.load(`${ART}/${dcl.tex}.png`));
+        t.colorSpace = THREE.SRGBColorSpace;
+        const mat = new THREE.MeshStandardMaterial({
+          map: t,
+          transparent: !!dcl.cutout,
+          alphaTest: dcl.cutout ? 0.3 : 0,
+          roughness: 0.7,
+          depthWrite: !dcl.cutout,
+          polygonOffset: true,
+          polygonOffsetFactor: -2,
+          side: THREE.DoubleSide,
+        });
+        const m = new THREE.Mesh(new THREE.PlaneGeometry(...dcl.size), mat);
+        m.position.copy(U(dcl.pos));
+        // Unity lays a floor decal with its image's up along +z; with x mirrored that
+        // needs a half turn as well, or HOLE reads backwards in the preview.
+        if (dcl.floor) m.rotation.set(-Math.PI / 2, Math.PI - deg(dcl.rotY || 0), 0, 'YXZ');
+        else m.rotation.y = -deg(dcl.rotY || 0);
+        m.receiveShadow = true;
+        scene.add(m);
+        addToGroup(dcl, m);
+      }
+
+      const cam = new THREE.PerspectiveCamera(55, W / H, 0.05, room.far ?? 400);
+      const stand = layout.stands.find((s) => s.id === (q.get('stand') || layout.stands[0].id));
+      const yaw = stand.yaw + +(q.get('yaw') || 0),
+        pitch = stand.pitch + +(q.get('pitch') || 0);
+      cam.position.copy(U(stand.pos));
+      cam.rotation.order = 'YXZ';
+      cam.rotation.y = Math.PI - deg(yaw);
+      cam.rotation.x = -deg(pitch);
+      if (q.get('spot')) {
+        // ForgeSpot3D's close-up: `close` m back from the spot toward its stand, on the
+        // level, and 0.15 m plus the spot's `lift` above its centre.
+        const sp = layout.spots.find((s) => s.id === q.get('spot'));
+        const box = new THREE.Box3();
+        for (const id of sp.props) {
+          for (const o of byId[id] ? [byId[id]] : groupBoxes[id] || []) box.expandByObject(o);
+        }
+        const c = box.getCenter(new THREE.Vector3());
+        const st = layout.stands.find((s) => s.id === sp.stand) ?? stand;
+        const back = U(st.pos).sub(c).setY(0).normalize();
+        cam.position.copy(
+          c
+            .clone()
+            .add(back.multiplyScalar(sp.close ?? 0.9))
+            .add(new THREE.Vector3(0, 0.15 + (sp.lift ?? 0), 0)),
+        );
+        cam.lookAt(c);
+      }
+      if (q.get('eye')) {
+        // A free camera for checking a corner of the site: ?eye=x,y,z&at=x,y,z (Unity coords).
+        const v = (k) => U(q.get(k).split(',').map(Number));
+        cam.position.copy(v('eye'));
+        cam.lookAt(q.get('at') ? v('at') : new THREE.Vector3(0, 0, 0));
+      }
+      await Promise.all(pending);
+      for (const t of clones) t.needsUpdate = true; // a clone made before its picture arrived
+      renderer.render(scene, cam);
+      document.title = 'ready';
+    </script>
+  </body>
+</html>

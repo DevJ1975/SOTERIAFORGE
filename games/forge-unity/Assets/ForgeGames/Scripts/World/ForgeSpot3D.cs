@@ -23,6 +23,9 @@ namespace SoteriaForge.Games
         [Tooltip("Close-up distance in meters; 0 uses the default (0.9 m or more for big spots). Label Check sets about 0.35 m so a bottle label is readable.")]
         public float Close = 0f;
 
+        [Tooltip("Extra camera height for the close-up, meters. 0 for things at eye level on a shelf; the Site Walk sets it for things on the floor (a hole cover, an open edge) so the learner looks down at them standing up instead of from a crouch.")]
+        public float Lift = 0f;
+
         /// <summary>
         /// The close-up: from the spot, 0.9 m back toward its stand (on the level) and a
         /// little up, looking at the middle. Far enough to read a label, near enough
@@ -34,7 +37,7 @@ namespace SoteriaForge.Games
             back.y = 0f;
             if (back.sqrMagnitude < 0.0001f) back = Vector3.back;
             var distance = Close > 0f ? Close : Mathf.Max(0.9f, Radius * 2.4f);
-            var eye = Center + back.normalized * distance + Vector3.up * 0.15f;
+            var eye = Center + back.normalized * distance + Vector3.up * (0.15f + Lift);
             return new Pose(eye, Quaternion.LookRotation(Center - eye, Vector3.up));
         }
 

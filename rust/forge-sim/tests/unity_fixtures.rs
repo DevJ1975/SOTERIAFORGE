@@ -57,6 +57,21 @@ fn extras() -> Vec<(String, Value)> {
             }),
         ),
         (
+            // A role-play episode: story order and `after` branches. The messy log takes
+            // the wrong branch at the edge, so both paths are covered.
+            "extra.story".into(),
+            json!({
+                "id": "extra.story", "format": 3, "passScore": 80, "parTimeMs": 30000,
+                "game": {"template": "shift_call", "ordered": true, "beats": [
+                    {"id": "boss", "choices": ["ok", "ask"], "correct": "ask"},
+                    {"id": "edge", "choices": ["step-back", "go-up", "wait"], "correct": "step-back", "critical": true},
+                    {"id": "report", "choices": ["tell", "skip"], "correct": "tell", "after": {"beat": "edge", "choice": "step-back"}},
+                    {"id": "near-miss", "choices": ["stop", "keep"], "correct": "stop", "after": {"beat": "edge", "choice": "go-up"}},
+                    {"id": "ladder", "choices": ["reset", "climb"], "correct": "reset", "after": {"beat": "edge"}, "stopWindow": [500, 4000]}
+                ]}
+            }),
+        ),
+        (
             "extra.bench".into(),
             json!({
                 "id": "extra.bench", "format": 3, "passScore": 80, "parTimeMs": 10000, "minDurationMs": 2000,
@@ -74,6 +89,28 @@ fn extras() -> Vec<(String, Value)> {
             }),
         ),
     ]
+}
+
+/// Ordered Shift Call: is this beat on the path, given the answers so far?
+fn beat_live(g: &Value, id: &str, answers: &std::collections::BTreeMap<String, String>) -> bool {
+    let beat = g["beats"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|b| b["id"] == id)
+        .unwrap();
+    let gate = &beat["after"];
+    if gate.is_null() {
+        return true;
+    }
+    let parent = gate["beat"].as_str().unwrap();
+    if !beat_live(g, parent, answers) {
+        return false;
+    }
+    match answers.get(parent) {
+        None => false,
+        Some(chose) => gate["choice"].as_str().is_none_or(|c| c == chose),
+    }
 }
 
 fn strs(v: &Value) -> Vec<String> {
@@ -210,7 +247,14 @@ fn log_for(game: &Value, plan: &Value, messy: bool) -> Vec<String> {
         "shift_call" => {
             let order = strs(&plan["order"]);
             let mut log = vec![];
-            for (i, id) in order.iter().enumerate() {
+            let mut answers = std::collections::BTreeMap::new();
+            // Ordered games: only beats on the path the picks so far have taken. The
+            // index counts played beats, so a flat game's log is what it always was.
+            let mut i = 0usize;
+            for id in order.iter() {
+                if !beat_live(g, id, &answers) {
+                    continue;
+                }
                 let beat = find(g, "beats", id);
                 let right = beat["correct"].as_str().unwrap();
                 log.push(format!("start:{id}"));
@@ -223,6 +267,8 @@ fn log_for(game: &Value, plan: &Value, messy: bool) -> Vec<String> {
                     right.to_string()
                 };
                 log.push(format!("answer:{id}:{pick}:{}", i % 3 + 1));
+                answers.insert(id.clone(), pick);
+                i += 1;
             }
             log
         }
@@ -278,9 +324,15 @@ fn cases() -> Value {
         .into_iter()
         .map(|(n, g)| (n, g, vec![1u64, 42, 7_777]));
     // Extras get more seeds so every inherited job and condition comes up.
-    let extras = extras()
-        .into_iter()
-        .map(|(n, g)| (n, g, vec![1u64, 2, 3, 4, 5, 6, 42, 7_777]));
+    let extras = extras().into_iter().map(|(n, g)| {
+        // A story isn't shuffled, so two seeds cover it.
+        let seeds = if g["game"]["ordered"] == true {
+            vec![1u64, 42]
+        } else {
+            vec![1u64, 2, 3, 4, 5, 6, 42, 7_777]
+        };
+        (n, g, seeds)
+    });
     for (name, game, seeds) in library.chain(extras) {
         for seed in seeds {
             let text = game.to_string();

@@ -148,6 +148,7 @@ LESSON_DIRS = [LIBRARY / MANIFEST["library"] / topic for topic in MANIFEST["less
 STANDALONE_DIRS = [
     LIBRARY / "general-industry" / "hazcom_right_to_know",
     LIBRARY / "general-industry" / "hazcom_california",
+    LIBRARY / "construction" / "focus_four",
 ]
 
 

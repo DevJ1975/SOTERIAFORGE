@@ -47896,6 +47896,678 @@
       "game": {
         "format": 3,
         "game": {
+          "beats": [
+            {
+              "choices": [
+                "ok",
+                "ask"
+              ],
+              "correct": "ask",
+              "id": "boss"
+            },
+            {
+              "choices": [
+                "step-back",
+                "go-up",
+                "wait"
+              ],
+              "correct": "step-back",
+              "critical": true,
+              "id": "edge"
+            },
+            {
+              "after": {
+                "beat": "edge",
+                "choice": "step-back"
+              },
+              "choices": [
+                "tell",
+                "skip"
+              ],
+              "correct": "tell",
+              "id": "report"
+            },
+            {
+              "after": {
+                "beat": "edge",
+                "choice": "go-up"
+              },
+              "choices": [
+                "stop",
+                "keep"
+              ],
+              "correct": "stop",
+              "id": "near-miss"
+            },
+            {
+              "after": {
+                "beat": "edge"
+              },
+              "choices": [
+                "reset",
+                "climb"
+              ],
+              "correct": "reset",
+              "id": "ladder",
+              "stopWindow": [
+                500,
+                4000
+              ]
+            }
+          ],
+          "ordered": true,
+          "template": "shift_call"
+        },
+        "id": "extra.story",
+        "parTimeMs": 30000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "start:boss",
+          "t": 1500
+        },
+        {
+          "step": "stop:boss",
+          "t": 3000
+        },
+        {
+          "step": "answer:boss:ask:1",
+          "t": 4500
+        },
+        {
+          "step": "start:edge",
+          "t": 6000
+        },
+        {
+          "step": "answer:edge:step-back:2",
+          "t": 7500
+        },
+        {
+          "step": "start:report",
+          "t": 9000
+        },
+        {
+          "step": "answer:report:tell:3",
+          "t": 10500
+        },
+        {
+          "step": "start:ladder",
+          "t": 12000
+        },
+        {
+          "step": "answer:ladder:reset:1",
+          "t": 13500
+        }
+      ],
+      "name": "extra.story seed 1",
+      "outcome": {
+        "arcadePoints": 1185,
+        "critical": null,
+        "faultId": null,
+        "hats": 7,
+        "items": [
+          {
+            "chose": "ask",
+            "critical": false,
+            "id": "boss",
+            "verdict": "correct"
+          },
+          {
+            "chose": "step-back",
+            "critical": true,
+            "id": "edge",
+            "verdict": "correct"
+          },
+          {
+            "chose": "tell",
+            "critical": false,
+            "id": "report",
+            "verdict": "correct"
+          },
+          {
+            "chose": "reset",
+            "critical": false,
+            "id": "ladder",
+            "verdict": "correct"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 0,
+        "passed": true,
+        "score": 100,
+        "timeBonus": 15,
+        "tooFast": false
+      },
+      "plan": {
+        "condition": null,
+        "inherited": null,
+        "order": [
+          "boss",
+          "edge",
+          "report",
+          "near-miss",
+          "ladder"
+        ],
+        "template": "shift_call",
+        "waves": []
+      },
+      "seed": "1"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "beats": [
+            {
+              "choices": [
+                "ok",
+                "ask"
+              ],
+              "correct": "ask",
+              "id": "boss"
+            },
+            {
+              "choices": [
+                "step-back",
+                "go-up",
+                "wait"
+              ],
+              "correct": "step-back",
+              "critical": true,
+              "id": "edge"
+            },
+            {
+              "after": {
+                "beat": "edge",
+                "choice": "step-back"
+              },
+              "choices": [
+                "tell",
+                "skip"
+              ],
+              "correct": "tell",
+              "id": "report"
+            },
+            {
+              "after": {
+                "beat": "edge",
+                "choice": "go-up"
+              },
+              "choices": [
+                "stop",
+                "keep"
+              ],
+              "correct": "stop",
+              "id": "near-miss"
+            },
+            {
+              "after": {
+                "beat": "edge"
+              },
+              "choices": [
+                "reset",
+                "climb"
+              ],
+              "correct": "reset",
+              "id": "ladder",
+              "stopWindow": [
+                500,
+                4000
+              ]
+            }
+          ],
+          "ordered": true,
+          "template": "shift_call"
+        },
+        "id": "extra.story",
+        "parTimeMs": 30000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "start:boss",
+          "t": 700
+        },
+        {
+          "step": "stop:boss",
+          "t": 1400
+        },
+        {
+          "step": "answer:boss:ask:1",
+          "t": 2100
+        },
+        {
+          "step": "start:edge",
+          "t": 2800
+        },
+        {
+          "step": "stop:edge",
+          "t": 3500
+        },
+        {
+          "step": "answer:edge:go-up:2",
+          "t": 4200
+        },
+        {
+          "step": "start:near-miss",
+          "t": 4900
+        },
+        {
+          "step": "stop:near-miss",
+          "t": 5600
+        },
+        {
+          "step": "answer:near-miss:stop:3",
+          "t": 6300
+        },
+        {
+          "step": "start:ladder",
+          "t": 7000
+        },
+        {
+          "step": "stop:ladder",
+          "t": 7700
+        },
+        {
+          "step": "answer:ladder:climb:1",
+          "t": 8400
+        }
+      ],
+      "name": "extra.story seed 1 messy",
+      "outcome": {
+        "arcadePoints": 505,
+        "critical": "edge",
+        "faultId": null,
+        "hats": 1,
+        "items": [
+          {
+            "chose": "ask",
+            "critical": false,
+            "id": "boss",
+            "verdict": "correct"
+          },
+          {
+            "chose": "go-up",
+            "critical": true,
+            "id": "edge",
+            "verdict": "wrong"
+          },
+          {
+            "chose": "stop",
+            "critical": false,
+            "id": "near-miss",
+            "verdict": "correct"
+          },
+          {
+            "chose": "climb",
+            "critical": false,
+            "id": "ladder",
+            "verdict": "wrong"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 2,
+        "passed": false,
+        "score": 50,
+        "timeBonus": 0,
+        "tooFast": false
+      },
+      "plan": {
+        "condition": null,
+        "inherited": null,
+        "order": [
+          "boss",
+          "edge",
+          "report",
+          "near-miss",
+          "ladder"
+        ],
+        "template": "shift_call",
+        "waves": []
+      },
+      "seed": "1"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "beats": [
+            {
+              "choices": [
+                "ok",
+                "ask"
+              ],
+              "correct": "ask",
+              "id": "boss"
+            },
+            {
+              "choices": [
+                "step-back",
+                "go-up",
+                "wait"
+              ],
+              "correct": "step-back",
+              "critical": true,
+              "id": "edge"
+            },
+            {
+              "after": {
+                "beat": "edge",
+                "choice": "step-back"
+              },
+              "choices": [
+                "tell",
+                "skip"
+              ],
+              "correct": "tell",
+              "id": "report"
+            },
+            {
+              "after": {
+                "beat": "edge",
+                "choice": "go-up"
+              },
+              "choices": [
+                "stop",
+                "keep"
+              ],
+              "correct": "stop",
+              "id": "near-miss"
+            },
+            {
+              "after": {
+                "beat": "edge"
+              },
+              "choices": [
+                "reset",
+                "climb"
+              ],
+              "correct": "reset",
+              "id": "ladder",
+              "stopWindow": [
+                500,
+                4000
+              ]
+            }
+          ],
+          "ordered": true,
+          "template": "shift_call"
+        },
+        "id": "extra.story",
+        "parTimeMs": 30000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "start:boss",
+          "t": 1500
+        },
+        {
+          "step": "stop:boss",
+          "t": 3000
+        },
+        {
+          "step": "answer:boss:ask:1",
+          "t": 4500
+        },
+        {
+          "step": "start:edge",
+          "t": 6000
+        },
+        {
+          "step": "answer:edge:step-back:2",
+          "t": 7500
+        },
+        {
+          "step": "start:report",
+          "t": 9000
+        },
+        {
+          "step": "answer:report:tell:3",
+          "t": 10500
+        },
+        {
+          "step": "start:ladder",
+          "t": 12000
+        },
+        {
+          "step": "answer:ladder:reset:1",
+          "t": 13500
+        }
+      ],
+      "name": "extra.story seed 42",
+      "outcome": {
+        "arcadePoints": 1185,
+        "critical": null,
+        "faultId": null,
+        "hats": 7,
+        "items": [
+          {
+            "chose": "ask",
+            "critical": false,
+            "id": "boss",
+            "verdict": "correct"
+          },
+          {
+            "chose": "step-back",
+            "critical": true,
+            "id": "edge",
+            "verdict": "correct"
+          },
+          {
+            "chose": "tell",
+            "critical": false,
+            "id": "report",
+            "verdict": "correct"
+          },
+          {
+            "chose": "reset",
+            "critical": false,
+            "id": "ladder",
+            "verdict": "correct"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 0,
+        "passed": true,
+        "score": 100,
+        "timeBonus": 15,
+        "tooFast": false
+      },
+      "plan": {
+        "condition": null,
+        "inherited": null,
+        "order": [
+          "boss",
+          "edge",
+          "report",
+          "near-miss",
+          "ladder"
+        ],
+        "template": "shift_call",
+        "waves": []
+      },
+      "seed": "42"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "beats": [
+            {
+              "choices": [
+                "ok",
+                "ask"
+              ],
+              "correct": "ask",
+              "id": "boss"
+            },
+            {
+              "choices": [
+                "step-back",
+                "go-up",
+                "wait"
+              ],
+              "correct": "step-back",
+              "critical": true,
+              "id": "edge"
+            },
+            {
+              "after": {
+                "beat": "edge",
+                "choice": "step-back"
+              },
+              "choices": [
+                "tell",
+                "skip"
+              ],
+              "correct": "tell",
+              "id": "report"
+            },
+            {
+              "after": {
+                "beat": "edge",
+                "choice": "go-up"
+              },
+              "choices": [
+                "stop",
+                "keep"
+              ],
+              "correct": "stop",
+              "id": "near-miss"
+            },
+            {
+              "after": {
+                "beat": "edge"
+              },
+              "choices": [
+                "reset",
+                "climb"
+              ],
+              "correct": "reset",
+              "id": "ladder",
+              "stopWindow": [
+                500,
+                4000
+              ]
+            }
+          ],
+          "ordered": true,
+          "template": "shift_call"
+        },
+        "id": "extra.story",
+        "parTimeMs": 30000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "start:boss",
+          "t": 700
+        },
+        {
+          "step": "stop:boss",
+          "t": 1400
+        },
+        {
+          "step": "answer:boss:ask:1",
+          "t": 2100
+        },
+        {
+          "step": "start:edge",
+          "t": 2800
+        },
+        {
+          "step": "stop:edge",
+          "t": 3500
+        },
+        {
+          "step": "answer:edge:go-up:2",
+          "t": 4200
+        },
+        {
+          "step": "start:near-miss",
+          "t": 4900
+        },
+        {
+          "step": "stop:near-miss",
+          "t": 5600
+        },
+        {
+          "step": "answer:near-miss:stop:3",
+          "t": 6300
+        },
+        {
+          "step": "start:ladder",
+          "t": 7000
+        },
+        {
+          "step": "stop:ladder",
+          "t": 7700
+        },
+        {
+          "step": "answer:ladder:climb:1",
+          "t": 8400
+        }
+      ],
+      "name": "extra.story seed 42 messy",
+      "outcome": {
+        "arcadePoints": 505,
+        "critical": "edge",
+        "faultId": null,
+        "hats": 1,
+        "items": [
+          {
+            "chose": "ask",
+            "critical": false,
+            "id": "boss",
+            "verdict": "correct"
+          },
+          {
+            "chose": "go-up",
+            "critical": true,
+            "id": "edge",
+            "verdict": "wrong"
+          },
+          {
+            "chose": "stop",
+            "critical": false,
+            "id": "near-miss",
+            "verdict": "correct"
+          },
+          {
+            "chose": "climb",
+            "critical": false,
+            "id": "ladder",
+            "verdict": "wrong"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 2,
+        "passed": false,
+        "score": 50,
+        "timeBonus": 0,
+        "tooFast": false
+      },
+      "plan": {
+        "condition": null,
+        "inherited": null,
+        "order": [
+          "boss",
+          "edge",
+          "report",
+          "near-miss",
+          "ladder"
+        ],
+        "template": "shift_call",
+        "waves": []
+      },
+      "seed": "42"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
           "conditions": [
             {
               "id": "unlisted"

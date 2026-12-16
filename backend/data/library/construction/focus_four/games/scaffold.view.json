@@ -1,0 +1,134 @@
+{
+  "id": "focus_four.scaffold",
+  "lang": "en",
+  "title": "Scaffold Inspection",
+  "kind": "hazard_hunt",
+  "config": {
+    "scene": "scaffold-inspection",
+    "title": "Check the scaffold before anyone climbs. Start at the feet and work up. Hang a DANGER tag on anything that could drop a person or drop something on a person, and pick the picture that shows why. You have one spare tag, so don't tag what's fine.",
+    "removeLabel": "Hang a tag",
+    "proceedLabel": "It's fine",
+    "removeIcon": "choice-tag",
+    "proceedIcon": "choice-ok",
+    "reasons": [
+      {
+        "id": "bad-footing",
+        "text": "Bad footing",
+        "icon": "reason-bad-footing"
+      },
+      {
+        "id": "no-guardrail",
+        "text": "No guardrail",
+        "icon": "reason-no-guardrail"
+      },
+      {
+        "id": "plank-tip",
+        "text": "Plank can tip",
+        "icon": "reason-plank-tip"
+      },
+      {
+        "id": "deck-gap",
+        "text": "Gap in the deck",
+        "icon": "reason-deck-gap"
+      },
+      {
+        "id": "brace-loose",
+        "text": "Brace loose",
+        "icon": "reason-brace-loose"
+      },
+      {
+        "id": "damaged-part",
+        "text": "Bent or broken part",
+        "icon": "reason-damaged-part"
+      },
+      {
+        "id": "falling-objects",
+        "text": "Things can fall",
+        "icon": "reason-falling-objects"
+      },
+      {
+        "id": "no-access",
+        "text": "No safe way up",
+        "icon": "reason-no-access"
+      }
+    ],
+    "spots": [
+      {
+        "id": "block-leg",
+        "label": "Leg on blocks",
+        "defect": true,
+        "finding": "This leg sits on two loose concrete blocks. There is no base plate and no mudsill. Blocks can crack or roll, and then the whole scaffold drops. Every leg needs a base plate on firm footing, and on dirt a mudsill under it. Never use block, brick or buckets (1926.451(c)(2)). California says the same (8 CCR 1637(j), 1644(a)(3)). Keep everyone off until it is fixed."
+      },
+      {
+        "id": "end-rail",
+        "label": "Open east end",
+        "defect": true,
+        "finding": "The east end of the top deck has no rail at all, and it is about 13 feet up. More than 10 feet up, every open side and end needs a guardrail: a top rail and a midrail (1926.451(g)(1), (g)(4)). In California guardrails start at 7½ feet (8 CCR 1644(a)(6)). Nobody works up there until the end rail is on."
+      },
+      {
+        "id": "plank-tip",
+        "label": "Plank sticking out",
+        "defect": true,
+        "finding": "One plank sticks out about 30 inches past the end frame. Step on that end and it tips like a seesaw. A plank 10 feet or shorter should reach 6 to 12 inches past its support, no more (1926.451(b)(4), (b)(5)). California allows up to 18 inches (8 CCR 1637(g)). This is past both. Swap it for the right length."
+      },
+      {
+        "id": "plank-gap",
+        "label": "Missing plank",
+        "defect": true,
+        "finding": "A plank is missing, so there is a 9 inch slot in the deck. A foot or a tool goes straight through. The deck must be planked all the way across, with gaps no wider than 1 inch (1926.451(b)(1)). California also wants the platform to fill the space between the uprights (8 CCR 1644(a)(7)). Put the plank back before anyone works there."
+      },
+      {
+        "id": "brace-loose",
+        "label": "Hanging cross brace",
+        "defect": true,
+        "finding": "One cross brace has come off its pin and hangs straight down. That bay is only half braced, so the frames can rack sideways. Every brace must be in place and locked at both ends (1926.452(c)(2)). California: 8 CCR 1644(c)(3). Pin it back on and check the lock."
+      },
+      {
+        "id": "bent-leg",
+        "label": "Bent leg",
+        "defect": true,
+        "finding": "Something hit this leg and bent it. A bent leg can't carry its load. Damaged parts get fixed, replaced or taken out of use right away (1926.451(f)(4)). California: 8 CCR 1644(a)(2). Report it. That frame has to be swapped by the crew that built the scaffold."
+      },
+      {
+        "id": "edge-material",
+        "label": "Block at the edge",
+        "defect": true,
+        "finding": "Block and a bag are stacked at the outside edge, and that bay has no toe board. One bump and a block lands on someone below. More than 10 feet up, use toe boards where people can be below, and keep stacked material back or screened (1926.451(h)(1), (h)(2)). California: 8 CCR 1644(a)(6) and 1621. Move it back and put the toe board on."
+      },
+      {
+        "id": "sill-good",
+        "label": "Wood under leg",
+        "defect": false,
+        "finding": "The wood is scuffed and sits a little crooked, but this is right: a steel base plate, on a solid mudsill, on firm ground (1926.451(c)(2)). Ugly is not unsafe. Fine."
+      },
+      {
+        "id": "planks-lap",
+        "label": "Stained planks",
+        "defect": false,
+        "finding": "Dried mortar on the planks looks bad, but the planks are sound. They overlap about 12 inches, right over the frame, so they can't slide off (1926.451(b)(7)). Fine."
+      },
+      {
+        "id": "wall-side",
+        "label": "No rail, wall side",
+        "defect": false,
+        "finding": "There is no rail on the wall side, and that is allowed here. The deck is about 10 inches from the wall. Federal OSHA allows up to 14 inches with no rail (1926.451(b)(3)). California's plank rule is 16 inches (8 CCR 1644(a)(7)). Fine."
+      },
+      {
+        "id": "ladder",
+        "label": "Ladder",
+        "defect": false,
+        "finding": "A hook-on ladder made for this scaffold. The bottom rung is 18 inches up (24 is the limit), it is hooked to the frame, and it reaches the gate at the top (1926.451(e)(1), (e)(2)). California: 8 CCR 1637(n). Use the ladder. Never climb the cross braces. Fine."
+      }
+    ],
+    "voice": {
+      "intro": "ray-scaf-intro",
+      "ugly": "ray-scaf-ugly",
+      "two-left": "ray-store-two-left",
+      "last-tag": "ray-store-last-tag",
+      "pass": "ray-scaf-pass",
+      "critical": "ray-scaf-critical",
+      "not-yet": "ray-scaf-not-yet"
+    }
+  },
+  "pictures": {}
+}

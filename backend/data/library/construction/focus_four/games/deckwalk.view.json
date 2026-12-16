@@ -1,0 +1,124 @@
+{
+  "id": "focus_four.deckwalk",
+  "lang": "en",
+  "title": "Edge Work: Deck Walk",
+  "kind": "hazard_hunt",
+  "config": {
+    "scene": "edge-work",
+    "title": "You're walking level six before the crew goes up. Look at every edge, hole, ladder and piece of gear. Hang a DANGER tag on anything that could put someone on the ground or drop something on them, and say why. You have one spare tag, so don't tag what's fine.",
+    "removeLabel": "Hang a tag",
+    "proceedLabel": "It's fine",
+    "reasons": [
+      {
+        "id": "no-edge-protection",
+        "text": "Open edge with no guardrail, net or tie-off"
+      },
+      {
+        "id": "rail-incomplete",
+        "text": "Guardrail missing a part (midrail or toe board)"
+      },
+      {
+        "id": "hole-unprotected",
+        "text": "Hole not covered, secured and marked"
+      },
+      {
+        "id": "falling-objects",
+        "text": "Tools or material can fall on people below"
+      },
+      {
+        "id": "ladder-setup",
+        "text": "Ladder set up wrong"
+      },
+      {
+        "id": "damaged-gear",
+        "text": "Fall gear is damaged"
+      },
+      {
+        "id": "bad-anchor",
+        "text": "Tied off to something that isn't an anchor"
+      },
+      {
+        "id": "housekeeping",
+        "text": "Trip hazard near an edge"
+      }
+    ],
+    "spots": [
+      {
+        "id": "open-edge",
+        "label": "Open edge on the north side",
+        "defect": true,
+        "finding": "Nothing between the deck and a six-storey drop: no rail, no net, no tie-off. Federal OSHA requires fall protection at 6 feet on a deck edge (1926.501(b)(1)); in California the trigger is 7½ feet at most edges (8 CCR 1670(a)). Keep everyone back, flag the area and get the rail up before work goes on near it."
+      },
+      {
+        "id": "rail-east",
+        "label": "East rail with only a top rail",
+        "defect": true,
+        "finding": "A top rail alone isn't a guardrail. It needs a midrail (or screens or mesh) and, where people work below or pass by, a toe board so nothing gets kicked off (1926.502(b), (j)). Report it so the missing parts go back on."
+      },
+      {
+        "id": "hole-loose",
+        "label": "Plywood over the floor hole",
+        "defect": true,
+        "finding": "The plywood has been shoved off-square so a corner of the hole shows, it isn't fastened down and it isn't marked, so it can slide or tip in. A hole cover must hold twice the weight that could be on it, be fastened so it can't move and be marked HOLE or COVER (1926.502(i)). Keep people off it and report it."
+      },
+      {
+        "id": "tools-edge",
+        "label": "Toolbox and sledge by the west rail",
+        "defect": true,
+        "finding": "Heavy tools and a bag of cement right at a rail with no toe board. A nudge sends them down onto whoever is below. Stored material stays at least 10 feet back from an outside edge with no wall (1926.250(b)(1)). Move it back, and get a toe board or screen on that run (1926.501(c))."
+      },
+      {
+        "id": "ladder",
+        "label": "Ladder at the opening",
+        "defect": true,
+        "finding": "The ladder stops flush with the deck. Side rails must reach at least 3 feet above the landing. If the ladder is too short, it's secured at the top and there's a grab rail (1926.1053(b)(1)). The gate on the opening is good. Don't use the ladder till it's reset."
+      },
+      {
+        "id": "harness",
+        "label": "Harness by the gang box",
+        "defect": true,
+        "finding": "The webbing on the shoulder strap is cut more than halfway through. Cut, frayed or burned webbing takes a harness out of service. Tag it, don't wear it, and tell your supervisor (1926.502(d)(21))."
+      },
+      {
+        "id": "conduit-anchor",
+        "label": "Lanyard around the conduit",
+        "defect": true,
+        "finding": "A lanyard choked around a thin electrical conduit. Conduit isn't built to stop a falling worker; an anchor for personal fall arrest must hold 5,000 lb per person or be designed by a qualified person (1926.502(d)(15)). Unhook and use a rated anchor."
+      },
+      {
+        "id": "rail-north",
+        "label": "North guardrail",
+        "defect": false,
+        "finding": "Top rail at about 42 inches, a midrail and a toe board, posts tight. That's a complete guardrail. Fine."
+      },
+      {
+        "id": "hole-good",
+        "label": "Marked hole cover by the stairs",
+        "defect": false,
+        "finding": "Plywood that overlaps the opening on every side, cleated round its edge so it can't slide, and stenciled HOLE. Fine."
+      },
+      {
+        "id": "anchor-good",
+        "label": "Tagged anchor post on the deck",
+        "defect": false,
+        "finding": "An anchor post with four bolts into the slab and a tag that shows its rating and last inspection. That's what to tie off to. Fine."
+      },
+      {
+        "id": "extinguisher",
+        "label": "Fire extinguisher by the stairs",
+        "defect": false,
+        "finding": "On its stand, pin in, tag current, nothing in front of it. Fine."
+      }
+    ],
+    "voice": {
+      "intro": "ray-deck-intro",
+      "ugly": "ray-deck-ugly",
+      "two-left": "ray-store-two-left",
+      "last-tag": "ray-store-last-tag",
+      "pass": "ray-deck-pass",
+      "critical": "ray-deck-critical",
+      "not-yet": "ray-deck-not-yet"
+    }
+  },
+  "pictures": {}
+}

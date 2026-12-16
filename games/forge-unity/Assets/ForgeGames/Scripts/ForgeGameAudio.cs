@@ -103,16 +103,26 @@ namespace SoteriaForge.Games
         /// Coach Ray says a line from Resources/ForgeAudio/Ray (for example
         /// "ray-store-intro"). A new line cuts off the one before, so Ray never talks
         /// over himself, and the music dips under him while he speaks.
+        ///
+        /// A line with a folder in it ("RolePlay/fw-edge-foreman") loads from that folder
+        /// under Resources/ForgeAudio instead: the role-play cast speak through the same
+        /// voice channel as Ray, so two people never talk over each other either.
         /// </summary>
         public void Voice(string line, float volume = 1f)
         {
-            var clip = Resources.Load<AudioClip>("ForgeAudio/Ray/" + line);
-            if (clip == null) { Debug.LogWarning($"[Forge] no Ray line {line}"); return; }
+            if (string.IsNullOrEmpty(line)) return;
+            var path = line.Contains("/") ? "ForgeAudio/" + line : "ForgeAudio/Ray/" + line;
+            var clip = Resources.Load<AudioClip>(path);
+            if (clip == null) { Debug.LogWarning($"[Forge] no voice line {line}"); return; }
             _voice.Stop();
             _voice.clip = clip;
             _voice.volume = volume;
             _voice.Play();
         }
+
+        /// <summary>Seconds left in the line being spoken (0 when quiet), so a screen
+        /// can wait for one speaker to finish before the next one starts.</summary>
+        public float VoiceLeft => _voice != null && _voice.isPlaying && _voice.clip != null ? Mathf.Max(0f, _voice.clip.length - _voice.time) : 0f;
 
         /// <summary>True while Ray is talking.</summary>
         public bool Speaking => _voice != null && _voice.isPlaying;

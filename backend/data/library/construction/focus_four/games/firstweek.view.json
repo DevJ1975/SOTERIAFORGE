@@ -1,0 +1,303 @@
+{
+  "id": "focus_four.firstweek",
+  "lang": "en",
+  "title": "Your Call: First Week",
+  "kind": "shift_call",
+  "pictures": {},
+  "config": {
+    "mode": "roleplay",
+    "scene": "edge-work",
+    "title": "Your Call: First Week",
+    "briefing": "This is your first week on Level Six, Dani. People will ask you to do things. Some are fine. Some could kill you. Drag the picture that shows what you would do. Three calls are life-safety. Get one of those wrong, and the shift fails. Let's go.",
+    "you": "dani",
+    "cast": {
+      "dani": {
+        "name": "Dani",
+        "role": "You",
+        "picture": "roleplay/dani"
+      },
+      "foreman": {
+        "name": "Hector",
+        "role": "Foreman",
+        "picture": "roleplay/foreman"
+      },
+      "marco": {
+        "name": "Marco",
+        "role": "Ironworker",
+        "picture": "roleplay/marco"
+      },
+      "ray": {
+        "name": "Coach Ray",
+        "role": "Coach",
+        "art": "coach-ray"
+      }
+    },
+    "voice": {
+      "intro": "ray-fw-intro",
+      "pass": "ray-fw-pass",
+      "critical": "ray-fw-critical",
+      "not-yet": "ray-fw-not-yet",
+      "right": "ray-fw-right",
+      "wrong": "ray-fw-wrong"
+    },
+    "beats": [
+      {
+        "id": "harness",
+        "name": "Harness not checked yet",
+        "speaker": "foreman",
+        "set": "fw-harness",
+        "line": "Morning, Dani. Grab a harness off the gang box and head up. We're running late.",
+        "voice": "RolePlay/fw-harness-foreman",
+        "rule": {
+          "voice": "ray-fw-harness",
+          "text": "Check your harness every time, before you put it on. Look at the straps, the stitching, the buckles and the D-ring. If something is cut or worn, tag it and get another one."
+        },
+        "choices": [
+          {
+            "id": "check",
+            "label": "Check it first",
+            "picture": "roleplay/card-check-harness",
+            "feedback": "Right. Look over every harness before you put it on: straps, stitching, buckles, D-ring. The one on top of that box has a cut strap. Cut webbing takes a harness out of service [1926.502(d)(21)]."
+          },
+          {
+            "id": "skip",
+            "label": "Skip the check",
+            "picture": "roleplay/card-ignore",
+            "feedback": "Being late doesn't make a bad harness safe. You have to look it over before each use. The one on top of that box has a cut strap, and cut webbing can tear when it has to hold you [1926.502(d)(21)]."
+          }
+        ]
+      },
+      {
+        "id": "edge",
+        "name": "\"Hop up and grab it\" at an open edge",
+        "speaker": "foreman",
+        "set": "fw-edge",
+        "line": "Hop up there and grab that bundle by the edge. Two seconds. You'll be fine.",
+        "voice": "RolePlay/fw-edge-foreman",
+        "rule": {
+          "voice": "ray-fw-edge",
+          "text": "Six feet or more at an open edge, you need a guardrail, a net, or a tie-off. If it's not there, you don't go. You can always stop and ask."
+        },
+        "choices": [
+          {
+            "id": "ask",
+            "label": "Stop. Ask first",
+            "picture": "roleplay/card-stop-ask",
+            "feedback": "Good. That edge is six floors up with no rail, no net and no tie-off. Fall protection starts at 6 feet. Stay back and ask how the edge will be protected first [1926.501(b)(1)].",
+            "say": {
+              "who": "dani",
+              "voice": "RolePlay/fw-edge-dani",
+              "text": "Hold on. There's no rail there. How do we protect that edge first?"
+            }
+          },
+          {
+            "id": "grab",
+            "label": "Grab it fast",
+            "picture": "roleplay/card-reach-edge",
+            "feedback": "Two seconds is all a fall takes. At 6 feet or more, an open edge needs a guardrail, a net or a tie-off before anyone works near it [1926.501(b)(1)]. This is a life-safety call."
+          }
+        ]
+      },
+      {
+        "id": "slip",
+        "name": "Near miss at the edge",
+        "speaker": "foreman",
+        "set": "fw-slip",
+        "line": "Whoa! Your boot slid right off the edge. You okay? Look, let's just keep this between us.",
+        "voice": "RolePlay/fw-slip-foreman",
+        "rule": {
+          "voice": "ray-fw-slip",
+          "text": "A near miss is a free warning. Nobody got hurt this time. Report it, so the edge gets fixed before the next person."
+        },
+        "choices": [
+          {
+            "id": "report",
+            "label": "Report it",
+            "picture": "roleplay/card-tell-foreman",
+            "feedback": "Yes. Tell the site safety lead or superintendent, even if the foreman would rather not. Then the edge gets a rail before someone falls. The site must be inspected and the hazard fixed [1926.20(b)(2), 1926.501(b)(1)]."
+          },
+          {
+            "id": "quiet",
+            "label": "Keep quiet",
+            "picture": "roleplay/card-ignore",
+            "feedback": "Keeping quiet leaves that edge open for the next person. A near miss is a warning you get for free. Report it so the edge gets protected [1926.501(b)(1)] and the site gets checked [1926.20(b)(2)]."
+          }
+        ]
+      },
+      {
+        "id": "fix",
+        "name": "What the edge needs",
+        "speaker": "foreman",
+        "set": "fw-edge",
+        "line": "Fair enough. So what does that edge need before anybody goes near it?",
+        "voice": "RolePlay/fw-fix-foreman",
+        "rule": {
+          "voice": "ray-fw-fix",
+          "text": "Careful isn't a plan. A guardrail, a net, or a harness tied to a real anchor. One of those, every time."
+        },
+        "choices": [
+          {
+            "id": "protect",
+            "label": "Rail, net or tie-off",
+            "picture": "roleplay/card-guardrail",
+            "feedback": "That's it. An open edge 6 feet up needs a guardrail, a safety net or a personal fall arrest system before work goes on near it [1926.501(b)(1)]."
+          },
+          {
+            "id": "careful",
+            "label": "Just be careful",
+            "picture": "roleplay/card-ignore",
+            "feedback": "Being careful isn't fall protection. People slip, trip and get distracted. The edge needs a guardrail, a net or a tie-off [1926.501(b)(1)]."
+          }
+        ]
+      },
+      {
+        "id": "toe",
+        "name": "\"We don't need the toe board\"",
+        "speaker": "marco",
+        "set": "fw-toe",
+        "line": "We don't need the toe board today, kid. Nobody's working down there.",
+        "voice": "RolePlay/fw-toe-marco",
+        "rule": {
+          "voice": "ray-fw-toe",
+          "text": "A toe board keeps tools and material from going over the edge. Somebody is always walking below. Put it back."
+        },
+        "choices": [
+          {
+            "id": "toe-on",
+            "label": "Put it back",
+            "picture": "roleplay/card-guardrail",
+            "feedback": "Right. A toe board stops tools and material from getting kicked off the edge onto people below, and that toolbox is right at the rail [1926.501(c), 1926.502(j)]."
+          },
+          {
+            "id": "toe-off",
+            "label": "Leave it off",
+            "picture": "roleplay/card-ignore",
+            "feedback": "\"Nobody's down there\" can change in a minute. Where people can pass below, the rail needs a toe board, or the tools move back from the edge [1926.501(c), 1926.502(j)]."
+          }
+        ]
+      },
+      {
+        "id": "ladder",
+        "name": "The short ladder",
+        "speaker": "foreman",
+        "set": "fw-ladder",
+        "line": "Bring those clamps up from level five. The ladder's a little short. Just pull yourself over the top.",
+        "voice": "RolePlay/fw-ladder-foreman",
+        "rule": {
+          "voice": "ray-fw-ladder",
+          "text": "The ladder has to stick up three feet past the top. That gives you something to hold when you step off. Too short? Get a different ladder."
+        },
+        "choices": [
+          {
+            "id": "longer",
+            "label": "Get a longer one",
+            "picture": "roleplay/card-ladder-good",
+            "feedback": "Yes. The side rails must reach at least 3 feet above the landing so you can step off safely [1926.1053(b)(1)]. Ask for the right ladder."
+          },
+          {
+            "id": "climb",
+            "label": "Climb it anyway",
+            "picture": "roleplay/card-ladder-short",
+            "feedback": "Pulling yourself over the top is how people fall off ladders. The rails need to reach 3 feet above the landing, so you have something to hold as you step off [1926.1053(b)(1)]."
+          }
+        ]
+      },
+      {
+        "id": "conduit",
+        "name": "Lanyard on conduit",
+        "speaker": "marco",
+        "set": "fw-conduit",
+        "line": "Twenty years I've done this, kid. That conduit is plenty strong. Hand me that bucket.",
+        "voice": "RolePlay/fw-conduit-marco",
+        "rule": {
+          "voice": "ray-fw-conduit",
+          "text": "Conduit, pipe, guardrail. None of those are anchors. An anchor has to hold five thousand pounds. If someone is tied to the wrong thing, say stop. Senior or not."
+        },
+        "choices": [
+          {
+            "id": "stop",
+            "label": "Say STOP",
+            "picture": "roleplay/card-stop-hand",
+            "feedback": "Good call. Conduit is not an anchor. An anchor must hold 5,000 pounds per person, or be designed by a qualified person [1926.502(d)(15)]. Twenty years on the job doesn't change that. Say stop first.",
+            "say": {
+              "who": "dani",
+              "voice": "RolePlay/fw-conduit-dani",
+              "text": "Marco, stop! That conduit is not an anchor."
+            }
+          },
+          {
+            "id": "quiet",
+            "label": "Say nothing",
+            "picture": "roleplay/card-ignore",
+            "feedback": "Saying nothing leaves him tied to something that can pull loose. Conduit isn't a rated anchor [1926.502(d)(15)]. It doesn't matter who it is: if someone could fall right now, say stop. This is a life-safety call."
+          }
+        ]
+      },
+      {
+        "id": "back",
+        "name": "\"I'll clip to the guardrail\"",
+        "speaker": "marco",
+        "set": "fw-conduit",
+        "line": "Okay, okay. I'll just clip onto the guardrail, then.",
+        "voice": "RolePlay/fw-back-marco",
+        "rule": {
+          "voice": "ray-fw-back",
+          "text": "Stop. Get them back. Tell the foreman. That's the order. And never tie off to a guardrail. It isn't built to catch you."
+        },
+        "choices": [
+          {
+            "id": "back-tell",
+            "label": "Back. Tell foreman.",
+            "picture": "roleplay/card-tell-foreman",
+            "feedback": "Right: say stop, get him back from the edge, then tell the foreman. He ties off only to a rated anchor. A guardrail is never a tie-off point [1926.502(d)(23)].",
+            "say": {
+              "who": "dani",
+              "voice": "RolePlay/fw-back-dani",
+              "text": "Not the rail. Step back from the edge. I'm getting Hector."
+            }
+          },
+          {
+            "id": "rail",
+            "label": "Clip to the rail",
+            "picture": "roleplay/card-rail-tieoff",
+            "feedback": "A guardrail is built to stop someone walking into it, not to catch a fall. It is never an anchor for a harness [1926.502(d)(23)]. Get him back from the edge and tell the foreman. This is a life-safety call."
+          }
+        ]
+      },
+      {
+        "id": "seen",
+        "name": "Marco's near miss",
+        "speaker": "foreman",
+        "set": "fw-seen",
+        "line": "Marco slipped by the edge. The conduit bent, but he grabbed the column. Did anybody see what happened?",
+        "voice": "RolePlay/fw-seen-foreman",
+        "rule": {
+          "voice": "ray-fw-seen",
+          "text": "That was close. A near miss is your warning. Tell the foreman what you saw, so it gets fixed. And next time, say stop."
+        },
+        "choices": [
+          {
+            "id": "report",
+            "label": "Tell what I saw",
+            "picture": "roleplay/card-tell-foreman",
+            "feedback": "Yes. Tell the foreman he was tied to conduit. Now the crew can fix it before someone falls. Next time, say stop before it happens [1926.502(d)(15)]."
+          },
+          {
+            "id": "quiet",
+            "label": "Keep quiet",
+            "picture": "roleplay/card-ignore",
+            "feedback": "Staying quiet means it can happen again. Tell the foreman he was tied to conduit, which isn't a rated anchor [1926.502(d)(15)]. Next time, say stop first."
+          }
+        ]
+      }
+    ],
+    "voiceText": {
+      "intro": "This is your first week on Level Six, Dani. People will ask you to do things. Some are fine. Some could kill you. Drag the picture that shows what you would do. Three calls are life-safety. Get one of those wrong, and the shift fails. Let's go.",
+      "right": "Good call.",
+      "wrong": "Hold on. Not that one.",
+      "pass": "Good first week. You checked your gear, you asked before going near an edge, and you said stop when it counted. That's the job.",
+      "not-yet": "Not yet. You got the big calls right, but you missed a few others. Look back at each one, then run the week again.",
+      "critical": "That one could have put someone over the edge. A life-safety call fails the shift, even with a good score. Look at what happened, then try the week again."
+    }
+  }
+}

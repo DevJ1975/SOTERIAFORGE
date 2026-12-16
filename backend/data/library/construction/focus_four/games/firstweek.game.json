@@ -1,0 +1,65 @@
+{
+  "id": "focus_four.firstweek",
+  "format": 3,
+  "passScore": 80,
+  "parTimeMs": 300000,
+  "minDurationMs": 45000,
+  "game": {
+    "template": "shift_call",
+    "ordered": true,
+    "beats": [
+      {
+        "id": "harness",
+        "choices": ["check", "skip"],
+        "correct": "check"
+      },
+      {
+        "id": "edge",
+        "choices": ["ask", "grab"],
+        "correct": "ask",
+        "critical": true
+      },
+      {
+        "id": "slip",
+        "choices": ["report", "quiet"],
+        "correct": "report",
+        "after": { "beat": "edge", "choice": "grab" }
+      },
+      {
+        "id": "fix",
+        "choices": ["protect", "careful"],
+        "correct": "protect",
+        "after": { "beat": "edge", "choice": "ask" }
+      },
+      {
+        "id": "toe",
+        "choices": ["toe-on", "toe-off"],
+        "correct": "toe-on"
+      },
+      {
+        "id": "ladder",
+        "choices": ["longer", "climb"],
+        "correct": "longer"
+      },
+      {
+        "id": "conduit",
+        "choices": ["stop", "quiet"],
+        "correct": "stop",
+        "critical": true
+      },
+      {
+        "id": "back",
+        "choices": ["back-tell", "rail"],
+        "correct": "back-tell",
+        "critical": true,
+        "after": { "beat": "conduit", "choice": "stop" }
+      },
+      {
+        "id": "seen",
+        "choices": ["report", "quiet"],
+        "correct": "report",
+        "after": { "beat": "conduit", "choice": "quiet" }
+      }
+    ]
+  }
+}

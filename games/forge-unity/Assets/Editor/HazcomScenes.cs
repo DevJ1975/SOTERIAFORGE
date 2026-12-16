@@ -31,21 +31,45 @@ namespace SoteriaForge.EditorTools
     {
         private const string LayoutDir = "Assets/ForgeGames/Hazcom3D";
         private const string PolyHaven = "Assets/ForgeGames/ThirdParty/PolyHaven";
-        private const string ArtDir = "Assets/ForgeGames/Art/Hazcom3D";
+        // Set per layout ("art": "Construction3D" in the Site Walk layouts); the HazCom
+        // rooms leave it out and get their own folder.
+        private static string ArtDir = "Assets/ForgeGames/Art/Hazcom3D";
         private const string GeneratedDir = "Assets/ForgeGames/Hazcom3D/Generated";
         private const string SceneDir = "Assets/Scenes";
 
         /// <summary>The rooms, by layout file name.</summary>
         public static readonly string[] Layouts = { "storeroom", "glove-locker", "label-check", "eyewash", "spill-bay" };
 
+        /// <summary>
+        /// The construction Site Walk bays (Edge Work first). They live in their own folder
+        /// and menu so the HazCom rooms can be rebuilt without touching them, but they go
+        /// through the same builder: an open "site" is a room with no walls (see Site).
+        /// </summary>
+        public static readonly string[] SiteLayouts = { "Construction3D/edge-work", "Construction3D/scaffold-inspection" };
+
         /// <summary>Scene paths of the rooms that have been built (for the WebGL build).</summary>
         public static string[] BuiltScenes() =>
-            Layouts.Select(ScenePath).Where(File.Exists).ToArray();
+            Layouts.Concat(SiteLayouts).Select(ScenePath).Where(File.Exists).ToArray();
+
+        /// <summary>"storeroom" is in the HazCom folder; "Construction3D/edge-work" names its own.</summary>
+        private static string LayoutPath(string layout) =>
+            layout.Contains('/') ? $"Assets/ForgeGames/{layout}.layout.json" : $"{LayoutDir}/{layout}.layout.json";
 
         private static string ScenePath(string layout)
         {
-            var json = JObject.Parse(File.ReadAllText($"{LayoutDir}/{layout}.layout.json"));
+            var json = JObject.Parse(File.ReadAllText(LayoutPath(layout)));
             return $"{SceneDir}/{(string)json["scene"]}.unity";
+        }
+
+        [MenuItem("Soteria Forge/Construction 3D/Build Sites")]
+        public static void BuildSites()
+        {
+            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            Directory.CreateDirectory(GeneratedDir);
+            foreach (var layout in SiteLayouts) Build(layout);
+            AddToBuildSettings();
+            AssetDatabase.SaveAssets();
+            Debug.Log("[Forge] Construction sites built. Next: Soteria Forge > HazCom 3D > Bake Lighting (it bakes every built room and site).");
         }
 
         [MenuItem("Soteria Forge/HazCom 3D/Build Rooms")]
@@ -84,8 +108,9 @@ namespace SoteriaForge.EditorTools
 
         private static void Build(string name)
         {
-            var layout = JObject.Parse(File.ReadAllText($"{LayoutDir}/{name}.layout.json"));
+            var layout = JObject.Parse(File.ReadAllText(LayoutPath(name)));
             var sceneName = (string)layout["scene"];
+            ArtDir = $"Assets/ForgeGames/Art/{(string)layout["art"] ?? "Hazcom3D"}";
             var outDir = $"{GeneratedDir}/{sceneName}";
             Directory.CreateDirectory(outDir);
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
@@ -95,7 +120,9 @@ namespace SoteriaForge.EditorTools
 
             var room = (JObject)layout["room"];
             var size = V3(room["size"]);
-            Shell(root, room, size, outDir);
+            var open = (bool?)room["open"] ?? false;
+            if (open) Site(root, room, size, outDir);
+            else Shell(root, room, size, outDir);
 
             var overrides = layout["materials"] as JObject ?? new JObject();
             var props = new GameObject("Props").transform;
@@ -113,8 +140,18 @@ namespace SoteriaForge.EditorTools
             foreach (JObject b in layout["boxes"] ?? new JArray())
             {
                 var go = Box(b, outDir);
-                go.transform.SetParent(boxes, true);
-                byId[(string)b["id"]] = go;
+                Place(go, b, boxes, byId);
+            }
+
+            // Tubes: guardrails, scaffold frames and braces, conduit. Steel tube is
+            // most of what a site is made of, and a round tube reads as steel where a
+            // box doesn't.
+            var pipes = new GameObject("Tubes").transform;
+            pipes.SetParent(root, false);
+            foreach (JObject t in layout["pipes"] ?? new JArray())
+            {
+                var go = Pipe(t, outDir);
+                Place(go, t, pipes, byId);
             }
 
             var decals = new GameObject("Labels and signs").transform;
@@ -128,24 +165,41 @@ namespace SoteriaForge.EditorTools
             }
 
             Lights(root, layout["lights"] as JArray ?? new JArray());
-            Probes(root, size);
+            if (room["sun"] is JObject sun) Sun(root, sun);
+            Probes(root, size, open ? 2.0f : 0.9f);
             Sky(room, outDir);
             PostFx(root, outDir);
 
             var stands = new GameObject("Stands").transform;
             stands.SetParent(root, false);
-            foreach (JObject s in layout["stands"] ?? new JArray())
+            // "stands" are where the learner can go (the hunt shows a button for each);
+            // "shots" are camera spots only a beat moves to (a role-play scene framed on
+            // two people talking), so they never turn up as stand buttons in the hunt.
+            foreach (var (key, list) in new[] { ("stands", world.Stands), ("shots", world.Shots) })
             {
-                var go = new GameObject("Stand " + (string)s["id"]);
-                go.transform.SetParent(stands, false);
-                go.transform.position = V3(s["pos"]);
-                var stand = go.AddComponent<ForgeStandPoint>();
-                stand.Id = (string)s["id"];
-                stand.Label = (string)s["label"] ?? stand.Id;
-                stand.Yaw = (float?)s["yaw"] ?? 0f;
-                stand.Pitch = (float?)s["pitch"] ?? 0f;
-                go.transform.rotation = stand.Look;
-                world.Stands.Add(stand);
+                foreach (JObject s in layout[key] ?? new JArray())
+                {
+                    var go = new GameObject((key == "shots" ? "Shot " : "Stand ") + (string)s["id"]);
+                    go.transform.SetParent(stands, false);
+                    go.transform.position = V3(s["pos"]);
+                    var stand = go.AddComponent<ForgeStandPoint>();
+                    stand.Id = (string)s["id"];
+                    stand.Label = (string)s["label"] ?? stand.Id;
+                    stand.Yaw = (float?)s["yaw"] ?? 0f;
+                    stand.Pitch = (float?)s["pitch"] ?? 0f;
+                    go.transform.rotation = stand.Look;
+                    list.Add(stand);
+                }
+            }
+
+            // Pictures the 2D screens draw over the room (role-play portraits and photo
+            // cards). Art outside Resources can't be loaded by name at run time, so the
+            // builder hands the textures to the world here.
+            foreach (var name in layout["pictures"] as JArray ?? new JArray())
+            {
+                var tex = Art((string)name);
+                if (tex == null) { Debug.LogWarning($"[Forge] missing picture {(string)name}"); continue; }
+                world.Pictures.Add(new ForgeWorld.Picture { Name = (string)name, Texture = tex });
             }
 
             var spots = new GameObject("Spots").transform;
@@ -165,7 +219,13 @@ namespace SoteriaForge.EditorTools
             foreach (var beat in layout["beats"] as JObject ?? new JObject())
             {
                 var b = (JObject)beat.Value;
-                var entry = new ForgeWorld.Beat { Id = beat.Key, Stand = (string)b["stand"] ?? "" };
+                var entry = new ForgeWorld.Beat
+                {
+                    Id = beat.Key,
+                    Stand = (string)b["stand"] ?? "",
+                    Sfx = (string)b["sfx"] ?? "",
+                    Voice = (string)b["voice"] ?? "",
+                };
                 foreach (var id in b["show"] as JArray ?? new JArray())
                     if (byId.TryGetValue((string)id, out var go)) entry.Show.Add(go);
                 foreach (var id in b["hide"] as JArray ?? new JArray())
@@ -175,10 +235,11 @@ namespace SoteriaForge.EditorTools
             foreach (var id in layout["hidden"] as JArray ?? new JArray())
                 if (byId.TryGetValue((string)id, out var go)) go.SetActive(false);
 
-            world.Rig = Camera(root, world.Stands.FirstOrDefault());
+            world.Rig = Camera(root, world.Stands.FirstOrDefault(), (float?)room["far"] ?? 40f);
             world.TagMaterial = Lit($"{outDir}/danger-tag.mat", Color.white, 0.3f, Art("danger-tag"), cutout: true);
             world.CardMaterial = Lit($"{outDir}/job-card.mat", new Color(0.95f, 0.94f, 0.88f), 0.15f, null);
-            world.RoomTone = "room-hum";
+            world.RoomTone = (string)layout["tone"] ?? "room-hum";
+            Icons(world);
 
             var path = $"{SceneDir}/{sceneName}.unity";
             EditorSceneManager.SaveScene(scene, path);
@@ -227,6 +288,205 @@ namespace SoteriaForge.EditorTools
             GameObjectUtility.SetStaticEditorFlags(go, StaticEditorFlags.ContributeGI | StaticEditorFlags.ReflectionProbeStatic | StaticEditorFlags.BatchingStatic | StaticEditorFlags.OccluderStatic);
         }
 
+        // ------------------------------------------------------------------ open sites
+
+        /// <summary>
+        /// An open construction deck instead of a closed room (Site Walk, Edge Work): the
+        /// slab the learner stands on, with real openings cut through it, the floors of
+        /// the building below it, and the ground far underneath, so looking over an
+        /// unguarded edge shows the actual drop. No walls or ceiling: the HDRI sky is the
+        /// light, with a baked sun (see Sun).
+        ///
+        /// Layout keys under "room" (sizes in meters): "open": true; "floor" the deck
+        /// surface; "slab" its thickness; "holes" [[x, z, width, depth], ...] openings cut
+        /// through it; "levelsBelow" and "storey" for the building under it; "structure"
+        /// the surface of the floors and columns below; "columns" [[x, z], ...] for that
+        /// grid; "ground" and "groundTile" for the earth at the bottom; "groundY" to say
+        /// where that earth sits when there is no building underneath (Scaffold
+        /// Inspection stands at grade: the "deck" is its compacted pad and the open
+        /// ground lies 2 cm under it, so the two never share a plane and flicker).
+        /// </summary>
+        private static void Site(Transform root, JObject room, Vector3 size, string outDir)
+        {
+            var site = new GameObject("Site").transform;
+            site.SetParent(root, false);
+            float w = size.x, d = size.z;
+            var thick = (float?)room["slab"] ?? 0.25f;
+            var tile = (float?)room["floorTile"] ?? 2f;
+            var holes = new List<Rect>();
+            foreach (JArray h in room["holes"] as JArray ?? new JArray())
+            {
+                float hw = (float)h[2], hd = (float)h[3];
+                holes.Add(new Rect((float)h[0] - hw / 2f, (float)h[1] - hd / 2f, hw, hd));
+            }
+
+            // The deck is one mesh with its UVs in world meters, so the concrete runs on
+            // across the cuts round the holes instead of restarting at every piece.
+            var mesh = DeckMesh(w, d, thick, holes, tile);
+            var meshPath = $"{outDir}/deck.asset";
+            AssetDatabase.DeleteAsset(meshPath);
+            AssetDatabase.CreateAsset(mesh, meshPath);
+            var deck = new GameObject("Deck", typeof(MeshFilter), typeof(MeshRenderer));
+            deck.transform.SetParent(site, false);
+            deck.GetComponent<MeshFilter>().sharedMesh = mesh;
+            var r = deck.GetComponent<MeshRenderer>();
+            r.sharedMaterial = Tiled($"{outDir}/deck.mat", (string)room["floor"], Vector2.one);
+            r.receiveGI = ReceiveGI.Lightmaps;
+            r.scaleInLightmap = 1.2f;
+            GameObjectUtility.SetStaticEditorFlags(deck, StaticEditorFlags.ContributeGI | StaticEditorFlags.ReflectionProbeStatic | StaticEditorFlags.BatchingStatic);
+
+            // The building below: a slab every storey and the column grid between them.
+            // Seen mostly over the edge and through the holes, so plain boxes are enough;
+            // they are lit by probes, not the lightmap, to keep the bake small.
+            var levels = (int?)room["levelsBelow"] ?? 0;
+            var storey = (float?)room["storey"] ?? 3.6f;
+            var structure = (string)room["structure"] ?? (string)room["floor"];
+            var slabMat = Tiled($"{outDir}/structure-slab.mat", structure, new Vector2(w / 3f, d / 3f));
+            var columnMat = Tiled($"{outDir}/structure-column.mat", structure, new Vector2(0.4f, storey / 2.5f));
+            var columns = room["columns"] as JArray ?? new JArray();
+            for (var k = 1; k < levels; k++)
+            {
+                var y = -k * storey;
+                Block(site, $"Slab level -{k}", new Vector3(0, y - thick / 2f, 0), new Vector3(w, thick, d), slabMat);
+            }
+            for (var k = 0; k < levels; k++)
+            {
+                var top = -k * storey - thick;
+                var height = storey - thick;
+                foreach (JArray c in columns)
+                    Block(site, $"Column {k}", new Vector3((float)c[0], top - height / 2f, (float)c[1]), new Vector3(0.6f, height, 0.6f), columnMat);
+            }
+
+            var groundSize = (float?)room["groundSize"] ?? 240f;
+            var groundTile = (float?)room["groundTile"] ?? 4f;
+            var ground = Tiled($"{outDir}/ground.mat", (string)room["ground"] ?? "dry_ground_01", new Vector2(groundSize / groundTile, groundSize / groundTile));
+            var g = GameObject.CreatePrimitive(PrimitiveType.Quad);
+            g.name = "Ground";
+            Object.DestroyImmediate(g.GetComponent<Collider>());
+            g.transform.SetParent(site, false);
+            g.transform.SetPositionAndRotation(new Vector3(0, (float?)room["groundY"] ?? -levels * storey, 0), Quaternion.Euler(90, 0, 0));
+            g.transform.localScale = new Vector3(groundSize, groundSize, 1f);
+            var gr = g.GetComponent<MeshRenderer>();
+            gr.sharedMaterial = ground;
+            gr.receiveGI = ReceiveGI.LightProbes;
+            gr.shadowCastingMode = ShadowCastingMode.Off;
+            GameObjectUtility.SetStaticEditorFlags(g, StaticEditorFlags.BatchingStatic);
+        }
+
+        private static void Block(Transform parent, string name, Vector3 center, Vector3 size, Material mat)
+        {
+            var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            go.name = name;
+            Object.DestroyImmediate(go.GetComponent<Collider>());
+            go.transform.SetParent(parent, false);
+            go.transform.position = center;
+            go.transform.localScale = size;
+            var r = go.GetComponent<MeshRenderer>();
+            r.sharedMaterial = mat;
+            r.receiveGI = ReceiveGI.LightProbes;
+            GameObjectUtility.SetStaticEditorFlags(go, StaticEditorFlags.ContributeGI | StaticEditorFlags.BatchingStatic);
+        }
+
+        /// <summary>
+        /// The deck slab, centred on x and z, top at y 0: the rectangle is split into a
+        /// grid at every hole edge, and each grid cell that isn't a hole gets a top, a
+        /// bottom and a side face wherever its neighbour is a hole or the outside. That
+        /// gives real openings with real concrete edges, which is the whole point of the
+        /// Edge Work bay: the learner has to see that a hole goes all the way through.
+        /// </summary>
+        private static Mesh DeckMesh(float w, float d, float thick, List<Rect> holes, float tile)
+        {
+            var xs = new SortedSet<float> { -w / 2f, w / 2f };
+            var zs = new SortedSet<float> { -d / 2f, d / 2f };
+            foreach (var h in holes) { xs.Add(h.xMin); xs.Add(h.xMax); zs.Add(h.yMin); zs.Add(h.yMax); }
+            var xa = xs.ToArray();
+            var za = zs.ToArray();
+            int nx = xa.Length - 1, nz = za.Length - 1;
+            var solid = new bool[nx, nz];
+            for (var i = 0; i < nx; i++)
+            for (var j = 0; j < nz; j++)
+            {
+                var c = new Vector2((xa[i] + xa[i + 1]) / 2f, (za[j] + za[j + 1]) / 2f);
+                solid[i, j] = !holes.Any(h => h.Contains(c));
+            }
+            bool Solid(int i, int j) => i >= 0 && j >= 0 && i < nx && j < nz && solid[i, j];
+
+            var verts = new List<Vector3>();
+            var normals = new List<Vector3>();
+            var uvs = new List<Vector2>();
+            var tris = new List<int>();
+            // One flat quad: a b c d in order round its edge. Unity draws the side a
+            // clockwise triangle faces, which is the side cross(b - a, c - a) points to,
+            // so the order is flipped when that isn't the way the face should look.
+            void Quad(Vector3 a, Vector3 b, Vector3 c, Vector3 dd, Vector3 normal, Vector2 ua, Vector2 ub, Vector2 uc, Vector2 ud)
+            {
+                if (Vector3.Dot(Vector3.Cross(b - a, c - a), normal) < 0f)
+                {
+                    (b, dd) = (dd, b);
+                    (ub, ud) = (ud, ub);
+                }
+                var start = verts.Count;
+                verts.AddRange(new[] { a, b, c, dd });
+                uvs.AddRange(new[] { ua, ub, uc, ud });
+                for (var k = 0; k < 4; k++) normals.Add(normal);
+                tris.AddRange(new[] { start, start + 1, start + 2, start, start + 2, start + 3 });
+            }
+            Vector2 Uv(float u, float v) => new Vector2(u / tile, v / tile);
+
+            for (var i = 0; i < nx; i++)
+            for (var j = 0; j < nz; j++)
+            {
+                if (!solid[i, j]) continue;
+                float x0 = xa[i], x1 = xa[i + 1], z0 = za[j], z1 = za[j + 1], yb = -thick;
+                Quad(new Vector3(x0, 0, z0), new Vector3(x0, 0, z1), new Vector3(x1, 0, z1), new Vector3(x1, 0, z0), Vector3.up,
+                    Uv(x0, z0), Uv(x0, z1), Uv(x1, z1), Uv(x1, z0));
+                Quad(new Vector3(x0, yb, z0), new Vector3(x0, yb, z1), new Vector3(x1, yb, z1), new Vector3(x1, yb, z0), Vector3.down,
+                    Uv(x0, z0), Uv(x0, z1), Uv(x1, z1), Uv(x1, z0));
+                if (!Solid(i - 1, j))
+                    Quad(new Vector3(x0, 0, z0), new Vector3(x0, 0, z1), new Vector3(x0, yb, z1), new Vector3(x0, yb, z0), Vector3.left,
+                        Uv(z0, 0), Uv(z1, 0), Uv(z1, yb), Uv(z0, yb));
+                if (!Solid(i + 1, j))
+                    Quad(new Vector3(x1, 0, z0), new Vector3(x1, 0, z1), new Vector3(x1, yb, z1), new Vector3(x1, yb, z0), Vector3.right,
+                        Uv(z0, 0), Uv(z1, 0), Uv(z1, yb), Uv(z0, yb));
+                if (!Solid(i, j - 1))
+                    Quad(new Vector3(x0, 0, z0), new Vector3(x1, 0, z0), new Vector3(x1, yb, z0), new Vector3(x0, yb, z0), Vector3.back,
+                        Uv(x0, 0), Uv(x1, 0), Uv(x1, yb), Uv(x0, yb));
+                if (!Solid(i, j + 1))
+                    Quad(new Vector3(x0, 0, z1), new Vector3(x1, 0, z1), new Vector3(x1, yb, z1), new Vector3(x0, yb, z1), Vector3.forward,
+                        Uv(x0, 0), Uv(x1, 0), Uv(x1, yb), Uv(x0, yb));
+            }
+
+            var mesh = new Mesh { name = "Deck" };
+            mesh.SetVertices(verts);
+            mesh.SetNormals(normals);
+            mesh.SetUVs(0, uvs);
+            mesh.SetTriangles(tris, 0);
+            mesh.RecalculateBounds();
+            mesh.RecalculateTangents(); // the concrete has a normal map
+            Unwrapping.GenerateSecondaryUVSet(mesh); // lightmap UVs
+            return mesh;
+        }
+
+        /// <summary>
+        /// The sun for an open site: one directional light, baked like everything else
+        /// (Fable's rule for these rooms: no realtime shadows in WebGL). "euler" is
+        /// [down-angle, compass], late-morning Las Vegas by default.
+        /// </summary>
+        private static void Sun(Transform root, JObject sun)
+        {
+            var go = new GameObject("Sun");
+            go.transform.SetParent(root, false);
+            var e = sun["euler"] as JArray;
+            go.transform.rotation = Quaternion.Euler(e != null ? (float)e[0] : 50f, e != null ? (float)e[1] : 140f, 0f);
+            var light = go.AddComponent<Light>();
+            light.type = LightType.Directional;
+            light.lightmapBakeType = LightmapBakeType.Baked;
+            light.color = Rgb(sun["color"] ?? new JArray(1.0, 0.95, 0.86));
+            light.intensity = (float?)sun["intensity"] ?? 1.4f;
+            light.shadows = LightShadows.Soft;
+            light.shadowAngle = 0.6f; // the sun's real size: soft edges on baked shadows
+        }
+
         // ------------------------------------------------------------------ props
 
         /// <summary>
@@ -247,7 +507,8 @@ namespace SoteriaForge.EditorTools
             go.name = (string)p["id"];
             var scale = (float?)p["scale"] ?? 1f;
             go.transform.localScale = Vector3.one * scale;
-            go.transform.rotation = Quaternion.Euler(0f, (float?)p["rotY"] ?? 0f, 0f);
+            // tilt leans a prop back about its own x axis (a ladder against an edge).
+            go.transform.rotation = Quaternion.Euler(0f, (float?)p["rotY"] ?? 0f, 0f) * Quaternion.Euler((float?)p["tilt"] ?? 0f, 0f, 0f);
             go.transform.position = Vector3.zero;
             var bounds = Bounds(go);
             var pos = V3(p["pos"]);
@@ -276,6 +537,66 @@ namespace SoteriaForge.EditorTools
             return go;
         }
 
+        /// <summary>
+        /// Parent a built piece and remember it by id. Pieces with a "group" (the posts
+        /// and rails of one guardrail run, the frames of one scaffold bay) go under one
+        /// object with that id, so a hunt spot can name the whole run as one prop.
+        /// </summary>
+        private static void Place(GameObject go, JObject spec, Transform parent, Dictionary<string, GameObject> byId)
+        {
+            var group = (string)spec["group"];
+            if (group == null)
+            {
+                go.transform.SetParent(parent, true);
+                byId[(string)spec["id"]] = go;
+                return;
+            }
+            if (!byId.TryGetValue(group, out var holder))
+            {
+                holder = new GameObject(group);
+                holder.transform.SetParent(parent, false);
+                byId[group] = holder;
+            }
+            go.transform.SetParent(holder.transform, true);
+            var own = (string)spec["id"];
+            if (own != null) byId[own] = go;
+        }
+
+        /// <summary>
+        /// A round tube from "from" to "to" (meters), radius "r" (default 24 mm, about a
+        /// 1.9 in scaffold tube). Colours are shared per colour so a hundred rail pieces
+        /// still batch as one material.
+        /// </summary>
+        private static GameObject Pipe(JObject t, string outDir)
+        {
+            var from = V3(t["from"]);
+            var to = V3(t["to"]);
+            var r = (float?)t["r"] ?? 0.024f;
+            var go = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            go.name = (string)t["id"] ?? "tube";
+            Object.DestroyImmediate(go.GetComponent<Collider>());
+            var along = to - from;
+            // Unity's cylinder is 2 m tall along its y axis, 1 m across.
+            go.transform.position = (from + to) / 2f;
+            go.transform.rotation = Quaternion.FromToRotation(Vector3.up, along.normalized);
+            go.transform.localScale = new Vector3(r * 2f, along.magnitude / 2f, r * 2f);
+            var color = Rgb(t["color"] ?? new JArray(0.62, 0.64, 0.66));
+            var smooth = (float?)t["smooth"] ?? 0.45f;
+            var key = $"tube-{ColorUtility.ToHtmlStringRGB(color)}-{Mathf.RoundToInt(smooth * 100)}";
+            var path = $"{outDir}/{key}.mat";
+            var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (mat == null)
+            {
+                mat = Lit(path, color, smooth, null);
+                mat.SetFloat("_Metallic", (float?)t["metal"] ?? 0.6f);
+            }
+            var mr = go.GetComponent<MeshRenderer>();
+            mr.sharedMaterial = mat;
+            mr.receiveGI = ReceiveGI.LightProbes;
+            GameObjectUtility.SetStaticEditorFlags(go, StaticEditorFlags.ContributeGI | StaticEditorFlags.ReflectionProbeStatic | StaticEditorFlags.BatchingStatic);
+            return go;
+        }
+
         /// <summary>Plain boxes in the layout (spill pallet, drill stand, sheet stock). pos.y is the bottom.</summary>
         private static GameObject Box(JObject b, string outDir)
         {
@@ -285,10 +606,21 @@ namespace SoteriaForge.EditorTools
             var size = V3(b["size"]);
             var pos = V3(b["pos"]);
             pos.y += size.y / 2f;
-            go.transform.SetPositionAndRotation(pos, Quaternion.Euler(0f, 0f, (float?)b["rotZ"] ?? 0f));
+            go.transform.SetPositionAndRotation(pos, Quaternion.Euler(0f, (float?)b["rotY"] ?? 0f, (float?)b["rotZ"] ?? 0f));
             go.transform.localScale = size;
             var r = go.GetComponent<MeshRenderer>();
-            r.sharedMaterial = Lit($"{outDir}/box-{go.name}.mat", Rgb(b["color"]), (float?)b["smooth"] ?? 0.3f, null);
+            // A box can wear a Poly Haven surface ("surface": "plywood") instead of a flat
+            // colour: hole covers and toe boards read as real plywood that way. The tiling
+            // follows the box's biggest face so the grain isn't stretched.
+            var surface = (string)b["surface"];
+            if (surface != null)
+            {
+                var tile = (float?)b["tile"] ?? 1.2f;
+                var faces = new[] { size.x, size.y, size.z }.OrderByDescending(v => v).ToArray();
+                r.sharedMaterial = Tiled($"{outDir}/box-{go.name}.mat", surface, new Vector2(faces[0] / tile, faces[1] / tile));
+                if (b["color"] != null) r.sharedMaterial.SetColor("_BaseColor", Rgb(b["color"]));
+            }
+            else r.sharedMaterial = Lit($"{outDir}/box-{go.name}.mat", Rgb(b["color"]), (float?)b["smooth"] ?? 0.3f, null);
             r.receiveGI = ReceiveGI.LightProbes;
             GameObjectUtility.SetStaticEditorFlags(go, StaticEditorFlags.ContributeGI | StaticEditorFlags.ReflectionProbeStatic | StaticEditorFlags.BatchingStatic);
             return go;
@@ -350,6 +682,7 @@ namespace SoteriaForge.EditorTools
             place.Center = bounds.center;
             place.Radius = Mathf.Max(0.12f, Mathf.Max(bounds.extents.x, bounds.extents.z));
             place.Close = (float?)s["close"] ?? 0f;
+            place.Lift = (float?)s["lift"] ?? 0f;
             return place;
         }
 
@@ -386,14 +719,16 @@ namespace SoteriaForge.EditorTools
         }
 
         /// <summary>A probe grid for the props, and one baked reflection probe the size of the room.</summary>
-        private static void Probes(Transform root, Vector3 size)
+        private static void Probes(Transform root, Vector3 size, float step)
         {
             var probes = new GameObject("Light probes");
             probes.transform.SetParent(root, false);
             var group = probes.AddComponent<LightProbeGroup>();
             var points = new List<Vector3>();
-            for (var x = -size.x / 2 + 0.4f; x <= size.x / 2 - 0.39f; x += 0.9f)
-            for (var z = -size.z / 2 + 0.4f; z <= size.z / 2 - 0.39f; z += 0.9f)
+            // 0.9 m apart in a room; an open deck is bigger and its light changes slowly,
+            // so 2 m keeps the probe count (and the bake) sensible.
+            for (var x = -size.x / 2 + 0.4f; x <= size.x / 2 - 0.39f; x += step)
+            for (var z = -size.z / 2 + 0.4f; z <= size.z / 2 - 0.39f; z += step)
             foreach (var y in new[] { 0.25f, 1.1f, 2.0f, size.y - 0.3f })
                 points.Add(new Vector3(x, y, z));
             group.probePositions = points.ToArray();
@@ -420,13 +755,14 @@ namespace SoteriaForge.EditorTools
             var tex = AssetDatabase.LoadAssetAtPath<Texture>($"{PolyHaven}/HDRIs/{hdri}_1k.hdr");
             var sky = new Material(Shader.Find("Skybox/Panoramic"));
             if (tex != null) sky.SetTexture("_MainTex", tex);
-            sky.SetFloat("_Exposure", 0.6f);
+            // Outdoors the sky is the light source, so a site layout turns these up.
+            sky.SetFloat("_Exposure", (float?)room["skyExposure"] ?? 0.6f);
             sky = Save(sky, $"{outDir}/sky.mat");
             RenderSettings.skybox = sky;
             RenderSettings.ambientMode = AmbientMode.Skybox;
-            RenderSettings.ambientIntensity = 0.35f;
+            RenderSettings.ambientIntensity = (float?)room["ambient"] ?? 0.35f;
             RenderSettings.defaultReflectionMode = DefaultReflectionMode.Skybox;
-            RenderSettings.reflectionIntensity = 0.6f;
+            RenderSettings.reflectionIntensity = (float?)room["reflections"] ?? 0.6f;
 
             var settings = new LightingSettings
             {
@@ -480,14 +816,15 @@ namespace SoteriaForge.EditorTools
         /// The learner's camera. Not tagged MainCamera: the games scene keeps that one,
         /// and the router switches it off once the room is in.
         /// </summary>
-        private static ForgeCameraRig Camera(Transform root, ForgeStandPoint first)
+        private static ForgeCameraRig Camera(Transform root, ForgeStandPoint first, float far)
         {
             var go = new GameObject("Learner camera", typeof(UnityEngine.Camera), typeof(AudioListener));
             go.transform.SetParent(root, false);
             var cam = go.GetComponent<UnityEngine.Camera>();
             cam.fieldOfView = 55f;
             cam.nearClipPlane = 0.05f;
-            cam.farClipPlane = 40f;
+            cam.farClipPlane = far; // 40 m in a room; a site sees the ground six floors down
+
             cam.depth = 1f;
             var data = cam.GetUniversalAdditionalCameraData();
             data.renderPostProcessing = true;
@@ -613,6 +950,25 @@ namespace SoteriaForge.EditorTools
                 }
             }
             return AssetDatabase.LoadAssetAtPath<Texture2D>(outPath);
+        }
+
+        /// <summary>
+        /// Hand the room its picture choices: every PNG in the art folder's icons/
+        /// (drawn by Tools~/construction3d/build_signs.py). Some learners can't read
+        /// well, so a hunt's "what's wrong here?" list shows a picture with each reason.
+        /// The pictures ride on the room and not in Resources because they belong to
+        /// its art set, and a room with no icons folder simply gets none: its hunt
+        /// shows the words-only list it always did.
+        /// </summary>
+        private static void Icons(ForgeWorld world)
+        {
+            var dir = $"{ArtDir}/icons";
+            if (!Directory.Exists(dir)) return;
+            foreach (var file in Directory.GetFiles(dir, "*.png").OrderBy(f => f))
+            {
+                var tex = Art("icons/" + Path.GetFileNameWithoutExtension(file));
+                if (tex != null) world.Icons.Add(tex);
+            }
         }
 
         /// <summary>Art from Art/Hazcom3D, imported clamped and with real alpha (labels, tags, puddle).</summary>

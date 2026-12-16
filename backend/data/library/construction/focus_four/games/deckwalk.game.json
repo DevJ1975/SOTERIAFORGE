@@ -1,0 +1,66 @@
+{
+  "id": "focus_four.deckwalk",
+  "format": 3,
+  "passScore": 80,
+  "parTimeMs": 180000,
+  "minDurationMs": 30000,
+  "game": {
+    "template": "hazard_hunt",
+    "reasons": [
+      "no-edge-protection",
+      "rail-incomplete",
+      "hole-unprotected",
+      "falling-objects",
+      "ladder-setup",
+      "damaged-gear",
+      "bad-anchor",
+      "housekeeping"
+    ],
+    "tags": 8,
+    "spots": [
+      {
+        "id": "open-edge",
+        "reason": "no-edge-protection",
+        "critical": true
+      },
+      {
+        "id": "rail-east",
+        "reason": "rail-incomplete"
+      },
+      {
+        "id": "hole-loose",
+        "reason": "hole-unprotected",
+        "critical": true
+      },
+      {
+        "id": "tools-edge",
+        "reason": "falling-objects"
+      },
+      {
+        "id": "ladder",
+        "reason": "ladder-setup"
+      },
+      {
+        "id": "harness",
+        "reason": "damaged-gear"
+      },
+      {
+        "id": "conduit-anchor",
+        "reason": "bad-anchor",
+        "critical": true
+      },
+      {
+        "id": "rail-north"
+      },
+      {
+        "id": "hole-good"
+      },
+      {
+        "id": "anchor-good"
+      },
+      {
+        "id": "extinguisher"
+      }
+    ]
+  }
+}

@@ -1,0 +1,1379 @@
+{
+  "format": 1,
+  "pack": "construction",
+  "version": "0.2.0",
+  "category": "construction",
+  "assetPrefix": "construction-ff-",
+  "title": "Construction Safety: Focus Four",
+  "description": "Construction safety course taught by Coach Ray, built around the four hazards that kill the most construction workers: falls, struck-by, caught-in and electrocution. Lesson 1 covers falls: when fall protection is required under federal OSHA, Nevada and California rules, guardrails, nets, covers and personal fall arrest, inspecting gear, anchors and rescue, a 3D walk of an open deck, and a supervisor floor check. Covers the training topics in 29 CFR 1926.503(a)(2)(i)–(iii), (vi) and (viii) for guardrails, nets, covers and personal fall arrest. Warning lines, safety monitoring, controlled access zones, low-slope roofing and fall protection plans are not covered. Lesson 2 covers the training topics in 29 CFR 1926.454(a) for scaffold users. Your company completes the site-specific parts (your fall protection plan, anchors, rescue and the floor check) and remains responsible for compliance. This course does not issue an OSHA 10 or 30 card and does not satisfy Nevada's OSHA-10 card requirement for construction workers (NRS 618.983).",
+  "summary": "At 6 feet (7½ in California) you need a rail, a net or a tie-off. Check your gear every time, tie off only to a rated anchor, and say stop when someone's exposed.",
+  "tags": [
+    "construction",
+    "focus-four",
+    "29-cfr-1926-subpart-m",
+    "29-cfr-1926-subpart-l",
+    "FALLS",
+    "SCAF"
+  ],
+  "objectives": [
+    {
+      "id": "FALLS.1",
+      "text": "Given a site's state and task, state the height that triggers fall protection."
+    },
+    {
+      "id": "FALLS.2",
+      "text": "Judge whether a guardrail or hole cover is complete: rail height, midrail, toe board; cover strength, fastened, marked."
+    },
+    {
+      "id": "FALLS.3",
+      "text": "Choose a rated anchorage and reject improvised ones."
+    },
+    {
+      "id": "FALLS.4",
+      "text": "Inspect a harness and lanyard, and take damaged or fall-loaded gear out of service."
+    },
+    {
+      "id": "FALLS.5",
+      "text": "Set up an extension ladder: 3 ft above the landing, 1 to 4 angle, secured."
+    },
+    {
+      "id": "FALLS.6",
+      "text": "When a coworker is exposed, stop them, then report it."
+    },
+    {
+      "id": "SCAF.1",
+      "text": "Inspect a frame scaffold before a shift and find what must be fixed before anyone climbs."
+    },
+    {
+      "id": "SCAF.2",
+      "text": "Tell a scaffold that looks rough but is fine from one that is unsafe."
+    }
+  ],
+  "cover": "cover",
+  "voice": {
+    "provider": "elevenlabs",
+    "id": "1S5D8qkOhodSWhgvRavU",
+    "name": "Coach Ray (Nick - Warm, Smooth & Powerful)",
+    "model": "eleven_v4"
+  },
+  "review": {
+    "status": "draft",
+    "reviewer": "",
+    "credential": "",
+    "reviewedOn": "",
+    "notes": "Drafted by Claude for Jay's technical review. Lesson 1 (falls) and Lesson 2 (scaffolds); struck-by, caught-in and electrocution lessons follow."
+  },
+  "pictures": {
+    "cover": {
+      "file": "cover.jpg"
+    },
+    "harness_cut": {
+      "file": "harness_cut.jpg"
+    },
+    "scaffold_overview": {
+      "file": "scaffold_overview.jpg"
+    },
+    "scaffold_feet": {
+      "file": "scaffold_feet.jpg"
+    },
+    "scaffold_deck": {
+      "file": "scaffold_deck.jpg"
+    }
+  },
+  "videos": {},
+  "decks": {
+    "l1": [
+      {
+        "id": "l1_1",
+        "title": "Level six",
+        "layout": "title",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "l1_1-t",
+            "text": "Falls kill more construction workers than anything else."
+          },
+          {
+            "type": "callout",
+            "id": "l1_1-c",
+            "tone": "hazard",
+            "text": "2024: 389 construction deaths from falls, slips and trips, nearly all falls to a lower level. (BLS Census of Fatal Occupational Injuries)"
+          }
+        ],
+        "narration": {
+          "script": "Dani's first week on the job. The deck crew is heading up to level six, and the foreman hands her a clipboard. Walk the deck first. Falls are the number one killer in construction. In 2024, three hundred eighty-nine construction workers died from falls, slips and trips, more than from any other cause, and almost all of them fell to a lower level. This lesson is about not being one of them.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "l1_2",
+        "title": "When you need fall protection",
+        "layout": "content",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "bullets",
+            "id": "l1_2-b",
+            "items": [
+              "Federal OSHA and Nevada: 6 feet or more at an edge or hole [1926.501(b)(1)]",
+              "California: more than 7½ feet at most unprotected edges [8 CCR 1670(a)]",
+              "California 6 feet: residential framing [1716.2], residential roofing [1731], placing rebar in walls and columns [1711(i)]",
+              "Holes: covered at any height so nobody steps or trips in [1926.501(b)(4)]",
+              "Over dangerous equipment (machinery, tanks, live electrical): protect at any height [1926.501(b)(8)]"
+            ]
+          }
+        ],
+        "narration": {
+          "script": "When do you need fall protection? Under federal OSHA, and in Nevada, it's six feet. Stand at an edge or a hole six feet or more above the level below, and you need a guardrail, a net or a personal fall arrest system. In California, most edges trigger at seven and a half feet, but residential framing, residential roofing and placing rebar in walls and columns are six. And holes get covered at any height, so nobody steps or trips in. Working over machinery or other dangerous equipment? Protect it at any height.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "l1_3",
+        "title": "Three ways to stop a fall",
+        "layout": "content",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "bullets",
+            "id": "l1_3-b",
+            "items": [
+              "Guardrail: top rail 42 in (±3), midrail, toe board where things can fall [1926.502(b), (j)]",
+              "Safety net close under the work [1926.502(c)]",
+              "Personal fall arrest: harness, lanyard, anchor good for 5,000 lb [1926.502(d)]",
+              "Hole covers: twice the load, fastened down, marked HOLE or COVER [1926.502(i)]"
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "l1_3-c",
+            "tone": "tip",
+            "text": "Never tie off to a guardrail or a hoist [1926.502(d)(23); 8 CCR 1670(b)(17)]. California: top rail 42 to 45 in [8 CCR 1620]."
+          }
+        ],
+        "narration": {
+          "script": "There are three ways to stop a fall. A guardrail: a top rail about forty-two inches high, a midrail, and a toe board wherever something could get kicked off onto people below. A safety net, close under the work. Or a personal fall arrest system: a harness, a lanyard, and an anchor that can hold five thousand pounds. Hole covers count too, but only if they hold twice the load, are fastened down, and say HOLE or COVER. And never tie off to a guardrail, anywhere. In California, the top rail is forty-two to forty-five inches.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "l1_4",
+        "title": "Before you clip in",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "l1_4-p",
+            "assetRef": "picture:harness_cut",
+            "alt": "A worn yellow full-body harness laid flat. The left shoulder strap is cut more than halfway through, with frayed fibers."
+          },
+          {
+            "type": "bullets",
+            "id": "l1_4-b",
+            "items": [
+              "Inspect harness and lanyard before every use [1926.502(d)(21)]",
+              "Cut, frayed, burned or stretched: out of service",
+              "Stopped a fall: out of service until a competent person clears it [1926.502(d)(19)]",
+              "Rated anchor only. Not conduit, pipe, rebar or a guardrail",
+              "Know the rescue plan before you go out [1926.502(d)(20)]"
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Before you clip in, look at your gear. Every time. Run the webbing through your hands. Cut, frayed, burned or stretched means out of service. Gear that has already stopped a fall is out of service until a competent person clears it. Tie off only to a rated anchor. Not conduit, not a water pipe, not rebar, not a guardrail. And know the rescue plan before you go out, because a worker hanging in a harness needs help fast.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "l1_5",
+        "title": "Your walk",
+        "layout": "content",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "bullets",
+            "id": "l1_5-b",
+            "items": [
+              "Walk level six in 3D and tag what's wrong",
+              "Practice the harness, a hole cover and a ladder",
+              "Your supervisor watches you do it for real",
+              "See someone exposed? Say stop, get them back, then tell the foreman"
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "l1_5-c",
+            "tone": "rule",
+            "text": "Until your floor check is signed, you don't work at an edge."
+          }
+        ],
+        "narration": {
+          "script": "Your turn. First you'll walk level six with me and tag what's wrong. Then you'll practice the harness, a hole cover and a ladder. After that, your supervisor watches you do it for real, on your site. Until that floor check is signed, you don't work at an edge. One more thing. If you see somebody at an open edge with no rail and no tie-off, don't wait. Say stop, get them back, then tell the foreman. Let's go up.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      }
+    ],
+    "l2": [
+      {
+        "id": "l2_1",
+        "title": "Before anyone climbs",
+        "layout": "media_left",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "l2_1-p",
+            "assetRef": "picture:scaffold_overview",
+            "alt": "A blue three-bay frame scaffold against a concrete wall, two lifts high, with planks, guardrails and a yellow ladder at one end."
+          },
+          {
+            "type": "bullets",
+            "id": "l2_1-b",
+            "items": [
+              "Checked every shift by a competent person",
+              "Knows what's wrong, can shut it down",
+              "Your employer names who it is"
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Lesson two. Scaffolds. Before anyone climbs, a competent person checks the scaffold, every shift. That's someone who knows what wrong looks like and has the authority to shut it down. Your employer names who that is. In this walk, you play that person.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "l2_2",
+        "title": "From the ground up",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "l2_2-p",
+            "assetRef": "picture:scaffold_feet",
+            "alt": "Two scaffold legs side by side. Left, marked with a green check: a steel base plate on a wooden mudsill. Right, marked with a red tag: a leg resting on loose concrete blocks."
+          },
+          {
+            "type": "bullets",
+            "id": "l2_2-b",
+            "items": [
+              "Base plate on a mudsill. Never blocks or bricks",
+              "Braces locked, frames pinned",
+              "Bent or cracked parts come out",
+              "Taller than 4 times its width: tie it in"
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Start at the ground. Every leg needs a base plate, on a mudsill on firm footing. Never blocks, bricks or buckets. Braces locked on, frames pinned together. A bent leg or a cracked part comes out. And if the scaffold is more than four times as tall as it is wide, it gets tied in to the building.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "l2_3",
+        "title": "Deck and rails",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "l2_3-p",
+            "assetRef": "picture:scaffold_deck",
+            "alt": "Looking down on a scaffold deck of wood planks beside a wall, with guardrails, a stack of block and a bag of cement."
+          },
+          {
+            "type": "bullets",
+            "id": "l2_3-b",
+            "items": [
+              "Fully planked, no gaps",
+              "Planks 6 to 12 in past the support",
+              "Guardrails above 10 ft (California: 7½ ft)",
+              "Use the ladder, never the braces"
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Now the deck. Fully planked, no gaps you could put a foot through. Planks run six to twelve inches past their support, or they can tip. Guardrails go on above ten feet, and in California above seven and a half. Climb the ladder, never the cross braces.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "l2_4",
+        "title": "Your walk",
+        "layout": "content",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "bullets",
+            "id": "l2_4-b",
+            "items": [
+              "Tag what's wrong",
+              "Pick the picture that says why",
+              "Rough isn't always wrong"
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "l2_4-c",
+            "tone": "rule",
+            "text": "California: a scaffold over 36 ft needs a Cal/OSHA permit first."
+          }
+        ],
+        "narration": {
+          "script": "Your turn. Walk the scaffold and tag what's wrong. Pick the picture that says why. Some things look rough but are fine, so don't waste a tag. One more for California. A scaffold over thirty-six feet tall needs a Cal OSHA permit before it goes up.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      }
+    ]
+  },
+  "games": {},
+  "quiz": {
+    "title": "Falls check",
+    "passThreshold": 80,
+    "questions": [
+      {
+        "id": "q01",
+        "objective": "FALLS.1",
+        "type": "mcq",
+        "prompt": "You're working at the edge of a deck in Henderson, Nevada. At what height do you need fall protection?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "6 feet",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "4 feet"
+          },
+          {
+            "id": "c",
+            "text": "7½ feet"
+          },
+          {
+            "id": "d",
+            "text": "10 feet"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Nevada follows federal OSHA: 6 feet at an edge or hole [1926.501(b)(1)].",
+          "incorrect": "Nevada follows federal OSHA: 6 feet at an edge or hole [1926.501(b)(1)]."
+        }
+      },
+      {
+        "id": "q02",
+        "objective": "FALLS.1",
+        "type": "mcq",
+        "prompt": "Same deck, but the job is in Los Angeles. At what height does California require fall protection at most edges?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "4 feet"
+          },
+          {
+            "id": "b",
+            "text": "6 feet"
+          },
+          {
+            "id": "c",
+            "text": "7½ feet",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "10 feet"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "California's trigger at most unprotected edges is more than 7½ feet [8 CCR 1670(a)]. Residential framing [1716.2], residential roofing [1731] and placing rebar in walls and columns [1711(i)] are 6 feet.",
+          "incorrect": "California's trigger at most unprotected edges is more than 7½ feet [8 CCR 1670(a)]. Residential framing [1716.2], residential roofing [1731] and placing rebar in walls and columns [1711(i)] are 6 feet."
+        }
+      },
+      {
+        "id": "q03",
+        "objective": "FALLS.3",
+        "type": "mcq",
+        "prompt": "Your lanyard needs an anchor. Which one do you use?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "The electrical conduit on the column"
+          },
+          {
+            "id": "b",
+            "text": "The top rail of the guardrail"
+          },
+          {
+            "id": "c",
+            "text": "The tagged anchor strap on the column",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "A water pipe overhead"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Tie off only to an anchor that holds 5,000 lb per person or is designed by a qualified person [1926.502(d)(15)]. Conduit, pipe and guardrails aren't built for it.",
+          "incorrect": "Tie off only to an anchor that holds 5,000 lb per person or is designed by a qualified person [1926.502(d)(15)]. Conduit, pipe and guardrails aren't built for it."
+        },
+        "critical": true
+      },
+      {
+        "id": "q04",
+        "objective": "FALLS.4",
+        "type": "mcq",
+        "prompt": "You pick up a harness and the shoulder strap is cut halfway through. What do you do?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Wear it if the cut is on the back"
+          },
+          {
+            "id": "b",
+            "text": "Tape the cut and wear it"
+          },
+          {
+            "id": "c",
+            "text": "Tag it out of service and tell your supervisor",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Wear it if a backup lanyard is attached"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Damaged gear comes out of service. Tag it so nobody else grabs it, and report it [1926.502(d)(21)].",
+          "incorrect": "Damaged gear comes out of service. Tag it so nobody else grabs it, and report it [1926.502(d)(21)]."
+        },
+        "critical": true
+      },
+      {
+        "id": "q05",
+        "objective": "FALLS.2",
+        "type": "mcq",
+        "prompt": "Which hole cover is done right?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Plywood laid loose over the hole"
+          },
+          {
+            "id": "b",
+            "text": "A sheet of cardboard marked HOLE"
+          },
+          {
+            "id": "c",
+            "text": "Plywood exactly the size of the hole, unmarked"
+          },
+          {
+            "id": "d",
+            "text": "Plywood bigger than the hole, fastened down, marked HOLE",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "A cover holds twice the load on it, is secured so it can't move, and is marked HOLE or COVER [1926.502(i)].",
+          "incorrect": "A cover holds twice the load on it, is secured so it can't move, and is marked HOLE or COVER [1926.502(i)]."
+        }
+      },
+      {
+        "id": "q06",
+        "objective": "FALLS.2",
+        "type": "mcq",
+        "prompt": "On a federal OSHA job, how high is the top rail of a guardrail?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "About 30 inches"
+          },
+          {
+            "id": "b",
+            "text": "About 42 inches, plus or minus 3",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "About 54 inches"
+          },
+          {
+            "id": "d",
+            "text": "Any height, as long as there's a midrail"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "39 to 45 inches, 42 nominal [1926.502(b)(1)]. California: 42 to 45 [8 CCR 1620].",
+          "incorrect": "39 to 45 inches, 42 nominal [1926.502(b)(1)]. California: 42 to 45 [8 CCR 1620]."
+        }
+      },
+      {
+        "id": "q07",
+        "objective": "FALLS.2",
+        "type": "mcq",
+        "prompt": "What is a toe board for?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "To keep tools and material from falling on people below",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "To stop your feet slipping"
+          },
+          {
+            "id": "c",
+            "text": "To hold the posts up"
+          },
+          {
+            "id": "d",
+            "text": "To mark the edge"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Toe boards keep things from being kicked or pushed off onto people below [1926.502(j)].",
+          "incorrect": "Toe boards keep things from being kicked or pushed off onto people below [1926.502(j)]."
+        }
+      },
+      {
+        "id": "q08",
+        "objective": "FALLS.5",
+        "type": "mcq",
+        "prompt": "An extension ladder gets you up to a deck. How far past the deck should its side rails reach?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Flush with the deck"
+          },
+          {
+            "id": "b",
+            "text": "At least 1 foot"
+          },
+          {
+            "id": "c",
+            "text": "At least 3 feet",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "It doesn't matter"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "At least 3 feet above the landing so you can step on and off safely. If the ladder is too short, it's secured at the top and there's a grab rail [1926.1053(b)(1)].",
+          "incorrect": "At least 3 feet above the landing so you can step on and off safely. If the ladder is too short, it's secured at the top and there's a grab rail [1926.1053(b)(1)]."
+        }
+      },
+      {
+        "id": "q09",
+        "objective": "FALLS.4",
+        "type": "mcq",
+        "prompt": "Yesterday this harness caught a coworker's fall. It looks fine. Can you wear it today?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, if the shock pack hasn't opened"
+          },
+          {
+            "id": "b",
+            "text": "Yes, if the webbing looks fine"
+          },
+          {
+            "id": "c",
+            "text": "Only for short jobs"
+          },
+          {
+            "id": "d",
+            "text": "No, a competent person clears it first",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Gear that has taken a fall comes out of service until a competent person says it's fit [1926.502(d)(19)].",
+          "incorrect": "Gear that has taken a fall comes out of service until a competent person says it's fit [1926.502(d)(19)]."
+        }
+      },
+      {
+        "id": "q10",
+        "objective": "FALLS.6",
+        "type": "mcq",
+        "prompt": "A coworker is working at the open edge with no rail and no tie-off. What do you do?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Finish your own work first"
+          },
+          {
+            "id": "b",
+            "text": "Say stop, then tell the foreman",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Take a photo for the safety meeting"
+          },
+          {
+            "id": "d",
+            "text": "Hand them your lanyard"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "When someone can fall right now, say stop first. Then report it so the edge gets protected.",
+          "incorrect": "When someone can fall right now, say stop first. Then report it so the edge gets protected."
+        },
+        "critical": true
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Lesson 1 · Falls: Level Six",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "Level six",
+          "deck": "l1",
+          "minutes": 8,
+          "tags": [
+            "FALLS.1",
+            "FALLS.2",
+            "FALLS.3",
+            "FALLS.4",
+            "FALLS.5",
+            "FALLS.6",
+            "29 CFR 1926.503(a)"
+          ],
+          "xp": 20
+        },
+        {
+          "type": "unity",
+          "title": "Edge Work: Deck Walk (3D)",
+          "run": "focus_four.deckwalk",
+          "key": "forge-games/focus_four.deckwalk",
+          "scenario": "games/deckwalk.game.json",
+          "view": "games/deckwalk.view.json",
+          "minutes": 6,
+          "xp": 50,
+          "tags": ["FALLS.2", "FALLS.3", "FALLS.6"]
+        },
+        {
+          "type": "unity",
+          "title": "Your Call: First Week (3D role-play)",
+          "run": "focus_four.firstweek",
+          "key": "forge-games/focus_four.firstweek",
+          "scenario": "games/firstweek.game.json",
+          "view": "games/firstweek.view.json",
+          "minutes": 7,
+          "xp": 60,
+          "tags": ["FALLS.2", "FALLS.3", "FALLS.6"]
+        },
+        {
+          "type": "procedure",
+          "title": "Inspect and don a harness",
+          "procedure": {
+            "slug": "pfas-inspect-don",
+            "kind": "procedure",
+            "title": "Inspect and don a personal fall arrest system",
+            "minutes": 10,
+            "xp": 40,
+            "cite": [
+              "29 CFR 1926.501(b)(1)",
+              "29 CFR 1926.502(d)(15)",
+              "29 CFR 1926.502(d)(16)(iii)",
+              "29 CFR 1926.502(d)(20)",
+              "29 CFR 1926.502(d)(21)"
+            ],
+            "briefing": "You are about to work near an unprotected edge on an elevated deck, more than 6 feet above the level below. Your crew uses a full-body harness and a shock-absorbing lanyard. Get your system ready and connected before you go near the edge.",
+            "steps": [
+              {
+                "id": "inspect-harness",
+                "label": "Inspect the harness webbing, stitching, buckles and D-ring",
+                "why": "Fall arrest systems must be inspected before each use for wear, damage and other deterioration (29 CFR 1926.502(d)(21))."
+              },
+              {
+                "id": "inspect-lanyard",
+                "label": "Inspect the lanyard, its snaphooks and the energy-absorber pack",
+                "why": "The lanyard is part of the system and gets the same pre-use inspection. A torn absorber pack or a hook that won't close and lock means it can't be trusted (29 CFR 1926.502(d)(21))."
+              },
+              {
+                "id": "replace-lanyard",
+                "label": "Take the damaged lanyard out of service and get a serviceable one",
+                "onlyWhen": "damaged-lanyard",
+                "why": "Defective components must be removed from service (29 CFR 1926.502(d)(21)). Tag it so nobody else picks it up."
+              },
+              {
+                "id": "don-harness",
+                "label": "Step into the harness and fasten the leg straps",
+                "why": "The leg straps carry your weight in a fall. Fit them snug, following the manufacturer's instructions."
+              },
+              {
+                "id": "chest-strap",
+                "label": "Fasten the chest strap and check the back D-ring sits between your shoulder blades",
+                "why": "A correctly fitted harness keeps you upright and in the harness when the fall is arrested. Follow the manufacturer's fitting instructions."
+              },
+              {
+                "id": "ask-anchorage",
+                "label": "Stop and ask your supervisor for an approved anchorage",
+                "onlyWhen": "no-anchor",
+                "why": "Anchorages must hold at least 5,000 lb per worker attached, or be designed as part of a complete system under the supervision of a qualified person (29 CFR 1926.502(d)(15)). Don't improvise one."
+              },
+              {
+                "id": "pick-anchorage",
+                "label": "Choose an anchorage approved for personal fall arrest",
+                "why": "Anchorages must hold at least 5,000 lb per worker attached, or be designed as part of a complete system under the supervision of a qualified person (29 CFR 1926.502(d)(15))."
+              },
+              {
+                "id": "check-clearance",
+                "label": "Check the free fall stays within 6 feet and you can't hit the level below",
+                "why": "Personal fall arrest systems must be rigged so a worker can neither free fall more than 6 feet nor contact any lower level (29 CFR 1926.502(d)(16)(iii))."
+              },
+              {
+                "id": "confirm-rescue",
+                "label": "Confirm the rescue plan with your supervisor",
+                "why": "The employer must provide for prompt rescue after a fall, or make sure workers can rescue themselves (29 CFR 1926.502(d)(20)). Know the plan before you need it."
+              },
+              {
+                "id": "connect",
+                "label": "Connect the lanyard to the anchorage and check the snaphook is closed and locked",
+                "why": "A hook that is not fully closed and locked can roll out of the anchorage under load."
+              }
+            ],
+            "hazards": [
+              {
+                "id": "skip-inspection",
+                "label": "Skip the inspection: you wore the same harness yesterday",
+                "points": 20,
+                "feedback": "Inspect before each use. Damage happens between shifts, from tools, edges and storage (29 CFR 1926.502(d)(21))."
+              },
+              {
+                "id": "loose-chest-strap",
+                "label": "Leave the chest strap loose down at your belly so it's more comfortable",
+                "points": 20,
+                "feedback": "A loose or low chest strap lets you slip or turn in the harness when a fall is arrested. Fit it where the manufacturer says."
+              },
+              {
+                "id": "tie-to-rebar",
+                "label": "Clip off to a length of exposed rebar sticking up out of the deck",
+                "critical": true,
+                "feedback": "Rebar is not an approved anchorage and can bend or pull out. Use an anchorage rated for at least 5,000 lb per worker or one designed by a qualified person (29 CFR 1926.502(d)(15))."
+              },
+              {
+                "id": "chain-lanyards",
+                "label": "Hook a second lanyard onto the end of the first to reach farther along the edge",
+                "critical": true,
+                "feedback": "Extending a lanyard adds free fall and can put you on the level below. The system must keep free fall within 6 feet with no contact below (29 CFR 1926.502(d)(16)(iii)). Move the anchorage instead."
+              }
+            ],
+            "faults": [
+              {
+                "id": "damaged-lanyard",
+                "briefing": "Running the lanyard through your hands, you find a section of webbing that is frayed and cut near the snaphook.",
+                "weight": 1
+              },
+              {
+                "id": "no-anchor",
+                "briefing": "The anchor the plan shows for this edge has not been installed yet. The nearest things to clip to are rebar and the guardrail post.",
+                "weight": 1
+              },
+              {
+                "id": "sound",
+                "briefing": "Your harness and lanyard look serviceable, and the planned anchorage is in place.",
+                "weight": 2
+              }
+            ],
+            "keyPoints": [
+              {
+                "title": "6 feet",
+                "body": "On construction walking-working surfaces with an unprotected side or edge 6 feet or more above a lower level, workers need guardrails, safety nets or personal fall arrest (1926.501(b)(1))."
+              },
+              {
+                "title": "Inspect before each use",
+                "body": "Harness, lanyard and connectors, every time. Anything defective comes out of service (1926.502(d)(21))."
+              },
+              {
+                "title": "The anchorage is part of the system",
+                "body": "At least 5,000 lb per worker attached, or designed by a qualified person (1926.502(d)(15)). Free fall of no more than 6 feet and no contact with the level below (1926.502(d)(16)(iii))."
+              }
+            ]
+          }
+        },
+        {
+          "type": "procedure",
+          "title": "Cover a floor hole",
+          "procedure": {
+            "slug": "floor-hole-cover",
+            "kind": "procedure",
+            "title": "Guard an open floor hole",
+            "minutes": 8,
+            "xp": 40,
+            "cite": ["29 CFR 1926.501(b)(4)", "29 CFR 1926.502(i)"],
+            "briefing": "Walking the second-floor deck, you find an uncovered opening left by the plumbers. The level below is more than 6 feet down. Your supervisor tells you to cover it.",
+            "steps": [
+              {
+                "id": "keep-back",
+                "label": "Keep people back from the opening and tell your supervisor",
+                "why": "Until the hole is covered or guarded, anyone walking by can step into it."
+              },
+              {
+                "id": "tie-off",
+                "label": "Put on your fall arrest system and connect to an approved anchorage before working at the opening",
+                "why": "Workers on walking-working surfaces must be protected from falling through holes 6 feet or more above lower levels (29 CFR 1926.501(b)(4)(i)), and that includes you while you cover it."
+              },
+              {
+                "id": "reject-material",
+                "label": "Reject the cracked sheet and get cover material that is strong enough",
+                "onlyWhen": "weak-material",
+                "why": "A cover that breaks is a trap. Covers must support at least twice the weight that may be imposed on them (29 CFR 1926.502(i)(2))."
+              },
+              {
+                "id": "axle-rated-cover",
+                "label": "Get a cover rated for twice the axle load of the vehicles that cross",
+                "onlyWhen": "vehicle-lane",
+                "why": "Covers in roadways and vehicle aisles must support at least twice the maximum axle load of the largest vehicle expected to cross them (29 CFR 1926.502(i)(1))."
+              },
+              {
+                "id": "choose-cover",
+                "label": "Choose a cover that overlaps the opening on all sides",
+                "why": "Covers must support at least twice the weight of workers, equipment and materials that may be on them at one time (29 CFR 1926.502(i)(2)). Overlap onto solid floor on every side so it can't drop in."
+              },
+              {
+                "id": "secure-cover",
+                "label": "Fasten the cover down so it can't be kicked, blown or knocked aside",
+                "why": "Covers must be secured when installed to prevent accidental displacement by wind, equipment or workers (29 CFR 1926.502(i)(3))."
+              },
+              {
+                "id": "mark-cover",
+                "label": "Mark the cover \"HOLE\" or \"COVER\", or use the site color code",
+                "why": "Covers must be color coded or marked with the word \"HOLE\" or \"COVER\" so nobody lifts it for scrap (29 CFR 1926.502(i)(4))."
+              },
+              {
+                "id": "check-cover",
+                "label": "Check the cover sits flat and doesn't create a trip",
+                "why": "Covers also protect against tripping into or stepping into the hole (29 CFR 1926.501(b)(4)(ii))."
+              }
+            ],
+            "hazards": [
+              {
+                "id": "measure-untied",
+                "label": "Kneel at the open edge without fall arrest to measure the hole",
+                "critical": true,
+                "feedback": "The hole is a fall of more than 6 feet. Protect yourself before you work at it (29 CFR 1926.501(b)(4)(i))."
+              },
+              {
+                "id": "tape-only",
+                "label": "String caution tape around the opening and move on",
+                "feedback": "Tape stops nobody from falling, and you've walked away from an open hole more than 6 feet deep. Cover it or guard it with guardrails, and keep people back until it's done (29 CFR 1926.501(b)(4)(i)).",
+                "critical": true
+              },
+              {
+                "id": "loose-cover",
+                "label": "Drop a sheet of plywood over it without fastening it",
+                "points": 20,
+                "feedback": "Unsecured covers get kicked, blown or lifted aside. Fasten it down (29 CFR 1926.502(i)(3))."
+              },
+              {
+                "id": "unmarked",
+                "label": "Leave the cover unmarked so nobody fusses with it",
+                "points": 20,
+                "feedback": "An unmarked sheet of plywood looks like scrap and gets moved. Mark it \"HOLE\" or \"COVER\" (29 CFR 1926.502(i)(4))."
+              }
+            ],
+            "faults": [
+              {
+                "id": "weak-material",
+                "briefing": "The only plywood lying near the opening is thin and has a crack running across it.",
+                "weight": 1
+              },
+              {
+                "id": "vehicle-lane",
+                "briefing": "The opening is in the lane the material carts and the small loader use to cross the deck.",
+                "weight": 1
+              },
+              {
+                "id": "sound",
+                "briefing": "There is a stack of full-thickness plywood and fasteners near the opening.",
+                "weight": 2
+              }
+            ],
+            "keyPoints": [
+              {
+                "title": "Strong enough",
+                "body": "At least twice the weight of workers, equipment and materials on it; in vehicle lanes, twice the largest axle load (1926.502(i)(1)-(2))."
+              },
+              {
+                "title": "Secured and marked",
+                "body": "Fastened against displacement, and marked \"HOLE\" or \"COVER\" or color coded (1926.502(i)(3)-(4))."
+              },
+              {
+                "title": "Protect yourself first",
+                "body": "While the hole is open, the person covering it is exposed too (1926.501(b)(4))."
+              }
+            ]
+          }
+        },
+        {
+          "type": "procedure",
+          "title": "Set up an extension ladder",
+          "procedure": {
+            "slug": "extension-ladder-setup",
+            "kind": "procedure",
+            "title": "Set up and climb an extension ladder",
+            "minutes": 10,
+            "xp": 40,
+            "cite": ["29 CFR 1926.1053(b)(1)", "29 CFR 1926.1053(b)(5)(i)", "29 CFR 1926.1053(b)"],
+            "briefing": "You need to get onto a low roof deck to set up material. You have an extension ladder from the gang box. Set it up and climb it.",
+            "steps": [
+              {
+                "id": "inspect-ladder",
+                "label": "Inspect the rails, rungs, feet, rung locks and rope",
+                "why": "Ladders with defects such as broken or bent rails or rungs must not be used. Look before every use (29 CFR 1926.1053(b))."
+              },
+              {
+                "id": "tag-ladder",
+                "label": "Tag the ladder \"Do Not Use\" and get a different ladder",
+                "onlyWhen": "cracked-rail",
+                "why": "Defective ladders are to be marked or tagged \"Do Not Use\" and withdrawn from service until repaired (29 CFR 1926.1053(b))."
+              },
+              {
+                "id": "look-up",
+                "label": "Look up along the raise path for overhead power lines",
+                "why": "A ladder raised into a power line can kill the person holding it. Where a ladder could contact energized equipment it must have nonconductive side rails, and it still must not touch the line (29 CFR 1926.1053(b))."
+              },
+              {
+                "id": "set-base",
+                "label": "Set the feet on a stable, level surface and clear the area at the top and bottom",
+                "why": "Ladders are to be used only on stable and level surfaces unless secured, and the areas around the top and bottom kept clear (29 CFR 1926.1053(b))."
+              },
+              {
+                "id": "secure-base",
+                "label": "Secure the base or fit slip-resistant feet before anyone climbs",
+                "onlyWhen": "slippery-base",
+                "why": "Ladders must not be used on slippery surfaces unless secured or provided with slip-resistant feet (29 CFR 1926.1053(b))."
+              },
+              {
+                "id": "raise-extend",
+                "label": "Raise the fly section so the rails extend at least 3 feet above the landing",
+                "why": "Side rails must extend at least 3 feet above the upper landing surface so you have something to hold as you step on and off (29 CFR 1926.1053(b)(1))."
+              },
+              {
+                "id": "check-locks",
+                "label": "Check both rung locks are seated on a rung",
+                "why": "An unlocked fly section can slide down under your weight."
+              },
+              {
+                "id": "set-angle",
+                "label": "Set the angle: the foot one quarter of the working length out from the top support",
+                "why": "Non-self-supporting ladders are set so the horizontal distance from the top support to the foot is about one quarter of the working length, a 1:4 angle (29 CFR 1926.1053(b)(5)(i))."
+              },
+              {
+                "id": "climb",
+                "label": "Climb facing the ladder with at least one hand on it, tools on your belt or hoisted",
+                "why": "Face the ladder, keep at least one hand on it, and don't carry anything that could make you lose your balance (29 CFR 1926.1053(b))."
+              },
+              {
+                "id": "secure-top",
+                "label": "At the top, tie the ladder off to a solid support before you step off",
+                "why": "Tying off the top stops the ladder sliding sideways or kicking out as you step on and off. Where the rails can't extend 3 feet above the landing it is required, with a grab device (29 CFR 1926.1053(b)(1))."
+              }
+            ],
+            "hazards": [
+              {
+                "id": "aluminum-near-line",
+                "label": "Raise the aluminum ladder next to the service drop: it's probably far enough away",
+                "critical": true,
+                "feedback": "Contact with an overhead line through a metal ladder is often fatal. Keep the ladder clear of the line. Where a ladder could contact energized equipment it must have nonconductive side rails, and those still don't make contact safe (29 CFR 1926.1053(b))."
+              },
+              {
+                "id": "pallet-base",
+                "label": "Set the feet on a stacked pallet to gain a little height",
+                "points": 20,
+                "feedback": "A ladder must stand on a stable, level surface. Don't build up the base; get a longer ladder (29 CFR 1926.1053(b))."
+              },
+              {
+                "id": "short-extension",
+                "label": "Leave the top rung level with the roof edge so it's easier to step over",
+                "points": 20,
+                "feedback": "Rails must extend at least 3 feet above the landing so you have a handhold getting on and off (29 CFR 1926.1053(b)(1))."
+              },
+              {
+                "id": "carry-load",
+                "label": "Carry the bundle of conduit up in one arm",
+                "points": 20,
+                "feedback": "Keep at least one hand on the ladder and don't carry loads that can throw off your balance. Hoist the material instead (29 CFR 1926.1053(b))."
+              },
+              {
+                "id": "near-vertical",
+                "label": "Stand the ladder almost straight up so it takes less room on the walkway",
+                "points": 20,
+                "feedback": "Too steep and the ladder can tip back when you climb. Set the foot one quarter of the working length out (29 CFR 1926.1053(b)(5)(i))."
+              }
+            ],
+            "faults": [
+              {
+                "id": "cracked-rail",
+                "briefing": "As you lay the ladder out you see a crack running through one side rail near the base.",
+                "weight": 1
+              },
+              {
+                "id": "slippery-base",
+                "briefing": "Overnight rain has left the concrete at the base wet and slick with form oil.",
+                "weight": 1
+              },
+              {
+                "id": "sound",
+                "briefing": "The ladder looks in good condition and the ground at the base is dry and level.",
+                "weight": 2
+              }
+            ],
+            "keyPoints": [
+              {
+                "title": "3 feet above the landing",
+                "body": "Rails extend at least 3 feet above the upper landing. Where that isn't possible, the ladder is secured at the top and a grab device is provided (1926.1053(b)(1))."
+              },
+              {
+                "title": "1:4",
+                "body": "Foot out one quarter of the working length from the top support (1926.1053(b)(5)(i))."
+              },
+              {
+                "title": "Defective? Tag it",
+                "body": "Mark it \"Do Not Use\" and take it out of service (1926.1053(b))."
+              }
+            ]
+          }
+        },
+        {
+          "type": "quiz",
+          "title": "Falls check",
+          "minutes": 6,
+          "tags": ["FALLS"],
+          "xp": 50
+        },
+        {
+          "type": "signoff",
+          "title": "Supervisor floor check: fall protection",
+          "minutes": 15,
+          "tags": ["FALLS", "29 CFR 1926.503(a)(2)", "29 CFR 1926.503(b)"],
+          "xp": 50,
+          "keyPoints": [
+            {
+              "title": "Checked by a competent person",
+              "body": "The person signing this floor check is a competent person for fall protection on this site [1926.503(a)(2)]."
+            },
+            {
+              "title": "Points out the fall hazards in this work area",
+              "body": "Edges, holes, openings, ladders and anything to fall onto. In their own words. [1926.503(a)(2)(i)]"
+            },
+            {
+              "title": "Inspects and puts on a harness and lanyard",
+              "body": "Checks webbing, stitching, hardware and the shock pack, then fits it: chest strap mid-chest, leg straps snug, D-ring between the shoulder blades. Says what takes it out of service. [1926.503(a)(2)(ii)-(iii)]"
+            },
+            {
+              "title": "Picks the right anchor and says why",
+              "body": "Uses the site's rated anchor and names what never to tie to: conduit, pipe, rebar, guardrails. [1926.503(a)(2)(iii)]"
+            },
+            {
+              "title": "Explains the guardrail, net or covers used here",
+              "body": "How they're checked each shift and what to do when one is down or a cover is loose. [1926.503(a)(2)(ii)]"
+            },
+            {
+              "title": "Explains the rescue plan",
+              "body": "Who to call and what happens if someone is hanging in a harness. [1926.502(d)(20)]"
+            },
+            {
+              "title": "Keeps tools and material back from edges",
+              "body": "Shows where material goes and how tools are kept from falling. Your company keeps the written training record: name, date and the trainer's signature. [1926.503(a)(2)(vi), 1926.503(b)]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Lesson 2 · Scaffolds",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "Before anyone climbs",
+          "deck": "l2",
+          "minutes": 5,
+          "tags": ["SCAF.1", "29 CFR 1926.454(a)"],
+          "xp": 20
+        },
+        {
+          "type": "unity",
+          "title": "Scaffold Inspection (3D)",
+          "run": "focus_four.scaffold",
+          "key": "forge-games/focus_four.scaffold",
+          "scenario": "games/scaffold.game.json",
+          "view": "games/scaffold.view.json",
+          "minutes": 7,
+          "xp": 60,
+          "tags": ["SCAF.1", "SCAF.2", "29 CFR 1926.451"]
+        },
+        {
+          "type": "procedure",
+          "title": "Pre-shift scaffold check",
+          "procedure": {
+            "slug": "scaffold-preshift-check",
+            "kind": "procedure",
+            "title": "Check a frame scaffold before you use it",
+            "minutes": 10,
+            "xp": 40,
+            "cite": [
+              "29 CFR 1926.451(f)(3)",
+              "29 CFR 1926.451(b)(1)",
+              "29 CFR 1926.451(c)(2)",
+              "29 CFR 1926.451(e)(1)",
+              "29 CFR 1926.451(g)(1)",
+              "29 CFR 1926.454(a)"
+            ],
+            "briefing": "Your crew is working from a three-frame-high supported scaffold along the east wall today. Before you climb on, make sure it is ready to use. The site's competent person for scaffolds does the pre-shift inspection; your checks don't replace theirs.",
+            "steps": [
+              {
+                "id": "confirm-inspection",
+                "label": "Confirm the competent person has inspected the scaffold this shift",
+                "why": "Scaffolds must be inspected for visible defects by a competent person before each work shift (29 CFR 1926.451(f)(3))."
+              },
+              {
+                "id": "wait-reinspection",
+                "label": "Stay off until the competent person re-inspects it after the storm",
+                "onlyWhen": "after-storm",
+                "why": "Scaffolds are also inspected by a competent person after any occurrence that could affect their structural integrity (29 CFR 1926.451(f)(3))."
+              },
+              {
+                "id": "check-footing",
+                "label": "Check the base plates and mud sills sit on firm footing",
+                "why": "Supported scaffold legs bear on base plates and mud sills or other adequate firm foundation. Unstable objects like barrels, boxes, loose brick or concrete blocks are not used as supports (29 CFR 1926.451(c)(2))."
+              },
+              {
+                "id": "check-bracing",
+                "label": "Check the cross braces and pins are in place",
+                "why": "Missing bracing weakens the whole frame. Any damaged or weakened part must be repaired, replaced or the scaffold removed from service (29 CFR 1926.451(f)(4))."
+              },
+              {
+                "id": "report-brace",
+                "label": "Stay off and report the missing brace to the competent person",
+                "onlyWhen": "missing-brace",
+                "why": "A scaffold with a damaged or missing component is repaired or replaced, or removed from service, before it is used (29 CFR 1926.451(f)(4)). Scaffolds are altered only under a competent person's supervision (29 CFR 1926.451(f)(7)), so don't fit the brace yourself."
+              },
+              {
+                "id": "check-planking",
+                "label": "Check the working platform is fully planked with no cracked or loose planks",
+                "why": "Platforms are to be fully planked or decked, and damaged planks are a fall-through hazard (29 CFR 1926.451(b)(1))."
+              },
+              {
+                "id": "check-guardrails",
+                "label": "Check guardrails are on all open sides and ends of the platform",
+                "why": "Workers on a scaffold more than 10 feet above a lower level must be protected from falling (29 CFR 1926.451(g)(1))."
+              },
+              {
+                "id": "use-access",
+                "label": "Climb on using the scaffold's ladder or stair access",
+                "why": "Use the access provided. Cross braces are not a means of access (29 CFR 1926.451(e)(1))."
+              }
+            ],
+            "hazards": [
+              {
+                "id": "skip-check",
+                "label": "Climb straight up: the scaffold was fine yesterday",
+                "points": 20,
+                "feedback": "Scaffolds change between shifts: braces get pulled, planks moved. It's inspected by a competent person before each shift (29 CFR 1926.451(f)(3))."
+              },
+              {
+                "id": "climb-braces",
+                "label": "Climb the cross braces: the ladder is at the other end",
+                "points": 20,
+                "feedback": "Cross braces are not a means of access. Walk to the ladder or stair (29 CFR 1926.451(e)(1))."
+              },
+              {
+                "id": "block-footing",
+                "label": "Shim a low corner with a couple of concrete blocks",
+                "points": 30,
+                "feedback": "Concrete blocks and loose brick can crack and drop the scaffold. Tell the competent person; it needs a proper base plate and sill (29 CFR 1926.451(c)(2))."
+              },
+              {
+                "id": "pull-top-rail",
+                "label": "Take the top rail off to pass material up, and leave it off",
+                "critical": true,
+                "feedback": "An open side on a platform more than 10 feet up is a fall that kills. Guardrails go back before anyone works there (29 CFR 1926.451(g)(1))."
+              }
+            ],
+            "faults": [
+              {
+                "id": "missing-brace",
+                "briefing": "At the second lift you notice one cross brace is missing; there is an empty pin where it should be.",
+                "weight": 1
+              },
+              {
+                "id": "after-storm",
+                "briefing": "High winds and heavy rain hit the site overnight. One mud sill looks like it has shifted.",
+                "weight": 1
+              },
+              {
+                "id": "sound",
+                "briefing": "The scaffold looks the same as yesterday and the inspection is logged for this shift.",
+                "weight": 2
+              }
+            ],
+            "keyPoints": [
+              {
+                "title": "Competent person, every shift",
+                "body": "Before each shift and after anything that could affect its integrity (1926.451(f)(3)). Your check adds to theirs; it doesn't replace it."
+              },
+              {
+                "title": "Firm footing, full planking, guardrails",
+                "body": "Base plates and mud sills (1926.451(c)(2)), fully planked platforms (1926.451(b)(1)), fall protection above 10 feet (1926.451(g)(1))."
+              },
+              {
+                "title": "Trained to use it",
+                "body": "Workers on scaffolds are trained by a person qualified in the hazards (1926.454(a))."
+              }
+            ]
+          }
+        },
+        {
+          "type": "procedure",
+          "title": "Working on a scaffold platform",
+          "procedure": {
+            "slug": "scaffold-platform-work",
+            "kind": "procedure",
+            "title": "Work from a scaffold platform",
+            "minutes": 8,
+            "xp": 40,
+            "cite": [
+              "29 CFR 1926.451(f)(1)",
+              "29 CFR 1926.451(f)(12)",
+              "29 CFR 1926.451(f)(13)",
+              "29 CFR 1926.451(g)(1)",
+              "29 CFR 1926.451(h)"
+            ],
+            "briefing": "The scaffold has been inspected for this shift and you're on the top platform setting window frames. People are working at ground level below you.",
+            "steps": [
+              {
+                "id": "hoist-materials",
+                "label": "Raise materials with a hand line or hoist, not by climbing with them",
+                "why": "Climbing with a load means climbing with one hand or none."
+              },
+              {
+                "id": "stage-materials",
+                "label": "Stage materials within the scaffold's rated load, leaving a clear path",
+                "why": "Scaffolds must not be loaded beyond their maximum intended load or rated capacity (29 CFR 1926.451(f)(1))."
+              },
+              {
+                "id": "ask-load",
+                "label": "Stop and ask the competent person whether the platform can carry the extra pallet",
+                "onlyWhen": "pallet-landed",
+                "why": "A full pallet can exceed what the platform is rated for. Don't load it beyond its maximum intended load (29 CFR 1926.451(f)(1))."
+              },
+              {
+                "id": "replace-rail",
+                "label": "Put back any guardrail removed to land material before working there",
+                "why": "The platform needs fall protection on open sides above 10 feet (29 CFR 1926.451(g)(1))."
+              },
+              {
+                "id": "keep-toeboards",
+                "label": "Keep toeboards or screens in place where people are below",
+                "why": "Workers below need protection from falling tools and material (29 CFR 1926.451(h))."
+              },
+              {
+                "id": "clear-debris",
+                "label": "Keep off-cuts and debris off the platform",
+                "why": "Debris on the platform is a trip and a falling-object hazard (29 CFR 1926.451(f)(13))."
+              },
+              {
+                "id": "come-down",
+                "label": "Come down when the wind picks up and wait for the competent person's decision",
+                "onlyWhen": "high-wind",
+                "why": "Work on scaffolds in storms or high winds is not allowed unless a competent person decides it is safe and the workers are protected by personal fall arrest or wind screens (29 CFR 1926.451(f)(12))."
+              },
+              {
+                "id": "report-change",
+                "label": "Report any damage or change to the scaffold to the competent person",
+                "why": "Damaged parts are repaired, replaced or the scaffold removed from service (29 CFR 1926.451(f)(4)); changes are made only under a competent person (29 CFR 1926.451(f)(7))."
+              }
+            ],
+            "hazards": [
+              {
+                "id": "stepladder-on-platform",
+                "label": "Stand a stepladder on the platform to reach the top of the frame",
+                "points": 30,
+                "feedback": "Don't stand a ladder, box or bucket on the platform to gain height: one slip puts you over the rail. Ask for the scaffold to be raised (29 CFR 1926.451(f))."
+              },
+              {
+                "id": "rail-off",
+                "label": "Leave the guardrail off after landing the frames, since you'll need it off again later",
+                "critical": true,
+                "feedback": "An open side on a platform more than 10 feet up is a fatal fall. Put the rail back before working (29 CFR 1926.451(g)(1))."
+              },
+              {
+                "id": "toss-debris",
+                "label": "Drop off-cuts over the side to keep the platform clear",
+                "points": 20,
+                "feedback": "Material dropped from height injures people below. Use a chute or lower it (29 CFR 1926.451(h))."
+              },
+              {
+                "id": "lean-over-rail",
+                "label": "Lean out over the top rail to reach the far side of the frame",
+                "points": 20,
+                "feedback": "Guardrails protect you only if you stay inside them. Have the scaffold moved or extended."
+              }
+            ],
+            "faults": [
+              {
+                "id": "high-wind",
+                "briefing": "By mid-morning gusts are rattling the frames and the window glass is catching the wind.",
+                "weight": 1
+              },
+              {
+                "id": "pallet-landed",
+                "briefing": "The forklift operator has landed a full pallet of block on your platform alongside the frames.",
+                "weight": 1
+              },
+              {
+                "id": "sound",
+                "briefing": "The weather is calm and only your frames are on the platform.",
+                "weight": 2
+              }
+            ],
+            "keyPoints": [
+              {
+                "title": "Within the rated load",
+                "body": "Never beyond the scaffold's maximum intended load (1926.451(f)(1))."
+              },
+              {
+                "title": "Guardrails and toeboards stay",
+                "body": "Fall protection above 10 feet (1926.451(g)(1)); falling-object protection for people below (1926.451(h))."
+              },
+              {
+                "title": "Weather and changes",
+                "body": "High winds: off the scaffold unless the competent person decides otherwise (1926.451(f)(12)). Report damage; don't fix it yourself (1926.451(f)(4), (f)(7))."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

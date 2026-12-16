@@ -39,6 +39,30 @@ together and has no rulebook of its own.
 | Shift Call      | `shift_call`      | `start:<beat>`, `stop:<beat>`, `answer:<beat>:<choice>:<hats>` | 1 point per right call. The learner bets 1 to 3 hard hats: won if right, lost if wrong. A STOP inside the beat's `stopWindow` earns one more hat. Hats are arcade points only.     |
 | Procedure Bench | `procedure_bench` | `do:<step or trap>`, `flag:<step>`                             | 1 point per step done after the steps it depends on. A step done too early costs 1 and can be redone. A critical step missed or done out of order caps the score at `criticalCap`. |
 
+### Shift Call in story order: role-play episodes
+
+A Shift Call can set `"ordered": true`. That is how the "Your Call" role-play episodes
+work (Construction Focus Four, First Week). Three things change:
+
+- **Story order, not the seed's shuffle.** The beats play in the file's order. A beat that
+  waits on a later one in the file moves to just after it. `plan` returns that order for
+  every seed.
+- **Branches.** A beat can say `"after": {"beat": "edge", "choice": "go-up"}`. It plays
+  only if the learner made that choice on that beat. With no `choice`, it plays once that
+  beat is answered, whatever the answer. A beat whose gate isn't met is **skipped**: it
+  isn't shown, it isn't in `items` and it doesn't count toward the score. The skipped ids
+  are listed in `game.skipped` (left out when empty).
+- **One at a time.** `start` is rejected for a beat that isn't open yet (its gate beat
+  isn't answered), for a beat off the learner's path, and for any beat while an earlier
+  beat on the path is still waiting for an answer.
+
+Everything else is the same as a flat Shift Call. Accuracy over the beats on the path
+decides the pass. A wrong critical call fails the run, even if the story carries on to
+show what happens next. The time bonus stays capped at 15 and only comes with a pass.
+`after` without `ordered`, a gate naming an unknown beat or a choice that beat doesn't
+offer, and gates that loop back on themselves are all rejected when the game is checked.
+A game without `ordered` plays and replays exactly as before.
+
 ### Procedure Bench traps, conditions and inherited jobs
 
 **Traps** are the unsafe moves offered beside the real steps, like "press stop and reach
@@ -183,6 +207,28 @@ PascalCase), switches the games camera off and adds the 3D screen for the templa
   hats and makes the call; a right call plays `<beat>-done` (the drain gets its cover).
   Each beat has a `name` for the debrief, `scene`, `question` and `lesson` text.
   `config.voice` names Ray's clips as above.
+- **Role-play episode** (`RolePlayView`, Construction Focus Four "Your Call: First
+  Week" on the `edge-work` deck): a Shift Call with `"ordered": true` and a view with
+  `config.mode: "roleplay"`. Built for learners who don't read well, so nothing has to
+  be read. Each beat is spoken: the `speaker` (a `config.cast` member: `name`, `role`,
+  `art` cut-out) says the `line` (`voice` clip), the camera goes to the layout beat
+  `set`, and the choices come up as **photo cards** (`picture`, a 1 to 4 word `label`).
+  The learner drags a card onto YOUR CALL (or taps it, then the tick). No hats: each
+  answer logs a wager of 1. Then the speaker nods or shakes their head, the learner's
+  own character can answer (`say`: `{who, voice, text}`), and Ray says a short "good
+  call" or "not that one" (`config.voice.right` / `wrong`) and the beat's rule
+  (`rule`: `{voice, text}`). The chosen card stays up with a big tick or cross and the
+  choice's own `feedback` with its rule number. Beats off the learner's path are passed
+  over (`ForgeGame.BeatLive`), as the rules skip them. Captions show every spoken line
+  (C turns them off; `config.voiceText` holds the captions for Ray's fixed lines);
+  the speaker button or R replays the line; 1-9 pick a card, Enter confirms.
+  `config.voice` may also name `intro`, `pass`, `critical` and `not-yet`. Voice paths may
+  name a folder under `Resources/ForgeAudio` (`RolePlay/fw-edge-foreman`).
+  Construction layouts can add `shots` (camera stands with no button), `hidden`
+  objects, `beats` that show and hide objects, move to a shot and play a `sfx` or
+  `voice`, and `pictures` (photo cards and cut-outs from the art folder, which the view
+  finds with `ForgeWorld.PictureNamed`). The cut-outs and cards are made from source
+  images by `Tools~/construction3d/cut_roleplay.py`.
 
 Coach Ray's lines for the rooms are in `Resources/ForgeAudio/Ray` (`ForgeGameAudio.Voice`).
 The rooms are built from layout files in `Assets/ForgeGames/Hazcom3D/*.layout.json` by

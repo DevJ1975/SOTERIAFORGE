@@ -29,6 +29,21 @@ written after the fact from the git history.
 
 ### Added
 
+- Construction Safety: Focus Four (draft 0.1.0), Lesson 1 Falls: five narrated Coach Ray
+  slides with federal, Nevada and California trigger heights, three practice procedures
+  from the construction pack, a 10-question check and a supervisor floor check for
+  1926.503. New 3D "Edge Work: Deck Walk" (hazard_hunt): an open concrete deck six storeys
+  up with real holes cut through it, guardrails, a sun and a street below; tag 7 fall
+  hazards (3 critical) and leave 4 good set-ups alone. The HazCom scene builder gained an
+  open-site mode for it (menu Soteria Forge > Construction 3D > Build Sites), and
+  Tools~/construction3d has the layout generator, sign art, photo cut-outs and a three.js
+  preview. (#152)
+- Construction Focus Four 0.2.0: Lesson 2 Scaffolds and a 3D "Scaffold Inspection" hunt
+  (frame scaffold, 7 hazards, 3 critical); hazard hunts can show a picture for each reason
+  (optional `icon` in the view) for learners who don't read well. Shift Call gained
+  `ordered` plus per-beat `after` gating (backward compatible) and a new Unity
+  RolePlayView, used by the "Your Call: First Week" role-play with photo choice cards.
+  Lesson 1 review fixes (tie-off rule, California cites, stop-and-report). (#152)
 - HazCom Label Check (3D) in Lesson 2: find what's wrong on 8 real container labels against
   an SDS chart (wrong signal word, missing hazard, no label, marker scrawl, torn). (#141)
 - HazCom Eyewash Drill (3D) in Lesson 7: help Dee through a chemical eye splash in order, with a
