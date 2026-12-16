@@ -8,12 +8,7 @@
   "title": "Warehouse Safety: Dock to Rack",
   "description": "Any-warehouse safety course taught by Coach Ray through one story, Tasha's first peak week at a Las Vegas distribution center. Covers the training topics in the hazard areas of OSHA's warehousing National Emphasis Program (CPL 03-00-026): sharing the floor with forklifts, pallet jacks, order pickers and robots; docks and trailers; racks and storage; floors, edges and ladders; conveyors and balers; exits, sprinkler clearance, extinguishers and battery charging; lifting, pace and heat; leaking freight, chemicals and PPE. It does not qualify anyone to drive a powered truck, and your employer still trains you on your site's equipment and procedures.",
   "summary": "Red light, nobody goes in. Walkways, not shortcuts. Report damage, keep exits and sprinklers clear, and lift with help.",
-  "tags": [
-    "warehouse",
-    "warehousing-nep",
-    "cpl-03-00-026",
-    "WH"
-  ],
+  "tags": ["warehouse", "warehousing-nep", "cpl-03-00-026", "WH"],
   "cover": "cover",
   "voice": {
     "provider": "elevenlabs",
@@ -880,11 +875,7 @@
           {
             "type": "bullets",
             "id": "l4_4-b",
-            "items": [
-              "Check before every use.",
-              "Damaged? Tag it out.",
-              "Tell your lead."
-            ]
+            "items": ["Check before every use.", "Damaged? Tag it out.", "Tell your lead."]
           },
           {
             "type": "callout",
@@ -1650,22 +1641,12 @@
           {
             "id": "do",
             "label": "Do it",
-            "correctCardIds": [
-              "walkway",
-              "mirror",
-              "nod",
-              "horn"
-            ]
+            "correctCardIds": ["walkway", "mirror", "nod", "horn"]
           },
           {
             "id": "dont",
             "label": "Don't",
-            "correctCardIds": [
-              "ride",
-              "under",
-              "phone",
-              "jump"
-            ]
+            "correctCardIds": ["ride", "under", "phone", "jump"]
           }
         ]
       }
@@ -1830,21 +1811,12 @@
           {
             "id": "go",
             "label": "OK to go in",
-            "correctCardIds": [
-              "green",
-              "chocked"
-            ]
+            "correctCardIds": ["green", "chocked"]
           },
           {
             "id": "stop",
             "label": "Stop and get your lead",
-            "correctCardIds": [
-              "red",
-              "gap",
-              "soft",
-              "nostand",
-              "dark"
-            ]
+            "correctCardIds": ["red", "gap", "soft", "nostand", "dark"]
           }
         ]
       }
@@ -2013,22 +1985,12 @@
           {
             "id": "ok",
             "label": "OK",
-            "correctCardIds": [
-              "brick",
-              "heavy",
-              "tag",
-              "estop"
-            ]
+            "correctCardIds": ["brick", "heavy", "tag", "estop"]
           },
           {
             "id": "notok",
             "label": "Not OK",
-            "correctCardIds": [
-              "over",
-              "under",
-              "twist",
-              "sprink"
-            ]
+            "correctCardIds": ["over", "under", "twist", "sprink"]
           }
         ]
       }
@@ -2205,22 +2167,12 @@
           {
             "id": "use",
             "label": "OK to use",
-            "correctCardIds": [
-              "clean",
-              "oil",
-              "label"
-            ]
+            "correctCardIds": ["clean", "oil", "label"]
           },
           {
             "id": "tag",
             "label": "Tag it out, or pick another ladder",
-            "correctCardIds": [
-              "bent",
-              "foot",
-              "spreader",
-              "crack",
-              "rated"
-            ]
+            "correctCardIds": ["bent", "foot", "spreader", "crack", "rated"]
           }
         ]
       }
@@ -2323,21 +2275,12 @@
           {
             "id": "ok",
             "label": "Go ahead",
-            "correctCardIds": [
-              "find",
-              "stop",
-              "tie"
-            ]
+            "correctCardIds": ["find", "stop", "tie"]
           },
           {
             "id": "no",
             "label": "Don't. Stop and call",
-            "correctCardIds": [
-              "flick",
-              "guard",
-              "baler",
-              "climb"
-            ]
+            "correctCardIds": ["flick", "guard", "baler", "climb"]
           }
         ]
       }
@@ -2502,21 +2445,12 @@
           {
             "id": "fight",
             "label": "Fight it (trained, small, safe)",
-            "correctCardIds": [
-              "small",
-              "rag"
-            ]
+            "correctCardIds": ["small", "rag"]
           },
           {
             "id": "out",
             "label": "Get out and let the alarm work",
-            "correctCardIds": [
-              "wall",
-              "smoke",
-              "unknown",
-              "blocked",
-              "water"
-            ]
+            "correctCardIds": ["wall", "smoke", "unknown", "blocked", "water"]
           }
         ]
       }
@@ -2615,26 +2549,17 @@
           {
             "id": "force",
             "label": "Force",
-            "correctCardIds": [
-              "jack",
-              "case"
-            ]
+            "correctCardIds": ["jack", "case"]
           },
           {
             "id": "rep",
             "label": "Repetition",
-            "correctCardIds": [
-              "scan",
-              "pick"
-            ]
+            "correctCardIds": ["scan", "pick"]
           },
           {
             "id": "posture",
             "label": "Awkward posture",
-            "correctCardIds": [
-              "top",
-              "low"
-            ]
+            "correctCardIds": ["top", "low"]
           }
         ]
       }
@@ -4019,10 +3944,7 @@
           "title": "Peak week",
           "deck": "l0",
           "minutes": 3,
-          "tags": [
-            "WH.0",
-            "OSHA directive CPL 03-00-026"
-          ],
+          "tags": ["WH.0", "OSHA directive CPL 03-00-026"],
           "xp": 20
         },
         {
@@ -4030,9 +3952,7 @@
           "title": "Tasha's first shift",
           "game": "story",
           "minutes": 3,
-          "tags": [
-            "WH.0"
-          ],
+          "tags": ["WH.0"],
           "xp": 25
         }
       ]
@@ -4045,11 +3965,7 @@
           "title": "Trucks and people",
           "deck": "l1",
           "minutes": 7,
-          "tags": [
-            "WH.1",
-            "29 CFR 1910.176(a)",
-            "29 CFR 1910.178(l)"
-          ],
+          "tags": ["WH.1", "29 CFR 1910.176(a)", "29 CFR 1910.178(l)"],
           "xp": 20
         },
         {
@@ -4057,9 +3973,7 @@
           "title": "Scan the intersection",
           "game": "pit_hunt",
           "minutes": 3,
-          "tags": [
-            "WH.1"
-          ],
+          "tags": ["WH.1"],
           "xp": 25
         },
         {
@@ -4067,9 +3981,7 @@
           "title": "Do or don't",
           "game": "pit_dodont",
           "minutes": 2,
-          "tags": [
-            "WH.1"
-          ],
+          "tags": ["WH.1"],
           "xp": 25
         },
         {
@@ -4077,9 +3989,7 @@
           "title": "Two calls on the floor",
           "game": "calls1",
           "minutes": 3,
-          "tags": [
-            "WH.1"
-          ],
+          "tags": ["WH.1"],
           "xp": 25
         }
       ]
@@ -4092,11 +4002,7 @@
           "title": "Docks and trailers",
           "deck": "l2",
           "minutes": 7,
-          "tags": [
-            "WH.2",
-            "29 CFR 1910.178(k)",
-            "29 CFR 1910.26"
-          ],
+          "tags": ["WH.2", "29 CFR 1910.178(k)", "29 CFR 1910.26"],
           "xp": 20
         },
         {
@@ -4104,9 +4010,7 @@
           "title": "Walk the shipping dock",
           "game": "dock_hunt",
           "minutes": 3,
-          "tags": [
-            "WH.2"
-          ],
+          "tags": ["WH.2"],
           "xp": 25
         },
         {
@@ -4114,9 +4018,7 @@
           "title": "Go in, or stop?",
           "game": "dock_sort",
           "minutes": 2,
-          "tags": [
-            "WH.2"
-          ],
+          "tags": ["WH.2"],
           "xp": 25
         },
         {
@@ -4124,9 +4026,7 @@
           "title": "Two calls on the floor",
           "game": "calls2",
           "minutes": 3,
-          "tags": [
-            "WH.2"
-          ],
+          "tags": ["WH.2"],
           "xp": 25
         }
       ]
@@ -4139,10 +4039,7 @@
           "title": "Racks and storage",
           "deck": "l3",
           "minutes": 5,
-          "tags": [
-            "WH.3",
-            "29 CFR 1910.176(b)"
-          ],
+          "tags": ["WH.3", "29 CFR 1910.176(b)"],
           "xp": 20
         },
         {
@@ -4150,9 +4047,7 @@
           "title": "Walk the storage aisle",
           "game": "rack_hunt",
           "minutes": 3,
-          "tags": [
-            "WH.3"
-          ],
+          "tags": ["WH.3"],
           "xp": 25
         },
         {
@@ -4160,9 +4055,7 @@
           "title": "OK, or not OK?",
           "game": "rack_safe",
           "minutes": 2,
-          "tags": [
-            "WH.3"
-          ],
+          "tags": ["WH.3"],
           "xp": 25
         },
         {
@@ -4170,9 +4063,7 @@
           "title": "Two calls on the floor",
           "game": "calls3",
           "minutes": 3,
-          "tags": [
-            "WH.3"
-          ],
+          "tags": ["WH.3"],
           "xp": 25
         }
       ]
@@ -4185,12 +4076,7 @@
           "title": "Floors, edges and ladders",
           "deck": "l4",
           "minutes": 5,
-          "tags": [
-            "WH.4",
-            "29 CFR 1910.22",
-            "29 CFR 1910.23",
-            "29 CFR 1910.28"
-          ],
+          "tags": ["WH.4", "29 CFR 1910.22", "29 CFR 1910.23", "29 CFR 1910.28"],
           "xp": 20
         },
         {
@@ -4198,9 +4084,7 @@
           "title": "Walk the aisle",
           "game": "aisle_hunt",
           "minutes": 3,
-          "tags": [
-            "WH.4"
-          ],
+          "tags": ["WH.4"],
           "xp": 25
         },
         {
@@ -4208,9 +4092,7 @@
           "title": "Use it, or tag it",
           "game": "ladder",
           "minutes": 2,
-          "tags": [
-            "WH.4"
-          ],
+          "tags": ["WH.4"],
           "xp": 25
         },
         {
@@ -4218,9 +4100,7 @@
           "title": "Two calls on the floor",
           "game": "calls4",
           "minutes": 3,
-          "tags": [
-            "WH.4"
-          ],
+          "tags": ["WH.4"],
           "xp": 25
         }
       ]
@@ -4233,11 +4113,7 @@
           "title": "Conveyors and balers",
           "deck": "l5",
           "minutes": 5,
-          "tags": [
-            "WH.5",
-            "29 CFR 1910.212",
-            "29 CFR 1910.147"
-          ],
+          "tags": ["WH.5", "29 CFR 1910.212", "29 CFR 1910.147"],
           "xp": 20
         },
         {
@@ -4245,9 +4121,7 @@
           "title": "Stop and call, or go ahead?",
           "game": "line_sort",
           "minutes": 2,
-          "tags": [
-            "WH.5"
-          ],
+          "tags": ["WH.5"],
           "xp": 25
         },
         {
@@ -4255,9 +4129,7 @@
           "title": "Two calls on the floor",
           "game": "calls5",
           "minutes": 3,
-          "tags": [
-            "WH.5"
-          ],
+          "tags": ["WH.5"],
           "xp": 25
         }
       ]
@@ -4270,12 +4142,7 @@
           "title": "Exits, fire and charging",
           "deck": "l6",
           "minutes": 7,
-          "tags": [
-            "WH.6",
-            "29 CFR 1910.37",
-            "29 CFR 1910.159(c)(10)",
-            "29 CFR 1910.178(g)"
-          ],
+          "tags": ["WH.6", "29 CFR 1910.37", "29 CFR 1910.159(c)(10)", "29 CFR 1910.178(g)"],
           "xp": 20
         },
         {
@@ -4283,9 +4150,7 @@
           "title": "Walk the exit route",
           "game": "exit_hunt",
           "minutes": 3,
-          "tags": [
-            "WH.6"
-          ],
+          "tags": ["WH.6"],
           "xp": 25
         },
         {
@@ -4293,9 +4158,7 @@
           "title": "Fight it, or get out?",
           "game": "fight",
           "minutes": 2,
-          "tags": [
-            "WH.6"
-          ],
+          "tags": ["WH.6"],
           "xp": 25
         },
         {
@@ -4303,9 +4166,7 @@
           "title": "Two calls on the floor",
           "game": "calls6",
           "minutes": 3,
-          "tags": [
-            "WH.6"
-          ],
+          "tags": ["WH.6"],
           "xp": 25
         }
       ]
@@ -4318,11 +4179,7 @@
           "title": "Pace, lifting and heat",
           "deck": "l7",
           "minutes": 7,
-          "tags": [
-            "WH.7",
-            "OSH Act 5(a)(1)",
-            "29 CFR 1904.35"
-          ],
+          "tags": ["WH.7", "OSH Act 5(a)(1)", "29 CFR 1904.35"],
           "xp": 20
         },
         {
@@ -4330,9 +4187,7 @@
           "title": "Which risk factor is it?",
           "game": "factors",
           "minutes": 2,
-          "tags": [
-            "WH.7"
-          ],
+          "tags": ["WH.7"],
           "xp": 25
         },
         {
@@ -4340,9 +4195,7 @@
           "title": "Two calls on the floor",
           "game": "calls7",
           "minutes": 3,
-          "tags": [
-            "WH.7"
-          ],
+          "tags": ["WH.7"],
           "xp": 25
         }
       ]
@@ -4355,11 +4208,7 @@
           "title": "Leaks, chemicals and your gear",
           "deck": "l8",
           "minutes": 5,
-          "tags": [
-            "WH.8",
-            "29 CFR 1910.1200(h)",
-            "29 CFR 1910.132(d)"
-          ],
+          "tags": ["WH.8", "29 CFR 1910.1200(h)", "29 CFR 1910.132(d)"],
           "xp": 20
         },
         {
@@ -4367,18 +4216,14 @@
           "title": "Two calls on the floor",
           "game": "calls8",
           "minutes": 3,
-          "tags": [
-            "WH.8"
-          ],
+          "tags": ["WH.8"],
           "xp": 25
         },
         {
           "type": "quiz",
           "title": "Warehouse Safety: final check",
           "minutes": 12,
-          "tags": [
-            "WH"
-          ],
+          "tags": ["WH"],
           "xp": 50
         }
       ]
