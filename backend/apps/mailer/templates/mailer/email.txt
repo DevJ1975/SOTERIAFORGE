@@ -1,4 +1,4 @@
-{% autoescape off %}{% if c.greeting_name %}Hi {{ c.greeting_name }},
+{% autoescape off %}{% if c.greeting_name %}{% if c.lang == "es" %}Hola, {{ c.greeting_name }}:{% else %}Hi {{ c.greeting_name }},{% endif %}
 
 {% endif %}{% for p in c.paragraphs %}{{ p }}
 
@@ -11,6 +11,7 @@
 {% endif %}{% for f in c.fine_print %}{{ f }}
 {% endfor %}
 --
-{% if brand.org %}Sent by Soteria Forge for {{ brand.org }}.{% else %}Sent by Soteria Forge.{% endif %}
-Questions? {{ support }}
+{% if c.lang == "es" %}{% if brand.org %}Enviado por Soteria Forge para {{ brand.org }}.{% else %}Enviado por Soteria Forge.{% endif %}
+¿Preguntas? {{ support }}{% else %}{% if brand.org %}Sent by Soteria Forge for {{ brand.org }}.{% else %}Sent by Soteria Forge.{% endif %}
+Questions? {{ support }}{% endif %}
 {% endautoescape %}

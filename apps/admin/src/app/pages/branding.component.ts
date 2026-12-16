@@ -12,6 +12,7 @@ interface BrandingForm {
   faviconUrl: string;
   fontFamily: string;
   emailFromName: string;
+  emailLanguage: '' | 'en' | 'es';
   colorPrimary: string;
   colorSurface: string;
   colorAccent: string;
@@ -25,6 +26,7 @@ function formToBranding(form: BrandingForm): Branding {
     faviconUrl: form.faviconUrl || undefined,
     fontFamily: form.fontFamily || undefined,
     emailFromName: form.emailFromName || undefined,
+    emailLanguage: form.emailLanguage || undefined,
     // The API rejects blank token values, so a cleared colour is simply left out.
     colors: Object.fromEntries(
       Object.entries({
@@ -95,6 +97,23 @@ function formToBranding(form: BrandingForm): Branding {
               [(ngModel)]="form().emailFromName"
               (ngModelChange)="patchForm('emailFromName', $event)"
             />
+          </div>
+
+          <div class="branding__field">
+            <label for="emailLanguage">Email language</label>
+            <select
+              id="emailLanguage"
+              [ngModel]="form().emailLanguage"
+              (ngModelChange)="patchForm('emailLanguage', $event)"
+              data-testid="email-language"
+            >
+              <option value="">English (default)</option>
+              <option value="es">Español</option>
+            </select>
+            <small class="branding__hint">
+              Invites, password resets, reminders and notices go out in this language. You can pick
+              a different one for a person on the People page.
+            </small>
           </div>
 
           <!-- Colors -->
@@ -220,6 +239,18 @@ function formToBranding(form: BrandingForm): Branding {
         flex-direction: column;
         gap: 0.25rem;
       }
+      .branding__field select {
+        min-height: 2.75rem;
+        border: 1px solid #d1d5db;
+        border-radius: 0.5rem;
+        padding: 0 0.75rem;
+        background: #fff;
+        font: inherit;
+      }
+      .branding__hint {
+        color: #4b5563;
+        font-size: 0.8rem;
+      }
       .branding__field label {
         font-weight: 500;
         font-size: 0.875rem;
@@ -276,6 +307,7 @@ export class BrandingComponent implements OnInit {
     faviconUrl: '',
     fontFamily: '',
     emailFromName: '',
+    emailLanguage: '',
     colorPrimary: '#DC481B',
     colorSurface: '#ffffff',
     colorAccent: '#F69A3C',
@@ -306,6 +338,7 @@ export class BrandingComponent implements OnInit {
           faviconUrl: b.faviconUrl ?? '',
           fontFamily: b.fontFamily ?? '',
           emailFromName: b.emailFromName ?? '',
+          emailLanguage: b.emailLanguage ?? '',
           colorPrimary: colors['--assurance-color-primary'] ?? '#DC481B',
           colorSurface: colors['--assurance-color-surface'] ?? '#ffffff',
           colorAccent: colors['--assurance-color-accent'] ?? '#F69A3C',

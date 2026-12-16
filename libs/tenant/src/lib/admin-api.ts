@@ -47,7 +47,27 @@ export interface ApiMember {
   displayName: string;
   role: Role;
   status: MemberStatus;
+  /** Language their emails go out in: '' = the organization's default. */
+  emailLanguage?: EmailLanguage;
+  /** Invited people only: what happened to the newest invite email (null = none sent). */
+  inviteEmail?: InviteEmail | null;
 }
+
+export type EmailLanguage = '' | 'en' | 'es';
+
+/** The fate of the newest invite email, from the server's mail queue. */
+export interface InviteEmail {
+  status: 'queued' | 'sent' | 'failed' | 'suppressed' | 'bounced';
+  at: string;
+  error: string;
+}
+
+/**
+ * What happened when Forge tried to email an invite:
+ * sent, queued (it retries every minute), not_configured (no mail on the server:
+ * copy the link instead) or no_email (they have no address).
+ */
+export type InviteEmailOutcome = 'sent' | 'queued' | 'not_configured' | 'no_email';
 
 export interface ProvisionTenantInput {
   tenantId: string;
@@ -59,10 +79,13 @@ export interface InviteMemberInput {
   email: string;
   role: Role;
   displayName?: string;
+  /** '' (or left out) = the organization's default language. */
+  emailLanguage?: EmailLanguage;
 }
 export interface InviteMemberResult {
   member: ApiMember;
   inviteLink: string;
+  email?: InviteEmailOutcome;
 }
 /** A field worker who signs in with a username and PIN (no email needed). */
 export interface AddPinMemberInput {
@@ -122,6 +145,20 @@ export class MemberAdminService {
 
   inviteMember(input: InviteMemberInput): Promise<InviteMemberResult> {
     return firstValueFrom(this.http.post<InviteMemberResult>(this.url('members/invite'), input));
+  }
+
+  /** A fresh invite link, emailed again. The old link stops working. */
+  resendInvite(memberId: string): Promise<InviteMemberResult> {
+    return firstValueFrom(
+      this.http.post<InviteMemberResult>(this.url(`members/${memberId}/invite/resend`), {}),
+    );
+  }
+
+  /** English or Spanish emails for this person ('' = organization default). */
+  setMemberEmailLanguage(memberId: string, emailLanguage: EmailLanguage): Promise<ApiMember> {
+    return firstValueFrom(
+      this.http.put<ApiMember>(this.url(`members/${memberId}/email-language`), { emailLanguage }),
+    );
   }
 
   setMemberRole(memberId: string, role: Role): Promise<ApiMember> {
