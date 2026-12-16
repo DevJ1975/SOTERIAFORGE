@@ -30,7 +30,10 @@
       "industrial_storage_cart",
       "metal_jerrycan_green",
       "plastic_container",
-      "industrial_pastic_container"
+      "industrial_pastic_container",
+      "WetFloorSign_01",
+      "plastic_broom",
+      "hand_truck"
     ]
   },
   "textures": {

@@ -4,6 +4,12 @@ What changed in this add-on, newest first, written for trainers. The version is 
 `"version"` in course.json. It stays 0.x until the course's review is signed off.
 How to add an entry and pick major, minor or patch: docs/course-versioning.md.
 
+## [0.1.1] - 2026-12-16
+
+### Changed
+
+- Safety review wording: the reporting question says what California law protects instead of promising "nobody can punish you", and Ray's SDS-request and IIPP lines were re-recorded to match.
+
 ## [0.1.0] - 2026-12-15
 
 <!-- PR 130 -->

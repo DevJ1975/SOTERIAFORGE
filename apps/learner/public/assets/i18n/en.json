@@ -122,6 +122,13 @@
       "exists": "This device already has a passkey for your account.",
       "failed": "That passkey didn't work. Try again, or sign in with your password.",
       "otherOrg": "That passkey belongs to a different organization. Sign in on your organization's own Forge site."
+    },
+    "roles": {
+      "superadmin": "Soteria Forge staff",
+      "tenant_admin": "Company admin",
+      "instructor": "Instructor",
+      "learner": "Learner",
+      "b2c_customer": "Learner"
     }
   },
   "common": {

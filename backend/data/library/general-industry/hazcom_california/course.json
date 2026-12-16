@@ -1,7 +1,7 @@
 {
   "format": 1,
   "pack": "hazcom",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "category": "general-industry",
   "assetPrefix": "hazcom-ca-",
   "title": "Hazard Communication: California",
@@ -140,7 +140,7 @@
           }
         ],
         "narration": {
-          "script": "In California, if you ask for a safety data sheet and it isn't on file, put the request in writing. State law gives your employer deadlines to get it from the maker, and to tell Cal OSHA if the maker doesn't send it. Until you've seen the sheet, don't guess. Ask your supervisor what precautions to take, or use a product you do have an SDS for.",
+          "script": "In California, if you ask for a safety data sheet and it isn't on file, put the request in writing. State law gives your employer deadlines to get it from the maker, and to tell Cal OSHA if the maker doesn't send it. Until you've seen the sheet, don't guess. Ask your supervisor what precautions to take, and don't swap in a different product on your own.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
         }
       },
@@ -173,7 +173,7 @@
           }
         ],
         "narration": {
-          "script": "Every California employer must also have an Injury and Illness Prevention Program, the IIPP. Your hazard communication program works inside it. Both say the same thing: you can ask about the chemicals you work with, report a hazard, and ask for an SDS, and nobody can punish you for it. If something looks wrong, say so.",
+          "script": "Every California employer must also have an Injury and Illness Prevention Program, the IIPP. Your hazard communication program works inside it. Both say the same thing: you can ask about the chemicals you work with, report a hazard, and ask for an SDS. California law makes it illegal to punish you for that. If it happens, you can file a complaint with the Labor Commissioner. If something looks wrong, say so.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
         }
       },
@@ -327,9 +327,9 @@
               },
               {
                 "id": "b",
-                "text": "Report it. Reporting a hazard is protected under California law.",
+                "text": "Report it. California law protects you for reporting a hazard.",
                 "isCorrect": true,
-                "feedback": "Right. Nobody can punish you for reporting a hazard. [Labor Code 6310]"
+                "feedback": "Right. Punishing someone for reporting a hazard is illegal in California. [Labor Code 6310]"
               },
               {
                 "id": "c",
@@ -530,24 +530,24 @@
         "id": "q06",
         "objective": "HAZCOM.CA",
         "type": "mcq",
-        "prompt": "You report a leaking drum. Can you be punished for reporting?",
+        "prompt": "You report a leaking drum. What does California law say about punishing you for it?",
         "points": 1,
         "options": [
           {
             "id": "a",
-            "text": "Yes, if it slows production"
+            "text": "It's allowed if it slows production"
           },
           {
             "id": "b",
-            "text": "Only if you're new"
+            "text": "It's allowed if you're new"
           },
           {
             "id": "c",
-            "text": "Only on night shift"
+            "text": "It's allowed on night shift"
           },
           {
             "id": "d",
-            "text": "No, reporting a hazard is protected",
+            "text": "It's illegal to punish you for reporting a hazard",
             "isCorrect": true
           }
         ],

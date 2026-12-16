@@ -35,6 +35,7 @@ const config: ScenarioCardsConfig = {
     {
       id: 'b2',
       prompt: 'Splash in the eye.',
+      practice: 'Eyewash Drill (3D), in Lesson 7.',
       choices: [
         { id: 'wash', text: 'Eyewash now', isCorrect: true },
         { id: 'sds', text: 'Read the SDS first', isCorrect: false },
@@ -48,14 +49,31 @@ describe('StoryCardsComponent', () => {
   let el: HTMLElement;
   let results: GameResult[];
 
+  let played: string[];
+
   beforeEach(() => {
+    played = [];
+    // jsdom has no media playback: record what Ray would say.
+    (globalThis as { Audio?: unknown }).Audio = class {
+      constructor(readonly src: string) {}
+      play(): Promise<void> {
+        played.push(this.src);
+        return Promise.resolve();
+      }
+      pause(): void {
+        /* nothing playing in tests */
+      }
+    };
     TestBed.configureTestingModule({
       imports: [StoryCardsComponent],
       providers: [{ provide: SfxService, useValue: { preload: jest.fn(), play: jest.fn() } }],
     });
     fixture = TestBed.createComponent(StoryCardsComponent);
     fixture.componentRef.setInput('config', config);
-    fixture.componentRef.setInput('images', { b1: 'https://files.example/b1.jpg' });
+    fixture.componentRef.setInput('images', {
+      b1: 'https://files.example/b1.jpg',
+      'audio:b1': 'https://files.example/b1-ray.mp3',
+    });
     results = [];
     fixture.componentInstance.completed.subscribe((r) => results.push(r));
     fixture.detectChanges();
@@ -95,5 +113,17 @@ describe('StoryCardsComponent', () => {
         responses: { choices: { b1: 'use', b2: 'wash' } },
       },
     ]);
+  });
+
+  it('Ray reads a beat that has narration, and points to the hands-on drill after the right call', () => {
+    expect(played).toEqual(['https://files.example/b1-ray.mp3']);
+    click('.st__hear', 'Hear Coach Ray');
+    expect(played.length).toBe(2);
+    click('.st__choice', 'Set it aside');
+    expect(el.textContent).not.toContain('Now do it yourself');
+    click('.st__action', '');
+    expect(el.querySelector('.st__hear')).toBeNull();
+    click('.st__choice', 'Eyewash now');
+    expect(el.textContent).toContain('Now do it yourself: Eyewash Drill (3D), in Lesson 7.');
   });
 });
