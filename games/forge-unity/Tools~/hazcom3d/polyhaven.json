@@ -35,16 +35,10 @@
   },
   "textures": {
     "resolution": "2k",
-    "ids": [
-      "concrete_floor_worn_001",
-      "concrete_wall_004"
-    ]
+    "ids": ["concrete_floor_worn_001", "concrete_wall_004"]
   },
   "hdris": {
     "resolution": "1k",
-    "ids": [
-      "empty_warehouse_01",
-      "small_workshop"
-    ]
+    "ids": ["empty_warehouse_01", "small_workshop"]
   }
 }
