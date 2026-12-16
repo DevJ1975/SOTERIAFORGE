@@ -44,8 +44,14 @@ public struct CourseOutline: Codable, Sendable, Equatable, Identifiable {
         public var completed: Bool?
         public var alternativeFor: String?
 
-        /// Slide lessons (format 1 decks and Forge Immersive lessons) play in the app.
+        /// Slide lessons (format 1 decks and Forge Immersive lessons): the lessons that
+        /// can be saved whole for offline use.
         public var playsInApp: Bool { contentType == "slides" }
+        /// Everything the iPad plays itself. Only a plain web link (a document, a page on
+        /// another site) still opens in Safari.
+        public var opensInApp: Bool {
+            ["slides", "video", "game", "scorm", "cmi5", "unity", "quiz"].contains(contentType)
+        }
     }
 
     public struct Module: Codable, Sendable, Equatable, Identifiable {
@@ -54,10 +60,18 @@ public struct CourseOutline: Codable, Sendable, Equatable, Identifiable {
         public var lessons: [LessonSummary]
     }
 
+    /// The learner's enrollment, when they have one.
+    public struct Enrollment: Codable, Sendable, Equatable {
+        public var progressPct: Double?
+    }
+
     public var id: String
     public var title: String
     public var summary: String?
     public var availableOffline: Bool?
+    /// draft or published. Only a published course can be started.
+    public var status: String?
+    public var enrollment: Enrollment?
     public var modules: [Module]
 
     public var lessons: [LessonSummary] { modules.flatMap(\.lessons) }
@@ -69,11 +83,32 @@ public struct PublishedLesson: Codable, Sendable, Equatable {
     public var lessonId: String
     public var version: Int
     public var lessonJSON: String
+    /// Slide decks only: recorded narration by slide id (`asset:<uuid>` audio).
+    public var narration: [String: String]?
+    /// Slide decks only: an uploaded video clip by slide id, shown instead of its picture.
+    public var clips: [String: String]?
 
-    public init(lessonId: String, version: Int, lessonJSON: String) {
+    public init(lessonId: String, version: Int, lessonJSON: String, narration: [String: String]? = nil, clips: [String: String]? = nil) {
         self.lessonId = lessonId
         self.version = version
         self.lessonJSON = lessonJSON
+        self.narration = narration
+        self.clips = clips
+    }
+
+    /// The slide deck, when this is a format 1 lesson (most courses).
+    public var slideDeck: SlideDeck? { SlideDeck.parse(lessonJSON) }
+
+    /// Every stored file the lesson shows or plays, for saving it offline.
+    public var assetRefs: Set<String> {
+        var refs = Set((narration ?? [:]).values).union((clips ?? [:]).values)
+        for slide in slideDeck?.slides ?? [] {
+            if case .picture(let ref, _)? = slide.background { refs.insert(ref) }
+            for block in slide.blocks {
+                if case .picture(_, let ref, _) = block { refs.insert(ref) }
+            }
+        }
+        return refs.filter { AssetRef.id($0) != nil }
     }
 
     public init(data: Data) throws {
@@ -86,7 +121,13 @@ public struct PublishedLesson: Codable, Sendable, Equatable {
         }
         let lessonId = (object["lessonId"] as? String) ?? ""
         let text = try JSONSerialization.data(withJSONObject: deck, options: [.sortedKeys])
-        self.init(lessonId: lessonId, version: version, lessonJSON: String(decoding: text, as: UTF8.self))
+        self.init(
+            lessonId: lessonId,
+            version: version,
+            lessonJSON: String(decoding: text, as: UTF8.self),
+            narration: object["narration"] as? [String: String],
+            clips: object["clips"] as? [String: String]
+        )
     }
 }
 

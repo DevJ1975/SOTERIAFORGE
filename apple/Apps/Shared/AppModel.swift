@@ -40,6 +40,9 @@ final class AppModel {
                     Task { await syncOutbox() }
                 }
                 if me.tenant?.id != oldValue.tenantId {
+                    // Course files are per organization (see AssetStore); signed links
+                    // cached for the last one are no use to this one.
+                    assets = AssetStore(tenant: me.tenant?.id ?? "none", api: learn)
                     Task { await loadBranding(tenant: me.tenant?.id) }
                 }
                 if let tenant = me.tenant?.id { lastTenant = tenant }
@@ -57,6 +60,9 @@ final class AppModel {
     /// Lessons saved on this device and answers waiting to be sent, for the signed-in
     /// organization.
     private(set) var library = OfflineLibrary(tenant: "none")
+    /// Pictures, narration and video clips of the signed-in organization's lessons:
+    /// saved copies first, signed links otherwise.
+    private(set) var assets: AssetStore
     /// A shared iPad's organization (set once with its 6-digit Tenant ID): the sign-in
     /// screen then asks for username and PIN.
     var deviceTenant: DeviceTenant? = DeviceTenant.saved {
@@ -85,6 +91,7 @@ final class AppModel {
         let base = URL(string: ManagedConfig.apiBase ?? UserDefaults.standard.string(forKey: "forgeAPI") ?? AppModel.productionAPI)!
         let store = KeychainTokenStore()
         auth = Auth(api: APIClient(baseURL: base, store: store), store: store)
+        assets = AssetStore(tenant: "none", api: LearnAPI(client: auth.api))
     }
 
     var me: Me? {
@@ -94,6 +101,13 @@ final class AppModel {
 
     /// The Engage endpoints, on the signed-in client.
     var live: LiveAPI { LiveAPI(client: auth.api) }
+
+    /// The Forge website for this API (https://soteriaforge.online for
+    /// api.soteriaforge.online). Embedded YouTube players need it as their Referer.
+    var webOrigin: URL? {
+        guard let host = auth.api.baseURL.host, let dot = host.firstIndex(of: ".") else { return nil }
+        return URL(string: "https://" + host[host.index(after: dot)...])
+    }
 
     /// The learner endpoints (My training, lessons on your own).
     var learn: LearnAPI { LearnAPI(client: auth.api) }

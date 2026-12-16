@@ -12,6 +12,9 @@ struct TrainingListView: View {
     @Environment(AppModel.self) private var app
     @Environment(\.forgeTheme) private var theme
     @State private var enrollments: [MyEnrollment] = []
+    /// Training programs (course folders) and the courses they can name.
+    @State private var folders: [CourseFolder] = []
+    @State private var catalog: [String: CatalogCourse] = [:]
     @State private var offline = false
     @State private var loading = false
     @State private var error: String?
@@ -24,6 +27,19 @@ struct TrainingListView: View {
                         Label("You're offline. Showing what's saved on this device.", systemImage: "wifi.slash")
                             .font(BrandFont.small)
                             .foregroundStyle(theme.ink2)
+                    }
+                    if !folders.isEmpty {
+                        Text("Training programs").font(BrandFont.sectionTitle).foregroundStyle(theme.ink)
+                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 280), spacing: BrandMetric.space4, alignment: .top)], spacing: BrandMetric.space4) {
+                            ForEach(folders) { folder in
+                                NavigationLink(value: folder) {
+                                    FolderCard(folder: folder, finished: finished(in: folder))
+                                }
+                                .buttonStyle(.plain)
+                            }
+                        }
+                        Text("Your courses").font(BrandFont.sectionTitle).foregroundStyle(theme.ink)
+                            .padding(.top, BrandMetric.space2)
                     }
                     if enrollments.isEmpty && !loading {
                         Text(error ?? "No training assigned yet. When your company assigns a course, it shows up here.")
@@ -49,16 +65,33 @@ struct TrainingListView: View {
             .navigationDestination(for: String.self) { courseId in
                 CourseDetailView(courseId: courseId)
             }
+            .navigationDestination(for: CourseFolder.self) { folder in
+                CourseFolderView(folder: folder, enrollments: enrollments, catalog: catalog)
+            }
             .refreshable { await load() }
             .overlay { if loading && enrollments.isEmpty { ProgressView() } }
         }
         .task { await load() }
     }
 
+    private func finished(in folder: CourseFolder) -> Int {
+        folder.courses.filter { entry in
+            enrollments.contains { $0.courseId == entry.courseId && $0.completedAt != nil }
+        }.count
+    }
+
     private func load() async {
         loading = true
         defer { loading = false }
         await app.syncOutbox()
+        // Programs are a nice extra on top of the course list: a server without them
+        // (or no connection) just leaves the section out.
+        async let folderList = try? app.learn.courseFolders()
+        async let courseList = try? app.learn.catalog()
+        if let list = await folderList { folders = list }
+        if let list = await courseList {
+            catalog = Dictionary(list.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        }
         do {
             enrollments = try await app.learn.enrollments()
             try? await app.library.save(enrollments: enrollments)
@@ -153,7 +186,7 @@ struct CourseDetailView: View {
                         .disabled(downloading || allSaved(course))
                         if downloading { ProgressView() }
                     } footer: {
-                        Text("Saved lessons play without a connection. Your answers are sent when you're back online.")
+                        Text("Saved lessons play without a connection, with their pictures, narration and videos. Completions are sent when you're back online; quizzes and games need a connection.")
                     }
                 }
             } else if let error {
@@ -166,7 +199,9 @@ struct CourseDetailView: View {
         .background(theme.cream.ignoresSafeArea())
         .navigationTitle(course?.title ?? "Course")
         .fullScreenCover(item: $playing, onDismiss: { Task { await load() } }) { lesson in
-            LessonPlayerView(lesson: lesson)
+            LessonScreen(lesson: lesson, next: course.flatMap { next(after: lesson, in: $0) }) { next in
+                open(next)
+            }
         }
         .fullScreenCover(item: $package, onDismiss: { Task { await load() } }) { lesson in
             if let kind = PackageKind(contentType: lesson.contentType) {
@@ -178,21 +213,17 @@ struct CourseDetailView: View {
 
     private func lessonRow(_ lesson: CourseOutline.LessonSummary) -> some View {
         let kind = PackageKind(contentType: lesson.contentType)
-        let opens = lesson.playsInApp || kind != nil
         return Button {
-            if lesson.playsInApp {
-                playing = lesson
-            } else if kind != nil {
-                package = lesson
-            }
+            open(lesson)
         } label: {
             HStack(spacing: BrandMetric.space3) {
-                Image(systemName: lesson.completed == true ? "checkmark.circle.fill" : (opens ? "play.circle" : "globe"))
+                Image(systemName: lesson.completed == true ? "checkmark.circle.fill" : (lesson.opensInApp ? icon(lesson) : "globe"))
                     .font(.title3)
                     .foregroundStyle(lesson.completed == true ? theme.success : theme.ember)
+                    .frame(width: 28)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(lesson.title).font(BrandFont.bodyMedium).foregroundStyle(theme.ink)
-                    Text(opens ? subtitle(lesson, kind) : "Open this lesson in Forge on the web")
+                    Text(subtitle(lesson, kind))
                         .font(BrandFont.caption)
                         .foregroundStyle(theme.muted)
                 }
@@ -202,14 +233,42 @@ struct CourseDetailView: View {
                 }
             }
         }
-        .disabled(!opens)
+    }
+
+    /// SCORM, cmi5 and Unity bring their own full-screen player; everything else opens
+    /// the lesson screen.
+    private func open(_ lesson: CourseOutline.LessonSummary) {
+        playing = nil
+        package = nil
+        if PackageKind(contentType: lesson.contentType) != nil {
+            package = lesson
+        } else {
+            playing = lesson
+        }
+    }
+
+    /// The lesson after `lesson` in teaching order (accessible stand-ins skipped).
+    private func next(after lesson: CourseOutline.LessonSummary, in course: CourseOutline) -> CourseOutline.LessonSummary? {
+        let order = course.modules.flatMap { $0.lessons.filter { $0.alternativeFor == nil } }
+        guard let at = order.firstIndex(where: { $0.id == lesson.id }), at + 1 < order.count else { return nil }
+        return order[at + 1]
+    }
+
+    private func icon(_ lesson: CourseOutline.LessonSummary) -> String {
+        switch lesson.contentType {
+        case "video": "play.rectangle"
+        case "quiz": "checklist"
+        case "game": "gamecontroller"
+        case "unity": "cube"
+        default: "play.circle"
+        }
     }
 
     private func subtitle(_ lesson: CourseOutline.LessonSummary, _ kind: PackageKind?) -> String {
         switch kind {
-        case .unity: "Simulator · needs a connection"
-        case .scorm, .cmi5: "Interactive lesson · needs a connection"
-        case nil: minutes(lesson)
+        case .unity: return "Simulator · needs a connection"
+        case .scorm, .cmi5: return "Interactive lesson · needs a connection"
+        case nil: return lesson.opensInApp ? minutes(lesson) : "Opens in Safari"
         }
     }
 
@@ -224,7 +283,14 @@ struct CourseDetailView: View {
 
     private func load() async {
         do {
-            let fresh = try await app.learn.course(courseId)
+            var fresh = try await app.learn.course(courseId)
+            // Opening a published course from a training program starts it, as on the
+            // web: lessons need an enrollment to record progress. Enrolling twice is
+            // harmless (the server keeps the existing one).
+            if fresh.enrollment == nil, fresh.status == "published" {
+                try await app.learn.enroll(courseId)
+                fresh = try await app.learn.course(courseId)
+            }
             course = fresh
             if fresh.availableOffline == true { try? await app.library.save(fresh) }
             error = nil
@@ -242,7 +308,7 @@ struct CourseDetailView: View {
         downloading = true
         defer { downloading = false }
         do {
-            try await app.library.download(course: course, using: app.learn)
+            try await app.library.download(course: course, using: app.learn, assets: app.assets)
         } catch {
             self.error = error.localizedDescription
         }

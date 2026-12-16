@@ -115,28 +115,60 @@ public actor OfflineLibrary {
         enrollmentsFile.flatMap { read([MyEnrollment].self, from: $0) }
     }
 
-    /// Ids of the lessons saved on this device.
+    /// Ids of the lessons saved on this device: slide decks (`lesson-`) and lesson
+    /// pages saved with their video (`detail-`).
     public func savedLessonIds() -> Set<String> {
         let names = (try? FileManager.default.contentsOfDirectory(atPath: folder.path)) ?? []
         return Set(names.compactMap { name in
-            guard name.hasPrefix("lesson-"), name.hasSuffix(".json") else { return nil }
-            return String(name.dropFirst("lesson-".count).dropLast(".json".count))
+            guard name.hasSuffix(".json") else { return nil }
+            for prefix in ["lesson-", "detail-"] where name.hasPrefix(prefix) {
+                return String(name.dropFirst(prefix.count).dropLast(".json".count))
+            }
+            return nil
         })
     }
 
-    /// Download every in-app lesson of a course (the author must allow offline use).
+    /// Download every in-app lesson of a course (the author must allow offline use):
+    /// the lesson page, the deck, and with `assets` every picture, narration track and
+    /// video clip it uses, so the whole lesson plays without a connection.
     @discardableResult
-    public func download(course: CourseOutline, using api: LearnAPI) async throws -> Int {
+    public func download(course: CourseOutline, using api: LearnAPI, assets: AssetStore? = nil) async throws -> Int {
         guard course.availableOffline == true else {
             throw APIError(status: 0, message: "This course isn't available offline.")
         }
         try save(course)
         var saved = 0
         for lesson in course.lessons where lesson.playsInApp {
-            try save(try await api.published(lesson.id))
+            let published = try await api.published(lesson.id)
+            try save(published)
+            try save(try await api.lesson(lesson.id))
+            for ref in published.assetRefs {
+                try await assets?.save(ref)
+            }
             saved += 1
         }
+        // Video lessons whose file is stored on Forge come along too. A Vimeo or YouTube
+        // link can't be kept, so those stay online-only (the server's offline report
+        // says the same).
+        if let assets {
+            for lesson in course.lessons where lesson.contentType == "video" {
+                let detail = try await api.lesson(lesson.id)
+                guard detail.assetId != nil, !detail.externalUrl.lowercased().hasPrefix("http") else { continue }
+                try await assets.save(detail.assetRef)
+                try save(detail)
+                saved += 1
+            }
+        }
         return saved
+    }
+
+    /// The lesson page (title, key points, quiz) as last downloaded.
+    public func save(_ detail: LessonDetail) throws {
+        try write(detail, to: "detail-\(detail.id).json")
+    }
+
+    public func detail(_ id: String) -> LessonDetail? {
+        read(LessonDetail.self, from: "detail-\(id).json")
     }
 
     /// Remove everything saved for this organization, every member's outbox included.
