@@ -663,6 +663,8 @@ class CertificateCheckSerializer(serializers.Serializer):
     code = serializers.CharField()
     recipient = serializers.CharField()
     course = serializers.CharField()
+    # The course version the learner finished ("" for courses without one).
+    courseVersion = serializers.CharField(allow_blank=True)
     issuer = serializers.CharField()
     completedOn = serializers.DateField()
     expiresOn = serializers.DateField(allow_null=True)
@@ -689,6 +691,7 @@ class PublicCertificateCheckView(APIView):
                 "code": issued_certificates.display_code(cert.code),
                 "recipient": cert.recipient,
                 "course": cert.course_title,
+                "courseVersion": cert.course_version,
                 "issuer": found.issuer,
                 "completedOn": timezone.localtime(cert.completed_at).date(),
                 "expiresOn": cert.expires_on,

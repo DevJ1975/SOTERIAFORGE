@@ -105,6 +105,9 @@ def complete_lesson(
         course_finished = all_done and enrollment.completed_at is None
         if course_finished:
             enrollment.completed_at = now
+            # Remember which version of the content this pass was trained on. The course
+            # can move on later; this stays, and the certificate and xAPI record copy it.
+            enrollment.completed_version = enrollment.course.content_version
         enrollment.last_activity_at = now
         enrollment.save()
 
@@ -182,14 +185,23 @@ def start_new_cycle(enrollment: Enrollment, *, due_at=None, reason: str = "refre
             completed_at=enrollment.completed_at,
             lessons=snapshot,
             reason=reason,
+            course_version=enrollment.completed_version,
         )
         progress.update(completed_at=None, score=None, runtime={})
         enrollment.cycle += 1
         enrollment.progress_pct = 0
         enrollment.completed_at = None
+        enrollment.completed_version = ""
         enrollment.due_at = due_at
         enrollment.save(
-            update_fields=["cycle", "progress_pct", "completed_at", "due_at", "updated_at"]
+            update_fields=[
+                "cycle",
+                "progress_pct",
+                "completed_at",
+                "completed_version",
+                "due_at",
+                "updated_at",
+            ]
         )
         record(
             action="learning.enrollment.new_cycle",

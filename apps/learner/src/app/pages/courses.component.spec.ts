@@ -15,6 +15,7 @@ const course = (id: string, title: string): ApiCourse => ({
   tags: [],
   availableOffline: false,
   validForMonths: null,
+  version: '',
   createdAt: '2026-01-01T00:00:00Z',
   updatedAt: '2026-01-01T00:00:00Z',
 });
@@ -27,6 +28,7 @@ const enrollment = (courseId: string, over: Partial<ApiMyEnrollment> = {}): ApiM
   dueAt: null,
   progressPct: 0,
   completedAt: null,
+  completedVersion: '',
   lastActivityAt: null,
   createdAt: '2026-01-01T00:00:00Z',
   course: { id: courseId, title: 'x' },

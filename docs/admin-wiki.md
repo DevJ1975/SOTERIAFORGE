@@ -318,6 +318,33 @@ Learners and admins get reminders 90, 60 and 30 days before a certificate expire
 
 - Every certificate has a code and a QR code. Anyone can scan it, or type the code at soteriaforge.online/verify, to check it is real and in date.
 
+### See what changed in a course and send learners back for retraining
+
+_Courses loaded from Forge’s library have a version and a changelog. See who finished which version, and reopen the course for people trained on an older one after a safety change._ Page: `/courses`.
+
+**1. Open the Versions panel**
+
+Open the course (Courses, Edit) and scroll to the bottom. Courses from Forge’s library (Forklift, Forge Manufacturing, HazCom and the library lessons) have a Versions panel. Courses you built yourself don’t.
+
+What’s changed lists every version, newest first. Major means a safety step or the test changed. Minor means new or reworded material. Patch means typo or layout fixes. A version below 1.0 is a draft waiting for trainer sign-off.
+
+![The Versions panel: current version, what changed, finishes by version and the retraining list](../libs/tenant/src/assets/wiki/admin/course-versions.png)
+
+**2. Check who finished which version**
+
+Finished, by version shows how many learners finished each version. "Before versions were recorded" counts people who finished before Forge kept track.
+
+Each certificate also says which version the learner took, and so does the certificate check page.
+
+**3. Reopen the course for retraining**
+
+After a major change, the people who finished an older major version are listed under Retraining. Tick who should retake it, or Select all.
+
+Pick a Due date (30 days ahead unless you change it) and press Reopen. Their earlier certificate and records stay as they were, and the course shows up again on their home page with the due date.
+
+- Learners see the version on the course page, with a What’s new list. Someone who finished an older version sees what changed since then.
+- Nobody is listed for retraining on a draft (0.x) course or after a minor or patch change.
+
 ### Put your own plant’s facts into lessons (site profile)
 
 _Fill in your muster point, emergency number and other site facts so courses like Forge Manufacturing show them._ Page: `/site-profile`.

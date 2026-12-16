@@ -29,6 +29,14 @@ written after the fact from the git history.
 
 ### Added
 
+- Every course loaded from Forge's content files (Forklift, Forge Manufacturing lessons and
+  final exam, HazCom Right to Know and California, content packs) now has a version and a
+  plain-language changelog, back-filled from past changes. Forge records the version each
+  learner finished (completions, certificates, certificate check, xAPI, data export).
+  Admins get a Versions panel with "What's changed", finishes by version and "Reopen for
+  retraining" after a major change; learners see "What's new". CI fails when course
+  content changes without a version bump (`scripts/content/version.py`,
+  `docs/course-versioning.md`). (#PR)
 - This changelog. Every pull request now adds a line here.
 - Standalone course "Hazard Communication: Your Right to Know" (10 short lessons,
   10 games, Coach Ray narration, eyewash video, 15-question final check) and a

@@ -28,10 +28,34 @@ export const apiCourse = z.object({
   availableOffline: z.boolean(),
   /** Months a completion certificate stays current; null: it never expires. */
   validForMonths: int.nullable(),
+  /**
+   * The content version ("0.4.0"), or "" for a course built in the admin app. Set from
+   * the content's own files when it is loaded; see docs/course-versioning.md.
+   */
+  version: z.string(),
   createdAt: dateTime,
   updatedAt: dateTime,
 });
 export type ApiCourse = z.infer<typeof apiCourse>;
+
+/** One version in a course's changelog, newest first (backend/apps/learning/versioning.py). */
+export const apiCourseRelease = z.object({
+  version: z.string(),
+  /** The day it was released, YYYY-MM-DD. */
+  date: z.string(),
+  /**
+   * Which number went up from the version before. "major" on a released course (1.0
+   * and later) is a safety or assessment change that can call for retraining.
+   */
+  kind: z.enum(['major', 'minor', 'patch']),
+  changes: z.array(
+    z.object({
+      section: z.enum(['Added', 'Changed', 'Fixed', 'Removed']),
+      items: z.array(z.string()),
+    }),
+  ),
+});
+export type ApiCourseRelease = z.infer<typeof apiCourseRelease>;
 
 export const apiEnrollment = z.object({
   id: uuid,
@@ -41,6 +65,8 @@ export const apiEnrollment = z.object({
   dueAt: dateTime.nullable(),
   progressPct: int,
   completedAt: dateTime.nullable(),
+  /** The course version this pass was finished on ("" while unfinished). */
+  completedVersion: z.string(),
   lastActivityAt: dateTime.nullable(),
   createdAt: dateTime,
 });
@@ -71,6 +97,8 @@ export const apiModuleOutline = z.object({
 export type ApiModuleOutline = z.infer<typeof apiModuleOutline>;
 
 export const apiCourseOutline = apiCourse.extend({
+  /** What changed in each version, newest first. */
+  changelog: z.array(apiCourseRelease),
   modules: z.array(apiModuleOutline),
   enrollment: apiEnrollment.nullable(),
 });
@@ -288,8 +316,32 @@ export const apiCourseOffline = apiCourseOfflineSummary.extend({
 });
 export type ApiCourseOffline = z.infer<typeof apiCourseOffline>;
 
+/** The admin app's Versions panel for one course (staff only). */
+export const apiCourseVersions = z.object({
+  version: z.string(),
+  changelog: z.array(apiCourseRelease),
+  /** Finished passes by the version they were finished on; "" = before versions. */
+  completions: z.array(z.object({ version: z.string(), learners: int })),
+  /** Learners who finished an older major version (empty while the course is 0.x). */
+  retrainingDue: z.array(
+    z.object({
+      enrollmentId: uuid,
+      memberId: uuid,
+      name: z.string(),
+      completedAt: dateTime,
+      completedVersion: z.string(),
+    }),
+  ),
+});
+export type ApiCourseVersions = z.infer<typeof apiCourseVersions>;
+
+export const apiRetrainResult = z.object({ reopened: int, skipped: int });
+export type ApiRetrainResult = z.infer<typeof apiRetrainResult>;
+
 export const LEARNING_API_CONTRACT = {
   Course: apiCourse,
+  CourseVersions: apiCourseVersions,
+  RetrainResult: apiRetrainResult,
   CourseOutline: apiCourseOutline,
   LessonDetail: apiLesson,
   MyEnrollment: apiMyEnrollment,

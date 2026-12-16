@@ -7,6 +7,8 @@ import {
   type ApiCourse,
   type ApiCourseOfflineSummary,
   type ApiCourseOutline,
+  type ApiCourseVersions,
+  type ApiRetrainResult,
   type ApiLesson,
   type ContentType,
   apiErrorMessage,
@@ -207,6 +209,28 @@ export class AuthoringApi {
   assign(courseId: string, input: AssignInput): Promise<AssignResult> {
     return firstValueFrom(
       this.http.post<AssignResult>(this.url(`courses/${courseId}/assign`), input),
+    );
+  }
+
+  // --- versions (docs/course-versioning.md) ---------------------------------
+
+  /** The course's version, changelog, finishes per version and who should retrain. */
+  versions(courseId: string): Promise<ApiCourseVersions> {
+    return firstValueFrom(
+      this.http.get<ApiCourseVersions>(this.url(`courses/${courseId}/versions`)),
+    );
+  }
+
+  /**
+   * Reopen chosen learners' finished passes on an older major version, due `dueOn`
+   * (YYYY-MM-DD). The server skips any pass that isn't really due.
+   */
+  retrain(courseId: string, enrollmentIds: string[], dueOn: string): Promise<ApiRetrainResult> {
+    return firstValueFrom(
+      this.http.post<ApiRetrainResult>(this.url(`courses/${courseId}/retrain`), {
+        enrollmentIds,
+        dueOn,
+      }),
     );
   }
 

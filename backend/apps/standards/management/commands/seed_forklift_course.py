@@ -38,6 +38,7 @@ from apps.arcade import registry
 from apps.assessments.grading import MalformedQuiz, parse_questions
 from apps.assessments.models import Quiz
 from apps.games import sim
+from apps.learning import versioning
 from apps.learning.models import Course, Lesson, Module, PublishStatus
 from apps.library.packs import review_approved
 from apps.standards.models import Scenario
@@ -290,6 +291,12 @@ class Command(BaseCommand):
                 )
                 course.description = DESCRIPTIONS[course_title]
                 course.tags = ["forklift", "osha-1910.178", "simulator"]
+                # Both courses come from the same export, so they share its version
+                # (backend/data/forklift_course/VERSION and CHANGELOG.md).
+                try:
+                    versioning.stamp(course, root)
+                except versioning.VersionError as err:
+                    raise CommandError(f"Version files in {root}: {err}") from err
                 if publish:
                     course.status = PublishStatus.PUBLISHED
                 course.save()

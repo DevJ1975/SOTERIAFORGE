@@ -42,7 +42,15 @@ class Course(models.Model):
     # Provenance (apps/library/packs.py): the content pack entry this course came from,
     # kept on library copies so a tenant can see when the library has a newer version.
     content_key = models.CharField(max_length=200, blank=True, default="", db_index=True)
+    # The content's version ("0.4.0"), from the content folder's VERSION file (seeded
+    # courses) or the pack's version (library copies). Blank for courses built in the
+    # admin app. See apps/learning/versioning.py for what the numbers mean.
     content_version = models.CharField(max_length=40, blank=True, default="")
+    # What changed in each version, newest first, as versioning.ContentVersion.changelog
+    # builds it from the folder's CHANGELOG.md: [{"version", "date", "kind",
+    # "changes": [{"section", "items"}]}]. Stored so the apps can show "What's changed"
+    # without the content folder (it isn't on every server).
+    changelog = models.JSONField(default=list, blank=True)
     created_by = models.ForeignKey(
         "accounts.Member", on_delete=models.PROTECT, null=True, blank=True, related_name="+"
     )
@@ -145,6 +153,12 @@ class Enrollment(models.Model):
         default=0, validators=[MinValueValidator(0), MaxValueValidator(100)]
     )
     completed_at = models.DateTimeField(null=True, blank=True)
+    # The course's content_version when this pass finished: the version the learner was
+    # actually trained on. Kept even after the course moves on, so a records request or
+    # an audit can show it, and so the admin app can list who finished before a safety
+    # change (versioning.retraining_due). Blank while unfinished, and for passes finished
+    # before versions were recorded.
+    completed_version = models.CharField(max_length=40, blank=True, default="")
     last_activity_at = models.DateTimeField(null=True, blank=True)
     # Which pass through the course this is. A refresher (recertification) archives the
     # finished pass in `CompletionRecord` and starts the next cycle (progress.start_new_cycle).
@@ -182,6 +196,8 @@ class CompletionRecord(models.Model):
     # [{"lessonId", "score", "completedAt"}] as they stood when the cycle closed.
     lessons = models.JSONField(default=list, blank=True)
     reason = models.CharField(max_length=40, blank=True, default="")
+    # The course version this archived pass was finished on (Enrollment.completed_version).
+    course_version = models.CharField(max_length=40, blank=True, default="")
     archived_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -215,6 +231,9 @@ class IssuedCertificate(models.Model):
     code = models.CharField(max_length=12, unique=True)
     recipient = models.CharField(max_length=300)
     course_title = models.CharField(max_length=300)
+    # The course version the learner finished, printed small on the certificate and shown
+    # on the public check page. Blank for courses without a version.
+    course_version = models.CharField(max_length=40, blank=True, default="")
     completed_at = models.DateTimeField()
     # Null: never expires.
     expires_on = models.DateField(null=True, blank=True, db_index=True)

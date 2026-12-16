@@ -84,6 +84,9 @@ def issue(enrollment: Enrollment) -> IssuedCertificate | None:
                     code=new_code(),
                     recipient=enrollment.member.label[:300],
                     course_title=enrollment.course.title[:300],
+                    # The version the pass was finished on. Blank for a pass finished
+                    # before versions were recorded: we don't guess which one it was.
+                    course_version=enrollment.completed_version,
                     completed_at=enrollment.completed_at,
                     expires_on=expiry_for(enrollment.course, enrollment.completed_at),
                 )

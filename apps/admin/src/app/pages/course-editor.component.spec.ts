@@ -59,6 +59,8 @@ describe('CourseEditorComponent', () => {
     deleteLesson: jest.fn(),
     reorderLessons: jest.fn(),
     assign: jest.fn(),
+    versions: jest.fn(),
+    retrain: jest.fn(),
   };
   const members = { listMembers: jest.fn() };
 
@@ -77,6 +79,13 @@ describe('CourseEditorComponent', () => {
   beforeEach(async () => {
     jest.resetAllMocks();
     api.course.mockImplementation(async () => outline());
+    // Admin-built courses have no version, so the Versions panel stays hidden.
+    api.versions.mockResolvedValue({
+      version: '',
+      changelog: [],
+      completions: [],
+      retrainingDue: [],
+    });
     api.quizzes.mockResolvedValue([{ id: 'q1', title: 'Quiz one' }]);
     api.games.mockResolvedValue([{ id: 'g1', title: 'Game one' }]);
     api.publish.mockResolvedValue({ status: 'published' });
