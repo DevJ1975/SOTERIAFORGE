@@ -15756,6 +15756,10 @@
                         "additionalProperties": {
                             "$ref": "#/components/schemas/Answered"
                         }
+                    },
+                    "drawn": {
+                        "type": "boolean",
+                        "description": "The questions are this attempt's draw from a bank; refetch for a retry."
                     }
                 },
                 "required": [
@@ -17865,6 +17869,11 @@
                         "type": "integer",
                         "minimum": 1,
                         "nullable": true
+                    },
+                    "drawCount": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "nullable": true
                     }
                 }
             },
@@ -18562,6 +18571,10 @@
                             }
                         ],
                         "description": "Matching only. Answer with \"left:right\" option ids."
+                    },
+                    "critical": {
+                        "type": "boolean",
+                        "description": "Sent (true) only for a must-know question: missing it fails the attempt."
                     }
                 },
                 "required": [
@@ -18721,6 +18734,10 @@
                     },
                     "awardedPoints": {
                         "type": "integer"
+                    },
+                    "critical": {
+                        "type": "boolean",
+                        "description": "Sent (true) only for a must-know question."
                     }
                 },
                 "required": [
@@ -18753,6 +18770,11 @@
                         "minimum": 1,
                         "nullable": true
                     },
+                    "drawCount": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "nullable": true
+                    },
                     "createdAt": {
                         "type": "string",
                         "format": "date-time",
@@ -18766,6 +18788,7 @@
                 },
                 "required": [
                     "createdAt",
+                    "drawCount",
                     "id",
                     "maxAttempts",
                     "passThreshold",
@@ -18790,6 +18813,11 @@
                         "minimum": 0
                     },
                     "maxAttempts": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "nullable": true
+                    },
+                    "drawCount": {
                         "type": "integer",
                         "minimum": 1,
                         "nullable": true

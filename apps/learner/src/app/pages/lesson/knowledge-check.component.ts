@@ -44,7 +44,9 @@ const SUPPORTED: readonly ApiQuestion['type'][] = [
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="kc" [attr.aria-labelledby]="'kc-title-' + lessonId()">
-      <h2 class="sf-h3" [id]="'kc-title-' + lessonId()">{{ activeQuiz().title || 'Knowledge check' }}</h2>
+      <h2 class="sf-h3" [id]="'kc-title-' + lessonId()">
+        {{ activeQuiz().title || 'Knowledge check' }}
+      </h2>
 
       @if (activeQuiz().questions.length === 0) {
         <p class="sf-sub">This quiz has no questions yet.</p>
@@ -57,8 +59,8 @@ const SUPPORTED: readonly ApiQuestion['type'][] = [
               </p>
               @if (criticalMissed().length) {
                 <p class="kc__critical-note" role="note">
-                  You missed a must-know question. Those have to be right to pass, whatever
-                  the score.
+                  You missed a must-know question. Those have to be right to pass, whatever the
+                  score.
                 </p>
               }
               <p class="sf-sub">
@@ -530,7 +532,9 @@ export class KnowledgeCheckComponent {
 
   readonly hasNext = computed(() => {
     const cur = this.current();
-    return !!cur && this.activeQuiz().questions.some((q) => q.id !== cur.id && !this.isSolved(q.id));
+    return (
+      !!cur && this.activeQuiz().questions.some((q) => q.id !== cur.id && !this.isSolved(q.id))
+    );
   });
 
   /** Choices are read-only while a request is in flight or after a solved/passed state. */
@@ -545,7 +549,9 @@ export class KnowledgeCheckComponent {
   );
 
   /** Questions this app cannot answer block completion and must not burn attempts. */
-  readonly hasUnsupported = computed(() => this.activeQuiz().questions.some((q) => !this.isSupported(q)));
+  readonly hasUnsupported = computed(() =>
+    this.activeQuiz().questions.some((q) => !this.isSupported(q)),
+  );
 
   /** Move focus after the next render; used when the focused control is removed. */
   private focusSoon(selector: string): void {

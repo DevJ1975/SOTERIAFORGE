@@ -63,7 +63,11 @@ type Choice = ScenarioCard['choices'][number];
                 @if (choice.feedback) {
                   <p class="st__coach"><strong>Coach Ray:</strong> {{ choice.feedback }}</p>
                 }
-                <button type="button" class="st__action" (click)="choice.isCorrect ? next() : rewind()">
+                <button
+                  type="button"
+                  class="st__action"
+                  (click)="choice.isCorrect ? next() : rewind()"
+                >
                   {{ choice.isCorrect ? (isLast() ? 'Finish' : 'Next') : 'Rewind and try again' }}
                 </button>
               </div>
@@ -197,9 +201,7 @@ export class StoryCardsComponent implements OnInit {
   protected readonly doneMessage = signal('');
 
   protected readonly beat = computed(() => this.config().scenarios[this.index()] ?? null);
-  protected readonly isLast = computed(
-    () => this.index() === this.config().scenarios.length - 1,
-  );
+  protected readonly isLast = computed(() => this.index() === this.config().scenarios.length - 1);
 
   ngOnInit(): void {
     const errors = validateCardGameConfig(this.config());
@@ -236,8 +238,8 @@ export class StoryCardsComponent implements OnInit {
     }
     const scenarios = this.config().scenarios;
     const choices = this.first();
-    const correct = scenarios.filter((s) =>
-      s.choices.find((c) => c.id === choices[s.id])?.isCorrect,
+    const correct = scenarios.filter(
+      (s) => s.choices.find((c) => c.id === choices[s.id])?.isCorrect,
     ).length;
     const score = Math.round((correct / scenarios.length) * 100);
     const message = `Shift over. You made ${correct} of ${scenarios.length} calls right the first time — ${score}%.`;

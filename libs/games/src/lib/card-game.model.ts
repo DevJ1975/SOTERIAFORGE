@@ -310,7 +310,9 @@ function validateSortBuckets(cfg: SortBucketsConfig): string[] {
   if (cfg.layout === 'label') {
     const zones = (cfg.buckets ?? []).map((b) => b.zone);
     if (zones.some((z) => !z || !(LABEL_ZONES as readonly string[]).includes(z)))
-      errors.push(`sort_buckets: in label layout every bucket needs a zone (${LABEL_ZONES.join(', ')})`);
+      errors.push(
+        `sort_buckets: in label layout every bucket needs a zone (${LABEL_ZONES.join(', ')})`,
+      );
     else if (new Set(zones).size !== zones.length)
       errors.push('sort_buckets: in label layout each zone is used once');
   }

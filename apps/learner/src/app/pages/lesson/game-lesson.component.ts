@@ -233,7 +233,6 @@ function pictureRefs(config: CardGameConfig): Array<readonly [string, string]> {
       add(p.question.id, p.question.imageUrl);
       add(p.answer.id, p.answer.imageUrl);
     });
-  if (config.kind === 'scenario_cards')
-    config.scenarios.forEach((s) => add(s.id, s.imageUrl));
+  if (config.kind === 'scenario_cards') config.scenarios.forEach((s) => add(s.id, s.imageUrl));
   return refs;
 }

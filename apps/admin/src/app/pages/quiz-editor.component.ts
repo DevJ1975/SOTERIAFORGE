@@ -70,8 +70,8 @@ const CHOICE_TYPES: readonly QuestionType[] = ['mcq', 'multi_select', 'true_fals
             </label>
           </div>
           <p class="quiz-editor__hint">
-            Set questions per attempt to use these questions as a bank: each attempt draws
-            that many, spread across objectives, and always includes the must-know ones.
+            Set questions per attempt to use these questions as a bank: each attempt draws that
+            many, spread across objectives, and always includes the must-know ones.
           </p>
           <p-button
             label="Save Settings"

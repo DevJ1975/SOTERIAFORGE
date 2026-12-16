@@ -76,7 +76,9 @@ import {
                 type="button"
                 class="dh__sec-btn"
                 [disabled]="done() || solved()"
-                [attr.aria-label]="'Section ' + sec.number + ', ' + sec.title + '. Choose this section.'"
+                [attr.aria-label]="
+                  'Section ' + sec.number + ', ' + sec.title + '. Choose this section.'
+                "
                 (click)="tap(sec)"
               >
                 <span class="dh__sec-num">Section {{ sec.number }}</span>
@@ -230,9 +232,7 @@ export class DocumentHuntComponent implements OnInit {
     () => this.config().document ?? { title: '', sections: [] as DocumentSection[] },
   );
   protected readonly question = computed(() => this.config().scenarios[this.index()] ?? null);
-  protected readonly isLast = computed(
-    () => this.index() === this.config().scenarios.length - 1,
-  );
+  protected readonly isLast = computed(() => this.index() === this.config().scenarios.length - 1);
   protected readonly clockText = computed(() => {
     const s = this.seconds();
     return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
@@ -283,8 +283,8 @@ export class DocumentHuntComponent implements OnInit {
     this.stopClock();
     const scenarios = this.config().scenarios;
     const picks = this.first();
-    const correct = scenarios.filter((s) =>
-      s.choices.find((c) => c.id === picks[s.id])?.isCorrect,
+    const correct = scenarios.filter(
+      (s) => s.choices.find((c) => c.id === picks[s.id])?.isCorrect,
     ).length;
     const score = Math.round((correct / scenarios.length) * 100);
     const message = `${correct} of ${scenarios.length} found on the first tap, in ${this.clockText()} — ${score}%.`;

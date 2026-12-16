@@ -69,6 +69,9 @@ class QuestionResultSerializer(serializers.Serializer):
     questionId = serializers.CharField()
     correct = serializers.BooleanField()
     awardedPoints = serializers.IntegerField()
+    critical = serializers.BooleanField(
+        required=False, help_text="Sent (true) only for a must-know question."
+    )
 
 
 class AttemptResultSerializer(serializers.Serializer):

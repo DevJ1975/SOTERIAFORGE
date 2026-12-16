@@ -58,10 +58,7 @@ import { StoryCardsComponent } from './story-cards.component';
             />
           }
           @case ('document') {
-            <assurance-document-hunt
-              [config]="scenarios()"
-              (completed)="completed.emit($event)"
-            />
+            <assurance-document-hunt [config]="scenarios()" (completed)="completed.emit($event)" />
           }
           @default {
             <assurance-accessible-card-game
