@@ -29,6 +29,9 @@ written after the fact from the git history.
 
 ### Added
 
+- Public site: email-sized animated GIFs and the Forge logo PNG for the December 2026
+  launch newsletter, under `assets/site/newsletter/2026-12/`. The GoHighLevel email
+  points at these URLs, so they must be deployed before the newsletter is sent.
 - Coach Ray reads every Listen in the Hospitality Safety courses (game instructions, story
   moments, the coaching after each choice, final check questions), and a story choice can
   now carry its own recorded clip. Learners can't press Next on a narrated slide until
