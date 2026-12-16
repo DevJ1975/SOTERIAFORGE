@@ -82,6 +82,36 @@
           "note": ""
         }
       ]
+    },
+    {
+      "slug": "hospitality",
+      "title": "Hospitality Safety",
+      "summary": "Hotels, casinos, restaurants and venues: slips, chemicals, needles, fire, heat, lifting and speaking up, front to back of house.",
+      "intro": "Start with Front to Back of House. Everyone takes it.\nThen take the short course for your job: Housekeeping and Laundry, or Kitchen and Stewarding.\nWork in Nevada? Also take the Nevada add-on.\nThese courses cover the safety training topics in OSHA's general industry standards for hospitality work. Your employer still trains you on the chemicals, equipment and emergency plan at your property, and your supervisor checks that you can do the job safely.",
+      "trailer": "media/hospitality.mp4",
+      "poster": "media/hospitality.jpg",
+      "courses": [
+        {
+          "title": "Hospitality Safety: Front to Back of House",
+          "note": "Start here"
+        },
+        {
+          "title": "Hospitality Safety: Housekeeping and Laundry",
+          "note": "Housekeeping and laundry"
+        },
+        {
+          "title": "Hospitality Safety: Kitchen and Stewarding",
+          "note": "Kitchen and stewarding"
+        },
+        {
+          "title": "Hospitality Safety: Nevada",
+          "note": "Nevada sites"
+        },
+        {
+          "titlePrefix": "Hospitality Safety",
+          "note": ""
+        }
+      ]
     }
   ]
 }

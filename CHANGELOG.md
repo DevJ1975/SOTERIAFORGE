@@ -29,6 +29,13 @@ written after the fact from the git history.
 
 ### Added
 
+- Hospitality Safety courses for hotels, casinos, restaurants and venues (draft for review):
+  "Front to Back of House" for everyone, short Housekeeping and Laundry and Kitchen and
+  Stewarding tracks, and a Nevada add-on, in a new "Hospitality Safety" learner folder with
+  a preview trailer. Mostly photo games for learners who read little. New site profile
+  fields for who handles needles and blood, the panic button, the safety committee and the
+  nearest eyewash. The loader now swaps quiz photos and read-aloud clips for stored files.
+  See docs/hospitality-courses.md. (#157)
 - HazCom Label Check (3D) in Lesson 2: find what's wrong on 8 real container labels against
   an SDS chart (wrong signal word, missing hazard, no label, marker scrawl, torn). (#141)
 - HazCom Eyewash Drill (3D) in Lesson 7: help Dee through a chemical eye splash in order, with a

@@ -16,6 +16,7 @@ from apps.games import sim
 from apps.games.models import Game
 from apps.games.validation import card_game_errors
 from apps.learning.models import Course, Lesson
+from apps.standards.management.commands.seed_forklift_demo import quiz_pictures
 from apps.standards.models import Scenario
 
 pytestmark = [
@@ -148,6 +149,11 @@ LESSON_DIRS = [LIBRARY / MANIFEST["library"] / topic for topic in MANIFEST["less
 STANDALONE_DIRS = [
     LIBRARY / "general-industry" / "hazcom_right_to_know",
     LIBRARY / "general-industry" / "hazcom_california",
+    # Hospitality: the core and its short follow-on courses (tracks, Nevada add-on).
+    LIBRARY / "hospitality" / "front_to_back",
+    LIBRARY / "hospitality" / "housekeeping",
+    LIBRARY / "hospitality" / "kitchen",
+    LIBRARY / "hospitality" / "nevada",
 ]
 
 
@@ -170,11 +176,17 @@ def test_every_lesson_folder_is_valid(folder):
     data = json.loads((folder / "course.json").read_text(encoding="utf-8"))
     for spec in data["games"].values():
         assert card_game_errors(spec["config"]) == []
-    parse_questions(data["quiz"]["questions"])
+    # Picture quizzes name `picture:<key>` from the course's own list; the loader swaps
+    # those for stored asset refs, so check the shape the grader will actually see.
+    refs = {
+        key: f"asset:00000000-0000-0000-0000-{i:012d}" for i, key in enumerate(data["pictures"])
+    }
+    parse_questions(quiz_pictures(data["quiz"]["questions"], refs))
     bank_file = folder / "exam-bank.json"
     if bank_file.exists():
         bank = json.loads(bank_file.read_text(encoding="utf-8"))
-        parse_questions([{k: v for k, v in q.items() if k != "objective"} for q in bank["items"]])
+        items = [{k: v for k, v in q.items() if k != "objective"} for q in bank["items"]]
+        parse_questions(quiz_pictures(items, refs))
         assert all(q["objective"] for q in bank["items"])
     for slides in data["decks"].values():
         for slide in slides:
@@ -190,8 +202,11 @@ def test_every_lesson_folder_loads(lakewood, folder, tmp_path, settings):
     settings.STANDARDS_LOCAL_ROOT = str(tmp_path / "bucket")
     out = seed(lakewood, folder, "--player-url", PLAYER)
     assert "Missing" not in out and "Left out" not in out
-    title = json.loads((folder / "course.json").read_text(encoding="utf-8"))["title"]
-    assert Lesson.objects.filter(tenant=lakewood, module__course__title=title).exists()
+    data = json.loads((folder / "course.json").read_text(encoding="utf-8"))
+    assert Lesson.objects.filter(tenant=lakewood, module__course__title=data["title"]).exists()
+    if "validForMonths" in data:  # yearly courses (California workplace violence)
+        course = Course.objects.get(tenant=lakewood, title=data["title"])
+        assert course.valid_for_months == data["validForMonths"]
 
 
 @pytest.mark.skipif(sim.forge_sim is None, reason="forge_sim wheel not installed")
@@ -424,3 +439,30 @@ def test_a_folder_with_no_course_games_says_so(lakewood, library_copy, tmp_path)
     renamed = root.rename(tmp_path / "copy-of-loto")
     out = seed(lakewood, renamed, "--games-url", GAMES)
     assert "No Unity games for copy-of-loto" in out
+
+
+def test_quiz_pictures_swap_course_pictures_for_stored_refs():
+    # Final-check photos are named like slide pictures ("picture:<name>"); the loader
+    # swaps in the stored asset ref, and drops a picture that wasn't stored so the
+    # question still reads in words.
+
+    raw = [
+        {
+            "id": "q1",
+            "image": {"src": "picture:counter", "alt": "A parts counter."},
+            "options": [
+                {"id": "a", "text": "Yes", "image": {"src": "picture:gone", "alt": "x"}},
+                {"id": "b", "text": "No"},
+            ],
+        }
+    ]
+    out = quiz_pictures(raw, {"counter": "asset:11111111-1111-1111-1111-111111111111"})
+    assert out[0]["image"]["src"] == "asset:11111111-1111-1111-1111-111111111111"
+    assert "image" not in out[0]["options"][0]
+    assert raw[0]["image"]["src"] == "picture:counter"  # course.json data untouched
+    assert "image" not in quiz_pictures(raw, {})[0]
+
+    raw[0]["audio"] = "media:final_q1.mp3"
+    clips = {"final_q1.mp3": "asset:22222222-2222-2222-2222-222222222222"}
+    assert quiz_pictures(raw, {}, clips)[0]["audio"] == clips["final_q1.mp3"]
+    assert "audio" not in quiz_pictures(raw, {})[0]

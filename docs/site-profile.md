@@ -40,6 +40,10 @@ Each field holds up to 200 characters. Extra spaces and line breaks are tidied u
 | Where the written HazCom program is kept | HazCom: Your Right to Know                   | Blue binder in the EHS office                         |
 | Spill kit locations                      | L12 HazMat and dust                          | Yellow cabinets by docks 2 and 6                      |
 | Confined space rescue call               | L13 Confined spaces                          | Radio channel 1, then ext. 5911                       |
+| Who picks up needles and cleans up blood | Hospitality Safety: Front to Back of House   | Security, radio channel 3, or ext. 4400               |
+| How to call for help when working alone  | Hospitality Safety: Front to Back of House   | Press the safety button on your badge                 |
+| Safety committee members                 | Hospitality Safety: Nevada                   | Ana (housekeeping), Ray (kitchen); meets 1st Tuesday  |
+| Nearest eyewash stations                 | Hospitality core, Housekeeping and Laundry   | Housekeeping closet on every floor, dish room         |
 
 ## Check it worked
 
@@ -55,7 +59,8 @@ offline use may keep the old wording until they are opened online again.
 Write a placeholder as `{{site.<field>}}` in any slide text, for example
 `At your site: meet at {{site.assembly_point}}.` The field names are:
 `report_method`, `safety_contact`, `emergency_number`, `assembly_point`,
-`sds_location`, `hazcom_program_location`, `spill_kit`, `rescue_number`. An unknown name shows as blank, and a
+`sds_location`, `hazcom_program_location`, `spill_kit`, `rescue_number`, `sharps_contact`,
+`panic_button`, `safety_committee`, `eyewash_location`. An unknown name shows as blank, and a
 test (`backend/tests/test_site_profile.py`) fails if a Forge Manufacturing lesson
 uses one.
 

@@ -85,6 +85,22 @@
       "version": "0.2.1",
       "fingerprint": "5a80c98d72ccd6a68eef218aa3abc7ed23a3cefe348fafb294d13bccda295a5e"
     },
+    "backend/data/library/hospitality/front_to_back": {
+      "version": "0.1.0",
+      "fingerprint": "050332ee3e36652ab275f464e810ace209c68c8649f8b6618358577cb4bae90a"
+    },
+    "backend/data/library/hospitality/housekeeping": {
+      "version": "0.1.0",
+      "fingerprint": "e8e406ef075a790b36ce71963a68a9247fdd30042ac15a356b2809743a89c8a6"
+    },
+    "backend/data/library/hospitality/kitchen": {
+      "version": "0.1.0",
+      "fingerprint": "a82e677d95276ddfedaf645e0cb63e25dd4f18652a097e4ef15171b5062d9ba6"
+    },
+    "backend/data/library/hospitality/nevada": {
+      "version": "0.1.0",
+      "fingerprint": "9df4a59b1b673bc8fc3482ff74b8da9401dc136d30a5839cfa82325446f5a82a"
+    },
     "content/packs/construction-core.json": {
       "version": "0.2.1",
       "fingerprint": "c8fd3ebf7981c4def689c84f6be32069678be5882bbc86d8a149e9fd7d2c9e3f"
