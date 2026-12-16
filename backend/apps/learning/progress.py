@@ -52,10 +52,11 @@ def lock_enrollment(enrollment: Enrollment) -> Enrollment:
 def course_progress(enrollment: Enrollment) -> tuple[int, int]:
     """(places in the course, places done). A lesson and its accessible alternatives are
     one place: completing any of them counts it (docs/content-packs.md)."""
+    # A test-out check is optional, so it is never a place the learner must finish.
     lessons = list(
-        Lesson.objects.filter(module__course_id=enrollment.course_id).values_list(
-            "id", "alternative_for_id"
-        )
+        Lesson.objects.filter(module__course_id=enrollment.course_id)
+        .exclude(role="test_out")
+        .values_list("id", "alternative_for_id")
     )
     completed = set(
         LessonProgress.objects.filter(
@@ -73,10 +74,20 @@ def course_progress(enrollment: Enrollment) -> tuple[int, int]:
 
 
 def complete_lesson(
-    enrollment: Enrollment, lesson: Lesson, *, score: int | None = None, extra_xp: int = 0
+    enrollment: Enrollment,
+    lesson: Lesson,
+    *,
+    score: int | None = None,
+    extra_xp: int = 0,
+    credited_by: str = "",
 ):
     """`extra_xp` is quiz points converted to XP by the caller; it is paid only on the
-    first completion, together with the lesson's own reward."""
+    first completion, together with the lesson's own reward.
+
+    `credited_by` ("test_out") marks a lesson completed without being done: it is
+    recorded on the progress row and earns no lesson XP or badges, because the
+    learner didn't do the lesson (the test-out quiz pays its own XP).
+    """
     with transaction.atomic():
         enrollment = lock_enrollment(enrollment)
         now = timezone.now()
@@ -90,6 +101,7 @@ def complete_lesson(
         first = progress.completed_at is None
         if first:
             progress.completed_at = now
+            progress.credited_by = credited_by
         if score is not None and (first or progress.score is None or score > progress.score):
             # A later pass (a quiz retake, a replayed completion) never lowers the score
             # already on record: the learner keeps their best.
@@ -114,6 +126,7 @@ def complete_lesson(
         award = None
         if first:
             events.completed_event(enrollment, lesson, score)
+        if first and not credited_by:
             award = award_lesson(enrollment=enrollment, lesson=lesson, extra_xp=extra_xp, now=now)
             earned = badges.evaluate(tenant=enrollment.tenant, member=enrollment.member, now=now)
             award = replace(
@@ -126,6 +139,16 @@ def complete_lesson(
                 tenant=enrollment.tenant,
                 target=lesson,
                 enrollment=str(enrollment.pk),
+                score=score,
+            )
+        if first and credited_by:
+            record(
+                action="learning.lesson.credited",
+                actor=enrollment.member,
+                tenant=enrollment.tenant,
+                target=lesson,
+                enrollment=str(enrollment.pk),
+                credited_by=credited_by,
                 score=score,
             )
         if course_finished:

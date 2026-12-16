@@ -26,20 +26,20 @@
       "fingerprint": "9342ed6082cf342d60ac95b7485341f9cce50d09ceebe223eac1570249c7395d"
     },
     "backend/data/library/general-industry/electrical": {
-      "version": "0.4.0",
-      "fingerprint": "4d49b6ee4e8febd0c4226eb54e769202fa42b3dfb757dc7000aff5c1343b4bf9"
+      "version": "0.5.0",
+      "fingerprint": "4bbdf37b3d2d6b8178f88391f079587d6f891eb80e97c809dc7358cde0ffdc8c"
     },
     "backend/data/library/general-industry/ergonomics": {
-      "version": "0.1.1",
-      "fingerprint": "96cab8f78afd7d57d287dc9173bbddd7c2099df678b8c744f05251fcf920403b"
+      "version": "0.2.0",
+      "fingerprint": "df2fdfffd28c85425de5d1c1913631b95f325a6e8ffa6a74e1488464601e9f7a"
     },
     "backend/data/library/general-industry/exit_fire": {
-      "version": "0.3.1",
-      "fingerprint": "ba30f4a188f82e5461a8d3f29f05332dba20d56a83ed98a9d4b6c3750d135d51"
+      "version": "0.4.0",
+      "fingerprint": "24c7bbacc94bf259944d8e5169138bf8ea5e8766068c1782b07fdc8feac9554e"
     },
     "backend/data/library/general-industry/hazcom": {
-      "version": "0.4.0",
-      "fingerprint": "c5b4d3af7cba99b1b86913c06130781a1a86f5a063005626e816cce76b15b89a"
+      "version": "0.5.0",
+      "fingerprint": "3a0f0c50c834f8f3a0c3b0bfaa78b1f7eea95d881e4865916d3229b8790eff01"
     },
     "backend/data/library/general-industry/hazcom_california": {
       "version": "0.1.0",
@@ -50,40 +50,40 @@
       "fingerprint": "60e59a5f1f9315042ca6e7da08be8e1d28eb37b7abbdbfffd8adab328f4c3e66"
     },
     "backend/data/library/general-industry/hazmat_dust": {
-      "version": "0.3.1",
-      "fingerprint": "95b9c0a30c0a836d807fa0aebd363ae249b24477ccc74cf923c9f528cf1ff18e"
+      "version": "0.4.0",
+      "fingerprint": "63abb31cb3c9d062c1aa0ba8a62902af56ed95caa82209d5e208f040439a2dbb"
     },
     "backend/data/library/general-industry/loto": {
-      "version": "0.3.0",
-      "fingerprint": "c898f7c75735dea26fa3a7190f2d77457bb3dc83bef930455431c9cabd94b911"
+      "version": "0.4.0",
+      "fingerprint": "965ecfe8b503c047621ff6fe947b350e1841ab878a3e84c276fd26359116c911"
     },
     "backend/data/library/general-industry/machine_guarding": {
-      "version": "0.2.1",
-      "fingerprint": "378cc57c7d8088a1215bfe3d4f615bb1e44766acf7f03fb88f19b6eba4b6d0a3"
+      "version": "0.3.0",
+      "fingerprint": "320dbd501637ada6508b650f05ebaa7aca4d3b915b1671a7f00d69059f85990e"
     },
     "backend/data/library/general-industry/materials_handling": {
-      "version": "0.1.1",
-      "fingerprint": "0c5ff0e5aae9cf93b7a40cf1c9efcf4a2e950721e40d5c177f29165a6feef12e"
+      "version": "0.2.0",
+      "fingerprint": "65b8460195f611e96ef36374058f606cad5e9c80395bc19fdf4988beb753f221"
     },
     "backend/data/library/general-industry/osha": {
-      "version": "0.3.1",
-      "fingerprint": "f7696dcfc05e71189c943590641bd831e32f02509bb486a81b04bc5beee1d5bc"
+      "version": "0.4.0",
+      "fingerprint": "d2a343fb0d3d37dad8eb6dccffd7b6693170128fe6b99a3613e776a74815d8e3"
     },
     "backend/data/library/general-industry/pit": {
       "version": "0.2.1",
       "fingerprint": "b89bc73785dc9c869720e775051e1f625a97546b3ab14f034d049c0b9d576533"
     },
     "backend/data/library/general-industry/ppe": {
-      "version": "0.2.1",
-      "fingerprint": "9090ff981d5eb3edef496f1900a2c21ba54ab1c08282600cd8b585756bb3eaad"
+      "version": "0.3.0",
+      "fingerprint": "2d5f17d879bb1224bf9fd010fbd26413f6f181f737d951c1cc1c947bc9988553"
     },
     "backend/data/library/general-industry/safety_programs": {
-      "version": "0.3.1",
-      "fingerprint": "588b3bb87178c7c046a22c8db9bfae6078d1a0804530a4c22117cb8b01f38e52"
+      "version": "0.4.0",
+      "fingerprint": "cf6c0ec36884673eaaec440192bb64cae8232e47346d5806b609552eedace62b"
     },
     "backend/data/library/general-industry/walking_surfaces": {
-      "version": "0.2.1",
-      "fingerprint": "5a80c98d72ccd6a68eef218aa3abc7ed23a3cefe348fafb294d13bccda295a5e"
+      "version": "0.3.0",
+      "fingerprint": "5a832e601b045761dfc8e5949fd6496d4dfa5c7e08c60b882044dc2b607f422a"
     },
     "content/packs/construction-core.json": {
       "version": "0.2.1",

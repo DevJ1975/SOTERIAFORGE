@@ -1,8 +1,14 @@
-# Changelog: Forge Manufacturing · Lesson 7: Lockout/Tagout (prototype)
+# Changelog: Forge Manufacturing · Lesson 7: Lockout/Tagout
 
 What changed in this lesson, newest first, written for trainers. The version is the
 `"version"` in course.json. It stays 0.x until the lesson's review is signed off.
 How to add an entry and pick major, minor or patch: docs/course-versioning.md.
+
+## [0.4.0] - 2026-12-16
+
+### Changed
+
+- Title is now "Lockout/Tagout" (was "Lockout/Tagout (prototype)"). Existing courses are renamed in place, so progress and certificates stay. No test-out for this lesson on purpose: lockout needs the full instruction.
 
 ## [0.3.0] - 2026-12-16
 

@@ -147,7 +147,9 @@ class LessonWriteSerializer(serializers.ModelSerializer):
         return [dict(kp) for kp in value]
 
 
-def lesson_summary(lesson: Lesson, completed_ids: set) -> dict:
+def lesson_summary(
+    lesson: Lesson, completed_ids: set, credited_ids: frozenset = frozenset()
+) -> dict:
     return {
         "id": str(lesson.pk),
         "title": lesson.title,
@@ -158,6 +160,10 @@ def lesson_summary(lesson: Lesson, completed_ids: set) -> dict:
         "hasQuiz": lesson.quiz_id is not None,
         "completed": lesson.pk in completed_ids,
         "alternativeFor": str(lesson.alternative_for_id) if lesson.alternative_for_id else None,
+        # "test_out" for the optional check at the start of a course, else "".
+        "role": lesson.role,
+        # Completed by passing the test-out rather than by doing the lesson.
+        "testedOut": lesson.pk in credited_ids,
     }
 
 
@@ -239,6 +245,9 @@ class LessonSummarySerializer(serializers.Serializer):
     hasQuiz = serializers.BooleanField()
     completed = serializers.BooleanField()
     alternativeFor = serializers.UUIDField(allow_null=True)
+    # "test_out" for the optional check at the start of a course, "" for a lesson.
+    role = serializers.CharField(allow_blank=True)
+    testedOut = serializers.BooleanField()
 
 
 class ModuleOutlineSerializer(ModuleSerializer):

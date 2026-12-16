@@ -128,6 +128,12 @@ class Lesson(models.Model):
     alternative_for = models.ForeignKey(
         "self", on_delete=models.SET_NULL, null=True, blank=True, related_name="alternatives"
     )
+    # What part the lesson plays in its course. "test_out" is an optional check at the
+    # start: it is not a place the learner has to finish (progress.course_progress skips
+    # it), and passing it credits the rest of the course (assessments.views).
+    role = models.CharField(
+        max_length=20, blank=True, default="", choices=[("", "Lesson"), ("test_out", "Test out")]
+    )
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -274,6 +280,10 @@ class LessonProgress(models.Model):
     # (`progress.add_seat_time`). Each beat is capped by the wall clock since the last.
     seconds_spent = models.PositiveIntegerField(default=0)
     last_beat_at = models.DateTimeField(null=True, blank=True)
+    # How the lesson was completed when it wasn't done in full: "test_out" means the
+    # learner passed the course's test-out check instead. Kept so records and reports
+    # (and an auditor) can tell the two apart.
+    credited_by = models.CharField(max_length=20, blank=True, default="")
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:

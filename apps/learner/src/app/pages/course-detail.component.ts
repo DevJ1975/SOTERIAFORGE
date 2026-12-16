@@ -169,40 +169,79 @@ const CONTENT_TYPE_LABELS: Record<ContentType, string> = {
             </h2>
             <ul class="cd__lessons">
               @for (lesson of mod.lessons; track lesson.id) {
-                <li>
-                  <a
-                    class="sf-card cd__lesson"
-                    [class.cd__lesson--done]="lesson.completed"
-                    [routerLink]="['/courses', c.id, 'lessons', lesson.id]"
-                  >
-                    <span class="cd__check" aria-hidden="true">
-                      @if (lesson.completed) {
-                        <sf-icon name="check" size="sm" />
-                      }
-                    </span>
-                    <span class="cd__lesson-body">
-                      <span class="cd__lesson-title">{{ lesson.title }}</span>
-                      <span class="cd__meta">
-                        <span class="sf-tag">{{ typeLabel(lesson) }}</span>
-                        @if (lesson.estimatedMinutes !== null) {
-                          <span class="sf-sub">{{ lesson.estimatedMinutes }} min</span>
-                        }
-                        @if (lesson.hasQuiz) {
-                          <span class="sf-tag sf-tag--ember">Knowledge check</span>
-                        }
-                        @if (lessonOfflineTag(lesson.id); as tag) {
-                          <span class="sf-tag cd__needs-net">{{ tag }}</span>
-                        }
-                        @for (tag of lesson.frameworkTags; track tag) {
-                          <span class="sf-tag sf-tag--navy">{{ tag }}</span>
+                @if (lesson.role === 'test_out') {
+                  <!-- The optional test-out: shown apart from the lessons so nobody
+                       mistakes it for a required step, and so the rules (bar, one try)
+                       are read before starting rather than discovered after. -->
+                  <li>
+                    <a
+                      class="sf-card cd__lesson cd__testout"
+                      [class.cd__lesson--done]="lesson.completed"
+                      [routerLink]="['/courses', c.id, 'lessons', lesson.id]"
+                    >
+                      <span class="cd__check" aria-hidden="true">
+                        @if (lesson.completed) {
+                          <sf-icon name="check" size="sm" />
                         }
                       </span>
-                    </span>
-                    <span class="cd__status">
-                      {{ lesson.completed ? 'Completed' : 'Not completed' }}
-                    </span>
-                  </a>
-                </li>
+                      <span class="cd__lesson-body">
+                        <span class="cd__meta">
+                          <span class="sf-tag sf-tag--navy">Optional</span>
+                        </span>
+                        <span class="cd__lesson-title">{{ lesson.title }}</span>
+                        <span class="sf-sub cd__testout-rules">
+                          Already know this topic? Answer the questions (about
+                          {{ lesson.estimatedMinutes ?? 10 }} min). Score 90% or better and the
+                          lesson is marked done. You get one try; if you miss, just take the lesson.
+                        </span>
+                      </span>
+                      <span class="cd__status">
+                        {{ lesson.completed ? 'Passed' : 'Not taken' }}
+                      </span>
+                    </a>
+                  </li>
+                } @else {
+                  <li>
+                    <a
+                      class="sf-card cd__lesson"
+                      [class.cd__lesson--done]="lesson.completed"
+                      [routerLink]="['/courses', c.id, 'lessons', lesson.id]"
+                    >
+                      <span class="cd__check" aria-hidden="true">
+                        @if (lesson.completed) {
+                          <sf-icon name="check" size="sm" />
+                        }
+                      </span>
+                      <span class="cd__lesson-body">
+                        <span class="cd__lesson-title">{{ lesson.title }}</span>
+                        <span class="cd__meta">
+                          <span class="sf-tag">{{ typeLabel(lesson) }}</span>
+                          @if (lesson.estimatedMinutes !== null) {
+                            <span class="sf-sub">{{ lesson.estimatedMinutes }} min</span>
+                          }
+                          @if (lesson.hasQuiz) {
+                            <span class="sf-tag sf-tag--ember">Knowledge check</span>
+                          }
+                          @if (lessonOfflineTag(lesson.id); as tag) {
+                            <span class="sf-tag cd__needs-net">{{ tag }}</span>
+                          }
+                          @for (tag of lesson.frameworkTags; track tag) {
+                            <span class="sf-tag sf-tag--navy">{{ tag }}</span>
+                          }
+                        </span>
+                      </span>
+                      <span class="cd__status">
+                        {{
+                          lesson.testedOut
+                            ? 'Tested out'
+                            : lesson.completed
+                              ? 'Completed'
+                              : 'Not completed'
+                        }}
+                      </span>
+                    </a>
+                  </li>
+                }
               }
             </ul>
           </section>
@@ -259,6 +298,14 @@ const CONTENT_TYPE_LABELS: Record<ContentType, string> = {
       }
       .cd__label {
         margin-right: var(--sf-space-2, 0.5rem);
+      }
+      .cd__testout {
+        border: 1px dashed var(--sf-navy, #1d3557);
+        background: color-mix(in srgb, var(--sf-navy, #1d3557) 4%, transparent);
+      }
+      .cd__testout-rules {
+        display: block;
+        margin-top: 0.2rem;
       }
       .cd__lessons {
         list-style: none;
@@ -416,12 +463,20 @@ export class CourseDetailComponent implements OnInit {
   );
   protected readonly totalMinutes = computed(() =>
     (this.course()?.modules ?? []).reduce(
-      (sum, m) => sum + m.lessons.reduce((s, l) => s + (l.estimatedMinutes ?? 0), 0),
+      // The optional test-out isn't part of the time the course takes.
+      (sum, m) =>
+        sum +
+        m.lessons
+          .filter((l) => l.role !== 'test_out')
+          .reduce((s, l) => s + (l.estimatedMinutes ?? 0), 0),
       0,
     ),
   );
   protected readonly lessonCount = computed(() =>
-    (this.course()?.modules ?? []).reduce((sum, m) => sum + m.lessons.length, 0),
+    (this.course()?.modules ?? []).reduce(
+      (sum, m) => sum + m.lessons.filter((l) => l.role !== 'test_out').length,
+      0,
+    ),
   );
 
   ngOnInit(): void {

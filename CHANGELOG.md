@@ -29,6 +29,7 @@ written after the fact from the git history.
 
 ### Added
 
+- Optional "Already know this? Test out" check at the start of 11 Forge Manufacturing lessons: the lesson's 12-question bank, 90% to pass, one try per training cycle; passing marks the lesson done as "Tested out" (kept apart from a full completion, no lesson XP). Lockout/Tagout, Forklifts and Confined Spaces have none.
 - 2027 rule updates, light pass: Forge Manufacturing Lesson 7 (Lockout/Tagout) has a new
   "What's coming: OSHA's lockout update" slide with a Coach Ray clip, and Lessons 4 and 7 now
   cite NFPA 70E (2027 edition) for electrical safe work. New `docs/regulatory-watch.md` lists
@@ -112,6 +113,7 @@ written after the fact from the git history.
 
 ### Changed
 
+- Lesson 7 is now "Lockout/Tagout" (no "(prototype)"); course loaders rename a course in place from its "formerTitles", so learners keep their progress.
 - iPhone app: the sign-in screen no longer offers "Set up a shared iPad" on phones
   (shared mode is for site iPads; MDM-managed phones still work). (#143)
 - iPad and iPhone app: Unity games and other cmi5 lessons fill the screen on iPad with

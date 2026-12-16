@@ -83,6 +83,10 @@ export const apiLessonSummary = z.object({
   completed: z.boolean(),
   /** Set on an accessible alternative: the lesson it stands in for. */
   alternativeFor: uuid.nullable().default(null),
+  /** "test_out": the optional check at the start of a course; "" for a lesson. */
+  role: z.string().default(''),
+  /** Completed by passing the test-out rather than by doing the lesson. */
+  testedOut: z.boolean().default(false),
 });
 export type ApiLessonSummary = z.infer<typeof apiLessonSummary>;
 

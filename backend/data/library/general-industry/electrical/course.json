@@ -1,13 +1,14 @@
 {
   "format": 1,
   "pack": "forge-manufacturing",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "category": "general-industry",
   "assetPrefix": "forge-mfg-l04-",
   "title": "Forge Manufacturing · Lesson 4: Electrical Safety",
   "description": "Lesson 4 of Forge Manufacturing: spotting electrical hazards (damaged cords, missing covers, daisy chains, blocked panels), qualified versus unqualified work, cords, grounding and GFCIs, panel clearance, wet areas and ladders, de-energizing, overhead lines, and what to do when someone is shocked.",
   "summary": "See electrical hazards before anyone touches them, know what's your job and what's the electrician's, and kill the power first if someone is shocked.",
   "tags": ["forge-manufacturing", "GI.ELEC", "29-cfr-1910-subpart-s"],
+  "testOut": { "passThreshold": 90 },
   "cover": "cover",
   "voice": {
     "provider": "elevenlabs",

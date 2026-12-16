@@ -1,13 +1,16 @@
 {
   "format": 1,
   "pack": "forge-manufacturing",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "category": "general-industry",
   "assetPrefix": "forge-mfg-l06-",
   "title": "Forge Manufacturing · Lesson 6: Hazard Communication",
   "description": "Lesson 6 of Forge Manufacturing: your right to know, unlabeled containers, the six parts of a GHS label, the eight pictograms, secondary container labels, finding answers on the 16-section safety data sheet, storage and mixing, small spills, exposure routes, and the 2024 update to the standard.",
   "summary": "Read the label before you pour, label every container, never mix without a procedure, and find what you need on the SDS fast.",
   "tags": ["forge-manufacturing", "GI.HAZCOM", "29-cfr-1910-1200"],
+  "testOut": {
+    "passThreshold": 90
+  },
   "cover": "cover",
   "voice": {
     "provider": "elevenlabs",

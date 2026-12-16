@@ -1,13 +1,14 @@
 {
   "format": 1,
   "pack": "forge-manufacturing",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "category": "general-industry",
   "assetPrefix": "forge-mfg-l01-",
   "title": "Forge Manufacturing · Lesson 1: Introduction to OSHA",
   "description": "Lesson 1 of Forge Manufacturing: what OSHA is, the General Duty Clause, workers' rights (training, injury records, inspections, exposure records), how to report a hazard, and protection from retaliation under Section 11(c).",
   "summary": "Know your rights at work, how to report a hazard, and what to do if you're punished for it.",
   "tags": ["forge-manufacturing", "GI.OSHA", "osh-act", "29-cfr-1904"],
+  "testOut": { "passThreshold": 90 },
   "cover": "cover",
   "voice": {
     "provider": "elevenlabs",

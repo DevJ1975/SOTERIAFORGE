@@ -4,6 +4,12 @@ What changed in this lesson, newest first, written for trainers. The version is 
 `"version"` in course.json. It stays 0.x until the lesson's review is signed off.
 How to add an entry and pick major, minor or patch: docs/course-versioning.md.
 
+## [0.5.0] - 2026-12-16
+
+### Added
+
+- Optional "Already know this? Test out" check at the start, built from this lesson's 12-question bank: 90% to pass, one try per training cycle. Passing marks the lesson done as "Tested out". Nothing in the lesson itself changed.
+
 ## [0.4.0] - 2026-12-16
 
 ### Changed

@@ -1,13 +1,16 @@
 {
   "format": 1,
   "pack": "forge-manufacturing",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "category": "general-industry",
   "assetPrefix": "forge-mfg-l11-",
   "title": "Forge Manufacturing · Lesson 11: Ergonomics",
   "description": "Lesson 11 of Forge Manufacturing: musculoskeletal disorders and the five risk factors (force, repetition, awkward posture, vibration, contact stress), setting up a workstation, changing the job instead of the person, reporting early symptoms, and the General Duty Clause.",
   "summary": "Know the five risk factors, fit the work to your body, and report early symptoms while they're easy to fix.",
   "tags": ["forge-manufacturing", "GI.ERGO", "osh-act-5a1", "29-cfr-1904-35"],
+  "testOut": {
+    "passThreshold": 90
+  },
   "cover": "cover",
   "voice": {
     "provider": "elevenlabs",

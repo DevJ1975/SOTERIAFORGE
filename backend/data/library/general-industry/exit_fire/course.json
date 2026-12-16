@@ -1,13 +1,14 @@
 {
   "format": 1,
   "pack": "forge-manufacturing",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "category": "general-industry",
   "assetPrefix": "forge-mfg-l03-",
   "title": "Forge Manufacturing · Lesson 3: Exit Routes, Emergency Plans and Fire",
   "description": "Lesson 3 of Forge Manufacturing: compliant exit routes and common violations, the emergency action plan, alarms, evacuation and headcount, fire classes, PASS and when not to fight a fire, extinguisher upkeep, fire prevention and hot work.",
   "summary": "Know two ways out, what the alarm means, and when to use an extinguisher or just get out.",
   "tags": ["forge-manufacturing", "GI.FIRE", "29-cfr-1910-subpart-e", "29-cfr-1910-157"],
+  "testOut": { "passThreshold": 90 },
   "cover": "cover",
   "voice": {
     "provider": "elevenlabs",

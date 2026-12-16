@@ -96,6 +96,15 @@ def completed_lesson_ids(enrollment: Enrollment | None) -> set:
 
 def outline(course, enrollment: Enrollment | None) -> dict:
     done = completed_lesson_ids(enrollment)
+    credited = (
+        frozenset(
+            LessonProgress.objects.filter(enrollment=enrollment)
+            .exclude(credited_by="")
+            .values_list("lesson_id", flat=True)
+        )
+        if enrollment
+        else frozenset()
+    )
     modules = course.modules.prefetch_related(
         Prefetch("lessons", queryset=Lesson.objects.order_by("order", "created_at"))
     )
@@ -105,7 +114,7 @@ def outline(course, enrollment: Enrollment | None) -> dict:
         "modules": [
             {
                 **ModuleSerializer(m).data,
-                "lessons": [lesson_summary(lesson, done) for lesson in m.lessons.all()],
+                "lessons": [lesson_summary(lesson, done, credited) for lesson in m.lessons.all()],
             }
             for m in modules
         ],

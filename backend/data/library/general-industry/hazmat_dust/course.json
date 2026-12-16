@@ -1,13 +1,16 @@
 {
   "format": 1,
   "pack": "forge-manufacturing",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "category": "general-industry",
   "assetPrefix": "forge-mfg-l12-",
   "title": "Forge Manufacturing · Lesson 12: HazMat and Combustible Dust",
   "description": "Lesson 12 of Forge Manufacturing: the dust explosion pentagon and secondary explosions, housekeeping without making a dust cloud, controlling ignition, flammable liquid vapors, safety cans and cabinets, bonding and grounding, and when a spill is yours to clean up per the SDS versus when to get out and call.",
   "summary": "Keep dust from becoming a cloud, store and pour flammables right, and know when a spill is yours to clean and when to leave.",
   "tags": ["forge-manufacturing", "GI.HAZMAT", "29-cfr-1910-106", "29-cfr-1910-22"],
+  "testOut": {
+    "passThreshold": 90
+  },
   "cover": "cover",
   "voice": {
     "provider": "elevenlabs",

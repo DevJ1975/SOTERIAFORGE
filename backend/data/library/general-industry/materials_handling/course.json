@@ -1,13 +1,16 @@
 {
   "format": 1,
   "pack": "forge-manufacturing",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "category": "general-industry",
   "assetPrefix": "forge-mfg-l10-",
   "title": "Forge Manufacturing · Lesson 10: Materials Handling",
   "description": "Lesson 10 of Forge Manufacturing: stable stacking and clean storage, sprinkler clearance, rack load ratings and reporting rack damage, conveyors, hoists and slings awareness, staying out from under suspended loads, and planning every manual lift.",
   "summary": "Stack it stable, respect the rack rating, report damage, stay out from under loads, and plan every lift.",
   "tags": ["forge-manufacturing", "GI.MH", "29-cfr-1910-subpart-n"],
+  "testOut": {
+    "passThreshold": 90
+  },
   "cover": "cover",
   "voice": {
     "provider": "elevenlabs",

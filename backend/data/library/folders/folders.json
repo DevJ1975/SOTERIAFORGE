@@ -14,7 +14,7 @@
           "note": "Start here"
         },
         {
-          "title": "Forklift Operator: Classroom (Warehouse)",
+          "title": "Forklift Simulator Classroom Course",
           "note": "Classroom"
         },
         {
@@ -61,7 +61,7 @@
       "slug": "hazcom",
       "title": "Hazard Communication",
       "summary": "Read labels and pictograms, find what you need on the safety data sheet, and know what to do if you're splashed.",
-      "intro": "Start with Your Right to Know.\nWork in California? Also take the California add-on.\nThe refresher is a quick reminder you can take any time.\nThis covers the topics in OSHA's Hazard Communication standard (29 CFR 1910.1200(h)). Your employer still trains you on the chemicals at your site and shows you where its safety data sheets are kept, and trains you again when a new hazard comes into your work area.",
+      "intro": "Start with Your Right to Know.\nWork in California? Also take the California add-on.\nThis covers the topics in OSHA's Hazard Communication standard (29 CFR 1910.1200(h)). Your employer still trains you on the chemicals at your site and shows you where its safety data sheets are kept, and trains you again when a new hazard comes into your work area.",
       "trailer": "media/hazcom.mp4",
       "poster": "media/hazcom.jpg",
       "courses": [
@@ -72,10 +72,6 @@
         {
           "title": "Hazard Communication: California",
           "note": "California sites"
-        },
-        {
-          "title": "Hazard Communication: Read the Label",
-          "note": "Refresher"
         },
         {
           "titlePrefix": "Hazard Communication",

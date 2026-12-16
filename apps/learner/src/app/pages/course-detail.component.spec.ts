@@ -155,6 +155,47 @@ describe('CourseDetailComponent', () => {
     expect(api.enroll).not.toHaveBeenCalled();
   });
 
+  it('shows the optional test-out apart, leaves it out of the totals and marks tested-out lessons', async () => {
+    const base = outline();
+    const [hazards, ppe] = base.modules[0].lessons;
+    api.course.mockResolvedValue(
+      outline({
+        modules: [
+          {
+            ...base.modules[0],
+            lessons: [
+              {
+                id: 't0',
+                title: 'Already know this? Test out',
+                order: 0,
+                contentType: 'quiz',
+                estimatedMinutes: 10,
+                frameworkTags: [],
+                hasQuiz: true,
+                completed: false,
+                alternativeFor: null,
+                role: 'test_out',
+                testedOut: false,
+              },
+              { ...hazards, testedOut: true },
+              ppe,
+            ],
+          },
+        ],
+      }),
+    );
+    const el = await render();
+    const text = el.textContent ?? '';
+    const card = el.querySelector('.cd__testout');
+    expect(card?.textContent).toContain('Optional');
+    expect(card?.textContent).toContain('Score 90% or better');
+    expect(card?.textContent).toContain('one try');
+    // Still 15 min and 2 lessons: the test-out isn't part of the course's time.
+    expect(text).toContain('Total: 15 min');
+    expect(text).toContain('2 lessons');
+    expect(text).toContain('Tested out');
+  });
+
   it('shows the version and what changed since the version the learner finished', async () => {
     api.course.mockResolvedValue(
       outline({
