@@ -1,4 +1,4 @@
-"""Build the three course-folder preview videos (Forklift, Forge Manufacturing, HazCom).
+"""Build the course-folder preview videos (Forklift, Forge Manufacturing, HazCom, Hospitality).
 
     python3 scripts/folders/build_trailers.py [--hazcom-clips <folder>] [--only forklift]
 
@@ -28,6 +28,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "backend" / "data" / "library" / "folders" / "media"
 GI = ROOT / "backend" / "data" / "library" / "general-industry"
+HOSP = ROOT / "backend" / "data" / "library" / "hospitality"
 FORKLIFT = ROOT / "backend" / "data" / "forklift_demo" / "media"
 SITE = ROOT / "apps" / "storefront" / "public" / "assets" / "site"
 
@@ -46,6 +47,8 @@ FONT = "/usr/share/fonts/opentype/inter/Inter-SemiBold.otf"
 #  - HazCom opens on the splash (the "why"), then the label, pictograms and SDS, and ends
 #    on the correct response: eyelids held open at the eyewash while a coworker calls.
 #    The chemical-storage picture was left out: cans on an open shelf are a hunt defect.
+#  - Hospitality shows only the safe way of each habit (cone up, sharps in the container,
+#    stairs in an alarm, the dolly doing the lifting), front of house and back.
 SHOTS = {
     "forklift": [
         (FORKLIFT / "b3.mp4", 0.0, 3.6, "Walk around it before every shift"),
@@ -85,9 +88,17 @@ SHOTS = {
         ),
         ("{clips}/v3.mp4", 3.0, 4.4, "Chemical in your eyes: flush 15 minutes"),
     ],
+    "hospitality": [
+        (HOSP / "front_to_back" / "media" / "cover.jpg", None, 2.8, "Hotels, casinos, kitchens and venues"),
+        (HOSP / "front_to_back" / "media" / "cone_spill.jpg", None, 2.4, "See a spill? Cone it, then clean it"),
+        (HOSP / "front_to_back" / "media" / "sharps_pickup.jpg", None, 2.4, "Needles: stop and call"),
+        (HOSP / "front_to_back" / "media" / "stairs_exit.jpg", None, 2.4, "Alarm? Take the stairs"),
+        (HOSP / "front_to_back" / "media" / "chair_dolly.jpg", None, 2.4, "Let the dolly do the lifting"),
+        (HOSP / "front_to_back" / "media" / "committee.jpg", None, 2.8, "Speak up. It's your right."),
+    ],
 }
 # The poster is a frame of this shot, so the still matches what the video opens with.
-POSTER_SHOT = {"forklift": 0, "forge-manufacturing": 3, "hazcom": 4}
+POSTER_SHOT = {"forklift": 0, "forge-manufacturing": 3, "hazcom": 4, "hospitality": 0}
 
 
 def run(*args: str) -> None:

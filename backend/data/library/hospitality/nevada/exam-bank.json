@@ -1,0 +1,193 @@
+{
+  "lesson": "Hospitality Safety: Nevada",
+  "status": "draft for Jay's review",
+  "items": [
+    {
+      "id": "nv01",
+      "objective": "NV.1",
+      "type": "mcq",
+      "prompt": "In Nevada, your safety training must be…",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "In English only"
+        },
+        {
+          "id": "b",
+          "text": "In a language you understand",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Video only, so everyone gets the same"
+        },
+        {
+          "id": "d",
+          "text": "Given once, the first day, and never again"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Nevada law: training in a language each employee understands. [NRS 618.383]",
+        "incorrect": "Video can help, but if you can't understand it, it isn't training. [NRS 618.383]"
+      }
+    },
+    {
+      "id": "nv02",
+      "objective": "NV.1",
+      "type": "mcq",
+      "prompt": "Who sits on a Nevada workplace safety committee?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Managers only"
+        },
+        {
+          "id": "b",
+          "text": "Only Nevada OSHA inspectors"
+        },
+        {
+          "id": "c",
+          "text": "Employees and management",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Only the insurance company and the owner"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Committees include employee members, on paid time. [NRS 618.383]",
+        "incorrect": "Managers are part of it, but employees must be too. [NRS 618.383]"
+      }
+    },
+    {
+      "id": "nv03",
+      "objective": "NV.2",
+      "type": "mcq",
+      "prompt": "A coworker is hospitalized after an injury at work. When should you tell your supervisor?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "At the end of your shift"
+        },
+        {
+          "id": "b",
+          "text": "At the next safety committee meeting"
+        },
+        {
+          "id": "c",
+          "text": "Only if Nevada OSHA calls and asks about it"
+        },
+        {
+          "id": "d",
+          "text": "Right away",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right away: the company has 24 hours to report it. [NRS 618.378]",
+        "incorrect": "End of shift feels soon, but the clock may already be running. [NRS 618.378]"
+      },
+      "critical": true
+    },
+    {
+      "id": "nv04",
+      "objective": "NV.2",
+      "type": "mcq",
+      "prompt": "How fast must a work death be reported to Nevada OSHA?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Within 3 days"
+        },
+        {
+          "id": "b",
+          "text": "By the end of the month"
+        },
+        {
+          "id": "c",
+          "text": "At the yearly 300A posting in February"
+        },
+        {
+          "id": "d",
+          "text": "Within 8 hours",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Eight hours for a death. [NRS 618.378]",
+        "incorrect": "Three days sounds quick, but a death must be reported within eight hours. [NRS 618.378]"
+      }
+    },
+    {
+      "id": "nv05",
+      "objective": "NV.3",
+      "type": "mcq",
+      "prompt": "Which Nevada hotel jobs does the heat rule care most about?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Air-conditioned front desk and offices"
+        },
+        {
+          "id": "b",
+          "text": "Only outdoor construction on the property"
+        },
+        {
+          "id": "c",
+          "text": "Laundry, kitchen, pool and valet",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Night shift jobs, after the sun goes down"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Hot indoor jobs count too: laundry, kitchen, dish room, plus outdoor pool and valet.",
+        "incorrect": "Outdoor work matters, but Nevada's rule covers hot indoor jobs as well."
+      }
+    },
+    {
+      "id": "nv06",
+      "objective": "NV.3",
+      "type": "mcq",
+      "prompt": "A new stagehand starts building a showroom set. What may Nevada require?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "An OSHA 10 card within 15 days",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Nothing extra"
+        },
+        {
+          "id": "c",
+          "text": "A forklift license from the city"
+        },
+        {
+          "id": "d",
+          "text": "A gaming license from the state control board"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Entertainment-industry workers need an OSHA 10 card within 15 days.",
+        "incorrect": "A gaming license is a Nevada thing, but not for stage safety. The OSHA 10 card is."
+      }
+    }
+  ]
+}

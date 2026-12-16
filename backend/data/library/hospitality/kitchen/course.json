@@ -1,0 +1,844 @@
+{
+  "format": 1,
+  "pack": "hospitality",
+  "version": "0.1.0",
+  "category": "hospitality",
+  "assetPrefix": "hosp-kt-",
+  "title": "Hospitality Safety: Kitchen and Stewarding",
+  "description": "Role track for cooks, prep and stewards: knives and slicers (including the under-18 rules), burns, oil and grease fires, the dish room, walk-ins and heavy pots. Take after the hospitality core.",
+  "summary": "Sharp knives and let them fall, dry pads, lids on grease fires, drain before you reach, and know the walk-in release.",
+  "tags": ["hospitality", "kitchen", "restaurant", "stewarding"],
+  "cover": "cover",
+  "voice": {
+    "provider": "elevenlabs",
+    "id": "1S5D8qkOhodSWhgvRavU",
+    "name": "Coach Ray (Nick - Warm, Smooth & Powerful)",
+    "model": "eleven_v4"
+  },
+  "review": {
+    "status": "draft",
+    "reviewer": "",
+    "credential": "",
+    "reviewedOn": "",
+    "notes": "Drafted by Claude for Jay's technical review (OSHA #501 trainer). Claim: covers hospitality-specific training topics under 29 CFR 1910.22, 1910.132, 1910.1200(h) and 1910.1030 awareness, plus machine guarding and lockout awareness (1910.212, 1910.147) for laundry and kitchen machines; the employer remains responsible for its written programs and on-the-job checks. Never 'meets', 'certifies' or 'OSHA-approved'."
+  },
+  "pictures": {
+    "cover": {
+      "file": "cover.jpg"
+    },
+    "kitchen_line": {
+      "file": "kitchen_line.jpg"
+    },
+    "knife_board": {
+      "file": "knife_board.jpg"
+    },
+    "fryer_oil": {
+      "file": "fryer_oil.jpg"
+    },
+    "dish_room": {
+      "file": "dish_room.jpg"
+    },
+    "walkin": {
+      "file": "walkin.jpg"
+    },
+    "grease_fire": {
+      "file": "grease_fire.jpg"
+    },
+    "extinguisher": {
+      "file": "extinguisher.jpg"
+    },
+    "kt_sink_knife": {
+      "file": "kt_sink_knife.jpg"
+    },
+    "kt_wet_towel": {
+      "file": "kt_wet_towel.jpg"
+    },
+    "kt_catch": {
+      "file": "kt_catch.jpg"
+    },
+    "kt_glass_box": {
+      "file": "kt_glass_box.jpg"
+    },
+    "kt_strip": {
+      "file": "kt_strip.jpg"
+    },
+    "kt_roll": {
+      "file": "kt_roll.jpg"
+    },
+    "kt_dry_pad": {
+      "file": "kt_dry_pad.jpg"
+    },
+    "q_apron": {
+      "file": "q_apron.jpg"
+    },
+    "q_bare": {
+      "file": "q_bare.jpg"
+    },
+    "dish_concentrate": {
+      "file": "dish_concentrate.jpg"
+    }
+  },
+  "videos": {},
+  "decks": {
+    "kt": [
+      {
+        "id": "kt_1",
+        "title": "The hot line",
+        "layout": "media_right",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "kt_1-p",
+            "assetRef": "picture:kitchen_line",
+            "alt": "Cooks working a busy hotel hot line with flames and steam."
+          },
+          {
+            "type": "text",
+            "id": "kt_1-c",
+            "text": "Fast, not rushed."
+          },
+          {
+            "type": "bullets",
+            "id": "kt_1-b",
+            "items": ["Cuts, burns, slips.", "Most happen in a rush.", "Fast without the shortcut."]
+          }
+        ],
+        "narration": {
+          "script": "This track is for cooks, prep and stewarding. Marcus's kitchen is fast, hot and crowded. Most kitchen injuries are cuts, burns and slips, and most happen when people rush. The habits here are about moving fast without the shortcut that hurts you.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "kt_2",
+        "title": "Knives and slicers",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "kt_2-p",
+            "assetRef": "picture:knife_board",
+            "alt": "A cook slicing vegetables on a cutting board with a damp towel underneath it."
+          },
+          {
+            "type": "text",
+            "id": "kt_2-c",
+            "text": "Sharp knife. Let it fall."
+          },
+          {
+            "type": "bullets",
+            "id": "kt_2-b",
+            "items": [
+              "Sharp knife, steady board.",
+              "Never in the dish sink.",
+              "Carry point down: 'Sharp!'",
+              "Slicer: guard on, unplug to clean.",
+              "Under 18: no slicers or big mixers."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "kt_2-k",
+            "tone": "rule",
+            "text": "29 CFR 1910.212; child labor 29 CFR 570.61, 570.62"
+          }
+        ],
+        "narration": {
+          "script": "Keep knives sharp: a dull knife slips. Cut away from you on a board that doesn't slide, a damp towel underneath helps. Never leave a knife in the dish sink. Carry it point down, at your side, and say 'knife' or 'sharp' as you pass. A falling knife: let it fall. For the slicer, use the guard and the pusher, and turn it off and unplug it before you clean it. Workers under 18 don't run or clean slicers or big dough mixers at all.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "notes": "Trainer: Hazardous Occupations Order 10 (29 CFR 570.61) bars under-18s from operating, feeding, setting up, cleaning or repairing power-driven meat slicers (including deli slicing of cheese and bread); Order 11 (570.62) covers power-driven bakery machines such as large dough mixers, with an exception for small countertop mixers. Ages 14-15 may only use deep fryers with automatic basket lifts and may not bake (570.34)."
+      },
+      {
+        "id": "kt_3",
+        "title": "Burns, oil and steam",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "kt_3-p",
+            "assetRef": "picture:fryer_oil",
+            "alt": "A cook filtering cooled fryer oil with a filter cart, wearing long gloves and an apron."
+          },
+          {
+            "type": "text",
+            "id": "kt_3-c",
+            "text": "Dry pads. Never water."
+          },
+          {
+            "type": "bullets",
+            "id": "kt_3-b",
+            "items": [
+              "Call 'hot' and 'behind'.",
+              "Dry pads, not wet towels.",
+              "Lids away from your face.",
+              "Cool oil before you move it.",
+              "Grease fire: lid, heat off, never water."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Say 'hot' or 'behind' every time. Use dry pads: a wet towel turns to steam in your hand. Open lids and steamers away from your face. Let fryer oil cool before you filter or move it, and use the filter cart. For a grease fire, cover it with a lid and turn off the heat. Never water. Pull the hood system or use the Class K if it spreads.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "kt_4",
+        "title": "Stewarding and the dish room",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "kt_4-p",
+            "assetRef": "picture:dish_room",
+            "alt": "A steward in an apron and gloves loading a dish rack at a commercial dish machine."
+          },
+          {
+            "type": "text",
+            "id": "kt_4-c",
+            "text": "Drain it. Then reach."
+          },
+          {
+            "type": "bullets",
+            "id": "kt_4-b",
+            "items": [
+              "Squeegee the floor.",
+              "Goggles and gloves for chemicals.",
+              "Drain the sink before reaching.",
+              "Broken glass: marked box."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "The dish room is hot, wet and full of chemicals. Wear your slip-resistant shoes and keep the floor squeegeed. Dish machine chemicals are corrosive: goggles and gloves to change them, every time. Don't reach into soapy water for glass: drain the sink first. Broken glass goes in a marked box, not the trash bag.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "kt_5",
+        "title": "Walk-ins and lifting",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "kt_5-p",
+            "assetRef": "picture:walkin",
+            "alt": "A cook pushing a loaded cart out of a walk-in cooler, the inside door release visible."
+          },
+          {
+            "type": "text",
+            "id": "kt_5-c",
+            "text": "Cart it. Ladle it down."
+          },
+          {
+            "type": "bullets",
+            "id": "kt_5-b",
+            "items": [
+              "Inside release: know it works.",
+              "Clear floors in the walk-in.",
+              "Use a cart for heavy loads.",
+              "Ladle down full stockpots."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Every walk-in cooler and freezer has an inside release. Know it works. Keep the floor clear of ice and boxes. Lift stockpots and cases close to your body, and use a cart for anything heavy. Two people for a full stockpot off the range, or ladle it down first.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      }
+    ]
+  },
+  "games": {
+    "kt_fire": {
+      "title": "Grease fire",
+      "config": {
+        "kind": "scenario_cards",
+        "mode": "story",
+        "passMark": 75,
+        "title": "Friday rush. Marcus's sauté pan catches fire. Make the right call.",
+        "scenarios": [
+          {
+            "id": "flare",
+            "prompt": "Oil in a sauté pan bursts into flame.",
+            "imageUrl": "picture:grease_fire",
+            "imageAlt": "A small grease fire in a sauté pan on a commercial range.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Throw a cup of water on it.",
+                "isCorrect": false,
+                "outcome": "The water flashes to steam and throws burning oil across the line.",
+                "feedback": "Water on grease explodes. Never water."
+              },
+              {
+                "id": "b",
+                "text": "Slide a lid on it and turn off the heat.",
+                "isCorrect": true,
+                "outcome": "The flame goes out under the lid.",
+                "feedback": "Right. Smother it and kill the heat."
+              },
+              {
+                "id": "c",
+                "text": "Carry the pan to the sink.",
+                "isCorrect": false,
+                "outcome": "Burning oil sloshes onto his hand.",
+                "feedback": "Moving a burning pan spreads it. Lid on, heat off."
+              }
+            ]
+          },
+          {
+            "id": "spread",
+            "prompt": "A second fire flares in the fryer and climbs toward the hood.",
+            "imageUrl": "picture:extinguisher",
+            "imageAlt": "A Class K extinguisher in a commercial kitchen.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Pull the hood system or use the Class K, and call out 'fire'.",
+                "isCorrect": true,
+                "outcome": "The hood system floods the line and the fire is out.",
+                "feedback": "Right. Hood system or Class K, and alert everyone."
+              },
+              {
+                "id": "b",
+                "text": "Use the red ABC extinguisher from the hall.",
+                "isCorrect": false,
+                "outcome": "It knocks the flame back but it reignites.",
+                "feedback": "Cooking oil fires need Class K or the hood system."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "kt_sort": {
+      "title": "Kitchen sort",
+      "config": {
+        "kind": "sort_buckets",
+        "title": "Drag each photo: safe kitchen habit, or a shortcut that hurts people?",
+        "passMark": 80,
+        "cards": [
+          {
+            "id": "towel",
+            "label": "Damp towel under the board",
+            "imageUrl": "picture:knife_board",
+            "imageAlt": "A cutting board on a damp towel."
+          },
+          {
+            "id": "sinkknife",
+            "label": "Knife left in the dish sink",
+            "imageUrl": "picture:kt_sink_knife",
+            "imageAlt": "A chef's knife under soapy water in a dish sink."
+          },
+          {
+            "id": "wetpad",
+            "label": "Wet towel to grab a hot pan",
+            "imageUrl": "picture:kt_wet_towel",
+            "imageAlt": "A cook grabbing a hot pan handle with a wet towel."
+          },
+          {
+            "id": "coolfilter",
+            "label": "Cooled oil, filter cart",
+            "imageUrl": "picture:fryer_oil",
+            "imageAlt": "A cook filtering cooled fryer oil."
+          },
+          {
+            "id": "catch",
+            "label": "Catching a falling knife",
+            "imageUrl": "picture:kt_catch",
+            "imageAlt": "A knife falling off a counter edge, a hand reaching for it."
+          },
+          {
+            "id": "glassbox",
+            "label": "Broken glass in a marked box",
+            "imageUrl": "picture:kt_glass_box",
+            "imageAlt": "Broken glass going into a box marked broken glass."
+          }
+        ],
+        "buckets": [
+          {
+            "id": "safe",
+            "label": "Safe habit",
+            "correctCardIds": ["towel", "coolfilter", "glassbox"]
+          },
+          {
+            "id": "hurts",
+            "label": "Shortcut that hurts",
+            "correctCardIds": ["sinkknife", "wetpad", "catch"]
+          }
+        ]
+      }
+    }
+  },
+  "quiz": {
+    "title": "Track check",
+    "passThreshold": 80,
+    "drawCount": 6,
+    "questions": [
+      {
+        "id": "kt01",
+        "objective": "KT.1",
+        "type": "mcq",
+        "prompt": "A knife slips off the counter edge. What do you do?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Step back and let it fall",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Catch it before it hits the floor"
+          },
+          {
+            "id": "c",
+            "text": "Trap it with your foot"
+          },
+          {
+            "id": "d",
+            "text": "Grab for the handle as it turns in the air"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Let it fall. A knife is cheaper than a hand.",
+          "incorrect": "Catching it is a reflex, but it's how deep hand cuts happen."
+        },
+        "critical": true
+      },
+      {
+        "id": "kt02",
+        "objective": "KT.1",
+        "type": "mcq",
+        "prompt": "Where should a knife never be left?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "On the magnetic strip",
+            "image": {
+              "src": "picture:kt_strip",
+              "alt": "Knives on a magnetic wall strip."
+            }
+          },
+          {
+            "id": "b",
+            "text": "Rolled up in its canvas knife roll",
+            "image": {
+              "src": "picture:kt_roll",
+              "alt": "A chef's knife roll."
+            }
+          },
+          {
+            "id": "c",
+            "text": "Flat on the board",
+            "image": {
+              "src": "picture:knife_board",
+              "alt": "A knife lying flat on a cutting board."
+            }
+          },
+          {
+            "id": "d",
+            "text": "Under water in the dish sink",
+            "isCorrect": true,
+            "image": {
+              "src": "picture:kt_sink_knife",
+              "alt": "A knife under soapy water in a sink."
+            }
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "A hidden knife in a sink cuts the next hand in.",
+          "incorrect": "A knife on the board is fine for a moment. A knife you can't see is the danger."
+        }
+      },
+      {
+        "id": "kt03",
+        "objective": "KT.1",
+        "type": "mcq",
+        "prompt": "A 16-year-old prep cook is asked to clean the meat slicer. What's right?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "No, under-18s don't run or clean slicers",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Fine, if a manager watches"
+          },
+          {
+            "id": "c",
+            "text": "Fine, if it's unplugged first"
+          },
+          {
+            "id": "d",
+            "text": "Fine, if they have done it before at another job"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Federal child labor rules bar under-18s from slicers, even cleaning. [29 CFR 570.61]",
+          "incorrect": "Unplugging is right for adults, but the rule for under-18s is no slicer at all. [29 CFR 570.61]"
+        }
+      },
+      {
+        "id": "kt04",
+        "objective": "KT.1",
+        "type": "mcq",
+        "prompt": "Before cleaning the slicer blade, you…",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Set the thickness to zero and wipe while it slows"
+          },
+          {
+            "id": "b",
+            "text": "Wipe it quickly from the back side while it is on"
+          },
+          {
+            "id": "c",
+            "text": "Turn it off and unplug it",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Take the guard off so you can reach every part"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Off and unplugged, then clean with the guard on.",
+          "incorrect": "Setting thickness to zero is part of it, but it must be off and unplugged first."
+        },
+        "critical": true
+      },
+      {
+        "id": "kt05",
+        "objective": "KT.2",
+        "type": "mcq",
+        "prompt": "Oil flares up in a pan on the next burner and a new dishwasher runs over with a pitcher of water.",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Let him pour it, since water puts out fire"
+          },
+          {
+            "id": "b",
+            "text": "Stop him, then lid on the pan and heat off",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Help him carry the pan to the sink first"
+          },
+          {
+            "id": "d",
+            "text": "Tell him to pour slowly so it doesn't splash"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Water on burning oil explodes into steam. Stop him, smother it, kill the heat.",
+          "incorrect": "Water puts out most fires, but on oil it flashes to steam and throws the fire. Lid on, heat off."
+        },
+        "critical": true,
+        "image": {
+          "src": "picture:grease_fire",
+          "alt": "A grease fire in a sauté pan."
+        }
+      },
+      {
+        "id": "kt06",
+        "objective": "KT.2",
+        "type": "mcq",
+        "prompt": "Which do you grab a hot sheet pan with?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "A wet side towel",
+            "image": {
+              "src": "picture:kt_wet_towel",
+              "alt": "A wet towel on a hot pan."
+            }
+          },
+          {
+            "id": "b",
+            "text": "A dry pad or dry towel",
+            "isCorrect": true,
+            "image": {
+              "src": "picture:kt_dry_pad",
+              "alt": "A cook holding a hot pan with a dry folded pad."
+            }
+          },
+          {
+            "id": "c",
+            "text": "Your apron",
+            "image": {
+              "src": "picture:q_apron",
+              "alt": "A cook grabbing a pan with the corner of an apron."
+            }
+          },
+          {
+            "id": "d",
+            "text": "Bare hands, if you move really quickly",
+            "image": {
+              "src": "picture:q_bare",
+              "alt": "A bare hand reaching for a hot pan."
+            }
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Dry pads. Water turns to steam and burns.",
+          "incorrect": "A wet towel feels protective, but heat turns the water to steam in your hand."
+        }
+      },
+      {
+        "id": "kt07",
+        "objective": "KT.2",
+        "type": "mcq",
+        "prompt": "When can fryer oil be filtered or moved?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Any time, if you wear gloves"
+          },
+          {
+            "id": "b",
+            "text": "After it has cooled, with the filter cart",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Right after service while it's still easy to pour"
+          },
+          {
+            "id": "d",
+            "text": "When the fryer light turns off, even if it still bubbles"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Cooled oil, filter cart, long gloves.",
+          "incorrect": "Hot oil pours easier, but it causes the worst kitchen burns."
+        }
+      },
+      {
+        "id": "kt08",
+        "objective": "KT.2",
+        "type": "mcq",
+        "prompt": "You're walking behind a cook at the range carrying hot stock. What do you say?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing, they'll see you"
+          },
+          {
+            "id": "b",
+            "text": "'Excuse me' once you've passed"
+          },
+          {
+            "id": "c",
+            "text": "Tap their shoulder so they know to stay still"
+          },
+          {
+            "id": "d",
+            "text": "'Behind, hot!'",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Call it out before you pass.",
+          "incorrect": "They usually do see you. The call covers the time they don't."
+        }
+      },
+      {
+        "id": "kt09",
+        "objective": "KT.3",
+        "type": "mcq",
+        "prompt": "A glass broke in the soapy dish sink. What next?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Feel around carefully to find the pieces"
+          },
+          {
+            "id": "b",
+            "text": "Leave it for the next shift to deal with"
+          },
+          {
+            "id": "c",
+            "text": "Scoop through the water with a strainer, hands in"
+          },
+          {
+            "id": "d",
+            "text": "Drain the sink, then pick it out",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Drain first, then you can see the glass.",
+          "incorrect": "Careful hands still can't see glass under suds. Drain it."
+        },
+        "critical": true
+      },
+      {
+        "id": "kt10",
+        "objective": "KT.3",
+        "type": "mcq",
+        "prompt": "A steward is about to change the dish machine chemical. It shows the corrosion picture.",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Goggles and chemical gloves",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Gloves only, the jug has a spout"
+          },
+          {
+            "id": "c",
+            "text": "No gear, he's done it a hundred times"
+          },
+          {
+            "id": "d",
+            "text": "Sunglasses and a pair of latex gloves"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Corrosive: goggles and chemical gloves.",
+          "incorrect": "Experience helps, but one splash in an eye doesn't care how many times you've done it."
+        },
+        "critical": true,
+        "image": {
+          "src": "picture:dish_concentrate",
+          "alt": "A steward reaching for dish machine concentrate."
+        }
+      },
+      {
+        "id": "kt11",
+        "objective": "KT.3",
+        "type": "mcq",
+        "prompt": "Where does broken glass go?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "The regular trash bag"
+          },
+          {
+            "id": "b",
+            "text": "Down the floor drain with water"
+          },
+          {
+            "id": "c",
+            "text": "A box marked for broken glass",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Wrapped in a napkin on the dish table"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "A marked box keeps the next person's hand safe.",
+          "incorrect": "Bags rip and cut whoever lifts them. Use the marked box."
+        }
+      },
+      {
+        "id": "kt12",
+        "objective": "KT.4",
+        "type": "mcq",
+        "prompt": "You step into the walk-in freezer and the door closes behind you. What should be there?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "A phone on the shelf"
+          },
+          {
+            "id": "b",
+            "text": "Nothing; you knock until someone hears"
+          },
+          {
+            "id": "c",
+            "text": "A working inside release on the door",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "A wedge that props it open while you work"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Every walk-in has an inside release. Check it works.",
+          "incorrect": "Propping doors is common, but it fails. The inside release is your way out."
+        },
+        "image": {
+          "src": "picture:walkin",
+          "alt": "A walk-in cooler door with an inside release."
+        }
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Kitchen and Stewarding",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "Kitchen and stewarding",
+          "deck": "kt",
+          "minutes": 6,
+          "tags": ["KT.1", "KT.2", "KT.3", "KT.4", "29 CFR 1910.212", "29 CFR 570.61"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Grease fire",
+          "game": "kt_fire",
+          "minutes": 2,
+          "tags": ["KT.2"],
+          "xp": 25
+        },
+        {
+          "type": "game",
+          "title": "Kitchen sort",
+          "game": "kt_sort",
+          "minutes": 2,
+          "tags": ["KT.1", "KT.2", "KT.3"],
+          "xp": 25
+        },
+        {
+          "type": "quiz",
+          "title": "Track check",
+          "minutes": 4,
+          "tags": ["KT.1", "KT.2", "KT.3", "KT.4"],
+          "xp": 60
+        }
+      ]
+    }
+  ],
+  "validForMonths": 12
+}

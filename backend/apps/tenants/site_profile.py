@@ -62,6 +62,29 @@ SLOTS: dict[str, tuple[str, str, str]] = {
         "your plant's emergency number",
         "e.g. Radio channel 1, then call the fire brigade at ext. 5911",
     ),
+    # Added for the hospitality courses (hotels, casinos, restaurants). Each one answers
+    # a "who do I call / where is it" question that differs at every property, so the
+    # course says the safe generic thing until an admin fills it in.
+    "sharps_contact": (
+        "Who picks up needles and cleans up blood",
+        "your supervisor or security, and don't touch it yourself",
+        "e.g. Security, radio channel 3, or ext. 4400",
+    ),
+    "panic_button": (
+        "How to call for help when working alone",
+        "ask your supervisor how to call for help when you're alone",
+        "e.g. Press the safety button on your badge, or call security on ext. 4400",
+    ),
+    "safety_committee": (
+        "Safety committee members",
+        "ask your supervisor who is on the safety committee",
+        "e.g. Ana (housekeeping), Ray (kitchen), Lee (engineering); meets 1st Tuesday",
+    ),
+    "eyewash_location": (
+        "Nearest eyewash stations",
+        "ask your supervisor where the nearest eyewash is",
+        "e.g. Housekeeping closet on every floor, dish room, laundry by the dosing pumps",
+    ),
 }
 MAX_LENGTH = 200
 TOKEN = re.compile(r"\{\{\s*site\.([a-z_]+)\s*\}\}")

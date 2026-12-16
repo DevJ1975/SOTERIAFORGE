@@ -1,0 +1,1271 @@
+{
+  "lesson": "Hospitality Safety: Front to Back of House",
+  "status": "draft for Jay's review",
+  "items": [
+    {
+      "id": "f01",
+      "objective": "LH.1",
+      "type": "mcq",
+      "prompt": "A room attendant feels a sharp twinge in her back lifting a mattress, then feels fine. What should she do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Wait and see if it still hurts tomorrow before saying anything"
+        },
+        {
+          "id": "b",
+          "text": "Tell her supervisor before the shift ends so it is on record",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Bring it up at next month's safety committee meeting"
+        },
+        {
+          "id": "d",
+          "text": "Ask a coworker to cover her heavy rooms and keep it quiet"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Report injuries the same shift, even small ones. [29 CFR 1904.35]",
+        "incorrect": "Waiting feels reasonable, and many twinges do go away. But strains often show up the next day, and a report today protects you. [29 CFR 1904.35]"
+      },
+      "image": {
+        "src": "picture:load_mattress",
+        "alt": "A room attendant lifting a mattress corner."
+      }
+    },
+    {
+      "id": "f02",
+      "objective": "LH.1",
+      "type": "mcq",
+      "prompt": "A cook almost slips on a leaking dish machine hose. Nobody is hurt. What is the right move?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing, because nobody got hurt"
+        },
+        {
+          "id": "b",
+          "text": "Lay a towel over the leak and tell the dish team to step around it"
+        },
+        {
+          "id": "c",
+          "text": "Report it as a near miss so the hose gets fixed",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Tell the next shift to watch their step"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Near misses get reported so the hazard gets fixed.",
+        "incorrect": "Warning the next shift is kind, but the leak is still there. Report it so it gets fixed."
+      },
+      "image": {
+        "src": "picture:dish_leak",
+        "alt": "Water leaking from a hose under a commercial dish machine."
+      }
+    },
+    {
+      "id": "f03",
+      "objective": "LH.1",
+      "type": "mcq",
+      "prompt": "A server reports a broken step at the loading dock. The next week her manager cuts her hours for 'complaining'. Is that allowed?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "No, reporting a hazard is protected",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Yes, managers can set anyone's hours however they choose"
+        },
+        {
+          "id": "c",
+          "text": "Yes, if she reported it twice"
+        },
+        {
+          "id": "d",
+          "text": "Only if she is in a union"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Punishing a worker for a safety report is against the law. [OSH Act 11(c)]",
+        "incorrect": "Managers do set hours, but not as punishment for a safety report. That's retaliation. [OSH Act 11(c)]"
+      }
+    },
+    {
+      "id": "f04",
+      "objective": "LH.1",
+      "type": "mcq",
+      "prompt": "A new houseperson speaks Spanish and the training was only in English. What should happen?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Train him in a language he understands",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "He should watch the others and copy them"
+        },
+        {
+          "id": "c",
+          "text": "Nothing; English training is enough"
+        },
+        {
+          "id": "d",
+          "text": "He signs the sheet and learns on the job"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Training has to be in a language and words the worker understands.",
+        "incorrect": "Watching others helps, but it isn't training he can understand. Ask for it in Spanish."
+      }
+    },
+    {
+      "id": "f05",
+      "objective": "LH.2",
+      "type": "mcq",
+      "prompt": "Here is the employee corridor. Which one should be fixed now?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "The curled edge of the floor mat",
+          "isCorrect": true,
+          "image": {
+            "src": "picture:q_mat_curl",
+            "alt": "A rubber floor mat with one corner curled up."
+          }
+        },
+        {
+          "id": "b",
+          "text": "The yellow wet-floor sign",
+          "image": {
+            "src": "picture:q_wet_sign",
+            "alt": "A yellow wet-floor sign standing on a dry floor next to a mopped area."
+          }
+        },
+        {
+          "id": "c",
+          "text": "The extension cord taped flat across the doorway",
+          "image": {
+            "src": "picture:q_cord_taped",
+            "alt": "An extension cord taped flat across a doorway."
+          }
+        },
+        {
+          "id": "d",
+          "text": "The handrail on the stairs",
+          "image": {
+            "src": "picture:q_handrail",
+            "alt": "A metal handrail beside service stairs."
+          }
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "The curled mat edge is the trip hazard.",
+        "incorrect": "The sign is the fix, not the problem, and a cord taped flat short-term is acceptable. The curled mat is the one that catches a toe."
+      }
+    },
+    {
+      "id": "f06",
+      "objective": "LH.2",
+      "type": "mcq",
+      "prompt": "A bus tub of ice spills by the pool bar. You have a full tray. What do you do first?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep going and come back for it once the tray is delivered"
+        },
+        {
+          "id": "b",
+          "text": "Kick the ice under the bar"
+        },
+        {
+          "id": "c",
+          "text": "Set the tray down, guard it, call it in",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Shout a warning and keep walking"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Guard it first, then get it cleaned up.",
+        "incorrect": "A warning helps the people who hear it. Guarding it protects the ones who don't."
+      },
+      "image": {
+        "src": "picture:pool_bar_ice",
+        "alt": "Spilled ice on the deck beside an outdoor pool bar."
+      }
+    },
+    {
+      "id": "f07",
+      "objective": "LH.2",
+      "type": "mcq",
+      "prompt": "You need to reach a high shelf in the linen room. What do you stand on?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A sturdy banquet chair pushed against the shelf"
+        },
+        {
+          "id": "b",
+          "text": "A stack of linen boxes"
+        },
+        {
+          "id": "c",
+          "text": "The bottom shelf"
+        },
+        {
+          "id": "d",
+          "text": "A step stool that you've checked",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "A ladder or step stool, checked, on a level floor. [29 CFR 1910.23]",
+        "incorrect": "A chair seems sturdy, but it isn't built to climb. Use a step stool. [29 CFR 1910.23]"
+      }
+    },
+    {
+      "id": "f08",
+      "objective": "LH.2",
+      "type": "mcq",
+      "prompt": "Which shoes cut slips most in a kitchen?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Canvas sneakers",
+          "image": {
+            "src": "picture:q_shoe_canvas",
+            "alt": "Canvas sneakers."
+          }
+        },
+        {
+          "id": "b",
+          "text": "Smooth-soled leather dress shoes",
+          "image": {
+            "src": "picture:q_shoe_dress",
+            "alt": "Smooth leather dress shoes."
+          }
+        },
+        {
+          "id": "c",
+          "text": "Slip-resistant work shoes",
+          "isCorrect": true,
+          "image": {
+            "src": "picture:q_shoe_slip",
+            "alt": "Black slip-resistant work shoes with a deep tread."
+          }
+        },
+        {
+          "id": "d",
+          "text": "Open-toe clogs",
+          "image": {
+            "src": "picture:q_shoe_clog",
+            "alt": "Open-back clogs."
+          }
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Slip-resistant soles grip wet, greasy floors.",
+        "incorrect": "Sneakers are comfortable, but their soles slide on grease. Slip-resistant soles grip."
+      }
+    },
+    {
+      "id": "f09",
+      "objective": "LH.3",
+      "type": "mcq",
+      "prompt": "A houseperson is refilling a toilet bowl cleaner. What does this label tell her to wear?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Gloves are optional once the product is diluted"
+        },
+        {
+          "id": "b",
+          "text": "Nothing, because a bathroom cleaner is mild"
+        },
+        {
+          "id": "c",
+          "text": "Any spray bottle works as long as she remembers what is in it"
+        },
+        {
+          "id": "d",
+          "text": "Goggles and gloves, even for a quick refill",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "The corrosion picture means it burns skin and eyes: goggles and gloves. [29 CFR 1910.1200, 1910.132]",
+        "incorrect": "Many bowl cleaners are acids that burn eyes and skin. The corrosion picture on the label is the warning. [29 CFR 1910.1200, 1910.132]"
+      },
+      "critical": true,
+      "image": {
+        "src": "picture:label_corr",
+        "alt": "A cleaner label with the corrosion pictogram and the word Danger."
+      }
+    },
+    {
+      "id": "f10",
+      "objective": "LH.3",
+      "type": "mcq",
+      "prompt": "Which picture on a label means 'this burns skin and eyes'?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Corrosion",
+          "isCorrect": true,
+          "image": {
+            "src": "picture:ghs_corr",
+            "alt": "GHS corrosion pictogram: liquid eating a hand and a bar."
+          }
+        },
+        {
+          "id": "b",
+          "text": "Flame",
+          "image": {
+            "src": "picture:ghs_flame",
+            "alt": "GHS flame pictogram."
+          }
+        },
+        {
+          "id": "c",
+          "text": "Exclamation mark",
+          "image": {
+            "src": "picture:ghs_excl",
+            "alt": "GHS exclamation mark pictogram."
+          }
+        },
+        {
+          "id": "d",
+          "text": "Gas cylinder",
+          "image": {
+            "src": "picture:ghs_gas",
+            "alt": "GHS gas cylinder pictogram."
+          }
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "The corrosion pictogram warns of burns to skin and eyes.",
+        "incorrect": "The exclamation mark warns of irritation, which is milder. Corrosion means burns."
+      }
+    },
+    {
+      "id": "f11",
+      "objective": "LH.3",
+      "type": "mcq",
+      "prompt": "Where do you find which gloves to wear for a new oven cleaner?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "By asking the guest services desk to look it up"
+        },
+        {
+          "id": "b",
+          "text": "On the label and the safety data sheet",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "On the price sticker"
+        },
+        {
+          "id": "d",
+          "text": "You don't need gloves for oven cleaner"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "The label and SDS say what protection to use.",
+        "incorrect": "Oven cleaners are often strong caustics. The label and SDS say what to wear."
+      }
+    },
+    {
+      "id": "f12",
+      "objective": "LH.3",
+      "type": "mcq",
+      "prompt": "A steward is about to pour dish machine concentrate with bare hands and no goggles. The label shows the corrosion picture. What should he do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Pour slowly so it doesn't splash"
+        },
+        {
+          "id": "b",
+          "text": "Put on goggles and gloves first",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Wear his sunglasses"
+        },
+        {
+          "id": "d",
+          "text": "Rinse his hands after"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Corrosive concentrate: goggles and chemical gloves, every time.",
+        "incorrect": "Pouring slowly helps, but one splash can still burn an eye. Goggles and gloves first."
+      },
+      "critical": true,
+      "image": {
+        "src": "picture:dish_concentrate",
+        "alt": "A steward reaching for a jug of dish machine concentrate."
+      }
+    },
+    {
+      "id": "f13",
+      "objective": "LH.4",
+      "type": "mcq",
+      "prompt": "A security officer finds a needle on the parking garage stairs. He is not trained to pick up sharps.",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Pick it up by the barrel with gloved fingers and bin it"
+        },
+        {
+          "id": "b",
+          "text": "Keep people back and call the trained person to it",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Kick it to the side of the stairs so nobody steps on it"
+        },
+        {
+          "id": "d",
+          "text": "Cover it with a cup and leave it for the next patrol"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Hands off, hand off: keep people back and call the trained person.",
+        "incorrect": "Gloves help with blood but not with a needle point. Leave the pickup to the person trained and equipped for it."
+      },
+      "critical": true,
+      "image": {
+        "src": "picture:garage_needle",
+        "alt": "A syringe lying on concrete parking garage stairs."
+      }
+    },
+    {
+      "id": "f14",
+      "objective": "LH.4",
+      "type": "mcq",
+      "prompt": "A room attendant gets stuck by a needle hidden in a trash bag. What first?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Finish the room first, then report it to her supervisor"
+        },
+        {
+          "id": "b",
+          "text": "Squeeze it and put a bandage on"
+        },
+        {
+          "id": "c",
+          "text": "Wash it, then report it right away",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Wait to see if it gets red"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Wash, then report immediately so a doctor can see you fast. [29 CFR 1910.1030(f)]",
+        "incorrect": "Finishing the room feels responsible, but treatment after a stick works best in the first hours. [29 CFR 1910.1030(f)]"
+      },
+      "critical": true
+    },
+    {
+      "id": "f15",
+      "objective": "LH.4",
+      "type": "mcq",
+      "prompt": "A banquet server finds a broken glass with blood on it after a guest cut their hand. She isn't trained for blood cleanup.",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Sweep it up with her hands in a napkin"
+        },
+        {
+          "id": "b",
+          "text": "Throw a tablecloth over it so guests don't see it"
+        },
+        {
+          "id": "c",
+          "text": "Ask the guest to clean it up"
+        },
+        {
+          "id": "d",
+          "text": "Keep guests away and call the trained person",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Not trained? Keep people away and hand it off.",
+        "incorrect": "Covering it hides it from guests but leaves a trap for the next person. Get it handed off."
+      }
+    },
+    {
+      "id": "f16",
+      "objective": "LH.4",
+      "type": "mcq",
+      "prompt": "Why shouldn't you reach under a hotel bed without looking?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Kneeling and reaching that far is hard on your knees"
+        },
+        {
+          "id": "b",
+          "text": "Guests don't like it"
+        },
+        {
+          "id": "c",
+          "text": "It wastes time"
+        },
+        {
+          "id": "d",
+          "text": "Needles and razors can be hidden there",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Look first, with a flashlight: sharps hide under beds.",
+        "incorrect": "Knees matter too, but the real danger is a hidden needle or razor."
+      }
+    },
+    {
+      "id": "f17",
+      "objective": "LH.5",
+      "type": "mcq",
+      "prompt": "A room attendant on the 14th floor hears the fire alarm. What does she do first?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Finish the room she's in"
+        },
+        {
+          "id": "b",
+          "text": "Take the elevator down to the lobby"
+        },
+        {
+          "id": "c",
+          "text": "Call the front desk first to ask whether the alarm is real"
+        },
+        {
+          "id": "d",
+          "text": "Stop work, leave the cart and head for the stairs",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Stop, leave the cart, warn guests on the way, take the stairs.",
+        "incorrect": "Checking feels careful, but it costs minutes. Treat every alarm as real."
+      },
+      "critical": true
+    },
+    {
+      "id": "f18",
+      "objective": "LH.5",
+      "type": "mcq",
+      "prompt": "On the way out, which way do you go down?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "The elevator, it's faster",
+          "image": {
+            "src": "picture:q_elevator",
+            "alt": "Hotel elevator doors."
+          }
+        },
+        {
+          "id": "b",
+          "text": "The service elevator",
+          "image": {
+            "src": "picture:q_service_elev",
+            "alt": "A service elevator with a laundry cart inside."
+          }
+        },
+        {
+          "id": "c",
+          "text": "Wait in the room for help",
+          "image": {
+            "src": "picture:q_room_wait",
+            "alt": "A worker waiting inside a hotel room."
+          }
+        },
+        {
+          "id": "d",
+          "text": "The exit stairs",
+          "isCorrect": true,
+          "image": {
+            "src": "picture:stairs_exit",
+            "alt": "Guests and staff on an exit stairwell."
+          }
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Stairs. Elevators can stop or open onto the fire floor.",
+        "incorrect": "Elevators feel faster, but in a fire they can stop or open onto smoke. Stairs every time."
+      },
+      "critical": true
+    },
+    {
+      "id": "f19",
+      "objective": "LH.5",
+      "type": "mcq",
+      "prompt": "Outside, you realize your phone is still in the locker room. What now?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Go back for it quickly"
+        },
+        {
+          "id": "b",
+          "text": "Check in at the assembly point and leave it",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Ask a coworker who is faster to run back in for it"
+        },
+        {
+          "id": "d",
+          "text": "Wait by the door and dash in later"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Check in at the assembly point. Never go back in.",
+        "incorrect": "A quick dash feels harmless, but people die going back in. Check in instead."
+      }
+    },
+    {
+      "id": "f20",
+      "objective": "LH.5",
+      "type": "mcq",
+      "prompt": "A small fire starts in a trash can in the back office. You've never been trained on extinguishers. What do you do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Grab the extinguisher and try it anyway, since the fire is small"
+        },
+        {
+          "id": "b",
+          "text": "Throw a drink on it"
+        },
+        {
+          "id": "c",
+          "text": "Pull the alarm, get out and close the door",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Carry the trash can outside"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Not trained: alarm, get out, close the door. [29 CFR 1910.157(g)]",
+        "incorrect": "Trying feels brave, but an untrained try can turn a small fire into a big one. Alarm and out. [29 CFR 1910.157(g)]"
+      }
+    },
+    {
+      "id": "f21",
+      "objective": "LH.6",
+      "type": "mcq",
+      "prompt": "A pool attendant is red-faced, dizzy and has a headache. She is still sweating.",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Let her keep working, since sweating means she is still OK"
+        },
+        {
+          "id": "b",
+          "text": "Give her an energy drink and a five-minute break"
+        },
+        {
+          "id": "c",
+          "text": "Move her to the cool-down area, give water, stay with her",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Send her to the break room to rest on her own"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Early heat illness: cool spot, water, and someone stays.",
+        "incorrect": "Rest is right, alone is not. Heat illness can get worse fast, so someone stays with her."
+      },
+      "critical": true,
+      "image": {
+        "src": "picture:pool_attendant",
+        "alt": "A red-faced pool attendant holding her head on a sunny pool deck."
+      }
+    },
+    {
+      "id": "f22",
+      "objective": "LH.6",
+      "type": "mcq",
+      "prompt": "A dishwasher in a hot dish room is slurring and confused. What first?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Call 911, then cool him fast",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Give him a big glass of water"
+        },
+        {
+          "id": "c",
+          "text": "Let him sit until it passes"
+        },
+        {
+          "id": "d",
+          "text": "Send him home to rest"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Confusion in the heat is heat stroke: call 911, then cool fast.",
+        "incorrect": "Water seems right, but someone confused can choke. Call 911 and cool him."
+      },
+      "critical": true
+    },
+    {
+      "id": "f23",
+      "objective": "LH.6",
+      "type": "mcq",
+      "prompt": "When should you drink water on a hot shift?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Only when you start to feel thirsty"
+        },
+        {
+          "id": "b",
+          "text": "Often, before you're thirsty",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Only at lunch"
+        },
+        {
+          "id": "d",
+          "text": "After the shift ends"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "About a cup every 15 to 20 minutes, before thirst.",
+        "incorrect": "Thirst shows up late. Drink before it."
+      }
+    },
+    {
+      "id": "f24",
+      "objective": "LH.6",
+      "type": "mcq",
+      "prompt": "Which job at a resort is most likely to cause heat illness in summer?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Front desk in the air-conditioned lobby"
+        },
+        {
+          "id": "b",
+          "text": "Night audit"
+        },
+        {
+          "id": "c",
+          "text": "Reservations call center"
+        },
+        {
+          "id": "d",
+          "text": "Valet parking outside at 3 p.m.",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Outdoor jobs in summer sun, plus kitchens, dish rooms and laundries, run hottest.",
+        "incorrect": "The lobby has A/C. The valet stand in the afternoon sun is the hot job."
+      }
+    },
+    {
+      "id": "f25",
+      "objective": "LH.7",
+      "type": "mcq",
+      "prompt": "An angry guest leans over the front desk, shouting and threatening the agent.",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep explaining the bill calmly until the guest accepts it"
+        },
+        {
+          "id": "b",
+          "text": "Step back out of reach and signal security or a manager",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Walk around the desk to calm the guest face to face"
+        },
+        {
+          "id": "d",
+          "text": "Ignore the guest and start helping the next person in line"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Once there's a threat: distance first, then help.",
+        "incorrect": "Staying calm is good. But once there is a threat, distance and help come before the explanation."
+      },
+      "critical": true,
+      "image": {
+        "src": "picture:angry_guest",
+        "alt": "An angry guest leaning over a hotel front desk."
+      }
+    },
+    {
+      "id": "f26",
+      "objective": "LH.7",
+      "type": "mcq",
+      "prompt": "A guest blocks the door while a room attendant is cleaning. She feels unsafe. What should she do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep cleaning so he doesn't get upset"
+        },
+        {
+          "id": "b",
+          "text": "Ask him nicely to leave the room"
+        },
+        {
+          "id": "c",
+          "text": "Lock herself in the bathroom and wait"
+        },
+        {
+          "id": "d",
+          "text": "Get out, get help, and report it",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Get out and get help. Report every incident.",
+        "incorrect": "Asking politely can work, but once she feels unsafe, getting out comes first."
+      },
+      "critical": true
+    },
+    {
+      "id": "f27",
+      "objective": "LH.7",
+      "type": "mcq",
+      "prompt": "A guest steals a bottle from the bar and runs. What does the bartender do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Chase him into the parking lot"
+        },
+        {
+          "id": "b",
+          "text": "Grab his arm as he passes"
+        },
+        {
+          "id": "c",
+          "text": "Let him go and call security",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Throw something at him"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Never chase or grab. Let security handle it.",
+        "incorrect": "Wanting to stop a thief is natural, but a bottle isn't worth getting hurt over."
+      }
+    },
+    {
+      "id": "f28",
+      "objective": "LH.7",
+      "type": "mcq",
+      "prompt": "A cook says he'll 'get' a dishwasher after work. Nobody else heard. What should the dishwasher do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Report it to a supervisor or security",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Ignore it, since he's just angry and will cool off"
+        },
+        {
+          "id": "c",
+          "text": "Threaten him back"
+        },
+        {
+          "id": "d",
+          "text": "Wait for him after work"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Threats from coworkers get reported too.",
+        "incorrect": "It may be just anger, but a report lets the property step in before it goes further."
+      }
+    },
+    {
+      "id": "f29",
+      "objective": "LH.8",
+      "type": "mcq",
+      "prompt": "A banquet houseman has to move a stack of ten chairs across the ballroom.",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "On his shoulder",
+          "image": {
+            "src": "picture:q_chairs_shoulder",
+            "alt": "A worker carrying stacked chairs on his shoulder."
+          }
+        },
+        {
+          "id": "b",
+          "text": "Rolled on a chair dolly",
+          "isCorrect": true,
+          "image": {
+            "src": "picture:chair_dolly",
+            "alt": "A stack of chairs on a chair dolly."
+          }
+        },
+        {
+          "id": "c",
+          "text": "Dragged across the carpet",
+          "image": {
+            "src": "picture:q_chairs_drag",
+            "alt": "A worker dragging stacked chairs across a carpet."
+          }
+        },
+        {
+          "id": "d",
+          "text": "Carried as a full stack by two people",
+          "image": {
+            "src": "picture:q_chairs_two",
+            "alt": "Two workers carrying a stack of chairs between them."
+          }
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Let the dolly do the lifting.",
+        "incorrect": "Two people beats one, but when the dolly is right there, roll it."
+      }
+    },
+    {
+      "id": "f30",
+      "objective": "LH.8",
+      "type": "mcq",
+      "prompt": "A room attendant's cart is heavy and hard to steer. How should she move it?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Pull it behind her"
+        },
+        {
+          "id": "b",
+          "text": "Carry the heaviest items separately by hand"
+        },
+        {
+          "id": "c",
+          "text": "Push it, and report the sticky wheel",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Ask a guest to help"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Push, don't pull. A sticky wheel gets reported.",
+        "incorrect": "Unloading helps a little, but pushing uses your legs and keeps your back straight."
+      }
+    },
+    {
+      "id": "f31",
+      "objective": "LH.8",
+      "type": "mcq",
+      "prompt": "What is the safest way to scrub the far side of a deep bathtub?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Kneel and reach across with a short sponge"
+        },
+        {
+          "id": "b",
+          "text": "Climb into the wet tub"
+        },
+        {
+          "id": "c",
+          "text": "Skip the far side"
+        },
+        {
+          "id": "d",
+          "text": "Use a long-handled scrubber",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Long handles cut the reach and the bend.",
+        "incorrect": "Kneeling feels steady, but the long reach strains your back and shoulder. Use the long handle."
+      },
+      "image": {
+        "src": "picture:load_tub",
+        "alt": "A deep hotel bathtub."
+      }
+    },
+    {
+      "id": "f32",
+      "objective": "LH.8",
+      "type": "mcq",
+      "prompt": "Six cases of wine are stacked on the dock and need to go to the bar storeroom down the hall.",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Load them on a hand truck or cart and push it",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Carry two cases at a time, stacked up past your chin"
+        },
+        {
+          "id": "c",
+          "text": "Slide them along the floor with your foot"
+        },
+        {
+          "id": "d",
+          "text": "Carry one case at a time, six trips, at a run to save time"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Let the hand truck carry the weight, and push it.",
+        "incorrect": "Fewer trips feels efficient, but a stack past your chin blocks your view and loads your back. Use a hand truck."
+      }
+    },
+    {
+      "id": "f33",
+      "objective": "LH.9",
+      "type": "mcq",
+      "prompt": "A public-area attendant just used bleach on a counter. Which can she use right after without risk?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A plain water rinse",
+          "isCorrect": true,
+          "image": {
+            "src": "picture:prod_water",
+            "alt": "A clear spray bottle of water."
+          }
+        },
+        {
+          "id": "b",
+          "text": "Ammonia glass cleaner",
+          "image": {
+            "src": "picture:prod_ammonia",
+            "alt": "A blue glass cleaner spray bottle."
+          }
+        },
+        {
+          "id": "c",
+          "text": "Acid toilet bowl cleaner",
+          "image": {
+            "src": "picture:prod_bowl",
+            "alt": "A toilet bowl cleaner bottle."
+          }
+        },
+        {
+          "id": "d",
+          "text": "Vinegar descaler",
+          "image": {
+            "src": "picture:prod_vinegar",
+            "alt": "A jug of vinegar descaler."
+          }
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Bleach is only ever followed by water.",
+        "incorrect": "Vinegar seems harmless, but it's an acid, and acid plus bleach makes chlorine gas."
+      },
+      "critical": true
+    },
+    {
+      "id": "f34",
+      "objective": "LH.9",
+      "type": "mcq",
+      "prompt": "Two cleaners mixed in a toilet and now there's a sharp smell and your eyes sting. What do you do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Open the window and keep cleaning while it clears"
+        },
+        {
+          "id": "b",
+          "text": "Leave, close the door, and report it",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Flush it away quickly"
+        },
+        {
+          "id": "d",
+          "text": "Spray air freshener"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Get out of the gas, close it in, report it.",
+        "incorrect": "Opening a window feels right, but staying in means breathing the gas. Get out first."
+      },
+      "critical": true
+    },
+    {
+      "id": "f35",
+      "objective": "LH.9",
+      "type": "mcq",
+      "prompt": "Which pair makes chlorine gas?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Bleach and an acid bowl cleaner",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Bleach and water"
+        },
+        {
+          "id": "c",
+          "text": "Glass cleaner and a plain water rinse"
+        },
+        {
+          "id": "d",
+          "text": "Dish soap and water"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Bleach plus acid gives chlorine gas.",
+        "incorrect": "Bleach and water is how bleach is meant to be used. Acid is the dangerous partner."
+      }
+    },
+    {
+      "id": "f36",
+      "objective": "LH.9",
+      "type": "mcq",
+      "prompt": "In the pool room, an engineer is about to pour acid into the same bucket he used for chlorine. What should happen?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Pour slowly so it doesn't react"
+        },
+        {
+          "id": "b",
+          "text": "Add plenty of water to the bucket first, then the acid"
+        },
+        {
+          "id": "c",
+          "text": "Stop: never let pool acid and chlorine touch",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Do it outside instead"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Pool acid and chlorine release chlorine gas. Separate buckets, separate storage.",
+        "incorrect": "Water first is a rule for diluting acid, but it doesn't make acid and chlorine safe together."
+      },
+      "critical": true,
+      "image": {
+        "src": "picture:pool_room",
+        "alt": "A hotel pool equipment room with chemical drums and pumps."
+      }
+    }
+  ]
+}
