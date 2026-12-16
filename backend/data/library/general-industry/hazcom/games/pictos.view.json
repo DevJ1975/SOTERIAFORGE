@@ -1,0 +1,80 @@
+{
+  "id": "hazcom.pictos",
+  "lang": "en",
+  "title": "Lesson 6: match the pictogram",
+  "kind": "match_pairs",
+  "config": {
+    "kind": "match_pairs",
+    "title": "Match each pictogram to what it warns you about.",
+    "passMark": 80,
+    "pairs": [
+      {
+        "id": "flame",
+        "question": {
+          "id": "flame-q",
+          "label": "Flame"
+        },
+        "answer": {
+          "id": "flame-a",
+          "label": "Catches fire easily"
+        }
+      },
+      {
+        "id": "corr",
+        "question": {
+          "id": "corr-q",
+          "label": "Corrosion"
+        },
+        "answer": {
+          "id": "corr-a",
+          "label": "Burns skin and eyes, eats metal"
+        }
+      },
+      {
+        "id": "skull",
+        "question": {
+          "id": "skull-q",
+          "label": "Skull and crossbones"
+        },
+        "answer": {
+          "id": "skull-a",
+          "label": "Can kill in small amounts"
+        }
+      },
+      {
+        "id": "health",
+        "question": {
+          "id": "health-q",
+          "label": "Health hazard"
+        },
+        "answer": {
+          "id": "health-a",
+          "label": "Long-term harm like cancer or lung damage"
+        }
+      },
+      {
+        "id": "excl",
+        "question": {
+          "id": "excl-q",
+          "label": "Exclamation mark"
+        },
+        "answer": {
+          "id": "excl-a",
+          "label": "Irritant, less severe harm"
+        }
+      },
+      {
+        "id": "ox",
+        "question": {
+          "id": "ox-q",
+          "label": "Flame over circle"
+        },
+        "answer": {
+          "id": "ox-a",
+          "label": "Oxidizer that feeds a fire"
+        }
+      }
+    ]
+  },
+  "pictures": {}
+}
