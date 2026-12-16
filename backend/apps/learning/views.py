@@ -35,6 +35,7 @@ from .access import (
 )
 from .models import (
     AU_CONTENT_TYPES,
+    SIGNOFF,
     Enrollment,
     Lesson,
     LessonProgress,
@@ -484,6 +485,9 @@ class LessonCompleteView(APIView):
             raise Conflict("Complete this lesson inside its player.")
         if lesson.quiz_id is not None:
             raise Conflict("Finish this lesson's quiz to complete it.")
+        if lesson.content_type == SIGNOFF:
+            # A floor check is done when a supervisor signs it off (floor_checks.py).
+            raise Conflict("Your supervisor signs this lesson off after the floor check.")
         if lesson.content_type == "game":
             # The server grades activities from the learner's answers (LessonActivityView).
             raise Conflict("Send this activity's answers to complete it.")

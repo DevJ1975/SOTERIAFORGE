@@ -22,6 +22,7 @@ export const ADMIN_SECTIONS: readonly SfSectionLink[] = [
   { label: 'Quizzes', link: '/quizzes' },
   { label: 'Games', link: '/games' },
   { label: 'Practical', link: '/practical' },
+  { label: 'Floor checks', link: '/floor-checks' },
   { label: 'Training matrix', link: '/training-matrix' },
   { label: 'Cohorts', link: '/cohorts' },
   { label: 'Badges', link: '/badges' },

@@ -176,6 +176,12 @@ export class AdminDashboardComponent {
       link: '/practical',
     },
     {
+      title: 'Floor checks',
+      description:
+        'Sign off the on-the-job check that ends a course (HazCom and others). Tick each item you saw, from a phone.',
+      link: '/floor-checks',
+    },
+    {
       title: 'Training matrix',
       description:
         'Positions and the courses each requires. New hires get their training automatically, with due reminders.',

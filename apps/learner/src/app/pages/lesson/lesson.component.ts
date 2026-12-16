@@ -163,6 +163,27 @@ const GAME_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
                   </p>
                 }
               }
+              @case ('signoff') {
+                <!-- A supervisor's floor check. The key points below are the checklist;
+                     only the supervisor's sign-off (admin app, Floor checks) completes it. -->
+                @if (signoff(); as s) {
+                  <p class="ls__signed" role="status">
+                    <sf-icon name="check" size="sm" /> Signed off {{ signedOn(s.at) }} by
+                    {{ s.byName || 'your supervisor' }}.
+                  </p>
+                  @if (s.note) {
+                    <p class="sf-sub">“{{ s.note }}”</p>
+                  }
+                } @else if (l.progress?.completedAt) {
+                  <p class="ls__signed" role="status">This floor check is complete.</p>
+                } @else {
+                  <p class="sf-sub">
+                    This one happens on the job, not on screen. Ask your supervisor for your floor
+                    check. They'll watch you do each item under Key points, then sign it off. Your
+                    course finishes when they do.
+                  </p>
+                }
+              }
               @default {
                 @if (externalLink(); as href) {
                   <a
@@ -361,6 +382,12 @@ const GAME_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
         max-height: 28rem;
         border-radius: var(--sf-radius-md);
         background: #000;
+      }
+      .ls__signed {
+        display: flex;
+        align-items: center;
+        gap: var(--sf-space-2);
+        font-weight: 600;
       }
       .ls__note {
         margin: var(--sf-space-3) 0 0;
@@ -608,11 +635,24 @@ export class LessonComponent {
       : mod || 'LESSON';
   });
 
-  /** cmi5 and Unity lessons complete only through what the content reports. */
+  /** cmi5 and Unity lessons complete only through what the content reports; a floor
+   * check only through the supervisor's sign-off. Neither gets a "Mark complete" button. */
   readonly launched = computed(() => {
     const t = this.lesson()?.contentType;
-    return t === 'cmi5' || t === 'unity';
+    return t === 'cmi5' || t === 'unity' || t === 'signoff';
   });
+
+  /** The supervisor's sign-off on a floor check, as the server stored it. */
+  readonly signoff = computed(() => {
+    const s = this.lesson()?.progress?.runtime?.['signoff'];
+    return s && typeof s === 'object' && 'at' in s
+      ? (s as { at: string; byName?: string; note?: string })
+      : null;
+  });
+
+  signedOn(iso: string): string {
+    return new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' }).format(new Date(iso));
+  }
 
   /** The id of the activity a `game` lesson plays here; empty when it only links out. */
   readonly gameId = computed(() => {

@@ -516,6 +516,11 @@ class Command(BaseCommand):
                     lesson.asset_ref = str(games[spec["game"]].pk) if kind == "game" else ""
                     lesson.quiz = quiz if kind == "quiz" else None
                     lesson.content_key = spec.get("key", lesson.content_key)
+                    # A "signoff" lesson (supervisor floor check) is its checklist: the
+                    # key points the supervisor ticks before signing it off.
+                    # Only when the spec has them, so a reseed keeps an admin's own points.
+                    if "keyPoints" in spec:
+                        lesson.key_points = spec["keyPoints"]
                     if kind == "slides":
                         slides = course_data["decks"][spec["deck"]]
                         lesson.transcript = "\n\n".join(
