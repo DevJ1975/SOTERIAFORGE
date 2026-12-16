@@ -8,6 +8,7 @@
   "description": "Lesson 2 of Forge Manufacturing: slip, trip and fall hazards on plant floors, platforms, mezzanines and docks; the 4-foot fall protection rule and guardrails; floor holes; portable ladder inspection, setup and climbing; and housekeeping.",
   "summary": "Spot slip, trip and fall hazards, know when an edge needs protection, and check and climb a ladder the right way.",
   "tags": ["forge-manufacturing", "GI.WWS", "29-cfr-1910-subpart-d"],
+  "testOut": { "passThreshold": 90 },
   "cover": "cover",
   "voice": {
     "provider": "elevenlabs",

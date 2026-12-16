@@ -66,6 +66,8 @@ def folders_for(request) -> list[CourseFolder]:
         Lesson.objects.filter(
             tenant=tenant, module__course__in=visible, alternative_for__isnull=True
         )
+        # The optional test-out isn't time the course takes either.
+        .exclude(role="test_out")
         .values_list("module__course")
         .annotate(total=Sum("estimated_minutes"))
         .values_list("module__course", "total")

@@ -14,6 +14,9 @@
     "29-cfr-1910-134",
     "29-cfr-1910-95"
   ],
+  "testOut": {
+    "passThreshold": 90
+  },
   "cover": "cover",
   "voice": {
     "provider": "elevenlabs",

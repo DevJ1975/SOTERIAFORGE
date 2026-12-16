@@ -12,6 +12,7 @@ from apps.accounts.permissions import TENANT_STAFF, HasTenantRole, IsActiveMembe
 from apps.audit.models import record
 from apps.gamification.awards import XP_PER_QUIZ_POINT
 from apps.learning.access import Conflict, acting_tenant, get_lesson, require_enrollment
+from apps.learning.models import Lesson, LessonProgress
 from apps.learning.progress import Completion, complete_lesson, lock_enrollment, touch
 from apps.standards import events
 
@@ -184,6 +185,31 @@ def attempt_json(attempt: QuizAttempt, max_attempts: int | None, completion, use
     }
 
 
+def credit_course(enrollment, test_out: Lesson, score: int):
+    """A passed test-out: mark every other lesson in the course done, as tested out.
+
+    Accessible alternatives are skipped (crediting the lesson they stand in for fills
+    that place) and so is anything already finished, which keeps its real record.
+    Returns the last completion, which carries the course's new progress.
+    """
+    completion = None
+    rest = (
+        Lesson.objects.filter(
+            module__course_id=test_out.module.course_id, alternative_for__isnull=True
+        )
+        .exclude(role="test_out")
+        .exclude(
+            pk__in=LessonProgress.objects.filter(
+                enrollment=enrollment, completed_at__isnull=False
+            ).values("lesson_id")
+        )
+        .order_by("module__order", "order", "created_at")
+    )
+    for other in rest:
+        completion = complete_lesson(enrollment, other, score=score, credited_by="test_out")
+    return completion
+
+
 class LessonAttemptView(APIView):
     """Submit a whole graded quiz (port of `submitQuiz`). The server grades,
     enforces `maxAttempts` under a row lock, and completes the lesson on a pass.
@@ -281,6 +307,8 @@ class LessonAttemptView(APIView):
                     score=result.score_pct,
                     extra_xp=result.earned_points * XP_PER_QUIZ_POINT,
                 )
+                if lesson.role == "test_out":
+                    completion = credit_course(enrollment, lesson, result.score_pct) or completion
             else:
                 completion = None
                 touch(enrollment)

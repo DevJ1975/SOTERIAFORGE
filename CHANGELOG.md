@@ -29,6 +29,7 @@ written after the fact from the git history.
 
 ### Added
 
+- Optional "Already know this? Test out" check at the start of 11 Forge Manufacturing lessons: the lesson's 12-question bank, 90% to pass, one try per training cycle; passing marks the lesson done as "Tested out" (kept apart from a full completion, no lesson XP). Lockout/Tagout, Forklifts and Confined Spaces have none.
 - Learner Courses page groups courses into three program folders (Forklift Operator, Forge Manufacturing, Hazard Communication), each with a captioned preview video; a folder page lists its courses in teaching order with progress, time, assigned/due tags and one Continue button. Load with `manage.py seed_course_folders --tenant <id>` (the course loaders also run it). New API `GET /api/course-folders`, tables `learning_coursefolder` / `learning_coursefolderentry` (RLS). (#132)
 - Course folders: shorter card summaries, "Before you start" notes shown as one point per line, and folder pages now called "Training program" everywhere, after a joint adult-learning and safety review (#132)
 
@@ -54,6 +55,8 @@ written after the fact from the git history.
   `docs/ideas-board.md`. (#135)
 
 ### Changed
+
+- Lesson 7 is now "Lockout/Tagout" (no "(prototype)"); course loaders rename a course in place from its "formerTitles", so learners keep their progress.
 
 - Old planning documents (Railway go-live, Capacitor app, native parity, Rust
   rewrite, platform plan) moved to `docs/archive/`; `docs/deployment.md` now

@@ -27,7 +27,8 @@ PLAYER = "https://games.example.test/forge-player/1.0.0/index.html"
 LIBRARY = Path(django_settings.BASE_DIR) / "data" / "library"
 COURSE = LIBRARY / "courses" / "forge-manufacturing"
 DATA = LIBRARY / "general-industry" / "loto"
-TITLE = "Forge Manufacturing · Lesson 7: Lockout/Tagout (prototype)"
+TITLE = "Forge Manufacturing · Lesson 7: Lockout/Tagout"
+OLD_TITLE = "Forge Manufacturing · Lesson 7: Lockout/Tagout (prototype)"
 
 
 @pytest.fixture
@@ -140,6 +141,21 @@ def test_seeding_twice_changes_nothing(lakewood, source):
     first = [(lesson.pk, lesson.order) for lesson in lessons(lakewood)]
     seed(lakewood, source, "--player-url", PLAYER)
     assert [(lesson.pk, lesson.order) for lesson in lessons(lakewood)] == first
+
+
+def test_a_renamed_course_keeps_its_learners(lakewood, source):
+    # Lesson 7 used to be called "(prototype)". A tenant seeded under the old name
+    # must get the same course back under the new name, not a second copy, so the
+    # learners' enrollments and completions stay attached.
+    old = Course.objects.create(tenant=lakewood, title=OLD_TITLE)
+    seed(lakewood, source, "--player-url", PLAYER)
+    assert (
+        Course.objects.filter(
+            tenant=lakewood, title__startswith="Forge Manufacturing · Lesson 7"
+        ).count()
+        == 1
+    )
+    assert Course.objects.get(tenant=lakewood, title=TITLE).pk == old.pk
 
 
 MANIFEST = json.loads((COURSE / "manifest.json").read_text(encoding="utf-8"))

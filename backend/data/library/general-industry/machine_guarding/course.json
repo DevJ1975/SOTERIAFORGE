@@ -8,6 +8,9 @@
   "description": "Lesson 8 of Forge Manufacturing: the point of operation, rotating parts and nip points, fixed, interlocked and adjustable guards, light curtains and two-hand controls, bench grinder work rest and tongue guard settings, compressed air for cleaning, dressing for machines, and never bypassing a guard.",
   "summary": "Know where machines bite, keep every guard on, and never reach in or bypass a guard.",
   "tags": ["forge-manufacturing", "GI.GUARD", "29-cfr-1910-subpart-o", "29-cfr-1910-242"],
+  "testOut": {
+    "passThreshold": 90
+  },
   "cover": "cover",
   "voice": {
     "provider": "elevenlabs",

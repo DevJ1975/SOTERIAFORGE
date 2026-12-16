@@ -36,6 +36,8 @@ from django.db import transaction
 from django.db.models import ProtectedError
 from rest_framework.exceptions import APIException
 
+from apps.assessments.grading import parse_questions
+from apps.assessments.models import Quiz
 from apps.games import sim
 from apps.learning.models import Lesson
 from apps.standards.models import Scenario
@@ -142,6 +144,7 @@ class Command(ForkliftDemoCommand):
 
     def adapt_course(self, source: Path, course: dict, *, au_url: str) -> dict:
         self._retired = set()
+        self._source = source
         if not au_url or not getattr(self, "_games_url", ""):
             return course
         if not rules_take_games():
@@ -208,6 +211,7 @@ class Command(ForkliftDemoCommand):
                     Scenario.objects.filter(lesson=lesson).delete()
                     lesson.content_key = ""
                     lesson.save(update_fields=["content_key"])
+        self.place_test_out(tenant, course, course_data)
         kept = []
         for lesson in retire:
             try:
@@ -222,6 +226,59 @@ class Command(ForkliftDemoCommand):
                     "app): " + ", ".join(kept)
                 )
             )
+
+    def place_test_out(self, tenant, course, course_data) -> None:
+        """Add (or refresh, or take away) the optional "test out" check at the start.
+
+        Only lessons whose course.json has "testOut" get one: an experienced worker
+        who already knows the topic can show it on the lesson's question bank and skip
+        the instruction. The life-safety lessons (lockout, forklifts, confined spaces)
+        leave it out on purpose: those need the full instruction before the employer's
+        hands-on training and authorization.
+        """
+        spec = course_data.get("testOut")
+        bank = getattr(self, "_source", None) and self._source / "exam-bank.json"
+        existing = Lesson.objects.filter(tenant=tenant, module__course=course, role="test_out")
+        if not spec or not bank or not bank.is_file():
+            for lesson in existing:
+                try:
+                    with transaction.atomic():
+                        lesson.delete()
+                except ProtectedError:
+                    # Someone has already taken it; keep their record.
+                    pass
+            return
+        items = json.loads(bank.read_text(encoding="utf-8"))["items"]
+        # "objective" is authoring metadata (which objective an item measures), not part
+        # of the question format.
+        questions = parse_questions(
+            [{k: v for k, v in q.items() if k != "objective"} for q in items]
+        )
+        # The course's first module as course.json names it (a course edited by hand
+        # can have other modules ahead of it).
+        first = course_data["modules"][0]["title"] if course_data.get("modules") else None
+        module = (
+            course.modules.filter(title=first).first() or course.modules.order_by("order").first()
+        )
+        if module is None:
+            return
+        quiz, _ = Quiz.objects.get_or_create(tenant=tenant, title=f"Test out: {course.title}")
+        quiz.questions = questions
+        # Higher than the lesson's own 80%: passing replaces the instruction.
+        quiz.pass_threshold = spec.get("passThreshold", 90)
+        # One try per training cycle; missing it just means taking the lesson.
+        quiz.max_attempts = 1
+        quiz.save()
+        lesson = existing.first() or Lesson(tenant=tenant, module=module, role="test_out")
+        lesson.module = module
+        lesson.title = spec.get("title", "Already know this? Test out")
+        lesson.content_type = "quiz"
+        lesson.quiz = quiz
+        lesson.order = 0
+        lesson.estimated_minutes = spec.get("minutes", 10)
+        lesson.xp_reward = 0
+        lesson.content_key = f"{course_data['pack']}/test-out"
+        lesson.save()
 
     def handle(self, *args, load_all=False, games_url="", **options):
         self._games_url = games_url

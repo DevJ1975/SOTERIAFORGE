@@ -444,6 +444,11 @@ class Command(BaseCommand):
                 game.save()
                 games[key] = game
 
+            # Courses are matched by title, so a renamed course would otherwise load as a
+            # brand-new second course and strand everyone's progress on the old one.
+            # "formerTitles" in course.json lists earlier names: the first one found is
+            # renamed in place, keeping its enrollments, completions and certificates.
+            rename_course(tenant_obj, course_data["title"], course_data.get("formerTitles", []))
             course, _ = Course.objects.get_or_create(
                 tenant=tenant_obj,
                 title=course_data["title"],
@@ -584,6 +589,23 @@ class Command(BaseCommand):
                 self.style.WARNING(f"Missing from {media}: " + ", ".join(sorted(missing)))
             )
         refile(self, tenant_obj)
+
+
+def rename_course(tenant: Tenant, title: str, former_titles: list[str]) -> Course | None:
+    """Give an existing course its new title, if it is still under a former one.
+
+    Does nothing when a course with the new title already exists (renamed on an
+    earlier run, or by hand in the admin app) or when none of the old names match.
+    """
+    if not former_titles or Course.objects.filter(tenant=tenant, title=title).exists():
+        return None
+    old = (
+        Course.objects.filter(tenant=tenant, title__in=former_titles).order_by("created_at").first()
+    )
+    if old:
+        old.title = title
+        old.save(update_fields=["title", "updated_at"])
+    return old
 
 
 def refile(command, tenant) -> None:

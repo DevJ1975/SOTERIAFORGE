@@ -16401,6 +16401,12 @@
                         "type": "string",
                         "format": "uuid",
                         "nullable": true
+                    },
+                    "role": {
+                        "type": "string"
+                    },
+                    "testedOut": {
+                        "type": "boolean"
                     }
                 },
                 "required": [
@@ -16412,6 +16418,8 @@
                     "hasQuiz",
                     "id",
                     "order",
+                    "role",
+                    "testedOut",
                     "title"
                 ]
             },
