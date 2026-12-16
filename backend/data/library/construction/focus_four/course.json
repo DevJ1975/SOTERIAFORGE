@@ -1,0 +1,956 @@
+{
+  "format": 1,
+  "pack": "construction",
+  "version": "0.1.0",
+  "category": "construction",
+  "assetPrefix": "construction-ff-",
+  "title": "Construction Safety: Focus Four",
+  "description": "Construction safety course taught by Coach Ray, built around the four hazards that kill the most construction workers: falls, struck-by, caught-in and electrocution. Lesson 1 covers falls: when fall protection is required under federal OSHA, Nevada and California rules, guardrails, nets, covers and personal fall arrest, inspecting gear, anchors and rescue, a 3D walk of an open deck, and a supervisor floor check. Covers the training topics in 29 CFR 1926.503(a). Your company completes the site-specific parts (your fall protection plan, anchors, rescue and the floor check) and remains responsible for compliance. This course does not issue an OSHA 10 or 30 card.",
+  "summary": "At 6 feet (7½ in California) you need a rail, a net or a tie-off. Check your gear every time, tie off only to a rated anchor, and say stop when someone's exposed.",
+  "tags": [
+    "construction",
+    "focus-four",
+    "29-cfr-1926-subpart-m",
+    "FALLS"
+  ],
+  "cover": "cover",
+  "voice": {
+    "provider": "elevenlabs",
+    "id": "1S5D8qkOhodSWhgvRavU",
+    "name": "Coach Ray (Nick - Warm, Smooth & Powerful)",
+    "model": "eleven_v4"
+  },
+  "review": {
+    "status": "draft",
+    "reviewer": "",
+    "credential": "",
+    "reviewedOn": "",
+    "notes": "Drafted by Claude for Jay's technical review. Lesson 1 (falls) only; struck-by, caught-in and electrocution lessons follow."
+  },
+  "pictures": {
+    "cover": {
+      "file": "cover.jpg"
+    },
+    "harness_cut": {
+      "file": "harness_cut.jpg"
+    }
+  },
+  "videos": {},
+  "decks": {
+    "l1": [
+      {
+        "id": "l1_1",
+        "title": "Level six",
+        "layout": "title",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "l1_1-t",
+            "text": "Falls kill more construction workers than anything else."
+          },
+          {
+            "type": "callout",
+            "id": "l1_1-c",
+            "tone": "info",
+            "text": "2024: 389 construction deaths from falls, slips and trips, nearly all falls to a lower level. (BLS Census of Fatal Occupational Injuries)"
+          }
+        ],
+        "narration": {
+          "script": "Dani's first week on the job. The deck crew is heading up to level six, and the foreman hands her a clipboard. Walk the deck first. Falls are the number one killer in construction. In 2024, three hundred eighty-nine construction workers died from falls, slips and trips, more than from any other cause, and almost all of them fell to a lower level. This lesson is about not being one of them.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "l1_2",
+        "title": "When you need fall protection",
+        "layout": "bullets",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "bullets",
+            "id": "l1_2-b",
+            "items": [
+              "Federal OSHA and Nevada: 6 feet or more at an edge or hole [1926.501(b)(1)]",
+              "California: 7½ feet on most edges, scaffolds and platforms [8 CCR 1669-1671]",
+              "California residential roofing, residential framing and rebar: 6 feet",
+              "Holes: covered at any height so nobody steps or trips in [1926.501(b)(4)]",
+              "Over machinery or anything that impales: protect it at any height [1926.501(b)(8)]"
+            ]
+          }
+        ],
+        "narration": {
+          "script": "When do you need fall protection? Under federal OSHA, and in Nevada, it's six feet. Stand at an edge or a hole six feet or more above the level below, and you need a guardrail, a net or a personal fall arrest system. In California, most edges, scaffolds and platforms trigger at seven and a half feet, but residential roofing, residential framing and rebar work are six. And holes get covered at any height, so nobody steps or trips in. Working over machinery or anything that can impale you? Protect it at any height.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "l1_3",
+        "title": "Three ways to stop a fall",
+        "layout": "bullets",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "bullets",
+            "id": "l1_3-b",
+            "items": [
+              "Guardrail: top rail 42 in (±3), midrail, toe board where things can fall [1926.502(b), (j)]",
+              "Safety net close under the work [1926.502(c)]",
+              "Personal fall arrest: harness, lanyard, anchor good for 5,000 lb [1926.502(d)]",
+              "Hole covers: twice the load, fastened down, marked HOLE or COVER [1926.502(i)]"
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "l1_3-c",
+            "tone": "tip",
+            "text": "California: top rail 42 to 45 in, and never tie off to a guardrail or hoist [8 CCR 1620, 1670(b)(17)]."
+          }
+        ],
+        "narration": {
+          "script": "There are three ways to stop a fall. A guardrail: a top rail about forty-two inches high, a midrail, and a toe board wherever something could get kicked off onto people below. A safety net, close under the work. Or a personal fall arrest system: a harness, a lanyard, and an anchor that can hold five thousand pounds. Hole covers count too, but only if they hold twice the load, are fastened down, and say HOLE or COVER. In California the top rail is forty-two to forty-five inches, and you never tie off to a guardrail.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "l1_4",
+        "title": "Before you clip in",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "l1_4-p",
+            "assetRef": "picture:harness_cut",
+            "alt": "A worn yellow full-body harness laid flat. The left shoulder strap is cut more than halfway through, with frayed fibers."
+          },
+          {
+            "type": "bullets",
+            "id": "l1_4-b",
+            "items": [
+              "Inspect harness and lanyard before every use [1926.502(d)(21)]",
+              "Cut, frayed, burned or stretched: out of service",
+              "Stopped a fall: out of service until a competent person clears it [1926.502(d)(19)]",
+              "Rated anchor only. Not conduit, pipe, rebar or a guardrail",
+              "Know the rescue plan before you go out [1926.502(d)(20)]"
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Before you clip in, look at your gear. Every time. Run the webbing through your hands. Cut, frayed, burned or stretched means out of service. Gear that has already stopped a fall is out of service until a competent person clears it. Tie off only to a rated anchor. Not conduit, not a water pipe, not rebar, not a guardrail. And know the rescue plan before you go out, because a worker hanging in a harness needs help fast.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "l1_5",
+        "title": "Your walk",
+        "layout": "bullets",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "bullets",
+            "id": "l1_5-b",
+            "items": [
+              "Walk level six in 3D and tag what's wrong",
+              "Practice the harness, a hole cover and a ladder",
+              "Your supervisor watches you do it for real"
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "l1_5-c",
+            "tone": "warning",
+            "text": "Until your floor check is signed, you don't work at an edge."
+          }
+        ],
+        "narration": {
+          "script": "Your turn. First you'll walk level six with me and tag what's wrong. Then you'll practice the harness, a hole cover and a ladder. After that, your supervisor watches you do it for real, on your site. Until that floor check is signed, you don't work at an edge. Let's go up.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      }
+    ]
+  },
+  "games": {},
+  "quiz": {
+    "title": "Falls check",
+    "passThreshold": 80,
+    "questions": [
+      {
+        "id": "q01",
+        "objective": "FALLS.1",
+        "type": "mcq",
+        "prompt": "You're working at the edge of a deck in Henderson, Nevada. At what height do you need fall protection?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "4 feet"
+          },
+          {
+            "id": "b",
+            "text": "6 feet",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "7½ feet"
+          },
+          {
+            "id": "d",
+            "text": "10 feet"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Nevada follows federal OSHA: 6 feet at an edge or hole [1926.501(b)(1)].",
+          "incorrect": "Nevada follows federal OSHA: 6 feet at an edge or hole [1926.501(b)(1)]."
+        }
+      },
+      {
+        "id": "q02",
+        "objective": "FALLS.1",
+        "type": "mcq",
+        "prompt": "Same deck, but the job is in Los Angeles. At what height does California require fall protection at most edges?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "4 feet"
+          },
+          {
+            "id": "b",
+            "text": "6 feet"
+          },
+          {
+            "id": "c",
+            "text": "7½ feet",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "10 feet"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "California's trigger for most edges, scaffolds and platforms is 7½ feet [8 CCR 1669-1671]. Residential roofing, residential framing and rebar work are 6 feet.",
+          "incorrect": "California's trigger for most edges, scaffolds and platforms is 7½ feet [8 CCR 1669-1671]. Residential roofing, residential framing and rebar work are 6 feet."
+        }
+      },
+      {
+        "id": "q03",
+        "objective": "FALLS.3",
+        "type": "mcq",
+        "prompt": "Your lanyard needs an anchor. Which one do you use?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "The electrical conduit on the column"
+          },
+          {
+            "id": "b",
+            "text": "The top rail of the guardrail"
+          },
+          {
+            "id": "c",
+            "text": "The tagged anchor strap on the column",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "A water pipe overhead"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Tie off only to an anchor that holds 5,000 lb per person or is designed by a qualified person [1926.502(d)(15)]. Conduit, pipe and guardrails aren't built for it.",
+          "incorrect": "Tie off only to an anchor that holds 5,000 lb per person or is designed by a qualified person [1926.502(d)(15)]. Conduit, pipe and guardrails aren't built for it."
+        },
+        "critical": true
+      },
+      {
+        "id": "q04",
+        "objective": "FALLS.4",
+        "type": "mcq",
+        "prompt": "You pick up a harness and the shoulder strap is cut halfway through. What do you do?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Wear it if the cut is on the back"
+          },
+          {
+            "id": "b",
+            "text": "Tape the cut and wear it"
+          },
+          {
+            "id": "c",
+            "text": "Tag it out of service and tell your supervisor",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Put it back for someone else"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Damaged gear comes out of service. Tag it so nobody else grabs it, and report it [1926.502(d)(21)].",
+          "incorrect": "Damaged gear comes out of service. Tag it so nobody else grabs it, and report it [1926.502(d)(21)]."
+        },
+        "critical": true
+      },
+      {
+        "id": "q05",
+        "objective": "FALLS.2",
+        "type": "mcq",
+        "prompt": "Which hole cover is done right?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Plywood laid loose over the hole"
+          },
+          {
+            "id": "b",
+            "text": "Plywood bigger than the hole, fastened down, marked HOLE",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "A sheet of cardboard marked HOLE"
+          },
+          {
+            "id": "d",
+            "text": "Plywood exactly the size of the hole, unmarked"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "A cover holds twice the load on it, is secured so it can't move, and is marked HOLE or COVER [1926.502(i)].",
+          "incorrect": "A cover holds twice the load on it, is secured so it can't move, and is marked HOLE or COVER [1926.502(i)]."
+        }
+      },
+      {
+        "id": "q06",
+        "objective": "FALLS.2",
+        "type": "mcq",
+        "prompt": "On a federal OSHA job, how high is the top rail of a guardrail?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "About 30 inches"
+          },
+          {
+            "id": "b",
+            "text": "About 42 inches, plus or minus 3",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "About 54 inches"
+          },
+          {
+            "id": "d",
+            "text": "Any height, as long as there's a midrail"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "39 to 45 inches, 42 nominal [1926.502(b)(1)]. California: 42 to 45 [8 CCR 1620].",
+          "incorrect": "39 to 45 inches, 42 nominal [1926.502(b)(1)]. California: 42 to 45 [8 CCR 1620]."
+        }
+      },
+      {
+        "id": "q07",
+        "objective": "FALLS.2",
+        "type": "mcq",
+        "prompt": "What is a toe board for?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "To stop your feet slipping"
+          },
+          {
+            "id": "b",
+            "text": "To keep tools and material from falling on people below",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "To hold the posts up"
+          },
+          {
+            "id": "d",
+            "text": "To mark the edge"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Toe boards keep things from being kicked or pushed off onto people below [1926.502(j)].",
+          "incorrect": "Toe boards keep things from being kicked or pushed off onto people below [1926.502(j)]."
+        }
+      },
+      {
+        "id": "q08",
+        "objective": "FALLS.5",
+        "type": "mcq",
+        "prompt": "An extension ladder gets you up to a deck. How far past the deck should its side rails reach?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Flush with the deck"
+          },
+          {
+            "id": "b",
+            "text": "At least 1 foot"
+          },
+          {
+            "id": "c",
+            "text": "At least 3 feet",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "It doesn't matter"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "At least 3 feet above the landing, or a grab bar, so you can step on and off safely [1926.1053(b)(1)].",
+          "incorrect": "At least 3 feet above the landing, or a grab bar, so you can step on and off safely [1926.1053(b)(1)]."
+        }
+      },
+      {
+        "id": "q09",
+        "objective": "FALLS.4",
+        "type": "mcq",
+        "prompt": "Your harness stopped a coworker's fall yesterday. Nothing looks wrong. Can you use it today?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, it worked"
+          },
+          {
+            "id": "b",
+            "text": "Yes, if the webbing looks fine"
+          },
+          {
+            "id": "c",
+            "text": "No, not until a competent person inspects it and clears it",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Only for short jobs"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Gear that has taken a fall comes out of service until a competent person says it's fit [1926.502(d)(19)].",
+          "incorrect": "Gear that has taken a fall comes out of service until a competent person says it's fit [1926.502(d)(19)]."
+        }
+      },
+      {
+        "id": "q10",
+        "objective": "FALLS.6",
+        "type": "mcq",
+        "prompt": "A coworker is working at the open edge with no rail and no tie-off. What do you do?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Finish your own work first"
+          },
+          {
+            "id": "b",
+            "text": "Tell them to stop and step back, then tell the foreman",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Take a photo for the safety meeting"
+          },
+          {
+            "id": "d",
+            "text": "Nothing, it's their call"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "When someone can fall right now, say stop first. Then report it so the edge gets protected.",
+          "incorrect": "When someone can fall right now, say stop first. Then report it so the edge gets protected."
+        },
+        "critical": true
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Lesson 1 · Falls: Level Six",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "Level six",
+          "deck": "l1",
+          "minutes": 8,
+          "tags": [
+            "FALLS.1",
+            "FALLS.2",
+            "FALLS.3",
+            "FALLS.4",
+            "29 CFR 1926.503(a)"
+          ],
+          "xp": 20
+        },
+        {
+          "type": "unity",
+          "title": "Edge Work: Deck Walk (3D)",
+          "run": "focus_four.deckwalk",
+          "key": "forge-games/focus_four.deckwalk",
+          "scenario": "games/deckwalk.game.json",
+          "view": "games/deckwalk.view.json",
+          "minutes": 6,
+          "xp": 50,
+          "tags": [
+            "FALLS.2",
+            "FALLS.3",
+            "FALLS.6"
+          ]
+        },
+        {
+          "type": "procedure",
+          "title": "Inspect and don a harness",
+          "procedure": {
+            "slug": "pfas-inspect-don",
+            "kind": "procedure",
+            "title": "Inspect and don a personal fall arrest system",
+            "minutes": 10,
+            "xp": 40,
+            "cite": [
+              "29 CFR 1926.501(b)(1)",
+              "29 CFR 1926.502(d)(15)",
+              "29 CFR 1926.502(d)(16)(iii)",
+              "29 CFR 1926.502(d)(20)",
+              "29 CFR 1926.502(d)(21)"
+            ],
+            "briefing": "You are about to work near an unprotected edge on an elevated deck, more than 6 feet above the level below. Your crew uses a full-body harness and a shock-absorbing lanyard. Get your system ready and connected before you go near the edge.",
+            "steps": [
+              {
+                "id": "inspect-harness",
+                "label": "Inspect the harness webbing, stitching, buckles and D-ring",
+                "why": "Fall arrest systems must be inspected before each use for wear, damage and other deterioration (29 CFR 1926.502(d)(21))."
+              },
+              {
+                "id": "inspect-lanyard",
+                "label": "Inspect the lanyard, its snaphooks and the energy-absorber pack",
+                "why": "The lanyard is part of the system and gets the same pre-use inspection. A torn absorber pack or a hook that won't close and lock means it can't be trusted (29 CFR 1926.502(d)(21))."
+              },
+              {
+                "id": "replace-lanyard",
+                "label": "Take the damaged lanyard out of service and get a serviceable one",
+                "onlyWhen": "damaged-lanyard",
+                "why": "Defective components must be removed from service (29 CFR 1926.502(d)(21)). Tag it so nobody else picks it up."
+              },
+              {
+                "id": "don-harness",
+                "label": "Step into the harness and fasten the leg straps",
+                "why": "The leg straps carry your weight in a fall. Fit them snug, following the manufacturer's instructions."
+              },
+              {
+                "id": "chest-strap",
+                "label": "Fasten the chest strap and check the back D-ring sits between your shoulder blades",
+                "why": "A correctly fitted harness keeps you upright and in the harness when the fall is arrested. Follow the manufacturer's fitting instructions."
+              },
+              {
+                "id": "ask-anchorage",
+                "label": "Stop and ask your supervisor for an approved anchorage",
+                "onlyWhen": "no-anchor",
+                "why": "Anchorages must hold at least 5,000 lb per worker attached, or be designed as part of a complete system under the supervision of a qualified person (29 CFR 1926.502(d)(15)). Don't improvise one."
+              },
+              {
+                "id": "pick-anchorage",
+                "label": "Choose an anchorage approved for personal fall arrest",
+                "why": "Anchorages must hold at least 5,000 lb per worker attached, or be designed as part of a complete system under the supervision of a qualified person (29 CFR 1926.502(d)(15))."
+              },
+              {
+                "id": "check-clearance",
+                "label": "Check the free fall stays within 6 feet and you can't hit the level below",
+                "why": "Personal fall arrest systems must be rigged so a worker can neither free fall more than 6 feet nor contact any lower level (29 CFR 1926.502(d)(16)(iii))."
+              },
+              {
+                "id": "confirm-rescue",
+                "label": "Confirm the rescue plan with your supervisor",
+                "why": "The employer must provide for prompt rescue after a fall, or make sure workers can rescue themselves (29 CFR 1926.502(d)(20)). Know the plan before you need it."
+              },
+              {
+                "id": "connect",
+                "label": "Connect the lanyard to the anchorage and check the snaphook is closed and locked",
+                "why": "A hook that is not fully closed and locked can roll out of the anchorage under load."
+              }
+            ],
+            "hazards": [
+              {
+                "id": "skip-inspection",
+                "label": "Skip the inspection: you wore the same harness yesterday",
+                "points": 20,
+                "feedback": "Inspect before each use. Damage happens between shifts, from tools, edges and storage (29 CFR 1926.502(d)(21))."
+              },
+              {
+                "id": "loose-chest-strap",
+                "label": "Leave the chest strap loose down at your belly so it's more comfortable",
+                "points": 20,
+                "feedback": "A loose or low chest strap lets you slip or turn in the harness when a fall is arrested. Fit it where the manufacturer says."
+              },
+              {
+                "id": "tie-to-rebar",
+                "label": "Clip off to a length of exposed rebar sticking up out of the deck",
+                "critical": true,
+                "feedback": "Rebar is not an approved anchorage and can bend or pull out. Use an anchorage rated for at least 5,000 lb per worker or one designed by a qualified person (29 CFR 1926.502(d)(15))."
+              },
+              {
+                "id": "chain-lanyards",
+                "label": "Hook a second lanyard onto the end of the first to reach farther along the edge",
+                "critical": true,
+                "feedback": "Extending a lanyard adds free fall and can put you on the level below. The system must keep free fall within 6 feet with no contact below (29 CFR 1926.502(d)(16)(iii)). Move the anchorage instead."
+              }
+            ],
+            "faults": [
+              {
+                "id": "damaged-lanyard",
+                "briefing": "Running the lanyard through your hands, you find a section of webbing that is frayed and cut near the snaphook.",
+                "weight": 1
+              },
+              {
+                "id": "no-anchor",
+                "briefing": "The anchor the plan shows for this edge has not been installed yet. The nearest things to clip to are rebar and the guardrail post.",
+                "weight": 1
+              },
+              {
+                "id": "sound",
+                "briefing": "Your harness and lanyard look serviceable, and the planned anchorage is in place.",
+                "weight": 2
+              }
+            ],
+            "keyPoints": [
+              {
+                "title": "6 feet",
+                "body": "On construction walking-working surfaces with an unprotected side or edge 6 feet or more above a lower level, workers need guardrails, safety nets or personal fall arrest (1926.501(b)(1))."
+              },
+              {
+                "title": "Inspect before each use",
+                "body": "Harness, lanyard and connectors, every time. Anything defective comes out of service (1926.502(d)(21))."
+              },
+              {
+                "title": "The anchorage is part of the system",
+                "body": "At least 5,000 lb per worker attached, or designed by a qualified person (1926.502(d)(15)). Free fall of no more than 6 feet and no contact with the level below (1926.502(d)(16)(iii))."
+              }
+            ]
+          }
+        },
+        {
+          "type": "procedure",
+          "title": "Cover a floor hole",
+          "procedure": {
+            "slug": "floor-hole-cover",
+            "kind": "procedure",
+            "title": "Guard an open floor hole",
+            "minutes": 8,
+            "xp": 40,
+            "cite": [
+              "29 CFR 1926.501(b)(4)",
+              "29 CFR 1926.502(i)"
+            ],
+            "briefing": "Walking the second-floor deck, you find an uncovered opening left by the plumbers. The level below is more than 6 feet down. Your supervisor tells you to cover it.",
+            "steps": [
+              {
+                "id": "keep-back",
+                "label": "Keep people back from the opening and tell your supervisor",
+                "why": "Until the hole is covered or guarded, anyone walking by can step into it."
+              },
+              {
+                "id": "tie-off",
+                "label": "Put on your fall arrest system and connect to an approved anchorage before working at the opening",
+                "why": "Workers on walking-working surfaces must be protected from falling through holes 6 feet or more above lower levels (29 CFR 1926.501(b)(4)(i)), and that includes you while you cover it."
+              },
+              {
+                "id": "reject-material",
+                "label": "Reject the cracked sheet and get cover material that is strong enough",
+                "onlyWhen": "weak-material",
+                "why": "A cover that breaks is a trap. Covers must support at least twice the weight that may be imposed on them (29 CFR 1926.502(i)(2))."
+              },
+              {
+                "id": "axle-rated-cover",
+                "label": "Get a cover rated for twice the axle load of the vehicles that cross",
+                "onlyWhen": "vehicle-lane",
+                "why": "Covers in roadways and vehicle aisles must support at least twice the maximum axle load of the largest vehicle expected to cross them (29 CFR 1926.502(i)(1))."
+              },
+              {
+                "id": "choose-cover",
+                "label": "Choose a cover that overlaps the opening on all sides",
+                "why": "Covers must support at least twice the weight of workers, equipment and materials that may be on them at one time (29 CFR 1926.502(i)(2)). Overlap onto solid floor on every side so it can't drop in."
+              },
+              {
+                "id": "secure-cover",
+                "label": "Fasten the cover down so it can't be kicked, blown or knocked aside",
+                "why": "Covers must be secured when installed to prevent accidental displacement by wind, equipment or workers (29 CFR 1926.502(i)(3))."
+              },
+              {
+                "id": "mark-cover",
+                "label": "Mark the cover \"HOLE\" or \"COVER\", or use the site color code",
+                "why": "Covers must be color coded or marked with the word \"HOLE\" or \"COVER\" so nobody lifts it for scrap (29 CFR 1926.502(i)(4))."
+              },
+              {
+                "id": "check-cover",
+                "label": "Check the cover sits flat and doesn't create a trip",
+                "why": "Covers also protect against tripping into or stepping into the hole (29 CFR 1926.501(b)(4)(ii))."
+              }
+            ],
+            "hazards": [
+              {
+                "id": "measure-untied",
+                "label": "Kneel at the open edge without fall arrest to measure the hole",
+                "critical": true,
+                "feedback": "The hole is a fall of more than 6 feet. Protect yourself before you work at it (29 CFR 1926.501(b)(4)(i))."
+              },
+              {
+                "id": "tape-only",
+                "label": "String caution tape around the opening and move on",
+                "feedback": "Tape stops nobody from falling, and you've walked away from an open hole more than 6 feet deep. Cover it or guard it with guardrails, and keep people back until it's done (29 CFR 1926.501(b)(4)(i)).",
+                "critical": true
+              },
+              {
+                "id": "loose-cover",
+                "label": "Drop a sheet of plywood over it without fastening it",
+                "points": 20,
+                "feedback": "Unsecured covers get kicked, blown or lifted aside. Fasten it down (29 CFR 1926.502(i)(3))."
+              },
+              {
+                "id": "unmarked",
+                "label": "Leave the cover unmarked so nobody fusses with it",
+                "points": 20,
+                "feedback": "An unmarked sheet of plywood looks like scrap and gets moved. Mark it \"HOLE\" or \"COVER\" (29 CFR 1926.502(i)(4))."
+              }
+            ],
+            "faults": [
+              {
+                "id": "weak-material",
+                "briefing": "The only plywood lying near the opening is thin and has a crack running across it.",
+                "weight": 1
+              },
+              {
+                "id": "vehicle-lane",
+                "briefing": "The opening is in the lane the material carts and the small loader use to cross the deck.",
+                "weight": 1
+              },
+              {
+                "id": "sound",
+                "briefing": "There is a stack of full-thickness plywood and fasteners near the opening.",
+                "weight": 2
+              }
+            ],
+            "keyPoints": [
+              {
+                "title": "Strong enough",
+                "body": "At least twice the weight of workers, equipment and materials on it; in vehicle lanes, twice the largest axle load (1926.502(i)(1)-(2))."
+              },
+              {
+                "title": "Secured and marked",
+                "body": "Fastened against displacement, and marked \"HOLE\" or \"COVER\" or color coded (1926.502(i)(3)-(4))."
+              },
+              {
+                "title": "Protect yourself first",
+                "body": "While the hole is open, the person covering it is exposed too (1926.501(b)(4))."
+              }
+            ]
+          }
+        },
+        {
+          "type": "procedure",
+          "title": "Set up an extension ladder",
+          "procedure": {
+            "slug": "extension-ladder-setup",
+            "kind": "procedure",
+            "title": "Set up and climb an extension ladder",
+            "minutes": 10,
+            "xp": 40,
+            "cite": [
+              "29 CFR 1926.1053(b)(1)",
+              "29 CFR 1926.1053(b)(5)(i)",
+              "29 CFR 1926.1053(b)"
+            ],
+            "briefing": "You need to get onto a low roof deck to set up material. You have an extension ladder from the gang box. Set it up and climb it.",
+            "steps": [
+              {
+                "id": "inspect-ladder",
+                "label": "Inspect the rails, rungs, feet, rung locks and rope",
+                "why": "Ladders with defects such as broken or bent rails or rungs must not be used. Look before every use (29 CFR 1926.1053(b))."
+              },
+              {
+                "id": "tag-ladder",
+                "label": "Tag the ladder \"Do Not Use\" and get a different ladder",
+                "onlyWhen": "cracked-rail",
+                "why": "Defective ladders are to be marked or tagged \"Do Not Use\" and withdrawn from service until repaired (29 CFR 1926.1053(b))."
+              },
+              {
+                "id": "look-up",
+                "label": "Look up along the raise path for overhead power lines",
+                "why": "A ladder raised into a power line can kill the person holding it. Where a ladder could contact energized equipment it must have nonconductive side rails, and it still must not touch the line (29 CFR 1926.1053(b))."
+              },
+              {
+                "id": "set-base",
+                "label": "Set the feet on a stable, level surface and clear the area at the top and bottom",
+                "why": "Ladders are to be used only on stable and level surfaces unless secured, and the areas around the top and bottom kept clear (29 CFR 1926.1053(b))."
+              },
+              {
+                "id": "secure-base",
+                "label": "Secure the base or fit slip-resistant feet before anyone climbs",
+                "onlyWhen": "slippery-base",
+                "why": "Ladders must not be used on slippery surfaces unless secured or provided with slip-resistant feet (29 CFR 1926.1053(b))."
+              },
+              {
+                "id": "raise-extend",
+                "label": "Raise the fly section so the rails extend at least 3 feet above the landing",
+                "why": "Side rails must extend at least 3 feet above the upper landing surface so you have something to hold as you step on and off (29 CFR 1926.1053(b)(1))."
+              },
+              {
+                "id": "check-locks",
+                "label": "Check both rung locks are seated on a rung",
+                "why": "An unlocked fly section can slide down under your weight."
+              },
+              {
+                "id": "set-angle",
+                "label": "Set the angle: the foot one quarter of the working length out from the top support",
+                "why": "Non-self-supporting ladders are set so the horizontal distance from the top support to the foot is about one quarter of the working length, a 1:4 angle (29 CFR 1926.1053(b)(5)(i))."
+              },
+              {
+                "id": "climb",
+                "label": "Climb facing the ladder with at least one hand on it, tools on your belt or hoisted",
+                "why": "Face the ladder, keep at least one hand on it, and don't carry anything that could make you lose your balance (29 CFR 1926.1053(b))."
+              },
+              {
+                "id": "secure-top",
+                "label": "At the top, tie the ladder off to a solid support before you step off",
+                "why": "Tying off the top stops the ladder sliding sideways or kicking out as you step on and off. Where the rails can't extend 3 feet above the landing it is required, with a grab device (29 CFR 1926.1053(b)(1))."
+              }
+            ],
+            "hazards": [
+              {
+                "id": "aluminum-near-line",
+                "label": "Raise the aluminum ladder next to the service drop: it's probably far enough away",
+                "critical": true,
+                "feedback": "Contact with an overhead line through a metal ladder is often fatal. Keep the ladder clear of the line. Where a ladder could contact energized equipment it must have nonconductive side rails, and those still don't make contact safe (29 CFR 1926.1053(b))."
+              },
+              {
+                "id": "pallet-base",
+                "label": "Set the feet on a stacked pallet to gain a little height",
+                "points": 20,
+                "feedback": "A ladder must stand on a stable, level surface. Don't build up the base; get a longer ladder (29 CFR 1926.1053(b))."
+              },
+              {
+                "id": "short-extension",
+                "label": "Leave the top rung level with the roof edge so it's easier to step over",
+                "points": 20,
+                "feedback": "Rails must extend at least 3 feet above the landing so you have a handhold getting on and off (29 CFR 1926.1053(b)(1))."
+              },
+              {
+                "id": "carry-load",
+                "label": "Carry the bundle of conduit up in one arm",
+                "points": 20,
+                "feedback": "Keep at least one hand on the ladder and don't carry loads that can throw off your balance. Hoist the material instead (29 CFR 1926.1053(b))."
+              },
+              {
+                "id": "near-vertical",
+                "label": "Stand the ladder almost straight up so it takes less room on the walkway",
+                "points": 20,
+                "feedback": "Too steep and the ladder can tip back when you climb. Set the foot one quarter of the working length out (29 CFR 1926.1053(b)(5)(i))."
+              }
+            ],
+            "faults": [
+              {
+                "id": "cracked-rail",
+                "briefing": "As you lay the ladder out you see a crack running through one side rail near the base.",
+                "weight": 1
+              },
+              {
+                "id": "slippery-base",
+                "briefing": "Overnight rain has left the concrete at the base wet and slick with form oil.",
+                "weight": 1
+              },
+              {
+                "id": "sound",
+                "briefing": "The ladder looks in good condition and the ground at the base is dry and level.",
+                "weight": 2
+              }
+            ],
+            "keyPoints": [
+              {
+                "title": "3 feet above the landing",
+                "body": "Rails extend at least 3 feet above the upper landing. Where that isn't possible, the ladder is secured at the top and a grab device is provided (1926.1053(b)(1))."
+              },
+              {
+                "title": "1:4",
+                "body": "Foot out one quarter of the working length from the top support (1926.1053(b)(5)(i))."
+              },
+              {
+                "title": "Defective? Tag it",
+                "body": "Mark it \"Do Not Use\" and take it out of service (1926.1053(b))."
+              }
+            ]
+          }
+        },
+        {
+          "type": "quiz",
+          "title": "Falls check",
+          "minutes": 6,
+          "tags": [
+            "FALLS"
+          ],
+          "xp": 50
+        },
+        {
+          "type": "signoff",
+          "title": "Supervisor floor check: fall protection",
+          "minutes": 15,
+          "tags": [
+            "FALLS",
+            "29 CFR 1926.503(a)(2)",
+            "29 CFR 1926.503(b)"
+          ],
+          "xp": 50,
+          "keyPoints": [
+            {
+              "title": "Points out the fall hazards in this work area",
+              "body": "Edges, holes, openings, ladders and anything to fall onto. In their own words. [1926.503(a)(2)(i)]"
+            },
+            {
+              "title": "Inspects and puts on a harness and lanyard",
+              "body": "Checks webbing, stitching, hardware and the shock pack, then fits it: chest strap mid-chest, leg straps snug, D-ring between the shoulder blades. Says what takes it out of service. [1926.503(a)(2)(ii)-(iii)]"
+            },
+            {
+              "title": "Picks the right anchor and says why",
+              "body": "Uses the site's rated anchor and names what never to tie to: conduit, pipe, rebar, guardrails. [1926.503(a)(2)(iii)]"
+            },
+            {
+              "title": "Explains the guardrail, net or covers used here",
+              "body": "How they're checked each shift and what to do when one is down or a cover is loose. [1926.503(a)(2)(ii)]"
+            },
+            {
+              "title": "Explains the rescue plan",
+              "body": "Who to call and what happens if someone is hanging in a harness. [1926.502(d)(20)]"
+            },
+            {
+              "title": "Keeps tools and material back from edges",
+              "body": "Shows where material goes and how tools are kept from falling. Your company keeps the written training record: name, date and the trainer's signature. [1926.503(a)(2)(vi), 1926.503(b)]"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

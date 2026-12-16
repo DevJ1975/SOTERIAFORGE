@@ -8,17 +8,21 @@ use std::path::{Path, PathBuf};
 use forge_sim::{plan_json, replay_json, validate_scenario_json};
 use serde_json::{json, Value};
 
+/// Every `<lesson>/games/*.game.json` under each library category. A new category
+/// (construction joined general industry with the Focus Four course) goes in the list,
+/// so its games get the same "can a perfect run pass" check.
 fn library() -> Vec<PathBuf> {
-    let root =
-        Path::new(env!("CARGO_MANIFEST_DIR")).join("../../backend/data/library/general-industry");
+    let library = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../backend/data/library");
     let mut files = vec![];
-    for lesson in std::fs::read_dir(&root).unwrap() {
-        let games = lesson.unwrap().path().join("games");
-        if let Ok(entries) = std::fs::read_dir(&games) {
-            for entry in entries {
-                let path = entry.unwrap().path();
-                if path.to_string_lossy().ends_with(".game.json") {
-                    files.push(path);
+    for category in ["general-industry", "construction"] {
+        for lesson in std::fs::read_dir(library.join(category)).unwrap() {
+            let games = lesson.unwrap().path().join("games");
+            if let Ok(entries) = std::fs::read_dir(&games) {
+                for entry in entries {
+                    let path = entry.unwrap().path();
+                    if path.to_string_lossy().ends_with(".game.json") {
+                        files.push(path);
+                    }
                 }
             }
         }

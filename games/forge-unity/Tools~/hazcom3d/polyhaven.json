@@ -1,5 +1,5 @@
 {
-  "about": "Real scanned 3D assets for the HazCom 3D games, from Poly Haven (CC0: free for any use, no attribution required; we credit them anyway in CREDITS.md). fetch_polyhaven.py downloads them into Assets/ForgeGames/ThirdParty/PolyHaven/ (git-ignored).",
+  "about": "Real scanned 3D assets for the HazCom 3D games and the construction Site Walk, from Poly Haven (CC0: free for any use, no attribution required; we credit them anyway in CREDITS.md). fetch_polyhaven.py downloads them into Assets/ForgeGames/ThirdParty/PolyHaven/ (git-ignored).",
   "models": {
     "resolution": "1k",
     "ids": [
@@ -33,15 +33,32 @@
       "industrial_pastic_container",
       "WetFloorSign_01",
       "plastic_broom",
-      "hand_truck"
+      "hand_truck",
+      "ladder_sectioned_01",
+      "metal_toolbox",
+      "sledgehammer_01",
+      "cement_bag",
+      "portable_generator",
+      "flood_lights"
     ]
   },
   "textures": {
     "resolution": "2k",
-    "ids": ["concrete_floor_worn_001", "concrete_wall_004"]
+    "ids": [
+      "concrete_floor_worn_001",
+      "concrete_wall_004",
+      "brushed_concrete",
+      "rough_concrete",
+      "plywood",
+      "dry_ground_01"
+    ]
   },
   "hdris": {
     "resolution": "1k",
-    "ids": ["empty_warehouse_01", "small_workshop"]
+    "ids": [
+      "empty_warehouse_01",
+      "small_workshop",
+      "qwantani_noon_puresky"
+    ]
   }
 }
