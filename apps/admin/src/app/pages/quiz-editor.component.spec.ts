@@ -24,7 +24,12 @@ const sampleQuiz = {
 };
 
 describe('QuizEditorComponent', () => {
-  const api = { quiz: jest.fn(), updateQuiz: jest.fn() };
+  const api = {
+    quiz: jest.fn(),
+    updateQuiz: jest.fn(),
+    uploadAsset: jest.fn(),
+    assetUrl: jest.fn(),
+  };
 
   async function render() {
     const fixture = TestBed.createComponent(QuizEditorComponent);
@@ -90,5 +95,49 @@ describe('QuizEditorComponent', () => {
     await fixture.componentInstance['saveQuiz']();
     fixture.detectChanges();
     expect(fixture.nativeElement.textContent).toContain('Failed to save quiz');
+  });
+
+  it('adds a photo answer by pasting a link, and saves it with its description', async () => {
+    const fixture = await render();
+    const el: HTMLElement = fixture.nativeElement;
+    // The second media field on the card is the clip; the third is option 1's picture.
+    const pastes = el.querySelectorAll<HTMLInputElement>('.qm__paste');
+    pastes[2].value = 'https://cdn.example.com/glove.jpg';
+    pastes[2].dispatchEvent(new Event('change'));
+    fixture.detectChanges();
+    const alt = el.querySelector<HTMLInputElement>('.qm__alt') as HTMLInputElement;
+    alt.value = 'Thick green rubber glove';
+    alt.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    (fixture.componentInstance as unknown as { saveQuiz(): Promise<void> }).saveQuiz();
+    await fixture.whenStable();
+    const saved = api.updateQuiz.mock.calls[0][1].questions[0];
+    expect(saved.options[0].image).toEqual({
+      src: 'https://cdn.example.com/glove.jpg',
+      alt: 'Thick green rubber glove',
+    });
+  });
+
+  it('refuses a pasted link that is not an upload or https', async () => {
+    const fixture = await render();
+    const el: HTMLElement = fixture.nativeElement;
+    const paste = el.querySelectorAll<HTMLInputElement>('.qm__paste')[0];
+    paste.value = 'javascript:alert(1)';
+    paste.dispatchEvent(new Event('change'));
+    fixture.detectChanges();
+    expect(el.textContent).toContain('Use an uploaded file');
+    expect(el.querySelector('.qm__alt')).toBeNull();
+  });
+
+  it('will not save a picture without a description', async () => {
+    api.quiz.mockResolvedValue({
+      ...sampleQuiz,
+      questions: [{ ...sampleQuiz.questions[0], image: { src: 'https://cdn/x.jpg', alt: ' ' } }],
+    });
+    const fixture = await render();
+    await (fixture.componentInstance as unknown as { saveQuiz(): Promise<void> }).saveQuiz();
+    fixture.detectChanges();
+    expect(api.updateQuiz).not.toHaveBeenCalled();
+    expect(fixture.nativeElement.textContent).toContain('every picture needs a description');
   });
 });

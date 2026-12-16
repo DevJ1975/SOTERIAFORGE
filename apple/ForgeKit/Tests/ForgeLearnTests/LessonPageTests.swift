@@ -24,6 +24,49 @@ final class LessonPageTests: XCTestCase {
         XCTAssertEqual(lesson.quiz?.questions.first?.matching?.right, ["Lift"])
     }
 
+    /// Picture questions and answers, photo matching and the read-aloud clip, for
+    /// learners who read little. Older questions without them still decode.
+    func testPictureQuestionsDecodeAndReadAloud() throws {
+        let body = #"""
+        [{"id":"g","type":"mcq","prompt":"Which glove?","points":1,
+          "image":{"src":"asset:00000000-0000-4000-8000-000000000001","alt":"A drum of acid"},
+          "audio":"https://cdn.example.com/ray.mp3",
+          "options":[{"id":"a","text":"","image":{"src":"https://cdn/x.jpg","alt":"Green rubber glove"}},
+                     {"id":"b","text":"Cotton glove"}]},
+         {"id":"m","type":"matching","prompt":"Match","points":1,"options":[],
+          "matching":{"left":["Flame"],"right":["Flammable"],
+                      "images":{"Flame":{"src":"https://cdn/f.png","alt":"Pictogram: a flame"}}}},
+         {"id":"o","type":"mcq","prompt":"Old","points":1,"options":[{"id":"a","text":"Yes"}]}]
+        """#
+        let qs = try JSONDecoder().decode([Question].self, from: Data(body.utf8))
+        XCTAssertEqual(qs[0].image?.alt, "A drum of acid")
+        XCTAssertEqual(qs[0].audio, "https://cdn.example.com/ray.mp3")
+        XCTAssertEqual(qs[0].options[0].name, "Green rubber glove")
+        XCTAssertEqual(qs[0].speech, "Which glove?. A: Green rubber glove. B: Cotton glove")
+        XCTAssertEqual(qs[1].matching?.images?["Flame"]?.alt, "Pictogram: a flame")
+        XCTAssertEqual(qs[1].speech, "Match. Pictogram: a flame. Flammable")
+        XCTAssertNil(qs[2].image)
+        XCTAssertNil(qs[2].audio)
+    }
+
+    func testPictureSortBoardsDecodeAndReadTheirCards() throws {
+        let config: JSONObject = try JSONDecoder().decode(JSONObject.self, from: Data(#"""
+        {"kind":"sort_buckets","title":"Put each item in its bin","audioUrl":"https://cdn/ray.mp3",
+         "cards":[{"id":"rag","label":"Oily rag","imageUrl":"https://cdn/rag.jpg","pictureOnly":true}],
+         "buckets":[{"id":"red","label":"Oily waste can","imageUrl":"https://cdn/red.jpg","imageAlt":"Red can","correctCardIds":[]},
+                    {"id":"blue","label":"Recycling","correctCardIds":[]}]}
+        """#.utf8))
+        let game = try XCTUnwrap(CardGameConfig(config))
+        XCTAssertEqual(game.cards?.first?.pictureOnly, true)
+        XCTAssertEqual(game.buckets?.first?.imageAlt, "Red can")
+        XCTAssertEqual(game.audioUrl, "https://cdn/ray.mp3")
+        XCTAssertEqual(
+            game.speech,
+            "Put each item in its bin. Drag each card into the box where it belongs. "
+                + "The boxes are: Oily waste can, Recycling. The cards are: Oily rag."
+        )
+    }
+
     func testOnlyAGameWithARealIdPlaysInTheApp() throws {
         func lesson(_ type: String, _ ref: String) throws -> LessonDetail {
             let json = #"{"id":"L","courseId":"C","title":"T","contentType":"\#(type)","assetRef":"\#(ref)","externalUrl":""}"#

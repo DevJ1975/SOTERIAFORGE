@@ -313,14 +313,28 @@ class RetrainResultSerializer(serializers.Serializer):
     skipped = serializers.IntegerField()
 
 
+class PublicImageSerializer(serializers.Serializer):
+    """A quiz picture: an `asset:` ref (get a signed link from assets/<id>/url) or an
+    https URL, and what it shows (screen readers and the Listen button say it)."""
+
+    src = serializers.CharField()
+    alt = serializers.CharField()
+
+
 class PublicOptionSerializer(serializers.Serializer):
     id = serializers.CharField()
-    text = serializers.CharField()
+    text = serializers.CharField(help_text="Blank for a picture answer: its image.alt names it.")
+    image = PublicImageSerializer(required=False)
 
 
 class MatchingColumnsSerializer(serializers.Serializer):
     left = serializers.ListField(child=serializers.CharField())
     right = serializers.ListField(child=serializers.CharField())
+    images = serializers.DictField(
+        child=PublicImageSerializer(),
+        required=False,
+        help_text="Pictures by item text. A pictured left item is a photo to drop a word on.",
+    )
 
 
 class PublicQuestionSerializer(serializers.Serializer):
@@ -335,6 +349,11 @@ class PublicQuestionSerializer(serializers.Serializer):
     critical = serializers.BooleanField(
         required=False,
         help_text="Sent (true) only for a must-know question: missing it fails the attempt.",
+    )
+    image = PublicImageSerializer(required=False, help_text="A photo of what it asks about.")
+    audio = serializers.CharField(
+        required=False,
+        help_text="A recorded Coach Ray clip reading the question (asset: ref or https URL).",
     )
 
 

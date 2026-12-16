@@ -10,7 +10,7 @@ import {
   output,
   signal,
 } from '@angular/core';
-import { SfxService } from '@assurance/sfx';
+import { ReadAloudButtonComponent, SfxService } from '@assurance/sfx';
 import {
   type GameResult,
   type ScenarioCard,
@@ -36,6 +36,7 @@ type Choice = ScenarioCard['choices'][number];
 @Component({
   selector: 'assurance-story-cards',
   standalone: true,
+  imports: [ReadAloudButtonComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (configError()) {
@@ -53,7 +54,13 @@ type Choice = ScenarioCard['choices'][number];
             }
             <p class="st__prompt" tabindex="-1">{{ b.prompt }}</p>
             @if (voice(b)) {
+              <!-- Coach Ray's recording reads this beat; the screen reader voice
+                   would talk over him, so his button replaces Listen here. -->
               <button type="button" class="st__hear" (click)="hear(b)">Hear Coach Ray</button>
+            } @else {
+              <!-- Each beat can be heard: the situation, then the choices, or what
+                   happened and Coach Ray's coaching once a choice is made. -->
+              <assurance-read-aloud [text]="beatSpeech(b)" what="this part of the story" />
             }
 
             @if (picked(); as choice) {
@@ -210,6 +217,14 @@ export class StoryCardsComponent implements OnInit, OnDestroy {
    * id, and Ray's narration under `audio:<scenario id>`.
    */
   readonly images = input<Readonly<Record<string, string>>>({});
+
+  /** What Listen reads at a beat: before choosing, the situation and the choices;
+   * after, what happened and the coaching. */
+  protected beatSpeech(b: ScenarioCard): string {
+    const choice = this.picked();
+    if (choice) return [choice.outcome, choice.feedback].filter(Boolean).join(' ');
+    return [b.prompt, ...b.choices.map((c, i) => `${i + 1}: ${c.text}.`)].join(' ');
+  }
   readonly completed = output<GameResult>();
 
   private readonly sfx = inject(SfxService);

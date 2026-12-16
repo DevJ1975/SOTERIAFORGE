@@ -80,14 +80,35 @@ public struct LessonQuiz: Codable, Sendable, Equatable, Identifiable {
 }
 
 public struct Question: Codable, Sendable, Equatable, Identifiable {
+    /// A picture on a question, an answer or a matching item: an `asset:` ref (shown
+    /// through `AssetStore`, so a saved course shows it offline) or an https link, and
+    /// what it shows. Many Forge learners read little; pictures carry the question.
+    public struct Picture: Codable, Sendable, Equatable, Hashable {
+        public var src: String
+        public var alt: String
+
+        public init(src: String, alt: String) {
+            self.src = src
+            self.alt = alt
+        }
+    }
+
     public struct Option: Codable, Sendable, Equatable, Identifiable, Hashable {
         public var id: String
+        /// Blank when the option is a picture; `name` reads its description instead.
         public var text: String
+        public var image: Picture?
+
+        /// What the option is called: its words, or its picture's description.
+        public var name: String { text.isEmpty ? (image?.alt ?? "") : text }
     }
 
     public struct Matching: Codable, Sendable, Equatable {
         public var left: [String]
         public var right: [String]
+        /// Pictures by item text. A pictured left item becomes a photo the learner drops
+        /// (or taps) the right-hand word onto.
+        public var images: [String: Picture]?
     }
 
     public var id: String
@@ -97,6 +118,34 @@ public struct Question: Codable, Sendable, Equatable, Identifiable {
     public var points: Int
     public var options: [Option]
     public var matching: Matching?
+    /// A photo of what the question is about.
+    public var image: Picture?
+    /// A recorded Coach Ray clip reading the question and its answers aloud. Without
+    /// one, the Listen button uses the device's own voice.
+    public var audio: String?
+
+    /// What Listen says when there's no clip: the question, then each answer with its
+    /// letter ("A: ... B: ..."), pictures by their description. Same as the web
+    /// (knowledge-check.component.ts `speech`).
+    public var speech: String {
+        var parts = [prompt]
+        switch type {
+        case "matching":
+            let left = matching?.left ?? []
+            let images = matching?.images ?? [:]
+            if !left.isEmpty { parts.append(left.map { images[$0]?.alt ?? $0 }.joined(separator: ". ")) }
+            if let right = matching?.right, !right.isEmpty { parts.append(right.joined(separator: ". ")) }
+        case "ordering":
+            parts.append(options.enumerated().map { "\($0.offset + 1): \($0.element.name)" }.joined(separator: ". "))
+        case "fill_in":
+            break
+        default:
+            parts.append(options.enumerated().map { index, option in
+                "\(Character(UnicodeScalar(65 + index)!)): \(option.name)"
+            }.joined(separator: ". "))
+        }
+        return parts.filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }.joined(separator: ". ")
+    }
 }
 
 /// One answer, as the API takes it: option ids for choices, `"left:right"` pairs for

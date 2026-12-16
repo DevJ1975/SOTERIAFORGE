@@ -169,6 +169,9 @@ browser. Use it for anything that counts.
       "wrong": ["…", "…", "…"],
       "why": "…",
       "cite": "29 CFR 1926.501(b)(1)",
+      // Optional, for learners who read little (see docs/picture-quizzes-and-read-aloud.md):
+      "image": { "src": "asset:<uuid> or https://…", "alt": "What the photo shows" },
+      "audio": "asset:<uuid> or https://… (Coach Ray reading the question)",
     },
   ],
 }

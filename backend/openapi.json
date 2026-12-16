@@ -20069,6 +20069,13 @@
                         "items": {
                             "type": "string"
                         }
+                    },
+                    "images": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "$ref": "#/components/schemas/PublicImage"
+                        },
+                        "description": "Pictures by item text. A pictured left item is a photo to drop a word on."
                     }
                 },
                 "required": [
@@ -22637,6 +22644,22 @@
                     "status"
                 ]
             },
+            "PublicImage": {
+                "type": "object",
+                "description": "A quiz picture: an `asset:` ref (get a signed link from assets/<id>/url) or an\nhttps URL, and what it shows (screen readers and the Listen button say it).",
+                "properties": {
+                    "src": {
+                        "type": "string"
+                    },
+                    "alt": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "alt",
+                    "src"
+                ]
+            },
             "PublicOption": {
                 "type": "object",
                 "properties": {
@@ -22644,7 +22667,11 @@
                         "type": "string"
                     },
                     "text": {
-                        "type": "string"
+                        "type": "string",
+                        "description": "Blank for a picture answer: its image.alt names it."
+                    },
+                    "image": {
+                        "$ref": "#/components/schemas/PublicImage"
                     }
                 },
                 "required": [
@@ -22754,6 +22781,18 @@
                     "critical": {
                         "type": "boolean",
                         "description": "Sent (true) only for a must-know question: missing it fails the attempt."
+                    },
+                    "image": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/PublicImage"
+                            }
+                        ],
+                        "description": "A photo of what it asks about."
+                    },
+                    "audio": {
+                        "type": "string",
+                        "description": "A recorded Coach Ray clip reading the question (asset: ref or https URL)."
                     }
                 },
                 "required": [
