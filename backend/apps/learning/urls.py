@@ -13,6 +13,14 @@ urlpatterns = [
         views.CourseOfflineView.as_view(),
         name="course-offline",
     ),
+    path(
+        "courses/<uuid:course_id>/versions",
+        views.CourseVersionsView.as_view(),
+        name="course-versions",
+    ),
+    path(
+        "courses/<uuid:course_id>/retrain", views.CourseRetrainView.as_view(), name="course-retrain"
+    ),
     path("courses/<uuid:course_id>/modules", views.ModuleCreateView.as_view(), name="modules"),
     path("courses/<uuid:course_id>/enroll", views.EnrollView.as_view(), name="course-enroll"),
     path("courses/<uuid:course_id>/assign", views.AssignView.as_view(), name="course-assign"),

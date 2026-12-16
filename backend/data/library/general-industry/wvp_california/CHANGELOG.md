@@ -6,6 +6,8 @@ How to add an entry and pick major, minor or patch: docs/course-versioning.md.
 
 ## [0.1.0] - 2026-12-16
 
+<!-- PR 148 -->
+
 ### Added
 
 - First draft for trainer review: eight short narrated lessons with Coach Ray covering the training topics in California Labor Code 6401.9(e): your site's plan, what counts as workplace violence and its four types, warning signs and risky setups, keeping yourself safe, reporting without fear, the violent incident log and your records, and who to ask.

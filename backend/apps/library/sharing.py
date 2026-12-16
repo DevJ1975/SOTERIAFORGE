@@ -28,6 +28,7 @@ def copy_course(source: Course, tenant, actor) -> Course:
         available_offline=source.available_offline,
         content_key=source.content_key,
         content_version=source.content_version,
+        changelog=source.changelog,
         created_by=actor,
     )
     quizzes: dict = {}

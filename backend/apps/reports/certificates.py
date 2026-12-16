@@ -52,6 +52,11 @@ def entry(enrollment, cert=None) -> dict:
         f" with code {shown}, or scan the QR code.",
         "qr": issued.verify_url(cert.code),
     }
+    if cert.course_version:
+        # The version goes in the small print line both renderers already show, so the
+        # certificate spec (and the Rust renderer that checks it) doesn't change. An
+        # auditor holding a paper certificate can then tell which version was taken.
+        item["verify"] = f"Course version {cert.course_version}. {item['verify']}"
     if cert.expires_on:
         item["expiresOn"] = _day(cert.expires_on)
     return item

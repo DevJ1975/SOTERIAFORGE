@@ -31,6 +31,10 @@ class CourseSerializer(serializers.ModelSerializer):
     )
     # "video" or "image": how the card shows its cover ("" without one).
     coverKind = serializers.SerializerMethodField()
+    # The content version ("0.4.0"; "" for courses built in the admin app). Set by the
+    # seed commands and pack imports from the content's own files, never edited here,
+    # so it always matches the changelog. See apps/learning/versioning.py.
+    version = serializers.CharField(source="content_version", read_only=True)
     createdAt = serializers.DateTimeField(source="created_at", read_only=True)
     updatedAt = serializers.DateTimeField(source="updated_at", read_only=True)
 
@@ -47,6 +51,7 @@ class CourseSerializer(serializers.ModelSerializer):
             "tags",
             "availableOffline",
             "validForMonths",
+            "version",
             "createdAt",
             "updatedAt",
         ]
@@ -163,6 +168,8 @@ class EnrollmentSerializer(serializers.ModelSerializer):
     dueAt = serializers.DateTimeField(source="due_at", read_only=True, allow_null=True)
     progressPct = serializers.IntegerField(source="progress_pct", read_only=True)
     completedAt = serializers.DateTimeField(source="completed_at", read_only=True, allow_null=True)
+    # The course version this pass was finished on ("" while unfinished).
+    completedVersion = serializers.CharField(source="completed_version", read_only=True)
     lastActivityAt = serializers.DateTimeField(
         source="last_activity_at", read_only=True, allow_null=True
     )
@@ -178,6 +185,7 @@ class EnrollmentSerializer(serializers.ModelSerializer):
             "dueAt",
             "progressPct",
             "completedAt",
+            "completedVersion",
             "lastActivityAt",
             "createdAt",
         ]
@@ -240,12 +248,69 @@ class ModuleOutlineSerializer(ModuleSerializer):
         fields = [*ModuleSerializer.Meta.fields, "lessons"]
 
 
+class ChangeGroupSerializer(serializers.Serializer):
+    section = serializers.ChoiceField(choices=["Added", "Changed", "Fixed", "Removed"])
+    items = serializers.ListField(child=serializers.CharField())
+
+
+class ReleaseSerializer(serializers.Serializer):
+    """One version in a course's changelog (versioning.Release.as_json)."""
+
+    version = serializers.CharField()
+    date = serializers.DateField()
+    kind = serializers.ChoiceField(choices=["major", "minor", "patch"])
+    changes = ChangeGroupSerializer(many=True)
+
+
 class CourseOutlineSerializer(CourseSerializer):
     modules = ModuleOutlineSerializer(many=True)
     enrollment = EnrollmentSerializer(allow_null=True)
+    # What changed in each version, newest first. The learner app shows the newest
+    # entry as "What's new"; the admin app shows them all.
+    changelog = ReleaseSerializer(many=True, read_only=True)
 
     class Meta(CourseSerializer.Meta):
-        fields = [*CourseSerializer.Meta.fields, "modules", "enrollment"]
+        fields = [*CourseSerializer.Meta.fields, "changelog", "modules", "enrollment"]
+
+
+class VersionCountSerializer(serializers.Serializer):
+    version = serializers.CharField()
+    learners = serializers.IntegerField()
+
+
+class RetrainLearnerSerializer(serializers.Serializer):
+    enrollmentId = serializers.UUIDField()
+    memberId = serializers.UUIDField()
+    name = serializers.CharField()
+    completedAt = serializers.DateTimeField()
+    completedVersion = serializers.CharField()
+
+
+class CourseVersionsSerializer(serializers.Serializer):
+    """The admin app's "Versions" panel for one course."""
+
+    version = serializers.CharField()
+    changelog = ReleaseSerializer(many=True)
+    # Finished passes by the version they were finished on, newest version first; ""
+    # counts passes finished before versions were recorded.
+    completions = VersionCountSerializer(many=True)
+    # Learners whose finished pass is on an older major version (a safety or
+    # assessment change since). Empty while the course is a 0.x draft.
+    retrainingDue = RetrainLearnerSerializer(many=True)
+
+
+class RetrainSerializer(serializers.Serializer):
+    """Reopen finished passes for retraining after a major version."""
+
+    enrollmentIds = serializers.ListField(
+        child=serializers.UUIDField(), min_length=1, max_length=5000
+    )
+    dueOn = serializers.DateField()
+
+
+class RetrainResultSerializer(serializers.Serializer):
+    reopened = serializers.IntegerField()
+    skipped = serializers.IntegerField()
 
 
 class PublicOptionSerializer(serializers.Serializer):
