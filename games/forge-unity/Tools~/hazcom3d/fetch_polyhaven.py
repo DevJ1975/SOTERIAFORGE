@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import sys
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -33,7 +34,19 @@ def get_json(url: str) -> dict:
         return json.load(r)
 
 
+def inside(folder: Path, name: str) -> Path:
+    """folder/name, refusing any name from the API that would land outside folder
+    (an absolute path or "../"): the file names come from the network."""
+    dest = (folder / name).resolve()
+    if not dest.is_relative_to(folder.resolve()):
+        raise SystemExit(f"refusing to write outside {folder}: {name}")
+    return dest
+
+
 def download(url: str, dest: Path, size: int | None) -> int:
+    # Only Poly Haven's own download host: the URLs come from its API's answers.
+    if urllib.parse.urlsplit(url).netloc != "dl.polyhaven.org" or not url.startswith("https://"):
+        raise SystemExit(f"refusing to download from outside dl.polyhaven.org: {url}")
     if dest.is_file() and (size is None or dest.stat().st_size == size):
         return 0
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -53,9 +66,9 @@ def main() -> int:
         files = get_json(f"{API}/files/{asset}")
         gltf = files["gltf"][res]["gltf"]
         folder = OUT / "Models" / asset
-        total += download(gltf["url"], folder / Path(gltf["url"]).name, gltf["size"])
+        total += download(gltf["url"], inside(folder, Path(gltf["url"]).name), gltf["size"])
         for rel, inc in gltf.get("include", {}).items():
-            total += download(inc["url"], folder / rel, inc["size"])
+            total += download(inc["url"], inside(folder, rel), inc["size"])
         credits.append(("model", asset))
         print(f"model   {asset}")
     for asset in spec["textures"]["ids"]:
@@ -64,13 +77,13 @@ def main() -> int:
         folder = OUT / "Textures" / asset
         for kind in ("Diffuse", "nor_gl", "arm"):
             f = files[kind][res]["jpg"]
-            total += download(f["url"], folder / Path(f["url"]).name, f["size"])
+            total += download(f["url"], inside(folder, Path(f["url"]).name), f["size"])
         credits.append(("texture", asset))
         print(f"texture {asset}")
     for asset in spec["hdris"]["ids"]:
         res = spec["hdris"]["resolution"]
         f = get_json(f"{API}/files/{asset}")["hdri"][res]["hdr"]
-        total += download(f["url"], OUT / "HDRIs" / Path(f["url"]).name, f["size"])
+        total += download(f["url"], inside(OUT / "HDRIs", Path(f["url"]).name), f["size"])
         credits.append(("hdri", asset))
         print(f"hdri    {asset}")
 
