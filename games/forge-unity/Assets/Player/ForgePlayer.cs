@@ -185,6 +185,8 @@ namespace SoteriaForge.Player
                 _small);
             GUILayout.Space(12);
             if (GUILayout.Button("PRESS START  (Enter)", _button, GUILayout.Height(56), GUILayout.MaxWidth(360))) Begin();
+            GUILayout.FlexibleSpace();
+            GUILayout.Label("Forge Player " + ForgeVersion.Label, _small);
         }
 
         private void Play()
@@ -239,6 +241,7 @@ namespace SoteriaForge.Player
             GUILayout.Space(8);
             GUILayout.Label("Your official score is checked on the server and shown in the lesson, " +
                             "with the debrief and the leaderboards.", _small);
+            GUILayout.Label("Forge Player " + ForgeVersion.Label, _small);
             Status();
         }
 

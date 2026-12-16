@@ -107,6 +107,31 @@ namespace SoteriaForge.Core.Tests
         }
 
         [Test]
+        public void EveryStatementNamesTheGameAndItsVersion()
+        {
+            ForgeVersion.Set("fire-trainer", "1.4.0", "212");
+            try
+            {
+                var session = Started();
+                Assert.IsTrue(session.Completed());
+                foreach (var statement in _transport.Sent)
+                {
+                    var app = statement["context"]["extensions"][ForgeVersion.Extension];
+                    Assert.AreEqual("fire-trainer", (string)app["app"]);
+                    Assert.AreEqual("1.4.0", (string)app["version"]);
+                    Assert.AreEqual("212", (string)app["build"]);
+                    Assert.AreEqual(ForgeVersion.CoreVersion, (string)app["core"]);
+                }
+                Assert.AreEqual("v1.4.0 (212)", ForgeVersion.Label);
+                Assert.AreEqual("pass-fire-extinguisher-trainer", ForgeVersion.Slug("PASS Fire Extinguisher Trainer"));
+            }
+            finally
+            {
+                ForgeVersion.Reset();
+            }
+        }
+
+        [Test]
         public void AUsedFetchUrlEndsTheSessionWithoutRetrying()
         {
             _transport.Fetch = new XapiResponse(403, "{\"error-code\": \"1\", \"error-text\": \"used\"}");

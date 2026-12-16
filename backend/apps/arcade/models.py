@@ -115,6 +115,8 @@ class ArcadeBest(models.Model):
     passed = models.BooleanField(default=False)
     achieved_at = models.DateTimeField()
     session_id = models.UUIDField()
+    # The game version the best run was played on ("1.4.0"), "" when the build sent none.
+    app_version = models.CharField(max_length=40, blank=True, default="")
 
     class Meta:
         constraints = [

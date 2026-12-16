@@ -233,6 +233,32 @@ describe('ClientReportComponent', () => {
     expect(chips).toEqual(['Expired', 'Overdue', 'Compliant']);
   });
 
+  it('shows which game versions each simulator was played on', async () => {
+    const base = reportData();
+    client.mockResolvedValue({
+      ...base,
+      competency: {
+        ...base.competency,
+        simulations: [
+          {
+            lessonTitle: 'Fire check',
+            runs: 4,
+            learners: 3,
+            averageScore: 82,
+            passRate: 75,
+            appVersions: [
+              { version: '1.4.0', runs: 3 },
+              { version: '', runs: 1 },
+            ],
+          },
+        ],
+      },
+    });
+    await create();
+    expect(text()).toContain('Game versions');
+    expect(text()).toContain('v1.4.0 (3), unknown (1)');
+  });
+
   it('lists certifications that expire soon, linked to their public check', async () => {
     expiringCertificates.mockResolvedValue([
       {

@@ -99,6 +99,13 @@ class AuSessionView(PrivateView):
                 "score": session.score,
                 "completion": session.completion,
                 "arcade": session.arcade,
+                "app": {
+                    "id": session.app_id,
+                    "version": session.app_version,
+                    "build": session.app_build,
+                }
+                if session.app_version
+                else None,
                 **dict(zip(("events", "verdict"), cmi5.debrief_for(session), strict=True)),
             }
         )

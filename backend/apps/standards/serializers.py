@@ -92,3 +92,5 @@ class AuSessionSerializer(serializers.Serializer):
     verdict = serializers.JSONField(allow_null=True)
     # What the arcade made of a judged run: ranked or practice, attempts left, points.
     arcade = serializers.JSONField(allow_null=True)
+    # The build the learner played: {id, version, build}; null when the build sent none.
+    app = serializers.JSONField(allow_null=True)

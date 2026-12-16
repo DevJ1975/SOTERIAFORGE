@@ -1,6 +1,6 @@
 {
   "name": "com.soteriaforge.core",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "displayName": "Soteria Forge Core",
   "description": "Connects a Unity simulator or game to a Soteria Forge lesson: reads the cmi5 launch, exchanges the fetch token and reports xAPI statements.",
   "unity": "6000.0",

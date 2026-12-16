@@ -31,6 +31,21 @@ WEAK_TOPICS = 5
 OVERDUE_LIST = 200
 
 
+def _version_key(version: str) -> tuple:
+    parts = version.split(".")
+    return tuple(int(p) if p.isdigit() else -1 for p in parts) if version else (-2,)
+
+
+def _version_counts(rows) -> list[dict]:
+    counts: dict[str, int] = defaultdict(int)
+    for row in rows:
+        counts[row.app_version] += 1
+    return [
+        {"version": version, "runs": counts[version]}
+        for version in sorted(counts, key=_version_key, reverse=True)
+    ]
+
+
 def _date(request, name: str) -> datetime.date | None:
     raw = request.query_params.get(name)
     if not raw:
@@ -452,6 +467,8 @@ def build(scope: Scope, start: datetime.date, end: datetime.date) -> dict:
                 "passRate": _rate(
                     sum(1 for r in rows if r.success), sum(1 for r in rows if r.success is not None)
                 ),
+                # Runs per game version, newest first ("" = a build that sent no version).
+                "appVersions": _version_counts(rows),
             }
             for rows in per_sim.values()
         ),
