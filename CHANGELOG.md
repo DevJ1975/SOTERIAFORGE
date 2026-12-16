@@ -29,6 +29,17 @@ written after the fact from the git history.
 
 ### Added
 
+- Picture quizzes and read-aloud, for learners who read little or not at all. Any quiz
+  question can show a photo, answers can be photos (a big tile grid), and a matching
+  question with photos becomes photo drag-and-drop (drag the word onto the picture, or
+  tap the word then the picture). Every question and every game has a Listen button that
+  plays a recorded Coach Ray clip when the content has one and the device's own voice
+  (English or Mexican Spanish) otherwise. Sort games get picture-only cards and pictured
+  boxes. Works in the learner web app and the iPhone/iPad app; the admin quiz editor
+  uploads pictures, descriptions and clips; the MCP quiz tools and content packs take them
+  too. Pictures must be uploaded files or https links and need a description
+  (`docs/picture-quizzes-and-read-aloud.md`). (#PR)
+
 - Every course loaded from Forge's content files (Forklift, Forge Manufacturing lessons and
   final exam, HazCom Right to Know and California, content packs) now has a version and a
   plain-language changelog, back-filled from past changes. Forge records the version each

@@ -31,10 +31,38 @@ IN_USE = (
 )
 
 
+MediaRef = Annotated[
+    str,
+    Field(
+        max_length=2000,
+        pattern=r"^(asset:[0-9a-fA-F-]{36}|https://\S+)$",
+        description="An uploaded file (asset:<uuid>) or an https link.",
+    ),
+]
+
+
+class Image(BaseModel):
+    """A picture for learners who read little: a photo question or a photo answer."""
+
+    src: MediaRef
+    alt: Annotated[
+        str,
+        Field(
+            min_length=1,
+            max_length=300,
+            description="What the picture shows, in plain words. Read aloud and by screen "
+            "readers. Must not give the answer away.",
+        ),
+    ]
+
+
 class Option(BaseModel):
     id: Annotated[str, Field(min_length=1, max_length=100)]
-    text: Annotated[str, Field(max_length=2000)]
+    text: Annotated[
+        str, Field(max_length=2000, description="May be blank when the option has an image.")
+    ]
     isCorrect: bool = False  # noqa: N815 (stored field name)
+    image: Image | None = None
 
 
 class Feedback(BaseModel):
@@ -64,6 +92,23 @@ class Question(BaseModel):
         ),
     ] = []
     feedback: Feedback | None = None
+    image: Annotated[
+        Image | None, Field(description="A photo of what the question is about.")
+    ] = None
+    audio: Annotated[
+        MediaRef | None,
+        Field(
+            description="A recorded Coach Ray clip reading the question and its answers. "
+            "Without one, the read-aloud button uses the device's voice."
+        ),
+    ] = None
+    matchingImages: Annotated[  # noqa: N815
+        dict[str, Image] | None,
+        Field(
+            description="matching only: pictures keyed by an item's exact text in answerKey. "
+            "A pictured left item is a photo the learner drags the right label onto."
+        ),
+    ] = None
 
 
 Questions = Annotated[list[Question], Field(min_length=1, max_length=100)]

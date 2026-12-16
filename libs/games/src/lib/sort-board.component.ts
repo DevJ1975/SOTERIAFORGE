@@ -93,7 +93,9 @@ import {
                       alt=""
                     />
                   }
-                  {{ card.label }}
+                  <span [class.sb__sr]="card.pictureOnly && !!imageFor(card)">{{
+                    card.label
+                  }}</span>
                 </button>
               </li>
             } @empty {
@@ -133,6 +135,11 @@ import {
               [attr.aria-label]="bucketLabel(bucket.label)"
               (click)="place(bucket.id)"
             >
+              @if (bucketImage(bucket); as src) {
+                <!-- The box's own picture (the bin, the cabinet) so it reads without
+                     words; the label under it stays as the name. -->
+                <img class="sb__bucket-img" [src]="src" alt="" />
+              }
               {{ bucket.label }}
             </button>
             <ul class="sb__cards" role="list">
@@ -158,7 +165,9 @@ import {
                         alt=""
                       />
                     }
-                    {{ card.label }}
+                    <span [class.sb__sr]="card.pictureOnly && !!imageFor(card)">{{
+                      card.label
+                    }}</span>
                     @if (done()) {
                       <span class="sb__mark">{{ isRight(card.id) ? '✓' : '✗' }}</span>
                     }
@@ -392,6 +401,24 @@ import {
         opacity: 0.5;
         cursor: not-allowed;
       }
+      .sb__bucket-img {
+        display: block;
+        width: 100%;
+        max-width: 9rem;
+        aspect-ratio: 4 / 3;
+        object-fit: contain;
+        margin: 0 auto 0.375rem;
+        pointer-events: none;
+      }
+      /* A picture-only card keeps its word for screen readers and read-aloud. */
+      .sb__sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
       .sb__done {
         margin-top: 1rem;
         font-weight: 600;
@@ -480,6 +507,14 @@ export class SortBoardComponent implements OnInit {
     const resolved = this.cardImages()[card.id];
     if (resolved) return resolved;
     const url = card.imageUrl ?? '';
+    return /^(https:\/\/|data:image\/)/.test(url) ? url : null;
+  }
+
+  /** A box's picture: resolved by the host under `bucket:<id>`, or an https URL. */
+  protected bucketImage(bucket: { id: string; imageUrl?: string }): string | null {
+    const resolved = this.cardImages()[`bucket:${bucket.id}`];
+    if (resolved) return resolved;
+    const url = bucket.imageUrl ?? '';
     return /^(https:\/\/|data:image\/)/.test(url) ? url : null;
   }
 

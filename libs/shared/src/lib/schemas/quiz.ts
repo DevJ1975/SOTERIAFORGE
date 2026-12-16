@@ -2,19 +2,64 @@ import { z } from 'zod';
 import { GAME_ENGINES, QUESTION_TYPES } from '../constants';
 import { auditable, count, docId, storageRef, tenantId } from './primitives';
 
+/**
+ * Where a quiz picture or read-aloud clip lives: an uploaded file (`asset:<uuid>`, which
+ * the apps turn into a short-lived link) or an https address. Nothing else, so a quiz
+ * can't point a learner's device at a `javascript:` or plain-http URL.
+ */
+export const quizMediaRef = z
+  .string()
+  .max(2000)
+  .regex(/^(asset:[0-9a-f-]{36}|https:\/\/\S+)$/i, 'Use an uploaded file or an https link.');
+
+/**
+ * A picture on a question, an answer or a matching item. `alt` is required: it is what a
+ * screen reader says, and what the read-aloud button says for a picture-only answer.
+ */
+export const quizImage = z.object({
+  src: quizMediaRef,
+  alt: z.string().min(1).max(300),
+});
+export type QuizImage = z.infer<typeof quizImage>;
+
 const baseQuestion = z.object({
   id: docId,
   type: z.enum(QUESTION_TYPES),
   prompt: z.string().min(1),
   points: count.default(1),
+  /**
+   * Many Forge learners read little or not at all, so a question can carry a photo of
+   * the thing it asks about ("Which glove goes with this drum?").
+   */
+  image: quizImage.optional(),
+  /**
+   * A recorded Coach Ray clip reading the question and its answers. The read-aloud
+   * button plays it when present and falls back to the device's own voice otherwise.
+   */
+  audio: quizMediaRef.optional(),
 });
 
 /** Discriminated-ish question variants kept flexible for the builder. */
 export const quizQuestion = baseQuestion.extend({
   /** Options for choice/ordering/matching questions. */
   options: z
-    .array(z.object({ id: docId, text: z.string(), isCorrect: z.boolean().optional() }))
+    .array(
+      z.object({
+        id: docId,
+        /** May be blank when the option is a picture: then the picture's `alt` names it. */
+        text: z.string(),
+        isCorrect: z.boolean().optional(),
+        /** Picture answer: learners tap the photo instead of reading a sentence. */
+        image: quizImage.optional(),
+      }),
+    )
     .default([]),
+  /**
+   * Matching only: pictures for the items, keyed by the item's text exactly as it
+   * appears in `answerKey` ("left:right"). A left item with a picture becomes a photo
+   * the learner drags (or taps) the right label onto.
+   */
+  matchingImages: z.record(z.string(), quizImage).optional(),
   /** Correct answers for fill-in / ordering keyed by option id or text. */
   answerKey: z.array(z.string()).default([]),
   feedback: z

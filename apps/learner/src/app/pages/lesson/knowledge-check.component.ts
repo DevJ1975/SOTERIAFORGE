@@ -6,6 +6,7 @@ import {
   Injector,
   afterNextRender,
   computed,
+  effect,
   inject,
   input,
   output,
@@ -23,6 +24,10 @@ import {
   type ApiLessonQuiz,
   type ApiQuestion,
 } from '@assurance/lms-core';
+import { ReadAloudButtonComponent } from '@assurance/sfx';
+import { PictureMatchComponent, type ShownPicture } from './picture-match.component';
+
+const ASSET_REF = /^asset:([0-9a-f-]{36})$/i;
 
 const SUPPORTED: readonly ApiQuestion['type'][] = [
   'mcq',
@@ -192,6 +197,18 @@ const SUPPORTED: readonly ApiQuestion['type'][] = [
           }
           {{ q.prompt }}
         </legend>
+        <!-- Many learners read little: every question can be heard (Coach Ray's clip
+             when the quiz has one, the device's voice otherwise) and can show a photo. -->
+        <div class="kc__media">
+          <assurance-read-aloud
+            [text]="speech(q)"
+            [clipUrl]="mediaUrl(q.audio)"
+            what="the question and answers"
+          />
+        </div>
+        @if (q.image && mediaUrl(q.image.src); as src) {
+          <img class="kc__qimg" [src]="src" [alt]="q.image.alt" />
+        }
         @if (!isSupported(q)) {
           <p class="kc__note" role="note">
             This question type ({{ q.type }}) is not supported yet in this app. Ask your instructor
@@ -219,8 +236,11 @@ const SUPPORTED: readonly ApiQuestion['type'][] = [
                 [class.is-wrong]="markWrong(q.id)"
               >
                 <span class="sf-option__key" aria-hidden="true">{{ k + 1 }}</span>
+                @if (optionImage(q, id); as pic) {
+                  <img class="kc__thumb" [src]="pic.url" alt="" />
+                }
                 <span class="kc__order-text" [id]="'kc-item-' + q.id + '-' + id">{{
-                  optionText(q, id)
+                  optionName(q, id)
                 }}</span>
                 <span class="kc__order-moves">
                   <button
@@ -246,6 +266,17 @@ const SUPPORTED: readonly ApiQuestion['type'][] = [
             }
           </ol>
           <p class="kc__sr" aria-live="polite">{{ moved()[q.id] ?? '' }}</p>
+        } @else if (q.type === 'matching' && hasMatchPictures(q)) {
+          <assurance-picture-match
+            [questionId]="q.id"
+            [left]="q.matching?.left ?? []"
+            [right]="q.matching?.right ?? []"
+            [pictures]="matchPictures(q)"
+            [value]="matches()[q.id] ?? {}"
+            [disabled]="locked()"
+            [mark]="markCorrect(q.id) ? true : markWrong(q.id) ? false : null"
+            (changed)="setMatch(q.id, $event.left, $event.right)"
+          />
         } @else if (q.type === 'matching') {
           <div class="kc__match">
             @for (left of q.matching?.left ?? []; track left; let k = $index) {
@@ -274,7 +305,11 @@ const SUPPORTED: readonly ApiQuestion['type'][] = [
             }
           </div>
         } @else {
-          <div class="kc__options" [attr.role]="q.type === 'multi_select' ? 'group' : 'radiogroup'">
+          <div
+            class="kc__options"
+            [class.kc__options--pictures]="hasPictureOptions(q)"
+            [attr.role]="q.type === 'multi_select' ? 'group' : 'radiogroup'"
+          >
             @for (o of q.options; track o.id; let k = $index) {
               <button
                 type="button"
@@ -288,7 +323,14 @@ const SUPPORTED: readonly ApiQuestion['type'][] = [
                 (click)="toggle(q, o.id)"
               >
                 <span class="sf-option__key" aria-hidden="true">{{ letter(k) }}</span>
-                <span>{{ o.text }}</span>
+                @if (o.image && mediaUrl(o.image.src); as src) {
+                  <!-- A picture answer: the photo is the answer, so it carries the alt
+                       text and the button's name when there are no words. -->
+                  <img class="kc__optimg" [src]="src" [alt]="o.text ? '' : o.image.alt" />
+                }
+                @if (o.text) {
+                  <span>{{ o.text }}</span>
+                }
                 @if (isSelected(q.id, o.id)) {
                   <span class="kc__sr">(selected)</span>
                 }
@@ -455,6 +497,46 @@ const SUPPORTED: readonly ApiQuestion['type'][] = [
         flex: 1 1 12rem;
         width: auto;
       }
+      .kc__media {
+        display: flex;
+        gap: var(--sf-space-2);
+        margin-bottom: var(--sf-space-3);
+      }
+      .kc__qimg {
+        display: block;
+        width: 100%;
+        max-width: 32rem;
+        max-height: 22rem;
+        object-fit: contain;
+        margin-bottom: var(--sf-space-3);
+        border-radius: var(--sf-radius-md);
+        background: var(--sf-muted-bg);
+      }
+      /* Picture answers: a grid of big photo tiles (gloved thumbs on a tablet). */
+      .kc__options--pictures {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+      }
+      .kc__options--pictures .sf-option {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+        min-height: 9rem;
+      }
+      .kc__optimg {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: contain;
+        border-radius: var(--sf-radius-sm);
+        background: var(--sf-muted-bg);
+      }
+      .kc__thumb {
+        width: 56px;
+        height: 56px;
+        object-fit: contain;
+        border-radius: var(--sf-radius-sm);
+        background: var(--sf-muted-bg);
+      }
       .kc__result {
         padding: var(--sf-space-4);
         background: var(--sf-muted-bg);
@@ -462,7 +544,7 @@ const SUPPORTED: readonly ApiQuestion['type'][] = [
       }
     `,
   ],
-  imports: [NgTemplateOutlet, RouterLink],
+  imports: [NgTemplateOutlet, RouterLink, PictureMatchComponent, ReadAloudButtonComponent],
 })
 export class KnowledgeCheckComponent {
   private readonly api = inject(LearningApi);
@@ -507,6 +589,17 @@ export class KnowledgeCheckComponent {
   /** Check mode: question id the learner chose to revisit, else first unsolved. */
   private readonly cursor = signal<string | null>(null);
   readonly attempt = signal<ApiAttemptResult | null>(null);
+  /**
+   * Playable URLs for the quiz's pictures and clips, by their `asset:` ref. Uploaded
+   * files need a short-lived signed link from the server; https links are used as is.
+   * Each picture fills in as its link arrives, and one that won't load is left out
+   * (the words and alt text still carry the question).
+   */
+  private readonly media = signal<Readonly<Record<string, string>>>({});
+
+  constructor() {
+    effect(() => void this.resolveMedia(this.activeQuiz()));
+  }
 
   readonly perQuestion = computed(() => {
     const map: Record<string, { correct: boolean }> = {};
@@ -637,6 +730,97 @@ export class KnowledgeCheckComponent {
     return q.options.find((o) => o.id === id)?.text ?? '';
   }
 
+  /** An option's words, or its picture's description when it is a picture answer. */
+  optionName(q: ApiQuestion, id: string): string {
+    const o = q.options.find((x) => x.id === id);
+    return o?.text || o?.image?.alt || '';
+  }
+
+  optionImage(q: ApiQuestion, id: string): ShownPicture | null {
+    const image = q.options.find((o) => o.id === id)?.image;
+    const url = this.mediaUrl(image?.src);
+    return image && url ? { url, alt: image.alt } : null;
+  }
+
+  hasPictureOptions(q: ApiQuestion): boolean {
+    return q.options.some((o) => !!o.image);
+  }
+
+  hasMatchPictures(q: ApiQuestion): boolean {
+    return Object.keys(q.matching?.images ?? {}).length > 0;
+  }
+
+  matchPictures(q: ApiQuestion): Record<string, ShownPicture> {
+    const out: Record<string, ShownPicture> = {};
+    for (const [item, image] of Object.entries(q.matching?.images ?? {})) {
+      const url = this.mediaUrl(image.src);
+      if (url) out[item] = { url, alt: image.alt };
+    }
+    return out;
+  }
+
+  /** A playable URL for a picture or clip ref, once known; null until then. */
+  mediaUrl(ref: string | null | undefined): string | null {
+    if (!ref) return null;
+    if (ref.startsWith('https://')) return ref;
+    return this.media()[ref] ?? null;
+  }
+
+  /**
+   * What the Listen button says when there is no recorded clip: the question, then
+   * each answer with its letter, so a learner who can't read hears "A, ..., B, ...".
+   * Picture answers are read by their description.
+   */
+  speech(q: ApiQuestion): string {
+    const parts = [q.prompt];
+    if (q.type === 'matching') {
+      const left = q.matching?.left ?? [];
+      const images = q.matching?.images ?? {};
+      if (left.length) parts.push(left.map((l) => images[l]?.alt || l).join('. '));
+      if (q.matching?.right.length) parts.push(q.matching.right.join('. '));
+    } else if (q.type === 'ordering') {
+      parts.push(
+        this.orderOf(q)
+          .map((id, k) => `${k + 1}: ${this.optionName(q, id)}`)
+          .join('. '),
+      );
+    } else if (q.type !== 'fill_in') {
+      parts.push(
+        q.options.map((o, k) => `${this.letter(k)}: ${o.text || o.image?.alt || ''}`).join('. '),
+      );
+    }
+    return parts.filter((p) => p.trim()).join('. ');
+  }
+
+  private async resolveMedia(quiz: ApiLessonQuiz): Promise<void> {
+    const refs = new Set<string>();
+    for (const q of quiz.questions) {
+      for (const ref of [
+        q.image?.src,
+        q.audio,
+        ...q.options.map((o) => o.image?.src),
+        ...Object.values(q.matching?.images ?? {}).map((i) => i.src),
+      ]) {
+        if (ref && ASSET_REF.test(ref) && !this.media()[ref]) refs.add(ref);
+      }
+    }
+    if (!refs.size) return;
+    const found = await Promise.all(
+      [...refs].map(async (ref) => {
+        try {
+          const id = (ASSET_REF.exec(ref) as RegExpExecArray)[1];
+          return [ref, (await this.api.assetUrl(id)).url] as const;
+        } catch {
+          return null;
+        }
+      }),
+    );
+    this.media.update((m) => ({
+      ...m,
+      ...Object.fromEntries(found.filter((f) => f !== null)),
+    }));
+  }
+
   move(q: ApiQuestion, index: number, by: -1 | 1): void {
     const order = [...this.orderOf(q)];
     const to = index + by;
@@ -645,7 +829,7 @@ export class KnowledgeCheckComponent {
     this.orders.update((o) => ({ ...o, [q.id]: order }));
     this.moved.update((m) => ({
       ...m,
-      [q.id]: `${this.optionText(q, order[to])} moved to position ${to + 1} of ${order.length}.`,
+      [q.id]: `${this.optionName(q, order[to])} moved to position ${to + 1} of ${order.length}.`,
     }));
     this.result.set(null);
     // Keep focus on the moved item: the same-direction button, or the other one when the
