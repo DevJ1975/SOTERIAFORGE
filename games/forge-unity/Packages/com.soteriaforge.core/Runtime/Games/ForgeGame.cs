@@ -42,6 +42,8 @@ namespace SoteriaForge.Core.Games
         public long Hats;
         public int ArcadePoints;
         public List<ItemVerdict> Items = new List<ItemVerdict>();
+        /// <summary>Ordered Shift Call: beats off the learner's path (not scored).</summary>
+        public List<string> Skipped = new List<string>();
     }
 
     /// <summary>The action log would be impossible: the server would reject it.</summary>
@@ -140,7 +142,8 @@ namespace SoteriaForge.Core.Games
                     plan.Order = Shuffled(Arr(g["calls"]).Select(i => S(i["id"])), rng);
                     break;
                 case "shift_call":
-                    plan.Order = Shuffled(Arr(g["beats"]).Select(i => S(i["id"])), rng);
+                    // A role-play ("ordered") tells a story, so it isn't shuffled.
+                    plan.Order = B(g["ordered"]) ? StoryOrder(Arr(g["beats"])) : Shuffled(Arr(g["beats"]).Select(i => S(i["id"])), rng);
                     break;
                 case "procedure_bench":
                 {
@@ -170,6 +173,44 @@ namespace SoteriaForge.Core.Games
 
         private static ulong Weight(JToken c) => (ulong?)c["weight"] ?? 1UL;
 
+        /// <summary>The file's order, except a beat never comes before the beat it waits
+        /// on (forge-sim ShiftCall::story_order).</summary>
+        private static List<string> StoryOrder(JArray beats)
+        {
+            var order = new List<string>();
+            while (order.Count < beats.Count)
+            {
+                var before = order.Count;
+                foreach (var beat in beats)
+                {
+                    var id = S(beat["id"]);
+                    if (order.Contains(id)) continue;
+                    var gate = beat["after"] as JObject;
+                    if (gate == null || order.Contains(S(gate["beat"]))) { order.Add(id); break; }
+                }
+                if (order.Count == before) break;
+            }
+            return order;
+        }
+
+        /// <summary>
+        /// Ordered Shift Call: is the beat on the learner's path, given their answers so
+        /// far? Null while the beat it waits on hasn't been answered. The role-play view
+        /// uses this to pick the next scene.
+        /// </summary>
+        public static bool? BeatLive(JObject g, string id, IReadOnlyDictionary<string, string> answered)
+        {
+            var beat = Arr(g["beats"]).FirstOrDefault(x => S(x["id"]) == id);
+            if (beat == null) return null;
+            if (!(beat["after"] is JObject gate)) return true;
+            var parent = S(gate["beat"]);
+            var up = BeatLive(g, parent, answered);
+            if (up != true) return up;
+            if (!answered.TryGetValue(parent, out var chose)) return null;
+            var choice = S(gate["choice"]);
+            return choice == null || choice == chose;
+        }
+
         // ------------------------------------------------------------------ replay
 
         private sealed class Tally
@@ -181,6 +222,7 @@ namespace SoteriaForge.Core.Games
             public string Critical;
             public readonly List<string> Missed = new List<string>();
             public readonly List<ItemVerdict> Items = new List<ItemVerdict>();
+            public readonly List<string> Skipped = new List<string>();
 
             public void Wrong(string id, bool critical)
             {
@@ -220,7 +262,7 @@ namespace SoteriaForge.Core.Games
                 case "hazard_hunt": Hunt(g, log, tally); break;
                 case "conveyor_sort": Conveyor(g, plan, log, tally); break;
                 case "switchboard": Switchboard(g, log, tally); break;
-                case "shift_call": ShiftCall(g, log, tally); break;
+                case "shift_call": ShiftCall(g, plan, log, tally); break;
                 case "procedure_bench": Bench(g, plan, log, tally); break;
                 default: throw new GameLogException($"unknown template {plan.Template}");
             }
@@ -250,6 +292,7 @@ namespace SoteriaForge.Core.Games
                 Hats = tally.Hats,
                 ArcadePoints = (int)Math.Min(int.MaxValue, Math.Max(0, arcade)),
                 Items = tally.Items,
+                Skipped = tally.Skipped,
             };
         }
 
@@ -401,8 +444,9 @@ namespace SoteriaForge.Core.Games
             }
         }
 
-        private static void ShiftCall(JObject g, IList<(long t, string step)> log, Tally tally)
+        private static void ShiftCall(JObject g, GamePlan plan, IList<(long t, string step)> log, Tally tally)
         {
+            var ordered = B(g["ordered"]);
             var beats = Arr(g["beats"]);
             var started = new Dictionary<string, long>();
             var stopped = new Dictionary<string, long>();
@@ -417,6 +461,15 @@ namespace SoteriaForge.Core.Games
                     case "start":
                         Expect(args, 1, i, "start");
                         if (started.ContainsKey(id)) throw Bad(i, "started twice");
+                        if (ordered)
+                        {
+                            var live = BeatLive(g, id, answered);
+                            if (live == null) throw Bad(i, $"beat {id} isn't open yet");
+                            if (live == false) throw Bad(i, $"beat {id} isn't on this path");
+                            foreach (var earlier in plan.Order.TakeWhile(b => b != id))
+                                if (BeatLive(g, earlier, answered) == true && !answered.ContainsKey(earlier))
+                                    throw Bad(i, $"beat {earlier} comes first");
+                        }
                         started[id] = log[i].t;
                         break;
                     case "stop":
@@ -440,6 +493,7 @@ namespace SoteriaForge.Core.Games
             foreach (var beat in beats)
             {
                 var id = S(beat["id"]);
+                if (BeatLive(g, id, answered) != true) { tally.Skipped.Add(id); continue; }
                 answered.TryGetValue(id, out var chose);
                 var verdict = chose == null ? "missed" : chose == S(beat["correct"]) ? "correct" : "wrong";
                 var critical = B(beat["critical"]);

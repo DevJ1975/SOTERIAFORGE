@@ -140,10 +140,33 @@ pub struct Switchboard {
 /// Short beats of plant life. Hit STOP when you spot the problem, then make the call and
 /// wager 1 to 3 hard hats on it. Log: `start:<beat>`, `stop:<beat>` (optional),
 /// `answer:<beat>:<choice>:<hats>`.
+///
+/// A role-play episode ("Your Call") sets `ordered`: the beats then play in story order
+/// (the file's order, with any beat moved after the beat it waits on) instead of the
+/// seed's shuffle, and a beat with `after` only plays when its gate is met. The story
+/// branches; the answer key doesn't: every live beat is still one scored call.
 #[derive(Debug, Clone, Deserialize, Serialize, PartialEq, Eq)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct ShiftCall {
     pub beats: Vec<Beat>,
+    /// Play the beats in story order, one at a time, and allow `after` gates.
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub ordered: bool,
+}
+
+fn is_false(b: &bool) -> bool {
+    !*b
+}
+
+/// When a beat in an ordered Shift Call plays: after `beat` has been answered, and, if
+/// `choice` is set, only when the learner picked that choice there ("only if you let the
+/// masons on"). A beat whose gate isn't met is skipped: not shown, not scored.
+#[derive(Debug, Clone, Deserialize, Serialize, PartialEq, Eq)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct Gate {
+    pub beat: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub choice: Option<String>,
 }
 
 #[derive(Debug, Clone, Deserialize, Serialize, PartialEq, Eq)]
@@ -157,6 +180,9 @@ pub struct Beat {
     /// Milliseconds after `start` when the problem shows: STOP inside it earns a hat.
     #[serde(default)]
     pub stop_window: Option<[u64; 2]>,
+    /// Ordered games only: the beat (and optionally the choice there) this one follows.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub after: Option<Gate>,
 }
 
 // ---------------------------------------------------------------- Procedure Bench
@@ -278,6 +304,10 @@ pub struct GameResult {
     /// Arcade points: score and bonus times 10, plus hats times 5. Never below 0.
     pub arcade_points: u32,
     pub items: Vec<ItemResult>,
+    /// Ordered Shift Call: beats whose gate wasn't met on the learner's path. They are
+    /// left out of `items` and the score. Absent when empty.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub skipped: Vec<String>,
 }
 
 // ---------------------------------------------------------------- validation
@@ -417,8 +447,88 @@ impl ShiftCall {
                     )));
                 }
             }
+            if let Some(gate) = &beat.after {
+                if !self.ordered {
+                    return Err(SimError::BadScenario(format!(
+                        "beat {:?} has `after` but the game isn't `ordered`",
+                        beat.id
+                    )));
+                }
+                let Some(parent) = self.beats.iter().find(|b| b.id == gate.beat) else {
+                    return Err(SimError::BadScenario(format!(
+                        "beat {:?} waits on unknown beat {:?}",
+                        beat.id, gate.beat
+                    )));
+                };
+                if let Some(choice) = &gate.choice {
+                    if !parent.choices.contains(choice) {
+                        return Err(SimError::BadScenario(format!(
+                            "beat {:?} waits on choice {:?}, which beat {:?} doesn't offer",
+                            beat.id, choice, parent.id
+                        )));
+                    }
+                }
+            }
+        }
+        // Each beat has at most one gate, so a cycle is a chain of gates that comes back
+        // round. Walking up from every beat finds one, and names the beat it starts at.
+        for beat in &self.beats {
+            let mut at = beat;
+            for _ in 0..self.beats.len() {
+                let Some(gate) = &at.after else { break };
+                if gate.beat == beat.id {
+                    return Err(SimError::BadScenario(format!(
+                        "beat {:?} waits on itself through a cycle of `after` gates",
+                        beat.id
+                    )));
+                }
+                match self.beats.iter().find(|b| b.id == gate.beat) {
+                    Some(next) => at = next,
+                    None => break,
+                }
+            }
         }
         Ok(())
+    }
+
+    /// Story order: the file's order, except that a beat never comes before the beat it
+    /// waits on (a stable topological sort). Only called on a validated game.
+    fn story_order(&self) -> Vec<String> {
+        let mut out: Vec<String> = Vec::with_capacity(self.beats.len());
+        while out.len() < self.beats.len() {
+            let before = out.len();
+            for beat in &self.beats {
+                if out.contains(&beat.id) {
+                    continue;
+                }
+                let ready = beat.after.as_ref().is_none_or(|g| out.contains(&g.beat));
+                if ready {
+                    out.push(beat.id.clone());
+                    // Start again from the top, so a beat freed by this one doesn't jump
+                    // ahead of an earlier beat in the file.
+                    break;
+                }
+            }
+            if out.len() == before {
+                break; // a cycle: validate rejects these
+            }
+        }
+        out
+    }
+
+    /// Is this beat on the learner's path, given the answers so far? `None` while its
+    /// gate beat is still waiting for an answer.
+    fn live(&self, beat: &Beat, answered: &BTreeMap<&str, String>) -> Option<bool> {
+        let Some(gate) = &beat.after else {
+            return Some(true);
+        };
+        let parent = self.beats.iter().find(|b| b.id == gate.beat)?;
+        match self.live(parent, answered) {
+            Some(true) => {}
+            other => return other,
+        }
+        let chose = answered.get(gate.beat.as_str())?;
+        Some(gate.choice.as_ref().is_none_or(|c| c == chose))
     }
 }
 
@@ -574,7 +684,13 @@ pub fn plan(game: &Game, seed: u64) -> Result<Plan, SimError> {
             out.order = shuffled(s.calls.iter().map(|i| i.id.clone()), &mut rng);
         }
         Rules::ShiftCall(s) => {
-            out.order = shuffled(s.beats.iter().map(|b| b.id.clone()), &mut rng);
+            // A role-play tells a story, so it isn't shuffled. Its variety comes from
+            // the learner's own choices (the `after` branches), not the seed.
+            out.order = if s.ordered {
+                s.story_order()
+            } else {
+                shuffled(s.beats.iter().map(|b| b.id.clone()), &mut rng)
+            };
         }
         Rules::ProcedureBench(b) => {
             if !b.inherited.is_empty() {
@@ -613,6 +729,7 @@ struct Tally {
     critical: Option<String>,
     hats: i64,
     cap: Option<u32>,
+    skipped: Vec<String>,
 }
 
 impl Tally {
@@ -671,7 +788,7 @@ pub fn replay(game: &Game, seed: u64, actions: &[Action]) -> Result<Outcome, Sim
         Rules::HazardHunt(h) => hunt(h, actions, &mut tally)?,
         Rules::ConveyorSort(c) => conveyor(c, &plan, actions, &mut tally)?,
         Rules::Switchboard(s) => switchboard(s, actions, &mut tally)?,
-        Rules::ShiftCall(s) => shift_call(s, actions, &mut tally)?,
+        Rules::ShiftCall(s) => shift_call(s, &plan, actions, &mut tally)?,
         Rules::ProcedureBench(b) => bench(b, &plan, actions, &mut tally)?,
     }
 
@@ -727,6 +844,7 @@ pub fn replay(game: &Game, seed: u64, actions: &[Action]) -> Result<Outcome, Sim
             hats: tally.hats,
             arcade_points: u32::try_from(arcade.max(0)).unwrap_or(u32::MAX),
             items: tally.items,
+            skipped: tally.skipped,
         }),
     })
 }
@@ -938,7 +1056,12 @@ fn routed_results(items: &[Item], resolved: &BTreeMap<&str, Option<String>>, tal
     }
 }
 
-fn shift_call(s: &ShiftCall, actions: &[Action], tally: &mut Tally) -> Result<(), SimError> {
+fn shift_call(
+    s: &ShiftCall,
+    plan: &Plan,
+    actions: &[Action],
+    tally: &mut Tally,
+) -> Result<(), SimError> {
     let mut started: BTreeMap<&str, u64> = BTreeMap::new();
     let mut stopped: BTreeMap<&str, u64> = BTreeMap::new();
     let mut answered: BTreeMap<&str, String> = BTreeMap::new();
@@ -952,9 +1075,27 @@ fn shift_call(s: &ShiftCall, actions: &[Action], tally: &mut Tally) -> Result<()
         match verb.as_str() {
             "start" => {
                 expect(&args, 1, index, "start")?;
-                if started.insert(key, action.t).is_some() {
+                if started.contains_key(key) {
                     return bad_log(index, format!("beat {id:?} started twice"));
                 }
+                if s.ordered {
+                    // Story order, one beat at a time, and only beats on this path.
+                    match s.live(beat, &answered) {
+                        None => return bad_log(index, format!("beat {id:?} isn't open yet")),
+                        Some(false) => {
+                            return bad_log(index, format!("beat {id:?} isn't on this path"))
+                        }
+                        Some(true) => {}
+                    }
+                    for earlier in plan.order.iter().take_while(|b| *b != key) {
+                        let e = s.beats.iter().find(|b| b.id == *earlier);
+                        let open = e.and_then(|e| s.live(e, &answered)) == Some(true);
+                        if open && !answered.contains_key(earlier.as_str()) {
+                            return bad_log(index, format!("beat {earlier:?} comes first"));
+                        }
+                    }
+                }
+                started.insert(key, action.t);
             }
             "stop" => {
                 expect(&args, 1, index, "stop")?;
@@ -989,7 +1130,13 @@ fn shift_call(s: &ShiftCall, actions: &[Action], tally: &mut Tally) -> Result<()
             other => return bad_log(index, format!("shift call has no {other:?} action")),
         }
     }
+    // Results in file order, as before. In an ordered game only beats on the learner's
+    // path count; the rest are reported as skipped. (Unordered games have no gates.)
     for beat in &s.beats {
+        if s.live(beat, &answered) != Some(true) {
+            tally.skipped.push(beat.id.clone());
+            continue;
+        }
         let key = beat.id.as_str();
         let chose = answered.get(key).cloned();
         let verdict = match &chose {

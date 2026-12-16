@@ -39,6 +39,30 @@ together and has no rulebook of its own.
 | Shift Call      | `shift_call`      | `start:<beat>`, `stop:<beat>`, `answer:<beat>:<choice>:<hats>` | 1 point per right call. The learner bets 1 to 3 hard hats: won if right, lost if wrong. A STOP inside the beat's `stopWindow` earns one more hat. Hats are arcade points only.     |
 | Procedure Bench | `procedure_bench` | `do:<step or trap>`, `flag:<step>`                             | 1 point per step done after the steps it depends on. A step done too early costs 1 and can be redone. A critical step missed or done out of order caps the score at `criticalCap`. |
 
+### Shift Call in story order: role-play episodes
+
+A Shift Call can set `"ordered": true`. That is how the "Your Call" role-play episodes
+work (Construction Focus Four, First Week). Three things change:
+
+- **Story order, not the seed's shuffle.** The beats play in the file's order. A beat that
+  waits on a later one in the file moves to just after it. `plan` returns that order for
+  every seed.
+- **Branches.** A beat can say `"after": {"beat": "edge", "choice": "go-up"}`. It plays
+  only if the learner made that choice on that beat. With no `choice`, it plays once that
+  beat is answered, whatever the answer. A beat whose gate isn't met is **skipped**: it
+  isn't shown, it isn't in `items` and it doesn't count toward the score. The skipped ids
+  are listed in `game.skipped` (left out when empty).
+- **One at a time.** `start` is rejected for a beat that isn't open yet (its gate beat
+  isn't answered), for a beat off the learner's path, and for any beat while an earlier
+  beat on the path is still waiting for an answer.
+
+Everything else is the same as a flat Shift Call. Accuracy over the beats on the path
+decides the pass. A wrong critical call fails the run, even if the story carries on to
+show what happens next. The time bonus stays capped at 15 and only comes with a pass.
+`after` without `ordered`, a gate naming an unknown beat or a choice that beat doesn't
+offer, and gates that loop back on themselves are all rejected when the game is checked.
+A game without `ordered` plays and replays exactly as before.
+
 ### Procedure Bench traps, conditions and inherited jobs
 
 **Traps** are the unsafe moves offered beside the real steps, like "press stop and reach

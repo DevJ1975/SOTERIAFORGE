@@ -39,6 +39,28 @@ fn ids(v: &Value) -> Vec<String> {
         .collect()
 }
 
+/// Ordered Shift Call: is this beat on the path, given the answers so far?
+fn beat_live(g: &Value, id: &str, answers: &std::collections::BTreeMap<String, String>) -> bool {
+    let beat = g["beats"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|b| b["id"] == id)
+        .unwrap();
+    let gate = &beat["after"];
+    if gate.is_null() {
+        return true;
+    }
+    let parent = gate["beat"].as_str().unwrap();
+    if !beat_live(g, parent, answers) {
+        return false;
+    }
+    match answers.get(parent) {
+        None => false,
+        Some(chose) => gate["choice"].as_str().is_none_or(|c| c == chose),
+    }
+}
+
 /// The log a learner who knows the key would make.
 fn perfect_log(game: &Value, plan: &Value) -> Vec<String> {
     let g = &game["game"];
@@ -73,13 +95,21 @@ fn perfect_log(game: &Value, plan: &Value) -> Vec<String> {
             .iter()
             .map(|id| format!("patch:{id}:{}", find("calls", id)["to"].as_str().unwrap()))
             .collect(),
-        "shift_call" => ids(&plan["order"])
-            .iter()
-            .flat_map(|id| {
-                let right = find("beats", id)["correct"].as_str().unwrap().to_string();
-                [format!("start:{id}"), format!("answer:{id}:{right}:2")]
-            })
-            .collect(),
+        "shift_call" => {
+            // Ordered games skip beats off the right-answer path.
+            let mut answers = std::collections::BTreeMap::new();
+            let mut log = vec![];
+            for id in ids(&plan["order"]) {
+                if !beat_live(g, &id, &answers) {
+                    continue;
+                }
+                let right = find("beats", &id)["correct"].as_str().unwrap().to_string();
+                log.push(format!("start:{id}"));
+                log.push(format!("answer:{id}:{right}:2"));
+                answers.insert(id, right);
+            }
+            log
+        }
         "procedure_bench" => {
             // Steps in play, in an order that respects `after` (repeated passes).
             let condition = plan["condition"].as_str().map(str::to_string);

@@ -423,6 +423,186 @@ fn shift_call_rejects_bad_wagers_and_answers_before_start() {
     assert!(run_err(&shift(), &[(0, "answer:drill:evacuate:1")]).contains("isn't waiting"));
 }
 
+// ------------------------------------------------------------- Shift Call, ordered (role-play)
+
+/// A three-call story: the edge call branches. Step back and the foreman asks you to
+/// report it; go up anyway and a near-miss beat follows. The ladder call plays either way.
+fn story() -> Value {
+    json!({
+        "id": "fw.story", "format": 3, "passScore": 80,
+        "game": {
+            "template": "shift_call",
+            "ordered": true,
+            "beats": [
+                {"id": "edge", "choices": ["step-back", "go-up"], "correct": "step-back", "critical": true},
+                {"id": "report", "choices": ["tell-foreman", "say-nothing"], "correct": "tell-foreman",
+                 "after": {"beat": "edge", "choice": "step-back"}},
+                {"id": "near-miss", "choices": ["stop-report", "keep-going"], "correct": "stop-report",
+                 "after": {"beat": "edge", "choice": "go-up"}},
+                {"id": "ladder", "choices": ["reset", "climb"], "correct": "reset", "after": {"beat": "edge"}}
+            ]
+        }
+    })
+}
+
+fn skipped(out: &Value) -> Vec<String> {
+    out["game"]["skipped"]
+        .as_array()
+        .map(|a| a.iter().map(|x| x.as_str().unwrap().to_string()).collect())
+        .unwrap_or_default()
+}
+
+#[test]
+fn ordered_shift_call_plays_in_story_order_whatever_the_seed() {
+    for seed in [1, 2, 3, 99] {
+        assert_eq!(
+            plan(&story(), seed)["order"],
+            json!(["edge", "report", "near-miss", "ladder"])
+        );
+    }
+    // A beat listed before the one it waits on plays straight after it, then the file
+    // order carries on.
+    let mut g = story();
+    let beats = g["game"]["beats"].as_array_mut().unwrap();
+    let ladder = beats.pop().unwrap();
+    beats.insert(0, ladder);
+    assert_eq!(
+        plan(&g, 1)["order"],
+        json!(["edge", "ladder", "report", "near-miss"])
+    );
+}
+
+#[test]
+fn ordered_shift_call_scores_only_the_path_taken() {
+    let out = run(
+        &story(),
+        1,
+        &[
+            (0, "start:edge"),
+            (1000, "answer:edge:step-back:1"),
+            (2000, "start:report"),
+            (3000, "answer:report:tell-foreman:1"),
+            (4000, "start:ladder"),
+            (5000, "answer:ladder:reset:1"),
+        ],
+    );
+    assert_eq!(out["score"], 100);
+    assert_eq!(out["passed"], true);
+    assert_eq!(out["totalPoints"], 3);
+    assert_eq!(skipped(&out), vec!["near-miss"]);
+    assert_eq!(
+        verdicts(&out),
+        vec![
+            ("edge".into(), "correct".into()),
+            ("report".into(), "correct".into()),
+            ("ladder".into(), "correct".into())
+        ]
+    );
+}
+
+#[test]
+fn ordered_shift_call_a_wrong_critical_call_plays_its_branch_then_fails() {
+    let out = run(
+        &story(),
+        1,
+        &[
+            (0, "start:edge"),
+            (1000, "answer:edge:go-up:1"),
+            (2000, "start:near-miss"),
+            (3000, "answer:near-miss:stop-report:1"),
+            (4000, "start:ladder"),
+            (5000, "answer:ladder:reset:1"),
+        ],
+    );
+    // 2 of 3 is 67, and the critical miss fails it on its own anyway.
+    assert_eq!(out["score"], 67);
+    assert_eq!(out["passed"], false);
+    assert_eq!(out["critical"], "edge");
+    assert_eq!(skipped(&out), vec!["report"]);
+}
+
+#[test]
+fn ordered_shift_call_rejects_beats_off_the_path_or_out_of_turn() {
+    // The gate beat hasn't been answered yet.
+    assert!(run_err(&story(), &[(0, "start:report")]).contains("isn't open yet"));
+    // The learner stepped back, so the near-miss beat isn't on this path.
+    assert!(run_err(
+        &story(),
+        &[
+            (0, "start:edge"),
+            (1, "answer:edge:step-back:1"),
+            (2, "start:near-miss")
+        ]
+    )
+    .contains("isn't on this path"));
+    // The report beat is live and unanswered, so the ladder can't jump ahead of it.
+    assert!(run_err(
+        &story(),
+        &[
+            (0, "start:edge"),
+            (1, "answer:edge:step-back:1"),
+            (2, "start:ladder")
+        ]
+    )
+    .contains("\"report\" comes first"));
+}
+
+#[test]
+fn ordered_shift_call_an_unplayed_live_beat_is_missed_and_its_children_skipped() {
+    // The run ends straight after the edge call: report is live and missed, the ladder
+    // (which only needs the edge answered) is live and missed too.
+    let out = run(
+        &story(),
+        1,
+        &[(0, "start:edge"), (1000, "answer:edge:step-back:1")],
+    );
+    assert_eq!(out["totalPoints"], 3);
+    assert_eq!(skipped(&out), vec!["near-miss"]);
+    // Nothing answered at all: the gated beats can't be live, so only the first counts.
+    let out = run(&story(), 1, &[]);
+    assert_eq!(out["totalPoints"], 1);
+    assert_eq!(out["missedRequired"], json!(["edge"]));
+}
+
+#[test]
+fn ordered_shift_call_validation_names_the_bad_gate() {
+    let bad = |edit: &dyn Fn(&mut Value)| {
+        let mut g = story();
+        edit(&mut g);
+        validate_scenario_json(&g.to_string())
+            .unwrap_err()
+            .to_string()
+    };
+    assert!(
+        bad(&|g| g["game"]["beats"][1]["after"]["beat"] = json!("nope")).contains("unknown beat")
+    );
+    assert!(
+        bad(&|g| g["game"]["beats"][1]["after"]["choice"] = json!("jump"))
+            .contains("doesn't offer")
+    );
+    assert!(bad(&|g| g["game"]["beats"][0]["after"] = json!({"beat": "ladder"})).contains("cycle"));
+    assert!(bad(&|g| g["game"]["beats"][0]["after"] = json!({"beat": "edge"})).contains("cycle"));
+    assert!(bad(&|g| g["game"]["ordered"] = json!(false)).contains("isn't `ordered`"));
+    assert!(bad(&|g| g["game"]["beats"][1]["after"]["extra"] = json!(1)).contains("unknown field"));
+}
+
+#[test]
+fn flat_shift_call_is_unchanged_by_the_role_play_rules() {
+    // No `ordered`: still shuffled by the seed, no skipped list in the result, and
+    // `ordered: false` written out reads the same as leaving it off.
+    let a = plan(&shift(), 3);
+    let mut explicit = shift();
+    explicit["game"]["ordered"] = json!(false);
+    assert_eq!(plan(&explicit, 3), a);
+    let out = run(
+        &shift(),
+        3,
+        &[(0, "start:phone"), (10, "answer:phone:stay:1")],
+    );
+    assert!(out["game"].get("skipped").is_none());
+    assert_eq!(out["totalPoints"], 2);
+}
+
 // ------------------------------------------------------------- Procedure Bench (L7 lockout)
 
 fn bench() -> Value {
