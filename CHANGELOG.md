@@ -37,7 +37,7 @@ written after the fact from the git history.
   hazards (3 critical) and leave 4 good set-ups alone. The HazCom scene builder gained an
   open-site mode for it (menu Soteria Forge > Construction 3D > Build Sites), and
   Tools~/construction3d has the layout generator, sign art, photo cut-outs and a three.js
-  preview. (#PRNUM)
+  preview. (#152)
 - HazCom Label Check (3D) in Lesson 2: find what's wrong on 8 real container labels against
   an SDS chart (wrong signal word, missing hazard, no label, marker scrawl, torn). (#141)
 - HazCom Eyewash Drill (3D) in Lesson 7: help Dee through a chemical eye splash in order, with a
