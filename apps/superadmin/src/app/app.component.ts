@@ -10,6 +10,7 @@ export const PLATFORM_SECTIONS: readonly SfSectionLink[] = [
   { label: 'Wiki & FAQ', link: '/wiki' },
   { label: 'Tenants', link: '/tenants' },
   { label: 'Invite people', link: '/invites' },
+  { label: 'Announcements', link: '/announcements' },
   { label: 'Course library', link: '/library' },
   { label: 'Analytics', link: '/analytics' },
   { label: 'App feedback', link: '/ideas' },

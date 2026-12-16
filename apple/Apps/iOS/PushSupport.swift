@@ -34,12 +34,22 @@ final class PushDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCen
         if granted { UIApplication.shared.registerForRemoteNotifications() }
     }
 
-    // Show a notification while the app is open too (a class starting matters).
+    // Show a notification while the app is open too (a class starting matters), and
+    // pick up a new announcement so the Messages badge counts it straight away.
     nonisolated func userNotificationCenter(
         _ center: UNUserNotificationCenter,
         willPresent notification: UNNotification
     ) async -> UNNotificationPresentationOptions {
-        [.banner, .sound]
+        // Announcements are the notifications whose link opens Messages.
+        if let text = notification.request.content.userInfo["link"] as? String,
+           let url = URL(string: text), case .messages? = AppLink(url) {
+            await refreshMessages()
+        }
+        return [.banner, .sound]
+    }
+
+    private func refreshMessages() async {
+        await model?.loadMessages()
     }
 
     nonisolated func userNotificationCenter(

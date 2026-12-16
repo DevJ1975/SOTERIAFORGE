@@ -490,6 +490,16 @@ APNS_KEY = os.environ.get("APNS_KEY", "").replace("\\n", "\n")
 # Send right after the commit from a background thread; `send_push` (cron) catches up.
 PUSH_SEND_ON_COMMIT = env_bool("PUSH_SEND_ON_COMMIT", True)
 
+# The iPhone/iPad app's update check (GET /api/app/ios). Set FORGE_IOS_LATEST_VERSION when
+# a new build is on the App Store (the app shows "Update available"), and raise
+# FORGE_IOS_MINIMUM_VERSION only when older builds must stop (an API change they can't
+# handle): below it the app shows "Update required" and nothing else. Versions are the
+# app's marketing version ("1.4" or "1.4.2"). Empty = no prompt.
+FORGE_IOS_LATEST_VERSION = os.environ.get("FORGE_IOS_LATEST_VERSION", "").strip()
+FORGE_IOS_MINIMUM_VERSION = os.environ.get("FORGE_IOS_MINIMUM_VERSION", "").strip()
+FORGE_IOS_STORE_URL = os.environ.get("FORGE_IOS_STORE_URL", "").strip()
+FORGE_IOS_UPDATE_NOTE = os.environ.get("FORGE_IOS_UPDATE_NOTE", "").strip()
+
 # Ask Forge (course tutor). COACH_PROVIDER picks where the models run:
 # - "ollama": the local pilot, loopback-only; the server cannot reach a Mac's localhost.
 # - "gateway": an OpenAI-compatible hosted API, by default Vercel AI Gateway.

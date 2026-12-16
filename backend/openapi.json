@@ -101,6 +101,133 @@
                 }
             }
         },
+        "/api/announcements": {
+            "get": {
+                "operationId": "announcements_retrieve",
+                "description": "GET: the signed-in person's messages (their company's and Forge's).\nPOST (company admins): send one to people in the company, optionally as a push.",
+                "tags": [
+                    "announcements"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "post": {
+                "operationId": "announcements_create",
+                "description": "GET: the signed-in person's messages (their company's and Forge's).\nPOST (company admins): send one to people in the company, optionally as a push.",
+                "tags": [
+                    "announcements"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AnnouncementRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AnnouncementRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AnnouncementRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/announcements/{id}": {
+            "delete": {
+                "operationId": "announcements_destroy",
+                "description": "DELETE (company admins): take an announcement down. Pushes already delivered\nstay on phones; the message leaves everyone's Messages.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "announcements"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/app/ios": {
+            "get": {
+                "operationId": "app_ios_retrieve",
+                "description": "GET app/ios: what the iPhone/iPad app should tell people about updates.\nPublic: the app asks before anyone signs in (an old build may not sign in at all).",
+                "tags": [
+                    "app"
+                ],
+                "security": [
+                    {}
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/arcade/daily": {
             "get": {
                 "operationId": "arcade_daily_retrieve",
@@ -7863,6 +7990,78 @@
                 }
             }
         },
+        "/api/platform/announcements": {
+            "get": {
+                "operationId": "platform_announcements_retrieve",
+                "description": "Soteria Forge to companies (console only).\n\nGET: recent Forge sends, one line per send. POST: send to every active company,\nor to the ones listed in `tenants`.",
+                "tags": [
+                    "platform"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "post": {
+                "operationId": "platform_announcements_create",
+                "description": "Soteria Forge to companies (console only).\n\nGET: recent Forge sends, one line per send. POST: send to every active company,\nor to the ones listed in `tenants`.",
+                "tags": [
+                    "platform"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PlatformAnnouncementRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PlatformAnnouncementRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PlatformAnnouncementRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/practical/checklist": {
             "get": {
                 "operationId": "practical_checklist_retrieve",
@@ -12911,6 +13110,52 @@
                     "weekStart"
                 ]
             },
+            "AnnouncementRequest": {
+                "type": "object",
+                "properties": {
+                    "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                    },
+                    "body": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 1000
+                    },
+                    "link": {
+                        "oneOf": [
+                            {
+                                "type": "string",
+                                "format": "uri",
+                                "default": "",
+                                "maxLength": 500
+                            },
+                            {
+                                "type": "string",
+                                "maxLength": 0
+                            }
+                        ]
+                    },
+                    "audience": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/AudienceEnum"
+                            }
+                        ],
+                        "default": "everyone"
+                    },
+                    "push": {
+                        "type": "boolean",
+                        "default": true,
+                        "description": "Also send it as a notification."
+                    }
+                },
+                "required": [
+                    "body",
+                    "title"
+                ]
+            },
             "Answer": {
                 "type": "object",
                 "properties": {
@@ -13570,6 +13815,15 @@
                     "terminated",
                     "verdict"
                 ]
+            },
+            "AudienceEnum": {
+                "enum": [
+                    "everyone",
+                    "learners",
+                    "staff"
+                ],
+                "type": "string",
+                "description": "* `everyone` - everyone\n* `learners` - learners\n* `staff` - staff"
             },
             "AuditEntry": {
                 "type": "object",
@@ -21063,6 +21317,60 @@
                     "generatedAt",
                     "tenants",
                     "totals"
+                ]
+            },
+            "PlatformAnnouncementRequest": {
+                "type": "object",
+                "properties": {
+                    "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                    },
+                    "body": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 1000
+                    },
+                    "link": {
+                        "oneOf": [
+                            {
+                                "type": "string",
+                                "format": "uri",
+                                "default": "",
+                                "maxLength": 500
+                            },
+                            {
+                                "type": "string",
+                                "maxLength": 0
+                            }
+                        ]
+                    },
+                    "audience": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/AudienceEnum"
+                            }
+                        ],
+                        "default": "everyone"
+                    },
+                    "push": {
+                        "type": "boolean",
+                        "default": true,
+                        "description": "Also send it as a notification."
+                    },
+                    "tenants": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 64
+                        }
+                    }
+                },
+                "required": [
+                    "body",
+                    "title"
                 ]
             },
             "PointerRequest": {

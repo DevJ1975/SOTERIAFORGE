@@ -150,6 +150,12 @@ export class AdminDashboardComponent {
       link: '/members',
     },
     {
+      title: 'Announcements',
+      description:
+        'Message your people. It shows in the Forge app and can pop up as a notification on their phone or iPad.',
+      link: '/announcements',
+    },
+    {
       title: 'Courses',
       description: 'Create and assign courses to learners.',
       link: '/courses',

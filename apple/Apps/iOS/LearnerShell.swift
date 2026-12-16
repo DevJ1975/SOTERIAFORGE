@@ -5,9 +5,10 @@ import ForgeLearn
 
 /// The places a learner can go. Order here is the order in the sidebar and tab bar.
 /// On an iPhone the tab bar shows the first four and puts the rest under More, so the
-/// everyday places (and Join, for a scanned class code) come first.
+/// everyday places (and Join, for a scanned class code) come first. Messages is one of
+/// the four so its unread badge is always in sight.
 enum LearnerSection: String, CaseIterable, Identifiable, Hashable {
-    case home, training, join, progress, arcade, account, help
+    case home, training, join, messages, progress, arcade, account, help
 
     var id: String { rawValue }
 
@@ -16,6 +17,7 @@ enum LearnerSection: String, CaseIterable, Identifiable, Hashable {
         case .home: "Home"
         case .training: "My training"
         case .join: "Join a class"
+        case .messages: "Messages"
         case .progress: "My progress"
         case .arcade: "Arcade"
         case .account: "Account"
@@ -28,6 +30,7 @@ enum LearnerSection: String, CaseIterable, Identifiable, Hashable {
         case .home: "house"
         case .training: "graduationcap"
         case .join: "dot.radiowaves.left.and.right"
+        case .messages: "bell"
         case .progress: "chart.bar.fill"
         case .arcade: "gamecontroller"
         case .account: "person.crop.circle"
@@ -52,6 +55,8 @@ struct LearnerShell: View {
     @SceneStorage("learnerSection") private var section: LearnerSection = .home
     /// A join link waiting for the Join a class screen.
     @State private var pendingJoin: URL?
+    /// The message a tapped notification pointed at, for the Messages screen.
+    @State private var messageFocus: String?
     /// The first-login tour (or a replay from Help & support).
     @State private var touring = false
 
@@ -83,6 +88,10 @@ struct LearnerShell: View {
             case .training?:
                 section = .training
                 app.openedLink = nil
+            case .messages(let id)?:
+                messageFocus = id
+                section = .messages
+                app.openedLink = nil
             case nil:
                 break
             }
@@ -107,7 +116,9 @@ struct LearnerShell: View {
             List(selection: Binding<LearnerSection?>(get: { section }, set: { if let new = $0 { section = new } })) {
                 Section {
                     ForEach(LearnerSection.allCases) { item in
-                        Label(item.title, systemImage: item.icon).tag(item)
+                        Label(item.title, systemImage: item.icon)
+                            .badge(badge(for: item))
+                            .tag(item)
                     }
                 } header: {
                     SidebarHeader(me: me)
@@ -126,9 +137,15 @@ struct LearnerShell: View {
             ForEach(LearnerSection.allCases) { item in
                 content(item)
                     .tabItem { Label(item.title, systemImage: item.icon) }
+                    .badge(badge(for: item))
                     .tag(item)
             }
         }
+    }
+
+    /// Unread messages on the Messages tab or sidebar row; nothing elsewhere.
+    private func badge(for item: LearnerSection) -> Int {
+        item == .messages ? app.unreadMessages : 0
     }
 
     private var tourKey: String { AppTour.seenKey(member: me.member.uid) }
@@ -143,6 +160,7 @@ struct LearnerShell: View {
         case .home: HomeView(me: me, go: { section = $0 })
         case .training: TrainingListView()
         case .join: JoinClassView(me: me, pendingLink: $pendingJoin)
+        case .messages: MessagesView(focus: $messageFocus)
         case .progress: MyProgressView()
         case .arcade: ArcadeView()
         case .account: AccountView(me: me)

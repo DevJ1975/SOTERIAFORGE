@@ -31,6 +31,8 @@ struct HomeView: View {
                             .font(BrandFont.small)
                             .foregroundStyle(theme.ink2)
                     }
+                    updateBanner
+                    messagesCard
                     if sizeClass == .regular {
                         HStack(alignment: .top, spacing: BrandMetric.space6) {
                             continueCard.frame(maxWidth: .infinity)
@@ -58,6 +60,47 @@ struct HomeView: View {
     }
 
     // MARK: Pieces
+
+    /// A newer version is in the App Store. Not a nag: one card on Home, gone once updated.
+    @ViewBuilder
+    private var updateBanner: some View {
+        if case .available(let version) = app.update {
+            VStack(alignment: .leading, spacing: BrandMetric.space2) {
+                Label("Version \(version) of Forge is ready", systemImage: "arrow.down.app")
+                    .font(BrandFont.bodyMedium)
+                    .foregroundStyle(theme.ink)
+                if let note = app.updateInfo?.note {
+                    Text(note).font(BrandFont.small).foregroundStyle(theme.ink2)
+                }
+                UpdateLink()
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .forgeCard()
+        }
+    }
+
+    /// The newest unread announcement, so nobody has to go looking for it.
+    @ViewBuilder
+    private var messagesCard: some View {
+        if app.unreadMessages > 0, let newest = app.messages.first {
+            Button { go(.messages) } label: {
+                VStack(alignment: .leading, spacing: BrandMetric.space2) {
+                    Text(app.unreadMessages == 1 ? "NEW MESSAGE" : "\(app.unreadMessages) NEW MESSAGES")
+                        .font(BrandFont.caption)
+                        .tracking(1)
+                        .foregroundStyle(theme.ember)
+                    Text(newest.title).font(BrandFont.sectionTitle).foregroundStyle(theme.ink)
+                    Text(newest.body)
+                        .font(BrandFont.body)
+                        .foregroundStyle(theme.ink2)
+                        .lineLimit(2)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .forgeCard()
+            }
+            .buttonStyle(.plain)
+        }
+    }
 
     private var greeting: some View {
         VStack(alignment: .leading, spacing: BrandMetric.space1) {
