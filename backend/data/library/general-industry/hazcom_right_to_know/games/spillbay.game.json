@@ -1,0 +1,50 @@
+{
+  "id": "hazcom_right_to_know.spillbay",
+  "format": 3,
+  "passScore": 80,
+  "parTimeMs": 180000,
+  "minDurationMs": 36000,
+  "game": {
+    "template": "shift_call",
+    "beats": [
+      {
+        "id": "s1",
+        "choices": ["look", "out", "fan"],
+        "correct": "out",
+        "stopWindow": [2500, 12000],
+        "critical": true
+      },
+      {
+        "id": "s2",
+        "choices": ["wave", "block", "cardboard"],
+        "correct": "block",
+        "stopWindow": [3000, 9000]
+      },
+      {
+        "id": "s3",
+        "choices": ["sweep", "drain", "hose"],
+        "correct": "drain",
+        "stopWindow": [3000, 9000]
+      },
+      {
+        "id": "s4",
+        "choices": ["let", "trained", "cotton"],
+        "correct": "trained",
+        "stopWindow": [2500, 9000]
+      },
+      {
+        "id": "s5",
+        "choices": ["pour", "stop", "dilute"],
+        "correct": "stop",
+        "stopWindow": [2000, 8000],
+        "critical": true
+      },
+      {
+        "id": "s6",
+        "choices": ["leave", "label", "trash"],
+        "correct": "label",
+        "stopWindow": [1500, 10000]
+      }
+    ]
+  }
+}

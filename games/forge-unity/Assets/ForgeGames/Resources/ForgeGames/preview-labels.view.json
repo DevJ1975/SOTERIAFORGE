@@ -1,0 +1,102 @@
+{
+  "id": "hazcom_right_to_know.labelcheck",
+  "lang": "en",
+  "title": "Label Check",
+  "kind": "hazard_hunt",
+  "config": {
+    "scene": "hazcom-label-check",
+    "title": "These containers are going back on the shelves. Check each label against the SDS chart on the wall. Hang a DANGER tag on every label that's wrong, missing or can't be read, and say why. You have one spare tag, so don't tag what's fine.",
+    "removeLabel": "Hang a tag",
+    "proceedLabel": "It's fine",
+    "reasons": [
+      {
+        "id": "wrong-word",
+        "text": "Signal word doesn't match the SDS"
+      },
+      {
+        "id": "missing-hazard",
+        "text": "A hazard and its pictogram are missing"
+      },
+      {
+        "id": "no-label",
+        "text": "No label at all"
+      },
+      {
+        "id": "not-a-label",
+        "text": "Marker scrawl: no product name or hazards"
+      },
+      {
+        "id": "unreadable",
+        "text": "Label torn or can't be read"
+      },
+      {
+        "id": "no-nfpa",
+        "text": "No NFPA diamond"
+      },
+      {
+        "id": "no-expiry",
+        "text": "No expiration date"
+      }
+    ],
+    "spots": [
+      {
+        "id": "degreaser-jug",
+        "label": "Degreaser jug, in-house label",
+        "defect": true,
+        "finding": "This label says WARNING, but the SDS says DANGER: this degreaser burns skin and eyes. A label that plays the hazard down is wrong. Tag it and get a new label made from the SDS."
+      },
+      {
+        "id": "degreaser-bottle",
+        "label": "Degreaser bottle, in-house label",
+        "defect": false,
+        "finding": "Product name, DANGER, the corrosion pictogram and what it does to you. It matches the SDS. That's a good workplace label. Fine."
+      },
+      {
+        "id": "ipa-gallon",
+        "label": "Isopropyl alcohol jug",
+        "defect": true,
+        "finding": "The SDS says this alcohol catches fire easily. This label only warns about eyes, and the flame pictogram is missing. Someone could use it near a spark. Tag it and get it relabeled."
+      },
+      {
+        "id": "ipa-bottle",
+        "label": "Isopropyl alcohol bottle",
+        "defect": false,
+        "finding": "Name, DANGER, flame and exclamation pictograms, and the hazards. It matches the SDS. No NFPA diamond, and that's OK: HazCom doesn't require one. Fine."
+      },
+      {
+        "id": "plain-bottle",
+        "label": "Plain white bottle, sticky note in front",
+        "defect": true,
+        "finding": "No label at all. The note says it was left for 2nd shift, so it's not for your own use right now. Nobody can tell what it is or how it can hurt them. Don't use it, don't guess: tag it and tell your supervisor."
+      },
+      {
+        "id": "naoh-ok",
+        "label": "Sodium hydroxide jug, scuffed label",
+        "defect": false,
+        "finding": "Scuffed, but you can read the name, DANGER, the pictogram and the hazards. A worn label you can still read is fine. No expiry date is needed either."
+      },
+      {
+        "id": "naoh-torn",
+        "label": "Jug with a torn label",
+        "defect": true,
+        "finding": "Most of the label is torn off and the rest is stained. You can't read the name or the hazards. Tag it and get it relabeled from the SDS before anyone uses it."
+      },
+      {
+        "id": "spirits-can",
+        "label": "Red can marked \"MS\"",
+        "defect": true,
+        "finding": "\"MS\" in marker isn't a label. It could be mineral spirits, or anything. There's no product name and no hazards, and red cans usually hold fuel. Tag it and find out what's inside before anyone uses it."
+      }
+    ],
+    "voice": {
+      "intro": "ray-labels-intro",
+      "ugly": "ray-labels-ugly",
+      "two-left": "ray-store-two-left",
+      "last-tag": "ray-store-last-tag",
+      "pass": "ray-labels-pass",
+      "critical": "ray-labels-critical",
+      "not-yet": "ray-store-not-yet"
+    }
+  },
+  "pictures": {}
+}

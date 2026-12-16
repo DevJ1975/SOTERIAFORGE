@@ -33,6 +33,15 @@ const STALE_DAYS = 90;
  * their last sign-in and two-step status. The reviewer removes what shouldn't be
  * there (on the Members page) and records a sign-off, which lands in the audit log.
  */
+/** English labels for role codes; this page isn't translated yet. */
+const ROLE_LABELS: Record<string, string> = {
+  superadmin: 'Soteria Forge staff',
+  tenant_admin: 'Company admin',
+  instructor: 'Instructor',
+  learner: 'Learner',
+  b2c_customer: 'Learner',
+};
+
 @Component({
   selector: 'assurance-access-review',
   standalone: true,
@@ -85,7 +94,7 @@ const STALE_DAYS = 90;
                     <br /><small>{{ m.email }}</small>
                   }
                 </td>
-                <td>{{ m.role }}</td>
+                <td>{{ roleLabel(m.role) }}</td>
                 <td>{{ m.status }}</td>
                 <td [class.review__flag]="!m.mfa">{{ m.mfa ? 'On' : 'Off' }}</td>
                 <td [class.review__flag]="isStale(m)">
@@ -185,6 +194,15 @@ const STALE_DAYS = 90;
   ],
 })
 export class AccessReviewComponent implements OnInit {
+  /**
+   * Plain names for the role codes the API sends. This page is a sign-off record a
+   * company shows an auditor, so "Company admin" reads better than "tenant_admin".
+   * An unknown code is shown as it came so nothing is hidden from the reviewer.
+   */
+  protected roleLabel(role: string): string {
+    return ROLE_LABELS[role] ?? role;
+  }
+
   private readonly http = inject(HttpClient);
   private readonly env = inject(ASSURANCE_ENV);
 

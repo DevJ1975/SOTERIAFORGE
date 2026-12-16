@@ -24,7 +24,7 @@ async function signIn(page: Page): Promise<void> {
   await page.goto('/login');
   await page.getByLabel(/email/i).fill('learner@demo.test');
   await page.getByLabel(/password/i).fill(PASSWORD);
-  await page.getByRole('button', { name: /sign.?in/i }).click();
+  await page.getByRole('button', { name: 'Sign in', exact: true }).click();
   await page.waitForURL((url) => !url.pathname.startsWith('/login'));
 }
 
@@ -40,12 +40,15 @@ test.describe('Offline course media', () => {
       await page.setViewportSize({ width: size.width, height: size.height });
       await signIn(page);
 
-      await page.goto('/courses');
+      // The demo course sits in the Forklift folder, so the Courses page shows the
+      // folder card rather than the course; open the folder to reach the course.
+      await page.goto('/courses/folders/forklift');
       await page
         .getByRole('link', { name: /Forklift Operator: Demo/ })
         .first()
         .click();
-      await page.waitForURL(/\/courses\/[0-9a-f-]{36}$/);
+      // A folder link keeps ?folder=forklift so "Back" returns to the folder.
+      await page.waitForURL(/\/courses\/[0-9a-f-]{36}(\?folder=[a-z-]+)?$/);
       const status = page.locator('.cd__offline');
       await expect(status).toContainText(/Saved for offline|Ready offline/, { timeout: 60_000 });
       await expect(status).toContainText('on this device');

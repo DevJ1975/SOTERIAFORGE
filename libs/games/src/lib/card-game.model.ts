@@ -67,6 +67,16 @@ export interface ScenarioCard {
   imageUrl?: string;
   /** `mode: 'story'`: the picture's description for screen readers. */
   imageAlt?: string;
+  /**
+   * `mode: 'story'`: Coach Ray reading the beat (an `asset:` ref or URL). It plays when
+   * the beat comes up and can be replayed; the prompt text is always on screen too.
+   */
+  audioUrl?: string;
+  /**
+   * `mode: 'story'`: where to practise this moment for real, shown after the right
+   * call (e.g. "Eyewash Drill (3D) in Lesson 7").
+   */
+  practice?: string;
   /** Possible responses the learner can choose from. */
   choices: Array<{
     id: string;

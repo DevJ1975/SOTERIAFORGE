@@ -285,12 +285,12 @@
       "id": "rtk-10",
       "objective": "HAZCOM.2",
       "type": "mcq",
-      "prompt": "The label says to rinse eyes 'for several minutes', but your site's rule says 15 minutes at the eyewash. What do you do?",
+      "prompt": "The label says to rinse eyes 'for several minutes', but SDS section 4 says at least 15 minutes. What do you do?",
       "points": 1,
       "options": [
         {
           "id": "a",
-          "text": "Follow the longer, safer one and tell your supervisor",
+          "text": "Follow the longer one: at least 15 minutes at the eyewash",
           "isCorrect": true
         },
         {
@@ -639,7 +639,7 @@
         },
         {
           "id": "c",
-          "text": "Call for help and Poison Control, then check SDS section 4",
+          "text": "Call for help (911 if they're struggling), then Poison Control with SDS section 4",
           "isCorrect": true
         },
         {
@@ -649,8 +649,8 @@
       ],
       "answerKey": [],
       "feedback": {
-        "correct": "Don't induce vomiting unless section 4 or Poison Control (1-800-222-1222) says to.",
-        "incorrect": "Don't induce vomiting unless section 4 or Poison Control (1-800-222-1222) says to."
+        "correct": "Call 911 if they're hard to wake, struggling to breathe or seizing. Don't induce vomiting unless section 4 or Poison Control (1-800-222-1222) says to.",
+        "incorrect": "Call 911 if they're hard to wake, struggling to breathe or seizing. Don't induce vomiting unless section 4 or Poison Control (1-800-222-1222) says to."
       }
     },
     {
