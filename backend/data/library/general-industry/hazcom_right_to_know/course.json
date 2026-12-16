@@ -1433,11 +1433,11 @@
         "kind": "sort_buckets",
         "layout": "label",
         "passMark": 80,
-        "title": "Build the shipping label for DG-40 Alkaline Degreaser. Drag each piece to its place on the label. What doesn't belong goes in the tray.",
+        "title": "Build the shipping label for Ecolab Industrial Degreaser. Drag each piece to its place on the label. What doesn't belong goes in the tray.",
         "cards": [
           {
             "id": "name",
-            "label": "DG-40 Alkaline Degreaser"
+            "label": "Ecolab Industrial Degreaser"
           },
           {
             "id": "danger",
@@ -1463,11 +1463,11 @@
           },
           {
             "id": "p310",
-            "label": "IF IN EYES: Rinse cautiously with water. Immediately call a POISON CENTER or doctor."
+            "label": "IF IN EYES: Rinse cautiously with water for several minutes. Immediately call a POISON CENTER/doctor."
           },
           {
             "id": "co",
-            "label": "Demo Chemical Co. · 100 Example Way, Anytown, USA · (555) 010-0100"
+            "label": "Ecolab Inc. · 4050 Corporate Dr., #100, Grapevine, Texas 76051 · 1-866-999-7484"
           },
           {
             "id": "caution",
@@ -1543,7 +1543,7 @@
       "config": {
         "kind": "match_pairs",
         "passMark": 80,
-        "timeLimitSeconds": 90,
+        "timeLimitSeconds": 120,
         "title": "Pictogram Blitz: match all nine pictograms to what they warn about before the clock runs out.",
         "pairs": [
           {
@@ -2706,29 +2706,29 @@
         "passMark": 75,
         "title": "Someone needs an answer from this SDS. Tap the section that has it.",
         "document": {
-          "title": "SAFETY DATA SHEET: DG-40 Alkaline Degreaser",
-          "subtitle": "Training example. For real products, use your site's SDSs.",
+          "title": "SAFETY DATA SHEET: Ecolab Industrial Degreaser",
+          "subtitle": "Ecolab Inc. · Issued 04/16/2026 · Shortened for training. Use your site's current copy.",
           "sections": [
             {
               "id": "s1",
               "number": 1,
-              "title": "Identification",
+              "title": "Product and company identification",
               "lines": [
-                "Product: DG-40 Alkaline Degreaser. Training example, not a real product.",
-                "Recommended use: industrial cleaning of floors, drains and equipment.",
-                "Supplier: Demo Chemical Co., 100 Example Way, Anytown, USA. Phone (555) 010-0100.",
-                "24-hour emergency phone: (555) 010-0199."
+                "Product name: INDUSTRIAL DEGREASER. Recommended use: degreaser. Reserved for industrial and professional use.",
+                "Company: Ecolab Inc., 4050 Corporate Dr., #100, Grapevine, Texas 76051. 1-866-999-7484.",
+                "Emergency health information: 1-866-897-8061 (US/Canada).",
+                "Issuing date: 04/16/2026."
               ]
             },
             {
               "id": "s2",
               "number": 2,
-              "title": "Hazard(s) identification",
+              "title": "Hazards identification",
               "lines": [
-                "Skin corrosion, Category 1A. Serious eye damage, Category 1. Corrosive to metals, Category 1.",
-                "Signal word: DANGER. Pictogram: corrosion.",
-                "Hazard statements: Causes severe skin burns and eye damage. May be corrosive to metals.",
-                "Precautionary statements: Wear protective gloves, protective clothing, eye protection and face protection. IF IN EYES: Rinse cautiously with water for several minutes. Immediately call a POISON CENTER or doctor."
+                "As sold: corrosive to metals, Category 1. Skin corrosion, Category 1C. Serious eye damage, Category 1.",
+                "Signal word: Danger. Pictogram: corrosion.",
+                "Hazard statements: May be corrosive to metals. Causes severe skin burns and eye damage.",
+                "Precautionary statements include: Wear protective gloves, protective clothing, eye protection and face protection. IF IN EYES: Rinse cautiously with water for several minutes. Immediately call a POISON CENTER/doctor. Store locked up."
               ]
             },
             {
@@ -2736,20 +2736,21 @@
               "number": 3,
               "title": "Composition/information on ingredients",
               "lines": [
-                "Sodium hydroxide (CAS 1310-73-2): 5 to 10%.",
-                "Sodium metasilicate (CAS 6834-92-0): 1 to 5%.",
-                "Water and surfactants: balance."
+                "Sodium dodecylbenzene sulfonate (25155-30-0): 3 to 7%.",
+                "2-(2-butoxyethoxy)ethanol (112-34-5): 1 to 5%.",
+                "Tetrasodium EDTA (64-02-8): 1 to 5%.",
+                "Sodium hydroxide (1310-73-2): 0.1 to 1%."
               ]
             },
             {
               "id": "s4",
               "number": 4,
-              "title": "First-aid measures",
+              "title": "First aid measures",
               "lines": [
-                "Eyes: Immediately flush with plenty of water for at least 15 minutes, holding the eyelids open. Remove contact lenses if easy to do. Get medical attention immediately.",
-                "Skin: Take off contaminated clothing. Rinse skin with water for at least 15 minutes. Get medical attention.",
-                "Inhaled mist: Move to fresh air. Get medical attention if breathing is difficult.",
-                "Swallowed: Rinse mouth. Do NOT induce vomiting. Call a poison center or doctor immediately."
+                "Eye contact: Rinse immediately with plenty of water, also under the eyelids, for at least 15 minutes. Remove contact lenses, if present and easy to do. Continue rinsing. Get medical attention immediately.",
+                "Skin contact: Wash off immediately with plenty of water for at least 15 minutes. Get medical attention immediately.",
+                "If swallowed: Rinse mouth with water. Do NOT induce vomiting. Get medical attention immediately.",
+                "If inhaled: Remove to fresh air. Get medical attention if symptoms occur."
               ]
             },
             {
@@ -2757,8 +2758,8 @@
               "number": 5,
               "title": "Fire-fighting measures",
               "lines": [
-                "The product does not burn. Use extinguishing media suitable for the surrounding fire.",
-                "Contact with aluminum, zinc or tin can release hydrogen gas, which is flammable."
+                "Not flammable or combustible.",
+                "Use extinguishing measures that are appropriate to local circumstances and the surrounding environment."
               ]
             },
             {
@@ -2766,9 +2767,9 @@
               "number": 6,
               "title": "Accidental release measures",
               "lines": [
-                "Personal protection for cleanup: chemical splash goggles and a face shield, nitrile or neoprene gloves, rubber boots and a chemical-resistant apron.",
-                "Keep the spill out of floor drains, sewers and storm drains.",
-                "Contain with inert absorbent. Cleanup only by people trained and authorized under the site spill procedure."
+                "Keep people away from and upwind of the spill. Avoid contact with skin and eyes. Clean-up is conducted by trained personnel only. Refer to protective measures listed in sections 7 and 8.",
+                "Do not allow contact with soil, surface or ground water.",
+                "Stop the leak if safe to do so. Contain with non-combustible absorbent (sand, earth, vermiculite) and place in a container for disposal. For large spills, dike the material so runoff does not reach a waterway."
               ]
             },
             {
@@ -2776,9 +2777,8 @@
               "number": 7,
               "title": "Handling and storage",
               "lines": [
-                "Keep the container tightly closed and labeled. Do not store in aluminum containers.",
-                "Store away from acids and from aluminum, zinc and tin.",
-                "Wash hands after handling. Do not eat, drink or smoke in work areas."
+                "Do not get in eyes, on skin, or on clothing. Use only with adequate ventilation. Wash hands thoroughly after handling.",
+                "Do not store near acids. Store in suitable labeled containers. Storage temperature 0 to 50 °C."
               ]
             },
             {
@@ -2786,9 +2786,10 @@
               "number": 8,
               "title": "Exposure controls/personal protection",
               "lines": [
-                "OSHA PEL, sodium hydroxide: 2 mg/m3 (TWA). Use general or local exhaust ventilation where mist forms.",
-                "Eyes and face: chemical splash goggles and a face shield.",
-                "Hands: nitrile or neoprene gloves. Body: chemical-resistant apron and boots."
+                "Sodium hydroxide: 2 mg/m3 (OSHA Z-1 TWA; ACGIH and NIOSH ceiling).",
+                "Eye protection: Wear eye protection and/or face protection.",
+                "Hand protection: standard glove type. Discard and replace gloves at any sign of degradation or chemical breakthrough.",
+                "Skin protection: suitable protective gloves, safety goggles and protective clothing."
               ]
             },
             {
@@ -2796,8 +2797,8 @@
               "number": 9,
               "title": "Physical and chemical properties",
               "lines": [
-                "Clear, colorless liquid with a slight odor. pH 13 to 14.",
-                "Not flammable. Mixes completely with water."
+                "Clear, dark violet liquid with a solvent odor. pH 11.8 to 13.4.",
+                "Flash point: not applicable. Soluble in water."
               ]
             },
             {
@@ -2805,8 +2806,8 @@
               "number": 10,
               "title": "Stability and reactivity",
               "lines": [
-                "Stable under normal conditions.",
-                "Incompatible materials: acids (violent reaction and heat), aluminum, zinc and tin (release hydrogen gas)."
+                "Stable under normal conditions. No dangerous reaction known under conditions of normal use.",
+                "Incompatible materials: acids."
               ]
             },
             {
@@ -2814,24 +2815,24 @@
               "number": 11,
               "title": "Toxicological information",
               "lines": [
-                "Causes severe burns to skin and eyes. Eye contact can cause permanent damage, including blindness.",
-                "Mist can irritate the nose and throat.",
-                "Not listed as a carcinogen by IARC, NTP or OSHA."
+                "Likely routes of exposure: inhalation, eye contact, skin contact.",
+                "Causes serious eye damage and severe skin burns. Swallowing causes digestive tract burns. May cause nose, throat and lung irritation.",
+                "Chronic exposure: health injuries are not known or expected under normal use."
               ]
             },
             {
               "id": "s12",
               "number": 12,
               "title": "Ecological information",
-              "lines": ["The high pH is harmful to aquatic life."]
+              "lines": ["As sold: harmful to aquatic life."]
             },
             {
               "id": "s13",
               "number": 13,
               "title": "Disposal considerations",
               "lines": [
-                "Dispose of the product and its container under local, state and federal rules.",
-                "Never pour it into storm drains."
+                "Do not contaminate ponds, waterways or ditches with the chemical or used container.",
+                "Dispose of in an approved waste disposal facility under local, state and federal rules. RCRA hazardous waste: D002 (corrosive)."
               ]
             },
             {
@@ -2839,20 +2840,22 @@
               "number": 14,
               "title": "Transport information",
               "lines": [
-                "UN1719, Caustic alkali liquid, n.o.s. (sodium hydroxide), Class 8, Packing Group II."
+                "DOT: UN3266, Corrosive liquid, basic, inorganic, n.o.s. (sodium hydroxide, EDTA), Class 8, Packing Group III."
               ]
             },
             {
               "id": "s15",
               "number": 15,
               "title": "Regulatory information",
-              "lines": ["Hazardous under the OSHA Hazard Communication Standard, 29 CFR 1910.1200."]
+              "lines": [
+                "SARA 311/312 hazards: corrosive to metals, skin corrosion, serious eye damage. Contains no chemicals listed under California Prop. 65."
+              ]
             },
             {
               "id": "s16",
               "number": 16,
               "title": "Other information",
-              "lines": ["Revision date: 2026-11-01. Prepared as a training example."]
+              "lines": ["This training copy is shortened. Always use your site's current SDS."]
             }
           ]
         },
@@ -2946,7 +2949,7 @@
           },
           {
             "id": "spill",
-            "prompt": "A jug tipped over. You're trained for spills. What PPE does the cleanup need?",
+            "prompt": "A jug tipped over. Who is allowed to clean it up, and how is it contained?",
             "choices": [
               {
                 "id": "s1",
@@ -2977,7 +2980,7 @@
                 "id": "s6",
                 "text": "Section 6",
                 "isCorrect": true,
-                "feedback": "Section 6, accidental release: goggles and face shield, nitrile or neoprene gloves, boots and apron."
+                "feedback": "Section 6: trained personnel only, keep it out of drains and waterways, contain it with non-combustible absorbent. It sends you to sections 7 and 8 for the PPE."
               },
               {
                 "id": "s7",
@@ -3032,8 +3035,8 @@
             ]
           },
           {
-            "id": "gloves",
-            "prompt": "You're about to use it on a normal job. Which glove material?",
+            "id": "ppe",
+            "prompt": "What eye and hand protection does this product call for?",
             "choices": [
               {
                 "id": "s1",
@@ -3074,7 +3077,7 @@
                 "id": "s8",
                 "text": "Section 8",
                 "isCorrect": true,
-                "feedback": "Section 8: nitrile or neoprene, plus goggles and a face shield."
+                "feedback": "Section 8: eye and/or face protection, goggles and protective gloves. It only says 'standard glove type', so if that isn't clear, ask before you start."
               },
               {
                 "id": "s9",
@@ -3119,8 +3122,8 @@
             ]
           },
           {
-            "id": "alum",
-            "prompt": "Can you soak parts in an aluminum tray with it?",
+            "id": "fire",
+            "prompt": "A coworker asks if it can catch fire.",
             "choices": [
               {
                 "id": "s1",
@@ -3145,7 +3148,8 @@
               {
                 "id": "s5",
                 "text": "Section 5",
-                "isCorrect": false
+                "isCorrect": true,
+                "feedback": "Section 5 says not flammable or combustible, and section 9 shows the flash point is not applicable."
               },
               {
                 "id": "s6",
@@ -3165,13 +3169,13 @@
               {
                 "id": "s9",
                 "text": "Section 9",
-                "isCorrect": false
+                "isCorrect": true,
+                "feedback": "Section 5 says not flammable or combustible, and section 9 shows the flash point is not applicable."
               },
               {
                 "id": "s10",
                 "text": "Section 10",
-                "isCorrect": true,
-                "feedback": "Section 10: aluminum is incompatible. It gives off hydrogen gas, which is flammable."
+                "isCorrect": false
               },
               {
                 "id": "s11",
@@ -3207,13 +3211,13 @@
           },
           {
             "id": "phone",
-            "prompt": "It's 2 a.m. and you need the maker's 24-hour emergency number.",
+            "prompt": "It's 2 a.m. and you need the maker's emergency health number.",
             "choices": [
               {
                 "id": "s1",
                 "text": "Section 1",
                 "isCorrect": true,
-                "feedback": "Section 1, identification: the 24-hour emergency phone."
+                "feedback": "Section 1 lists the emergency health information line: 1-866-897-8061."
               },
               {
                 "id": "s2",
@@ -3330,7 +3334,7 @@
                 "id": "s7",
                 "text": "Section 7",
                 "isCorrect": true,
-                "feedback": "No. Section 7 says store away from acids, and section 10 says why: a violent reaction."
+                "feedback": "No. Section 7 says do not store near acids, and section 10 lists acids as incompatible."
               },
               {
                 "id": "s8",
@@ -3346,7 +3350,7 @@
                 "id": "s10",
                 "text": "Section 10",
                 "isCorrect": true,
-                "feedback": "No. Section 7 says store away from acids, and section 10 says why: a violent reaction."
+                "feedback": "No. Section 7 says do not store near acids, and section 10 lists acids as incompatible."
               },
               {
                 "id": "s11",
@@ -3381,8 +3385,8 @@
             ]
           },
           {
-            "id": "cancer",
-            "prompt": "A coworker asks if this stuff causes cancer.",
+            "id": "chronic",
+            "prompt": "A coworker asks if using it every day will cause long-term health problems.",
             "choices": [
               {
                 "id": "s1",
@@ -3438,7 +3442,7 @@
                 "id": "s11",
                 "text": "Section 11",
                 "isCorrect": true,
-                "feedback": "Section 11, toxicological information: not listed as a carcinogen. It does cause severe burns."
+                "feedback": "Section 11: long-term injuries are not known or expected under normal use. The danger is burns to eyes and skin."
               },
               {
                 "id": "s12",
@@ -3535,7 +3539,7 @@
                 "id": "s13",
                 "text": "Section 13",
                 "isCorrect": true,
-                "feedback": "Section 13, disposal: never into storm drains. Follow your site's disposal rules."
+                "feedback": "Section 13: keep it out of waterways and send it to an approved waste facility. As sold it's a corrosive hazardous waste (D002)."
               },
               {
                 "id": "s14",
@@ -3563,11 +3567,11 @@
         "kind": "sort_buckets",
         "layout": "label",
         "passMark": 80,
-        "title": "You poured DG-40 Alkaline Degreaser into a spray bottle for second shift. Build its workplace label.",
+        "title": "You poured Ecolab Industrial Degreaser into a spray bottle for second shift. Build its workplace label.",
         "cards": [
           {
             "id": "name",
-            "label": "DG-40 Alkaline Degreaser"
+            "label": "Ecolab Industrial Degreaser"
           },
           {
             "id": "corr",
@@ -3733,7 +3737,7 @@
                 "id": "c",
                 "text": "Label it with the product name and its hazards.",
                 "isCorrect": true,
-                "outcome": "Second shift reads 'DG-40, causes severe skin and eye burns' and grabs goggles and gloves.",
+                "outcome": "Second shift reads 'Industrial Degreaser, causes severe skin and eye burns' and grabs goggles and gloves.",
                 "feedback": "Right. Someone else will use it, so it gets a workplace label."
               }
             ]
@@ -3777,14 +3781,14 @@
                 "id": "a",
                 "text": "Hose it down the drain to get it off the floor.",
                 "isCorrect": false,
-                "outcome": "Caustic goes straight into the sewer, a release your site may have to report.",
+                "outcome": "Corrosive degreaser goes straight into the sewer, a release your site may have to report.",
                 "feedback": "Never wash a spill into a drain."
               },
               {
                 "id": "b",
-                "text": "Stay back, call it in, and follow the site spill procedure. Clean up only if he's trained, allowed and wearing the SDS section 6 PPE.",
+                "text": "Stay back, call it in, and follow the site spill procedure. Clean up only if he's trained, allowed and wearing the PPE the SDS calls for.",
                 "isCorrect": true,
-                "outcome": "The lead brings the spill kit. Marco is trained, so he suits up per section 6 and they dike it before the drain.",
+                "outcome": "The lead brings the spill kit. Marco is trained, so he puts on the PPE the SDS calls for and they dike it before the drain.",
                 "feedback": "Right. Small, known, trained, equipped and allowed. Otherwise leave it and call it in."
               },
               {
@@ -3987,8 +3991,8 @@
         ],
         "answerKey": [],
         "feedback": {
-          "correct": "Section 6, accidental release, covers spill cleanup and its PPE.",
-          "incorrect": "Section 6, accidental release, covers spill cleanup and its PPE."
+          "correct": "Start at section 6, accidental release: it covers spill cleanup and lists its PPE or points you to section 8 for it.",
+          "incorrect": "Start at section 6, accidental release: it covers spill cleanup and lists its PPE or points you to section 8 for it."
         },
         "critical": true
       },
