@@ -1,0 +1,325 @@
+{
+  "about": "Label Check (HazCom Lesson 2, 3D hazard hunt): find what's wrong on real labels. Same conventions as storeroom.layout.json. Spot ids match games/labelcheck.game.json. Spot `close` is the close-up distance in meters (small bottles need the camera near to read the label).",
+  "scene": "HazcomLabelCheck",
+  "room": {
+    "size": [6, 3.0, 5],
+    "floor": "concrete_floor_worn_001",
+    "walls": "concrete_wall_004",
+    "floorTile": 2.0,
+    "wallTile": 2.5,
+    "hdri": "small_workshop"
+  },
+  "materials": {
+    "plain-white-plastic": {
+      "color": [0.93, 0.93, 0.9],
+      "smooth": 0.55,
+      "texture": false
+    },
+    "jug-blue": {
+      "color": [0.12, 0.3, 0.72],
+      "smooth": 0.5,
+      "texture": false
+    }
+  },
+  "props": [
+    {
+      "id": "desk",
+      "model": "metal_office_desk",
+      "pos": [0, 0, 2.0],
+      "rotY": 180
+    },
+    {
+      "id": "degreaser-jug",
+      "model": "multi_cleaner_5_litre",
+      "pos": [-0.8, 0.79, 1.75],
+      "rotY": 180,
+      "override": "jug-blue"
+    },
+    {
+      "id": "degreaser-bottle",
+      "model": "multi_cleaner_bottle",
+      "pos": [-0.6, 0.79, 1.75],
+      "rotY": 180,
+      "override": "plain-white-plastic"
+    },
+    {
+      "id": "ipa-gallon",
+      "model": "plastic_bottle_gallon",
+      "pos": [-0.42, 0.79, 1.75],
+      "rotY": 180
+    },
+    {
+      "id": "ipa-bottle",
+      "model": "multi_cleaner_bottle",
+      "pos": [-0.24, 0.79, 1.75],
+      "rotY": 180,
+      "override": "plain-white-plastic"
+    },
+    {
+      "id": "plain-bottle",
+      "model": "multi_cleaner_bottle",
+      "pos": [-0.08, 0.79, 1.75],
+      "rotY": 180,
+      "override": "plain-white-plastic"
+    },
+    {
+      "id": "naoh-ok",
+      "model": "multi_cleaner_5_litre",
+      "pos": [0.15, 0.79, 1.75],
+      "rotY": 180,
+      "override": "jug-blue"
+    },
+    {
+      "id": "naoh-torn",
+      "model": "multi_cleaner_5_litre",
+      "pos": [0.45, 0.79, 1.75],
+      "rotY": 180,
+      "override": "jug-blue"
+    },
+    {
+      "id": "spirits-can",
+      "model": "metal_jerrycan",
+      "pos": [1.25, 0.45, 1.8],
+      "rotY": 180
+    },
+    {
+      "id": "clipboard",
+      "model": "clipboard",
+      "pos": [0.78, 0.79, 1.95],
+      "rotY": 165
+    },
+    {
+      "id": "binder",
+      "model": "binder_notebook",
+      "pos": [0.72, 0.79, 2.25],
+      "rotY": 190
+    },
+    {
+      "id": "sheet-cart",
+      "model": "industrial_storage_cart",
+      "pos": [-2.1, 0, 0.6],
+      "rotY": 90
+    },
+    {
+      "id": "tube-1",
+      "model": "mounted_fluorescent_lights",
+      "pos": [-1.2, 2.95, 1.0],
+      "rotY": 0,
+      "hang": true,
+      "emissive": [0.95, 1.0, 0.98, 2.0]
+    },
+    {
+      "id": "tube-2",
+      "model": "mounted_fluorescent_lights",
+      "pos": [1.2, 2.95, 1.0],
+      "rotY": 0,
+      "hang": true,
+      "emissive": [0.95, 1.0, 0.98, 2.0]
+    }
+  ],
+  "boxes": [
+    {
+      "id": "sheet-0",
+      "pos": [-2.1, 0.86, 0.6],
+      "size": [0.7, 0.008, 1.0],
+      "color": [0.62, 0.64, 0.66],
+      "smooth": 0.7
+    },
+    {
+      "id": "sheet-1",
+      "pos": [-2.1, 0.872, 0.6],
+      "size": [0.7, 0.008, 1.0],
+      "color": [0.62, 0.64, 0.66],
+      "smooth": 0.7
+    },
+    {
+      "id": "sheet-2",
+      "pos": [-2.1, 0.884, 0.6],
+      "size": [0.7, 0.008, 1.0],
+      "color": [0.62, 0.64, 0.66],
+      "smooth": 0.7
+    },
+    {
+      "id": "sheet-3",
+      "pos": [-2.1, 0.896, 0.6],
+      "size": [0.7, 0.008, 1.0],
+      "color": [0.62, 0.64, 0.66],
+      "smooth": 0.7
+    },
+    {
+      "id": "sheet-4",
+      "pos": [-2.1, 0.908, 0.6],
+      "size": [0.7, 0.008, 1.0],
+      "color": [0.62, 0.64, 0.66],
+      "smooth": 0.7
+    },
+    {
+      "id": "can-stand",
+      "pos": [1.25, 0, 1.8],
+      "size": [0.45, 0.45, 0.4],
+      "color": [0.12, 0.2, 0.32],
+      "smooth": 0.35
+    }
+  ],
+  "decals": [
+    {
+      "id": "lbl-degreaser-jug",
+      "tex": "lc-degreaser-warning",
+      "pos": [-0.805, 0.93, 1.694],
+      "rotY": 180,
+      "size": [0.15, 0.169]
+    },
+    {
+      "id": "lbl-degreaser-bottle",
+      "tex": "lc-degreaser-ok",
+      "pos": [-0.6, 0.89, 1.702],
+      "rotY": 180,
+      "size": [0.066, 0.074]
+    },
+    {
+      "id": "lbl-ipa-gallon",
+      "tex": "lc-ipa-no-flame",
+      "pos": [-0.425, 0.91, 1.684],
+      "rotY": 180,
+      "size": [0.12, 0.135]
+    },
+    {
+      "id": "lbl-ipa-bottle",
+      "tex": "lc-ipa-ok",
+      "pos": [-0.24, 0.89, 1.702],
+      "rotY": 180,
+      "size": [0.066, 0.074]
+    },
+    {
+      "id": "note-2nd-shift",
+      "tex": "lc-sticky",
+      "pos": [-0.06, 0.793, 1.63],
+      "rotY": 0,
+      "size": [0.076, 0.076],
+      "floor": true
+    },
+    {
+      "id": "lbl-naoh-ok",
+      "tex": "lc-naoh-ok",
+      "pos": [0.145, 0.93, 1.694],
+      "rotY": 180,
+      "size": [0.15, 0.169]
+    },
+    {
+      "id": "lbl-naoh-torn",
+      "tex": "lc-naoh-torn",
+      "pos": [0.445, 0.93, 1.694],
+      "rotY": 180,
+      "size": [0.15, 0.169],
+      "cutout": true
+    },
+    {
+      "id": "ms-scrawl",
+      "tex": "lc-can-ms",
+      "pos": [1.255, 0.71, 1.71],
+      "rotY": 180,
+      "size": [0.2, 0.117],
+      "cutout": true
+    },
+    {
+      "id": "sds-chart",
+      "tex": "sign-sds-chart",
+      "pos": [0, 1.42, 2.49],
+      "rotY": 180,
+      "size": [0.9, 0.5625]
+    },
+    {
+      "id": "banner",
+      "tex": "banner-trainovations",
+      "pos": [0, 2.38, 2.475],
+      "rotY": 180,
+      "size": [1.9, 0.507]
+    }
+  ],
+  "lights": [
+    {
+      "pos": [-1.0, 2.85, 1.2],
+      "intensity": 3.0,
+      "range": 7,
+      "color": [1.0, 0.97, 0.92]
+    },
+    {
+      "pos": [1.0, 2.85, 1.2],
+      "intensity": 3.0,
+      "range": 7,
+      "color": [1.0, 0.97, 0.92]
+    },
+    {
+      "pos": [0, 2.85, -1.0],
+      "intensity": 2.0,
+      "range": 6,
+      "color": [1.0, 0.97, 0.92]
+    }
+  ],
+  "stands": [
+    {
+      "id": "left",
+      "label": "Left end",
+      "pos": [-0.35, 1.6, 0.5],
+      "yaw": -4,
+      "pitch": 18
+    },
+    {
+      "id": "right",
+      "label": "Right end",
+      "pos": [0.55, 1.6, 0.5],
+      "yaw": 8,
+      "pitch": 18
+    }
+  ],
+  "spots": [
+    {
+      "id": "degreaser-jug",
+      "props": ["degreaser-jug"],
+      "stand": "left",
+      "close": 0.45
+    },
+    {
+      "id": "degreaser-bottle",
+      "props": ["degreaser-bottle"],
+      "stand": "left",
+      "close": 0.25
+    },
+    {
+      "id": "ipa-gallon",
+      "props": ["ipa-gallon"],
+      "stand": "left",
+      "close": 0.4
+    },
+    {
+      "id": "ipa-bottle",
+      "props": ["ipa-bottle"],
+      "stand": "left",
+      "close": 0.25
+    },
+    {
+      "id": "plain-bottle",
+      "props": ["plain-bottle"],
+      "stand": "left",
+      "close": 0.32
+    },
+    {
+      "id": "naoh-ok",
+      "props": ["naoh-ok"],
+      "stand": "right",
+      "close": 0.45
+    },
+    {
+      "id": "naoh-torn",
+      "props": ["naoh-torn"],
+      "stand": "right",
+      "close": 0.45
+    },
+    {
+      "id": "spirits-can",
+      "props": ["spirits-can"],
+      "stand": "right",
+      "close": 0.6
+    }
+  ]
+}

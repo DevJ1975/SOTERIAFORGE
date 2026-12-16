@@ -29,6 +29,23 @@ written after the fact from the git history.
 
 ### Added
 
+- HazCom Label Check (3D) in Lesson 2: find what's wrong on 8 real container labels against
+  an SDS chart (wrong signal word, missing hazard, no label, marker scrawl, torn). (#141)
+- HazCom Eyewash Drill (3D) in Lesson 7: help Dee through a chemical eye splash in order, with a
+  sped-up 15-minute flush that asks to stop early, a handover variant and Coach Ray. (#141)
+- HazCom Spill Bay 1 (3D) in Lesson 7: six spill moments play out in a storeroom bay (a
+  fuming leak, someone walking into it, the drain, paper towels, acid "to neutralize it",
+  an unlabeled bottle). Hit STOP, make the call, bet hard hats; two calls are
+  life-safety. First 3D Shift Call screen. (#141)
+- HazCom: certificate good for 12 months (yearly refresher), finishing it completes Forge
+  Manufacturing Lesson 6, and California sites get the California add-on next. (#141)
+- HazCom: written performance objectives, one per lesson tag (course.json `objectives`), and
+  the opening "What this course gives you" slide now lists things a worker does, not "know".
+- HazCom: "Supervisor floor check" is now the course's last lesson (type signoff, six-item
+  on-the-job checklist); the supervisor's sign-off completes the course. (#141)
+- Marco's Shift: Coach Ray reads every beat (with a "Hear Coach Ray" replay), and the
+  label, eyewash and spill beats end with "Now do it yourself" pointing to the hands-on
+  lesson. Story beats can carry `audioUrl` and `practice`. (#141)
 - Picture quizzes and read-aloud, for learners who read little or not at all. Any quiz
   question can show a photo, answers can be photos (a big tile grid), and a matching
   question with photos becomes photo drag-and-drop (drag the word onto the picture, or
@@ -126,6 +143,15 @@ written after the fact from the git history.
 
 ### Changed
 
+- HazCom (Your Right to Know + California): safety reviewer fixes. Nitrogen lesson now says the
+  cylinder label does warn in words ("May displace oxygen..."); the training degreaser is a
+  fictional brand with 555 numbers (no real company or emergency line); California says
+  retaliation is illegal instead of promising "nobody can punish you"; one rule for spills near
+  a drain (call it in, cover it only if trained and safe) across the slide, quiz and floor check;
+  15-minute flush now comes from SDS section 4, not an assumed site rule; 911 first for a
+  swallowed chemical with serious symptoms; fixed a keyed answer that was also right (first aid
+  is on the label too), the CAUTION and tank questions, frost wording and the (f)(7) citation.
+  Six Coach Ray clips re-recorded. (#141)
 - iPhone app: the sign-in screen no longer offers "Set up a shared iPad" on phones
   (shared mode is for site iPads; MDM-managed phones still work). (#143)
 - iPad and iPhone app: Unity games and other cmi5 lessons fill the screen on iPad with

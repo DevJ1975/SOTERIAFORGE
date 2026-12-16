@@ -30,6 +30,23 @@ namespace SoteriaForge.Games
         [Tooltip("The paper job card clipped under a glove bin.")]
         public Material CardMaterial;
 
+        /// <summary>
+        /// Something the room does when a step happens (Eyewash Drill: push the paddle and
+        /// the water comes on). The builder fills these from the layout's "beats".
+        /// </summary>
+        [System.Serializable]
+        public sealed class Beat
+        {
+            public string Id = "";
+            public List<GameObject> Show = new List<GameObject>();
+            public List<GameObject> Hide = new List<GameObject>();
+            [Tooltip("Stand to move the camera to, or empty to stay put.")]
+            public string Stand = "";
+        }
+
+        [Tooltip("What the room does when a step or trap happens, by step id.")]
+        public List<Beat> Beats = new List<Beat>();
+
         [Tooltip("A looping room sound (Resources/ForgeAudio/Sfx name), or empty.")]
         public string RoomTone = "room-hum";
 
@@ -43,6 +60,19 @@ namespace SoteriaForge.Games
         public ForgeStandPoint Stand(string id) => Stands.Find(s => s.Id == id);
 
         public ForgeSpot3D Spot(string id) => Spots.Find(s => s.Id == id);
+
+        /// <summary>Play the room's beat for a step or trap id, if it has one.</summary>
+        public void PlayBeat(string id)
+        {
+            foreach (var beat in Beats)
+            {
+                if (beat.Id != id) continue;
+                foreach (var go in beat.Hide) if (go != null) go.SetActive(false);
+                foreach (var go in beat.Show) if (go != null) go.SetActive(true);
+                var stand = string.IsNullOrEmpty(beat.Stand) ? null : Stand(beat.Stand);
+                if (stand != null && Rig != null) Rig.Stand(stand);
+            }
+        }
 
         /// <summary>
         /// The spot under a screen point (y up), or null. Spots carry box colliders on

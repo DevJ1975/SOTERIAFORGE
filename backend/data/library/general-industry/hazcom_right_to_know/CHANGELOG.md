@@ -4,6 +4,16 @@ What changed in this course, newest first, written for trainers. The version is 
 `"version"` in course.json. It stays 0.x until the course's review is signed off.
 How to add an entry and pick major, minor or patch: docs/course-versioning.md.
 
+## [0.5.0] - 2026-12-16
+
+### Added
+
+- Lesson 2: "Label Check (3D)", find what is wrong on 8 real container labels. Lesson 7: "Eyewash Drill (3D)" (help Dee through a 15-minute flush, in order) and "Spill Bay 1 (3D)" (six spill calls; two life-safety calls fail the shift). Lesson 9: "Supervisor floor check", signed off on the floor by a supervisor. Coach Ray now reads every beat of Marco's Shift.
+
+### Changed
+
+- Certificate lasts 12 months (yearly refresher). Finishing the course also completes Forge Manufacturing Lesson 6, and California sites get the California add-on next. Written objectives added; the opening slide lists things a worker does. Safety review fixes: fictional "Northgate Industrial Degreaser" in the SDS Explorer and wording fixes.
+
 ## [0.4.0] - 2026-12-16
 
 <!-- PR 140 (HazCom 3D) -->
