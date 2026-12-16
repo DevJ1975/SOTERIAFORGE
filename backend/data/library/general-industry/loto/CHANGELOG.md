@@ -4,6 +4,18 @@ What changed in this lesson, newest first, written for trainers. The version is 
 `"version"` in course.json. It stays 0.x until the lesson's review is signed off.
 How to add an entry and pick major, minor or patch: docs/course-versioning.md.
 
+## [0.3.0] - 2026-12-16
+
+<!-- 2027 OSHA outlook light updates -->
+
+### Added
+
+- New slide "What's coming: OSHA's lockout update" at the end of "Six steps to zero energy", with a new Coach Ray clip (b8): OSHA plans to update the lockout rule and may look at computer-based safety controls, but nothing has changed yet; stop buttons, selector switches and interlocks are still not lockout. The slide shows the status as of December 2026.
+
+### Changed
+
+- Step 6, verify: the rule box now names the industry standard for electrical parts, NFPA 70E (2027 edition), Article 120. Narration unchanged.
+
 ## [0.2.1] - 2026-12-11
 
 <!-- PRs 103, 113, 114 -->
