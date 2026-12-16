@@ -29,6 +29,16 @@ written after the fact from the git history.
 
 ### Added
 
+- Picture quizzes and read-aloud, for learners who read little or not at all. Any quiz
+  question can show a photo, answers can be photos (a big tile grid), and a matching
+  question with photos becomes photo drag-and-drop (drag the word onto the picture, or
+  tap the word then the picture). Every question and every game has a Listen button that
+  plays a recorded Coach Ray clip when the content has one and the device's own voice
+  (English or Mexican Spanish) otherwise. Sort games get picture-only cards and pictured
+  boxes. Works in the learner web app and the iPhone/iPad app; the admin quiz editor
+  uploads pictures, descriptions and clips; the MCP quiz tools and content packs take them
+  too. Pictures must be uploaded files or https links and need a description
+  (`docs/picture-quizzes-and-read-aloud.md`). (#154)
 - Drag-and-drop games and quizzes feel premium: cards you can drag with a finger on phones (lift, tilt, edge scroll), glowing drop boxes, landing sparks, a card-by-card reveal with a climbing chime, a score ring with three.js confetti, and eight new sounds through a Web Audio mixer. Reduced motion turns the movement off (#153)
 - Learner lesson page: "Ask a qualified person" link opens a support ticket to the company's training team with the lesson named in the subject (OSHA expects online training to give access to a qualified person). (#144)
 - Course credits and follow-ups: a course can list other courses it covers (`alsoCompletes`; finishing it marks them finished with their own certificate, audit `learning.course.credited`, no lesson XP) and follow-up courses to enroll the learner in when they finish, optionally only for one US state (`followUps`, using the new site profile field "US state of this site"). HazCom uses them to cover Forge Manufacturing Lesson 6 and to switch on its California add-on. The seeder also reads `validForMonths` (certificate length). Migration learning 0017. (#144)

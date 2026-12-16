@@ -8,7 +8,8 @@ import { SelectModule } from 'primeng/select';
 import { CheckboxModule } from 'primeng/checkbox';
 import { type ApiQuiz, AuthoringApi, authoringErrorMessage } from '@assurance/lms-core';
 import { QUESTION_TYPES, type QuestionType } from '@assurance/shared';
-import type { QuizQuestion } from '@assurance/shared';
+import type { QuizImage, QuizQuestion } from '@assurance/shared';
+import { type MediaValue, QuizMediaFieldComponent } from './quiz-media-field.component';
 
 /** Question types that use option-based answers (radio/checkbox style). */
 const CHOICE_TYPES: readonly QuestionType[] = ['mcq', 'multi_select', 'true_false'];
@@ -24,6 +25,7 @@ const CHOICE_TYPES: readonly QuestionType[] = ['mcq', 'multi_select', 'true_fals
     InputNumberModule,
     SelectModule,
     CheckboxModule,
+    QuizMediaFieldComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -148,6 +150,22 @@ const CHOICE_TYPES: readonly QuestionType[] = ['mcq', 'multi_select', 'true_fals
             </div>
             <p class="quiz-editor__prompt">{{ q.prompt }}</p>
 
+            <!-- For learners who read little: a photo of what the question is about,
+                 and Coach Ray reading it (the device's voice reads it otherwise). -->
+            <div class="quiz-editor__media">
+              <assurance-quiz-media-field
+                label="Question picture"
+                [value]="q.image ?? null"
+                (changed)="setQuestionImage(q, $event)"
+              />
+              <assurance-quiz-media-field
+                kind="audio"
+                label="Read-aloud clip (optional)"
+                [value]="q.audio ? { src: q.audio } : null"
+                (changed)="setQuestionAudio(q, $event)"
+              />
+            </div>
+
             <!-- Choice-type options -->
             @if (isChoiceType(q.type)) {
               <div class="quiz-editor__options">
@@ -157,9 +175,16 @@ const CHOICE_TYPES: readonly QuestionType[] = ['mcq', 'multi_select', 'true_fals
                     <input
                       pInputText
                       type="text"
-                      [placeholder]="'Option ' + (oi + 1)"
+                      [placeholder]="
+                        'Option ' + (oi + 1) + (opt.image ? ' (optional with a picture)' : '')
+                      "
                       [(ngModel)]="opt.text"
                       [attr.aria-label]="'Option ' + (oi + 1) + ' text'"
+                    />
+                    <assurance-quiz-media-field
+                      [label]="'Picture ' + (oi + 1)"
+                      [value]="opt.image ?? null"
+                      (changed)="setOptionImage(q, oi, $event)"
                     />
                     <label class="quiz-editor__checkbox-label">
                       <p-checkbox
@@ -219,6 +244,24 @@ const CHOICE_TYPES: readonly QuestionType[] = ['mcq', 'multi_select', 'true_fals
                   (onClick)="addAnswerKey(q)"
                 />
               </div>
+              @if (q.type === 'matching' && matchItems(q).length) {
+                <!-- A picture on a left-hand item turns the question into photo
+                     drag-and-drop: learners drop the right-hand word onto the photo. -->
+                <div class="quiz-editor__answer-key">
+                  <strong>Pictures (optional)</strong>
+                  <p class="quiz-editor__hint">
+                    Add a photo to the left-hand items and learners drag the matching word onto each
+                    photo instead of reading a list.
+                  </p>
+                  @for (item of matchItems(q); track item) {
+                    <assurance-quiz-media-field
+                      [label]="item"
+                      [value]="q.matchingImages?.[item] ?? null"
+                      (changed)="setMatchImage(q, item, $event)"
+                    />
+                  }
+                </div>
+              }
             }
           </div>
         }
@@ -314,6 +357,12 @@ const CHOICE_TYPES: readonly QuestionType[] = ['mcq', 'multi_select', 'true_fals
       }
       .quiz-editor__prompt {
         font-size: 1rem;
+        margin-bottom: 0.75rem;
+      }
+      .quiz-editor__media {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
         margin-bottom: 0.75rem;
       }
       .quiz-editor__options,
@@ -440,6 +489,60 @@ export class QuizEditorComponent {
     this.quiz.set({ ...current, questions: updated });
   }
 
+  /** Replace one question in place (the editor keeps the quiz as one signal). */
+  private patchQuestion(id: string, patch: (q: QuizQuestion) => QuizQuestion): void {
+    const current = this.quiz();
+    if (!current) return;
+    this.quiz.set({
+      ...current,
+      questions: current.questions.map((q) => (q.id === id ? patch(q) : q)),
+    });
+  }
+
+  protected setQuestionImage(question: QuizQuestion, value: MediaValue | null): void {
+    this.patchQuestion(question.id, ({ image: _old, ...q }) =>
+      value ? { ...q, image: toImage(value) } : q,
+    );
+  }
+
+  protected setQuestionAudio(question: QuizQuestion, value: MediaValue | null): void {
+    this.patchQuestion(question.id, ({ audio: _old, ...q }) =>
+      value ? { ...q, audio: value.src } : q,
+    );
+  }
+
+  protected setOptionImage(question: QuizQuestion, index: number, value: MediaValue | null): void {
+    this.patchQuestion(question.id, (q) => ({
+      ...q,
+      options: q.options.map((o, i) => {
+        if (i !== index) return o;
+        const { image: _old, ...rest } = o;
+        return value ? { ...rest, image: toImage(value) } : rest;
+      }),
+    }));
+  }
+
+  /** Both sides of every "left:right" pair, left items first, each once. */
+  protected matchItems(question: QuizQuestion): string[] {
+    const pairs = question.answerKey
+      .map((p) => {
+        const at = p.indexOf(':');
+        return at > 0 ? [p.slice(0, at), p.slice(at + 1)] : null;
+      })
+      .filter((p): p is string[] => !!p && !!p[0] && !!p[1]);
+    return [...new Set([...pairs.map((p) => p[0]), ...pairs.map((p) => p[1])])];
+  }
+
+  protected setMatchImage(question: QuizQuestion, item: string, value: MediaValue | null): void {
+    this.patchQuestion(question.id, (q) => {
+      const images: Record<string, QuizImage> = { ...(q.matchingImages ?? {}) };
+      if (value) images[item] = toImage(value);
+      else delete images[item];
+      const { matchingImages: _old, ...rest } = q;
+      return Object.keys(images).length ? { ...rest, matchingImages: images } : rest;
+    });
+  }
+
   protected removeQuestion(questionId: string): void {
     const current = this.quiz();
     if (!current) return;
@@ -525,6 +628,18 @@ export class QuizEditorComponent {
   protected async saveQuiz(): Promise<void> {
     const current = this.quiz();
     if (!current) return;
+    const undescribed = current.questions.findIndex((q) =>
+      [q.image, ...q.options.map((o) => o.image), ...Object.values(q.matchingImages ?? {})].some(
+        (img) => img && !img.alt.trim(),
+      ),
+    );
+    if (undescribed >= 0) {
+      // The server refuses it too; saying which question saves a hunt.
+      this.saveError.set(
+        `Q${undescribed + 1}: every picture needs a description. Learners who can't see it hear it read out.`,
+      );
+      return;
+    }
     this.saving.set(true);
     this.saveError.set(null);
     this.saveSuccess.set(false);
@@ -544,4 +659,8 @@ export class QuizEditorComponent {
       this.saving.set(false);
     }
   }
+}
+
+function toImage(value: MediaValue): QuizImage {
+  return { src: value.src, alt: value.alt ?? '' };
 }

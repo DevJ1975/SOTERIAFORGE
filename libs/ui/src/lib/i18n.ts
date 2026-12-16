@@ -1,11 +1,18 @@
 import {
+  DOCUMENT,
   type EnvironmentProviders,
   Injectable,
   inject,
   makeEnvironmentProviders,
+  provideEnvironmentInitializer,
 } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { type Translation, type TranslocoLoader, provideTransloco } from '@jsverse/transloco';
+import {
+  type Translation,
+  type TranslocoLoader,
+  TranslocoService,
+  provideTransloco,
+} from '@jsverse/transloco';
 import type { Observable } from 'rxjs';
 
 /** Languages ASSURANCE ships translations for. Add a locale + an asset file to grow. */
@@ -37,6 +44,15 @@ export function provideForgeTransloco(): EnvironmentProviders {
         missingHandler: { useFallbackTranslation: true },
       },
       loader: AssuranceTranslocoLoader,
+    }),
+    // Keep <html lang> on the language the learner chose. Screen readers pick their
+    // voice from it, and so does the read-aloud button on quizzes and games
+    // (ReadAloudService in @assurance/sfx) when content has no recorded clip.
+    provideEnvironmentInitializer(() => {
+      const doc = inject(DOCUMENT);
+      inject(TranslocoService).langChanges$.subscribe((lang) => {
+        if (lang) doc.documentElement.lang = lang;
+      });
     }),
   ]);
 }
