@@ -40,6 +40,24 @@ Each field holds up to 200 characters. Extra spaces and line breaks are tidied u
 | Where the written HazCom program is kept | HazCom: Your Right to Know                   | Blue binder in the EHS office                         |
 | Spill kit locations                      | L12 HazMat and dust                          | Yellow cabinets by docks 2 and 6                      |
 | Confined space rescue call               | L13 Confined spaces                          | Radio channel 1, then ext. 5911                       |
+| State the site is in (two letters)       | Which state-only courses are listed (below)  | CA                                                    |
+| Where to get a copy of the WVPP          | Workplace Violence Prevention: California    | Front office binder, or the Safety intranet page      |
+| Who knows the workplace violence plan    | Workplace Violence Prevention: California    | Maria Lopez, EHS manager, ext. 214                    |
+| How to report violence or threats        | Workplace Violence Prevention: California    | Tell your lead or call security at ext. 5000          |
+| How the site raises the alarm            | Workplace Violence Prevention: California    | Red button under the counter, or page "Code Silver"   |
+| How to ask for the incident log/records  | Workplace Violence Prevention: California    | Email HR, or hand a written request to the front desk |
+
+## Courses for one state (California)
+
+Some courses teach one state's law: **Hazard Communication: California** and
+**Workplace Violence Prevention: California**. If you set **State the site is in**
+to `CA`, your learners see them. If you set another state, such as `NV`, learners
+don't see them in their course list or folders. If you leave it blank, everyone sees
+them, marked "California sites".
+
+Admins and instructors always see every course. If your company has a few people who
+work in California but your site profile says another state, assign the course to them
+(Training matrix or Assign): anyone enrolled keeps seeing it.
 
 ## Check it worked
 
@@ -55,7 +73,9 @@ offline use may keep the old wording until they are opened online again.
 Write a placeholder as `{{site.<field>}}` in any slide text, for example
 `At your site: meet at {{site.assembly_point}}.` The field names are:
 `report_method`, `safety_contact`, `emergency_number`, `assembly_point`,
-`sds_location`, `hazcom_program_location`, `spill_kit`, `rescue_number`. An unknown name shows as blank, and a
+`sds_location`, `hazcom_program_location`, `spill_kit`, `rescue_number`, `wvpp_location`,
+`wvpp_contact`, `wvpp_report`, `wvpp_alert`, `wvpp_records` (`site_state` only drives the
+listing). An unknown name shows as blank, and a
 test (`backend/tests/test_site_profile.py`) fails if a Forge Manufacturing lesson
 uses one.
 

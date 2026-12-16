@@ -5,6 +5,7 @@ import json
 import shutil
 from io import StringIO
 from pathlib import Path
+from uuid import UUID
 
 import pytest
 from django.conf import settings as django_settings
@@ -17,6 +18,7 @@ from apps.learning.models import (
     Course,
     CourseFolder,
     CourseFolderEntry,
+    Enrollment,
     Lesson,
     Module,
     PublishStatus,
@@ -59,9 +61,14 @@ def catalog(lakewood):
         "Forklift Operator: Demo",
         "Hazard Communication: California",
         "Hazard Communication: Your Right to Know",
+        "Workplace Violence Prevention: California",
         "AI Cyber Defender",  # in no folder: stays a plain card
     ]
     made = {t: course(lakewood, t) for t in titles}
+    # The two California-only courses carry the region tag the loaders give them.
+    for title in ("Hazard Communication: California", "Workplace Violence Prevention: California"):
+        made[title].tags = ["california", "region:CA"]
+        made[title].save(update_fields=["tags"])
     made["draft"] = course(lakewood, "Forklift Operator: Yard and Rail", PublishStatus.DRAFT)
     made["old"] = course(lakewood, MFG.format(n=3), PublishStatus.ARCHIVED)
     return made
@@ -94,7 +101,12 @@ def test_natural_order_puts_lesson_2_before_lesson_10():
 def test_the_seed_files_each_course_in_teaching_order(lakewood, catalog, media):
     counts = file_courses(lakewood, root=media)
 
-    assert counts == {"forklift": 3, "forge-manufacturing": 5, "hazcom": 2}
+    assert counts == {
+        "forklift": 3,
+        "forge-manufacturing": 5,
+        "hazcom": 2,
+        "workplace-violence": 1,
+    }
     assert titles("forge-manufacturing") == [
         MFG.format(n=1),
         MFG.format(n=2),
@@ -139,7 +151,7 @@ def test_running_it_again_changes_nothing_and_keeps_hand_placed_courses(lakewood
 
     assert titles("hazcom") == ["Hazard Communication: Your Right to Know"]
     assert titles("ca-sites") == ["Hazard Communication: California"]
-    assert CourseFolder.objects.filter(tenant=lakewood).count() == 4
+    assert CourseFolder.objects.filter(tenant=lakewood).count() == 5
     assert Asset.objects.count() == assets  # the same trailer files are reused
 
 
@@ -176,7 +188,12 @@ def test_learners_get_folders_with_only_the_courses_they_can_open(lakewood, cata
 
     body = client_for(sign_in("learner")).get("/api/course-folders").json()
 
-    assert [f["slug"] for f in body] == ["forklift", "forge-manufacturing", "hazcom"]
+    assert [f["slug"] for f in body] == [
+        "forklift",
+        "forge-manufacturing",
+        "hazcom",
+        "workplace-violence",
+    ]
     forklift = body[0]
     assert forklift["title"] == "Forklift Operator"
     assert forklift["trailerKind"] == "video"
@@ -206,6 +223,66 @@ def test_authors_also_see_drafts_and_empty_folders_are_hidden(lakewood, catalog,
     assert "hazcom" in [f["slug"] for f in teacher]
     forklift = next(f for f in teacher if f["slug"] == "forklift")
     assert len(forklift["courses"]) == 3
+
+
+# --- California-only courses (site profile state) ------------------------------
+
+CA_ONLY = {"Hazard Communication: California", "Workplace Violence Prevention: California"}
+
+
+def folder_titles(body) -> set[str]:
+    names = dict(Course.objects.values_list("pk", "title"))
+    return {names[UUID(c["courseId"])] for f in body for c in f["courses"]}
+
+
+def set_state(tenant, state):
+    tenant.site_profile = {"site_state": state} if state else {}
+    tenant.save(update_fields=["site_profile"])
+
+
+@pytest.mark.parametrize("state", ["CA", ""])
+def test_california_courses_show_in_california_or_when_no_state_is_set(
+    lakewood, catalog, media, state
+):
+    set_state(lakewood, state)
+    make_member(lakewood, "learner")
+    file_courses(lakewood, root=media)
+    learner = client_for(sign_in("learner"))
+
+    assert folder_titles(learner.get("/api/course-folders").json()) >= CA_ONLY
+    assert {c["title"] for c in learner.get("/api/courses").json()} >= CA_ONLY
+
+
+def test_another_states_learners_dont_see_california_courses(lakewood, catalog, media):
+    set_state(lakewood, "NV")
+    make_member(lakewood, "learner")
+    make_member(lakewood, "teacher", Role.INSTRUCTOR)
+    file_courses(lakewood, root=media)
+    learner = client_for(sign_in("learner"))
+
+    body = learner.get("/api/course-folders").json()
+    assert not CA_ONLY & folder_titles(body)
+    # The folder that only held the California course drops out instead of showing empty.
+    assert "workplace-violence" not in [f["slug"] for f in body]
+    assert not CA_ONLY & {c["title"] for c in learner.get("/api/courses").json()}
+    # Authors still see them, so an admin can assign them to the few who need them.
+    teacher = client_for(sign_in("teacher")).get("/api/courses").json()
+    assert {c["title"] for c in teacher} >= CA_ONLY
+
+
+def test_an_assigned_learner_keeps_a_california_course_elsewhere(lakewood, catalog, media):
+    set_state(lakewood, "NV")
+    member = make_member(lakewood, "learner")
+    file_courses(lakewood, root=media)
+    wvp = catalog["Workplace Violence Prevention: California"]
+    Enrollment.objects.create(tenant=lakewood, course=wvp, member=member)
+
+    learner = client_for(sign_in("learner"))
+    assert wvp.title in folder_titles(learner.get("/api/course-folders").json())
+    assert wvp.title in {c["title"] for c in learner.get("/api/courses").json()}
+    assert "Hazard Communication: California" not in {
+        c["title"] for c in learner.get("/api/courses").json()
+    }
 
 
 def test_another_tenants_folders_never_show(lakewood, acme, catalog, media):

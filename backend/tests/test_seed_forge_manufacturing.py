@@ -148,6 +148,7 @@ LESSON_DIRS = [LIBRARY / MANIFEST["library"] / topic for topic in MANIFEST["less
 STANDALONE_DIRS = [
     LIBRARY / "general-industry" / "hazcom_right_to_know",
     LIBRARY / "general-industry" / "hazcom_california",
+    LIBRARY / "general-industry" / "wvp_california",
 ]
 
 
@@ -190,8 +191,11 @@ def test_every_lesson_folder_loads(lakewood, folder, tmp_path, settings):
     settings.STANDARDS_LOCAL_ROOT = str(tmp_path / "bucket")
     out = seed(lakewood, folder, "--player-url", PLAYER)
     assert "Missing" not in out and "Left out" not in out
-    title = json.loads((folder / "course.json").read_text(encoding="utf-8"))["title"]
-    assert Lesson.objects.filter(tenant=lakewood, module__course__title=title).exists()
+    data = json.loads((folder / "course.json").read_text(encoding="utf-8"))
+    assert Lesson.objects.filter(tenant=lakewood, module__course__title=data["title"]).exists()
+    if "validForMonths" in data:  # yearly courses (California workplace violence)
+        course = Course.objects.get(tenant=lakewood, title=data["title"])
+        assert course.valid_for_months == data["validForMonths"]
 
 
 EXAM = COURSE / MANIFEST["finalExam"]

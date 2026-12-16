@@ -1,4 +1,5 @@
-"""Build the three course-folder preview videos (Forklift, Forge Manufacturing, HazCom).
+"""Build the course-folder preview videos (Forklift, Forge Manufacturing, HazCom,
+Workplace Violence Prevention).
 
     python3 scripts/folders/build_trailers.py [--hazcom-clips <folder>] [--only forklift]
 
@@ -85,9 +86,39 @@ SHOTS = {
         ),
         ("{clips}/v3.mp4", 3.0, 4.4, "Chemical in your eyes: flush 15 minutes"),
     ],
+    # Workplace violence: calm stills only, no confrontation on screen. It follows the
+    # course's own order (the plan, warning signs, keeping space, reporting) and ends on
+    # the team, because the message is that people look out for each other.
+    "workplace-violence": [
+        (GI / "wvp_california" / "media" / "plan_binder.jpg", None, 2.6, "Know your site's plan"),
+        (
+            GI / "wvp_california" / "media" / "parking_lot.jpg",
+            None,
+            2.6,
+            "Spot risky setups and report them",
+        ),
+        (
+            GI / "wvp_california" / "media" / "calm_talk.jpg",
+            None,
+            2.8,
+            "Keep your space. Stay calm. Get help.",
+        ),
+        (
+            GI / "wvp_california" / "media" / "supervisor_talk.jpg",
+            None,
+            2.6,
+            "Report it without fear",
+        ),
+        (
+            GI / "wvp_california" / "media" / "cover.jpg",
+            None,
+            2.8,
+            "Every year, for California sites",
+        ),
+    ],
 }
 # The poster is a frame of this shot, so the still matches what the video opens with.
-POSTER_SHOT = {"forklift": 0, "forge-manufacturing": 3, "hazcom": 4}
+POSTER_SHOT = {"forklift": 0, "forge-manufacturing": 3, "hazcom": 4, "workplace-violence": 4}
 
 
 def run(*args: str) -> None:

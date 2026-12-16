@@ -29,6 +29,17 @@ written after the fact from the git history.
 
 ### Added
 
+- Workplace Violence Prevention: California, a yearly Coach Ray course that
+  covers the training topics in California Labor Code 6401.9(e) (SB 553), with
+  its own "Workplace Violence Prevention" folder and trailer. Five new Site
+  profile fields fill in the site's own plan, contact, reporting, alarm and
+  records steps. Draft for trainer review; how to run it:
+  `docs/workplace-violence-california.md`. (#PR)
+- Site profile "State the site is in": courses tagged `region:CA` (this course
+  and Hazard Communication: California) are hidden from learners at sites in
+  another state; blank keeps today's behaviour, and enrolled learners and
+  authors always see them. Courses can now set `validForMonths` in course.json
+  so yearly courses expire and send reminders. (#PR)
 - Announcements with push: company admins message their people (admin app,
   Announcements) and Soteria Forge messages every company or chosen ones
   (console). The iPhone/iPad app gets a Messages tab with an unread badge, a

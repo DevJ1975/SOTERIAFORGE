@@ -38,6 +38,14 @@ def test_clean_keeps_known_slots_and_drops_blanks():
         site_profile.clean({"spill_kit": "x" * 201})
 
 
+def test_site_state_is_two_letters_and_stored_upper_case():
+    assert site_profile.clean({"site_state": " ca "}) == {"site_state": "CA"}
+    assert site_profile.state({"site_state": "ca"}) == "CA"
+    assert site_profile.state({}) == ""
+    with pytest.raises(ValueError, match="two-letter"):
+        site_profile.clean({"site_state": "California"})
+
+
 def test_every_token_in_forge_manufacturing_names_a_slot():
     used = set()
     for path in DATA.glob("**/course.json"):

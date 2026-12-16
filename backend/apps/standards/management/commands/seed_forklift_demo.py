@@ -457,6 +457,12 @@ class Command(BaseCommand):
             course.summary = course_data.get("summary", "")
             course.cover_ref = card
             course.tags = course_data["tags"]
+            # A course that must be retaken on a schedule (California's workplace violence
+            # training is yearly) says so in course.json; certificates then expire and the
+            # usual expiry reminders bring people back. Only set when the file says so, so
+            # a reload never wipes a validity an admin set by hand.
+            if "validForMonths" in course_data:
+                course.valid_for_months = course_data["validForMonths"]
             if publish:
                 course.status = PublishStatus.PUBLISHED
             course.save()

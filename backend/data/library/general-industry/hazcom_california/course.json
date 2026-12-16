@@ -1,13 +1,13 @@
 {
   "format": 1,
   "pack": "hazcom",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "category": "general-industry",
   "assetPrefix": "hazcom-ca-",
   "title": "Hazard Communication: California",
   "description": "California add-on to Hazard Communication: Your Right to Know, taught by Coach Ray: Cal/OSHA's rule (8 CCR 5194), Prop 65 chemicals at work, asking for a missing SDS in writing, your rights and the IIPP, and where California stands on the 2024 federal update. Take it after Your Right to Know. Your company remains responsible for its own program and compliance.",
   "summary": "In California, HazCom is also your Prop 65 warning at work, a missing SDS gets asked for in writing, and reporting a hazard is protected.",
-  "tags": ["hazcom", "california", "cal-osha", "8-ccr-5194", "HAZCOM"],
+  "tags": ["hazcom", "california", "region:CA", "cal-osha", "8-ccr-5194", "HAZCOM"],
   "cover": "cover",
   "voice": {
     "provider": "elevenlabs",
