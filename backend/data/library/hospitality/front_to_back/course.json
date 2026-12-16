@@ -1,7 +1,7 @@
 {
   "format": 1,
   "pack": "hospitality",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "category": "hospitality",
   "assetPrefix": "hosp-core-",
   "title": "Hospitality Safety: Front to Back of House",
@@ -280,6 +280,246 @@
     },
     "pool_room": {
       "file": "pool_room.jpg"
+    },
+    "hosp-core-ray-g-floor": {
+      "file": "hosp-core-ray-g-floor.mp3"
+    },
+    "hosp-core-ray-g-nevermix": {
+      "file": "hosp-core-ray-g-nevermix.mp3"
+    },
+    "hosp-core-ray-g-labelppe": {
+      "file": "hosp-core-ray-g-labelppe.mp3"
+    },
+    "hosp-core-ray-g-handsoff": {
+      "file": "hosp-core-ray-g-handsoff.mp3"
+    },
+    "hosp-core-ray-g-alarm": {
+      "file": "hosp-core-ray-g-alarm.mp3"
+    },
+    "hosp-core-ray-b-alarm-drill": {
+      "file": "hosp-core-ray-b-alarm-drill.mp3"
+    },
+    "hosp-core-ray-c-alarm-drill-a": {
+      "file": "hosp-core-ray-c-alarm-drill-a.mp3"
+    },
+    "hosp-core-ray-c-alarm-drill-b": {
+      "file": "hosp-core-ray-c-alarm-drill-b.mp3"
+    },
+    "hosp-core-ray-c-alarm-drill-c": {
+      "file": "hosp-core-ray-c-alarm-drill-c.mp3"
+    },
+    "hosp-core-ray-b-alarm-elevator": {
+      "file": "hosp-core-ray-b-alarm-elevator.mp3"
+    },
+    "hosp-core-ray-c-alarm-elevator-a": {
+      "file": "hosp-core-ray-c-alarm-elevator-a.mp3"
+    },
+    "hosp-core-ray-c-alarm-elevator-b": {
+      "file": "hosp-core-ray-c-alarm-elevator-b.mp3"
+    },
+    "hosp-core-ray-b-alarm-back": {
+      "file": "hosp-core-ray-b-alarm-back.mp3"
+    },
+    "hosp-core-ray-c-alarm-back-a": {
+      "file": "hosp-core-ray-c-alarm-back-a.mp3"
+    },
+    "hosp-core-ray-c-alarm-back-b": {
+      "file": "hosp-core-ray-c-alarm-back-b.mp3"
+    },
+    "hosp-core-ray-g-close": {
+      "file": "hosp-core-ray-g-close.mp3"
+    },
+    "hosp-core-ray-b-close-knock": {
+      "file": "hosp-core-ray-b-close-knock.mp3"
+    },
+    "hosp-core-ray-c-close-knock-a": {
+      "file": "hosp-core-ray-c-close-knock-a.mp3"
+    },
+    "hosp-core-ray-c-close-knock-b": {
+      "file": "hosp-core-ray-c-close-knock-b.mp3"
+    },
+    "hosp-core-ray-b-close-close": {
+      "file": "hosp-core-ray-b-close-close.mp3"
+    },
+    "hosp-core-ray-c-close-close-a": {
+      "file": "hosp-core-ray-c-close-close-a.mp3"
+    },
+    "hosp-core-ray-c-close-close-b": {
+      "file": "hosp-core-ray-c-close-close-b.mp3"
+    },
+    "hosp-core-ray-c-close-close-c": {
+      "file": "hosp-core-ray-c-close-close-c.mp3"
+    },
+    "hosp-core-ray-b-close-after": {
+      "file": "hosp-core-ray-b-close-after.mp3"
+    },
+    "hosp-core-ray-c-close-after-a": {
+      "file": "hosp-core-ray-c-close-after-a.mp3"
+    },
+    "hosp-core-ray-c-close-after-b": {
+      "file": "hosp-core-ray-c-close-after-b.mp3"
+    },
+    "hosp-core-ray-g-lift": {
+      "file": "hosp-core-ray-g-lift.mp3"
+    },
+    "hosp-core-ray-g-calls_report": {
+      "file": "hosp-core-ray-g-calls_report.mp3"
+    },
+    "hosp-core-ray-b-calls_report-twist": {
+      "file": "hosp-core-ray-b-calls_report-twist.mp3"
+    },
+    "hosp-core-ray-c-calls_report-twist-a": {
+      "file": "hosp-core-ray-c-calls_report-twist-a.mp3"
+    },
+    "hosp-core-ray-c-calls_report-twist-b": {
+      "file": "hosp-core-ray-c-calls_report-twist-b.mp3"
+    },
+    "hosp-core-ray-b-calls_report-almost": {
+      "file": "hosp-core-ray-b-calls_report-almost.mp3"
+    },
+    "hosp-core-ray-c-calls_report-almost-a": {
+      "file": "hosp-core-ray-c-calls_report-almost-a.mp3"
+    },
+    "hosp-core-ray-c-calls_report-almost-b": {
+      "file": "hosp-core-ray-c-calls_report-almost-b.mp3"
+    },
+    "hosp-core-ray-g-calls_slip": {
+      "file": "hosp-core-ray-g-calls_slip.mp3"
+    },
+    "hosp-core-ray-b-calls_slip-bar": {
+      "file": "hosp-core-ray-b-calls_slip-bar.mp3"
+    },
+    "hosp-core-ray-c-calls_slip-bar-a": {
+      "file": "hosp-core-ray-c-calls_slip-bar-a.mp3"
+    },
+    "hosp-core-ray-c-calls_slip-bar-b": {
+      "file": "hosp-core-ray-c-calls_slip-bar-b.mp3"
+    },
+    "hosp-core-ray-b-calls_slip-ladder": {
+      "file": "hosp-core-ray-b-calls_slip-ladder.mp3"
+    },
+    "hosp-core-ray-c-calls_slip-ladder-a": {
+      "file": "hosp-core-ray-c-calls_slip-ladder-a.mp3"
+    },
+    "hosp-core-ray-c-calls_slip-ladder-b": {
+      "file": "hosp-core-ray-c-calls_slip-ladder-b.mp3"
+    },
+    "hosp-core-ray-b-calls_slip-cord": {
+      "file": "hosp-core-ray-b-calls_slip-cord.mp3"
+    },
+    "hosp-core-ray-c-calls_slip-cord-a": {
+      "file": "hosp-core-ray-c-calls_slip-cord-a.mp3"
+    },
+    "hosp-core-ray-c-calls_slip-cord-b": {
+      "file": "hosp-core-ray-c-calls_slip-cord-b.mp3"
+    },
+    "hosp-core-ray-g-calls_chem": {
+      "file": "hosp-core-ray-g-calls_chem.mp3"
+    },
+    "hosp-core-ray-b-calls_chem-mix": {
+      "file": "hosp-core-ray-b-calls_chem-mix.mp3"
+    },
+    "hosp-core-ray-c-calls_chem-mix-a": {
+      "file": "hosp-core-ray-c-calls_chem-mix-a.mp3"
+    },
+    "hosp-core-ray-c-calls_chem-mix-b": {
+      "file": "hosp-core-ray-c-calls_chem-mix-b.mp3"
+    },
+    "hosp-core-ray-b-calls_chem-unlabeled": {
+      "file": "hosp-core-ray-b-calls_chem-unlabeled.mp3"
+    },
+    "hosp-core-ray-c-calls_chem-unlabeled-a": {
+      "file": "hosp-core-ray-c-calls_chem-unlabeled-a.mp3"
+    },
+    "hosp-core-ray-c-calls_chem-unlabeled-b": {
+      "file": "hosp-core-ray-c-calls_chem-unlabeled-b.mp3"
+    },
+    "hosp-core-ray-b-calls_chem-splash": {
+      "file": "hosp-core-ray-b-calls_chem-splash.mp3"
+    },
+    "hosp-core-ray-c-calls_chem-splash-a": {
+      "file": "hosp-core-ray-c-calls_chem-splash-a.mp3"
+    },
+    "hosp-core-ray-c-calls_chem-splash-b": {
+      "file": "hosp-core-ray-c-calls_chem-splash-b.mp3"
+    },
+    "hosp-core-ray-b-calls_chem-new": {
+      "file": "hosp-core-ray-b-calls_chem-new.mp3"
+    },
+    "hosp-core-ray-c-calls_chem-new-a": {
+      "file": "hosp-core-ray-c-calls_chem-new-a.mp3"
+    },
+    "hosp-core-ray-c-calls_chem-new-b": {
+      "file": "hosp-core-ray-c-calls_chem-new-b.mp3"
+    },
+    "hosp-core-ray-g-calls_blood": {
+      "file": "hosp-core-ray-g-calls_blood.mp3"
+    },
+    "hosp-core-ray-b-calls_blood-nightstand": {
+      "file": "hosp-core-ray-b-calls_blood-nightstand.mp3"
+    },
+    "hosp-core-ray-c-calls_blood-nightstand-a": {
+      "file": "hosp-core-ray-c-calls_blood-nightstand-a.mp3"
+    },
+    "hosp-core-ray-c-calls_blood-nightstand-b": {
+      "file": "hosp-core-ray-c-calls_blood-nightstand-b.mp3"
+    },
+    "hosp-core-ray-b-calls_blood-bloodlinen": {
+      "file": "hosp-core-ray-b-calls_blood-bloodlinen.mp3"
+    },
+    "hosp-core-ray-c-calls_blood-bloodlinen-a": {
+      "file": "hosp-core-ray-c-calls_blood-bloodlinen-a.mp3"
+    },
+    "hosp-core-ray-c-calls_blood-bloodlinen-b": {
+      "file": "hosp-core-ray-c-calls_blood-bloodlinen-b.mp3"
+    },
+    "hosp-core-ray-g-calls_heat": {
+      "file": "hosp-core-ray-g-calls_heat.mp3"
+    },
+    "hosp-core-ray-b-calls_heat-valet": {
+      "file": "hosp-core-ray-b-calls_heat-valet.mp3"
+    },
+    "hosp-core-ray-c-calls_heat-valet-a": {
+      "file": "hosp-core-ray-c-calls_heat-valet-a.mp3"
+    },
+    "hosp-core-ray-c-calls_heat-valet-b": {
+      "file": "hosp-core-ray-c-calls_heat-valet-b.mp3"
+    },
+    "hosp-core-ray-c-calls_heat-valet-c": {
+      "file": "hosp-core-ray-c-calls_heat-valet-c.mp3"
+    },
+    "hosp-core-ray-g-calls_threat": {
+      "file": "hosp-core-ray-g-calls_threat.mp3"
+    },
+    "hosp-core-ray-b-calls_threat-locker": {
+      "file": "hosp-core-ray-b-calls_threat-locker.mp3"
+    },
+    "hosp-core-ray-c-calls_threat-locker-a": {
+      "file": "hosp-core-ray-c-calls_threat-locker-a.mp3"
+    },
+    "hosp-core-ray-c-calls_threat-locker-b": {
+      "file": "hosp-core-ray-c-calls_threat-locker-b.mp3"
+    },
+    "hosp-core-ray-g-calls_lift": {
+      "file": "hosp-core-ray-g-calls_lift.mp3"
+    },
+    "hosp-core-ray-b-calls_lift-wedge": {
+      "file": "hosp-core-ray-b-calls_lift-wedge.mp3"
+    },
+    "hosp-core-ray-c-calls_lift-wedge-a": {
+      "file": "hosp-core-ray-c-calls_lift-wedge-a.mp3"
+    },
+    "hosp-core-ray-c-calls_lift-wedge-b": {
+      "file": "hosp-core-ray-c-calls_lift-wedge-b.mp3"
+    },
+    "hosp-core-ray-b-calls_lift-round": {
+      "file": "hosp-core-ray-b-calls_lift-round.mp3"
+    },
+    "hosp-core-ray-c-calls_lift-round-a": {
+      "file": "hosp-core-ray-c-calls_lift-round-a.mp3"
+    },
+    "hosp-core-ray-c-calls_lift-round-b": {
+      "file": "hosp-core-ray-c-calls_lift-round-b.mp3"
     }
   },
   "videos": {},
@@ -1401,7 +1641,8 @@
             "defect": false,
             "finding": "The sign is doing its job. It's the fix, not the problem."
           }
-        ]
+        ],
+        "audioUrl": "picture:hosp-core-ray-g-floor"
       }
     },
     "nevermix": {
@@ -1459,7 +1700,8 @@
             "label": "Never with bleach",
             "correctCardIds": ["ammonia", "acid", "vinegar", "lime"]
           }
-        ]
+        ],
+        "audioUrl": "picture:hosp-core-ray-g-nevermix"
       }
     },
     "labelppe": {
@@ -1529,7 +1771,8 @@
               "imageAlt": "CO2 cylinders chained upright to a wall."
             }
           }
-        ]
+        ],
+        "audioUrl": "picture:hosp-core-ray-g-labelppe"
       }
     },
     "handsoff": {
@@ -1581,7 +1824,8 @@
             "label": "Stop and call",
             "correctCardIds": ["needle", "bloodtowel"]
           }
-        ]
+        ],
+        "audioUrl": "picture:hosp-core-ray-g-handsoff"
       }
     },
     "alarm": {
@@ -1603,23 +1847,27 @@
                 "text": "Treat it as real and tell guests to leave with you.",
                 "isCorrect": true,
                 "outcome": "Guests stand up and follow you. The room starts to empty.",
-                "feedback": "Right. Guests follow staff. Treat every alarm as real."
+                "feedback": "Right. Guests follow staff. Treat every alarm as real.",
+                "audioUrl": "picture:hosp-core-ray-c-alarm-drill-a"
               },
               {
                 "id": "b",
                 "text": "Finish clearing the table first.",
                 "isCorrect": false,
                 "outcome": "Guests see you keep working and sit back down.",
-                "feedback": "If you keep working, guests stay. Stop and lead them out."
+                "feedback": "If you keep working, guests stay. Stop and lead them out.",
+                "audioUrl": "picture:hosp-core-ray-c-alarm-drill-b"
               },
               {
                 "id": "c",
                 "text": "Wait for a manager to say it's real.",
                 "isCorrect": false,
                 "outcome": "Two minutes pass and smoke shows in the hallway.",
-                "feedback": "Every alarm is real until you're told otherwise. Go now."
+                "feedback": "Every alarm is real until you're told otherwise. Go now.",
+                "audioUrl": "picture:hosp-core-ray-c-alarm-drill-c"
               }
-            ]
+            ],
+            "audioUrl": "picture:hosp-core-ray-b-alarm-drill"
           },
           {
             "id": "elevator",
@@ -1632,16 +1880,19 @@
                 "text": "Let him. It's faster.",
                 "isCorrect": false,
                 "outcome": "The elevator recalls to the lobby and stops. He's stuck between floors.",
-                "feedback": "Elevators can stop or open onto the fire floor. Use the stairs."
+                "feedback": "Elevators can stop or open onto the fire floor. Use the stairs.",
+                "audioUrl": "picture:hosp-core-ray-c-alarm-elevator-a"
               },
               {
                 "id": "b",
                 "text": "Point him to the stairs and go with him.",
                 "isCorrect": true,
                 "outcome": "You both take the stairs and reach the exit.",
-                "feedback": "Right. Stairs, never the elevator."
+                "feedback": "Right. Stairs, never the elevator.",
+                "audioUrl": "picture:hosp-core-ray-c-alarm-elevator-b"
               }
-            ]
+            ],
+            "audioUrl": "picture:hosp-core-ray-b-alarm-elevator"
           },
           {
             "id": "back",
@@ -1654,18 +1905,22 @@
                 "text": "Run back in for it.",
                 "isCorrect": false,
                 "outcome": "Security stops him at the door.",
-                "feedback": "Never go back in. A phone isn't worth it."
+                "feedback": "Never go back in. A phone isn't worth it.",
+                "audioUrl": "picture:hosp-core-ray-c-alarm-back-a"
               },
               {
                 "id": "b",
                 "text": "Go to the assembly point and check in.",
                 "isCorrect": true,
                 "outcome": "His supervisor ticks his name. Nobody goes looking for him inside.",
-                "feedback": "Right. Checking in stops someone searching for you inside."
+                "feedback": "Right. Checking in stops someone searching for you inside.",
+                "audioUrl": "picture:hosp-core-ray-c-alarm-back-b"
               }
-            ]
+            ],
+            "audioUrl": "picture:hosp-core-ray-b-alarm-back"
           }
-        ]
+        ],
+        "audioUrl": "picture:hosp-core-ray-g-alarm"
       }
     },
     "close": {
@@ -1687,16 +1942,19 @@
                 "text": "Park the cart across the open door and work from there.",
                 "isCorrect": true,
                 "outcome": "The door stays open and the hallway can see in.",
-                "feedback": "Right. Door open, cart across it, when a guest is in."
+                "feedback": "Right. Door open, cart across it, when a guest is in.",
+                "audioUrl": "picture:hosp-core-ray-c-close-knock-a"
               },
               {
                 "id": "b",
                 "text": "Go in and close the door for his privacy.",
                 "isCorrect": false,
                 "outcome": "The door clicks shut behind her.",
-                "feedback": "A closed door cuts you off from help. Keep it open."
+                "feedback": "A closed door cuts you off from help. Keep it open.",
+                "audioUrl": "picture:hosp-core-ray-c-close-knock-b"
               }
-            ]
+            ],
+            "audioUrl": "picture:hosp-core-ray-b-close-knock"
           },
           {
             "id": "close",
@@ -1709,23 +1967,27 @@
                 "text": "Say no and finish the bathroom quickly.",
                 "isCorrect": false,
                 "outcome": "He moves between her and the door.",
-                "feedback": "Staying feels polite, but once it feels wrong, you leave. You don't need a reason."
+                "feedback": "Staying feels polite, but once it feels wrong, you leave. You don't need a reason.",
+                "audioUrl": "picture:hosp-core-ray-c-close-close-a"
               },
               {
                 "id": "b",
                 "text": "Step out to the hallway and leave the room.",
                 "isCorrect": true,
                 "outcome": "She's in the hallway with other people around.",
-                "feedback": "Right. Leave first. The room can wait."
+                "feedback": "Right. Leave first. The room can wait.",
+                "audioUrl": "picture:hosp-core-ray-c-close-close-b"
               },
               {
                 "id": "c",
                 "text": "Laugh it off so he isn't offended.",
                 "isCorrect": false,
                 "outcome": "He takes it as a yes.",
-                "feedback": "His feelings come second to your safety. Leave."
+                "feedback": "His feelings come second to your safety. Leave.",
+                "audioUrl": "picture:hosp-core-ray-c-close-close-c"
               }
-            ]
+            ],
+            "audioUrl": "picture:hosp-core-ray-b-close-close"
           },
           {
             "id": "after",
@@ -1738,18 +2000,22 @@
                 "text": "Tell her supervisor and security now.",
                 "isCorrect": true,
                 "outcome": "Security notes the room. The next attendant goes in with a partner.",
-                "feedback": "Right. Report every incident, even when nothing happened."
+                "feedback": "Right. Report every incident, even when nothing happened.",
+                "audioUrl": "picture:hosp-core-ray-c-close-after-a"
               },
               {
                 "id": "b",
                 "text": "Let it go, since nothing happened.",
                 "isCorrect": false,
                 "outcome": "On Sunday the same guest corners another attendant.",
-                "feedback": "Reporting protects the next person. Tell your supervisor."
+                "feedback": "Reporting protects the next person. Tell your supervisor.",
+                "audioUrl": "picture:hosp-core-ray-c-close-after-b"
               }
-            ]
+            ],
+            "audioUrl": "picture:hosp-core-ray-b-close-after"
           }
-        ]
+        ],
+        "audioUrl": "picture:hosp-core-ray-g-close"
       }
     },
     "lift": {
@@ -1824,7 +2090,8 @@
               "imageUrl": "picture:long_handle"
             }
           }
-        ]
+        ],
+        "audioUrl": "picture:hosp-core-ray-g-lift"
       }
     },
     "calls_report": {
@@ -1846,16 +2113,19 @@
                 "text": "Tell Dee before he leaves.",
                 "isCorrect": true,
                 "outcome": "Dee logs it and sets him up with a lighter station tomorrow.",
-                "feedback": "Right. Report strains the same day."
+                "feedback": "Right. Report strains the same day.",
+                "audioUrl": "picture:hosp-core-ray-c-calls_report-twist-a"
               },
               {
                 "id": "b",
                 "text": "Sleep on it and see how it feels.",
                 "isCorrect": false,
                 "outcome": "He wakes up and can't bend.",
-                "feedback": "Waiting feels reasonable, but strains often get worse overnight. Report today."
+                "feedback": "Waiting feels reasonable, but strains often get worse overnight. Report today.",
+                "audioUrl": "picture:hosp-core-ray-c-calls_report-twist-b"
               }
-            ]
+            ],
+            "audioUrl": "picture:hosp-core-ray-b-calls_report-twist"
           },
           {
             "id": "almost",
@@ -1868,18 +2138,22 @@
                 "text": "It didn't hit anyone, so move on.",
                 "isCorrect": false,
                 "outcome": "The next day it falls on a steward's shoulder.",
-                "feedback": "A near miss is a free warning. Report it."
+                "feedback": "A near miss is a free warning. Report it.",
+                "audioUrl": "picture:hosp-core-ray-c-calls_report-almost-a"
               },
               {
                 "id": "b",
                 "text": "Report it as a near miss and push the rack back.",
                 "isCorrect": true,
                 "outcome": "Engineering adds a lip to the shelf that week.",
-                "feedback": "Right. Near misses get reported too."
+                "feedback": "Right. Near misses get reported too.",
+                "audioUrl": "picture:hosp-core-ray-c-calls_report-almost-b"
               }
-            ]
+            ],
+            "audioUrl": "picture:hosp-core-ray-b-calls_report-almost"
           }
-        ]
+        ],
+        "audioUrl": "picture:hosp-core-ray-g-calls_report"
       }
     },
     "calls_slip": {
@@ -1901,16 +2175,19 @@
                 "text": "Set a wet-floor sign on it and call the porter.",
                 "isCorrect": true,
                 "outcome": "The porter mops it before anyone slips.",
-                "feedback": "Right. Guard it, then call it in."
+                "feedback": "Right. Guard it, then call it in.",
+                "audioUrl": "picture:hosp-core-ray-c-calls_slip-bar-a"
               },
               {
                 "id": "b",
                 "text": "Wipe it with a bar towel under your shoe.",
                 "isCorrect": false,
                 "outcome": "The film left behind sends a server sliding.",
-                "feedback": "A shoe-wipe leaves a slick film. Guard it and get it cleaned."
+                "feedback": "A shoe-wipe leaves a slick film. Guard it and get it cleaned.",
+                "audioUrl": "picture:hosp-core-ray-c-calls_slip-bar-b"
               }
-            ]
+            ],
+            "audioUrl": "picture:hosp-core-ray-b-calls_slip-bar"
           },
           {
             "id": "ladder",
@@ -1923,16 +2200,19 @@
                 "text": "Hold the ladder for him.",
                 "isCorrect": false,
                 "outcome": "The feet skid on the wet marble anyway.",
-                "feedback": "Holding it doesn't stop the feet sliding. Dry, level floor first."
+                "feedback": "Holding it doesn't stop the feet sliding. Dry, level floor first.",
+                "audioUrl": "picture:hosp-core-ray-c-calls_slip-ladder-a"
               },
               {
                 "id": "b",
                 "text": "Ask him to wait until the floor is dry.",
                 "isCorrect": true,
                 "outcome": "Ten minutes later he changes it on a dry floor.",
-                "feedback": "Right. Ladders go on dry, level floors."
+                "feedback": "Right. Ladders go on dry, level floors.",
+                "audioUrl": "picture:hosp-core-ray-c-calls_slip-ladder-b"
               }
-            ]
+            ],
+            "audioUrl": "picture:hosp-core-ray-b-calls_slip-ladder"
           },
           {
             "id": "cord",
@@ -1945,18 +2225,22 @@
                 "text": "Report it so banquets can route or cover it.",
                 "isCorrect": true,
                 "outcome": "Banquets reroutes it along the wall.",
-                "feedback": "Right. Loose cords in walkways get rerouted or covered."
+                "feedback": "Right. Loose cords in walkways get rerouted or covered.",
+                "audioUrl": "picture:hosp-core-ray-c-calls_slip-cord-a"
               },
               {
                 "id": "b",
                 "text": "Step over it; banquets will pick it up later.",
                 "isCorrect": false,
                 "outcome": "A server with a full tray catches it with her toe.",
-                "feedback": "Stepping over it passes it on. Report it."
+                "feedback": "Stepping over it passes it on. Report it.",
+                "audioUrl": "picture:hosp-core-ray-c-calls_slip-cord-b"
               }
-            ]
+            ],
+            "audioUrl": "picture:hosp-core-ray-b-calls_slip-cord"
           }
-        ]
+        ],
+        "audioUrl": "picture:hosp-core-ray-g-calls_slip"
       }
     },
     "calls_chem": {
@@ -1978,16 +2262,19 @@
                 "text": "Stop her: one product at a time, rinse between.",
                 "isCorrect": true,
                 "outcome": "She rinses and uses the tub cleaner alone.",
-                "feedback": "Right. Never mix cleaners."
+                "feedback": "Right. Never mix cleaners.",
+                "audioUrl": "picture:hosp-core-ray-c-calls_chem-mix-a"
               },
               {
                 "id": "b",
                 "text": "Fine, if the bathroom fan is on.",
                 "isCorrect": false,
                 "outcome": "Her eyes burn and she starts coughing.",
-                "feedback": "A fan doesn't make a toxic gas safe. Never mix."
+                "feedback": "A fan doesn't make a toxic gas safe. Never mix.",
+                "audioUrl": "picture:hosp-core-ray-c-calls_chem-mix-b"
               }
-            ]
+            ],
+            "audioUrl": "picture:hosp-core-ray-b-calls_chem-mix"
           },
           {
             "id": "unlabeled",
@@ -2000,16 +2287,19 @@
                 "text": "Sniff it to work out what it is.",
                 "isCorrect": false,
                 "outcome": "It's a strong acid. Her nose burns.",
-                "feedback": "Never smell to identify. Set it aside and tell your supervisor."
+                "feedback": "Never smell to identify. Set it aside and tell your supervisor.",
+                "audioUrl": "picture:hosp-core-ray-c-calls_chem-unlabeled-a"
               },
               {
                 "id": "b",
                 "text": "Set it aside and tell your supervisor.",
                 "isCorrect": true,
                 "outcome": "It turns out to be leftover degreaser. It's labeled and returned.",
-                "feedback": "Right. No label, no use."
+                "feedback": "Right. No label, no use.",
+                "audioUrl": "picture:hosp-core-ray-c-calls_chem-unlabeled-b"
               }
-            ]
+            ],
+            "audioUrl": "picture:hosp-core-ray-b-calls_chem-unlabeled"
           },
           {
             "id": "splash",
@@ -2022,16 +2312,19 @@
                 "text": "Wipe it with a clean towel and keep working.",
                 "isCorrect": false,
                 "outcome": "Her eye gets more red and painful.",
-                "feedback": "Wiping doesn't remove it. Flush 15 minutes."
+                "feedback": "Wiping doesn't remove it. Flush 15 minutes.",
+                "audioUrl": "picture:hosp-core-ray-c-calls_chem-splash-a"
               },
               {
                 "id": "b",
                 "text": "Get her to the eyewash for 15 minutes and call for help.",
                 "isCorrect": true,
                 "outcome": "She flushes the full 15 minutes and gets checked.",
-                "feedback": "Right. Eyewash first, and keep going."
+                "feedback": "Right. Eyewash first, and keep going.",
+                "audioUrl": "picture:hosp-core-ray-c-calls_chem-splash-b"
               }
-            ]
+            ],
+            "audioUrl": "picture:hosp-core-ray-b-calls_chem-splash"
           },
           {
             "id": "new",
@@ -2044,18 +2337,22 @@
                 "text": "Ask for the SDS and a quick briefing first.",
                 "isCorrect": true,
                 "outcome": "Your supervisor walks you through the label and the gloves.",
-                "feedback": "Right. New chemical, training first."
+                "feedback": "Right. New chemical, training first.",
+                "audioUrl": "picture:hosp-core-ray-c-calls_chem-new-a"
               },
               {
                 "id": "b",
                 "text": "Use it like the old one.",
                 "isCorrect": false,
                 "outcome": "It's twice as strong and lifts the finish and your skin.",
-                "feedback": "New products can be very different. Ask first."
+                "feedback": "New products can be very different. Ask first.",
+                "audioUrl": "picture:hosp-core-ray-c-calls_chem-new-b"
               }
-            ]
+            ],
+            "audioUrl": "picture:hosp-core-ray-b-calls_chem-new"
           }
-        ]
+        ],
+        "audioUrl": "picture:hosp-core-ray-g-calls_chem"
       }
     },
     "calls_blood": {
@@ -2077,16 +2374,19 @@
                 "text": "Pick it up carefully by the barrel.",
                 "isCorrect": false,
                 "outcome": "Rosa's hand slips. The needle grazes her finger.",
-                "feedback": "Carefully still means hands on a needle. Leave it for the trained person."
+                "feedback": "Carefully still means hands on a needle. Leave it for the trained person.",
+                "audioUrl": "picture:hosp-core-ray-c-calls_blood-nightstand-a"
               },
               {
                 "id": "b",
                 "text": "Leave it, keep people out, call the trained person.",
                 "isCorrect": true,
                 "outcome": "Security bags it in a sharps box.",
-                "feedback": "Right. Hands off, hand off."
+                "feedback": "Right. Hands off, hand off.",
+                "audioUrl": "picture:hosp-core-ray-c-calls_blood-nightstand-b"
               }
-            ]
+            ],
+            "audioUrl": "picture:hosp-core-ray-b-calls_blood-nightstand"
           },
           {
             "id": "bloodlinen",
@@ -2099,18 +2399,22 @@
                 "text": "Push it down in the bag with her hands.",
                 "isCorrect": false,
                 "outcome": "Blood soaks through her glove.",
-                "feedback": "Don't touch it. Hand it off to the trained person."
+                "feedback": "Don't touch it. Hand it off to the trained person.",
+                "audioUrl": "picture:hosp-core-ray-c-calls_blood-bloodlinen-a"
               },
               {
                 "id": "b",
                 "text": "Stop and call her supervisor to handle it.",
                 "isCorrect": true,
                 "outcome": "Her supervisor bags it in a red biohazard bag.",
-                "feedback": "Right. Blood-soaked linen gets handed off."
+                "feedback": "Right. Blood-soaked linen gets handed off.",
+                "audioUrl": "picture:hosp-core-ray-c-calls_blood-bloodlinen-b"
               }
-            ]
+            ],
+            "audioUrl": "picture:hosp-core-ray-b-calls_blood-bloodlinen"
           }
-        ]
+        ],
+        "audioUrl": "picture:hosp-core-ray-g-calls_blood"
       }
     },
     "calls_heat": {
@@ -2132,25 +2436,30 @@
                 "text": "Call 911, then cool him fast and stay.",
                 "isCorrect": true,
                 "outcome": "The ambulance arrives as he starts to come round.",
-                "feedback": "Right. Confusion in the heat is heat stroke."
+                "feedback": "Right. Confusion in the heat is heat stroke.",
+                "audioUrl": "picture:hosp-core-ray-c-calls_heat-valet-a"
               },
               {
                 "id": "b",
                 "text": "Sit him in a hot car with the windows down.",
                 "isCorrect": false,
                 "outcome": "He gets worse.",
-                "feedback": "He needs cooling now and a 911 call."
+                "feedback": "He needs cooling now and a 911 call.",
+                "audioUrl": "picture:hosp-core-ray-c-calls_heat-valet-b"
               },
               {
                 "id": "c",
                 "text": "Send him to the break room on his own.",
                 "isCorrect": false,
                 "outcome": "He collapses in the hallway.",
-                "feedback": "Someone stays with him, and confusion means call 911."
+                "feedback": "Someone stays with him, and confusion means call 911.",
+                "audioUrl": "picture:hosp-core-ray-c-calls_heat-valet-c"
               }
-            ]
+            ],
+            "audioUrl": "picture:hosp-core-ray-b-calls_heat-valet"
           }
-        ]
+        ],
+        "audioUrl": "picture:hosp-core-ray-g-calls_heat"
       }
     },
     "calls_threat": {
@@ -2172,18 +2481,22 @@
                 "text": "Leave and report it to your supervisor or security.",
                 "isCorrect": true,
                 "outcome": "Security talks to both of you. HR follows up.",
-                "feedback": "Right. Threats from coworkers count too."
+                "feedback": "Right. Threats from coworkers count too.",
+                "audioUrl": "picture:hosp-core-ray-c-calls_threat-locker-a"
               },
               {
                 "id": "b",
                 "text": "Ignore it. It's just talk.",
                 "isCorrect": false,
                 "outcome": "The next day he waits for you after shift.",
-                "feedback": "Threats get reported, whoever makes them."
+                "feedback": "Threats get reported, whoever makes them.",
+                "audioUrl": "picture:hosp-core-ray-c-calls_threat-locker-b"
               }
-            ]
+            ],
+            "audioUrl": "picture:hosp-core-ray-b-calls_threat-locker"
           }
-        ]
+        ],
+        "audioUrl": "picture:hosp-core-ray-g-calls_threat"
       }
     },
     "calls_lift": {
@@ -2205,16 +2518,19 @@
                 "text": "Use both hands, knees bent, and report the missing wedge.",
                 "isCorrect": true,
                 "outcome": "A new wedge is on her cart by lunch.",
-                "feedback": "Right. Use a safe lift and report the missing aid."
+                "feedback": "Right. Use a safe lift and report the missing aid.",
+                "audioUrl": "picture:hosp-core-ray-c-calls_lift-wedge-a"
               },
               {
                 "id": "b",
                 "text": "Lift one-handed just for today.",
                 "isCorrect": false,
                 "outcome": "By room nine her back is spasming.",
-                "feedback": "Today is when backs get hurt. Two hands, then report it."
+                "feedback": "Today is when backs get hurt. Two hands, then report it.",
+                "audioUrl": "picture:hosp-core-ray-c-calls_lift-wedge-b"
               }
-            ]
+            ],
+            "audioUrl": "picture:hosp-core-ray-b-calls_lift-wedge"
           },
           {
             "id": "round",
@@ -2227,18 +2543,22 @@
                 "text": "Get a second person.",
                 "isCorrect": true,
                 "outcome": "Two of you roll it in a minute.",
-                "feedback": "Right. Rounds are a two-person job."
+                "feedback": "Right. Rounds are a two-person job.",
+                "audioUrl": "picture:hosp-core-ray-c-calls_lift-round-a"
               },
               {
                 "id": "b",
                 "text": "Flip it yourself. It's quicker.",
                 "isCorrect": false,
                 "outcome": "It tips and catches your foot.",
-                "feedback": "Rounds are heavy and awkward. Get help."
+                "feedback": "Rounds are heavy and awkward. Get help.",
+                "audioUrl": "picture:hosp-core-ray-c-calls_lift-round-b"
               }
-            ]
+            ],
+            "audioUrl": "picture:hosp-core-ray-b-calls_lift-round"
           }
-        ]
+        ],
+        "audioUrl": "picture:hosp-core-ray-g-calls_lift"
       }
     }
   },
@@ -2280,7 +2600,8 @@
         "image": {
           "src": "picture:load_mattress",
           "alt": "A room attendant lifting a mattress corner."
-        }
+        },
+        "audio": "media:hosp-core-ray-q-f01.mp3"
       },
       {
         "id": "f02",
@@ -2315,7 +2636,8 @@
         "image": {
           "src": "picture:dish_leak",
           "alt": "Water leaking from a hose under a commercial dish machine."
-        }
+        },
+        "audio": "media:hosp-core-ray-q-f02.mp3"
       },
       {
         "id": "f03",
@@ -2346,7 +2668,8 @@
         "feedback": {
           "correct": "Punishing a worker for a safety report is against the law. [OSH Act 11(c)]",
           "incorrect": "Managers do set hours, but not as punishment for a safety report. That's retaliation. [OSH Act 11(c)]"
-        }
+        },
+        "audio": "media:hosp-core-ray-q-f03.mp3"
       },
       {
         "id": "f04",
@@ -2377,7 +2700,8 @@
         "feedback": {
           "correct": "Training has to be in a language and words the worker understands.",
           "incorrect": "Watching others helps, but it isn't training he can understand. Ask for it in Spanish."
-        }
+        },
+        "audio": "media:hosp-core-ray-q-f04.mp3"
       },
       {
         "id": "f05",
@@ -2424,7 +2748,8 @@
         "feedback": {
           "correct": "The curled mat edge is the trip hazard.",
           "incorrect": "The sign is the fix, not the problem, and a cord taped flat short-term is acceptable. The curled mat is the one that catches a toe."
-        }
+        },
+        "audio": "media:hosp-core-ray-q-f05.mp3"
       },
       {
         "id": "f06",
@@ -2459,7 +2784,8 @@
         "image": {
           "src": "picture:pool_bar_ice",
           "alt": "Spilled ice on the deck beside an outdoor pool bar."
-        }
+        },
+        "audio": "media:hosp-core-ray-q-f06.mp3"
       },
       {
         "id": "f07",
@@ -2490,7 +2816,8 @@
         "feedback": {
           "correct": "A ladder or step stool, checked, on a level floor. [29 CFR 1910.23]",
           "incorrect": "A chair seems sturdy, but it isn't built to climb. Use a step stool. [29 CFR 1910.23]"
-        }
+        },
+        "audio": "media:hosp-core-ray-q-f07.mp3"
       },
       {
         "id": "f08",
@@ -2537,7 +2864,8 @@
         "feedback": {
           "correct": "Slip-resistant soles grip wet, greasy floors.",
           "incorrect": "Sneakers are comfortable, but their soles slide on grease. Slip-resistant soles grip."
-        }
+        },
+        "audio": "media:hosp-core-ray-q-f08.mp3"
       },
       {
         "id": "f09",
@@ -2573,7 +2901,8 @@
         "image": {
           "src": "picture:label_corr",
           "alt": "A cleaner label with the corrosion pictogram and the word Danger."
-        }
+        },
+        "audio": "media:hosp-core-ray-q-f09.mp3"
       },
       {
         "id": "f10",
@@ -2620,7 +2949,8 @@
         "feedback": {
           "correct": "The corrosion pictogram warns of burns to skin and eyes.",
           "incorrect": "The exclamation mark warns of irritation, which is milder. Corrosion means burns."
-        }
+        },
+        "audio": "media:hosp-core-ray-q-f10.mp3"
       },
       {
         "id": "f11",
@@ -2651,7 +2981,8 @@
         "feedback": {
           "correct": "The label and SDS say what protection to use.",
           "incorrect": "Oven cleaners are often strong caustics. The label and SDS say what to wear."
-        }
+        },
+        "audio": "media:hosp-core-ray-q-f11.mp3"
       },
       {
         "id": "f12",
@@ -2687,7 +3018,8 @@
         "image": {
           "src": "picture:dish_concentrate",
           "alt": "A steward reaching for a jug of dish machine concentrate."
-        }
+        },
+        "audio": "media:hosp-core-ray-q-f12.mp3"
       },
       {
         "id": "f13",
@@ -2723,7 +3055,8 @@
         "image": {
           "src": "picture:garage_needle",
           "alt": "A syringe lying on concrete parking garage stairs."
-        }
+        },
+        "audio": "media:hosp-core-ray-q-f13.mp3"
       },
       {
         "id": "f14",
@@ -2755,7 +3088,8 @@
           "correct": "Wash, then report immediately so a doctor can see you fast. [29 CFR 1910.1030(f)]",
           "incorrect": "Finishing the room feels responsible, but treatment after a stick works best in the first hours. [29 CFR 1910.1030(f)]"
         },
-        "critical": true
+        "critical": true,
+        "audio": "media:hosp-core-ray-q-f14.mp3"
       },
       {
         "id": "f15",
@@ -2786,7 +3120,8 @@
         "feedback": {
           "correct": "Not trained? Keep people away and hand it off.",
           "incorrect": "Covering it hides it from guests but leaves a trap for the next person. Get it handed off."
-        }
+        },
+        "audio": "media:hosp-core-ray-q-f15.mp3"
       },
       {
         "id": "f16",
@@ -2817,7 +3152,8 @@
         "feedback": {
           "correct": "Look first, with a flashlight: sharps hide under beds.",
           "incorrect": "Knees matter too, but the real danger is a hidden needle or razor."
-        }
+        },
+        "audio": "media:hosp-core-ray-q-f16.mp3"
       },
       {
         "id": "f17",
@@ -2849,7 +3185,8 @@
           "correct": "Stop, leave the cart, warn guests on the way, take the stairs.",
           "incorrect": "Checking feels careful, but it costs minutes. Treat every alarm as real."
         },
-        "critical": true
+        "critical": true,
+        "audio": "media:hosp-core-ray-q-f17.mp3"
       },
       {
         "id": "f18",
@@ -2897,7 +3234,8 @@
           "correct": "Stairs. Elevators can stop or open onto the fire floor.",
           "incorrect": "Elevators feel faster, but in a fire they can stop or open onto smoke. Stairs every time."
         },
-        "critical": true
+        "critical": true,
+        "audio": "media:hosp-core-ray-q-f18.mp3"
       },
       {
         "id": "f19",
@@ -2928,7 +3266,8 @@
         "feedback": {
           "correct": "Check in at the assembly point. Never go back in.",
           "incorrect": "A quick dash feels harmless, but people die going back in. Check in instead."
-        }
+        },
+        "audio": "media:hosp-core-ray-q-f19.mp3"
       },
       {
         "id": "f20",
@@ -2959,7 +3298,8 @@
         "feedback": {
           "correct": "Not trained: alarm, get out, close the door. [29 CFR 1910.157(g)]",
           "incorrect": "Trying feels brave, but an untrained try can turn a small fire into a big one. Alarm and out. [29 CFR 1910.157(g)]"
-        }
+        },
+        "audio": "media:hosp-core-ray-q-f20.mp3"
       },
       {
         "id": "f21",
@@ -2995,7 +3335,8 @@
         "image": {
           "src": "picture:pool_attendant",
           "alt": "A red-faced pool attendant holding her head on a sunny pool deck."
-        }
+        },
+        "audio": "media:hosp-core-ray-q-f21.mp3"
       },
       {
         "id": "f22",
@@ -3027,7 +3368,8 @@
           "correct": "Confusion in the heat is heat stroke: call 911, then cool fast.",
           "incorrect": "Water seems right, but someone confused can choke. Call 911 and cool him."
         },
-        "critical": true
+        "critical": true,
+        "audio": "media:hosp-core-ray-q-f22.mp3"
       },
       {
         "id": "f23",
@@ -3058,7 +3400,8 @@
         "feedback": {
           "correct": "About a cup every 15 to 20 minutes, before thirst.",
           "incorrect": "Thirst shows up late. Drink before it."
-        }
+        },
+        "audio": "media:hosp-core-ray-q-f23.mp3"
       },
       {
         "id": "f24",
@@ -3089,7 +3432,8 @@
         "feedback": {
           "correct": "Outdoor jobs in summer sun, plus kitchens, dish rooms and laundries, run hottest.",
           "incorrect": "The lobby has A/C. The valet stand in the afternoon sun is the hot job."
-        }
+        },
+        "audio": "media:hosp-core-ray-q-f24.mp3"
       },
       {
         "id": "f25",
@@ -3125,7 +3469,8 @@
         "image": {
           "src": "picture:angry_guest",
           "alt": "An angry guest leaning over a hotel front desk."
-        }
+        },
+        "audio": "media:hosp-core-ray-q-f25.mp3"
       },
       {
         "id": "f26",
@@ -3157,7 +3502,8 @@
           "correct": "Get out and get help. Report every incident.",
           "incorrect": "Asking politely can work, but once she feels unsafe, getting out comes first."
         },
-        "critical": true
+        "critical": true,
+        "audio": "media:hosp-core-ray-q-f26.mp3"
       },
       {
         "id": "f27",
@@ -3188,7 +3534,8 @@
         "feedback": {
           "correct": "Never chase or grab. Let security handle it.",
           "incorrect": "Wanting to stop a thief is natural, but a bottle isn't worth getting hurt over."
-        }
+        },
+        "audio": "media:hosp-core-ray-q-f27.mp3"
       },
       {
         "id": "f28",
@@ -3219,7 +3566,8 @@
         "feedback": {
           "correct": "Threats from coworkers get reported too.",
           "incorrect": "It may be just anger, but a report lets the property step in before it goes further."
-        }
+        },
+        "audio": "media:hosp-core-ray-q-f28.mp3"
       },
       {
         "id": "f29",
@@ -3266,7 +3614,8 @@
         "feedback": {
           "correct": "Let the dolly do the lifting.",
           "incorrect": "Two people beats one, but when the dolly is right there, roll it."
-        }
+        },
+        "audio": "media:hosp-core-ray-q-f29.mp3"
       },
       {
         "id": "f30",
@@ -3297,7 +3646,8 @@
         "feedback": {
           "correct": "Push, don't pull. A sticky wheel gets reported.",
           "incorrect": "Unloading helps a little, but pushing uses your legs and keeps your back straight."
-        }
+        },
+        "audio": "media:hosp-core-ray-q-f30.mp3"
       },
       {
         "id": "f31",
@@ -3332,7 +3682,8 @@
         "image": {
           "src": "picture:load_tub",
           "alt": "A deep hotel bathtub."
-        }
+        },
+        "audio": "media:hosp-core-ray-q-f31.mp3"
       },
       {
         "id": "f32",
@@ -3363,7 +3714,8 @@
         "feedback": {
           "correct": "Let the hand truck carry the weight, and push it.",
           "incorrect": "Fewer trips feels efficient, but a stack past your chin blocks your view and loads your back. Use a hand truck."
-        }
+        },
+        "audio": "media:hosp-core-ray-q-f32.mp3"
       },
       {
         "id": "f33",
@@ -3411,7 +3763,8 @@
           "correct": "Bleach is only ever followed by water.",
           "incorrect": "Vinegar seems harmless, but it's an acid, and acid plus bleach makes chlorine gas."
         },
-        "critical": true
+        "critical": true,
+        "audio": "media:hosp-core-ray-q-f33.mp3"
       },
       {
         "id": "f34",
@@ -3443,7 +3796,8 @@
           "correct": "Get out of the gas, close it in, report it.",
           "incorrect": "Opening a window feels right, but staying in means breathing the gas. Get out first."
         },
-        "critical": true
+        "critical": true,
+        "audio": "media:hosp-core-ray-q-f34.mp3"
       },
       {
         "id": "f35",
@@ -3474,7 +3828,8 @@
         "feedback": {
           "correct": "Bleach plus acid gives chlorine gas.",
           "incorrect": "Bleach and water is how bleach is meant to be used. Acid is the dangerous partner."
-        }
+        },
+        "audio": "media:hosp-core-ray-q-f35.mp3"
       },
       {
         "id": "f36",
@@ -3510,7 +3865,8 @@
         "image": {
           "src": "picture:pool_room",
           "alt": "A hotel pool equipment room with chemical drums and pumps."
-        }
+        },
+        "audio": "media:hosp-core-ray-q-f36.mp3"
       }
     ]
   },

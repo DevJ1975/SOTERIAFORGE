@@ -504,10 +504,18 @@ class Command(BaseCommand):
                 faces = list(config.get("cards", [])) + list(config.get("scenarios", []))
                 for pair in config.get("pairs", []):
                     faces += [pair.get("question", {}), pair.get("answer", {})]
+                # A story choice can carry Ray reading its outcome and coaching, and the
+                # whole game can carry Ray reading its instructions (the Listen button).
+                for scenario in config.get("scenarios", []):
+                    faces += [c for c in scenario.get("choices", []) if c.get("audioUrl")]
+                if config.get("audioUrl"):
+                    faces.append(config)
                 # A story beat's narration (`audioUrl`) is listed under the course's
                 # pictures too (any media file goes there) and resolves the same way.
                 for face in faces:
-                    for field in ("imageUrl", "audioUrl"):
+                    # The game itself is in `faces` only for its clip; its picture
+                    # was handled above and must not be dropped here.
+                    for field in ("audioUrl",) if face is config else ("imageUrl", "audioUrl"):
                         media_ref = face.get(field, "")
                         if media_ref.startswith(PICTURE_REF):
                             ref = pictures.get(media_ref.removeprefix(PICTURE_REF))
@@ -521,7 +529,9 @@ class Command(BaseCommand):
                 game, _ = Game.objects.get_or_create(tenant=tenant_obj, title=spec["title"])
                 game.config = config
                 game.asset_refs = [config["imageUrl"]] if config.get("imageUrl") else []
-                game.asset_refs += [f["imageUrl"] for f in faces if f.get("imageUrl")]
+                game.asset_refs += [
+                    f["imageUrl"] for f in faces if f is not config and f.get("imageUrl")
+                ]
                 game.asset_refs += [f["audioUrl"] for f in faces if f.get("audioUrl")]
                 game.save()
                 games[key] = game

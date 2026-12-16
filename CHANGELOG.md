@@ -37,6 +37,10 @@ written after the fact from the git history.
   of the learner app. The /catalog page now lists the same courses, the header's
   "Manufacturing" link became "Courses", and the FAQ, sitemap and llms.txt name the new
   courses. Scripts to re-record the clips are in apps/storefront/scripts/screen-loops. (#158)
+- Coach Ray reads every Listen in the Hospitality Safety courses (game instructions, story
+  moments, the coaching after each choice, final check questions), and a story choice can
+  now carry its own recorded clip. Learners can't press Next on a narrated slide until
+  Coach Ray has finished it (they can pause and rewind, not skip ahead). (#159)
 - Report a problem from any page. A flag in the learner and admin top bars (and on
   lessons and sims in the iPhone/iPad app) opens six picture buttons (wrong answer,
   wrong words, video/sound, stuck, broken page, other) with Listen and EN/ES. The

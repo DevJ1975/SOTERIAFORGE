@@ -53,10 +53,11 @@ type Choice = ScenarioCard['choices'][number];
               <img class="st__img" [src]="src" [alt]="b.imageAlt || ''" />
             }
             <p class="st__prompt" tabindex="-1">{{ b.prompt }}</p>
-            @if (voice(b)) {
-              <!-- Coach Ray's recording reads this beat; the screen reader voice
-                   would talk over him, so his button replaces Listen here. -->
-              <button type="button" class="st__hear" (click)="hear(b)">Hear Coach Ray</button>
+            @if (nowVoice(b)) {
+              <!-- Coach Ray's recording reads this beat (or, once a choice is made,
+                   what happened and his coaching); the device voice would talk over
+                   him, so his button replaces Listen here. -->
+              <button type="button" class="st__hear" (click)="hearNow(b)">Hear Coach Ray</button>
             } @else {
               <!-- Each beat can be heard: the situation, then the choices, or what
                    happened and Coach Ray's coaching once a choice is made. -->
@@ -278,8 +279,29 @@ export class StoryCardsComponent implements OnInit, OnDestroy {
     return /^https:\/\//.test(url) ? url : null;
   }
 
+  /** Ray's clip for a choice's outcome and coaching, if the course recorded one. */
+  protected choiceVoice(beat: ScenarioCard, choice: Choice): string | null {
+    const resolved = this.images()[`audio:${beat.id}:${choice.id}`];
+    if (resolved) return resolved;
+    const url = choice.audioUrl ?? '';
+    return /^https:\/\//.test(url) ? url : null;
+  }
+
+  /** The clip that matches what is on screen: the choice's once picked, else the beat's. */
+  protected nowVoice(beat: ScenarioCard): string | null {
+    const choice = this.picked();
+    return choice ? this.choiceVoice(beat, choice) : this.voice(beat);
+  }
+
   protected hear(beat: ScenarioCard): void {
-    const src = this.voice(beat);
+    this.play(this.voice(beat));
+  }
+
+  protected hearNow(beat: ScenarioCard): void {
+    this.play(this.nowVoice(beat));
+  }
+
+  private play(src: string | null): void {
     if (!src || typeof Audio === 'undefined') return;
     this.player?.pause();
     this.player = new Audio(src);
@@ -291,6 +313,11 @@ export class StoryCardsComponent implements OnInit, OnDestroy {
     this.picked.set(choice);
     this.sfx.play(choice.isCorrect ? 'correct' : 'incorrect');
     this.announce.set([choice.outcome, choice.feedback].filter(Boolean).join(' '));
+    // Ray reads the outcome and his coaching right after the pick (the beat's clip, if
+    // still playing, stops). Without a clip the Listen button uses the device voice.
+    const clip = this.choiceVoice(beat, choice);
+    if (clip) this.play(clip);
+    else this.player?.pause();
   }
 
   /** A wrong call: back to the same moment to make it right. */

@@ -1,7 +1,7 @@
 {
   "format": 1,
   "pack": "hospitality",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "category": "hospitality",
   "assetPrefix": "hosp-nv-",
   "title": "Hospitality Safety: Nevada",
@@ -40,6 +40,27 @@
     },
     "nv_stage": {
       "file": "nv_stage.jpg"
+    },
+    "hosp-nv-ray-g-nv_calls": {
+      "file": "hosp-nv-ray-g-nv_calls.mp3"
+    },
+    "hosp-nv-ray-b-nv_calls-lang": {
+      "file": "hosp-nv-ray-b-nv_calls-lang.mp3"
+    },
+    "hosp-nv-ray-c-nv_calls-lang-a": {
+      "file": "hosp-nv-ray-c-nv_calls-lang-a.mp3"
+    },
+    "hosp-nv-ray-c-nv_calls-lang-b": {
+      "file": "hosp-nv-ray-c-nv_calls-lang-b.mp3"
+    },
+    "hosp-nv-ray-b-nv_calls-hospital": {
+      "file": "hosp-nv-ray-b-nv_calls-hospital.mp3"
+    },
+    "hosp-nv-ray-c-nv_calls-hospital-a": {
+      "file": "hosp-nv-ray-c-nv_calls-hospital-a.mp3"
+    },
+    "hosp-nv-ray-c-nv_calls-hospital-b": {
+      "file": "hosp-nv-ray-c-nv_calls-hospital-b.mp3"
     }
   },
   "videos": {},
@@ -259,16 +280,19 @@
                 "text": "Ask for the training again in Spanish.",
                 "isCorrect": true,
                 "outcome": "His supervisor sets up a Spanish session that week.",
-                "feedback": "Right. Nevada requires training in a language you understand."
+                "feedback": "Right. Nevada requires training in a language you understand.",
+                "audioUrl": "picture:hosp-nv-ray-c-nv_calls-lang-a"
               },
               {
                 "id": "b",
                 "text": "Sign the sheet and figure it out on the job.",
                 "isCorrect": false,
                 "outcome": "On day two he mixes two cleaners he didn't understand.",
-                "feedback": "Signing without understanding helps nobody. Ask for it in your language."
+                "feedback": "Signing without understanding helps nobody. Ask for it in your language.",
+                "audioUrl": "picture:hosp-nv-ray-c-nv_calls-lang-b"
               }
-            ]
+            ],
+            "audioUrl": "picture:hosp-nv-ray-b-nv_calls-lang"
           },
           {
             "id": "hospital",
@@ -281,18 +305,22 @@
                 "text": "Tell the supervisor right away.",
                 "isCorrect": true,
                 "outcome": "The manager reports it to Nevada OSHA within the 24 hours.",
-                "feedback": "Right. The clock is short, so the company needs to know now."
+                "feedback": "Right. The clock is short, so the company needs to know now.",
+                "audioUrl": "picture:hosp-nv-ray-c-nv_calls-hospital-a"
               },
               {
                 "id": "b",
                 "text": "Mention it at Monday's huddle.",
                 "isCorrect": false,
                 "outcome": "By Monday the reporting deadline has passed.",
-                "feedback": "Hospitalizations must be reported within 24 hours. Tell right away."
+                "feedback": "Hospitalizations must be reported within 24 hours. Tell right away.",
+                "audioUrl": "picture:hosp-nv-ray-c-nv_calls-hospital-b"
               }
-            ]
+            ],
+            "audioUrl": "picture:hosp-nv-ray-b-nv_calls-hospital"
           }
-        ]
+        ],
+        "audioUrl": "picture:hosp-nv-ray-g-nv_calls"
       }
     }
   },
@@ -330,7 +358,8 @@
         "feedback": {
           "correct": "Nevada law: training in a language each employee understands. [NRS 618.383]",
           "incorrect": "Video can help, but if you can't understand it, it isn't training. [NRS 618.383]"
-        }
+        },
+        "audio": "media:hosp-nv-ray-q-nv01.mp3"
       },
       {
         "id": "nv02",
@@ -361,7 +390,8 @@
         "feedback": {
           "correct": "Committees include employee members, on paid time. [NRS 618.383]",
           "incorrect": "Managers are part of it, but employees must be too. [NRS 618.383]"
-        }
+        },
+        "audio": "media:hosp-nv-ray-q-nv02.mp3"
       },
       {
         "id": "nv03",
@@ -393,7 +423,8 @@
           "correct": "Right away: the company has 24 hours to report it. [NRS 618.378]",
           "incorrect": "End of shift feels soon, but the clock may already be running. [NRS 618.378]"
         },
-        "critical": true
+        "critical": true,
+        "audio": "media:hosp-nv-ray-q-nv03.mp3"
       },
       {
         "id": "nv04",
@@ -424,7 +455,8 @@
         "feedback": {
           "correct": "Eight hours for a death. [NRS 618.378]",
           "incorrect": "Three days sounds quick, but a death must be reported within eight hours. [NRS 618.378]"
-        }
+        },
+        "audio": "media:hosp-nv-ray-q-nv04.mp3"
       },
       {
         "id": "nv05",
@@ -455,7 +487,8 @@
         "feedback": {
           "correct": "Hot indoor jobs count too: laundry, kitchen, dish room, plus outdoor pool and valet.",
           "incorrect": "Outdoor work matters, but Nevada's rule covers hot indoor jobs as well."
-        }
+        },
+        "audio": "media:hosp-nv-ray-q-nv05.mp3"
       },
       {
         "id": "nv06",
@@ -486,7 +519,8 @@
         "feedback": {
           "correct": "Entertainment-industry workers need an OSHA 10 card within 15 days.",
           "incorrect": "A gaming license is a Nevada thing, but not for stage safety. The OSHA 10 card is."
-        }
+        },
+        "audio": "media:hosp-nv-ray-q-nv06.mp3"
       }
     ]
   },
