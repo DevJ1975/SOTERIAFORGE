@@ -181,7 +181,9 @@ export function buildContinueLearning(e: ResumableEnrollment): ContinueLearning 
     subtitle,
     percent: e.progressPct,
     ringCaption: nextLesson.moduleLabel || 'Course',
-    resumeLabel: `Resume ${nextLesson.title}`,
+    // "Resume" on a course nobody has opened yet read oddly on a new hire's first
+    // day; until the first lesson is done (0%) the button says "Start" instead.
+    resumeLabel: `${e.progressPct > 0 ? 'Resume' : 'Start'} ${nextLesson.title}`,
     resumeLink: `/courses/${e.courseId}/lessons/${nextLesson.id}`,
     timeLeft: nextLesson.estimatedMinutes == null ? '' : `${nextLesson.estimatedMinutes} min left`,
   };

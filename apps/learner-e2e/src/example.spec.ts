@@ -14,8 +14,9 @@ test.describe('Learner App – unauthenticated smoke tests', () => {
     await expect(page.getByLabel(/email/i)).toBeVisible();
     await expect(page.getByLabel(/password/i)).toBeVisible();
 
-    // Submit control (button or input[type=submit])
-    await expect(page.getByRole('button', { name: /sign.?in/i })).toBeVisible();
+    // Submit control. Matched by its exact name: the page also has "Sign in with
+    // fingerprint or face", so a loose /sign.?in/ match finds two buttons and fails.
+    await expect(page.getByRole('button', { name: 'Sign in', exact: true })).toBeVisible();
   });
 
   test('navigating to / while unauthenticated redirects to /login', async ({ page }) => {

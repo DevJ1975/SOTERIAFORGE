@@ -42,12 +42,12 @@
       "fingerprint": "c5b4d3af7cba99b1b86913c06130781a1a86f5a063005626e816cce76b15b89a"
     },
     "backend/data/library/general-industry/hazcom_california": {
-      "version": "0.1.0",
-      "fingerprint": "ae2e621c4b27d1f6e29d68d1da48a4787a6897021e18052709addb349c14c733"
+      "version": "0.1.1",
+      "fingerprint": "118cbb15582c1425099e67d97dbc13881a83c673ddabae9b85a5318a8e7b55df"
     },
     "backend/data/library/general-industry/hazcom_right_to_know": {
-      "version": "0.4.0",
-      "fingerprint": "60e59a5f1f9315042ca6e7da08be8e1d28eb37b7abbdbfffd8adab328f4c3e66"
+      "version": "0.5.0",
+      "fingerprint": "c95943905282a57f419123fc38b79a3a52d6aeedb849df566a08acae8db21d6f"
     },
     "backend/data/library/general-industry/hazmat_dust": {
       "version": "0.3.1",
