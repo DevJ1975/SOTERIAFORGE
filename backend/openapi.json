@@ -6221,6 +6221,99 @@
                 }
             }
         },
+        "/api/floor-checks": {
+            "get": {
+                "operationId": "floor_checks_list",
+                "description": "Everyone enrolled in a course with a floor check, waiting or signed off.\n\n`?status=pending` (the default) lists the checks still to do; `done` lists the ones\nsigned off, newest first; `all` lists both.",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "status",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "all",
+                                "done",
+                                "pending"
+                            ]
+                        }
+                    }
+                ],
+                "tags": [
+                    "floor-checks"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/FloorCheckRow"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/floor-checks/{lesson_id}": {
+            "post": {
+                "operationId": "floor_checks_create",
+                "description": "A supervisor signs off one learner's floor check, which completes the lesson.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "lesson_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "floor-checks"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/FloorCheckSignOffRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/FloorCheckSignOffRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/FloorCheckSignOffRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
         "/api/games": {
             "get": {
                 "operationId": "games_list",
@@ -16447,10 +16540,11 @@
                     "quiz",
                     "game",
                     "unity",
-                    "slides"
+                    "slides",
+                    "signoff"
                 ],
                 "type": "string",
-                "description": "* `video` - video\n* `scorm` - scorm\n* `cmi5` - cmi5\n* `quiz` - quiz\n* `game` - game\n* `unity` - unity\n* `slides` - slides"
+                "description": "* `video` - video\n* `scorm` - scorm\n* `cmi5` - cmi5\n* `quiz` - quiz\n* `game` - game\n* `unity` - unity\n* `slides` - slides\n* `signoff` - signoff"
             },
             "Course": {
                 "type": "object",
@@ -18197,6 +18291,78 @@
                     "memberId",
                     "recipient",
                     "verifyUrl"
+                ]
+            },
+            "FloorCheckRow": {
+                "type": "object",
+                "properties": {
+                    "lessonId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "lessonTitle": {
+                        "type": "string"
+                    },
+                    "courseId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "courseTitle": {
+                        "type": "string"
+                    },
+                    "memberId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "memberName": {
+                        "type": "string"
+                    },
+                    "checklist": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": {}
+                        }
+                    },
+                    "signoff": {
+                        "type": "object",
+                        "additionalProperties": {},
+                        "nullable": true
+                    }
+                },
+                "required": [
+                    "checklist",
+                    "courseId",
+                    "courseTitle",
+                    "lessonId",
+                    "lessonTitle",
+                    "memberId",
+                    "memberName",
+                    "signoff"
+                ]
+            },
+            "FloorCheckSignOffRequest": {
+                "type": "object",
+                "properties": {
+                    "memberId": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "checks": {
+                        "type": "array",
+                        "items": {
+                            "type": "boolean"
+                        }
+                    },
+                    "note": {
+                        "type": "string",
+                        "default": "",
+                        "maxLength": 1000
+                    }
+                },
+                "required": [
+                    "checks",
+                    "memberId"
                 ]
             },
             "FollowModeEnum": {

@@ -12,9 +12,13 @@ from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 
 # Keep aligned with CONTENT_TYPES in libs/shared/src/lib/constants.ts.
-CONTENT_TYPES = ["video", "scorm", "cmi5", "quiz", "game", "unity", "slides"]
+CONTENT_TYPES = ["video", "scorm", "cmi5", "quiz", "game", "unity", "slides", "signoff"]
 # Launched as cmi5 Assignable Units; only their xAPI statements complete them.
 AU_CONTENT_TYPES = {"cmi5", "unity"}
+# A supervisor's floor check: the learner shows the skills on the job and a staff member
+# ticks the checklist (the lesson's key points) and signs it off. Only that sign-off
+# completes the lesson (apps/learning/floor_checks.py); the learner can't mark it done.
+SIGNOFF = "signoff"
 
 
 class PublishStatus(models.TextChoices):
@@ -39,6 +43,14 @@ class Course(models.Model):
     # How long a completion certificate stays current, e.g. 36 for a three-year forklift
     # certification. Blank: certificates never expire. See apps/learning/certificates.py.
     valid_for_months = models.PositiveSmallIntegerField(null=True, blank=True)
+    # Titles of other courses in the same tenant that finishing this one also completes,
+    # e.g. the full HazCom course covers Forge Manufacturing's short HazCom lesson, so a
+    # learner never has to take both (progress.credit_other_courses).
+    also_completes = models.JSONField(default=list, blank=True)
+    # Courses to enroll a learner in when they finish this one, optionally only at sites
+    # in a given US state: [{"course": "<title>", "whenState": "CA"}]. HazCom uses it to
+    # switch on its California add-on for California sites (progress.start_follow_ups).
+    follow_ups = models.JSONField(default=list, blank=True)
     # Provenance (apps/library/packs.py): the content pack entry this course came from,
     # kept on library copies so a tenant can see when the library has a newer version.
     content_key = models.CharField(max_length=200, blank=True, default="", db_index=True)

@@ -35,7 +35,7 @@ from rest_framework.views import APIView
 from apps.audit.models import record
 
 from .access import Conflict, get_lesson, require_enrollment
-from .models import AU_CONTENT_TYPES, LessonProgress, SyncReceipt
+from .models import AU_CONTENT_TYPES, SIGNOFF, LessonProgress, SyncReceipt
 from .progress import complete_lesson
 
 try:
@@ -109,6 +109,9 @@ def _apply(request, item: dict, flags: list[str]) -> None:
             # Activities are graded on the server from the learner's answers
             # (LessonActivityView); a queued "complete" would skip the grading.
             raise _NotAllowed("This activity completes when its answers are graded.")
+        if lesson.content_type == SIGNOFF:
+            # A floor check completes only when a supervisor signs it off (floor_checks.py).
+            raise _NotAllowed("Your supervisor signs this lesson off after the floor check.")
 
     recorded_at = datetime.fromtimestamp(item["recordedAt"] / 1000, tz=UTC)
     SyncReceipt.objects.create(

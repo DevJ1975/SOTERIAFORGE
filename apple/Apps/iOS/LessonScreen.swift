@@ -194,6 +194,13 @@ struct LessonScreen: View {
             VideoLessonBody(detail: detail)
         case "game" where detail.gameId != nil:
             CardGameView(lessonId: detail.id, gameId: detail.gameId!, offline: offline) { finished(with: $0) }
+        case "signoff":
+            // A supervisor's floor check: done on the job, signed off in the admin app.
+            Text(detail.completed
+                ? "Your supervisor signed off this floor check."
+                : "This one happens on the job. Ask your supervisor for your floor check: they watch you do each key point, then sign it off.")
+                .font(BrandFont.body)
+                .foregroundStyle(theme.ink2)
         case "quiz":
             Text("Answer the questions below to finish this lesson.")
                 .font(BrandFont.body)
@@ -236,6 +243,7 @@ struct LessonScreen: View {
     private func showsMarkComplete(_ detail: LessonDetail) -> Bool {
         guard !isDone(detail) else { return false }
         if detail.contentType == "game" && detail.gameId != nil { return false }
+        if detail.contentType == "signoff" { return false }  // only a supervisor completes it
         if detail.contentType == "slides" { return completeError != nil }
         return true
     }
