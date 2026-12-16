@@ -267,9 +267,11 @@ class LessonAttemptView(APIView):
             # which attempt this is.
             questions = attempt_questions(quiz, bank, enrollment, used + 1)
             asked = {q["id"] for q in questions}
-            if any(r["questionId"] not in asked for r in responses):
-                # Answers to questions this attempt didn't ask: the page was open across
-                # attempts (another device, an old tab). Reloading shows the right ones.
+            in_bank = {q["id"] for q in bank}
+            if any(r["questionId"] in in_bank - asked for r in responses):
+                # Answers to bank questions this attempt didn't ask: the page was open
+                # across attempts (another device, an old tab). Reloading shows the right
+                # ones. Ids that are not in the bank at all are ignored, as before.
                 raise Conflict("The questions for this attempt changed. Reload the quiz.")
             result = grade(questions, responses, quiz.pass_threshold)
             last = attempts.order_by("-number").values_list("number", flat=True).first() or 0
