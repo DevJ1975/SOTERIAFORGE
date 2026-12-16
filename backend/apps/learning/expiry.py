@@ -21,6 +21,7 @@ from django.db.models import Max
 
 from apps.accounts.models import Member, Role
 from apps.mailer import content, outbox
+from apps.mailer.i18n import lang_for, long_date
 
 from .models import IssuedCertificate
 
@@ -86,8 +87,10 @@ def due(tenant, today: date, remind_days: list[int] | None = None):
     return found
 
 
-def _when(point: int, cert: IssuedCertificate) -> str:
-    day = cert.expires_on.strftime("%B %-d, %Y")
+def _when(point: int, expires_on: date, lang: str = "en") -> str:
+    day = long_date(expires_on, lang)
+    if lang == "es":
+        return f"venció el {day}" if point == 0 else f"vence el {day} (aviso de {point} días)"
     return f"expired {day}" if point == 0 else f"expires {day} ({point}-day notice)"
 
 
@@ -111,15 +114,18 @@ def send_reminders(tenant, today: date, remind_days: list[int] | None = None) ->
             )
             if not claimed:
                 continue
-            digest.append(f"{cert.recipient}: {cert.course_title}, {_when(point, cert)}")
+            # Worded per admin later, in each admin's language.
+            digest.append((cert.recipient, cert.course_title, point, cert.expires_on))
             if learner.email and (learner.pk, enrollment.course_id) not in tracked:
                 days_left = max(0, (cert.expires_on - today).days)
+                lang = lang_for(learner, tenant)
                 message = content.certificate_expiring(
                     learner.label,
                     cert.course_title,
-                    cert.expires_on.strftime("%B %-d, %Y"),
+                    long_date(cert.expires_on, lang),
                     days_left if point else 0,
                     _base_url(learner) + "/",
+                    lang=lang,
                 )
                 kind = "certificate_expired" if point == 0 else "certificate_expiring"
                 if outbox.send(kind, learner.email, message, tenant=tenant, member=learner):
@@ -129,14 +135,19 @@ def send_reminders(tenant, today: date, remind_days: list[int] | None = None) ->
     return sent
 
 
-def _admin_digest(tenant, items: list[str]) -> int:
+def _admin_digest(tenant, rows: list[tuple]) -> int:
     sent = 0
     admins = Member.objects.filter(
         tenant=tenant, role=Role.TENANT_ADMIN, status=Member.Status.ACTIVE
     ).exclude(email="")
     for admin in admins:
+        lang = lang_for(admin, tenant)
+        items = [f"{who}: {course}, {_when(point, day, lang)}" for who, course, point, day in rows]
         message = content.certificate_expiry_digest(
-            admin.label, items, f"{_base_url(admin)}/client-report#expiring"
+            admin.label,
+            items,
+            f"{_base_url(admin)}/client-report#expiring",
+            lang=lang,
         )
         if outbox.send(
             "certificate_expiry_digest", admin.email, message, tenant=tenant, member=admin
