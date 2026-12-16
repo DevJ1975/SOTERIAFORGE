@@ -116,11 +116,100 @@ export interface DeckVersion {
 export interface PublishedDeck {
   lessonId: string;
   version: number;
+  /** A slide deck (format 1), or a Forge Immersive lesson (format 2, `ImmersiveLesson`). */
   deck: Deck;
+  /** Forge Immersive lessons only: the scene kits the lesson's scenes use. */
+  kits?: SceneKit[];
   /** Recorded narration by slide id: an `asset:<uuid>` audio ref. */
   narration?: Record<string, string>;
   /** Uploaded video clip by slide id (`asset:<uuid>`), shown in place of the slide's picture. */
   clips?: Record<string, string>;
+}
+
+// --- Forge Immersive (lesson format 2, rust/forge-deck/src/immersive) ----------------
+// The player draws beat plans from the Rust core; these are the parts it reads.
+
+/** A rectangle in thousandths of the scene (0 to 1000 on both axes). */
+export interface Region {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+export interface SceneKit {
+  slug: string;
+  title: string;
+  /** Width / height in thousandths (1778 is 16:9). */
+  aspect: number;
+  anchors: { name: string; region: Region; description?: string }[];
+  cameras: { name: string; x: number; y: number; zoom: number }[];
+}
+
+export interface ImmersiveLesson {
+  format: 2;
+  title?: string;
+  scenes: { id: string; title?: string; hidden?: boolean; beats?: { id: string }[] }[];
+}
+
+export interface StageElement {
+  type: 'hotspot' | 'label' | 'callout';
+  id: string;
+  anchor: string;
+  label?: string;
+  detail?: string;
+  text?: string;
+  tone?: 'hazard' | 'tip' | 'rule';
+}
+
+export type StageInteraction =
+  | { type: 'hunt'; prompt: string; timeLimitS?: number; xp?: number }
+  | { type: 'sequence'; prompt: string; steps: { id: string; text: string }[]; xp?: number }
+  | { type: 'inspect'; prompt: string; hotspots: string[]; xp?: number }
+  | { type: 'vote'; prompt: string; options: { id: string; text?: string }[] };
+
+/** What is on screen at one beat (`lessonPlan` in forge-deck-wasm). */
+export interface BeatPlan {
+  sceneId: string;
+  sceneTitle: string;
+  beatId: string;
+  beatIndex: number;
+  beatCount: number;
+  stage: { kind: string; kitRef?: string; mood?: 'normal' | 'dim' | 'bright' | 'night' };
+  camera: string | null;
+  move: 'glide' | 'cut' | 'drift';
+  visible: StageElement[];
+  emphasized: string[];
+  emphasis: 'none' | 'pulse' | 'glow' | 'spotlight';
+  narration?: { script: string };
+  interaction?: StageInteraction;
+  reveal?: string;
+  panel?: { blocks: Record<string, unknown>[]; dock?: string };
+  panelDock?: 'full' | 'leading' | 'trailing' | 'bottom' | null;
+  listFallback: string[];
+}
+
+/** Send the one field the activity needs. */
+export type BeatAnswer = { beatId: string } & (
+  | { taps: { x: number; y: number }[] }
+  | { order: string[] }
+  | { opened: string[] }
+  | { optionId: string }
+);
+
+export interface BeatAttempt {
+  beatId: string;
+  kind: string;
+  firstPassed: boolean | null;
+  passed: boolean;
+  attempts: number;
+  xpAwarded: number;
+  /** The latest grade, answer key included (`found`, `missed`, `correctOrder`...). */
+  result: Record<string, unknown>;
+  sceneId: string | null;
+  /** Hidden elements a hunt pointed at, shown once it is answered. */
+  reveal: StageElement[];
+  award?: { awarded: number } | null;
 }
 
 /** Uploaded video clips by slide id, each an `asset:<uuid>` ref. */
@@ -208,6 +297,18 @@ export class BuilderApi {
   answer(lessonId: string, blockId: string, choiceIds: string[]): Promise<SlideAnswer> {
     return firstValueFrom(
       this.http.post<SlideAnswer>(this.url(`lessons/${lessonId}/answers`), { blockId, choiceIds }),
+    );
+  }
+
+  /** A learner's graded activities in a Forge Immersive lesson. */
+  beats(lessonId: string): Promise<BeatAttempt[]> {
+    return firstValueFrom(this.http.get<BeatAttempt[]>(this.url(`lessons/${lessonId}/beats`)));
+  }
+
+  /** Answer an activity on your own. The first answer settles the XP. */
+  answerBeat(lessonId: string, answer: BeatAnswer): Promise<BeatAttempt> {
+    return firstValueFrom(
+      this.http.post<BeatAttempt>(this.url(`lessons/${lessonId}/beats`), answer),
     );
   }
 

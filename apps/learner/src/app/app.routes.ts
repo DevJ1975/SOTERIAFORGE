@@ -8,7 +8,6 @@ import {
   SetPasswordComponent,
 } from '@assurance/auth-ui';
 import type { SfCrumb } from '@assurance/ui';
-import { environment } from '../environments/environment';
 import { dispatchLaunchGuard } from './pages/dispatch/dispatch-launch';
 import type { LessonComponent } from './pages/lesson/lesson.component';
 
@@ -29,9 +28,7 @@ const placeholder = () =>
   import('./pages/forge-placeholder.component').then((m) => m.ForgePlaceholderPageComponent);
 
 export const appRoutes: Routes = [
-  // The iPhone / iPad app signs in with a work email and an emailed code: there is no
-  // tenant subdomain to scope a password sign-in to. On the web, field employees
-  // without email sign in with a username and PIN.
+  // Field employees without email sign in with a username and PIN.
   {
     path: 'login',
     component: LoginComponent,
