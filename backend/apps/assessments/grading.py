@@ -12,6 +12,7 @@ whose `forge_deck` wheel predates `grade_quiz`. They run the same shared cases
 
 import hashlib
 import json
+import re
 from dataclasses import asdict, dataclass
 
 from rest_framework import serializers
@@ -25,10 +26,47 @@ except ImportError:  # the wheel isn't built into this environment
 QUESTION_TYPES = ["mcq", "multi_select", "true_false", "ordering", "matching", "fill_in"]
 
 
+# Where a quiz picture or read-aloud clip may live: an uploaded Forge file
+# ("asset:<uuid>", which the apps swap for a short-lived signed link) or an https
+# address. Anything else (javascript:, data:, plain http) is refused, because the
+# learner's device loads these without asking.
+MEDIA_REF = re.compile(r"^(asset:[0-9a-fA-F-]{36}|https://\S+)$")
+
+
+def _media_ref(value: str) -> str:
+    if not MEDIA_REF.match(value):
+        raise serializers.ValidationError("Use an uploaded file (asset:<id>) or an https link.")
+    return value
+
+
+class MediaRefField(serializers.CharField):
+    """`quizMediaRef` in libs/shared/src/lib/schemas/quiz.ts."""
+
+    def __init__(self, **kwargs):
+        kwargs.setdefault("max_length", 2000)
+        super().__init__(**kwargs)
+        self.validators.append(_media_ref)
+
+
+class ImageSerializer(serializers.Serializer):
+    """A picture on a question, an answer or a matching item (`quizImage`).
+
+    Many Forge learners read little or not at all, so a question can show a photo and
+    an answer can be a photo. `alt` is required: a screen reader says it, and so does
+    the read-aloud button when an answer is a picture with no words.
+    """
+
+    src = MediaRefField()
+    alt = serializers.CharField(max_length=300)
+
+
 class OptionSerializer(serializers.Serializer):
     id = serializers.CharField(max_length=100)
+    # Blank is fine when the option is a picture; `answerable_errors` checks that a
+    # blank option does have one.
     text = serializers.CharField(allow_blank=True, max_length=2000)
     isCorrect = serializers.BooleanField(required=False)
+    image = ImageSerializer(required=False)
 
 
 class FeedbackSerializer(serializers.Serializer):
@@ -52,6 +90,13 @@ class QuestionSerializer(serializers.Serializer):
     # The course objective it tests (e.g. "HAZCOM.4"). A drawn quiz spreads its
     # questions across objectives; see `draw`.
     objective = serializers.CharField(max_length=100, required=False, allow_blank=True)
+    # A photo of what the question is about, and a recorded Coach Ray clip that reads
+    # the question and its answers aloud (the device's own voice reads it otherwise).
+    image = ImageSerializer(required=False)
+    audio = MediaRefField(required=False)
+    # Matching only: pictures for items, keyed by the item's text as `answerKey` spells
+    # it. A pictured left item becomes a photo the learner drops the right label onto.
+    matchingImages = serializers.DictField(child=ImageSerializer(), required=False)
 
 
 class QuestionListSerializer(serializers.ListSerializer):
@@ -258,7 +303,12 @@ def public_question(question: dict) -> dict:
     columns: `left` in authored order and `right` shuffled; a learner answers with
     "left:right" strings in `selectedOptionIds`.
     """
-    options = [{"id": o["id"], "text": o["text"]} for o in question["options"]]
+    options = []
+    for o in question["options"]:
+        option = {"id": o["id"], "text": o["text"]}
+        if o.get("image"):
+            option["image"] = dict(o["image"])
+        options.append(option)
     public = {
         "id": question["id"],
         "type": question["type"],
@@ -266,6 +316,12 @@ def public_question(question: dict) -> dict:
         "points": question["points"],
         "options": options,
     }
+    # Pictures and the read-aloud clip go to learners as authored. Neither is the
+    # answer: which picture is right stays on the server like every other answer key.
+    if question.get("image"):
+        public["image"] = dict(question["image"])
+    if question.get("audio"):
+        public["audio"] = question["audio"]
     if question.get("critical"):
         # Learners are told which questions they must get right, as games brief their
         # critical steps up front. It isn't the answer, only how much it matters.
@@ -279,6 +335,14 @@ def public_question(question: dict) -> dict:
         left = list(dict.fromkeys(a for a, _ in pairs))
         right = list(dict.fromkeys(b for _, b in pairs))
         public["matching"] = {"left": left, "right": _stable_shuffle(question["id"], right)}
+        # Only pictures for items that are on screen, so a stale key can't leak an
+        # old pairing.
+        shown = set(left) | set(right)
+        images = {
+            k: dict(v) for k, v in (question.get("matchingImages") or {}).items() if k in shown
+        }
+        if images:
+            public["matching"]["images"] = images
     return public
 
 

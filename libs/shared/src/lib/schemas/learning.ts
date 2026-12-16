@@ -104,6 +104,10 @@ export const apiCourseOutline = apiCourse.extend({
 });
 export type ApiCourseOutline = z.infer<typeof apiCourseOutline>;
 
+/** A picture on a question or answer: an `asset:` ref or https URL, and its description. */
+export const apiQuizImage = z.object({ src: z.string(), alt: z.string() });
+export type ApiQuizImage = z.infer<typeof apiQuizImage>;
+
 /** A question as learners see it: no correct flags, answer key or feedback. */
 export const apiQuestion = z.object({
   id: z.string(),
@@ -111,9 +115,27 @@ export const apiQuestion = z.object({
   prompt: z.string(),
   points: int,
   /** Choice options, or the items to put in order (shown in a stable shuffle). */
-  options: z.array(z.object({ id: z.string(), text: z.string() })),
+  options: z.array(
+    z.object({
+      id: z.string(),
+      text: z.string(),
+      /** A picture answer; its `alt` names it when `text` is blank. */
+      image: apiQuizImage.optional(),
+    }),
+  ),
   /** Matching only: answer with `"left:right"` strings in `selectedOptionIds`. */
-  matching: z.object({ left: z.array(z.string()), right: z.array(z.string()) }).optional(),
+  matching: z
+    .object({
+      left: z.array(z.string()),
+      right: z.array(z.string()),
+      /** Pictures for items, by item text. A pictured left item is a drop target. */
+      images: z.record(z.string(), apiQuizImage).optional(),
+    })
+    .optional(),
+  /** A photo of what the question asks about (`asset:` ref or https URL). */
+  image: apiQuizImage.optional(),
+  /** A recorded Coach Ray clip reading the question aloud (`asset:` ref or https URL). */
+  audio: z.string().optional(),
   /** A must-know question: a wrong answer fails the attempt whatever the score. */
   critical: z.boolean().optional(),
 });

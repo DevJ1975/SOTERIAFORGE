@@ -283,6 +283,11 @@ def _items(where: str, lesson: dict) -> list[dict]:
                 "wrong": [_str(f"{qw}.wrong", w, limit=300) for w in wrong],
                 "why": _str(f"{qw}.why", item.get("why"), limit=800),
                 "cite": _str(f"{qw}.cite", item.get("cite"), required=False, limit=120),
+                # Optional, for learners who read little: a photo of what the question
+                # is about and a recorded Coach Ray clip reading it. The quiz checks
+                # (parse_questions) hold them to uploaded files or https links.
+                **({"image": item["image"]} if isinstance(item.get("image"), dict) else {}),
+                **({"audio": item["audio"]} if isinstance(item.get("audio"), str) else {}),
             }
         )
     return checked
@@ -373,6 +378,7 @@ def _quiz(where: str, lesson: dict) -> dict:
                 ],
                 "answerKey": [],
                 "feedback": {"correct": why, "incorrect": why},
+                **{k: item[k] for k in ("image", "audio") if k in item},
             }
         )
     try:

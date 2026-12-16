@@ -74,6 +74,13 @@ struct QuizView: View {
                 .font(BrandFont.bodyMedium)
                 .foregroundStyle(theme.ink)
                 .fixedSize(horizontal: false, vertical: true)
+            // For learners who read little: hear the question (Coach Ray's clip, or the
+            // device's voice) and see what it's about.
+            ListenButton(key: "quiz-\(question.id)", text: question.speech, clip: question.audio)
+            if let image = question.image {
+                QuizPicture(picture: image)
+                    .frame(maxWidth: 520, maxHeight: 260)
+            }
             QuestionInput(question: question, answer: binding(for: question), mark: marked)
                 .disabled(solved || (!quiz.isCheck && attempt?.passed == true))
             if quiz.isCheck {
@@ -214,6 +221,8 @@ struct QuestionInput: View {
                 .autocorrectionDisabled()
         case "ordering":
             OrderingInput(question: question, answer: $answer)
+        case "matching" where !(question.matching?.images ?? [:]).isEmpty:
+            PictureMatchInput(question: question, answer: $answer)
         case "matching":
             matching
         default:
@@ -221,8 +230,76 @@ struct QuestionInput: View {
         }
     }
 
+    private var hasPictureOptions: Bool { question.options.contains { $0.image != nil } }
+
     /// mcq, true_false (one answer) and multi_select (several).
-    private var choices: some View {
+    @ViewBuilder private var choices: some View {
+        if hasPictureOptions { pictureChoices } else { wordChoices }
+    }
+
+    private func choose(_ option: Question.Option, multiple: Bool, selected: Set<String>) {
+        var next = selected
+        let on = selected.contains(option.id)
+        if multiple {
+            if on { next.remove(option.id) } else { next.insert(option.id) }
+        } else {
+            next = [option.id]
+        }
+        // Keep the options' order so the request is stable.
+        answer.selectedOptionIds = question.options.map(\.id).filter(next.contains)
+    }
+
+    /// Picture answers: a grid of big photo tiles, the photo is the answer. Words under
+    /// it when the author gave some; VoiceOver reads the words or the picture's
+    /// description.
+    private var pictureChoices: some View {
+        let multiple = question.type == "multi_select"
+        let selected = Set(answer.selectedOptionIds ?? [])
+        return VStack(alignment: .leading, spacing: BrandMetric.space2) {
+            if multiple {
+                Text("Choose all that apply.").font(BrandFont.caption).foregroundStyle(theme.muted)
+            }
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: BrandMetric.space2)], spacing: BrandMetric.space2) {
+                ForEach(Array(question.options.enumerated()), id: \.element.id) { index, option in
+                    let on = selected.contains(option.id)
+                    Button { choose(option, multiple: multiple, selected: selected) } label: {
+                        VStack(spacing: BrandMetric.space1) {
+                            if let image = option.image {
+                                QuizPicture(picture: image, decorative: true)
+                                    .aspectRatio(4 / 3, contentMode: .fit)
+                            }
+                            HStack(spacing: BrandMetric.space1) {
+                                Text(String(Character(UnicodeScalar(65 + index)!)))
+                                    .font(BrandFont.bodyMedium)
+                                    .foregroundStyle(on ? theme.ember : theme.muted)
+                                if !option.text.isEmpty {
+                                    Text(option.text).font(BrandFont.body).foregroundStyle(theme.ink)
+                                        .multilineTextAlignment(.leading)
+                                }
+                                Spacer(minLength: 0)
+                                Image(systemName: on ? "checkmark.circle.fill" : "circle")
+                                    .foregroundStyle(on ? theme.ember : theme.muted)
+                            }
+                        }
+                        .padding(BrandMetric.space2)
+                        .frame(maxWidth: .infinity, minHeight: 140)
+                        .background(on ? theme.emberSoft : theme.cream, in: RoundedRectangle(cornerRadius: BrandMetric.radiusSm))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: BrandMetric.radiusSm)
+                                .stroke(on ? theme.ember : Color.clear, lineWidth: 3)
+                        )
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(Text(option.name))
+                    .accessibilityAddTraits(on ? [.isButton, .isSelected] : .isButton)
+                }
+            }
+        }
+    }
+
+    private var wordChoices: some View {
         let multiple = question.type == "multi_select"
         let selected = Set(answer.selectedOptionIds ?? [])
         return VStack(alignment: .leading, spacing: BrandMetric.space2) {
@@ -231,16 +308,7 @@ struct QuestionInput: View {
             }
             ForEach(question.options) { option in
                 let on = selected.contains(option.id)
-                Button {
-                    var next = selected
-                    if multiple {
-                        if on { next.remove(option.id) } else { next.insert(option.id) }
-                    } else {
-                        next = [option.id]
-                    }
-                    // Keep the options' order so the request is stable.
-                    answer.selectedOptionIds = question.options.map(\.id).filter(next.contains)
-                } label: {
+                Button { choose(option, multiple: multiple, selected: selected) } label: {
                     HStack(alignment: .firstTextBaseline, spacing: BrandMetric.space2) {
                         Image(systemName: multiple ? (on ? "checkmark.square.fill" : "square") : (on ? "largecircle.fill.circle" : "circle"))
                             .foregroundStyle(on ? theme.ember : theme.muted)
@@ -309,6 +377,9 @@ struct OrderingInput: View {
             ForEach(Array(order.enumerated()), id: \.element) { index, id in
                 HStack(spacing: BrandMetric.space2) {
                     Text("\(index + 1).").font(BrandFont.bodyMedium).foregroundStyle(theme.muted).monospacedDigit()
+                    if let image = question.options.first(where: { $0.id == id })?.image {
+                        QuizPicture(picture: image, decorative: true).frame(width: 56, height: 56)
+                    }
                     Text(text(id)).font(BrandFont.body).foregroundStyle(theme.ink)
                     Spacer()
                     Button { move(index, by: -1) } label: { Image(systemName: "chevron.up") }
@@ -335,7 +406,7 @@ struct OrderingInput: View {
     private var currentOrder: [String] { answer.order ?? question.options.map(\.id) }
 
     private func text(_ id: String) -> String {
-        question.options.first { $0.id == id }?.text ?? id
+        question.options.first { $0.id == id }?.name ?? id
     }
 
     private func move(_ index: Int, by step: Int) {
@@ -344,5 +415,132 @@ struct OrderingInput: View {
         guard order.indices.contains(target) else { return }
         order.swapAt(index, target)
         answer.order = order
+    }
+}
+
+/// Photo drag-and-drop for a matching question (the web's picture-match component):
+/// each left-hand item is a photo with a slot under it; drag a word tile onto the
+/// photo, or tap the word, then tap the photo. Tapping works with VoiceOver, Switch
+/// Control and gloves, so dragging is never the only way. Sent as `"left:right"` pairs
+/// like any matching answer, and graded by the server.
+struct PictureMatchInput: View {
+    @Environment(\.forgeTheme) private var theme
+    let question: Question
+    @Binding var answer: QuestionAnswer
+    @State private var picked: String?
+    /// Matches made so far. Only a full set goes into the answer (`isComplete` counts
+    /// any pairs as an answer), so a half-done board lives here.
+    @State private var partial: [String: String]?
+
+    private var left: [String] { question.matching?.left ?? [] }
+    private var right: [String] { question.matching?.right ?? [] }
+    private var images: [String: Question.Picture] { question.matching?.images ?? [:] }
+
+    /// The current matches: the half-done board, else read back from the answer.
+    private var chosen: [String: String] {
+        if let partial { return partial }
+        var out: [String: String] = [:]
+        for pair in answer.selectedOptionIds ?? [] {
+            let parts = pair.split(separator: ":", maxSplits: 1).map(String.init)
+            if parts.count == 2, !parts[1].isEmpty { out[parts[0]] = parts[1] }
+        }
+        return out
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: BrandMetric.space3) {
+            Text("Drag each word onto its picture. Or tap a word, then tap the picture.")
+                .font(BrandFont.caption)
+                .foregroundStyle(theme.muted)
+            FlowTiles(items: right, picked: $picked, images: images)
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: BrandMetric.space2)], spacing: BrandMetric.space2) {
+                ForEach(Array(left.enumerated()), id: \.element) { index, item in
+                    photo(item, number: index + 1)
+                }
+            }
+        }
+    }
+
+    private func photo(_ item: String, number: Int) -> some View {
+        let match = chosen[item]
+        return Button { place(on: item) } label: {
+            VStack(spacing: BrandMetric.space1) {
+                if let image = images[item] {
+                    QuizPicture(picture: image, contentMode: .fill, decorative: true)
+                        .aspectRatio(4 / 3, contentMode: .fit)
+                } else {
+                    Text(item).font(BrandFont.bodyMedium).foregroundStyle(theme.ink)
+                        .frame(maxWidth: .infinity, minHeight: 80)
+                }
+                Text(match ?? "Drop a word here")
+                    .font(match == nil ? BrandFont.caption : BrandFont.bodyMedium)
+                    .foregroundStyle(match == nil ? theme.muted : theme.ink)
+                    .frame(maxWidth: .infinity, minHeight: 48)
+                    .background(
+                        RoundedRectangle(cornerRadius: BrandMetric.radiusSm)
+                            .strokeBorder(match == nil ? theme.line : theme.ember,
+                                          style: StrokeStyle(lineWidth: 2, dash: match == nil ? [6] : []))
+                    )
+            }
+            .padding(BrandMetric.space2)
+            .background(theme.cream, in: RoundedRectangle(cornerRadius: BrandMetric.radiusSm))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .dropDestination(for: String.self) { dropped, _ in
+            guard let word = dropped.first, right.contains(word) else { return false }
+            set(item, word)
+            return true
+        }
+        .accessibilityLabel(Text("Picture \(number): \(images[item]?.alt ?? item). "
+            + (match.map { "Matched with \($0)." } ?? (picked.map { "Place \($0) here." } ?? "Empty."))))
+        .accessibilityAction(named: "Remove word") { if match != nil { set(item, nil) } }
+    }
+
+    private func place(on item: String) {
+        guard let word = picked else { return }
+        set(item, word)
+        picked = nil
+    }
+
+    private func set(_ item: String, _ word: String?) {
+        var next = chosen
+        next[item] = word
+        partial = next
+        // Only a full set is an answer (isComplete then holds), as with the menus.
+        answer.selectedOptionIds = left.allSatisfy { next[$0] != nil }
+            ? left.map { "\($0):\(next[$0]!)" }
+            : nil
+    }
+}
+
+/// The word tiles to drag (or tap) onto the pictures.
+private struct FlowTiles: View {
+    @Environment(\.forgeTheme) private var theme
+    let items: [String]
+    @Binding var picked: String?
+    let images: [String: Question.Picture]
+
+    var body: some View {
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: 120), spacing: BrandMetric.space2)], spacing: BrandMetric.space2) {
+            ForEach(items, id: \.self) { item in
+                let on = picked == item
+                Button { picked = on ? nil : item } label: {
+                    HStack(spacing: BrandMetric.space1) {
+                        if let image = images[item] {
+                            QuizPicture(picture: image, decorative: true).frame(width: 40, height: 40)
+                        }
+                        Text(item).font(BrandFont.bodyMedium).foregroundStyle(theme.ink)
+                    }
+                    .padding(.horizontal, BrandMetric.space3)
+                    .frame(maxWidth: .infinity, minHeight: 48)
+                    .background(on ? theme.emberSoft : theme.surface, in: RoundedRectangle(cornerRadius: BrandMetric.radiusSm))
+                    .overlay(RoundedRectangle(cornerRadius: BrandMetric.radiusSm).stroke(on ? theme.ember : theme.line, lineWidth: 2))
+                }
+                .buttonStyle(.plain)
+                .draggable(item)
+                .accessibilityAddTraits(on ? .isSelected : [])
+            }
+        }
     }
 }
