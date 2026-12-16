@@ -82,6 +82,28 @@
           "note": ""
         }
       ]
+    },
+    {
+      "slug": "heat",
+      "title": "Heat Illness Prevention",
+      "summary": "Spot the signs of heat illness, drink and rest before you need to, and know what to do when a coworker is in trouble.",
+      "intro": "Start with Beat the Heat.\nWork in Nevada or California? Also take your state's add-on.\nThis covers the training topics in OSHA's heat guidance and the Nevada and California heat rules. Your employer still sets up water, rest, shade and an emergency plan at your site, and remains responsible for following the rules that apply to it.\nIf you or a coworker feels sick in the heat, stop, tell someone, and cool down. Confusion or collapse is a 911 call.",
+      "trailer": "media/heat.mp4",
+      "poster": "media/heat.jpg",
+      "courses": [
+        {
+          "title": "Heat Illness Prevention: Beat the Heat",
+          "note": "Start here"
+        },
+        {
+          "title": "Heat Illness Prevention: Nevada",
+          "note": "Nevada sites"
+        },
+        {
+          "title": "Heat Illness Prevention: California",
+          "note": "California sites"
+        }
+      ]
     }
   ]
 }

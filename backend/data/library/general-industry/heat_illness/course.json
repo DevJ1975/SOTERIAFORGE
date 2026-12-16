@@ -1,0 +1,2199 @@
+{
+  "format": 1,
+  "pack": "heat",
+  "version": "0.1.0",
+  "category": "general-industry",
+  "assetPrefix": "heat-",
+  "title": "Heat Illness Prevention: Beat the Heat",
+  "description": "Coach Ray's course on working safely in heat, indoors and out: how heat gets you, the signs of heat illness, water, rest and shade, easing in new and returning workers, and what to do in a heat emergency. Ends with a supervisor floor check. State add-ons for Nevada and California.",
+  "summary": "Heat illness is preventable. Know the signs, drink before you're thirsty, rest somewhere cool, ease new workers in, and treat confusion in the heat as a 911 call.",
+  "tags": ["heat", "heat-illness", "general-industry", "construction", "hospitality"],
+  "cover": "cover",
+  "voice": {
+    "provider": "elevenlabs",
+    "id": "1S5D8qkOhodSWhgvRavU",
+    "name": "Coach Ray (Nick - Warm, Smooth & Powerful)",
+    "model": "eleven_v4"
+  },
+  "review": {
+    "status": "draft",
+    "reviewer": "",
+    "credential": "",
+    "reviewedOn": "",
+    "notes": "Drafted by Claude for Jay's technical review (OSHA #501 trainer). Claim: covers the heat illness training topics in Nevada R131-24 sec. 7 and Cal/OSHA 8 CCR 3395(h) and 3396(h) (with the state add-ons); the employer remains responsible for its site plan, the floor check and site-specific training. Never say it 'meets' a standard."
+  },
+  "pictures": {
+    "cover": {
+      "file": "cover.jpg"
+    },
+    "story_laundry": {
+      "file": "story_laundry.jpg"
+    },
+    "story_help": {
+      "file": "story_help.jpg"
+    },
+    "heat_body": {
+      "file": "heat_body.jpg"
+    },
+    "kitchen": {
+      "file": "kitchen.jpg"
+    },
+    "heat_meter": {
+      "file": "heat_meter.jpg"
+    },
+    "cramps": {
+      "file": "cramps.jpg"
+    },
+    "exhaustion": {
+      "file": "exhaustion.jpg"
+    },
+    "stroke_help": {
+      "file": "stroke_help.jpg"
+    },
+    "water_station": {
+      "file": "water_station.jpg"
+    },
+    "shade_rest": {
+      "file": "shade_rest.jpg"
+    },
+    "cooling_vest": {
+      "file": "cooling_vest.jpg"
+    },
+    "new_worker": {
+      "file": "new_worker.jpg"
+    },
+    "returning": {
+      "file": "returning.jpg"
+    },
+    "pharmacist": {
+      "file": "pharmacist.jpg"
+    },
+    "laundry": {
+      "file": "laundry.jpg"
+    },
+    "ac_down": {
+      "file": "ac_down.jpg"
+    },
+    "trailer": {
+      "file": "trailer.jpg"
+    },
+    "calling": {
+      "file": "calling.jpg"
+    },
+    "cooling_tub": {
+      "file": "cooling_tub.jpg"
+    },
+    "stay_with": {
+      "file": "stay_with.jpg"
+    },
+    "buddy": {
+      "file": "buddy.jpg"
+    },
+    "huddle": {
+      "file": "huddle.jpg"
+    },
+    "speak_up": {
+      "file": "speak_up.jpg"
+    },
+    "floor_check": {
+      "file": "floor_check.jpg"
+    },
+    "src_steam": {
+      "file": "src_steam.jpg"
+    },
+    "src_suit": {
+      "file": "src_suit.jpg"
+    },
+    "src_loose": {
+      "file": "src_loose.jpg"
+    },
+    "src_ac": {
+      "file": "src_ac.jpg"
+    },
+    "sig_rash": {
+      "file": "sig_rash.jpg"
+    },
+    "sig_confused": {
+      "file": "sig_confused.jpg"
+    },
+    "sig_faint": {
+      "file": "sig_faint.jpg"
+    },
+    "act_liedown": {
+      "file": "act_liedown.jpg"
+    },
+    "act_dryshirt": {
+      "file": "act_dryshirt.jpg"
+    },
+    "risk_flu": {
+      "file": "risk_flu.jpg"
+    },
+    "risk_office": {
+      "file": "risk_office.jpg"
+    },
+    "risk_veteran": {
+      "file": "risk_veteran.jpg"
+    },
+    "risk_heatwave": {
+      "file": "risk_heatwave.jpg"
+    }
+  },
+  "videos": {},
+  "decks": {
+    "l0": [
+      {
+        "id": "l0_1",
+        "title": "Day three",
+        "layout": "media_right",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "l0_1-p",
+            "assetRef": "picture:story_laundry",
+            "alt": "A young worker in a hot hotel laundry room loading towels into a large industrial dryer, sweat on his face."
+          },
+          {
+            "type": "bullets",
+            "id": "l0_1-b",
+            "items": ["Third day on the job.", "Hot laundry, dryers running.", "Skipped his break."]
+          }
+        ],
+        "narration": {
+          "script": "Meet Tomas. It's July, it's his third day in the hotel laundry, and the dryers are running full. He's strong, he's young, and he wants to make a good first impression, so he skips his break and keeps going. By two in the afternoon he has a pounding headache, he feels sick, and he's a little confused about which cart goes where. Nobody's noticed yet. Let's see how this goes.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "l0_2",
+        "title": "Ana notices",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "l0_2-p",
+            "assetRef": "picture:story_help",
+            "alt": "Two coworkers helping a dizzy worker sit down in a cool break room, one pressing a cold wet towel to his neck."
+          },
+          {
+            "type": "bullets",
+            "id": "l0_2-b",
+            "items": [
+              "Confused and unsteady: an emergency.",
+              "Call for help. Cool him fast.",
+              "Stay with him."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "l0_2-c",
+            "tone": "tip",
+            "text": "Your emergency number: {{site.emergency_number}}"
+          }
+        ],
+        "narration": {
+          "script": "His coworker Ana notices he's slurring a little and holding the wall. She doesn't tell him to tough it out. She stops the work, calls for help, and gets him into the cool break room while someone calls nine one one. They soak his shirt with cold water and fan him until the ambulance arrives. Tomas lives because someone knew the signs and acted fast. By the end of this course, that someone can be you.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      }
+    ],
+    "l1": [
+      {
+        "id": "l1_1",
+        "title": "How your body stays cool",
+        "layout": "media_right",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "l1_1-p",
+            "assetRef": "picture:heat_body",
+            "alt": "A worker wiping sweat from his forehead on a sunny loading dock."
+          },
+          {
+            "type": "bullets",
+            "id": "l1_1-b",
+            "items": [
+              "Your body cools by sweating.",
+              "Humidity slows sweat from drying.",
+              "Hard work and heavy gear add heat."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Your body runs best at about ninety-eight point six degrees. To stay there, it moves blood to your skin and sweats. As the sweat dries, it carries heat away. When the air is hot and humid, or you're working hard, or you're wearing heavy gear, that system can't keep up. Your core temperature climbs, and that's when heat illness starts.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "l1_2",
+        "title": "Heat comes from four places",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "l1_2-p",
+            "assetRef": "picture:kitchen",
+            "alt": "A busy commercial kitchen line with flames on the range and steam from pots, cooks in aprons."
+          },
+          {
+            "type": "bullets",
+            "id": "l1_2-b",
+            "items": [
+              "Air temperature and humidity.",
+              "Sun and hot equipment.",
+              "Hard work.",
+              "Clothing and gear."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "l1_2-c",
+            "tone": "rule",
+            "text": "Heat index = temperature + humidity. Your plan's triggers apply."
+          }
+        ],
+        "narration": {
+          "script": "Heat builds from four places. The air temperature and humidity. The sun, or hot equipment like dryers, ovens, steam and engines, which radiate heat at you. Your own work, because muscles make heat. And what you wear, because coveralls, aprons and protective suits trap it. The heat index, which mixes temperature and humidity, is a better warning than the thermometer alone. Your site's plan says when extra steps kick in.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "l1_3",
+        "title": "No heat rule? You're still covered",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "l1_3-p",
+            "assetRef": "picture:heat_meter",
+            "alt": "A supervisor holding a handheld heat stress meter at a warehouse dock."
+          },
+          {
+            "type": "bullets",
+            "id": "l1_3-b",
+            "items": [
+              "Federal heat rule: proposed, not final.",
+              "The General Duty Clause still applies.",
+              "Some states have their own heat rules."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "l1_3-c",
+            "tone": "rule",
+            "text": "OSH Act 5(a)(1); OSHA heat emphasis program CPL 03-00-024 (2026)."
+          }
+        ],
+        "narration": {
+          "script": "There's no federal OSHA heat standard yet. OSHA proposed one in 2024 and is still working on it. But your employer still has to protect you from recognized hazards, and heat is one of them. OSHA runs a heat inspection program across dozens of industries, and states like Nevada and California have their own heat rules. Your site's heat plan is where the rules turn into what you actually do.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "notes": "Trainer: check the status of OSHA's heat rulemaking (RIN 1218-AD39) before each delivery. The regulatory agenda targeted a supplemental proposal for Dec 2026 and final action for Oct 2027."
+      }
+    ],
+    "l2": [
+      {
+        "id": "l2_1",
+        "title": "The milder ones",
+        "layout": "media_right",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "l2_1-p",
+            "assetRef": "picture:cramps",
+            "alt": "A worker sitting on a crate in the shade rubbing a cramped calf muscle."
+          },
+          {
+            "type": "bullets",
+            "id": "l2_1-b",
+            "items": [
+              "Heat rash: red, itchy bumps.",
+              "Heat cramps: painful spasms.",
+              "Fainting: stand up slowly.",
+              "Stop, cool off, drink, tell someone."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Heat illness comes in steps. Heat rash is red, itchy bumps where sweat gets trapped. Heat cramps are painful muscle spasms, often in the legs or belly. Fainting can happen when you stand up fast or stand still too long in the heat. None of these are something to shrug off. Each one means your body is losing the battle, so stop, cool down, drink water and tell your supervisor.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "l2_2",
+        "title": "Heat exhaustion",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "l2_2-p",
+            "assetRef": "picture:exhaustion",
+            "alt": "A pale, sweaty worker sitting in an air-conditioned break room while a coworker hands him a cup of water."
+          },
+          {
+            "type": "bullets",
+            "id": "l2_2-b",
+            "items": [
+              "Heavy sweat, clammy skin, dizzy, sick.",
+              "Move to cool. Loosen clothes. Cool cloths.",
+              "Sip water if alert. Stay with them.",
+              "Worse or not improving? Emergency."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "l2_2-c",
+            "tone": "tip",
+            "text": "Never send someone with symptoms off alone to cool down."
+          }
+        ],
+        "narration": {
+          "script": "Heat exhaustion is the warning shot. Heavy sweating, cool clammy skin, weakness, dizziness, headache, nausea, thirst, and a fast pulse. Get the person out of the heat to a cooler place, loosen their clothing, put cool wet cloths on them, and have them sip water if they're alert. Someone stays with them. If they get worse, or aren't getting better quickly, treat it as an emergency.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "l2_3",
+        "title": "Heat stroke is a 911 call",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "l2_3-p",
+            "assetRef": "picture:stroke_help",
+            "alt": "Coworkers kneeling beside a collapsed worker in the shade, soaking his shirt with water and fanning him, one on the phone."
+          },
+          {
+            "type": "bullets",
+            "id": "l2_3-b",
+            "items": [
+              "Confused, slurring, acting strange.",
+              "Very hot skin, seizure, collapse.",
+              "May still be sweating.",
+              "Call 911 now. Cool them fast."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "l2_3-c",
+            "tone": "rule",
+            "text": "Emergency: {{site.emergency_number}}"
+          }
+        ],
+        "narration": {
+          "script": "Heat stroke is the one that kills. The body's cooling has failed. Watch for confusion, slurred speech, acting strange, very hot skin, a seizure, or passing out. Their skin may be dry, or they may still be sweating, so sweat doesn't rule it out. Confusion in the heat means call nine one one, right now. Then cool them as fast as you can while you wait.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      }
+    ],
+    "l3": [
+      {
+        "id": "l3_1",
+        "title": "Water: drink before you're thirsty",
+        "layout": "media_right",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "l3_1-p",
+            "assetRef": "picture:water_station",
+            "alt": "A water cooler with paper cups on a table in the shade next to a work area."
+          },
+          {
+            "type": "bullets",
+            "id": "l3_1-b",
+            "items": [
+              "1 cup every 15 to 20 minutes.",
+              "About a quart an hour.",
+              "Sweating 2+ hours? Add a sports drink.",
+              "Skip energy drinks and alcohol."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "l3_1-c",
+            "tone": "tip",
+            "text": "Water at your site: {{site.water_locations}}"
+          }
+        ],
+        "narration": {
+          "script": "Thirst shows up late. In the heat, drink about a cup of water every fifteen to twenty minutes, even if you don't feel thirsty. That's about a quart an hour. Don't chug a gallon at once, and don't go over about a quart and a half an hour. If you'll be sweating for more than two hours, a sports drink at meals or breaks helps replace salt. Skip energy drinks and alcohol: they work against you.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "l3_2",
+        "title": "Rest, shade, cool air",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "l3_2-p",
+            "assetRef": "picture:shade_rest",
+            "alt": "An outdoor crew resting under a pop-up shade canopy with water bottles."
+          },
+          {
+            "type": "bullets",
+            "id": "l3_2-b",
+            "items": [
+              "Breaks in shade or A/C.",
+              "Feel off? Cool down now.",
+              "Very hot air: fans help less."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "l3_2-c",
+            "tone": "tip",
+            "text": "Cool-down area: {{site.cooldown_area}}"
+          }
+        ],
+        "narration": {
+          "script": "Rest is part of the job in the heat, not a favor. Take your breaks in the shade or somewhere air-conditioned, and take extra ones if you start to feel off. When the air is hotter than your skin, a fan can blow even more heat onto you, so cool air, shade and water matter more than a fan. If you need a break to cool down, take it, and tell your lead.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "l3_3",
+        "title": "Dress for it, check yourself",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "l3_3-p",
+            "assetRef": "picture:cooling_vest",
+            "alt": "A worker in coveralls putting on a blue cooling vest before going into a hot work area."
+          },
+          {
+            "type": "bullets",
+            "id": "l3_3-b",
+            "items": [
+              "Light, loose, breathable when you can.",
+              "Heavy gear: ask about cooling and breaks.",
+              "Dark urine? Drink more."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Wear light-colored, loose, breathable clothes when your job allows it. If your job needs heavy gear, ask about cooling vests or more breaks. And check yourself: dark yellow urine, or not needing to go for hours, means you're behind on water. Hot gear is a reason to plan more rest, not a reason to skip the gear.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      }
+    ],
+    "l4": [
+      {
+        "id": "l4_1",
+        "title": "The first week is the danger zone",
+        "layout": "media_right",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "l4_1-p",
+            "assetRef": "picture:new_worker",
+            "alt": "An experienced worker showing a new hire where the water and shade are on a hot loading dock."
+          },
+          {
+            "type": "bullets",
+            "id": "l4_1-b",
+            "items": [
+              "Most heat deaths: the first days.",
+              "Your body adapts in 1 to 2 weeks.",
+              "New? Start light, build up daily."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "l4_1-c",
+            "tone": "rule",
+            "text": "NIOSH: about 20% exposure on day 1, up about 20% a day."
+          }
+        ],
+        "narration": {
+          "script": "Here's the part that surprises people. When OSHA looks back at heat deaths at work, most of them happened in the worker's first days on the job. Your body needs time to get used to the heat. That's called acclimatization, and it takes one to two weeks. New workers should start with lighter heat exposure, about a fifth of a full load on day one, building up a little each day.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "l4_2",
+        "title": "Coming back counts too",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "l4_2-p",
+            "assetRef": "picture:returning",
+            "alt": "A worker returning from leave, talking with his supervisor at the start of a shift near a sunny yard."
+          },
+          {
+            "type": "bullets",
+            "id": "l4_2-b",
+            "items": [
+              "A week or more away? Ease back in.",
+              "First heat wave of the year: same thing.",
+              "Start around half, build up."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "You lose that adaptation fast. After a week or more away, from vacation, an illness or an injury, treat yourself like you're new for a few days. The same goes for the first big heat wave of the year, even if you've worked here for years. Experienced workers coming back usually start around half their normal heat exposure and work back up over a few days.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "l4_3",
+        "title": "What raises your risk",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "l4_3-p",
+            "assetRef": "picture:pharmacist",
+            "alt": "A worker talking with a pharmacist across a pharmacy counter."
+          },
+          {
+            "type": "bullets",
+            "id": "l4_3-b",
+            "items": [
+              "Illness, fever, poor sleep, alcohol.",
+              "Past heat illness, heart conditions.",
+              "Some medicines.",
+              "Ask your doctor or pharmacist."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Some things make heat harder on anyone. Being sick or having a fever. Not sleeping. Drinking alcohol the night before. Having had heat illness before. Heart conditions, and some medicines, like water pills, some blood pressure drugs and some allergy drugs. You don't have to tell us your medical history. But do ask your doctor or pharmacist whether your medicine affects how you handle heat.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      }
+    ],
+    "l5": [
+      {
+        "id": "l5_1",
+        "title": "Indoor heat is real heat",
+        "layout": "media_right",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "l5_1-p",
+            "assetRef": "picture:laundry",
+            "alt": "An industrial laundry with steam presses and large dryers, workers folding linens."
+          },
+          {
+            "type": "bullets",
+            "id": "l5_1-b",
+            "items": [
+              "Laundries, kitchens, dish rooms.",
+              "Boiler and engine rooms.",
+              "Warehouses and trailers.",
+              "Steam and humidity make it worse."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Heat illness isn't just an outdoor problem. Laundries, kitchens, dish rooms, boiler and engine rooms, warehouses without air conditioning, and trailers parked at the dock can all get hotter than outside. Steam and humid air make it worse, because sweat can't dry. Everything you just learned about water, rest and the signs applies inside too.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "l5_2",
+        "title": "When the A/C quits",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "l5_2-p",
+            "assetRef": "picture:ac_down",
+            "alt": "A maintenance tech working on a rooftop air conditioning unit while a supervisor looks on."
+          },
+          {
+            "type": "bullets",
+            "id": "l5_2-b",
+            "items": [
+              "A/C down? Report it now.",
+              "Water and cool-down breaks.",
+              "Watch each other."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "l5_2-c",
+            "tone": "tip",
+            "text": "Report it: {{site.report_method}}"
+          }
+        ],
+        "narration": {
+          "script": "Air-conditioned work areas are usually safe from heat. But equipment fails, often on the hottest day of the year. If the cooling goes down, tell your supervisor right away. Until it's fixed, your area needs the same protections as any hot job: water, cool-down breaks somewhere cool, and people watching each other for the signs. Don't wait it out quietly.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "l5_3",
+        "title": "Hot spots: trailers and vehicles",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "l5_3-p",
+            "assetRef": "picture:trailer",
+            "alt": "A worker unloading boxes from the back of a hot semi-trailer at a sunny loading dock."
+          },
+          {
+            "type": "bullets",
+            "id": "l5_3-b",
+            "items": [
+              "Trailers and cabs bake in the sun.",
+              "Shorter stretches, water with you.",
+              "Nobody alone without check-ins."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Two spots catch people out. The inside of a trailer at the dock, which can bake in the sun, and the cab of a vehicle or forklift sitting in the sun. Work them in shorter stretches, take water with you, and get out to cool down between loads. Never leave anyone working alone in a hot trailer without a way to check on them.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      }
+    ],
+    "l6": [
+      {
+        "id": "l6_1",
+        "title": "Someone's in trouble: call",
+        "layout": "media_right",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "l6_1-p",
+            "assetRef": "picture:calling",
+            "alt": "A worker on a phone at a dock door, waving toward the street while a coworker kneels by someone on the ground."
+          },
+          {
+            "type": "bullets",
+            "id": "l6_1-b",
+            "items": [
+              "Confused or collapsed: call 911.",
+              "Then your site's emergency contact.",
+              "Give the exact door or dock.",
+              "Send someone to meet the ambulance."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "l6_1-c",
+            "tone": "rule",
+            "text": "Emergency: {{site.emergency_number}}"
+          }
+        ],
+        "narration": {
+          "script": "If someone is confused, slurring, acting strange, has a seizure or passes out in the heat, treat it as heat stroke. Call nine one one first, then your site's emergency contact. Tell them exactly where you are, which door or dock, so the ambulance doesn't waste time looking. Send someone to meet them at the entrance if you can.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "l6_2",
+        "title": "Cool them fast, right where they are",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "l6_2-p",
+            "assetRef": "picture:cooling_tub",
+            "alt": "Responders cooling a worker in a tub of ice water in the shade, his head held above water."
+          },
+          {
+            "type": "bullets",
+            "id": "l6_2-b",
+            "items": [
+              "Best: cold or ice water up to the neck.",
+              "Or: soak and fan, ice at neck, armpits, groin.",
+              "Keep cooling until help takes over."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "l6_2-c",
+            "tone": "tip",
+            "text": "Don't give drinks to someone who's confused or passed out."
+          }
+        ],
+        "narration": {
+          "script": "Then cool them, fast. The best is putting them in cold or ice water up to the neck, if your site has a tub for it. If not, move them into shade or a cool room, take off extra layers, soak them with cool water and fan them, and put ice packs or cold wet towels on the neck, armpits and groin. Keep going until help takes over. Minutes matter.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "l6_3",
+        "title": "Stay, watch, report",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "l6_3-p",
+            "assetRef": "picture:stay_with",
+            "alt": "A coworker kneeling beside a resting worker in a shaded area, talking to him while holding a cold towel."
+          },
+          {
+            "type": "bullets",
+            "id": "l6_3-b",
+            "items": [
+              "Never leave them alone.",
+              "No drinks if confused or out.",
+              "Tell medics what happened.",
+              "Report it afterwards."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "l6_3-c",
+            "tone": "tip",
+            "text": "Heat coordinator: {{site.heat_designee}}"
+          }
+        ],
+        "narration": {
+          "script": "Stay with them the whole time. If they're confused or passed out, don't give them anything to drink: they could choke. Watch their breathing, and be ready to tell the medics what happened and when. Afterwards, report it, even if they say they're fine. Your heat plan's coordinator needs to know so the next person doesn't end up the same way.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      }
+    ],
+    "l7": [
+      {
+        "id": "l7_1",
+        "title": "Watch each other",
+        "layout": "media_right",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "l7_1-p",
+            "assetRef": "picture:buddy",
+            "alt": "Two workers in hi-vis vests on a hot dock checking on each other, one offering a water bottle."
+          },
+          {
+            "type": "bullets",
+            "id": "l7_1-b",
+            "items": [
+              "Confused people can't judge themselves.",
+              "Check on your buddy.",
+              "Working alone? Regular check-ins."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "People with heat illness often can't tell they're in trouble, because confusion is one of the signs. That's why buddies matter. Check on each other on hot days. Ask a simple question and listen to the answer. If something seems off, get them to a cool spot and get your lead. Workers who are on their own need regular check-ins by radio or phone.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "l7_2",
+        "title": "For leads and supervisors",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "l7_2-p",
+            "assetRef": "picture:huddle",
+            "alt": "A supervisor holding a short morning huddle with a crew next to a water cooler in the shade."
+          },
+          {
+            "type": "bullets",
+            "id": "l7_2-b",
+            "items": [
+              "Check the forecast and triggers.",
+              "Hot-day huddle.",
+              "Ease in new and returning workers.",
+              "Never reward skipped breaks."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "l7_2-c",
+            "tone": "rule",
+            "text": "Heat plan: {{site.heat_plan_location}}"
+          }
+        ],
+        "narration": {
+          "script": "If you lead a crew, heat is on you every shift. Check the forecast and your site's heat triggers before work. Hold a short huddle on hot days: water, breaks, the signs and who to call. Watch new and returning workers closely, and ease them in. Don't reward anyone for skipping breaks. And know where your heat plan is, and who the heat coordinator is.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "l7_3",
+        "title": "Speak up",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "l7_3-p",
+            "assetRef": "picture:speak_up",
+            "alt": "A worker pointing out an empty water cooler to his supervisor."
+          },
+          {
+            "type": "bullets",
+            "id": "l7_3-b",
+            "items": [
+              "No water, shade or cooling? Say so.",
+              "Reporting is protected.",
+              "Feeling it? Stop and cool down."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "l7_3-c",
+            "tone": "rule",
+            "text": "Safety contact: {{site.safety_contact}}. OSH Act 11(c) protects you."
+          }
+        ],
+        "narration": {
+          "script": "If water runs out, shade's missing, the A C is down, or someone's pushing the crew to skip breaks, say something. Report it to your lead or your safety contact. Speaking up about a safety problem is your right, and your employer can't punish you for it. If you're feeling the signs, stop and cool down. Your health comes first.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      }
+    ],
+    "l8": [
+      {
+        "id": "l8_1",
+        "title": "At our site: the floor check",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "l8_1-p",
+            "assetRef": "picture:floor_check",
+            "alt": "A supervisor with a clipboard beside a worker who is pointing to a shaded water station."
+          },
+          {
+            "type": "bullets",
+            "id": "l8_1-b",
+            "items": [
+              "Find water and the cool-down area.",
+              "Name the signs of exhaustion and stroke.",
+              "Show what you'd do and who you'd call.",
+              "Supervisor signs it off."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "l8_1-c",
+            "tone": "rule",
+            "text": "Heat plan: {{site.heat_plan_location}}"
+          }
+        ],
+        "narration": {
+          "script": "The last part happens on the floor, with your supervisor. You'll walk to the nearest water and the cool-down area, name the signs of heat exhaustion and heat stroke, show what you'd do and who you'd call if a coworker got confused, and say how your site's plan eases in new workers. When your supervisor signs it off, your course is complete.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "notes": "Supervisor checklist for the heat floor check. Learner: ______  Area: ______  Date: ______\n1. Walked to the nearest drinking water and the cool-down area (shade or A/C).\n2. Named three signs of heat exhaustion and three of heat stroke, including confusion.\n3. Said what to do for a confused coworker: call 911 and the site emergency contact, give the exact location, cool fast, stay with them, no drinks.\n4. Named the heat coordinator and how to reach them.\n5. Explained how new or returning workers are eased in at this site.\nSupervisor signature: ______"
+      },
+      {
+        "id": "l8_2",
+        "title": "Back to Tomas",
+        "layout": "title",
+        "transition": "zoom",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "l8_2-t",
+            "text": "Drink. Rest. Cool. Watch each other."
+          }
+        ],
+        "narration": {
+          "script": "Tomas didn't need to be tough. He needed three things: water before he was thirsty, breaks somewhere cool, and an easier first week. And he needed a coworker who knew that confusion in the heat is a nine one one call. Drink. Rest. Cool. Watch each other. And if something's wrong, say so.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "background": {
+          "kind": "color",
+          "color": "#1B1E23"
+        }
+      }
+    ]
+  },
+  "games": {
+    "shift": {
+      "title": "Tomas's shift",
+      "config": {
+        "kind": "scenario_cards",
+        "mode": "story",
+        "passMark": 75,
+        "title": "Tomas's shift: make the right call. A wrong call rewinds the moment.",
+        "scenarios": [
+          {
+            "id": "skip",
+            "prompt": "11 a.m. Tomas says he'll skip his break so he looks like a hard worker.",
+            "imageUrl": "picture:story_laundry",
+            "imageAlt": "Tomas pulling hot sheets from a big dryer in a steamy hotel laundry.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Take your break together.",
+                "isCorrect": true,
+                "outcome": "You both sit in the cool room with water for ten minutes. Tomas goes back feeling better.",
+                "feedback": "Right. In the heat, breaks and water are part of the job, and new workers are most at risk."
+              },
+              {
+                "id": "b",
+                "text": "Let him. He's young and fit.",
+                "isCorrect": false,
+                "outcome": "By noon Tomas is red in the face and his shirt is soaked through.",
+                "feedback": "Being young and fit doesn't protect a new worker. Most heat deaths happen in the first days on the job."
+              },
+              {
+                "id": "c",
+                "text": "Skip yours too, so he isn't alone.",
+                "isCorrect": false,
+                "outcome": "Now you both feel dizzy at the folding table.",
+                "feedback": "Then two people are at risk. Take the break together."
+              }
+            ]
+          },
+          {
+            "id": "head",
+            "prompt": "1 p.m. Tomas has a headache, he's sweating a lot and he feels sick.",
+            "imageUrl": "picture:story_help",
+            "imageAlt": "A coworker helping a sweaty, pale worker sit down in a cool break room with a cup of water.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Tell him to push through to the end of the shift.",
+                "isCorrect": false,
+                "outcome": "Half an hour later he can barely stand.",
+                "feedback": "These are signs of heat exhaustion. Pushing on can turn it into heat stroke."
+              },
+              {
+                "id": "b",
+                "text": "Cool spot, sips of water, tell your lead, stay with him.",
+                "isCorrect": true,
+                "outcome": "In the cool room he slowly gets his color back. Your lead sends him home to rest.",
+                "feedback": "Right. Treat heat exhaustion early, and don't leave him alone."
+              },
+              {
+                "id": "c",
+                "text": "Send him to the break room by himself.",
+                "isCorrect": false,
+                "outcome": "He doesn't make it. A housekeeper finds him sitting on the hallway floor.",
+                "feedback": "Someone stays with him. He could get worse on the way."
+              }
+            ]
+          },
+          {
+            "id": "confused",
+            "prompt": "2 p.m. Tomas is slurring and can't remember which cart goes where.",
+            "imageUrl": "picture:sig_confused",
+            "imageAlt": "A dazed, flushed worker holding on to steady himself while a coworker looks alarmed.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Call 911, then cool him fast and stay with him.",
+                "isCorrect": true,
+                "outcome": "The ambulance is there in minutes. The medics say fast cooling made the difference.",
+                "feedback": "Right. Confusion in the heat is heat stroke. Call, then cool."
+              },
+              {
+                "id": "b",
+                "text": "Give him an energy drink.",
+                "isCorrect": false,
+                "outcome": "He chokes on it and gets more confused.",
+                "feedback": "Confusion is an emergency. No drinks for someone who's confused: call 911 and cool him."
+              },
+              {
+                "id": "c",
+                "text": "Have him sit and see if it passes.",
+                "isCorrect": false,
+                "outcome": "Ten minutes later he doesn't answer when you say his name.",
+                "feedback": "Waiting costs minutes heat stroke doesn't give you. Call 911 and start cooling."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "sources": {
+      "title": "What adds heat?",
+      "config": {
+        "kind": "sort_buckets",
+        "title": "Drag each photo: does it add heat, or help you cool?",
+        "passMark": 80,
+        "cards": [
+          {
+            "id": "dryer",
+            "label": "Hot dryers",
+            "imageUrl": "picture:laundry"
+          },
+          {
+            "id": "humid",
+            "label": "Steam",
+            "imageUrl": "picture:src_steam"
+          },
+          {
+            "id": "suit",
+            "label": "Chemical suit",
+            "imageUrl": "picture:src_suit"
+          },
+          {
+            "id": "lift",
+            "label": "Heavy lifting",
+            "imageUrl": "picture:trailer"
+          },
+          {
+            "id": "shade",
+            "label": "Break in the shade",
+            "imageUrl": "picture:shade_rest"
+          },
+          {
+            "id": "water",
+            "label": "Water often",
+            "imageUrl": "picture:water_station"
+          },
+          {
+            "id": "loose",
+            "label": "Light, loose clothes",
+            "imageUrl": "picture:src_loose"
+          },
+          {
+            "id": "ac",
+            "label": "Cool break room",
+            "imageUrl": "picture:src_ac"
+          }
+        ],
+        "buckets": [
+          {
+            "id": "adds",
+            "label": "Adds heat",
+            "correctCardIds": ["dryer", "humid", "suit", "lift"]
+          },
+          {
+            "id": "helps",
+            "label": "Helps you cool",
+            "correctCardIds": ["shade", "water", "loose", "ac"]
+          }
+        ]
+      }
+    },
+    "signs": {
+      "title": "Name that sign",
+      "config": {
+        "kind": "flip_reveal",
+        "title": "Look at the photo. Which heat illness is it, and what do you do? Flip to check.",
+        "cards": [
+          {
+            "id": "bumps",
+            "imageUrl": "picture:sig_rash",
+            "label": "Red, itchy bumps where clothes rub.",
+            "revealText": "Heat rash. Cool off, keep the skin dry, tell your lead."
+          },
+          {
+            "id": "spasm",
+            "imageUrl": "picture:cramps",
+            "label": "Painful spasms in the legs during hard work.",
+            "revealText": "Heat cramps. Stop, rest somewhere cool, drink water or a sports drink."
+          },
+          {
+            "id": "clammy",
+            "imageUrl": "picture:exhaustion",
+            "label": "Heavy sweating, clammy skin, dizzy and sick to the stomach.",
+            "revealText": "Heat exhaustion. Cool spot, loosen clothes, cool cloths, sip water, someone stays."
+          },
+          {
+            "id": "confused",
+            "imageUrl": "picture:sig_confused",
+            "label": "Confused, slurring words, very hot skin.",
+            "revealText": "Heat stroke. Call 911 now, then cool fast. Stay with them."
+          },
+          {
+            "id": "sweatystroke",
+            "imageUrl": "picture:stroke_help",
+            "label": "Acting strange and still sweating.",
+            "revealText": "Still heat stroke. Sweating doesn't rule it out. Call 911 and cool."
+          },
+          {
+            "id": "faint",
+            "imageUrl": "picture:sig_faint",
+            "label": "Felt faint after standing still in the heat.",
+            "revealText": "Heat fainting. Sit or lie down somewhere cool, drink water, tell your lead."
+          }
+        ]
+      }
+    },
+    "act": {
+      "title": "Sign to action",
+      "config": {
+        "kind": "match_pairs",
+        "passMark": 80,
+        "timeLimitSeconds": 120,
+        "title": "Match each heat illness photo to the photo of what you do first.",
+        "pairs": [
+          {
+            "id": "stroke",
+            "question": {
+              "id": "stroke-q",
+              "imageUrl": "picture:sig_confused",
+              "label": "Heat stroke"
+            },
+            "answer": {
+              "id": "stroke-a",
+              "imageUrl": "picture:calling",
+              "label": "Call 911, then cool fast"
+            }
+          },
+          {
+            "id": "exh",
+            "question": {
+              "id": "exh-q",
+              "imageUrl": "picture:exhaustion",
+              "label": "Heat exhaustion"
+            },
+            "answer": {
+              "id": "exh-a",
+              "imageUrl": "picture:story_help",
+              "label": "Cool spot, cool cloths, sip water"
+            }
+          },
+          {
+            "id": "cramp",
+            "question": {
+              "id": "cramp-q",
+              "imageUrl": "picture:cramps",
+              "label": "Heat cramps"
+            },
+            "answer": {
+              "id": "cramp-a",
+              "imageUrl": "picture:buddy",
+              "label": "Stop, rest, drink"
+            }
+          },
+          {
+            "id": "rash",
+            "question": {
+              "id": "rash-q",
+              "imageUrl": "picture:sig_rash",
+              "label": "Heat rash"
+            },
+            "answer": {
+              "id": "rash-a",
+              "imageUrl": "picture:act_dryshirt",
+              "label": "Cool off, keep skin dry"
+            }
+          },
+          {
+            "id": "faint",
+            "question": {
+              "id": "faint-q",
+              "imageUrl": "picture:sig_faint",
+              "label": "Heat fainting"
+            },
+            "answer": {
+              "id": "faint-a",
+              "imageUrl": "picture:act_liedown",
+              "label": "Lie down somewhere cool"
+            }
+          }
+        ]
+      }
+    },
+    "water": {
+      "title": "Water and breaks",
+      "config": {
+        "kind": "scenario_cards",
+        "title": "What's the right call?",
+        "passMark": 75,
+        "scenarios": [
+          {
+            "id": "thirst",
+            "prompt": "You're not thirsty yet, but you've been working in the heat for 40 minutes.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Drink a cup of water now.",
+                "isCorrect": true,
+                "feedback": "Right. Thirst comes late. About a cup every 15 to 20 minutes."
+              },
+              {
+                "id": "b",
+                "text": "Wait until you're thirsty.",
+                "isCorrect": false,
+                "feedback": "By then you're already behind."
+              },
+              {
+                "id": "c",
+                "text": "Drink a whole gallon at lunch instead.",
+                "isCorrect": false,
+                "feedback": "Spread it out. Too much at once doesn't help and can hurt."
+              }
+            ]
+          },
+          {
+            "id": "energy",
+            "prompt": "A coworker offers you an energy drink to get through the hot afternoon.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Take it instead of water.",
+                "isCorrect": false,
+                "feedback": "Energy drinks with lots of caffeine don't replace water in the heat."
+              },
+              {
+                "id": "b",
+                "text": "Stick with water, and a sports drink if you've been sweating for hours.",
+                "isCorrect": true,
+                "feedback": "Right. Water first; a sports drink helps after 2+ hours of sweating."
+              },
+              {
+                "id": "c",
+                "text": "Skip drinking to avoid bathroom trips.",
+                "isCorrect": false,
+                "feedback": "Skipping water is how heat illness starts."
+              }
+            ]
+          },
+          {
+            "id": "fan",
+            "prompt": "It's 108 degrees in the yard. Someone sets up a fan and says that's your cool-down spot.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "That's enough.",
+                "isCorrect": false,
+                "feedback": "When the air is hotter than your skin, a fan can blow heat at you. You need shade or A/C."
+              },
+              {
+                "id": "b",
+                "text": "Ask for shade or an air-conditioned spot for breaks.",
+                "isCorrect": true,
+                "feedback": "Right. Cool air and shade do the real work in very hot air."
+              },
+              {
+                "id": "c",
+                "text": "Skip breaks since there's nowhere good to go.",
+                "isCorrect": false,
+                "feedback": "Breaks still matter. Ask for a proper cool-down area."
+              }
+            ]
+          },
+          {
+            "id": "urine",
+            "prompt": "It's mid-shift and you haven't needed the restroom since morning.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Good, no time lost.",
+                "isCorrect": false,
+                "feedback": "That's a sign you're behind on water."
+              },
+              {
+                "id": "b",
+                "text": "Drink more water and keep an eye on how you feel.",
+                "isCorrect": true,
+                "feedback": "Right. Not going for hours, or dark urine, means drink up."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "risk": {
+      "title": "Who needs extra care?",
+      "config": {
+        "kind": "sort_buckets",
+        "title": "Drag each photo: who should ease in or be watched more closely today?",
+        "passMark": 80,
+        "cards": [
+          {
+            "id": "new",
+            "label": "First week on a hot job",
+            "imageUrl": "picture:new_worker"
+          },
+          {
+            "id": "back",
+            "label": "Back from two weeks off",
+            "imageUrl": "picture:returning"
+          },
+          {
+            "id": "sick",
+            "label": "Getting over the flu",
+            "imageUrl": "picture:risk_flu"
+          },
+          {
+            "id": "prior",
+            "label": "Had heat exhaustion before",
+            "imageUrl": "picture:exhaustion"
+          },
+          {
+            "id": "wave",
+            "label": "First heat wave of the year",
+            "imageUrl": "picture:risk_heatwave"
+          },
+          {
+            "id": "ac",
+            "label": "Works in a cool office",
+            "imageUrl": "picture:risk_office"
+          },
+          {
+            "id": "used",
+            "label": "Used to the heat, mild day",
+            "imageUrl": "picture:risk_veteran"
+          }
+        ],
+        "buckets": [
+          {
+            "id": "extra",
+            "label": "Ease in or watch closely",
+            "correctCardIds": ["new", "back", "sick", "prior", "wave"]
+          },
+          {
+            "id": "usual",
+            "label": "Usual precautions",
+            "correctCardIds": ["ac", "used"]
+          }
+        ]
+      }
+    },
+    "indoor": {
+      "title": "Indoor heat calls",
+      "config": {
+        "kind": "scenario_cards",
+        "title": "Inside the building. What do you do?",
+        "passMark": 75,
+        "scenarios": [
+          {
+            "id": "acout",
+            "prompt": "The A/C in the kitchen quits at the start of a July dinner rush.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Tell your supervisor right away and use water and cool-down breaks until it's fixed.",
+                "isCorrect": true,
+                "feedback": "Right. Report it, and treat it like any hot job until cooling is back."
+              },
+              {
+                "id": "b",
+                "text": "Keep quiet and get through the rush.",
+                "isCorrect": false,
+                "feedback": "A broken A/C on a hot day turns the kitchen into a hot job. Report it."
+              },
+              {
+                "id": "c",
+                "text": "Prop the oven door open for air.",
+                "isCorrect": false,
+                "feedback": "That adds heat. Report the A/C instead."
+              }
+            ]
+          },
+          {
+            "id": "trailer",
+            "prompt": "You're sent to unload a trailer that's been in the sun all afternoon. Nobody else is on the dock.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Work it straight through to get it done fast.",
+                "isCorrect": false,
+                "feedback": "Trailers bake. Shorter stretches, water and check-ins."
+              },
+              {
+                "id": "b",
+                "text": "Take water, work in short stretches, cool off between loads, and set up check-ins with your lead.",
+                "isCorrect": true,
+                "feedback": "Right. Never alone in a hot trailer without check-ins."
+              },
+              {
+                "id": "c",
+                "text": "Close the trailer door to keep the sun out.",
+                "isCorrect": false,
+                "feedback": "That traps heat and cuts you off. Keep it open and work in short stretches."
+              }
+            ]
+          },
+          {
+            "id": "steam",
+            "prompt": "The laundry is steamy and your shirt is soaked but you don't feel hot.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "You're fine, keep going.",
+                "isCorrect": false,
+                "feedback": "In humid air, sweat can't dry, so your body cools less. Keep up water and breaks."
+              },
+              {
+                "id": "b",
+                "text": "Keep drinking and take your breaks somewhere cooler.",
+                "isCorrect": true,
+                "feedback": "Right. Humidity is part of the heat load."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "emergency": {
+      "title": "Emergency calls",
+      "config": {
+        "kind": "scenario_cards",
+        "mode": "story",
+        "passMark": 100,
+        "title": "Someone's in trouble. Make each call. A wrong call rewinds the moment.",
+        "scenarios": [
+          {
+            "id": "collapse",
+            "prompt": "A worker sits down, is slurring and doesn't know what day it is.",
+            "imageUrl": "picture:sig_confused",
+            "imageAlt": "A dazed, flushed worker holding on to steady himself while a coworker looks alarmed.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Call 911 and your emergency contact, then start cooling him.",
+                "isCorrect": true,
+                "outcome": "Help is on the way and you start cooling him right away.",
+                "feedback": "Right. Confusion is the key sign of heat stroke. Call, then cool."
+              },
+              {
+                "id": "b",
+                "text": "Give him water and let him rest alone.",
+                "isCorrect": false,
+                "outcome": "He coughs the water up and slumps over when you walk away.",
+                "feedback": "He's confused: no drinks, and never alone. Call 911 and cool him."
+              },
+              {
+                "id": "c",
+                "text": "Drive him home.",
+                "isCorrect": false,
+                "outcome": "He passes out in the car on the way.",
+                "feedback": "Heat stroke needs emergency care. Call 911."
+              }
+            ]
+          },
+          {
+            "id": "cool",
+            "prompt": "You've called 911. There's no ice tub on site. What now?",
+            "imageUrl": "picture:stroke_help",
+            "imageAlt": "Two coworkers in the shade pouring water over a worker lying on the ground, a cooler beside them.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Shade, extra layers off, soak him with water and fan him, ice at neck, armpits and groin.",
+                "isCorrect": true,
+                "outcome": "By the time the medics arrive his skin is cooler and he's starting to answer.",
+                "feedback": "Right. Cool him as fast as you can until help takes over."
+              },
+              {
+                "id": "b",
+                "text": "Wrap him in a blanket.",
+                "isCorrect": false,
+                "outcome": "He gets hotter and stops answering.",
+                "feedback": "That traps heat. Cool him."
+              },
+              {
+                "id": "c",
+                "text": "Wait for the ambulance.",
+                "isCorrect": false,
+                "outcome": "Eight long minutes pass and he gets worse.",
+                "feedback": "Start cooling now. Minutes matter."
+              }
+            ]
+          },
+          {
+            "id": "where",
+            "prompt": "The 911 dispatcher asks where you are. You're at the back of a big resort.",
+            "imageUrl": "picture:calling",
+            "imageAlt": "A worker on a phone at a dock door, waving toward the street while a coworker kneels by someone on the ground.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Say \"the hotel\".",
+                "isCorrect": false,
+                "outcome": "The ambulance goes to the front lobby and loses five minutes.",
+                "feedback": "A big site can cost precious minutes. Give the exact entrance."
+              },
+              {
+                "id": "b",
+                "text": "Give the exact entrance or dock and send someone to meet the ambulance.",
+                "isCorrect": true,
+                "outcome": "A coworker waves the ambulance straight to the dock.",
+                "feedback": "Right. Exact location, and someone at the door."
+              }
+            ]
+          },
+          {
+            "id": "better",
+            "prompt": "After 10 minutes of cooling he says he feels fine and wants to go back to work.",
+            "imageUrl": "picture:stay_with",
+            "imageAlt": "A coworker kneeling beside a resting worker in a shaded area, holding a cold towel.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Let him go back if he says he's fine.",
+                "isCorrect": false,
+                "outcome": "Back at work, he collapses again an hour later.",
+                "feedback": "He still needs to be checked by the medics. Keep cooling and keep him with you."
+              },
+              {
+                "id": "b",
+                "text": "Keep him with you and cooling until the medics take over, then report it.",
+                "isCorrect": true,
+                "outcome": "The medics check him and take him in to be safe. You report it to your lead.",
+                "feedback": "Right. Heat stroke needs medical care even if he perks up."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "buddy": {
+      "title": "Lead the crew",
+      "config": {
+        "kind": "scenario_cards",
+        "title": "You're the lead today. What do you do?",
+        "passMark": 75,
+        "scenarios": [
+          {
+            "id": "forecast",
+            "prompt": "The forecast says 112 degrees. You have two new hires starting today.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Give them the same full workload as everyone else.",
+                "isCorrect": false,
+                "feedback": "New workers need to ease in. Lighter heat exposure first, build up."
+              },
+              {
+                "id": "b",
+                "text": "Huddle on water, breaks and the signs, give the new hires lighter heat exposure and pair them with a buddy.",
+                "isCorrect": true,
+                "feedback": "Right. Huddle, ease in, buddy up."
+              },
+              {
+                "id": "c",
+                "text": "Tell them to drink when they're thirsty.",
+                "isCorrect": false,
+                "feedback": "Thirst comes late. Set a drinking schedule."
+              }
+            ]
+          },
+          {
+            "id": "record",
+            "prompt": "One worker brags he hasn't taken a break all week, and others start copying him.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Praise him in the huddle.",
+                "isCorrect": false,
+                "feedback": "Never reward skipped breaks. That's how people get hurt."
+              },
+              {
+                "id": "b",
+                "text": "Make it clear breaks are required in the heat, and that you expect everyone to take them.",
+                "isCorrect": true,
+                "feedback": "Right. Breaks are part of the work in the heat."
+              }
+            ]
+          },
+          {
+            "id": "lone",
+            "prompt": "A tech will be alone on a rooftop unit all afternoon.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Set up check-ins by radio or phone, and agree what happens if he doesn't answer.",
+                "isCorrect": true,
+                "feedback": "Right. Lone workers in the heat need regular check-ins."
+              },
+              {
+                "id": "b",
+                "text": "He's experienced, he'll be fine.",
+                "isCorrect": false,
+                "feedback": "Experience doesn't stop heat stroke. Set up check-ins."
+              },
+              {
+                "id": "c",
+                "text": "Tell him to text if he needs anything.",
+                "isCorrect": false,
+                "feedback": "Someone with heat stroke may be too confused to text. You check on him."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "quiz": {
+    "title": "Final check",
+    "passThreshold": 80,
+    "questions": [
+      {
+        "id": "q01",
+        "type": "mcq",
+        "prompt": "A coworker in the heat is confused and slurring. What do you do first?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Give them water"
+          },
+          {
+            "id": "b",
+            "text": "Let them rest alone"
+          },
+          {
+            "id": "c",
+            "text": "Call 911, then cool them fast",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Drive them home"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Confusion in the heat is heat stroke: call 911, then cool fast.",
+          "incorrect": "Confusion in the heat is heat stroke: call 911, then cool fast."
+        }
+      },
+      {
+        "id": "q02",
+        "type": "mcq",
+        "prompt": "How much water should you aim for while working in the heat?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "A cup every 15 to 20 minutes",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Only when thirsty"
+          },
+          {
+            "id": "c",
+            "text": "A gallon at lunch"
+          },
+          {
+            "id": "d",
+            "text": "None until the shift ends"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "About a cup every 15 to 20 minutes, roughly a quart an hour.",
+          "incorrect": "About a cup every 15 to 20 minutes, roughly a quart an hour."
+        }
+      },
+      {
+        "id": "q03",
+        "type": "mcq",
+        "prompt": "When do most heat deaths at work happen?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "After years on the job"
+          },
+          {
+            "id": "b",
+            "text": "In the worker's first days on the job",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Only on weekends"
+          },
+          {
+            "id": "d",
+            "text": "Only at night"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Most happen in the first days, before the body adapts.",
+          "incorrect": "Most happen in the first days, before the body adapts."
+        }
+      },
+      {
+        "id": "q04",
+        "type": "mcq",
+        "prompt": "Which of these is a sign of heat exhaustion?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Heavy sweating, dizziness and nausea",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Feeling cold and shivering"
+          },
+          {
+            "id": "c",
+            "text": "A runny nose"
+          },
+          {
+            "id": "d",
+            "text": "Itchy eyes"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Heavy sweating, clammy skin, dizziness, headache and nausea are heat exhaustion.",
+          "incorrect": "Heavy sweating, clammy skin, dizziness, headache and nausea are heat exhaustion."
+        }
+      },
+      {
+        "id": "q05",
+        "type": "mcq",
+        "prompt": "A worker with heat stroke is still sweating. What does that mean?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "It can't be heat stroke"
+          },
+          {
+            "id": "b",
+            "text": "They're cooling fine"
+          },
+          {
+            "id": "c",
+            "text": "Sweating doesn't rule out heat stroke",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "They need a jacket"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "People with heat stroke can still sweat. Confusion is the key sign.",
+          "incorrect": "People with heat stroke can still sweat. Confusion is the key sign."
+        }
+      },
+      {
+        "id": "q06",
+        "type": "mcq",
+        "prompt": "What's the fastest way to cool someone with heat stroke, if your site has it?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "A fan alone"
+          },
+          {
+            "id": "b",
+            "text": "Cold or ice water up to the neck",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "A warm blanket"
+          },
+          {
+            "id": "d",
+            "text": "A cold soda to drink"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Cold-water immersion is fastest; otherwise soak, fan and ice the neck, armpits and groin.",
+          "incorrect": "Cold-water immersion is fastest; otherwise soak, fan and ice the neck, armpits and groin."
+        }
+      },
+      {
+        "id": "q07",
+        "type": "mcq",
+        "prompt": "You're back after two weeks off and it's very hot. What should happen?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Ease back in over a few days",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Full workload right away"
+          },
+          {
+            "id": "c",
+            "text": "Skip water to save time"
+          },
+          {
+            "id": "d",
+            "text": "Work alone"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Adaptation fades after time away. Ease back in.",
+          "incorrect": "Adaptation fades after time away. Ease back in."
+        }
+      },
+      {
+        "id": "q08",
+        "type": "mcq",
+        "prompt": "The air is 110 degrees. Why isn't a fan enough for a cool-down spot?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Fans are too loud"
+          },
+          {
+            "id": "b",
+            "text": "When air is hotter than your skin, a fan can blow heat at you",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Fans use too much power"
+          },
+          {
+            "id": "d",
+            "text": "It is enough"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "In very hot air you need shade or A/C, not just a fan.",
+          "incorrect": "In very hot air you need shade or A/C, not just a fan."
+        }
+      },
+      {
+        "id": "q09",
+        "type": "mcq",
+        "prompt": "The A/C in your work area fails on a hot day. What do you do?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Say nothing"
+          },
+          {
+            "id": "b",
+            "text": "Open the oven for air"
+          },
+          {
+            "id": "c",
+            "text": "Work faster to finish"
+          },
+          {
+            "id": "d",
+            "text": "Report it right away and use water and cool-down breaks",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Report it and treat the area like any hot job until it's fixed.",
+          "incorrect": "Report it and treat the area like any hot job until it's fixed."
+        }
+      },
+      {
+        "id": "q10",
+        "type": "mcq",
+        "prompt": "Someone with heat stroke is confused. Should you give them a drink?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, a large cold drink"
+          },
+          {
+            "id": "b",
+            "text": "No, they could choke; cool them instead",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Yes, an energy drink"
+          },
+          {
+            "id": "d",
+            "text": "Yes, coffee"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "No drinks if confused or unconscious. Cool them and wait for the medics.",
+          "incorrect": "No drinks if confused or unconscious. Cool them and wait for the medics."
+        }
+      },
+      {
+        "id": "q11",
+        "type": "mcq",
+        "prompt": "Which adds to your heat load?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Heavy protective clothing",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Breaks in the shade"
+          },
+          {
+            "id": "c",
+            "text": "Light, loose clothes"
+          },
+          {
+            "id": "d",
+            "text": "Cool drinking water"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Heavy gear traps heat. Plan more rest and cooling, but keep wearing what the job requires.",
+          "incorrect": "Heavy gear traps heat. Plan more rest and cooling, but keep wearing what the job requires."
+        }
+      },
+      {
+        "id": "q12",
+        "type": "mcq",
+        "prompt": "Why do buddies check on each other in the heat?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "To count breaks"
+          },
+          {
+            "id": "b",
+            "text": "It's not needed"
+          },
+          {
+            "id": "c",
+            "text": "To speed up work"
+          },
+          {
+            "id": "d",
+            "text": "People with heat illness may be too confused to notice",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Confusion is a sign, so people often can't judge themselves.",
+          "incorrect": "Confusion is a sign, so people often can't judge themselves."
+        }
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Lesson 0 · Day three",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "Day three",
+          "deck": "l0",
+          "minutes": 3,
+          "tags": ["HEAT.STORY"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Tomas's shift",
+          "game": "shift",
+          "minutes": 3,
+          "tags": ["HEAT.SIGNS", "HEAT.RESPOND"],
+          "xp": 25
+        }
+      ]
+    },
+    {
+      "title": "Lesson 1 · How heat gets you",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "How heat gets you",
+          "deck": "l1",
+          "minutes": 5,
+          "tags": ["HEAT.SOURCES", "HEAT.RULES"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "What adds heat?",
+          "game": "sources",
+          "minutes": 2,
+          "tags": ["HEAT.SOURCES"],
+          "xp": 25
+        }
+      ]
+    },
+    {
+      "title": "Lesson 2 · Know the signs",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "Know the signs",
+          "deck": "l2",
+          "minutes": 5,
+          "tags": ["HEAT.SIGNS"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Name that sign",
+          "game": "signs",
+          "minutes": 3,
+          "tags": ["HEAT.SIGNS"],
+          "xp": 25
+        },
+        {
+          "type": "game",
+          "title": "Sign to action",
+          "game": "act",
+          "minutes": 2,
+          "tags": ["HEAT.SIGNS", "HEAT.RESPOND"],
+          "xp": 25
+        }
+      ]
+    },
+    {
+      "title": "Lesson 3 · Water, rest, shade",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "Water, rest, shade",
+          "deck": "l3",
+          "minutes": 5,
+          "tags": ["HEAT.PREVENT"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Water and breaks",
+          "game": "water",
+          "minutes": 3,
+          "tags": ["HEAT.PREVENT"],
+          "xp": 25
+        }
+      ]
+    },
+    {
+      "title": "Lesson 4 · New, returning and at risk",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "New, returning and at risk",
+          "deck": "l4",
+          "minutes": 5,
+          "tags": ["HEAT.ACCLIM"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Who needs extra care?",
+          "game": "risk",
+          "minutes": 2,
+          "tags": ["HEAT.ACCLIM"],
+          "xp": 25
+        }
+      ]
+    },
+    {
+      "title": "Lesson 5 · Indoor heat",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "Indoor heat",
+          "deck": "l5",
+          "minutes": 4,
+          "tags": ["HEAT.INDOOR"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Indoor heat calls",
+          "game": "indoor",
+          "minutes": 3,
+          "tags": ["HEAT.INDOOR"],
+          "xp": 25
+        }
+      ]
+    },
+    {
+      "title": "Lesson 6 · When it's an emergency",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "When it's an emergency",
+          "deck": "l6",
+          "minutes": 5,
+          "tags": ["HEAT.RESPOND"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Emergency calls",
+          "game": "emergency",
+          "minutes": 4,
+          "tags": ["HEAT.RESPOND"],
+          "xp": 25
+        }
+      ]
+    },
+    {
+      "title": "Lesson 7 · Watch each other",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "Watch each other",
+          "deck": "l7",
+          "minutes": 4,
+          "tags": ["HEAT.LEAD"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Lead the crew",
+          "game": "buddy",
+          "minutes": 3,
+          "tags": ["HEAT.LEAD", "HEAT.ACCLIM"],
+          "xp": 25
+        }
+      ]
+    },
+    {
+      "title": "Lesson 8 · At our site",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "The floor check, and back to Tomas",
+          "deck": "l8",
+          "minutes": 3,
+          "tags": ["HEAT.SITE"],
+          "xp": 20
+        },
+        {
+          "type": "quiz",
+          "title": "Final check",
+          "minutes": 8,
+          "tags": ["HEAT.SIGNS", "HEAT.PREVENT", "HEAT.RESPOND", "HEAT.ACCLIM"],
+          "xp": 100
+        }
+      ]
+    }
+  ]
+}

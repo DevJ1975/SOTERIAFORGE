@@ -148,6 +148,10 @@ LESSON_DIRS = [LIBRARY / MANIFEST["library"] / topic for topic in MANIFEST["less
 STANDALONE_DIRS = [
     LIBRARY / "general-industry" / "hazcom_right_to_know",
     LIBRARY / "general-industry" / "hazcom_california",
+    # Heat Illness Prevention: the core course and its two state add-ons.
+    LIBRARY / "general-industry" / "heat_illness",
+    LIBRARY / "general-industry" / "heat_nevada",
+    LIBRARY / "general-industry" / "heat_california",
 ]
 
 

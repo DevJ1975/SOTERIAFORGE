@@ -1,0 +1,1246 @@
+{
+  "lesson": "Heat Illness Prevention",
+  "status": "draft for Jay's review",
+  "items": [
+    {
+      "id": "heat-01",
+      "objective": "HEAT.SIGNS",
+      "type": "mcq",
+      "prompt": "Which sign tells you heat illness has become heat stroke?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A mild headache"
+        },
+        {
+          "id": "b",
+          "text": "Confusion or slurred speech",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Being thirsty"
+        },
+        {
+          "id": "d",
+          "text": "Sweaty hands"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Confusion, slurred speech or odd behavior in the heat means heat stroke: call 911.",
+        "incorrect": "Confusion, slurred speech or odd behavior in the heat means heat stroke: call 911."
+      }
+    },
+    {
+      "id": "heat-02",
+      "objective": "HEAT.SIGNS",
+      "type": "mcq",
+      "prompt": "Heavy sweating, cool clammy skin, dizziness and nausea point to:",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Heat rash"
+        },
+        {
+          "id": "b",
+          "text": "A cold"
+        },
+        {
+          "id": "c",
+          "text": "Nothing serious"
+        },
+        {
+          "id": "d",
+          "text": "Heat exhaustion",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Those are classic heat exhaustion signs.",
+        "incorrect": "Those are classic heat exhaustion signs."
+      }
+    },
+    {
+      "id": "heat-03",
+      "objective": "HEAT.SIGNS",
+      "type": "mcq",
+      "prompt": "Painful muscle spasms during hard work in the heat are:",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Heat stroke"
+        },
+        {
+          "id": "b",
+          "text": "Heat cramps",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Heat rash"
+        },
+        {
+          "id": "d",
+          "text": "Normal and fine to ignore"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Heat cramps: stop, rest somewhere cool, drink.",
+        "incorrect": "Heat cramps: stop, rest somewhere cool, drink."
+      }
+    },
+    {
+      "id": "heat-04",
+      "objective": "HEAT.SIGNS",
+      "type": "mcq",
+      "prompt": "Red, itchy bumps where sweat is trapped under clothes are:",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Heat stroke"
+        },
+        {
+          "id": "b",
+          "text": "An allergy only"
+        },
+        {
+          "id": "c",
+          "text": "Sunburn only"
+        },
+        {
+          "id": "d",
+          "text": "Heat rash",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Heat rash. Cool off and keep the skin dry.",
+        "incorrect": "Heat rash. Cool off and keep the skin dry."
+      }
+    },
+    {
+      "id": "heat-05",
+      "objective": "HEAT.SIGNS",
+      "type": "mcq",
+      "prompt": "A worker with possible heat stroke is still sweating. What does that mean?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Sweating doesn't rule out heat stroke",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "It can't be heat stroke"
+        },
+        {
+          "id": "c",
+          "text": "They're fine"
+        },
+        {
+          "id": "d",
+          "text": "They're cold"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "People with heat stroke can still sweat; confusion is the key sign.",
+        "incorrect": "People with heat stroke can still sweat; confusion is the key sign."
+      }
+    },
+    {
+      "id": "heat-06",
+      "objective": "HEAT.SIGNS",
+      "type": "mcq",
+      "prompt": "Why can't you rely on people to notice their own heat stroke?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "It has no signs"
+        },
+        {
+          "id": "b",
+          "text": "Confusion is one of the signs",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "It only happens at night"
+        },
+        {
+          "id": "d",
+          "text": "It's painless and harmless"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Confusion clouds judgment, so buddies watch each other.",
+        "incorrect": "Confusion clouds judgment, so buddies watch each other."
+      }
+    },
+    {
+      "id": "heat-07",
+      "objective": "HEAT.SIGNS",
+      "type": "mcq",
+      "prompt": "Which is the most dangerous heat illness?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Heat cramps"
+        },
+        {
+          "id": "b",
+          "text": "Heat stroke",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Heat rash"
+        },
+        {
+          "id": "d",
+          "text": "Heat fainting"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Heat stroke can kill. It's a 911 emergency.",
+        "incorrect": "Heat stroke can kill. It's a 911 emergency."
+      }
+    },
+    {
+      "id": "heat-08",
+      "objective": "HEAT.RESPOND",
+      "type": "mcq",
+      "prompt": "A coworker in the heat is confused. What is your first move?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Give them an energy drink"
+        },
+        {
+          "id": "b",
+          "text": "Send them home"
+        },
+        {
+          "id": "c",
+          "text": "Call 911 and your site's emergency contact",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Tell them to sit for a while"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Call first, then cool them fast and stay with them.",
+        "incorrect": "Call first, then cool them fast and stay with them."
+      }
+    },
+    {
+      "id": "heat-09",
+      "objective": "HEAT.RESPOND",
+      "type": "mcq",
+      "prompt": "What's the fastest way to cool someone with heat stroke, if it's available?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A fan alone"
+        },
+        {
+          "id": "b",
+          "text": "Cold or ice water up to the neck",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "A blanket"
+        },
+        {
+          "id": "d",
+          "text": "A hot drink"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Cold-water immersion is fastest.",
+        "incorrect": "Cold-water immersion is fastest."
+      }
+    },
+    {
+      "id": "heat-10",
+      "objective": "HEAT.RESPOND",
+      "type": "mcq",
+      "prompt": "No ice bath on site. How do you cool someone with heat stroke?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Cover them up"
+        },
+        {
+          "id": "b",
+          "text": "Shade, remove extra layers, soak with water and fan, ice at neck, armpits and groin",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Wait for the medics"
+        },
+        {
+          "id": "d",
+          "text": "Walk them around"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Soak, fan and ice until help takes over.",
+        "incorrect": "Soak, fan and ice until help takes over."
+      }
+    },
+    {
+      "id": "heat-11",
+      "objective": "HEAT.RESPOND",
+      "type": "mcq",
+      "prompt": "Should you give a drink to a coworker who is confused or passed out?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, lots of water"
+        },
+        {
+          "id": "b",
+          "text": "No, they could choke",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Yes, an energy drink"
+        },
+        {
+          "id": "d",
+          "text": "Yes, coffee"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "No drinks if confused or unconscious.",
+        "incorrect": "No drinks if confused or unconscious."
+      }
+    },
+    {
+      "id": "heat-12",
+      "objective": "HEAT.RESPOND",
+      "type": "mcq",
+      "prompt": "What should you tell the 911 dispatcher about where you are?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Just the company name"
+        },
+        {
+          "id": "b",
+          "text": "Nothing, they'll find you"
+        },
+        {
+          "id": "c",
+          "text": "The exact entrance, door or dock",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "The city only"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Exact location, and send someone to meet the ambulance.",
+        "incorrect": "Exact location, and send someone to meet the ambulance."
+      }
+    },
+    {
+      "id": "heat-13",
+      "objective": "HEAT.RESPOND",
+      "type": "mcq",
+      "prompt": "Someone with heat exhaustion is in a cool spot sipping water but getting worse. What now?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Send them back to work"
+        },
+        {
+          "id": "b",
+          "text": "Leave them to sleep it off"
+        },
+        {
+          "id": "c",
+          "text": "Treat it as an emergency and call 911",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Give them a fan and leave"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Worse, or not improving: treat it as an emergency.",
+        "incorrect": "Worse, or not improving: treat it as an emergency."
+      }
+    },
+    {
+      "id": "heat-14",
+      "objective": "HEAT.RESPOND",
+      "type": "mcq",
+      "prompt": "A worker you're cooling for heat stroke perks up and wants to go back to work. What do you do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Let them go back"
+        },
+        {
+          "id": "b",
+          "text": "Send them home alone"
+        },
+        {
+          "id": "c",
+          "text": "Give them a coffee"
+        },
+        {
+          "id": "d",
+          "text": "Keep them with you and cooling until the medics take over",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Heat stroke needs medical care even if they perk up.",
+        "incorrect": "Heat stroke needs medical care even if they perk up."
+      }
+    },
+    {
+      "id": "heat-15",
+      "objective": "HEAT.RESPOND",
+      "type": "mcq",
+      "prompt": "Someone has heat exhaustion. Who stays with them?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Nobody, they need quiet"
+        },
+        {
+          "id": "b",
+          "text": "Only a doctor"
+        },
+        {
+          "id": "c",
+          "text": "Only their manager, tomorrow"
+        },
+        {
+          "id": "d",
+          "text": "Someone should stay with them",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Never leave someone with heat symptoms alone.",
+        "incorrect": "Never leave someone with heat symptoms alone."
+      }
+    },
+    {
+      "id": "heat-16",
+      "objective": "HEAT.PREVENT",
+      "type": "mcq",
+      "prompt": "About how much water should you drink while working in the heat?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Only when thirsty"
+        },
+        {
+          "id": "b",
+          "text": "A gallon at once"
+        },
+        {
+          "id": "c",
+          "text": "Nothing until lunch"
+        },
+        {
+          "id": "d",
+          "text": "A cup every 15 to 20 minutes",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "About a quart an hour, spread out.",
+        "incorrect": "About a quart an hour, spread out."
+      }
+    },
+    {
+      "id": "heat-17",
+      "objective": "HEAT.PREVENT",
+      "type": "mcq",
+      "prompt": "Why shouldn't you wait until you're thirsty to drink?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Thirst shows up late",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Water makes you slow"
+        },
+        {
+          "id": "c",
+          "text": "Thirst comes early"
+        },
+        {
+          "id": "d",
+          "text": "It doesn't matter"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "By the time you're thirsty you're already behind.",
+        "incorrect": "By the time you're thirsty you're already behind."
+      }
+    },
+    {
+      "id": "heat-18",
+      "objective": "HEAT.PREVENT",
+      "type": "mcq",
+      "prompt": "Which drink works against you in the heat?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Cool water"
+        },
+        {
+          "id": "b",
+          "text": "An energy drink loaded with caffeine",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "A sports drink after hours of sweating"
+        },
+        {
+          "id": "d",
+          "text": "Water with a meal"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Skip energy drinks and alcohol.",
+        "incorrect": "Skip energy drinks and alcohol."
+      }
+    },
+    {
+      "id": "heat-19",
+      "objective": "HEAT.PREVENT",
+      "type": "mcq",
+      "prompt": "When does a sports drink help?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Instead of all water"
+        },
+        {
+          "id": "b",
+          "text": "When you've been sweating for more than about two hours",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Before bed"
+        },
+        {
+          "id": "d",
+          "text": "Never"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "After 2+ hours of sweating, it helps replace salt.",
+        "incorrect": "After 2+ hours of sweating, it helps replace salt."
+      }
+    },
+    {
+      "id": "heat-20",
+      "objective": "HEAT.PREVENT",
+      "type": "mcq",
+      "prompt": "Where should you take breaks on a hot day?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "In the sun"
+        },
+        {
+          "id": "b",
+          "text": "In shade or air conditioning",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Next to the dryers"
+        },
+        {
+          "id": "d",
+          "text": "Inside a parked trailer"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Breaks only cool you if the spot is cool.",
+        "incorrect": "Breaks only cool you if the spot is cool."
+      }
+    },
+    {
+      "id": "heat-21",
+      "objective": "HEAT.PREVENT",
+      "type": "mcq",
+      "prompt": "The air is hotter than your skin. Why isn't a fan enough?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Fans are too noisy"
+        },
+        {
+          "id": "b",
+          "text": "It can blow more heat onto you",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Fans cost too much"
+        },
+        {
+          "id": "d",
+          "text": "It is enough"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "In very hot air you need shade or A/C.",
+        "incorrect": "In very hot air you need shade or A/C."
+      }
+    },
+    {
+      "id": "heat-22",
+      "objective": "HEAT.PREVENT",
+      "type": "mcq",
+      "prompt": "You haven't needed the restroom for hours and your urine is dark. That means:",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "You're doing great"
+        },
+        {
+          "id": "b",
+          "text": "You drank too much"
+        },
+        {
+          "id": "c",
+          "text": "Nothing"
+        },
+        {
+          "id": "d",
+          "text": "You're behind on water",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Drink more and watch how you feel.",
+        "incorrect": "Drink more and watch how you feel."
+      }
+    },
+    {
+      "id": "heat-23",
+      "objective": "HEAT.PREVENT",
+      "type": "mcq",
+      "prompt": "Your job requires heavy protective gear on a hot day. What's the right move?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Take the gear off"
+        },
+        {
+          "id": "b",
+          "text": "Work faster"
+        },
+        {
+          "id": "c",
+          "text": "Keep the gear on and plan more rest and cooling",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Skip water"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Hot gear is a reason for more rest and cooling, not for skipping protection.",
+        "incorrect": "Hot gear is a reason for more rest and cooling, not for skipping protection."
+      }
+    },
+    {
+      "id": "heat-24",
+      "objective": "HEAT.SOURCES",
+      "type": "mcq",
+      "prompt": "Which of these adds to your heat load?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Working near ovens, dryers or steam",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Shade"
+        },
+        {
+          "id": "c",
+          "text": "Cool water"
+        },
+        {
+          "id": "d",
+          "text": "Light clothing"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Hot equipment radiates heat at you.",
+        "incorrect": "Hot equipment radiates heat at you."
+      }
+    },
+    {
+      "id": "heat-25",
+      "objective": "HEAT.SOURCES",
+      "type": "mcq",
+      "prompt": "Why does humid air make heat more dangerous?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "It's always cooler"
+        },
+        {
+          "id": "b",
+          "text": "It makes you drink less"
+        },
+        {
+          "id": "c",
+          "text": "It doesn't"
+        },
+        {
+          "id": "d",
+          "text": "Sweat can't dry and carry heat away",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Your body cools as sweat dries; humidity slows that.",
+        "incorrect": "Your body cools as sweat dries; humidity slows that."
+      }
+    },
+    {
+      "id": "heat-26",
+      "objective": "HEAT.SOURCES",
+      "type": "mcq",
+      "prompt": "What does the heat index combine?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Temperature and wind"
+        },
+        {
+          "id": "b",
+          "text": "Sun and shade"
+        },
+        {
+          "id": "c",
+          "text": "Time and date"
+        },
+        {
+          "id": "d",
+          "text": "Temperature and humidity",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Heat index mixes temperature and humidity.",
+        "incorrect": "Heat index mixes temperature and humidity."
+      }
+    },
+    {
+      "id": "heat-27",
+      "objective": "HEAT.SOURCES",
+      "type": "mcq",
+      "prompt": "Is there a final federal OSHA heat standard in place?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, since 1970"
+        },
+        {
+          "id": "b",
+          "text": "Not yet; OSHA proposed one and employers must still protect workers from heat",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "No, and heat isn't OSHA's concern"
+        },
+        {
+          "id": "d",
+          "text": "Only for offices"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "No final federal rule yet, but the General Duty Clause and state rules apply.",
+        "incorrect": "No final federal rule yet, but the General Duty Clause and state rules apply."
+      }
+    },
+    {
+      "id": "heat-28",
+      "objective": "HEAT.ACCLIM",
+      "type": "mcq",
+      "prompt": "When do most heat deaths at work happen?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "After 10 years"
+        },
+        {
+          "id": "b",
+          "text": "Only in winter"
+        },
+        {
+          "id": "c",
+          "text": "In the first days on the job",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Only for supervisors"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "New workers haven't adapted yet.",
+        "incorrect": "New workers haven't adapted yet."
+      }
+    },
+    {
+      "id": "heat-29",
+      "objective": "HEAT.ACCLIM",
+      "type": "mcq",
+      "prompt": "About how long does it take a body to get used to working in heat?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "One to two weeks",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "One hour"
+        },
+        {
+          "id": "c",
+          "text": "One year"
+        },
+        {
+          "id": "d",
+          "text": "It never adapts"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Acclimatization takes 1 to 2 weeks.",
+        "incorrect": "Acclimatization takes 1 to 2 weeks."
+      }
+    },
+    {
+      "id": "heat-30",
+      "objective": "HEAT.ACCLIM",
+      "type": "mcq",
+      "prompt": "How should a new worker start on a hot job?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Full load from the first hour"
+        },
+        {
+          "id": "b",
+          "text": "Lighter heat exposure that builds up each day",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Working alone"
+        },
+        {
+          "id": "d",
+          "text": "Skipping breaks"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "NIOSH suggests about 20% on day 1, building about 20% a day.",
+        "incorrect": "NIOSH suggests about 20% on day 1, building about 20% a day."
+      }
+    },
+    {
+      "id": "heat-31",
+      "objective": "HEAT.ACCLIM",
+      "type": "mcq",
+      "prompt": "You're back after a week off sick. What's the safe plan?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Ease back in over a few days",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Go straight to a full load"
+        },
+        {
+          "id": "c",
+          "text": "Skip water"
+        },
+        {
+          "id": "d",
+          "text": "Work a double"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Adaptation fades fast when you're away.",
+        "incorrect": "Adaptation fades fast when you're away."
+      }
+    },
+    {
+      "id": "heat-32",
+      "objective": "HEAT.ACCLIM",
+      "type": "mcq",
+      "prompt": "Who else should ease in, even if they're experienced?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Everyone, at the first big heat wave of the year",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Nobody"
+        },
+        {
+          "id": "c",
+          "text": "Only office staff"
+        },
+        {
+          "id": "d",
+          "text": "Only night shift"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "The first heat wave catches experienced workers too.",
+        "incorrect": "The first heat wave catches experienced workers too."
+      }
+    },
+    {
+      "id": "heat-33",
+      "objective": "HEAT.ACCLIM",
+      "type": "mcq",
+      "prompt": "You take a medicine and wonder if it affects heat. Who do you ask?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Nobody"
+        },
+        {
+          "id": "b",
+          "text": "A coworker"
+        },
+        {
+          "id": "c",
+          "text": "Your doctor or pharmacist",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "The vending machine"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "You don't have to share your medical history, but do ask your doctor or pharmacist.",
+        "incorrect": "You don't have to share your medical history, but do ask your doctor or pharmacist."
+      }
+    },
+    {
+      "id": "heat-34",
+      "objective": "HEAT.INDOOR",
+      "type": "mcq",
+      "prompt": "Which indoor job can be as hot as outdoor work?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "An industrial laundry",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "An air-conditioned office"
+        },
+        {
+          "id": "c",
+          "text": "A walk-in cooler"
+        },
+        {
+          "id": "d",
+          "text": "A cool lobby"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Laundries, kitchens and boiler rooms can get very hot.",
+        "incorrect": "Laundries, kitchens and boiler rooms can get very hot."
+      }
+    },
+    {
+      "id": "heat-35",
+      "objective": "HEAT.INDOOR",
+      "type": "mcq",
+      "prompt": "The A/C fails on a hot day. What do you do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Report it right away and use water and cool-down breaks",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Ignore it"
+        },
+        {
+          "id": "c",
+          "text": "Wait for winter"
+        },
+        {
+          "id": "d",
+          "text": "Open the oven"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Report it and treat it like a hot job until fixed.",
+        "incorrect": "Report it and treat it like a hot job until fixed."
+      }
+    },
+    {
+      "id": "heat-36",
+      "objective": "HEAT.INDOOR",
+      "type": "mcq",
+      "prompt": "You need to unload a trailer that has sat in the sun. What's safest?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Work straight through"
+        },
+        {
+          "id": "b",
+          "text": "Close the door behind you"
+        },
+        {
+          "id": "c",
+          "text": "Short stretches, water with you, cool off between loads, check-ins",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Work alone without telling anyone"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Trailers bake. Short stretches and check-ins.",
+        "incorrect": "Trailers bake. Short stretches and check-ins."
+      }
+    },
+    {
+      "id": "heat-37",
+      "objective": "HEAT.LEAD",
+      "type": "mcq",
+      "prompt": "A worker will be alone in a hot area all afternoon. What's needed?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Regular check-ins by radio or phone",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Nothing"
+        },
+        {
+          "id": "c",
+          "text": "A text if they need help"
+        },
+        {
+          "id": "d",
+          "text": "A bigger lunch"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Someone with heat stroke may be too confused to call. Check on them.",
+        "incorrect": "Someone with heat stroke may be too confused to call. Check on them."
+      }
+    },
+    {
+      "id": "heat-38",
+      "objective": "HEAT.LEAD",
+      "type": "mcq",
+      "prompt": "What should a lead do before a very hot shift?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Cancel all breaks"
+        },
+        {
+          "id": "b",
+          "text": "Nothing different"
+        },
+        {
+          "id": "c",
+          "text": "Check the forecast, huddle on water, breaks and the signs",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Hide the water"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Plan the day around the heat.",
+        "incorrect": "Plan the day around the heat."
+      }
+    },
+    {
+      "id": "heat-39",
+      "objective": "HEAT.LEAD",
+      "type": "mcq",
+      "prompt": "A worker brags about skipping breaks and others copy him. What should the lead do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Praise him"
+        },
+        {
+          "id": "b",
+          "text": "Give him a bonus"
+        },
+        {
+          "id": "c",
+          "text": "Ignore it"
+        },
+        {
+          "id": "d",
+          "text": "Make clear breaks are expected in the heat",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Never reward skipped breaks.",
+        "incorrect": "Never reward skipped breaks."
+      }
+    },
+    {
+      "id": "heat-40",
+      "objective": "HEAT.LEAD",
+      "type": "mcq",
+      "prompt": "You report that the water cooler is empty. Can your employer punish you for it?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, always"
+        },
+        {
+          "id": "b",
+          "text": "Only if you're new"
+        },
+        {
+          "id": "c",
+          "text": "Only on weekends"
+        },
+        {
+          "id": "d",
+          "text": "No, reporting a safety problem is protected",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Speaking up about safety is your right. [OSH Act 11(c)]",
+        "incorrect": "Speaking up about safety is your right. [OSH Act 11(c)]"
+      }
+    }
+  ]
+}

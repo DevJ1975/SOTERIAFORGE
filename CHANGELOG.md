@@ -29,6 +29,14 @@ written after the fact from the git history.
 
 ### Added
 
+- Heat Illness Prevention course set (any industry, Coach Ray): "Beat the Heat"
+  (9 short lessons, 9 games, a 12-question final and a 40-item bank) plus
+  Nevada (R131-24) and California (sections 3395/3396) add-ons, a new Heat
+  folder on the learner Courses page, and four site-profile fields (water
+  locations, cool-down area, heat plan coordinator, where the heat plan is
+  kept). Games lean on photos for learners who don't read well: photo
+  drag-and-drop sorts, photo matching and photo story scenes. Seed with
+  `seed_forge_manufacturing --source` for each folder. (#149)
 - 2027 rule updates, light pass: Forge Manufacturing Lesson 7 (Lockout/Tagout) has a new
   "What's coming: OSHA's lockout update" slide with a Coach Ray clip, and Lessons 4 and 7 now
   cite NFPA 70E (2027 edition) for electrical safe work. New `docs/regulatory-watch.md` lists

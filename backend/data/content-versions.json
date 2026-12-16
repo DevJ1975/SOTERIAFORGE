@@ -53,6 +53,18 @@
       "version": "0.3.1",
       "fingerprint": "95b9c0a30c0a836d807fa0aebd363ae249b24477ccc74cf923c9f528cf1ff18e"
     },
+    "backend/data/library/general-industry/heat_california": {
+      "version": "0.1.0",
+      "fingerprint": "be9f7d230ac18d2adbf9afeecafc37c71cc90f933db36fe9476af8af297c3227"
+    },
+    "backend/data/library/general-industry/heat_illness": {
+      "version": "0.1.0",
+      "fingerprint": "8a05f23a66c07abe7ad362a83d513d39b83ba2f59fa120ba1a3a5f2d4c7f1384"
+    },
+    "backend/data/library/general-industry/heat_nevada": {
+      "version": "0.1.0",
+      "fingerprint": "51815122b0c892161cbda450e90e82b12ff6858da765efbe19b9a2afc41dfcb8"
+    },
     "backend/data/library/general-industry/loto": {
       "version": "0.3.0",
       "fingerprint": "c898f7c75735dea26fa3a7190f2d77457bb3dc83bef930455431c9cabd94b911"

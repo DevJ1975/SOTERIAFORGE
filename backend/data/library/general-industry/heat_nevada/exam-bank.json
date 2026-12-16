@@ -1,0 +1,254 @@
+{
+  "lesson": "Heat Illness Prevention: Nevada",
+  "status": "draft for Jay's review",
+  "items": [
+    {
+      "id": "heat-nv-01",
+      "objective": "HEAT.NV",
+      "type": "mcq",
+      "prompt": "Which Nevada employers must follow the specific steps of the state heat rule?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Employers with more than 10 employees",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Only casinos"
+        },
+        {
+          "id": "c",
+          "text": "Only construction"
+        },
+        {
+          "id": "d",
+          "text": "No one"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "It applies to employers who must keep a written safety program: more than 10 employees.",
+        "incorrect": "It applies to employers who must keep a written safety program: more than 10 employees."
+      }
+    },
+    {
+      "id": "heat-nv-02",
+      "objective": "HEAT.NV",
+      "type": "mcq",
+      "prompt": "What does Nevada's heat job hazard analysis look for?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Jobs with any sunlight"
+        },
+        {
+          "id": "b",
+          "text": "Office jobs only"
+        },
+        {
+          "id": "c",
+          "text": "Jobs with heat exposure for more than 30 minutes in any 60",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Night shifts only"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "More than 30 of any 60 minutes, not counting breaks.",
+        "incorrect": "More than 30 of any 60 minutes, not counting breaks."
+      }
+    },
+    {
+      "id": "heat-nv-03",
+      "objective": "HEAT.NV",
+      "type": "mcq",
+      "prompt": "Which is required in a Nevada heat plan?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A pool on site"
+        },
+        {
+          "id": "b",
+          "text": "A named person to run the plan and call for help",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Free lunches"
+        },
+        {
+          "id": "d",
+          "text": "A uniform color"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "The plan names an authorized coordinator and a backup.",
+        "incorrect": "The plan names an authorized coordinator and a backup."
+      }
+    },
+    {
+      "id": "heat-nv-04",
+      "objective": "HEAT.NV",
+      "type": "mcq",
+      "prompt": "When must Nevada workers on the heat list be trained?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "After their first summer"
+        },
+        {
+          "id": "b",
+          "text": "Only if they ask"
+        },
+        {
+          "id": "c",
+          "text": "Never"
+        },
+        {
+          "id": "d",
+          "text": "Before the hot work starts",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Training comes before exposure.",
+        "incorrect": "Training comes before exposure."
+      }
+    },
+    {
+      "id": "heat-nv-05",
+      "objective": "HEAT.NV",
+      "type": "mcq",
+      "prompt": "An air-conditioned area loses its cooling on a hot day. What does Nevada's rule expect?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A prompt fix, and heat protections until then",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Nothing, the area is exempt"
+        },
+        {
+          "id": "c",
+          "text": "Closing the business"
+        },
+        {
+          "id": "d",
+          "text": "Fans only"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "The exemption holds only while cooling works.",
+        "incorrect": "The exemption holds only while cooling works."
+      }
+    },
+    {
+      "id": "heat-nv-06",
+      "objective": "HEAT.NV",
+      "type": "mcq",
+      "prompt": "Which Nevada workplaces does Nevada OSHA name for heat plan checks?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Only farms"
+        },
+        {
+          "id": "b",
+          "text": "Only offices"
+        },
+        {
+          "id": "c",
+          "text": "None"
+        },
+        {
+          "id": "d",
+          "text": "Hotels and casino-hotels, among others",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Hotels and casino-hotels, warehouses, manufacturing, construction and more.",
+        "incorrect": "Hotels and casino-hotels, warehouses, manufacturing, construction and more."
+      }
+    },
+    {
+      "id": "heat-nv-07",
+      "objective": "HEAT.NV",
+      "type": "mcq",
+      "prompt": "Is a set 7 to 14 day acclimatization schedule required by Nevada's rule?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, word for word"
+        },
+        {
+          "id": "b",
+          "text": "Only for managers"
+        },
+        {
+          "id": "c",
+          "text": "No, it's recommended",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Only in winter"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Nevada's guidance recommends it; the rule requires the JHA, plan and training.",
+        "incorrect": "Nevada's guidance recommends it; the rule requires the JHA, plan and training."
+      }
+    },
+    {
+      "id": "heat-nv-08",
+      "objective": "HEAT.NV",
+      "type": "mcq",
+      "prompt": "You report missing water to Nevada OSHA. Can you be punished for it?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes"
+        },
+        {
+          "id": "b",
+          "text": "No, retaliation is against the law",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Only if new"
+        },
+        {
+          "id": "d",
+          "text": "Only on weekends"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Nevada law protects workers who raise safety concerns. [NRS 618.445]",
+        "incorrect": "Nevada law protects workers who raise safety concerns. [NRS 618.445]"
+      }
+    }
+  ]
+}

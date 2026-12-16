@@ -1,0 +1,628 @@
+{
+  "format": 1,
+  "pack": "heat",
+  "version": "0.1.0",
+  "category": "general-industry",
+  "assetPrefix": "heat-nv-",
+  "title": "Heat Illness Prevention: Nevada",
+  "description": "Nevada add-on to Heat Illness Prevention: Beat the Heat, taught by Coach Ray: the Nevada OSHA heat rule, the heat job hazard analysis, what the written plan covers, training, the A/C exemption, and Nevada OSHA's heat inspections.",
+  "summary": "Nevada employers with more than 10 employees do a heat job hazard analysis, keep a written heat plan with a named coordinator, and train exposed workers before the work starts.",
+  "tags": ["heat", "heat-illness", "nevada", "state-plan"],
+  "cover": "cover",
+  "voice": {
+    "provider": "elevenlabs",
+    "id": "1S5D8qkOhodSWhgvRavU",
+    "name": "Coach Ray (Nick - Warm, Smooth & Powerful)",
+    "model": "eleven_v4"
+  },
+  "review": {
+    "status": "draft",
+    "reviewer": "",
+    "credential": "",
+    "reviewedOn": "",
+    "notes": "Drafted by Claude for Jay's technical review (OSHA #501 trainer)."
+  },
+  "pictures": {
+    "cover": {
+      "file": "cover.jpg"
+    },
+    "nv_resort": {
+      "file": "nv_resort.jpg"
+    },
+    "nv_jha": {
+      "file": "nv_jha.jpg"
+    },
+    "water_station": {
+      "file": "water_station.jpg"
+    },
+    "ac_down": {
+      "file": "ac_down.jpg"
+    },
+    "speak_up": {
+      "file": "speak_up.jpg"
+    }
+  },
+  "videos": {},
+  "decks": {
+    "nv": [
+      {
+        "id": "nv_1",
+        "title": "Nevada has its own heat rule",
+        "layout": "media_right",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "nv_1-p",
+            "assetRef": "picture:nv_resort",
+            "alt": "The back-of-house loading dock of a large Las Vegas resort on a bright, hot day, workers moving carts."
+          },
+          {
+            "type": "bullets",
+            "id": "nv_1-b",
+            "items": [
+              "State rule, enforced since April 2025.",
+              "Employers with more than 10 employees.",
+              "Everyone must still be protected from heat."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "nv_1-c",
+            "tone": "rule",
+            "text": "Nevada OSHA heat regulation R131-24; NRS 618.383; NRS 618.375."
+          }
+        ],
+        "narration": {
+          "script": "If you work in Nevada, there's a state heat rule on top of everything you just learned. Nevada OSHA started enforcing it in April 2025. It applies to employers with more than ten employees, the same ones who must keep a written safety program. And every employer, big or small, still has to protect you from heat hazards.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "notes": "Trainer: Nevada OSHA's guidance cites the adopted regulation as R131-24AP. Confirm the current NAC section numbers before each delivery."
+      },
+      {
+        "id": "nv_2",
+        "title": "The job hazard analysis",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "nv_2-p",
+            "assetRef": "picture:nv_jha",
+            "alt": "A safety manager with a clipboard and a heat stress meter walking through a hot commercial laundry."
+          },
+          {
+            "type": "bullets",
+            "id": "nv_2-b",
+            "items": [
+              "Which jobs get heat for 30+ minutes an hour.",
+              "Done before the task starts.",
+              "Reviewed after an accident or big change."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "nv_2-c",
+            "tone": "rule",
+            "text": "R131-24 sec. 5; NAC 618.540."
+          }
+        ],
+        "narration": {
+          "script": "First, your employer does a job hazard analysis for heat. It lists the job classes and tasks where most workers are exposed to heat for more than thirty minutes in any sixty, not counting breaks. It's done before the task starts, and reviewed after an accident or when the work changes a lot. If those jobs exist, the written safety program needs a heat section.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "nv_3",
+        "title": "What the plan must cover",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "nv_3-p",
+            "assetRef": "picture:water_station",
+            "alt": "A water cooler with paper cups on a table in the shade next to a work area."
+          },
+          {
+            "type": "bullets",
+            "id": "nv_3-b",
+            "items": [
+              "Water, rest for symptoms, cooling.",
+              "Watch conditions, cut process heat.",
+              "Training and emergency steps.",
+              "A named heat coordinator, plus a backup."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "nv_3-c",
+            "tone": "tip",
+            "text": "Your heat coordinator: {{site.heat_designee}}. Plan: {{site.heat_plan_location}}"
+          }
+        ],
+        "narration": {
+          "script": "For those jobs, the written plan has to cover drinking water, a rest break for anyone showing signs of heat illness, a way to cool down, keeping an eye on conditions, cutting heat or humidity from processes where you can, training, and medical emergency steps. It also names a person with the authority to run the plan and call for help, plus a backup. That's your heat coordinator.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "nv_4",
+        "title": "Training, and the A/C exemption",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "nv_4-p",
+            "assetRef": "picture:ac_down",
+            "alt": "A maintenance tech working on a rooftop air conditioning unit while a supervisor looks on."
+          },
+          {
+            "type": "bullets",
+            "id": "nv_4-b",
+            "items": [
+              "Trained before the work starts.",
+              "Coordinator trained too.",
+              "A/C sites exempt, while it works.",
+              "A/C fails? Protect workers until fixed."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "nv_4-c",
+            "tone": "rule",
+            "text": "R131-24 sec. 7 and 24."
+          }
+        ],
+        "narration": {
+          "script": "If your job is on that list, you must be trained before you start: how to recognize heat illness and what to do to prevent it. So is the heat coordinator. Workplaces that are climate-controlled are exempt from these steps, but only while the cooling works. If it fails, your employer has to try to fix it promptly and protect you in the meantime.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "nv_5",
+        "title": "Inspections, and your rights",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "nv_5-p",
+            "assetRef": "picture:speak_up",
+            "alt": "A worker pointing out an empty water cooler to his supervisor."
+          },
+          {
+            "type": "bullets",
+            "id": "nv_5-b",
+            "items": [
+              "Heat plans checked in many inspections.",
+              "Including hotels and casino-hotels.",
+              "Report missing water, shade or cooling.",
+              "Retaliation is against the law."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "nv_5-c",
+            "tone": "rule",
+            "text": "Nevada OSHA heat NEP memo, May 21, 2026; NRS 618.445."
+          }
+        ],
+        "narration": {
+          "script": "Nevada OSHA checks heat plans during inspections of hotels and casino-hotels, warehouses, manufacturing, auto body shops, public agencies and construction, and on days with a heat warning or advisory. If water, shade or cooling is missing, tell your lead or safety contact. You can also call Nevada OSHA. It's against the law to punish you for raising a safety concern.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "notes": "Trainer: Nevada OSHA's free consultation program (SCATS) is at 877-472-3368. Confirm numbers before delivery."
+      }
+    ]
+  },
+  "games": {
+    "nvsort": {
+      "title": "Nevada rule or best practice?",
+      "config": {
+        "kind": "sort_buckets",
+        "title": "Is it required by Nevada's heat rule, or a recommended best practice?",
+        "passMark": 80,
+        "cards": [
+          {
+            "id": "jha",
+            "label": "A heat job hazard analysis"
+          },
+          {
+            "id": "plan",
+            "label": "Water, rest for symptoms and cooling in the written plan"
+          },
+          {
+            "id": "designee",
+            "label": "A named person to run the plan and call for help"
+          },
+          {
+            "id": "train",
+            "label": "Training before the hot job starts"
+          },
+          {
+            "id": "acclim",
+            "label": "A set 7 to 14 day acclimatization schedule"
+          },
+          {
+            "id": "yearly",
+            "label": "Retraining every year"
+          }
+        ],
+        "buckets": [
+          {
+            "id": "req",
+            "label": "Required",
+            "correctCardIds": ["jha", "plan", "designee", "train"]
+          },
+          {
+            "id": "best",
+            "label": "Recommended",
+            "correctCardIds": ["acclim", "yearly"]
+          }
+        ]
+      }
+    },
+    "nvcalls": {
+      "title": "Nevada calls",
+      "config": {
+        "kind": "scenario_cards",
+        "title": "What do you do?",
+        "passMark": 75,
+        "scenarios": [
+          {
+            "id": "ac",
+            "prompt": "Your resort laundry is air-conditioned, so it's not in the heat plan. Today the A/C is out and it's 104 outside.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Nothing changes. The laundry is exempt.",
+                "isCorrect": false,
+                "feedback": "The exemption only holds while the cooling works. Report it and use heat precautions."
+              },
+              {
+                "id": "b",
+                "text": "Report it, and use water, cool-down breaks and buddy checks until it's fixed.",
+                "isCorrect": true,
+                "feedback": "Right. When cooling fails, the employer must fix it promptly and protect workers meanwhile."
+              },
+              {
+                "id": "c",
+                "text": "Go home without telling anyone.",
+                "isCorrect": false,
+                "feedback": "Report it so the whole crew gets protected."
+              }
+            ]
+          },
+          {
+            "id": "who",
+            "prompt": "A coworker collapses on the dock. Who runs the response under your plan?",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Whoever's closest calls 911, and the heat coordinator takes over the plan's steps.",
+                "isCorrect": true,
+                "feedback": "Right. Call first, then the named coordinator (or backup) runs the response."
+              },
+              {
+                "id": "b",
+                "text": "Wait for the coordinator to arrive before calling.",
+                "isCorrect": false,
+                "feedback": "Call 911 right away. The coordinator joins, but don't wait."
+              },
+              {
+                "id": "c",
+                "text": "Nobody, it's not anyone's job.",
+                "isCorrect": false,
+                "feedback": "Nevada's rule requires a named person with authority to act."
+              }
+            ]
+          },
+          {
+            "id": "new",
+            "prompt": "You start a new outdoor job in August and nobody has trained you on heat.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Start work and pick it up as you go.",
+                "isCorrect": false,
+                "feedback": "Training comes before the hot work starts."
+              },
+              {
+                "id": "b",
+                "text": "Ask your lead for the heat training before you start.",
+                "isCorrect": true,
+                "feedback": "Right. Nevada requires training before you're exposed."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "quiz": {
+    "title": "Nevada check",
+    "passThreshold": 80,
+    "questions": [
+      {
+        "id": "q01",
+        "type": "mcq",
+        "prompt": "Which Nevada employers must follow the specific steps of the state heat rule?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Employers with more than 10 employees",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Only casinos"
+          },
+          {
+            "id": "c",
+            "text": "Only construction"
+          },
+          {
+            "id": "d",
+            "text": "No one"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "It applies to employers who must keep a written safety program: more than 10 employees.",
+          "incorrect": "It applies to employers who must keep a written safety program: more than 10 employees."
+        }
+      },
+      {
+        "id": "q02",
+        "type": "mcq",
+        "prompt": "What does Nevada's heat job hazard analysis look for?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Jobs with any sunlight"
+          },
+          {
+            "id": "b",
+            "text": "Office jobs only"
+          },
+          {
+            "id": "c",
+            "text": "Jobs with heat exposure for more than 30 minutes in any 60",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Night shifts only"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "More than 30 of any 60 minutes, not counting breaks.",
+          "incorrect": "More than 30 of any 60 minutes, not counting breaks."
+        }
+      },
+      {
+        "id": "q03",
+        "type": "mcq",
+        "prompt": "Which is required in a Nevada heat plan?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "A pool on site"
+          },
+          {
+            "id": "b",
+            "text": "A named person to run the plan and call for help",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Free lunches"
+          },
+          {
+            "id": "d",
+            "text": "A uniform color"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "The plan names an authorized coordinator and a backup.",
+          "incorrect": "The plan names an authorized coordinator and a backup."
+        }
+      },
+      {
+        "id": "q04",
+        "type": "mcq",
+        "prompt": "When must Nevada workers on the heat list be trained?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "After their first summer"
+          },
+          {
+            "id": "b",
+            "text": "Only if they ask"
+          },
+          {
+            "id": "c",
+            "text": "Never"
+          },
+          {
+            "id": "d",
+            "text": "Before the hot work starts",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Training comes before exposure.",
+          "incorrect": "Training comes before exposure."
+        }
+      },
+      {
+        "id": "q05",
+        "type": "mcq",
+        "prompt": "An air-conditioned area loses its cooling on a hot day. What does Nevada's rule expect?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing, the area is exempt"
+          },
+          {
+            "id": "b",
+            "text": "Closing the business"
+          },
+          {
+            "id": "c",
+            "text": "A prompt fix, and heat protections until then",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Fans only"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "The exemption holds only while cooling works.",
+          "incorrect": "The exemption holds only while cooling works."
+        }
+      },
+      {
+        "id": "q06",
+        "type": "mcq",
+        "prompt": "Which Nevada workplaces does Nevada OSHA name for heat plan checks?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Hotels and casino-hotels, among others",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Only farms"
+          },
+          {
+            "id": "c",
+            "text": "Only offices"
+          },
+          {
+            "id": "d",
+            "text": "None"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Hotels and casino-hotels, warehouses, manufacturing, construction and more.",
+          "incorrect": "Hotels and casino-hotels, warehouses, manufacturing, construction and more."
+        }
+      },
+      {
+        "id": "q07",
+        "type": "mcq",
+        "prompt": "Is a set 7 to 14 day acclimatization schedule required by Nevada's rule?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, word for word"
+          },
+          {
+            "id": "b",
+            "text": "Only for managers"
+          },
+          {
+            "id": "c",
+            "text": "Only in winter"
+          },
+          {
+            "id": "d",
+            "text": "No, it's recommended",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Nevada's guidance recommends it; the rule requires the JHA, plan and training.",
+          "incorrect": "Nevada's guidance recommends it; the rule requires the JHA, plan and training."
+        }
+      },
+      {
+        "id": "q08",
+        "type": "mcq",
+        "prompt": "You report missing water to Nevada OSHA. Can you be punished for it?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes"
+          },
+          {
+            "id": "b",
+            "text": "No, retaliation is against the law",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Only if new"
+          },
+          {
+            "id": "d",
+            "text": "Only on weekends"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Nevada law protects workers who raise safety concerns. [NRS 618.445]",
+          "incorrect": "Nevada law protects workers who raise safety concerns. [NRS 618.445]"
+        }
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Nevada · The state heat rule",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "Nevada's heat rule",
+          "deck": "nv",
+          "minutes": 6,
+          "tags": ["HEAT.NV", "Nevada R131-24"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Nevada rule or best practice?",
+          "game": "nvsort",
+          "minutes": 2,
+          "tags": ["HEAT.NV"],
+          "xp": 25
+        },
+        {
+          "type": "game",
+          "title": "Nevada calls",
+          "game": "nvcalls",
+          "minutes": 3,
+          "tags": ["HEAT.NV"],
+          "xp": 25
+        },
+        {
+          "type": "quiz",
+          "title": "Nevada check",
+          "minutes": 3,
+          "tags": ["HEAT.NV"],
+          "xp": 50
+        }
+      ]
+    }
+  ]
+}
