@@ -85,6 +85,10 @@
       "version": "0.2.1",
       "fingerprint": "5a80c98d72ccd6a68eef218aa3abc7ed23a3cefe348fafb294d13bccda295a5e"
     },
+    "backend/data/library/warehouse/dock_to_rack": {
+      "version": "0.2.0",
+      "fingerprint": "6f4a258c16bfd23b7ba122d806c51ea9e151a90f2f4e69789b2f9eed6d6f02fa"
+    },
     "content/packs/construction-core.json": {
       "version": "0.2.1",
       "fingerprint": "c8fd3ebf7981c4def689c84f6be32069678be5882bbc86d8a149e9fd7d2c9e3f"

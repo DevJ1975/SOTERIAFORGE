@@ -75,6 +75,9 @@ from apps.tenants.models import Tenant
 
 SEED_PACK = "seed"  # ArcadeGame.pack for cabinets loaded by this command, not a content pack
 DATA = Path(settings.BASE_DIR) / "data" / "forklift_demo"
+# The shared content library. A course may borrow a picture from a library lesson
+# instead of keeping its own copy (see `picture_path`).
+LIBRARY = Path(settings.BASE_DIR) / "data" / "library"
 ASSET_PREFIX = "forklift-demo-"
 PICTURE_REF = "picture:"
 CONTENT_TYPES = {
@@ -175,6 +178,26 @@ def compile_procedures(course: dict) -> dict[str, list]:
                     "forge_sim isn't installed here, so the procedure lessons can't be checked."
                 ) from err
     return out
+
+
+def picture_path(root: Path, spec: dict) -> Path:
+    """Where a course.json picture's file lives.
+
+    Normally `<course>/media/<file>`. A picture with `"from": "general-industry/pit"`
+    is borrowed from that library lesson's media folder instead, so a course built
+    mostly from existing lessons (the Warehouse Safety course reuses Forge
+    Manufacturing pictures) doesn't carry a second copy of every photo in the repo.
+    The borrowed path must stay inside the library: `from` is a folder name, not a
+    way to reach any file on the server.
+    """
+    borrowed = spec.get("from")
+    if not borrowed:
+        return root / "media" / spec["file"]
+    library = LIBRARY.resolve()
+    path = (library / borrowed / "media" / spec["file"]).resolve()
+    if library not in path.parents:
+        raise CommandError(f"Picture {spec['file']!r} points outside the content library.")
+    return path
 
 
 def store_asset(tenant: Tenant, path: Path, prefix: str = ASSET_PREFIX) -> Asset:
@@ -360,9 +383,14 @@ class Command(BaseCommand):
             missing.append(name)
             return None
 
-        picture_files = {
-            key: media_file(spec["file"]) for key, spec in course_data["pictures"].items()
-        }
+        def picture_file(spec: dict) -> Path | None:
+            path = picture_path(root, spec)
+            if path.is_file() and path.suffix.lower() in CONTENT_TYPES:
+                return path
+            missing.append(f"{spec['from']}/{spec['file']}" if spec.get("from") else spec["file"])
+            return None
+
+        picture_files = {key: picture_file(spec) for key, spec in course_data["pictures"].items()}
         clip_files = {
             slide["id"]: media_file(f"{slide['id']}.mp3")
             for slides in course_data["decks"].values()

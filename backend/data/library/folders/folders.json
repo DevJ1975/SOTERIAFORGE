@@ -82,6 +82,24 @@
           "note": ""
         }
       ]
+    },
+    {
+      "slug": "warehouse-safety",
+      "title": "Warehouse Safety",
+      "summary": "One peak week with Coach Ray, from the dock to the top of the rack: trucks, docks, racks, edges, conveyors, exits, lifting, heat and leaks.",
+      "intro": "Start with Dock to Rack. It follows Tasha through her first peak week and takes about an hour with the games.\nIt covers the training topics in the hazard areas of OSHA's warehousing emphasis program (CPL 03-00-026).\nIt does not qualify you to drive any powered truck. Drivers also take the Forklift Operator program and are evaluated at work.\nFor chemicals, take Hazard Communication. For hot docks and trailers, take the Heat Illness course.\nIf something here doesn't match how your site does it, follow your site's procedure and ask your lead.",
+      "trailer": "media/warehouse-safety.mp4",
+      "poster": "media/warehouse-safety.jpg",
+      "courses": [
+        {
+          "title": "Warehouse Safety: Dock to Rack",
+          "note": "Start here"
+        },
+        {
+          "titlePrefix": "Warehouse Safety",
+          "note": ""
+        }
+      ]
     }
   ]
 }
