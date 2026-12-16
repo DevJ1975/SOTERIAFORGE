@@ -29,6 +29,9 @@ written after the fact from the git history.
 
 ### Added
 
+- Public site: email-sized animated GIFs and the Forge logo PNG for the December 2026
+  launch newsletter, under `assets/site/newsletter/2026-12/`. The GoHighLevel email
+  points at these URLs, so they must be deployed before the newsletter is sent.
 - Report a problem from any page. A flag in the learner and admin top bars (and on
   lessons and sims in the iPhone/iPad app) opens six picture buttons (wrong answer,
   wrong words, video/sound, stuck, broken page, other) with Listen and EN/ES. The
