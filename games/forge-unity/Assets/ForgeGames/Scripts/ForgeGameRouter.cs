@@ -78,11 +78,22 @@ namespace SoteriaForge.Games
                 case "switchboard": gameObject.AddComponent<GloveLockerView>(); break;
                 // The bench finds the room itself (ForgeWorld.Current) and plays its beats.
                 case "procedure_bench": gameObject.AddComponent<ProcedureBenchView>(); break;
-                // Shift Call only plays in a room so far (HazCom Spill Bay 1).
-                case "shift_call": gameObject.AddComponent<ShiftCallRoomView>(); break;
+                // Shift Call only plays in a room so far (HazCom Spill Bay 1). A view whose
+                // config says "mode": "roleplay" is a story episode (Your Call: First Week):
+                // the same rules in story order, played with photo cards and spoken lines.
+                case "shift_call":
+                    if (IsRolePlay()) gameObject.AddComponent<RolePlayView>();
+                    else gameObject.AddComponent<ShiftCallRoomView>();
+                    break;
                 default: _missing = template + " in 3D"; _loading = false; yield break;
             }
             enabled = false;
+        }
+
+        private static bool IsRolePlay()
+        {
+            var session = ForgeGameSession.Current;
+            return session != null && (string)session.Config["mode"] == "roleplay";
         }
 
         private void OnGUI()

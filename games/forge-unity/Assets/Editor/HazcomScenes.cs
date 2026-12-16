@@ -172,18 +172,34 @@ namespace SoteriaForge.EditorTools
 
             var stands = new GameObject("Stands").transform;
             stands.SetParent(root, false);
-            foreach (JObject s in layout["stands"] ?? new JArray())
+            // "stands" are where the learner can go (the hunt shows a button for each);
+            // "shots" are camera spots only a beat moves to (a role-play scene framed on
+            // two people talking), so they never turn up as stand buttons in the hunt.
+            foreach (var (key, list) in new[] { ("stands", world.Stands), ("shots", world.Shots) })
             {
-                var go = new GameObject("Stand " + (string)s["id"]);
-                go.transform.SetParent(stands, false);
-                go.transform.position = V3(s["pos"]);
-                var stand = go.AddComponent<ForgeStandPoint>();
-                stand.Id = (string)s["id"];
-                stand.Label = (string)s["label"] ?? stand.Id;
-                stand.Yaw = (float?)s["yaw"] ?? 0f;
-                stand.Pitch = (float?)s["pitch"] ?? 0f;
-                go.transform.rotation = stand.Look;
-                world.Stands.Add(stand);
+                foreach (JObject s in layout[key] ?? new JArray())
+                {
+                    var go = new GameObject((key == "shots" ? "Shot " : "Stand ") + (string)s["id"]);
+                    go.transform.SetParent(stands, false);
+                    go.transform.position = V3(s["pos"]);
+                    var stand = go.AddComponent<ForgeStandPoint>();
+                    stand.Id = (string)s["id"];
+                    stand.Label = (string)s["label"] ?? stand.Id;
+                    stand.Yaw = (float?)s["yaw"] ?? 0f;
+                    stand.Pitch = (float?)s["pitch"] ?? 0f;
+                    go.transform.rotation = stand.Look;
+                    list.Add(stand);
+                }
+            }
+
+            // Pictures the 2D screens draw over the room (role-play portraits and photo
+            // cards). Art outside Resources can't be loaded by name at run time, so the
+            // builder hands the textures to the world here.
+            foreach (var name in layout["pictures"] as JArray ?? new JArray())
+            {
+                var tex = Art((string)name);
+                if (tex == null) { Debug.LogWarning($"[Forge] missing picture {(string)name}"); continue; }
+                world.Pictures.Add(new ForgeWorld.Picture { Name = (string)name, Texture = tex });
             }
 
             var spots = new GameObject("Spots").transform;
@@ -203,7 +219,13 @@ namespace SoteriaForge.EditorTools
             foreach (var beat in layout["beats"] as JObject ?? new JObject())
             {
                 var b = (JObject)beat.Value;
-                var entry = new ForgeWorld.Beat { Id = beat.Key, Stand = (string)b["stand"] ?? "" };
+                var entry = new ForgeWorld.Beat
+                {
+                    Id = beat.Key,
+                    Stand = (string)b["stand"] ?? "",
+                    Sfx = (string)b["sfx"] ?? "",
+                    Voice = (string)b["voice"] ?? "",
+                };
                 foreach (var id in b["show"] as JArray ?? new JArray())
                     if (byId.TryGetValue((string)id, out var go)) entry.Show.Add(go);
                 foreach (var id in b["hide"] as JArray ?? new JArray())

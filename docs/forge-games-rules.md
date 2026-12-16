@@ -207,6 +207,28 @@ PascalCase), switches the games camera off and adds the 3D screen for the templa
   hats and makes the call; a right call plays `<beat>-done` (the drain gets its cover).
   Each beat has a `name` for the debrief, `scene`, `question` and `lesson` text.
   `config.voice` names Ray's clips as above.
+- **Role-play episode** (`RolePlayView`, Construction Focus Four "Your Call: First
+  Week" on the `edge-work` deck): a Shift Call with `"ordered": true` and a view with
+  `config.mode: "roleplay"`. Built for learners who don't read well, so nothing has to
+  be read. Each beat is spoken: the `speaker` (a `config.cast` member: `name`, `role`,
+  `art` cut-out) says the `line` (`voice` clip), the camera goes to the layout beat
+  `set`, and the choices come up as **photo cards** (`picture`, a 1 to 4 word `label`).
+  The learner drags a card onto YOUR CALL (or taps it, then the tick). No hats: each
+  answer logs a wager of 1. Then the speaker nods or shakes their head, the learner's
+  own character can answer (`say`: `{who, voice, text}`), and Ray says a short "good
+  call" or "not that one" (`config.voice.right` / `wrong`) and the beat's rule
+  (`rule`: `{voice, text}`). The chosen card stays up with a big tick or cross and the
+  choice's own `feedback` with its rule number. Beats off the learner's path are passed
+  over (`ForgeGame.BeatLive`), as the rules skip them. Captions show every spoken line
+  (C turns them off; `config.voiceText` holds the captions for Ray's fixed lines);
+  the speaker button or R replays the line; 1-9 pick a card, Enter confirms.
+  `config.voice` may also name `intro`, `pass`, `critical` and `not-yet`. Voice paths may
+  name a folder under `Resources/ForgeAudio` (`RolePlay/fw-edge-foreman`).
+  Construction layouts can add `shots` (camera stands with no button), `hidden`
+  objects, `beats` that show and hide objects, move to a shot and play a `sfx` or
+  `voice`, and `pictures` (photo cards and cut-outs from the art folder, which the view
+  finds with `ForgeWorld.PictureNamed`). The cut-outs and cards are made from source
+  images by `Tools~/construction3d/cut_roleplay.py`.
 
 Coach Ray's lines for the rooms are in `Resources/ForgeAudio/Ray` (`ForgeGameAudio.Voice`).
 The rooms are built from layout files in `Assets/ForgeGames/Hazcom3D/*.layout.json` by

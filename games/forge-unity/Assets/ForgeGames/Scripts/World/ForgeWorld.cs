@@ -21,6 +21,20 @@ namespace SoteriaForge.Games
         [Tooltip("Where the learner can stand, in the order the stand buttons show them.")]
         public List<ForgeStandPoint> Stands = new List<ForgeStandPoint>();
 
+        [Tooltip("Camera spots only a beat moves to (role-play scenes); never shown as stand buttons.")]
+        public List<ForgeStandPoint> Shots = new List<ForgeStandPoint>();
+
+        /// <summary>A named picture for the 2D screens (a role-play portrait or photo card).</summary>
+        [System.Serializable]
+        public sealed class Picture
+        {
+            public string Name = "";
+            public Texture2D Texture;
+        }
+
+        [Tooltip("Pictures from the layout's \"pictures\" list, by art name (roleplay/dani).")]
+        public List<Picture> Pictures = new List<Picture>();
+
         [Tooltip("Everything the learner can tap: hazard hunt spots, glove bins.")]
         public List<ForgeSpot3D> Spots = new List<ForgeSpot3D>();
 
@@ -42,6 +56,10 @@ namespace SoteriaForge.Games
             public List<GameObject> Hide = new List<GameObject>();
             [Tooltip("Stand to move the camera to, or empty to stay put.")]
             public string Stand = "";
+            [Tooltip("A one-shot from Resources/ForgeAudio/Sfx (the carabiner click), or empty.")]
+            public string Sfx = "";
+            [Tooltip("A line from Resources/ForgeAudio (\"ray-x\" or \"RolePlay/fw-x\"), or empty.")]
+            public string Voice = "";
         }
 
         [Tooltip("What the room does when a step or trap happens, by step id.")]
@@ -60,7 +78,14 @@ namespace SoteriaForge.Games
             if (Current == this) Current = null;
         }
 
-        public ForgeStandPoint Stand(string id) => Stands.Find(s => s.Id == id);
+        public ForgeStandPoint Stand(string id) => Stands.Find(s => s.Id == id) ?? Shots.Find(s => s.Id == id);
+
+        /// <summary>A picture by its art name, or null if the build doesn't have it.</summary>
+        public Texture2D PictureNamed(string name)
+        {
+            var picture = Pictures.Find(p => p.Name == name);
+            return picture != null ? picture.Texture : null;
+        }
 
         public ForgeSpot3D Spot(string id) => Spots.Find(s => s.Id == id);
 
@@ -78,6 +103,10 @@ namespace SoteriaForge.Games
                 foreach (var go in beat.Show) if (go != null) go.SetActive(true);
                 var stand = string.IsNullOrEmpty(beat.Stand) ? null : Stand(beat.Stand);
                 if (stand != null && Rig != null) Rig.Stand(stand);
+                // Sound goes with the moment it belongs to (the lanyard snaps taut, the
+                // hammer hits the barricade), so a layout can say it without code.
+                if (!string.IsNullOrEmpty(beat.Sfx)) ForgeGameAudio.Instance.Play(beat.Sfx);
+                if (!string.IsNullOrEmpty(beat.Voice)) ForgeGameAudio.Instance.Voice(beat.Voice);
             }
         }
 
