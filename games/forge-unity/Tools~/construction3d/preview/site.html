@@ -205,7 +205,11 @@
           addToGroup(p, g);
         }),
       );
+      // Things a role-play beat shows later (people, the bundle) start hidden in Unity,
+      // so they stay out of the hunt renders here too.
+      const hiddenIds = new Set(layout.hidden || []);
       for (const b of layout.boxes || []) {
+        if (hiddenIds.has(b.id)) continue;
         const [sx, sy, sz] = b.size;
         const mat = b.surface
           ? tiled(b.surface, Math.max(sx, sz), Math.max(sy, Math.min(sx, sz)), b.tile ?? 1, b.color)
@@ -231,6 +235,7 @@
         addToGroup(t, m);
       }
       for (const dcl of layout.decals || []) {
+        if (hiddenIds.has(dcl.id)) continue;
         const t = track(tex.load(`${ART}/${dcl.tex}.png`));
         t.colorSpace = THREE.SRGBColorSpace;
         const mat = new THREE.MeshStandardMaterial({

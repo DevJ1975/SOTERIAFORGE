@@ -47,7 +47,7 @@
         "id": "open-edge",
         "label": "Open edge on the south side",
         "defect": true,
-        "finding": "Nothing between the deck and a six-storey drop: no rail, no net, no tie-off. Federal OSHA requires fall protection at 6 feet on a deck edge (1926.501(b)(1)); in California the trigger is 7.5 feet (8 CCR 1669-1671). Keep everyone back, flag the area and get the rail up before work goes on near it."
+        "finding": "Nothing between the deck and a six-storey drop: no rail, no net, no tie-off. Federal OSHA requires fall protection at 6 feet on a deck edge (1926.501(b)(1)); in California the trigger is 7½ feet at most edges (8 CCR 1670(a)). Keep everyone back, flag the area and get the rail up before work goes on near it."
       },
       {
         "id": "rail-east",
@@ -71,11 +71,11 @@
         "id": "ladder",
         "label": "Ladder at the opening",
         "defect": true,
-        "finding": "The ladder stops flush with the deck. Side rails must reach at least 3 feet above the landing, or there must be a grab bar, so you can step off safely (1926.1053(b)(1)). Don't use it till it's reset."
+        "finding": "The ladder stops flush with the deck. Side rails must reach at least 3 feet above the landing. If the ladder is too short, it's secured at the top and there's a grab rail (1926.1053(b)(1)). The gate on the opening is good. Don't use the ladder till it's reset."
       },
       {
         "id": "harness",
-        "label": "Harness on the gang box",
+        "label": "Harness by the gang box",
         "defect": true,
         "finding": "The webbing on the shoulder strap is cut more than halfway through. Cut, frayed or burned webbing takes a harness out of service. Tag it, don't wear it, and tell your supervisor (1926.502(d)(21))."
       },
@@ -101,7 +101,7 @@
         "id": "anchor-good",
         "label": "Tagged anchor post on the deck",
         "defect": false,
-        "finding": "An anchor post bolted to the slab, with a tag that shows its rating and last inspection. That's what to tie off to. Fine."
+        "finding": "An anchor post with four bolts into the slab and a tag that shows its rating and last inspection. That's what to tie off to. Fine."
       },
       {
         "id": "extinguisher",

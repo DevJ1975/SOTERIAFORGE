@@ -38,6 +38,12 @@ written after the fact from the git history.
   open-site mode for it (menu Soteria Forge > Construction 3D > Build Sites), and
   Tools~/construction3d has the layout generator, sign art, photo cut-outs and a three.js
   preview. (#152)
+- Construction Focus Four 0.2.0: Lesson 2 Scaffolds and a 3D "Scaffold Inspection" hunt
+  (frame scaffold, 7 hazards, 3 critical); hazard hunts can show a picture for each reason
+  (optional `icon` in the view) for learners who don't read well. Shift Call gained
+  `ordered` plus per-beat `after` gating (backward compatible) and a new Unity
+  RolePlayView, used by the "Your Call: First Week" role-play with photo choice cards.
+  Lesson 1 review fixes (tie-off rule, California cites, stop-and-report). (#152)
 - HazCom Label Check (3D) in Lesson 2: find what's wrong on 8 real container labels against
   an SDS chart (wrong signal word, missing hazard, no label, marker scrawl, torn). (#141)
 - HazCom Eyewash Drill (3D) in Lesson 7: help Dee through a chemical eye splash in order, with a

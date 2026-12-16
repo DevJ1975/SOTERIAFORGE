@@ -192,7 +192,7 @@
             "id": "longer",
             "label": "Get a longer one",
             "picture": "roleplay/card-ladder-good",
-            "feedback": "Yes. The side rails must reach at least 3 feet above the landing, or there must be a grab bar, so you can step off safely [1926.1053(b)(1)]. Ask for the right ladder."
+            "feedback": "Yes. The side rails must reach at least 3 feet above the landing so you can step off safely [1926.1053(b)(1)]. Ask for the right ladder."
           },
           {
             "id": "climb",

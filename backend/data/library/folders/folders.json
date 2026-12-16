@@ -82,6 +82,24 @@
           "note": ""
         }
       ]
+    },
+    {
+      "slug": "construction",
+      "title": "Construction Safety",
+      "summary": "Coach Ray's Focus Four for construction crews, starting with falls and scaffolds, with 3D site walks and a role-play.",
+      "intro": "Start with Lesson 1, Falls, then Lesson 2, Scaffolds.\nIn the 3D walks you tag what's wrong and pick the picture that says why.\nYour supervisor still checks you on your site before you work at an edge.\nThis course does not give you an OSHA 10 or 30 card.",
+      "trailer": "media/construction.mp4",
+      "poster": "media/construction.jpg",
+      "courses": [
+        {
+          "title": "Construction Safety: Focus Four",
+          "note": "Start here"
+        },
+        {
+          "titlePrefix": "Construction",
+          "note": ""
+        }
+      ]
     }
   ]
 }

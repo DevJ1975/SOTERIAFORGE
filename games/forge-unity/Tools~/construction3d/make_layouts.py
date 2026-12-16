@@ -260,6 +260,12 @@ def edge_work() -> Layout:
     # lands flush with the deck: nothing to hold when you step off. 1926.1053(b)(1)
     # wants the rails 3 ft (0.9 m) above the landing.
     L.prop("ladder", "ladder_sectioned_01", (lx, -3.6, lz - 0.45), rotY=0, scale=1.75, tilt=15)
+    # Self-closing swing gate across the open south side, so nobody walks straight
+    # into the hole while the ladder isn't in use [1926.502(b)(13)]. The review caught
+    # the opening with no gate; the only thing wrong up here now is the flush ladder top.
+    L.pipe((x0, 1.07, z0), (x1, 1.07, z0), r=0.019, color=SAFETY_YELLOW, group="ladder")
+    L.pipe((x0, 0.53, z0), (x1, 0.53, z0), r=0.019, color=SAFETY_YELLOW, group="ladder")
+    L.pipe((x1, 0.0, z0), (x1, 1.07, z0), r=0.022, color=SAFETY_YELLOW, group="ladder")
 
     # --- gear and anchors --------------------------------------------------------
     # The gang box with a harness dropped on the deck beside it. The cut-out photo shows
@@ -279,6 +285,11 @@ def edge_work() -> Layout:
     # A rated anchor post bolted to the slab with its yellow tag (fine).
     L.box("anchor-base", (4.5, 0, 2.0), [0.26, 0.02, 0.26], color=SAFETY_YELLOW, group="anchor-good", smooth=0.5)
     L.pipe((4.5, 0.02, 2.0), (4.5, 0.48, 2.0), r=0.035, color=SAFETY_YELLOW, group="anchor-good")
+    # Four bolt heads on the plate corners. Without them the review read the post as
+    # sitting loose on the slab, which is the opposite of what this "fine" spot teaches.
+    for bx in (-0.09, 0.09):
+        for bz in (-0.09, 0.09):
+            L.box(f"anchor-bolt-{bx}-{bz}", (4.5 + bx, 0.02, 2.0 + bz), [0.04, 0.025, 0.04], color=[0.32, 0.33, 0.35], group="anchor-good", smooth=0.3)
     L.pipe((4.42, 0.5, 2.0), (4.58, 0.5, 2.0), r=0.012, color=STEEL, group="anchor-good")
     L.decal("anchor-tag", "tag-anchor", (4.5, 0.3, 1.96), [0.1, 0.16], rotY=180)
 
