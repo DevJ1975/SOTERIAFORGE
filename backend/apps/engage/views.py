@@ -11,7 +11,7 @@ from rest_framework.response import Response as ApiResponse
 from rest_framework.views import APIView
 
 from apps.accounts.models import Member
-from apps.accounts.permissions import TENANT_STAFF, HasTenantRole, IsActiveMember
+from apps.accounts.permissions import ENGAGE_HOSTS, TENANT_STAFF, HasTenantRole, IsActiveMember
 from apps.audit.models import record
 from apps.builder.models import Deck
 from apps.gamification.awards import award_xp
@@ -107,8 +107,14 @@ def end_zoom_meeting(number: str) -> None:
 
 
 class ClassroomListView(APIView):
+    """Everyone lists the classrooms they may join (GET); only a trainer creates one (POST).
+
+    Learners never get a separate login for this: they reach these rooms from their own
+    company's learner portal, signed in as usual.
+    """
+
     permission_classes = [IsActiveMember, HasTenantRole]
-    tenant_roles = TENANT_STAFF
+    tenant_roles = ENGAGE_HOSTS
 
     def get_permissions(self):
         if self.request.method == "GET":
@@ -182,7 +188,20 @@ def free_join_code(tenant) -> str:
             return code
 
 
+# Running a live class: start, advance, launch activities, moderate, end.
+# Instructors and superadmins only (ENGAGE_HOSTS). The same check guards the Forge
+# Immersive Mac presenter and the trainer portal, because they all call these views.
+# (Comments, not a docstring: a base class docstring would become the description of
+# every endpoint built on it in openapi.json.)
 class HostView(APIView):
+    permission_classes = [IsActiveMember, HasTenantRole]
+    tenant_roles = ENGAGE_HOSTS
+
+
+# Engage work that isn't running a class: authoring hazard boards and game sets, and
+# reading attendance. Tenant admins keep these, so the person who answers for training
+# records can still pull who attended.
+class StaffView(APIView):
     permission_classes = [IsActiveMember, HasTenantRole]
     tenant_roles = TENANT_STAFF
 
@@ -820,7 +839,7 @@ class ModerateView(HostView):
         return private(status=204)
 
 
-class AttendanceView(HostView):
+class AttendanceView(StaffView):
     @extend_schema(responses=AttendanceRowSerializer(many=True))
     def get(self, request, session_id):
         session = session_for(request, session_id)
@@ -913,7 +932,7 @@ def board_out(item: HazardBoard) -> dict:
     }
 
 
-class BoardListView(HostView):
+class BoardListView(StaffView):
     """The tenant's Hazard Boards (staff build them here, in the Mac app, or with Claude)."""
 
     @extend_schema(responses=HazardBoardSerializer(many=True))
@@ -941,7 +960,7 @@ class BoardListView(HostView):
         return private(board_out(item), status=201)
 
 
-class BoardDetailView(HostView):
+class BoardDetailView(StaffView):
     def _get(self, request, board_id) -> HazardBoard:
         return get_object_or_404(HazardBoard, pk=board_id, tenant=tenant_of(request))
 

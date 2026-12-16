@@ -129,7 +129,8 @@
       "instructor": "Instructor",
       "learner": "Learner",
       "b2c_customer": "Learner"
-    }
+    },
+    "trainerChangeCompany": "Training for a different company? Change company"
   },
   "common": {
     "signIn": "Sign in",
@@ -151,5 +152,27 @@
   },
   "footer": {
     "poweredBy": "Powered by Trainovation Technologies, LLC"
+  },
+  "trainer": {
+    "portalTitle": "Forge Engage trainer portal",
+    "portalLede": "Run live classes for your crews. Learners join from their own company's Forge site, signed in as usual.",
+    "language": "Language",
+    "companyLabel": "Which company do you train for?",
+    "companyHint": "Type your company's 6-digit Tenant ID (your admin sees it on the admin dashboard) or its Forge address, like granite.",
+    "findCompany": "Find my company",
+    "looking": "Looking…",
+    "notFound": "We couldn't find that company. Check the Tenant ID or address and try again.",
+    "notAnAddress": "That doesn't look like a Forge address. Try just the first part, like granite.",
+    "logoAlt": "{{name}} logo",
+    "isThisYou": "Is this your company?",
+    "yesContinue": "Yes, sign in",
+    "noTryAgain": "No, try again",
+    "learnersGoElsewhere": "Taking a class? Join it from your company's Forge site, not here.",
+    "onlyTitle": "This portal is for trainers",
+    "onlyBody": "Only instructors can run live classes here. To join a class, open Engage on your company's Forge site.",
+    "goToCompany": "Go to my company's Forge site",
+    "onlyAdminNote": "Company admin who teaches? Ask for the Instructor role on a trainer account.",
+    "switchAccount": "Sign in with another account",
+    "switchCompany": "Pick a different company"
   }
 }

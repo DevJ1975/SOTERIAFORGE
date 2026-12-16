@@ -20,10 +20,10 @@ from .serializers import (
     GameSetSerializer,
     SessionStateSerializer,
 )
-from .views import Conflict, HostView, private, session_for, state_of, tenant_of
+from .views import Conflict, HostView, StaffView, private, session_for, state_of, tenant_of
 
 
-class GameSetListView(HostView):
+class GameSetListView(StaffView):
     """The tenant's crew game sets."""
 
     @extend_schema(responses=GameSetSerializer(many=True))
@@ -54,7 +54,7 @@ class GameSetListView(HostView):
         return private(crew_games.set_out(item), status=201)
 
 
-class GameSetDetailView(HostView):
+class GameSetDetailView(StaffView):
     def _get(self, request, set_id) -> GameSet:
         return get_object_or_404(GameSet, pk=set_id, tenant=tenant_of(request))
 

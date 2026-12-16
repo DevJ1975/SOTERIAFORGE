@@ -10,6 +10,7 @@ import {
 import type { SfCrumb } from '@assurance/ui';
 import { dispatchLaunchGuard } from './pages/dispatch/dispatch-launch';
 import type { LessonComponent } from './pages/lesson/lesson.component';
+import { withTrainerPortal } from './trainer/trainer-portal';
 
 /**
  * Route `data` keys read by the Forge shell in AppComponent:
@@ -27,7 +28,8 @@ const crumb = (label: string): readonly SfCrumb[] => [{ label }];
 const placeholder = () =>
   import('./pages/forge-placeholder.component').then((m) => m.ForgePlaceholderPageComponent);
 
-export const appRoutes: Routes = [
+// withTrainerPortal: the same pages also serve trainer.<root> (see trainer/trainer-portal.ts).
+export const appRoutes: Routes = withTrainerPortal([
   // Field employees without email sign in with a username and PIN.
   {
     path: 'login',
@@ -229,4 +231,4 @@ export const appRoutes: Routes = [
       import('./pages/dispatch/dispatch.component').then((m) => m.DispatchComponent),
   },
   { path: '**', redirectTo: '' },
-];
+]);

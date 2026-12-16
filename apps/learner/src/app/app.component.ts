@@ -12,12 +12,13 @@ import { isPlatformBrowser } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { type ActivatedRouteSnapshot, NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
-import { ASSURANCE_ENV, AuthService } from '@assurance/auth';
+import { ASSURANCE_ENV, AuthService, TenantService } from '@assurance/auth';
 import { UserMenuComponent } from '@assurance/auth-ui';
 import { SfxToggleComponent } from '@assurance/sfx';
 import { ReportProblemComponent } from '@assurance/tenant';
 import {
   AssuranceOfflineBannerComponent,
+  FORGE_LEARNER_NAV,
   SfAppShellComponent,
   SfFirstRunTourComponent,
   SfIntroSplashComponent,
@@ -28,6 +29,7 @@ import { LEARNER_TOUR } from './first-run-tour';
 import { CompletionOutbox } from './services/completion-outbox.service';
 import { LearnerProfileStore } from './services/learner-profile.store';
 import { OfflineCourses } from './offline/offline-courses.service';
+import { TRAINER_NAV } from './trainer/trainer-portal';
 
 @Component({
   selector: 'assurance-learner-root',
@@ -57,6 +59,7 @@ import { OfflineCourses } from './offline/offline-courses.service';
       [bare]="shellMode() === 'none'"
       [variant]="shellMode() === 'dark' ? 'dark' : 'light'"
       [crumbs]="routeData().crumbs ?? []"
+      [navItems]="navItems"
       [userName]="profile.displayName()"
       [avatarSrc]="profile.liveAvatarSrc()"
       profileLink="/profile"
@@ -137,6 +140,10 @@ export class AppComponent {
   protected readonly helpHref = sfHelpCenterUrl(inject(ASSURANCE_ENV).rootDomain);
   protected readonly profile = inject(LearnerProfileStore);
   protected readonly year = new Date().getFullYear();
+  /** On trainer.<root> the rail shows live classes only (trainer/trainer-portal.ts). */
+  protected readonly navItems = inject(TenantService).isTrainerPortal
+    ? TRAINER_NAV
+    : FORGE_LEARNER_NAV;
 
   /** `data` of the deepest active route (crumbs + shell mode). */
   protected readonly routeData: Signal<ForgeRouteData> = toSignal(

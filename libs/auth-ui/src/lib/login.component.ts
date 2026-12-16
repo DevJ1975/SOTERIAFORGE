@@ -11,7 +11,12 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
 import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
-import { AuthService, authErrorMessageKey, passkeysSupported } from '@assurance/auth';
+import {
+  AuthService,
+  TenantService,
+  authErrorMessageKey,
+  passkeysSupported,
+} from '@assurance/auth';
 import { AuthShellComponent } from './auth-shell.component';
 
 /**
@@ -245,6 +250,11 @@ const PIN_ERRORS: Record<string, string> = {
             {{ 'auth.forgotPassword' | transloco }}
           </a>
         }
+        @if (trainerPortal) {
+          <a class="auth-form__link" routerLink="/trainer/company">
+            {{ 'auth.trainerChangeCompany' | transloco }}
+          </a>
+        }
       }
     </assurance-auth-shell>
   `,
@@ -358,8 +368,16 @@ export class LoginComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly transloco = inject(TranslocoService);
 
+  /**
+   * On the Forge Engage trainer portal (trainer.<root>) the company was picked on the
+   * page before, so offer a way back to change it. PIN sign-in is for field learners,
+   * who never run a class, so the portal doesn't offer it.
+   */
+  protected readonly trainerPortal = inject(TenantService).isTrainerPortal;
+
   /** Whether this app offers username + PIN sign-in (learner portal only). */
-  protected readonly pinSignIn = this.route.snapshot.data?.['pinSignIn'] === true;
+  protected readonly pinSignIn =
+    this.route.snapshot.data?.['pinSignIn'] === true && !this.trainerPortal;
 
   protected readonly mode = signal<'email' | 'pin'>(
     this.pinSignIn && this.route.snapshot.queryParamMap.get('mode') === 'pin' ? 'pin' : 'email',

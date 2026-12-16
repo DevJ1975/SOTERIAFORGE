@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router, provideRouter } from '@angular/router';
 import { TranslocoTestingModule } from '@jsverse/transloco';
-import { AuthService } from '@assurance/auth';
+import { AuthService, TenantService } from '@assurance/auth';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import { LoginComponent } from './login.component';
 
@@ -47,6 +47,7 @@ describe('LoginComponent', () => {
       providers: [
         provideRouter([]),
         { provide: AuthService, useValue: auth },
+        { provide: TenantService, useValue: { isTrainerPortal: false } },
         {
           provide: ActivatedRoute,
           useValue: { snapshot: { queryParamMap: { get: () => returnUrl } } },
@@ -146,12 +147,13 @@ describe('LoginComponent with PIN sign-in', () => {
   const auth = { signInWithPassword: jest.fn(), signInWithPin: jest.fn() };
   let query: Record<string, string> = {};
 
-  const setup = async (pinSignIn: boolean) => {
+  const setup = async (pinSignIn: boolean, isTrainerPortal = false) => {
     await TestBed.configureTestingModule({
       imports: [LoginComponent, transloco()],
       providers: [
         provideRouter([]),
         { provide: AuthService, useValue: auth },
+        { provide: TenantService, useValue: { isTrainerPortal } },
         {
           provide: ActivatedRoute,
           useValue: {
@@ -179,6 +181,21 @@ describe('LoginComponent with PIN sign-in', () => {
     auth.signInWithPassword.mockReset();
     auth.signInWithPin.mockReset();
     query = {};
+  });
+
+  it('on the trainer portal: no PIN sign-in, and a way to change company', async () => {
+    // Field learners use PINs and never run classes; trainers may train for several
+    // companies, so the portal's sign-in links back to the company pick.
+    const fixture = await setup(true, true);
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('.auth-mode')).toBeNull();
+    expect(el.querySelector('a[href="/trainer/company"]')).not.toBeNull();
+  });
+
+  it('offers no company change off the trainer portal', async () => {
+    const fixture = await setup(true);
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('a[href="/trainer/company"]')).toBeNull();
   });
 
   it('hides the PIN option on apps that do not offer it', async () => {
@@ -245,6 +262,7 @@ describe('LoginComponent on the private superadmin page', () => {
       providers: [
         provideRouter([]),
         { provide: AuthService, useValue: auth },
+        { provide: TenantService, useValue: { isTrainerPortal: false } },
         {
           provide: ActivatedRoute,
           useValue: {

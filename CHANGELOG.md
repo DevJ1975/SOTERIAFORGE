@@ -29,6 +29,10 @@ written after the fact from the git history.
 
 ### Added
 
+- Forge Engage trainer portal at trainer.soteriaforge.online: trainers pick their company
+  once (Tenant ID or Forge address, with its logo to confirm), sign in, and get live
+  classes only. Learners and company admins who land there are sent to their company's
+  own site. English and Spanish. See docs/forge-engage-trainer-portal.md. (#160)
 - Public website: a course library section with every course and its trailer (Forge
   Manufacturing, Forklift and Hazard Communication as available now; Hospitality (until
   Jay signs off its content), Heat Illness, California Workplace Violence, Warehouse and Construction as coming soon), a
@@ -170,6 +174,10 @@ written after the fact from the git history.
 
 ### Changed
 
+- Only instructors and superadmins can create a Forge Engage classroom or start and run a
+  live session (Jay, 2026-12-16). Company admins keep seeing every classroom, reading
+  attendance and building hazard boards and game sets, and join classes as participants.
+  "trainer" is now a reserved company id. (#160)
 - HazCom (Your Right to Know + California): safety reviewer fixes. Nitrogen lesson now says the
   cylinder label does warn in words ("May displace oxygen..."); the training degreaser is a
   fictional brand with 555 numbers (no real company or emergency line); California says

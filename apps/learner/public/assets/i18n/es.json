@@ -129,7 +129,8 @@
       "instructor": "Instructor",
       "learner": "Participante",
       "b2c_customer": "Participante"
-    }
+    },
+    "trainerChangeCompany": "¿Capacita para otra empresa? Cambiar de empresa"
   },
   "common": {
     "signIn": "Iniciar sesión",
@@ -151,5 +152,27 @@
   },
   "footer": {
     "poweredBy": "Desarrollado por Trainovation Technologies, LLC"
+  },
+  "trainer": {
+    "portalTitle": "Portal de instructores de Forge Engage",
+    "portalLede": "Dirija clases en vivo para sus equipos. Los participantes se unen desde el sitio Forge de su empresa, iniciando sesión como siempre.",
+    "language": "Idioma",
+    "companyLabel": "¿Para qué empresa imparte capacitación?",
+    "companyHint": "Escriba el Tenant ID de 6 dígitos de su empresa (su administrador lo ve en el panel de administración) o su dirección de Forge, por ejemplo granite.",
+    "findCompany": "Buscar mi empresa",
+    "looking": "Buscando…",
+    "notFound": "No encontramos esa empresa. Revise el Tenant ID o la dirección e inténtelo de nuevo.",
+    "notAnAddress": "Eso no parece una dirección de Forge. Escriba solo la primera parte, por ejemplo granite.",
+    "logoAlt": "Logotipo de {{name}}",
+    "isThisYou": "¿Es esta su empresa?",
+    "yesContinue": "Sí, iniciar sesión",
+    "noTryAgain": "No, intentar de nuevo",
+    "learnersGoElsewhere": "¿Va a tomar una clase? Únase desde el sitio Forge de su empresa, no aquí.",
+    "onlyTitle": "Este portal es para instructores",
+    "onlyBody": "Solo los instructores pueden dirigir clases en vivo aquí. Para unirse a una clase, abra Engage en el sitio Forge de su empresa.",
+    "goToCompany": "Ir al sitio Forge de mi empresa",
+    "onlyAdminNote": "¿Es administrador de la empresa y también enseña? Pida el rol de Instructor en una cuenta de instructor.",
+    "switchAccount": "Iniciar sesión con otra cuenta",
+    "switchCompany": "Elegir otra empresa"
   }
 }

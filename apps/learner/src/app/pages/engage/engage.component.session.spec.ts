@@ -81,7 +81,11 @@ describe('EngageComponent live session', () => {
         provideHttpClient(),
         provideHttpClientTesting(),
         { provide: ASSURANCE_ENV, useValue: { apiBaseUrl: 'https://api.example.com' } },
-        { provide: ForgeSession, useValue: { canAuthor } },
+        {
+          provide: ForgeSession,
+          // Hosting follows the role (instructor), not canAuthor.
+          useValue: { canAuthor, role: () => (canAuthor() ? 'instructor' : 'learner') },
+        },
         { provide: GamificationAdminApi, useValue: { cohorts } },
       ],
     }).compileComponents();

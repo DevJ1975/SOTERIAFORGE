@@ -197,6 +197,15 @@ services:
       - traefik.http.routers.forge-learner.entrypoints=https
       - traefik.http.routers.forge-learner.tls=true
       - traefik.http.services.forge-learner.loadbalancer.server.port=8080
+      # trainer.<root>: the Forge Engage trainer portal is this same learner build (it
+      # narrows itself to trainers on that host, see apps/learner/src/app/trainer). A named
+      # router beats the tenant wildcard above, so "trainer" is never read as a company,
+      # and it gets its own Let's Encrypt certificate (HTTP challenge, like www and app).
+      - traefik.http.routers.forge-trainer.rule=Host(`trainer.${ROOT_DOMAIN}`)
+      - traefik.http.routers.forge-trainer.priority=100
+      - traefik.http.routers.forge-trainer.entrypoints=https
+      - traefik.http.routers.forge-trainer.tls.certresolver=letsencrypt
+      - traefik.http.routers.forge-trainer.service=forge-learner
 
   admin:
     image: forge-admin:latest

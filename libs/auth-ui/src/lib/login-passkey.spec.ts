@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router, provideRouter } from '@angular/router';
 import { TranslocoTestingModule } from '@jsverse/transloco';
-import { AuthError, AuthService } from '@assurance/auth';
+import { AuthError, AuthService, TenantService } from '@assurance/auth';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import { LoginComponent } from './login.component';
 
@@ -37,6 +37,7 @@ function setup(data: Record<string, unknown> = {}) {
     providers: [
       provideRouter([]),
       { provide: AuthService, useValue: auth },
+      { provide: TenantService, useValue: { isTrainerPortal: false } },
       {
         provide: ActivatedRoute,
         useValue: { snapshot: { data, fragment: '', queryParamMap: { get: () => null } } },
