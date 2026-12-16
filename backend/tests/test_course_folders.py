@@ -178,7 +178,8 @@ def test_learners_get_folders_with_only_the_courses_they_can_open(lakewood, cata
 
     body = client_for(sign_in("learner")).get("/api/course-folders").json()
 
-    assert [f["slug"] for f in body] == ["forklift", "forge-manufacturing", "hazcom"]
+    slugs = ["forklift", "forge-manufacturing", "hazcom", "construction"]
+    assert [f["slug"] for f in body] == slugs
     forklift = body[0]
     assert forklift["title"] == "Forklift Operator"
     assert forklift["trailerKind"] == "video"
