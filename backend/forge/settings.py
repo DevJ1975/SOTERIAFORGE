@@ -231,8 +231,10 @@ SPECTACULAR_SETTINGS = {
         "CoachAgentEnum": "apps.coach.profiles.Agent.choices",
         "RoleEnum": "apps.accounts.models.Role",
         # The Ideas board has its own "category" choices; name them so they
-        # do not collide with the support ticket categories in the schema.
+        # do not collide with the support ticket categories, which keep their
+        # original CategoryEnum name so the published schema does not change.
         "IdeaCategoryEnum": "apps.suggestions.models.Category",
+        "CategoryEnum": "apps.support.models.Category",
         "AssignableRoleEnum": "apps.accounts.models.ASSIGNABLE_ROLES",
         "BadgeKindEnum": "apps.gamification.models.Badge.Kind",
         "CoachReviewStatusEnum": "apps.coach.models.Exchange.ReviewStatus",
