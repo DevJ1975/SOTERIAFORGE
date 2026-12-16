@@ -93,6 +93,11 @@ written after the fact from the git history.
 
 - iPhone app: the sign-in screen no longer offers "Set up a shared iPad" on phones
   (shared mode is for site iPads; MDM-managed phones still work). (#143)
+- iPad and iPhone app: Unity games and other cmi5 lessons fill the screen on iPad with
+  touch controls, play sound with the silent switch on, keep their downloaded files
+  between runs on personal devices, don't bounce or pop the text magnifier under a
+  drag, and show "Try again" instead of a blank screen if iOS stops a game that ran out
+  of memory. (#143)
 - Old planning documents (Railway go-live, Capacitor app, native parity, Rust
   rewrite, platform plan) moved to `docs/archive/`; `docs/deployment.md` now
   describes the VPS only. (#126)
