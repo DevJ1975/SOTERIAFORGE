@@ -46,6 +46,10 @@ written after the fact from the git history.
   badges with shareable signed credentials), the Arcade (daily challenge, cabinets,
   season standings, joining the public boards) and profile pictures (the 18 preset
   avatars or a photo). The wallet card follows once PR 108 lands. (#133)
+- iPad and iPhone app: Help & support (open and follow support tickets, reply or close
+  them, the help center in an in-app Safari sheet), a first-login tour in English and
+  Spanish (replay with "Take the tour"), and the Trainovations intro before the app opens
+  (Skip intro, a still logo with Reduce Motion), brought over from PR 69. (#133)
 - HazCom Phase 2 activities: Marco's Shift (a branching story with photos), SDS Explorer
   (find answers in a full 16-section SDS), Label Bench (build a shipping label and a
   spray-bottle label), and Pictogram Blitz (timed match with real GHS pictograms). Quizzes

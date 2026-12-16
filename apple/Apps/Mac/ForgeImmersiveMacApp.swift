@@ -15,6 +15,7 @@ struct ForgeImmersiveMacApp: App {
                 .environment(presenter)
                 .forgeTheme(model.theme)
                 .frame(minWidth: 980, minHeight: 620)
+                .introSplash()
                 .task { await model.restore() }
         }
         Window(StudentScreen.title, id: StudentScreen.windowId) {

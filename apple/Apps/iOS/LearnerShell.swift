@@ -7,7 +7,7 @@ import ForgeLearn
 /// On an iPhone the tab bar shows the first four and puts the rest under More, so the
 /// everyday places (and Join, for a scanned class code) come first.
 enum LearnerSection: String, CaseIterable, Identifiable, Hashable {
-    case home, training, join, progress, arcade, account
+    case home, training, join, progress, arcade, account, help
 
     var id: String { rawValue }
 
@@ -19,6 +19,7 @@ enum LearnerSection: String, CaseIterable, Identifiable, Hashable {
         case .progress: "My progress"
         case .arcade: "Arcade"
         case .account: "Account"
+        case .help: "Help & support"
         }
     }
 
@@ -30,6 +31,7 @@ enum LearnerSection: String, CaseIterable, Identifiable, Hashable {
         case .progress: "chart.bar.fill"
         case .arcade: "gamecontroller"
         case .account: "person.crop.circle"
+        case .help: "questionmark.circle"
         }
     }
 }
@@ -50,6 +52,8 @@ struct LearnerShell: View {
     @SceneStorage("learnerSection") private var section: LearnerSection = .home
     /// A join link waiting for the Join a class screen.
     @State private var pendingJoin: URL?
+    /// The first-login tour (or a replay from Help & support).
+    @State private var touring = false
 
     var body: some View {
         Group {
@@ -60,6 +64,14 @@ struct LearnerShell: View {
             }
         }
         .tint(theme.ember)
+        .sheet(isPresented: $touring, onDismiss: markTourSeen) {
+            AppTour(compact: sizeClass != .regular)
+        }
+        // First sign-in on this device: show the tour once the intro has finished, so
+        // the two never stack.
+        .onChange(of: IntroStatus.shared.playing, initial: true) { _, playing in
+            if !playing, !UserDefaults.standard.bool(forKey: tourKey) { touring = true }
+        }
         .onChange(of: app.openedLink, initial: true) { _, link in
             // A scanned class code goes to Join a class; a "training is due" notification
             // to My training.
@@ -119,6 +131,12 @@ struct LearnerShell: View {
         }
     }
 
+    private var tourKey: String { AppTour.seenKey(member: me.member.uid) }
+
+    private func markTourSeen() {
+        UserDefaults.standard.set(true, forKey: tourKey)
+    }
+
     @ViewBuilder
     private func content(_ item: LearnerSection) -> some View {
         switch item {
@@ -128,6 +146,7 @@ struct LearnerShell: View {
         case .progress: MyProgressView()
         case .arcade: ArcadeView()
         case .account: AccountView(me: me)
+        case .help: SupportView(me: me, takeTour: { touring = true })
         }
     }
 }
