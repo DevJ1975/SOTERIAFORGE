@@ -59,6 +59,7 @@ def catalog(lakewood):
         "Forklift Operator: Demo",
         "Hazard Communication: California",
         "Hazard Communication: Your Right to Know",
+        "Construction Safety: Focus Four",
         "AI Cyber Defender",  # in no folder: stays a plain card
     ]
     made = {t: course(lakewood, t) for t in titles}
@@ -94,7 +95,7 @@ def test_natural_order_puts_lesson_2_before_lesson_10():
 def test_the_seed_files_each_course_in_teaching_order(lakewood, catalog, media):
     counts = file_courses(lakewood, root=media)
 
-    assert counts == {"forklift": 3, "forge-manufacturing": 5, "hazcom": 2}
+    assert counts == {"forklift": 3, "forge-manufacturing": 5, "hazcom": 2, "construction": 1}
     assert titles("forge-manufacturing") == [
         MFG.format(n=1),
         MFG.format(n=2),
@@ -112,6 +113,7 @@ def test_the_seed_files_each_course_in_teaching_order(lakewood, catalog, media):
         "Hazard Communication: Your Right to Know",
         "Hazard Communication: California",
     ]
+    assert titles("construction") == ["Construction Safety: Focus Four"]
     notes = dict(
         CourseFolderEntry.objects.filter(folder__slug="hazcom").values_list("course__title", "note")
     )
@@ -139,7 +141,7 @@ def test_running_it_again_changes_nothing_and_keeps_hand_placed_courses(lakewood
 
     assert titles("hazcom") == ["Hazard Communication: Your Right to Know"]
     assert titles("ca-sites") == ["Hazard Communication: California"]
-    assert CourseFolder.objects.filter(tenant=lakewood).count() == 4
+    assert CourseFolder.objects.filter(tenant=lakewood).count() == 5  # 4 standard + ca-sites
     assert Asset.objects.count() == assets  # the same trailer files are reused
 
 

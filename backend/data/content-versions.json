@@ -13,6 +13,10 @@
       "version": "1.0.1",
       "fingerprint": "be0f3aac6b11b4e0bd023156ecf7f96895cdd327497ac9a8f363034d5c589cb8"
     },
+    "backend/data/library/construction/focus_four": {
+      "version": "0.2.0",
+      "fingerprint": "418b02f509b991c1083824d20e3995e89777955ed50dfbcd4bd47d9da53d5ad6"
+    },
     "backend/data/library/courses/forge-manufacturing": {
       "version": "0.1.0",
       "fingerprint": "9340efa8ff3ec4b8c00069de9fa042cfaf64b4935743f731a1e47aaa2e356b4a"

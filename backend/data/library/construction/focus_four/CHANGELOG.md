@@ -1,8 +1,10 @@
 # Changelog: Construction Safety: Focus Four
 
-Draft versions (0.x) wait for trainer sign-off and never trigger retraining.
+What changed in this course, newest first, written for trainers. The version is the
+`"version"` in course.json. It stays 0.x until the course's review is signed off.
+How to add an entry and pick major, minor or patch: docs/course-versioning.md.
 
-## 0.2.0
+## [0.2.0] - 2026-12-16
 
 ### Added
 
@@ -23,7 +25,7 @@ Draft versions (0.x) wait for trainer sign-off and never trigger retraining.
 - Falls check: answers spread across positions, weak distractors replaced, ladder and fall-arrest wording tightened.
 - Floor check starts by confirming a competent person is signing.
 
-## 0.1.0
+## [0.1.0] - 2026-12-16
 
 ### Added
 
