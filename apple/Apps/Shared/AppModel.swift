@@ -21,16 +21,31 @@ final class AppModel {
             if case .signedIn(let me) = self { return me.tenant?.id }
             return nil
         }
+
+        var memberId: String? {
+            if case .signedIn(let me) = self { return me.member.uid }
+            return nil
+        }
     }
 
     var state: State = .signedOut {
         didSet {
-            if case .signedIn(let me) = state, me.tenant?.id != oldValue.tenantId {
-                library = OfflineLibrary(tenant: me.tenant?.id ?? "none")
-                Task { await loadBranding(tenant: me.tenant?.id) }
+            if case .signedIn(let me) = state {
+                // A different person (even in the same organization, on a shared iPad)
+                // gets their own outbox, so their answers only ever go out as them.
+                if me.member.uid != oldValue.memberId || me.tenant?.id != oldValue.tenantId {
+                    library = OfflineLibrary(tenant: me.tenant?.id ?? "none", member: me.member.uid)
+                    // Anything this person left queued last time (signed out offline on a
+                    // shared iPad) goes out now, under their own session.
+                    Task { await syncOutbox() }
+                }
+                if me.tenant?.id != oldValue.tenantId {
+                    Task { await loadBranding(tenant: me.tenant?.id) }
+                }
                 Task { await registerPush() }
             } else if case .signedOut = state {
                 theme = .forge
+                library = OfflineLibrary(tenant: "none")
             }
         }
     }
@@ -54,8 +69,12 @@ final class AppModel {
 
     let auth: Auth
 
+    static let productionAPI = "https://api.soteriaforge.online"
+
     init() {
-        let base = URL(string: ManagedConfig.apiBase ?? UserDefaults.standard.string(forKey: "forgeAPI") ?? "https://api.soteriaforge.com")!
+        // Production lives on soteriaforge.online (the .com domain is parked). An MDM can
+        // point the app at another deployment; a developer can override it in defaults.
+        let base = URL(string: ManagedConfig.apiBase ?? UserDefaults.standard.string(forKey: "forgeAPI") ?? AppModel.productionAPI)!
         let store = KeychainTokenStore()
         auth = Auth(api: APIClient(baseURL: base, store: store), store: store)
     }
@@ -177,10 +196,12 @@ final class AppModel {
     func signOut() async {
         // The next person on a shared iPad mustn't get this person's notifications.
         if let pushToken { try? await learn.unregisterPush(token: pushToken) }
-        // Send what's queued. On a shared iPad nothing stays behind for the next person:
-        // their answers must never go out under someone else's sign-in.
+        // Send what's queued while this person's session still works. If the iPad is
+        // offline the rest stays in *their* outbox (it is keyed by member, so the next
+        // person can't send it) and goes out the next time they sign in. The old code
+        // deleted the whole library here, which silently lost offline work.
         await syncOutbox()
-        if deviceTenant != nil { await library.clear() }
+        if deviceTenant != nil { await library.forgetMember() }
         await auth.signOut()
         state = .signedOut
     }

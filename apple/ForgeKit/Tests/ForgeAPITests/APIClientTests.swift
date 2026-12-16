@@ -102,6 +102,35 @@ final class APIClientTests: XCTestCase {
         XCTAssertNil(saved)
     }
 
+    /// A server hiccup during refresh must not sign the learner out: their tokens (and
+    /// with them any offline work still waiting to be sent) have to survive it.
+    func testRefreshDuringAnOutageKeepsTheSession() async throws {
+        StubProtocol.handler = { request in
+            request.url?.path == "/api/auth/refresh" ? (503, #"{"detail":"Restarting."}"#) : (401, #"{"detail":"Expired."}"#)
+        }
+        let store = MemoryTokenStore(Tokens(access: "A1", refresh: "R1", device: "D1"))
+        do {
+            let _: Me = try await client(store).send(.get("me"))
+            XCTFail("should throw")
+        } catch let error as APIError {
+            XCTAssertEqual(error.status, 503)
+        }
+        let saved = await store.load()
+        XCTAssertEqual(saved?.refresh, "R1")
+        XCTAssertEqual(saved?.access, "A1")
+    }
+
+    /// A dead refresh token ends the session but keeps the known-device token.
+    func testDeadRefreshKeepsTheDeviceToken() async throws {
+        StubProtocol.handler = { _ in (401, #"{"detail":"Signed out."}"#) }
+        let store = MemoryTokenStore(Tokens(access: "A1", refresh: "R1", device: "D1"))
+        _ = try? await client(store).send(.get("me"), as: Me.self)
+        let saved = await store.load()
+        XCTAssertEqual(saved?.device, "D1")
+        XCTAssertNil(saved?.refresh)
+        XCTAssertEqual(saved?.access, "")
+    }
+
     func testStaffSignInWithMFA() async throws {
         StubProtocol.handler = { request in
             switch request.url?.path {

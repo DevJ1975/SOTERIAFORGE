@@ -23,7 +23,7 @@ final class LearnTests: XCTestCase {
 
     func testTheLibraryKeepsLessonsAndAnOutbox() async throws {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-        let library = OfflineLibrary(tenant: "lakewood", root: root)
+        let library = OfflineLibrary(tenant: "lakewood", member: "m1", root: root)
         let lesson = PublishedLesson(lessonId: "L", version: 2, lessonJSON: #"{"format":2,"scenes":[]}"#)
         try await library.save(lesson)
         let saved = await library.lesson("L")
@@ -41,6 +41,33 @@ final class LearnTests: XCTestCase {
         await library.clear()
         let cleared = await library.pending()
         XCTAssertTrue(cleared.isEmpty)
+    }
+
+    /// Shared iPad: two people in one organization. Each one's unsent work stays theirs,
+    /// and signing out while offline doesn't throw it away.
+    func testEachMemberKeepsTheirOwnOutbox() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        let ana = OfflineLibrary(tenant: "lakewood", member: "ana", root: root)
+        let ben = OfflineLibrary(tenant: "lakewood", member: "ben", root: root)
+        try await ana.enqueue(completion: "L1")
+        try await ana.save(enrollments: [])
+        let bensQueue = await ben.pending()
+        XCTAssertTrue(bensQueue.isEmpty)
+
+        // Ana signs out with the iPad offline: her enrollments go, her outbox stays.
+        await ana.forgetMember()
+        let enrollments = await ana.enrollments()
+        XCTAssertNil(enrollments)
+        let again = OfflineLibrary(tenant: "lakewood", member: "ana", root: root)
+        let kept = await again.pending()
+        XCTAssertEqual(kept.map(\.lessonId), ["L1"])
+
+        // Nobody signed in: nothing can be queued.
+        let nobody = OfflineLibrary(tenant: "lakewood", root: root)
+        do {
+            try await nobody.enqueue(completion: "L2")
+            XCTFail("should throw")
+        } catch {}
     }
 
     func testAppLinksFromNotifications() throws {

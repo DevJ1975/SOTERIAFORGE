@@ -60,6 +60,11 @@ written after the fact from the git history.
 
 ### Fixed
 
+- Forge iPhone/iPad app: answers and completions saved offline are no longer
+  lost when someone signs out of a shared iPad without a connection; each
+  person's queue is kept separately and sent at their next sign-in. A brief
+  server outage during sign-in refresh no longer signs the learner out. The
+  app now talks to `api.soteriaforge.online` by default. (#58)
 - Forge Manufacturing Lesson 6 (Hazard Communication): eye splashes go to the
   eyewash before the SDS, spill PPE comes from SDS section 6, the chemical-area
   scan counts the unlabeled jugs, and the quiz has real distractors (CSP

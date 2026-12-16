@@ -10,6 +10,13 @@ import ForgeLive
 /// to reach the server. One folder per organization, under Application Support, kept out
 /// of backups and protected until first unlock.
 ///
+/// Course content (lessons, outlines) is shared by everyone in the organization, so it
+/// sits at the top of the folder. What belongs to one person (their outbox and their
+/// enrollment list) is kept per member: on a shared iPad several people use the same
+/// organization folder, and one person's unsent answers must never be sent under the
+/// next person's sign-in, nor thrown away just because the iPad changed hands while it
+/// was offline. Each member's outbox waits until that same member signs in again.
+///
 /// Only the learner copy is saved (no answer keys), so offline answers are graded by the
 /// server when they are sent. A course can be saved only when its author allows it
 /// (`availableOffline`).
@@ -57,16 +64,29 @@ public actor OfflineLibrary {
     }
 
     private let folder: URL
+    /// File names for this member's own things ("outbox-<member>.json"). Nil when nobody
+    /// is signed in: then nothing can be queued and the outbox reads as empty.
+    private let member: String?
     private let encoder = JSONEncoder()
     private let decoder = JSONDecoder()
 
     /// `root` is for tests; the app uses Application Support.
-    public init(tenant: String, root: URL? = nil) {
+    public init(tenant: String, member: String? = nil, root: URL? = nil) {
         let base = root ?? FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
             .appendingPathComponent("ForgeImmersive", isDirectory: true)
-        let safe = tenant.filter { $0.isLetter || $0.isNumber || $0 == "-" || $0 == "_" }
-        folder = base.appendingPathComponent(safe.isEmpty ? "default" : safe, isDirectory: true)
+        folder = base.appendingPathComponent(Self.safeName(tenant) ?? "default", isDirectory: true)
+        self.member = member.flatMap(Self.safeName)
     }
+
+    /// Ids come from the server, but they still end up in file names: keep only
+    /// characters that can't walk out of the folder.
+    private static func safeName(_ raw: String) -> String? {
+        let safe = raw.filter { $0.isLetter || $0.isNumber || $0 == "-" || $0 == "_" }
+        return safe.isEmpty ? nil : safe
+    }
+
+    private var outboxFile: String? { member.map { "outbox-\($0).json" } }
+    private var enrollmentsFile: String? { member.map { "enrollments-\($0).json" } }
 
     // MARK: Lessons and courses
 
@@ -87,11 +107,12 @@ public actor OfflineLibrary {
     }
 
     public func save(enrollments: [MyEnrollment]) throws {
-        try write(enrollments, to: "enrollments.json")
+        guard let enrollmentsFile else { return }
+        try write(enrollments, to: enrollmentsFile)
     }
 
     public func enrollments() -> [MyEnrollment]? {
-        read([MyEnrollment].self, from: "enrollments.json")
+        enrollmentsFile.flatMap { read([MyEnrollment].self, from: $0) }
     }
 
     /// Ids of the lessons saved on this device.
@@ -118,28 +139,52 @@ public actor OfflineLibrary {
         return saved
     }
 
-    /// Remove everything saved for this organization (on sign-out).
+    /// Remove everything saved for this organization, every member's outbox included.
+    /// Only for "remove this organization from the device", never a routine sign-out.
     public func clear() {
         try? FileManager.default.removeItem(at: folder)
+    }
+
+    /// Sign-out on a shared iPad: forget what this person was enrolled in, so the next
+    /// person doesn't see it. Their outbox stays if anything is still in it (the flush
+    /// before sign-out failed, usually because the iPad is offline); it is sent the next
+    /// time they sign in, under their own session. Shared course content stays too.
+    public func forgetMember() {
+        let fm = FileManager.default
+        if let enrollmentsFile {
+            try? fm.removeItem(at: folder.appendingPathComponent(enrollmentsFile))
+        }
+        if let outboxFile, pending().isEmpty {
+            try? fm.removeItem(at: folder.appendingPathComponent(outboxFile))
+        }
     }
 
     // MARK: Outbox
 
     public func pending() -> [Pending] {
-        read([Pending].self, from: "outbox.json") ?? []
+        outboxFile.flatMap { read([Pending].self, from: $0) } ?? []
+    }
+
+    private func savePending(_ items: [Pending]) throws {
+        guard let outboxFile else {
+            // Nobody is signed in, so there is no one to send this as. The player only
+            // queues while signed in, so reaching this is a bug, not a user mistake.
+            throw APIError(status: 0, message: "Sign in to save your progress.")
+        }
+        try write(items, to: outboxFile)
     }
 
     public func enqueue(answer: BeatAnswerBody, lessonId: String) throws {
         var items = pending()
         items.append(Pending(id: UUID(), kind: .answer, lessonId: lessonId, answer: StoredAnswer(answer), createdAt: Date()))
-        try write(items, to: "outbox.json")
+        try savePending(items)
     }
 
     public func enqueue(completion lessonId: String) throws {
         var items = pending()
         guard !items.contains(where: { $0.kind == .complete && $0.lessonId == lessonId }) else { return }
         items.append(Pending(id: UUID(), kind: .complete, lessonId: lessonId, answer: nil, createdAt: Date()))
-        try write(items, to: "outbox.json")
+        try savePending(items)
     }
 
     /// Send what is waiting, oldest first. Stops at the first network failure (still
@@ -166,7 +211,7 @@ public actor OfflineLibrary {
             } catch {
                 break
             }
-            try? write(items, to: "outbox.json")
+            try? savePending(items)
         }
         report.remaining = items.count
         return report

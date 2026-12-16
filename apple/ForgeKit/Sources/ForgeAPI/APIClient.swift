@@ -74,7 +74,7 @@ public actor APIClient {
     private let store: TokenStore
     private var refreshing: Task<Tokens, Error>?
 
-    /// `baseURL` is the API origin, e.g. `https://api.soteriaforge.com`.
+    /// `baseURL` is the API origin, e.g. `https://api.soteriaforge.online`.
     public init(baseURL: URL, tenant: String? = nil, store: TokenStore, session: URLSession = .shared) {
         self.baseURL = baseURL
         self.tenant = tenant
@@ -176,9 +176,21 @@ public actor APIClient {
             }
             let endpoint = try Endpoint.post("auth/refresh", Body(refresh: refresh), authenticated: false)
             let (data, status) = try await perform(endpoint, access: nil)
-            guard (200..<300).contains(status) else {
-                await store.save(nil)
+            // Only a 401 means the refresh token itself is dead (revoked, expired, or the
+            // member was deactivated); then the session really is over. Anything else (a
+            // 5xx while the server restarts, a 429, a 409 "refreshed elsewhere") is a
+            // temporary problem, and wiping the tokens for it would sign the learner out
+            // and strand whatever is still waiting in their offline outbox. So keep the
+            // tokens and let the caller try again later.
+            if status == 401 {
+                // Keep the known-device token so the next sign-in on this device isn't
+                // treated as a brand-new device (same as a normal sign-out).
+                let device = await store.load()?.device
+                await store.save(device.map { Tokens(access: "", refresh: nil, device: $0) })
                 throw APIError.signedOut
+            }
+            guard (200..<300).contains(status) else {
+                throw APIError(status: status, message: "Couldn't reach Forge just now. Please try again.")
             }
             var tokens = try JSONDecoder().decode(Tokens.self, from: data)
             if tokens.refresh == nil {
