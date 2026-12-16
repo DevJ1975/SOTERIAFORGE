@@ -59,6 +59,7 @@ def catalog(lakewood):
         "Forklift Operator: Demo",
         "Hazard Communication: California",
         "Hazard Communication: Your Right to Know",
+        "Warehouse Safety: Dock to Rack",
         "AI Cyber Defender",  # in no folder: stays a plain card
     ]
     made = {t: course(lakewood, t) for t in titles}
@@ -76,8 +77,14 @@ def media(tmp_path, settings):
     (root / "media").mkdir(parents=True)
     shutil.copy(SPEC / "folders.json", root / "folders.json")
     for spec in json.loads((root / "folders.json").read_text())["folders"]:
-        (root / spec["trailer"]).write_bytes(b"\x00\x00\x00\x18ftypmp42 " + spec["slug"].encode())
-        (root / spec["poster"]).write_bytes(b"\xff\xd8\xff\xe0 " + spec["slug"].encode())
+        # A new folder can ship before its preview video is made (Warehouse Safety did),
+        # so only stand in for the files a folder actually names.
+        if spec.get("trailer"):
+            (root / spec["trailer"]).write_bytes(
+                b"\x00\x00\x00\x18ftypmp42 " + spec["slug"].encode()
+            )
+        if spec.get("poster"):
+            (root / spec["poster"]).write_bytes(b"\xff\xd8\xff\xe0 " + spec["slug"].encode())
     return root
 
 
@@ -94,7 +101,7 @@ def test_natural_order_puts_lesson_2_before_lesson_10():
 def test_the_seed_files_each_course_in_teaching_order(lakewood, catalog, media):
     counts = file_courses(lakewood, root=media)
 
-    assert counts == {"forklift": 3, "forge-manufacturing": 5, "hazcom": 2}
+    assert counts == {"forklift": 3, "forge-manufacturing": 5, "hazcom": 2, "warehouse-safety": 1}
     assert titles("forge-manufacturing") == [
         MFG.format(n=1),
         MFG.format(n=2),
@@ -112,6 +119,8 @@ def test_the_seed_files_each_course_in_teaching_order(lakewood, catalog, media):
         "Hazard Communication: Your Right to Know",
         "Hazard Communication: California",
     ]
+    # "Forklift Operator: Warehouse" stays with Forklift; only Dock to Rack is Warehouse Safety.
+    assert titles("warehouse-safety") == ["Warehouse Safety: Dock to Rack"]
     notes = dict(
         CourseFolderEntry.objects.filter(folder__slug="hazcom").values_list("course__title", "note")
     )
@@ -139,7 +148,7 @@ def test_running_it_again_changes_nothing_and_keeps_hand_placed_courses(lakewood
 
     assert titles("hazcom") == ["Hazard Communication: Your Right to Know"]
     assert titles("ca-sites") == ["Hazard Communication: California"]
-    assert CourseFolder.objects.filter(tenant=lakewood).count() == 4
+    assert CourseFolder.objects.filter(tenant=lakewood).count() == 5  # the 4 standard + ca-sites
     assert Asset.objects.count() == assets  # the same trailer files are reused
 
 
@@ -176,7 +185,12 @@ def test_learners_get_folders_with_only_the_courses_they_can_open(lakewood, cata
 
     body = client_for(sign_in("learner")).get("/api/course-folders").json()
 
-    assert [f["slug"] for f in body] == ["forklift", "forge-manufacturing", "hazcom"]
+    assert [f["slug"] for f in body] == [
+        "forklift",
+        "forge-manufacturing",
+        "hazcom",
+        "warehouse-safety",
+    ]
     forklift = body[0]
     assert forklift["title"] == "Forklift Operator"
     assert forklift["trailerKind"] == "video"

@@ -59,3 +59,6 @@ ignore = ["S101"] # assert is fine in tests
 "tests/**" = ["S105", "S106"]
 # A load script: it opens the URL it is given and jitters with random; neither is a secret.
 "scripts/engage_load.py" = ["S310", "S311"]
+# Course builders are mostly learner-facing text (slide bullets, picture alt text, quiz
+# options). A line per option reads and reviews better than strings split mid-sentence.
+"data/library/courses/warehouse-safety/build_*.py" = ["E501"]

@@ -1,4 +1,4 @@
-"""Build the three course-folder preview videos (Forklift, Forge Manufacturing, HazCom).
+"""Build the course-folder preview videos (Forklift, Forge Manufacturing, HazCom, Warehouse).
 
     python3 scripts/folders/build_trailers.py [--hazcom-clips <folder>] [--only forklift]
 
@@ -30,6 +30,7 @@ OUT = ROOT / "backend" / "data" / "library" / "folders" / "media"
 GI = ROOT / "backend" / "data" / "library" / "general-industry"
 FORKLIFT = ROOT / "backend" / "data" / "forklift_demo" / "media"
 SITE = ROOT / "apps" / "storefront" / "public" / "assets" / "site"
+WH = ROOT / "backend" / "data" / "library" / "warehouse" / "dock_to_rack" / "media"
 
 W, H, FPS = 1280, 720, 30
 FADE = 0.4  # seconds of cross-fade between shots
@@ -46,6 +47,11 @@ FONT = "/usr/share/fonts/opentype/inter/Inter-SemiBold.otf"
 #  - HazCom opens on the splash (the "why"), then the label, pictograms and SDS, and ends
 #    on the correct response: eyelids held open at the eyewash while a coworker calls.
 #    The chemical-storage picture was left out: cans on an open shelf are a hunt defect.
+#  - Warehouse uses Dock to Rack pictures that show the right call only: green light with
+#    the plate flat, eye contact at the crosswalk, the rated rack, the closed pallet gate
+#    and a clear exit. Hazard pictures (the creeping trailer, the climbed rack) stay in
+#    the course, where the narration explains them. The dock caption describes the
+#    green light it sits on, not the "red light" rule, so word and picture agree.
 SHOTS = {
     "forklift": [
         (FORKLIFT / "b3.mp4", 0.0, 3.6, "Walk around it before every shift"),
@@ -85,9 +91,17 @@ SHOTS = {
         ),
         ("{clips}/v3.mp4", 3.0, 4.4, "Chemical in your eyes: flush 15 minutes"),
     ],
+    "warehouse-safety": [
+        (WH / "story_huddle.jpg", None, 2.8, "One peak week, dock to rack"),
+        (WH / "restraint_light.jpg", None, 2.6, "Locked to the dock before anyone goes in"),
+        (GI / "pit" / "media" / "eye_contact.jpg", None, 2.6, "Eye contact before you cross"),
+        (GI / "materials_handling" / "media" / "rack_label.jpg", None, 2.6, "Know the rack's rated load"),
+        (WH / "mezz_gate.jpg", None, 2.6, "One side of the gate always closed"),
+        (GI / "exit_fire" / "media" / "exit_sign.jpg", None, 2.8, "Exits clear, all the way out"),
+    ],
 }
 # The poster is a frame of this shot, so the still matches what the video opens with.
-POSTER_SHOT = {"forklift": 0, "forge-manufacturing": 3, "hazcom": 4}
+POSTER_SHOT = {"forklift": 0, "forge-manufacturing": 3, "hazcom": 4, "warehouse-safety": 1}
 
 
 def run(*args: str) -> None:

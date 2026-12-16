@@ -29,6 +29,12 @@ written after the fact from the git history.
 
 ### Added
 
+- Warehouse Safety: Dock to Rack (draft 0.1.0): Coach Ray follows a new hire through
+  peak week at a Las Vegas distribution center, covering the training topics in the
+  hazard areas of OSHA's warehousing emphasis program (CPL 03-00-026). 41 narrated
+  slides, 21 games, a 40-question final check, and a new "Warehouse Safety" learner
+  folder with a preview video. Course pictures can now be borrowed from another library
+  lesson (`"from"` in course.json) instead of copied. (#PRNUM)
 - Announcements with push: company admins message their people (admin app,
   Announcements) and Soteria Forge messages every company or chosen ones
   (console). The iPhone/iPad app gets a Messages tab with an unread badge, a

@@ -16,6 +16,7 @@ from apps.games import sim
 from apps.games.models import Game
 from apps.games.validation import card_game_errors
 from apps.learning.models import Course, Lesson
+from apps.standards.management.commands.seed_forklift_demo import picture_path
 from apps.standards.models import Scenario
 
 pytestmark = [
@@ -148,6 +149,9 @@ LESSON_DIRS = [LIBRARY / MANIFEST["library"] / topic for topic in MANIFEST["less
 STANDALONE_DIRS = [
     LIBRARY / "general-industry" / "hazcom_right_to_know",
     LIBRARY / "general-industry" / "hazcom_california",
+    # Warehouse Safety lives under its own industry folder and borrows many pictures
+    # from the general-industry lessons ("from" in course.json).
+    LIBRARY / "warehouse" / "dock_to_rack",
 ]
 
 
@@ -180,7 +184,7 @@ def test_every_lesson_folder_is_valid(folder):
         for slide in slides:
             assert (folder / "media" / f"{slide['id']}.mp3").exists(), slide["id"]
     for spec in data["pictures"].values():
-        assert (folder / "media" / spec["file"]).exists(), spec["file"]
+        assert picture_path(folder, spec).exists(), spec["file"]
 
 
 @pytest.mark.skipif(sim.forge_sim is None, reason="forge_sim wheel not installed")

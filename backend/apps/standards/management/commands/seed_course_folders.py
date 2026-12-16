@@ -3,8 +3,9 @@
     python manage.py seed_course_folders --tenant <id>
     python manage.py seed_course_folders --all-tenants
 
-The folders (Forklift Operator, Forge Manufacturing, Hazard Communication), their order,
-"before you start" notes and preview videos come from backend/data/library/folders/.
+The folders (Forklift Operator, Forge Manufacturing, Hazard Communication, Warehouse
+Safety), their order, "before you start" notes and preview videos come from
+backend/data/library/folders/.
 Courses are found by title, the same way the course loaders find them, so it works on
 any tenant whatever its courses' ids are. A tenant without a folder's courses just
 doesn't get that folder.
@@ -174,7 +175,7 @@ def _media_ref(tenant: Tenant, root: Path, name: str | None) -> str:
 class Command(BaseCommand):
     help = (
         "Put a tenant's courses into the standard learner folders "
-        "(Forklift, Forge Manufacturing, Hazard Communication)."
+        "(Forklift, Forge Manufacturing, Hazard Communication, Warehouse Safety)."
     )
 
     def add_arguments(self, parser):
