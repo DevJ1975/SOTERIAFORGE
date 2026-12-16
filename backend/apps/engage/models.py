@@ -1,3 +1,4 @@
+import secrets
 import uuid
 
 from django.db import models
@@ -18,6 +19,15 @@ DEFAULT_STAGES = [
 
 def default_stages() -> list[dict]:
     return [dict(stage) for stage in DEFAULT_STAGES]
+
+
+# Join codes skip look-alike characters (0/O, 1/I/L) so they read well off a projector.
+JOIN_CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"
+JOIN_CODE_LENGTH = 6
+
+
+def new_join_code() -> str:
+    return "".join(secrets.choice(JOIN_CODE_ALPHABET) for _ in range(JOIN_CODE_LENGTH))
 
 
 class Classroom(models.Model):
@@ -41,6 +51,14 @@ class Classroom(models.Model):
     @property
     def room_name(self) -> str:
         return f"forge-{self.tenant_id}-{self.pk}"
+
+
+class FollowMode(models.TextChoices):
+    """What learner devices do in a Forge Immersive session."""
+
+    FOLLOW = "follow", "Follow the presenter"
+    FREE = "free", "Explore freely"
+    EYES_UP = "eyes_up", "Eyes on the big screen"
 
 
 class Session(models.Model):
@@ -73,6 +91,19 @@ class Session(models.Model):
     zoom_meeting_number = models.CharField(max_length=20, blank=True, default="")
     zoom_passcode = models.CharField(max_length=10, blank=True, default="")
     zoom_join_url = models.URLField(max_length=1024, blank=True, default="")
+    # Devices in the room type this (or scan it as a QR code) to join while it is live.
+    join_code = models.CharField(max_length=8, blank=True, default="")
+
+    # Forge Immersive: the published lesson the class follows and where it is now.
+    # `pointer_seq` goes up on every move, so a device can tell an old move from a new one.
+    deck_version = models.ForeignKey(
+        "builder.DeckVersion", null=True, blank=True, on_delete=models.PROTECT, related_name="+"
+    )
+    scene_id = models.CharField(max_length=64, blank=True, default="")
+    beat_index = models.PositiveSmallIntegerField(default=0)
+    beat_started_at = models.DateTimeField(null=True, blank=True)
+    follow_mode = models.CharField(max_length=8, choices=FollowMode, default=FollowMode.FOLLOW)
+    pointer_seq = models.PositiveIntegerField(default=0)
 
     class Meta:
         ordering = ["-started_at"]
@@ -81,7 +112,12 @@ class Session(models.Model):
                 fields=["classroom"],
                 condition=models.Q(status="live"),
                 name="one_live_session_per_classroom",
-            )
+            ),
+            models.UniqueConstraint(
+                fields=["tenant", "join_code"],
+                condition=models.Q(status="live") & ~models.Q(join_code=""),
+                name="one_live_session_per_join_code",
+            ),
         ]
 
     def __str__(self) -> str:
@@ -185,3 +221,219 @@ class Attendance(models.Model):
 
     def __str__(self) -> str:
         return f"{self.session_id}:{self.member_id}"
+
+
+class BeatAnswer(models.Model):
+    """One device's answer to a beat's interaction in a live Forge Immersive class.
+
+    Graded on the server (`forge_deck.lesson_grade`); `result` is the grade. A beat can
+    be run more than once in a session (the presenter goes back): each run is a round,
+    named by the pointer's `beat_started_at`. The first answer of a round stands.
+    """
+
+    tenant = models.ForeignKey("tenants.Tenant", on_delete=models.PROTECT)
+    session = models.ForeignKey(Session, on_delete=models.CASCADE, related_name="beat_answers")
+    member = models.ForeignKey("accounts.Member", on_delete=models.PROTECT, related_name="+")
+    scene_id = models.CharField(max_length=64)
+    beat_id = models.CharField(max_length=64)
+    round_started_at = models.DateTimeField()
+    kind = models.CharField(max_length=10)
+    answer = models.JSONField()
+    result = models.JSONField()
+    passed = models.BooleanField(null=True)  # null for votes
+    xp = models.PositiveSmallIntegerField(default=0)
+    answered_at = models.DateTimeField()
+
+    class Meta:
+        ordering = ["answered_at", "id"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["session", "member", "beat_id", "round_started_at"],
+                name="one_beat_answer_per_round",
+            )
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.session_id}:{self.beat_id}:{self.member_id}"
+
+
+class HazardBoard(models.Model):
+    """A quiz-show board: categories across, clues of rising points down.
+
+    `categories` is `[{"title": ..., "clues": [{"points": 100, "prompt": ...,
+    "options": [{"id": "a", "text": ...}], "correct": "a", "explain": ...}]}]`. The
+    correct option never reaches a device before the clue is revealed.
+    """
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    tenant = models.ForeignKey("tenants.Tenant", on_delete=models.PROTECT)
+    title = models.CharField(max_length=120)
+    categories = models.JSONField()
+    created_by = models.ForeignKey("accounts.Member", on_delete=models.PROTECT, related_name="+")
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-updated_at"]
+
+    def __str__(self) -> str:
+        return self.title
+
+
+class BoardGame(models.Model):
+    """A Hazard Board being played in a live session. One game at a time per session.
+
+    `clue` is the clue on screen: `{"category": 0, "index": 2, "opensAt": iso,
+    "closesAt": iso, "revealed": false}`, or null between clues. `used` lists the
+    clues already played as "category:index".
+    """
+
+    class Status(models.TextChoices):
+        PLAYING = "playing", "Playing"
+        FINISHED = "finished", "Finished"
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    tenant = models.ForeignKey("tenants.Tenant", on_delete=models.PROTECT)
+    session = models.ForeignKey(Session, on_delete=models.CASCADE, related_name="board_games")
+    board = models.ForeignKey(HazardBoard, on_delete=models.PROTECT, related_name="+")
+    # A copy of the board as it was when the game started: edits don't change a game.
+    categories = models.JSONField()
+    status = models.CharField(max_length=10, choices=Status, default=Status.PLAYING)
+    clue = models.JSONField(null=True, blank=True)
+    used = models.JSONField(default=list)
+    started_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-started_at"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["session"],
+                condition=models.Q(status="playing"),
+                name="one_board_game_per_session",
+            )
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.session_id}:{self.board_id}"
+
+
+class BoardAnswer(models.Model):
+    """One member's answer to one clue. The server's receipt time is the answer time."""
+
+    tenant = models.ForeignKey("tenants.Tenant", on_delete=models.PROTECT)
+    game = models.ForeignKey(BoardGame, on_delete=models.CASCADE, related_name="answers")
+    member = models.ForeignKey("accounts.Member", on_delete=models.PROTECT, related_name="+")
+    clue = models.CharField(max_length=8)  # "category:index"
+    option = models.CharField(max_length=8)
+    correct = models.BooleanField()
+    points = models.PositiveIntegerField(default=0)
+    answered_at = models.DateTimeField()
+
+    class Meta:
+        ordering = ["answered_at", "id"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["game", "member", "clue"], name="one_board_answer_per_clue"
+            )
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.game_id}:{self.clue}:{self.member_id}"
+
+
+class GameSet(models.Model):
+    """A crew game's content, kept for reuse: Hazard Bingo's hazards, Two Safe One Not's
+    rounds or Tug-of-War's questions. `spec` is the forge-deck game JSON (with keys)."""
+
+    class Kind(models.TextChoices):
+        HAZARD_BINGO = "hazard_bingo", "Hazard Bingo"
+        TWO_SAFE_ONE_NOT = "two_safe_one_not", "Two Safe, One Not"
+        TUG_OF_WAR = "tug_of_war", "Safety Tug-of-War"
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    tenant = models.ForeignKey("tenants.Tenant", on_delete=models.PROTECT)
+    kind = models.CharField(max_length=20, choices=Kind)
+    title = models.CharField(max_length=200)
+    spec = models.JSONField()
+    created_by = models.ForeignKey("accounts.Member", on_delete=models.PROTECT, related_name="+")
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-updated_at"]
+
+    def __str__(self) -> str:
+        return self.title
+
+
+class CrewGame(models.Model):
+    """A crew game being played in a live session. One at a time per session.
+
+    `round` is the round on screen (-1 before the first). For Hazard Bingo a round is a
+    call, and `round` counts the hazards called so far (the first `round + 1` items of
+    the shuffled `calls` order). `teams` fixes Tug-of-War's two crews when it starts.
+    """
+
+    class Status(models.TextChoices):
+        PLAYING = "playing", "Playing"
+        FINISHED = "finished", "Finished"
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    tenant = models.ForeignKey("tenants.Tenant", on_delete=models.PROTECT)
+    session = models.ForeignKey(Session, on_delete=models.CASCADE, related_name="crew_games")
+    game_set = models.ForeignKey(
+        GameSet, null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
+    )
+    kind = models.CharField(max_length=20, choices=GameSet.Kind)
+    # A copy of the content as it was when the game started.
+    spec = models.JSONField()
+    status = models.CharField(max_length=10, choices=Status, default=Status.PLAYING)
+    round = models.IntegerField(default=-1)
+    round_opens_at = models.DateTimeField(null=True, blank=True)
+    round_closes_at = models.DateTimeField(null=True, blank=True)
+    revealed = models.BooleanField(default=False)
+    # Bingo: the order hazards are called in (item ids).
+    calls = models.JSONField(default=list)
+    # Tug-of-War: [{"id": crew id, "name": ...}, {...}].
+    teams = models.JSONField(default=list)
+    # Bingo: member ids in the order they got their first full line.
+    winners = models.JSONField(default=list)
+    started_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-started_at"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["session"],
+                condition=models.Q(status="playing"),
+                name="one_crew_game_per_session",
+            )
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.session_id}:{self.kind}"
+
+
+class CrewGameMove(models.Model):
+    """One member's answer to a round, or (Hazard Bingo) one marked cell: `slot` is the
+    round, or the cell. The first move in a slot stands; the server's clock decides."""
+
+    tenant = models.ForeignKey("tenants.Tenant", on_delete=models.PROTECT)
+    game = models.ForeignKey(CrewGame, on_delete=models.CASCADE, related_name="moves")
+    member = models.ForeignKey("accounts.Member", on_delete=models.PROTECT, related_name="+")
+    slot = models.PositiveSmallIntegerField()
+    option = models.CharField(max_length=40)
+    correct = models.BooleanField()
+    points = models.PositiveIntegerField(default=0)
+    answered_at = models.DateTimeField()
+
+    class Meta:
+        ordering = ["answered_at", "id"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["game", "member", "slot"], name="one_crew_game_move_per_slot"
+            )
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.game_id}:{self.slot}:{self.member_id}"

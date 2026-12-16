@@ -1,0 +1,237 @@
+{
+  "format": 2,
+  "scenes": [
+    {
+      "id": "intro",
+      "title": "Pre-op walkaround",
+      "stage": { "kind": "flat", "background": { "kind": "color", "color": "#14181F" } },
+      "panel": {
+        "layout": "title",
+        "dock": "full",
+        "blocks": [
+          {
+            "type": "text",
+            "id": "intro-sub",
+            "text": "Every shift, before you drive. Five minutes that stop most forklift incidents."
+          }
+        ]
+      },
+      "beats": [
+        {
+          "id": "intro-b1",
+          "narration": {
+            "script": "Before you drive, you walk around the truck. Let's do it together."
+          }
+        }
+      ]
+    },
+    {
+      "id": "preop",
+      "title": "Walk the truck",
+      "stage": {
+        "kind": "layered",
+        "kitRef": "kit:forklift-bay",
+        "ambience": "sound:warehouse-hum",
+        "mood": "dim"
+      },
+      "panel": {
+        "layout": "content",
+        "dock": "trailing",
+        "blocks": [
+          {
+            "type": "callout",
+            "id": "preop-rule",
+            "tone": "rule",
+            "text": "A truck that fails the check is tagged out and reported. It is not driven."
+          }
+        ]
+      },
+      "elements": [
+        {
+          "type": "hotspot",
+          "id": "hs-forks",
+          "anchor": "forks",
+          "label": "Forks",
+          "detail": "Look for cracks at the heel and bent tips."
+        },
+        {
+          "type": "hotspot",
+          "id": "hs-mast",
+          "anchor": "mast",
+          "label": "Mast and chains",
+          "detail": "Chains even and lubricated, no damaged links."
+        },
+        {
+          "type": "hotspot",
+          "id": "hs-tires",
+          "anchor": "tires",
+          "label": "Tires",
+          "detail": "No chunks missing, no flat spots."
+        },
+        {
+          "type": "callout",
+          "id": "leak",
+          "anchor": "floor-left",
+          "tone": "hazard",
+          "text": "Hydraulic fluid on the floor: find the source before you drive."
+        },
+        {
+          "type": "callout",
+          "id": "pallet",
+          "anchor": "pallet-stack",
+          "tone": "hazard",
+          "text": "Leaning pallet stack: report it, don't pass under it."
+        },
+        {
+          "type": "callout",
+          "id": "pedestrian",
+          "anchor": "aisle",
+          "tone": "hazard",
+          "text": "Pedestrian aisle right past the forks: horn and stop at the line."
+        },
+        { "type": "label", "id": "plate", "anchor": "data-plate", "text": "Capacity plate" }
+      ],
+      "beats": [
+        {
+          "id": "preop-b1",
+          "narration": {
+            "script": "This is your truck at the start of the shift. Something here isn't right."
+          }
+        },
+        {
+          "id": "preop-b2",
+          "camera": "forks",
+          "show": ["hs-forks"],
+          "emphasis": "pulse",
+          "narration": {
+            "script": "Start at the forks. Cracks at the heel are the ones that fail under load."
+          }
+        },
+        {
+          "id": "preop-b3",
+          "camera": "mast",
+          "show": ["hs-mast", "hs-tires", "plate"],
+          "interaction": {
+            "type": "inspect",
+            "prompt": "Open each part of the truck to check it.",
+            "hotspots": ["hs-forks", "hs-mast", "hs-tires"],
+            "xp": 10
+          }
+        },
+        {
+          "id": "preop-b4",
+          "camera": "wide",
+          "hide": ["hs-forks", "hs-mast", "hs-tires", "plate"],
+          "interaction": {
+            "type": "hunt",
+            "prompt": "Tap every hazard you can see.",
+            "targets": ["leak", "pallet", "pedestrian"],
+            "timeLimitS": 45,
+            "xp": 20
+          }
+        },
+        {
+          "id": "preop-b5",
+          "reveal": "preop-b4",
+          "show": ["leak", "pallet", "pedestrian"],
+          "emphasis": "glow",
+          "narration": { "script": "Three hazards: a leak, a leaning stack and a busy aisle." }
+        }
+      ],
+      "next": [{ "when": { "beat": "preop-b4", "result": "missed" }, "goto": "near-miss" }],
+      "notes": "Pause after the hunt and ask who spotted the aisle first."
+    },
+    {
+      "id": "order",
+      "title": "The check in order",
+      "stage": { "kind": "layered", "kitRef": "kit:forklift-bay", "mood": "normal" },
+      "beats": [
+        {
+          "id": "order-b1",
+          "interaction": {
+            "type": "sequence",
+            "prompt": "Put the pre-op check in order.",
+            "steps": [
+              { "id": "st-walk", "text": "Walk around: forks, mast, tires, leaks" },
+              { "id": "st-seat", "text": "Seat belt and seat" },
+              { "id": "st-horn", "text": "Horn, lights and alarm" },
+              { "id": "st-brakes", "text": "Brakes and steering" },
+              { "id": "st-record", "text": "Record the check" }
+            ],
+            "xp": 15
+          }
+        }
+      ]
+    },
+    {
+      "id": "near-miss",
+      "title": "What a missed check costs",
+      "stage": { "kind": "layered", "kitRef": "kit:forklift-bay", "mood": "night" },
+      "elements": [
+        {
+          "type": "callout",
+          "id": "nm-leak",
+          "anchor": "floor-left",
+          "tone": "hazard",
+          "text": "The truck slid on its own fluid and hit the racking."
+        }
+      ],
+      "beats": [
+        {
+          "id": "nm-b1",
+          "camera": "floor-left",
+          "show": ["nm-leak"],
+          "emphasis": "spotlight",
+          "move": "drift",
+          "narration": { "script": "Last spring, a driver skipped the walkaround." }
+        }
+      ],
+      "hidden": false
+    },
+    {
+      "id": "decide",
+      "title": "Your call",
+      "stage": { "kind": "layered", "kitRef": "kit:forklift-bay", "mood": "dim" },
+      "beats": [
+        {
+          "id": "decide-b1",
+          "camera": "racking",
+          "interaction": {
+            "type": "vote",
+            "prompt": "The stack is leaning into your aisle. What now?",
+            "options": [
+              { "id": "go", "text": "Drive past quickly" },
+              { "id": "stop", "text": "Stop, report it, take another route" }
+            ],
+            "timeLimitS": 30
+          }
+        }
+      ],
+      "next": [{ "when": { "beat": "decide-b1", "result": "go" }, "goto": "near-miss" }]
+    },
+    {
+      "id": "wrap",
+      "title": "Check yourself",
+      "stage": { "kind": "flat" },
+      "panel": {
+        "layout": "activity",
+        "dock": "full",
+        "blocks": [
+          {
+            "type": "question",
+            "id": "q-tag",
+            "prompt": "The forks have a crack at the heel. What do you do?",
+            "choices": [
+              { "id": "a", "text": "Drive carefully" },
+              { "id": "b", "text": "Tag it out and report it" }
+            ],
+            "correct": ["b"],
+            "explain": "A cracked fork can snap under load. The truck stays parked.",
+            "xp": 10
+          }
+        ]
+      },
+      "beats": [{ "id": "wrap-b1" }]
+    }
+  ]
+}

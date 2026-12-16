@@ -15,7 +15,7 @@ from rest_framework.exceptions import PermissionDenied
 from apps.accounts.permissions import TENANT_STAFF
 from apps.gamification.models import Crew, CrewMembership
 
-from . import media
+from . import board, crew_games, events, immersive, media
 from .models import Activity, Attendance, Classroom, HuddleNote, Response, Session
 
 
@@ -56,6 +56,9 @@ def bump(session: Session, *, identities: list[str] | None = None, ping: bool = 
     """Mark the shared state as changed and, once committed, tell the room."""
     Session.objects.filter(pk=session.pk).update(version=F("version") + 1)
     session.refresh_from_db(fields=["version"])
+    # Forge Immersive devices stream events (SSE); this reaches Zoom sessions too.
+    if ping:
+        events.publish(session.pk, session.version, immersive.pointer(session))
     # Zoom sessions have no LiveKit room to ping through: clients poll instead.
     if ping and session.video_provider == "livekit":
         room, sid, version = session.classroom.room_name, session.pk, session.version
@@ -223,6 +226,10 @@ def state(session: Session, member) -> dict:
             "removed": bool(seat and seat.removed_at),
         },
         "hands": hands,
+        "joinCode": session.join_code if host and live else None,
+        "pointer": immersive.pointer(session),
+        "board": board.state(board.current_game(session), member, host=host),
+        "game": crew_games.state(crew_games.current_game(session), member, host=host),
         "crewMemberIds": (
             [str(pk) for pk in crew.memberships.values_list("member_id", flat=True)] if crew else []
         ),

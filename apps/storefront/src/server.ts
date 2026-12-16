@@ -27,6 +27,32 @@ app.get('/healthz', (_req, res) => {
   res.type('text/plain').send('ok');
 });
 
+/**
+ * Apple's "associated domains" file, so the Forge iPhone/iPad app can use the same
+ * passkeys (Face ID / Touch ID sign-in) as the website. Passkeys belong to the root
+ * domain (PASSKEY_RP_ID), which is this storefront, so Apple fetches the file from here.
+ *
+ * FORGE_APPLE_APP_IDS lists the apps allowed to use them as "<Team ID>.<bundle id>",
+ * comma separated (for example "ABCDE12345.com.soteriaforge.learner"). The Team ID only
+ * exists once the Apple developer account does, so until the variable is set this
+ * answers 404 and the app falls back to password / email-code sign-in.
+ */
+app.get('/.well-known/apple-app-site-association', (_req, res) => {
+  const apps = (process.env['FORGE_APPLE_APP_IDS'] ?? '')
+    .split(',')
+    .map((id) => id.trim())
+    .filter((id) => /^[A-Z0-9]{10}\.[A-Za-z0-9.-]+$/.test(id));
+  if (!apps.length) {
+    res.status(404).type('text/plain').send('Not found');
+    return;
+  }
+  // Apple's CDN caches this file; an hour keeps a Team ID change from taking a day.
+  res
+    .type('application/json')
+    .set('Cache-Control', 'public, max-age=3600')
+    .send(JSON.stringify({ webcredentials: { apps } }));
+});
+
 /** Serve static browser assets. */
 app.use(
   express.static(browserDistFolder, {

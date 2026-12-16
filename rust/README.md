@@ -55,6 +55,12 @@ Build the Python module for local tests:
 then `uv pip install` the wheel. Without it the builder API answers 503 and its tests
 are skipped. Like `forge_sim`, it is not in the API image yet.
 
+**Forge Immersive lessons (format 2)** live in `forge-deck/src/immersive`: scenes,
+beats, scene kits, hunts/sequences/inspections/votes, the edit ops and the beat plan.
+See `docs/forge-immersive.md`; tests in `forge-deck/tests/immersive.rs`.
+`forge-apple` exposes it (and `forge-sync`) to Swift with UniFFI for the Forge
+Immersive apps; `scripts/build-apple-xcframework.sh` builds it on a Mac (`apple/README.md`).
+
 ## forge-sync: the offline queue's rules
 
 One crate for the learner app's offline queue, used on the device and on the server:
