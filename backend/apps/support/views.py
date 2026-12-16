@@ -24,8 +24,17 @@ from apps.accounts.permissions import IsActiveMember
 from apps.audit.models import record as audit
 from apps.tenants import rls
 
-from . import notify
-from .models import DONE, Category, Priority, Status, Ticket, TicketMessage, next_number
+from . import notify, problems
+from .models import (
+    DONE,
+    Category,
+    Priority,
+    ProblemReason,
+    Status,
+    Ticket,
+    TicketMessage,
+    next_number,
+)
 
 # "It stops my work" tickets first.
 URGENT_FIRST = Case(
@@ -76,6 +85,18 @@ def ticket_json(ticket: Ticket, *, staff_view: bool, message_count: int | None =
             "username": member.username,
         }
         out["device"] = ticket.device
+    if ticket.category == Category.PROBLEM:
+        # The learner sees what they reported; staff also get the lines and the link
+        # straight back to the spot.
+        out["report"] = {
+            "reason": ticket.reason,
+            "reasonLabel": problems.reason_label(ticket.reason),
+            "where": problems.where_bits(ticket.context),
+        }
+        if staff_view:
+            out["report"]["context"] = ticket.context
+            out["report"]["details"] = problems.details(ticket.context)
+            out["report"]["spotUrl"] = problems.spot_url(ticket.context, ticket.requester)
     return out
 
 
@@ -147,7 +168,10 @@ class OptionsView(APIView):
         pairs = lambda e: [{"value": v, "label": label} for v, label in e.choices]  # noqa: E731
         return Response(
             {
-                "categories": pairs(Category),
+                # "Problem on a page" is only filed by the Report a problem button (it
+                # carries the page context), so the plain new-ticket form doesn't offer it.
+                "categories": [c for c in pairs(Category) if c["value"] != Category.PROBLEM],
+                "reasons": pairs(ProblemReason),
                 "priorities": pairs(Priority),
                 "statuses": pairs(Status),
                 "canAnswer": is_support_staff(request.user),
@@ -209,6 +233,77 @@ class MyTicketsView(APIView):
                 number=number,
             )
             notify.staff_about(ticket, "opened", data["body"], request.user.label)
+        return Response(ticket_json(ticket, staff_view=False, message_count=1), status=201)
+
+
+class ProblemSerializer(serializers.Serializer):
+    reason = serializers.ChoiceField(choices=ProblemReason.choices)
+    # Optional: many learners won't type, and the picture they tapped plus the captured
+    # context is usually enough to find the problem.
+    note = serializers.CharField(max_length=2000, required=False, allow_blank=True, default="")
+    # It stops their work or required training: sorts first in the inbox.
+    blocking = serializers.BooleanField(required=False, default=False)
+    context = serializers.JSONField(required=False, default=dict)
+
+
+class ProblemView(APIView):
+    """Report a problem from the page the learner is on (see problems.py).
+
+    Files a normal support ticket in the "Problem on a page" category, so it shows in
+    the learner's own ticket list and in the support inbox, gets a tenant-prefixed
+    number, and emails the support desk at once with the spot and a link to it.
+    """
+
+    permission_classes = [IsActiveMember]
+    throttle_classes = [TicketThrottle]
+
+    @extend_schema(request=ProblemSerializer, responses=OpenApiTypes.OBJECT)
+    def post(self, request):
+        tenant = request.tenant
+        if tenant is None or request.user.tenant_id is None:
+            raise PermissionDenied("Report problems from your organization's portal.")
+        body = ProblemSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        data = body.validated_data
+        context = problems.clean_context(data["context"])
+        problems.resolve_location(context, tenant.pk, request.user)
+        reason = data["reason"]
+        note = data["note"].strip()
+        now = timezone.now()
+        with transaction.atomic():
+            sequence, number = next_number(tenant)
+            ticket = Ticket.objects.create(
+                tenant=tenant,
+                number=number,
+                sequence=sequence,
+                requester=request.user,
+                subject=problems.subject_for(reason, context),
+                category=Category.PROBLEM,
+                priority=Priority.HIGH if data["blocking"] else Priority.NORMAL,
+                device=request.META.get("HTTP_USER_AGENT", "")[:300],
+                reason=reason,
+                context=context,
+                last_activity_at=now,
+                requester_read_at=now,
+            )
+            TicketMessage.objects.create(
+                tenant=tenant,
+                ticket=ticket,
+                author=request.user,
+                author_name=request.user.label,
+                # The thread needs a first message; the reason stands in for a note.
+                body=note or problems.reason_label(reason),
+            )
+            audit(
+                action="support.problem.reported",
+                actor=request.user,
+                tenant=tenant,
+                target=ticket,
+                number=number,
+                reason=reason,
+                path=context.get("path", ""),
+            )
+            notify.problem_reported(ticket, note, request.user.label)
         return Response(ticket_json(ticket, staff_view=False, message_count=1), status=201)
 
 

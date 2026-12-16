@@ -40,7 +40,15 @@ export function transitionClass(transition: Transition | undefined, forward: boo
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (current(); as slide) {
-      <div class="deck">
+      <!-- data-report-*: the slide on screen, for the Report a problem button (numbers
+           count visible slides from 1, the same as "Slide 3 of 9" below). -->
+      <div
+        class="deck"
+        data-report-ctx
+        [attr.data-report-slide]="index() + 1"
+        [attr.data-report-slide-count]="slides().length"
+        [attr.data-report-slide-id]="slide.id"
+      >
         <div class="deck__stage">
           @for (s of [slide]; track s.id) {
             <assurance-slide-view

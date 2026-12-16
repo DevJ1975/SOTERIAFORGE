@@ -29,6 +29,14 @@ written after the fact from the git history.
 
 ### Added
 
+- Report a problem from any page. A flag in the learner and admin top bars (and on
+  lessons and sims in the iPhone/iPad app) opens six picture buttons (wrong answer,
+  wrong words, video/sound, stuck, broken page, other) with Listen and EN/ES. The
+  report is a support ticket that already knows the page, course with its content
+  version, lesson, slide or question, game, latest sim run and device; the support desk
+  is emailed at once with a "Go to the spot" link that opens the lesson on that slide.
+  How-to in `docs/report-a-problem.md` (#PRNUM)
+
 - Picture quizzes and read-aloud, for learners who read little or not at all. Any quiz
   question can show a photo, answers can be photos (a big tile grid), and a matching
   question with photos becomes photo drag-and-drop (drag the word onto the picture, or

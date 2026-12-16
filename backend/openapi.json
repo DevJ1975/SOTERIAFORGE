@@ -11607,6 +11607,53 @@
                 }
             }
         },
+        "/api/support/problems": {
+            "post": {
+                "operationId": "support_problems_create",
+                "description": "Report a problem from the page the learner is on (see problems.py).\n\nFiles a normal support ticket in the \"Problem on a page\" category, so it shows in\nthe learner's own ticket list and in the support inbox, gets a tenant-prefixed\nnumber, and emails the support desk at once with the spot and a link to it.",
+                "tags": [
+                    "support"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ProblemRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ProblemRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ProblemRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/support/tickets": {
             "get": {
                 "operationId": "support_tickets_list",
@@ -14971,10 +15018,11 @@
                     "app",
                     "live_class",
                     "certificates",
+                    "problem",
                     "other"
                 ],
                 "type": "string",
-                "description": "* `signing_in` - Signing in\n* `lesson` - A lesson or the simulator\n* `app` - iPhone or iPad app\n* `live_class` - Live class or Zoom\n* `certificates` - Reports or certificates\n* `other` - Something else"
+                "description": "* `signing_in` - Signing in\n* `lesson` - A lesson or the simulator\n* `app` - iPhone or iPad app\n* `live_class` - Live class or Zoom\n* `certificates` - Reports or certificates\n* `problem` - Problem on a page\n* `other` - Something else"
             },
             "CertificateCheck": {
                 "type": "object",
@@ -22395,6 +22443,39 @@
                 ],
                 "type": "string",
                 "description": "* `normal` - Normal\n* `high` - It stops my work"
+            },
+            "ProblemReasonEnum": {
+                "enum": [
+                    "wrong_answer",
+                    "words",
+                    "media",
+                    "stuck",
+                    "broken",
+                    "other"
+                ],
+                "type": "string",
+                "description": "* `wrong_answer` - The answer is wrong\n* `words` - Words are wrong or hard to read\n* `media` - Video or sound won't play\n* `stuck` - Stuck: can't go on\n* `broken` - The page looks broken\n* `other` - Something else"
+            },
+            "ProblemRequest": {
+                "type": "object",
+                "properties": {
+                    "reason": {
+                        "$ref": "#/components/schemas/ProblemReasonEnum"
+                    },
+                    "note": {
+                        "type": "string",
+                        "default": "",
+                        "maxLength": 2000
+                    },
+                    "blocking": {
+                        "type": "boolean",
+                        "default": false
+                    },
+                    "context": {}
+                },
+                "required": [
+                    "reason"
+                ]
             },
             "ProfileRequest": {
                 "type": "object",

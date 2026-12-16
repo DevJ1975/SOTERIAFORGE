@@ -11,5 +11,6 @@ urlpatterns = [
         views.ReplyView.as_view(),
         name="support-reply",
     ),
+    path("support/problems", views.ProblemView.as_view(), name="support-problem"),
     path("support/inbox", views.InboxView.as_view(), name="support-inbox"),
 ]

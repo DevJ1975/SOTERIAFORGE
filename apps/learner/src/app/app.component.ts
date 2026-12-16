@@ -15,6 +15,7 @@ import { filter, map } from 'rxjs';
 import { ASSURANCE_ENV, AuthService } from '@assurance/auth';
 import { UserMenuComponent } from '@assurance/auth-ui';
 import { SfxToggleComponent } from '@assurance/sfx';
+import { ReportProblemComponent } from '@assurance/tenant';
 import {
   AssuranceOfflineBannerComponent,
   SfAppShellComponent,
@@ -36,6 +37,7 @@ import { OfflineCourses } from './offline/offline-courses.service';
     SfAppShellComponent,
     AssuranceOfflineBannerComponent,
     SfxToggleComponent,
+    ReportProblemComponent,
     UserMenuComponent,
     SfIntroSplashComponent,
     SfFirstRunTourComponent,
@@ -61,6 +63,11 @@ import { OfflineCourses } from './offline/offline-courses.service';
       [streakDays]="profile.streakDays()"
       (search)="onSearch($event)"
     >
+      <!-- Report a problem: on every signed-in page, sends the page, course, lesson and
+           slide straight to support (libs/tenant report-problem.component.ts). -->
+      @if (auth.principal()) {
+        <sf-report-problem sfTopbarEnd app="learner" />
+      }
       <assurance-sfx-toggle sfTopbarEnd />
       <assurance-user-menu sfTopbarEnd variant="compact" redirectTo="/login" />
 

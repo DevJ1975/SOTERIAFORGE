@@ -29,6 +29,8 @@ struct PackagePlayerView: View {
     @State private var stopped: String?
     /// Bumped by "Try again" so the web view is built afresh with a new launch.
     @State private var attempt = 0
+    /// The Report a problem sheet is up.
+    @State private var reporting = false
 
     var body: some View {
         NavigationStack {
@@ -67,12 +69,23 @@ struct PackagePlayerView: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Done") { Task { await close() } }
                 }
+                // Report a problem with the sim or package. The server adds the
+                // learner's latest run of it (and the sim's build version, once sims
+                // report one), so support can find the exact session.
+                ToolbarItem(placement: .primaryAction) {
+                    Button { reporting = true } label: {
+                        Label("Report a problem", systemImage: "flag")
+                    }
+                }
                 if content != nil, kind == .scorm {
                     ToolbarItem(placement: .status) {
                         Text(status).font(BrandFont.caption).foregroundStyle(theme.muted)
                     }
                 }
             }
+        }
+        .sheet(isPresented: $reporting) {
+            ReportProblemSheet(lessonId: lesson.id, lessonTitle: lesson.title)
         }
         .task { await open() }
     }
