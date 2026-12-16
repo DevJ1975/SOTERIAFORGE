@@ -4,11 +4,21 @@ What changed in this lesson, newest first, written for trainers. The version is 
 `"version"` in course.json. It stays 0.x until the lesson's review is signed off.
 How to add an entry and pick major, minor or patch: docs/course-versioning.md.
 
-## [0.3.0] - 2026-12-16
+## [0.4.0] - 2026-12-16
 
 ### Changed
 
 - Title is now "Lockout/Tagout" (was "Lockout/Tagout (prototype)"). Existing courses are renamed in place, so progress and certificates stay. No test-out for this lesson on purpose: lockout needs the full instruction.
+
+## [0.3.0] - 2026-12-16
+
+### Added
+
+- New slide "What's coming: OSHA's lockout update" at the end of "Six steps to zero energy", with a new Coach Ray clip (b8): OSHA plans to update the lockout rule and may look at computer-based safety controls, but nothing has changed yet; stop buttons, selector switches and interlocks are still not lockout. The slide shows the status as of December 2026.
+
+### Changed
+
+- Step 6, verify: the rule box now names the industry standard for electrical parts, NFPA 70E (2027 edition), Article 120. Narration unchanged. The "Six steps to zero energy" deck is now 6 minutes.
 
 ## [0.2.1] - 2026-12-11
 
