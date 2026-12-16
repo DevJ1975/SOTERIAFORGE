@@ -7,7 +7,7 @@ import ForgeLearn
 /// On an iPhone the tab bar shows the first four and puts the rest under More, so the
 /// everyday places (and Join, for a scanned class code) come first.
 enum LearnerSection: String, CaseIterable, Identifiable, Hashable {
-    case home, training, join, progress, arcade, account, help
+    case home, training, join, progress, arcade, updates, account, help
 
     var id: String { rawValue }
 
@@ -18,6 +18,7 @@ enum LearnerSection: String, CaseIterable, Identifiable, Hashable {
         case .join: "Join a class"
         case .progress: "My progress"
         case .arcade: "Arcade"
+        case .updates: "Updates"
         case .account: "Account"
         case .help: "Help & support"
         }
@@ -30,6 +31,7 @@ enum LearnerSection: String, CaseIterable, Identifiable, Hashable {
         case .join: "dot.radiowaves.left.and.right"
         case .progress: "chart.bar.fill"
         case .arcade: "gamecontroller"
+        case .updates: "megaphone"
         case .account: "person.crop.circle"
         case .help: "questionmark.circle"
         }
@@ -46,6 +48,7 @@ struct LearnerShell: View {
     @Environment(AppModel.self) private var app
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.forgeTheme) private var theme
+    @Environment(\.scenePhase) private var scenePhase
     let me: Me
 
     /// The section on screen. Kept in SceneStorage so the app reopens where it was.
@@ -64,6 +67,11 @@ struct LearnerShell: View {
             }
         }
         .tint(theme.ember)
+        // Updates' unread badge: on sign-in and each time the app comes back to the front.
+        .task { await app.refreshUpdates() }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { Task { await app.refreshUpdates() } }
+        }
         .sheet(isPresented: $touring, onDismiss: markTourSeen) {
             AppTour(compact: sizeClass != .regular)
         }
@@ -83,6 +91,11 @@ struct LearnerShell: View {
             case .training?:
                 section = .training
                 app.openedLink = nil
+            case .updates?:
+                // An announcement: the list shows it at the top.
+                section = .updates
+                app.openedLink = nil
+                Task { await app.refreshUpdates() }
             case nil:
                 break
             }
@@ -107,7 +120,9 @@ struct LearnerShell: View {
             List(selection: Binding<LearnerSection?>(get: { section }, set: { if let new = $0 { section = new } })) {
                 Section {
                     ForEach(LearnerSection.allCases) { item in
-                        Label(item.title, systemImage: item.icon).tag(item)
+                        Label(item.title, systemImage: item.icon)
+                            .badge(badge(item))
+                            .tag(item)
                     }
                 } header: {
                     SidebarHeader(me: me)
@@ -126,9 +141,15 @@ struct LearnerShell: View {
             ForEach(LearnerSection.allCases) { item in
                 content(item)
                     .tabItem { Label(item.title, systemImage: item.icon) }
+                    .badge(badge(item))
                     .tag(item)
             }
         }
+    }
+
+    /// Unread announcements on Updates; nothing elsewhere.
+    private func badge(_ item: LearnerSection) -> Int {
+        item == .updates ? app.updatesUnread : 0
     }
 
     private var tourKey: String { AppTour.seenKey(member: me.member.uid) }
@@ -145,6 +166,7 @@ struct LearnerShell: View {
         case .join: JoinClassView(me: me, pendingLink: $pendingJoin)
         case .progress: MyProgressView()
         case .arcade: ArcadeView()
+        case .updates: UpdatesView()
         case .account: AccountView(me: me)
         case .help: SupportView(me: me, takeTour: { touring = true })
         }

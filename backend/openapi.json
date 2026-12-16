@@ -7688,6 +7688,79 @@
                 }
             }
         },
+        "/api/notify/announcements": {
+            "get": {
+                "operationId": "notify_announcements_list",
+                "description": "An organization's admins send news to all their members (push + Updates).",
+                "tags": [
+                    "notify"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/SentAnnouncement"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "post": {
+                "operationId": "notify_announcements_create",
+                "description": "An organization's admins send news to all their members (push + Updates).",
+                "tags": [
+                    "notify"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AnnouncementInRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AnnouncementInRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AnnouncementInRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SentAnnouncement"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/notify/devices": {
             "post": {
                 "operationId": "notify_devices_create",
@@ -7740,6 +7813,108 @@
                 "responses": {
                     "204": {
                         "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/notify/platform-announcements": {
+            "get": {
+                "operationId": "notify_platform_announcements_list",
+                "description": "Soteria Forge (superadmins) sends news to every member of every organization.",
+                "tags": [
+                    "notify"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/SentAnnouncement"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "post": {
+                "operationId": "notify_platform_announcements_create",
+                "description": "Soteria Forge (superadmins) sends news to every member of every organization.",
+                "tags": [
+                    "notify"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AnnouncementInRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AnnouncementInRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AnnouncementInRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SentAnnouncement"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/notify/updates": {
+            "get": {
+                "operationId": "notify_updates_list",
+                "description": "What the apps show under Updates: Soteria Forge's news and the member's own\norganization's, newest first.",
+                "tags": [
+                    "notify"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Announcement"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
                     }
                 }
             }
@@ -12816,6 +12991,78 @@
                     "activeLearners",
                     "lessonsCompleted",
                     "weekStart"
+                ]
+            },
+            "Announcement": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "body": {
+                        "type": "string"
+                    },
+                    "url": {
+                        "type": "string"
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "source": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "sourceName": {
+                        "type": "string",
+                        "readOnly": true
+                    }
+                },
+                "required": [
+                    "body",
+                    "createdAt",
+                    "id",
+                    "source",
+                    "sourceName",
+                    "title",
+                    "url"
+                ]
+            },
+            "AnnouncementInRequest": {
+                "type": "object",
+                "properties": {
+                    "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                    },
+                    "body": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 500
+                    },
+                    "url": {
+                        "oneOf": [
+                            {
+                                "type": "string",
+                                "format": "uri",
+                                "default": "",
+                                "maxLength": 300
+                            },
+                            {
+                                "type": "string",
+                                "maxLength": 0
+                            }
+                        ]
+                    }
+                },
+                "required": [
+                    "body",
+                    "title"
                 ]
             },
             "Answer": {
@@ -22536,6 +22783,59 @@
                 },
                 "required": [
                     "name"
+                ]
+            },
+            "SentAnnouncement": {
+                "type": "object",
+                "description": "For the people who send them: who it reached.",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "body": {
+                        "type": "string"
+                    },
+                    "url": {
+                        "type": "string"
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "source": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "sourceName": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "audience": {
+                        "type": "integer"
+                    },
+                    "pushed": {
+                        "type": "integer"
+                    },
+                    "sentBy": {
+                        "type": "string",
+                        "readOnly": true
+                    }
+                },
+                "required": [
+                    "audience",
+                    "body",
+                    "createdAt",
+                    "id",
+                    "pushed",
+                    "sentBy",
+                    "source",
+                    "sourceName",
+                    "title",
+                    "url"
                 ]
             },
             "SessionLesson": {

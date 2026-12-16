@@ -355,11 +355,30 @@ person's messages. The server (`apps/notify`) tells learners about:
 | Training is assigned (by an admin or the matrix)           | "New training"           | My training                  |
 | A training reminder email goes out (`run_training_matrix`) | the email's subject      | My training                  |
 | A class starts in a classroom with a cohort                | "Your class is starting" | Join a class, code filled in |
+| An organization's admin sends an announcement              | the announcement's title | Updates                      |
+| Soteria Forge (a superadmin) sends an announcement         | the announcement's title | Updates                      |
 
 Messages go to an outbox (`PushMessage`, one per member and key, so re-runs send
 nothing twice). They are sent right after the commit from a background thread, and
-`python manage.py send_push` (add it as a Railway cron every 5 minutes) retries anything
-left, with backoff. A token Apple calls dead is switched off.
+`python manage.py send_push` retries anything left, with backoff (on the VPS the `jobs`
+container runs it every minute; see `deploy/vps/jobs.sh`). A token Apple calls dead is
+switched off.
+
+#### Announcements (global and per organization)
+
+- **Organization:** the admin console's **Announcements** page (tenant admins only,
+  `GET/POST /api/notify/announcements`) sends a title, a message and an optional https
+  link to every active member of that organization.
+- **Everyone:** the superadmin console's **Announcements** page
+  (`GET/POST /api/notify/platform-announcements`) sends from Soteria Forge to every active
+  member of every active organization. These rows have no tenant; row-level security lets
+  every tenant read them, and only a bypassed (superadmin) session can write one.
+
+Each send asks for confirmation first, is audit-logged (`notify.announcement.sent`, with
+how many people it was for and how many had the app), and is capped at 20 a day per
+organization (and 20 a day for the global page). Members with the app get a push; everyone
+sees it in the app under **Updates** (`GET /api/notify/updates`: global plus their own
+organization's, newest first), with an unread badge that is kept per member on the device.
 
 **To switch it on**, in the Apple Developer account: Certificates, Identifiers & Profiles,
 Keys, add a key with Apple Push Notifications service, download the `.p8` file, then

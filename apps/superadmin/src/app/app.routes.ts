@@ -127,6 +127,13 @@ export const appRoutes: Routes = [
       import('./pages/support/support-lib.pages').then((m) => m.ErrorLogComponent),
   },
   {
+    // News from Soteria Forge to every member of every organization (push + app Updates).
+    path: 'announcements',
+    canActivate: [authGuard, superadminGuard],
+    loadComponent: () =>
+      import('./pages/announcements.page').then((m) => m.AnnouncementsPageComponent),
+  },
+  {
     path: 'audit',
     component: AuditLogComponent,
     canActivate: [authGuard, superadminGuard],

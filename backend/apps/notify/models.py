@@ -43,6 +43,7 @@ class PushMessage(models.Model):
         TRAINING_ASSIGNED = "training_assigned"
         TRAINING_DUE = "training_due"
         CLASS_STARTED = "class_started"
+        ANNOUNCEMENT = "announcement"
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     tenant = models.ForeignKey("tenants.Tenant", on_delete=models.CASCADE)
@@ -72,3 +73,33 @@ class PushMessage(models.Model):
 
     def __str__(self) -> str:
         return f"{self.kind} to {self.member_id}"
+
+
+class Announcement(models.Model):
+    """A news item for the apps' Updates screen, pushed to everyone it is for.
+
+    `tenant` set: from that organization's admins to its members. `tenant` empty: from
+    Soteria Forge (superadmins) to every member of every active organization. Rows are
+    never edited: a correction is a new announcement.
+    """
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    tenant = models.ForeignKey("tenants.Tenant", on_delete=models.CASCADE, null=True, blank=True)
+    title = models.CharField(max_length=120)
+    body = models.CharField(max_length=500)
+    # Optional https:// page for "Learn more" (release notes, a policy, a sign-up form).
+    url = models.URLField(max_length=300, blank=True, default="")
+    created_by = models.ForeignKey(
+        "accounts.Member", on_delete=models.SET_NULL, null=True, blank=True, related_name="+"
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    # Members it was for, and how many of them had the app (were sent a push).
+    audience = models.PositiveIntegerField(default=0)
+    pushed = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        indexes = [models.Index(fields=["tenant", "-created_at"])]
+        ordering = ["-created_at"]
+
+    def __str__(self) -> str:
+        return self.title

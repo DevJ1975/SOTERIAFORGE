@@ -29,6 +29,12 @@ written after the fact from the git history.
 
 ### Added
 
+- Announcements: tenant admins can push news to everyone in their organization
+  (admin console, Announcements) and superadmins to every organization (console,
+  Announcements). The iPhone/iPad app gets them as notifications and lists them
+  under a new Updates screen with an unread badge. The VPS `jobs` container now
+  runs `send_push` every minute so failed pushes are retried.
+
 - Forge iPad app: sidebar layout on iPad (tab bar on iPhone, Command-1 to 4 to
   switch), a Home screen with the course to resume, streak, level and due
   training, an Account screen, and every sign-in path: Face ID / Touch ID

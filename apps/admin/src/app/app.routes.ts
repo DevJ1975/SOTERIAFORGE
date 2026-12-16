@@ -189,6 +189,13 @@ export const appRoutes: Routes = [
       import('./pages/support/support-lib.pages').then((m) => m.ErrorLogComponent),
   },
   {
+    // News for this organization's members: a push to the app and a card under Updates.
+    path: 'announcements',
+    canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin')],
+    loadComponent: () =>
+      import('./pages/announcements.page').then((m) => m.AnnouncementsPageComponent),
+  },
+  {
     path: 'audit',
     component: AuditLogComponent,
     canActivate: [authGuard, tenantGuard, roleGuard('tenant_admin')],

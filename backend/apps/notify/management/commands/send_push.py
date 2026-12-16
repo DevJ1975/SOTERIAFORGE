@@ -8,6 +8,9 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         counts = push.send_due()
+        # The VPS jobs loop runs this every minute: say nothing when there was nothing.
+        if not any(counts.values()):
+            return
         self.stdout.write(
             f"push: {counts['sent']} sent, {counts['failed']} to retry, {counts['skipped']} skipped"
         )

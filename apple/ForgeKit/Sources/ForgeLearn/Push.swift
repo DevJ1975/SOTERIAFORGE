@@ -3,7 +3,8 @@ import ForgeAPI
 
 // Phase 8: push notifications (backend/apps/notify). The app sends its APNs token after
 // sign-in and drops it on sign-out; the server tells the learner about new training,
-// training coming due, and a class starting. A tap opens the message's link.
+// training coming due, a class starting, and announcements (from their organization's
+// admins, or from Soteria Forge to everyone). A tap opens the message's link.
 
 /// Where a notification (or any `forgeimmersive://` link) should take the app.
 public enum AppLink: Equatable, Sendable {
@@ -11,6 +12,8 @@ public enum AppLink: Equatable, Sendable {
     case join(URL)
     /// `forgeimmersive://training` or `...training?course=<id>`
     case training(course: String?)
+    /// `forgeimmersive://updates` or `...updates?id=<announcement>`
+    case updates(id: String?)
 
     public static let scheme = "forgeimmersive"
 
@@ -22,6 +25,10 @@ public enum AppLink: Equatable, Sendable {
             let course = URLComponents(url: url, resolvingAgainstBaseURL: false)?
                 .queryItems?.first { $0.name == "course" }?.value
             self = .training(course: course)
+        case "updates":
+            let id = URLComponents(url: url, resolvingAgainstBaseURL: false)?
+                .queryItems?.first { $0.name == "id" }?.value
+            self = .updates(id: id)
         default: return nil
         }
     }

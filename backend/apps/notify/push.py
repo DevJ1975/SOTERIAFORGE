@@ -16,7 +16,7 @@ from django.utils import timezone
 from apps.tenants.rls import bypass
 
 from . import apns
-from .models import PushDevice, PushMessage
+from .models import Announcement, PushDevice, PushMessage
 
 logger = logging.getLogger(__name__)
 
@@ -176,3 +176,47 @@ def class_started(session, members) -> None:
         body=f"{session.title}. Tap to join.",
         link=f"{APP_SCHEME}://join?code={session.join_code}&tenant={session.tenant_id}",
     )
+
+
+def _clip(text: str, limit: int) -> str:
+    return text if len(text) <= limit else text[: limit - 1].rstrip() + "…"
+
+
+def announce(announcement: Announcement) -> Announcement:
+    """Push a new announcement to everyone it is for, and record how many that was.
+
+    A tenant's announcement goes to that tenant's active members; one with no tenant
+    (from Soteria Forge) to the active members of every active tenant. Call inside the
+    transaction that saved it. Members without the app see it in Updates next time.
+    """
+    from apps.accounts.models import Member
+    from apps.tenants.models import Tenant
+
+    now = timezone.now()
+    with bypass():
+        members = Member.objects.filter(status=Member.Status.ACTIVE, tenant__isnull=False).exclude(
+            access_expires_at__lte=now
+        )
+        if announcement.tenant_id:
+            members = members.filter(tenant_id=announcement.tenant_id)
+        else:
+            members = members.filter(tenant__status=Tenant.Status.ACTIVE)
+        by_tenant: dict[str, list] = {}
+        for member in members.only("id", "tenant_id"):
+            by_tenant.setdefault(member.tenant_id, []).append(member)
+        pushed = 0
+        for tenant_id, people in by_tenant.items():
+            pushed += queue(
+                tenant_id,
+                people,
+                kind=PushMessage.Kind.ANNOUNCEMENT,
+                key=f"announce:{announcement.pk}",
+                title=announcement.title,
+                # A notification holds 300 characters; Updates has the whole text.
+                body=_clip(announcement.body, 300),
+                link=f"{APP_SCHEME}://updates?id={announcement.pk}",
+            )
+        announcement.audience = sum(len(p) for p in by_tenant.values())
+        announcement.pushed = pushed
+        announcement.save(update_fields=["audience", "pushed"])
+    return announcement

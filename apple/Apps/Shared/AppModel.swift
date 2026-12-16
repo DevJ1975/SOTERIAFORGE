@@ -73,6 +73,9 @@ final class AppModel {
     private(set) var pushToken: String?
     /// A notification tapped or a link opened, for the screens to act on.
     var openedLink: AppLink?
+    /// Announcements under Updates (newest first) and how many this member hasn't seen.
+    private(set) var updates: [Announcement]?
+    private(set) var updatesUnread = 0
     /// The live class this device is following (iPhone/iPad), if any.
     var liveSession: LiveSession?
 
@@ -236,6 +239,21 @@ final class AppModel {
     }
 
     /// Apple gave this install a push token: tell the server who it belongs to.
+    /// Fetch Updates again: on sign-in, when a notification arrives while the app is open,
+    /// and when the learner pulls to refresh. Quiet on failure (the list keeps what it had).
+    func refreshUpdates() async {
+        guard let me, let items = try? await learn.updates() else { return }
+        updates = items
+        updatesUnread = UpdatesSeen(member: me.member.uid).unread(in: items)
+    }
+
+    /// The learner has the Updates screen open: everything there now counts as read.
+    func markUpdatesSeen() {
+        guard let me, let updates else { return }
+        UpdatesSeen(member: me.member.uid).markSeen(updates)
+        updatesUnread = 0
+    }
+
     func setPushToken(_ token: String) async {
         pushToken = token
         await registerPush()
@@ -258,6 +276,8 @@ final class AppModel {
 
     func signOut() async {
         leaveClass()
+        updates = nil
+        updatesUnread = 0
         // The next person on a shared iPad mustn't get this person's notifications.
         if let pushToken { try? await learn.unregisterPush(token: pushToken) }
         // Send what's queued while this person's session still works. If the iPad is

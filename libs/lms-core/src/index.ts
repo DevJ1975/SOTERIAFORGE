@@ -4,6 +4,8 @@ export * from './lib/authoring-api';
 export * from './lib/learning-api';
 export * from './lib/gamification-api';
 export * from './lib/arcade-api';
+export * from './lib/announcements-api';
+export * from './lib/announcements.component';
 export * from './lib/gamification-admin-api';
 export * from './lib/practical-api';
 export * from './lib/builder-api';

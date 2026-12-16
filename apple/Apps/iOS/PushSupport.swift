@@ -34,12 +34,17 @@ final class PushDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCen
         if granted { UIApplication.shared.registerForRemoteNotifications() }
     }
 
-    // Show a notification while the app is open too (a class starting matters).
+    // Show a notification while the app is open too (a class starting matters). An
+    // announcement also lands under Updates straight away.
     nonisolated func userNotificationCenter(
         _ center: UNUserNotificationCenter,
         willPresent notification: UNNotification
     ) async -> UNNotificationPresentationOptions {
-        [.banner, .sound]
+        if let text = notification.request.content.userInfo["link"] as? String,
+           let url = URL(string: text), case .updates? = AppLink(url) {
+            await model?.refreshUpdates()
+        }
+        return [.banner, .sound, .list]
     }
 
     nonisolated func userNotificationCenter(
