@@ -184,13 +184,13 @@ struct PackageWebView: UIViewRepresentable {
                 answer(saved ? "forge.scorm.ack" : "forge.scorm.error", sequence: sequence)
             }
         }
-    }
 
-    /// Tells the page's SCORM shim how the save went. Deliberately the callback form of
-    /// evaluateJavaScript, kept outside the Task: the async form traps when the script
-    /// returns nothing (forgeReply returns undefined), and calling the callback form from
-    /// async code draws a "use the async alternative" warning.
-    private func answer(_ reply: String, sequence: Int) {
-        webView?.evaluateJavaScript("forgeReply(\"\(reply)\", \(sequence))", completionHandler: nil)
+        /// Tells the page's SCORM shim how the save went. Deliberately the callback form of
+        /// evaluateJavaScript, kept outside the Task: the async form traps when the script
+        /// returns nothing (forgeReply returns undefined), and calling the callback form from
+        /// async code draws a "use the async alternative" warning.
+        private func answer(_ reply: String, sequence: Int) {
+            webView?.evaluateJavaScript("forgeReply(\"\(reply)\", \(sequence))", completionHandler: nil)
+        }
     }
 }
