@@ -621,7 +621,7 @@ const ARTICLES: readonly WikiArticle[] = [
           text: [
             'Organization: pick from the list. Demo organizations end in "· demo". Type their Email. Name is optional and is only used in the message.',
             'Role: Admin runs the organization in the admin app. Instructor / supervisor teaches live classes, signs off practicals and sees their crews. Learner takes courses in the learner app. Demo tester is only offered for a demo organization (step 3).',
-            'Leave "Also email the invite" ticked. While email isn’t set up on the server, the note under it says so and nothing is sent; you copy the link instead. Click Create invite.',
+            'Email language: Organization default follows the organization’s Branding setting; pick English or Español to choose for this person. Leave "Also email the invite" ticked (the note under it says so if email isn’t set up on the server; then you copy the link instead). Click Create invite.',
           ],
           shot: 'invite-demo-tester.png',
           alt: 'The Invite people form for the demo organization with Demo tester picked and Access lasts 7 days',
@@ -634,9 +634,9 @@ const ARTICLES: readonly WikiArticle[] = [
           ],
         },
         {
-          title: '4. Copy the link and send it',
+          title: '4. Forge emails it (copying the link is optional)',
           text: [
-            'After Create invite you see whether an email went out, the Invite link (it works once) with a Copy link button, and a ready-made Message to paste with a Copy message button.',
+            'After Create invite Forge emails the invite on its own and says "Invite emailed to …": there is nothing else to do. Only if you want to send it yourself (or email isn’t set up), open "Send the link yourself instead" for the Invite link (it works once) with Copy link, and a ready-made Message to paste with Copy message.',
             'Paste it into a text, iMessage, Teams or your own email. The message says where to sign in afterwards: admins and demo testers at the organization’s admin address (for the demo, demo.admin.soteriaforge.online), learners at its learner address (demo.soteriaforge.online).',
           ],
           shot: 'invite-link.png',
@@ -645,8 +645,11 @@ const ARTICLES: readonly WikiArticle[] = [
         {
           title: '5. People who haven’t accepted yet',
           text: [
-            'Under Waiting to accept (and demo testers, for the demo) you see each person. New link makes a fresh link if they lost theirs; the old link stops working. Cancel invite takes back an invite they haven’t used. End access ends a demo tester’s access now.',
+            'Under Waiting to accept (and demo testers, for the demo) you see each person and what happened to their invite email: email sent, email queued (it goes out within minutes), email failed, or email blocked (the address bounced before).',
+            'Resend email makes a fresh link and emails it again. New link makes a fresh link without emailing, for you to send. Either way the old link stops working. Cancel invite takes back an invite they haven’t used. End access ends a demo tester’s access now. To see every email Forge sent, open Email in the menu (guide "Check that emails go out").',
           ],
+          shot: 'invite-email-status.png',
+          alt: 'Waiting to accept, with each person’s invite email status and the Resend email, New link and Cancel invite buttons',
         },
       ],
       tips: [
@@ -672,7 +675,7 @@ const ARTICLES: readonly WikiArticle[] = [
           text: [
             '"Organization": elígela de la lista. Las organizaciones de demostración terminan en "· demo". Escribe su "Email". "Name" es opcional y solo se usa en el mensaje.',
             '"Role": "Admin" administra la organización en la app de administración. "Instructor / supervisor" da clases en vivo, aprueba prácticas y ve a sus cuadrillas. "Learner" toma cursos en la app de alumnos. "Demo tester" solo aparece para una organización de demostración (paso 3).',
-            'Deja marcado "Also email the invite". Mientras el correo no esté configurado en el servidor, la nota debajo lo indica y no se envía nada; copias el enlace. Haz clic en "Create invite".',
+            '"Email language": "Organization default" sigue lo que la organización eligió en Branding; elige "English" o "Español" para esta persona. Deja marcado "Also email the invite" (si el correo no está configurado en el servidor, la nota debajo lo indica y copias el enlace). Haz clic en "Create invite".',
           ],
           shot: 'invite-demo-tester.png',
           alt: 'El formulario Invite people para la demo con "Demo tester" elegido y acceso de 7 días',
@@ -685,9 +688,9 @@ const ARTICLES: readonly WikiArticle[] = [
           ],
         },
         {
-          title: '4. Copia el enlace y envíalo',
+          title: '4. Forge lo envía por correo (copiar el enlace es opcional)',
           text: [
-            'Después de "Create invite" ves si salió un correo, el "Invite link" (funciona una vez) con el botón "Copy link", y un "Message to paste" listo con el botón "Copy message".',
+            'Después de "Create invite", Forge envía la invitación por correo solo y dice "Invite emailed to …": no tienes que hacer nada más. Solo si quieres enviarla tú (o el correo no está configurado), abre "Send the link yourself instead" para ver el "Invite link" (funciona una vez) con "Copy link" y un "Message to paste" listo con "Copy message".',
             'Pégalo en un mensaje de texto, iMessage, Teams o tu propio correo. El mensaje dice dónde entrar después: administradores y probadores en la dirección de administración de la organización (para la demo, demo.admin.soteriaforge.online), alumnos en su dirección de alumnos (demo.soteriaforge.online).',
           ],
           shot: 'invite-link.png',
@@ -696,13 +699,114 @@ const ARTICLES: readonly WikiArticle[] = [
         {
           title: '5. Personas que aún no aceptan',
           text: [
-            'En "Waiting to accept" (y probadores, en la demo) ves a cada persona. "New link" crea un enlace nuevo si perdió el suyo; el anterior deja de funcionar. "Cancel invite" retira una invitación que no ha usado. "End access" termina ya el acceso de un probador.',
+            'En "Waiting to accept" (y probadores, en la demo) ves a cada persona y qué pasó con su correo de invitación: "email sent" (enviado), "email queued" (sale en unos minutos), "email failed" (falló) o "email blocked" (esa dirección rebotó antes).',
+            '"Resend email" crea un enlace nuevo y lo vuelve a enviar por correo. "New link" crea un enlace nuevo sin enviarlo, para que tú lo mandes. En los dos casos el enlace anterior deja de funcionar. "Cancel invite" retira una invitación que no ha usado. "End access" termina ya el acceso de un probador. Para ver todos los correos que envió Forge, abre "Email" en el menú (guía "Revisa que salgan los correos").',
           ],
+          shot: 'invite-email-status.png',
+          alt: 'Waiting to accept, con el estado del correo de cada persona y los botones Resend email, New link y Cancel invite',
         },
       ],
       tips: [
         'Si invitas un correo que ya tiene cuenta ahí, Forge te lo dice. Usa "New link", o si ya creó su contraseña, que haga clic en "Forgot password?" en la página de inicio de sesión.',
         'Desde aquí no puedes invitar a otro superadministrador. Superadministrador es un rol de la plataforma, no de un tenant.',
+      ],
+    },
+  },
+  {
+    slug: 'email',
+    category: 'tenants',
+    route: '/email',
+    keywords: [
+      'email',
+      'mail',
+      'bounce',
+      'test email',
+      'queued',
+      'failed',
+      'correo',
+      'rebote',
+      'prueba',
+    ],
+    en: {
+      title: 'Check that emails go out (Email page)',
+      summary:
+        'See how sending is set up, send a test email, find any email Forge sent to anyone, and unblock an address that bounced.',
+      steps: [
+        {
+          title: '1. Open Email and check the setup',
+          text: [
+            'Click Email in the console menu. The green Sending tag means email works. Not delivering means the server has no mail set up (emails are only written to the server log); Paused means the mail provider asked us to slow down and sending starts again at the time shown. Nothing is lost while paused.',
+            'Below are where mail goes out through, the From address, where replies go, the hourly and daily limits, who hears about new support tickets, and counts for the last hour, the last 24 hours, the queue and failures this week.',
+          ],
+          shot: 'email-setup.png',
+          alt: 'The Email page setup card: Sending, GoHighLevel, the From address, limits, counts and the Send test email form',
+        },
+        {
+          title: '2. Send a test email',
+          text: [
+            'Type an address under Send a test email to, pick English or Español, and click Send test email. The line underneath says Sent, or the error from the mail provider.',
+          ],
+        },
+        {
+          title: '3. Find an email someone didn’t get',
+          text: [
+            'Under Sent and queued, filter by status, organization or kind (invite, password reset, certificate, reminder and so on), or type part of their address and click Search. Each row shows when, to whom, what, which organization and what happened, with the error if it failed.',
+            'Queued emails are retried every minute on their own; Try now sends one straight away. Bodies are never shown, because they hold sign-in links and codes. For an invite, use Resend email on Invite people instead.',
+          ],
+          shot: 'email-log.png',
+          alt: 'The Sent and queued list with filters, statuses and a Try now button, and the do-not-send list below',
+        },
+        {
+          title: '4. Unblock an address',
+          text: [
+            'The Do-not-send list holds addresses that bounced or complained; Forge skips them so our emails keep landing in inboxes. Once the person has fixed their mailbox (or you fixed a typo), click Allow again.',
+          ],
+        },
+      ],
+      tips: [
+        'Emails go out in the person’s language: their own choice on the admin People page, else their organization’s Branding setting, else English.',
+        'Every kind of email goes through this one list, so if something wasn’t received, look here first.',
+      ],
+    },
+    es: {
+      title: 'Revisa que salgan los correos (página Email)',
+      summary:
+        'Mira cómo está configurado el envío, envía un correo de prueba, encuentra cualquier correo que Forge mandó y desbloquea una dirección que rebotó.',
+      steps: [
+        {
+          title: '1. Abre Email y revisa la configuración',
+          text: [
+            'Haz clic en "Email" en el menú de la consola. La etiqueta verde "Sending" significa que el correo funciona. "Not delivering" significa que el servidor no tiene correo configurado (los correos solo se escriben en el registro del servidor); "Paused" significa que el proveedor pidió bajar el ritmo y el envío sigue a la hora que se muestra. No se pierde nada.',
+            'Debajo ves por dónde sale el correo, la dirección "From", a dónde van las respuestas, los límites por hora y por día, quién recibe los tickets de soporte nuevos y los conteos de la última hora, las últimas 24 horas, la cola y las fallas de la semana.',
+          ],
+          shot: 'email-setup.png',
+          alt: 'La tarjeta de configuración de Email: Sending, GoHighLevel, la dirección From, límites, conteos y el formulario de correo de prueba',
+        },
+        {
+          title: '2. Envía un correo de prueba',
+          text: [
+            'Escribe una dirección en "Send a test email to", elige "English" o "Español" y haz clic en "Send test email". La línea de abajo dice "Sent" o el error del proveedor.',
+          ],
+        },
+        {
+          title: '3. Encuentra un correo que alguien no recibió',
+          text: [
+            'En "Sent and queued", filtra por estado, organización o tipo (invitación, restablecer contraseña, certificado, recordatorio, etc.), o escribe parte de su dirección y haz clic en "Search". Cada fila dice cuándo, a quién, qué, de qué organización y qué pasó, con el error si falló.',
+            'Los correos en cola se reintentan solos cada minuto; "Try now" envía uno de inmediato. Nunca se muestra el contenido, porque lleva enlaces y códigos de acceso. Para una invitación, usa "Resend email" en "Invite people".',
+          ],
+          shot: 'email-log.png',
+          alt: 'La lista Sent and queued con filtros, estados y un botón Try now, y la lista de no enviar debajo',
+        },
+        {
+          title: '4. Desbloquea una dirección',
+          text: [
+            '"Do-not-send list" guarda las direcciones que rebotaron o se quejaron; Forge las salta para que nuestros correos sigan llegando a la bandeja de entrada. Cuando la persona arregle su buzón (o corrijas un error de escritura), haz clic en "Allow again".',
+          ],
+        },
+      ],
+      tips: [
+        'Los correos salen en el idioma de la persona: el que se eligió para ella en la página People de administración, si no el de Branding de su organización, si no inglés.',
+        'Todos los tipos de correo pasan por esta lista, así que si algo no llegó, busca aquí primero.',
       ],
     },
   },
@@ -804,11 +908,11 @@ const FAQS: readonly WikiFaq[] = [
     slug: 'invite-people',
     en: {
       q: 'The first admin never got their invite email.',
-      a: 'Invite links last 7 days and are sent by the server’s outgoing email. Open Invite people, pick their organization and find them under Waiting to accept. Click New link and send the link yourself (text, chat or your own email). Once email works, they can also click "Forgot password?" on their admin sign-in page.',
+      a: 'Open Invite people, pick their organization and find them under Waiting to accept: the line under their name says whether the email was sent, failed or blocked. Ask them to check spam, then click Resend email. If it still doesn’t arrive, click New link and send the link yourself (text, chat or your own email). The Email page shows every email and its error.',
     },
     es: {
       q: 'El primer administrador nunca recibió su invitación.',
-      a: 'Los enlaces duran 7 días y los envía el correo saliente del servidor. Abre "Invite people", elige su organización y búscalo en "Waiting to accept". Haz clic en "New link" y envía tú el enlace (mensaje, chat o tu propio correo). Cuando funcione el correo, también puede hacer clic en "Forgot password?" en su página de inicio de sesión.',
+      a: 'Abre "Invite people", elige su organización y búscalo en "Waiting to accept": la línea bajo su nombre dice si el correo se envió, falló o se bloqueó. Pídele que revise spam y haz clic en "Resend email". Si aún no llega, haz clic en "New link" y envía tú el enlace (mensaje, chat o tu propio correo). La página "Email" muestra cada correo y su error.',
     },
   },
   {

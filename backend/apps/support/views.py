@@ -208,13 +208,7 @@ class MyTicketsView(APIView):
                 target=ticket,
                 number=number,
             )
-            notify.staff_about(
-                ticket,
-                f"{request.user.label} opened ticket {number} "
-                f"({Category(ticket.category).label}"
-                f"{', it stops their work' if ticket.priority == Priority.HIGH else ''}).",
-                data["body"],
-            )
+            notify.staff_about(ticket, "opened", data["body"], request.user.label)
         return Response(ticket_json(ticket, staff_view=False, message_count=1), status=201)
 
 
@@ -310,14 +304,9 @@ class ReplyView(APIView):
                 ticket.requester_read_at = now
             ticket.save()
             if staff_view and (text or new_status == Status.RESOLVED):
-                lead = (
-                    "Support replied to your ticket."
-                    if text
-                    else "Support marked your ticket resolved."
-                )
-                notify.requester_about(ticket, lead, text)
+                notify.requester_about(ticket, "replied" if text else "resolved", text)
             elif not staff_view and text:
-                notify.staff_about(ticket, f"{request.user.label} replied.", text)
+                notify.staff_about(ticket, "replied", text, request.user.label)
         return Response(
             {
                 "ticket": ticket_json(ticket, staff_view=staff_view),
