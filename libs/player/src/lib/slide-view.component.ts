@@ -28,8 +28,8 @@ import { VideoPlayerComponent } from './video-player.component';
         [attr.tabindex]="editable() ? 0 : null"
         [attr.role]="editable() ? 'button' : null"
         [attr.data-block]="b.id"
-        (click)="editable() && blockSelected.emit(b.id)"
-        (keydown.enter)="editable() && blockSelected.emit(b.id)"
+        (click)="selectBlock(b.id)"
+        (keydown.enter)="selectBlock(b.id)"
       >
         @if (b.id === clipBlockId() && clip(); as clipSrc) {
           <video
@@ -424,6 +424,19 @@ export class SlideViewComponent {
   /** Grades question answers; none means the preview grades in the browser. */
   readonly grader = input<SlideGrader | null>(null);
   readonly blockSelected = output<string>();
+
+  /**
+   * In the editor a click (or Enter) on a block selects it. For learners it must do
+   * nothing at all, and that is why this is a method that returns nothing rather than
+   * the old inline `editable() && blockSelected.emit(id)`: when an Angular event
+   * binding evaluates to `false`, Angular calls `preventDefault()` on the event. Every
+   * click inside a learner's slide was cancelled, so the answers to a question on a
+   * slide and the "I understand" box never ticked, and Enter on "Check my answer" did
+   * nothing. Keep this returning `void`.
+   */
+  protected selectBlock(id: string): void {
+    if (this.editable()) this.blockSelected.emit(id);
+  }
   readonly answered = output<SlideAnswer>();
 
   protected readonly bgColor = computed(() => {

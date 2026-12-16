@@ -189,6 +189,13 @@ written after the fact from the git history.
 
 ### Fixed
 
+- Questions written on a slide now tick. Every click inside a learner's slide was being
+  cancelled, so the answers to a slide question (one answer or "choose all that apply")
+  and the "I understand" box never ticked, on computers and phones, and Enter on "Check
+  my answer" did nothing. Broken since 2026-12-09. (#156)
+- "Submit quiz" works again on graded quizzes and final exams in the web app. The
+  submission carries an Idempotency-Key header that the API's CORS settings didn't
+  allow, so the browser blocked it before it left the device (since 2026-12-10). (#156)
 - Learner Home: the Continue button says "Start" on a course the learner hasn't begun, instead of "Resume" (#150)
 - The header and the access review page show plain role names ("Company admin", "Instructor") instead of codes like "Tenant_admin" (#150)
 - Browser tests: the e2e check on main is green again (the sign-in button is matched by its exact name now that a passkey button sits beside it; the offline media test opens the Forklift folder; the console test signs in at app.localhost) (#150)
