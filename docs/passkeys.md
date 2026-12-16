@@ -19,6 +19,27 @@ The fingerprint or face never leaves the device. Forge only stores a public key.
 
 ### Turn it on for yourself
 
+**Important: a passkey has to be saved on a device before you can use it.** Clicking
+"Sign in with fingerprint or face" on a Mac that has no Forge passkey yet only shows
+Apple's "You don't have any passkeys saved for this website" box. Close it (Cancel) and
+sign in with your password first.
+
+**The quick way (since 2026-12-16).** On a Mac with Touch ID, an iPhone or iPad, a
+Windows PC with Windows Hello, or a Samsung or other Android phone:
+
+1. Sign in with your email and password (plus your authenticator code if asked).
+2. Forge asks **"Sign in with your fingerprint or face next time?"**
+3. Click **Turn it on**, then touch Touch ID (or look at the phone for Face ID, or use
+   your fingerprint or Windows Hello).
+4. Done. Next time, click **Sign in with fingerprint or face** instead of typing your
+   password.
+
+Forge asks once per device. If you click **Not now**, it won't ask again on that device;
+use the Security page below instead. It doesn't ask on the PIN tab, on shared
+computers with no fingerprint or face reader, or for PIN-only and demo accounts.
+
+**The Security page way** (any time, or on a device where you clicked Not now):
+
 1. Sign in the normal way (email and password, plus your authenticator code if asked).
 2. Open **Security**. In the admin app and the platform console it is the "Security"
    link at the top right. In the learner portal it is under your profile menu.
@@ -45,6 +66,11 @@ the same way with Google Password Manager.
    factors (your device plus your face or finger).
 
 Your password keeps working. Use it on any device that doesn't have your passkey.
+
+If you close the device's box, or the device has no Forge passkey yet, the sign-in page
+says so and explains how to set one up (sign in with your password, then click **Turn it
+on**). Browsers report "no passkey here" and "you pressed Cancel" the same way on
+purpose, so Forge can't tell which one happened and mentions both.
 
 ### Rename or remove one
 

@@ -11,7 +11,12 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
 import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
-import { AuthService, authErrorMessageKey, passkeysSupported } from '@assurance/auth';
+import {
+  AuthService,
+  authErrorMessageKey,
+  passkeysSupported,
+  platformPasskeyAvailable,
+} from '@assurance/auth';
 import { AuthShellComponent } from './auth-shell.component';
 
 /**
@@ -32,7 +37,36 @@ import { AuthShellComponent } from './auth-shell.component';
  *
  * Browsers with passkey support also get "Sign in with a passkey" (Face ID, Touch ID,
  * Windows Hello, a phone). Not on the PIN tab (shared tablets) or the door page.
+ *
+ * People don't know a passkey has to be saved before it can be used: on a Mac with no
+ * passkey, the button just opens Safari's "You don't have any passkeys" sheet. So two
+ * things help them along:
+ *  - closing that sheet explains the setup instead of saying "cancelled", and
+ *  - after a password sign-in on a device with Touch ID / Face ID / Windows Hello, we
+ *    ask once whether to turn it on (the `offer` step). Yes saves a passkey right there;
+ *    "Not now" is remembered on this device so we don't nag.
  */
+
+/** localStorage key that remembers the member already answered the passkey offer here. */
+const OFFER_SEEN_KEY = 'forge.passkeyOffer.';
+
+function offerSeen(memberId: string): boolean {
+  try {
+    return localStorage.getItem(OFFER_SEEN_KEY + memberId) !== null;
+  } catch {
+    // Private mode or storage blocked: treat as seen, so we never ask on every sign-in.
+    return true;
+  }
+}
+
+function markOfferSeen(memberId: string): void {
+  try {
+    localStorage.setItem(OFFER_SEEN_KEY + memberId, new Date().toISOString());
+  } catch {
+    // Nothing to do: worst case we ask again next time.
+  }
+}
+
 /** PIN sign-in has its own wording for these (a 429 there is the tenant-wide pause). */
 const PIN_ERRORS: Record<string, string> = {
   'auth.errors.invalidCredentials': 'auth.errors.invalidPin',
@@ -52,10 +86,37 @@ const PIN_ERRORS: Record<string, string> = {
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <assurance-auth-shell
-      [title]="(step() === 'code' ? 'auth.mfa.codeTitle' : 'auth.signIn') | transloco"
-    >
-      @if (step() === 'code') {
+    <assurance-auth-shell [title]="title() | transloco">
+      @if (step() === 'offer') {
+        <div class="auth-form auth-offer">
+          <p class="auth-form__hint">{{ 'auth.passkeys.offerBody' | transloco }}</p>
+
+          <div aria-live="assertive" aria-atomic="true" class="auth-form__error-region">
+            @if (error()) {
+              <p class="auth-form__error" role="alert">{{ error() }}</p>
+            }
+          </div>
+
+          <p-button
+            type="button"
+            icon="pi pi-key"
+            [label]="'auth.passkeys.offerYes' | transloco"
+            [loading]="passkeyLoading()"
+            [disabled]="passkeyLoading()"
+            (onClick)="acceptOffer()"
+          />
+          <p-button
+            type="button"
+            severity="secondary"
+            [label]="'auth.passkeys.offerNo' | transloco"
+            [disabled]="passkeyLoading()"
+            (onClick)="declineOffer()"
+          />
+          <p class="auth-form__hint auth-passkey__hint">
+            {{ 'auth.passkeys.offerLater' | transloco }}
+          </p>
+        </div>
+      } @else if (step() === 'code') {
         <form class="auth-form" (ngSubmit)="submitCode()" novalidate>
           <p class="auth-form__hint">{{ 'auth.mfa.codeHint' | transloco }}</p>
           <div class="auth-form__field">
@@ -313,6 +374,13 @@ const PIN_ERRORS: Record<string, string> = {
         cursor: pointer;
         text-decoration: underline;
       }
+      .auth-offer {
+        gap: 0.75rem;
+      }
+      :host ::ng-deep .auth-offer .p-button {
+        width: 100%;
+        min-height: 44px;
+      }
       .auth-passkey {
         display: flex;
         flex-direction: column;
@@ -379,8 +447,25 @@ export class LoginComponent implements OnInit {
   protected code = '';
   /** Arrived here after the idle sign-out (`provideIdleSignOut`). */
   protected readonly idle = this.route.snapshot.queryParamMap?.get('reason') === 'idle';
-  /** `password` first; `code` when the account has an authenticator app. */
-  protected readonly step = signal<'password' | 'code'>('password');
+  /**
+   * `password` first; `code` when the account has an authenticator app; `offer` after
+   * signing in, when we ask once about fingerprint or face sign-in.
+   */
+  protected readonly step = signal<'password' | 'code' | 'offer'>('password');
+  protected readonly title = computed(() =>
+    this.step() === 'code'
+      ? 'auth.mfa.codeTitle'
+      : this.step() === 'offer'
+        ? 'auth.passkeys.offerTitle'
+        : 'auth.signIn',
+  );
+  /**
+   * The password just typed, kept in memory only until the passkey offer is answered,
+   * because saving a passkey asks for it again (so a borrowed session can't add one).
+   * Asking the person to retype it seconds after signing in would be silly. Cleared on
+   * every exit from this page.
+   */
+  private heldPassword = '';
   protected readonly loading = signal(false);
   protected readonly passkeyLoading = signal(false);
   protected readonly error = signal<string | null>(null);
@@ -431,12 +516,13 @@ export class LoginComponent implements OnInit {
       const result = this.door
         ? await this.auth.signInThroughDoor(this.doorKey, this.email, this.password)
         : await this.auth.signInWithPassword(this.email, this.password);
+      this.heldPassword = this.password;
       if (result === 'mfa-required') {
         this.password = '';
         this.step.set('code');
         return;
       }
-      await this.continue();
+      await this.offerPasskeyOrContinue();
     } catch (err) {
       const key = authErrorMessageKey(err);
       this.error.set(this.transloco.translate(pinMode ? (PIN_ERRORS[key] ?? key) : key));
@@ -453,7 +539,12 @@ export class LoginComponent implements OnInit {
       await this.auth.signInWithPasskey();
       await this.continue();
     } catch (err) {
-      this.error.set(this.transloco.translate(authErrorMessageKey(err)));
+      const key = authErrorMessageKey(err);
+      // Browsers report "no passkey saved here" and "you pressed Cancel" the same way,
+      // on purpose (so sites can't probe for passkeys). Say both, plus how to set one up.
+      this.error.set(
+        this.transloco.translate(key === 'auth.passkeys.cancelled' ? 'auth.passkeys.noneYet' : key),
+      );
     } finally {
       this.passkeyLoading.set(false);
     }
@@ -465,7 +556,7 @@ export class LoginComponent implements OnInit {
     this.error.set(null);
     try {
       await this.auth.verifyMfaCode(this.code);
-      await this.continue();
+      await this.offerPasskeyOrContinue();
     } catch (err) {
       this.code = '';
       this.error.set(this.transloco.translate(authErrorMessageKey(err)));
@@ -474,8 +565,78 @@ export class LoginComponent implements OnInit {
     }
   }
 
+  /** "Turn it on": save a passkey for this device, then carry on into the app. */
+  protected async acceptOffer(): Promise<void> {
+    this.passkeyLoading.set(true);
+    this.error.set(null);
+    try {
+      await this.auth.addPasskey(this.heldPassword);
+      this.finishOffer();
+      await this.continue();
+    } catch (err) {
+      const key = authErrorMessageKey(err);
+      if (key === 'auth.passkeys.exists') {
+        // A synced passkey (say, from their iPhone) already covers this device. Done.
+        this.finishOffer();
+        await this.continue();
+        return;
+      }
+      this.error.set(
+        this.transloco.translate(
+          key === 'auth.passkeys.cancelled' ? 'auth.passkeys.offerCancelled' : key,
+        ),
+      );
+    } finally {
+      this.passkeyLoading.set(false);
+    }
+  }
+
+  /** "Not now": remember the answer on this device and carry on. */
+  protected async declineOffer(): Promise<void> {
+    this.finishOffer();
+    await this.continue();
+  }
+
+  private finishOffer(): void {
+    const id = this.auth.me()?.member.id;
+    if (id) markOfferSeen(id);
+    this.heldPassword = '';
+  }
+
+  /**
+   * After a password sign-in, ask once about fingerprint or face sign-in when it would
+   * work here; otherwise go straight into the app. Any hiccup (old API, network) just
+   * skips the question: it must never stand between someone and their training.
+   */
+  private async offerPasskeyOrContinue(): Promise<void> {
+    if (await this.shouldOfferPasskey()) {
+      this.error.set(null);
+      this.step.set('offer');
+      return;
+    }
+    this.heldPassword = '';
+    await this.continue();
+  }
+
+  private async shouldOfferPasskey(): Promise<boolean> {
+    // Same places the sign-in button shows: email sign-in, not the door page.
+    if (!this.offerPasskey() || !this.heldPassword) return false;
+    const id = this.auth.me()?.member.id;
+    if (!id || offerSeen(id)) return false;
+    // Only when the device has its own reader (Touch ID, Face ID, Windows Hello,
+    // Android fingerprint). Shared PCs without one never see the question.
+    if (!(await platformPasskeyAvailable())) return false;
+    try {
+      const list = await this.auth.listPasskeys();
+      return list.canAdd;
+    } catch {
+      return false;
+    }
+  }
+
   protected restart(): void {
     this.code = '';
+    this.heldPassword = '';
     this.error.set(null);
     this.step.set('password');
   }

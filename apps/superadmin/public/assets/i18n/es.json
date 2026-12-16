@@ -104,7 +104,14 @@
       "unsupported": "Este navegador no admite llaves de acceso. Inicia sesión con tu contraseña.",
       "exists": "Este dispositivo ya tiene una llave de acceso para tu cuenta.",
       "failed": "Esa llave de acceso no funcionó. Inténtalo de nuevo o inicia sesión con tu contraseña.",
-      "otherOrg": "Esa llave de acceso pertenece a otra organización. Inicia sesión en el sitio Forge de tu organización."
+      "otherOrg": "Esa llave de acceso pertenece a otra organización. Inicia sesión en el sitio Forge de tu organización.",
+      "noneYet": "Todavía no hay inicio de sesión con huella o rostro guardado para este sitio en este dispositivo (o se canceló la verificación). Inicia sesión una vez con tu contraseña y elige \"Activarlo\" cuando te lo preguntemos. También puedes agregarlo cuando quieras en Seguridad.",
+      "offerTitle": "¿Iniciar sesión con tu huella o rostro la próxima vez?",
+      "offerBody": "Actívalo y este dispositivo iniciará tu sesión con Touch ID, Face ID, Windows Hello o el desbloqueo con huella o rostro de tu teléfono, en lugar de tu contraseña. Tu huella y tu rostro nunca salen de tu dispositivo.",
+      "offerYes": "Activarlo",
+      "offerNo": "Ahora no",
+      "offerLater": "Puedes activarlo o desactivarlo cuando quieras en Seguridad. Tu contraseña sigue funcionando como respaldo.",
+      "offerCancelled": "No se activó porque se cerró la verificación de huella o rostro. Inténtalo de nuevo o elige \"Ahora no\"."
     }
   },
   "common": {
