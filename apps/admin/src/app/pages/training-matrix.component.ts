@@ -113,7 +113,7 @@ function today(): string {
                 <tr>
                   <th class="tm__corner">Position</th>
                   @for (c of m.courses; track c.id) {
-                    <th class="tm__course">
+                    <th class="tm__course" scope="col" [attr.title]="c.title">
                       <span>{{ c.title }}</span>
                     </th>
                   }
