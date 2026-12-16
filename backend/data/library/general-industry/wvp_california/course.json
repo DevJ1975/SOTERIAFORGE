@@ -1,0 +1,2587 @@
+{
+  "format": 1,
+  "pack": "wvp",
+  "version": "0.3.0",
+  "category": "general-industry",
+  "assetPrefix": "wvp-ca-",
+  "title": "Workplace Violence Prevention: California",
+  "description": "Annual workplace violence prevention training for California sites, taught by Coach Ray: your site's written plan and how to take part, what counts as workplace violence and its four types, warning signs and risky setups, keeping yourself safe, reporting without fear, the violent incident log and your records, and who to ask. Covers the training topics in California Labor Code 6401.9(e). Your company remains responsible for its own plan, records and live Q&A.",
+  "summary": "Your site's plan, what counts, staying safe, reporting without fear, and your right to the records.",
+  "tags": ["workplace-violence", "california", "region:CA", "lc-6401.9", "sb-553", "WVP"],
+  "validForMonths": 12,
+  "cover": "cover",
+  "voice": {
+    "provider": "elevenlabs",
+    "id": "1S5D8qkOhodSWhgvRavU",
+    "name": "Coach Ray (Nick - Warm, Smooth & Powerful)",
+    "model": "eleven_v4"
+  },
+  "objectives": [
+    {
+      "tag": "WVP.1",
+      "text": "Find where your site's plan is kept, and pick out your rights to a free copy and to take part in it."
+    },
+    {
+      "tag": "WVP.2",
+      "text": "Given a situation at work, decide whether it counts as workplace violence and name which of the four types it is."
+    },
+    {
+      "tag": "WVP.3",
+      "text": "Pick out setups and warning signs at your job that raise the risk of violence, and report them."
+    },
+    {
+      "tag": "WVP.4",
+      "text": "Given an upset person, a theft, an unwanted visitor or an active threat, choose the response that keeps you safe."
+    },
+    {
+      "tag": "WVP.5",
+      "text": "Given a threat or concern, choose to report it, pick where it can go, and recognize that reporting is protected."
+    },
+    {
+      "tag": "WVP.6",
+      "text": "Pick out what belongs in the violent incident log, and how long records are kept and how fast copies come."
+    },
+    {
+      "tag": "WVP.7",
+      "text": "Name who knows your site's plan, and choose a question about your own job to bring to the live Q&A."
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "reviewer": "",
+    "credential": "",
+    "reviewedOn": "",
+    "notes": "Drafted by Claude for Jay's technical review (OSHA #501 trainer). Recheck Cal/OSHA draft 8 CCR 3343 before each yearly release."
+  },
+  "pictures": {
+    "cover": {
+      "file": "cover.jpg"
+    },
+    "counter": {
+      "file": "counter.jpg"
+    },
+    "supervisor_talk": {
+      "file": "supervisor_talk.jpg"
+    },
+    "plan_binder": {
+      "file": "plan_binder.jpg"
+    },
+    "breakroom": {
+      "file": "breakroom.jpg"
+    },
+    "front_desk": {
+      "file": "front_desk.jpg"
+    },
+    "parking_lot": {
+      "file": "parking_lot.jpg"
+    },
+    "calm_talk": {
+      "file": "calm_talk.jpg"
+    },
+    "report_phone": {
+      "file": "report_phone.jpg"
+    },
+    "t1_steal": {
+      "file": "t1_steal.jpg"
+    },
+    "t1_van": {
+      "file": "t1_van.jpg"
+    },
+    "t2_cashier": {
+      "file": "t2_cashier.jpg"
+    },
+    "t2_reception": {
+      "file": "t2_reception.jpg"
+    },
+    "t3_writeup": {
+      "file": "t3_writeup.jpg"
+    },
+    "t3_former": {
+      "file": "t3_former.jpg"
+    },
+    "t4_car": {
+      "file": "t4_car.jpg"
+    },
+    "t4_phone": {
+      "file": "t4_phone.jpg"
+    },
+    "r_alone_cash": {
+      "file": "r_alone_cash.jpg"
+    },
+    "r_dark_lot": {
+      "file": "r_dark_lot.jpg"
+    },
+    "r_propped_door": {
+      "file": "r_propped_door.jpg"
+    },
+    "r_lone_counter": {
+      "file": "r_lone_counter.jpg"
+    },
+    "r_two_counter": {
+      "file": "r_two_counter.jpg"
+    },
+    "r_drop_safe": {
+      "file": "r_drop_safe.jpg"
+    },
+    "r_call_button": {
+      "file": "r_call_button.jpg"
+    },
+    "r_signin": {
+      "file": "r_signin.jpg"
+    },
+    "c_grab": {
+      "file": "c_grab.jpg"
+    },
+    "c_locked": {
+      "file": "c_locked.jpg"
+    },
+    "c_post": {
+      "file": "c_post.jpg"
+    },
+    "c_follow": {
+      "file": "c_follow.jpg"
+    },
+    "c_corner": {
+      "file": "c_corner.jpg"
+    },
+    "c_shout": {
+      "file": "c_shout.jpg"
+    },
+    "c_tailgate": {
+      "file": "c_tailgate.jpg"
+    }
+  },
+  "videos": {},
+  "decks": {
+    "l0": [
+      {
+        "id": "l0_1",
+        "title": "A Tuesday at the counter",
+        "layout": "media_right",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "l0_1-p",
+            "assetRef": "picture:counter",
+            "alt": "A parts counter in a warehouse showroom with a worker behind it and a customer in front."
+          },
+          {
+            "type": "bullets",
+            "id": "l0_1-b",
+            "items": ["Stay calm, keep space.", "Don't argue. Get help.", "Report it after."]
+          }
+        ],
+        "narration": {
+          "script": "Meet Dana. She runs the parts counter on second shift. Tonight a customer comes in angry about a late order. His voice gets louder, and he leans over the counter. Dana doesn't argue. She keeps the counter between them, keeps her voice low, and says she'll get her lead. On the way she presses the call button. Nobody got hurt, and that's the point. Over the next half hour you'll learn the calls she made, and why.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "l0_2",
+        "title": "Before we start",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "l0_2-p",
+            "assetRef": "picture:supervisor_talk",
+            "alt": "A supervisor and a worker talking quietly at a table in a break room."
+          },
+          {
+            "type": "bullets",
+            "id": "l0_2-b",
+            "items": [
+              "It's okay to pause.",
+              "It's okay to talk to someone.",
+              "Plan contact: {{site.wvpp_contact}}"
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "l0_2-c",
+            "tone": "rule",
+            "text": "Covers the training topics in California Labor Code 6401.9(e). Your company owns its plan and records."
+          }
+        ],
+        "narration": {
+          "script": "A word before we start. This course talks about threats and violence at work. If that's hard for you because of something you've been through, it's okay to pause and come back, and it's okay to talk to someone. Your contact for this plan is listed on screen, and if your company has an employee assistance program, it is there for you too. This training is required every year for most California workplaces, and it's about your site's own plan, not just the law.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      }
+    ],
+    "l1": [
+      {
+        "id": "l1_1",
+        "title": "Your site has a written plan",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "l1_1-p",
+            "assetRef": "picture:plan_binder",
+            "alt": "A blue binder labeled Workplace Violence Prevention Plan on a shelf by a time clock."
+          },
+          {
+            "type": "bullets",
+            "id": "l1_1-b",
+            "items": [
+              "A written plan for your site.",
+              "You can get a free copy.",
+              "Where: {{site.wvpp_location}}"
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "l1_1-c",
+            "tone": "rule",
+            "text": "Labor Code 6401.9(c)(1)(B) and (e)(2)(A)."
+          }
+        ],
+        "narration": {
+          "script": "California law says most employers must have a written Workplace Violence Prevention Plan. Your site's plan names who runs it, how hazards get found and fixed, how to report, how emergencies are handled, and how incidents get looked into. You have the right to a free copy. Here's where to get it at your site.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "l1_2",
+        "title": "You get a say in it",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "l1_2-p",
+            "assetRef": "picture:breakroom",
+            "alt": "Workers sitting around a break room table during a short safety meeting."
+          },
+          {
+            "type": "bullets",
+            "id": "l1_2-b",
+            "items": ["Help find hazards.", "Suggest fixes.", "Take part in reviews."]
+          },
+          {
+            "type": "callout",
+            "id": "l1_2-c",
+            "tone": "rule",
+            "text": "Labor Code 6401.9(c)(2)(B). Who runs the plan: {{site.wvpp_contact}}"
+          }
+        ],
+        "narration": {
+          "script": "The plan isn't just for managers. The law says workers take part in building and running it. That means helping spot hazards, saying what would make your job safer, and joining reviews after an incident. If you see a dark corner of the parking lot, or a shift where one person is alone with the cash, that's exactly what the plan needs to hear.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "l1_3",
+        "title": "Find your plan",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "l1_3-p",
+            "assetRef": "picture:plan_binder",
+            "alt": "The plan binder on its shelf."
+          },
+          {
+            "type": "bullets",
+            "id": "l1_3-b",
+            "items": ["Plan copy: {{site.wvpp_location}}", "Plan contact: {{site.wvpp_contact}}"]
+          },
+          {
+            "type": "acknowledge",
+            "id": "l1_3-a",
+            "text": "I know where my site's plan is kept and who to ask about it."
+          },
+          {
+            "type": "question",
+            "id": "l1_3-q",
+            "prompt": "What does a copy of your site's plan cost you?",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Nothing. It's free."
+              },
+              {
+                "id": "b",
+                "text": "A copying fee"
+              },
+              {
+                "id": "c",
+                "text": "You can only read it with a manager present"
+              }
+            ],
+            "correct": ["a"],
+            "explain": "Right to a free copy: the law says the plan must be available to workers at no cost.",
+            "xp": 10
+          }
+        ],
+        "narration": {
+          "script": "Quick task before you move on. Find out where your site keeps the plan and who to ask about it. If the screen still says to ask your supervisor, do that this week. Then check the box.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      }
+    ],
+    "l2": [
+      {
+        "id": "l2_1",
+        "title": "What counts as workplace violence",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "l2_1-p",
+            "assetRef": "picture:front_desk",
+            "alt": "A front desk worker listening to a visitor at a reception counter."
+          },
+          {
+            "type": "bullets",
+            "id": "l2_1-b",
+            "items": [
+              "Threats count, even with no injury.",
+              "Spoken, written, texted or posted.",
+              "Lawful self-defense is not counted."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "l2_1-c",
+            "tone": "rule",
+            "text": "Labor Code 6401.9(a): workplace violence, threat of violence."
+          }
+        ],
+        "narration": {
+          "script": "Workplace violence is any act of violence or threat of violence at your place of work. That includes threats, physical attacks, and the threat or use of force that could cause injury, trauma or stress, even if nobody ends up hurt. A threat is any statement or behavior, spoken, written or online, that is meant, or reasonably taken, as an intent to cause physical harm. One thing isn't counted: lawfully defending yourself or someone else.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "l2_2",
+        "title": "Four types",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "l2_2-p",
+            "assetRef": "picture:parking_lot",
+            "alt": "A well-lit employee parking lot at dusk with a worker walking to her car."
+          },
+          {
+            "type": "bullets",
+            "id": "l2_2-b",
+            "items": [
+              "1: No business being there",
+              "2: Customer, client, visitor",
+              "3: Coworker or boss, past or present",
+              "4: Personal relationship"
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "l2_2-c",
+            "tone": "rule",
+            "text": "Labor Code 6401.9(a)(6)(B)(iii)."
+          }
+        ],
+        "narration": {
+          "script": "The law sorts workplace violence into four types, by who it comes from. Type one is someone with no business being there, like a person who comes in to steal. Type two is a customer, client, patient, student or visitor. Type three is a current or former coworker, supervisor or manager. Type four is someone who has a personal relationship with a worker, like an ex-partner who shows up at work. Your plan has to address all four.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "l2_3",
+        "title": "Check yourself",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "l2_3-p",
+            "assetRef": "picture:front_desk",
+            "alt": "The front desk."
+          },
+          {
+            "type": "question",
+            "id": "l2_3-q",
+            "prompt": "A worker's ex-partner keeps calling the front desk and once waited by her car. Which type is this?",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Type 1, no business being there"
+              },
+              {
+                "id": "b",
+                "text": "Type 2, a visitor"
+              },
+              {
+                "id": "c",
+                "text": "Type 4, a personal relationship"
+              }
+            ],
+            "correct": ["c"],
+            "explain": "Type 4. It's still workplace violence when it comes from someone's personal life, and the plan covers it. Tell the plan contact so the front desk and security can help.",
+            "xp": 10
+          }
+        ],
+        "narration": {
+          "script": "Try one before the sorting game.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      }
+    ],
+    "l3": [
+      {
+        "id": "l3_1",
+        "title": "Setups that raise the risk",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "l3_1-p",
+            "assetRef": "picture:parking_lot",
+            "alt": "An employee lot with bright pole lights and a security camera."
+          },
+          {
+            "type": "bullets",
+            "id": "l3_1-b",
+            "items": [
+              "Cash, working alone, late hours.",
+              "Upset public, short staffing.",
+              "Dark spots, unlocked doors."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "l3_1-c",
+            "tone": "rule",
+            "text": "Labor Code 6401.9(c)(2)(I) and (J): find, evaluate and correct hazards."
+          }
+        ],
+        "narration": {
+          "script": "Some setups make violence more likely, whatever the people are like. Handling cash or valuables. Working alone or late. Dealing with upset members of the public. Poor lighting, blind corners, and doors that don't lock. Too few people on a shift. Your site's plan should look at each of these and fix what it can: better lighting, a locked door, a second person, a drop safe, a call button. When you notice one, report it.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "l3_2",
+        "title": "Warning signs in people",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "l3_2-p",
+            "assetRef": "picture:calm_talk",
+            "alt": "A worker speaking calmly to an upset customer with open hands and space between them."
+          },
+          {
+            "type": "bullets",
+            "id": "l3_2-b",
+            "items": [
+              "Raised voice, pacing, crowding.",
+              "Threats, even as jokes.",
+              "Your move: distance, then tell someone."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "People often show signs before things get worse. Rising voice, pacing, clenched fists, standing too close. Threats, even ones passed off as a joke. Talk about getting even. Someone fixated on a coworker. None of this means a person will be violent, and it isn't your job to diagnose anyone. It does mean it's time to keep your distance and tell someone.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "l3_3",
+        "title": "Hazards at your site",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "l3_3-p",
+            "assetRef": "picture:breakroom",
+            "alt": "A short team meeting in a break room."
+          },
+          {
+            "type": "bullets",
+            "id": "l3_3-b",
+            "items": [
+              "Ask which hazards apply to your job.",
+              "New hazard? More training.",
+              "Contact: {{site.wvpp_contact}}"
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "l3_3-c",
+            "tone": "rule",
+            "text": "Labor Code 6401.9(e)(2)(D) and (e)(3)."
+          }
+        ],
+        "narration": {
+          "script": "Your plan lists the hazards found at your site and what's being done about them. Ask your plan contact which ones apply to your job. If your work has changed, like a new night shift or a new public counter, the plan has to look at it again, and you'll get training on what changed.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      }
+    ],
+    "l4": [
+      {
+        "id": "l4_1",
+        "title": "Calm it down, keep your space",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "l4_1-p",
+            "assetRef": "picture:calm_talk",
+            "alt": "A worker keeping the counter between himself and an upset customer, palms open, speaking calmly."
+          },
+          {
+            "type": "bullets",
+            "id": "l4_1-b",
+            "items": [
+              "Space, and a way out.",
+              "Slow, quiet voice. Listen.",
+              "Not settling? Leave and get help."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "When someone gets upset, your goal is to stay safe, not to win. Keep at least an arm's length and a little more, and keep something between you if you can. Stand where you can leave. Speak slowly and quietly. Listen, and say what you can do. Don't argue, touch, point or block their way out. If it isn't settling, say you'll get help, and go.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "l4_2",
+        "title": "Don't confront. Get help.",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "l4_2-p",
+            "assetRef": "picture:report_phone",
+            "alt": "A worker in a back office calling for help on a desk phone."
+          },
+          {
+            "type": "bullets",
+            "id": "l4_2-b",
+            "items": [
+              "Don't chase, grab or block.",
+              "Get to a safe spot.",
+              "Raise the alarm, then call."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "l4_2-c",
+            "tone": "rule",
+            "text": "Alarm: {{site.wvpp_alert}}. Emergency: {{site.emergency_number}}."
+          }
+        ],
+        "narration": {
+          "script": "You're not security and you're not the police. Never chase, grab or block someone, even if they've taken something. Things can be replaced. You can't. Get to a safe spot, use your site's alert, and call for help. Here's how your site raises the alarm, and the emergency number.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "notes": "Labor Code 6401.9(c)(2)(G): the plan sets how the site alerts people and gets help in a violent emergency. Match this slide to the site's procedure."
+      },
+      {
+        "id": "l4_3",
+        "title": "If there's an active threat",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "l4_3-p",
+            "assetRef": "picture:front_desk",
+            "alt": "A front desk with an evacuation map posted beside the exit door."
+          },
+          {
+            "type": "bullets",
+            "id": "l4_3-b",
+            "items": [
+              "Get away first.",
+              "Can't? Lock in, stay quiet.",
+              "Call 911. Hands visible for police."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "l4_3-c",
+            "tone": "tip",
+            "text": "Know two ways out of your work area before you need them."
+          }
+        ],
+        "narration": {
+          "script": "If someone is trying to hurt people at your site, your first move is to get away, using any safe exit, and help others go too if you can. If you can't get away, get to a room you can lock or block, silence your phone, and stay out of sight. Call 911 when it's safe. When police arrive, keep your hands empty and visible and do what they say. Your site's plan has the details for your building.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "notes": "Trainer: this follows DHS/FBI active-threat guidance in a calm form. It leaves out the last-resort 'fight' step on purpose (open question to Jay). Match it to the site's emergency response procedures before delivery."
+      }
+    ],
+    "l5": [
+      {
+        "id": "l5_1",
+        "title": "What to report",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "l5_1-p",
+            "assetRef": "picture:supervisor_talk",
+            "alt": "A worker reporting a concern to a supervisor in a quiet office."
+          },
+          {
+            "type": "bullets",
+            "id": "l5_1-b",
+            "items": [
+              "Threats, even 'jokes'.",
+              "Stalking, ex-partners, scary customers.",
+              "Unsafe spots and setups."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Report anything that makes you feel threatened at work, even if it seems small. A threat, even as a joke. Someone following or watching a coworker. An ex-partner showing up. Harassing messages or posts about work. A customer who scared you. A dark stairwell. Reports are how the plan finds hazards, and every incident goes in the log.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "l5_2",
+        "title": "How to report, without fear",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "l5_2-p",
+            "assetRef": "picture:report_phone",
+            "alt": "A worker calling in a report from the office."
+          },
+          {
+            "type": "bullets",
+            "id": "l5_2-b",
+            "items": [
+              "Report: {{site.wvpp_report}}",
+              "911 is always okay.",
+              "No punishment for reporting."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "l5_2-c",
+            "tone": "rule",
+            "text": "Labor Code 6401.9(c)(2)(D), (c)(2)(F) and (e)(2)(C); Labor Code 6310."
+          }
+        ],
+        "narration": {
+          "script": "Here's how to report at your site. You can also go straight to law enforcement, and calling 911 in an emergency is always okay. The law says your employer must accept and respond to reports, and can't punish you for reporting or for asking for help. That protection is part of the plan. If you think you were punished for reporting, you can file a complaint with the California Labor Commissioner.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      }
+    ],
+    "l6": [
+      {
+        "id": "l6_1",
+        "title": "The violent incident log",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "l6_1-p",
+            "assetRef": "picture:plan_binder",
+            "alt": "The plan binder on the shelf by the time clock."
+          },
+          {
+            "type": "bullets",
+            "id": "l6_1-b",
+            "items": [
+              "Every incident gets logged.",
+              "No names in the log.",
+              "Patterns lead to fixes."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "l6_1-c",
+            "tone": "rule",
+            "text": "Labor Code 6401.9(d)."
+          }
+        ],
+        "narration": {
+          "script": "Every incident gets written in your site's violent incident log: when and where, which type, what happened, the circumstances, like working alone or poor lighting, and what was done about it. It leaves out names and anything that identifies the people involved. The log shows patterns, like the same corner of the lot, so the plan can fix them.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "l6_2",
+        "title": "Your right to the records",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "l6_2-p",
+            "assetRef": "picture:front_desk",
+            "alt": "A worker at the front office desk asking for records."
+          },
+          {
+            "type": "bullets",
+            "id": "l6_2-b",
+            "items": [
+              "Log, hazard and training records.",
+              "Free, within 15 calendar days.",
+              "Ask: {{site.wvpp_records}}"
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "l6_2-c",
+            "tone": "rule",
+            "text": "Labor Code 6401.9(f)."
+          }
+        ],
+        "narration": {
+          "script": "You and your representative can ask for copies of the violent incident log, the hazard records, and your training records. Your employer must give them to you free, within fifteen calendar days. The log and hazard records are kept for at least five years, and training records for at least one. Here's how to ask at your site.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "l6_3",
+        "title": "Check yourself",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "l6_3-p",
+            "assetRef": "picture:plan_binder",
+            "alt": "The plan binder."
+          },
+          {
+            "type": "question",
+            "id": "l6_3-q",
+            "prompt": "What does the violent incident log leave out?",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Where it happened"
+              },
+              {
+                "id": "b",
+                "text": "The names of the people involved"
+              },
+              {
+                "id": "c",
+                "text": "What was done about it"
+              }
+            ],
+            "correct": ["b"],
+            "explain": "The log leaves out names and other personal details. It keeps the when, where, what and what was done, so patterns can be fixed.",
+            "xp": 10
+          }
+        ],
+        "narration": {
+          "script": "One quick check.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      }
+    ],
+    "l7": [
+      {
+        "id": "l7_1",
+        "title": "Your questions",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "l7_1-p",
+            "assetRef": "picture:breakroom",
+            "alt": "A supervisor answering questions from a small group of workers."
+          },
+          {
+            "type": "bullets",
+            "id": "l7_1-b",
+            "items": [
+              "Ask: {{site.wvpp_contact}}",
+              "Or send a support ticket in the app.",
+              "Bring a question to the live Q&A."
+            ]
+          },
+          {
+            "type": "acknowledge",
+            "id": "l7_1-a",
+            "text": "I know who to ask about the plan, and I'll bring my question to the live Q&A."
+          },
+          {
+            "type": "callout",
+            "id": "l7_1-c",
+            "tone": "rule",
+            "text": "Labor Code 6401.9(e)(2)(F)."
+          }
+        ],
+        "narration": {
+          "script": "Last step before the final check. The law says your training includes a chance to ask questions of someone who knows your site's plan. Here's who that is. You can ask in person, or send your question through a support ticket in this app, which goes to your company's admins to pass on. Your site will also hold a short live question time with them. Write down one question now, about your own job, and bring it.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "notes": "Employer: run a short live Q&A (in person, call or video) with someone who knows the plan, and record it with the training. Training records: dates, contents, trainer name and qualifications, attendee names and job titles, kept at least 1 year."
+      },
+      {
+        "id": "l7_2",
+        "title": "Back to Dana",
+        "layout": "media_right",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "l7_2-p",
+            "assetRef": "picture:counter",
+            "alt": "Dana back at the parts counter."
+          },
+          {
+            "type": "bullets",
+            "id": "l7_2-b",
+            "items": [
+              "Space and calm.",
+              "Get help, don't confront.",
+              "Report it. The plan fixes it."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Remember Dana at the counter. She kept space, stayed calm, didn't argue, and got help using the site's call button. Afterward she reported it, it went in the log, and her site added a second person on the counter after eight at night. That's the plan working. Your turn: the final check.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      }
+    ]
+  },
+  "games": {
+    "types": {
+      "title": "Which type is it?",
+      "config": {
+        "kind": "sort_buckets",
+        "title": "Drag each photo to the type of workplace violence it shows.",
+        "passMark": 80,
+        "cards": [
+          {
+            "id": "t1a",
+            "label": "Stranger steals tools after closing",
+            "imageUrl": "picture:t1_steal"
+          },
+          {
+            "id": "t1b",
+            "label": "Stranger breaks into a work van",
+            "imageUrl": "picture:t1_van"
+          },
+          {
+            "id": "t2a",
+            "label": "Customer threatens the cashier",
+            "imageUrl": "picture:t2_cashier"
+          },
+          {
+            "id": "t2b",
+            "label": "Visitor yells at the front desk",
+            "imageUrl": "picture:t2_reception"
+          },
+          {
+            "id": "t3a",
+            "label": "Coworker angry after a write-up",
+            "imageUrl": "picture:t3_writeup"
+          },
+          {
+            "id": "t3b",
+            "label": "Fired worker comes back, threatens",
+            "imageUrl": "picture:t3_former"
+          },
+          {
+            "id": "t4a",
+            "label": "Her ex waits by her car",
+            "imageUrl": "picture:t4_car"
+          },
+          {
+            "id": "t4b",
+            "label": "A spouse calls in threats",
+            "imageUrl": "picture:t4_phone"
+          }
+        ],
+        "buckets": [
+          {
+            "id": "b1",
+            "label": "Type 1: no business being there",
+            "correctCardIds": ["t1a", "t1b"]
+          },
+          {
+            "id": "b2",
+            "label": "Type 2: customer or visitor",
+            "correctCardIds": ["t2a", "t2b"]
+          },
+          {
+            "id": "b3",
+            "label": "Type 3: coworker or boss, now or before",
+            "correctCardIds": ["t3a", "t3b"]
+          },
+          {
+            "id": "b4",
+            "label": "Type 4: personal relationship",
+            "correctCardIds": ["t4a", "t4b"]
+          }
+        ]
+      }
+    },
+    "risky": {
+      "title": "Risky or safer?",
+      "config": {
+        "kind": "sort_buckets",
+        "title": "Drag each photo: does it raise the risk, or make you safer?",
+        "passMark": 80,
+        "cards": [
+          {
+            "id": "r1",
+            "label": "Alone, counting cash",
+            "imageUrl": "picture:r_alone_cash"
+          },
+          {
+            "id": "r2",
+            "label": "Light out over the lot",
+            "imageUrl": "picture:r_dark_lot"
+          },
+          {
+            "id": "r3",
+            "label": "Back door propped open",
+            "imageUrl": "picture:r_propped_door"
+          },
+          {
+            "id": "r4",
+            "label": "One person on at night",
+            "imageUrl": "picture:r_lone_counter"
+          },
+          {
+            "id": "r5",
+            "label": "Two people on at night",
+            "imageUrl": "picture:r_two_counter"
+          },
+          {
+            "id": "r6",
+            "label": "Cash goes in the drop safe",
+            "imageUrl": "picture:r_drop_safe"
+          },
+          {
+            "id": "r7",
+            "label": "Call button under the counter",
+            "imageUrl": "picture:r_call_button"
+          },
+          {
+            "id": "r8",
+            "label": "Visitors sign in at the desk",
+            "imageUrl": "picture:r_signin"
+          }
+        ],
+        "buckets": [
+          {
+            "id": "risk",
+            "label": "Raises the risk: report it",
+            "correctCardIds": ["r1", "r2", "r3", "r4"]
+          },
+          {
+            "id": "ok",
+            "label": "Makes you safer",
+            "correctCardIds": ["r5", "r6", "r7", "r8"]
+          }
+        ]
+      }
+    },
+    "calls": {
+      "title": "Your call",
+      "config": {
+        "kind": "scenario_cards",
+        "title": "What do you do?",
+        "passMark": 80,
+        "mode": "story",
+        "scenarios": [
+          {
+            "id": "loud",
+            "prompt": "A customer is shouting about a late order and leaning over the counter toward you.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Lean in and tell him firmly to calm down.",
+                "isCorrect": false,
+                "feedback": "Getting closer and giving orders tends to make it worse. Keep your space."
+              },
+              {
+                "id": "b",
+                "text": "Step back behind the counter and say you'll get your lead.",
+                "isCorrect": true,
+                "feedback": "Right. Space, a calm voice and getting help. If it doesn't settle, leave and use the alert."
+              },
+              {
+                "id": "c",
+                "text": "Walk around the counter to show him the order on your screen.",
+                "isCorrect": false,
+                "feedback": "That gives up the counter between you. Stay where you can leave."
+              }
+            ],
+            "imageUrl": "picture:counter",
+            "imageAlt": "An upset customer leaning over a parts counter toward the worker."
+          },
+          {
+            "id": "grab",
+            "prompt": "A man grabs a box of tools off the display and heads for the door.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Stand in the doorway so he can't get out with the tools.",
+                "isCorrect": false,
+                "feedback": "Never block, grab or chase. Tools can be replaced. You can't."
+              },
+              {
+                "id": "b",
+                "text": "Let him go, get somewhere safe, and call for help.",
+                "isCorrect": true,
+                "feedback": "Right. Your safety first. Note what he looked like from where you are, then report it so it goes in the log."
+              },
+              {
+                "id": "c",
+                "text": "Follow him to the lot to get his plate number.",
+                "isCorrect": false,
+                "feedback": "Following him puts you at risk. Note what you can from a safe spot."
+              }
+            ],
+            "critical": true,
+            "imageUrl": "picture:c_grab",
+            "imageAlt": "A man carrying a boxed drill toward the store's exit doors without paying."
+          },
+          {
+            "id": "joke",
+            "prompt": "At break, a coworker says, 'If they cut my hours again, somebody's going to pay,' and laughs.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Laugh it off. He was only joking, and everyone knows it.",
+                "isCorrect": false,
+                "feedback": "Threats passed off as jokes still count. You don't have to decide if he meant it."
+              },
+              {
+                "id": "b",
+                "text": "Tell your plan contact what he said, word for word.",
+                "isCorrect": true,
+                "feedback": "Right. Report it and let the plan look into it. You're protected for reporting."
+              },
+              {
+                "id": "c",
+                "text": "Call him out about it in front of everyone.",
+                "isCorrect": false,
+                "feedback": "Calling him out in public can make things worse. Report it privately."
+              }
+            ],
+            "imageUrl": "picture:breakroom",
+            "imageAlt": "Coworkers sitting together in a break room."
+          },
+          {
+            "id": "ex",
+            "prompt": "A coworker tells you her ex has been waiting in the parking lot after her shift.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Tell her it's a personal matter, not a work one.",
+                "isCorrect": false,
+                "feedback": "It's Type 4 workplace violence, and the plan covers it."
+              },
+              {
+                "id": "b",
+                "text": "Help her tell the plan contact today, and ask for an escort.",
+                "isCorrect": true,
+                "feedback": "Right. The site can help: an escort, a photo at the front desk, a changed parking spot. Don't walk her out alone if he's there; get security or call 911."
+              },
+              {
+                "id": "c",
+                "text": "Go out to the lot yourself and tell him to leave her alone now.",
+                "isCorrect": false,
+                "feedback": "Don't confront him. Get the site's help instead."
+              }
+            ],
+            "critical": true,
+            "imageUrl": "picture:t4_car",
+            "imageAlt": "A worker at the plant door sees a man waiting by her car."
+          },
+          {
+            "id": "alone",
+            "prompt": "You're closing alone. Someone keeps knocking on the locked door, asking to use the restroom.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Let them in. They only need the restroom, and it's cold out.",
+                "isCorrect": false,
+                "feedback": "You're alone after hours. Keep the door locked."
+              },
+              {
+                "id": "b",
+                "text": "Keep it locked, stay out of sight, call if they stay.",
+                "isCorrect": true,
+                "feedback": "Right. A locked door is a control that works. Call your lead or the emergency number, and report it after."
+              },
+              {
+                "id": "c",
+                "text": "Step outside to talk to them through the gap.",
+                "isCorrect": false,
+                "feedback": "Stepping out gives up the protection of the locked door."
+              }
+            ],
+            "critical": true,
+            "imageUrl": "picture:c_locked",
+            "imageAlt": "From inside a closed shop at night, someone knocks on the locked glass door."
+          },
+          {
+            "id": "post",
+            "prompt": "A former worker posts online that he's 'coming back to settle things' at the plant.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Ignore it. People say things online.",
+                "isCorrect": false,
+                "feedback": "Written and online threats count. Report it."
+              },
+              {
+                "id": "b",
+                "text": "Screenshot it and report it to your plan contact now.",
+                "isCorrect": true,
+                "feedback": "Right. Report it fast, with the screenshot. If it sounds like it's about to happen, call 911."
+              },
+              {
+                "id": "c",
+                "text": "Reply and tell him to stay away from the plant and everyone in it.",
+                "isCorrect": false,
+                "feedback": "Don't engage. Report it and let the site and police handle it."
+              }
+            ],
+            "critical": true,
+            "imageUrl": "picture:c_post",
+            "imageAlt": "A worker in the break room looking at his phone, worried."
+          },
+          {
+            "id": "phone",
+            "prompt": "A caller asks for a coworker by name and says he's 'coming down there to deal with her.'",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Hang up. It's probably nothing.",
+                "isCorrect": false,
+                "feedback": "Hanging up loses what you heard. Treat it as a threat and pass it on now."
+              },
+              {
+                "id": "b",
+                "text": "Note his words and tell security or your lead now.",
+                "isCorrect": true,
+                "feedback": "Right. Write down his words and the time. If he may be on his way, call 911 too."
+              },
+              {
+                "id": "c",
+                "text": "Tell him which shift she's on so he can talk to her himself.",
+                "isCorrect": false,
+                "feedback": "Never help someone find a worker after a threat. Pass it on right away."
+              }
+            ],
+            "critical": true,
+            "imageUrl": "picture:t4_phone",
+            "imageAlt": "A front desk worker on the phone, looking worried and taking notes."
+          },
+          {
+            "id": "follow",
+            "prompt": "At the end of your shift, a customer you turned down earlier is standing by your car.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Walk to your car anyway, lock the doors and drive off fast.",
+                "isCorrect": false,
+                "feedback": "Don't walk toward him alone. Go back to where there are people."
+              },
+              {
+                "id": "b",
+                "text": "Go back inside and ask security for an escort.",
+                "isCorrect": true,
+                "feedback": "Right. Stay where there are people and get help. Call 911 if he won't leave or follows you."
+              },
+              {
+                "id": "c",
+                "text": "Go over and ask him what his problem is.",
+                "isCorrect": false,
+                "feedback": "Don't confront him. Go back inside and get help."
+              }
+            ],
+            "critical": true,
+            "imageUrl": "picture:c_follow",
+            "imageAlt": "At night, a worker at the building door sees an angry man waiting by a car."
+          },
+          {
+            "id": "corner",
+            "prompt": "An upset visitor is standing between you and the only door of a small office.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Squeeze past them to the door before it gets worse.",
+                "isCorrect": false,
+                "feedback": "Pushing past puts you within reach. Keep your distance and calm things down first."
+              },
+              {
+                "id": "b",
+                "text": "Stay calm, keep your distance, and call for help.",
+                "isCorrect": true,
+                "feedback": "Right. Keep talking calmly and get help coming. Leave as soon as the way is clear."
+              },
+              {
+                "id": "c",
+                "text": "Tell them firmly they're not allowed to block the door.",
+                "isCorrect": false,
+                "feedback": "Orders tend to make it worse. Keep calm and call for help."
+              }
+            ],
+            "critical": true,
+            "imageUrl": "picture:c_corner",
+            "imageAlt": "An upset visitor stands in front of the only door of a small office."
+          },
+          {
+            "id": "shout",
+            "prompt": "In the office next door, a coworker is shouting at a manager, and you hear something get knocked over.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Go in and pull them apart.",
+                "isCorrect": false,
+                "feedback": "Don't step in between people. Get help instead."
+              },
+              {
+                "id": "b",
+                "text": "Stay out, move away, and call security or 911.",
+                "isCorrect": true,
+                "feedback": "Right. Get help coming from a safe spot, and report what you saw after."
+              },
+              {
+                "id": "c",
+                "text": "Stand in the doorway and film it in case it's needed.",
+                "isCorrect": false,
+                "feedback": "Filming keeps you in harm's way. Move away and call for help."
+              }
+            ],
+            "critical": true,
+            "imageUrl": "picture:c_shout",
+            "imageAlt": "Through a frosted office door, two people argue and a chair is tipped over."
+          },
+          {
+            "id": "tailgate",
+            "prompt": "Someone without a badge follows you through the staff-only door.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Hold the door for them. They probably work here somewhere.",
+                "isCorrect": false,
+                "feedback": "Doors are a control. Don't let people in who haven't signed in."
+              },
+              {
+                "id": "b",
+                "text": "Send them to the front desk; call security if they stay.",
+                "isCorrect": true,
+                "feedback": "Right. Polite, firm, and no physical contact. Security handles it from there."
+              },
+              {
+                "id": "c",
+                "text": "Stand in their way until they show a badge.",
+                "isCorrect": false,
+                "feedback": "Don't block anyone. Point them to the front desk and call security."
+              }
+            ],
+            "imageUrl": "picture:c_tailgate",
+            "imageAlt": "A stranger with no badge follows a worker through a staff-only door."
+          }
+        ]
+      }
+    },
+    "report": {
+      "title": "Report it?",
+      "config": {
+        "kind": "scenario_cards",
+        "title": "Report it, or let it go?",
+        "passMark": 80,
+        "mode": "story",
+        "scenarios": [
+          {
+            "id": "small",
+            "prompt": "A customer called you a name and slammed the counter, then left. Nobody was hurt.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Let it go, nothing happened.",
+                "isCorrect": false,
+                "feedback": "It's still an incident. Reports help the plan find patterns."
+              },
+              {
+                "id": "b",
+                "text": "Report it.",
+                "isCorrect": true,
+                "feedback": "Right. Threats and scary behavior get reported and logged, even with no injury."
+              }
+            ],
+            "imageUrl": "picture:t2_cashier",
+            "imageAlt": "A customer pointing angrily at a cashier."
+          },
+          {
+            "id": "fear",
+            "prompt": "You're worried your lead will hold it against you if you report a coworker's threat.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Stay quiet so you don't put your job at risk.",
+                "isCorrect": false,
+                "feedback": "The law says you can't be punished for reporting. Report it."
+              },
+              {
+                "id": "b",
+                "text": "Report it. Punishing you for it is illegal.",
+                "isCorrect": true,
+                "feedback": "Right. Your employer must accept reports and can't retaliate. [Labor Code 6401.9, 6310]"
+              }
+            ],
+            "imageUrl": "picture:supervisor_talk",
+            "imageAlt": "A worker and a supervisor talking in a quiet office."
+          },
+          {
+            "id": "police",
+            "prompt": "Someone threatened you in the lot. Your supervisor says, 'Don't call the police, we'll handle it.'",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Do as he says, and leave the police out of it for now.",
+                "isCorrect": false,
+                "feedback": "You can always go to law enforcement, and calling 911 in an emergency is always okay."
+              },
+              {
+                "id": "b",
+                "text": "Report it at work, and call police if you want.",
+                "isCorrect": true,
+                "feedback": "Right. The plan covers reporting to your employer or to law enforcement without fear of reprisal."
+              }
+            ],
+            "imageUrl": "picture:parking_lot",
+            "imageAlt": "The employee parking lot at dusk."
+          },
+          {
+            "id": "light",
+            "prompt": "The back door has been propped open all week.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Someone else will notice.",
+                "isCorrect": false,
+                "feedback": "An open door lets anyone in. Report it."
+              },
+              {
+                "id": "b",
+                "text": "Report it as a hazard.",
+                "isCorrect": true,
+                "feedback": "Right. Hazard reports are how the plan finds and fixes setups like this."
+              }
+            ],
+            "imageUrl": "picture:r_propped_door",
+            "imageAlt": "A back door propped open with a brick."
+          },
+          {
+            "id": "records",
+            "prompt": "After an incident, you'd like to see the violent incident log.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "You can't. It's confidential.",
+                "isCorrect": false,
+                "feedback": "You can ask for a copy. Names are left out, so it can be shared."
+              },
+              {
+                "id": "b",
+                "text": "Ask for a copy. It's free.",
+                "isCorrect": true,
+                "feedback": "Right. Your employer must give it to you free within 15 calendar days. [Labor Code 6401.9(f)]"
+              }
+            ],
+            "imageUrl": "picture:plan_binder",
+            "imageAlt": "The plan binder on a shelf by the time clock."
+          },
+          {
+            "id": "anon",
+            "prompt": "You want to report a threat, but you're afraid the person will find out it was you.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Say nothing. It's not worth the risk of being found out.",
+                "isCorrect": false,
+                "feedback": "Unreported threats can't be fixed. Report it and say what worries you."
+              },
+              {
+                "id": "b",
+                "text": "Report it, and say you're worried about that.",
+                "isCorrect": true,
+                "feedback": "Right. Tell the plan contact your worry so they can plan around it. Reporting is protected."
+              }
+            ],
+            "imageUrl": "picture:report_phone",
+            "imageAlt": "A worker calling in a report from the office."
+          },
+          {
+            "id": "shaken",
+            "prompt": "A week after a scary incident at work, you still feel shaken.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Keep it to yourself and push through it.",
+                "isCorrect": false,
+                "feedback": "That's a normal reaction, and you don't have to carry it alone."
+              },
+              {
+                "id": "b",
+                "text": "Talk to the plan contact about support.",
+                "isCorrect": true,
+                "feedback": "Right. Your site's plan includes what happens after an incident, including support for the people involved. If there's an employee assistance program, use it. [Labor Code 6401.9(c)(2)(K)]"
+              }
+            ],
+            "imageUrl": "picture:breakroom",
+            "imageAlt": "A supervisor talking with workers in the break room."
+          },
+          {
+            "id": "logit",
+            "prompt": "Your lead asks you not to write up a scary incident 'so it doesn't look bad.'",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Go along with it this once.",
+                "isCorrect": false,
+                "feedback": "Every incident goes in the log. Report it anyway."
+              },
+              {
+                "id": "b",
+                "text": "Report it anyway.",
+                "isCorrect": true,
+                "feedback": "Right. The log is how patterns get found, and you can't be punished for reporting. You can also tell the plan contact what your lead asked."
+              }
+            ],
+            "imageUrl": "picture:supervisor_talk",
+            "imageAlt": "A worker and a supervisor talking in a quiet office."
+          },
+          {
+            "id": "nofix",
+            "prompt": "You reported the light out over the lot last month. It's still dark.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Drop it. You already reported it.",
+                "isCorrect": false,
+                "feedback": "Hazards have to be fixed or tracked. Follow up."
+              },
+              {
+                "id": "b",
+                "text": "Follow up with the plan contact.",
+                "isCorrect": true,
+                "feedback": "Right. The plan has to correct hazards it finds, and you can ask what's being done. [Labor Code 6401.9(c)(2)(J)]"
+              }
+            ],
+            "imageUrl": "picture:r_dark_lot",
+            "imageAlt": "A dark patch in the parking lot where a pole light is out."
+          }
+        ]
+      }
+    }
+  },
+  "quiz": {
+    "title": "Final check",
+    "passThreshold": 80,
+    "drawCount": 15,
+    "questions": [
+      {
+        "id": "wvp-01",
+        "objective": "WVP.1",
+        "type": "mcq",
+        "prompt": "You're new and want to read your site's violence prevention plan. What should happen?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "You pay a small copy fee"
+          },
+          {
+            "id": "b",
+            "text": "You get a copy for free",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "You wait until your first review"
+          },
+          {
+            "id": "d",
+            "text": "You can read it only with HR in the room"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. You have the right to a free copy from your employer.",
+          "incorrect": "The plan must be available to you at no cost. Ask your plan contact. [Labor Code 6401.9(c)(1)(B)]"
+        },
+        "image": {
+          "src": "picture:plan_binder",
+          "alt": "A blue plan binder on a shelf beside a time clock."
+        },
+        "audio": "media:final_wvp-01.mp3"
+      },
+      {
+        "id": "wvp-02",
+        "objective": "WVP.1",
+        "type": "mcq",
+        "prompt": "Your lead asks the crew for ideas about safety at the loading dock after dark. Is that part of the plan?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes. Workers help find and fix hazards",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "No. Only managers write the plan"
+          },
+          {
+            "id": "c",
+            "text": "No. Outside lawyers write the plan alone"
+          },
+          {
+            "id": "d",
+            "text": "Only if a union asks for it in writing"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. The law says workers take part in finding and fixing hazards.",
+          "incorrect": "Workers take part in the plan, including spotting hazards and suggesting fixes. [Labor Code 6401.9(c)(2)(B)]"
+        },
+        "image": {
+          "src": "picture:r_dark_lot",
+          "alt": "An employee parking lot at night, partly dark."
+        },
+        "audio": "media:final_wvp-02.mp3"
+      },
+      {
+        "id": "wvp-03",
+        "objective": "WVP.1",
+        "type": "mcq",
+        "prompt": "After a scary incident, your site reviews its plan. Whose input should it get?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "The workers who do the job",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Only the owner and the company lawyer"
+          },
+          {
+            "id": "c",
+            "text": "Only the police who came out"
+          },
+          {
+            "id": "d",
+            "text": "No one. Reviews are kept private"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. Workers and their representatives take part in reviews.",
+          "incorrect": "Workers take part in reviewing the plan, especially after an incident. [Labor Code 6401.9(c)(2)(B)]"
+        },
+        "image": {
+          "src": "picture:breakroom",
+          "alt": "Workers sitting around a break room table."
+        },
+        "audio": "media:final_wvp-03.mp3"
+      },
+      {
+        "id": "wvp-04",
+        "objective": "WVP.2",
+        "type": "mcq",
+        "prompt": "A vendor leaves a voicemail saying you'll 'regret it' if his invoice isn't paid. Nobody is hurt. Is it workplace violence?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes. A threat counts with no injury",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "No. Voicemails don't count"
+          },
+          {
+            "id": "c",
+            "text": "Only if he says it in person"
+          },
+          {
+            "id": "d",
+            "text": "No. Nobody was hurt, so it's a billing issue"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. A threat of violence counts, spoken, written or recorded.",
+          "incorrect": "Threats count even when nobody is hurt, and even by phone. [Labor Code 6401.9(a)]"
+        },
+        "image": {
+          "src": "picture:t4_phone",
+          "alt": "A worker at a front desk on the phone, looking worried."
+        },
+        "audio": "media:final_wvp-04.mp3"
+      },
+      {
+        "id": "wvp-05",
+        "objective": "WVP.2",
+        "type": "mcq",
+        "prompt": "A customer waiting on a will-call order throws a clipboard at the counter worker. Which type is it?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Type 1"
+          },
+          {
+            "id": "b",
+            "text": "Type 3"
+          },
+          {
+            "id": "c",
+            "text": "Type 4"
+          },
+          {
+            "id": "d",
+            "text": "Type 2",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. Customers, clients and visitors are Type 2.",
+          "incorrect": "It's Type 2: violence from a customer, client, patient, student or visitor."
+        },
+        "image": {
+          "src": "picture:t2_cashier",
+          "alt": "An angry customer pointing at a worker behind a store counter."
+        },
+        "audio": "media:final_wvp-05.mp3"
+      },
+      {
+        "id": "wvp-06",
+        "objective": "WVP.2",
+        "type": "mcq",
+        "prompt": "Two weeks after quitting, a former driver texts his old lead threats about his last paycheck. Which type is it?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Type 1"
+          },
+          {
+            "id": "b",
+            "text": "Type 3",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Type 2"
+          },
+          {
+            "id": "d",
+            "text": "Type 4"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. Type 3 covers current and former coworkers, supervisors and managers.",
+          "incorrect": "It's Type 3. Former workers count the same as current ones."
+        },
+        "image": {
+          "src": "picture:c_post",
+          "alt": "A worker in a hi-vis vest reading his phone, looking worried."
+        },
+        "audio": "media:final_wvp-06.mp3"
+      },
+      {
+        "id": "wvp-07",
+        "objective": "WVP.2",
+        "type": "mcq",
+        "prompt": "A man with no business at the site climbs the fence at night and threatens the guard. Which type is it?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Type 2"
+          },
+          {
+            "id": "b",
+            "text": "Type 1",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Type 3"
+          },
+          {
+            "id": "d",
+            "text": "Type 4"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. Type 1 is someone with no legitimate business being there.",
+          "incorrect": "It's Type 1: someone with no legitimate business at the site."
+        },
+        "image": {
+          "src": "picture:t1_van",
+          "alt": "A stranger in dark clothes in a company lot at night."
+        },
+        "audio": "media:final_wvp-07.mp3"
+      },
+      {
+        "id": "wvp-08",
+        "objective": "WVP.2",
+        "type": "mcq",
+        "prompt": "A worker's brother-in-law, angry about a family fight, calls the plant and threatens her. Which type is it?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Type 1"
+          },
+          {
+            "id": "b",
+            "text": "Type 4",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Type 2"
+          },
+          {
+            "id": "d",
+            "text": "Type 3"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. Type 4 is someone with a personal relationship with the worker.",
+          "incorrect": "It's Type 4. Threats from someone's personal life still count, and the plan covers them."
+        },
+        "image": {
+          "src": "picture:t4_phone",
+          "alt": "A worker at a front desk on the phone, looking worried."
+        },
+        "audio": "media:final_wvp-08.mp3"
+      },
+      {
+        "id": "wvp-09",
+        "objective": "WVP.2",
+        "type": "mcq",
+        "prompt": "Which of these does the law NOT count as workplace violence?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "A threat posted online about the shop"
+          },
+          {
+            "id": "b",
+            "text": "A shove from an angry vendor"
+          },
+          {
+            "id": "c",
+            "text": "Lawfully defending a coworker",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "A threatening note left on a locker"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. Lawful defense of yourself or others is the one exclusion.",
+          "incorrect": "Lawful self-defense or defense of others is excluded. The rest all count. [Labor Code 6401.9(a)]"
+        },
+        "audio": "media:final_wvp-09.mp3"
+      },
+      {
+        "id": "wvp-10",
+        "objective": "WVP.3",
+        "type": "mcq",
+        "prompt": "Which change would LOWER the risk at a tool crib that's open to the public at night?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Prop the back door for airflow",
+            "image": {
+              "src": "picture:r_propped_door",
+              "alt": "A back door held open with a brick."
+            }
+          },
+          {
+            "id": "b",
+            "text": "A second person on at night",
+            "isCorrect": true,
+            "image": {
+              "src": "picture:r_two_counter",
+              "alt": "Two workers side by side at a night counter."
+            }
+          },
+          {
+            "id": "c",
+            "text": "Keep more cash in the register",
+            "image": {
+              "src": "picture:r_alone_cash",
+              "alt": "A worker counting cash at a register."
+            }
+          },
+          {
+            "id": "d",
+            "text": "Turn off the lot lights to save power",
+            "image": {
+              "src": "picture:r_dark_lot",
+              "alt": "A dark parking lot at night."
+            }
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. Not working alone is one of the strongest controls.",
+          "incorrect": "Working alone, open doors, cash and dark lots all raise the risk. A second person lowers it."
+        },
+        "audio": "media:final_wvp-10.mp3"
+      },
+      {
+        "id": "wvp-11",
+        "objective": "WVP.3",
+        "type": "mcq",
+        "prompt": "Since a teammate turned him down, a coworker keeps watching her and asking where she parks. What's your part?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Wait until he actually threatens her"
+          },
+          {
+            "id": "b",
+            "text": "Ask him straight out if he's dangerous"
+          },
+          {
+            "id": "c",
+            "text": "Tell her to handle it on her own time"
+          },
+          {
+            "id": "d",
+            "text": "Tell the plan contact what you've seen",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. Fixation on a coworker is a warning sign. Report it and let the plan act.",
+          "incorrect": "You don't have to judge him. Fixation is a warning sign, so tell the plan contact."
+        },
+        "image": {
+          "src": "picture:t3_writeup",
+          "alt": "Two coworkers in a warehouse aisle, one of them upset."
+        },
+        "audio": "media:final_wvp-11.mp3"
+      },
+      {
+        "id": "wvp-12",
+        "objective": "WVP.3",
+        "type": "mcq",
+        "prompt": "Your counter starts staying open to the public two hours later. What does the law expect?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "The plan looks at it, and you get trained",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Nothing until someone gets hurt"
+          },
+          {
+            "id": "c",
+            "text": "A new plan only after a Cal/OSHA visit"
+          },
+          {
+            "id": "d",
+            "text": "Workers sign a waiver for late hours instead"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. A new hazard means the plan is reviewed and you get more training.",
+          "incorrect": "A new or changed hazard brings a plan review and extra training. [Labor Code 6401.9(e)(3)]"
+        },
+        "image": {
+          "src": "picture:r_lone_counter",
+          "alt": "A public service counter at night with one worker on duty."
+        },
+        "audio": "media:final_wvp-12.mp3"
+      },
+      {
+        "id": "wvp-13",
+        "objective": "WVP.4",
+        "type": "mcq",
+        "prompt": "A delivery driver gets angry at the dock window and starts yelling at you. What's the safest move?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Stay behind the window, speak low, get help",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Step outside so you can talk it through in person"
+          },
+          {
+            "id": "c",
+            "text": "Open the door and argue the delivery terms"
+          },
+          {
+            "id": "d",
+            "text": "Yell back so he knows you mean it"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. Keep the barrier, stay calm, and get help.",
+          "incorrect": "Keep the window between you, keep your voice low, and get help if it doesn't settle."
+        },
+        "image": {
+          "src": "picture:counter",
+          "alt": "A worker behind a parts counter with a customer in front."
+        },
+        "audio": "media:final_wvp-13.mp3",
+        "critical": true
+      },
+      {
+        "id": "wvp-14",
+        "objective": "WVP.4",
+        "type": "mcq",
+        "prompt": "A shopper slips a tablet off the display and walks quickly toward the exit. What do you do?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Step in front of the exit and hold out your hand"
+          },
+          {
+            "id": "b",
+            "text": "Follow him out to the lot to see his car"
+          },
+          {
+            "id": "c",
+            "text": "Let him go, stay safe, and call it in",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Grab his arm and ask for the tablet back"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. Things can be replaced. Never chase, grab or block.",
+          "incorrect": "Never chase, grab or block. Stay safe, call it in, and report it."
+        },
+        "audio": "media:final_wvp-14.mp3",
+        "critical": true
+      },
+      {
+        "id": "wvp-15",
+        "objective": "WVP.4",
+        "type": "mcq",
+        "prompt": "Alarms and shouting tell you someone is attacking people in another part of the building. A safe exit is near you. What first?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Leave by the safe exit",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Go toward the noise to see what's happening"
+          },
+          {
+            "id": "c",
+            "text": "Stay at your desk until an all-clear"
+          },
+          {
+            "id": "d",
+            "text": "Stop to gather your things and your coat"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. Get away first, and help others go if you can.",
+          "incorrect": "Get away first if you safely can. Leave your things."
+        },
+        "audio": "media:final_wvp-15.mp3",
+        "critical": true
+      },
+      {
+        "id": "wvp-16",
+        "objective": "WVP.4",
+        "type": "mcq",
+        "prompt": "During an active threat, you can't get out of the building. What do you do?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Stand in the hallway so police see you right away"
+          },
+          {
+            "id": "b",
+            "text": "Keep calling coworkers to find out where they are"
+          },
+          {
+            "id": "c",
+            "text": "Lock or block a room and stay quiet, out of sight",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Head toward the threat to warn people near it"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. Lock or block a room, silence your phone, and stay hidden. Call 911 when it's safe.",
+          "incorrect": "If you can't get out, lock or block a room, silence your phone and stay out of sight."
+        },
+        "audio": "media:final_wvp-16.mp3",
+        "critical": true
+      },
+      {
+        "id": "wvp-17",
+        "objective": "WVP.4",
+        "type": "mcq",
+        "prompt": "Police come into your area during an active threat. What do you do?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Show empty hands and do what they say",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Run to the officers and point the way"
+          },
+          {
+            "id": "c",
+            "text": "Keep your phone up to film what happens"
+          },
+          {
+            "id": "d",
+            "text": "Ask the officers to wait while you explain"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. Empty, visible hands, and follow directions.",
+          "incorrect": "Keep your hands empty and visible, and do what the officers say."
+        },
+        "audio": "media:final_wvp-17.mp3"
+      },
+      {
+        "id": "wvp-18",
+        "objective": "WVP.4",
+        "type": "mcq",
+        "prompt": "An upset visitor in the lobby is still angry after you've listened and offered what you can. What next?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Keep talking until the visitor finally calms"
+          },
+          {
+            "id": "b",
+            "text": "Come around the desk to show you care"
+          },
+          {
+            "id": "c",
+            "text": "Tell the visitor to leave or you'll make them"
+          },
+          {
+            "id": "d",
+            "text": "Say you'll get help, and go get it",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. If it isn't settling, leave and get help.",
+          "incorrect": "If it isn't settling, say you'll get help and go. Don't close the distance."
+        },
+        "image": {
+          "src": "picture:t2_reception",
+          "alt": "A visitor leaning over a reception desk toward the receptionist."
+        },
+        "audio": "media:final_wvp-18.mp3",
+        "critical": true
+      },
+      {
+        "id": "wvp-19",
+        "objective": "WVP.5",
+        "type": "mcq",
+        "prompt": "A coworker tells you, very calmly, that he 'knows where the plant manager lives.' What do you do?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Wait to see if he says it again later"
+          },
+          {
+            "id": "b",
+            "text": "Ask other workers if they think he meant it"
+          },
+          {
+            "id": "c",
+            "text": "Report his words to the plan contact",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Keep it private so he doesn't get in trouble"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. Report the exact words and let the plan act.",
+          "incorrect": "A calm threat is still a threat. Report his exact words to the plan contact."
+        },
+        "image": {
+          "src": "picture:breakroom",
+          "alt": "Workers sitting around a break room table."
+        },
+        "audio": "media:final_wvp-19.mp3",
+        "critical": true
+      },
+      {
+        "id": "wvp-20",
+        "objective": "WVP.5",
+        "type": "mcq",
+        "prompt": "The person making threats at work is your own supervisor. Where can you report?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Nowhere; reports have to go through your supervisor"
+          },
+          {
+            "id": "b",
+            "text": "Another manager, the plan contact, or police",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Only to a coworker who saw it happen"
+          },
+          {
+            "id": "d",
+            "text": "Only after you quit the job"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. You can go around your supervisor, and to law enforcement.",
+          "incorrect": "You can report to the plan contact or another manager, or go to law enforcement. [Labor Code 6401.9(c)(2)(F)]"
+        },
+        "image": {
+          "src": "picture:t3_writeup",
+          "alt": "A worker and his lead facing each other in a warehouse aisle."
+        },
+        "audio": "media:final_wvp-20.mp3"
+      },
+      {
+        "id": "wvp-21",
+        "objective": "WVP.5",
+        "type": "mcq",
+        "prompt": "After you report a threat, your hours are cut and you're moved to a worse shift. What can you do?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing. Schedules are up to the company"
+          },
+          {
+            "id": "b",
+            "text": "Take back your report to get your hours back"
+          },
+          {
+            "id": "c",
+            "text": "Wait a year, then complain to your coworkers"
+          },
+          {
+            "id": "d",
+            "text": "File a complaint with the Labor Commissioner",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. Punishing you for reporting is illegal, and the Labor Commissioner takes complaints.",
+          "incorrect": "That may be retaliation, which is illegal. You can file with the California Labor Commissioner. [Labor Code 6310]"
+        },
+        "image": {
+          "src": "picture:supervisor_talk",
+          "alt": "A worker and a supervisor talking in a quiet office."
+        },
+        "audio": "media:final_wvp-21.mp3"
+      },
+      {
+        "id": "wvp-22",
+        "objective": "WVP.5",
+        "type": "mcq",
+        "prompt": "A threat about a coworker comes to you by text, after hours. What should you keep?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing. Delete it so it doesn't spread"
+          },
+          {
+            "id": "b",
+            "text": "Only a note of what you remember from it"
+          },
+          {
+            "id": "c",
+            "text": "Nothing. After-hours texts aren't covered"
+          },
+          {
+            "id": "d",
+            "text": "The messages, to show with your report",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. Keep the messages and report them.",
+          "incorrect": "Keep the messages and report them. Threats about work count, whenever they're sent."
+        },
+        "image": {
+          "src": "picture:c_post",
+          "alt": "A worker in a hi-vis vest reading his phone, looking worried."
+        },
+        "audio": "media:final_wvp-22.mp3"
+      },
+      {
+        "id": "wvp-23",
+        "objective": "WVP.6",
+        "type": "mcq",
+        "prompt": "Which detail belongs in the violent incident log?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "The home address of the person involved"
+          },
+          {
+            "id": "b",
+            "text": "The full name of the worker involved"
+          },
+          {
+            "id": "c",
+            "text": "Poor lighting where it happened",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "The worker's phone number and birth date"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. The log records circumstances like lighting or working alone, and leaves out who.",
+          "incorrect": "The log records when, where, type, circumstances and what was done, with no names or personal details. [Labor Code 6401.9(d)]"
+        },
+        "image": {
+          "src": "picture:plan_binder",
+          "alt": "A blue plan binder on a shelf beside a time clock."
+        },
+        "audio": "media:final_wvp-23.mp3"
+      },
+      {
+        "id": "wvp-24",
+        "objective": "WVP.6",
+        "type": "mcq",
+        "prompt": "You asked for your training records three weeks ago and still have nothing. What's true?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "HR has up to a year to send them"
+          },
+          {
+            "id": "b",
+            "text": "They were due, free, within 15 calendar days",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Training records are private to the company"
+          },
+          {
+            "id": "d",
+            "text": "You must pay a fee before they can be sent out"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. Free, within 15 calendar days. Follow up with your records contact.",
+          "incorrect": "Records must be given free within 15 calendar days of your request. [Labor Code 6401.9(f)]"
+        },
+        "image": {
+          "src": "picture:front_desk",
+          "alt": "A worker at a front office desk."
+        },
+        "audio": "media:final_wvp-24.mp3"
+      },
+      {
+        "id": "wvp-25",
+        "objective": "WVP.6",
+        "type": "mcq",
+        "prompt": "How long must your site keep the violent incident log?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "At least 30 days"
+          },
+          {
+            "id": "b",
+            "text": "Until the case is closed"
+          },
+          {
+            "id": "c",
+            "text": "Only until the next audit"
+          },
+          {
+            "id": "d",
+            "text": "At least 5 years",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. At least 5 years, the same as hazard and investigation records.",
+          "incorrect": "At least 5 years. Training records are kept at least 1 year. [Labor Code 6401.9(f)]"
+        },
+        "image": {
+          "src": "picture:plan_binder",
+          "alt": "A blue plan binder on a shelf beside a time clock."
+        },
+        "audio": "media:final_wvp-25.mp3"
+      },
+      {
+        "id": "wvp-26",
+        "objective": "WVP.7",
+        "type": "mcq",
+        "prompt": "In this year's training, you're unsure how the alarm works on your shift. What does the law give you?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "A booklet to look it up yourself, no questions"
+          },
+          {
+            "id": "b",
+            "text": "A quiz you can retake until you pass"
+          },
+          {
+            "id": "c",
+            "text": "A chance to ask someone who knows the plan",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "A number for Cal/OSHA's general help line"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. Training includes a chance to ask questions of someone who knows your site's plan.",
+          "incorrect": "Your training includes interactive questions and answers with someone who knows the plan. [Labor Code 6401.9(e)(2)(F)]"
+        },
+        "image": {
+          "src": "picture:r_call_button",
+          "alt": "A finger next to a red call button under a counter."
+        },
+        "audio": "media:final_wvp-26.mp3"
+      },
+      {
+        "id": "wvp-27",
+        "objective": "WVP.7",
+        "type": "mcq",
+        "prompt": "Which question is the best one to bring to the live Q&A?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "What did a coworker say in his last report?"
+          },
+          {
+            "id": "b",
+            "text": "Can I skip next year's training?"
+          },
+          {
+            "id": "c",
+            "text": "How do I call for help from the back dock?",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Which workers have been in the incident log?"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. Ask about your own job and how the plan works for you.",
+          "incorrect": "Bring a question about your own job. Other people's reports and names stay private."
+        },
+        "image": {
+          "src": "picture:breakroom",
+          "alt": "A supervisor answering questions from a small group of workers."
+        },
+        "audio": "media:final_wvp-27.mp3"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Workplace Violence Prevention · California",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "A Tuesday at the counter",
+          "deck": "l0",
+          "minutes": 2,
+          "tags": ["WVP.4", "WVP.5", "Labor Code 6401.9"],
+          "xp": 20
+        },
+        {
+          "type": "slides",
+          "title": "Your site's plan",
+          "deck": "l1",
+          "minutes": 4,
+          "tags": ["WVP.1", "LC 6401.9(e)(2)(A)"],
+          "xp": 20
+        },
+        {
+          "type": "slides",
+          "title": "What counts as workplace violence",
+          "deck": "l2",
+          "minutes": 4,
+          "tags": ["WVP.2", "LC 6401.9(e)(2)(B)"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Which type is it?",
+          "game": "types",
+          "minutes": 3,
+          "tags": ["WVP.2"],
+          "xp": 25
+        },
+        {
+          "type": "slides",
+          "title": "Warning signs and risky setups",
+          "deck": "l3",
+          "minutes": 4,
+          "tags": ["WVP.3", "LC 6401.9(e)(2)(D)"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Risky or safer?",
+          "game": "risky",
+          "minutes": 3,
+          "tags": ["WVP.3"],
+          "xp": 25
+        },
+        {
+          "type": "slides",
+          "title": "Keeping yourself safe",
+          "deck": "l4",
+          "minutes": 4,
+          "tags": ["WVP.4", "LC 6401.9(e)(2)(D)"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Your call",
+          "game": "calls",
+          "minutes": 7,
+          "tags": ["WVP.4"],
+          "xp": 25
+        },
+        {
+          "type": "slides",
+          "title": "Reporting without fear",
+          "deck": "l5",
+          "minutes": 3,
+          "tags": ["WVP.5", "LC 6401.9(e)(2)(C)"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Report it?",
+          "game": "report",
+          "minutes": 5,
+          "tags": ["WVP.5"],
+          "xp": 25
+        },
+        {
+          "type": "slides",
+          "title": "The incident log and your records",
+          "deck": "l6",
+          "minutes": 3,
+          "tags": ["WVP.6", "LC 6401.9(e)(2)(E)"],
+          "xp": 20
+        },
+        {
+          "type": "slides",
+          "title": "Your questions",
+          "deck": "l7",
+          "minutes": 3,
+          "tags": ["WVP.7", "LC 6401.9(e)(2)(F)"],
+          "xp": 20
+        },
+        {
+          "type": "quiz",
+          "title": "Final check",
+          "minutes": 10,
+          "tags": ["WVP"],
+          "xp": 50
+        }
+      ]
+    }
+  ]
+}

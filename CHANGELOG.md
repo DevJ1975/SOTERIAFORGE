@@ -29,6 +29,23 @@ written after the fact from the git history.
 
 ### Added
 
+- Workplace Violence Prevention: California, a yearly Coach Ray course that
+  covers the training topics in California Labor Code 6401.9(e) (SB 553), with
+  its own "Workplace Violence Prevention" folder and trailer. Five new Site
+  profile fields fill in the site's own plan, contact, reporting, alarm and
+  records steps. Draft for trainer review; how to run it:
+  `docs/workplace-violence-california.md`. (#148)
+- Site profile "State the site is in": courses tagged `region:CA` (this course
+  and Hazard Communication: California) are hidden from learners at sites in
+  another state; blank keeps today's behaviour, and enrolled learners and
+  authors always see them. The California workplace violence
+  course sets `validForMonths: 12` so certificates expire yearly. (#148)
+- Course loader: final-check questions and answers in course.json can name a course
+  picture (`"image": {"src": "picture:<name>", "alt": ...}`); the loader swaps in the
+  stored picture, ready for picture quizzes (#154). A question's `"audio": "media:<file>"`
+  read-aloud clip is uploaded the same way. (#148)
+- California workplace violence: Coach Ray read-aloud clips for all 27 final-check
+  questions and their answers. (#148)
 - Drag-and-drop games and quizzes feel premium: cards you can drag with a finger on phones (lift, tilt, edge scroll), glowing drop boxes, landing sparks, a card-by-card reveal with a climbing chime, a score ring with three.js confetti, and eight new sounds through a Web Audio mixer. Reduced motion turns the movement off (#153)
 - Learner lesson page: "Ask a qualified person" link opens a support ticket to the company's training team with the lesson named in the subject (OSHA expects online training to give access to a qualified person). (#144)
 - Course credits and follow-ups: a course can list other courses it covers (`alsoCompletes`; finishing it marks them finished with their own certificate, audit `learning.course.credited`, no lesson XP) and follow-up courses to enroll the learner in when they finish, optionally only for one US state (`followUps`, using the new site profile field "US state of this site"). HazCom uses them to cover Forge Manufacturing Lesson 6 and to switch on its California add-on. The seeder also reads `validForMonths` (certificate length). Migration learning 0017. (#144)

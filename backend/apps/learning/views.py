@@ -32,6 +32,7 @@ from .access import (
     acting_tenant,
     get_course,
     get_lesson,
+    listed_courses,
     my_enrollment,
     require_enrollment,
     visible_courses,
@@ -117,7 +118,7 @@ def outline(course, enrollment: Enrollment | None) -> dict:
 class CourseListView(AuthorWrites, APIView):
     @extend_schema(responses=CourseSerializer(many=True))
     def get(self, request):
-        return Response(CourseSerializer(visible_courses(request), many=True).data)
+        return Response(CourseSerializer(listed_courses(request), many=True).data)
 
     @extend_schema(request=CourseSerializer, responses={201: CourseSerializer})
     def post(self, request):

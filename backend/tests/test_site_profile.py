@@ -38,6 +38,12 @@ def test_clean_keeps_known_slots_and_drops_blanks():
         site_profile.clean({"spill_kit": "x" * 201})
 
 
+def test_state_reads_the_site_state_upper_case():
+    # Course listing (apps/learning/access.py) compares this to `region:<code>` tags.
+    assert site_profile.state({"site_state": "ca"}) == "CA"
+    assert site_profile.state({}) == ""
+
+
 def test_every_token_in_forge_manufacturing_names_a_slot():
     used = set()
     for path in DATA.glob("**/course.json"):

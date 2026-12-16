@@ -8,6 +8,8 @@ preview video. The app does the joining, so progress keeps coming from one place
 Visibility follows the courses themselves: a learner only sees the published courses
 in a folder (authors also see drafts, as on `/api/courses`), and a folder with nothing
 visible in it is left out rather than shown empty.
+Courses for another state's law (a `region:` tag) drop out the same way; see
+`listed_courses`.
 """
 
 from django.db.models import Prefetch, Sum
@@ -18,7 +20,7 @@ from rest_framework.views import APIView
 
 from apps.assets.models import Asset, parse_asset_ref
 
-from .access import acting_tenant, visible_courses
+from .access import acting_tenant, listed_courses
 from .models import CourseFolder, CourseFolderEntry, Lesson
 
 
@@ -54,7 +56,7 @@ class CourseFolderSerializer(serializers.Serializer):
 def folders_for(request) -> list[CourseFolder]:
     """The acting tenant's folders with only the entries this member may open."""
     tenant = acting_tenant(request)
-    visible = set(visible_courses(request).values_list("pk", flat=True))
+    visible = set(listed_courses(request).values_list("pk", flat=True))
     folders = list(
         CourseFolder.objects.filter(tenant=tenant).prefetch_related(
             Prefetch("entries", queryset=CourseFolderEntry.objects.order_by("order", "id"))

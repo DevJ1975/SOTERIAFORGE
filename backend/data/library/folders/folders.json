@@ -82,6 +82,24 @@
           "note": ""
         }
       ]
+    },
+    {
+      "slug": "workplace-violence",
+      "title": "Workplace Violence Prevention",
+      "summary": "Know your site's plan, spot warning signs, keep yourself safe and report without fear.",
+      "intro": "California sites take this every year, and again when the plan changes or a new hazard is found.\nTake it in order, then bring one question to your site's live Q&A with the person who knows the plan.\nThis covers the training topics in California Labor Code 6401.9(e). Your employer still trains you on its own plan, keeps the records, and holds the live Q&A.\nIf this topic is hard for you, it's okay to pause and talk to someone.",
+      "trailer": "media/workplace-violence.mp4",
+      "poster": "media/workplace-violence.jpg",
+      "courses": [
+        {
+          "title": "Workplace Violence Prevention: California",
+          "note": "California sites, every year"
+        },
+        {
+          "titlePrefix": "Workplace Violence Prevention",
+          "note": ""
+        }
+      ]
     }
   ]
 }

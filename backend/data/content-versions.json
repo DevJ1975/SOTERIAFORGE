@@ -42,8 +42,8 @@
       "fingerprint": "c5b4d3af7cba99b1b86913c06130781a1a86f5a063005626e816cce76b15b89a"
     },
     "backend/data/library/general-industry/hazcom_california": {
-      "version": "0.1.0",
-      "fingerprint": "ae2e621c4b27d1f6e29d68d1da48a4787a6897021e18052709addb349c14c733"
+      "version": "0.1.1",
+      "fingerprint": "fb820093797810c59f9558ba021587ea4acef214bb02cbd68d511fda8791b388"
     },
     "backend/data/library/general-industry/hazcom_right_to_know": {
       "version": "0.4.0",
@@ -84,6 +84,10 @@
     "backend/data/library/general-industry/walking_surfaces": {
       "version": "0.2.1",
       "fingerprint": "5a80c98d72ccd6a68eef218aa3abc7ed23a3cefe348fafb294d13bccda295a5e"
+    },
+    "backend/data/library/general-industry/wvp_california": {
+      "version": "0.3.0",
+      "fingerprint": "670dfb4b9d50a1223b2451d5d85d11951561322ee3fe91117aeb090bcac5aca5"
     },
     "content/packs/construction-core.json": {
       "version": "0.2.1",
