@@ -35,7 +35,8 @@
       "image": {
         "src": "picture:plan_binder",
         "alt": "A blue plan binder on a shelf beside a time clock."
-      }
+      },
+      "audio": "media:final_wvp-01.mp3"
     },
     {
       "id": "wvp-02",
@@ -70,7 +71,8 @@
       "image": {
         "src": "picture:r_dark_lot",
         "alt": "An employee parking lot at night, partly dark."
-      }
+      },
+      "audio": "media:final_wvp-02.mp3"
     },
     {
       "id": "wvp-03",
@@ -105,7 +107,8 @@
       "image": {
         "src": "picture:breakroom",
         "alt": "Workers sitting around a break room table."
-      }
+      },
+      "audio": "media:final_wvp-03.mp3"
     },
     {
       "id": "wvp-04",
@@ -140,7 +143,8 @@
       "image": {
         "src": "picture:t4_phone",
         "alt": "A worker at a front desk on the phone, looking worried."
-      }
+      },
+      "audio": "media:final_wvp-04.mp3"
     },
     {
       "id": "wvp-05",
@@ -175,7 +179,8 @@
       "image": {
         "src": "picture:t2_cashier",
         "alt": "An angry customer pointing at a worker behind a store counter."
-      }
+      },
+      "audio": "media:final_wvp-05.mp3"
     },
     {
       "id": "wvp-06",
@@ -210,7 +215,8 @@
       "image": {
         "src": "picture:c_post",
         "alt": "A worker in a hi-vis vest reading his phone, looking worried."
-      }
+      },
+      "audio": "media:final_wvp-06.mp3"
     },
     {
       "id": "wvp-07",
@@ -245,7 +251,8 @@
       "image": {
         "src": "picture:t1_van",
         "alt": "A stranger in dark clothes in a company lot at night."
-      }
+      },
+      "audio": "media:final_wvp-07.mp3"
     },
     {
       "id": "wvp-08",
@@ -280,7 +287,8 @@
       "image": {
         "src": "picture:t4_phone",
         "alt": "A worker at a front desk on the phone, looking worried."
-      }
+      },
+      "audio": "media:final_wvp-08.mp3"
     },
     {
       "id": "wvp-09",
@@ -311,7 +319,8 @@
       "feedback": {
         "correct": "Right. Lawful defense of yourself or others is the one exclusion.",
         "incorrect": "Lawful self-defense or defense of others is excluded. The rest all count. [Labor Code 6401.9(a)]"
-      }
+      },
+      "audio": "media:final_wvp-09.mp3"
     },
     {
       "id": "wvp-10",
@@ -358,7 +367,8 @@
       "feedback": {
         "correct": "Right. Not working alone is one of the strongest controls.",
         "incorrect": "Working alone, open doors, cash and dark lots all raise the risk. A second person lowers it."
-      }
+      },
+      "audio": "media:final_wvp-10.mp3"
     },
     {
       "id": "wvp-11",
@@ -393,7 +403,8 @@
       "image": {
         "src": "picture:t3_writeup",
         "alt": "Two coworkers in a warehouse aisle, one of them upset."
-      }
+      },
+      "audio": "media:final_wvp-11.mp3"
     },
     {
       "id": "wvp-12",
@@ -428,7 +439,8 @@
       "image": {
         "src": "picture:r_lone_counter",
         "alt": "A public service counter at night with one worker on duty."
-      }
+      },
+      "audio": "media:final_wvp-12.mp3"
     },
     {
       "id": "wvp-13",
@@ -464,6 +476,7 @@
         "src": "picture:counter",
         "alt": "A worker behind a parts counter with a customer in front."
       },
+      "audio": "media:final_wvp-13.mp3",
       "critical": true
     },
     {
@@ -496,6 +509,7 @@
         "correct": "Right. Things can be replaced. Never chase, grab or block.",
         "incorrect": "Never chase, grab or block. Stay safe, call it in, and report it."
       },
+      "audio": "media:final_wvp-14.mp3",
       "critical": true
     },
     {
@@ -528,6 +542,7 @@
         "correct": "Right. Get away first, and help others go if you can.",
         "incorrect": "Get away first if you safely can. Leave your things."
       },
+      "audio": "media:final_wvp-15.mp3",
       "critical": true
     },
     {
@@ -560,6 +575,7 @@
         "correct": "Right. Lock or block a room, silence your phone, and stay hidden. Call 911 when it's safe.",
         "incorrect": "If you can't get out, lock or block a room, silence your phone and stay out of sight."
       },
+      "audio": "media:final_wvp-16.mp3",
       "critical": true
     },
     {
@@ -592,10 +608,7 @@
         "correct": "Right. Empty, visible hands, and follow directions.",
         "incorrect": "Keep your hands empty and visible, and do what the officers say."
       },
-      "image": {
-        "src": "picture:t2_reception",
-        "alt": "A visitor leaning over a reception desk toward the receptionist."
-      }
+      "audio": "media:final_wvp-17.mp3"
     },
     {
       "id": "wvp-18",
@@ -628,9 +641,10 @@
         "incorrect": "If it isn't settling, say you'll get help and go. Don't close the distance."
       },
       "image": {
-        "src": "picture:breakroom",
-        "alt": "Workers sitting around a break room table."
+        "src": "picture:t2_reception",
+        "alt": "A visitor leaning over a reception desk toward the receptionist."
       },
+      "audio": "media:final_wvp-18.mp3",
       "critical": true
     },
     {
@@ -664,9 +678,10 @@
         "incorrect": "A calm threat is still a threat. Report his exact words to the plan contact."
       },
       "image": {
-        "src": "picture:t3_writeup",
-        "alt": "A worker and his lead facing each other in a warehouse aisle."
+        "src": "picture:breakroom",
+        "alt": "Workers sitting around a break room table."
       },
+      "audio": "media:final_wvp-19.mp3",
       "critical": true
     },
     {
@@ -700,9 +715,10 @@
         "incorrect": "You can report to the plan contact or another manager, or go to law enforcement. [Labor Code 6401.9(c)(2)(F)]"
       },
       "image": {
-        "src": "picture:supervisor_talk",
-        "alt": "A worker and a supervisor talking in a quiet office."
-      }
+        "src": "picture:t3_writeup",
+        "alt": "A worker and his lead facing each other in a warehouse aisle."
+      },
+      "audio": "media:final_wvp-20.mp3"
     },
     {
       "id": "wvp-21",
@@ -735,9 +751,10 @@
         "incorrect": "That may be retaliation, which is illegal. You can file with the California Labor Commissioner. [Labor Code 6310]"
       },
       "image": {
-        "src": "picture:c_post",
-        "alt": "A worker in a hi-vis vest reading his phone, looking worried."
-      }
+        "src": "picture:supervisor_talk",
+        "alt": "A worker and a supervisor talking in a quiet office."
+      },
+      "audio": "media:final_wvp-21.mp3"
     },
     {
       "id": "wvp-22",
@@ -770,9 +787,10 @@
         "incorrect": "Keep the messages and report them. Threats about work count, whenever they're sent."
       },
       "image": {
-        "src": "picture:plan_binder",
-        "alt": "A blue plan binder on a shelf beside a time clock."
-      }
+        "src": "picture:c_post",
+        "alt": "A worker in a hi-vis vest reading his phone, looking worried."
+      },
+      "audio": "media:final_wvp-22.mp3"
     },
     {
       "id": "wvp-23",
@@ -805,9 +823,10 @@
         "incorrect": "The log records when, where, type, circumstances and what was done, with no names or personal details. [Labor Code 6401.9(d)]"
       },
       "image": {
-        "src": "picture:front_desk",
-        "alt": "A worker at a front office desk."
-      }
+        "src": "picture:plan_binder",
+        "alt": "A blue plan binder on a shelf beside a time clock."
+      },
+      "audio": "media:final_wvp-23.mp3"
     },
     {
       "id": "wvp-24",
@@ -840,9 +859,10 @@
         "incorrect": "Records must be given free within 15 calendar days of your request. [Labor Code 6401.9(f)]"
       },
       "image": {
-        "src": "picture:plan_binder",
-        "alt": "A blue plan binder on a shelf beside a time clock."
-      }
+        "src": "picture:front_desk",
+        "alt": "A worker at a front office desk."
+      },
+      "audio": "media:final_wvp-24.mp3"
     },
     {
       "id": "wvp-25",
@@ -875,9 +895,10 @@
         "incorrect": "At least 5 years. Training records are kept at least 1 year. [Labor Code 6401.9(f)]"
       },
       "image": {
-        "src": "picture:r_call_button",
-        "alt": "A finger next to a red call button under a counter."
-      }
+        "src": "picture:plan_binder",
+        "alt": "A blue plan binder on a shelf beside a time clock."
+      },
+      "audio": "media:final_wvp-25.mp3"
     },
     {
       "id": "wvp-26",
@@ -910,9 +931,10 @@
         "incorrect": "Your training includes interactive questions and answers with someone who knows the plan. [Labor Code 6401.9(e)(2)(F)]"
       },
       "image": {
-        "src": "picture:breakroom",
-        "alt": "A supervisor answering questions from a small group of workers."
-      }
+        "src": "picture:r_call_button",
+        "alt": "A finger next to a red call button under a counter."
+      },
+      "audio": "media:final_wvp-26.mp3"
     },
     {
       "id": "wvp-27",
@@ -943,7 +965,12 @@
       "feedback": {
         "correct": "Right. Ask about your own job and how the plan works for you.",
         "incorrect": "Bring a question about your own job. Other people's reports and names stay private."
-      }
+      },
+      "image": {
+        "src": "picture:breakroom",
+        "alt": "A supervisor answering questions from a small group of workers."
+      },
+      "audio": "media:final_wvp-27.mp3"
     }
   ]
 }

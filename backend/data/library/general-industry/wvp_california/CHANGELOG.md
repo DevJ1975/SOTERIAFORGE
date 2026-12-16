@@ -4,6 +4,14 @@ What changed in this course, newest first, written for trainers. The version is 
 `"version"` in course.json. It stays 0.x until the course's review is signed off.
 How to add an entry and pick major, minor or patch: docs/course-versioning.md.
 
+## [0.3.0] - 2026-12-16
+
+<!-- PR 148 -->
+
+### Added
+
+- Coach Ray reads each final-check question and its answers aloud, so learners who don't read well can hear every item. The clips play once the Listen button is switched on.
+
 ## [0.2.0] - 2026-12-16
 
 <!-- PR 148 -->

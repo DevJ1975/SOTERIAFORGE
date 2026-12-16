@@ -425,3 +425,8 @@ def test_quiz_pictures_swap_course_pictures_for_stored_refs():
     assert "image" not in out[0]["options"][0]
     assert raw[0]["image"]["src"] == "picture:counter"  # course.json data untouched
     assert "image" not in quiz_pictures(raw, {})[0]
+
+    raw[0]["audio"] = "media:final_q1.mp3"
+    clips = {"final_q1.mp3": "asset:22222222-2222-2222-2222-222222222222"}
+    assert quiz_pictures(raw, {}, clips)[0]["audio"] == clips["final_q1.mp3"]
+    assert "audio" not in quiz_pictures(raw, {})[0]
