@@ -68,17 +68,17 @@ SLOTS: dict[str, tuple[str, str, str]] = {
     ),
     "wvpp_contact": (
         "Who knows the workplace violence plan and answers questions",
-        "your supervisor or your plant's safety lead",
+        "your supervisor or safety lead",
         "e.g. Maria Lopez, EHS manager, ext. 214",
     ),
     "wvpp_report": (
         "How to report violence, threats or concerns",
-        "tell your supervisor or the plan contact, or call 911 in an emergency",
+        "your supervisor or the plan contact",
         "e.g. Tell your lead or call security at ext. 5000; 911 in an emergency",
     ),
     "wvpp_alert": (
         "How the site raises the alarm in a violent emergency",
-        "the alert method in your site's plan; ask your supervisor",
+        "the alert in your site's plan",
         "e.g. Press the red button under the counter, or page 'Code Silver' on the radio",
     ),
     "wvpp_records": (

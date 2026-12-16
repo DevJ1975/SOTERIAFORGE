@@ -9,5 +9,7 @@ How to add an entry and pick major, minor or patch: docs/course-versioning.md.
 ### Added
 
 - First draft for trainer review: eight short narrated lessons with Coach Ray covering the training topics in California Labor Code 6401.9(e): your site's plan, what counts as workplace violence and its four types, warning signs and risky setups, keeping yourself safe, reporting without fear, the violent incident log and your records, and who to ask.
-- Four activities ("Which type is it?", "Risky or routine?", "Your call", "Report it?") and a 12-question final check drawn from 20, pass mark 80%, with 5 must-get-right questions.
+- A written objective for each lesson (WVP.1 to WVP.7); every final question is tagged with one.
+- Four activities ("Which type is it?", "Risky or routine?", "Your call", "Report it?") with 20 practice calls, the life-safety ones marked.
+- A 15-question final check drawn from 27, pass mark 80%, with 6 must-get-right questions. Every final question is a new situation, not a repeat of a practice one.
 - Valid for 12 months, so yearly refreshers come round through the expiry reminders.
