@@ -34,6 +34,12 @@ written after the fact from the git history.
   10 games, Coach Ray narration, eyewash video, 15-question final check) and a
   California add-on (Cal/OSHA 5194, Prop 65 at work). Draft, for trainer review.
   New site profile field: where the written HazCom program is kept. (#130)
+- HazCom "Right to Know" is more hands-on: 12 questions answered on the slides
+  with Coach Ray's coaching, a site scavenger hunt (filled from the site
+  profile), Danger-or-Warning and NFPA-vs-GHS flip cards, a pictogram picture
+  sort, dust and nitrogen-room photo hunts, Glove Chooser (read SDS section 8),
+  Senses check, and a scenario-based final with an eyewash-steps ordering
+  question. Content only, no code changes.
 
 ### Changed
 
