@@ -31,15 +31,15 @@ reads the instructions out loud.
 
 Nobody has to explain where they were. The app sends:
 
-| What | Where it comes from |
-| --- | --- |
-| The page path (never the query string: it can hold sign-in tokens) | the browser |
-| Course and lesson | the lesson page; the **server** looks up their titles and the course's **content version** |
-| Slide number (of how many) | the slide player |
-| Question number and text | the one-at-a-time knowledge check |
-| Game or activity name | the game lesson |
-| Latest sim run (and the sim's build version once sims report it) | the **server**, from the learner's last launch of that sim |
-| Screen size, language, online or offline, browser or app version | the device |
+| What                                                               | Where it comes from                                                                        |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| The page path (never the query string: it can hold sign-in tokens) | the browser                                                                                |
+| Course and lesson                                                  | the lesson page; the **server** looks up their titles and the course's **content version** |
+| Slide number (of how many)                                         | the slide player                                                                           |
+| Question number and text                                           | the one-at-a-time knowledge check                                                          |
+| Game or activity name                                              | the game lesson                                                                            |
+| Latest sim run (and the sim's build version once sims report it)   | the **server**, from the learner's last launch of that sim                                 |
+| Screen size, language, online or offline, browser or app version   | the device                                                                                 |
 
 Pages opt in by marking elements with `data-report-ctx` and `data-report-*`
 attributes (see `libs/tenant/src/lib/report-context.ts`). A new player or page gets
@@ -53,7 +53,7 @@ the same treatment by adding those attributes; nothing else needs to change.
   and a **Go to the spot** link.
 - In the console or admin app the ticket is in the **Support** inbox. Its subject
   reads like a to-do: `Problem: The answer is wrong · Forklift Basics · Pre-use
-  inspection · slide 7 of 12`. Opening it shows every captured fact and a **Go to the
+inspection · slide 7 of 12`. Opening it shows every captured fact and a **Go to the
   spot** button. For slide lessons the link opens the lesson on that slide
   (`?slide=7`).
 - Answer on the ticket as usual; the learner sees the reply under Support.
