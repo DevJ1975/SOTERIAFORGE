@@ -61,6 +61,7 @@ struct SupportView: View {
                         Text("My tickets")
                         Spacer()
                         Button("New ticket") { writing = true }
+                            .keyboardShortcut("n", modifiers: .command)
                             .font(BrandFont.bodyMedium)
                             .textCase(nil)
                     }
@@ -322,7 +323,7 @@ struct TicketThreadView: View {
 
     private func header(_ ticket: SupportTicket) -> some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(ticket.subject).font(BrandFont.sectionTitle).foregroundStyle(theme.ink)
+            Text(ticket.subject).font(BrandFont.sectionTitle).foregroundStyle(theme.ink).accessibilityAddTraits(.isHeader)
             HStack(spacing: BrandMetric.space2) {
                 Text(ticket.categoryLabel)
                 Text("·")

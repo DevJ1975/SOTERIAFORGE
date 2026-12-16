@@ -96,6 +96,11 @@ targets:
       path: iOS/Info.plist
       properties:
         CFBundleDisplayName: Forge Immersive
+        # More than one window on iPad (Split View, Stage Manager): a lesson beside the
+        # help center or a ticket. Each window keeps its own section (SceneStorage);
+        # sign-in, offline saves and the outbox are shared through the one AppModel.
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: true
         # Plain charcoal launch screen; the Trainovations intro (Shared/Intro) plays over it.
         UILaunchScreen:
           UIColorName: LaunchBackground

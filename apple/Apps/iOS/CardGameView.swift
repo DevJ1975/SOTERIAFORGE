@@ -28,7 +28,7 @@ struct CardGameView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: BrandMetric.space3) {
             if let config, let kind = config.knownKind {
-                Text(config.title).font(BrandFont.sectionTitle).foregroundStyle(theme.ink)
+                Text(config.title).font(BrandFont.sectionTitle).foregroundStyle(theme.ink).accessibilityAddTraits(.isHeader)
                 Group {
                     switch kind {
                     case .flipReveal: FlipRevealGame(config: config, submit: submit)

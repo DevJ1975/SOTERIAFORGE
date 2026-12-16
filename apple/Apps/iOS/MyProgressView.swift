@@ -71,7 +71,7 @@ struct MyProgressView: View {
     private func levelCard(_ card: ScoreCard) -> some View {
         VStack(alignment: .leading, spacing: BrandMetric.space2) {
             HStack(alignment: .firstTextBaseline) {
-                Text("Level \(card.level)").font(BrandFont.sectionTitle).foregroundStyle(theme.ink)
+                Text("Level \(card.level)").font(BrandFont.sectionTitle).foregroundStyle(theme.ink).accessibilityAddTraits(.isHeader)
                 Spacer()
                 Text("\(card.xpIntoLevel) / \(card.xpToNext) XP").font(BrandFont.small).foregroundStyle(theme.ink2).monospacedDigit()
             }
@@ -87,7 +87,7 @@ struct MyProgressView: View {
 
     private func streakCard(_ card: ScoreCard) -> some View {
         VStack(alignment: .leading, spacing: BrandMetric.space2) {
-            Text("Pulse streak").font(BrandFont.sectionTitle).foregroundStyle(theme.ink)
+            Text("Pulse streak").font(BrandFont.sectionTitle).foregroundStyle(theme.ink).accessibilityAddTraits(.isHeader)
             HStack(alignment: .firstTextBaseline, spacing: BrandMetric.space2) {
                 Image(systemName: "flame.fill").foregroundStyle(theme.flame)
                 Text("\(card.streakDays)").font(BrandFont.pageTitle).foregroundStyle(theme.ink).monospacedDigit()
@@ -104,7 +104,7 @@ struct MyProgressView: View {
 
     private var crewBoard: some View {
         VStack(alignment: .leading, spacing: BrandMetric.space3) {
-            Text("Crew leaderboard").font(BrandFont.sectionTitle).foregroundStyle(theme.ink)
+            Text("Crew leaderboard").font(BrandFont.sectionTitle).foregroundStyle(theme.ink).accessibilityAddTraits(.isHeader)
             Picker("Period", selection: $period) {
                 ForEach(CrewBoardPeriod.allCases) { Text($0.label).tag($0) }
             }
@@ -153,7 +153,7 @@ struct MyProgressView: View {
     @ViewBuilder private var certificates: some View {
         if !finished.isEmpty {
             VStack(alignment: .leading, spacing: BrandMetric.space3) {
-                Text("Certificates").font(BrandFont.sectionTitle).foregroundStyle(theme.ink)
+                Text("Certificates").font(BrandFont.sectionTitle).foregroundStyle(theme.ink).accessibilityAddTraits(.isHeader)
                 Text("Every course you finish comes with a Certificate of Completion. Open it to save, print or send it.")
                     .font(BrandFont.small)
                     .foregroundStyle(theme.ink2)
@@ -195,7 +195,7 @@ struct MyProgressView: View {
 
     private var badgeList: some View {
         VStack(alignment: .leading, spacing: BrandMetric.space3) {
-            Text("Earned badges and credentials").font(BrandFont.sectionTitle).foregroundStyle(theme.ink)
+            Text("Earned badges and credentials").font(BrandFont.sectionTitle).foregroundStyle(theme.ink).accessibilityAddTraits(.isHeader)
             Text("Each one is a signed credential you can keep. Share its verification link with an employer, or save the file to add it to a badge wallet.")
                 .font(BrandFont.small)
                 .foregroundStyle(theme.ink2)

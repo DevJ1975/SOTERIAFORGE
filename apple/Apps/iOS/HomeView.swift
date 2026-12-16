@@ -174,7 +174,7 @@ struct HomeView: View {
         if !due.isEmpty {
             VStack(alignment: .leading, spacing: BrandMetric.space3) {
                 HStack {
-                    Text("Due").font(BrandFont.sectionTitle).foregroundStyle(theme.ink)
+                    Text("Due").font(BrandFont.sectionTitle).foregroundStyle(theme.ink).accessibilityAddTraits(.isHeader)
                     Spacer()
                     Button("See all") { go(.training) }.font(BrandFont.small)
                 }

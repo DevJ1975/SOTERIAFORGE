@@ -105,7 +105,7 @@ struct ArcadeView: View {
 
     private var cabinets: some View {
         VStack(alignment: .leading, spacing: BrandMetric.space3) {
-            Text("Cabinets").font(BrandFont.sectionTitle).foregroundStyle(theme.ink)
+            Text("Cabinets").font(BrandFont.sectionTitle).foregroundStyle(theme.ink).accessibilityAddTraits(.isHeader)
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack {
                     ForEach(Self.categories, id: \.id) { item in
@@ -173,7 +173,7 @@ struct ArcadeView: View {
     @ViewBuilder private var standingsCard: some View {
         if let standings {
             VStack(alignment: .leading, spacing: BrandMetric.space2) {
-                Text("Season standings").font(BrandFont.sectionTitle).foregroundStyle(theme.ink)
+                Text("Season standings").font(BrandFont.sectionTitle).foregroundStyle(theme.ink).accessibilityAddTraits(.isHeader)
                 if standings.top.isEmpty {
                     Text("Nobody is on the boards yet this season.").font(BrandFont.body).foregroundStyle(theme.ink2)
                 }
@@ -203,7 +203,7 @@ struct ArcadeView: View {
     @ViewBuilder private var boardsChoice: some View {
         if let profile {
             VStack(alignment: .leading, spacing: BrandMetric.space3) {
-                Text("Your name on the boards").font(BrandFont.sectionTitle).foregroundStyle(theme.ink)
+                Text("Your name on the boards").font(BrandFont.sectionTitle).foregroundStyle(theme.ink).accessibilityAddTraits(.isHeader)
                 if !profile.tenantAllowsBoards {
                     Text("Your organization hasn't turned on public boards. Your scores still count for your \(profile.tenantInLeague == true ? "crew's league standing" : "own record"), and you see your own rank here.")
                         .font(BrandFont.body)

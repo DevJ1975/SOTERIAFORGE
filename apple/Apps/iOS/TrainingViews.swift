@@ -29,7 +29,7 @@ struct TrainingListView: View {
                             .foregroundStyle(theme.ink2)
                     }
                     if !folders.isEmpty {
-                        Text("Training programs").font(BrandFont.sectionTitle).foregroundStyle(theme.ink)
+                        Text("Training programs").font(BrandFont.sectionTitle).foregroundStyle(theme.ink).accessibilityAddTraits(.isHeader)
                         LazyVGrid(columns: [GridItem(.adaptive(minimum: 280), spacing: BrandMetric.space4, alignment: .top)], spacing: BrandMetric.space4) {
                             ForEach(folders) { folder in
                                 NavigationLink(value: folder) {
@@ -38,7 +38,7 @@ struct TrainingListView: View {
                                 .buttonStyle(.plain)
                             }
                         }
-                        Text("Your courses").font(BrandFont.sectionTitle).foregroundStyle(theme.ink)
+                        Text("Your courses").font(BrandFont.sectionTitle).foregroundStyle(theme.ink).accessibilityAddTraits(.isHeader)
                             .padding(.top, BrandMetric.space2)
                     }
                     if enrollments.isEmpty && !loading {

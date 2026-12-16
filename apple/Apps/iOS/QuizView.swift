@@ -38,6 +38,7 @@ struct QuizView: View {
                 Text(quiz.title.isEmpty ? "Knowledge check" : quiz.title)
                     .font(BrandFont.sectionTitle)
                     .foregroundStyle(theme.ink)
+                    .accessibilityAddTraits(.isHeader)
                 Text(quiz.isCheck
                      ? "Check each answer as you go. You can try again until it's right."
                      : "Answer every question, then submit. You need \(quiz.passThreshold)% to pass."

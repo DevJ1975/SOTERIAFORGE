@@ -90,7 +90,7 @@ struct CourseFolderView: View {
                 Text(folder.summary).font(BrandFont.body).foregroundStyle(theme.ink2)
                 if !folder.introPoints.isEmpty {
                     VStack(alignment: .leading, spacing: BrandMetric.space2) {
-                        Text("Before you start").font(BrandFont.sectionTitle).foregroundStyle(theme.ink)
+                        Text("Before you start").font(BrandFont.sectionTitle).foregroundStyle(theme.ink).accessibilityAddTraits(.isHeader)
                         ForEach(folder.introPoints, id: \.self) { point in
                             HStack(alignment: .firstTextBaseline, spacing: BrandMetric.space2) {
                                 Circle().fill(theme.ember).frame(width: 7, height: 7).accessibilityHidden(true)

@@ -50,6 +50,9 @@ written after the fact from the git history.
   them, the help center in an in-app Safari sheet), a first-login tour in English and
   Spanish (replay with "Take the tour"), and the Trainovations intro before the app opens
   (Skip intro, a still logo with Reduce Motion), brought over from PR 69. (#133)
+- iPad and iPhone app polish: more than one app window on iPad (Split View, Stage
+  Manager), section titles announced as headings in VoiceOver, and Command-N for a new
+  support ticket. (#133)
 - HazCom Phase 2 activities: Marco's Shift (a branching story with photos), SDS Explorer
   (find answers in a full 16-section SDS), Label Bench (build a shipping label and a
   spray-bottle label), and Pictogram Blitz (timed match with real GHS pictograms). Quizzes

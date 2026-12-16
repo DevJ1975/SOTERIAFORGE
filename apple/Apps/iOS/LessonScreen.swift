@@ -311,7 +311,7 @@ struct KeyPointsCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: BrandMetric.space3) {
-            Text("Key points").font(BrandFont.sectionTitle).foregroundStyle(theme.ink)
+            Text("Key points").font(BrandFont.sectionTitle).foregroundStyle(theme.ink).accessibilityAddTraits(.isHeader)
             ForEach(Array(points.enumerated()), id: \.offset) { _, point in
                 HStack(alignment: .firstTextBaseline, spacing: BrandMetric.space2) {
                     Image(systemName: "checkmark.circle.fill").foregroundStyle(theme.ember)
