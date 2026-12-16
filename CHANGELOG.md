@@ -29,9 +29,13 @@ written after the fact from the git history.
 
 ### Added
 
+- HazCom Phase 2 activities: Marco's Shift (a branching story with photos), SDS Explorer
+  (find answers in a full 16-section SDS), Label Bench (build a shipping label and a
+  spray-bottle label), and Pictogram Blitz (timed match with real GHS pictograms). Quizzes
+  can now mark must-know questions (a miss fails the attempt at any score) and draw a fresh
+  set of questions from a bank on each attempt ("Questions per attempt" in the quiz editor).
 - Learner Courses page groups courses into three program folders (Forklift Operator, Forge Manufacturing, Hazard Communication), each with a captioned preview video; a folder page lists its courses in teaching order with progress, time, assigned/due tags and one Continue button. Load with `manage.py seed_course_folders --tenant <id>` (the course loaders also run it). New API `GET /api/course-folders`, tables `learning_coursefolder` / `learning_coursefolderentry` (RLS). (#132)
 - Course folders: shorter card summaries, "Before you start" notes shown as one point per line, and folder pages now called "Training program" everywhere, after a joint adult-learning and safety review (#132)
-
 - This changelog. Every pull request now adds a line here.
 - Standalone course "Hazard Communication: Your Right to Know" (10 short lessons,
   10 games, Coach Ray narration, eyewash video, 15-question final check) and a

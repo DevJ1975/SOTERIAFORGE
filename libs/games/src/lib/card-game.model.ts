@@ -19,6 +19,8 @@ export interface CardAsset {
   label: string;
   /** Optional image URL for the card face. */
   imageUrl?: string;
+  /** `'contain'` shows the whole picture (a symbol); default crops it like a photo. */
+  imageFit?: 'cover' | 'contain';
 }
 
 export interface BucketDef {
@@ -26,12 +28,33 @@ export interface BucketDef {
   label: string;
   /** Card ids that belong in this bucket (correct answer key). */
   correctCardIds: string[];
+  /**
+   * `layout: 'label'` only: where this bucket sits on the drawn label, as a zone of a
+   * 6-row label. `'off'` is the tray beside the label for cards that don't belong on it.
+   */
+  zone?: LabelZone;
 }
+
+/** The parts of a GHS shipping label, top to bottom, plus the tray for leftovers. */
+export const LABEL_ZONES = [
+  'product',
+  'signal',
+  'pictograms',
+  'hazards',
+  'precautions',
+  'supplier',
+  'off',
+] as const;
+export type LabelZone = (typeof LABEL_ZONES)[number];
 
 export interface ScenarioCard {
   id: string;
   /** Situation / prompt text shown to the learner. */
   prompt: string;
+  /** `mode: 'story'`: the beat's picture (an `asset:` ref or URL). */
+  imageUrl?: string;
+  /** `mode: 'story'`: the picture's description for screen readers. */
+  imageAlt?: string;
   /** Possible responses the learner can choose from. */
   choices: Array<{
     id: string;
@@ -40,7 +63,25 @@ export interface ScenarioCard {
     isCorrect: boolean;
     /** Optional feedback shown after selection. */
     feedback?: string;
+    /**
+     * `mode: 'story'`: what happens next if the learner picks this, shown before the
+     * coaching (e.g. "The brush flicks back. Drops hit his eye."). A wrong choice's
+     * outcome is the consequence; then the story rewinds to the same beat.
+     */
+    outcome?: string;
   }>;
+}
+
+/** One section of a safety data sheet in `mode: 'document'`. */
+export interface DocumentSection {
+  /** The id the scenarios' choices use, e.g. "s4". */
+  id: string;
+  /** "4" */
+  number: string;
+  /** "First-aid measures" */
+  title: string;
+  /** The section's text, one paragraph or line each. */
+  lines: string[];
 }
 
 // ---------------------------------------------------------------------------
@@ -76,7 +117,10 @@ export interface MatchPairsConfig {
   }>;
   /** Shuffle cards before display (default: true). */
   shuffle?: boolean;
-  /** Time limit in seconds; 0 or omitted = no limit. */
+  /**
+   * Time limit in seconds; 0 or omitted = no limit. When the clock runs out the round
+   * ends unfinished and the learner plays again; only a finished round is graded.
+   */
   timeLimitSeconds?: number;
 }
 
@@ -90,6 +134,11 @@ export interface SortBucketsConfig {
   buckets: BucketDef[];
   /** Allow a card to belong to more than one bucket (default: false). */
   allowMultiBucket?: boolean;
+  /**
+   * `'label'`: draw the buckets as the parts of a shipping label (Label Bench), each
+   * bucket placed by its `zone`. Default: a row of boxes.
+   */
+  layout?: 'buckets' | 'label';
 }
 
 /**
@@ -101,6 +150,17 @@ export interface ScenarioCardsConfig {
   scenarios: ScenarioCard[];
   /** Show correct-answer feedback immediately after each selection (default: true). */
   showImmediateFeedback?: boolean;
+  /**
+   * How the scenarios play:
+   * - `'cards'` (default): all on one page.
+   * - `'story'`: one beat at a time with its picture (Marco's Shift). A choice shows its
+   *   outcome; a wrong one rewinds to the same beat. The first choice per beat is graded.
+   * - `'document'`: a whole document (an SDS) beside each question; the learner taps
+   *   the section that answers it (SDS Explorer). Choices are the document's sections.
+   */
+  mode?: 'cards' | 'story' | 'document';
+  /** `mode: 'document'`: the document to search. */
+  document?: { title: string; subtitle?: string; sections: DocumentSection[] };
 }
 
 /** One place on the picture the learner inspects. */
@@ -247,6 +307,15 @@ function validateSortBuckets(cfg: SortBucketsConfig): string[] {
     if (new Set(cardIdArr).size !== cardIdArr.length)
       errors.push('sort_buckets: card ids must be unique');
   }
+  if (cfg.layout === 'label') {
+    const zones = (cfg.buckets ?? []).map((b) => b.zone);
+    if (zones.some((z) => !z || !(LABEL_ZONES as readonly string[]).includes(z)))
+      errors.push(
+        `sort_buckets: in label layout every bucket needs a zone (${LABEL_ZONES.join(', ')})`,
+      );
+    else if (new Set(zones).size !== zones.length)
+      errors.push('sort_buckets: in label layout each zone is used once');
+  }
   return errors;
 }
 
@@ -275,6 +344,30 @@ function validateScenarioCards(cfg: ScenarioCardsConfig): string[] {
       }
     });
   }
+  if (cfg.mode === 'document') errors.push(...validateDocument(cfg));
+  return errors;
+}
+
+/** A document activity: every choice must name a section the learner can tap. */
+function validateDocument(cfg: ScenarioCardsConfig): string[] {
+  const doc = cfg.document;
+  if (!doc || !isNonEmptyString(doc.title) || !Array.isArray(doc.sections) || !doc.sections.length)
+    return ['scenario_cards: document mode needs a document with a title and sections'];
+  const errors: string[] = [];
+  const ids = new Set<string>();
+  doc.sections.forEach((sec, i) => {
+    if (!isNonEmptyString(sec.id) || !isNonEmptyString(sec.title) || !Array.isArray(sec.lines))
+      errors.push(`scenario_cards.document.sections[${i}]: id, title and lines are required`);
+    ids.add(sec.id);
+  });
+  if (ids.size !== doc.sections.length)
+    errors.push('scenario_cards.document: section ids must be unique');
+  (cfg.scenarios ?? []).forEach((s, i) =>
+    s.choices?.forEach((c) => {
+      if (!ids.has(c.id))
+        errors.push(`scenario_cards.scenarios[${i}]: choice "${c.id}" is not a document section`);
+    }),
+  );
   return errors;
 }
 

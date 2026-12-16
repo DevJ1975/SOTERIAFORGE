@@ -18,6 +18,7 @@ const sampleQuiz = {
   ],
   passThreshold: 70,
   maxAttempts: 3,
+  drawCount: 15,
   createdAt: '2026-10-01T00:00:00Z',
   updatedAt: '2026-10-01T00:00:00Z',
 };
@@ -66,6 +67,7 @@ describe('QuizEditorComponent', () => {
       questions: sampleQuiz.questions,
       passThreshold: 70,
       maxAttempts: 3,
+      drawCount: 15,
     });
   });
 
@@ -73,10 +75,12 @@ describe('QuizEditorComponent', () => {
     const fixture = await render();
     fixture.componentInstance['editPassThreshold'] = 85;
     fixture.componentInstance['editMaxAttempts'] = null;
+    fixture.componentInstance['editDrawCount'] = null;
     await fixture.componentInstance['saveSettings']();
     expect(api.updateQuiz).toHaveBeenCalledWith('quiz-1', {
       passThreshold: 85,
       maxAttempts: null,
+      drawCount: null,
     });
   });
 
