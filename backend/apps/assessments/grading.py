@@ -338,7 +338,9 @@ def public_question(question: dict) -> dict:
         # Only pictures for items that are on screen, so a stale key can't leak an
         # old pairing.
         shown = set(left) | set(right)
-        images = {k: dict(v) for k, v in (question.get("matchingImages") or {}).items() if k in shown}
+        images = {
+            k: dict(v) for k, v in (question.get("matchingImages") or {}).items() if k in shown
+        }
         if images:
             public["matching"]["images"] = images
     return public

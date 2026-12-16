@@ -4,6 +4,12 @@ What changed in this lesson, newest first, written for trainers. The version is 
 `"version"` in course.json. It stays 0.x until the lesson's review is signed off.
 How to add an entry and pick major, minor or patch: docs/course-versioning.md.
 
+## [0.4.0] - 2026-12-16
+
+### Changed
+
+- "Qualified or not" and "De-energize first": the rule boxes now name the industry standard for electrical safe work, NFPA 70E (2027 edition), including Article 120 (electrically safe work condition). Narration unchanged.
+
 ## [0.3.1] - 2026-12-11
 
 <!-- PRs 103, 113, 114 -->

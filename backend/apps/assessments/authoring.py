@@ -19,9 +19,7 @@ def answerable_errors(questions: list[dict]) -> list[str]:
         kind = q["type"]
         if len(ids) != len(set(ids)):
             errors.append(f"{where}: option ids must be unique.")
-        if any(
-            not (o.get("text") or "").strip() and not o.get("image") for o in options
-        ):
+        if any(not (o.get("text") or "").strip() and not o.get("image") for o in options):
             # A blank option is fine only as a picture answer; otherwise learners
             # see an empty button.
             errors.append(f"{where}: every option needs text or a picture.")

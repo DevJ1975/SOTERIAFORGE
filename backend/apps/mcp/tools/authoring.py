@@ -92,9 +92,9 @@ class Question(BaseModel):
         ),
     ] = []
     feedback: Feedback | None = None
-    image: Annotated[
-        Image | None, Field(description="A photo of what the question is about.")
-    ] = None
+    image: Annotated[Image | None, Field(description="A photo of what the question is about.")] = (
+        None
+    )
     audio: Annotated[
         MediaRef | None,
         Field(

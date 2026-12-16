@@ -1,7 +1,7 @@
 {
   "format": 1,
   "pack": "forge-manufacturing",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "category": "general-industry",
   "assetPrefix": "forge-mfg-l07-",
   "title": "Forge Manufacturing · Lesson 7: Lockout/Tagout (prototype)",
@@ -432,7 +432,7 @@
             "type": "callout",
             "id": "b7-c",
             "tone": "rule",
-            "text": "29 CFR 1910.147(d)(6)."
+            "text": "29 CFR 1910.147(d)(6). For electrical parts, the industry standard is NFPA 70E (2027 edition), Article 120: a qualified person tests for absence of voltage."
           }
         ],
         "narration": {
@@ -440,6 +440,34 @@
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
         },
         "notes": "Ask: why return the controls to off after the try? Answer: so the machine doesn't start when the lock comes off."
+      },
+      {
+        "id": "b8",
+        "title": "What's coming: OSHA's lockout update",
+        "layout": "title",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "bullets",
+            "id": "b8-b",
+            "items": [
+              "OSHA plans to update its lockout rule.",
+              "It may look at whether some computer-based safety controls could ever count, under strict conditions.",
+              "Nothing has changed yet. Buttons, switches and interlocks are still not lockout.",
+              "Follow your machine's written procedure. If the rule changes, this lesson and your procedures will be updated."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "b8-c",
+            "tone": "rule",
+            "text": "Status in December 2026: a lockout update (RIN 1218-AD00) is on OSHA's regulatory agenda, but no proposal has been published. 29 CFR 1910.147 applies as written."
+          }
+        ],
+        "narration": {
+          "script": "You may hear that OSHA is changing the lockout rule. Here's where that stands. OSHA has said it plans to update the rule, and part of that may be whether some modern computer-based safety controls could ever count, under strict conditions. Nothing has changed yet. A stop button, a selector switch, or a guard interlock is still not lockout. If the rule does change, we'll update this lesson, and your company will update its procedures. Until then, lock it out the way you're learning here.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
       }
     ],
     "c": [
@@ -800,7 +828,7 @@
           "type": "slides",
           "title": "Six steps to zero energy",
           "deck": "b",
-          "minutes": 5,
+          "minutes": 6,
           "tags": ["GI.LOTO.2", "29 CFR 1910.147(d)"],
           "xp": 20
         },

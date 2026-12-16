@@ -2,6 +2,8 @@ import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
+  OnDestroy,
   OnInit,
   computed,
   inject,
@@ -18,10 +20,26 @@ import {
   type SortBucketsConfig,
   validateCardGameConfig,
 } from './card-game.model';
+import { startDragLift } from './fx/drag-lift';
+import { FxBurstService } from './fx/fx-burst.service';
+import { prefersReducedMotion } from './fx/motion';
+import { ScoreRingComponent } from './fx/score-ring.component';
+
+/** The tray's drop-zone id (bucket ids are the config's, the tray has none). */
+const TRAY = '__tray';
+/** Gap between cards turning green or red when the answers are revealed (the CSS
+ * animation delays use the same 110ms). */
+const REVEAL_MS = 110;
 
 /**
  * Drag-and-drop renderer for `sort_buckets`: cards start in a tray and are dragged
  * into labelled buckets.
+ *
+ * It is built to feel like handling real cards: a card lifts and tilts in your hand
+ * (mouse or finger, see `startDragLift`), boxes glow as it passes over, it lands with
+ * a soft snap and a puff of sparks, and the check reveals each card in turn before
+ * the score ring counts up. Landing effects are the same for every box, so nothing
+ * hints at right or wrong before the learner checks.
  *
  * Dragging is never the only way: selecting a card (click, Enter or Space) and then
  * a bucket moves it too, which is how keyboard, switch and screen-reader users play.
@@ -33,14 +51,14 @@ import {
  */
 @Component({
   selector: 'assurance-sort-board',
-  imports: [NgTemplateOutlet],
+  imports: [NgTemplateOutlet, ScoreRingComponent],
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (configError()) {
       <p class="sb__error" role="alert">{{ configError() }}</p>
     } @else {
-      <section class="sb" [attr.aria-label]="config().title">
+      <section class="sb" [class.sb--dragging]="dragging()" [attr.aria-label]="config().title">
         <h2 class="sb__title">{{ config().title }}</h2>
         <p class="sb__help">
           Drag each card into a box. Or select a card, then select the box it belongs in.
@@ -59,6 +77,7 @@ import {
 
         <div
           class="sb__tray"
+          data-drop-zone="__tray"
           [class.sb__zone--over]="over() === ''"
           (dragover)="allow($event, '')"
           (dragleave)="over.set(null)"
@@ -79,9 +98,10 @@ import {
                   type="button"
                   class="sb__card"
                   [class.sb__card--picked]="picked() === card.id"
+                  [class.sb__card--land]="landed() === card.id"
                   [attr.aria-pressed]="picked() === card.id"
-                  [attr.draggable]="!done()"
                   [disabled]="done()"
+                  (pointerdown)="lift($event, card)"
                   (dragstart)="drag($event, card)"
                   (click)="pick(card)"
                 >
@@ -122,6 +142,7 @@ import {
         <ng-template #bucketBox let-bucket>
           <div
             class="sb__bucket"
+            [attr.data-drop-zone]="bucket.id"
             [attr.data-zone]="isLabel() ? bucket.zone : null"
             [class.sb__zone--over]="over() === bucket.id"
             (dragover)="allow($event, bucket.id)"
@@ -149,11 +170,13 @@ import {
                     type="button"
                     class="sb__card"
                     [class.sb__card--picked]="picked() === card.id"
+                    [class.sb__card--land]="landed() === card.id"
                     [class.sb__card--right]="done() && isRight(card.id)"
                     [class.sb__card--wrong]="done() && !isRight(card.id)"
+                    [style.--i]="revealOrder(card.id)"
                     [attr.aria-pressed]="picked() === card.id"
-                    [attr.draggable]="!done()"
                     [disabled]="done()"
+                    (pointerdown)="lift($event, card)"
                     (dragstart)="drag($event, card)"
                     (click)="pick(card)"
                   >
@@ -169,7 +192,10 @@ import {
                       card.label
                     }}</span>
                     @if (done()) {
-                      <span class="sb__mark">{{ isRight(card.id) ? '✓' : '✗' }}</span>
+                      <span class="sb__mark" aria-hidden="true">{{
+                        isRight(card.id) ? '✓' : '✗'
+                      }}</span>
+                      <span class="sb__sr">{{ isRight(card.id) ? '(right)' : '(wrong)' }}</span>
                     }
                   </button>
                 </li>
@@ -185,19 +211,304 @@ import {
           <button
             type="button"
             class="sb__action"
+            [class.sb__action--ready]="allPlaced() && !grading()"
             [disabled]="!allPlaced() || grading()"
             (click)="check()"
           >
             {{ grading() ? 'Checking…' : 'Check answers' }}
           </button>
         } @else {
-          <p class="sb__done">{{ doneMessage() }}</p>
+          <div class="sb__result">
+            <forge-score-ring
+              [score]="resultScore()"
+              [passed]="resultPassed()"
+              [delay]="ringDelay()"
+            />
+            <p class="sb__done">{{ doneMessage() }}</p>
+          </div>
         }
       </section>
     }
   `,
   styles: [
     `
+      /* ---- Premium look: a warm workbench, cards with weight, glowing boxes ---- */
+      .sb {
+        position: relative;
+        padding: 1.25rem;
+        border-radius: 18px;
+        background: radial-gradient(120% 80% at 0% 0%, rgb(245 184 46 / 0.08), transparent 60%),
+          linear-gradient(180deg, #fbfaf7 0%, #f3efe7 100%);
+        box-shadow:
+          inset 0 1px 0 rgb(255 255 255 / 0.9),
+          0 1px 2px rgb(27 30 35 / 0.06),
+          0 12px 32px rgb(27 30 35 / 0.06);
+      }
+      .sb__sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+      .sb__card {
+        position: relative;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
+        transition:
+          transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+          box-shadow 180ms ease,
+          opacity 160ms ease;
+      }
+      .sb__card:not(:disabled):hover {
+        transform: translateY(-2px);
+        box-shadow:
+          0 1px 0 rgb(255 255 255 / 0.9) inset,
+          0 6px 14px rgb(27 30 35 / 0.12),
+          0 2px 4px rgb(27 30 35 / 0.08);
+      }
+      .sb__card:not(:disabled):active {
+        transform: translateY(0) scale(0.98);
+      }
+      .sb__card:focus-visible {
+        outline: 3px solid rgb(220 72 27 / 0.55);
+        outline-offset: 2px;
+      }
+      /* The placeholder left behind while its copy is in the air. */
+      .sb__card.fx-lifted {
+        opacity: 0.32;
+        transform: scale(0.96);
+        box-shadow: none;
+        border-style: dashed;
+      }
+      /* Just landed: a little drop-and-settle, like a card set down on the bench. */
+      .sb__card--land {
+        animation: sb-land 420ms cubic-bezier(0.2, 1.3, 0.4, 1);
+      }
+      @keyframes sb-land {
+        0% {
+          transform: translateY(-10px) scale(1.1);
+          box-shadow: 0 16px 30px rgb(27 30 35 / 0.22);
+        }
+        55% {
+          transform: translateY(1px) scale(0.97);
+        }
+        100% {
+          transform: none;
+        }
+      }
+      .sb__card--picked {
+        animation: sb-pulse 1.4s ease-in-out infinite;
+      }
+      @keyframes sb-pulse {
+        0%,
+        100% {
+          box-shadow: 0 0 0 0 rgb(245 184 46 / 0.55);
+        }
+        50% {
+          box-shadow: 0 0 0 6px rgb(245 184 46 / 0);
+        }
+      }
+      .sb__tray,
+      .sb__bucket {
+        transition:
+          transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1),
+          border-color 160ms ease,
+          background-color 160ms ease,
+          box-shadow 160ms ease;
+      }
+      .sb__bucket {
+        background: rgb(255 255 255 / 0.6);
+      }
+      /* While a card is in the air every box breathes, so the learner sees where it can go. */
+      .sb--dragging .sb__bucket,
+      .sb--dragging .sb__tray {
+        border-color: rgb(245 184 46 / 0.7);
+        animation: sb-breathe 1.6s ease-in-out infinite;
+      }
+      @keyframes sb-breathe {
+        0%,
+        100% {
+          box-shadow: 0 0 0 0 rgb(245 184 46 / 0);
+        }
+        50% {
+          box-shadow: 0 0 0 4px rgb(245 184 46 / 0.18);
+        }
+      }
+      .sb .sb__zone--over {
+        transform: scale(1.015);
+        border-style: solid;
+        border-color: var(--sf-amber, #f5b82e);
+        background: #fff8e6;
+        box-shadow:
+          0 0 0 4px rgb(245 184 46 / 0.25),
+          0 12px 26px rgb(245 184 46 / 0.22);
+        animation: none;
+      }
+      /* The reveal: one card at a time (--i is its turn), green with a pop or red with
+         a shake. Cards wait looking neutral until their turn comes. */
+      .sb .sb__card--right {
+        animation: sb-right 460ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+        animation-delay: calc(var(--i, 0) * 110ms);
+      }
+      .sb .sb__card--wrong {
+        animation: sb-wrong 460ms ease both;
+        animation-delay: calc(var(--i, 0) * 110ms);
+      }
+      @keyframes sb-right {
+        0% {
+          transform: scale(1);
+          background: #fff;
+          border-color: var(--sf-line, #d9d3c7);
+        }
+        45% {
+          transform: scale(1.08);
+          box-shadow: 0 0 0 6px rgb(30 158 106 / 0.18);
+        }
+        100% {
+          transform: scale(1);
+          background: var(--sf-success-soft, #e6f6ef);
+          border-color: var(--sf-success, #1e9e6a);
+          box-shadow: 0 0 0 2px rgb(30 158 106 / 0.18);
+        }
+      }
+      @keyframes sb-wrong {
+        0% {
+          transform: none;
+          background: #fff;
+          border-color: var(--sf-line, #d9d3c7);
+        }
+        20% {
+          transform: translateX(-5px);
+        }
+        40% {
+          transform: translateX(5px);
+        }
+        60% {
+          transform: translateX(-3px);
+        }
+        80% {
+          transform: translateX(2px);
+        }
+        100% {
+          transform: none;
+          background: #fef2f2;
+          border-color: #dc2626;
+        }
+      }
+      .sb__card--right .sb__mark,
+      .sb__card--wrong .sb__mark {
+        display: inline-grid;
+        place-items: center;
+        width: 1.35rem;
+        height: 1.35rem;
+        border-radius: 50%;
+        color: #fff;
+        font-size: 0.8rem;
+        vertical-align: middle;
+        animation: sb-mark 320ms cubic-bezier(0.2, 1.6, 0.4, 1) both;
+        animation-delay: calc(var(--i, 0) * 110ms + 120ms);
+      }
+      .sb__card--right .sb__mark {
+        background: var(--sf-success, #1e9e6a);
+      }
+      .sb__card--wrong .sb__mark {
+        background: #dc2626;
+      }
+      @keyframes sb-mark {
+        from {
+          transform: scale(0);
+        }
+        to {
+          transform: scale(1);
+        }
+      }
+      .sb__ticks i {
+        transition:
+          background-color 220ms ease,
+          transform 220ms cubic-bezier(0.2, 1.4, 0.4, 1);
+      }
+      .sb__ticks i.is-on {
+        transform: scaleY(1.35);
+        background: linear-gradient(90deg, var(--sf-ember, #dc481b), var(--sf-amber, #f5b82e));
+      }
+      .sb__action {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(180deg, #e8562a, var(--sf-ember, #dc481b));
+        box-shadow:
+          0 1px 0 rgb(255 255 255 / 0.25) inset,
+          0 6px 16px rgb(220 72 27 / 0.3);
+        transition:
+          transform 140ms ease,
+          box-shadow 140ms ease;
+      }
+      .sb__action:not(:disabled):hover {
+        transform: translateY(-1px);
+        box-shadow:
+          0 1px 0 rgb(255 255 255 / 0.25) inset,
+          0 10px 22px rgb(220 72 27 / 0.36);
+      }
+      /* Every card placed: one shine sweeps across the button to say "your move". */
+      .sb__action--ready::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          100deg,
+          transparent 30%,
+          rgb(255 255 255 / 0.45) 50%,
+          transparent 70%
+        );
+        transform: translateX(-120%);
+        animation: sb-shine 900ms 150ms ease forwards;
+      }
+      @keyframes sb-shine {
+        to {
+          transform: translateX(120%);
+        }
+      }
+      .sb__result {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1rem 1.5rem;
+        margin-top: 1.25rem;
+        padding: 1rem 1.25rem;
+        border-radius: 16px;
+        background: var(--sf-surface, #fff);
+        box-shadow: 0 8px 24px rgb(27 30 35 / 0.08);
+        animation: sb-rise 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      }
+      .sb__result .sb__done {
+        flex: 1 1 14rem;
+        margin: 0;
+      }
+      @keyframes sb-rise {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .sb *,
+        .sb {
+          animation: none !important;
+          transition: none !important;
+        }
+        .sb .sb__card--right {
+          background: var(--sf-success-soft, #e6f6ef);
+          border-color: var(--sf-success, #1e9e6a);
+        }
+        .sb .sb__card--wrong {
+          background: #fef2f2;
+          border-color: #dc2626;
+        }
+      }
+
       /* A picture card: the photo on top, its label underneath (the label is the
          accessible name, so the picture itself is decorative). */
       .sb__img {
@@ -351,14 +662,17 @@ import {
       }
       .sb__card {
         min-height: 2.75rem;
-        padding: 0 0.875rem;
-        border: 1px solid var(--sf-line, #d9d3c7);
-        border-radius: var(--sf-radius-sm, 8px);
-        background: #fff;
+        padding: 0.5rem 0.875rem;
+        border: 1px solid rgb(27 30 35 / 0.12);
+        border-radius: 10px;
+        background: linear-gradient(180deg, #ffffff 0%, #faf7f1 100%);
         color: var(--sf-ink, #1b1e23);
-        font-weight: 600;
-        box-shadow: 0 2px 0 rgb(27 30 35 / 0.1);
         font: inherit;
+        font-weight: 600;
+        box-shadow:
+          0 1px 0 rgb(255 255 255 / 0.9) inset,
+          0 2px 4px rgb(27 30 35 / 0.08),
+          0 6px 14px rgb(27 30 35 / 0.05);
         cursor: grab;
       }
       .sb__card--picked {
@@ -410,15 +724,6 @@ import {
         margin: 0 auto 0.375rem;
         pointer-events: none;
       }
-      /* A picture-only card keeps its word for screen readers and read-aloud. */
-      .sb__sr {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip-path: inset(50%);
-        white-space: nowrap;
-      }
       .sb__done {
         margin-top: 1rem;
         font-weight: 600;
@@ -429,7 +734,7 @@ import {
     `,
   ],
 })
-export class SortBoardComponent implements OnInit {
+export class SortBoardComponent implements OnInit, OnDestroy {
   readonly config = input.required<SortBucketsConfig>();
   /** Grades the placements; the default grades in the browser (previews). */
   readonly grader = input<ActivityGrader | null>(null);
@@ -438,6 +743,9 @@ export class SortBoardComponent implements OnInit {
   readonly completed = output<GameResult>();
 
   private readonly sfx = inject(SfxService);
+  private readonly fx = inject(FxBurstService);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private timers: ReturnType<typeof setTimeout>[] = [];
 
   protected readonly configError = signal<string | null>(null);
   protected readonly announce = signal('');
@@ -452,6 +760,16 @@ export class SortBoardComponent implements OnInit {
   protected readonly gradeError = signal<string | null>(null);
   /** The grade of the finished run: which cards were right. */
   private readonly grade = signal<ActivityGrade | null>(null);
+  /** The card in the air, while one is being dragged. */
+  protected readonly dragging = signal<string | null>(null);
+  /** The card that just landed, for its settle animation. */
+  protected readonly landed = signal<string | null>(null);
+  protected readonly resultScore = computed(() => this.grade()?.score ?? 0);
+  protected readonly resultPassed = computed(() => !!this.grade()?.passed);
+  /** The score ring waits for the card-by-card reveal to finish. */
+  protected readonly ringDelay = computed(() =>
+    prefersReducedMotion() ? 0 : this.config().cards.length * REVEAL_MS + 250,
+  );
 
   protected readonly placedCount = computed(() => {
     const p = this.placement();
@@ -470,8 +788,26 @@ export class SortBoardComponent implements OnInit {
       this.configError.set(errors[0]);
       return;
     }
-    this.sfx.preload(['select', 'correct', 'incorrect', 'lesson-complete']);
+    this.sfx.preload([
+      'select',
+      'pickup',
+      'hover',
+      'snap',
+      'drop',
+      'whoosh',
+      'unlock',
+      'correct',
+      'incorrect',
+      'tally',
+      'pass',
+      'perfect',
+      'fail',
+    ]);
     this.placement.set(new Map(cfg.cards.map((c) => [c.id, ''])));
+  }
+
+  ngOnDestroy(): void {
+    this.timers.forEach(clearTimeout);
   }
 
   protected cardsIn(bucketId: string): CardAsset[] {
@@ -541,6 +877,37 @@ export class SortBoardComponent implements OnInit {
     if (cardId) this.move(cardId, bucketId);
   }
 
+  /**
+   * A press on a card: becomes a drag if the pointer moves, else stays a click (the
+   * select-then-place way of playing). See `startDragLift`.
+   */
+  protected lift(event: PointerEvent, card: CardAsset): void {
+    if (this.done() || this.grading()) return;
+    const el = event.currentTarget as HTMLElement;
+    startDragLift(event, el, {
+      onLift: () => {
+        this.dragging.set(card.id);
+        this.picked.set(null);
+        this.sfx.play('pickup', { vary: 0.05, pan: this.sfx.panFor(event.clientX) });
+      },
+      onOver: (zone) => {
+        this.over.set(zone === null ? null : zone === TRAY ? '' : zone);
+        if (zone !== null) this.sfx.play('hover', { volume: 0.35, vary: 0.08 });
+      },
+      onDrop: (zone, at) => {
+        this.dragging.set(null);
+        if (zone === null) return false;
+        this.move(card.id, zone === TRAY ? '' : zone, at);
+        return true;
+      },
+      onCancel: () => {
+        this.dragging.set(null);
+        this.over.set(null);
+        this.sfx.play('whoosh', { volume: 0.45 });
+      },
+    });
+  }
+
   protected drag(event: DragEvent, card: CardAsset): void {
     event.dataTransfer?.setData('text/plain', card.id);
     if (event.dataTransfer) event.dataTransfer.effectAllowed = 'move';
@@ -559,18 +926,92 @@ export class SortBoardComponent implements OnInit {
     if (cardId) this.move(cardId, bucketId);
   }
 
-  private move(cardId: string, bucketId: string): void {
+  private move(cardId: string, bucketId: string, at?: { x: number; y: number }): void {
     const cfg = this.config();
     const card = cfg.cards.find((c) => c.id === cardId);
     if (!card || this.done() || this.grading()) return;
+    const wasAllPlaced = this.allPlaced();
     this.placement.set(new Map(this.placement()).set(card.id, bucketId));
     this.picked.set(null);
+    this.land(card.id, bucketId, at);
+    if (!wasAllPlaced && this.allPlaced()) {
+      // Last card down: the Check button wakes up with a soft latch.
+      this.later(() => this.sfx.play('unlock', { volume: 0.5 }), 180);
+    }
     const bucket = cfg.buckets.find((b) => b.id === bucketId);
     const left = cfg.cards.length - cfg.cards.filter((c) => !!this.placement().get(c.id)).length;
     this.announce.set(
       `${card.label} ${bucket ? 'placed in ' + bucket.label : 'returned to the tray'}. ` +
         (left > 0 ? `${left} left.` : 'All placed. Check your answers.'),
     );
+  }
+
+  /**
+   * The landing: the card settles in its new box with a snap and a puff of sparks.
+   * Exactly the same for every box, so it never gives away the answer.
+   */
+  private land(cardId: string, bucketId: string, at?: { x: number; y: number }): void {
+    const point = at ?? this.zoneCentre(bucketId);
+    const pan = point ? this.sfx.panFor(point.x) : 0;
+    if (bucketId === '') {
+      this.sfx.play('whoosh', { volume: 0.5, pan });
+    } else {
+      this.sfx.play('drop', { volume: 0.7, vary: 0.04, pan });
+      this.sfx.play('snap', { volume: 0.55, vary: 0.05, pan });
+      if (point) this.fx.burst(point.x, point.y, 'spark');
+    }
+    this.landed.set(cardId);
+    this.later(() => {
+      if (this.landed() === cardId) this.landed.set(null);
+    }, 450);
+  }
+
+  private zoneCentre(bucketId: string): { x: number; y: number } | null {
+    const id = bucketId === '' ? TRAY : bucketId;
+    const zone = Array.from(
+      this.host.nativeElement.querySelectorAll<HTMLElement>('[data-drop-zone]'),
+    ).find((z) => z.getAttribute('data-drop-zone') === id);
+    if (!zone) return null;
+    const r = zone.getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  }
+
+  /** The cards in the order they sit on screen: the reveal walks them in this order. */
+  private readonly onScreen = computed(() => {
+    const p = this.placement();
+    const boxes = [...this.mainBuckets(), ...this.trayBuckets()];
+    return boxes.flatMap((b) => this.config().cards.filter((c) => p.get(c.id) === b.id));
+  });
+
+  /** A card's turn in the reveal (drives its CSS animation delay). */
+  protected revealOrder(cardId: string): number {
+    if (prefersReducedMotion()) return 0;
+    return Math.max(
+      0,
+      this.onScreen().findIndex((c) => c.id === cardId),
+    );
+  }
+
+  /**
+   * The reveal's sound track, in step with the CSS: a chime that climbs with each
+   * right card in a row, a soft low note for each wrong one.
+   */
+  private revealSounds(grade: ActivityGrade): void {
+    if (prefersReducedMotion()) return;
+    let run = 0;
+    this.onScreen().forEach((card, i) => {
+      const right = !!grade.items.find((it) => it.id === card.id)?.correct;
+      run = right ? run + 1 : 0;
+      const inARow = run;
+      this.later(() => {
+        if (right) this.sfx.playStreak(inARow, { volume: 0.5 });
+        else this.sfx.play('incorrect', { volume: 0.4 });
+      }, i * REVEAL_MS);
+    });
+  }
+
+  private later(fn: () => void, ms: number): void {
+    this.timers.push(setTimeout(fn, ms));
   }
 
   protected async check(): Promise<void> {
@@ -602,7 +1043,9 @@ export class SortBoardComponent implements OnInit {
     this.done.set(true);
     this.doneMessage.set(message);
     this.announce.set(message);
-    this.sfx.play(correct === total ? 'lesson-complete' : 'incorrect');
+    // The score ring plays the result sound and confetti when it lands.
+    this.sfx.play('submit', { volume: 0.6 });
+    this.revealSounds(grade);
     this.completed.emit({
       kind: 'sort_buckets',
       totalItems: total,

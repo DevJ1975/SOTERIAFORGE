@@ -1,5 +1,14 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { SfxService } from '@assurance/sfx';
+import type { DragLiftHandlers } from '@assurance/games';
 import { PictureMatchComponent } from './picture-match.component';
+
+// The drag itself (lift, ghost, pointer tracking) is libs/games' startDragLift, tested
+// there. Here we catch the handlers it is given and play the drop.
+let handlers: DragLiftHandlers | null = null;
+jest.mock('@assurance/games', () => ({
+  startDragLift: (_e: unknown, _el: unknown, h: DragLiftHandlers) => (handlers = h),
+}));
 
 describe('PictureMatchComponent', () => {
   let fixture: ComponentFixture<PictureMatchComponent>;
@@ -8,6 +17,10 @@ describe('PictureMatchComponent', () => {
 
   beforeEach(() => {
     changes = [];
+    handlers = null;
+    TestBed.configureTestingModule({
+      providers: [{ provide: SfxService, useValue: { play: jest.fn(), preload: jest.fn() } }],
+    });
     fixture = TestBed.createComponent(PictureMatchComponent);
     fixture.componentRef.setInput('questionId', 'signs');
     fixture.componentRef.setInput('left', ['Flame', 'Skull']);
@@ -37,20 +50,24 @@ describe('PictureMatchComponent', () => {
     expect(changes).toEqual([{ left: 'Skull', right: 'Toxic' }]);
   });
 
-  it('a word dropped on a photo matches them', () => {
-    const photo = el().querySelectorAll<HTMLElement>('.pm__photo')[0];
-    const data = { getData: () => 'Flammable' };
-    const drop = new Event('drop') as Event & { dataTransfer: unknown };
-    drop.dataTransfer = data;
-    photo.dispatchEvent(drop);
+  function press(tile: number): void {
+    const el2 = el().querySelectorAll<HTMLButtonElement>('.pm__tile')[tile];
+    el2.dispatchEvent(new Event('pointerdown'));
+  }
+
+  it('a word dragged onto a photo matches them', () => {
+    press(1); // Flammable
+    expect(el().querySelectorAll('[data-drop-zone]')[0].getAttribute('data-drop-zone')).toBe(
+      'signs::Flame',
+    );
+    expect(handlers?.onDrop('signs::Flame', { x: 0, y: 0 })).toBe(true);
     expect(changes).toEqual([{ left: 'Flame', right: 'Flammable' }]);
   });
 
-  it('ignores a drop of something that is not one of the words', () => {
-    const photo = el().querySelectorAll<HTMLElement>('.pm__photo')[0];
-    const drop = new Event('drop') as Event & { dataTransfer: unknown };
-    drop.dataTransfer = { getData: () => 'https://evil.example' };
-    photo.dispatchEvent(drop);
+  it('a drop anywhere else (or on another question) flies back', () => {
+    press(0);
+    expect(handlers?.onDrop(null, { x: 0, y: 0 })).toBe(false);
+    expect(handlers?.onDrop('other::Flame', { x: 0, y: 0 })).toBe(false);
     expect(changes).toEqual([]);
   });
 

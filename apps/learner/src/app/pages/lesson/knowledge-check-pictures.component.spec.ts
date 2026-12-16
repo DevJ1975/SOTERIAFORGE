@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { LearningApi, type ApiLessonQuiz, type ApiQuestion } from '@assurance/lms-core';
+import { SfxService } from '@assurance/sfx';
 import { KnowledgeCheckComponent } from './knowledge-check.component';
 
 /** Picture questions, picture answers, photo matching and the Listen button: for the
@@ -53,7 +54,14 @@ describe('KnowledgeCheckComponent pictures and read-aloud', () => {
     };
     TestBed.configureTestingModule({
       imports: [KnowledgeCheckComponent],
-      providers: [provideRouter([]), { provide: LearningApi, useValue: api }],
+      providers: [
+        provideRouter([]),
+        { provide: LearningApi, useValue: api },
+        {
+          provide: SfxService,
+          useValue: { play: jest.fn(), playStreak: jest.fn(), preload: jest.fn(), panFor: () => 0 },
+        },
+      ],
     });
   });
 
@@ -127,6 +135,14 @@ describe('KnowledgeCheckComponent pictures and read-aloud', () => {
         images: { Spring: { src: 'https://cdn/spring.jpg', alt: 'A coiled spring' } },
       },
     };
+    api.check.mockResolvedValue({
+      questionId: 'mat',
+      correct: true,
+      firstTry: true,
+      solved: true,
+      feedback: null,
+      completion: null,
+    });
     create(quiz([photoMatch]));
     await flush();
     expect(el().querySelector('assurance-picture-match')).not.toBeNull();

@@ -1,4 +1,14 @@
-import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  input,
+  output,
+  signal,
+} from '@angular/core';
+import { startDragLift } from '@assurance/games';
+import { SfxService } from '@assurance/sfx';
 
 /** A matching item's picture, already resolved to a URL the browser can load. */
 export interface ShownPicture {
@@ -12,9 +22,10 @@ export interface ShownPicture {
  * the slots. Built for learners who read little: they match a word they hear (the
  * Listen button reads every tile) to a picture they recognise.
  *
- * Dragging is never the only way. Tap a tile, then tap a photo, which is how phones
- * (no drag on many), keyboards, switches and screen readers play; the sort board in
- * libs/games works the same way. The answer is the usual "left:right" pairs, graded
+ * Dragging uses the games' finger-friendly drag (`startDragLift` in libs/games: lift,
+ * tilt, works on iPhone and iPad where native HTML drag never fires) and the same
+ * pickup and snap sounds as the sort board. Dragging is never the only way: tap a
+ * tile, then tap a photo, which is how keyboards, switches and screen readers play. The answer is the usual "left:right" pairs, graded
  * by the server like any matching question.
  */
 @Component({
@@ -33,9 +44,8 @@ export interface ShownPicture {
             class="pm__tile"
             [class.pm__tile--picked]="picked() === item"
             [attr.aria-pressed]="picked() === item"
-            [attr.draggable]="!disabled()"
             [disabled]="disabled()"
-            (dragstart)="dragStart($event, item)"
+            (pointerdown)="lift($event, item)"
             (click)="pick(item)"
           >
             @if (pictureFor(item); as pic) {
@@ -54,9 +64,7 @@ export interface ShownPicture {
           [class.pm__photo--over]="over() === item"
           [class.is-correct]="mark() === true"
           [class.is-wrong]="mark() === false"
-          (dragover)="dragOver($event, item)"
-          (dragleave)="over.set(null)"
-          (drop)="dropOn($event, item)"
+          [attr.data-drop-zone]="zoneId(item)"
         >
           <button
             type="button"
@@ -114,6 +122,7 @@ export interface ShownPicture {
         font: inherit;
         font-weight: 600;
         cursor: grab;
+        touch-action: none;
       }
       .pm__tile--picked {
         border-color: var(--sf-ember, #dc481b);
@@ -225,6 +234,7 @@ export class PictureMatchComponent {
   /** A match made (`right` set) or removed (`right` empty). */
   readonly changed = output<{ left: string; right: string }>();
 
+  private readonly sfx = inject(SfxService);
   readonly picked = signal<string | null>(null);
   readonly over = signal<string | null>(null);
   readonly announce = signal('');
@@ -264,24 +274,28 @@ export class PictureMatchComponent {
     this.announce.set(`Picture ${this.positions().get(target)} is empty again.`);
   }
 
-  dragStart(event: DragEvent, item: string): void {
-    event.dataTransfer?.setData('text/plain', item);
-    if (event.dataTransfer) event.dataTransfer.effectAllowed = 'move';
-    this.picked.set(item);
+  /** Drop-zone ids are scoped to the question, so two picture boards never mix. */
+  zoneId(item: string): string {
+    return `${this.questionId()}::${item}`;
   }
 
-  dragOver(event: DragEvent, target: string): void {
+  /** A press on a word tile: a drag if the finger moves, else a tap (see `pick`). */
+  lift(event: PointerEvent, item: string): void {
     if (this.disabled()) return;
-    event.preventDefault();
-    this.over.set(target);
-  }
-
-  dropOn(event: DragEvent, target: string): void {
-    event.preventDefault();
-    this.over.set(null);
-    if (this.disabled()) return;
-    const item = event.dataTransfer?.getData('text/plain') || this.picked();
-    if (item && this.right().includes(item)) this.assign(target, item);
+    const prefix = `${this.questionId()}::`;
+    startDragLift(event, event.currentTarget as HTMLElement, {
+      onLift: () => this.sfx.play('pickup', { vary: 0.05 }),
+      onOver: (zone) => this.over.set(zone?.startsWith(prefix) ? zone.slice(prefix.length) : null),
+      onDrop: (zone) => {
+        this.over.set(null);
+        const target = zone?.startsWith(prefix) ? zone.slice(prefix.length) : null;
+        if (!target || !this.left().includes(target)) return false;
+        this.assign(target, item);
+        this.sfx.play('snap', { volume: 0.6 });
+        return true;
+      },
+      onCancel: () => this.over.set(null),
+    });
   }
 
   private assign(target: string, item: string): void {
