@@ -190,7 +190,7 @@ class _Text(serializers.CharField):
         return value.strip()
 
 
-class CreateSerializer(serializers.Serializer):
+class IdeaCreateSerializer(serializers.Serializer):
     title = _Text(max_length=150)
     body = _Text(max_length=3000)
     category = serializers.ChoiceField(choices=Category.choices, default=Category.WORKPLACE)
@@ -209,17 +209,17 @@ class CreateSerializer(serializers.Serializer):
         return value
 
 
-class EditSerializer(serializers.Serializer):
+class IdeaEditSerializer(serializers.Serializer):
     title = _Text(max_length=150, required=False)
     body = _Text(max_length=3000, required=False)
     category = serializers.ChoiceField(choices=Category.choices, required=False)
     location = _Text(max_length=120, required=False, allow_blank=True)
 
-    validate_title = CreateSerializer.validate_title
-    validate_body = CreateSerializer.validate_body
+    validate_title = IdeaCreateSerializer.validate_title
+    validate_body = IdeaCreateSerializer.validate_body
 
 
-class CommentSerializer(serializers.Serializer):
+class IdeaCommentSerializer(serializers.Serializer):
     body = _Text(max_length=2000)
     anonymous = serializers.BooleanField(default=False)
 
@@ -229,7 +229,7 @@ class CommentSerializer(serializers.Serializer):
         return value
 
 
-class ModerateSerializer(serializers.Serializer):
+class IdeaModerateSerializer(serializers.Serializer):
     status = serializers.ChoiceField(choices=Status.choices, required=False)
     # Replaces the public response; an empty string removes it.
     response = serializers.CharField(max_length=3000, required=False, allow_blank=True)
@@ -239,7 +239,7 @@ class ModerateSerializer(serializers.Serializer):
     mergeInto = serializers.IntegerField(required=False, min_value=1)
 
 
-class VoteSerializer(serializers.Serializer):
+class IdeaVoteSerializer(serializers.Serializer):
     vote = serializers.BooleanField()
 
 
@@ -351,12 +351,14 @@ class BoardView(APIView):
         )
 
     @extend_schema(
-        operation_id="suggestions_create", request=CreateSerializer, responses=OpenApiTypes.OBJECT
+        operation_id="suggestions_create",
+        request=IdeaCreateSerializer,
+        responses=OpenApiTypes.OBJECT,
     )
     def post(self, request):
         tenant = self._tenant(request)
         member = request.user
-        body = CreateSerializer(data=request.data)
+        body = IdeaCreateSerializer(data=request.data)
         body.is_valid(raise_exception=True)
         data = body.validated_data
         now = timezone.now()
@@ -414,11 +416,11 @@ class SuggestionView(APIView):
         return Response({"suggestion": out, "comments": comments, "canModerate": moderator})
 
     @extend_schema(
-        operation_id="suggestions_update", request=EditSerializer, responses=OpenApiTypes.OBJECT
+        operation_id="suggestions_update", request=IdeaEditSerializer, responses=OpenApiTypes.OBJECT
     )
     def patch(self, request, pk):
         idea, moderator = self._own_new_idea(request, pk)
-        body = EditSerializer(data=request.data, partial=True)
+        body = IdeaEditSerializer(data=request.data, partial=True)
         body.is_valid(raise_exception=True)
         for field, value in body.validated_data.items():
             setattr(idea, field, value)
@@ -457,7 +459,7 @@ class VoteView(APIView):
     permission_classes = [IsActiveMember]
 
     @extend_schema(
-        operation_id="suggestions_vote", request=VoteSerializer, responses=OpenApiTypes.OBJECT
+        operation_id="suggestions_vote", request=IdeaVoteSerializer, responses=OpenApiTypes.OBJECT
     )
     def post(self, request, pk):
         idea, _ = get_suggestion(request, pk)
@@ -467,7 +469,7 @@ class VoteView(APIView):
             raise PermissionDenied("Only people in this company can vote.")
         if not idea.on_board or idea.status in CLOSED:
             raise PermissionDenied("Voting is closed for this idea.")
-        body = VoteSerializer(data=request.data)
+        body = IdeaVoteSerializer(data=request.data)
         body.is_valid(raise_exception=True)
         want = body.validated_data["vote"]
         with transaction.atomic():
@@ -495,14 +497,16 @@ class CommentsView(APIView):
     throttle_classes = [CommentThrottle]
 
     @extend_schema(
-        operation_id="suggestions_comment", request=CommentSerializer, responses=OpenApiTypes.OBJECT
+        operation_id="suggestions_comment",
+        request=IdeaCommentSerializer,
+        responses=OpenApiTypes.OBJECT,
     )
     def post(self, request, pk):
         idea, moderator = get_suggestion(request, pk)
         member = request.user
         if not idea.on_board and not moderator:
             raise PermissionDenied("This idea is closed for comments.")
-        body = CommentSerializer(data=request.data)
+        body = IdeaCommentSerializer(data=request.data)
         body.is_valid(raise_exception=True)
         data = body.validated_data
         # A moderator speaks for the company, so their answer is never anonymous.
@@ -575,14 +579,14 @@ class ModerateView(APIView):
 
     @extend_schema(
         operation_id="suggestions_moderate",
-        request=ModerateSerializer,
+        request=IdeaModerateSerializer,
         responses=OpenApiTypes.OBJECT,
     )
     def post(self, request, pk):
         idea, moderator = get_suggestion(request, pk)
         if not moderator:
             raise PermissionDenied("Only admins can change an idea's status.")
-        body = ModerateSerializer(data=request.data)
+        body = IdeaModerateSerializer(data=request.data)
         body.is_valid(raise_exception=True)
         data = body.validated_data
         if not data:
