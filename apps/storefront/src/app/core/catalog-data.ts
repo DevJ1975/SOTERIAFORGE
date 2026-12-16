@@ -11,6 +11,8 @@ import { SITE } from './site-content';
  * Release rule (Jay, 2026-12-16): a course is "Available now" only once it is merged to
  * main and therefore ships with the next server deploy. Anything still on a draft PR is
  * "Coming soon". Don't put dates on coming courses; we only promise what we can keep.
+ * A merged course can stay "Coming soon" while Jay reviews its content: Hospitality is
+ * on main but waits for his sign-off (Jay, 2026-12-16 23:24Z "should show coming soon").
  *
  * Claim rules for every line here:
  * - "Covers the training topics in ..." and never "meets", "satisfies" or "compliant".
@@ -91,7 +93,7 @@ export const CATALOG_COURSES: readonly CatalogCourse[] = [
     title: 'Hospitality Safety: Front to Back of House',
     description:
       'For hotels, casinos, restaurants and venues: slips, chemicals, needles and blood, alarms, heat, threats and lifting, then a short track for each role.',
-    status: 'available',
+    status: 'coming-soon',
     audience: 'Hotel, casino, restaurant and venue staff',
     facts: [
       'Core course + role tracks',

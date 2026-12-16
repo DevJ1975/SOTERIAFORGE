@@ -38,7 +38,7 @@ export const LMS_COMPARE: readonly LmsCompareRow[] = [
     need: 'Safety courses',
     generic: 'Bring your own content or buy a separate library.',
     forge:
-      'Library included: Forge Manufacturing (14 lessons), forklift, Hazard Communication, Hospitality Safety and fire extinguisher training, plus your own courses.',
+      'Library included: Forge Manufacturing (14 lessons), forklift, Hazard Communication and fire extinguisher training, plus your own courses. Hospitality Safety is coming soon.',
   },
   {
     need: 'Hands-on practice',
@@ -97,11 +97,11 @@ export const LMS_FAQ: readonly LmsFaq[] = [
   },
   {
     q: 'Which OSHA topics does Soteria Forge cover?',
-    a: 'Forge Manufacturing has 14 lessons: OSHA rights, walking and working surfaces, exits and fire prevention, electrical, PPE, hazard communication, lockout/tagout, machine guarding, powered industrial trucks, materials handling, ergonomics, hazardous materials and combustible dust, confined spaces and safety programs. Each lesson is tagged to its 29 CFR 1910 section. There is also forklift training (1910.178), a fire extinguisher trainer (1910.157), a full Hazard Communication course (1910.1200) and Hospitality Safety for hotels, casinos and restaurants.',
+    a: 'Forge Manufacturing has 14 lessons: OSHA rights, walking and working surfaces, exits and fire prevention, electrical, PPE, hazard communication, lockout/tagout, machine guarding, powered industrial trucks, materials handling, ergonomics, hazardous materials and combustible dust, confined spaces and safety programs. Each lesson is tagged to its 29 CFR 1910 section. There is also forklift training (1910.178), a fire extinguisher trainer (1910.157), a full Hazard Communication course (1910.1200). Hospitality Safety for hotels, casinos and restaurants is coming soon.',
   },
   {
     q: 'Which safety courses are in the library?',
-    a: 'Available now: Forge Manufacturing, Forklift Operator, Hazard Communication: Your Right to Know (with a California add-on) and Hospitality Safety: Front to Back of House (with housekeeping, kitchen and Nevada add-ons). Coming soon: Heat Illness Prevention (with Nevada and California add-ons), Workplace Violence Prevention for California, Warehouse Safety: Dock to Rack and Construction Safety: Focus Four with 3D Site Walk simulators.',
+    a: 'Available now: Forge Manufacturing, Forklift Operator and Hazard Communication: Your Right to Know (with a California add-on). Coming soon: Hospitality Safety: Front to Back of House (with housekeeping, kitchen and Nevada add-ons), Heat Illness Prevention (with Nevada and California add-ons), Workplace Violence Prevention for California, Warehouse Safety: Dock to Rack and Construction Safety: Focus Four with 3D Site Walk simulators.',
   },
   {
     q: 'Does Soteria Forge work for workers who struggle to read?',

@@ -1030,7 +1030,7 @@ export class LandingComponent {
                 'Safety managers, EHS teams and training managers at warehouses, manufacturing plants, forklift fleets and construction companies',
             },
             featureList: [
-              'Safety course library: Forge Manufacturing (14 OSHA-aligned lessons), forklift, Hazard Communication, Hospitality Safety and fire extinguisher training',
+              'Safety course library: Forge Manufacturing (14 OSHA-aligned lessons), forklift, Hazard Communication and fire extinguisher training',
               'Photo-first activities, picture questions and a Listen (read-aloud) button for learners who struggle to read',
               '3D forklift simulator and fire extinguisher trainer in the browser',
               'Course builder with narrated slides, video, quizzes and drag-and-drop activities',
@@ -1078,16 +1078,6 @@ export class LandingComponent {
               'Safety data sheets',
             ],
             image: abs('assets/site/learn/hz-slides.webp'),
-          },
-          {
-            '@type': 'Course',
-            '@id': `${o}/#course-hospitality`,
-            name: 'Hospitality Safety: Front to Back of House',
-            description:
-              'Safety training for hotels, casinos, restaurants and venues: slips and trips, cleaning chemicals, needles and blood, alarms and exits, heat, threats and lifting, with housekeeping, kitchen and Nevada add-ons.',
-            provider: { '@id': `${o}/#organization` },
-            inLanguage: 'en-US',
-            image: abs('assets/site/courses/hospitality.webp'),
           },
           {
             '@type': 'FAQPage',

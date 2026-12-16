@@ -203,7 +203,7 @@ export class CatalogComponent {
     inject(SeoService).setSeo({
       title: 'Safety Course Catalog | Soteria Forge',
       description:
-        'Soteria Forge safety courses: Forge Manufacturing, Forklift Operator, Hazard Communication and Hospitality Safety, with heat illness, workplace violence, warehouse and construction coming soon.',
+        'Soteria Forge safety courses: Forge Manufacturing, Forklift Operator and Hazard Communication, with hospitality, heat illness, workplace violence, warehouse and construction coming soon.',
       path: '/catalog',
       type: 'website',
     });

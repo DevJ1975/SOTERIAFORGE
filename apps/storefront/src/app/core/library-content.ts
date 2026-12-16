@@ -51,7 +51,7 @@ export const LEARN_BY_SEEING = {
   screens: [
     {
       title: 'Drag the photo, not the word.',
-      body: 'Hospitality: you have bleach in your hand. Which products are safe right after it, and which are never?',
+      body: 'Hospitality (coming soon): you have bleach in your hand. Which products are safe right after it, and which are never?',
       clip: {
         src: `${LEARN}/hosp-sort`,
         label:
@@ -81,7 +81,7 @@ export const LEARN_BY_SEEING = {
     },
     {
       title: 'Find it in the picture.',
-      body: 'Hospitality Floor Patrol: tap each spot in a hotel corridor, then mark it OK or report it.',
+      body: 'Hospitality Floor Patrol (coming soon): tap each spot in a hotel corridor, then mark it OK or report it.',
       clip: {
         src: `${LEARN}/hosp-floor`,
         label:
