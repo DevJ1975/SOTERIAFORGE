@@ -58,7 +58,7 @@ fun HomeScreen(
     updateNote: String?,
     onRefresh: () -> Unit,
     onOpenStore: () -> Unit,
-    seeAll: () -> Unit,
+    onOpenCourse: (String) -> Unit,
 ) {
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val wide = maxWidth >= 840.dp
@@ -85,14 +85,14 @@ fun HomeScreen(
             val next = remember(home.enrollments) { home.enrollments.continueCourse() }
             if (wide) {
                 Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
-                    Column(Modifier.weight(1f)) { ContinueCard(next, home.loaded, seeAll) }
+                    Column(Modifier.weight(1f)) { ContinueCard(next, home.loaded, onOpenCourse) }
                     Column(Modifier.width(320.dp)) { home.score?.let { ScoreCardView(it) } }
                 }
             } else {
-                ContinueCard(next, home.loaded, seeAll)
+                ContinueCard(next, home.loaded, onOpenCourse)
                 home.score?.let { ScoreCardView(it) }
             }
-            DueSoon(home.enrollments.dueSoon())
+            DueSoon(home.enrollments.dueSoon(), onOpenCourse)
             TextButton(onClick = onRefresh) { Text(stringResource(R.string.refresh)) }
         }
     }
@@ -123,8 +123,8 @@ private fun Greeting(me: Me) {
 }
 
 @Composable
-private fun ContinueCard(next: MyEnrollment?, loaded: Boolean, seeAll: () -> Unit) {
-    ForgeCard(Modifier.clickable(enabled = next != null, onClick = seeAll)) {
+private fun ContinueCard(next: MyEnrollment?, loaded: Boolean, onOpenCourse: (String) -> Unit) {
+    ForgeCard(Modifier.clickable(enabled = next != null) { next?.let { onOpenCourse(it.courseId) } }) {
         Eyebrow(stringResource(R.string.continue_title))
         if (next == null) {
             if (loaded) Text(stringResource(R.string.nothing_to_continue), color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -177,12 +177,12 @@ private fun StreakStrip(days: List<Boolean>, description: String) {
 }
 
 @Composable
-private fun DueSoon(items: List<MyEnrollment>) {
+private fun DueSoon(items: List<MyEnrollment>, onOpenCourse: (String) -> Unit) {
     if (items.isEmpty()) return
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(stringResource(R.string.due_soon), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
         items.forEach { item ->
-            ForgeCard {
+            ForgeCard(Modifier.clickable { onOpenCourse(item.courseId) }) {
                 Text(item.course.title, style = MaterialTheme.typography.bodyLarge)
                 Text(stringResource(R.string.due_on, formatDate(item.dueAt!!)), color = MaterialTheme.colorScheme.onSurfaceVariant)
             }

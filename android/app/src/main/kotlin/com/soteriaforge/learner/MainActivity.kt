@@ -9,6 +9,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
@@ -18,7 +19,9 @@ import com.soteriaforge.forgeauth.SignInFlow
 import com.soteriaforge.forgeauth.SignInState
 import com.soteriaforge.forgelearn.AppUpdateStatus
 import com.soteriaforge.learner.ui.ForgeTheme
+import com.soteriaforge.learner.ui.LearnEnv
 import com.soteriaforge.learner.ui.LearnerShell
+import com.soteriaforge.learner.ui.LocalLearn
 import com.soteriaforge.learner.ui.SignInActions
 import com.soteriaforge.learner.ui.SignInRoot
 import com.soteriaforge.learner.ui.StartingScreen
@@ -56,17 +59,31 @@ private fun ForgeAppContent(model: AppViewModel, openStore: () -> Unit) {
     val error by model.signIn.error.collectAsStateWithLifecycle()
     val deviceTenant by model.signIn.deviceTenant.collectAsStateWithLifecycle()
     val home by model.home.collectAsStateWithLifecycle()
+    val stores by model.stores.collectAsStateWithLifecycle()
 
     // Coming back to the app (after a day on the shelf, or from Google Play): ask again
     // whether this build is current.
-    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { model.checkForUpdate() }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        model.checkForUpdate()
+        // Back in signal after a shift offline: send what was finished meanwhile.
+        model.syncOutbox()
+    }
 
     ForgeTheme(brand = theme) {
         val signedIn = state as? SignInState.SignedIn
         when {
             update == AppUpdateStatus.Required -> UpdateRequiredScreen(openStore)
             starting -> StartingScreen()
-            signedIn != null -> LearnerShell(
+            signedIn != null -> CompositionLocalProvider(
+                LocalLearn provides LearnEnv(
+                    learn = model.learn,
+                    library = stores?.library,
+                    assets = stores?.assets,
+                    sharedDevice = deviceTenant != null,
+                    webOrigin = model.webOrigin,
+                ),
+            ) {
+                LearnerShell(
                 me = signedIn.me,
                 home = home,
                 update = update,
@@ -74,8 +91,9 @@ private fun ForgeAppContent(model: AppViewModel, openStore: () -> Unit) {
                 versionName = BuildConfig.VERSION_NAME,
                 onRefresh = { model.refreshHome() },
                 onOpenStore = openStore,
-                onSignOut = { model.signOut() },
-            )
+                    onSignOut = { model.signOut() },
+                )
+            }
             else -> SignInRoot(state, deviceTenant, busy, error, model.signIn.lastTenant, actionsFor(model))
         }
     }

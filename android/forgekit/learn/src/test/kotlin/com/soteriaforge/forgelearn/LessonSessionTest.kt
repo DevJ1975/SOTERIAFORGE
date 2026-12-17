@@ -95,18 +95,20 @@ class LessonSessionTest {
     }
 
     @Test
-    fun `slides hold Next until their task is done`() {
+    fun `only an unanswered slide question holds Next`() {
         val deck = SlideDeck.parse(
             """{"format":1,"slides":[
-                {"id":"a","title":"A","blocks":[{"type":"acknowledge","id":"ok","text":"I understand"},{"type":"video","id":"v","url":"https://vimeo.com/1","mustFinish":true}]},
-                {"id":"b","title":"B","blocks":[{"type":"text","id":"t","text":"Done"}]}]}""",
+                {"id":"a","title":"A","blocks":[{"type":"acknowledge","id":"ok","text":"I understand"},
+                  {"type":"video","id":"v","url":"https://vimeo.com/1","mustFinish":true},
+                  {"type":"question","id":"q","prompt":"Ready?","choices":[{"id":"y","text":"Yes"}]}]},
+                {"id":"b","title":"B","blocks":[{"type":"check","id":"c","questionId":"q1"}]}]}""",
         )!!
         var p = SlideProgress(deck.visibleSlides)
-        assertEquals(listOf("ok", "v"), p.waitingOn.map { it.id })
+        assertEquals(listOf("q"), p.waitingOn.map { it.id })
         assertEquals(0, p.next().index)
-        p = p.markDone("ok").markDone("v").next()
+        p = p.solve("q").next()
         assertEquals(1, p.index)
-        assertTrue(p.finished)
+        assertTrue(p.finished, "a check only points at the quiz below")
         assertEquals(0, p.previous().index)
     }
 }

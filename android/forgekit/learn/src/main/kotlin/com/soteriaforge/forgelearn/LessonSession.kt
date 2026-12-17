@@ -136,31 +136,32 @@ class LessonSession(
 }
 
 /**
- * Slide-by-slide progress through a deck. A slide with something to do (an "I understand",
- * a question, a check, a game, or a video the author marked must-finish) holds Next until
- * it's done, as on the web. Plain state so the rule is tested without a screen.
+ * Slide-by-slide progress through a deck. Same rule as the web and the iPad: a question
+ * written on the slide holds Next until it's answered right (the server grades it). A
+ * "check" or "game" block only points at the lesson's quiz or game lesson, and "Must
+ * finish" can't be checked inside Vimeo's or YouTube's own player, so neither holds Next;
+ * the lesson's quiz is what proves the learner watched. Plain state so it's tested
+ * without a screen.
  */
 data class SlideProgress(
     val slides: List<Slide>,
     val index: Int = 0,
-    /** Ids of interactive blocks (and must-finish videos) the learner has done. */
-    val done: Set<String> = emptySet(),
+    /** Ids of slide questions the learner has solved. */
+    val solved: Set<String> = emptySet(),
 ) {
     val slide: Slide? get() = slides.getOrNull(index)
     val isLast: Boolean get() = index >= slides.lastIndex
 
-    /** What on this slide still has to be done before Next. */
-    val waitingOn: List<SlideBlock>
-        get() = slide?.blocks.orEmpty().filter { block ->
-            (block.isInteractive || (block is SlideBlock.Video && block.mustFinish)) && block.id !in done
-        }
+    /** The questions on this slide still to answer before Next. */
+    val waitingOn: List<SlideBlock.Question>
+        get() = slide?.blocks.orEmpty().filterIsInstance<SlideBlock.Question>().filter { it.id !in solved }
 
     val canAdvance: Boolean get() = waitingOn.isEmpty()
 
-    fun markDone(blockId: String) = copy(done = done + blockId)
+    fun solve(blockId: String) = copy(solved = solved + blockId)
     fun next() = if (canAdvance && !isLast) copy(index = index + 1) else this
     fun previous() = if (index > 0) copy(index = index - 1) else this
 
-    /** The learner reached the end of the deck with everything done: the lesson is finished. */
+    /** On the last slide with nothing left to answer: "I've finished the slides" is allowed. */
     val finished: Boolean get() = isLast && canAdvance
 }

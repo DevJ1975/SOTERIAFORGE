@@ -5,7 +5,9 @@ import com.soteriaforge.forgeapi.ApiClient
 import com.soteriaforge.forgeauth.Auth
 import com.soteriaforge.forgeauth.EncryptedTokenStore
 import com.soteriaforge.forgeauth.SignInFlow
+import com.soteriaforge.forgelearn.AssetStore
 import com.soteriaforge.forgelearn.LearnApi
+import com.soteriaforge.forgelearn.OfflineLibrary
 import com.soteriaforge.learner.data.AndroidDevicePrefs
 import com.soteriaforge.learner.data.FileBlobStorage
 import com.soteriaforge.learner.data.KeystoreSecretBox
@@ -30,4 +32,15 @@ class ForgeApp : Application() {
     val signIn by lazy { SignInFlow(Auth(api, tokens), AndroidDevicePrefs(this)) }
 
     val learn by lazy { LearnApi(api) }
+
+    // Saved lessons and their files live in noBackupFilesDir: course content can be
+    // downloaded again, and progress waiting in an outbox must never be restored onto a
+    // different phone where it would be sent twice or under the wrong person.
+    private val offlineRoot get() = noBackupFilesDir.resolve("forge-offline")
+
+    /** Saved lessons and the outbox for one person in one organization. */
+    fun library(tenant: String, member: String?) = OfflineLibrary(offlineRoot, tenant, member)
+
+    /** Pictures, narration and videos for one organization's lessons. */
+    fun assets(tenant: String) = AssetStore(offlineRoot, tenant, learn)
 }

@@ -1,5 +1,6 @@
 package com.soteriaforge.learner.ui
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -14,10 +15,13 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -29,6 +33,11 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.soteriaforge.forgeapi.Me
 import com.soteriaforge.forgelearn.AppUpdateStatus
+import com.soteriaforge.forgelearn.CourseFolder
+import com.soteriaforge.forgelearn.CourseOutline
+import com.soteriaforge.forgelearn.PackageKind
+import com.soteriaforge.forgelearn.catalog
+import com.soteriaforge.forgelearn.courseFolders
 import com.soteriaforge.learner.HomeData
 import com.soteriaforge.learner.R
 
@@ -55,6 +64,31 @@ fun LearnerShell(
     onSignOut: () -> Unit,
 ) {
     var section by rememberSaveable { mutableStateOf(Section.Home) }
+    // What's open on top of the sections: a course outline, then a lesson from it. Plain
+    // state rather than a navigation library: the app has three levels, and the activity
+    // survives folding and rotation (configChanges), so nothing is lost.
+    var courseId by rememberSaveable { mutableStateOf<String?>(null) }
+    var open by remember { mutableStateOf<Pair<CourseOutline.LessonSummary, CourseOutline>?>(null) }
+
+    val lesson = open
+    if (lesson != null) {
+        val (summary, outline) = lesson
+        val close = { open = null; onRefresh() }
+        val kind = PackageKind.of(summary.contentType)
+        if (kind != null) {
+            // SCORM, cmi5 and Unity bring their own full-screen player.
+            PackagePlayer(summary, kind, onClose = close)
+        } else {
+            val next = outline.lessonAfter(summary.id)
+            LessonScreen(summary, next, onNext = { open = it to outline }, onClose = close)
+        }
+        return
+    }
+    courseId?.let { id ->
+        CourseScreen(id, onOpenLesson = { l, c -> open = l to c }, onBack = { courseId = null })
+        return
+    }
+
     NavigationSuiteScaffold(
         navigationSuiteItems = {
             Section.entries.forEach { entry ->
@@ -69,17 +103,27 @@ fun LearnerShell(
     ) {
         Surface(color = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
             when (section) {
-                Section.Home -> HomeScreen(me, home, update, updateNote, onRefresh, onOpenStore) { section = Section.Training }
-                Section.Training -> TrainingScreen(home)
+                Section.Home -> HomeScreen(me, home, update, updateNote, onRefresh, onOpenStore) { courseId = it }
+                Section.Training -> TrainingScreen(home) { courseId = it }
                 Section.Account -> AccountScreen(me, versionName, onSignOut)
             }
         }
     }
 }
 
-/** Every course the learner is in. Lessons open here from phase 2. */
+/**
+ * Every course the learner is in, then the organization's training programs (course
+ * folders) so they can start something new. A tap opens the course outline.
+ */
 @Composable
-fun TrainingScreen(home: HomeData) {
+fun TrainingScreen(home: HomeData, onOpenCourse: (String) -> Unit) {
+    val env = LocalLearn.current
+    val folders by produceState(emptyList<CourseFolder>(), env) {
+        value = env?.let { runCatching { it.learn.courseFolders() }.getOrNull() }.orEmpty()
+    }
+    val catalog by produceState(emptyMap<String, String>(), env) {
+        value = env?.let { runCatching { it.learn.catalog() }.getOrNull() }.orEmpty().associate { it.id to it.title }
+    }
     LazyColumn(
         modifier = Modifier.fillMaxSize().safeDrawingPadding(),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(24.dp),
@@ -92,7 +136,7 @@ fun TrainingScreen(home: HomeData) {
             item { Text(stringResource(R.string.training_empty), color = MaterialTheme.colorScheme.onSurfaceVariant) }
         }
         items(home.enrollments, key = { it.id }) { item ->
-            ForgeCard(Modifier.widthIn(max = 900.dp)) {
+            ForgeCard(Modifier.widthIn(max = 900.dp).clickable { onOpenCourse(item.courseId) }) {
                 Text(item.course.title, style = MaterialTheme.typography.titleMedium)
                 LinearProgressIndicator(progress = { item.progressPct / 100f }, modifier = Modifier.fillMaxWidth())
                 Text(
@@ -102,8 +146,21 @@ fun TrainingScreen(home: HomeData) {
                 )
             }
         }
-        item {
-            Text(stringResource(R.string.lessons_phase2), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        if (folders.isNotEmpty()) {
+            item {
+                Text(stringResource(R.string.programs), style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(top = 12.dp).semantics { heading() })
+            }
+            items(folders, key = { "f-" + it.id }) { folder ->
+                ForgeCard(Modifier.widthIn(max = 900.dp)) {
+                    Text(folder.title, style = MaterialTheme.typography.titleMedium)
+                    if (folder.summary.isNotBlank()) Text(folder.summary, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    folder.totalMinutes?.let { Text(stringResource(R.string.minutes, it), style = MaterialTheme.typography.bodySmall) }
+                    folder.courses.forEach { entry ->
+                        val title = catalog[entry.courseId] ?: return@forEach
+                        TextButton(onClick = { onOpenCourse(entry.courseId) }) { Text("›  $title") }
+                    }
+                }
+            }
         }
     }
 }

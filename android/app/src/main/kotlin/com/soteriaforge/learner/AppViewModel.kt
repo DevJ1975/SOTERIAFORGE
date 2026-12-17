@@ -9,6 +9,8 @@ import com.soteriaforge.forgeauth.PasskeyRequest
 import com.soteriaforge.forgeauth.SignInState
 import com.soteriaforge.forgebrand.ForgeTheme
 import com.soteriaforge.forgelearn.AppUpdateStatus
+import com.soteriaforge.forgelearn.AssetStore
+import com.soteriaforge.forgelearn.OfflineLibrary
 import com.soteriaforge.forgelearn.MyEnrollment
 import com.soteriaforge.forgelearn.ScoreCard
 import com.soteriaforge.forgelearn.status
@@ -26,6 +28,9 @@ data class HomeData(
     val offline: Boolean = false,
 )
 
+/** Where the signed-in person's lessons are saved and their offline progress waits. */
+data class OfflineStores(val library: OfflineLibrary, val assets: AssetStore)
+
 /**
  * The app's one view model. Sign-in lives in [SignInFlow] (plain Kotlin, tested on the
  * JVM); this adds what needs Android: the coroutine scope that survives rotation and
@@ -34,6 +39,7 @@ data class HomeData(
 class AppViewModel(app: Application) : AndroidViewModel(app) {
     private val forge = app as ForgeApp
     val signIn = forge.signIn
+    val learn get() = forge.learn
 
     private val _theme = MutableStateFlow(ForgeTheme.Forge)
     val theme: StateFlow<ForgeTheme> = _theme.asStateFlow()
@@ -47,6 +53,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     private val _home = MutableStateFlow(HomeData())
     val home: StateFlow<HomeData> = _home.asStateFlow()
+
+    /** Set while someone is signed in; the lesson screens read and save through it. */
+    private val _stores = MutableStateFlow<OfflineStores?>(null)
+    val stores: StateFlow<OfflineStores?> = _stores.asStateFlow()
 
     /** Splash until we know whether saved tokens still work, so sign-in doesn't flash. */
     private val _starting = MutableStateFlow(true)
@@ -63,9 +73,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             signIn.state.collect { state ->
                 if (state is SignInState.SignedIn) {
+                    val tenant = state.me.tenant?.id ?: "default"
+                    _stores.value = OfflineStores(forge.library(tenant, state.me.member.uid), forge.assets(tenant))
                     loadBranding(state.me.tenant?.id)
                     refreshHome()
+                    syncOutbox()
                 } else {
+                    _stores.value = null
                     _theme.value = signIn.deviceTenant.value?.let { brandingFor(it.id) } ?: ForgeTheme.Forge
                     _home.value = HomeData()
                 }
@@ -81,6 +95,17 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         _update.value = info.status(BuildConfig.VERSION_NAME)
     }
 
+    /**
+     * Sends completions saved while offline. Runs after sign-in and on every return to
+     * the app; anything that still can't go stays queued for next time.
+     */
+    fun syncOutbox() = viewModelScope.launch {
+        val library = _stores.value?.library ?: return@launch
+        if (library.pending().isEmpty()) return@launch
+        val report = library.flush(forge.learn)
+        if (report.sent > 0) refreshHome()
+    }
+
     fun refreshHome() = viewModelScope.launch {
         val list = async { runCatching { forge.learn.enrollments() } }
         val card = async { runCatching { forge.learn.scoreCard() } }
@@ -90,8 +115,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             signIn.signOut()
             return@launch
         }
+        // Keep the course list for the next offline start; use it when there's no signal.
+        val library = _stores.value?.library
+        enrollments.getOrNull()?.let { library?.save(it) }
+        val fallback = if (offline) library?.enrollments() else null
         _home.value = HomeData(
-            enrollments = enrollments.getOrDefault(_home.value.enrollments),
+            enrollments = enrollments.getOrNull() ?: fallback ?: _home.value.enrollments,
             // The score card is extra: Home works without it.
             score = card.await().getOrNull(),
             loaded = true,
@@ -99,11 +128,29 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         )
     }
 
+    /** The website's address (https://soteriaforge.online), sent as the Referer to video players. */
+    val webOrigin: String? = forge.api.baseUrl.removePrefix("https://").substringBefore('/').split('.')
+        .let { if (it.size > 2) "https://" + it.drop(1).joinToString(".") else null }
+
     fun run(work: suspend () -> Unit) = viewModelScope.launch { work() }
 
     fun signInWithPasskey(prompt: suspend (PasskeyRequest) -> String?) = run { signIn.signInWithPasskey(prompt) }
 
-    fun signOut() = run { signIn.signOut() }
+    fun signOut() = run {
+        // Send anything waiting first, while this person's session still works.
+        // A failure here is fine: whatever couldn't go stays queued for their next sign-in.
+        _stores.value?.library?.let { lib ->
+            try {
+                lib.flush(forge.learn)
+            } catch (e: ApiException) {
+                // Kept in the outbox.
+            }
+        }
+        // On a shared tablet the next person mustn't see this person's course list. Their
+        // unsent progress (if still offline) stays for their next sign-in.
+        if (signIn.deviceTenant.value != null) _stores.value?.library?.forgetMember()
+        signIn.signOut()
+    }
 
     private suspend fun loadBranding(tenant: String?) {
         _theme.value = tenant?.let { brandingFor(it) } ?: ForgeTheme.Forge

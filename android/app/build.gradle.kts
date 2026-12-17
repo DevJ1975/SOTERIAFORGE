@@ -24,8 +24,8 @@ android {
         // Google Play has required API 36 for new apps and updates since 31 Aug 2026.
         targetSdk = 36
         // Raise both for every upload, and add an entry to android/CHANGELOG.md.
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.2.0"
 
         // The API the app talks to. A debug build can be pointed at staging from the
         // command line: ./gradlew installDebug -Pforge.api=https://api-staging.example
@@ -126,6 +126,11 @@ dependencies {
     // work on Android 13 and older).
     implementation(libs.androidx.credentials)
     implementation(libs.androidx.credentials.play)
+    implementation(libs.media3.exoplayer)
+    implementation(libs.media3.ui)
+    implementation(libs.androidx.webkit)
+    implementation(libs.coil.compose)
+    implementation(libs.coil.network.okhttp)
 
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)

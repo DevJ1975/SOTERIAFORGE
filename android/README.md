@@ -16,7 +16,7 @@ called through generated Kotlin bindings, so a lesson behaves the same everywher
 | `forgekit/core`  | Kotlin wrapper over the Rust core: lesson format, learner copies, practice grading, sealed offline queue | No                     |
 | `forgekit/api`   | HTTP client for the Forge API: tenant header, tokens, one refresh on 401, friendly errors                | No                     |
 | `forgekit/auth`  | Every sign-in path (password, authenticator code, email code, tablet PIN) and the encrypted token store  | No                     |
-| `forgekit/learn` | The learner's courses, score card, Home helpers and the app-update check                                 | No                     |
+| `forgekit/learn` | Courses, lessons, slide decks, quizzes, card games, SCORM/cmi5 launches, offline library and outbox      | No                     |
 | `forgekit/brand` | Brand colors and sizes, the same tokens as `libs/ui/.../tokens.css` (a test checks they match)           | No                     |
 | `app`            | The Android app: Compose screens, Keystore key, manifest                                                 | Yes                    |
 
@@ -88,6 +88,35 @@ settings, the same keys as the iPhone app:
 - `forgeTenantNumber`: the organization's 6-digit Tenant ID. The tablet becomes that
   organization's shared tablet (username + PIN) with nobody typing anything.
 - `forgeAPI`: a private deployment's API address (https only).
+
+## Lessons and offline (how it works)
+
+Every lesson type opens in the app. The lesson page (`ui/LessonScreen.kt`) draws what
+`LessonSession` (in `forgekit/learn`, unit tested) decides:
+
+| Lesson type             | Shown with                                    | Finishes when                    |
+| ----------------------- | --------------------------------------------- | -------------------------------- |
+| Slides (format 1)       | `SlideDeckView`: narration, clips, questions  | "I've finished the slides"       |
+| Video                   | Media3 (uploaded) or the Vimeo/YouTube player | Played to the end, or the button |
+| Quiz                    | `QuizView`, check or graded mode              | The server says so               |
+| Game                    | `CardGameView`, the five card games           | The server grades the run        |
+| SCORM, cmi5, Unity      | `PackagePlayer`, full-screen WebView          | The content reports it           |
+| Immersive (format 2)    | Not yet: opens on the website                 | -                                |
+| Floor check (`signoff`) | A note: the supervisor signs it off           | The supervisor signs             |
+
+Answer keys never reach the phone, so anything graded needs a connection.
+
+**Save for offline.** A course whose author allows it shows "Save for offline" on its
+outline. That keeps the outline, each slide deck with its pictures, narration and
+clips, and uploaded videos (Vimeo/YouTube can't be kept) under the app's
+`noBackupFilesDir/forge-offline/<organization>/`. Course content is shared by everyone
+in the organization on that device; each person's course list and outbox are their own.
+
+**The outbox.** A lesson finished with no signal is queued for that person and sent
+the next time the app comes to the front, at their next sign-in, or just before they
+sign out. A completion the server refuses for good (for example the lesson was removed)
+is dropped; anything else waits. On a shared tablet, signing out forgets that person's
+course list but keeps their unsent completions until they sign in again.
 
 ## Tests
 

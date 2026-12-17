@@ -146,9 +146,9 @@ class ApiClient(
      */
     suspend fun download(path: String, target: java.io.File) {
         val tokens = store.load()
-        if (tokens?.access.isNullOrEmpty()) throw ApiException.signedOut()
-        var status = fetchInto(path, tokens?.access, target)
-        if (status == 401) status = fetchInto(path, refreshTokens(usedAccess = tokens?.access).access, target)
+        if (tokens == null || tokens.access.isEmpty()) throw ApiException.signedOut()
+        var status = fetchInto(path, tokens.access, target)
+        if (status == 401) status = fetchInto(path, refreshTokens(usedAccess = tokens.access).access, target)
         if (status !in 200..299) throw ApiException(status, "The file didn't download ($status).")
     }
 
