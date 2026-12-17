@@ -29,6 +29,13 @@ written after the fact from the git history.
 
 ### Added
 
+- Guard Check (3D), a new Unity walk in Forge Manufacturing Lesson 8 (machine guarding):
+  the learner walks Line Two before first shift and tags what could take a hand (a
+  bypassed interlock, a belt guard off, gloves at a drill press, grinder gaps, shop air at
+  full pressure) and leaves ugly-but-safe guards alone. The room comes in three versions
+  picked by the launch seed, so a retake moves the machines. Room layouts can now use
+  cylinders, turned and glowing boxes, and side-angle close-ups (`angle`). Needs a new
+  games WebGL build from the Mac. (#PRNUM)
 - Public website: a course library section with every course and its trailer (Forge
   Manufacturing, Forklift and Hazard Communication as available now; Hospitality (until
   Jay signs off its content), Heat Illness, California Workplace Violence, Warehouse and Construction as coming soon), a

@@ -14,6 +14,11 @@ namespace SoteriaForge.Games
     /// on top of this one, this scene's camera is switched off, and the 3D screen for the
     /// template is added. If the build doesn't have the room, the flat screen is used
     /// when the view has what it needs, otherwise the learner is told plainly.
+    ///
+    /// A view can also list `config.sceneVariants`: versions of the same room with the
+    /// machines moved around (Guard Check's machine line). The launch seed picks one, so a
+    /// retake isn't the same walk from memory. A version this build doesn't have falls
+    /// back to `config.scene`, so an older WebGL build still plays.
     /// </summary>
     public sealed class ForgeGameRouter : MonoBehaviour
     {
@@ -28,7 +33,7 @@ namespace SoteriaForge.Games
             var room = string.IsNullOrEmpty(session.Problem) ? (string)session.Config["scene"] : null;
             if (!string.IsNullOrEmpty(room))
             {
-                var scene = SceneName(room);
+                var scene = PickVariant(session, SceneName(room));
                 if (Application.CanStreamedLevelBeLoaded(scene))
                 {
                     _loading = true;
@@ -48,6 +53,16 @@ namespace SoteriaForge.Games
                     break;
             }
             enabled = false;
+        }
+
+        /// <summary>The room version for this attempt: config.sceneVariants[seed % count]
+        /// when that scene is in the build, otherwise the plain config.scene.</summary>
+        private static string PickVariant(ForgeGameSession session, string fallback)
+        {
+            if (!(session.Config["sceneVariants"] is Newtonsoft.Json.Linq.JArray variants) || variants.Count == 0)
+                return fallback;
+            var pick = SceneName((string)variants[(int)(session.Seed % (ulong)variants.Count)] ?? "");
+            return Application.CanStreamedLevelBeLoaded(pick) ? pick : fallback;
         }
 
         /// <summary>"hazcom-glove-locker" is the scene HazcomGloveLocker.</summary>
