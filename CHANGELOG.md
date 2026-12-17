@@ -98,6 +98,12 @@ written after the fact from the git history.
 
 ### Changed
 
+- The Unity project `games/forge-unity` (all the Forge 3D sims) now opens and
+  builds with Unity 6.7 (6000.7.1f1): URP 17.7, Cinemachine and Input System
+  6.7.0, glTFast 6.21. Ambient occlusion moved from the PC renderer into the
+  default volume profile with the same settings. Open branches pick it up when
+  they merge `main`. (#PR)
+
 - iPhone app: the sign-in screen no longer offers "Set up a shared iPad" on phones
   (shared mode is for site iPads; MDM-managed phones still work). (#143)
 - iPad and iPhone app: Unity games and other cmi5 lessons fill the screen on iPad with
