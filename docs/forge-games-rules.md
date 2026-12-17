@@ -158,8 +158,14 @@ PascalCase), switches the games camera off and adds the 3D screen for the templa
   Two rooms use it: the Chemical Storeroom and Label Check (HazCom Lesson 2, labels checked
   against an SDS chart on the wall). A view can name its own Ray clips in `config.voice`
   (`intro`, `ugly`, `two-left`, `last-tag`, `pass`, `critical`, `not-yet`); missing ones
-  fall back to the storeroom's. A layout spot can set `close` (meters) for a nearer
-  close-up, so a bottle label can be read.
+  fall back to the storeroom's; an empty name plays nothing (used where a Spanish clip
+  isn't recorded yet). A layout spot can set `close` (meters) for a nearer close-up, so a
+  bottle label can be read, and `angle` (degrees, turned about the vertical) to look at it
+  from the side: a grinder's rest gap only shows from a front diagonal.
+  Guard Check (Machine Guarding Lesson 8) walks Line Two, a room of eight machines, with
+  three versions of the room: `config.sceneVariants` lists them and the launch seed picks
+  one (`seed % count`), so a retake moves the machines. Every version has the same spot
+  ids. A version missing from the build falls back to `config.scene`.
 - **Switchboard in a room** (`GloveLockerView`, the HazCom Glove Locker): job cards
   (`config.calls`: `{id, job, excerpt, feedback}`) come off the bench one at a time; tap
   the bin (`config.sockets`: `{id, label, detail}`, matched to the room's spots by id) or
@@ -188,10 +194,13 @@ Coach Ray's lines for the rooms are in `Resources/ForgeAudio/Ray` (`ForgeGameAud
 The rooms are built from layout files in `Assets/ForgeGames/Hazcom3D/*.layout.json` by
 **Soteria Forge > HazCom 3D > Build Rooms**, then **Bake Lighting**; the models are Poly
 Haven CC0, fetched by `Tools~/hazcom3d/fetch_polyhaven.py` (git-ignored, ~90 MB) and
-imported with glTFast. `Tools~/hazcom3d/preview/render.mjs` renders a layout with three.js
+imported with glTFast. Layout boxes can be `shape: "cylinder"` (with `axis` x, y or z),
+turned with `rotX`/`rotY`/`rotZ`, `metal`, and `glow: [r, g, b, strength]` for lamps and
+light-curtain beams. `Tools~/hazcom3d/machine_line.py` writes the three Line Two layouts
+and `machine_art.py` draws its signs and stickers. `Tools~/hazcom3d/preview/render.mjs` renders a layout with three.js
 to check placement without Unity. **Build Games WebGL** adds every built room to the build;
 a build without the room shows "coming" instead of the 3D screen. Preview in the Editor:
-set **Preview Game** to `preview-storeroom`, `preview-gloves`, `preview-labels`, `preview-eyewash` or `preview-spillbay`.
+set **Preview Game** to `preview-storeroom`, `preview-gloves`, `preview-labels`, `preview-eyewash`, `preview-spillbay` or `preview-guardcheck`.
 
 Ids can't contain `:` because the log uses it to separate a verb from its arguments.
 

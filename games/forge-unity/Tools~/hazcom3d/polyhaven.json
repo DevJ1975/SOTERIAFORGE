@@ -33,7 +33,10 @@
       "industrial_pastic_container",
       "WetFloorSign_01",
       "plastic_broom",
-      "hand_truck"
+      "hand_truck",
+      "power_box_01",
+      "metal_toolbox",
+      "bench_vice_01"
     ]
   },
   "textures": {

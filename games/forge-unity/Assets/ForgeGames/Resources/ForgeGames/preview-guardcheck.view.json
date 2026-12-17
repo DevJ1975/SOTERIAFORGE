@@ -1,0 +1,112 @@
+{
+  "id": "machine_guarding.guardcheck",
+  "lang": "en",
+  "title": "Guard Check: Line Two",
+  "kind": "hazard_hunt",
+  "config": {
+    "scene": "machine-line",
+    "sceneVariants": ["machine-line", "machine-line-b", "machine-line-c"],
+    "title": "It's before first shift on Line Two. Walk every machine and lean in close on the guards and the gaps. Hang a DANGER tag on anything that could hurt someone, and say why. You have one spare tag, so don't tag what's only ugly.",
+    "removeLabel": "Hang a tag",
+    "proceedLabel": "It's fine",
+    "reasons": [
+      {
+        "id": "bypassed",
+        "text": "A safety device is bypassed"
+      },
+      {
+        "id": "guard-off",
+        "text": "The guard is off"
+      },
+      {
+        "id": "gloves-rotating",
+        "text": "Gloves near a turning part"
+      },
+      {
+        "id": "rest-gap",
+        "text": "Work rest set too far out"
+      },
+      {
+        "id": "tongue-gap",
+        "text": "Top guard set too far out"
+      },
+      {
+        "id": "air-pressure",
+        "text": "Air too strong for cleaning"
+      },
+      {
+        "id": "dirty-dented",
+        "text": "The guard is dirty or dented"
+      },
+      {
+        "id": "no-sign",
+        "text": "A warning sign is missing"
+      }
+    ],
+    "spots": [
+      {
+        "id": "interlock-bypass",
+        "label": "Robot cell door switch",
+        "defect": true,
+        "finding": "The door switch is zip-tied shut with a spare key jammed in it, so the cell will run with the door open. Don't cut the tie or pull the key yourself: the cell could start moving. Keep people out, stop the line if you can do it from the panel, and report it to your supervisor now. Only an authorized person repairs it, under lockout. [29 CFR 1910.212(a)]"
+      },
+      {
+        "id": "belt-guard-off",
+        "label": "Belt drive on the press",
+        "defect": true,
+        "finding": "The belt guard is off and leaning on the floor while the drive runs. Where the belt meets the pulley it can pull in a glove or sleeve faster than you can let go. Stay clear, don't refit the guard yourself, and report it now. A guard comes off and goes back on only under lockout. [29 CFR 1910.219]"
+      },
+      {
+        "id": "gloves-at-drill",
+        "label": "Operator at the drill press",
+        "defect": true,
+        "finding": "She has work gloves on with her hand near the turning chuck. A glove can catch on the chuck or bit and wrap her hand in before she can let go. At a spinning spindle the answer is gloves off, sleeves buttoned or rolled, no rings, hair tied back. Ask her to stop the press, now and kindly. [29 CFR 1910.212(a)]"
+      },
+      {
+        "id": "rest-gap",
+        "label": "Bench grinder, left work rest",
+        "defect": true,
+        "finding": "The work rest sits more than half an inch from the wheel. A part can jam in the gap and drag your hand in. The rest goes no more than 1/8 inch from the wheel, and that is a maximum, not a target. Don't use it: tag it and have it adjusted with the grinder locked out. [29 CFR 1910.215(a)(4)]"
+      },
+      {
+        "id": "tongue-gap",
+        "label": "Bench grinder, top guard on the right",
+        "defect": true,
+        "finding": "The tongue guard at the top of the wheel is about an inch away from it. If the wheel bursts, pieces fly out of that opening toward your face. It must be set no more than 1/4 inch from the wheel, and safety glasses go on either way. [29 CFR 1910.215(b)(9), 1910.133]"
+      },
+      {
+        "id": "air-nozzle",
+        "label": "Shop air at the work bench",
+        "defect": true,
+        "finding": "The gauge is in the red, full line pressure, and the blow gun has a plain open tip. Air used for cleaning must be under 30 psi, with chip guarding and eye protection. Full-pressure air drives chips into eyes and skin. Use a pressure-reducing tip, and never blow off yourself or your clothes. [29 CFR 1910.242(b)]"
+      },
+      {
+        "id": "grinder-ok",
+        "label": "The second bench grinder",
+        "defect": false,
+        "finding": "Work rests and tongue guards are set close, and the eye shields are on. This one is fine. Still wear your safety glasses."
+      },
+      {
+        "id": "light-curtain",
+        "label": "Press with the light curtain",
+        "defect": false,
+        "finding": "The light curtain is on, showing green, and covers the whole opening. Nothing is taped, moved or bypassed. Fine. Whether it really stops the press is proven by the start-of-shift test in the operator's procedure."
+      },
+      {
+        "id": "ugly-guard",
+        "label": "Chain conveyor guard",
+        "defect": false,
+        "finding": "Scuffed and dented, but every bolt is in and nothing can reach the chain. Ugly isn't unsafe. Fine. Mention the wear at shift change if you like."
+      }
+    ],
+    "voice": {
+      "intro": "ray-guard-intro",
+      "ugly": "ray-guard-ugly",
+      "pass": "ray-guard-pass",
+      "critical": "ray-guard-critical",
+      "not-yet": "ray-guard-not-yet",
+      "two-left": "ray-store-two-left",
+      "last-tag": "ray-store-last-tag"
+    }
+  }
+}
