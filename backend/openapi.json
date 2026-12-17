@@ -203,6 +203,31 @@
                 }
             }
         },
+        "/api/app/android": {
+            "get": {
+                "operationId": "app_android_retrieve",
+                "description": "GET app/android: the Android twin of app/ios (same answer shape, so both apps\nshare one \"update available / update required\" screen design).",
+                "tags": [
+                    "app"
+                ],
+                "security": [
+                    {}
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/app/ios": {
             "get": {
                 "operationId": "app_ios_retrieve",

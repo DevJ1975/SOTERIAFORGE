@@ -24,6 +24,7 @@ from apps.accounts.models import Member, MfaFactor, Passkey, PasskeyChallenge, R
 from apps.accounts.tokens import issue_access
 from apps.audit.models import AuditEntry
 from conftest import make_member
+from forge import settings as settings_module
 
 PASSWORD = "correct horse battery staple"
 RP_ID = "soteriaforge.com"  # tests run with the default FORGE_ROOT_DOMAIN
@@ -543,3 +544,52 @@ def test_purge_expired_deletes_old_challenges(learner):
     )
     call_command("purge_expired")
     assert not PasskeyChallenge.objects.exists()
+
+
+def test_android_app_signs_in_with_its_apk_key_hash_origin(learner, settings):
+    # Android's Credential Manager signs a native app's answer for
+    # "android:apk-key-hash:<sha256 of the signing cert>" instead of a web origin. The
+    # request itself still comes from the app with Origin https://<rp id>, like iOS.
+    fingerprint = ":".join(f"{b:02X}" for b in range(32))
+    android_origin = "android:apk-key-hash:" + b64(bytes(range(32)))
+    settings.PASSKEY_ANDROID_ORIGINS = [android_origin]
+    assert settings_module._apk_key_hash_origin(fingerprint) == android_origin
+    assert settings_module._apk_key_hash_origin("not hex") is None
+
+    device = Authenticator()
+    add_passkey(learner, device)
+    client = APIClient()
+    client.credentials(HTTP_ORIGIN=f"https://{settings.PASSKEY_RP_ID}")
+    start = client.post("/api/auth/passkeys/sign-in/options", {}, format="json")
+    res = client.post(
+        "/api/auth/passkeys/sign-in",
+        {
+            "challengeId": start.data["challengeId"],
+            "credential": device.get(start.data["publicKey"], android_origin),
+            "client": "mobile",
+        },
+        format="json",
+    )
+    assert res.status_code == 200, res.content
+
+
+def test_unlisted_android_app_is_refused(learner, settings):
+    # Another app (another signing key) can't relay a passkey answer.
+    settings.PASSKEY_ANDROID_ORIGINS = ["android:apk-key-hash:" + b64(b"\x01" * 32)]
+    device = Authenticator()
+    add_passkey(learner, device)
+    client = APIClient()
+    client.credentials(HTTP_ORIGIN=f"https://{settings.PASSKEY_RP_ID}")
+    start = client.post("/api/auth/passkeys/sign-in/options", {}, format="json")
+    res = client.post(
+        "/api/auth/passkeys/sign-in",
+        {
+            "challengeId": start.data["challengeId"],
+            "credential": device.get(
+                start.data["publicKey"], "android:apk-key-hash:" + b64(b"\x02" * 32)
+            ),
+            "client": "mobile",
+        },
+        format="json",
+    )
+    assert res.status_code == 401

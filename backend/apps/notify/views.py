@@ -239,3 +239,22 @@ class AppVersionView(APIView):
                 "note": settings.FORGE_IOS_UPDATE_NOTE or None,
             }
         )
+
+
+class AndroidAppVersionView(APIView):
+    """GET app/android: the Android twin of app/ios (same answer shape, so both apps
+    share one "update available / update required" screen design)."""
+
+    permission_classes = [AllowAny]
+    authentication_classes = []
+
+    @extend_schema(responses=OpenApiTypes.OBJECT)
+    def get(self, request):
+        return Response(
+            {
+                "latestVersion": settings.FORGE_ANDROID_LATEST_VERSION or None,
+                "minimumVersion": settings.FORGE_ANDROID_MINIMUM_VERSION or None,
+                "storeUrl": settings.FORGE_ANDROID_STORE_URL or None,
+                "note": settings.FORGE_ANDROID_UPDATE_NOTE or None,
+            }
+        )
