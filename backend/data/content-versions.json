@@ -54,8 +54,8 @@
       "fingerprint": "f7d974da1029d5abdaa95d401b874d98e9288e432e602f29a57000000016e118"
     },
     "backend/data/library/general-industry/loto": {
-      "version": "0.4.0",
-      "fingerprint": "efde526ac2b88503e81b3470c61f601f894d02ccb08c567254f7fa8842664c61"
+      "version": "0.5.0",
+      "fingerprint": "779d36658104cec1af26431edb81e806976bfe237d08c3061c831e11071bf692"
     },
     "backend/data/library/general-industry/machine_guarding": {
       "version": "0.4.0",

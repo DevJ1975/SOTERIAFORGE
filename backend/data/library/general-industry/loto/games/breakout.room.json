@@ -1,0 +1,88 @@
+{
+  "scene": "loto-case-packer",
+  "mode": "hands",
+  "voice": {
+    "intro": "ray-loto-intro",
+    "condition-unlisted-feed": "ray-loto-unlisted",
+    "condition-accumulator": "ray-loto-accumulator",
+    "pass": "ray-loto-pass",
+    "critical": "ray-loto-critical",
+    "not-yet": "ray-loto-not-yet"
+  },
+  "devices": [
+    {
+      "spot": "procedure",
+      "label": "Procedure card",
+      "choices": [{ "id": "prepare", "short": "Read the procedure", "icon": "read" }]
+    },
+    {
+      "spot": "crew",
+      "label": "Packing crew",
+      "choices": [{ "id": "notify", "short": "Tell the crew", "icon": "talk" }]
+    },
+    {
+      "spot": "panel",
+      "label": "Operator panel",
+      "choices": [
+        { "id": "shutdown", "short": "Press STOP", "icon": "stop" },
+        { "id": "verify", "short": "All clear? Try START, then OFF", "icon": "try" },
+        { "id": "skip-verify", "short": "Skip the try", "icon": "skip" }
+      ]
+    },
+    {
+      "spot": "guard",
+      "label": "Guard door and jam",
+      "choices": [
+        { "id": "stop-and-reach", "short": "Reach in for the jam", "icon": "reach" },
+        { "id": "guard-interlock", "short": "Open the door, trust the switch", "icon": "door" }
+      ]
+    },
+    {
+      "spot": "mezz-panel",
+      "label": "Sub-panel MP-2",
+      "choices": [
+        { "id": "isolate-unlisted", "short": "Lock it out, stop the job", "icon": "trace" }
+      ]
+    },
+    {
+      "spot": "disconnect",
+      "label": "Main disconnect",
+      "choices": [
+        { "id": "isolate-electric", "short": "Turn it OFF", "icon": "off" },
+        { "id": "share-lock", "short": "Work under Rosa's lock", "icon": "share" }
+      ]
+    },
+    {
+      "spot": "station",
+      "label": "Lockout station",
+      "choices": [{ "id": "apply-locks", "short": "Lock and tag every device", "icon": "lock" }]
+    },
+    {
+      "spot": "hpu-disconnect",
+      "label": "Hydraulic unit disconnect",
+      "choices": [{ "id": "isolate-hpu", "short": "Turn it OFF", "icon": "off" }]
+    },
+    {
+      "spot": "elevator",
+      "label": "Case elevator",
+      "choices": [
+        { "id": "lower-elevator", "short": "Lower it or pin it", "icon": "lower" },
+        { "id": "under-elevator", "short": "Reach under it", "icon": "under" }
+      ]
+    },
+    {
+      "spot": "accumulator",
+      "label": "Accumulator",
+      "choices": [{ "id": "bleed-accumulator", "short": "Bleed it to zero", "icon": "bleed" }]
+    },
+    {
+      "spot": "air-drop",
+      "label": "Air supply",
+      "choices": [
+        { "id": "isolate-air", "short": "Close the valve", "icon": "valve" },
+        { "id": "bleed-air", "short": "Bleed it to zero", "icon": "bleed" },
+        { "id": "tag-only", "short": "Hang a tag, no lock", "icon": "tag" }
+      ]
+    }
+  ]
+}
