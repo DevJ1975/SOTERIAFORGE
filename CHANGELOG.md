@@ -170,6 +170,8 @@ written after the fact from the git history.
 
 ### Changed
 
+- Public website: the languages card and FAQ now say "Spanish" instead of "Mexican
+  Spanish", and list Portuguese and Arabic as coming soon.
 - HazCom (Your Right to Know + California): safety reviewer fixes. Nitrogen lesson now says the
   cylinder label does warn in words ("May displace oxygen..."); the training degreaser is a
   fictional brand with 555 numbers (no real company or emergency line); California says

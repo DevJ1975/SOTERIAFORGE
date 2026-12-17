@@ -71,12 +71,12 @@ export const ROADMAP_ITEMS: readonly RoadmapItem[] = [
     imageAlt: 'A crew in hi-vis vests playing a game together on tablets in a training room',
   },
   {
-    title: 'Forge en español',
-    kind: 'Mexican Spanish',
+    title: 'Forge in more languages',
+    kind: 'Spanish, Portuguese, Arabic',
     status: 'In testing',
     body:
-      'Forge Manufacturing in Mexican Spanish, lessons and activities, with a native ' +
-      'speaker reviewing every line before it ships.',
+      'Forge Manufacturing in Spanish, lessons and activities, with a native ' +
+      'speaker reviewing every line before it ships. Portuguese and Arabic are coming soon.',
     image: `${UP}/hero.webp`,
     imageSmall: `${UP}/hero-640.webp`,
     imageAlt: 'A worker in a hard hat and hi-vis vest walking a clean, well-lit plant floor',
