@@ -11,6 +11,12 @@ networking, its own UDP ports and port 443 for the TURN relay, which the main VP
 Traefik already owns. Step-by-step for the owner, including the locked-down Wi-Fi test
 and the load test: [docs/forge-live-classroom.md](../../docs/forge-live-classroom.md).
 
+> **Beta: on the Forge VPS itself.** Until Forge gets a second server, LiveKit runs
+> beside the app with `setup-same-host.sh` (`compose.same-host.yaml`, `configure.py
+--layout same-host`), using the Coolify proxy for TLS instead of Caddy. This README
+> describes the own-server layout used after the move. Both are in
+> [docs/forge-live-classroom.md](../../docs/forge-live-classroom.md).
+
 No LiveKit Cloud account is required. These files do not create a VPS, change DNS,
 install Docker or modify a firewall automatically.
 
