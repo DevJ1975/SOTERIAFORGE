@@ -1,4 +1,15 @@
-"""Generate private single-VPS media configuration; no cloud resources are changed."""
+"""Generate private media-server configuration; no cloud resources are changed.
+
+Two layouts (docs/forge-live-classroom.md):
+
+- ``own-server`` (default): LiveKit on its own VPS, with Caddy serving the media API
+  and the TURN relay on port 443 (compose.yaml).
+- ``same-host``: LiveKit beside the Forge app on the main VPS during the beta. The
+  Coolify proxy (Traefik) already owns port 443 there, so instead of Caddy this writes
+  a Traefik dynamic-config file that routes video.<root> and turn.<root> to LiveKit
+  (compose.same-host.yaml, set up by setup-same-host.sh). Moving to its own server later
+  is rerunning this with ``--layout own-server`` on the new box.
+"""
 
 import argparse
 import ipaddress
@@ -40,6 +51,20 @@ def public_ipv4(value: str) -> str:
     return str(address)
 
 
+def private_ipv4(value: str) -> str:
+    try:
+        address = ipaddress.IPv4Address(value)
+    except ipaddress.AddressValueError as exc:
+        raise argparse.ArgumentTypeError(
+            "Use the proxy network's gateway IPv4."
+        ) from exc
+    if not address.is_private:
+        raise argparse.ArgumentTypeError(
+            "The proxy gateway must be a private (Docker network) address."
+        )
+    return str(address)
+
+
 def configuration(
     *,
     media_domain: str,
@@ -47,7 +72,15 @@ def configuration(
     public_ip: str,
     api_key: str,
     api_secret: str,
+    layout: str = "own-server",
+    proxy_gateway: str | None = None,
 ) -> dict[str, str]:
+    if layout not in {"own-server", "same-host"}:
+        raise ValueError(f"Unknown layout {layout!r}")
+    if layout == "same-host" and not proxy_gateway:
+        raise ValueError(
+            "The same-host layout needs the proxy network's gateway address."
+        )
     # SNI routing matches LiveKit's official single-VM Caddy layer4 deployment.
     caddy = {
         "admin": {"listen": "127.0.0.1:2019"},
@@ -109,18 +142,75 @@ def configuration(
             "external_tls": True,
         },
     }
-    railway = (
+    if layout == "same-host":
+        # No Caddy and no Redis: one LiveKit node needs no Redis, and the Coolify proxy
+        # does TLS. LiveKit's HTTP API also listens on the Docker network's gateway so
+        # the proxy container can reach it; ufw keeps 7880 and 5349 closed to the
+        # internet (setup-same-host.sh).
+        del livekit["redis"]
+        livekit["bind_addresses"] = ["127.0.0.1", proxy_gateway]
+
+    # The four values the Forge API needs. On the Forge VPS each goes into
+    # deploy/vps/.env with deploy/vps/set-secret.sh (docs/forge-live-classroom.md).
+    forge_api = (
         f"LIVEKIT_URL=wss://{media_domain}\n"
         f"LIVEKIT_API_URL=https://{media_domain}\n"
         f"LIVEKIT_API_KEY={api_key}\n"
         f"LIVEKIT_API_SECRET={api_secret}\n"
     )
+    if layout == "same-host":
+        return {
+            "livekit.yaml": json.dumps(livekit, indent=2) + "\n",
+            "forge-api.env": forge_api,
+            "traefik-forge-media.yaml": traefik_routes(
+                media_domain, turn_domain, proxy_gateway or ""
+            ),
+        }
     return {
         "caddy.json": json.dumps(caddy, indent=2) + "\n",
         # JSON is a YAML subset and avoids introducing a templating/YAML dependency.
         "livekit.yaml": json.dumps(livekit, indent=2) + "\n",
-        "railway.env": railway,
+        "forge-api.env": forge_api,
     }
+
+
+def traefik_routes(media_domain: str, turn_domain: str, gateway: str) -> str:
+    """Coolify proxy routes for the same-host layout (copied to its dynamic folder).
+
+    - video.<root> is an ordinary HTTPS route (the WebSocket signalling and the API) to
+      LiveKit's port 7880. Priority 200 beats the learner app's catch-all tenant route.
+    - turn.<root> is a TCP route picked by TLS name (SNI). Traefik checks TCP routes
+      before HTTP ones on the same entry point, ends TLS with a Let's Encrypt
+      certificate, and passes the plain TURN stream to LiveKit's port 5349. This is the
+      route that gets video through company Wi-Fi that only allows HTTPS.
+    """
+    return f"""# Written by deploy/livekit/configure.py --layout same-host. Do not edit by hand.
+http:
+  routers:
+    forge-video:
+      entryPoints: [https]
+      rule: "Host(`{media_domain}`)"
+      priority: 200
+      service: forge-video
+      tls: {{certResolver: letsencrypt}}
+  services:
+    forge-video:
+      loadBalancer:
+        servers:
+          - url: "http://{gateway}:7880"
+tcp:
+  routers:
+    forge-turn:
+      entryPoints: [https]
+      rule: "HostSNI(`{turn_domain}`)"
+      service: forge-turn
+      tls: {{certResolver: letsencrypt}}
+  services:
+    forge-turn:
+      loadBalancer:
+        servers:
+          - address: "{gateway}:5349"
+"""
 
 
 def write_configuration(output: Path, files: dict[str, str]) -> None:
@@ -138,7 +228,17 @@ def main() -> None:
     parser.add_argument("--turn-domain", required=True, type=hostname)
     parser.add_argument("--public-ip", required=True, type=public_ipv4)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument(
+        "--layout", choices=["own-server", "same-host"], default="own-server"
+    )
+    parser.add_argument(
+        "--proxy-gateway",
+        type=private_ipv4,
+        help="same-host only: the gateway IP of the Coolify proxy's Docker network",
+    )
     args = parser.parse_args()
+    if args.layout == "same-host" and not args.proxy_gateway:
+        parser.error("--layout same-host needs --proxy-gateway.")
     if args.media_domain == args.turn_domain:
         parser.error("Media and TURN need distinct DNS hostnames for TLS routing.")
     if args.output.exists():
@@ -152,13 +252,16 @@ def main() -> None:
         public_ip=args.public_ip,
         api_key=f"forge_{secrets.token_hex(12)}",
         api_secret=secrets.token_hex(32),
+        layout=args.layout,
+        proxy_gateway=args.proxy_gateway,
     )
     write_configuration(args.output, files)
     print(
         f"Private media configuration written to {args.output}. No services were changed."
     )
     print(
-        "Transfer it securely to the VPS; import railway.env only into the Django API service."
+        "Copy it securely to the media server. Put the four values in forge-api.env into the "
+        "Forge API's settings only (deploy/vps/set-secret.sh), never into a web app."
     )
 
 

@@ -3,7 +3,12 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 import { ASSURANCE_ENV } from '@assurance/auth';
 import { ConnectionState, Room, RoomEvent, ScreenSharePresets } from 'livekit-client';
-import { CLASSROOM_ROOM_FACTORY, Classroom, EngageService } from './engage.service';
+import {
+  CLASSROOM_ROOM_FACTORY,
+  Classroom,
+  ENGAGE_LOBBY_WAIT,
+  EngageService,
+} from './engage.service';
 
 const classroom: Classroom = {
   id: 'classroom-1',
@@ -20,6 +25,8 @@ describe('EngageService', () => {
   let room: Room;
   let connect: jest.SpyInstance;
   let disconnect: jest.SpyInstance;
+  let releaseLobby: () => void = () => undefined;
+  const lobbyTick = () => new Promise<void>((resolve) => (releaseLobby = resolve));
 
   beforeEach(() => {
     room = new Room();
@@ -35,6 +42,8 @@ describe('EngageService', () => {
         provideHttpClientTesting(),
         { provide: ASSURANCE_ENV, useValue: { apiBaseUrl: 'https://api.example.com/' } },
         { provide: CLASSROOM_ROOM_FACTORY, useValue: () => room },
+        // The lobby waits between asks; here each wait ends as soon as the test says.
+        { provide: ENGAGE_LOBBY_WAIT, useValue: () => lobbyTick() },
       ],
     });
     service = TestBed.inject(EngageService);
@@ -214,6 +223,73 @@ describe('EngageService', () => {
     await join();
     await service.startAudio();
     expect(start).toHaveBeenCalledTimes(1);
+  });
+
+  it('waits in the lobby, asking again, until the trainer lets the learner in', async () => {
+    const pending = service.join(classroom);
+    http
+      .expectOne(`${base}/classroom-1/join`)
+      .flush({ waiting: true, canScreenShare: false, sessionId: 'session-1' });
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(service.waitingIn()).toEqual(classroom);
+    expect(connect).not.toHaveBeenCalled();
+
+    releaseLobby();
+    await new Promise((resolve) => setTimeout(resolve));
+    http.expectOne(`${base}/classroom-1/join`).flush({
+      serverUrl: 'wss://media.example.com',
+      token: 'short-lived-token',
+      canScreenShare: false,
+      sessionId: 'session-1',
+    });
+    await pending;
+    expect(service.waitingIn()).toBeNull();
+    expect(connect).toHaveBeenCalledWith('wss://media.example.com', 'short-lived-token');
+  });
+
+  it('leaving the lobby stops asking', async () => {
+    const pending = service.join(classroom);
+    http.expectOne(`${base}/classroom-1/join`).flush({ waiting: true, canScreenShare: false });
+    await Promise.resolve();
+    await Promise.resolve();
+    await service.leave();
+    expect(service.waitingIn()).toBeNull();
+    releaseLobby();
+    await pending;
+    http.expectNone(`${base}/classroom-1/join`);
+  });
+
+  it('a learner turned away from the lobby is told why', async () => {
+    const pending = service.join(classroom);
+    http.expectOne(`${base}/classroom-1/join`).flush({ waiting: true, canScreenShare: false });
+    await Promise.resolve();
+    await Promise.resolve();
+    releaseLobby();
+    await new Promise((resolve) => setTimeout(resolve));
+    http
+      .expectOne(`${base}/classroom-1/join`)
+      .flush(
+        { detail: 'The host removed you from this session.' },
+        { status: 403, statusText: 'Forbidden' },
+      );
+    await pending;
+    expect(service.waitingIn()).toBeNull();
+    expect(service.error()).toBe('The host removed you from this session.');
+  });
+
+  it('follows the rights the trainer gives and takes away, and reads roles', async () => {
+    await join();
+    room.localParticipant.permissions = {
+      canPublishSources: [1],
+    } as unknown as typeof room.localParticipant.permissions;
+    room.localParticipant.metadata = '{"role":"learner"}';
+    room.emit(RoomEvent.ParticipantPermissionsChanged, undefined, room.localParticipant);
+    expect(service.canUseCamera()).toBe(true);
+    expect(service.canUseMicrophone()).toBe(false);
+    expect(service.canScreenShare()).toBe(false);
+    expect(service.tiles()[0].role).toBe('learner');
+    expect(service.tiles()[0].staff).toBe(false);
   });
 });
 

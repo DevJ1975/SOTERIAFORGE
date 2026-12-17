@@ -10,7 +10,65 @@ import unittest
 import uuid
 from pathlib import Path
 
-from configure import configuration, hostname, public_ipv4, write_configuration
+from configure import (
+    configuration,
+    hostname,
+    private_ipv4,
+    public_ipv4,
+    write_configuration,
+)
+
+
+class SameHostTests(unittest.TestCase):
+    """LiveKit beside the Forge app on the main VPS, behind the Coolify proxy."""
+
+    def files(self):
+        return configuration(
+            media_domain="video.example.com",
+            turn_domain="turn.example.com",
+            public_ip="8.8.8.8",
+            api_key="forge_test",
+            api_secret="a" * 64,
+            layout="same-host",
+            proxy_gateway="10.0.1.1",
+        )
+
+    def test_no_caddy_or_redis_and_api_reachable_from_the_proxy(self):
+        files = self.files()
+        self.assertEqual(
+            set(files), {"livekit.yaml", "forge-api.env", "traefik-forge-media.yaml"}
+        )
+        livekit = json.loads(files["livekit.yaml"])
+        self.assertNotIn("redis", livekit)
+        self.assertEqual(livekit["bind_addresses"], ["127.0.0.1", "10.0.1.1"])
+        self.assertEqual(livekit["rtc"]["node_ip"], "8.8.8.8")
+        self.assertTrue(livekit["turn"]["external_tls"])
+
+    def test_traefik_routes_video_over_https_and_turn_by_tls_name(self):
+        routes = self.files()["traefik-forge-media.yaml"]
+        self.assertIn('rule: "Host(`video.example.com`)"', routes)
+        self.assertIn("priority: 200", routes)
+        self.assertIn('url: "http://10.0.1.1:7880"', routes)
+        self.assertIn('rule: "HostSNI(`turn.example.com`)"', routes)
+        self.assertIn('address: "10.0.1.1:5349"', routes)
+        self.assertEqual(routes.count("certResolver: letsencrypt"), 2)
+
+    def test_same_host_needs_the_gateway(self):
+        with self.assertRaises(ValueError):
+            configuration(
+                media_domain="video.example.com",
+                turn_domain="turn.example.com",
+                public_ip="8.8.8.8",
+                api_key="k",
+                api_secret="s",
+                layout="same-host",
+            )
+
+    def test_gateway_must_be_private(self):
+        self.assertEqual(private_ipv4("10.0.1.1"), "10.0.1.1")
+        for bad in ["8.8.8.8", "not-an-ip"]:
+            with self.assertRaises(argparse.ArgumentTypeError):
+                private_ipv4(bad)
 
 
 class ConfigurationTests(unittest.TestCase):
@@ -60,9 +118,9 @@ class ConfigurationTests(unittest.TestCase):
         self.assertEqual(turn["tls_port"], 5349)
         self.assertEqual(turn["udp_port"], 3478)
 
-    def test_railway_variables_match_media_credentials(self):
+    def test_forge_api_variables_match_media_credentials(self):
         env = dict(
-            line.split("=", 1) for line in self.files()["railway.env"].splitlines()
+            line.split("=", 1) for line in self.files()["forge-api.env"].splitlines()
         )
         self.assertEqual(env["LIVEKIT_URL"], "wss://video.example.com")
         self.assertEqual(env["LIVEKIT_API_URL"], "https://video.example.com")
@@ -126,7 +184,7 @@ class ConfigurationTests(unittest.TestCase):
             result = subprocess.run(
                 args, check=True, capture_output=True, text=True, timeout=5
             )
-            original = (output / "railway.env").read_text()
+            original = (output / "forge-api.env").read_text()
             env = dict(line.split("=", 1) for line in original.splitlines())
             self.assertEqual(len(env["LIVEKIT_API_SECRET"]), 64)
             self.assertTrue(env["LIVEKIT_API_KEY"].startswith("forge_"))
@@ -136,7 +194,7 @@ class ConfigurationTests(unittest.TestCase):
             )
             self.assertNotEqual(retry.returncode, 0)
             self.assertIn("Refusing to overwrite", retry.stderr)
-            self.assertEqual((output / "railway.env").read_text(), original)
+            self.assertEqual((output / "forge-api.env").read_text(), original)
 
     def test_cli_rejects_matching_tls_domains_without_writing_files(self):
         with tempfile.TemporaryDirectory() as directory:

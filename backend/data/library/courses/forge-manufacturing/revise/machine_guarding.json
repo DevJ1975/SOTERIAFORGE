@@ -1,0 +1,572 @@
+{
+  "objectives": [
+    {
+      "tag": "GI.GUARD.1",
+      "text": "Point out the point of operation, power transmission parts, rotating parts and nip points on a machine."
+    },
+    {
+      "tag": "GI.GUARD.2",
+      "text": "Tell fixed, interlocked and adjustable guards and safeguarding devices apart and say what each one does."
+    },
+    {
+      "tag": "GI.GUARD.3",
+      "text": "Refuse to run or bypass a machine with a missing, broken or defeated guard, report it, and lock out before going past a guard."
+    },
+    {
+      "tag": "GI.GUARD.4",
+      "text": "Check bench grinder gaps (work rest 1/8 inch, tongue guard 1/4 inch) and use compressed air for cleaning only under 30 psi with chip guarding and eye protection."
+    }
+  ],
+  "goals": [
+    "Find where a machine can hurt you.",
+    "Know your guards: fixed, interlocked, adjustable, and devices.",
+    "Never run or bypass a machine with a bad guard. Lock out to go past one.",
+    "Check a bench grinder and use shop air the safe way."
+  ],
+  "goalsSay": "Here's what you'll be able to do by the end of this lesson. Find where a machine can hurt you. Know your guards: fixed, interlocked, adjustable, and devices like light curtains. Never run or bypass a machine with a bad guard, and lock it out to go past one. And check a bench grinder and use shop air the safe way.",
+  "notes": {
+    "a2": "Stand at a machine and have the group name its point of operation and power transmission parts.",
+    "a3": "Ask learners to check for loose sleeves, rings and long hair right now.",
+    "a4": "Transition to the grinder hunt. Untimed; retries allowed.",
+    "b1": "Show a fixed guard and the tool it takes to remove it.",
+    "b2": "Interlocks are for routine access only. Service and maintenance need lockout.",
+    "b3": "Show any light curtains or two-hand controls on site.",
+    "b4": "Bring a feeler gauge or coin to check a real grinder's gaps.",
+    "b5": "Show a 30 psi safety nozzle. Never blow off clothing or skin.",
+    "b6": "Stress: no gloves at a turning spindle, chuck or bit.",
+    "c1": "Ask: has a guard ever slowed you down? That's the report to make.",
+    "c2": "Show how to tag a machine with a missing guard and who to tell.",
+    "c3": "Ties back to Lesson 7: going past a guard is servicing, so lock it out.",
+    "c4": "Close the story: what would have kept the glove from catching?"
+  },
+  "critical": ["k5", "guard-07", "guard-08"],
+  "fix": {
+    "k3": {
+      "options": {
+        "c": "Under 30 psi, with guarding and PPE"
+      }
+    },
+    "k4": {
+      "options": {
+        "c": "It stops and won't run until closed.",
+        "d": "An alarm sounds, but the machine keeps running until you press stop."
+      }
+    },
+    "k5": {
+      "options": {
+        "b": "Don't run it. Tag it and tell.",
+        "d": "Wait until break to mention it to your supervisor, then keep working."
+      }
+    },
+    "guard-01": {
+      "options": {
+        "a": "The die area of a press",
+        "b": "The motor's power cord where it runs to the wall outlet"
+      },
+      "incorrect": "The point of operation is where the work happens, like the die area of a punch press. [1910.212(a)(3)]"
+    },
+    "guard-02": {
+      "options": {
+        "b": "Where two parts meet and pull you in",
+        "a": "A sharp, burred edge left on sheet metal after it's been cut"
+      },
+      "incorrect": "A sharp edge cuts, but a nip point pulls you in: two parts moving together, like a belt onto a pulley."
+    },
+    "guard-03": {
+      "incorrect": "Trays, lights and mats don't move. A shaft coupling transmits power and must be guarded. [1910.219]"
+    },
+    "guard-04": {
+      "options": {
+        "d": "It's bolted on and takes a tool to remove"
+      },
+      "incorrect": "Stopping when opened is an interlocked guard. A fixed guard is bolted on and takes a tool to remove."
+    },
+    "guard-05": {
+      "options": {
+        "a": "Stops the machine if the beam is broken",
+        "b": "Lights up the work area so the operator can see the parts better"
+      },
+      "incorrect": "A light curtain isn't a work light. Breaking its beam stops the hazardous motion."
+    },
+    "guard-06": {
+      "options": {
+        "b": "It must not create a hazard of its own",
+        "a": "It may create a new hazard if it lets the line run faster"
+      },
+      "incorrect": "A guard can't trade one hazard for another, and you shouldn't be able to reach through it. [1910.212(a)(2)]"
+    },
+    "guard-07": {
+      "options": {
+        "c": "Report it and don't run it bypassed"
+      },
+      "incorrect": "Copying, ignoring or removing it puts people at risk. Report it and don't run it bypassed."
+    },
+    "guard-08": {
+      "incorrect": "Speed, gloves or a lookout don't control the energy. Going past a guard into the danger zone means lockout first. [1910.147]"
+    },
+    "guard-09": {
+      "options": {
+        "a": "Guards on and interlocks working",
+        "c": "Check the paint and labels on the machine for any wear or fading"
+      },
+      "incorrect": "Paint and labels can wait. Before you start: guards on, interlocks working, nothing in the danger zone."
+    },
+    "guard-10": {
+      "incorrect": "The work rest is within 1/8 inch. A wider gap can grab the part and your hand. [1910.215(a)(4)]"
+    },
+    "guard-11": {
+      "incorrect": "The tongue guard is within 1/4 inch, and it's never removed. [1910.215(b)(9)]"
+    },
+    "guard-12": {
+      "options": {
+        "d": "30 psi, with chip guarding and PPE"
+      },
+      "incorrect": "Cleaning air stays under 30 psi, with chip guarding and eye protection. [1910.242(b)]"
+    }
+  },
+  "addQuiz": [
+    {
+      "id": "k6",
+      "type": "mcq",
+      "prompt": "Look at this interlock switch. What's wrong?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "The switch is the wrong color"
+        },
+        {
+          "id": "b",
+          "text": "It's tied and taped shut: bypassed",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Nothing; it's holding the door closed"
+        },
+        {
+          "id": "d",
+          "text": "The tape should be yellow"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. A taped or tied interlock is defeated. Don't run it; report it.",
+        "incorrect": "Zip ties and tape hold the switch closed so the machine runs with the door open. That's a bypassed guard."
+      },
+      "image": {
+        "src": "picture:bypass",
+        "alt": "A red door interlock switch held closed with zip ties and duct tape."
+      },
+      "critical": true
+    },
+    {
+      "id": "k7",
+      "type": "mcq",
+      "prompt": "The guard on this tail pulley is off and leaning on the frame. What's the hazard?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Noise from the belt"
+        },
+        {
+          "id": "b",
+          "text": "A trip over the guard"
+        },
+        {
+          "id": "c",
+          "text": "A nip point that can pull you in",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Belt wear, which only matters for maintenance"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. A belt running onto a pulley is an in-running nip point.",
+        "incorrect": "The belt running onto the pulley is a nip point. Without the guard, it can pull in fingers and sleeves."
+      },
+      "image": {
+        "src": "picture:nip",
+        "alt": "A conveyor belt wrapping onto its tail pulley, with the mesh guard removed and leaning on the frame."
+      }
+    },
+    {
+      "id": "k8",
+      "type": "mcq",
+      "prompt": "How is the operator protected from the press in this picture?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A sign on the press"
+        },
+        {
+          "id": "b",
+          "text": "Thick gloves"
+        },
+        {
+          "id": "c",
+          "text": "Working faster"
+        },
+        {
+          "id": "d",
+          "text": "A light curtain and two-hand controls",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. The light curtain stops the stroke, and two-hand controls keep both hands on the buttons.",
+        "incorrect": "Gloves, speed and signs don't stop a press. The light curtain and two-hand controls do."
+      },
+      "image": {
+        "src": "picture:light_curtain",
+        "alt": "A power press with a light curtain and an operator using two-hand palm buttons."
+      }
+    },
+    {
+      "id": "k9",
+      "type": "mcq",
+      "prompt": "You're about to run the drill press with leather gloves on. What should you do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Take the gloves off near the turning spindle",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Keep them on for grip"
+        },
+        {
+          "id": "c",
+          "text": "Switch to thicker gloves"
+        },
+        {
+          "id": "d",
+          "text": "Wear one glove on the hand that holds the part"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. No gloves at a turning spindle, chuck or bit.",
+        "incorrect": "Any glove can catch and wind you in. Take them off near the turning spindle."
+      },
+      "critical": true
+    },
+    {
+      "id": "k10",
+      "type": "mcq",
+      "prompt": "The fixed guard on your machine makes it hard to clear chips. What's the right move?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Report it so it can be fixed properly",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Leave the guard off"
+        },
+        {
+          "id": "c",
+          "text": "Bend the guard"
+        },
+        {
+          "id": "d",
+          "text": "Prop the guard open with a block of wood while you clear chips"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. A guard in the way is a report, not a reason to defeat it.",
+        "incorrect": "Removing, bending or propping a guard defeats it. Report it."
+      }
+    }
+  ],
+  "addBank": [
+    {
+      "id": "guard-13",
+      "objective": "GI.GUARD.1",
+      "type": "mcq",
+      "prompt": "Where is the point of operation in this picture?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Where the punch meets the steel sheet",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "The control buttons"
+        },
+        {
+          "id": "c",
+          "text": "The base of the press"
+        },
+        {
+          "id": "d",
+          "text": "The power cord that runs to the press motor"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. The point of operation is where the work happens.",
+        "incorrect": "The point of operation is where the work happens: where the punch meets the sheet."
+      },
+      "image": {
+        "src": "picture:point_op",
+        "alt": "The punch of a press brake coming down on a steel sheet while the operator's hands stay back."
+      }
+    },
+    {
+      "id": "guard-14",
+      "objective": "GI.GUARD.1",
+      "type": "mcq",
+      "prompt": "What hazard does this exposed coupling create?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A slip hazard"
+        },
+        {
+          "id": "b",
+          "text": "It can catch and wind clothing or hair",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "A fire hazard"
+        },
+        {
+          "id": "d",
+          "text": "Electrical shock, because the coupling carries current"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Rotating parts catch and wind. Couplings must be guarded. [1910.219]",
+        "incorrect": "Rotating couplings catch and wind sleeves, gloves and hair. They must be guarded. [1910.219]"
+      },
+      "image": {
+        "src": "picture:rotating",
+        "alt": "An exposed spinning shaft coupling between a motor and a pump."
+      },
+      "critical": true
+    },
+    {
+      "id": "guard-15",
+      "objective": "GI.GUARD.2",
+      "type": "mcq",
+      "prompt": "What type of guard is this?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A light curtain"
+        },
+        {
+          "id": "b",
+          "text": "An interlocked guard"
+        },
+        {
+          "id": "c",
+          "text": "A fixed guard",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "A two-hand control"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Bolted mesh that takes a tool to remove is a fixed guard.",
+        "incorrect": "Bolted-on mesh that takes a tool to remove is a fixed guard."
+      },
+      "image": {
+        "src": "picture:fixed_guard",
+        "alt": "A machine fully enclosed in bolted yellow mesh guards with a clear panel."
+      }
+    },
+    {
+      "id": "guard-16",
+      "objective": "GI.GUARD.2",
+      "type": "mcq",
+      "prompt": "What does the red switch on this guard door do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Counts how many times the door is opened each shift"
+        },
+        {
+          "id": "b",
+          "text": "Opens the door"
+        },
+        {
+          "id": "c",
+          "text": "Turns on the lights"
+        },
+        {
+          "id": "d",
+          "text": "Stops the machine when the door opens",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. That's an interlock: open the door, the machine stops.",
+        "incorrect": "That red switch is the interlock. Opening the door stops the machine."
+      },
+      "image": {
+        "src": "picture:interlock",
+        "alt": "A hinged clear guard door on a packaging machine with a red interlock switch on the frame."
+      }
+    },
+    {
+      "id": "guard-17",
+      "objective": "GI.GUARD.4",
+      "type": "mcq",
+      "prompt": "What is this machinist doing right?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Safety glasses and a safety nozzle aimed away",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Blowing chips toward a coworker"
+        },
+        {
+          "id": "c",
+          "text": "Blowing off their own clothes"
+        },
+        {
+          "id": "d",
+          "text": "Using full shop pressure to get the chips off faster"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Safety nozzle under 30 psi, aimed away, with eye protection. [1910.242(b)]",
+        "incorrect": "Never at people or clothes, and never at full pressure. Under 30 psi, aimed away, eyes protected. [1910.242(b)]"
+      },
+      "image": {
+        "src": "picture:air_gun",
+        "alt": "A machinist in safety glasses blowing chips off a fixture with a safety nozzle pointed away."
+      }
+    },
+    {
+      "id": "guard-18",
+      "objective": "GI.GUARD.2",
+      "type": "mcq",
+      "prompt": "Where should the upper blade guard on this band saw be?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Raised all the way"
+        },
+        {
+          "id": "b",
+          "text": "Lowered close to the work",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Removed for thick stock"
+        },
+        {
+          "id": "d",
+          "text": "Anywhere, as long as the operator keeps their hands at least a foot from the blade"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Adjustable guards are set close to the work.",
+        "incorrect": "Adjustable guards are set as close to the work as possible, every cut."
+      },
+      "image": {
+        "src": "picture:band_saw",
+        "alt": "An operator feeding wood into a band saw with its upper blade guard lowered close to the work."
+      }
+    },
+    {
+      "id": "guard-19",
+      "objective": "GI.GUARD.3",
+      "type": "mcq",
+      "prompt": "What is this operator doing right?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Putting the guard on themselves"
+        },
+        {
+          "id": "b",
+          "text": "Running the machine without the panel"
+        },
+        {
+          "id": "c",
+          "text": "Stopped the machine and is reporting the guard",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Waiting until the end of the shift to tell anyone"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Stop it, tag it, tell your supervisor.",
+        "incorrect": "A guard on the floor means stop, tag and report. Don't run it or wait."
+      },
+      "image": {
+        "src": "picture:report_guard",
+        "alt": "An operator showing a supervisor a stopped machine with a guard panel lying on the floor."
+      }
+    },
+    {
+      "id": "guard-20",
+      "objective": "GI.GUARD.4",
+      "type": "mcq",
+      "prompt": "When you first switch on a bench grinder, where should you stand?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Behind the wheel"
+        },
+        {
+          "id": "b",
+          "text": "Right in front of the wheel"
+        },
+        {
+          "id": "c",
+          "text": "To one side of the wheel",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Anywhere, as long as the eye shield is down and you're wearing glasses"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Stand aside at startup in case a wheel breaks.",
+        "incorrect": "A cracked wheel can burst at startup. Stand to one side."
+      }
+    }
+  ]
+}

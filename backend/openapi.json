@@ -4482,6 +4482,7 @@
         "/api/engage/classrooms/{classroom_id}/join": {
             "post": {
                 "operationId": "engage_classrooms_join_create",
+                "description": "Media credentials for one classroom.\n\nWith a live session the room rules apply: a locked class lets nobody new in, a class\nwith the lobby on holds newcomers until a trainer admits them (the reply says\n`waiting` and carries no token), and the token only allows the sources the class\nrules give this person (engage/room.py).",
                 "parameters": [
                     {
                         "in": "path",
@@ -4563,6 +4564,32 @@
                             "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/SessionState"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/engage/connection-check": {
+            "post": {
+                "operationId": "engage_connection_check_create",
+                "description": "Credentials for \"Check this device\": can this network carry a live class?\n\nAny active member of the company may run it (an IT person checking a plant's Wi-Fi\nonly needs a learner login). It joins a private throwaway room of one, never a\nclassroom, so it cannot be used to listen in on a class.",
+                "tags": [
+                    "engage"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConnectionCheck"
                                 }
                             }
                         },
@@ -5858,7 +5885,7 @@
         "/api/engage/sessions/{session_id}/participants/{member_id}/moderate": {
             "post": {
                 "operationId": "engage_sessions_participants_moderate_create",
-                "description": "Host controls: mute a microphone, lower a hand, or remove someone for the session.",
+                "description": "Trainer controls for one person (see ModerateSerializer for the actions).\n\nHosts and this session's co-hosts may use them. Only a host may change someone's\nrole, and nobody can moderate a host: hosting comes from the account, so a trainer\ncan never be muted, demoted or removed by a co-host.",
                 "parameters": [
                     {
                         "in": "path",
@@ -6008,6 +6035,63 @@
                             "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/BeatResults"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/engage/sessions/{session_id}/room": {
+            "post": {
+                "operationId": "engage_sessions_room_create",
+                "description": "Trainer controls for the whole room (see RoomControlSerializer for the actions).\n\nHosts and co-hosts. Media rules, the lock and the lobby belong to Forge's own video;\na Zoom class uses Zoom's host controls for those, and gets the rest (timer, eyes up,\nspotlight, call on) here.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "session_id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "engage"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RoomControlRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RoomControlRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RoomControlRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SessionState"
                                 }
                             }
                         },
@@ -13176,15 +13260,6 @@
                     "username"
                 ]
             },
-            "ActionEnum": {
-                "enum": [
-                    "mute",
-                    "remove",
-                    "lower_hand"
-                ],
-                "type": "string",
-                "description": "* `mute` - mute\n* `remove` - remove\n* `lower_hand` - lower_hand"
-            },
             "ActivityCreateKindEnum": {
                 "enum": [
                     "poll",
@@ -15011,6 +15086,14 @@
                     }
                 }
             },
+            "CameraPolicyEnum": {
+                "enum": [
+                    "allowed",
+                    "off"
+                ],
+                "type": "string",
+                "description": "* `allowed` - allowed\n* `off` - off"
+            },
             "CategoryEnum": {
                 "enum": [
                     "signing_in",
@@ -16578,6 +16661,25 @@
                     "lrsConfigured",
                     "storageConfigured",
                     "xapiRecordingEnabled"
+                ]
+            },
+            "ConnectionCheck": {
+                "type": "object",
+                "description": "Credentials for the site connection check. Zoom classes have nothing to check here.",
+                "properties": {
+                    "provider": {
+                        "$ref": "#/components/schemas/ProviderEnum"
+                    },
+                    "serverUrl": {
+                        "type": "string",
+                        "format": "uri"
+                    },
+                    "token": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "provider"
                 ]
             },
             "ContentTypeEnum": {
@@ -19303,6 +19405,9 @@
                         "type": "string",
                         "format": "uuid",
                         "nullable": true
+                    },
+                    "waiting": {
+                        "type": "boolean"
                     }
                 },
                 "required": [
@@ -20636,6 +20741,15 @@
                     "code"
                 ]
             },
+            "MicPolicyEnum": {
+                "enum": [
+                    "open",
+                    "hands_only",
+                    "off"
+                ],
+                "type": "string",
+                "description": "* `open` - open\n* `hands_only` - hands_only\n* `off` - off"
+            },
             "ModeEnum": {
                 "enum": [
                     "graded",
@@ -20644,16 +20758,51 @@
                 "type": "string",
                 "description": "* `graded` - graded\n* `check` - check"
             },
+            "ModerateActionEnum": {
+                "enum": [
+                    "mute",
+                    "remove",
+                    "lower_hand",
+                    "admit",
+                    "deny",
+                    "set_role",
+                    "set_rights"
+                ],
+                "type": "string",
+                "description": "* `mute` - mute\n* `remove` - remove\n* `lower_hand` - lower_hand\n* `admit` - admit\n* `deny` - deny\n* `set_role` - set_role\n* `set_rights` - set_rights"
+            },
             "ModerateRequest": {
                 "type": "object",
+                "description": "One trainer action on one person.\n\n- mute / lower_hand / remove: as before.\n- admit / deny: let someone in from the lobby, or turn them away for this session.\n- set_role: host only; `role` is learner, cohost or observer.\n- set_rights: a per-person exception to the class rules. Each of mic, camera and\n  screen is \"allow\", \"block\" or \"class\" (follow the class rule again); leave one\n  out to keep it as it is.",
                 "properties": {
                     "action": {
-                        "$ref": "#/components/schemas/ActionEnum"
+                        "$ref": "#/components/schemas/ModerateActionEnum"
+                    },
+                    "role": {
+                        "$ref": "#/components/schemas/ModerateRoleEnum"
+                    },
+                    "mic": {
+                        "$ref": "#/components/schemas/PersonRightEnum"
+                    },
+                    "camera": {
+                        "$ref": "#/components/schemas/PersonRightEnum"
+                    },
+                    "screen": {
+                        "$ref": "#/components/schemas/PersonRightEnum"
                     }
                 },
                 "required": [
                     "action"
                 ]
+            },
+            "ModerateRoleEnum": {
+                "enum": [
+                    "learner",
+                    "cohost",
+                    "observer"
+                ],
+                "type": "string",
+                "description": "* `learner` - learner\n* `cohost` - cohost\n* `observer` - observer"
             },
             "Module": {
                 "type": "object",
@@ -22100,6 +22249,15 @@
                     "email",
                     "id"
                 ]
+            },
+            "PersonRightEnum": {
+                "enum": [
+                    "allow",
+                    "block",
+                    "class"
+                ],
+                "type": "string",
+                "description": "* `allow` - allow\n* `block` - block\n* `class` - class"
             },
             "PinLoginRequest": {
                 "type": "object",
@@ -23884,6 +24042,61 @@
                 "type": "string",
                 "description": "* `superadmin` - Superadmin\n* `tenant_admin` - Tenant Admin\n* `instructor` - Instructor\n* `learner` - Learner\n* `b2c_customer` - B2C Customer"
             },
+            "RoomControlActionEnum": {
+                "enum": [
+                    "policy",
+                    "mute_all",
+                    "lock",
+                    "unlock",
+                    "lobby_on",
+                    "lobby_off",
+                    "eyes_up",
+                    "eyes_down",
+                    "timer",
+                    "clear_timer",
+                    "spotlight",
+                    "clear_spotlight",
+                    "call_on",
+                    "clear_call_on"
+                ],
+                "type": "string",
+                "description": "* `policy` - policy\n* `mute_all` - mute_all\n* `lock` - lock\n* `unlock` - unlock\n* `lobby_on` - lobby_on\n* `lobby_off` - lobby_off\n* `eyes_up` - eyes_up\n* `eyes_down` - eyes_down\n* `timer` - timer\n* `clear_timer` - clear_timer\n* `spotlight` - spotlight\n* `clear_spotlight` - clear_spotlight\n* `call_on` - call_on\n* `clear_call_on` - clear_call_on"
+            },
+            "RoomControlRequest": {
+                "type": "object",
+                "description": "One trainer action on the whole room (POST sessions/<id>/room).\n\n- policy: set any of micPolicy, cameraPolicy, screenPolicy.\n- mute_all: microphones off for every learner and no exceptions (it sticks: the media\n  server refuses to let them unmute until the trainer opens mics again).\n- lock / unlock, lobby_on / lobby_off, eyes_up / eyes_down.\n- timer (seconds, optional label) / clear_timer.\n- spotlight (memberId) / clear_spotlight.\n- call_on (memberId) / clear_call_on: give someone the floor from the hand queue.",
+                "properties": {
+                    "action": {
+                        "$ref": "#/components/schemas/RoomControlActionEnum"
+                    },
+                    "micPolicy": {
+                        "$ref": "#/components/schemas/MicPolicyEnum"
+                    },
+                    "cameraPolicy": {
+                        "$ref": "#/components/schemas/CameraPolicyEnum"
+                    },
+                    "screenPolicy": {
+                        "$ref": "#/components/schemas/ScreenPolicyEnum"
+                    },
+                    "seconds": {
+                        "type": "integer",
+                        "maximum": 3600,
+                        "minimum": 10
+                    },
+                    "label": {
+                        "type": "string",
+                        "default": "",
+                        "maxLength": 60
+                    },
+                    "memberId": {
+                        "type": "string",
+                        "format": "uuid"
+                    }
+                },
+                "required": [
+                    "action"
+                ]
+            },
             "RuleEnum": {
                 "enum": [
                     "lessons_completed",
@@ -24018,6 +24231,14 @@
                 ],
                 "type": "string",
                 "description": "* `1.2` - 1.2\n* `2004` - 2004"
+            },
+            "ScreenPolicyEnum": {
+                "enum": [
+                    "trainers_only",
+                    "everyone"
+                ],
+                "type": "string",
+                "description": "* `trainers_only` - trainers_only\n* `everyone` - everyone"
             },
             "SeatInviteAnswerRequest": {
                 "type": "object",
@@ -24210,6 +24431,24 @@
                             "additionalProperties": {}
                         }
                     },
+                    "room": {
+                        "type": "object",
+                        "additionalProperties": {}
+                    },
+                    "people": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": {}
+                        }
+                    },
+                    "lobby": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": {}
+                        }
+                    },
                     "joinCode": {
                         "type": "string",
                         "nullable": true
@@ -24249,9 +24488,12 @@
                     "huddle",
                     "id",
                     "joinCode",
+                    "lobby",
                     "me",
+                    "people",
                     "pointer",
                     "provider",
+                    "room",
                     "serverTime",
                     "status",
                     "title",

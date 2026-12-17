@@ -1,7 +1,7 @@
 {
   "format": 1,
   "pack": "forge-manufacturing",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "category": "general-industry",
   "assetPrefix": "forge-mfg-l11-",
   "title": "Forge Manufacturing · Lesson 11: Ergonomics",
@@ -90,6 +90,28 @@
         "notes": "Coach Ray's story is fictional. Ask: which jobs here are the most repetitive, and who do you tell when something starts to ache?"
       },
       {
+        "id": "goals",
+        "title": "What you'll be able to do",
+        "layout": "title",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "bullets",
+            "id": "goals-b",
+            "items": [
+              "Spot the five things that wear your body down.",
+              "Fix the job, not the person.",
+              "Catch the early signs and report them early."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Here's what you'll be able to do after this lesson. Spot the five things on a job that wear your body down. Find fixes that change the job, not the person. And catch the early warning signs, and report them while they're still easy to fix.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "notes": "The lesson's goals in plain words. In a class, ask who has done this job and what went wrong; start from their answers."
+      },
+      {
         "id": "a2",
         "title": "What an MSD is",
         "layout": "media_right",
@@ -115,7 +137,8 @@
         "narration": {
           "script": "Musculoskeletal disorders, or MSDs, are injuries to muscles, tendons, nerves and joints. Think back strain, carpal tunnel, tendinitis, and sore shoulders. They usually don't come from one big event. They build up from the same stress, over and over, until something gives. That's good news too: if you catch them early, they're often easy to fix.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Ask: who has a sore back, wrist or shoulder at the end of a shift? No names needed."
       },
       {
         "id": "a3",
@@ -138,7 +161,8 @@
         "narration": {
           "script": "Five things drive these injuries. Force: pushing, pulling, gripping, lifting hard. Repetition: the same motion again and again. Awkward posture: bending, reaching, twisting, arms overhead. Vibration from power tools. And contact stress: a hard edge pressing into your hand or arm. The more of these a job has, and the longer you do it, the higher the risk.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Have learners name one risk factor in their own job."
       },
       {
         "id": "a4",
@@ -159,7 +183,8 @@
         "background": {
           "kind": "color",
           "color": "#1B1E23"
-        }
+        },
+        "notes": "Transition to the workstation check. Untimed; retries allowed."
       }
     ],
     "b": [
@@ -189,7 +214,8 @@
         "narration": {
           "script": "Every time you push a heavy cart, grip a tool hard, or pinch a small part, your muscles and tendons take the load. Cut the force: fix bad cart wheels, use power assists and balancers, keep tools sharp and maintained, and use a power grip instead of a pinch grip.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Show a cart with bad casters versus good ones if you can."
       },
       {
         "id": "b2",
@@ -217,7 +243,8 @@
         "narration": {
           "script": "Your body is strongest close in and around elbow height. Every time you bend over, reach out, twist, or work with your hands above your shoulders, you lose strength and gain strain. Set the work at elbow height, bring parts within easy reach, and tilt bins toward you.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Have a learner stand at a bench and check elbow height."
       },
       {
         "id": "b3",
@@ -244,7 +271,8 @@
         "narration": {
           "script": "Doing the same motion hundreds or thousands of times a shift doesn't give tendons time to recover. Where you can, rotate between jobs that use different muscles, take your short breaks, and use your other hand or a tool to share the load. Fixtures and automation can take over the worst of it.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Ask how rotation works on this site's lines."
       },
       {
         "id": "b4",
@@ -272,7 +300,8 @@
         "narration": {
           "script": "Grinders, impact wrenches, sanders and chipping hammers shake your hands and arms. Over years, that can damage the nerves and blood vessels in your fingers. Use low-vibration tools, keep them maintained, let the tool do the work with a lighter grip, keep your hands warm, and take breaks from the tool.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Show the site's low-vibration tools and where to report a worn one."
       },
       {
         "id": "b5",
@@ -299,7 +328,8 @@
         "narration": {
           "script": "A hard, sharp edge pressing into your wrist, forearm or palm squeezes the nerves and tendons underneath. So does using your hand as a hammer. Pad or round the edges, use tools with longer, padded handles, and never pound with your palm.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Look for sharp bench edges on the walk back to the floor."
       },
       {
         "id": "b6",
@@ -327,7 +357,8 @@
         "narration": {
           "script": "The best fixes change the work itself. Adjustable benches, lift tables that bring the work up, tool balancers that hold the weight, and the right tool shape for the job. An in-line driver keeps your wrist straight on a flat bench, and a pistol grip keeps it straight on a wall. Speak up with ideas. You know your job best.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Collect learners' ideas on the spot and follow up."
       }
     ],
     "c": [
@@ -352,18 +383,13 @@
               "You have the right to report.",
               "No retaliation for reporting."
             ]
-          },
-          {
-            "type": "callout",
-            "id": "c1-c",
-            "tone": "rule",
-            "text": "29 CFR 1904.35."
           }
         ],
         "narration": {
           "script": "Tingling, numbness, aching that doesn't go away overnight, stiffness, or weakness in your grip. Those are early warning signs. Report them right away, while they're still easy to fix. You have the right to report a work-related injury or illness, and your employer can't punish you for it.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Source: 29 CFR 1904.35.\n\nName who learners report symptoms to here, and that reporting is protected."
       },
       {
         "id": "c2",
@@ -390,7 +416,8 @@
         "narration": {
           "script": "Lift tables, tilters, turntables and adjustable stands bring the load to waist height so you don't bend to the floor or reach overhead. If you're bending or reaching all day, ask whether something can bring the work up to you.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Point out lift tables or turntables on site."
       },
       {
         "id": "c3",
@@ -413,18 +440,13 @@
               "Fix the worst jobs first.",
               "Workers help find the problems."
             ]
-          },
-          {
-            "type": "callout",
-            "id": "c3-c",
-            "tone": "rule",
-            "text": "OSH Act Section 5(a)(1)."
           }
         ],
         "narration": {
           "script": "OSHA doesn't have a specific ergonomics standard. But the General Duty Clause says employers must keep the workplace free of recognized hazards that can cause serious harm, and that includes ergonomic hazards. Good plants look for these risks, fix the worst jobs first, and ask workers what hurts.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Source: OSH Act Section 5(a)(1).\n\nErgonomic hazards can be cited under the General Duty Clause. Some states (California 8 CCR 5110) have their own rule."
       },
       {
         "id": "c4",
@@ -445,7 +467,8 @@
         "background": {
           "kind": "color",
           "color": "#1B1E23"
-        }
+        },
+        "notes": "Close the story: what would have helped if the tingling was reported in week one?"
       }
     ]
   },
@@ -742,7 +765,7 @@
         "options": [
           {
             "id": "a",
-            "text": "Knee height"
+            "text": "Knee height, so you can see the parts from above"
           },
           {
             "id": "b",
@@ -772,7 +795,7 @@
         "options": [
           {
             "id": "a",
-            "text": "Wait a few months"
+            "text": "Wait a few months to see if it goes away on its own"
           },
           {
             "id": "b",
@@ -802,7 +825,7 @@
         "options": [
           {
             "id": "a",
-            "text": "Telling workers to be careful"
+            "text": "Telling workers to be careful and lift with their legs"
           },
           {
             "id": "b",
@@ -832,11 +855,11 @@
         "options": [
           {
             "id": "a",
-            "text": "Yes, it sets weight limits"
+            "text": "Yes, it sets weight limits for every lift in the plant"
           },
           {
             "id": "b",
-            "text": "No, but the General Duty Clause still covers ergonomic hazards",
+            "text": "No, but the General Duty Clause applies",
             "isCorrect": true
           },
           {
@@ -853,8 +876,175 @@
           "correct": "No specific rule, but the General Duty Clause applies.",
           "incorrect": "Employers must address recognized serious hazards. [OSH Act 5(a)(1)]"
         }
+      },
+      {
+        "id": "k6",
+        "type": "mcq",
+        "prompt": "Which risk factor do you see in this picture?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Vibration"
+          },
+          {
+            "id": "b",
+            "text": "Awkward posture",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Contact stress"
+          },
+          {
+            "id": "d",
+            "text": "Repetition only"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. Bent over, neck down, arms stretched: awkward posture.",
+          "incorrect": "Bending, neck down and reaching low are awkward posture."
+        },
+        "image": {
+          "src": "picture:posture",
+          "alt": "A worker bent over, neck down and arms stretched, reaching into a low bin."
+        }
+      },
+      {
+        "id": "k7",
+        "type": "mcq",
+        "prompt": "What makes this workstation good?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "It has a bright light"
+          },
+          {
+            "id": "b",
+            "text": "It's tucked in a corner, out of the traffic"
+          },
+          {
+            "id": "c",
+            "text": "Elbow-height bench and tilted bins in reach",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "The bins are all the same size and color"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. Elbow height and parts in easy reach.",
+          "incorrect": "What makes it good is the elbow-height bench and the tilted bins in easy reach."
+        },
+        "image": {
+          "src": "picture:good_station",
+          "alt": "A worker at an adjustable bench set at elbow height with tilted bins in easy reach."
+        }
+      },
+      {
+        "id": "k8",
+        "type": "mcq",
+        "prompt": "Which risk factor is in this picture?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Awkward posture from reaching overhead"
+          },
+          {
+            "id": "b",
+            "text": "Vibration"
+          },
+          {
+            "id": "c",
+            "text": "Force from pushing"
+          },
+          {
+            "id": "d",
+            "text": "Contact stress",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. A hard edge pressing into the arm is contact stress.",
+          "incorrect": "The sharp edge pressing into the forearm is contact stress."
+        },
+        "image": {
+          "src": "picture:contact_stress",
+          "alt": "A bare forearm resting on a sharp metal bench edge, leaving a red mark."
+        }
+      },
+      {
+        "id": "k9",
+        "type": "mcq",
+        "prompt": "Which fix is best for a worker who bends to the floor to pick up parts all day?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "A lift table or stand that raises the parts",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "A back belt"
+          },
+          {
+            "id": "c",
+            "text": "Telling them to bend their knees every time they reach down"
+          },
+          {
+            "id": "d",
+            "text": "More breaks"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. Bring the work up to the worker.",
+          "incorrect": "Belts and reminders change the person. A lift table changes the job."
+        },
+        "image": {
+          "src": "picture:lift_table",
+          "alt": "A scissor lift table raising boxes to waist height beside a bench."
+        }
+      },
+      {
+        "id": "k10",
+        "type": "mcq",
+        "prompt": "Your hand gets numb after an hour on the impact wrench. What helps?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Low-vibration tool, lighter grip, breaks, and report it",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Grip harder"
+          },
+          {
+            "id": "c",
+            "text": "Use it for longer stretches so your hands get used to it"
+          },
+          {
+            "id": "d",
+            "text": "Cold hands"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. Better tool, lighter grip, break up the time, and report the numbness.",
+          "incorrect": "Gripping harder and longer time make it worse. Better tool, lighter grip, breaks, and report it."
+        }
       }
-    ]
+    ],
+    "drawCount": 8
   },
   "modules": [
     {
@@ -864,7 +1054,7 @@
           "type": "slides",
           "title": "Just a little tingling: what MSDs are",
           "deck": "a",
-          "minutes": 5,
+          "minutes": 4,
           "tags": ["GI.ERGO.1"],
           "xp": 20
         },
@@ -880,7 +1070,7 @@
           "type": "slides",
           "title": "Force, posture, repetition, vibration and contact stress",
           "deck": "b",
-          "minutes": 10,
+          "minutes": 4,
           "tags": ["GI.ERGO.1", "GI.ERGO.2"],
           "xp": 20
         },
@@ -904,7 +1094,7 @@
           "type": "slides",
           "title": "Report early and bring the work to you",
           "deck": "c",
-          "minutes": 4,
+          "minutes": 3,
           "tags": ["GI.ERGO.3", "29 CFR 1904.35"],
           "xp": 20
         },
@@ -919,11 +1109,26 @@
         {
           "type": "quiz",
           "title": "Lesson 11: Ergonomics check",
-          "minutes": 4,
+          "minutes": 5,
           "tags": ["GI.ERGO"],
           "xp": 50
         }
       ]
     }
-  ]
+  ],
+  "objectives": [
+    {
+      "tag": "GI.ERGO.1",
+      "text": "Name the five ergonomic risk factors (force, repetition, awkward posture, vibration, contact stress) and spot them in a real task."
+    },
+    {
+      "tag": "GI.ERGO.2",
+      "text": "Suggest a fix that changes the job, not the person: work at elbow height, bring the work to you, use balancers, lift tables and the right tool."
+    },
+    {
+      "tag": "GI.ERGO.3",
+      "text": "Recognize early MSD warning signs and report them early, knowing you are protected from retaliation."
+    }
+  ],
+  "validForMonths": 12
 }

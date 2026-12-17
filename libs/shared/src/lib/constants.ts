@@ -94,6 +94,9 @@ export const RESERVED_SUBDOMAINS = [
   // Unity sims (games.<root>) and the stand-alone fire trainer app.
   'games',
   'firetrainer',
+  // Live class media server (docs/forge-live-classroom.md).
+  'video',
+  'turn',
 ] as const;
 
 /** xAPI verbs emitted by the platform (ADL + custom). */

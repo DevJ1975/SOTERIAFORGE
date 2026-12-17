@@ -1,7 +1,7 @@
 {
   "format": 1,
   "pack": "forge-manufacturing",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "category": "general-industry",
   "assetPrefix": "forge-mfg-l13-",
   "title": "Forge Manufacturing · Lesson 13: Permit-Required Confined Spaces",
@@ -90,6 +90,28 @@
         "notes": "Coach Ray's story is fictional, but it follows the pattern of real double fatalities. Ask: which spaces here are posted, and who do we call for rescue?"
       },
       {
+        "id": "goals",
+        "title": "What you'll be able to do",
+        "layout": "title",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "bullets",
+            "id": "goals-b",
+            "items": [
+              "Know a confined space, and what makes it permit-required.",
+              "Know how entry is kept safe, and who does what.",
+              "Posted means stay out. Someone down inside? Call rescue, don't go in."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "In this lesson you'll learn to recognize a confined space, and what makes it permit-required. You'll know how entry is kept safe, and who does what. And you'll hold two rules: posted means stay out, and if someone goes down inside, you call rescue. You don't go in.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "notes": "The lesson's goals in plain words. In a class, ask who has done this job and what went wrong; start from their answers."
+      },
+      {
         "id": "a2",
         "title": "What's a confined space",
         "layout": "media_right",
@@ -110,18 +132,13 @@
               "Not built for continuous occupancy.",
               "Tanks, silos, vaults, pits, hoppers."
             ]
-          },
-          {
-            "type": "callout",
-            "id": "a2-c",
-            "tone": "rule",
-            "text": "29 CFR 1910.146(b)."
           }
         ],
         "narration": {
           "script": "A confined space has three things. It's big enough for you to get your whole body in and do work. It has a limited or restricted way in and out, like a manway, hatch or ladder. And it isn't built for someone to be in all the time. Think tanks, silos, vaults, pits, hoppers, boilers, ducts and big pipes.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Source: 29 CFR 1910.146(b).\n\nList this site's confined spaces with the group. Many plants keep an inventory."
       },
       {
         "id": "a3",
@@ -144,18 +161,13 @@
               "Shape that could trap you.",
               "Any other serious hazard."
             ]
-          },
-          {
-            "type": "callout",
-            "id": "a3-c",
-            "tone": "rule",
-            "text": "29 CFR 1910.146(b)."
           }
         ],
         "narration": {
           "script": "A confined space becomes permit-required when it has, or could have, a serious hazard. A hazardous atmosphere, like too little oxygen, flammable gas, or toxic fumes. Material that could bury you, like grain or sand. A shape that could trap you, like walls that slope inward to a small opening. Or any other serious hazard, like moving parts or electricity.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Source: 29 CFR 1910.146(b).\n\nAsk which spaces here are permit-required and why."
       },
       {
         "id": "a4",
@@ -176,7 +188,8 @@
         "background": {
           "kind": "color",
           "color": "#1B1E23"
-        }
+        },
+        "notes": "Transition to the vault scan. Untimed; retries allowed."
       }
     ],
     "b": [
@@ -201,18 +214,13 @@
               "Only trained, authorized entrants.",
               "Only with a permit."
             ]
-          },
-          {
-            "type": "callout",
-            "id": "b1-c",
-            "tone": "rule",
-            "text": "29 CFR 1910.146(c)(2)."
           }
         ],
         "narration": {
           "script": "Permit spaces are marked with danger signs that say, in effect: Danger, permit-required confined space, do not enter. If you see that sign, you do not go in, you don't put your head in, and you don't reach in. Only people trained and authorized for that entry, with a permit, go past that sign.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Source: 29 CFR 1910.146(c)(2).\n\nBreaking the plane of the opening with any part of the body counts as entry (1910.146(b))."
       },
       {
         "id": "b2",
@@ -235,18 +243,13 @@
               "Oxygen: 19.5% to 23.5%.",
               "Top, middle, bottom. Keep monitoring."
             ]
-          },
-          {
-            "type": "callout",
-            "id": "b2-c",
-            "tone": "rule",
-            "text": "29 CFR 1910.146(d)(5)."
           }
         ],
         "narration": {
           "script": "Before anyone enters, the air is tested from outside, in this order: oxygen, then flammable gases, then toxic gases. Oxygen has to be between nineteen and a half and twenty-three and a half percent. Bad air sits in layers, so the test goes top, middle and bottom. And testing continues while people are inside.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Source: 29 CFR 1910.146(d)(5).\n\nShow the site's gas meter if you have one. Testing is the job of trained entry staff."
       },
       {
         "id": "b3",
@@ -274,7 +277,8 @@
         "narration": {
           "script": "Forced-air ventilation blows fresh air in and keeps bad air out. Pipes that could flood the space get blanked or disconnected, and machines inside get locked out. Never run gas engines near the opening. Their exhaust can pour carbon monoxide straight in.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Engines near the opening can pull exhaust into the space."
       },
       {
         "id": "b4",
@@ -297,18 +301,13 @@
               "Gets out at any warning.",
               "Harness and retrieval line."
             ]
-          },
-          {
-            "type": "callout",
-            "id": "b4-c",
-            "tone": "rule",
-            "text": "29 CFR 1910.146(h)."
           }
         ],
         "narration": {
           "script": "The entrant is the person who goes in. They know the hazards, use the equipment, stay in touch with the attendant, and get out right away if they're told to, if an alarm goes off, or if they notice anything wrong, like dizziness or a strange smell. A harness and retrieval line let them be pulled out without anyone going in.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Source: 29 CFR 1910.146(h).\n\nEntrants need role training. This lesson isn't it."
       },
       {
         "id": "b5",
@@ -331,18 +330,13 @@
               "Orders evacuation if needed.",
               "Calls rescue. Never goes in."
             ]
-          },
-          {
-            "type": "callout",
-            "id": "b5-c",
-            "tone": "rule",
-            "text": "29 CFR 1910.146(i)."
           }
         ],
         "narration": {
           "script": "The attendant stays outside the whole time and watches. They keep count of who's inside, keep in contact, watch for hazards, keep unauthorized people away, and order everyone out if something changes. If there's trouble, they call rescue and can use the winch to pull someone out from outside. The attendant never goes in.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Source: 29 CFR 1910.146(i).\n\nThe attendant never enters, even to help."
       },
       {
         "id": "b6",
@@ -365,18 +359,13 @@
               "Signs to authorize entry.",
               "Ends or cancels the permit."
             ]
-          },
-          {
-            "type": "callout",
-            "id": "b6-c",
-            "tone": "rule",
-            "text": "29 CFR 1910.146(j)."
           }
         ],
         "narration": {
           "script": "The entry supervisor checks that the permit is complete, the tests are done, the equipment is in place, and rescue is ready before signing off. They can end the entry at any time, and they cancel the permit when the job's done or conditions change.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Source: 29 CFR 1910.146(j).\n\nShow a blank entry permit from this site."
       }
     ],
     "c": [
@@ -407,7 +396,8 @@
         "narration": {
           "script": "This is the hardest rule. When someone collapses in a confined space, the natural thing is to go in after them. Research by NIOSH found that about six in ten confined space deaths were people trying to rescue someone else. If the air dropped the first person, it will drop you. Don't go in. Call for help.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Pause on the NIOSH number. Ask what would make someone go in anyway, and what they'd do instead."
       },
       {
         "id": "c2",
@@ -430,18 +420,13 @@
               "Retrieval from outside first.",
               "Know the rescue call."
             ]
-          },
-          {
-            "type": "callout",
-            "id": "c2-c",
-            "tone": "rule",
-            "text": "29 CFR 1910.146(k)."
           }
         ],
         "narration": {
           "script": "Every permit entry has a rescue plan in place before anyone goes in. That means trained rescuers with the right equipment who can get there in time, and retrieval systems so most rescues happen from outside. Know your plant's rescue call, and use it.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Source: 29 CFR 1910.146(k).\n\nName this site's rescue service and how it's called."
       },
       {
         "id": "c3",
@@ -468,7 +453,8 @@
         "narration": {
           "script": "This lesson teaches you to recognize confined spaces and stay out. It does not qualify you to be an entrant, attendant, entry supervisor or rescuer. Those roles need their own training before you take them on.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Each role (entrant, attendant, supervisor, rescuer) needs its own training before working in or at a permit space (1910.146(g))."
       },
       {
         "id": "c4",
@@ -489,7 +475,8 @@
         "background": {
           "kind": "color",
           "color": "#1B1E23"
-        }
+        },
+        "notes": "Close the story: what would have saved the second man?"
       }
     ]
   },
@@ -778,7 +765,7 @@
           },
           {
             "id": "c",
-            "text": "Lean your head in to look"
+            "text": "Lean your head in to look, as long as your feet stay out"
           },
           {
             "id": "d",
@@ -789,7 +776,8 @@
         "feedback": {
           "correct": "Posted means stay out.",
           "incorrect": "Only trained, authorized entrants with a permit go in. [1910.146(c)(2)]"
-        }
+        },
+        "critical": true
       },
       {
         "id": "k3",
@@ -799,11 +787,11 @@
         "options": [
           {
             "id": "a",
-            "text": "Toxic, flammable, oxygen"
+            "text": "Toxic gases first, then flammable gases, then oxygen last"
           },
           {
             "id": "b",
-            "text": "Oxygen, flammable, toxic",
+            "text": "Oxygen, flammables, toxics",
             "isCorrect": true
           },
           {
@@ -829,11 +817,11 @@
         "options": [
           {
             "id": "a",
-            "text": "Goes in to help"
+            "text": "Goes in to help the entrant if they start to feel sick"
           },
           {
             "id": "b",
-            "text": "Stays outside, monitors, and calls rescue",
+            "text": "Stays out, monitors, calls rescue",
             "isCorrect": true
           },
           {
@@ -868,7 +856,7 @@
           },
           {
             "id": "c",
-            "text": "Hold your breath and go in"
+            "text": "Hold your breath and go in to pull them out quickly"
           },
           {
             "id": "d",
@@ -879,9 +867,178 @@
         "feedback": {
           "correct": "Call rescue and stay out.",
           "incorrect": "Most confined space deaths include would-be rescuers. Don't go in."
+        },
+        "critical": true
+      },
+      {
+        "id": "k6",
+        "type": "mcq",
+        "prompt": "What is this worker doing right?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Opening the manway"
+          },
+          {
+            "id": "b",
+            "text": "Stopping at the sign and staying out",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Looking for a ladder"
+          },
+          {
+            "id": "d",
+            "text": "Waiting for a coworker to go in first"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. Posted means stay out unless you're trained, authorized and on the permit.",
+          "incorrect": "Posted means stay out. Stopping at the sign is exactly right."
+        },
+        "image": {
+          "src": "picture:sign",
+          "alt": "A worker stopped at a danger sign beside a closed tank manway."
+        }
+      },
+      {
+        "id": "k7",
+        "type": "mcq",
+        "prompt": "What role does this person have?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Rescuer who goes in first"
+          },
+          {
+            "id": "b",
+            "text": "Entrant"
+          },
+          {
+            "id": "c",
+            "text": "Attendant: watches from outside and calls rescue",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Visitor waiting outside the tank for a plant tour"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. The attendant stays outside, keeps count and contact, and calls rescue. [1910.146(i)]",
+          "incorrect": "Radio, clipboard, outside the manway: this is the attendant. [1910.146(i)]"
+        },
+        "image": {
+          "src": "picture:attendant",
+          "alt": "An attendant with a radio and clipboard watching a manway, with a tripod and winch over it."
+        }
+      },
+      {
+        "id": "k8",
+        "type": "mcq",
+        "prompt": "What is happening in this picture?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Sending air into the space to cool it down"
+          },
+          {
+            "id": "b",
+            "text": "Pumping water out"
+          },
+          {
+            "id": "c",
+            "text": "Lowering tools"
+          },
+          {
+            "id": "d",
+            "text": "Testing the air from outside before entry",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. Test from outside first: oxygen, flammables, toxics. [1910.146(d)(5)]",
+          "incorrect": "This is the air test, done from outside before anyone enters. [1910.146(d)(5)]"
+        },
+        "image": {
+          "src": "picture:gas_test",
+          "alt": "A worker lowering a gas detector on a hose into an open manhole."
+        }
+      },
+      {
+        "id": "k9",
+        "type": "mcq",
+        "prompt": "What is the worker on the radio doing right?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Stopping a would-be rescuer and calling for help",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Going in after the victim"
+          },
+          {
+            "id": "c",
+            "text": "Holding the ladder"
+          },
+          {
+            "id": "d",
+            "text": "Letting the coworker go in if he holds his breath"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. Stop anyone from going in and call rescue.",
+          "incorrect": "Stopping the coworker is right. Most confined space deaths include would-be rescuers."
+        },
+        "image": {
+          "src": "picture:stop_rescue",
+          "alt": "A worker on a radio stopping a coworker from climbing into a manway."
+        },
+        "critical": true
+      },
+      {
+        "id": "k10",
+        "type": "mcq",
+        "prompt": "A gas engine is running beside an open manhole. Why is that a problem?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Exhaust can flow into the space",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "It's too loud"
+          },
+          {
+            "id": "c",
+            "text": "It uses fuel"
+          },
+          {
+            "id": "d",
+            "text": "It's only a problem if the engine is old and smoky"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. Carbon monoxide from the engine can fill the space.",
+          "incorrect": "Engine exhaust can flow into the space and build up carbon monoxide."
         }
       }
-    ]
+    ],
+    "drawCount": 8
   },
   "modules": [
     {
@@ -891,7 +1048,7 @@
           "type": "slides",
           "title": "Two men in the tank: what a confined space is",
           "deck": "a",
-          "minutes": 5,
+          "minutes": 4,
           "tags": ["GI.PRCS.1", "29 CFR 1910.146(b)"],
           "xp": 20
         },
@@ -915,7 +1072,7 @@
           "type": "slides",
           "title": "Signs, air testing and the three roles",
           "deck": "b",
-          "minutes": 11,
+          "minutes": 4,
           "tags": [
             "GI.PRCS.2",
             "GI.PRCS.3",
@@ -939,7 +1096,7 @@
           "type": "slides",
           "title": "Would-be rescuers and the rescue plan",
           "deck": "c",
-          "minutes": 4,
+          "minutes": 3,
           "tags": ["GI.PRCS.3", "29 CFR 1910.146(k)"],
           "xp": 20
         },
@@ -974,11 +1131,26 @@
         {
           "type": "quiz",
           "title": "Lesson 13: Confined Spaces check",
-          "minutes": 4,
+          "minutes": 5,
           "tags": ["GI.PRCS"],
           "xp": 50
         }
       ]
     }
-  ]
+  ],
+  "objectives": [
+    {
+      "tag": "GI.PRCS.1",
+      "text": "Identify a confined space and the hazards (bad air, engulfment, trapping shape) that make it permit-required."
+    },
+    {
+      "tag": "GI.PRCS.2",
+      "text": "Describe the entry safeguards (air testing in order, ventilation, isolation) and the duties of the entrant, attendant and entry supervisor."
+    },
+    {
+      "tag": "GI.PRCS.3",
+      "text": "Stay out of a posted space you are not trained and authorized to enter, and call rescue instead of entering after a collapsed coworker."
+    }
+  ],
+  "validForMonths": 12
 }

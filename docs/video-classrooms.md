@@ -4,6 +4,11 @@ The learner app's `/engage` route uses our Angular classroom UI and a self-hoste
 LiveKit WebRTC SFU. Django authorizes access and signs media credentials; it does
 not relay audio/video. This replaces the draft plan's Zoom Video SDK integration.
 
+> **Forge's own live classroom.** The plan to grow this into a full trainer-run classroom
+> (room control, breakouts, picture polls, credit) and the media server setup for
+> soteriaforge.online: [forge-live-classroom.md](forge-live-classroom.md). Any member can
+> test a device and network at `/engage/check`.
+
 > **Zoom instead of LiveKit.** With `ENGAGE_VIDEO_PROVIDER=zoom` the video area embeds a
 > Zoom meeting (Meeting SDK Component View) created when the session starts, with the
 > instructor as the Zoom host. Forge keeps its class controls. Setup, behaviour and

@@ -1,0 +1,31 @@
+# The live class media server (LiveKit) on the main Forge VPS, beside the app.
+# Set up and started by setup-same-host.sh; docs/forge-live-classroom.md explains it.
+#
+# Host networking on purpose: WebRTC and the TURN relay need the server's real public
+# address and UDP ports, which Docker's port mapping gets in the way of. TLS for
+# video.<root> and turn.<root> is done by the Coolify proxy (Traefik) using the route
+# file configure.py --layout same-host writes, so there is no Caddy here. One LiveKit
+# node needs no Redis.
+#
+# Moving to its own server later: use compose.yaml there (configure.py --layout
+# own-server), point the two DNS names at it, update the LIVEKIT_* values, and stop this.
+name: forge-media
+
+services:
+  livekit:
+    image: livekit/livekit-server:v1.13.11
+    command: ['--config', '/etc/livekit.yaml']
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: ./runtime/livekit.yaml
+        target: /etc/livekit.yaml
+        read_only: true
+        bind:
+          create_host_path: false
+    logging:
+      driver: json-file
+      options:
+        max-size: '10m'
+        max-file: '3'

@@ -1,0 +1,567 @@
+{
+  "objectives": [
+    {
+      "tag": "GI.ERGO.1",
+      "text": "Name the five ergonomic risk factors (force, repetition, awkward posture, vibration, contact stress) and spot them in a real task."
+    },
+    {
+      "tag": "GI.ERGO.2",
+      "text": "Suggest a fix that changes the job, not the person: work at elbow height, bring the work to you, use balancers, lift tables and the right tool."
+    },
+    {
+      "tag": "GI.ERGO.3",
+      "text": "Recognize early MSD warning signs and report them early, knowing you are protected from retaliation."
+    }
+  ],
+  "goals": [
+    "Spot the five things that wear your body down.",
+    "Fix the job, not the person.",
+    "Catch the early signs and report them early."
+  ],
+  "goalsSay": "Here's what you'll be able to do after this lesson. Spot the five things on a job that wear your body down. Find fixes that change the job, not the person. And catch the early warning signs, and report them while they're still easy to fix.",
+  "notes": {
+    "a2": "Ask: who has a sore back, wrist or shoulder at the end of a shift? No names needed.",
+    "a3": "Have learners name one risk factor in their own job.",
+    "a4": "Transition to the workstation check. Untimed; retries allowed.",
+    "b1": "Show a cart with bad casters versus good ones if you can.",
+    "b2": "Have a learner stand at a bench and check elbow height.",
+    "b3": "Ask how rotation works on this site's lines.",
+    "b4": "Show the site's low-vibration tools and where to report a worn one.",
+    "b5": "Look for sharp bench edges on the walk back to the floor.",
+    "b6": "Collect learners' ideas on the spot and follow up.",
+    "c1": "Name who learners report symptoms to here, and that reporting is protected.",
+    "c2": "Point out lift tables or turntables on site.",
+    "c3": "Ergonomic hazards can be cited under the General Duty Clause. Some states (California 8 CCR 5110) have their own rule.",
+    "c4": "Close the story: what would have helped if the tingling was reported in week one?"
+  },
+  "fix": {
+    "k2": {
+      "options": {
+        "a": "Knee height, so you can see the parts from above"
+      }
+    },
+    "k3": {
+      "options": {
+        "a": "Wait a few months to see if it goes away on its own"
+      }
+    },
+    "k4": {
+      "options": {
+        "a": "Telling workers to be careful and lift with their legs"
+      }
+    },
+    "k5": {
+      "options": {
+        "b": "No, but the General Duty Clause applies",
+        "a": "Yes, it sets weight limits for every lift in the plant"
+      }
+    },
+    "ergo-01": {
+      "options": {
+        "a": "An injury to muscles, tendons or nerves"
+      },
+      "incorrect": "An MSD isn't a chemical or a document. It's an injury to muscles, tendons, nerves or joints that builds up over time."
+    },
+    "ergo-02": {
+      "incorrect": "Force, repetition and vibration are all risk factors. Hair color isn't."
+    },
+    "ergo-03": {
+      "options": {
+        "d": "Force only, from holding your arms up"
+      },
+      "incorrect": "Hands above your shoulders all shift is awkward posture."
+    },
+    "ergo-04": {
+      "incorrect": "Impact wrenches and grinders expose your hands to vibration, which can damage nerves and blood vessels over time."
+    },
+    "ergo-05": {
+      "incorrect": "Knee and overhead work strain the back and shoulders. Most hand work goes at about elbow height."
+    },
+    "ergo-06": {
+      "options": {
+        "b": "Holds the tool's weight for you",
+        "a": "Makes the tool spin faster so the job is done sooner"
+      },
+      "incorrect": "A balancer doesn't change speed or torque. It holds the tool's weight so your arm doesn't."
+    },
+    "ergo-07": {
+      "options": {
+        "c": "A lift table to waist height"
+      },
+      "incorrect": "Toughening up, longer shifts and faster lines change the person or make it worse. A lift table changes the job."
+    },
+    "ergo-08": {
+      "options": {
+        "c": "Wear a watch or a band on that arm to cushion it"
+      },
+      "incorrect": "Pressing harder or ignoring it makes it worse. Pad or round the edge."
+    },
+    "ergo-09": {
+      "options": {
+        "a": "Tingling or numbness in your fingers"
+      },
+      "incorrect": "Hunger and thirst aren't MSD signs. Tingling, numbness, aching and weakness are."
+    },
+    "ergo-10": {
+      "options": {
+        "b": "Early, while it's easy to fix",
+        "a": "Only if it gets bad enough that you need surgery for it"
+      },
+      "incorrect": "Waiting makes it harder to fix. Report early."
+    },
+    "ergo-11": {
+      "options": {
+        "c": "No. Reporting is protected."
+      },
+      "incorrect": "Minor or not, slow or not, reporting a work injury is protected. [1904.35]"
+    },
+    "ergo-12": {
+      "options": {
+        "c": "Only state law, in the states that have their own rule"
+      },
+      "incorrect": "Even with no ergonomics standard, the General Duty Clause covers recognized serious hazards. [OSH Act 5(a)(1)]"
+    }
+  },
+  "addQuiz": [
+    {
+      "id": "k6",
+      "type": "mcq",
+      "prompt": "Which risk factor do you see in this picture?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Vibration"
+        },
+        {
+          "id": "b",
+          "text": "Awkward posture",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Contact stress"
+        },
+        {
+          "id": "d",
+          "text": "Repetition only"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Bent over, neck down, arms stretched: awkward posture.",
+        "incorrect": "Bending, neck down and reaching low are awkward posture."
+      },
+      "image": {
+        "src": "picture:posture",
+        "alt": "A worker bent over, neck down and arms stretched, reaching into a low bin."
+      }
+    },
+    {
+      "id": "k7",
+      "type": "mcq",
+      "prompt": "What makes this workstation good?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "It has a bright light"
+        },
+        {
+          "id": "b",
+          "text": "It's tucked in a corner, out of the traffic"
+        },
+        {
+          "id": "c",
+          "text": "Elbow-height bench and tilted bins in reach",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "The bins are all the same size and color"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Elbow height and parts in easy reach.",
+        "incorrect": "What makes it good is the elbow-height bench and the tilted bins in easy reach."
+      },
+      "image": {
+        "src": "picture:good_station",
+        "alt": "A worker at an adjustable bench set at elbow height with tilted bins in easy reach."
+      }
+    },
+    {
+      "id": "k8",
+      "type": "mcq",
+      "prompt": "Which risk factor is in this picture?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Awkward posture from reaching overhead"
+        },
+        {
+          "id": "b",
+          "text": "Vibration"
+        },
+        {
+          "id": "c",
+          "text": "Force from pushing"
+        },
+        {
+          "id": "d",
+          "text": "Contact stress",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. A hard edge pressing into the arm is contact stress.",
+        "incorrect": "The sharp edge pressing into the forearm is contact stress."
+      },
+      "image": {
+        "src": "picture:contact_stress",
+        "alt": "A bare forearm resting on a sharp metal bench edge, leaving a red mark."
+      }
+    },
+    {
+      "id": "k9",
+      "type": "mcq",
+      "prompt": "Which fix is best for a worker who bends to the floor to pick up parts all day?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A lift table or stand that raises the parts",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "A back belt"
+        },
+        {
+          "id": "c",
+          "text": "Telling them to bend their knees every time they reach down"
+        },
+        {
+          "id": "d",
+          "text": "More breaks"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Bring the work up to the worker.",
+        "incorrect": "Belts and reminders change the person. A lift table changes the job."
+      },
+      "image": {
+        "src": "picture:lift_table",
+        "alt": "A scissor lift table raising boxes to waist height beside a bench."
+      }
+    },
+    {
+      "id": "k10",
+      "type": "mcq",
+      "prompt": "Your hand gets numb after an hour on the impact wrench. What helps?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Low-vibration tool, lighter grip, breaks, and report it",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Grip harder"
+        },
+        {
+          "id": "c",
+          "text": "Use it for longer stretches so your hands get used to it"
+        },
+        {
+          "id": "d",
+          "text": "Cold hands"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Better tool, lighter grip, break up the time, and report the numbness.",
+        "incorrect": "Gripping harder and longer time make it worse. Better tool, lighter grip, breaks, and report it."
+      }
+    }
+  ],
+  "addBank": [
+    {
+      "id": "ergo-13",
+      "objective": "GI.ERGO.1",
+      "type": "mcq",
+      "prompt": "Which risk factor is this worker facing?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Vibration"
+        },
+        {
+          "id": "b",
+          "text": "Contact stress"
+        },
+        {
+          "id": "c",
+          "text": "Force",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Awkward posture from reaching into a low bin"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Straining to push a heavy cart is force.",
+        "incorrect": "Straining to move a heavy cart is force. Fix the wheels or use a power assist."
+      },
+      "image": {
+        "src": "picture:force",
+        "alt": "A worker straining to push a heavy cart."
+      }
+    },
+    {
+      "id": "ergo-14",
+      "objective": "GI.ERGO.1",
+      "type": "mcq",
+      "prompt": "What risk factor is in this picture?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Force from heavy lifting"
+        },
+        {
+          "id": "b",
+          "text": "Vibration"
+        },
+        {
+          "id": "c",
+          "text": "Contact stress"
+        },
+        {
+          "id": "d",
+          "text": "Repetition",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Fast, repeated motions are repetition.",
+        "incorrect": "Fast, repeated hand motions are repetition. Rotation and breaks help."
+      },
+      "image": {
+        "src": "picture:repetition",
+        "alt": "A packing line worker making fast, repeated hand motions at a conveyor."
+      }
+    },
+    {
+      "id": "ergo-15",
+      "objective": "GI.ERGO.1",
+      "type": "mcq",
+      "prompt": "What's the main risk factor here?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Vibration",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Repetition"
+        },
+        {
+          "id": "c",
+          "text": "Awkward posture"
+        },
+        {
+          "id": "d",
+          "text": "Contact stress from the glove"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Impact wrenches vibrate the hands and arms.",
+        "incorrect": "The impact wrench exposes the hands to vibration."
+      },
+      "image": {
+        "src": "picture:vibration",
+        "alt": "Gloved hands holding a pneumatic impact wrench on a large bolt."
+      }
+    },
+    {
+      "id": "ergo-16",
+      "objective": "GI.ERGO.2",
+      "type": "mcq",
+      "prompt": "Why is the worker using the pistol-grip driver on this panel?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "It's faster"
+        },
+        {
+          "id": "b",
+          "text": "It keeps the wrist straight on a vertical surface",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "It's newer"
+        },
+        {
+          "id": "d",
+          "text": "The in-line driver is only for left-handed people"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Match the tool shape to the work to keep the wrist straight.",
+        "incorrect": "The pistol grip keeps the wrist straight on a vertical surface. Match the tool to the work."
+      },
+      "image": {
+        "src": "picture:right_tool",
+        "alt": "A worker using a pistol-grip driver on a vertical panel with a straight wrist, with an in-line driver lying on the bench."
+      }
+    },
+    {
+      "id": "ergo-17",
+      "objective": "GI.ERGO.2",
+      "type": "mcq",
+      "prompt": "What are these workers doing?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Waiting for parts"
+        },
+        {
+          "id": "b",
+          "text": "Finishing their shift"
+        },
+        {
+          "id": "c",
+          "text": "A short stretch break",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Arguing about rotation"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Short breaks and rotation help with repetition.",
+        "incorrect": "They're taking a short stretch break, which helps with repetitive work."
+      },
+      "image": {
+        "src": "picture:stretch",
+        "alt": "Three workers taking a short stretch break beside their line."
+      }
+    },
+    {
+      "id": "ergo-18",
+      "objective": "GI.ERGO.3",
+      "type": "mcq",
+      "prompt": "What is this worker doing right?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Showing off a watch"
+        },
+        {
+          "id": "b",
+          "text": "Complaining about the shift"
+        },
+        {
+          "id": "c",
+          "text": "Asking for a raise"
+        },
+        {
+          "id": "d",
+          "text": "Reporting wrist pain early",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Report early, while it's easy to fix.",
+        "incorrect": "Pointing to the wrist while the supervisor takes notes: that's an early report."
+      },
+      "image": {
+        "src": "picture:report_early",
+        "alt": "A worker pointing to their wrist while a supervisor listens and takes notes."
+      }
+    },
+    {
+      "id": "ergo-19",
+      "objective": "GI.ERGO.2",
+      "type": "mcq",
+      "prompt": "Which grip puts less strain on your hand?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A power grip, whole hand around the handle",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "A pinch grip with fingertips"
+        },
+        {
+          "id": "c",
+          "text": "Two fingers on the trigger and the rest loose on the handle"
+        },
+        {
+          "id": "d",
+          "text": "Gripping as hard as you can"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. A power grip uses the whole hand.",
+        "incorrect": "Pinch grips and squeezing hard strain the hand. Use a power grip."
+      }
+    },
+    {
+      "id": "ergo-20",
+      "objective": "GI.ERGO.2",
+      "type": "mcq",
+      "prompt": "Is it better to push or pull a heavy cart?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Push, usually",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Pull, always"
+        },
+        {
+          "id": "c",
+          "text": "Either one, it doesn't matter"
+        },
+        {
+          "id": "d",
+          "text": "Drag it behind you with one hand"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Pushing is usually easier on your back and shoulders.",
+        "incorrect": "Pushing is usually easier on the back and shoulders than pulling."
+      }
+    }
+  ]
+}

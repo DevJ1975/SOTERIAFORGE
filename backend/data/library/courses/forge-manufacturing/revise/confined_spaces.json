@@ -1,0 +1,569 @@
+{
+  "objectives": [
+    {
+      "tag": "GI.PRCS.1",
+      "text": "Identify a confined space and the hazards (bad air, engulfment, trapping shape) that make it permit-required."
+    },
+    {
+      "tag": "GI.PRCS.2",
+      "text": "Describe the entry safeguards (air testing in order, ventilation, isolation) and the duties of the entrant, attendant and entry supervisor."
+    },
+    {
+      "tag": "GI.PRCS.3",
+      "text": "Stay out of a posted space you are not trained and authorized to enter, and call rescue instead of entering after a collapsed coworker."
+    }
+  ],
+  "goals": [
+    "Know a confined space, and what makes it permit-required.",
+    "Know how entry is kept safe, and who does what.",
+    "Posted means stay out. Someone down inside? Call rescue, don't go in."
+  ],
+  "goalsSay": "In this lesson you'll learn to recognize a confined space, and what makes it permit-required. You'll know how entry is kept safe, and who does what. And you'll hold two rules: posted means stay out, and if someone goes down inside, you call rescue. You don't go in.",
+  "notes": {
+    "a2": "List this site's confined spaces with the group. Many plants keep an inventory.",
+    "a3": "Ask which spaces here are permit-required and why.",
+    "a4": "Transition to the vault scan. Untimed; retries allowed.",
+    "b1": "Breaking the plane of the opening with any part of the body counts as entry (1910.146(b)).",
+    "b2": "Show the site's gas meter if you have one. Testing is the job of trained entry staff.",
+    "b3": "Engines near the opening can pull exhaust into the space.",
+    "b4": "Entrants need role training. This lesson isn't it.",
+    "b5": "The attendant never enters, even to help.",
+    "b6": "Show a blank entry permit from this site.",
+    "c1": "Pause on the NIOSH number. Ask what would make someone go in anyway, and what they'd do instead.",
+    "c2": "Name this site's rescue service and how it's called.",
+    "c3": "Each role (entrant, attendant, supervisor, rescuer) needs its own training before working in or at a permit space (1910.146(g)).",
+    "c4": "Close the story: what would have saved the second man?"
+  },
+  "critical": ["k2", "k5", "prcs-09", "prcs-11"],
+  "fix": {
+    "k2": {
+      "options": {
+        "c": "Lean your head in to look, as long as your feet stay out"
+      }
+    },
+    "k3": {
+      "options": {
+        "b": "Oxygen, flammables, toxics",
+        "a": "Toxic gases first, then flammable gases, then oxygen last"
+      }
+    },
+    "k4": {
+      "options": {
+        "b": "Stays out, monitors, calls rescue",
+        "a": "Goes in to help the entrant if they start to feel sick"
+      }
+    },
+    "k5": {
+      "options": {
+        "b": "Call rescue and stay out",
+        "c": "Hold your breath and go in to pull them out quickly"
+      }
+    },
+    "prcs-01": {
+      "options": {
+        "a": "Enterable, limited way out, not for occupancy",
+        "b": "Dark, cold and wet inside, with no windows to let in light"
+      },
+      "incorrect": "Darkness, locks or age don't define it. It's big enough to enter, has a limited way in and out, and isn't built for continuous occupancy. [1910.146(b)]"
+    },
+    "prcs-02": {
+      "incorrect": "Break rooms, docks and lots are built for people. Silos, tanks, vaults, pits and hoppers are common confined spaces."
+    },
+    "prcs-03": {
+      "options": {
+        "c": "It has, or could have, a serious hazard",
+        "a": "It's painted red or marked with yellow and black striping"
+      },
+      "incorrect": "Paint, depth or location don't decide it. A permit space has, or could have, bad air, engulfment, a trapping shape or another serious hazard. [1910.146(b)]"
+    },
+    "prcs-04": {
+      "options": {
+        "d": "Being buried by grain, sand or liquid"
+      },
+      "incorrect": "Engulfment isn't a test or a form. It's being surrounded and buried by loose material or liquid."
+    },
+    "prcs-05": {
+      "incorrect": "Below 19.5% or above 23.5% oxygen is a hazardous atmosphere. [1910.146(b)]"
+    },
+    "prcs-06": {
+      "options": {
+        "b": "Oxygen, flammables, toxics"
+      },
+      "incorrect": "Order matters: oxygen first, then flammables, then toxics. [1910.146(d)(5)]"
+    },
+    "prcs-07": {
+      "incorrect": "Entrants and rescuers go in. The attendant stays outside the whole time. [1910.146(i)]"
+    },
+    "prcs-08": {
+      "incorrect": "The entrant, the attendant and coworkers don't authorize entry. The entry supervisor signs the permit. [1910.146(j)]"
+    },
+    "prcs-09": {
+      "options": {
+        "a": "Stay out, call rescue, keep others out",
+        "d": "Wait a minute to see if he wakes up, then decide what to do"
+      },
+      "incorrect": "What dropped him will drop you, even holding your breath. Stay out, call rescue and keep others out."
+    },
+    "prcs-10": {
+      "incorrect": "It's about 6 in 10. Most of those rescuers went in without a plan, training or air."
+    },
+    "prcs-11": {
+      "options": {
+        "c": "Stay out, head and arms too"
+      },
+      "incorrect": "Any part of your body through the opening counts as entry, even with a buddy. Stay out. [1910.146(c)(2)]"
+    },
+    "prcs-12": {
+      "options": {
+        "d": "No, entry roles need their own training",
+        "c": "Only if you wear gloves and a hard hat and stay near the opening"
+      },
+      "incorrect": "Awareness isn't entry training. Each role needs its own training. [1910.146(g)]"
+    }
+  },
+  "addQuiz": [
+    {
+      "id": "k6",
+      "type": "mcq",
+      "prompt": "What is this worker doing right?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Opening the manway"
+        },
+        {
+          "id": "b",
+          "text": "Stopping at the sign and staying out",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Looking for a ladder"
+        },
+        {
+          "id": "d",
+          "text": "Waiting for a coworker to go in first"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Posted means stay out unless you're trained, authorized and on the permit.",
+        "incorrect": "Posted means stay out. Stopping at the sign is exactly right."
+      },
+      "image": {
+        "src": "picture:sign",
+        "alt": "A worker stopped at a danger sign beside a closed tank manway."
+      }
+    },
+    {
+      "id": "k7",
+      "type": "mcq",
+      "prompt": "What role does this person have?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Rescuer who goes in first"
+        },
+        {
+          "id": "b",
+          "text": "Entrant"
+        },
+        {
+          "id": "c",
+          "text": "Attendant: watches from outside and calls rescue",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Visitor waiting outside the tank for a plant tour"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. The attendant stays outside, keeps count and contact, and calls rescue. [1910.146(i)]",
+        "incorrect": "Radio, clipboard, outside the manway: this is the attendant. [1910.146(i)]"
+      },
+      "image": {
+        "src": "picture:attendant",
+        "alt": "An attendant with a radio and clipboard watching a manway, with a tripod and winch over it."
+      }
+    },
+    {
+      "id": "k8",
+      "type": "mcq",
+      "prompt": "What is happening in this picture?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Sending air into the space to cool it down"
+        },
+        {
+          "id": "b",
+          "text": "Pumping water out"
+        },
+        {
+          "id": "c",
+          "text": "Lowering tools"
+        },
+        {
+          "id": "d",
+          "text": "Testing the air from outside before entry",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Test from outside first: oxygen, flammables, toxics. [1910.146(d)(5)]",
+        "incorrect": "This is the air test, done from outside before anyone enters. [1910.146(d)(5)]"
+      },
+      "image": {
+        "src": "picture:gas_test",
+        "alt": "A worker lowering a gas detector on a hose into an open manhole."
+      }
+    },
+    {
+      "id": "k9",
+      "type": "mcq",
+      "prompt": "What is the worker on the radio doing right?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Stopping a would-be rescuer and calling for help",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Going in after the victim"
+        },
+        {
+          "id": "c",
+          "text": "Holding the ladder"
+        },
+        {
+          "id": "d",
+          "text": "Letting the coworker go in if he holds his breath"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Stop anyone from going in and call rescue.",
+        "incorrect": "Stopping the coworker is right. Most confined space deaths include would-be rescuers."
+      },
+      "image": {
+        "src": "picture:stop_rescue",
+        "alt": "A worker on a radio stopping a coworker from climbing into a manway."
+      },
+      "critical": true
+    },
+    {
+      "id": "k10",
+      "type": "mcq",
+      "prompt": "A gas engine is running beside an open manhole. Why is that a problem?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Exhaust can flow into the space",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "It's too loud"
+        },
+        {
+          "id": "c",
+          "text": "It uses fuel"
+        },
+        {
+          "id": "d",
+          "text": "It's only a problem if the engine is old and smoky"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Carbon monoxide from the engine can fill the space.",
+        "incorrect": "Engine exhaust can flow into the space and build up carbon monoxide."
+      }
+    }
+  ],
+  "addBank": [
+    {
+      "id": "prcs-13",
+      "objective": "GI.PRCS.1",
+      "type": "mcq",
+      "prompt": "Which of the spaces in this picture are confined spaces?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Only the silo"
+        },
+        {
+          "id": "b",
+          "text": "The silo, the tank and the covered pit",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "None of them"
+        },
+        {
+          "id": "d",
+          "text": "Only the ones that are posted with a sign"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. All three have limited openings and aren't built for people to work in.",
+        "incorrect": "Silos, tanks and pits are all confined spaces, posted or not."
+      },
+      "image": {
+        "src": "picture:examples",
+        "alt": "A plant with a silo, a horizontal tank with a manway and a covered pit."
+      }
+    },
+    {
+      "id": "prcs-14",
+      "objective": "GI.PRCS.2",
+      "type": "mcq",
+      "prompt": "What equipment is this entrant wearing?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A respirator and nothing else"
+        },
+        {
+          "id": "b",
+          "text": "Only a hard hat"
+        },
+        {
+          "id": "c",
+          "text": "Harness, retrieval line and gas monitor",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "A safety vest and a hard hat, with no line attached"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Harness and line for retrieval, and a monitor for the air.",
+        "incorrect": "The entrant wears a harness and retrieval line and carries a gas monitor."
+      },
+      "image": {
+        "src": "picture:entrant",
+        "alt": "A worker in a harness with a retrieval line and gas monitor climbing into a tank."
+      }
+    },
+    {
+      "id": "prcs-15",
+      "objective": "GI.PRCS.2",
+      "type": "mcq",
+      "prompt": "What is this person doing at the manway?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "The attendant ending the shift"
+        },
+        {
+          "id": "b",
+          "text": "An entrant signing in"
+        },
+        {
+          "id": "c",
+          "text": "A visitor's log"
+        },
+        {
+          "id": "d",
+          "text": "The entry supervisor signing the permit",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. The entry supervisor checks conditions and signs to authorize entry. [1910.146(j)]",
+        "incorrect": "This is the entry supervisor authorizing entry on the permit. [1910.146(j)]"
+      },
+      "image": {
+        "src": "picture:supervisor",
+        "alt": "An entry supervisor signing a permit with two workers beside a tank manway."
+      }
+    },
+    {
+      "id": "prcs-16",
+      "objective": "GI.PRCS.2",
+      "type": "mcq",
+      "prompt": "What is the blower and duct doing?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Blowing fresh air into the space",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Sucking out water"
+        },
+        {
+          "id": "c",
+          "text": "Cooling the blower"
+        },
+        {
+          "id": "d",
+          "text": "Testing the air inside the tank as it blows in"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Ventilation brings in fresh air. Testing still continues.",
+        "incorrect": "The blower ventilates the space. It doesn't test the air; keep monitoring."
+      },
+      "image": {
+        "src": "picture:ventilation",
+        "alt": "A blower with a flexible duct running into an open tank manway."
+      }
+    },
+    {
+      "id": "prcs-17",
+      "objective": "GI.PRCS.3",
+      "type": "mcq",
+      "prompt": "Who is shown doing this rescue drill?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Any nearby coworkers"
+        },
+        {
+          "id": "b",
+          "text": "A trained rescue team",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "The attendant alone, going in"
+        },
+        {
+          "id": "d",
+          "text": "Visitors"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Rescue is done by a trained team with the right gear, planned before entry. [1910.146(k)]",
+        "incorrect": "Rescue is planned and done by a trained team, not whoever is nearby. [1910.146(k)]"
+      },
+      "image": {
+        "src": "picture:rescue_team",
+        "alt": "A rescue team raising a mannequin out of a manhole with a tripod and winch during a drill."
+      }
+    },
+    {
+      "id": "prcs-18",
+      "objective": "GI.PRCS.1",
+      "type": "mcq",
+      "prompt": "What is the hazard inside this bin?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Noise"
+        },
+        {
+          "id": "b",
+          "text": "A slip"
+        },
+        {
+          "id": "c",
+          "text": "Engulfment",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Heat from the grain"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Loose grain can bury and suffocate a worker.",
+        "incorrect": "The loose grain is an engulfment hazard."
+      },
+      "image": {
+        "src": "picture:engulf",
+        "alt": "Inside a grain bin: a large pile of loose grain."
+      },
+      "critical": true
+    },
+    {
+      "id": "prcs-19",
+      "objective": "GI.PRCS.3",
+      "type": "mcq",
+      "prompt": "When must rescue be ready?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Only when the air tests bad"
+        },
+        {
+          "id": "b",
+          "text": "After someone needs it"
+        },
+        {
+          "id": "c",
+          "text": "Only for deep spaces"
+        },
+        {
+          "id": "d",
+          "text": "Before anyone enters",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Rescue is planned and ready before entry. [1910.146(k)]",
+        "incorrect": "Rescue isn't arranged after the fact. It's ready before entry. [1910.146(k)]"
+      }
+    },
+    {
+      "id": "prcs-20",
+      "objective": "GI.PRCS.3",
+      "type": "mcq",
+      "prompt": "Your arm is through a confined space opening to grab a tool. Have you entered?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Only if your head goes in"
+        },
+        {
+          "id": "b",
+          "text": "No, only your whole body counts"
+        },
+        {
+          "id": "c",
+          "text": "No, if you're quick"
+        },
+        {
+          "id": "d",
+          "text": "Yes, any part of your body through the opening is entry",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Entry starts when any part of your body breaks the plane of the opening. [1910.146(b)]",
+        "incorrect": "Any part of your body through the opening counts as entry. [1910.146(b)]"
+      },
+      "critical": true
+    }
+  ]
+}

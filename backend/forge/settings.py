@@ -231,6 +231,8 @@ SPECTACULAR_SETTINGS = {
         "ReasonsEnum": ["inactive", "overdue", "behind", "low_scores", "missed_sessions"],
         "CoachAgentEnum": "apps.coach.profiles.Agent.choices",
         "RoleEnum": "apps.accounts.models.Role",
+        # Live classroom: a trainer's per-person exception for mic, camera or screen.
+        "PersonRightEnum": "apps.engage.serializers.RIGHT_CHOICES",
         # Email languages (apps/mailer/content.py LANGS); "" (tenant default) is a BlankEnum.
         "EmailLanguageEnum": "apps.mailer.content.LANGS",
         # The Ideas board has its own "category" choices; name them so they

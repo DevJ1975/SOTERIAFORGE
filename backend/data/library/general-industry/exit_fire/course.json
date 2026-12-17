@@ -1,7 +1,7 @@
 {
   "format": 1,
   "pack": "forge-manufacturing",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "category": "general-industry",
   "assetPrefix": "forge-mfg-l03-",
   "title": "Forge Manufacturing · Lesson 3: Exit Routes, Emergency Plans and Fire",
@@ -87,6 +87,29 @@
         "notes": "Coach Ray's story is fictional. Ask: what does our alarm sound like, and where is your assembly point? If people don't know, that's the first fix."
       },
       {
+        "id": "goals",
+        "title": "What you'll be able to do",
+        "layout": "title",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "bullets",
+            "id": "goals-b",
+            "items": [
+              "Spot a blocked, locked or unmarked exit.",
+              "Know your part when the alarm sounds: out, counted, safe.",
+              "Pick the right extinguisher, use PASS, and know when to just get out.",
+              "Keep fuel away from sparks and heat."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Here's what you'll be able to do after this lesson. Spot an exit that's blocked, locked or not marked. Know your part when the alarm goes off: get out, get counted, stay safe. Pick the right extinguisher, use PASS, and know when to skip the extinguisher and just get out. And keep fuel away from sparks and heat.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "notes": "The lesson's goals in plain words. In a class, ask who has done this job and what went wrong; start from their answers."
+      },
+      {
         "id": "a2",
         "title": "What an exit route is",
         "layout": "media_right",
@@ -106,18 +129,13 @@
               "Usually at least two routes, far apart.",
               "At least 28 inches wide the whole way."
             ]
-          },
-          {
-            "type": "callout",
-            "id": "a2-c",
-            "tone": "rule",
-            "text": "29 CFR 1910.36(b) and 1910.36(g)."
           }
         ],
         "narration": {
           "script": "An exit route is the whole path from where you're working to a safe place outside. It has three parts: the way to the exit, the exit itself, and the way out from the exit to the outside. Most workplaces need at least two exit routes, far enough apart that one fire can't block both. And an exit route has to be at least twenty-eight inches wide all the way.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Source: 29 CFR 1910.36(b) and 1910.36(g).\n\nWalk the nearest exit route with the group if you can."
       },
       {
         "id": "a3",
@@ -139,18 +157,13 @@
               "Opens from inside: no key, tool or special knowledge.",
               "Marked and lit. Not-an-exit doors marked too."
             ]
-          },
-          {
-            "type": "callout",
-            "id": "a3-c",
-            "tone": "rule",
-            "text": "29 CFR 1910.36(d) and 1910.37(a)(3), (b)."
           }
         ],
         "narration": {
           "script": "Exit routes are kept clear of anything that could block them, at all times. Exit doors open from the inside without a key, a tool, or special know-how. No chains, no padlocks, no stacked pallets. Exits are marked with a lit exit sign, and a door that could be mistaken for an exit, but isn't, is marked Not an Exit.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Source: 29 CFR 1910.36(d) and 1910.37(a)(3), (b).\n\nAsk: has anyone seen a locked or blocked exit here? What happened?"
       },
       {
         "id": "a4",
@@ -171,7 +184,8 @@
         "background": {
           "kind": "color",
           "color": "#1B1E23"
-        }
+        },
+        "notes": "Transition to the hunt. Untimed; retries allowed."
       }
     ],
     "b": [
@@ -191,12 +205,6 @@
               "How everyone is accounted for.",
               "Who to contact for more information."
             ]
-          },
-          {
-            "type": "callout",
-            "id": "b1-c",
-            "tone": "rule",
-            "text": "29 CFR 1910.38(c) and (f)."
           }
         ],
         "narration": {
@@ -206,7 +214,8 @@
         "background": {
           "kind": "color",
           "color": "#1B1E23"
-        }
+        },
+        "notes": "Source: 29 CFR 1910.38(c) and (f).\n\nHave a copy of this site's emergency action plan on hand. Point to the evacuation map nearest the classroom."
       },
       {
         "id": "b2",
@@ -229,18 +238,13 @@
               "Alarm means act on your plan now. Don't wait and see.",
               "Emergency number: {{site.emergency_number}}."
             ]
-          },
-          {
-            "type": "callout",
-            "id": "b2-c",
-            "tone": "rule",
-            "text": "29 CFR 1910.38(d) and 1910.165."
           }
         ],
         "narration": {
           "script": "If you find a fire, warn people. Pull the nearest pull station, shout, and call it in the way your plant's plan says. Plants have to use an alarm that everyone can recognize, and different emergencies can have different signals. Know what yours sound like. And when you hear one, you don't wait to see if it's real.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Source: 29 CFR 1910.38(d) and 1910.165.\n\nPlay or describe this site's alarm sounds. Different signals can mean evacuate or shelter."
       },
       {
         "id": "b3",
@@ -269,7 +273,8 @@
         "narration": {
           "script": "When you evacuate, stop work, shut down only if it's your assigned job, and leave by the nearest safe route on the map. Don't go back for anything. Not your phone, not your keys, not your lunch. Close doors behind you if you can. Go straight to your assembly point and check in, so nobody goes back into a burning building looking for you.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Name the assembly point and the person who takes the headcount here."
       },
       {
         "id": "b4",
@@ -298,7 +303,8 @@
         "narration": {
           "script": "Fires are sorted by what's burning. Class A is ordinary stuff: wood, paper, cardboard, cloth, plastic. Class B is flammable liquids and gases, like solvents, fuel and paint. Class C is anything electrical that's still energized. Class D is combustible metals, like magnesium or aluminum dust. And Class K is cooking oils and fats. Most plant extinguishers are ABC, but the wrong one can make a fire worse.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Show the extinguishers this site uses and their class labels."
       },
       {
         "id": "b5",
@@ -327,7 +333,8 @@
         "narration": {
           "script": "If you're trained and it's safe, use PASS. Pull the pin. Aim low, at the base of the fire, not the flames. Squeeze the handle. Sweep side to side until it's out. Start about eight feet back, keep your exit behind you, and watch for flare-ups. A portable extinguisher runs out in well under half a minute, so it's for small fires only.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Online training doesn't replace hands-on extinguisher practice where employees are expected to use them (1910.157(g)). Schedule the live-fire or simulator session."
       },
       {
         "id": "b6",
@@ -354,7 +361,8 @@
         "narration": {
           "script": "Here's the call. Fight it only if you're trained, the alarm has been raised, the fire is small and not spreading, you have the right extinguisher, and your way out is clear behind you. If any one of those isn't true, get out. If the room is filling with smoke, get low and go. There's no shame in leaving. Buildings get rebuilt.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Stress: evacuation is always an acceptable choice. No one is required to fight a fire unless that's their trained role."
       }
     ],
     "c": [
@@ -379,18 +387,13 @@
               "Mounted, visible, not blocked.",
               "Trained at hire and yearly if you're expected to use one."
             ]
-          },
-          {
-            "type": "callout",
-            "id": "c1-c",
-            "tone": "rule",
-            "text": "29 CFR 1910.157(e) and (g)."
           }
         ],
         "narration": {
           "script": "Portable extinguishers get a visual check every month and full maintenance every year. Check the gauge in the green, the pin and seal in place, no damage, and nothing blocking it. If your plant expects you to use extinguishers, you get trained when you start and at least once a year after that. If it doesn't, your job is to evacuate.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Source: 29 CFR 1910.157(e) and (g).\n\nShow where monthly inspection tags are. Ask who to tell if a gauge is in the red."
       },
       {
         "id": "c2",
@@ -413,18 +416,13 @@
               "No dust, scrap or cardboard near heat.",
               "Report hot, frayed or burning smells."
             ]
-          },
-          {
-            "type": "callout",
-            "id": "c2-c",
-            "tone": "rule",
-            "text": "29 CFR 1910.39 fire prevention plans."
           }
         ],
         "narration": {
           "script": "Most plant fires start where fuel meets a spark. Keep flammable liquids in approved containers and cabinets, with lids closed. Oily rags go in a metal can with a self-closing lid, emptied every day. Don't let dust, scrap or cardboard pile up near heat. And report hot bearings, frayed wiring, or anything that smells like it's burning.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Source: 29 CFR 1910.39 fire prevention plans.\n\nPoint out the nearest flammable cabinet and oily-waste can."
       },
       {
         "id": "c3",
@@ -447,18 +445,13 @@
               "Fire watch with an extinguisher.",
               "Watch at least 30 minutes after."
             ]
-          },
-          {
-            "type": "callout",
-            "id": "c3-c",
-            "tone": "rule",
-            "text": "29 CFR 1910.252(a)."
           }
         ],
         "narration": {
           "script": "Welding, cutting and grinding throw sparks a long way. Before hot work, get the permit, move or cover anything that can burn, and post a fire watch with an extinguisher. The fire watch stays at least half an hour after the work stops, because smoldering fires show up late.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Source: 29 CFR 1910.252(a).\n\nWho issues hot work permits here? Show a blank permit."
       },
       {
         "id": "c4",
@@ -479,7 +472,8 @@
         "background": {
           "kind": "color",
           "color": "#1B1E23"
-        }
+        },
+        "notes": "Close the story: what would have saved time that night?"
       }
     ]
   },
@@ -736,7 +730,7 @@
           },
           {
             "id": "b",
-            "text": "No. Exit doors must open from the inside without a key, tool or special knowledge.",
+            "text": "No. It must open from inside with no key.",
             "isCorrect": true
           },
           {
@@ -745,14 +739,15 @@
           },
           {
             "id": "d",
-            "text": "Yes, if there's another exit."
+            "text": "Yes, as long as there's another exit somewhere else in the building."
           }
         ],
         "answerKey": [],
         "feedback": {
           "correct": "Exit doors open from the inside with no key, tool or special knowledge. [1910.36(d)(1)]",
           "incorrect": "Exit doors must open from the inside with no key, tool or special knowledge. [1910.36(d)(1)]"
-        }
+        },
+        "critical": true
       },
       {
         "id": "k2",
@@ -796,7 +791,7 @@
           },
           {
             "id": "b",
-            "text": "Aim at the top of the flames"
+            "text": "Aim at the top of the flames, where the fire is biggest"
           },
           {
             "id": "c",
@@ -860,21 +855,182 @@
           },
           {
             "id": "c",
-            "text": "A fire that is spreading up a wall while smoke fills the room",
+            "text": "A fire spreading up a wall as smoke fills the room",
             "isCorrect": true
           },
           {
             "id": "d",
-            "text": "A small fire just after the alarm was raised"
+            "text": "A small fire just after the alarm was raised and your exit is clear"
           }
         ],
         "answerKey": [],
         "feedback": {
           "correct": "A spreading fire with smoke is past extinguisher size. Get out.",
           "incorrect": "When it's spreading or the room is filling with smoke, get out."
+        },
+        "critical": true
+      },
+      {
+        "id": "k6",
+        "type": "mcq",
+        "prompt": "What's wrong with this exit route, if anything?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "The exit sign should be red"
+          },
+          {
+            "id": "b",
+            "text": "Nothing; this route is clear, lit and marked",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "The door needs a lock for security"
+          },
+          {
+            "id": "d",
+            "text": "The door should open with a badge"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. Lit sign, clear path, push bar. That's how an exit should look.",
+          "incorrect": "Nothing's wrong here. Green or red signs are both fine; locks and badges on exits are the problem."
+        },
+        "image": {
+          "src": "picture:exit_sign",
+          "alt": "A lit green exit sign above a steel exit door with a push bar and nothing in front of it."
+        }
+      },
+      {
+        "id": "k7",
+        "type": "mcq",
+        "prompt": "Smoke is banking down from the ceiling as you head out. What do you do?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Stop and wait for it to clear"
+          },
+          {
+            "id": "b",
+            "text": "Stand up tall so you can see better"
+          },
+          {
+            "id": "c",
+            "text": "Stay low and keep going to the exit",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Go back to your station for a mask"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. Cleaner air is near the floor. Stay low and go.",
+          "incorrect": "Smoke and heat rise. Stay low and keep moving to the exit."
+        },
+        "image": {
+          "src": "picture:get_out",
+          "alt": "Two workers moving low toward a lit exit as smoke banks down from the ceiling."
+        }
+      },
+      {
+        "id": "k8",
+        "type": "mcq",
+        "prompt": "Your area's evacuation route is blocked by a pallet. The alarm sounds. What do you do?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Climb over it"
+          },
+          {
+            "id": "b",
+            "text": "Move the pallet first"
+          },
+          {
+            "id": "c",
+            "text": "Wait for someone to clear it"
+          },
+          {
+            "id": "d",
+            "text": "Take your second route out",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. That's why you know a second route. Use it, then report the blocked one.",
+          "incorrect": "Don't stop to move it or climb it. Take your second route, then report the blockage."
+        },
+        "critical": true
+      },
+      {
+        "id": "k9",
+        "type": "mcq",
+        "prompt": "A coworker is welding near a pile of cardboard. What's missing?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Moving or covering the cardboard, plus a fire watch",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "A second welder to speed things up"
+          },
+          {
+            "id": "c",
+            "text": "A brighter work light"
+          },
+          {
+            "id": "d",
+            "text": "Nothing, as long as the welding is quick and careful"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. Move or cover combustibles and post a fire watch. [1910.252(a)]",
+          "incorrect": "Speed and care don't stop sparks. Move or cover the cardboard and post a fire watch. [1910.252(a)]"
+        }
+      },
+      {
+        "id": "k10",
+        "type": "mcq",
+        "prompt": "Which extinguisher is for a fryer fire in the break room?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Class K (wet chemical)",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Water"
+          },
+          {
+            "id": "c",
+            "text": "Class D"
+          },
+          {
+            "id": "d",
+            "text": "Any ABC extinguisher works best"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. Cooking oil is Class K.",
+          "incorrect": "Cooking oils and fats are Class K, a wet chemical extinguisher. Water spreads a grease fire."
         }
       }
-    ]
+    ],
+    "drawCount": 8
   },
   "modules": [
     {
@@ -884,7 +1040,7 @@
           "type": "slides",
           "title": "Just another drill: exit routes",
           "deck": "a",
-          "minutes": 5,
+          "minutes": 4,
           "tags": ["GI.FIRE.1", "29 CFR 1910.36", "29 CFR 1910.37"],
           "xp": 20
         },
@@ -900,7 +1056,7 @@
           "type": "slides",
           "title": "Plan, alarm, evacuate, fire classes and PASS",
           "deck": "b",
-          "minutes": 10,
+          "minutes": 5,
           "tags": ["GI.FIRE.2", "GI.FIRE.3", "29 CFR 1910.38"],
           "xp": 20
         },
@@ -924,7 +1080,7 @@
           "type": "slides",
           "title": "Extinguishers, fire prevention and hot work",
           "deck": "c",
-          "minutes": 5,
+          "minutes": 3,
           "tags": ["GI.FIRE.4", "29 CFR 1910.157", "29 CFR 1910.39"],
           "xp": 20
         },
@@ -939,11 +1095,30 @@
         {
           "type": "quiz",
           "title": "Lesson 3: Exit Routes, Emergency Plans and Fire check",
-          "minutes": 4,
+          "minutes": 5,
           "tags": ["GI.FIRE"],
           "xp": 50
         }
       ]
     }
-  ]
+  ],
+  "objectives": [
+    {
+      "tag": "GI.FIRE.1",
+      "text": "Recognize a compliant exit route and spot violations: blocked, locked, chained, unmarked or unlit exits."
+    },
+    {
+      "tag": "GI.FIRE.2",
+      "text": "Describe your part in the emergency action plan: raise the alarm, take your route, go to the assembly point and check in."
+    },
+    {
+      "tag": "GI.FIRE.3",
+      "text": "Match a fire's class to the right extinguisher, describe PASS, and decide when to get out instead of fighting a fire."
+    },
+    {
+      "tag": "GI.FIRE.4",
+      "text": "Keep fuel and ignition sources apart: flammable storage, oily rags, hot work permits and fire watch."
+    }
+  ],
+  "validForMonths": 12
 }

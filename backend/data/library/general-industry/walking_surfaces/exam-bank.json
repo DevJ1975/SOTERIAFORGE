@@ -30,7 +30,7 @@
       "answerKey": [],
       "feedback": {
         "correct": "Walking-working surfaces are kept free of hazards like hoses, cords, spills and things sticking out. [1910.22(a)(3)]",
-        "incorrect": "Walking-working surfaces are kept free of hazards like hoses, cords, spills and things sticking out. [1910.22(a)(3)]"
+        "incorrect": "Aisle lines, extinguishers and rack-end guard posts are supposed to be there. A hose across a walkway is a trip hazard. [1910.22(a)(3)]"
       }
     },
     {
@@ -46,7 +46,7 @@
         },
         {
           "id": "b",
-          "text": "Block it off, clean it up and report the leak",
+          "text": "Block it off, clean it up, report the leak",
           "isCorrect": true
         },
         {
@@ -55,13 +55,13 @@
         },
         {
           "id": "d",
-          "text": "Wait for the cleaning crew at shift end"
+          "text": "Wait for the cleaning crew who come at the end of the shift"
         }
       ],
       "answerKey": [],
       "feedback": {
         "correct": "Spills are cleaned up or blocked off right away, and the leak is reported so it gets fixed. [1910.22(a)(2)]",
-        "incorrect": "Spills are cleaned up or blocked off right away, and the leak is reported so it gets fixed. [1910.22(a)(2)]"
+        "incorrect": "Walking around it or covering it leaves the hazard for the next person. Block it off, clean it up and report the leak. [1910.22(a)(2)]"
       }
     },
     {
@@ -77,11 +77,11 @@
         },
         {
           "id": "b",
-          "text": "Only after an injury"
+          "text": "Only after someone has slipped or tripped on it"
         },
         {
           "id": "c",
-          "text": "Regularly and as needed, with hazards corrected before use",
+          "text": "Regularly and as needed",
           "isCorrect": true
         },
         {
@@ -92,7 +92,7 @@
       "answerKey": [],
       "feedback": {
         "correct": "Surfaces are inspected regularly and as needed, and hazards are fixed or guarded before anyone uses them. [1910.22(d)]",
-        "incorrect": "Surfaces are inspected regularly and as needed, and hazards are fixed or guarded before anyone uses them. [1910.22(d)]"
+        "incorrect": "Not once a year or after an injury. Surfaces are inspected regularly and as needed, and hazards are fixed before use. [1910.22(d)]"
       }
     },
     {
@@ -123,8 +123,9 @@
       "answerKey": [],
       "feedback": {
         "correct": "4 feet or more above a lower level. (6 feet is the construction rule.) [1910.28(b)(1)]",
-        "incorrect": "4 feet or more above a lower level. (6 feet is the construction rule.) [1910.28(b)(1)]"
-      }
+        "incorrect": "6 feet is the construction rule. In general industry, fall protection starts at 4 feet above a lower level. [1910.28(b)(1)]"
+      },
+      "critical": true
     },
     {
       "id": "wws-05",
@@ -144,17 +145,17 @@
         },
         {
           "id": "c",
-          "text": "A coworker watching you"
+          "text": "A coworker standing nearby to watch you"
         },
         {
           "id": "d",
-          "text": "Working faster"
+          "text": "Working faster so you're near the edge less"
         }
       ],
       "answerKey": [],
       "feedback": {
         "correct": "Guardrails, safety nets or personal fall protection systems protect open edges. [1910.28(b)(1)]",
-        "incorrect": "Guardrails, safety nets or personal fall protection systems protect open edges. [1910.28(b)(1)]"
+        "incorrect": "Signs, spotters and speed don't stop a fall. Guardrails, nets or personal fall protection do. [1910.28(b)(1)]"
       }
     },
     {
@@ -166,11 +167,11 @@
       "options": [
         {
           "id": "a",
-          "text": "Nothing; they will be quick"
+          "text": "Nothing, as long as the crew will only be a few minutes"
         },
         {
           "id": "b",
-          "text": "Guard the opening with a guardrail or barrier before the cover comes off",
+          "text": "Put up a guardrail or barrier first",
           "isCorrect": true
         },
         {
@@ -185,8 +186,9 @@
       "answerKey": [],
       "feedback": {
         "correct": "Floor holes are covered or guarded. When the cover comes off, guarding goes up first. [1910.28(b)(3)]",
-        "incorrect": "Floor holes are covered or guarded. When the cover comes off, guarding goes up first. [1910.28(b)(3)]"
-      }
+        "incorrect": "Guarding goes up before the cover comes off, even for a quick job. [1910.28(b)(3)]"
+      },
+      "critical": true
     },
     {
       "id": "wws-07",
@@ -216,7 +218,7 @@
       "answerKey": [],
       "feedback": {
         "correct": "42 inches, plus or minus 3, with a midrail or screens below. [1910.29(b)(1)]",
-        "incorrect": "42 inches, plus or minus 3, with a midrail or screens below. [1910.29(b)(1)]"
+        "incorrect": "Not 36 or 48. The top rail is 42 inches, plus or minus 3. [1910.29(b)(1)]"
       }
     },
     {
@@ -247,7 +249,7 @@
       "answerKey": [],
       "feedback": {
         "correct": "Ladders are inspected before initial use in each work shift, and more often as needed. [1910.23(b)(9)]",
-        "incorrect": "Ladders are inspected before initial use in each work shift, and more often as needed. [1910.23(b)(9)]"
+        "incorrect": "Not yearly, and not only when it looks bad. Check it before first use each shift. [1910.23(b)(9)]"
       }
     },
     {
@@ -259,7 +261,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Tag it out of service and get another ladder",
+          "text": "Tag it out and get another ladder",
           "isCorrect": true
         },
         {
@@ -278,7 +280,7 @@
       "answerKey": [],
       "feedback": {
         "correct": "A ladder with a defect is tagged and removed from service until repaired. [1910.23(b)(10)]",
-        "incorrect": "A ladder with a defect is tagged and removed from service until repaired. [1910.23(b)(10)]"
+        "incorrect": "Workarounds like your knee or leaning it closed are how people fall. Tag it out and get another one. [1910.23(b)(10)]"
       }
     },
     {
@@ -294,12 +296,12 @@
         },
         {
           "id": "b",
-          "text": "Base about 3 feet out, rails extending at least 3 feet above the landing, top secured",
+          "text": "About 3 feet out, rails 3 feet above, top secured",
           "isCorrect": true
         },
         {
           "id": "c",
-          "text": "Base 8 feet out for stability"
+          "text": "Base about 8 feet out from the wall so it's extra stable"
         },
         {
           "id": "d",
@@ -309,7 +311,7 @@
       "answerKey": [],
       "feedback": {
         "correct": "Use the 4 to 1 rule (about 3 feet out for 12 feet), with rails 3 feet above the landing and the top secured.",
-        "incorrect": "Use the 4 to 1 rule (about 3 feet out for 12 feet), with rails 3 feet above the landing and the top secured."
+        "incorrect": "Use the 4 to 1 rule: about 3 feet out for 12 feet up. Too close tips back, too far slides out."
       }
     },
     {
@@ -321,7 +323,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Facing the ladder when climbing"
+          "text": "Facing the ladder each time you climb up or down"
         },
         {
           "id": "b",
@@ -340,7 +342,7 @@
       "answerKey": [],
       "feedback": {
         "correct": "Don't carry anything that could make you lose your balance. Face the ladder and hold on. [1910.23(b)(11)-(13)]",
-        "incorrect": "Don't carry anything that could make you lose your balance. Face the ladder and hold on. [1910.23(b)(11)-(13)]"
+        "incorrect": "Facing the ladder, a hand on it and a pouch are all safe. Carrying a heavy toolbox in one hand is not. [1910.23(b)(11)-(13)]"
       }
     },
     {
@@ -352,7 +354,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Leave hoses out for the next shift"
+          "text": "Leave hoses out and ready so the next shift can start faster"
         },
         {
           "id": "b",
@@ -364,14 +366,280 @@
         },
         {
           "id": "d",
-          "text": "Coil cords and hoses, bin scrap and wrap, and leave the aisle clear",
+          "text": "Coil cords, bin scrap, clear the aisle",
           "isCorrect": true
         }
       ],
       "answerKey": [],
       "feedback": {
         "correct": "Clean, orderly surfaces and clear marked aisles prevent slips, trips and falls. [1910.22(a), 1910.176(a)]",
-        "incorrect": "Clean, orderly surfaces and clear marked aisles prevent slips, trips and falls. [1910.22(a), 1910.176(a)]"
+        "incorrect": "Leaving things out or pushing them under machines just moves the trip hazard. Coil, bin and clear. [1910.22(a), 1910.176(a)]"
+      }
+    },
+    {
+      "id": "wws-13",
+      "objective": "GI.WWS.2",
+      "type": "mcq",
+      "prompt": "What's missing from this platform's protection if a box could fall on people below?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A warning light"
+        },
+        {
+          "id": "b",
+          "text": "Nothing; the guardrail is enough"
+        },
+        {
+          "id": "c",
+          "text": "A toeboard along the bottom",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "A second top rail at 60 inches"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. A toeboard keeps tools and boxes from falling on people below. [1910.29(k)]",
+        "incorrect": "A guardrail stops people, not small objects. Where things could fall on people below, add a toeboard. [1910.29(k)]"
+      },
+      "image": {
+        "src": "picture:guardrail",
+        "alt": "A worker standing behind a yellow guardrail with top rail, midrail and toeboard on a steel platform."
+      }
+    },
+    {
+      "id": "wws-14",
+      "objective": "GI.WWS.2",
+      "type": "mcq",
+      "prompt": "This pit cover is off. What makes it safe for now?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Good lighting overhead"
+        },
+        {
+          "id": "b",
+          "text": "A traffic cone set at one corner of the open pit"
+        },
+        {
+          "id": "c",
+          "text": "Workers knowing it's there"
+        },
+        {
+          "id": "d",
+          "text": "The temporary guardrail around it",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. A guardrail around the open pit keeps people from falling in. [1910.28(b)(3)]",
+        "incorrect": "Cones, lighting and knowing about it don't stop a fall. The guardrail does. [1910.28(b)(3)]"
+      },
+      "image": {
+        "src": "picture:floor_hole",
+        "alt": "An open floor pit with its cover off, surrounded by a temporary yellow guardrail."
+      },
+      "critical": true
+    },
+    {
+      "id": "wws-15",
+      "objective": "GI.WWS.3",
+      "type": "mcq",
+      "prompt": "What is this worker doing before using the ladder?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Checking the rails and rungs for damage",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Cleaning the ladder for storage"
+        },
+        {
+          "id": "c",
+          "text": "Measuring the ladder's height"
+        },
+        {
+          "id": "d",
+          "text": "Testing if the ladder is metal"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Inspect before first use each shift. [1910.23(b)(9)]",
+        "incorrect": "This is the pre-use check: rails, rungs, feet, locks and labels. [1910.23(b)(9)]"
+      },
+      "image": {
+        "src": "picture:ladder_inspect",
+        "alt": "A worker running a gloved hand along a step ladder rail, checking the rungs before use."
+      }
+    },
+    {
+      "id": "wws-16",
+      "objective": "GI.WWS.3",
+      "type": "mcq",
+      "prompt": "This ladder has a bent rail and a red tag. What does the tag mean?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "It's been inspected and passed"
+        },
+        {
+          "id": "b",
+          "text": "Do not use it until it's repaired or replaced",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "It belongs to the maintenance crew and nobody else"
+        },
+        {
+          "id": "d",
+          "text": "Use it only for short jobs"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. A Danger, Do Not Use tag takes it out of service. [1910.23(b)(10)]",
+        "incorrect": "A red Do Not Use tag means out of service until it's fixed or replaced. [1910.23(b)(10)]"
+      },
+      "image": {
+        "src": "picture:ladder_tagged",
+        "alt": "A damaged step ladder with a bent rail and a red Danger Do Not Use tag, set aside by the maintenance cage."
+      }
+    },
+    {
+      "id": "wws-17",
+      "objective": "GI.WWS.3",
+      "type": "mcq",
+      "prompt": "How far should extension ladder rails extend above the landing you're stepping onto?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "1 foot"
+        },
+        {
+          "id": "b",
+          "text": "Exactly even with the landing"
+        },
+        {
+          "id": "c",
+          "text": "At least 3 feet",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "It doesn't matter if the base is held"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. At least 3 feet, with the top secured. [1910.23(c)(3)]",
+        "incorrect": "At least 3 feet above the landing gives you something to hold as you step off. [1910.23(c)(3)]"
+      }
+    },
+    {
+      "id": "wws-18",
+      "objective": "GI.WWS.2",
+      "type": "mcq",
+      "prompt": "A mezzanine edge is 8 feet up. The guardrail is down for repair. What should happen?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Only experienced workers go up"
+        },
+        {
+          "id": "b",
+          "text": "Work there carefully, staying alert, until the rail is fixed"
+        },
+        {
+          "id": "c",
+          "text": "Put tape on the floor near the edge"
+        },
+        {
+          "id": "d",
+          "text": "Keep people away until other protection is in place",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. No protection at the edge means no work there until it's protected. [1910.28(b)(1)]",
+        "incorrect": "Care, tape and experience don't stop a fall. Keep people away until it's protected. [1910.28(b)(1)]"
+      },
+      "critical": true
+    },
+    {
+      "id": "wws-19",
+      "objective": "GI.WWS.1",
+      "type": "mcq",
+      "prompt": "What is a mat with a curled-up corner in a walkway?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A trip hazard to fix or report",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Fine, as long as it's yellow"
+        },
+        {
+          "id": "c",
+          "text": "Only a hazard when wet"
+        },
+        {
+          "id": "d",
+          "text": "Normal wear"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. A curled mat is a trip hazard. Flatten it, tape it down or report it. [1910.22(a)]",
+        "incorrect": "A curled corner catches toes. Fix it or report it. [1910.22(a)]"
+      }
+    },
+    {
+      "id": "wws-20",
+      "objective": "GI.WWS.4",
+      "type": "mcq",
+      "prompt": "Where should a hose that crosses an aisle go?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Routed overhead, covered with a ramp or coiled away",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Under a mat so it's hidden"
+        },
+        {
+          "id": "c",
+          "text": "Across the aisle if it's taped at one end"
+        },
+        {
+          "id": "d",
+          "text": "Anywhere along the aisle, as long as the hose is bright orange"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Route it overhead, use a cable ramp, or coil it away. [1910.22(a)]",
+        "incorrect": "Hiding it or making it bright doesn't stop a trip. Route it, ramp it or coil it. [1910.22(a)]"
       }
     }
   ]

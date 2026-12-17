@@ -16,7 +16,7 @@
         },
         {
           "id": "b",
-          "text": "The date the container was opened"
+          "text": "The date the container was first opened at the plant"
         },
         {
           "id": "c",
@@ -30,7 +30,7 @@
       "answerKey": [],
       "feedback": {
         "correct": "Shipped labels include product identifier, signal word, hazard and precautionary statements, pictograms and supplier info. [1910.1200(f)(1)]",
-        "incorrect": "Shipped labels include product identifier, signal word, hazard and precautionary statements, pictograms and supplier info. [1910.1200(f)(1)]"
+        "incorrect": "Open dates, revision numbers and names aren't required label elements. The signal word is. [1910.1200(f)(1)]"
       }
     },
     {
@@ -61,7 +61,7 @@
       "answerKey": [],
       "feedback": {
         "correct": "Danger is for the more severe hazards; Warning is for the less severe.",
-        "incorrect": "Danger is for the more severe hazards; Warning is for the less severe."
+        "incorrect": "Danger is the more severe. Warning is less severe, but it never means safe."
       }
     },
     {
@@ -92,7 +92,7 @@
       "answerKey": [],
       "feedback": {
         "correct": "The corrosion pictogram covers skin corrosion, serious eye damage and corrosive to metals.",
-        "incorrect": "The corrosion pictogram covers skin corrosion, serious eye damage and corrosive to metals."
+        "incorrect": "Flame is flammable and the exclamation mark is a milder irritant. Corrosion means it burns skin and eyes or eats metal."
       }
     },
     {
@@ -104,7 +104,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Mild skin irritation only"
+          "text": "Mild skin irritation only, which goes away when you wash it off"
         },
         {
           "id": "b",
@@ -116,14 +116,14 @@
         },
         {
           "id": "d",
-          "text": "Long-term effects like cancer or lung and organ damage",
+          "text": "Long-term effects like cancer",
           "isCorrect": true
         }
       ],
       "answerKey": [],
       "feedback": {
         "correct": "The health hazard pictogram covers carcinogens, respiratory sensitizers, organ toxicity and similar.",
-        "incorrect": "The health hazard pictogram covers carcinogens, respiratory sensitizers, organ toxicity and similar."
+        "incorrect": "Mild irritation is the exclamation mark. The health hazard symbol warns of long-term harm like cancer or lung and organ damage."
       }
     },
     {
@@ -135,7 +135,7 @@
       "options": [
         {
           "id": "a",
-          "text": "A label with the product identifier and its hazards",
+          "text": "A label with the name and hazards",
           "isCorrect": true
         },
         {
@@ -144,7 +144,7 @@
         },
         {
           "id": "c",
-          "text": "A sticky note with your name"
+          "text": "A sticky note on it with your name so they know who to ask"
         },
         {
           "id": "d",
@@ -154,8 +154,9 @@
       "answerKey": [],
       "feedback": {
         "correct": "Secondary containers get a workplace label unless you fill it yourself, keep it with you and use it up during the shift. [1910.1200(f)]",
-        "incorrect": "Secondary containers get a workplace label unless you fill it yourself, keep it with you and use it up during the shift. [1910.1200(f)]"
-      }
+        "incorrect": "Someone else will use it, so it needs a label with the product name and its hazards. A name or date isn't enough. [1910.1200(f)]"
+      },
+      "critical": true
     },
     {
       "id": "hcs-06",
@@ -185,7 +186,7 @@
       "answerKey": [],
       "feedback": {
         "correct": "SDS follow a fixed 16-section format. [1910.1200(g)(2)]",
-        "incorrect": "SDS follow a fixed 16-section format. [1910.1200(g)(2)]"
+        "incorrect": "Every SDS has the same 16 sections in the same order, so you always know where to look. [1910.1200(g)(2)]"
       }
     },
     {
@@ -216,7 +217,7 @@
       "answerKey": [],
       "feedback": {
         "correct": "Section 4 is first-aid measures.",
-        "incorrect": "Section 4 is first-aid measures."
+        "incorrect": "Section 2 is hazards and section 8 is PPE. First aid is section 4."
       }
     },
     {
@@ -247,7 +248,7 @@
       "answerKey": [],
       "feedback": {
         "correct": "Section 6 is accidental release measures.",
-        "incorrect": "Section 6 is accidental release measures."
+        "incorrect": "Spills are section 6, accidental release measures."
       }
     },
     {
@@ -259,12 +260,12 @@
       "options": [
         {
           "id": "a",
-          "text": "At your initial assignment and when a new hazard is introduced",
+          "text": "At assignment and when a new hazard comes in",
           "isCorrect": true
         },
         {
           "id": "b",
-          "text": "Within a year"
+          "text": "Within a year of starting, at the yearly safety meeting"
         },
         {
           "id": "c",
@@ -278,7 +279,7 @@
       "answerKey": [],
       "feedback": {
         "correct": "Training happens at initial assignment and whenever a new chemical hazard is introduced. [1910.1200(h)(1)]",
-        "incorrect": "Training happens at initial assignment and whenever a new chemical hazard is introduced. [1910.1200(h)(1)]"
+        "incorrect": "Not within a year or on request. Training comes at your first assignment and whenever a new chemical hazard is introduced. [1910.1200(h)(1)]"
       }
     },
     {
@@ -294,7 +295,7 @@
         },
         {
           "id": "b",
-          "text": "A list of the hazardous chemicals in the workplace",
+          "text": "A list of the hazardous chemicals",
           "isCorrect": true
         },
         {
@@ -309,7 +310,7 @@
       "answerKey": [],
       "feedback": {
         "correct": "The written program includes a chemical inventory and how labels, SDS and training are handled. [1910.1200(e)(1)]",
-        "incorrect": "The written program includes a chemical inventory and how labels, SDS and training are handled. [1910.1200(e)(1)]"
+        "incorrect": "Signed SDS copies and test results aren't part of it. The written program includes a list of the hazardous chemicals. [1910.1200(e)(1)]"
       }
     },
     {
@@ -321,7 +322,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Only with a manager's permission"
+          "text": "Only with a manager's permission and a good reason for asking"
         },
         {
           "id": "b",
@@ -340,7 +341,7 @@
       "answerKey": [],
       "feedback": {
         "correct": "SDS must be readily accessible during each work shift. [1910.1200(g)(8)]",
-        "incorrect": "SDS must be readily accessible during each work shift. [1910.1200(g)(8)]"
+        "incorrect": "No permission needed, any shift. SDSs must be readily accessible during every work shift. [1910.1200(g)(8)]"
       }
     },
     {
@@ -352,7 +353,7 @@
       "options": [
         {
           "id": "a",
-          "text": "It removed labels entirely"
+          "text": "It removed labels on containers entirely for products sold in bulk"
         },
         {
           "id": "b",
@@ -364,15 +365,284 @@
         },
         {
           "id": "d",
-          "text": "Labeling provisions for very small containers",
+          "text": "Labels for very small containers",
           "isCorrect": true
         }
       ],
       "answerKey": [],
       "feedback": {
         "correct": "The 2024 update added provisions for small containers and for containers released for shipment, among others.",
-        "incorrect": "The 2024 update added provisions for small containers and for containers released for shipment, among others."
+        "incorrect": "Labels, training and SDSs all stay. The 2024 update added rules for very small containers and for containers released for shipment."
       }
+    },
+    {
+      "id": "hcs-13",
+      "objective": "GI.HAZCOM.1",
+      "type": "mcq",
+      "prompt": "This drum label has three pictograms. What else on the label tells you how serious the hazard is?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "The supplier's phone number printed at the bottom of the label"
+        },
+        {
+          "id": "b",
+          "text": "The barcode"
+        },
+        {
+          "id": "c",
+          "text": "The drum's color"
+        },
+        {
+          "id": "d",
+          "text": "The signal word",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Danger or Warning tells you how severe it is.",
+        "incorrect": "The signal word, Danger or Warning, tells you how severe the hazard is."
+      },
+      "image": {
+        "src": "picture:label",
+        "alt": "A gloved hand pointing at a drum label with red-bordered hazard pictograms."
+      }
+    },
+    {
+      "id": "hcs-14",
+      "objective": "GI.HAZCOM.1",
+      "type": "mcq",
+      "prompt": "What is this worker doing right?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Pouring into a labeled bottle with goggles and gloves on",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Mixing two cleaners to make them stronger"
+        },
+        {
+          "id": "c",
+          "text": "Using a food container"
+        },
+        {
+          "id": "d",
+          "text": "Filling a bottle without a label, since it's going to stay on the same cart"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. A labeled container, a funnel, goggles and gloves.",
+        "incorrect": "The right move here is pouring into a labeled bottle with eye and hand protection."
+      },
+      "image": {
+        "src": "picture:transfer",
+        "alt": "A worker in goggles and gloves pouring a cleaner through a funnel into a labeled spray bottle."
+      }
+    },
+    {
+      "id": "hcs-15",
+      "objective": "GI.HAZCOM.4",
+      "type": "mcq",
+      "prompt": "Why are these chemicals in separate cabinets?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "To make them easier to count"
+        },
+        {
+          "id": "b",
+          "text": "To keep incompatible chemicals apart",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Because of their colors"
+        },
+        {
+          "id": "d",
+          "text": "So each department has its own cabinet to keep track of what it uses"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Acids, oxidizers and flammables are kept apart so a leak can't start a reaction.",
+        "incorrect": "It's about chemistry, not counting. Incompatibles are kept apart so a leak can't start a reaction."
+      },
+      "image": {
+        "src": "picture:storage",
+        "alt": "An organized chemical room with acids, oxidizers and flammables in separate cabinets and containment trays."
+      }
+    },
+    {
+      "id": "hcs-16",
+      "objective": "GI.HAZCOM.4",
+      "type": "mcq",
+      "prompt": "These workers are cleaning a small spill. What makes it OK for them to do it?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "They're the closest people"
+        },
+        {
+          "id": "b",
+          "text": "They work fast"
+        },
+        {
+          "id": "c",
+          "text": "It's small and known, they're trained, the SDS PPE is on, and the plant allows it",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "It's only OK if a manager is standing there watching them clean the spill"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Small, known, trained, allowed, and the right PPE from the SDS.",
+        "incorrect": "Speed and closeness don't make it safe. Small, known, trained, allowed and the right PPE do."
+      },
+      "image": {
+        "src": "picture:spill",
+        "alt": "Two workers in goggles and gloves cleaning a small spill with absorbent socks and pads inside cones."
+      }
+    },
+    {
+      "id": "hcs-17",
+      "objective": "GI.HAZCOM.3",
+      "type": "mcq",
+      "prompt": "What is the trainer pointing to?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "An expiration date that tells you when to throw out the product"
+        },
+        {
+          "id": "b",
+          "text": "A price tag"
+        },
+        {
+          "id": "c",
+          "text": "A shipping address"
+        },
+        {
+          "id": "d",
+          "text": "The label, which is training on the chemicals in your area",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Training covers how to read labels for the chemicals you use. [1910.1200(h)]",
+        "incorrect": "The trainer is teaching the label, part of HazCom training. [1910.1200(h)]"
+      },
+      "image": {
+        "src": "picture:training",
+        "alt": "A trainer holding up a chemical container and pointing to its label for a group of workers."
+      }
+    },
+    {
+      "id": "hcs-18",
+      "objective": "GI.HAZCOM.2",
+      "type": "mcq",
+      "prompt": "Your eyes start to burn while you use a degreaser. Where on the SDS do you look for what to do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Section 4, first aid",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Section 9, physical properties"
+        },
+        {
+          "id": "c",
+          "text": "Section 14, transport"
+        },
+        {
+          "id": "d",
+          "text": "Section 16, other information"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Section 4 is first aid. Rinse first if it's in your eyes.",
+        "incorrect": "First aid is section 4. Rinse first, then follow the sheet."
+      }
+    },
+    {
+      "id": "hcs-19",
+      "objective": "GI.HAZCOM.4",
+      "type": "mcq",
+      "prompt": "Can you put a chemical in an empty water bottle if you label it?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes, if the label is big"
+        },
+        {
+          "id": "b",
+          "text": "No, never use food or drink containers",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Yes, if it's only for an hour"
+        },
+        {
+          "id": "d",
+          "text": "Yes, as long as you write the product name and the hazards on the bottle in marker"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Food and drink containers invite someone to drink it, label or not.",
+        "incorrect": "Never use food or drink containers for chemicals. Someone could drink it."
+      }
+    },
+    {
+      "id": "hcs-20",
+      "objective": "GI.HAZCOM.4",
+      "type": "mcq",
+      "prompt": "No smell, but your eyes sting and there's a light haze. What do you do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep working; no smell"
+        },
+        {
+          "id": "b",
+          "text": "Leave, warn others and report it",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Open a window and stay"
+        },
+        {
+          "id": "d",
+          "text": "Wear a dust mask"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. No smell doesn't mean safe. Leave, warn, report.",
+        "incorrect": "Many hazardous chemicals have no smell. Leave, warn others and report it."
+      },
+      "critical": true
     }
   ]
 }
