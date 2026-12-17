@@ -33,7 +33,7 @@ written after the fact from the git history.
   devices (panel, disconnects, HPU, elevator, accumulator, air drop) and picks a picture card for
   each step. Same scoring rulebook as before, so results are unchanged; the web game stays as the
   fallback. New hands-on view, moving-part beats (handles, needles, lift) and a list view for
-  keyboard and screen readers. LOTO course 0.4.0. Needs a Unity build on the Mac (#PR).
+  keyboard and screen readers. LOTO course 0.4.0. Needs a Unity build on the Mac (#166).
 
 - Public website: a course library section with every course and its trailer (Forge
   Manufacturing, Forklift and Hazard Communication as available now; Hospitality (until
