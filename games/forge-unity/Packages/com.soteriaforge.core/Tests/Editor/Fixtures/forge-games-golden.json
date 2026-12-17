@@ -27421,6 +27421,978 @@
         "format": 3,
         "game": {
           "reasons": [
+            "bypassed",
+            "guard-off",
+            "gloves-rotating",
+            "rest-gap",
+            "tongue-gap",
+            "air-pressure",
+            "dirty-dented",
+            "no-sign"
+          ],
+          "spots": [
+            {
+              "critical": true,
+              "id": "interlock-bypass",
+              "reason": "bypassed"
+            },
+            {
+              "critical": true,
+              "id": "belt-guard-off",
+              "reason": "guard-off"
+            },
+            {
+              "critical": true,
+              "id": "gloves-at-drill",
+              "reason": "gloves-rotating"
+            },
+            {
+              "id": "rest-gap",
+              "reason": "rest-gap"
+            },
+            {
+              "id": "tongue-gap",
+              "reason": "tongue-gap"
+            },
+            {
+              "id": "air-nozzle",
+              "reason": "air-pressure"
+            },
+            {
+              "id": "grinder-ok"
+            },
+            {
+              "id": "light-curtain"
+            },
+            {
+              "id": "ugly-guard"
+            }
+          ],
+          "tags": 7,
+          "template": "hazard_hunt"
+        },
+        "id": "machine_guarding.guardcheck",
+        "minDurationMs": 24000,
+        "parTimeMs": 150000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "tag:interlock-bypass:bypassed",
+          "t": 1500
+        },
+        {
+          "step": "tag:belt-guard-off:guard-off",
+          "t": 3000
+        },
+        {
+          "step": "tag:gloves-at-drill:gloves-rotating",
+          "t": 4500
+        },
+        {
+          "step": "tag:rest-gap:rest-gap",
+          "t": 6000
+        },
+        {
+          "step": "tag:tongue-gap:tongue-gap",
+          "t": 7500
+        },
+        {
+          "step": "tag:air-nozzle:air-pressure",
+          "t": 9000
+        }
+      ],
+      "name": "machine_guarding.guardcheck seed 1",
+      "outcome": {
+        "arcadePoints": 1000,
+        "critical": null,
+        "faultId": null,
+        "hats": 0,
+        "items": [
+          {
+            "chose": "bypassed",
+            "critical": true,
+            "id": "interlock-bypass",
+            "verdict": "correct"
+          },
+          {
+            "chose": "guard-off",
+            "critical": true,
+            "id": "belt-guard-off",
+            "verdict": "correct"
+          },
+          {
+            "chose": "gloves-rotating",
+            "critical": true,
+            "id": "gloves-at-drill",
+            "verdict": "correct"
+          },
+          {
+            "chose": "rest-gap",
+            "critical": false,
+            "id": "rest-gap",
+            "verdict": "correct"
+          },
+          {
+            "chose": "tongue-gap",
+            "critical": false,
+            "id": "tongue-gap",
+            "verdict": "correct"
+          },
+          {
+            "chose": "air-pressure",
+            "critical": false,
+            "id": "air-nozzle",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "grinder-ok",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "light-curtain",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "ugly-guard",
+            "verdict": "correct"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 0,
+        "passed": false,
+        "score": 100,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": null,
+        "inherited": null,
+        "order": [],
+        "template": "hazard_hunt",
+        "waves": []
+      },
+      "seed": "1"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "reasons": [
+            "bypassed",
+            "guard-off",
+            "gloves-rotating",
+            "rest-gap",
+            "tongue-gap",
+            "air-pressure",
+            "dirty-dented",
+            "no-sign"
+          ],
+          "spots": [
+            {
+              "critical": true,
+              "id": "interlock-bypass",
+              "reason": "bypassed"
+            },
+            {
+              "critical": true,
+              "id": "belt-guard-off",
+              "reason": "guard-off"
+            },
+            {
+              "critical": true,
+              "id": "gloves-at-drill",
+              "reason": "gloves-rotating"
+            },
+            {
+              "id": "rest-gap",
+              "reason": "rest-gap"
+            },
+            {
+              "id": "tongue-gap",
+              "reason": "tongue-gap"
+            },
+            {
+              "id": "air-nozzle",
+              "reason": "air-pressure"
+            },
+            {
+              "id": "grinder-ok"
+            },
+            {
+              "id": "light-curtain"
+            },
+            {
+              "id": "ugly-guard"
+            }
+          ],
+          "tags": 7,
+          "template": "hazard_hunt"
+        },
+        "id": "machine_guarding.guardcheck",
+        "minDurationMs": 24000,
+        "parTimeMs": 150000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "tag:interlock-bypass:guard-off",
+          "t": 700
+        },
+        {
+          "step": "tag:gloves-at-drill:gloves-rotating",
+          "t": 1400
+        },
+        {
+          "step": "tag:rest-gap:bypassed",
+          "t": 2100
+        },
+        {
+          "step": "tag:tongue-gap:tongue-gap",
+          "t": 2800
+        },
+        {
+          "step": "tag:air-nozzle:air-pressure",
+          "t": 3500
+        },
+        {
+          "step": "tag:grinder-ok:bypassed",
+          "t": 4200
+        }
+      ],
+      "name": "machine_guarding.guardcheck seed 1 messy",
+      "outcome": {
+        "arcadePoints": 580,
+        "critical": "belt-guard-off",
+        "faultId": null,
+        "hats": 0,
+        "items": [
+          {
+            "chose": "guard-off",
+            "critical": true,
+            "id": "interlock-bypass",
+            "verdict": "partial"
+          },
+          {
+            "critical": true,
+            "id": "belt-guard-off",
+            "verdict": "missed"
+          },
+          {
+            "chose": "gloves-rotating",
+            "critical": true,
+            "id": "gloves-at-drill",
+            "verdict": "correct"
+          },
+          {
+            "chose": "bypassed",
+            "critical": false,
+            "id": "rest-gap",
+            "verdict": "partial"
+          },
+          {
+            "chose": "tongue-gap",
+            "critical": false,
+            "id": "tongue-gap",
+            "verdict": "correct"
+          },
+          {
+            "chose": "air-pressure",
+            "critical": false,
+            "id": "air-nozzle",
+            "verdict": "correct"
+          },
+          {
+            "chose": "bypassed",
+            "critical": false,
+            "id": "grinder-ok",
+            "verdict": "wrong"
+          },
+          {
+            "critical": false,
+            "id": "light-curtain",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "ugly-guard",
+            "verdict": "correct"
+          }
+        ],
+        "missedRequired": [
+          "belt-guard-off"
+        ],
+        "mistakes": 1,
+        "passed": false,
+        "score": 58,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": null,
+        "inherited": null,
+        "order": [],
+        "template": "hazard_hunt",
+        "waves": []
+      },
+      "seed": "1"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "reasons": [
+            "bypassed",
+            "guard-off",
+            "gloves-rotating",
+            "rest-gap",
+            "tongue-gap",
+            "air-pressure",
+            "dirty-dented",
+            "no-sign"
+          ],
+          "spots": [
+            {
+              "critical": true,
+              "id": "interlock-bypass",
+              "reason": "bypassed"
+            },
+            {
+              "critical": true,
+              "id": "belt-guard-off",
+              "reason": "guard-off"
+            },
+            {
+              "critical": true,
+              "id": "gloves-at-drill",
+              "reason": "gloves-rotating"
+            },
+            {
+              "id": "rest-gap",
+              "reason": "rest-gap"
+            },
+            {
+              "id": "tongue-gap",
+              "reason": "tongue-gap"
+            },
+            {
+              "id": "air-nozzle",
+              "reason": "air-pressure"
+            },
+            {
+              "id": "grinder-ok"
+            },
+            {
+              "id": "light-curtain"
+            },
+            {
+              "id": "ugly-guard"
+            }
+          ],
+          "tags": 7,
+          "template": "hazard_hunt"
+        },
+        "id": "machine_guarding.guardcheck",
+        "minDurationMs": 24000,
+        "parTimeMs": 150000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "tag:interlock-bypass:bypassed",
+          "t": 1500
+        },
+        {
+          "step": "tag:belt-guard-off:guard-off",
+          "t": 3000
+        },
+        {
+          "step": "tag:gloves-at-drill:gloves-rotating",
+          "t": 4500
+        },
+        {
+          "step": "tag:rest-gap:rest-gap",
+          "t": 6000
+        },
+        {
+          "step": "tag:tongue-gap:tongue-gap",
+          "t": 7500
+        },
+        {
+          "step": "tag:air-nozzle:air-pressure",
+          "t": 9000
+        }
+      ],
+      "name": "machine_guarding.guardcheck seed 42",
+      "outcome": {
+        "arcadePoints": 1000,
+        "critical": null,
+        "faultId": null,
+        "hats": 0,
+        "items": [
+          {
+            "chose": "bypassed",
+            "critical": true,
+            "id": "interlock-bypass",
+            "verdict": "correct"
+          },
+          {
+            "chose": "guard-off",
+            "critical": true,
+            "id": "belt-guard-off",
+            "verdict": "correct"
+          },
+          {
+            "chose": "gloves-rotating",
+            "critical": true,
+            "id": "gloves-at-drill",
+            "verdict": "correct"
+          },
+          {
+            "chose": "rest-gap",
+            "critical": false,
+            "id": "rest-gap",
+            "verdict": "correct"
+          },
+          {
+            "chose": "tongue-gap",
+            "critical": false,
+            "id": "tongue-gap",
+            "verdict": "correct"
+          },
+          {
+            "chose": "air-pressure",
+            "critical": false,
+            "id": "air-nozzle",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "grinder-ok",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "light-curtain",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "ugly-guard",
+            "verdict": "correct"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 0,
+        "passed": false,
+        "score": 100,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": null,
+        "inherited": null,
+        "order": [],
+        "template": "hazard_hunt",
+        "waves": []
+      },
+      "seed": "42"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "reasons": [
+            "bypassed",
+            "guard-off",
+            "gloves-rotating",
+            "rest-gap",
+            "tongue-gap",
+            "air-pressure",
+            "dirty-dented",
+            "no-sign"
+          ],
+          "spots": [
+            {
+              "critical": true,
+              "id": "interlock-bypass",
+              "reason": "bypassed"
+            },
+            {
+              "critical": true,
+              "id": "belt-guard-off",
+              "reason": "guard-off"
+            },
+            {
+              "critical": true,
+              "id": "gloves-at-drill",
+              "reason": "gloves-rotating"
+            },
+            {
+              "id": "rest-gap",
+              "reason": "rest-gap"
+            },
+            {
+              "id": "tongue-gap",
+              "reason": "tongue-gap"
+            },
+            {
+              "id": "air-nozzle",
+              "reason": "air-pressure"
+            },
+            {
+              "id": "grinder-ok"
+            },
+            {
+              "id": "light-curtain"
+            },
+            {
+              "id": "ugly-guard"
+            }
+          ],
+          "tags": 7,
+          "template": "hazard_hunt"
+        },
+        "id": "machine_guarding.guardcheck",
+        "minDurationMs": 24000,
+        "parTimeMs": 150000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "tag:interlock-bypass:guard-off",
+          "t": 700
+        },
+        {
+          "step": "tag:gloves-at-drill:gloves-rotating",
+          "t": 1400
+        },
+        {
+          "step": "tag:rest-gap:bypassed",
+          "t": 2100
+        },
+        {
+          "step": "tag:tongue-gap:tongue-gap",
+          "t": 2800
+        },
+        {
+          "step": "tag:air-nozzle:air-pressure",
+          "t": 3500
+        },
+        {
+          "step": "tag:grinder-ok:bypassed",
+          "t": 4200
+        }
+      ],
+      "name": "machine_guarding.guardcheck seed 42 messy",
+      "outcome": {
+        "arcadePoints": 580,
+        "critical": "belt-guard-off",
+        "faultId": null,
+        "hats": 0,
+        "items": [
+          {
+            "chose": "guard-off",
+            "critical": true,
+            "id": "interlock-bypass",
+            "verdict": "partial"
+          },
+          {
+            "critical": true,
+            "id": "belt-guard-off",
+            "verdict": "missed"
+          },
+          {
+            "chose": "gloves-rotating",
+            "critical": true,
+            "id": "gloves-at-drill",
+            "verdict": "correct"
+          },
+          {
+            "chose": "bypassed",
+            "critical": false,
+            "id": "rest-gap",
+            "verdict": "partial"
+          },
+          {
+            "chose": "tongue-gap",
+            "critical": false,
+            "id": "tongue-gap",
+            "verdict": "correct"
+          },
+          {
+            "chose": "air-pressure",
+            "critical": false,
+            "id": "air-nozzle",
+            "verdict": "correct"
+          },
+          {
+            "chose": "bypassed",
+            "critical": false,
+            "id": "grinder-ok",
+            "verdict": "wrong"
+          },
+          {
+            "critical": false,
+            "id": "light-curtain",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "ugly-guard",
+            "verdict": "correct"
+          }
+        ],
+        "missedRequired": [
+          "belt-guard-off"
+        ],
+        "mistakes": 1,
+        "passed": false,
+        "score": 58,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": null,
+        "inherited": null,
+        "order": [],
+        "template": "hazard_hunt",
+        "waves": []
+      },
+      "seed": "42"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "reasons": [
+            "bypassed",
+            "guard-off",
+            "gloves-rotating",
+            "rest-gap",
+            "tongue-gap",
+            "air-pressure",
+            "dirty-dented",
+            "no-sign"
+          ],
+          "spots": [
+            {
+              "critical": true,
+              "id": "interlock-bypass",
+              "reason": "bypassed"
+            },
+            {
+              "critical": true,
+              "id": "belt-guard-off",
+              "reason": "guard-off"
+            },
+            {
+              "critical": true,
+              "id": "gloves-at-drill",
+              "reason": "gloves-rotating"
+            },
+            {
+              "id": "rest-gap",
+              "reason": "rest-gap"
+            },
+            {
+              "id": "tongue-gap",
+              "reason": "tongue-gap"
+            },
+            {
+              "id": "air-nozzle",
+              "reason": "air-pressure"
+            },
+            {
+              "id": "grinder-ok"
+            },
+            {
+              "id": "light-curtain"
+            },
+            {
+              "id": "ugly-guard"
+            }
+          ],
+          "tags": 7,
+          "template": "hazard_hunt"
+        },
+        "id": "machine_guarding.guardcheck",
+        "minDurationMs": 24000,
+        "parTimeMs": 150000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "tag:interlock-bypass:bypassed",
+          "t": 1500
+        },
+        {
+          "step": "tag:belt-guard-off:guard-off",
+          "t": 3000
+        },
+        {
+          "step": "tag:gloves-at-drill:gloves-rotating",
+          "t": 4500
+        },
+        {
+          "step": "tag:rest-gap:rest-gap",
+          "t": 6000
+        },
+        {
+          "step": "tag:tongue-gap:tongue-gap",
+          "t": 7500
+        },
+        {
+          "step": "tag:air-nozzle:air-pressure",
+          "t": 9000
+        }
+      ],
+      "name": "machine_guarding.guardcheck seed 7777",
+      "outcome": {
+        "arcadePoints": 1000,
+        "critical": null,
+        "faultId": null,
+        "hats": 0,
+        "items": [
+          {
+            "chose": "bypassed",
+            "critical": true,
+            "id": "interlock-bypass",
+            "verdict": "correct"
+          },
+          {
+            "chose": "guard-off",
+            "critical": true,
+            "id": "belt-guard-off",
+            "verdict": "correct"
+          },
+          {
+            "chose": "gloves-rotating",
+            "critical": true,
+            "id": "gloves-at-drill",
+            "verdict": "correct"
+          },
+          {
+            "chose": "rest-gap",
+            "critical": false,
+            "id": "rest-gap",
+            "verdict": "correct"
+          },
+          {
+            "chose": "tongue-gap",
+            "critical": false,
+            "id": "tongue-gap",
+            "verdict": "correct"
+          },
+          {
+            "chose": "air-pressure",
+            "critical": false,
+            "id": "air-nozzle",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "grinder-ok",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "light-curtain",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "ugly-guard",
+            "verdict": "correct"
+          }
+        ],
+        "missedRequired": [],
+        "mistakes": 0,
+        "passed": false,
+        "score": 100,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": null,
+        "inherited": null,
+        "order": [],
+        "template": "hazard_hunt",
+        "waves": []
+      },
+      "seed": "7777"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "reasons": [
+            "bypassed",
+            "guard-off",
+            "gloves-rotating",
+            "rest-gap",
+            "tongue-gap",
+            "air-pressure",
+            "dirty-dented",
+            "no-sign"
+          ],
+          "spots": [
+            {
+              "critical": true,
+              "id": "interlock-bypass",
+              "reason": "bypassed"
+            },
+            {
+              "critical": true,
+              "id": "belt-guard-off",
+              "reason": "guard-off"
+            },
+            {
+              "critical": true,
+              "id": "gloves-at-drill",
+              "reason": "gloves-rotating"
+            },
+            {
+              "id": "rest-gap",
+              "reason": "rest-gap"
+            },
+            {
+              "id": "tongue-gap",
+              "reason": "tongue-gap"
+            },
+            {
+              "id": "air-nozzle",
+              "reason": "air-pressure"
+            },
+            {
+              "id": "grinder-ok"
+            },
+            {
+              "id": "light-curtain"
+            },
+            {
+              "id": "ugly-guard"
+            }
+          ],
+          "tags": 7,
+          "template": "hazard_hunt"
+        },
+        "id": "machine_guarding.guardcheck",
+        "minDurationMs": 24000,
+        "parTimeMs": 150000,
+        "passScore": 80
+      },
+      "log": [
+        {
+          "step": "tag:interlock-bypass:guard-off",
+          "t": 700
+        },
+        {
+          "step": "tag:gloves-at-drill:gloves-rotating",
+          "t": 1400
+        },
+        {
+          "step": "tag:rest-gap:bypassed",
+          "t": 2100
+        },
+        {
+          "step": "tag:tongue-gap:tongue-gap",
+          "t": 2800
+        },
+        {
+          "step": "tag:air-nozzle:air-pressure",
+          "t": 3500
+        },
+        {
+          "step": "tag:grinder-ok:bypassed",
+          "t": 4200
+        }
+      ],
+      "name": "machine_guarding.guardcheck seed 7777 messy",
+      "outcome": {
+        "arcadePoints": 580,
+        "critical": "belt-guard-off",
+        "faultId": null,
+        "hats": 0,
+        "items": [
+          {
+            "chose": "guard-off",
+            "critical": true,
+            "id": "interlock-bypass",
+            "verdict": "partial"
+          },
+          {
+            "critical": true,
+            "id": "belt-guard-off",
+            "verdict": "missed"
+          },
+          {
+            "chose": "gloves-rotating",
+            "critical": true,
+            "id": "gloves-at-drill",
+            "verdict": "correct"
+          },
+          {
+            "chose": "bypassed",
+            "critical": false,
+            "id": "rest-gap",
+            "verdict": "partial"
+          },
+          {
+            "chose": "tongue-gap",
+            "critical": false,
+            "id": "tongue-gap",
+            "verdict": "correct"
+          },
+          {
+            "chose": "air-pressure",
+            "critical": false,
+            "id": "air-nozzle",
+            "verdict": "correct"
+          },
+          {
+            "chose": "bypassed",
+            "critical": false,
+            "id": "grinder-ok",
+            "verdict": "wrong"
+          },
+          {
+            "critical": false,
+            "id": "light-curtain",
+            "verdict": "correct"
+          },
+          {
+            "critical": false,
+            "id": "ugly-guard",
+            "verdict": "correct"
+          }
+        ],
+        "missedRequired": [
+          "belt-guard-off"
+        ],
+        "mistakes": 1,
+        "passed": false,
+        "score": 58,
+        "timeBonus": 0,
+        "tooFast": true
+      },
+      "plan": {
+        "condition": null,
+        "inherited": null,
+        "order": [],
+        "template": "hazard_hunt",
+        "waves": []
+      },
+      "seed": "7777"
+    },
+    {
+      "game": {
+        "format": 3,
+        "game": {
+          "reasons": [
             "rest_left",
             "top_left"
           ],

@@ -88,7 +88,7 @@ HYD_BLUE = paint(0.08, 0.24, 0.47, 0.5)  # the power unit's tank
 MOTOR = paint(0.22, 0.30, 0.36, 0.4)
 BOWL = paint(0.62, 0.74, 0.80, 0.8)  # polycarbonate filter bowl
 CABLE_ORANGE = paint(0.90, 0.42, 0.08, 0.4)
-GLOW_ORANGE = [1.0, 0.45, 0.05]
+GLOW_ORANGE = [1.0, 0.45, 0.05, 2.0]  # r, g, b, strength (HDR for the bake)
 
 CASE = "cardboard_box_01"  # Poly Haven: 0.39 wide, 0.34 tall, 0.52 long (long way is z)
 

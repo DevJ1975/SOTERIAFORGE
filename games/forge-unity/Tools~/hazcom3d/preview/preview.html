@@ -41,6 +41,9 @@
         'label-check': 'Hazcom3D',
         eyewash: 'Hazcom3D',
         'spill-bay': 'Hazcom3D',
+        'machine-line': 'Hazcom3D',
+        'machine-line-b': 'Hazcom3D',
+        'machine-line-c': 'Hazcom3D',
         'case-packer': 'Loto3D',
       };
       const layoutName = Object.keys(LAYOUTS).find((n) => n === q.get('layout')) ?? 'storeroom';
@@ -206,28 +209,33 @@
           byId[p.id] = g;
         }),
       );
+      // Boxes and cylinders, as HazcomScenes.Box builds them: `size` is the upright box
+      // the shape fills, pos.y its bottom, then rotZ, rotX, rotY in Unity's order. The x
+      // mirror (Unity is left-handed) flips the y and z turns.
       for (const b of layout.boxes || []) {
-        // A box, or with shape "cylinder" a round part (diameter size[0], height size[1],
-        // standing on y before it's turned; size[2] squashes it into an oval).
-        const geo =
-          b.shape === 'cylinder'
-            ? new THREE.CylinderGeometry(b.size[0] / 2, b.size[0] / 2, b.size[1], 28)
-            : new THREE.BoxGeometry(...b.size);
-        if (b.shape === 'cylinder') geo.scale(1, 1, b.size[2] / b.size[0]);
-        const m = new THREE.Mesh(
-          geo,
-          new THREE.MeshStandardMaterial({
-            color: new THREE.Color(...b.color),
-            roughness: 1 - (b.smooth ?? 0.3),
-            metalness: b.metal ?? 0,
-            emissive: b.glow ? new THREE.Color(...b.glow) : new THREE.Color(0, 0, 0),
-          }),
-        );
-        // pos.y is the bottom of the part before it turns, like the Unity builder.
+        let geo;
+        if (b.shape === 'cylinder') {
+          geo = new THREE.CylinderGeometry(0.5, 0.5, 1, 32);
+          if (b.axis === 'x') geo.rotateZ(Math.PI / 2);
+          if (b.axis === 'z') geo.rotateX(Math.PI / 2);
+        } else geo = new THREE.BoxGeometry(1, 1, 1);
+        // Layout colours are sRGB, as Unity's Material.SetColor takes them.
+        const mat = new THREE.MeshStandardMaterial({
+          color: new THREE.Color().setRGB(...b.color, THREE.SRGBColorSpace),
+          roughness: 1 - (b.smooth ?? 0.3),
+          metalness: b.metal || 0,
+        });
+        if (b.glow) {
+          mat.emissive = new THREE.Color(...b.glow.slice(0, 3));
+          mat.emissiveIntensity = b.glow[3] ?? 1;
+        }
+        const m = new THREE.Mesh(geo, mat);
+        m.scale.set(...b.size);
         const p = U(b.pos);
         p.y += b.size[1] / 2;
         m.position.copy(p);
-        R(m, [b.rotX || 0, b.rotY || 0, b.rotZ || 0]);
+        m.rotation.order = 'YXZ';
+        m.rotation.set(deg(b.rotX || 0), -deg(b.rotY || 0), -deg(b.rotZ || 0));
         m.castShadow = m.receiveShadow = true;
         scene.add(m);
         adopt(b, m);
@@ -271,7 +279,12 @@
       }
 
       const cam = new THREE.PerspectiveCamera(55, W / H, 0.05, 50);
-      const stand = layout.stands.find((s) => s.id === (q.get('stand') || layout.stands[0].id));
+      // ?spot= without ?stand= leans in from the spot's own stand, as the game does.
+      const spotStand =
+        q.get('spot') && (layout.spots.find((s) => s.id === q.get('spot')) || {}).stand;
+      const stand = layout.stands.find(
+        (s) => s.id === (q.get('stand') || spotStand || layout.stands[0].id),
+      );
       const yaw = stand.yaw + +(q.get('yaw') || 0),
         pitch = stand.pitch + +(q.get('pitch') || 0);
       cam.position.copy(U(stand.pos));
@@ -284,7 +297,13 @@
         const box = new THREE.Box3();
         sp.props.forEach((id) => box.expandByObject(byId[id]));
         const c = box.getCenter(new THREE.Vector3());
-        const dir = cam.position.clone().sub(c).setY(0).normalize();
+        // A spot's `angle` swings the close-up around it (Unity degrees, so mirrored here).
+        const dir = cam.position
+          .clone()
+          .sub(c)
+          .setY(0)
+          .normalize()
+          .applyAxisAngle(new THREE.Vector3(0, 1, 0), -deg(sp.angle || 0));
         cam.position.copy(
           c
             .clone()

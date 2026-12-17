@@ -30,6 +30,11 @@ namespace SoteriaForge.Games
         /// <summary>Where the lesson's pictures are served from (launch "media"), or "".</summary>
         public string MediaBase { get; private set; } = "";
         public GameRun Run { get; private set; }
+
+        /// <summary>The launch seed (the server's, or the clock's in the editor preview).
+        /// Views use it for choices that must stay the same for one attempt and change on
+        /// the next, like which version of a 3D room to load.</summary>
+        public ulong Seed { get; private set; }
         public GamePlan Plan => Run?.Plan;
         public GameOutcome Outcome => Run?.Outcome;
         public string Template => Plan?.Template ?? "";
@@ -91,6 +96,7 @@ namespace SoteriaForge.Games
                 problem = "This lesson isn't a Forge game, or needs a newer version of this game.";
                 return false;
             }
+            Seed = seed;
             Run = new GameRun(Game, seed);
             return true;
         }
