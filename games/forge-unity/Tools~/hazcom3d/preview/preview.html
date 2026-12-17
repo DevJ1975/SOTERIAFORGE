@@ -33,16 +33,25 @@
       import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 
       const q = new URLSearchParams(location.search);
-      // Only a plain layout name (storeroom, glove-locker): never a path or another host.
-      const layoutName =
-        ['storeroom', 'glove-locker', 'label-check', 'eyewash', 'spill-bay'].find(
-          (n) => n === q.get('layout'),
-        ) ?? 'storeroom';
+      // Only a plain layout name (storeroom, case-packer): never a path or another host.
+      // Each name maps to its folder under Assets/ForgeGames.
+      const LAYOUTS = {
+        storeroom: 'Hazcom3D',
+        'glove-locker': 'Hazcom3D',
+        'label-check': 'Hazcom3D',
+        eyewash: 'Hazcom3D',
+        'spill-bay': 'Hazcom3D',
+        'case-packer': 'Loto3D',
+      };
+      const layoutName = Object.keys(LAYOUTS).find((n) => n === q.get('layout')) ?? 'storeroom';
       const layout = await (
-        await fetch(`/project/Assets/ForgeGames/Hazcom3D/${layoutName}.layout.json`)
+        await fetch(`/project/Assets/ForgeGames/${LAYOUTS[layoutName]}/${layoutName}.layout.json`)
       ).json();
       const PH = '/project/Assets/ForgeGames/ThirdParty/PolyHaven';
-      const ART = '/project/Assets/ForgeGames/Art/Hazcom3D';
+      // Art comes from the layout's own folder (Art/<layout.art>), or Art/Hazcom3D for the
+      // shared pieces (banner, danger tag) and for layouts that name none.
+      const artUrl = (d) =>
+        `/project/Assets/ForgeGames/Art/${d.art || layout.art || 'Hazcom3D'}/${d.tex}.png`;
       const W = +(q.get('w') || 1280),
         H = +(q.get('h') || 720);
 
@@ -72,6 +81,12 @@
       };
       const deg = (d) => (d * Math.PI) / 180;
       const U = ([x, y, z]) => new THREE.Vector3(-x, y, z);
+      // A Unity rotation (degrees, applied z, x, then y) as three.js Euler angles. Mirroring
+      // x keeps the x angle and flips the y and z angles; Unity's order is three's 'YXZ'.
+      const R = (obj, [rx, ry, rz] = [0, 0, 0]) => {
+        obj.rotation.order = 'YXZ';
+        obj.rotation.set(deg(rx), -deg(ry), -deg(rz));
+      };
 
       // Ambient light from the HDRI, like Unity's skybox ambient (kept low: it's indoors).
       const pmrem = new THREE.PMREMGenerator(renderer);
@@ -144,6 +159,22 @@
       );
       const gltf = new GLTFLoader();
       const byId = {};
+      // Pivots: empty hinges that moving parts hang from (a disconnect handle, a gauge
+      // needle, the case elevator). Beats turn or move the pivot, never the part.
+      for (const pv of layout.pivots || []) {
+        const g = new THREE.Group();
+        g.position.copy(U(pv.pos));
+        R(g, pv.rot);
+        scene.add(g);
+        byId[pv.id] = g;
+      }
+      // Hang a part on its pivot without moving it (three's attach keeps world placement).
+      const adopt = (item, obj) => {
+        if (!item.parent || !byId[item.parent]) return;
+        byId[item.parent].updateMatrixWorld(true);
+        obj.updateMatrixWorld(true);
+        byId[item.parent].attach(obj);
+      };
       await Promise.all(
         layout.props.map(async (p) => {
           const g = (await gltf.loadAsync(`${PH}/Models/${p.model}/${p.model}_1k.gltf`)).scene;
@@ -171,27 +202,39 @@
             }
           });
           scene.add(g);
+          adopt(p, g);
           byId[p.id] = g;
         }),
       );
       for (const b of layout.boxes || []) {
+        // A box, or with shape "cylinder" a round part (diameter size[0], height size[1],
+        // standing on y before it's turned; size[2] squashes it into an oval).
+        const geo =
+          b.shape === 'cylinder'
+            ? new THREE.CylinderGeometry(b.size[0] / 2, b.size[0] / 2, b.size[1], 28)
+            : new THREE.BoxGeometry(...b.size);
+        if (b.shape === 'cylinder') geo.scale(1, 1, b.size[2] / b.size[0]);
         const m = new THREE.Mesh(
-          new THREE.BoxGeometry(...b.size),
+          geo,
           new THREE.MeshStandardMaterial({
             color: new THREE.Color(...b.color),
-            roughness: 1 - b.smooth,
+            roughness: 1 - (b.smooth ?? 0.3),
+            metalness: b.metal ?? 0,
+            emissive: b.glow ? new THREE.Color(...b.glow) : new THREE.Color(0, 0, 0),
           }),
         );
+        // pos.y is the bottom of the part before it turns, like the Unity builder.
         const p = U(b.pos);
         p.y += b.size[1] / 2;
         m.position.copy(p);
-        m.rotation.z = -deg(b.rotZ || 0);
+        R(m, [b.rotX || 0, b.rotY || 0, b.rotZ || 0]);
         m.castShadow = m.receiveShadow = true;
         scene.add(m);
+        adopt(b, m);
         byId[b.id] = m;
       }
       for (const d of layout.decals || []) {
-        const t = track(tex.load(`${ART}/${d.tex}.png`));
+        const t = track(tex.load(artUrl(d)));
         t.colorSpace = THREE.SRGBColorSpace;
         const mat = new THREE.MeshStandardMaterial({
           map: t,
@@ -204,10 +247,13 @@
         });
         const m = new THREE.Mesh(new THREE.PlaneGeometry(...d.size), mat);
         m.position.copy(U(d.pos));
-        if (d.floor) m.rotation.x = -Math.PI / 2;
-        else m.rotation.y = -deg(d.rotY || 0);
+        if (d.floor) {
+          m.rotation.order = 'YXZ';
+          m.rotation.set(-Math.PI / 2, -deg(d.rotY || 0), 0);
+        } else R(m, [0, d.rotY || 0, d.rotZ || 0]);
         m.receiveShadow = true;
         scene.add(m);
+        adopt(d, m);
         byId[d.id] = m;
       }
       for (const l of layout.lights || []) {
@@ -259,6 +305,13 @@
         const beat = (layout.beats || {})[b] || {};
         for (const id of beat.hide || []) if (byId[id]) byId[id].visible = false;
         for (const id of beat.show || []) if (byId[id]) byId[id].visible = true;
+        // Moves land where the tween ends: a pivot's new rotation and/or position.
+        for (const a of beat.anim || []) {
+          const o = byId[a.id];
+          if (!o) continue;
+          if (a.rot) R(o, a.rot);
+          if (a.pos) o.position.copy(U(a.pos));
+        }
       }
       renderer.render(scene, cam);
       document.title = 'ready';

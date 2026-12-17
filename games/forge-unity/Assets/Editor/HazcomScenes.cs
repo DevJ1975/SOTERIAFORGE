@@ -26,17 +26,36 @@ namespace SoteriaForge.EditorTools
     /// Steps on the Mac: run Tools~/hazcom3d/fetch_polyhaven.py once (the CC0 models and
     /// textures, git-ignored), let Unity import them (glTFast), then
     /// Soteria Forge > HazCom 3D > Build Rooms, then Bake Lighting.
+    ///
+    /// The same builder makes the Lockout Breakout bay (Loto3D/case-packer, menu
+    /// Soteria Forge > LOTO 3D). That layout added a few things the HazCom rooms never
+    /// needed, all optional so the old layouts build exactly as before: "pivots" (empty
+    /// hinges that a disconnect handle, a gauge needle or the case elevator hang from),
+    /// "parent" on a part (hang it on a pivot), round parts ("shape": "cylinder"),
+    /// rotX/rotY on boxes, "metal" and "glow" on boxes, a per-layout art folder, and
+    /// beats that turn or slide a pivot ("anim"), play a sound ("sfx") or change the
+    /// room's background sound ("tone").
     /// </summary>
     public static class HazcomScenes
     {
         private const string LayoutDir = "Assets/ForgeGames/Hazcom3D";
         private const string PolyHaven = "Assets/ForgeGames/ThirdParty/PolyHaven";
-        private const string ArtDir = "Assets/ForgeGames/Art/Hazcom3D";
+        private const string SharedArtDir = "Assets/ForgeGames/Art/Hazcom3D";
         private const string GeneratedDir = "Assets/ForgeGames/Hazcom3D/Generated";
         private const string SceneDir = "Assets/Scenes";
 
-        /// <summary>The rooms, by layout file name.</summary>
-        public static readonly string[] Layouts = { "storeroom", "glove-locker", "label-check", "eyewash", "spill-bay" };
+        /// <summary>The rooms, by layout file name (a folder in front means Assets/ForgeGames/<folder>).</summary>
+        public static readonly string[] Layouts = { "storeroom", "glove-locker", "label-check", "eyewash", "spill-bay", "Loto3D/case-packer" };
+
+        /// <summary>The Lockout Breakout bay alone, for the LOTO 3D menu.</summary>
+        public static readonly string[] LotoLayouts = { "Loto3D/case-packer" };
+
+        // Art for the layout being built: its own folder (layout "art"), with the shared
+        // HazCom folder as the fallback for the banner and the danger tag.
+        private static string _artDir = SharedArtDir;
+
+        private static string LayoutPath(string layout) =>
+            layout.Contains('/') ? $"Assets/ForgeGames/{layout}.layout.json" : $"{LayoutDir}/{layout}.layout.json";
 
         /// <summary>Scene paths of the rooms that have been built (for the WebGL build).</summary>
         public static string[] BuiltScenes() =>
@@ -44,7 +63,7 @@ namespace SoteriaForge.EditorTools
 
         private static string ScenePath(string layout)
         {
-            var json = JObject.Parse(File.ReadAllText($"{LayoutDir}/{layout}.layout.json"));
+            var json = JObject.Parse(File.ReadAllText(LayoutPath(layout)));
             return $"{SceneDir}/{(string)json["scene"]}.unity";
         }
 
@@ -57,6 +76,31 @@ namespace SoteriaForge.EditorTools
             AddToBuildSettings();
             AssetDatabase.SaveAssets();
             Debug.Log("[Forge] HazCom rooms built. Next: Soteria Forge > HazCom 3D > Bake Lighting.");
+        }
+
+        [MenuItem("Soteria Forge/LOTO 3D/Build Bay")]
+        public static void BuildLotoBay()
+        {
+            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            Directory.CreateDirectory(GeneratedDir);
+            foreach (var layout in LotoLayouts) Build(layout);
+            AddToBuildSettings();
+            AssetDatabase.SaveAssets();
+            Debug.Log("[Forge] Lockout Breakout bay built. Next: Soteria Forge > LOTO 3D > Bake Lighting.");
+        }
+
+        [MenuItem("Soteria Forge/LOTO 3D/Bake Lighting")]
+        public static void BakeLotoBay()
+        {
+            foreach (var layout in LotoLayouts)
+            {
+                var path = ScenePath(layout);
+                if (!File.Exists(path)) { Debug.LogWarning("[Forge] build the bay first: " + path); continue; }
+                var scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Single);
+                Lightmapping.Bake();
+                EditorSceneManager.SaveScene(scene);
+                Debug.Log("[Forge] baked " + path);
+            }
         }
 
         [MenuItem("Soteria Forge/HazCom 3D/Bake Lighting")]
@@ -84,8 +128,9 @@ namespace SoteriaForge.EditorTools
 
         private static void Build(string name)
         {
-            var layout = JObject.Parse(File.ReadAllText($"{LayoutDir}/{name}.layout.json"));
+            var layout = JObject.Parse(File.ReadAllText(LayoutPath(name)));
             var sceneName = (string)layout["scene"];
+            _artDir = layout["art"] != null ? $"Assets/ForgeGames/Art/{(string)layout["art"]}" : SharedArtDir;
             var outDir = $"{GeneratedDir}/{sceneName}";
             Directory.CreateDirectory(outDir);
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
@@ -97,6 +142,24 @@ namespace SoteriaForge.EditorTools
             var size = V3(room["size"]);
             Shell(root, room, size, outDir);
 
+            // Pivots first, so parts can hang on them. A pivot is an empty object at the hinge;
+            // beats turn or slide it and everything hung on it moves along.
+            var moving = new GameObject("Moving parts").transform;
+            moving.SetParent(root, false);
+            foreach (JObject pv in layout["pivots"] ?? new JArray())
+            {
+                var go = new GameObject((string)pv["id"]);
+                go.transform.SetParent(moving, false);
+                go.transform.SetPositionAndRotation(V3(pv["pos"]), pv["rot"] != null ? Quaternion.Euler(V3(pv["rot"])) : Quaternion.identity);
+                byId[go.name] = go;
+            }
+            var parents = new List<(GameObject part, string pivot)>();
+            void Remember(JObject item, GameObject go)
+            {
+                var parent = (string)item["parent"];
+                if (!string.IsNullOrEmpty(parent)) parents.Add((go, parent));
+            }
+
             var overrides = layout["materials"] as JObject ?? new JObject();
             var props = new GameObject("Props").transform;
             props.SetParent(root, false);
@@ -106,6 +169,7 @@ namespace SoteriaForge.EditorTools
                 if (go == null) continue;
                 go.transform.SetParent(props, true);
                 byId[(string)p["id"]] = go;
+                Remember(p, go);
             }
 
             var boxes = new GameObject("Boxes").transform;
@@ -115,6 +179,7 @@ namespace SoteriaForge.EditorTools
                 var go = Box(b, outDir);
                 go.transform.SetParent(boxes, true);
                 byId[(string)b["id"]] = go;
+                Remember(b, go);
             }
 
             var decals = new GameObject("Labels and signs").transform;
@@ -125,6 +190,23 @@ namespace SoteriaForge.EditorTools
                 if (go == null) continue;
                 go.transform.SetParent(decals, true);
                 byId[(string)d["id"]] = go;
+                Remember(d, go);
+            }
+
+            // Hang parts on their pivots, keeping where they are. Anything that moves can't
+            // be static (static batching would freeze it), so those lose their flags and
+            // take their light from the probes like the props do.
+            foreach (var (part, pivot) in parents)
+            {
+                if (!byId.TryGetValue(pivot, out var hinge)) { Debug.LogWarning($"[Forge] {part.name}: no pivot {pivot}"); continue; }
+                part.transform.SetParent(hinge.transform, true);
+                foreach (var t in part.GetComponentsInChildren<Transform>())
+                    GameObjectUtility.SetStaticEditorFlags(t.gameObject, 0);
+                foreach (var r in part.GetComponentsInChildren<MeshRenderer>())
+                {
+                    r.receiveGI = ReceiveGI.LightProbes;
+                    r.lightProbeUsage = LightProbeUsage.BlendProbes;
+                }
             }
 
             Lights(root, layout["lights"] as JArray ?? new JArray());
@@ -165,7 +247,28 @@ namespace SoteriaForge.EditorTools
             foreach (var beat in layout["beats"] as JObject ?? new JObject())
             {
                 var b = (JObject)beat.Value;
-                var entry = new ForgeWorld.Beat { Id = beat.Key, Stand = (string)b["stand"] ?? "" };
+                var entry = new ForgeWorld.Beat
+                {
+                    Id = beat.Key,
+                    Stand = (string)b["stand"] ?? "",
+                    Sfx = (string)b["sfx"] ?? "",
+                    Tone = (string)b["tone"] ?? "",
+                };
+                // "anim": turn a pivot to an absolute rotation and/or slide it to a world
+                // position over a few tenths of a second (a handle thrown, a needle falling).
+                foreach (JObject a in b["anim"] as JArray ?? new JArray())
+                {
+                    if (!byId.TryGetValue((string)a["id"], out var target)) { Debug.LogWarning($"[Forge] beat {beat.Key}: no {(string)a["id"]}"); continue; }
+                    entry.Moves.Add(new ForgeWorld.Move
+                    {
+                        Target = target.transform,
+                        Turn = a["rot"] != null,
+                        Rotation = a["rot"] != null ? V3(a["rot"]) : Vector3.zero,
+                        Slide = a["pos"] != null,
+                        Position = a["pos"] != null ? V3(a["pos"]) : Vector3.zero,
+                        Seconds = (float?)a["secs"] ?? 0.4f,
+                    });
+                }
                 foreach (var id in b["show"] as JArray ?? new JArray())
                     if (byId.TryGetValue((string)id, out var go)) entry.Show.Add(go);
                 foreach (var id in b["hide"] as JArray ?? new JArray())
@@ -178,7 +281,7 @@ namespace SoteriaForge.EditorTools
             world.Rig = Camera(root, world.Stands.FirstOrDefault());
             world.TagMaterial = Lit($"{outDir}/danger-tag.mat", Color.white, 0.3f, Art("danger-tag"), cutout: true);
             world.CardMaterial = Lit($"{outDir}/job-card.mat", new Color(0.95f, 0.94f, 0.88f), 0.15f, null);
-            world.RoomTone = "room-hum";
+            world.RoomTone = (string)layout["roomTone"] ?? "room-hum";
 
             var path = $"{SceneDir}/{sceneName}.unity";
             EditorSceneManager.SaveScene(scene, path);
@@ -276,19 +379,27 @@ namespace SoteriaForge.EditorTools
             return go;
         }
 
-        /// <summary>Plain boxes in the layout (spill pallet, drill stand, sheet stock). pos.y is the bottom.</summary>
+        /// <summary>
+        /// Plain boxes in the layout (spill pallet, drill stand, sheet stock), or round parts
+        /// with "shape": "cylinder" (diameter size.x, height size.y, size.z squashes it).
+        /// pos.y is the bottom before the part turns; it turns about its own middle.
+        /// </summary>
         private static GameObject Box(JObject b, string outDir)
         {
-            var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            var round = (string)b["shape"] == "cylinder";
+            var go = GameObject.CreatePrimitive(round ? PrimitiveType.Cylinder : PrimitiveType.Cube);
             go.name = (string)b["id"];
             Object.DestroyImmediate(go.GetComponent<Collider>());
             var size = V3(b["size"]);
             var pos = V3(b["pos"]);
             pos.y += size.y / 2f;
-            go.transform.SetPositionAndRotation(pos, Quaternion.Euler(0f, 0f, (float?)b["rotZ"] ?? 0f));
-            go.transform.localScale = size;
+            var turn = Quaternion.Euler((float?)b["rotX"] ?? 0f, (float?)b["rotY"] ?? 0f, (float?)b["rotZ"] ?? 0f);
+            go.transform.SetPositionAndRotation(pos, turn);
+            // Unity's cylinder is 2 units tall and 1 across, so its height scale is halved.
+            go.transform.localScale = round ? new Vector3(size.x, size.y / 2f, size.z) : size;
             var r = go.GetComponent<MeshRenderer>();
-            r.sharedMaterial = Lit($"{outDir}/box-{go.name}.mat", Rgb(b["color"]), (float?)b["smooth"] ?? 0.3f, null);
+            r.sharedMaterial = Lit($"{outDir}/box-{go.name}.mat", Rgb(b["color"]), (float?)b["smooth"] ?? 0.3f, null,
+                metal: (float?)b["metal"] ?? 0f, glow: b["glow"]);
             r.receiveGI = ReceiveGI.LightProbes;
             GameObjectUtility.SetStaticEditorFlags(go, StaticEditorFlags.ContributeGI | StaticEditorFlags.ReflectionProbeStatic | StaticEditorFlags.BatchingStatic);
             return go;
@@ -301,7 +412,7 @@ namespace SoteriaForge.EditorTools
         /// </summary>
         private static GameObject Decal(JObject d, string outDir)
         {
-            var tex = Art((string)d["tex"]);
+            var tex = d["art"] != null ? Art((string)d["tex"], $"Assets/ForgeGames/Art/{(string)d["art"]}") : Art((string)d["tex"]);
             if (tex == null) { Debug.LogWarning($"[Forge] missing art {(string)d["tex"]}"); return null; }
             var go = GameObject.CreatePrimitive(PrimitiveType.Quad);
             go.name = (string)d["id"];
@@ -311,7 +422,7 @@ namespace SoteriaForge.EditorTools
             go.transform.position = V3(d["pos"]);
             go.transform.rotation = floor
                 ? Quaternion.Euler(90f, (float?)d["rotY"] ?? 0f, 0f)
-                : Quaternion.Euler(0f, ((float?)d["rotY"] ?? 0f) + 180f, 0f);
+                : Quaternion.Euler(0f, ((float?)d["rotY"] ?? 0f) + 180f, (float?)d["rotZ"] ?? 0f);
             go.transform.localScale = new Vector3((float)size[0], (float)size[1], 1f);
             var wet = (bool?)d["wet"] ?? false;
             var cutout = (bool?)d["cutout"] ?? false;
@@ -501,12 +612,19 @@ namespace SoteriaForge.EditorTools
 
         private static Shader LitShader => Shader.Find("Universal Render Pipeline/Lit");
 
-        private static Material Lit(string path, Color color, float smooth, Texture tex, bool cutout = false)
+        private static Material Lit(string path, Color color, float smooth, Texture tex, bool cutout = false, float metal = 0f, JToken glow = null)
         {
             var m = new Material(LitShader);
             m.SetColor("_BaseColor", color);
             m.SetFloat("_Smoothness", smooth);
-            m.SetFloat("_Metallic", 0f);
+            m.SetFloat("_Metallic", metal);
+            if (glow != null)
+            {
+                // A lit lamp or the glowing unlisted-feed sleeve: HDR emission the bake picks up.
+                m.SetColor("_EmissionColor", Rgb(glow) * 2f);
+                m.EnableKeyword("_EMISSION");
+                m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.BakedEmissive;
+            }
             if (tex != null) m.SetTexture("_BaseMap", tex);
             if (cutout)
             {
@@ -615,10 +733,14 @@ namespace SoteriaForge.EditorTools
             return AssetDatabase.LoadAssetAtPath<Texture2D>(outPath);
         }
 
-        /// <summary>Art from Art/Hazcom3D, imported clamped and with real alpha (labels, tags, puddle).</summary>
-        private static Texture2D Art(string name)
+        /// <summary>
+        /// Art from the layout's folder (Art/Hazcom3D, Art/Loto3D), falling back to the shared
+        /// HazCom folder; imported clamped and with real alpha (labels, tags, puddle).
+        /// </summary>
+        private static Texture2D Art(string name, string folder = null)
         {
-            var path = $"{ArtDir}/{name}.png";
+            var path = $"{folder ?? _artDir}/{name}.png";
+            if (!File.Exists(path)) path = $"{SharedArtDir}/{name}.png";
             if (!File.Exists(path)) return null;
             if (AssetImporter.GetAtPath(path) is TextureImporter importer && (importer.wrapMode != TextureWrapMode.Clamp || !importer.alphaIsTransparency))
             {

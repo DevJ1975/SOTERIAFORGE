@@ -212,10 +212,26 @@ def view(game_id: str, lang: str, title: str, kind: str, config: dict, data: dic
     }
 
 
+def with_room(config: dict, room_file: Path) -> dict:
+    """The lesson's game config plus its 3D room, if it has one.
+
+    `<key>.room.json` beside the game (and i18n/<lang>/games/<key>.room.json for a
+    translation) holds only what the Unity room screen needs: config.scene, the play
+    mode, which device offers which choice, Coach Ray's clips. It lives outside
+    course.json so the web version of the same game never sees it. The English room
+    stands in for a translation that has no room file yet.
+    """
+    if not room_file.is_file():
+        return config
+    return {**config, **json.loads(room_file.read_text())}
+
+
 def write_views(folder: Path, key: str, game_id: str, english: dict, pick) -> None:
     """games/<key>.view.json in English, plus i18n/<lang>/games/<key>.view.json for every
     translation of the lesson that has this game."""
     title, kind, config = pick(english)
+    room = folder / "games" / f"{key}.room.json"
+    config = with_room(config, room)
     write(folder / "games" / f"{key}.view.json", view(game_id, "en", title, kind, config, english))
     for lang_dir in sorted((folder / "i18n").glob("*/course.json")):
         data = json.loads(lang_dir.read_text())
@@ -224,6 +240,8 @@ def write_views(folder: Path, key: str, game_id: str, english: dict, pick) -> No
         except (KeyError, TypeError):
             continue
         lang = lang_dir.parent.name
+        local_room = lang_dir.parent / "games" / f"{key}.room.json"
+        config = with_room(config, local_room if local_room.is_file() else room)
         doc = view(game_id, lang, title, kind, config, data)
         write(lang_dir.parent / "games" / f"{key}.view.json", doc)
 
