@@ -94,7 +94,20 @@ jobs:
         # The runner image ships the SDK and sdkmanager; this adds the exact versions we pin.
         run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "$ANDROID_PLATFORM" "$ANDROID_BUILD_TOOLS" "$ANDROID_NDK" > /dev/null
+          # Google's download servers sometimes hand back a cut-off zip (sdkmanager then says
+          # "Error on ZipFile unknown archive" and the whole job fails before any of our code runs).
+          # Try up to three times, waiting a little longer each time, before giving up for real.
+          for attempt in 1 2 3; do
+            if "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "$ANDROID_PLATFORM" "$ANDROID_BUILD_TOOLS" "$ANDROID_NDK" > /dev/null; then
+              break
+            fi
+            if [ "$attempt" = 3 ]; then
+              echo "::error::sdkmanager could not install the Android SDK packages after 3 tries"
+              exit 1
+            fi
+            echo "sdkmanager failed (try $attempt), retrying in $((attempt * 15))s"
+            sleep $((attempt * 15))
+          done
           echo "ANDROID_NDK_HOME=$ANDROID_HOME/${ANDROID_NDK/;//}" >> "$GITHUB_ENV"
       - name: Build, test and lint the app
         run: ./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug --stacktrace
