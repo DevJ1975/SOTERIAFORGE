@@ -39,13 +39,7 @@
     "c3": "Show where the AED and the nearest disconnects are. CPR and AED only if trained.",
     "c4": "Close the story: what should the second worker have done?"
   },
-  "critical": [
-    "k3",
-    "k4",
-    "elec-11",
-    "elec-12",
-    "elec-04"
-  ],
+  "critical": ["k3", "k4", "elec-11", "elec-12", "elec-04"],
   "fix": {
     "k1": {
       "options": {

@@ -39,12 +39,7 @@
     "c3": "Point out SDS section 8 on a real sheet.",
     "c4": "Close the story: which PPE would have stopped the cut? Which control would have removed the hazard?"
   },
-  "critical": [
-    "k3",
-    "k4",
-    "ppe-08",
-    "ppe-09"
-  ],
+  "critical": ["k3", "k4", "ppe-08", "ppe-09"],
   "fix": {
     "k1": {
       "options": {

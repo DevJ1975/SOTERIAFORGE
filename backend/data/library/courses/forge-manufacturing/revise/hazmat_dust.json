@@ -34,12 +34,7 @@
     "c3": "Only trained responders handle big or unknown releases. Name who that is here.",
     "c4": "Close the story: what would have stopped the second blast?"
   },
-  "critical": [
-    "k2",
-    "k5",
-    "hazmat-11",
-    "hazmat-04"
-  ],
+  "critical": ["k2", "k5", "hazmat-11", "hazmat-04"],
   "fix": {
     "k2": {
       "options": {

@@ -7,12 +7,7 @@
   "title": "Forge Manufacturing · Lesson 8: Machine Guarding",
   "description": "Lesson 8 of Forge Manufacturing: the point of operation, rotating parts and nip points, fixed, interlocked and adjustable guards, light curtains and two-hand controls, bench grinder work rest and tongue guard settings, compressed air for cleaning, dressing for machines, and never bypassing a guard.",
   "summary": "Know where machines bite, keep every guard on, and never reach in or bypass a guard.",
-  "tags": [
-    "forge-manufacturing",
-    "GI.GUARD",
-    "29-cfr-1910-subpart-o",
-    "29-cfr-1910-242"
-  ],
+  "tags": ["forge-manufacturing", "GI.GUARD", "29-cfr-1910-subpart-o", "29-cfr-1910-242"],
   "cover": "cover",
   "voice": {
     "provider": "elevenlabs",
@@ -645,28 +640,17 @@
           {
             "id": "poo",
             "label": "Point of operation",
-            "correctCardIds": [
-              "die",
-              "blade",
-              "drillbit"
-            ]
+            "correctCardIds": ["die", "blade", "drillbit"]
           },
           {
             "id": "power",
             "label": "Power transmission",
-            "correctCardIds": [
-              "belt",
-              "coupling",
-              "chain"
-            ]
+            "correctCardIds": ["belt", "coupling", "chain"]
           },
           {
             "id": "other",
             "label": "Other moving parts",
-            "correctCardIds": [
-              "rollers",
-              "table"
-            ]
+            "correctCardIds": ["rollers", "table"]
           }
         ]
       }
@@ -1061,11 +1045,7 @@
           "title": "The glove: where machines bite",
           "deck": "a",
           "minutes": 4,
-          "tags": [
-            "GI.GUARD.1",
-            "29 CFR 1910.212",
-            "29 CFR 1910.219"
-          ],
+          "tags": ["GI.GUARD.1", "29 CFR 1910.212", "29 CFR 1910.219"],
           "xp": 20
         },
         {
@@ -1073,9 +1053,7 @@
           "title": "Find the danger zone",
           "game": "zones",
           "minutes": 3,
-          "tags": [
-            "GI.GUARD.1"
-          ],
+          "tags": ["GI.GUARD.1"],
           "xp": 25
         },
         {
@@ -1083,12 +1061,7 @@
           "title": "Guards, devices, grinders and compressed air",
           "deck": "b",
           "minutes": 5,
-          "tags": [
-            "GI.GUARD.2",
-            "GI.GUARD.4",
-            "29 CFR 1910.215",
-            "29 CFR 1910.242"
-          ],
+          "tags": ["GI.GUARD.2", "GI.GUARD.4", "29 CFR 1910.215", "29 CFR 1910.242"],
           "xp": 20
         },
         {
@@ -1096,9 +1069,7 @@
           "title": "Inspect the grinder",
           "game": "hunt",
           "minutes": 4,
-          "tags": [
-            "GI.GUARD.4"
-          ],
+          "tags": ["GI.GUARD.4"],
           "xp": 25
         },
         {
@@ -1106,9 +1077,7 @@
           "title": "Name the safeguard",
           "game": "types",
           "minutes": 3,
-          "tags": [
-            "GI.GUARD.2"
-          ],
+          "tags": ["GI.GUARD.2"],
           "xp": 25
         },
         {
@@ -1116,9 +1085,7 @@
           "title": "Never bypass, and report missing guards",
           "deck": "c",
           "minutes": 3,
-          "tags": [
-            "GI.GUARD.3"
-          ],
+          "tags": ["GI.GUARD.3"],
           "xp": 20
         },
         {
@@ -1126,18 +1093,14 @@
           "title": "Two calls on the floor",
           "game": "apply",
           "minutes": 4,
-          "tags": [
-            "GI.GUARD.3"
-          ],
+          "tags": ["GI.GUARD.3"],
           "xp": 25
         },
         {
           "type": "quiz",
           "title": "Lesson 8: Machine Guarding check",
           "minutes": 5,
-          "tags": [
-            "GI.GUARD"
-          ],
+          "tags": ["GI.GUARD"],
           "xp": 50
         }
       ]

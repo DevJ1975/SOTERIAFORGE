@@ -7,10 +7,7 @@
   "title": "Forge Manufacturing · Final Exam",
   "description": "The Forge Manufacturing final exam: 25 questions drawn from a bank of 70 across all 14 lessons, with every life-safety question always asked. Pass mark 80%, and a wrong answer on a life-safety question means another try. Built from the lesson exam banks by build_final_exam.py.",
   "summary": "25 questions across all 14 lessons. Score 80% or better, and get every life-safety question right, to pass.",
-  "tags": [
-    "GI",
-    "final-exam"
-  ],
+  "tags": ["GI", "final-exam"],
   "review": {
     "status": "draft",
     "reviewer": "",
@@ -2593,9 +2590,7 @@
           "type": "quiz",
           "title": "Forge Manufacturing · Final Exam",
           "minutes": 25,
-          "tags": [
-            "GI"
-          ],
+          "tags": ["GI"],
           "xp": 200
         }
       ]

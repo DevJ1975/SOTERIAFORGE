@@ -39,11 +39,7 @@
     "c3": "Ties back to Lesson 7: going past a guard is servicing, so lock it out.",
     "c4": "Close the story: what would have kept the glove from catching?"
   },
-  "critical": [
-    "k5",
-    "guard-07",
-    "guard-08"
-  ],
+  "critical": ["k5", "guard-07", "guard-08"],
   "fix": {
     "k3": {
       "options": {

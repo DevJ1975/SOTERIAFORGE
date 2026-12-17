@@ -7,11 +7,7 @@
   "title": "Forge Manufacturing · Lesson 6: Hazard Communication",
   "description": "Lesson 6 of Forge Manufacturing: your right to know, unlabeled containers, the six parts of a GHS label, the eight pictograms, secondary container labels, finding answers on the 16-section safety data sheet, storage and mixing, small spills, exposure routes, and the 2024 update to the standard.",
   "summary": "Read the label before you pour, label every container, never mix without a procedure, and find what you need on the SDS fast.",
-  "tags": [
-    "forge-manufacturing",
-    "GI.HAZCOM",
-    "29-cfr-1910-1200"
-  ],
+  "tags": ["forge-manufacturing", "GI.HAZCOM", "29-cfr-1910-1200"],
   "cover": "cover",
   "voice": {
     "provider": "elevenlabs",
@@ -1092,10 +1088,7 @@
           "title": "Two cleaners, one bucket: your right to know",
           "deck": "a",
           "minutes": 4,
-          "tags": [
-            "GI.HAZCOM.3",
-            "29 CFR 1910.1200"
-          ],
+          "tags": ["GI.HAZCOM.3", "29 CFR 1910.1200"],
           "xp": 20
         },
         {
@@ -1103,9 +1096,7 @@
           "title": "Scan the chemical area",
           "game": "hunt",
           "minutes": 4,
-          "tags": [
-            "GI.HAZCOM.1"
-          ],
+          "tags": ["GI.HAZCOM.1"],
           "xp": 25
         },
         {
@@ -1113,12 +1104,7 @@
           "title": "Labels, pictograms and the SDS",
           "deck": "b",
           "minutes": 5,
-          "tags": [
-            "GI.HAZCOM.1",
-            "GI.HAZCOM.2",
-            "29 CFR 1910.1200(f)",
-            "29 CFR 1910.1200(g)"
-          ],
+          "tags": ["GI.HAZCOM.1", "GI.HAZCOM.2", "29 CFR 1910.1200(f)", "29 CFR 1910.1200(g)"],
           "xp": 20
         },
         {
@@ -1126,9 +1112,7 @@
           "title": "Match the pictogram",
           "game": "pictos",
           "minutes": 3,
-          "tags": [
-            "GI.HAZCOM.1"
-          ],
+          "tags": ["GI.HAZCOM.1"],
           "xp": 25
         },
         {
@@ -1136,9 +1120,7 @@
           "title": "Find it on the SDS",
           "game": "sds",
           "minutes": 3,
-          "tags": [
-            "GI.HAZCOM.2"
-          ],
+          "tags": ["GI.HAZCOM.2"],
           "xp": 25
         },
         {
@@ -1146,10 +1128,7 @@
           "title": "Spills, protection and the 2024 update",
           "deck": "c",
           "minutes": 4,
-          "tags": [
-            "GI.HAZCOM.2",
-            "GI.HAZCOM.4"
-          ],
+          "tags": ["GI.HAZCOM.2", "GI.HAZCOM.4"],
           "xp": 20
         },
         {
@@ -1157,18 +1136,14 @@
           "title": "Two calls on the floor",
           "game": "apply",
           "minutes": 4,
-          "tags": [
-            "GI.HAZCOM.1"
-          ],
+          "tags": ["GI.HAZCOM.1"],
           "xp": 25
         },
         {
           "type": "quiz",
           "title": "Lesson 6: Hazard Communication check",
           "minutes": 5,
-          "tags": [
-            "GI.HAZCOM"
-          ],
+          "tags": ["GI.HAZCOM"],
           "xp": 50
         }
       ]

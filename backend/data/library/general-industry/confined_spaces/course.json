@@ -7,11 +7,7 @@
   "title": "Forge Manufacturing · Lesson 13: Permit-Required Confined Spaces",
   "description": "Lesson 13 of Forge Manufacturing (awareness): what makes a confined space and a permit-required confined space, posted signs mean stay out, air testing order and the oxygen range, ventilation and isolation, the entrant, attendant and entry supervisor roles, and why would-be rescuers must never go in. Does not qualify anyone for entry.",
   "summary": "Recognize confined spaces, stay out of posted ones, and never go in after someone. Call rescue.",
-  "tags": [
-    "forge-manufacturing",
-    "GI.PRCS",
-    "29-cfr-1910-146"
-  ],
+  "tags": ["forge-manufacturing", "GI.PRCS", "29-cfr-1910-146"],
   "cover": "cover",
   "voice": {
     "provider": "elevenlabs",
@@ -579,27 +575,17 @@
           {
             "id": "entrant",
             "label": "Entrant",
-            "correctCardIds": [
-              "goesin",
-              "exits"
-            ]
+            "correctCardIds": ["goesin", "exits"]
           },
           {
             "id": "attendant",
             "label": "Attendant",
-            "correctCardIds": [
-              "outside",
-              "count",
-              "callres"
-            ]
+            "correctCardIds": ["outside", "count", "callres"]
           },
           {
             "id": "super",
             "label": "Entry supervisor",
-            "correctCardIds": [
-              "signs",
-              "cancel"
-            ]
+            "correctCardIds": ["signs", "cancel"]
           }
         ]
       }
@@ -1063,10 +1049,7 @@
           "title": "Two men in the tank: what a confined space is",
           "deck": "a",
           "minutes": 4,
-          "tags": [
-            "GI.PRCS.1",
-            "29 CFR 1910.146(b)"
-          ],
+          "tags": ["GI.PRCS.1", "29 CFR 1910.146(b)"],
           "xp": 20
         },
         {
@@ -1074,10 +1057,7 @@
           "title": "Scan the vault",
           "game": "hunt",
           "minutes": 4,
-          "tags": [
-            "GI.PRCS.1",
-            "GI.PRCS.3"
-          ],
+          "tags": ["GI.PRCS.1", "GI.PRCS.3"],
           "xp": 25
         },
         {
@@ -1085,9 +1065,7 @@
           "title": "Match the term",
           "game": "terms",
           "minutes": 3,
-          "tags": [
-            "GI.PRCS.1"
-          ],
+          "tags": ["GI.PRCS.1"],
           "xp": 25
         },
         {
@@ -1111,9 +1089,7 @@
           "title": "Who does what",
           "game": "roles",
           "minutes": 3,
-          "tags": [
-            "GI.PRCS.2"
-          ],
+          "tags": ["GI.PRCS.2"],
           "xp": 25
         },
         {
@@ -1121,10 +1097,7 @@
           "title": "Would-be rescuers and the rescue plan",
           "deck": "c",
           "minutes": 3,
-          "tags": [
-            "GI.PRCS.3",
-            "29 CFR 1910.146(k)"
-          ],
+          "tags": ["GI.PRCS.3", "29 CFR 1910.146(k)"],
           "xp": 20
         },
         {
@@ -1132,18 +1105,14 @@
           "title": "Two calls on the floor",
           "game": "apply",
           "minutes": 4,
-          "tags": [
-            "GI.PRCS.3"
-          ],
+          "tags": ["GI.PRCS.3"],
           "xp": 25
         },
         {
           "type": "quiz",
           "title": "Lesson 13: Confined Spaces check",
           "minutes": 5,
-          "tags": [
-            "GI.PRCS"
-          ],
+          "tags": ["GI.PRCS"],
           "xp": 50
         }
       ]

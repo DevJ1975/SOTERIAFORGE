@@ -7,12 +7,7 @@
   "title": "Forge Manufacturing · Lesson 12: HazMat and Combustible Dust",
   "description": "Lesson 12 of Forge Manufacturing: the dust explosion pentagon and secondary explosions, housekeeping without making a dust cloud, controlling ignition, flammable liquid vapors, safety cans and cabinets, bonding and grounding, and when a spill is yours to clean up per the SDS versus when to get out and call.",
   "summary": "Keep dust from becoming a cloud, store and pour flammables right, and know when a spill is yours to clean and when to leave.",
-  "tags": [
-    "forge-manufacturing",
-    "GI.HAZMAT",
-    "29-cfr-1910-106",
-    "29-cfr-1910-22"
-  ],
+  "tags": ["forge-manufacturing", "GI.HAZMAT", "29-cfr-1910-106", "29-cfr-1910-22"],
   "cover": "cover",
   "voice": {
     "provider": "elevenlabs",
@@ -667,22 +662,12 @@
           {
             "id": "clean",
             "label": "Clean it up (trained, with the right kit)",
-            "correctCardIds": [
-              "oil",
-              "cleaner",
-              "drip",
-              "coolant"
-            ]
+            "correctCardIds": ["oil", "cleaner", "drip", "coolant"]
           },
           {
             "id": "call",
             "label": "Get out and call",
-            "correctCardIds": [
-              "tote",
-              "fumes",
-              "unknown",
-              "hurt"
-            ]
+            "correctCardIds": ["tote", "fumes", "unknown", "hurt"]
           }
         ]
       }
@@ -1082,9 +1067,7 @@
           "title": "The second blast: how dust explodes",
           "deck": "a",
           "minutes": 4,
-          "tags": [
-            "GI.HAZMAT.1"
-          ],
+          "tags": ["GI.HAZMAT.1"],
           "xp": 20
         },
         {
@@ -1092,10 +1075,7 @@
           "title": "Scan the shop",
           "game": "hunt",
           "minutes": 4,
-          "tags": [
-            "GI.HAZMAT.1",
-            "GI.HAZMAT.2"
-          ],
+          "tags": ["GI.HAZMAT.1", "GI.HAZMAT.2"],
           "xp": 25
         },
         {
@@ -1103,9 +1083,7 @@
           "title": "Build the pentagon",
           "game": "pentagon",
           "minutes": 3,
-          "tags": [
-            "GI.HAZMAT.1"
-          ],
+          "tags": ["GI.HAZMAT.1"],
           "xp": 25
         },
         {
@@ -1127,10 +1105,7 @@
           "title": "Spills: clean it or call it",
           "deck": "c",
           "minutes": 3,
-          "tags": [
-            "GI.HAZMAT.3",
-            "29 CFR 1910.120"
-          ],
+          "tags": ["GI.HAZMAT.3", "29 CFR 1910.120"],
           "xp": 20
         },
         {
@@ -1138,9 +1113,7 @@
           "title": "Clean it or call it",
           "game": "spill",
           "minutes": 3,
-          "tags": [
-            "GI.HAZMAT.3"
-          ],
+          "tags": ["GI.HAZMAT.3"],
           "xp": 25
         },
         {
@@ -1148,19 +1121,14 @@
           "title": "Two calls on the floor",
           "game": "apply",
           "minutes": 4,
-          "tags": [
-            "GI.HAZMAT.1",
-            "GI.HAZMAT.2"
-          ],
+          "tags": ["GI.HAZMAT.1", "GI.HAZMAT.2"],
           "xp": 25
         },
         {
           "type": "quiz",
           "title": "Lesson 12: HazMat and Combustible Dust check",
           "minutes": 5,
-          "tags": [
-            "GI.HAZMAT"
-          ],
+          "tags": ["GI.HAZMAT"],
           "xp": 50
         }
       ]

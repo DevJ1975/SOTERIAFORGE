@@ -7,11 +7,7 @@
   "title": "Forge Manufacturing · Lesson 2: Walking-Working Surfaces and Fall Protection",
   "description": "Lesson 2 of Forge Manufacturing: slip, trip and fall hazards on plant floors, platforms, mezzanines and docks; the 4-foot fall protection rule and guardrails; floor holes; portable ladder inspection, setup and climbing; and housekeeping.",
   "summary": "Spot slip, trip and fall hazards, know when an edge needs protection, and check and climb a ladder the right way.",
-  "tags": [
-    "forge-manufacturing",
-    "GI.WWS",
-    "29-cfr-1910-subpart-d"
-  ],
+  "tags": ["forge-manufacturing", "GI.WWS", "29-cfr-1910-subpart-d"],
   "cover": "cover",
   "voice": {
     "provider": "elevenlabs",
@@ -590,22 +586,12 @@
           {
             "id": "use",
             "label": "OK to use",
-            "correctCardIds": [
-              "clean",
-              "oil",
-              "label"
-            ]
+            "correctCardIds": ["clean", "oil", "label"]
           },
           {
             "id": "tag",
             "label": "Tag it out, or pick another ladder",
-            "correctCardIds": [
-              "bent",
-              "foot",
-              "spreader",
-              "crack",
-              "rated"
-            ]
+            "correctCardIds": ["bent", "foot", "spreader", "crack", "rated"]
           }
         ]
       }
@@ -995,11 +981,7 @@
           "title": "The chain that wasn't hooked: slips and trips",
           "deck": "a",
           "minutes": 4,
-          "tags": [
-            "GI.WWS.1",
-            "GI.WWS.4",
-            "29 CFR 1910.22"
-          ],
+          "tags": ["GI.WWS.1", "GI.WWS.4", "29 CFR 1910.22"],
           "xp": 20
         },
         {
@@ -1007,9 +989,7 @@
           "title": "Aisle hazard hunt",
           "game": "hunt",
           "minutes": 4,
-          "tags": [
-            "GI.WWS.1"
-          ],
+          "tags": ["GI.WWS.1"],
           "xp": 25
         },
         {
@@ -1017,12 +997,7 @@
           "title": "Edges, holes, docks and ladders",
           "deck": "b",
           "minutes": 5,
-          "tags": [
-            "GI.WWS.2",
-            "GI.WWS.3",
-            "29 CFR 1910.28",
-            "29 CFR 1910.23"
-          ],
+          "tags": ["GI.WWS.2", "GI.WWS.3", "29 CFR 1910.28", "29 CFR 1910.23"],
           "xp": 20
         },
         {
@@ -1030,9 +1005,7 @@
           "title": "Use it or tag it",
           "game": "ladder",
           "minutes": 4,
-          "tags": [
-            "GI.WWS.3"
-          ],
+          "tags": ["GI.WWS.3"],
           "xp": 25
         },
         {
@@ -1040,10 +1013,7 @@
           "title": "Climb right, keep it clean",
           "deck": "c",
           "minutes": 3,
-          "tags": [
-            "GI.WWS.3",
-            "GI.WWS.4"
-          ],
+          "tags": ["GI.WWS.3", "GI.WWS.4"],
           "xp": 20
         },
         {
@@ -1051,19 +1021,14 @@
           "title": "Two calls on the floor",
           "game": "apply",
           "minutes": 4,
-          "tags": [
-            "GI.WWS.2",
-            "GI.WWS.3"
-          ],
+          "tags": ["GI.WWS.2", "GI.WWS.3"],
           "xp": 25
         },
         {
           "type": "quiz",
           "title": "Lesson 2: Walking-Working Surfaces check",
           "minutes": 5,
-          "tags": [
-            "GI.WWS"
-          ],
+          "tags": ["GI.WWS"],
           "xp": 50
         }
       ]

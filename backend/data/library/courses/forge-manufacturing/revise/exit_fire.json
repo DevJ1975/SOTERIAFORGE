@@ -39,13 +39,7 @@
     "c3": "Who issues hot work permits here? Show a blank permit.",
     "c4": "Close the story: what would have saved time that night?"
   },
-  "critical": [
-    "k1",
-    "k5",
-    "k8",
-    "fire-01",
-    "fire-09"
-  ],
+  "critical": ["k1", "k5", "k8", "fire-01", "fire-09"],
   "fix": {
     "k1": {
       "options": {

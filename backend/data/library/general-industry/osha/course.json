@@ -7,12 +7,7 @@
   "title": "Forge Manufacturing · Lesson 1: Introduction to OSHA",
   "description": "Lesson 1 of Forge Manufacturing: what OSHA is, the General Duty Clause, workers' rights (training, injury records, inspections, exposure records), how to report a hazard, and protection from retaliation under Section 11(c).",
   "summary": "Know your rights at work, how to report a hazard, and what to do if you're punished for it.",
-  "tags": [
-    "forge-manufacturing",
-    "GI.OSHA",
-    "osh-act",
-    "29-cfr-1904"
-  ],
+  "tags": ["forge-manufacturing", "GI.OSHA", "osh-act", "29-cfr-1904"],
   "cover": "cover",
   "voice": {
     "provider": "elevenlabs",
@@ -937,10 +932,7 @@
           "title": "The chained door: what OSHA is",
           "deck": "a",
           "minutes": 4,
-          "tags": [
-            "GI.OSHA.1",
-            "OSH Act 5(a)(1)"
-          ],
+          "tags": ["GI.OSHA.1", "OSH Act 5(a)(1)"],
           "xp": 20
         },
         {
@@ -948,9 +940,7 @@
           "title": "Match your rights",
           "game": "rights",
           "minutes": 4,
-          "tags": [
-            "GI.OSHA.2"
-          ],
+          "tags": ["GI.OSHA.2"],
           "xp": 25
         },
         {
@@ -958,11 +948,7 @@
           "title": "Your rights at work",
           "deck": "b",
           "minutes": 4,
-          "tags": [
-            "GI.OSHA.2",
-            "GI.OSHA.4",
-            "29 CFR 1904.35"
-          ],
+          "tags": ["GI.OSHA.2", "GI.OSHA.4", "29 CFR 1904.35"],
           "xp": 20
         },
         {
@@ -970,10 +956,7 @@
           "title": "Report it, and you're protected",
           "deck": "c",
           "minutes": 3,
-          "tags": [
-            "GI.OSHA.3",
-            "OSH Act 11(c)"
-          ],
+          "tags": ["GI.OSHA.3", "OSH Act 11(c)"],
           "xp": 20
         },
         {
@@ -981,18 +964,14 @@
           "title": "Two calls on the floor",
           "game": "apply",
           "minutes": 4,
-          "tags": [
-            "GI.OSHA.3"
-          ],
+          "tags": ["GI.OSHA.3"],
           "xp": 25
         },
         {
           "type": "quiz",
           "title": "Lesson 1: Introduction to OSHA check",
           "minutes": 5,
-          "tags": [
-            "GI.OSHA"
-          ],
+          "tags": ["GI.OSHA"],
           "xp": 50
         }
       ]

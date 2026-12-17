@@ -7,11 +7,7 @@
   "title": "Forge Manufacturing · Lesson 14: Safety Programs and Speaking Up",
   "description": "Lesson 14 of Forge Manufacturing: the core pieces of a safety program, reporting near misses, hazards and injuries (plant system or the Forge app), protection from retaliation, stop-work authority, the 5 whys, and fixing hazards for good.",
   "summary": "Report every near miss, stop unsafe work, and ask why until you find the real cause.",
-  "tags": [
-    "forge-manufacturing",
-    "GI.PROG",
-    "29-cfr-1904-35"
-  ],
+  "tags": ["forge-manufacturing", "GI.PROG", "29-cfr-1904-35"],
   "cover": "cover",
   "voice": {
     "provider": "elevenlabs",
@@ -589,26 +585,17 @@
           {
             "id": "near",
             "label": "Near miss",
-            "correctCardIds": [
-              "slip",
-              "load"
-            ]
+            "correctCardIds": ["slip", "load"]
           },
           {
             "id": "haz",
             "label": "Hazard",
-            "correctCardIds": [
-              "cord",
-              "exit"
-            ]
+            "correctCardIds": ["cord", "exit"]
           },
           {
             "id": "inj",
             "label": "Injury",
-            "correctCardIds": [
-              "cut",
-              "strain"
-            ]
+            "correctCardIds": ["cut", "strain"]
           }
         ]
       }
@@ -1072,10 +1059,7 @@
           "title": "The box that missed: programs and near misses",
           "deck": "a",
           "minutes": 4,
-          "tags": [
-            "GI.PROG.1",
-            "GI.PROG.2"
-          ],
+          "tags": ["GI.PROG.1", "GI.PROG.2"],
           "xp": 20
         },
         {
@@ -1083,9 +1067,7 @@
           "title": "Scan the floor",
           "game": "hunt",
           "minutes": 4,
-          "tags": [
-            "GI.PROG.2"
-          ],
+          "tags": ["GI.PROG.2"],
           "xp": 25
         },
         {
@@ -1093,9 +1075,7 @@
           "title": "Near miss, hazard or injury",
           "game": "kinds",
           "minutes": 3,
-          "tags": [
-            "GI.PROG.2"
-          ],
+          "tags": ["GI.PROG.2"],
           "xp": 25
         },
         {
@@ -1103,13 +1083,7 @@
           "title": "Reporting, stop-work and the 5 whys",
           "deck": "b",
           "minutes": 4,
-          "tags": [
-            "GI.PROG.1",
-            "GI.PROG.2",
-            "GI.PROG.3",
-            "29 CFR 1904.35",
-            "29 CFR 1977.12"
-          ],
+          "tags": ["GI.PROG.1", "GI.PROG.2", "GI.PROG.3", "29 CFR 1904.35", "29 CFR 1977.12"],
           "xp": 20
         },
         {
@@ -1117,9 +1091,7 @@
           "title": "Match the piece",
           "game": "elements",
           "minutes": 3,
-          "tags": [
-            "GI.PROG.1"
-          ],
+          "tags": ["GI.PROG.1"],
           "xp": 25
         },
         {
@@ -1127,10 +1099,7 @@
           "title": "Fixing, huddles and checking",
           "deck": "c",
           "minutes": 3,
-          "tags": [
-            "GI.PROG.1",
-            "GI.PROG.3"
-          ],
+          "tags": ["GI.PROG.1", "GI.PROG.3"],
           "xp": 20
         },
         {
@@ -1138,19 +1107,14 @@
           "title": "Two calls on the floor",
           "game": "apply",
           "minutes": 4,
-          "tags": [
-            "GI.PROG.2",
-            "GI.PROG.3"
-          ],
+          "tags": ["GI.PROG.2", "GI.PROG.3"],
           "xp": 25
         },
         {
           "type": "quiz",
           "title": "Lesson 14: Safety Programs check",
           "minutes": 5,
-          "tags": [
-            "GI.PROG"
-          ],
+          "tags": ["GI.PROG"],
           "xp": 50
         }
       ]

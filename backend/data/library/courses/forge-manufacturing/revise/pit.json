@@ -34,12 +34,7 @@
     "c3": "Who removes a do-not-operate tag here? Only the person or process named in the site program.",
     "c4": "Close the story: what would have changed at the rack end?"
   },
-  "critical": [
-    "k1",
-    "k4",
-    "k5",
-    "pit-11"
-  ],
+  "critical": ["k1", "k4", "k5", "pit-11"],
   "fix": {
     "k1": {
       "options": {

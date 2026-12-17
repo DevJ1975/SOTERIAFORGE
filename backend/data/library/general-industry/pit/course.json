@@ -7,11 +7,7 @@
   "title": "Forge Manufacturing · Lesson 9: Powered Industrial Trucks",
   "description": "Lesson 9 of Forge Manufacturing: working safely around forklifts. Why trucks are different, eye contact, blind spots and rear swing, walkways and mirrors, no riders, docks and trailers, the daily pre-shift check, parking, tag-outs, and why only trained and evaluated operators drive. Awareness only: it does not qualify anyone to operate.",
   "summary": "Share the floor with forklifts: eyes up, use walkways, stay out of the swing, and wait for the operator's nod.",
-  "tags": [
-    "forge-manufacturing",
-    "GI.PIT",
-    "29-cfr-1910-178"
-  ],
+  "tags": ["forge-manufacturing", "GI.PIT", "29-cfr-1910-178"],
   "cover": "cover",
   "voice": {
     "provider": "elevenlabs",
@@ -646,22 +642,12 @@
           {
             "id": "do",
             "label": "Do it",
-            "correctCardIds": [
-              "walkway",
-              "mirror",
-              "nod",
-              "horn"
-            ]
+            "correctCardIds": ["walkway", "mirror", "nod", "horn"]
           },
           {
             "id": "dont",
             "label": "Don't",
-            "correctCardIds": [
-              "ride",
-              "under",
-              "phone",
-              "jump"
-            ]
+            "correctCardIds": ["ride", "under", "phone", "jump"]
           }
         ]
       }
@@ -1058,9 +1044,7 @@
           "title": "Behind the rack: why trucks are different",
           "deck": "a",
           "minutes": 4,
-          "tags": [
-            "GI.PIT.1"
-          ],
+          "tags": ["GI.PIT.1"],
           "xp": 20
         },
         {
@@ -1068,9 +1052,7 @@
           "title": "Scan the intersection",
           "game": "hunt",
           "minutes": 4,
-          "tags": [
-            "GI.PIT.1"
-          ],
+          "tags": ["GI.PIT.1"],
           "xp": 25
         },
         {
@@ -1093,9 +1075,7 @@
           "title": "Do or don't",
           "game": "dodont",
           "minutes": 3,
-          "tags": [
-            "GI.PIT.1"
-          ],
+          "tags": ["GI.PIT.1"],
           "xp": 25
         },
         {
@@ -1103,10 +1083,7 @@
           "title": "Rule and reason",
           "game": "rules",
           "minutes": 3,
-          "tags": [
-            "GI.PIT.1",
-            "GI.PIT.2"
-          ],
+          "tags": ["GI.PIT.1", "GI.PIT.2"],
           "xp": 25
         },
         {
@@ -1114,10 +1091,7 @@
           "title": "Trained operators, parking and tag-outs",
           "deck": "c",
           "minutes": 3,
-          "tags": [
-            "GI.PIT.3",
-            "29 CFR 1910.178(l)"
-          ],
+          "tags": ["GI.PIT.3", "29 CFR 1910.178(l)"],
           "xp": 20
         },
         {
@@ -1125,18 +1099,14 @@
           "title": "Two calls on the floor",
           "game": "apply",
           "minutes": 4,
-          "tags": [
-            "GI.PIT.3"
-          ],
+          "tags": ["GI.PIT.3"],
           "xp": 25
         },
         {
           "type": "quiz",
           "title": "Lesson 9: Powered Industrial Trucks check",
           "minutes": 5,
-          "tags": [
-            "GI.PIT"
-          ],
+          "tags": ["GI.PIT"],
           "xp": 50
         }
       ]

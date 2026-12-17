@@ -39,11 +39,7 @@
     "c3": "51 lb is the NIOSH lifting equation's starting weight for ideal conditions, not an OSHA limit.",
     "c4": "Close the story: what should have happened when the upright was first dented?"
   },
-  "critical": [
-    "k3",
-    "mh-08",
-    "mh-07"
-  ],
+  "critical": ["k3", "mh-08", "mh-07"],
   "fix": {
     "k1": {
       "options": {

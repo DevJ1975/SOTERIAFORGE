@@ -7,11 +7,7 @@
   "title": "Forge Manufacturing · Lesson 4: Electrical Safety",
   "description": "Lesson 4 of Forge Manufacturing: spotting electrical hazards (damaged cords, missing covers, daisy chains, blocked panels), qualified versus unqualified work, cords, grounding and GFCIs, panel clearance, wet areas and ladders, de-energizing, overhead lines, and what to do when someone is shocked.",
   "summary": "See electrical hazards before anyone touches them, know what's your job and what's the electrician's, and kill the power first if someone is shocked.",
-  "tags": [
-    "forge-manufacturing",
-    "GI.ELEC",
-    "29-cfr-1910-subpart-s"
-  ],
+  "tags": ["forge-manufacturing", "GI.ELEC", "29-cfr-1910-subpart-s"],
   "cover": "cover",
   "voice": {
     "provider": "elevenlabs",
@@ -388,11 +384,7 @@
           {
             "type": "bullets",
             "id": "c1-b",
-            "items": [
-              "Shut it off and lock it out.",
-              "Test before touch.",
-              "Your lock, your key."
-            ]
+            "items": ["Shut it off and lock it out.", "Test before touch.", "Your lock, your key."]
           }
         ],
         "narration": {
@@ -597,22 +589,12 @@
           {
             "id": "mine",
             "label": "My job",
-            "correctCardIds": [
-              "inspect",
-              "gfci",
-              "clear",
-              "tag"
-            ]
+            "correctCardIds": ["inspect", "gfci", "clear", "tag"]
           },
           {
             "id": "qual",
             "label": "Call a qualified person",
-            "correctCardIds": [
-              "open",
-              "reset",
-              "rewire",
-              "test"
-            ]
+            "correctCardIds": ["open", "reset", "rewire", "test"]
           }
         ]
       }
@@ -1072,10 +1054,7 @@
           "title": "The second victim: electrical hazards",
           "deck": "a",
           "minutes": 4,
-          "tags": [
-            "GI.ELEC.1",
-            "29 CFR 1910.334"
-          ],
+          "tags": ["GI.ELEC.1", "29 CFR 1910.334"],
           "xp": 20
         },
         {
@@ -1083,9 +1062,7 @@
           "title": "Scan the maintenance bench",
           "game": "hunt",
           "minutes": 4,
-          "tags": [
-            "GI.ELEC.1"
-          ],
+          "tags": ["GI.ELEC.1"],
           "xp": 25
         },
         {
@@ -1093,12 +1070,7 @@
           "title": "Qualified or not, cords, GFCIs and panels",
           "deck": "b",
           "minutes": 4,
-          "tags": [
-            "GI.ELEC.2",
-            "GI.ELEC.3",
-            "29 CFR 1910.303",
-            "29 CFR 1910.332"
-          ],
+          "tags": ["GI.ELEC.2", "GI.ELEC.3", "29 CFR 1910.303", "29 CFR 1910.332"],
           "xp": 20
         },
         {
@@ -1106,9 +1078,7 @@
           "title": "Your job or the electrician's",
           "game": "who",
           "minutes": 3,
-          "tags": [
-            "GI.ELEC.2"
-          ],
+          "tags": ["GI.ELEC.2"],
           "xp": 25
         },
         {
@@ -1116,9 +1086,7 @@
           "title": "Match the protection",
           "game": "match",
           "minutes": 3,
-          "tags": [
-            "GI.ELEC.3"
-          ],
+          "tags": ["GI.ELEC.3"],
           "xp": 25
         },
         {
@@ -1126,10 +1094,7 @@
           "title": "De-energize, overhead lines and shock response",
           "deck": "c",
           "minutes": 3,
-          "tags": [
-            "GI.ELEC.4",
-            "29 CFR 1910.333"
-          ],
+          "tags": ["GI.ELEC.4", "29 CFR 1910.333"],
           "xp": 20
         },
         {
@@ -1137,18 +1102,14 @@
           "title": "Two calls on the floor",
           "game": "apply",
           "minutes": 4,
-          "tags": [
-            "GI.ELEC.4"
-          ],
+          "tags": ["GI.ELEC.4"],
           "xp": 25
         },
         {
           "type": "quiz",
           "title": "Lesson 4: Electrical Safety check",
           "minutes": 5,
-          "tags": [
-            "GI.ELEC"
-          ],
+          "tags": ["GI.ELEC"],
           "xp": 50
         }
       ]

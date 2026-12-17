@@ -672,22 +672,12 @@
           {
             "id": "before",
             "label": "Control that comes before PPE",
-            "correctCardIds": [
-              "guard",
-              "exhaust",
-              "safer",
-              "rotate"
-            ]
+            "correctCardIds": ["guard", "exhaust", "safer", "rotate"]
           },
           {
             "id": "ppe",
             "label": "PPE: the last line",
-            "correctCardIds": [
-              "plugs",
-              "gloves",
-              "resp",
-              "shield"
-            ]
+            "correctCardIds": ["plugs", "gloves", "resp", "shield"]
           }
         ]
       }
@@ -1082,10 +1072,7 @@
           "title": "One quick cut: why PPE comes last",
           "deck": "a",
           "minutes": 4,
-          "tags": [
-            "GI.PPE.1",
-            "29 CFR 1910.132"
-          ],
+          "tags": ["GI.PPE.1", "29 CFR 1910.132"],
           "xp": 20
         },
         {
@@ -1093,9 +1080,7 @@
           "title": "Check the operator",
           "game": "hunt",
           "minutes": 4,
-          "tags": [
-            "GI.PPE.3"
-          ],
+          "tags": ["GI.PPE.3"],
           "xp": 25
         },
         {
@@ -1103,9 +1088,7 @@
           "title": "Control the hazard",
           "game": "order",
           "minutes": 3,
-          "tags": [
-            "GI.PPE.1"
-          ],
+          "tags": ["GI.PPE.1"],
           "xp": 25
         },
         {
@@ -1113,12 +1096,7 @@
           "title": "Eyes, head, feet, hands, hearing and respirators",
           "deck": "b",
           "minutes": 5,
-          "tags": [
-            "GI.PPE.2",
-            "29 CFR 1910.133",
-            "29 CFR 1910.134",
-            "29 CFR 1910.95"
-          ],
+          "tags": ["GI.PPE.2", "29 CFR 1910.133", "29 CFR 1910.134", "29 CFR 1910.95"],
           "xp": 20
         },
         {
@@ -1126,9 +1104,7 @@
           "title": "Pick the right PPE",
           "game": "pick",
           "minutes": 3,
-          "tags": [
-            "GI.PPE.2"
-          ],
+          "tags": ["GI.PPE.2"],
           "xp": 25
         },
         {
@@ -1136,11 +1112,7 @@
           "title": "Inspect, wear, care and replace",
           "deck": "c",
           "minutes": 3,
-          "tags": [
-            "GI.PPE.3",
-            "GI.PPE.4",
-            "29 CFR 1910.132"
-          ],
+          "tags": ["GI.PPE.3", "GI.PPE.4", "29 CFR 1910.132"],
           "xp": 20
         },
         {
@@ -1148,18 +1120,14 @@
           "title": "Two calls on the floor",
           "game": "apply",
           "minutes": 4,
-          "tags": [
-            "GI.PPE.4"
-          ],
+          "tags": ["GI.PPE.4"],
           "xp": 25
         },
         {
           "type": "quiz",
           "title": "Lesson 5: Personal Protective Equipment check",
           "minutes": 5,
-          "tags": [
-            "GI.PPE"
-          ],
+          "tags": ["GI.PPE"],
           "xp": 50
         }
       ]

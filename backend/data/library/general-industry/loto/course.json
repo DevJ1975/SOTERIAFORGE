@@ -7,12 +7,7 @@
   "title": "Forge Manufacturing · Lesson 7: Lockout/Tagout (prototype)",
   "description": "Lesson 7 of Forge Manufacturing, the Design-phase prototype: hazardous energy, the six steps of an energy control procedure, who may do what, and a lock-out practice run. Awareness and procedure-recognition training aligned with 29 CFR 1910.147. It does not authorize anyone to lock out equipment; that needs the employer's machine-specific procedures, training and authorization.",
   "summary": "Find every energy source, follow the six steps to zero energy, and practice locking out a conveyor.",
-  "tags": [
-    "forge-manufacturing",
-    "GI.LOTO",
-    "osha-1910.147",
-    "prototype"
-  ],
+  "tags": ["forge-manufacturing", "GI.LOTO", "osha-1910.147", "prototype"],
   "cover": "cover",
   "voice": {
     "provider": "elevenlabs",
@@ -643,22 +638,12 @@
           {
             "id": "live",
             "label": "Live: comes in through a feed you shut off",
-            "correctCardIds": [
-              "disconnect",
-              "airline",
-              "hydpump",
-              "steam"
-            ]
+            "correctCardIds": ["disconnect", "airline", "hydpump", "steam"]
           },
           {
             "id": "stored",
             "label": "Stored: stays in the machine after shutdown",
-            "correctCardIds": [
-              "raised",
-              "spring",
-              "flywheel",
-              "trapped"
-            ]
+            "correctCardIds": ["raised", "spring", "flywheel", "trapped"]
           }
         ]
       }
@@ -757,14 +742,7 @@
             "text": "Verify: try the start controls, then return them to off"
           }
         ],
-        "answerKey": [
-          "prepare",
-          "shutdown",
-          "isolate",
-          "lock",
-          "release",
-          "verify"
-        ],
+        "answerKey": ["prepare", "shutdown", "isolate", "lock", "release", "verify"],
         "feedback": {
           "correct": "Prepare, shut down, isolate, lock and tag, release stored energy, verify. [29 CFR 1910.147(d)]",
           "incorrect": "The order is prepare, shut down, isolate, lock and tag, release stored energy, then verify. [29 CFR 1910.147(d)]"
@@ -1052,11 +1030,7 @@
           "title": "Luis's jam: hazardous energy",
           "deck": "a",
           "minutes": 4,
-          "tags": [
-            "GI.LOTO.1",
-            "29 CFR 1910.147(b)",
-            "29 CFR 1910.147(d)(5)"
-          ],
+          "tags": ["GI.LOTO.1", "29 CFR 1910.147(b)", "29 CFR 1910.147(d)(5)"],
           "xp": 20
         },
         {
@@ -1064,9 +1038,7 @@
           "title": "Live or stored energy?",
           "game": "energy",
           "minutes": 3,
-          "tags": [
-            "GI.LOTO.1"
-          ],
+          "tags": ["GI.LOTO.1"],
           "xp": 25
         },
         {
@@ -1074,10 +1046,7 @@
           "title": "Six steps to zero energy",
           "deck": "b",
           "minutes": 6,
-          "tags": [
-            "GI.LOTO.2",
-            "29 CFR 1910.147(d)"
-          ],
+          "tags": ["GI.LOTO.2", "29 CFR 1910.147(d)"],
           "xp": 20
         },
         {
@@ -1085,11 +1054,7 @@
           "title": "Who does what",
           "deck": "c",
           "minutes": 3,
-          "tags": [
-            "GI.LOTO.3",
-            "GI.LOTO.4",
-            "29 CFR 1910.147(e)"
-          ],
+          "tags": ["GI.LOTO.3", "GI.LOTO.4", "29 CFR 1910.147(e)"],
           "xp": 20
         },
         {
@@ -1101,11 +1066,7 @@
             "title": "Lockout Breakout: lock out the case packer",
             "minutes": 6,
             "xp": 100,
-            "cite": [
-              "29 CFR 1910.147(d)",
-              "29 CFR 1910.147(c)(9)",
-              "29 CFR 1910.147 Appendix A"
-            ],
+            "cite": ["29 CFR 1910.147(d)", "29 CFR 1910.147(c)(9)", "29 CFR 1910.147 Appendix A"],
             "briefing": "The case packer's infeed conveyor has a jam inside the guarded area. You are the authorized employee assigned to lock it out with its written energy control procedure. The procedure lists three isolating devices: the main electrical disconnect, the air supply valve for the pneumatic pusher, and the disconnect for the hydraulic power unit that runs the case elevator. The elevator is parked in the raised position.",
             "passScore": 80,
             "steps": [
@@ -1132,17 +1093,13 @@
               {
                 "id": "isolate-air",
                 "label": "Close the air supply valve to the pneumatic pusher",
-                "after": [
-                  "isolate-electric"
-                ],
+                "after": ["isolate-electric"],
                 "why": "Shop air can still drive the pusher with the power off. [1910.147(d)(3)]"
               },
               {
                 "id": "isolate-hpu",
                 "label": "Open the hydraulic power unit's disconnect",
-                "after": [
-                  "isolate-air"
-                ],
+                "after": ["isolate-air"],
                 "why": "The hydraulic unit is a separate energy source with its own disconnect. [1910.147(d)(3)]"
               },
               {
@@ -1154,9 +1111,7 @@
               {
                 "id": "apply-locks",
                 "label": "Put your own lock and tag on every isolating device",
-                "after": [
-                  "isolate-hpu"
-                ],
+                "after": ["isolate-hpu"],
                 "why": "Your lock holds each device off; your tag says who applied it. [1910.147(d)(4)]"
               },
               {
@@ -1167,9 +1122,7 @@
               {
                 "id": "bleed-air",
                 "label": "Bleed the trapped air until the pusher gauge reads zero",
-                "after": [
-                  "lower-elevator"
-                ],
+                "after": ["lower-elevator"],
                 "why": "Air trapped in the lines and cylinder can still move the pusher. [1910.147(d)(5)(i)]"
               },
               {
@@ -1181,9 +1134,7 @@
               {
                 "id": "verify",
                 "label": "With everyone clear, try the normal start controls, check that every gauge reads zero, then return the controls to off",
-                "after": [
-                  "bleed-air"
-                ],
+                "after": ["bleed-air"],
                 "why": "Verification proves the machine is at zero energy before anyone reaches in. Returning the controls to off keeps it from starting when the locks come off. [1910.147(d)(6), Appendix A]"
               }
             ],
@@ -1261,19 +1212,14 @@
           "title": "Two jobs, your call",
           "game": "apply",
           "minutes": 4,
-          "tags": [
-            "GI.LOTO.3",
-            "GI.LOTO.4"
-          ],
+          "tags": ["GI.LOTO.3", "GI.LOTO.4"],
           "xp": 25
         },
         {
           "type": "quiz",
           "title": "Lesson 7: lockout/tagout check",
           "minutes": 5,
-          "tags": [
-            "GI.LOTO"
-          ],
+          "tags": ["GI.LOTO"],
           "xp": 50
         }
       ]

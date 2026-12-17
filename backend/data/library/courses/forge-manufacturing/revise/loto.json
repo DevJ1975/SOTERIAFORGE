@@ -37,12 +37,7 @@
     "c3": "Ask: who tells the operators the machine is coming back on?",
     "c4": "Transition to Lockout Breakout. Critical steps missed cap the score."
   },
-  "critical": [
-    "k2",
-    "loto-01",
-    "loto-10",
-    "loto-03"
-  ],
+  "critical": ["k2", "loto-01", "loto-10", "loto-03"],
   "fix": {
     "k2": {
       "options": {

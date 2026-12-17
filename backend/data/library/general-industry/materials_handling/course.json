@@ -7,11 +7,7 @@
   "title": "Forge Manufacturing · Lesson 10: Materials Handling",
   "description": "Lesson 10 of Forge Manufacturing: stable stacking and clean storage, sprinkler clearance, rack load ratings and reporting rack damage, conveyors, hoists and slings awareness, staying out from under suspended loads, and planning every manual lift.",
   "summary": "Stack it stable, respect the rack rating, report damage, stay out from under loads, and plan every lift.",
-  "tags": [
-    "forge-manufacturing",
-    "GI.MH",
-    "29-cfr-1910-subpart-n"
-  ],
+  "tags": ["forge-manufacturing", "GI.MH", "29-cfr-1910-subpart-n"],
   "cover": "cover",
   "voice": {
     "provider": "elevenlabs",
@@ -655,22 +651,12 @@
           {
             "id": "ok",
             "label": "OK",
-            "correctCardIds": [
-              "brick",
-              "heavy",
-              "tag",
-              "estop"
-            ]
+            "correctCardIds": ["brick", "heavy", "tag", "estop"]
           },
           {
             "id": "notok",
             "label": "Not OK",
-            "correctCardIds": [
-              "over",
-              "under",
-              "twist",
-              "sprink"
-            ]
+            "correctCardIds": ["over", "under", "twist", "sprink"]
           }
         ]
       }
@@ -1064,10 +1050,7 @@
           "title": "The bent upright: stack and store it safe",
           "deck": "a",
           "minutes": 4,
-          "tags": [
-            "GI.MH.1",
-            "29 CFR 1910.176"
-          ],
+          "tags": ["GI.MH.1", "29 CFR 1910.176"],
           "xp": 20
         },
         {
@@ -1075,10 +1058,7 @@
           "title": "Walk the storeroom",
           "game": "hunt",
           "minutes": 4,
-          "tags": [
-            "GI.MH.1",
-            "GI.MH.2"
-          ],
+          "tags": ["GI.MH.1", "GI.MH.2"],
           "xp": 25
         },
         {
@@ -1086,13 +1066,7 @@
           "title": "Racks, conveyors, hoists, slings and planning the lift",
           "deck": "b",
           "minutes": 4,
-          "tags": [
-            "GI.MH.2",
-            "GI.MH.3",
-            "GI.MH.4",
-            "29 CFR 1910.179",
-            "29 CFR 1910.184"
-          ],
+          "tags": ["GI.MH.2", "GI.MH.3", "GI.MH.4", "29 CFR 1910.179", "29 CFR 1910.184"],
           "xp": 20
         },
         {
@@ -1100,10 +1074,7 @@
           "title": "OK or not OK",
           "game": "safe",
           "minutes": 3,
-          "tags": [
-            "GI.MH.1",
-            "GI.MH.3"
-          ],
+          "tags": ["GI.MH.1", "GI.MH.3"],
           "xp": 25
         },
         {
@@ -1111,9 +1082,7 @@
           "title": "Right tool for the job",
           "game": "gear",
           "minutes": 3,
-          "tags": [
-            "GI.MH.4"
-          ],
+          "tags": ["GI.MH.4"],
           "xp": 25
         },
         {
@@ -1121,9 +1090,7 @@
           "title": "Lift it right, or don't lift it",
           "deck": "c",
           "minutes": 3,
-          "tags": [
-            "GI.MH.4"
-          ],
+          "tags": ["GI.MH.4"],
           "xp": 20
         },
         {
@@ -1131,19 +1098,14 @@
           "title": "Two calls on the floor",
           "game": "apply",
           "minutes": 4,
-          "tags": [
-            "GI.MH.2",
-            "GI.MH.4"
-          ],
+          "tags": ["GI.MH.2", "GI.MH.4"],
           "xp": 25
         },
         {
           "type": "quiz",
           "title": "Lesson 10: Materials Handling check",
           "minutes": 5,
-          "tags": [
-            "GI.MH"
-          ],
+          "tags": ["GI.MH"],
           "xp": 50
         }
       ]

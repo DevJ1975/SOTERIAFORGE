@@ -42,10 +42,7 @@
     "c1": "Your spill kit: {{site.spill_kit}}.",
     "a2": "Your written program: {{site.hazcom_program_location}}."
   },
-  "critical": [
-    "k5",
-    "hcs-05"
-  ],
+  "critical": ["k5", "hcs-05"],
   "fix": {
     "k3": {
       "options": {

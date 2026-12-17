@@ -611,8 +611,5 @@
       "critical": true
     }
   ],
-  "critical": [
-    "k4",
-    "prog-10"
-  ]
+  "critical": ["k4", "prog-10"]
 }

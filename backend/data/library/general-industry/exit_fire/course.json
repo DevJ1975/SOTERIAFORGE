@@ -7,12 +7,7 @@
   "title": "Forge Manufacturing · Lesson 3: Exit Routes, Emergency Plans and Fire",
   "description": "Lesson 3 of Forge Manufacturing: compliant exit routes and common violations, the emergency action plan, alarms, evacuation and headcount, fire classes, PASS and when not to fight a fire, extinguisher upkeep, fire prevention and hot work.",
   "summary": "Know two ways out, what the alarm means, and when to use an extinguisher or just get out.",
-  "tags": [
-    "forge-manufacturing",
-    "GI.FIRE",
-    "29-cfr-1910-subpart-e",
-    "29-cfr-1910-157"
-  ],
+  "tags": ["forge-manufacturing", "GI.FIRE", "29-cfr-1910-subpart-e", "29-cfr-1910-157"],
   "cover": "cover",
   "voice": {
     "provider": "elevenlabs",
@@ -650,21 +645,12 @@
           {
             "id": "fight",
             "label": "Fight it (trained, small, safe)",
-            "correctCardIds": [
-              "small",
-              "rag"
-            ]
+            "correctCardIds": ["small", "rag"]
           },
           {
             "id": "out",
             "label": "Get out and let the alarm work",
-            "correctCardIds": [
-              "wall",
-              "smoke",
-              "unknown",
-              "blocked",
-              "water"
-            ]
+            "correctCardIds": ["wall", "smoke", "unknown", "blocked", "water"]
           }
         ]
       }
@@ -1055,11 +1041,7 @@
           "title": "Just another drill: exit routes",
           "deck": "a",
           "minutes": 4,
-          "tags": [
-            "GI.FIRE.1",
-            "29 CFR 1910.36",
-            "29 CFR 1910.37"
-          ],
+          "tags": ["GI.FIRE.1", "29 CFR 1910.36", "29 CFR 1910.37"],
           "xp": 20
         },
         {
@@ -1067,9 +1049,7 @@
           "title": "Walk the exit route",
           "game": "hunt",
           "minutes": 4,
-          "tags": [
-            "GI.FIRE.1"
-          ],
+          "tags": ["GI.FIRE.1"],
           "xp": 25
         },
         {
@@ -1077,11 +1057,7 @@
           "title": "Plan, alarm, evacuate, fire classes and PASS",
           "deck": "b",
           "minutes": 5,
-          "tags": [
-            "GI.FIRE.2",
-            "GI.FIRE.3",
-            "29 CFR 1910.38"
-          ],
+          "tags": ["GI.FIRE.2", "GI.FIRE.3", "29 CFR 1910.38"],
           "xp": 20
         },
         {
@@ -1089,9 +1065,7 @@
           "title": "Match the fire class",
           "game": "classes",
           "minutes": 3,
-          "tags": [
-            "GI.FIRE.3"
-          ],
+          "tags": ["GI.FIRE.3"],
           "xp": 25
         },
         {
@@ -1099,9 +1073,7 @@
           "title": "Fight or get out",
           "game": "fight",
           "minutes": 3,
-          "tags": [
-            "GI.FIRE.3"
-          ],
+          "tags": ["GI.FIRE.3"],
           "xp": 25
         },
         {
@@ -1109,11 +1081,7 @@
           "title": "Extinguishers, fire prevention and hot work",
           "deck": "c",
           "minutes": 3,
-          "tags": [
-            "GI.FIRE.4",
-            "29 CFR 1910.157",
-            "29 CFR 1910.39"
-          ],
+          "tags": ["GI.FIRE.4", "29 CFR 1910.157", "29 CFR 1910.39"],
           "xp": 20
         },
         {
@@ -1121,18 +1089,14 @@
           "title": "Two calls on the floor",
           "game": "apply",
           "minutes": 4,
-          "tags": [
-            "GI.FIRE.2"
-          ],
+          "tags": ["GI.FIRE.2"],
           "xp": 25
         },
         {
           "type": "quiz",
           "title": "Lesson 3: Exit Routes, Emergency Plans and Fire check",
           "minutes": 5,
-          "tags": [
-            "GI.FIRE"
-          ],
+          "tags": ["GI.FIRE"],
           "xp": 50
         }
       ]

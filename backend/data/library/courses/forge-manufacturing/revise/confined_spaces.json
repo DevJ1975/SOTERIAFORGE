@@ -34,12 +34,7 @@
     "c3": "Each role (entrant, attendant, supervisor, rescuer) needs its own training before working in or at a permit space (1910.146(g)).",
     "c4": "Close the story: what would have saved the second man?"
   },
-  "critical": [
-    "k2",
-    "k5",
-    "prcs-09",
-    "prcs-11"
-  ],
+  "critical": ["k2", "k5", "prcs-09", "prcs-11"],
   "fix": {
     "k2": {
       "options": {
