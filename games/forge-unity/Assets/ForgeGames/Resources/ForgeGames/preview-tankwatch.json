@@ -1,0 +1,69 @@
+{
+  "id": "confined_spaces.tankwatch",
+  "format": 3,
+  "passScore": 80,
+  "parTimeMs": 240000,
+  "minDurationMs": 60000,
+  "game": {
+    "template": "shift_call",
+    "beats": [
+      {
+        "id": "t1",
+        "choices": ["climb", "tell", "lean"],
+        "correct": "tell",
+        "stopWindow": [2500, 11000],
+        "critical": true
+      },
+      {
+        "id": "t2",
+        "choices": ["rescue", "go", "rope"],
+        "correct": "rescue",
+        "stopWindow": [2500, 9000],
+        "critical": true
+      },
+      {
+        "id": "t3",
+        "choices": ["ok", "hold", "stop"],
+        "correct": "stop",
+        "stopWindow": [3000, 10000],
+        "critical": true
+      },
+      {
+        "id": "t4",
+        "choices": ["cover", "no", "both"],
+        "correct": "no",
+        "stopWindow": [2500, 11000],
+        "critical": true
+      },
+      {
+        "id": "t5",
+        "choices": ["move", "ignore", "fan"],
+        "correct": "move",
+        "stopWindow": [3000, 10000]
+      },
+      {
+        "id": "t6",
+        "choices": ["fine", "smell", "speak"],
+        "correct": "speak",
+        "stopWindow": [3000, 12000]
+      },
+      {
+        "id": "t7",
+        "choices": ["speak", "go", "rope"],
+        "correct": "speak",
+        "stopWindow": [3000, 11000]
+      },
+      {
+        "id": "t8",
+        "choices": ["skip", "barricade", "peek"],
+        "correct": "barricade",
+        "stopWindow": [1500, 9000]
+      },
+      {
+        "id": "t9",
+        "choices": ["help", "stop", "keep"],
+        "correct": "keep"
+      }
+    ]
+  }
+}

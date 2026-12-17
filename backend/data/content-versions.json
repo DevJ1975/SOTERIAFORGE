@@ -22,8 +22,8 @@
       "fingerprint": "82c85b7cdaebd48e994de036fc8366c598d632fd387b80ddf2865a2943d70963"
     },
     "backend/data/library/general-industry/confined_spaces": {
-      "version": "0.4.0",
-      "fingerprint": "7c9358d1f4842163b724e82064550d0f6a1c42fa2e349b9f17f7615e6b44fa91"
+      "version": "0.5.0",
+      "fingerprint": "3eb6e6d538c6d23b0a5449ff3730a2abdf7a2f021dfa9fc5f69b4db5f9d755a8"
     },
     "backend/data/library/general-industry/electrical": {
       "version": "0.5.0",

@@ -44,6 +44,7 @@
           'machine-line',
           'machine-line-b',
           'machine-line-c',
+          'tank-bay',
         ].find((n) => n === q.get('layout')) ?? 'storeroom';
       const layout = await (
         await fetch(`/project/Assets/ForgeGames/Hazcom3D/${layoutName}.layout.json`)
