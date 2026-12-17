@@ -58,8 +58,8 @@
       "fingerprint": "c898f7c75735dea26fa3a7190f2d77457bb3dc83bef930455431c9cabd94b911"
     },
     "backend/data/library/general-industry/machine_guarding": {
-      "version": "0.2.1",
-      "fingerprint": "378cc57c7d8088a1215bfe3d4f615bb1e44766acf7f03fb88f19b6eba4b6d0a3"
+      "version": "0.3.0",
+      "fingerprint": "9eed19a463bebc2ffdb683191181911aab629c49e410f146eb90601b30c53345"
     },
     "backend/data/library/general-industry/materials_handling": {
       "version": "0.1.1",
