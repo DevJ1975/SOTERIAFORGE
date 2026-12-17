@@ -161,6 +161,8 @@ STANDALONE_DIRS = [
     LIBRARY / "hospitality" / "housekeeping",
     LIBRARY / "hospitality" / "kitchen",
     LIBRARY / "hospitality" / "nevada",
+    # Oil and gas: the Offshore Core (paths follow in later phases).
+    LIBRARY / "oil-gas" / "offshore_core",
 ]
 
 

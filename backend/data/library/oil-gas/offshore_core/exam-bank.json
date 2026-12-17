@@ -1,0 +1,1265 @@
+{
+  "lesson": "Oil and Gas Safety: Offshore Core",
+  "status": "draft for Jay's review",
+  "items": [
+    {
+      "id": "f01",
+      "objective": "OG.1",
+      "type": "mcq",
+      "prompt": "On an oil and gas platform in federal waters, which agency enforces most of the safety rules for the oil and gas work?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "OSHA"
+        },
+        {
+          "id": "b",
+          "text": "BSEE",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "The EPA"
+        },
+        {
+          "id": "d",
+          "text": "The state"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "BSEE enforces 30 CFR 250 offshore. The Coast Guard covers the vessel side. [30 CFR 250; OSHA CPL 02-01-066]",
+        "incorrect": "OSHA is the answer on land. In federal waters BSEE covers the oil and gas work, and OSHA only fills gaps. [30 CFR 250; OSHA CPL 02-01-066]"
+      }
+    },
+    {
+      "id": "f02",
+      "objective": "OG.1",
+      "type": "mcq",
+      "prompt": "A contractor on his first day sees a sling with a cut in it about to be used. What can he do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Stop the lift. Anyone can stop work.",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Nothing until he has been on board longer"
+        },
+        {
+          "id": "c",
+          "text": "Mention it at tomorrow's meeting"
+        },
+        {
+          "id": "d",
+          "text": "Ask his own company's office"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Every person on board has Stop Work Authority, from day one. [30 CFR 250.1930]",
+        "incorrect": "Waiting feels respectful, but the sling is about to be used now. Anyone can stop work. [30 CFR 250.1930]"
+      },
+      "critical": true
+    },
+    {
+      "id": "f03",
+      "objective": "OG.1",
+      "type": "mcq",
+      "prompt": "During an emergency on board, who has the final say?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "The OIM, the person in charge",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "The most senior driller"
+        },
+        {
+          "id": "c",
+          "text": "Whoever got to muster first"
+        },
+        {
+          "id": "d",
+          "text": "The company's operations office onshore"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "The OIM, or person in charge, has ultimate work authority in an emergency. [30 CFR 250.1931]",
+        "incorrect": "Experienced crew advise, but one person has the final say on board: the OIM. [30 CFR 250.1931]"
+      }
+    },
+    {
+      "id": "f04",
+      "objective": "OG.1",
+      "type": "mcq",
+      "prompt": "You catch your hand on a hatch. It hurts but you can keep working. When do you report it?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Before your shift ends",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Only if it's still sore tomorrow"
+        },
+        {
+          "id": "c",
+          "text": "At the end of the hitch"
+        },
+        {
+          "id": "d",
+          "text": "Only if it needs stitches"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Report injuries, even small ones, before your shift ends.",
+        "incorrect": "It might feel better tomorrow, but report it this shift so it's on record and checked."
+      }
+    },
+    {
+      "id": "f05",
+      "objective": "OG.1",
+      "type": "mcq",
+      "prompt": "Something is about to go wrong right in front of you. What do you say?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "\"Stop. Hold the job.\"",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "\"Sorry, would you mind checking something?\""
+        },
+        {
+          "id": "c",
+          "text": "Nothing, and find the supervisor"
+        },
+        {
+          "id": "d",
+          "text": "\"Be careful.\""
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "When it's about to happen, plain words first: stop.",
+        "incorrect": "Polite wording costs seconds you may not have. Say stop, then explain."
+      },
+      "critical": true
+    },
+    {
+      "id": "f06",
+      "objective": "OG.2",
+      "type": "mcq",
+      "prompt": "On the helideck, when do you walk to the helicopter?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "As soon as the doors open"
+        },
+        {
+          "id": "b",
+          "text": "When the rotors stop completely, whatever the crew says"
+        },
+        {
+          "id": "c",
+          "text": "When the helideck crew signals you forward",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "When the person in front of you goes"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Only on the helideck crew's signal.",
+        "incorrect": "Following the person in front feels natural, but only the helideck crew's signal means go."
+      },
+      "critical": true
+    },
+    {
+      "id": "f07",
+      "objective": "OG.2",
+      "type": "mcq",
+      "prompt": "Which way should you never walk on the helideck?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Toward the tail rotor",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Where the pilot can see you"
+        },
+        {
+          "id": "c",
+          "text": "Along the marked walkway"
+        },
+        {
+          "id": "d",
+          "text": "Behind the helideck crew member"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Never go near the tail rotor.",
+        "incorrect": "The other options keep you in view and on the marked route. The tail rotor is the deadly one."
+      },
+      "critical": true
+    },
+    {
+      "id": "f08",
+      "objective": "OG.2",
+      "type": "mcq",
+      "prompt": "From the deck you see a personnel basket with two people drop about a foot. The crane keeps lowering. What do you do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing: the operator has it under control"
+        },
+        {
+          "id": "b",
+          "text": "Wait and report it after they land"
+        },
+        {
+          "id": "c",
+          "text": "Call stop on the radio right away",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Run to the boat to help them climb out"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Any drop is the stop signal, and anyone who sees it can call it. [BSEE Safety Alert 517; 30 CFR 250.1930]",
+        "incorrect": "The operator may not have felt it. Waiting is how the second, bigger drop happens: call stop now. [BSEE Safety Alert 517; 30 CFR 250.1930]"
+      },
+      "critical": true
+    },
+    {
+      "id": "f09",
+      "objective": "OG.2",
+      "type": "mcq",
+      "prompt": "The sea is rough and the swing rope transfer looks risky to you. What are your options?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "You have to go when the boat is there"
+        },
+        {
+          "id": "b",
+          "text": "Only the boat captain can decide that for you"
+        },
+        {
+          "id": "c",
+          "text": "Wait for better conditions, or refuse",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Go, but hold on tighter"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "You can wait or refuse a transfer. Use Stop Work. [BSEE Safety Alert 331]",
+        "incorrect": "Holding tighter doesn't fix the timing problem in a swell. You can wait or refuse. [BSEE Safety Alert 331]"
+      }
+    },
+    {
+      "id": "f10",
+      "objective": "OG.2",
+      "type": "mcq",
+      "prompt": "What does online training like this course replace?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "None of the hands-on courses",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "HUET and sea survival, if you pass the final check"
+        },
+        {
+          "id": "c",
+          "text": "The helicopter safety briefing"
+        },
+        {
+          "id": "d",
+          "text": "The transfer brief"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Escape and survival skills are hands-on training. This course prepares you for them.",
+        "incorrect": "This course prepares you, but escaping a helicopter underwater is learned in a pool, not on a screen."
+      }
+    },
+    {
+      "id": "f11",
+      "objective": "OG.3",
+      "type": "mcq",
+      "prompt": "The general alarm sounds while you're in the shower. What do you do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Finish quickly, dress and go to your muster station"
+        },
+        {
+          "id": "b",
+          "text": "Wait to hear on the PA whether it's real"
+        },
+        {
+          "id": "c",
+          "text": "Call the control room to ask"
+        },
+        {
+          "id": "d",
+          "text": "Dress fast and go straight to muster",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Dress fast, take nothing, go. Every alarm is real.",
+        "incorrect": "Finishing feels harmless, but every minute you're missing, someone may be sent to look for you."
+      },
+      "critical": true
+    },
+    {
+      "id": "f12",
+      "objective": "OG.3",
+      "type": "mcq",
+      "prompt": "On the way to muster you pass your cabin, where your phone is charging. What do you do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Grab it: you'll need it to contact family"
+        },
+        {
+          "id": "b",
+          "text": "Grab it only if the door is open"
+        },
+        {
+          "id": "c",
+          "text": "Ask someone else to get it"
+        },
+        {
+          "id": "d",
+          "text": "Leave it and keep going",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Take nothing. Go to muster.",
+        "incorrect": "Phones feel essential, but seconds count and the route behind you can close."
+      }
+    },
+    {
+      "id": "f13",
+      "objective": "OG.3",
+      "type": "mcq",
+      "prompt": "The general alarm sounds while you're halfway through bolting a flange. What first?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Finish the bolts so the job is done"
+        },
+        {
+          "id": "b",
+          "text": "Make it safe in seconds, then go to muster",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Wait to see if others leave"
+        },
+        {
+          "id": "d",
+          "text": "Drop the tools where they are and run for the stairs"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Make it safe in seconds, then go. Seconds, not minutes.",
+        "incorrect": "Finishing feels responsible, but muster can't count you while you're bolting. Make it safe and go."
+      },
+      "critical": true
+    },
+    {
+      "id": "f14",
+      "objective": "OG.3",
+      "type": "mcq",
+      "prompt": "At the lifeboat station, when do you board?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "On the coxswain's order",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "As soon as you get there"
+        },
+        {
+          "id": "c",
+          "text": "When you see fire"
+        },
+        {
+          "id": "d",
+          "text": "Once most of the others have boarded"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Board on the coxswain's order. The OIM decides to abandon.",
+        "incorrect": "Getting in early feels safe, but boarding is ordered so everyone is counted and strapped in."
+      }
+    },
+    {
+      "id": "f15",
+      "objective": "OG.3",
+      "type": "mcq",
+      "prompt": "On the way to muster, the PA says your muster station is unsafe and to use the alternate. What do you do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Go to your usual station anyway: that's where you'll be counted"
+        },
+        {
+          "id": "b",
+          "text": "Wait in the corridor for more news"
+        },
+        {
+          "id": "c",
+          "text": "Go to the alternate station and check in there",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Go back to your cabin until it's clear"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Follow the PA to the alternate station and check in there.",
+        "incorrect": "Your usual station is where you're expected, but the PA just told you it's unsafe. Go to the alternate."
+      },
+      "critical": true
+    },
+    {
+      "id": "f16",
+      "objective": "OG.4",
+      "type": "mcq",
+      "prompt": "At night a coworker falls from the lower deck. You can still see him in the floodlights. What's your first move?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Run inside to find a radio"
+        },
+        {
+          "id": "b",
+          "text": "Jump in to keep him afloat"
+        },
+        {
+          "id": "c",
+          "text": "Go below and find the rescue boat crew to launch"
+        },
+        {
+          "id": "d",
+          "text": "Shout 'Man overboard!' and throw a ring",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Shout, throw, point. Never jump in.",
+        "incorrect": "Help is needed, but leaving the rail means nobody is watching him. Shout and throw, and keep him in sight."
+      },
+      "critical": true
+    },
+    {
+      "id": "f17",
+      "objective": "OG.4",
+      "type": "mcq",
+      "prompt": "Why do you keep pointing at a person in the water?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "So rescuers can find them",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "So the cameras can record it"
+        },
+        {
+          "id": "c",
+          "text": "To show them which way to swim to the platform leg"
+        },
+        {
+          "id": "d",
+          "text": "It's a hand signal for the crane"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "In a swell a head vanishes in seconds. Your pointing arm guides the rescue.",
+        "incorrect": "They may not see you at all. The point is for the rescuers."
+      }
+    },
+    {
+      "id": "f18",
+      "objective": "OG.4",
+      "type": "mcq",
+      "prompt": "You lift a deck grating to reach a valve, then you're called away for a minute. What first?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Close or barricade the hole",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Leave it. You'll only be a minute."
+        },
+        {
+          "id": "c",
+          "text": "Ask a coworker nearby to keep an eye on it for you"
+        },
+        {
+          "id": "d",
+          "text": "Put a cone in the middle of the hole"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Barricade it or close it, even for a minute.",
+        "incorrect": "A cone in a hole isn't a barrier and a watcher can get called away too."
+      },
+      "critical": true
+    },
+    {
+      "id": "f19",
+      "objective": "OG.4",
+      "type": "mcq",
+      "prompt": "You're sent to work on the boat landing, right by the water. What do you wear?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Your usual coveralls are enough"
+        },
+        {
+          "id": "b",
+          "text": "A harness clipped to the boat's mooring line"
+        },
+        {
+          "id": "c",
+          "text": "The required work vest",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Only a hard hat"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Where you could fall in, wear the flotation your installation requires. [33 CFR 142]",
+        "incorrect": "Coveralls get heavy in water. Wear the work vest. [33 CFR 142]"
+      }
+    },
+    {
+      "id": "f20",
+      "objective": "OG.5",
+      "type": "mcq",
+      "prompt": "The permit at the job names Compressor 2. You've been sent to Compressor 1. What do you do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Start, since it's the same job"
+        },
+        {
+          "id": "b",
+          "text": "Change the number on the permit yourself"
+        },
+        {
+          "id": "c",
+          "text": "Stop and get the permit sorted out",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Work on both compressors"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "The permit must match the job in front of you.",
+        "incorrect": "It may be the same job, but the isolations on the permit are for the other machine."
+      },
+      "critical": true
+    },
+    {
+      "id": "f21",
+      "objective": "OG.5",
+      "type": "mcq",
+      "prompt": "What proves a line is isolated before you open it?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A tag on the valve"
+        },
+        {
+          "id": "b",
+          "text": "The valve handle is turned to the closed position"
+        },
+        {
+          "id": "c",
+          "text": "A bleed, then zero on the gauge",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Someone tells you it's done"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Proved, not just tagged: bleed it and see zero. [30 CFR 250.1914]",
+        "incorrect": "A tag or a closed handle tells you someone meant to isolate it. Only a bleed and a zero gauge prove it. [30 CFR 250.1914]"
+      },
+      "critical": true
+    },
+    {
+      "id": "f22",
+      "objective": "OG.5",
+      "type": "mcq",
+      "prompt": "Halfway through a job, the seized bolt needs grinding. Your permit is a cold work permit. What now?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Grind it quickly while the area is quiet and nobody is near"
+        },
+        {
+          "id": "b",
+          "text": "Stop and get a hot work permit",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Use a smaller grinder"
+        },
+        {
+          "id": "d",
+          "text": "Ask a coworker to grind it"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "A new hazard means a new or changed permit.",
+        "incorrect": "A small grinder still makes sparks. Grinding is hot work, and hot work needs its own permit and gas test."
+      }
+    },
+    {
+      "id": "f23",
+      "objective": "OG.5",
+      "type": "mcq",
+      "prompt": "It's shift change and your job isn't finished. How do you hand over?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Leave a clear written note clipped to the permit"
+        },
+        {
+          "id": "b",
+          "text": "Tell the cook to pass it on"
+        },
+        {
+          "id": "c",
+          "text": "Face to face, at the job",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Text the next shift"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Face to face at the job. That's the Piper Alpha lesson.",
+        "incorrect": "Notes get missed. Piper Alpha's night shift never learned a valve was off."
+      }
+    },
+    {
+      "id": "f24",
+      "objective": "OG.6",
+      "type": "mcq",
+      "prompt": "A cargo basket is being landed on deck. When can you put your hands on it?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Once it's landed and slack is called",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "As it comes within reach"
+        },
+        {
+          "id": "c",
+          "text": "When it stops swinging in the air"
+        },
+        {
+          "id": "d",
+          "text": "Whenever the crane operator looks at you"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Hands on only once it's landed and the crane has slacked off.",
+        "incorrect": "A load that looks still in the air can still swing or drop. Wait until it's landed and slack is called."
+      },
+      "critical": true
+    },
+    {
+      "id": "f25",
+      "objective": "OG.6",
+      "type": "mcq",
+      "prompt": "How should you think about where a snapping line or sling will go?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Work out where it will go and stand just outside that"
+        },
+        {
+          "id": "b",
+          "text": "Lines only snap toward the load"
+        },
+        {
+          "id": "c",
+          "text": "Stand behind the crane operator"
+        },
+        {
+          "id": "d",
+          "text": "Out of its reach, whichever way",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Don't predict. Stand out of reach.",
+        "incorrect": "Guessing the path is the trap: a parted line doesn't go where anyone predicted."
+      },
+      "critical": true
+    },
+    {
+      "id": "f26",
+      "objective": "OG.6",
+      "type": "mcq",
+      "prompt": "You're working on a scaffold three levels up. What about your tools?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep them in your pockets"
+        },
+        {
+          "id": "b",
+          "text": "Lay them on the plank by your feet"
+        },
+        {
+          "id": "c",
+          "text": "Use only small tools"
+        },
+        {
+          "id": "d",
+          "text": "Tie them off",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Tools at height get tethered.",
+        "incorrect": "Small tools still kill from height, and planks and pockets spill. Tie them off."
+      }
+    },
+    {
+      "id": "f27",
+      "objective": "OG.6",
+      "type": "mcq",
+      "prompt": "There's a barricaded drop zone between you and the tool room. What do you do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Duck under the tape quickly"
+        },
+        {
+          "id": "b",
+          "text": "Go round, or wait",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Walk through with your hard hat on"
+        },
+        {
+          "id": "d",
+          "text": "Shout up before walking through"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Barricade means stay out.",
+        "incorrect": "A hard hat doesn't stop a falling wrench from height. Go round."
+      }
+    },
+    {
+      "id": "f28",
+      "objective": "OG.7",
+      "type": "mcq",
+      "prompt": "A heavy hatch cover is being lowered shut. Where do your hands go?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Under the edge to guide it down"
+        },
+        {
+          "id": "b",
+          "text": "Flat on top, pushing it down"
+        },
+        {
+          "id": "c",
+          "text": "On the rim, to feel when it seats"
+        },
+        {
+          "id": "d",
+          "text": "On the handles, clear of the rim",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Handles only, fingers clear of the rim.",
+        "incorrect": "Feeling for the seat or guiding the edge puts fingers where the cover lands."
+      }
+    },
+    {
+      "id": "f29",
+      "objective": "OG.7",
+      "type": "mcq",
+      "prompt": "A pipe joint starts rolling on the rack. What do you do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Stop it with your hand"
+        },
+        {
+          "id": "b",
+          "text": "Stop it with your boot"
+        },
+        {
+          "id": "c",
+          "text": "Step clear and let it stop",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Catch it with your gloves on"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Step clear. Gloves and boots don't stop a pipe.",
+        "incorrect": "Gloves don't fix a pinch point and a boot can be crushed. Step clear."
+      },
+      "critical": true
+    },
+    {
+      "id": "f30",
+      "objective": "OG.7",
+      "type": "mcq",
+      "prompt": "Which tool keeps your hands out when steering a load into place?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Thicker gloves"
+        },
+        {
+          "id": "b",
+          "text": "A hammer to tap it across"
+        },
+        {
+          "id": "c",
+          "text": "Your knee"
+        },
+        {
+          "id": "d",
+          "text": "A push-pull stick",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Push-pull sticks and tag lines keep hands out.",
+        "incorrect": "Thicker gloves still put your hand in the pinch point."
+      }
+    },
+    {
+      "id": "f31",
+      "objective": "OG.8",
+      "type": "mcq",
+      "prompt": "Why can't you rely on your nose to warn you about H2S?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "H2S has no smell at all"
+        },
+        {
+          "id": "b",
+          "text": "It only smells when it is mixed in with crude oil or mud"
+        },
+        {
+          "id": "c",
+          "text": "Ear protection blocks the smell"
+        },
+        {
+          "id": "d",
+          "text": "Stronger gas knocks out your sense of smell",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "It smells at low levels, then knocks out your sense of smell as it gets stronger. Trust the detector. [30 CFR 250.490]",
+        "incorrect": "It does smell at low levels, which is the trap: as it gets stronger, the smell goes. [30 CFR 250.490]"
+      },
+      "critical": true
+    },
+    {
+      "id": "f32",
+      "objective": "OG.8",
+      "type": "mcq",
+      "prompt": "The H2S alarm sounds. Which way do you go?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Down to the lowest deck"
+        },
+        {
+          "id": "b",
+          "text": "Upwind or crosswind",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Downwind, away from the source"
+        },
+        {
+          "id": "d",
+          "text": "Into your cabin and shut the door"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Check the wind sock. Upwind or crosswind to the briefing area.",
+        "incorrect": "Downwind carries the gas with you, and H2S sinks into low decks."
+      },
+      "critical": true
+    },
+    {
+      "id": "f33",
+      "objective": "OG.8",
+      "type": "mcq",
+      "prompt": "Your personal H2S monitor goes into alarm in a pump room. The fixed alarm hasn't sounded. What do you do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Wait for the fixed alarm before leaving"
+        },
+        {
+          "id": "b",
+          "text": "Leave upwind or crosswind and report it",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Tap the monitor to see if it's faulty"
+        },
+        {
+          "id": "d",
+          "text": "Finish the step you are on, then walk out and report"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Your own monitor is a warning in its own right. Get out, then report.",
+        "incorrect": "The fixed alarm may not have reached that level yet where its sensor is. Your monitor says leave."
+      },
+      "critical": true
+    },
+    {
+      "id": "f34",
+      "objective": "OG.8",
+      "type": "mcq",
+      "prompt": "Where does H2S tend to collect?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "High up in the derrick"
+        },
+        {
+          "id": "b",
+          "text": "Only near the flare"
+        },
+        {
+          "id": "c",
+          "text": "In low spots",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "It spreads evenly everywhere"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "It's heavier than air, so it collects low.",
+        "incorrect": "It can be anywhere there's a release, but it settles into low spots."
+      }
+    },
+    {
+      "id": "f35",
+      "objective": "OG.9",
+      "type": "mcq",
+      "prompt": "You hear a hiss and smell gas near a flange. First move?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Back away and report it straight away",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Feel around the flange to find the leak"
+        },
+        {
+          "id": "c",
+          "text": "Tighten the bolts"
+        },
+        {
+          "id": "d",
+          "text": "Finish your task, then report it"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Back away and report it. No hands, no sparks.",
+        "incorrect": "Finding the leak feels helpful, but high-pressure gas can cut skin and ignite. Report it."
+      },
+      "critical": true
+    },
+    {
+      "id": "f36",
+      "objective": "OG.9",
+      "type": "mcq",
+      "prompt": "Fire breaks out at a pump skid. You're not on the fire team. What do you do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Grab the nearest hose and fight it"
+        },
+        {
+          "id": "b",
+          "text": "Take photos for the report"
+        },
+        {
+          "id": "c",
+          "text": "Alarm, then muster",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Go back to your cabin"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Alarm first, then muster. The trained fire team fights it.",
+        "incorrect": "Grabbing a hose feels brave, but offshore fires are fought by the trained, equipped team."
+      }
+    },
+    {
+      "id": "f37",
+      "objective": "OG.9",
+      "type": "mcq",
+      "prompt": "Why isn't a gas fire put out before the gas is shut off?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "It's far too hot for anyone to get close enough"
+        },
+        {
+          "id": "b",
+          "text": "It wastes extinguisher"
+        },
+        {
+          "id": "c",
+          "text": "Unburnt gas can explode",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "The fire team needs permission"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Put it out with the gas still flowing and you build an explosive cloud.",
+        "incorrect": "Heat matters, but the real danger is gas building up once the flame is out."
+      }
+    },
+    {
+      "id": "f38",
+      "objective": "OG.10",
+      "type": "mcq",
+      "prompt": "Noise near your cabin means you've slept four hours in two days. What do you do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Tell your supervisor and ask for a quieter cabin",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Push through and say nothing: the hitch is nearly over"
+        },
+        {
+          "id": "c",
+          "text": "Drink extra coffee on shift"
+        },
+        {
+          "id": "d",
+          "text": "Nap in the crane cab on a break"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Fatigue is a safety issue. Tell your supervisor so it can be fixed.",
+        "incorrect": "Coffee and pushing through hide fatigue for a while, they don't fix it. Tell your supervisor."
+      }
+    },
+    {
+      "id": "f39",
+      "objective": "OG.10",
+      "type": "mcq",
+      "prompt": "It's August on an open deck. When do you drink water?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Only when you start to feel thirsty"
+        },
+        {
+          "id": "b",
+          "text": "Often, before thirst",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Only at meal breaks"
+        },
+        {
+          "id": "d",
+          "text": "After the shift"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Drink often, before thirst.",
+        "incorrect": "Thirst shows up late in the heat. Drink before it."
+      }
+    },
+    {
+      "id": "f40",
+      "objective": "OG.10",
+      "type": "mcq",
+      "prompt": "A squall line is coming in fast while a crane lift is under way. What should happen?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Speed up and finish before it hits"
+        },
+        {
+          "id": "b",
+          "text": "Keep going, but add a second tag line to the load"
+        },
+        {
+          "id": "c",
+          "text": "Stop, land the load and wait it out",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Only stop if it starts raining"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Weather stops lifts. Land the load and wait. [BSEE Safety Alert 497]",
+        "incorrect": "Rushing to beat the wind is how loads swing out of control. Stop and wait it out. [BSEE Safety Alert 497]"
+      }
+    }
+  ]
+}
