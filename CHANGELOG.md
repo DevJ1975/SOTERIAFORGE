@@ -29,6 +29,8 @@ written after the fact from the git history.
 
 ### Added
 
+- Unity sims get their own fast host, `games.<root>`: Brotli files sent with the right headers so the browser unpacks them itself (engine starts about 3x sooner on the forklift sim), year-long caching per version, `deploy/vps/publish-game.sh` to put a build live, how-to in `docs/unity-web-delivery.md` (#170)
+- 3D lessons check the browser can draw WebGPU or WebGL 2 first and explain what to do if it can't, with a "Try anyway" button (#170)
 - Live classroom Phase 1, room control: trainer **Room control** panel with class rules for mics (open / hands only / off), cameras and screen sharing that the media server enforces, "Mute everyone" that sticks, per-person mic/camera/share exceptions, lobby (let in / turn away) and lock, co-host and observer roles (role badges from token metadata), call on from the hand queue, spotlight, class timer and eyes up; `POST /api/engage/sessions/<id>/room`, new moderate actions, migration `engage/0011`; Django rules mirror `forge-live` through a shared case table (#164)
 - Live classroom Phase 0: "Check this device" page (`/engage/check`) that tests the class server, live video, the port-443 backup relay, microphone and camera and gives a green/yellow/red answer with a copy-for-IT report; `POST /api/engage/connection-check`; `media.set_publish_rights` for mute-all that sticks; new `rust/forge-live` crate (mic/camera/share policy, breakout room planning, sign-off suggestion); media server on the current VPS for the beta (`deploy/livekit/setup-same-host.sh`, Coolify proxy routes for video./turn., `video` and `turn` reserved as tenant addresses), own-server layout kept for later, how-to in `docs/forge-live-classroom.md` (#164)
 - Lockout Breakout 3D (LOTO lesson 7): a Unity case-packer bay where the learner walks to the real
@@ -243,6 +245,7 @@ written after the fact from the git history.
 
 ### Security
 
+- `games` and `firetrainer` are reserved tenant ids and get no credentialed CORS access to the API, since they serve Unity builds; the lesson frame now also allows pointer lock for 3D mouse look (#170)
 - The superadmin password no longer works on a company's own sign-in page; use
   the console or `/door`. The assistant (MCP) sign-in keeps its organization box.
   (#127)

@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
+  computed,
   effect,
   inject,
   input,
@@ -16,6 +17,7 @@ import {
   type AuSession,
   type StandardsCompletion,
 } from './standards-api';
+import { detectWebGraphics, type WebGraphics } from './web-graphics';
 
 /** How often the host asks the API what the content has reported. */
 export const AU_POLL_MS = 3000;
@@ -37,6 +39,18 @@ export const AU_POLL_MS = 3000;
       .au-retry {
         margin-top: var(--sf-space-3);
       }
+      .au-no3d {
+        padding: var(--sf-space-4);
+        border: 1px solid var(--sf-line);
+        border-radius: var(--sf-radius-xl);
+      }
+      .au-no3d h3 {
+        margin: 0 0 var(--sf-space-2);
+      }
+      .au-no3d ul {
+        margin: var(--sf-space-2) 0 var(--sf-space-3);
+        padding-left: 1.25rem;
+      }
     `,
   ],
   template: `
@@ -47,7 +61,26 @@ export const AU_POLL_MS = 3000;
       <p role="status">Opening lesson...</p>
     }
     @if (!launch() && !launching()) {
-      <button type="button" class="sf-btn sf-btn--secondary" (click)="start()">Open lesson</button>
+      @if (cannotDraw3d()) {
+        <!-- Neither WebGPU nor WebGL 2 works here, so the sim would download and then
+             show a black box. Say so in plain words; "Try anyway" covers a wrong guess. -->
+        <div class="au-no3d" role="status">
+          <h3>This 3D lesson can't run in this browser</h3>
+          <p>Your browser has 3D graphics turned off, or it is too old.</p>
+          <ul>
+            <li>Update your browser (Chrome, Edge, Firefox or Safari).</li>
+            <li>Turn on "hardware acceleration" (or "graphics acceleration") in its settings.</li>
+            <li>Or open this lesson on another phone, tablet or computer.</li>
+          </ul>
+          <button type="button" class="sf-btn sf-btn--secondary" (click)="tryAnyway()">
+            Try anyway
+          </button>
+        </div>
+      } @else {
+        <button type="button" class="sf-btn sf-btn--secondary" (click)="start()">
+          Open lesson
+        </button>
+      }
     }
     @if (launch(); as l) {
       <assurance-cmi5-launcher
@@ -77,6 +110,11 @@ export class ManagedCmi5PlayerComponent {
   readonly lessonId = input.required<string>();
   /** Set from the arcade: launch today's daily challenge (same run for everyone). */
   readonly challenge = input<'daily' | undefined>(undefined);
+  /**
+   * The content is a Unity 3D build (a `unity` lesson). Before offering it, the player
+   * checks that the browser can draw 3D at all (WebGPU or WebGL 2).
+   */
+  readonly needs3d = input(false);
   readonly completed = output<StandardsCompletion>();
   protected readonly launch = signal<AuLaunch | null>(null);
   protected readonly launching = signal(false);
@@ -84,6 +122,13 @@ export class ManagedCmi5PlayerComponent {
   protected readonly status = signal('');
   /** The run's result, once it is judged or the run is over. */
   protected readonly debrief = signal<AuSession | null>(null);
+  /** What the browser can draw with, once checked (only for 3D content). */
+  protected readonly graphics = signal<WebGraphics | null>(null);
+  /** The learner chose to open the 3D lesson even though the check said no. */
+  private readonly overridden = signal(false);
+  protected readonly cannotDraw3d = computed(
+    () => this.needs3d() && this.graphics() === 'none' && !this.overridden(),
+  );
   private readonly api = inject(StandardsApi);
   private generation = 0;
   private timer: ReturnType<typeof setTimeout> | null = null;
@@ -95,6 +140,15 @@ export class ManagedCmi5PlayerComponent {
       this.lessonId();
       this.reset();
     });
+    effect(() => {
+      if (!this.needs3d() || this.graphics() !== null) return;
+      void detectWebGraphics().then((found) => this.graphics.set(found));
+    });
+  }
+
+  protected tryAnyway(): void {
+    this.overridden.set(true);
+    void this.start();
   }
 
   private reset(): void {

@@ -1,6 +1,7 @@
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import { AU_POLL_MS, ManagedCmi5PlayerComponent } from './managed-cmi5-player.component';
 import { StandardsApi, type AuSession } from './standards-api';
+import { resetWebGraphicsCheck } from './web-graphics';
 
 describe('ManagedCmi5PlayerComponent', () => {
   let fixture: ComponentFixture<ManagedCmi5PlayerComponent>;
@@ -170,5 +171,40 @@ describe('ManagedCmi5PlayerComponent', () => {
     fixture.destroy();
     await jest.advanceTimersByTimeAsync(AU_POLL_MS * 3);
     expect(api.cmi5Session).toHaveBeenCalledTimes(2);
+  });
+
+  describe('3D lessons', () => {
+    let getContext: jest.SpyInstance;
+
+    afterEach(() => getContext.mockRestore());
+
+    /** Pretend the browser has WebGL 2 (or nothing at all) and mark the lesson as 3D. */
+    async function as3d(hasWebGl2: boolean): Promise<void> {
+      resetWebGraphicsCheck();
+      getContext = jest
+        .spyOn(HTMLCanvasElement.prototype, 'getContext')
+        .mockReturnValue(hasWebGl2 ? ({ getExtension: () => null } as never) : null);
+      fixture.componentRef.setInput('needs3d', true);
+      fixture.detectChanges();
+      await jest.advanceTimersByTimeAsync(0);
+      fixture.detectChanges();
+    }
+
+    it('offers the lesson as usual when the browser can draw 3D', async () => {
+      await as3d(true);
+      expect(el().textContent).not.toContain("can't run in this browser");
+      expect(el().querySelector('button')!.textContent).toContain('Open lesson');
+    });
+
+    it('explains, instead of loading a sim that cannot draw, and still lets the learner try', async () => {
+      await as3d(false);
+      expect(el().textContent).toContain("This 3D lesson can't run in this browser");
+      expect(api.cmi5Launch).not.toHaveBeenCalled();
+      el().querySelector('button')!.click();
+      await jest.advanceTimersByTimeAsync(0);
+      fixture.detectChanges();
+      expect(api.cmi5Launch).toHaveBeenCalled();
+      expect(el().querySelector('iframe')).not.toBeNull();
+    });
   });
 });
