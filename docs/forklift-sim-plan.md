@@ -3,7 +3,7 @@
 - **Status:** Draft v0.1 · 2026-11-27 · Jamil Jones, drafted with Claude (Opus and Fable)
 - **Builds on:** [unity-games-plan.md](./unity-games-plan.md),
   [unity-cmi5-contract.md](./unity-cmi5-contract.md), [rust/README.md](../rust/README.md)
-- **Source game:** `~/dev/ForkliftSim` (Trainovations Forklift Academy, Unity 6000.6.10f1,
+- **Source game:** `~/dev/ForkliftSim` (Trainovations Forklift Academy, Unity 6000.7.1f1,
   URP, v1.5.5). Public demo: `~/dev/ForkliftSim-web`.
 - **Does not change:** the cmi5 launch and xAPI contract, the Django API as the only
   backend, the public web demo.

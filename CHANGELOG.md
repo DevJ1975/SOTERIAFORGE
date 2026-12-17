@@ -200,6 +200,17 @@ written after the fact from the git history.
 
 ### Changed
 
+- The Unity project `games/forge-unity` (all the Forge 3D sims) now opens and
+  builds with Unity 6.7 (6000.7.1f1): URP 17.7, Cinemachine and Input System
+  6.7.0, glTFast 6.21. Ambient occlusion moved from the PC renderer into the
+  default volume profile with the same settings. Open branches pick it up when
+  they merge `main`. (#169)
+- Forge web builds ask for WebGPU first and fall back to WebGL 2, with code
+  built for the smallest download (`Assets/Editor/WebGraphics.cs`). They also
+  switch Unity to the WebGL target before building: built from a Mac-target
+  editor, URP stripped the lit shaders and the 3D rooms drew as an empty sky.
+  Tank Watch looked the same on WebGPU as on WebGL 2; its wasm went from
+  9.3 MB to 8.4 MB, while the data file (103 MB) is nearly all textures. (#169)
 - Public website: the languages card and FAQ now say "Spanish" instead of "Mexican
   Spanish", and list Portuguese and Arabic as coming soon.
 - HazCom (Your Right to Know + California): safety reviewer fixes. Nitrogen lesson now says the

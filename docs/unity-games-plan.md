@@ -81,7 +81,7 @@ with tests covering cross-tenant rejection and token replay.
 ### Phase 2 — Unity core package and WebGL vertical slice (about 2–3 weeks)
 
 > **Core slice built 2026-11-20.** The Unity project `games/forge-unity` (Unity
-> 6000.6.10f1, URP), the package `Packages/com.soteriaforge.core` (launch parsing,
+> 6000.6.10f1, URP; upgraded to 6000.7.1f1 on 2026-12-17), the package `Packages/com.soteriaforge.core` (launch parsing,
 > fetch exchange, ordered statement delivery with retry) with 18 EditMode tests, and
 > the lockout drill test scenario. The drill was built for WebGL (13 MB) and run in
 > Chrome against a local API: it fetched its token, sent 11 statements and completed
