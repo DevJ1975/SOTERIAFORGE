@@ -9,10 +9,20 @@ import {
   untracked,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { ForgeSession } from '@assurance/auth';
 import { type ApiCohort, GamificationAdminApi } from '@assurance/lms-core';
 import { ClassroomTrackComponent } from './classroom-track.component';
-import { crewFirst, debriefStage, huddleStage, pageCount, pageOf } from './engage-session.model';
+import {
+  clock,
+  crewFirst,
+  debriefStage,
+  huddleStage,
+  pageCount,
+  pageOf,
+  spotlightFirst,
+  timerRemainingMs,
+} from './engage-session.model';
 import { EngageSessionStore } from './engage-session.store';
 import { EngageService } from './engage.service';
 import { SessionActivityComponent } from './session-activity.component';
@@ -21,6 +31,7 @@ import { SessionCrewComponent } from './session-crew.component';
 import { SessionHeatmapComponent } from './session-heatmap.component';
 import { SessionHostComponent } from './session-host.component';
 import { SessionHuddleComponent } from './session-huddle.component';
+import { SessionRoomComponent } from './session-room.component';
 import { SessionZoomComponent } from './session-zoom.component';
 
 @Component({
@@ -28,6 +39,7 @@ import { SessionZoomComponent } from './session-zoom.component';
   standalone: true,
   imports: [
     FormsModule,
+    RouterLink,
     ClassroomTrackComponent,
     SessionActivityComponent,
     SessionBlockBarComponent,
@@ -35,6 +47,7 @@ import { SessionZoomComponent } from './session-zoom.component';
     SessionHeatmapComponent,
     SessionHostComponent,
     SessionHuddleComponent,
+    SessionRoomComponent,
     SessionZoomComponent,
   ],
   providers: [EngageService, EngageSessionStore],
@@ -44,6 +57,8 @@ import { SessionZoomComponent } from './session-zoom.component';
       <header>
         <h1 id="engage-heading">Forge Engage</h1>
         <p>Live video classrooms for your organization.</p>
+        <!-- Before class day: will video work on this device and this Wi-Fi? -->
+        <a routerLink="/engage/check" class="check-link">Check this device</a>
       </header>
       @if (classroom.error()) {
         <p role="alert" class="error">{{ classroom.error() }}</p>
@@ -63,28 +78,59 @@ import { SessionZoomComponent } from './session-zoom.component';
             <span class="count">{{ people() }} in room</span>
           }
           <p role="status" class="status">Connection: {{ classroom.state() }}</p>
+          @if (timerLeft() !== null) {
+            <span class="timer" role="timer" aria-label="Class timer">
+              {{ live.state()?.room?.timer?.label || 'Timer' }} {{ timerText() }}
+            </span>
+          }
         </div>
+        @if (live.state()?.me?.calledOn) {
+          <!-- Hands only: the trainer gave this learner the floor. -->
+          <p class="floor" role="status">
+            You have the floor. You can turn on your microphone now.
+          </p>
+        }
         @if (live.error()) {
           <p role="alert" class="error">{{ live.error() }}</p>
         }
         <div class="controls" role="group" aria-label="Classroom controls">
           <!-- On Zoom, microphone, camera and sharing are Zoom's own controls. -->
           @if (!onZoom()) {
+            <!-- The trainer's rules can take the microphone or camera away; the media
+                 server enforces that, and these buttons say so instead of failing. -->
             <button
               type="button"
               (click)="classroom.toggle('microphone')"
-              [disabled]="classroom.busy() || classroom.state() !== 'connected'"
+              [disabled]="
+                classroom.busy() ||
+                classroom.state() !== 'connected' ||
+                !classroom.canUseMicrophone()
+              "
               [attr.aria-pressed]="classroom.microphoneEnabled()"
             >
-              {{ classroom.microphoneEnabled() ? 'Mute microphone' : 'Enable microphone' }}
+              {{
+                !classroom.canUseMicrophone()
+                  ? 'Microphone off (trainer)'
+                  : classroom.microphoneEnabled()
+                    ? 'Mute microphone'
+                    : 'Enable microphone'
+              }}
             </button>
             <button
               type="button"
               (click)="classroom.toggle('camera')"
-              [disabled]="classroom.busy() || classroom.state() !== 'connected'"
+              [disabled]="
+                classroom.busy() || classroom.state() !== 'connected' || !classroom.canUseCamera()
+              "
               [attr.aria-pressed]="classroom.cameraEnabled()"
             >
-              {{ classroom.cameraEnabled() ? 'Turn camera off' : 'Enable camera' }}
+              {{
+                !classroom.canUseCamera()
+                  ? 'Camera off (trainer)'
+                  : classroom.cameraEnabled()
+                    ? 'Turn camera off'
+                    : 'Enable camera'
+              }}
             </button>
             @if (classroom.canScreenShare() && classroom.supportsScreenShare) {
               <button
@@ -141,6 +187,7 @@ import { SessionZoomComponent } from './session-zoom.component';
                 <article
                   class="tile"
                   [class.is-speaking]="speaking(tile.participantId)"
+                  [class.is-spotlight]="tile.participantId === spotlightId()"
                   [attr.aria-label]="tile.name"
                 >
                   <div class="video">
@@ -155,8 +202,17 @@ import { SessionZoomComponent } from './session-zoom.component';
                   }
                   <p>
                     {{ tile.name }}
-                    @if (tile.staff && !tile.screen) {
-                      <span class="tag">Host</span>
+                    @if (!tile.screen) {
+                      @if (tile.role === 'cohost') {
+                        <span class="tag">Co-host</span>
+                      } @else if (tile.role === 'observer') {
+                        <span class="tag">Observer</span>
+                      } @else if (tile.staff) {
+                        <span class="tag">Host</span>
+                      }
+                    }
+                    @if (tile.participantId === spotlightId() && !tile.screen) {
+                      <span class="tag">Spotlight</span>
                     }
                     @if (speaking(tile.participantId)) {
                       <span class="tag">Speaking</span>
@@ -192,7 +248,10 @@ import { SessionZoomComponent } from './session-zoom.component';
                   }}
                 </p>
               }
-              @if (s.activity; as activity) {
+              @if (eyesUp()) {
+                <!-- The trainer asked for everyone's attention: activities wait. -->
+                <p class="pane eyes" role="status">Eyes up. Look at your trainer.</p>
+              } @else if (s.activity; as activity) {
                 <assurance-session-activity
                   [activity]="activity"
                   [now]="live.now()"
@@ -200,7 +259,7 @@ import { SessionZoomComponent } from './session-zoom.component';
                   (respond)="live.respond(activity.id, $event)"
                 />
               }
-              @if (s.status === 'live' && s.huddle && showHuddle()) {
+              @if (s.status === 'live' && s.huddle && showHuddle() && !eyesUp()) {
                 <assurance-session-huddle [huddle]="s.huddle" (save)="live.saveHuddle($event)" />
               }
               @if (showHeatmap()) {
@@ -220,6 +279,9 @@ import { SessionZoomComponent } from './session-zoom.component';
                 @if (s.crew; as crew) {
                   <assurance-session-crew [crew]="crew" />
                 }
+              }
+              @if (live.canRun() && live.live()) {
+                <assurance-session-room />
               }
               @if (session.canAuthor() || live.isHost()) {
                 @if (live.state()) {
@@ -307,7 +369,14 @@ import { SessionZoomComponent } from './session-zoom.component';
             }
           </ul>
         }
-        @if (classroom.state() === 'connecting') {
+        @if (classroom.waitingIn(); as waiting) {
+          <!-- The class lobby: the trainer lets people in one by one. -->
+          <div class="pane lobby" role="status">
+            <h2>Waiting to join {{ waiting.title }}</h2>
+            <p>Your trainer will let you in soon. Keep this page open.</p>
+            <button type="button" (click)="classroom.leave()">Leave the lobby</button>
+          </div>
+        } @else if (classroom.state() === 'connecting') {
           <p role="status">Connecting to classroom...</p>
           <button type="button" (click)="classroom.leave()">Cancel connection</button>
         }
@@ -447,6 +516,30 @@ import { SessionZoomComponent } from './session-zoom.component';
       .tile.is-speaking {
         box-shadow: 0 0 0 3px var(--sf-success, #1f8a5b);
       }
+      /* The spotlit person is shown first and twice as wide. */
+      .tile.is-spotlight {
+        grid-column: span 2;
+        border-color: var(--sf-gold, #e0a526);
+      }
+      .timer {
+        color: var(--sf-gold, #e0a526);
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+      }
+      .floor {
+        border-left: 4px solid var(--sf-success, #1f8a5b);
+        border-radius: 6px;
+        padding: 1rem;
+        background: var(--sf-dark-inset, #15171b);
+        color: #fff;
+        font-weight: 700;
+      }
+      .eyes {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: #fff;
+        text-align: center;
+      }
       .video {
         aspect-ratio: 16 / 9;
         background: var(--sf-dark-inset, #15171b);
@@ -456,6 +549,13 @@ import { SessionZoomComponent } from './session-zoom.component';
       .tile p {
         margin-bottom: 0;
         color: #fff;
+      }
+      .check-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        color: var(--sf-gold, #e0a526);
+        font-weight: var(--sf-weight-semibold, 600);
       }
       .error {
         border-left: 4px solid var(--sf-danger, #c0392b);
@@ -493,10 +593,26 @@ export class EngageComponent implements OnInit {
   protected readonly hostHeatmap = signal(false);
   private attachedTo = '';
 
-  /** Hosts first, then my crew, then everyone else; speaking never reorders. */
+  protected readonly spotlightId = computed(() => this.live.state()?.room?.spotlight?.memberId);
+  /**
+   * The spotlit person first, then hosts, then my crew, then everyone else; speaking
+   * never reorders.
+   */
   private readonly ordered = computed(() =>
-    crewFirst(this.classroom.tiles(), this.live.state()?.crewMemberIds ?? []),
+    spotlightFirst(
+      crewFirst(this.classroom.tiles(), this.live.state()?.crewMemberIds ?? []),
+      this.spotlightId(),
+    ),
   );
+  /** Eyes up hides the learner's activity panels; trainers keep theirs. */
+  protected readonly eyesUp = computed(() => {
+    const state = this.live.state();
+    return !!state?.room?.eyesUp && state.status === 'live' && !this.live.canRun();
+  });
+  protected readonly timerLeft = computed(() =>
+    timerRemainingMs(this.live.state()?.room, this.live.now()),
+  );
+  protected readonly timerText = computed(() => clock(this.timerLeft() ?? 0));
   protected readonly pages = computed(() => pageCount(this.ordered().length));
   protected readonly pageTiles = computed(() => pageOf(this.ordered(), this.page()));
   protected readonly offPageAudio = computed(() => {

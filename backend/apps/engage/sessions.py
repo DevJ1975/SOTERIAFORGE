@@ -15,7 +15,7 @@ from rest_framework.exceptions import PermissionDenied
 from apps.accounts.permissions import TENANT_STAFF
 from apps.gamification.models import Crew, CrewMembership
 
-from . import board, crew_games, events, immersive, media
+from . import board, crew_games, events, immersive, media, room
 from .models import Activity, Attendance, Classroom, HuddleNote, Response, Session
 
 
@@ -167,12 +167,67 @@ def _crew_state(session: Session, member, crew: Crew) -> dict:
     }
 
 
+def _person(member) -> dict | None:
+    return {"memberId": str(member.pk), "name": _name(member)} if member else None
+
+
+def room_state(session: Session, now) -> dict:
+    """The room rules every screen shows: what the trainer allows, and what is on."""
+    timer = None
+    if session.timer_ends_at:
+        timer = {"endsAt": session.timer_ends_at.isoformat(), "label": session.timer_label}
+    return {
+        "micPolicy": session.mic_policy,
+        "cameraPolicy": session.camera_policy,
+        "screenPolicy": session.screen_policy,
+        "locked": session.locked,
+        "lobby": session.lobby,
+        "eyesUp": session.eyes_up,
+        "timer": timer,
+        "spotlight": _person(session.spotlight),
+        "calledOn": _person(session.called_on),
+    }
+
+
+def _people(session: Session, now) -> tuple[list[dict], list[dict]]:
+    """For the trainer panel: everyone admitted (with their rights), and the lobby."""
+    seats = list(
+        Attendance.objects.filter(session=session, removed_at__isnull=True).select_related("member")
+    )
+    people, waiting = [], []
+    for seat in seats:
+        if not seat.admitted:
+            waiting.append(
+                {
+                    "memberId": str(seat.member_id),
+                    "name": _name(seat.member),
+                    "waitingSince": (seat.waiting_since or seat.first_joined_at).isoformat(),
+                }
+            )
+            continue
+        people.append(
+            {
+                "memberId": str(seat.member_id),
+                "name": _name(seat.member),
+                "role": room.role_of(seat.member, seat),
+                "present": room.is_present(seat, now),
+                "handRaised": bool(seat.hand_raised_at),
+                "sources": room.sources_for(session, seat.member, seat),
+                "overrides": room.override_of(seat),
+            }
+        )
+    waiting.sort(key=lambda w: w["waitingSince"])
+    return people, waiting
+
+
 def state(session: Session, member) -> dict:
     now = timezone.now()
     host = is_host(member)
     crew = crew_of(member, session)
     activity = current_activity(session)
     seat = Attendance.objects.filter(session=session, member=member).first()
+    runs = room.can_run(member, session, seat)
+    people, waiting = _people(session, now) if runs else ([], [])
     note = (
         HuddleNote.objects.filter(session=session, crew=crew, block=session.block)
         .select_related("updated_by")
@@ -181,7 +236,7 @@ def state(session: Session, member) -> dict:
         else None
     )
     hands = []
-    if host:
+    if runs:
         hands = [
             {
                 "memberId": str(a.member_id),
@@ -224,9 +279,19 @@ def state(session: Session, member) -> dict:
             "isHost": host,
             "handRaised": bool(seat and seat.hand_raised_at),
             "removed": bool(seat and seat.removed_at),
+            # Room control: my part in this class and what I may publish right now.
+            "role": room.role_of(member, seat),
+            "canRun": runs,
+            "waiting": bool(seat and not seat.admitted),
+            "calledOn": session.called_on_id == member.pk,
+            "sources": room.sources_for(session, member, seat),
         },
         "hands": hands,
-        "joinCode": session.join_code if host and live else None,
+        "room": room_state(session, now),
+        # Trainers (host and co-hosts) only; empty for everyone else.
+        "people": people,
+        "lobby": waiting,
+        "joinCode": session.join_code if runs and live else None,
         "pointer": immersive.pointer(session),
         "board": board.state(board.current_game(session), member, host=host),
         "game": crew_games.state(crew_games.current_game(session), member, host=host),

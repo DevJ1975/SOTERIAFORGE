@@ -215,6 +215,15 @@ const tf = new Intl.DateTimeFormat('en-US', { timeStyle: 'short' });
                 <span class="who">{{ hand.name }}</span>
                 <span class="eg-sub">raised {{ time(hand.raisedAt) }}</span>
                 <span class="row">
+                  <!-- Call on gives them the floor: under "hands only" their mic works. -->
+                  <button
+                    type="button"
+                    class="eg-btn eg-btn--primary"
+                    [attr.aria-label]="'Call on ' + hand.name"
+                    (click)="store.control({ action: 'call_on', memberId: hand.memberId })"
+                  >
+                    Call on
+                  </button>
                   <button
                     type="button"
                     class="eg-btn"

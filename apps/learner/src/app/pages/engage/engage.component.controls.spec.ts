@@ -1,6 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { signal } from '@angular/core';
+import { provideRouter } from '@angular/router';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ASSURANCE_ENV, ForgeSession } from '@assurance/auth';
 import { ConnectionState } from 'livekit-client';
@@ -46,6 +47,7 @@ describe('EngageComponent classroom controls', () => {
     await TestBed.configureTestingModule({
       imports: [EngageComponent],
       providers: [
+        provideRouter([]),
         provideHttpClient(),
         provideHttpClientTesting(),
         { provide: ASSURANCE_ENV, useValue: { apiBaseUrl: 'https://api.example.com' } },

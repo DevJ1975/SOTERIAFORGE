@@ -53,6 +53,36 @@ class Classroom(models.Model):
         return f"forge-{self.tenant_id}-{self.pk}"
 
 
+class MicPolicy(models.TextChoices):
+    """Class-wide microphone rule (the forge-live crate's `MicPolicy`)."""
+
+    OPEN = "open", "Anyone may unmute"
+    HANDS_ONLY = "hands_only", "Only the person called on"
+    OFF = "off", "Trainers only"
+
+
+class CameraPolicy(models.TextChoices):
+    ALLOWED = "allowed", "Cameras allowed"
+    OFF = "off", "Cameras off"
+
+
+class ScreenPolicy(models.TextChoices):
+    TRAINERS_ONLY = "trainers_only", "Trainers share"
+    EVERYONE = "everyone", "Anyone may share"
+
+
+class SeatRole(models.TextChoices):
+    """A person's part in one session. The host is not stored here: hosting comes from
+    the account (sessions.is_host), so a trainer can never demote themselves."""
+
+    LEARNER = "learner", "Learner"
+    # Another trainer helping run this class: same room controls as the host, except
+    # changing roles.
+    COHOST = "cohost", "Co-host"
+    # A company admin watching. Never publishes; the class sees an "Observer" badge.
+    OBSERVER = "observer", "Observer"
+
+
 class FollowMode(models.TextChoices):
     """What learner devices do in a Forge Immersive session."""
 
@@ -104,6 +134,36 @@ class Session(models.Model):
     beat_started_at = models.DateTimeField(null=True, blank=True)
     follow_mode = models.CharField(max_length=8, choices=FollowMode, default=FollowMode.FOLLOW)
     pointer_seq = models.PositiveIntegerField(default=0)
+
+    # Room control (live classroom Phase 1, docs/forge-live-classroom.md). The media
+    # rules mirror the forge-live crate's MediaPolicy; engage/room.py turns them into
+    # the exact sources each person may publish and hands that to the media server.
+    mic_policy = models.CharField(max_length=10, choices=MicPolicy, default=MicPolicy.OPEN)
+    camera_policy = models.CharField(
+        max_length=8, choices=CameraPolicy, default=CameraPolicy.ALLOWED
+    )
+    screen_policy = models.CharField(
+        max_length=14, choices=ScreenPolicy, default=ScreenPolicy.TRAINERS_ONLY
+    )
+    # Locked: nobody new gets in (people already admitted can still rejoin).
+    locked = models.BooleanField(default=False)
+    # Lobby (waiting room): new people wait until a trainer admits them.
+    lobby = models.BooleanField(default=False)
+    # "Eyes up": learners' screens hide the activity panels and point at the trainer.
+    eyes_up = models.BooleanField(default=False)
+    # The one tile everyone sees first and large.
+    spotlight = models.ForeignKey(
+        "accounts.Member", null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
+    )
+    # Who has the floor from the hand queue. Under "hands only" this is the one learner
+    # whose microphone works.
+    called_on = models.ForeignKey(
+        "accounts.Member", null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
+    )
+    # A class timer the trainer runs on its own ("2 minutes to find the hazards"),
+    # separate from the stage clock on the block bar.
+    timer_ends_at = models.DateTimeField(null=True, blank=True)
+    timer_label = models.CharField(max_length=60, blank=True, default="")
 
     class Meta:
         ordering = ["-started_at"]
@@ -212,6 +272,16 @@ class Attendance(models.Model):
     hand_raised_at = models.DateTimeField(null=True, blank=True)
     # Set when a host removes them: they cannot rejoin this session.
     removed_at = models.DateTimeField(null=True, blank=True)
+    role = models.CharField(max_length=8, choices=SeatRole, default=SeatRole.LEARNER)
+    # False while they wait in the lobby. Rows made before the lobby existed, and
+    # everyone who joins while the lobby is off, are admitted.
+    admitted = models.BooleanField(default=True)
+    waiting_since = models.DateTimeField(null=True, blank=True)
+    # Per-person exceptions to the class media rules: None follows the class, True
+    # allows, False blocks (forge-live `Override`).
+    mic_override = models.BooleanField(null=True, blank=True)
+    camera_override = models.BooleanField(null=True, blank=True)
+    screen_override = models.BooleanField(null=True, blank=True)
 
     class Meta:
         ordering = ["first_joined_at", "id"]

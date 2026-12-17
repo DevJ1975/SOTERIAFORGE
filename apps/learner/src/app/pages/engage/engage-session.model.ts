@@ -83,6 +83,61 @@ export interface ZoomJoin {
   zak?: string;
 }
 
+// --- room control (live classroom Phase 1) --------------------------------------
+// The trainer's class-wide rules and per-person exceptions. The server works out what
+// each person may publish (backend/apps/engage/room.py, mirroring the forge-live Rust
+// crate) and the media server enforces it; the app only shows it.
+
+export type MicPolicy = 'open' | 'hands_only' | 'off';
+export type CameraPolicy = 'allowed' | 'off';
+export type ScreenPolicy = 'trainers_only' | 'everyone';
+export type SeatRole = 'host' | 'cohost' | 'observer' | 'learner';
+export type MediaSource = 'camera' | 'microphone' | 'screen_share' | 'screen_share_audio';
+/** A per-person exception: allow, block, or follow the class rule again. */
+export type PersonRight = 'allow' | 'block' | 'class';
+
+export interface RoomPersonRef {
+  memberId: string;
+  name: string;
+}
+
+export interface RoomState {
+  micPolicy: MicPolicy;
+  cameraPolicy: CameraPolicy;
+  screenPolicy: ScreenPolicy;
+  locked: boolean;
+  lobby: boolean;
+  eyesUp: boolean;
+  timer: { endsAt: string; label: string } | null;
+  spotlight: RoomPersonRef | null;
+  calledOn: RoomPersonRef | null;
+}
+
+/** One admitted person, for the trainer panel. */
+export interface RoomPerson extends RoomPersonRef {
+  role: SeatRole;
+  present: boolean;
+  handRaised: boolean;
+  sources: MediaSource[];
+  overrides: { mic: boolean | null; camera: boolean | null; screen: boolean | null };
+}
+
+export interface LobbyEntry extends RoomPersonRef {
+  waitingSince: string;
+}
+
+export type RoomAction =
+  | {
+      action: 'policy';
+      micPolicy?: MicPolicy;
+      cameraPolicy?: CameraPolicy;
+      screenPolicy?: ScreenPolicy;
+    }
+  | { action: 'mute_all' | 'lock' | 'unlock' | 'lobby_on' | 'lobby_off' }
+  | { action: 'eyes_up' | 'eyes_down' | 'clear_timer' | 'clear_spotlight' | 'clear_call_on' }
+  | { action: 'timer'; seconds: number; label?: string }
+  | { action: 'spotlight' | 'call_on'; memberId: string };
+
 export interface SessionState {
   id: string;
   classroomId: string;
@@ -106,9 +161,26 @@ export interface SessionState {
   crew: SessionCrew | null;
   /** My crew's note for the current block. */
   huddle: SessionHuddle | null;
-  me: { isHost: boolean; handRaised: boolean; removed: boolean };
+  me: {
+    isHost: boolean;
+    handRaised: boolean;
+    removed: boolean;
+    /** Room control fields; missing from servers before Phase 1. */
+    role?: SeatRole;
+    /** Host or co-host of this class: shows the room control panel. */
+    canRun?: boolean;
+    waiting?: boolean;
+    /** I have the floor from the hand queue. */
+    calledOn?: boolean;
+    sources?: MediaSource[];
+  };
   /** Hosts only; empty for learners. */
   hands: RaisedHand[];
+  /** The room rules everyone sees. Missing from servers before Phase 1. */
+  room?: RoomState;
+  /** Trainers only; empty for everyone else. */
+  people?: RoomPerson[];
+  lobby?: LobbyEntry[];
   crewMemberIds: string[];
 }
 
@@ -128,7 +200,22 @@ export interface NewActivityInput {
   xp?: number;
 }
 
-export type ModerationAction = 'mute' | 'remove' | 'lower_hand';
+export type ModerationAction =
+  | 'mute'
+  | 'remove'
+  | 'lower_hand'
+  | 'admit'
+  | 'deny'
+  | 'set_role'
+  | 'set_rights';
+
+/** Extra fields for set_role and set_rights. */
+export interface ModerationDetail {
+  role?: Exclude<SeatRole, 'host'>;
+  mic?: PersonRight;
+  camera?: PersonRight;
+  screen?: PersonRight;
+}
 
 export interface AttendanceRow {
   memberId: string;
@@ -269,6 +356,43 @@ export function crewFirst<T extends OrderableTile>(
     .map((tile, index) => ({ tile, index }))
     .sort((a, b) => group(a.tile) - group(b.tile) || a.index - b.index)
     .map((entry) => entry.tile);
+}
+
+/**
+ * The spotlit person's tiles first (their screen share, then their camera), everything
+ * else in the order given. With nobody spotlit the list is unchanged.
+ */
+export function spotlightFirst<T extends OrderableTile & { screen?: boolean }>(
+  tiles: readonly T[],
+  spotlightId: string | null | undefined,
+): T[] {
+  if (!spotlightId) return [...tiles];
+  const lit = tiles.filter((tile) => tile.participantId === spotlightId);
+  lit.sort((a, b) => Number(!!b.screen) - Number(!!a.screen));
+  return [...lit, ...tiles.filter((tile) => tile.participantId !== spotlightId)];
+}
+
+/** Milliseconds left on the class timer at server time `now`; null with no timer. */
+export function timerRemainingMs(room: RoomState | undefined, now: number): number | null {
+  if (!room?.timer) return null;
+  return Math.max(0, Date.parse(room.timer.endsAt) - now);
+}
+
+/** What a participant's media-server metadata says their part in the class is. */
+export function roleFromMetadata(metadata: string | undefined): SeatRole | null {
+  if (!metadata) return null;
+  try {
+    const value: unknown = JSON.parse(metadata);
+    if (value && typeof value === 'object' && 'role' in value) {
+      const role = value.role;
+      if (role === 'host' || role === 'cohost' || role === 'observer' || role === 'learner') {
+        return role;
+      }
+    }
+  } catch {
+    // Not ours: older tokens carried no metadata.
+  }
+  return null;
 }
 
 export function pageCount(total: number, size = TILES_PER_PAGE): number {

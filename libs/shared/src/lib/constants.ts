@@ -91,6 +91,9 @@ export const RESERVED_SUBDOMAINS = [
   'assets',
   'staging',
   'content',
+  // Live class media server (docs/forge-live-classroom.md).
+  'video',
+  'turn',
 ] as const;
 
 /** xAPI verbs emitted by the platform (ADL + custom). */

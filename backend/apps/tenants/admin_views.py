@@ -226,6 +226,9 @@ RESERVED_TENANT_IDS = frozenset(
         "assets",
         "staging",
         "content",
+        # Live class media server: video.<root> and turn.<root> (forge-live-classroom.md).
+        "video",
+        "turn",
         LIBRARY_TENANT_ID,
         PUBLIC_TENANT_ID,
     }
