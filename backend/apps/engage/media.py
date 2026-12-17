@@ -1,5 +1,30 @@
+"""The media server side of Forge Engage (self-hosted LiveKit).
+
+Forge's live classroom splits the work in two (docs/forge-live-classroom.md):
+
+- the media server only moves audio and video and enforces the publish rights Forge
+  hands it;
+- Forge decides everything else (who is admitted, who may talk or share, breakout rooms,
+  games, scores, credit) in Postgres, with the pure rules in the `forge-live` Rust crate.
+
+So this module is deliberately small. It is the whole contract a media server has to meet,
+and a future Forge-built Rust media server would only need to provide these calls:
+
+- `join_credentials`: a short-lived token for one person in one room, with the sources
+  they may publish.
+- `set_publish_rights`: change what someone may publish while they are in the room (mute
+  all that sticks, "let Maria share her screen").
+- `mute` / `remove`: moderation.
+- `notify`: a tiny "state changed, refetch" ping to the room.
+- `connection_check_credentials`: a throwaway private room for the site connection check.
+
+Nothing about crews, answers or scores ever travels through the media server, and
+learners are never allowed to publish data on it.
+"""
+
 import json
 import logging
+import secrets
 from datetime import timedelta
 from urllib.parse import urlsplit
 
@@ -173,6 +198,108 @@ def remove(room_name: str, identity: str) -> None:
             )
 
     _moderate(run)
+
+
+# LiveKit's names for the sources a participant can publish. Kept as plain strings so the
+# rest of Forge (and the forge-live crate, which uses the same snake_case names) never
+# imports LiveKit types.
+SOURCES = ("camera", "microphone", "screen_share", "screen_share_audio")
+_TRACK_SOURCE = {
+    "camera": api.TrackSource.CAMERA,
+    "microphone": api.TrackSource.MICROPHONE,
+    "screen_share": api.TrackSource.SCREEN_SHARE,
+    "screen_share_audio": api.TrackSource.SCREEN_SHARE_AUDIO,
+}
+
+
+def set_publish_rights(room_name: str, identity: str, sources: list[str]) -> None:
+    """Change what one person may publish, while they are in the room.
+
+    This is what makes "mute all" stick: `mute` only switches a microphone off once and
+    the learner can switch it back on, but once the microphone is not in their allowed
+    sources the media server refuses to let them publish it at all. When a right is taken
+    away, LiveKit also stops the track they were publishing.
+
+    The rest of the participant's permissions stay as `join_credentials` issued them:
+    they can still hear and see the class, and they still cannot publish data.
+    """
+    unknown = set(sources) - set(SOURCES)
+    if unknown:
+        raise ValueError(f"Unknown media sources: {sorted(unknown)}")
+
+    async def run() -> None:
+        async with _client() as client:
+            await client.room.update_participant(
+                api.UpdateParticipantRequest(
+                    room=room_name,
+                    identity=identity,
+                    permission=api.ParticipantPermission(
+                        can_subscribe=True,
+                        can_publish=bool(sources),
+                        can_publish_data=False,
+                        can_publish_sources=[_TRACK_SOURCE[s] for s in sources],
+                    ),
+                )
+            )
+
+    _moderate(run)
+
+
+# How long a connection-check token lives. The check takes well under a minute; a short
+# life keeps a leaked token from being useful as a free relay for long.
+CHECK_TOKEN_TTL = timedelta(minutes=2)
+
+
+def connection_check_credentials(member: Member) -> dict:
+    """Credentials for the site connection check (Engage > "Check this device").
+
+    The check joins a throwaway private room of one, publishes a few seconds of camera
+    and microphone, and tries the TURN relay on port 443, so a plant's IT person can see
+    whether live classes will work on their network before a trainer books one. The room
+    name is random, so two checks never meet, and LiveKit closes it once it is empty.
+    """
+    check_configuration()
+    room_name = f"forge-check-{secrets.token_hex(8)}"
+
+    async def create() -> None:
+        # Created here rather than on join, the same way classrooms are (ensure_room),
+        # so this keeps working if the media server is ever set not to create rooms on
+        # join. A room of one that closes 30 seconds after it empties.
+        async with _client() as client:
+            await client.room.create_room(
+                api.CreateRoomRequest(
+                    name=room_name, max_participants=1, empty_timeout=30, departure_timeout=5
+                )
+            )
+
+    try:
+        async_to_sync(create)()
+    except (api.TwirpError, ClientError, TimeoutError):
+        logger.warning("LiveKit connection-check room could not be created")
+        raise MediaUnavailable() from None
+    token = (
+        api.AccessToken(settings.LIVEKIT_API_KEY, settings.LIVEKIT_API_SECRET)
+        .with_identity(str(member.pk))
+        .with_name("Connection check")
+        .with_ttl(CHECK_TOKEN_TTL)
+        .with_room_config(
+            api.RoomConfiguration(max_participants=1, empty_timeout=30, departure_timeout=5)
+        )
+        .with_grants(
+            api.VideoGrants(
+                room_join=True,
+                room=room_name,
+                can_publish=True,
+                can_subscribe=True,
+                can_publish_data=False,
+                can_publish_sources=["camera", "microphone"],
+                can_update_own_metadata=False,
+                room_admin=False,
+            )
+        )
+        .to_jwt()
+    )
+    return {"serverUrl": settings.LIVEKIT_URL, "token": token}
 
 
 def _moderate(run) -> None:

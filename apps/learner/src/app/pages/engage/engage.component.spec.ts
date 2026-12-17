@@ -1,5 +1,6 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideRouter } from '@angular/router';
 import { TestBed } from '@angular/core/testing';
 import { signal } from '@angular/core';
 import { ASSURANCE_ENV, ForgeSession } from '@assurance/auth';
@@ -14,6 +15,7 @@ describe('EngageComponent', () => {
     await TestBed.configureTestingModule({
       imports: [EngageComponent],
       providers: [
+        provideRouter([]),
         provideHttpClient(),
         provideHttpClientTesting(),
         { provide: ASSURANCE_ENV, useValue: { apiBaseUrl: 'https://api.example.com' } },

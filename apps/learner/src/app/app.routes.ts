@@ -85,6 +85,17 @@ export const appRoutes: Routes = [
     loadComponent: () => import('./pages/lesson/lesson.component').then((m) => m.LessonComponent),
   },
   {
+    // "Check this device": can this device and network carry a live class?
+    path: 'engage/check',
+    canActivate: [authGuard, tenantGuard],
+    data: {
+      crumbs: [{ label: 'Engage', link: '/engage' }, { label: 'Check this device' }],
+      sfShell: 'dark',
+    },
+    loadComponent: () =>
+      import('./pages/engage/connection-check.component').then((m) => m.ConnectionCheckComponent),
+  },
+  {
     path: 'engage',
     canActivate: [authGuard, tenantGuard],
     data: {

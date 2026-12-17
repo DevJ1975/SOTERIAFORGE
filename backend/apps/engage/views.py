@@ -45,6 +45,7 @@ from .serializers import (
     BoardClueOpenSerializer,
     BoardStartSerializer,
     ClassroomSerializer,
+    ConnectionCheckSerializer,
     EventsTicketSerializer,
     HandSerializer,
     HazardBoardSerializer,
@@ -171,6 +172,23 @@ class ClassroomJoinView(APIView):
             return private({"provider": "zoom", "canScreenShare": host, "sessionId": session_id})
         credentials = join_credentials(room, request.user, can_screen_share=host)
         return private({"provider": "livekit", **credentials, "sessionId": session_id})
+
+
+class ConnectionCheckView(APIView):
+    """Credentials for "Check this device": can this network carry a live class?
+
+    Any active member of the company may run it (an IT person checking a plant's Wi-Fi
+    only needs a learner login). It joins a private throwaway room of one, never a
+    classroom, so it cannot be used to listen in on a class.
+    """
+
+    @extend_schema(request=None, responses=ConnectionCheckSerializer)
+    def post(self, request):
+        tenant_of(request)
+        if zoom.enabled():
+            # Zoom classes run on Zoom's own network; Zoom publishes its own tests.
+            return private({"provider": "zoom"})
+        return private({"provider": "livekit", **media.connection_check_credentials(request.user)})
 
 
 def free_join_code(tenant) -> str:

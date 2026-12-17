@@ -1,23 +1,29 @@
-# Railway API + self-hosted LiveKit VPS
+# Forge media server (self-hosted LiveKit)
 
-This deployment keeps Django, Postgres and application Redis on Railway. A
-**separate, dedicated Linux VPS** runs LiveKit, a local media Redis, and Caddy's
-layer-4 TLS proxy. Browsers send media directly to the VPS.
+The Forge app (Django, Postgres, the web apps) runs on the main Forge VPS. Live class
+audio and video run on a **separate, dedicated Linux VPS** with LiveKit, a local media
+Redis, and Caddy's layer-4 TLS proxy (it serves the media API and the TURN relay on
+port 443, picked by name). Browsers send media straight to this media VPS; the Forge
+API only signs short-lived tokens and calls the media server's API.
+
+Why a separate server: a busy class can't slow the app down, and LiveKit needs host
+networking, its own UDP ports and port 443 for the TURN relay, which the main VPS's
+Traefik already owns. Step-by-step for the owner, including the locked-down Wi-Fi test
+and the load test: [docs/forge-live-classroom.md](../../docs/forge-live-classroom.md).
 
 No LiveKit Cloud account is required. These files do not create a VPS, change DNS,
-apply Railway configuration, install Docker or modify a firewall automatically.
-Use staging first. Production rollout requires real-network and capacity testing.
+install Docker or modify a firewall automatically.
 
 ## 1. Prepare the host and DNS
 
 - Use a Linux VPS with a stable public IPv4 address, Docker Engine and Docker
   Compose v2 installed. The host-network configuration is **not for macOS,
-  Windows, Railway containers or a shared server**.
+  Windows, the main Forge VPS or any shared server**.
 - An initial evaluation host can start at 4 vCPU / 8 GB RAM with adequate network
   throughput. This is not a sizing guarantee for 21 participants; measure CPU,
   bandwidth and packet loss under the intended teaching workload.
-- Reserve two distinct DNS names, for example `video.soteriaforge.com` and
-  `turn.soteriaforge.com`. Create DNS-only A records pointing both to the VPS.
+- Reserve two distinct DNS names, for example `video.soteriaforge.online` and
+  `turn.soteriaforge.online`. Create DNS-only A records pointing both to the VPS.
   Do not enable a CDN/Cloudflare HTTP proxy. Do not add AAAA records unless you
   separately configure and test IPv6; this template advertises IPv4 only.
 - Do not reuse the production media host/credentials for staging. Prepare a
@@ -36,7 +42,7 @@ firewall rules; restrict SSH to your administrative IP/network.
 | 3478/UDP | Public              | Embedded TURN/UDP                                            |
 | 7880/TCP | Loopback only       | Unencrypted LiveKit API behind Caddy                         |
 | 5349/TCP | Block public access | Internal TURN listener; TLS terminates at Caddy              |
-| 6379/TCP | Loopback only       | Local media Redis; not Railway's application Redis           |
+| 6379/TCP | Loopback only       | Local media Redis; not the Forge app's Redis                 |
 | 2019/TCP | Loopback only       | Caddy administration                                         |
 
 No public 50000-60000/UDP range is needed because `rtc.udp_port` selects the UDP
@@ -49,8 +55,8 @@ Run on a trusted development machine or the VPS, with Python 3.10+:
 
 ```bash
 python3 deploy/livekit/configure.py \
-  --media-domain video.soteriaforge.com \
-  --turn-domain turn.soteriaforge.com \
+  --media-domain video.soteriaforge.online \
+  --turn-domain turn.soteriaforge.online \
   --public-ip YOUR_VPS_PUBLIC_IPV4
 ```
 
@@ -61,7 +67,7 @@ them, generates a unique API key and a random 64-character secret, and creates:
 deploy/livekit/runtime/
   caddy.json     TLS certificates and SNI routes
   livekit.yaml   Media, TURN and API credentials (JSON-formatted YAML)
-  railway.env   Four variables to import into Railway's Django API service
+  forge-api.env The four values the Forge API needs (step 4)
 ```
 
 The directory is Git-ignored and mode 0700; files are mode 0600. The helper never
@@ -71,8 +77,8 @@ If using `--output` elsewhere, protect and exclude that location from Git too.
 
 Configure names before running: the same public IP is advertised to WebRTC
 clients, and certificates require the two DNS names to resolve correctly.
-Changing credentials later requires a coordinated update to both the VPS and
-Railway; do not simply rerun the helper over a working deployment.
+Changing credentials later requires a coordinated update to both the media VPS and
+the Forge API; do not simply rerun the helper over a working deployment.
 
 ## 3. Transfer and start on the VPS
 
@@ -96,28 +102,34 @@ docker compose logs --tail=50 caddy livekit
 
 Use sudo if required by the host's Docker permissions. The unencrypted local
 health endpoint should return `OK`. Wait for Caddy to obtain trusted certificates
-for both domains before configuring Railway. ACME issuance requires working DNS
+for both domains before configuring the Forge API. ACME issuance requires working DNS
 and reachable challenge ports; never bypass certificate validation with `curl -k`.
 
 From outside the VPS:
 
 ```bash
-curl --fail https://video.soteriaforge.com/
-openssl s_client -connect turn.soteriaforge.com:443 \
-  -servername turn.soteriaforge.com -verify_return_error </dev/null
+curl --fail https://video.soteriaforge.online/
+openssl s_client -connect turn.soteriaforge.online:443 \
+  -servername turn.soteriaforge.online -verify_return_error </dev/null
 ```
 
 Use your actual names. HTTPS should return `OK`; the TURN connection should
 present a trusted certificate for the TURN name. The TLS check is **not** a TURN
 allocation/media test.
 
-## 4. Set Railway variables
+## 4. Give the Forge API the media credentials
 
-In Railway, select the correct **project -> staging environment -> Django API
-service**. Import the generated `runtime/railway.env` through the Variables raw
-editor. Do not import it into a frontend service or a public Angular environment.
+On the **main Forge VPS** (Coolify web terminal), from `/opt/soteriaforge`, enter each
+value from `runtime/forge-api.env` with the hidden-input helper, then redeploy:
 
-The four variables are:
+```bash
+cd /opt/soteriaforge
+deploy/vps/set-secret.sh LIVEKIT_URL         # wss://video.soteriaforge.online
+deploy/vps/set-secret.sh LIVEKIT_API_URL     # https://video.soteriaforge.online
+deploy/vps/set-secret.sh LIVEKIT_API_KEY
+deploy/vps/set-secret.sh LIVEKIT_API_SECRET
+bash deploy/vps/deploy.sh
+```
 
 | Variable             | Value                                         |
 | -------------------- | --------------------------------------------- |
@@ -126,25 +138,10 @@ The four variables are:
 | `LIVEKIT_API_KEY`    | Generated API key                             |
 | `LIVEKIT_API_SECRET` | Generated secret; never a development default |
 
-The server API URL is public HTTPS here, not a VPS-private/loopback address:
-Railway must be able to reach it. Room-management calls are authenticated with
-the server-side key. Keep `DJANGO_DEBUG=false`.
-
-[Railway IaC](../../.railway/railway.ts) now preserves all four variable values;
-it does not create a LiveKit service on Railway or embed credentials. Set the
-variables before planning/applying the IaC. If you already manage the service
-through Railway's UI, setting variables and redeploying does not require an IaC
-apply.
-
-If using IaC, explicitly verify the linked project/environment, run
-`railway config plan`, and review the **entire plan** before any apply. The
-existing file also manages databases and source branches; do not approve
-unrelated changes just to enable video. This preparation does not run an apply.
-
-Deploy/redeploy the API with the Engage migrations. The existing pre-deploy
-command runs migrations as owner and refreshes the runtime role's table grants.
-The existing learner app fetches the media endpoint from Django, so no media key
-or hostname needs to be compiled into its Angular environment.
+`ENGAGE_VIDEO_PROVIDER` stays unset (it defaults to `livekit`). The API URL is the
+media server's public HTTPS name; room-management calls are authenticated with the
+server-side key. Never put these values into a web app's environment: the learner app
+fetches short-lived tokens from Django.
 
 ## 5. Acceptance checks
 
@@ -180,11 +177,11 @@ learner sessions.
   Do **not** run `docker compose down -v` during upgrades.
 - Images are pinned. Review upstream releases and test upgrades in staging
   before changing pins. Server restarts interrupt active classrooms.
-- If rollout fails, restore the previous Railway media variables and VPS
+- If rollout fails, restore the previous Forge API media values and media VPS
   configuration/images together. Keep the old credentials securely until
   rollback is no longer needed, then revoke them. Stop services with
   `docker compose stop` only after confirming no live class depends on them.
-- Do not attempt to expose this host-network Compose stack as a Railway service.
+- Do not run this host-network Compose stack on the main Forge VPS or in Coolify.
 
 ## Validate deployment files locally
 
@@ -196,7 +193,7 @@ LIVEKIT_DEPLOY_SMOKE=1 python3 -m unittest discover -s deploy/livekit -p 'test_*
 The opt-in check needs Docker and the pinned images. It validates Caddy's actual
 configuration and starts the actual LiveKit/Redis images in an isolated container
 network without publishing host ports, then removes only its own containers.
-It does not issue public certificates, change Railway or prove real-world TURN
+It does not issue public certificates, change the Forge API or prove real-world TURN
 connectivity. See [classroom behavior and app tests](../../docs/video-classrooms.md).
 
 Architecture follows LiveKit's official [single-VM deployment](https://docs.livekit.io/transport/self-hosting/vm/)

@@ -9,6 +9,7 @@ import {
   untracked,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { ForgeSession } from '@assurance/auth';
 import { type ApiCohort, GamificationAdminApi } from '@assurance/lms-core';
 import { ClassroomTrackComponent } from './classroom-track.component';
@@ -28,6 +29,7 @@ import { SessionZoomComponent } from './session-zoom.component';
   standalone: true,
   imports: [
     FormsModule,
+    RouterLink,
     ClassroomTrackComponent,
     SessionActivityComponent,
     SessionBlockBarComponent,
@@ -44,6 +46,8 @@ import { SessionZoomComponent } from './session-zoom.component';
       <header>
         <h1 id="engage-heading">Forge Engage</h1>
         <p>Live video classrooms for your organization.</p>
+        <!-- Before class day: will video work on this device and this Wi-Fi? -->
+        <a routerLink="/engage/check" class="check-link">Check this device</a>
       </header>
       @if (classroom.error()) {
         <p role="alert" class="error">{{ classroom.error() }}</p>
@@ -456,6 +460,13 @@ import { SessionZoomComponent } from './session-zoom.component';
       .tile p {
         margin-bottom: 0;
         color: #fff;
+      }
+      .check-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        color: var(--sf-gold, #e0a526);
+        font-weight: var(--sf-weight-semibold, 600);
       }
       .error {
         border-left: 4px solid var(--sf-danger, #c0392b);

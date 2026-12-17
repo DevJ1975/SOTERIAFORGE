@@ -43,6 +43,15 @@ class JoinSerializer(serializers.Serializer):
     sessionId = serializers.UUIDField(allow_null=True)
 
 
+class ConnectionCheckSerializer(serializers.Serializer):
+    """Credentials for the site connection check. Zoom classes have nothing to check here."""
+
+    provider = serializers.ChoiceField(choices=["livekit", "zoom"])
+    # LiveKit only.
+    serverUrl = serializers.URLField(required=False)
+    token = serializers.CharField(required=False)
+
+
 class ZoomJoinSerializer(serializers.Serializer):
     """What the browser's Meeting SDK joins with. Only for members allowed in the session."""
 

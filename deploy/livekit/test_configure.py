@@ -60,9 +60,9 @@ class ConfigurationTests(unittest.TestCase):
         self.assertEqual(turn["tls_port"], 5349)
         self.assertEqual(turn["udp_port"], 3478)
 
-    def test_railway_variables_match_media_credentials(self):
+    def test_forge_api_variables_match_media_credentials(self):
         env = dict(
-            line.split("=", 1) for line in self.files()["railway.env"].splitlines()
+            line.split("=", 1) for line in self.files()["forge-api.env"].splitlines()
         )
         self.assertEqual(env["LIVEKIT_URL"], "wss://video.example.com")
         self.assertEqual(env["LIVEKIT_API_URL"], "https://video.example.com")
@@ -126,7 +126,7 @@ class ConfigurationTests(unittest.TestCase):
             result = subprocess.run(
                 args, check=True, capture_output=True, text=True, timeout=5
             )
-            original = (output / "railway.env").read_text()
+            original = (output / "forge-api.env").read_text()
             env = dict(line.split("=", 1) for line in original.splitlines())
             self.assertEqual(len(env["LIVEKIT_API_SECRET"]), 64)
             self.assertTrue(env["LIVEKIT_API_KEY"].startswith("forge_"))
@@ -136,7 +136,7 @@ class ConfigurationTests(unittest.TestCase):
             )
             self.assertNotEqual(retry.returncode, 0)
             self.assertIn("Refusing to overwrite", retry.stderr)
-            self.assertEqual((output / "railway.env").read_text(), original)
+            self.assertEqual((output / "forge-api.env").read_text(), original)
 
     def test_cli_rejects_matching_tls_domains_without_writing_files(self):
         with tempfile.TemporaryDirectory() as directory:

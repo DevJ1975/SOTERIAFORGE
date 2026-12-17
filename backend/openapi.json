@@ -4571,6 +4571,32 @@
                 }
             }
         },
+        "/api/engage/connection-check": {
+            "post": {
+                "operationId": "engage_connection_check_create",
+                "description": "Credentials for \"Check this device\": can this network carry a live class?\n\nAny active member of the company may run it (an IT person checking a plant's Wi-Fi\nonly needs a learner login). It joins a private throwaway room of one, never a\nclassroom, so it cannot be used to listen in on a class.",
+                "tags": [
+                    "engage"
+                ],
+                "security": [
+                    {
+                        "accessToken": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ConnectionCheck"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
         "/api/engage/games/sets": {
             "get": {
                 "operationId": "engage_games_sets_list",
@@ -16578,6 +16604,25 @@
                     "lrsConfigured",
                     "storageConfigured",
                     "xapiRecordingEnabled"
+                ]
+            },
+            "ConnectionCheck": {
+                "type": "object",
+                "description": "Credentials for the site connection check. Zoom classes have nothing to check here.",
+                "properties": {
+                    "provider": {
+                        "$ref": "#/components/schemas/ProviderEnum"
+                    },
+                    "serverUrl": {
+                        "type": "string",
+                        "format": "uri"
+                    },
+                    "token": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "provider"
                 ]
             },
             "ContentTypeEnum": {

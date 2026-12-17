@@ -109,7 +109,9 @@ def configuration(
             "external_tls": True,
         },
     }
-    railway = (
+    # The four values the Forge API needs. On the Forge VPS each goes into
+    # deploy/vps/.env with deploy/vps/set-secret.sh (docs/forge-live-classroom.md).
+    forge_api = (
         f"LIVEKIT_URL=wss://{media_domain}\n"
         f"LIVEKIT_API_URL=https://{media_domain}\n"
         f"LIVEKIT_API_KEY={api_key}\n"
@@ -119,7 +121,7 @@ def configuration(
         "caddy.json": json.dumps(caddy, indent=2) + "\n",
         # JSON is a YAML subset and avoids introducing a templating/YAML dependency.
         "livekit.yaml": json.dumps(livekit, indent=2) + "\n",
-        "railway.env": railway,
+        "forge-api.env": forge_api,
     }
 
 
@@ -158,7 +160,8 @@ def main() -> None:
         f"Private media configuration written to {args.output}. No services were changed."
     )
     print(
-        "Transfer it securely to the VPS; import railway.env only into the Django API service."
+        "Copy it securely to the media server. Put the four values in forge-api.env into the "
+        "Forge API's settings only (deploy/vps/set-secret.sh), never into a web app."
     )
 
 

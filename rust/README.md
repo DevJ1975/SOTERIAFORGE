@@ -61,6 +61,17 @@ See `docs/forge-immersive.md`; tests in `forge-deck/tests/immersive.rs`.
 `forge-apple` exposes it (and `forge-sync`) to Swift with UniFFI for the Forge
 Immersive apps; `scripts/build-apple-xcframework.sh` builds it on a Mac (`apple/README.md`).
 
+## forge-live: the live classroom's rules
+
+`forge-live` holds the rules of Forge's own live classroom
+([docs/forge-live-classroom.md](../docs/forge-live-classroom.md)): which media sources
+a person may publish (class policy, role, per-person override, "hands only"), how
+breakout rooms are filled (by crew or random, lone crew members merged, 21-person cap,
+deterministic per seed), and the suggested result at trainer sign-off (present 80% and
+answered half the activities by default, thresholds round up). Pure, no I/O; tests in
+`forge-live/tests/live.rs`. The Python, Swift and wasm bindings come with the phases
+that use them (Phase 1 onward), following the `forge-sync` pattern.
+
 ## forge-sync: the offline queue's rules
 
 One crate for the learner app's offline queue, used on the device and on the server:
