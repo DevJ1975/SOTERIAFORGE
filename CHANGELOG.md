@@ -31,6 +31,14 @@ written after the fact from the git history.
 
 - Live classroom Phase 1, room control: trainer **Room control** panel with class rules for mics (open / hands only / off), cameras and screen sharing that the media server enforces, "Mute everyone" that sticks, per-person mic/camera/share exceptions, lobby (let in / turn away) and lock, co-host and observer roles (role badges from token metadata), call on from the hand queue, spotlight, class timer and eyes up; `POST /api/engage/sessions/<id>/room`, new moderate actions, migration `engage/0011`; Django rules mirror `forge-live` through a shared case table (#164)
 - Live classroom Phase 0: "Check this device" page (`/engage/check`) that tests the class server, live video, the port-443 backup relay, microphone and camera and gives a green/yellow/red answer with a copy-for-IT report; `POST /api/engage/connection-check`; `media.set_publish_rights` for mute-all that sticks; new `rust/forge-live` crate (mic/camera/share policy, breakout room planning, sign-off suggestion); media server on the current VPS for the beta (`deploy/livekit/setup-same-host.sh`, Coolify proxy routes for video./turn., `video` and `turn` reserved as tenant addresses), own-server layout kept for later, how-to in `docs/forge-live-classroom.md` (#164)
+- Oil and Gas Safety: Offshore Core (draft 0.1.0), the first course of the oil and gas module:
+  a 12-part story course (Tasha's first hitch on the Iron Pelican) on Stop Work Authority,
+  helicopter and basket transfers, alarms and muster, man overboard, permits to work and
+  Piper Alpha, dropped objects, hands, H2S, leaks and ESD, and fatigue and weather, with 11
+  games, Coach Ray narration and a 40-item final bank (15 drawn, 80% to pass). New company
+  settings choose which oil and gas paths (Upstream, Midstream, Downstream) learners see, and
+  six new site slots fill in alarms, muster, lifeboat, permit system and stop-work contact.
+  New "Oil and Gas Safety" learner folder. (#165)
 - Guard Check (3D), a new Unity walk in Forge Manufacturing Lesson 8 (machine guarding):
   the learner walks Line Two before first shift and tags what could take a hand (a
   bypassed interlock, a belt guard off, gloves at a drill press, grinder gaps, shop air at
@@ -38,6 +46,13 @@ written after the fact from the git history.
   picked by the launch seed, so a retake moves the machines. Room layouts can now use
   cylinders, turned and glowing boxes, and side-angle close-ups (`angle`). Needs a new
   games WebGL build from the Mac. (#167)
+- Tank Watch (3D), a new Unity shift in Forge Manufacturing Lesson 13 (confined spaces):
+  the learner works in a tank bay while a permit crew gets ready to go into Tank Four and
+  makes nine calls (a dropped wrench, a worker down, "just a look", an attendant who wants
+  to go in, an engine at the blower, one gas reading, no rescue set up, an open pit, and
+  one job done right). Awareness only: no right answer ever sends anyone in. The Shift
+  Call room view's "didn't load" message no longer names the spill bay. Needs a new games
+  WebGL build from the Mac. (#168)
 - Public website: a course library section with every course and its trailer (Forge
   Manufacturing, Forklift and Hazard Communication as available now; Hospitality (until
   Jay signs off its content), Heat Illness, California Workplace Violence, Warehouse and Construction as coming soon), a
@@ -179,6 +194,8 @@ written after the fact from the git history.
 
 ### Changed
 
+- Public website: the languages card and FAQ now say "Spanish" instead of "Mexican
+  Spanish", and list Portuguese and Arabic as coming soon.
 - HazCom (Your Right to Know + California): safety reviewer fixes. Nitrogen lesson now says the
   cylinder label does warn in words ("May displace oxygen..."); the training degreaser is a
   fictional brand with 555 numbers (no real company or emergency line); California says

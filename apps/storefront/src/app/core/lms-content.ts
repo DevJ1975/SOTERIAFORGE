@@ -133,7 +133,7 @@ export const LMS_FAQ: readonly LmsFaq[] = [
   },
   {
     q: 'Is Soteria Forge available in Spanish?',
-    a: 'The help center is in English and Spanish today. Forge Manufacturing in Mexican Spanish is in testing, with a native speaker reviewing every line before it ships.',
+    a: 'The help center is in English and Spanish today. Forge Manufacturing in Spanish is in testing, with a native speaker reviewing every line before it ships. Portuguese and Arabic are coming soon.',
   },
   {
     q: 'How much does Soteria Forge cost, and is there a free trial?',

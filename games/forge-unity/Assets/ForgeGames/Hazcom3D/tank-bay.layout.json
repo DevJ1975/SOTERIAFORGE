@@ -1,0 +1,823 @@
+{
+  "about": "Tank bay, Tank 4 (Forge Manufacturing L13 Tank Watch, a 3D shift call). Written by Tools~/hazcom3d/tank_bay.py: edit that and re-run, not this file. Unity coordinates in meters: x right, y up, z forward from the door. Beat ids match the game file (backend/data/library/general-industry/confined_spaces/games/tankwatch.game.json); each beat starts from `reset`, then `<beat>-setup`.",
+  "scene": "TankBay",
+  "room": {
+    "size": [9, 3.6, 7.5],
+    "floor": "concrete_floor_worn_001",
+    "walls": "concrete_wall_004",
+    "floorTile": 2.0,
+    "wallTile": 2.5,
+    "hdri": "empty_warehouse_01"
+  },
+  "materials": {},
+  "props": [
+    {
+      "id": "tube-0",
+      "model": "mounted_fluorescent_lights",
+      "pos": [-2.2, 3.55, -1.2],
+      "rotY": 0,
+      "hang": true,
+      "emissive": [0.95, 1.0, 0.98, 2.0]
+    },
+    {
+      "id": "tube-1",
+      "model": "mounted_fluorescent_lights",
+      "pos": [1.2, 3.55, -1.2],
+      "rotY": 0,
+      "hang": true,
+      "emissive": [0.95, 1.0, 0.98, 2.0]
+    },
+    {
+      "id": "tube-2",
+      "model": "mounted_fluorescent_lights",
+      "pos": [-2.2, 3.55, 2.0],
+      "rotY": 0,
+      "hang": true,
+      "emissive": [0.95, 1.0, 0.98, 2.0]
+    },
+    {
+      "id": "tube-3",
+      "model": "mounted_fluorescent_lights",
+      "pos": [1.2, 3.55, 2.0],
+      "rotY": 0,
+      "hang": true,
+      "emissive": [0.95, 1.0, 0.98, 2.0]
+    }
+  ],
+  "boxes": [
+    {
+      "id": "tank-shell",
+      "pos": [-0.8, 0.25, 2.0],
+      "size": [2.2, 2.2, 3.2],
+      "color": [0.55, 0.57, 0.56],
+      "smooth": 0.45,
+      "shape": "cylinder",
+      "axis": "z",
+      "metal": 0.5
+    },
+    {
+      "id": "tank-head",
+      "pos": [-0.8, 0.22, 0.39],
+      "size": [2.26, 2.26, 0.04],
+      "color": [0.5, 0.52, 0.51],
+      "smooth": 0.4,
+      "shape": "cylinder",
+      "axis": "z",
+      "metal": 0.5
+    },
+    {
+      "id": "saddle-a",
+      "pos": [-0.8, 0, 0.9],
+      "size": [1.7, 0.42, 0.3],
+      "color": [0.3, 0.31, 0.33],
+      "smooth": 0.3,
+      "metal": 0.4
+    },
+    {
+      "id": "saddle-b",
+      "pos": [-0.8, 0, 3.1],
+      "size": [1.7, 0.42, 0.3],
+      "color": [0.3, 0.31, 0.33],
+      "smooth": 0.3,
+      "metal": 0.4
+    },
+    {
+      "id": "manway-neck",
+      "pos": [-0.8, 0.59, 0.24],
+      "size": [0.72, 0.72, 0.3],
+      "color": [0.62, 0.63, 0.64],
+      "smooth": 0.5,
+      "shape": "cylinder",
+      "axis": "z",
+      "metal": 0.7
+    },
+    {
+      "id": "manway-flange",
+      "pos": [-0.8, 0.52, 0.08],
+      "size": [0.86, 0.86, 0.04],
+      "color": [0.62, 0.63, 0.64],
+      "smooth": 0.5,
+      "shape": "cylinder",
+      "axis": "z",
+      "metal": 0.7
+    },
+    {
+      "id": "manway-cover",
+      "pos": [-0.05, 0, 0.2],
+      "size": [0.8, 0.8, 0.04],
+      "color": [0.62, 0.63, 0.64],
+      "smooth": 0.4,
+      "metal": 0.7,
+      "rotX": -12
+    },
+    {
+      "id": "davit-post",
+      "pos": [-0.18, 0, -0.15],
+      "size": [0.08, 1.78, 0.08],
+      "color": [0.95, 0.75, 0.06],
+      "smooth": 0.4,
+      "metal": 0.3
+    },
+    {
+      "id": "davit-base",
+      "pos": [-0.18, 0, -0.15],
+      "size": [0.4, 0.04, 0.4],
+      "color": [0.95, 0.75, 0.06],
+      "smooth": 0.4,
+      "metal": 0.3
+    },
+    {
+      "id": "davit-arm",
+      "pos": [-0.49, 1.71, -0.15],
+      "size": [0.66, 0.07, 0.07],
+      "color": [0.95, 0.75, 0.06],
+      "smooth": 0.4,
+      "metal": 0.3
+    },
+    {
+      "id": "davit-winch",
+      "pos": [-0.18, 1.0, -0.26],
+      "size": [0.16, 0.2, 0.14],
+      "color": [0.08, 0.08, 0.09],
+      "smooth": 0.4,
+      "metal": 0.5
+    },
+    {
+      "id": "davit-line",
+      "pos": [-0.8, 0.95, -0.15],
+      "size": [0.012, 0.76, 0.012],
+      "color": [0.9, 0.75, 0.1],
+      "smooth": 0.3,
+      "shape": "cylinder",
+      "axis": "y"
+    },
+    {
+      "id": "blower",
+      "pos": [1.35, 0, -0.35],
+      "size": [0.5, 0.5, 0.45],
+      "color": [0.95, 0.75, 0.06],
+      "smooth": 0.4,
+      "metal": 0.3
+    },
+    {
+      "id": "duct",
+      "pos": [0.3, 0.31, -0.05],
+      "size": [1.85, 0.22, 0.22],
+      "color": [0.95, 0.8, 0.15],
+      "smooth": 0.3,
+      "shape": "cylinder",
+      "axis": "x"
+    },
+    {
+      "id": "duct-elbow",
+      "pos": [-0.5, 0.425, -0.05],
+      "size": [0.22, 0.55, 0.22],
+      "color": [0.95, 0.8, 0.15],
+      "smooth": 0.3,
+      "shape": "cylinder",
+      "axis": "y"
+    },
+    {
+      "id": "stool-top",
+      "pos": [-1.5, 0.62, -0.2],
+      "size": [0.45, 0.04, 0.34],
+      "color": [0.75, 0.75, 0.77],
+      "smooth": 0.4,
+      "metal": 0.6
+    },
+    {
+      "id": "stool-leg-0",
+      "pos": [-1.69, 0, -0.34],
+      "size": [0.03, 0.62, 0.03],
+      "color": [0.75, 0.75, 0.77],
+      "smooth": 0.4,
+      "metal": 0.6
+    },
+    {
+      "id": "stool-leg-1",
+      "pos": [-1.31, 0, -0.34],
+      "size": [0.03, 0.62, 0.03],
+      "color": [0.75, 0.75, 0.77],
+      "smooth": 0.4,
+      "metal": 0.6
+    },
+    {
+      "id": "stool-leg-2",
+      "pos": [-1.69, 0, -0.06],
+      "size": [0.03, 0.62, 0.03],
+      "color": [0.75, 0.75, 0.77],
+      "smooth": 0.4,
+      "metal": 0.6
+    },
+    {
+      "id": "stool-leg-3",
+      "pos": [-1.31, 0, -0.06],
+      "size": [0.03, 0.62, 0.03],
+      "color": [0.75, 0.75, 0.77],
+      "smooth": 0.4,
+      "metal": 0.6
+    },
+    {
+      "id": "stool-step",
+      "pos": [-1.5, 0.3, -0.3],
+      "size": [0.4, 0.03, 0.16],
+      "color": [0.75, 0.75, 0.77],
+      "smooth": 0.4,
+      "metal": 0.6
+    },
+    {
+      "id": "gen-near-frame",
+      "pos": [-0.15, 0, -0.7],
+      "size": [0.78, 0.58, 0.5],
+      "color": [0.92, 0.66, 0.08],
+      "smooth": 0.4,
+      "metal": 0.3,
+      "rotY": 10
+    },
+    {
+      "id": "gen-near-engine",
+      "pos": [-0.15, 0.58, -0.7],
+      "size": [0.5, 0.12, 0.34],
+      "color": [0.08, 0.08, 0.09],
+      "smooth": 0.4,
+      "metal": 0.5,
+      "rotY": 10
+    },
+    {
+      "id": "gen-near-exhaust",
+      "pos": [0.15, 0.58, -0.7],
+      "size": [0.06, 0.2, 0.06],
+      "color": [0.3, 0.2, 0.15],
+      "smooth": 0.5,
+      "shape": "cylinder",
+      "axis": "y",
+      "metal": 0.8,
+      "glow": [1.0, 0.35, 0.1, 0.6]
+    },
+    {
+      "id": "gen-far-frame",
+      "pos": [3.7, 0, 2.9],
+      "size": [0.78, 0.58, 0.5],
+      "color": [0.92, 0.66, 0.08],
+      "smooth": 0.4,
+      "metal": 0.3,
+      "rotY": 0
+    },
+    {
+      "id": "gen-far-engine",
+      "pos": [3.7, 0.58, 2.9],
+      "size": [0.5, 0.12, 0.34],
+      "color": [0.08, 0.08, 0.09],
+      "smooth": 0.4,
+      "metal": 0.5,
+      "rotY": 0
+    },
+    {
+      "id": "gen-far-exhaust",
+      "pos": [4.0, 0.58, 2.9],
+      "size": [0.06, 0.2, 0.06],
+      "color": [0.3, 0.2, 0.15],
+      "smooth": 0.5,
+      "shape": "cylinder",
+      "axis": "y",
+      "metal": 0.8,
+      "glow": [1.0, 0.35, 0.1, 0.6]
+    },
+    {
+      "id": "wrench",
+      "pos": [-0.7, 0.59, -0.02],
+      "size": [0.24, 0.02, 0.04],
+      "color": [0.62, 0.63, 0.64],
+      "smooth": 0.6,
+      "metal": 0.9,
+      "rotY": 20
+    },
+    {
+      "id": "beacon-plate",
+      "pos": [0.95, 2.2, 3.73],
+      "size": [0.2, 0.2, 0.04],
+      "color": [0.08, 0.08, 0.09],
+      "smooth": 0.4
+    },
+    {
+      "id": "beacon-off",
+      "pos": [0.95, 2.295, 3.66],
+      "size": [0.12, 0.15, 0.12],
+      "color": [0.45, 0.28, 0.1],
+      "smooth": 0.6,
+      "shape": "cylinder",
+      "axis": "y"
+    },
+    {
+      "id": "beacon-on",
+      "pos": [0.95, 2.29, 3.66],
+      "size": [0.13, 0.16, 0.13],
+      "color": [1.0, 0.55, 0.05],
+      "smooth": 0.6,
+      "shape": "cylinder",
+      "axis": "y",
+      "glow": [1.0, 0.5, 0.05, 4.0]
+    },
+    {
+      "id": "pit-rim-n",
+      "pos": [2.7, 0, -0.13],
+      "size": [1.0, 0.03, 0.05],
+      "color": [0.62, 0.63, 0.64],
+      "smooth": 0.4,
+      "metal": 0.6
+    },
+    {
+      "id": "pit-rim-s",
+      "pos": [2.7, 0, -1.07],
+      "size": [1.0, 0.03, 0.05],
+      "color": [0.62, 0.63, 0.64],
+      "smooth": 0.4,
+      "metal": 0.6
+    },
+    {
+      "id": "pit-rim-e",
+      "pos": [3.17, 0, -0.6],
+      "size": [0.05, 0.03, 1.0],
+      "color": [0.62, 0.63, 0.64],
+      "smooth": 0.4,
+      "metal": 0.6
+    },
+    {
+      "id": "pit-rim-w",
+      "pos": [2.23, 0, -0.6],
+      "size": [0.05, 0.03, 1.0],
+      "color": [0.62, 0.63, 0.64],
+      "smooth": 0.4,
+      "metal": 0.6
+    },
+    {
+      "id": "pit-cover",
+      "pos": [3.65, 0, -0.6],
+      "size": [0.04, 0.9, 0.9],
+      "color": [0.45, 0.46, 0.47],
+      "smooth": 0.35,
+      "metal": 0.7,
+      "rotZ": -14
+    },
+    {
+      "id": "pit-post-0",
+      "pos": [1.95, 0, -1.35],
+      "size": [0.06, 1.0, 0.06],
+      "color": [0.95, 0.4, 0.05],
+      "smooth": 0.4
+    },
+    {
+      "id": "pit-base-0",
+      "pos": [1.95, 0, -1.35],
+      "size": [0.3, 0.05, 0.3],
+      "color": [0.08, 0.08, 0.09],
+      "smooth": 0.4
+    },
+    {
+      "id": "pit-post-1",
+      "pos": [3.45, 0, -1.35],
+      "size": [0.06, 1.0, 0.06],
+      "color": [0.95, 0.4, 0.05],
+      "smooth": 0.4
+    },
+    {
+      "id": "pit-base-1",
+      "pos": [3.45, 0, -1.35],
+      "size": [0.3, 0.05, 0.3],
+      "color": [0.08, 0.08, 0.09],
+      "smooth": 0.4
+    },
+    {
+      "id": "pit-post-2",
+      "pos": [3.45, 0, 0.15],
+      "size": [0.06, 1.0, 0.06],
+      "color": [0.95, 0.4, 0.05],
+      "smooth": 0.4
+    },
+    {
+      "id": "pit-base-2",
+      "pos": [3.45, 0, 0.15],
+      "size": [0.3, 0.05, 0.3],
+      "color": [0.08, 0.08, 0.09],
+      "smooth": 0.4
+    },
+    {
+      "id": "pit-post-3",
+      "pos": [1.95, 0, 0.15],
+      "size": [0.06, 1.0, 0.06],
+      "color": [0.95, 0.4, 0.05],
+      "smooth": 0.4
+    },
+    {
+      "id": "pit-base-3",
+      "pos": [1.95, 0, 0.15],
+      "size": [0.3, 0.05, 0.3],
+      "color": [0.08, 0.08, 0.09],
+      "smooth": 0.4
+    },
+    {
+      "id": "pit-tape-0",
+      "pos": [2.7, 0.88, -1.35],
+      "size": [1.5, 0.07, 0.012],
+      "color": [0.98, 0.8, 0.05],
+      "smooth": 0.3,
+      "rotY": 0
+    },
+    {
+      "id": "pit-tape-1",
+      "pos": [3.45, 0.88, -0.6],
+      "size": [1.5, 0.07, 0.012],
+      "color": [0.98, 0.8, 0.05],
+      "smooth": 0.3,
+      "rotY": 90
+    },
+    {
+      "id": "pit-tape-2",
+      "pos": [2.7, 0.88, 0.15],
+      "size": [1.5, 0.07, 0.012],
+      "color": [0.98, 0.8, 0.05],
+      "smooth": 0.3,
+      "rotY": 0
+    },
+    {
+      "id": "pit-tape-3",
+      "pos": [1.95, 0.88, -0.6],
+      "size": [1.5, 0.07, 0.012],
+      "color": [0.98, 0.8, 0.05],
+      "smooth": 0.3,
+      "rotY": 90
+    }
+  ],
+  "decals": [
+    {
+      "id": "manway-dark",
+      "tex": "tank-manway-dark",
+      "pos": [-0.8, 0.95, 0.05500000000000005],
+      "rotY": 180,
+      "size": [0.6, 0.6],
+      "cutout": true
+    },
+    {
+      "id": "sign-prcs",
+      "tex": "tank-sign-prcs",
+      "pos": [-0.75, 2.16, 0.365],
+      "rotY": 180,
+      "size": [0.78, 0.52]
+    },
+    {
+      "id": "tank-number",
+      "tex": "tank-number",
+      "pos": [-1.42, 1.55, 0.365],
+      "rotY": 180,
+      "size": [0.44, 0.22],
+      "cutout": true
+    },
+    {
+      "id": "pit-dark",
+      "tex": "tank-pit-dark",
+      "pos": [2.7, 0.004, -0.6],
+      "rotY": 0,
+      "size": [0.92, 0.92],
+      "floor": true
+    },
+    {
+      "id": "luis",
+      "tex": "tank-luis",
+      "pos": [0.45, 0.85, -0.5],
+      "rotY": 196,
+      "size": [0.85, 1.7],
+      "cutout": true
+    },
+    {
+      "id": "jordan",
+      "tex": "tank-jordan",
+      "pos": [-1.95, 0.83, -0.45],
+      "rotY": 172,
+      "size": [0.6, 1.66],
+      "cutout": true
+    },
+    {
+      "id": "dana",
+      "tex": "tank-dana",
+      "pos": [0.05, 0.83, -0.75],
+      "rotY": 188,
+      "size": [0.66, 1.66],
+      "cutout": true
+    },
+    {
+      "id": "mike",
+      "tex": "tank-mike",
+      "pos": [-1.52, 0.725, -0.35],
+      "rotY": 180,
+      "size": [1.05, 1.45],
+      "cutout": true
+    },
+    {
+      "id": "down",
+      "tex": "tank-down",
+      "pos": [-0.78, 0.7999999999999999, 0.030000000000000027],
+      "rotY": 180,
+      "size": [0.58, 0.17],
+      "cutout": true
+    },
+    {
+      "id": "banner",
+      "tex": "banner-trainovations",
+      "pos": [2.4, 2.8, 3.725],
+      "rotY": 180,
+      "size": [2.1, 0.56]
+    }
+  ],
+  "lights": [
+    {
+      "pos": [-2.2, 3.35, -1.2],
+      "intensity": 3.0,
+      "range": 7.5,
+      "color": [1.0, 0.97, 0.92]
+    },
+    {
+      "pos": [1.2, 3.35, -1.2],
+      "intensity": 3.0,
+      "range": 7.5,
+      "color": [1.0, 0.97, 0.92]
+    },
+    {
+      "pos": [-2.2, 3.35, 2.0],
+      "intensity": 3.0,
+      "range": 7.5,
+      "color": [1.0, 0.97, 0.92]
+    },
+    {
+      "pos": [1.2, 3.35, 2.0],
+      "intensity": 3.0,
+      "range": 7.5,
+      "color": [1.0, 0.97, 0.92]
+    }
+  ],
+  "stands": [
+    {
+      "id": "bay",
+      "label": "Tank 4",
+      "pos": [-0.35, 1.62, -2.75],
+      "yaw": 2,
+      "pitch": 9
+    },
+    {
+      "id": "pit",
+      "label": "Pit",
+      "pos": [1.2, 1.62, -2.6],
+      "yaw": 38,
+      "pitch": 30
+    }
+  ],
+  "spots": [],
+  "hidden": [
+    "davit-post",
+    "davit-base",
+    "davit-arm",
+    "davit-winch",
+    "davit-line",
+    "blower",
+    "duct",
+    "duct-elbow",
+    "gen-near-frame",
+    "gen-near-engine",
+    "gen-near-exhaust",
+    "gen-far-frame",
+    "gen-far-engine",
+    "gen-far-exhaust",
+    "stool-top",
+    "stool-step",
+    "stool-leg-0",
+    "stool-leg-1",
+    "stool-leg-2",
+    "stool-leg-3",
+    "pit-post-0",
+    "pit-post-1",
+    "pit-post-2",
+    "pit-post-3",
+    "pit-base-0",
+    "pit-base-1",
+    "pit-base-2",
+    "pit-base-3",
+    "pit-tape-0",
+    "pit-tape-1",
+    "pit-tape-2",
+    "pit-tape-3",
+    "luis",
+    "jordan",
+    "dana",
+    "mike",
+    "down",
+    "wrench",
+    "beacon-on"
+  ],
+  "beats": {
+    "reset": {
+      "hide": [
+        "davit-post",
+        "davit-base",
+        "davit-arm",
+        "davit-winch",
+        "davit-line",
+        "blower",
+        "duct",
+        "duct-elbow",
+        "gen-near-frame",
+        "gen-near-engine",
+        "gen-near-exhaust",
+        "gen-far-frame",
+        "gen-far-engine",
+        "gen-far-exhaust",
+        "stool-top",
+        "stool-step",
+        "stool-leg-0",
+        "stool-leg-1",
+        "stool-leg-2",
+        "stool-leg-3",
+        "pit-post-0",
+        "pit-post-1",
+        "pit-post-2",
+        "pit-post-3",
+        "pit-base-0",
+        "pit-base-1",
+        "pit-base-2",
+        "pit-base-3",
+        "pit-tape-0",
+        "pit-tape-1",
+        "pit-tape-2",
+        "pit-tape-3",
+        "luis",
+        "jordan",
+        "dana",
+        "mike",
+        "down",
+        "wrench",
+        "beacon-on"
+      ],
+      "stand": "bay"
+    },
+    "t1-setup": {
+      "show": [
+        "wrench",
+        "jordan",
+        "stool-top",
+        "stool-step",
+        "stool-leg-0",
+        "stool-leg-1",
+        "stool-leg-2",
+        "stool-leg-3",
+        "davit-post",
+        "davit-base",
+        "davit-arm",
+        "davit-winch",
+        "davit-line",
+        "blower",
+        "duct",
+        "duct-elbow"
+      ]
+    },
+    "t1-a": {
+      "hide": ["wrench"]
+    },
+    "t1-done": {
+      "show": ["dana"]
+    },
+    "t2-setup": {
+      "show": [
+        "stool-top",
+        "stool-step",
+        "stool-leg-0",
+        "stool-leg-1",
+        "stool-leg-2",
+        "stool-leg-3"
+      ]
+    },
+    "t2-a": {
+      "show": ["down"]
+    },
+    "t2-done": {
+      "show": ["beacon-on", "luis"]
+    },
+    "t3-setup": {
+      "show": [
+        "davit-post",
+        "davit-base",
+        "davit-arm",
+        "davit-winch",
+        "davit-line",
+        "blower",
+        "duct",
+        "duct-elbow"
+      ]
+    },
+    "t3-a": {
+      "show": ["mike"]
+    },
+    "t3-done": {
+      "hide": ["mike"]
+    },
+    "t4-setup": {
+      "show": [
+        "davit-post",
+        "davit-base",
+        "davit-arm",
+        "davit-winch",
+        "davit-line",
+        "blower",
+        "duct",
+        "duct-elbow",
+        "luis"
+      ]
+    },
+    "t4-a": {
+      "show": ["down"]
+    },
+    "t4-done": {
+      "show": ["beacon-on"]
+    },
+    "t5-setup": {
+      "show": [
+        "davit-post",
+        "davit-base",
+        "davit-arm",
+        "davit-winch",
+        "davit-line",
+        "blower",
+        "duct",
+        "duct-elbow",
+        "luis"
+      ]
+    },
+    "t5-a": {
+      "show": ["gen-near-frame", "gen-near-engine", "gen-near-exhaust"]
+    },
+    "t5-done": {
+      "hide": ["gen-near-frame", "gen-near-engine", "gen-near-exhaust"],
+      "show": ["gen-far-frame", "gen-far-engine", "gen-far-exhaust"]
+    },
+    "t6-setup": {
+      "show": [
+        "davit-post",
+        "davit-base",
+        "davit-arm",
+        "davit-winch",
+        "davit-line",
+        "blower",
+        "duct",
+        "duct-elbow",
+        "luis",
+        "dana"
+      ]
+    },
+    "t6-a": {
+      "show": ["jordan"]
+    },
+    "t6-done": {
+      "hide": ["jordan"]
+    },
+    "t7-setup": {
+      "show": ["blower", "duct", "duct-elbow", "luis", "dana"]
+    },
+    "t7-a": {
+      "show": ["jordan"]
+    },
+    "t7-done": {
+      "show": ["davit-post", "davit-base", "davit-arm", "davit-winch", "davit-line"]
+    },
+    "t8-setup": {
+      "stand": "pit"
+    },
+    "t8-done": {
+      "show": [
+        "pit-post-0",
+        "pit-post-1",
+        "pit-post-2",
+        "pit-post-3",
+        "pit-base-0",
+        "pit-base-1",
+        "pit-base-2",
+        "pit-base-3",
+        "pit-tape-0",
+        "pit-tape-1",
+        "pit-tape-2",
+        "pit-tape-3"
+      ]
+    },
+    "t9-setup": {
+      "show": [
+        "davit-post",
+        "davit-base",
+        "davit-arm",
+        "davit-winch",
+        "davit-line",
+        "blower",
+        "duct",
+        "duct-elbow",
+        "luis",
+        "dana",
+        "jordan"
+      ]
+    }
+  }
+}
