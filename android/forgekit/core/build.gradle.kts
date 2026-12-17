@@ -24,7 +24,7 @@ val hostLibName = if (System.getProperty("os.name").lowercase().contains("mac"))
 }
 
 // 1. Compile the Rust library for this machine (debug is plenty for tests).
-val buildRustHost by tasks.registering(Exec::class) {
+val buildRustHost = tasks.register<Exec>("buildRustHost") {
     description = "Builds rust/forge-native for the host so tests can load it."
     workingDir = rustDir
     commandLine("cargo", "build", "--locked", "-q", "-p", "forge-native", "--lib")
@@ -36,7 +36,7 @@ val buildRustHost by tasks.registering(Exec::class) {
 }
 
 // 2. Ask UniFFI to write the Kotlin bindings from that library.
-val generateBindings by tasks.registering(Exec::class) {
+val generateBindings = tasks.register<Exec>("generateBindings") {
     description = "Generates the Kotlin bindings of rust/forge-native with UniFFI."
     dependsOn(buildRustHost)
     workingDir = rustDir

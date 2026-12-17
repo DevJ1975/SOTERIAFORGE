@@ -122,7 +122,11 @@ class Auth(val api: ApiClient, val store: TokenStore) {
      */
     suspend fun signOut() {
         store.load()?.refresh?.let { refresh ->
-            runCatching { api.sendIgnoringBody(Endpoint.post("auth/logout", LogoutBody(refresh))) }
+            try {
+                api.sendIgnoringBody(Endpoint.post("auth/logout", LogoutBody(refresh)))
+            } catch (e: ApiException) {
+                // Offline or already revoked: signing out on this device still goes ahead.
+            }
         }
         val device = store.load()?.device
         store.save(device?.let { Tokens(access = "", device = it) })

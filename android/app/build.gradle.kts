@@ -60,11 +60,21 @@ android {
         unitTests.all { it.systemProperty("robolectric.logging", "stdout") }
     }
 
+    packaging {
+        // JNA's .aar carries its stub for every CPU it ever supported. The Rust core is
+        // built for arm64, armv7 and x86_64 only, so drop the rest: a phone on another CPU
+        // would get the stub but no lesson engine. (x86_64 covers Chromebooks and emulators.)
+        jniLibs.excludes += setOf("lib/armeabi/**", "lib/mips/**", "lib/mips64/**", "lib/x86/**")
+    }
+
     lint {
         abortOnError = true
         checkDependencies = true
-        // New Play rules arrive through these; never silence them.
-        fatal += setOf("ExpiredTargetSdkVersion", "OldTargetApi")
+        // Fails the build once targetSdk is below what Google Play accepts. (OldTargetApi,
+        // "a newer API exists", stays a warning: we move to a new API on purpose, after
+        // testing, not the day it ships.)
+        fatal += "ExpiredTargetSdkVersion"
+        warning += "OldTargetApi"
     }
 }
 
@@ -80,7 +90,7 @@ kotlin {
 // Android NDK (ANDROID_NDK_HOME). android/README.md has the one-time setup.
 val rustDir = rootDir.resolve("../rust")
 val jniLibsDir = layout.projectDirectory.dir("src/main/jniLibs")
-val buildRustAndroid by tasks.registering(Exec::class) {
+val buildRustAndroid = tasks.register<Exec>("buildRustAndroid") {
     description = "Builds rust/forge-native for Android (arm64, armv7, x86_64) with cargo-ndk."
     workingDir = rustDir
     commandLine(
