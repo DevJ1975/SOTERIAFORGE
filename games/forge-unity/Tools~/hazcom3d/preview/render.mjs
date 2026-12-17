@@ -1,4 +1,4 @@
-// Screenshot a HazCom 3D layout with three.js (no Unity needed).
+// Screenshot a HazCom or LOTO 3D layout with three.js (no Unity needed).
 //   node render.mjs <three dir> <out.png> layout=storeroom stand=door [spot=<id>] [yaw=..]
 // <three dir> is an installed `three` npm package (npm i three in any folder).
 import http from 'node:http';
@@ -28,6 +28,8 @@ walk(path.join(threeDir, 'examples', 'jsm'), '/three/examples/jsm');
 for (const rel of [
   'Assets/ForgeGames/Hazcom3D',
   'Assets/ForgeGames/Art/Hazcom3D',
+  'Assets/ForgeGames/Loto3D',
+  'Assets/ForgeGames/Art/Loto3D',
   'Assets/ForgeGames/ThirdParty/PolyHaven',
 ])
   walk(path.join(project, rel), `/project/${rel}`);

@@ -41,7 +41,8 @@ namespace SoteriaForge.Games
                     return;
                 }
                 Debug.LogWarning($"[Forge] the 3D room {scene} isn't in this build");
-                if (string.IsNullOrEmpty((string)session.Config["imageUrl"])) { _missing = session.Template + " in 3D"; return; }
+                // A procedure still plays without its room: the card deck has every step.
+                if (session.Template != "procedure_bench" && string.IsNullOrEmpty((string)session.Config["imageUrl"])) { _missing = session.Template + " in 3D"; return; }
             }
             switch (session.Template)
             {
@@ -92,7 +93,12 @@ namespace SoteriaForge.Games
                 case "hazard_hunt": gameObject.AddComponent<StoreroomHuntView>(); break;
                 case "switchboard": gameObject.AddComponent<GloveLockerView>(); break;
                 // The bench finds the room itself (ForgeWorld.Current) and plays its beats.
-                case "procedure_bench": gameObject.AddComponent<ProcedureBenchView>(); break;
+                // In "hands" mode (Lockout Breakout) the learner works the devices in the
+                // room instead of a card deck; same rulebook, same score.
+                case "procedure_bench":
+                    if ((string)ForgeGameSession.Current.Config["mode"] == "hands") gameObject.AddComponent<ProcedureHandsView>();
+                    else gameObject.AddComponent<ProcedureBenchView>();
+                    break;
                 // Shift Call only plays in a room so far (HazCom Spill Bay 1).
                 case "shift_call": gameObject.AddComponent<ShiftCallRoomView>(); break;
                 default: _missing = template + " in 3D"; _loading = false; yield break;

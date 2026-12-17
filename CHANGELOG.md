@@ -29,6 +29,12 @@ written after the fact from the git history.
 
 ### Added
 
+- Lockout Breakout 3D (LOTO lesson 7): a Unity case-packer bay where the learner walks to the real
+  devices (panel, disconnects, HPU, elevator, accumulator, air drop) and picks a picture card for
+  each step. Same scoring rulebook as before, so results are unchanged; the web game stays as the
+  fallback. New hands-on view, moving-part beats (handles, needles, lift) and a list view for
+  keyboard and screen readers. LOTO course 0.4.0. Needs a Unity build on the Mac (#166).
+
 - Oil and Gas Safety: Offshore Core (draft 0.1.0), the first course of the oil and gas module:
   a 12-part story course (Tasha's first hitch on the Iron Pelican) on Stop Work Authority,
   helicopter and basket transfers, alarms and muster, man overboard, permits to work and
