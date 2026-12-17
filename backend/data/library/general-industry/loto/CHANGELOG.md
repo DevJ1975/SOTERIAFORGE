@@ -4,6 +4,12 @@ What changed in this lesson, newest first, written for trainers. The version is 
 `"version"` in course.json. It stays 0.x until the lesson's review is signed off.
 How to add an entry and pick major, minor or patch: docs/course-versioning.md.
 
+## [0.4.0] - 2026-12-17
+
+### Added
+
+- Lockout Breakout can now be played in 3D: the learner walks the case-packer bay and works each device by hand (the disconnects, the air valve, the elevator, the gauges, the lockout station), with the shortcuts offered right where they'd tempt someone. Same steps, same scoring and same pass mark as the card version, which stays as the fallback and as a List view inside the 3D game. Plays in 3D once the Forge games build with the bay is installed.
+
 ## [0.3.0] - 2026-12-16
 
 ### Added

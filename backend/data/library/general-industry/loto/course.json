@@ -1,7 +1,7 @@
 {
   "format": 1,
   "pack": "forge-manufacturing",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "category": "general-industry",
   "assetPrefix": "forge-mfg-l07-",
   "title": "Forge Manufacturing · Lesson 7: Lockout/Tagout (prototype)",
