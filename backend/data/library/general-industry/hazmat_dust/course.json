@@ -1,7 +1,7 @@
 {
   "format": 1,
   "pack": "forge-manufacturing",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "category": "general-industry",
   "assetPrefix": "forge-mfg-l12-",
   "title": "Forge Manufacturing · Lesson 12: HazMat and Combustible Dust",
@@ -90,6 +90,28 @@
         "notes": "Coach Ray's story is fictional, based on the pattern of real dust explosions. Ask: what dusts do we make here, and where does it settle?"
       },
       {
+        "id": "goals",
+        "title": "What you'll be able to do",
+        "layout": "title",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "bullets",
+            "id": "goals-b",
+            "items": [
+              "Know how dust explodes and clean it the safe way.",
+              "Store, pour and handle flammable liquids so they can't light.",
+              "Clean up a small, known spill, and walk away from a big one."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "By the end of this lesson you'll know how dust can explode, and how to clean it up the safe way. You'll store, pour and handle flammable liquids so they can't light. And you'll know when a spill is yours to clean up, and when to walk away and call it in.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "notes": "The lesson's goals in plain words. In a class, ask who has done this job and what went wrong; start from their answers."
+      },
+      {
         "id": "a2",
         "title": "How dust explodes",
         "layout": "media_right",
@@ -116,7 +138,8 @@
         "narration": {
           "script": "A fire needs fuel, oxygen and heat. A dust explosion needs two more things. The dust has to be dispersed in the air as a cloud, and it has to be confined in a room, a duct or a building. Fuel, oxygen, ignition, dispersion and confinement. That's the dust explosion pentagon. Take away any one side and it can't happen.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Draw the pentagon on a board. Ask which side this site controls best."
       },
       {
         "id": "a3",
@@ -143,7 +166,8 @@
         "narration": {
           "script": "More than you'd think. Wood, flour, sugar, plastics, rubber, paper, many chemicals, and metals like aluminum and magnesium. Fine dust that settles on beams, ledges, light fixtures and duct tops is the real danger. A layer about as thin as a paper clip, spread over a big area, can be enough fuel for a building-wide explosion.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Ask which dusts this site makes. Wood, plastic, metal, food?"
       },
       {
         "id": "a4",
@@ -164,7 +188,8 @@
         "background": {
           "kind": "color",
           "color": "#1B1E23"
-        }
+        },
+        "notes": "Transition to the scan. Untimed; retries allowed."
       }
     ],
     "b": [
@@ -189,18 +214,13 @@
               "No blowing dust with compressed air.",
               "Report leaking equipment and ducts."
             ]
-          },
-          {
-            "type": "callout",
-            "id": "b1-c",
-            "tone": "rule",
-            "text": "29 CFR 1910.22(a)."
           }
         ],
         "narration": {
           "script": "Housekeeping is the main defense against dust explosions. Clean often, including up high. Use an approved vacuum made for combustible dust, or gentle sweeping. Don't blow dust around with compressed air. That makes exactly the cloud you're trying to avoid. And report dust leaking from equipment or ducts.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Source: 29 CFR 1910.22(a).\n\nShow the approved vacuum used here and where it's kept."
       },
       {
         "id": "b2",
@@ -228,7 +248,8 @@
         "narration": {
           "script": "Keep sparks and heat away from dust and vapors. Hot work like welding and grinding needs a permit in dusty areas. Equipment gets grounded so static can't build up. And dust collectors, vents and suppression systems only work if they're maintained. Report anything damaged or bypassed.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Who issues hot work permits here?"
       },
       {
         "id": "b3",
@@ -256,7 +277,8 @@
         "narration": {
           "script": "Gasoline, solvents, thinners and many cleaners are flammable. It's the vapor that burns, not the liquid, and most vapors are heavier than air, so they can flow along the floor to a spark. Keep containers closed, use only what you need at your station, and keep them away from heat, sparks and flames.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Vapors travel along the floor to drains and pilot lights."
       },
       {
         "id": "b4",
@@ -279,18 +301,13 @@
               "60 gallons max for the most flammable.",
               "Doors closed, nothing else inside."
             ]
-          },
-          {
-            "type": "callout",
-            "id": "b4-c",
-            "tone": "rule",
-            "text": "29 CFR 1910.106(d)(3)."
           }
         ],
         "narration": {
           "script": "Flammable liquids are kept in approved safety cans and in flammable storage cabinets. A cabinet holds no more than sixty gallons of the most flammable categories. Keep the doors closed, don't store anything else in it, and never block it with boxes.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Source: 29 CFR 1910.106(d)(3).\n\nPoint out the nearest flammable cabinet and how full it is."
       },
       {
         "id": "b5",
@@ -313,18 +330,13 @@
               "Ground the drum.",
               "Clamp bare metal, then pour."
             ]
-          },
-          {
-            "type": "callout",
-            "id": "b5-c",
-            "tone": "rule",
-            "text": "29 CFR 1910.106(e)(6)(ii)."
           }
         ],
         "narration": {
           "script": "Pouring a flammable liquid builds up static electricity. One spark can light the vapor. When transferring the most flammable liquids from a drum to a container, bond the two together with a wire and ground the drum. Clamp onto bare metal, then pour.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Source: 29 CFR 1910.106(e)(6)(ii).\n\nDemonstrate bonding and grounding clamps on a real drum if possible."
       },
       {
         "id": "b6",
@@ -352,7 +364,8 @@
         "narration": {
           "script": "If something spills, stop and check the label and the safety data sheet first. Section six tells you how to clean up a spill. Section eight tells you what protection to wear. If it's small, you know what it is, and you're trained and equipped, you can clean it up yourself.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Open the SDS for a product used here and find sections 6 and 8."
       }
     ],
     "c": [
@@ -383,7 +396,8 @@
         "narration": {
           "script": "Put on the protection the SDS calls for. Stop the source if it's safe, like standing up a tipped bottle. Contain it with absorbent socks so it can't spread or reach a drain. Soak it up with pads, bag the waste, label it, and dispose of it the way your plant does. Then restock the spill kit.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Say clearly what this site allows workers to clean up, and who handles the rest."
       },
       {
         "id": "c2",
@@ -411,7 +425,8 @@
         "narration": {
           "script": "Spill kits sit near where chemicals are stored and used. Know where yours is before you need it, and what's inside: absorbent pads and socks, gloves, goggles and disposal bags. If you use it, tell someone so it gets refilled.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Walk to the nearest spill kit."
       },
       {
         "id": "c3",
@@ -435,18 +450,13 @@
               "Trained responders handle it.",
               "Emergency number: {{site.emergency_number}}."
             ]
-          },
-          {
-            "type": "callout",
-            "id": "c3-c",
-            "tone": "rule",
-            "text": "29 CFR 1910.120(q)."
           }
         ],
         "narration": {
           "script": "If the spill is large, you don't know what it is, it's spreading, it's giving off fumes, or someone is hurt, don't try to clean it up. Warn people nearby, get out upwind, and call your plant's emergency number. Trained emergency responders handle releases like that.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Source: 29 CFR 1910.120(q).\n\nOnly trained responders handle big or unknown releases. Name who that is here."
       },
       {
         "id": "c4",
@@ -467,7 +477,8 @@
         "background": {
           "kind": "color",
           "color": "#1B1E23"
-        }
+        },
+        "notes": "Close the story: what would have stopped the second blast?"
       }
     ]
   },
@@ -762,7 +773,7 @@
         "options": [
           {
             "id": "a",
-            "text": "Blow it off with compressed air"
+            "text": "Blow it off with compressed air so it clears fast"
           },
           {
             "id": "b",
@@ -782,7 +793,8 @@
         "feedback": {
           "correct": "An approved vacuum doesn't make a cloud.",
           "incorrect": "Blowing dust creates a cloud. Vacuum with approved equipment."
-        }
+        },
+        "critical": true
       },
       {
         "id": "k3",
@@ -826,12 +838,12 @@
           },
           {
             "id": "b",
-            "text": "Bond and ground the drum and container",
+            "text": "Bond and ground both",
             "isCorrect": true
           },
           {
             "id": "c",
-            "text": "Open all the windows"
+            "text": "Open all the windows and doors in the area to air it out"
           },
           {
             "id": "d",
@@ -856,7 +868,7 @@
           },
           {
             "id": "b",
-            "text": "Warn others, get out and call the emergency number",
+            "text": "Warn others, get out, call it in",
             "isCorrect": true
           },
           {
@@ -865,16 +877,186 @@
           },
           {
             "id": "d",
-            "text": "Wait to see if it stops"
+            "text": "Wait to see if it stops on its own before doing anything"
           }
         ],
         "answerKey": [],
         "feedback": {
           "correct": "Get out and call. Trained responders handle it.",
           "incorrect": "Big, unknown or fuming releases are for trained emergency responders. [1910.120(q)]"
+        },
+        "critical": true
+      },
+      {
+        "id": "k6",
+        "type": "mcq",
+        "prompt": "A finger drew a line through this dust. What does it tell you?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "The box is dirty but safe"
+          },
+          {
+            "id": "b",
+            "text": "The dust is thick enough to clean up now",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Nothing, dust on boxes is normal"
+          },
+          {
+            "id": "d",
+            "text": "It's time to blow it off with an air gun"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. A layer you can draw a line in is enough to fuel a flash fire or explosion. Clean it with an approved vacuum.",
+          "incorrect": "Settled dust like this can fuel an explosion. Vacuum it; never blow it."
+        },
+        "image": {
+          "src": "picture:dust_layer",
+          "alt": "A gloved finger drawing a line through a thick layer of fine dust on an electrical box."
+        },
+        "critical": true
+      },
+      {
+        "id": "k7",
+        "type": "mcq",
+        "prompt": "What is this worker doing right?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Wearing gloves"
+          },
+          {
+            "id": "b",
+            "text": "Using the vacuum on a spill"
+          },
+          {
+            "id": "c",
+            "text": "Vacuuming dust without making a cloud",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Cleaning only the floor and leaving the machine for later"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. Vacuuming removes dust without throwing it into the air.",
+          "incorrect": "The right move is vacuuming without raising a cloud."
+        },
+        "image": {
+          "src": "picture:vacuum",
+          "alt": "A worker cleaning dust off a machine with an industrial vacuum, no cloud in the air."
+        }
+      },
+      {
+        "id": "k8",
+        "type": "mcq",
+        "prompt": "What are the two wires clamped on here for?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Locking out the drum so no one moves it while you pour"
+          },
+          {
+            "id": "b",
+            "text": "Measuring the liquid"
+          },
+          {
+            "id": "c",
+            "text": "Holding the drum up"
+          },
+          {
+            "id": "d",
+            "text": "Bonding and grounding against static sparks",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. Bonding and grounding stop a static spark while you pour.",
+          "incorrect": "Those clamps bond and ground the containers so static can't spark."
+        },
+        "image": {
+          "src": "picture:bonding",
+          "alt": "A worker dispensing from a drum into a safety can with bonding and grounding wires clamped on."
+        }
+      },
+      {
+        "id": "k9",
+        "type": "mcq",
+        "prompt": "What should happen in this picture?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Everyone gets out and trained responders handle it",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Grab pads and start cleaning"
+          },
+          {
+            "id": "c",
+            "text": "Hose it to a drain"
+          },
+          {
+            "id": "d",
+            "text": "Wait a few minutes to see if the leak stops by itself"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. Big and spreading means leave, warn others and call it in.",
+          "incorrect": "Big leaks are for trained responders. Leave, warn and call."
+        },
+        "image": {
+          "src": "picture:big_spill",
+          "alt": "A large leak from a damaged tote, with a worker waving others toward the exit while on a radio."
+        },
+        "critical": true
+      },
+      {
+        "id": "k10",
+        "type": "mcq",
+        "prompt": "Why are flammable vapors dangerous near floor drains?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Most sink and travel along the floor to a spark",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "They rise and leave"
+          },
+          {
+            "id": "c",
+            "text": "They're harmless once spilled"
+          },
+          {
+            "id": "d",
+            "text": "They only burn when they're inside a closed can"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. Most vapors are heavier than air and creep to ignition sources.",
+          "incorrect": "Most flammable vapors sink and travel along the floor to a spark."
         }
       }
-    ]
+    ],
+    "drawCount": 8
   },
   "modules": [
     {
@@ -884,7 +1066,7 @@
           "type": "slides",
           "title": "The second blast: how dust explodes",
           "deck": "a",
-          "minutes": 5,
+          "minutes": 4,
           "tags": ["GI.HAZMAT.1"],
           "xp": 20
         },
@@ -908,7 +1090,7 @@
           "type": "slides",
           "title": "Housekeeping, ignition, and flammable liquids",
           "deck": "b",
-          "minutes": 11,
+          "minutes": 4,
           "tags": [
             "GI.HAZMAT.1",
             "GI.HAZMAT.2",
@@ -922,7 +1104,7 @@
           "type": "slides",
           "title": "Spills: clean it or call it",
           "deck": "c",
-          "minutes": 4,
+          "minutes": 3,
           "tags": ["GI.HAZMAT.3", "29 CFR 1910.120"],
           "xp": 20
         },
@@ -945,11 +1127,26 @@
         {
           "type": "quiz",
           "title": "Lesson 12: HazMat and Combustible Dust check",
-          "minutes": 4,
+          "minutes": 5,
           "tags": ["GI.HAZMAT"],
           "xp": 50
         }
       ]
     }
-  ]
+  ],
+  "objectives": [
+    {
+      "tag": "GI.HAZMAT.1",
+      "text": "Explain the dust explosion pentagon and secondary explosions, and clean combustible dust with an approved vacuum, never compressed air."
+    },
+    {
+      "tag": "GI.HAZMAT.2",
+      "text": "Store and dispense flammable liquids safely: closed safety cans and cabinets, ignition controlled, bonded and grounded when pouring."
+    },
+    {
+      "tag": "GI.HAZMAT.3",
+      "text": "Decide whether a spill is small and known enough to clean up using the SDS, or big, unknown or fuming enough to leave, warn others and call it in."
+    }
+  ],
+  "validForMonths": 12
 }

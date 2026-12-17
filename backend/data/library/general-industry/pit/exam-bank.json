@@ -16,7 +16,7 @@
         },
         {
           "id": "b",
-          "text": "The forks are heavy"
+          "text": "The forks are heavy and pull the front of the truck down"
         },
         {
           "id": "c",
@@ -30,7 +30,7 @@
       "answerKey": [],
       "feedback": {
         "correct": "Forklifts steer from the back, so the counterweight swings out on turns.",
-        "incorrect": "Forklifts steer from the back, so the counterweight swings out on turns."
+        "incorrect": "It isn't the forks or tires. Forklifts steer from the back, so the counterweight swings out on turns."
       }
     },
     {
@@ -46,7 +46,7 @@
         },
         {
           "id": "b",
-          "text": "Make eye contact and wait for a nod",
+          "text": "Eye contact, then wait for a nod",
           "isCorrect": true
         },
         {
@@ -61,7 +61,7 @@
       "answerKey": [],
       "feedback": {
         "correct": "If you can't see their eyes, they can't see you. Wait for the nod.",
-        "incorrect": "If you can't see their eyes, they can't see you. Wait for the nod."
+        "incorrect": "Waving, assuming or walking behind isn't proof. If you can't see their eyes, they can't see you."
       }
     },
     {
@@ -77,11 +77,11 @@
         },
         {
           "id": "b",
-          "text": "With a coworker riding the forks to spot"
+          "text": "Forward, with a coworker riding on the forks to spot for them"
         },
         {
           "id": "c",
-          "text": "With the load trailing, in reverse",
+          "text": "In reverse, with the load trailing",
           "isCorrect": true
         },
         {
@@ -92,7 +92,7 @@
       "answerKey": [],
       "feedback": {
         "correct": "When the load blocks the view, the driver travels with the load trailing. [1910.178(n)(4)]",
-        "incorrect": "When the load blocks the view, the driver travels with the load trailing. [1910.178(n)(4)]"
+        "incorrect": "No riders, and not forward blind. The driver travels in reverse with the load trailing. [1910.178(n)(4)]"
       }
     },
     {
@@ -123,7 +123,7 @@
       "answerKey": [],
       "feedback": {
         "correct": "Stay in marked walkways. Never walk under raised forks or ride the forks. [1910.178(m)(2), (m)(3)]",
-        "incorrect": "Stay in marked walkways. Never walk under raised forks or ride the forks. [1910.178(m)(2), (m)(3)]"
+        "incorrect": "Under raised forks, on the forks and beside a turning truck are all off-limits. Stay in the marked walkway. [1910.178(m)(2), (m)(3)]"
       }
     },
     {
@@ -135,7 +135,7 @@
       "options": [
         {
           "id": "a",
-          "text": "At least daily, and after each shift if used around the clock",
+          "text": "Before use, at least daily",
           "isCorrect": true
         },
         {
@@ -154,7 +154,7 @@
       "answerKey": [],
       "feedback": {
         "correct": "Trucks are examined before being placed in service, at least daily. [1910.178(q)(7)]",
-        "incorrect": "Trucks are examined before being placed in service, at least daily. [1910.178(q)(7)]"
+        "incorrect": "Weekly or monthly isn't enough. Before use, at least daily, and each shift if it runs around the clock. [1910.178(q)(7)]"
       }
     },
     {
@@ -166,11 +166,11 @@
       "options": [
         {
           "id": "a",
-          "text": "Use it until the end of the shift"
+          "text": "Use it until the end of the shift, then report it to maintenance"
         },
         {
           "id": "b",
-          "text": "Take it out of service until it's repaired",
+          "text": "Out of service until repaired",
           "isCorrect": true
         },
         {
@@ -185,7 +185,7 @@
       "answerKey": [],
       "feedback": {
         "correct": "A truck with a defect affecting safety is removed from service until restored. [1910.178(q)(7)]",
-        "incorrect": "A truck with a defect affecting safety is removed from service until restored. [1910.178(q)(7)]"
+        "incorrect": "Wiping it or using it lightly still runs a defective truck. It's out of service until repaired. [1910.178(q)(7)]"
       }
     },
     {
@@ -205,7 +205,7 @@
         },
         {
           "id": "c",
-          "text": "The trailer's brakes set and wheels chocked or restrained",
+          "text": "Brakes set and wheels chocked or restrained",
           "isCorrect": true
         },
         {
@@ -216,7 +216,7 @@
       "answerKey": [],
       "feedback": {
         "correct": "Highway truck brakes are set and wheel chocks placed (or a restraint used) during loading. [1910.178(k)(1)]",
-        "incorrect": "Highway truck brakes are set and wheel chocks placed (or a restraint used) during loading. [1910.178(k)(1)]"
+        "incorrect": "A spotter inside the trailer is in danger. Trailer brakes set and wheels chocked or restrained. [1910.178(k)(1)]"
       }
     },
     {
@@ -247,7 +247,7 @@
       "answerKey": [],
       "feedback": {
         "correct": "Load-engaging means fully lowered, controls neutral, power off, brakes set. [1910.178(m)(5)]",
-        "incorrect": "Load-engaging means fully lowered, controls neutral, power off, brakes set. [1910.178(m)(5)]"
+        "incorrect": "Raised forks are a trip and head hazard. Fully lowered, controls neutral, power off, brake set. [1910.178(m)(5)]"
       }
     },
     {
@@ -259,7 +259,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Only workers trained and evaluated on that truck in that workplace",
+          "text": "Only trained and evaluated workers",
           "isCorrect": true
         },
         {
@@ -268,7 +268,7 @@
         },
         {
           "id": "c",
-          "text": "Anyone with a driver's license"
+          "text": "Anyone with a valid state driver's license and a clean record"
         },
         {
           "id": "d",
@@ -278,7 +278,7 @@
       "answerKey": [],
       "feedback": {
         "correct": "Operators must complete training and an evaluation before operating. [1910.178(l)]",
-        "incorrect": "Operators must complete training and an evaluation before operating. [1910.178(l)]"
+        "incorrect": "A license or a video isn't training. Only trained and evaluated operators drive. [1910.178(l)]"
       }
     },
     {
@@ -309,7 +309,7 @@
       "answerKey": [],
       "feedback": {
         "correct": "Operator performance is evaluated at least once every three years. [1910.178(l)(4)(iii)]",
-        "incorrect": "Operator performance is evaluated at least once every three years. [1910.178(l)(4)(iii)]"
+        "incorrect": "Evaluation isn't one-time. It's at least every 3 years, and sooner after an incident or near miss. [1910.178(l)(4)(iii)]"
       }
     },
     {
@@ -325,7 +325,7 @@
         },
         {
           "id": "b",
-          "text": "Move it with someone watching"
+          "text": "Move it slowly with someone walking beside it to watch"
         },
         {
           "id": "c",
@@ -340,8 +340,9 @@
       "answerKey": [],
       "feedback": {
         "correct": "Untrained workers don't operate trucks, even for a few feet. [1910.178(l)]",
-        "incorrect": "Untrained workers don't operate trucks, even for a few feet. [1910.178(l)]"
-      }
+        "incorrect": "A few feet still counts. Untrained workers don't operate trucks. Get a trained operator. [1910.178(l)]"
+      },
+      "critical": true
     },
     {
       "id": "pit-12",
@@ -356,7 +357,7 @@
         },
         {
           "id": "b",
-          "text": "Use it if it seems fine"
+          "text": "Use it if it seems fine when you check it over yourself"
         },
         {
           "id": "c",
@@ -364,15 +365,288 @@
         },
         {
           "id": "d",
-          "text": "Leave it alone until it's repaired and released",
+          "text": "Leave it until it's repaired and released",
           "isCorrect": true
         }
       ],
       "answerKey": [],
       "feedback": {
         "correct": "A tagged-out truck stays out of service until it's repaired and released.",
-        "incorrect": "A tagged-out truck stays out of service until it's repaired and released."
+        "incorrect": "Tags aren't yours to remove or judge. Leave it alone until it's repaired and released."
       }
+    },
+    {
+      "id": "pit-13",
+      "objective": "GI.PIT.2",
+      "type": "mcq",
+      "prompt": "What is this operator doing?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Cleaning the forks for paint"
+        },
+        {
+          "id": "b",
+          "text": "Changing a tire"
+        },
+        {
+          "id": "c",
+          "text": "The pre-shift check",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Writing up a crash report after hitting the rack"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Check before use, at least daily. [1910.178(q)(7)]",
+        "incorrect": "This is the pre-shift check: forks, tires, fluids, horn, brakes. [1910.178(q)(7)]"
+      },
+      "image": {
+        "src": "picture:pre_shift",
+        "alt": "An operator crouching beside a forklift with a checklist, inspecting a fork and tire."
+      }
+    },
+    {
+      "id": "pit-14",
+      "objective": "GI.PIT.2",
+      "type": "mcq",
+      "prompt": "What makes this dock ready for a forklift to enter the trailer?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "The driver is waiting in the cab with the engine running"
+        },
+        {
+          "id": "b",
+          "text": "The trailer's lights"
+        },
+        {
+          "id": "c",
+          "text": "The doors are open"
+        },
+        {
+          "id": "d",
+          "text": "Chocks, restraint and dock plate in place",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Chocks or a restraint, plus a secure dock plate. [1910.178(k)(1)]",
+        "incorrect": "The safeguards are the chocks, the restraint and a secure dock plate. [1910.178(k)(1)]"
+      },
+      "image": {
+        "src": "picture:dock_edge",
+        "alt": "A trailer at a dock with wheel chocks and a vehicle restraint set, dock plate in place."
+      }
+    },
+    {
+      "id": "pit-15",
+      "objective": "GI.PIT.2",
+      "type": "mcq",
+      "prompt": "Is this forklift parked right?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Yes: forks flat, brake set, power off",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "No: forks should be up"
+        },
+        {
+          "id": "c",
+          "text": "No: it should face the exit"
+        },
+        {
+          "id": "d",
+          "text": "No: the key should stay in so the next driver can start right away"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Forks down, controls neutral, power off, brake set. [1910.178(m)(5)]",
+        "incorrect": "This is right: forks flat on the floor, controls in neutral, brake set and power off. [1910.178(m)(5)(ii)]"
+      },
+      "image": {
+        "src": "picture:parked",
+        "alt": "A forklift parked in its spot with forks flat on the floor and the operator walking away with the key."
+      }
+    },
+    {
+      "id": "pit-16",
+      "objective": "GI.PIT.2",
+      "type": "mcq",
+      "prompt": "What should happen to this truck?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Drive it carefully"
+        },
+        {
+          "id": "b",
+          "text": "Nobody drives it until it's repaired and released",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Wipe up the fluid and use it"
+        },
+        {
+          "id": "d",
+          "text": "Pull the tag off if you need it for one load"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Tagged and leaking: out of service.",
+        "incorrect": "A tag and a leak mean out of service. Leave it and report it."
+      },
+      "image": {
+        "src": "picture:tagged_out",
+        "alt": "A forklift with a red do-not-operate tag on the steering wheel and fluid under the mast."
+      }
+    },
+    {
+      "id": "pit-17",
+      "objective": "GI.PIT.3",
+      "type": "mcq",
+      "prompt": "What is happening in this picture?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A crash test"
+        },
+        {
+          "id": "b",
+          "text": "A race"
+        },
+        {
+          "id": "c",
+          "text": "A practical evaluation of a trainee",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "A trainee driving alone to practice before any training"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Operators are evaluated driving in the workplace before they're allowed to drive. [1910.178(l)(2)(ii)]",
+        "incorrect": "This is the practical evaluation a trainee must pass before driving at work. [1910.178(l)(2)(ii)]"
+      },
+      "image": {
+        "src": "picture:certified",
+        "alt": "A trainer with a clipboard evaluating a trainee driving a forklift through a cone course."
+      }
+    },
+    {
+      "id": "pit-18",
+      "objective": "GI.PIT.1",
+      "type": "mcq",
+      "prompt": "Why is this operator looking back over their shoulder?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "They're talking to someone riding on the back"
+        },
+        {
+          "id": "b",
+          "text": "They dropped something"
+        },
+        {
+          "id": "c",
+          "text": "They're checking the tires"
+        },
+        {
+          "id": "d",
+          "text": "The tall load blocks the view, so they drive in reverse",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. When the load blocks the view, travel with the load trailing. [1910.178(n)(4)]",
+        "incorrect": "A tall load blocks the forward view, so the operator drives in reverse. [1910.178(n)(4)]"
+      },
+      "image": {
+        "src": "picture:blind_spot",
+        "alt": "A forklift operator driving in reverse, looking back over their shoulder because a tall load blocks the front view."
+      }
+    },
+    {
+      "id": "pit-19",
+      "objective": "GI.PIT.1",
+      "type": "mcq",
+      "prompt": "You hear a forklift horn at a cross aisle. What do you do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Stop and look",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Keep walking"
+        },
+        {
+          "id": "c",
+          "text": "Walk faster"
+        },
+        {
+          "id": "d",
+          "text": "Wave so the operator knows you heard the horn and keep going"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. A horn means a truck is coming. Stop and look.",
+        "incorrect": "A horn is a warning. Stop and look before you go on."
+      }
+    },
+    {
+      "id": "pit-20",
+      "objective": "GI.PIT.1",
+      "type": "mcq",
+      "prompt": "A coworker is standing between a moving forklift and a wall. What's the rule?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Never drive toward someone in front of a fixed object",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "It's fine if the truck is slow"
+        },
+        {
+          "id": "c",
+          "text": "It's fine if they're looking"
+        },
+        {
+          "id": "d",
+          "text": "It's fine if the forks are lowered all the way to the floor"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. No one stands between a truck and a fixed object. [1910.178(m)(1)]",
+        "incorrect": "Slow, lowered or looking doesn't prevent a crush. Never drive at someone in front of a fixed object. [1910.178(m)(1)]"
+      },
+      "critical": true
     }
   ]
 }

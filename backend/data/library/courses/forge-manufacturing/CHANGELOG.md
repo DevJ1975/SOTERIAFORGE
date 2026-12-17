@@ -5,6 +5,12 @@ list (manifest.json, games.json). Each lesson and the final exam have their own
 changelog in their own folder. The version is in the VERSION file.
 How to add an entry and pick major, minor or patch: docs/course-versioning.md.
 
+## [0.2.0] - 2026-12-17
+
+### Added
+
+- Wave A repair tools: revise/apply_revisions.py and one revision file per lesson (the record of every lesson-check and exam-bank change, with checks for answer-length clues and matching feedback). build_final_exam.py rebuilt for the drawn final.
+
 ## [0.1.0] - 2026-12-11
 
 <!-- PR 113 -->

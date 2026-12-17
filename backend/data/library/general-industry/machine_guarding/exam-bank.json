@@ -11,12 +11,12 @@
       "options": [
         {
           "id": "a",
-          "text": "The die area of a punch press",
+          "text": "The die area of a press",
           "isCorrect": true
         },
         {
           "id": "b",
-          "text": "A motor's power cord"
+          "text": "The motor's power cord where it runs to the wall outlet"
         },
         {
           "id": "c",
@@ -30,7 +30,7 @@
       "answerKey": [],
       "feedback": {
         "correct": "The point of operation is where work is performed on the material. [1910.212(a)(3)]",
-        "incorrect": "The point of operation is where work is performed on the material. [1910.212(a)(3)]"
+        "incorrect": "The point of operation is where the work happens, like the die area of a punch press. [1910.212(a)(3)]"
       }
     },
     {
@@ -42,11 +42,11 @@
       "options": [
         {
           "id": "a",
-          "text": "A sharp edge on sheet metal"
+          "text": "A sharp, burred edge left on sheet metal after it's been cut"
         },
         {
           "id": "b",
-          "text": "Where two parts move together and can pull you in, like a belt onto a pulley",
+          "text": "Where two parts meet and pull you in",
           "isCorrect": true
         },
         {
@@ -61,7 +61,7 @@
       "answerKey": [],
       "feedback": {
         "correct": "Nip points pull fingers, clothing and hair into the pinch.",
-        "incorrect": "Nip points pull fingers, clothing and hair into the pinch."
+        "incorrect": "A sharp edge cuts, but a nip point pulls you in: two parts moving together, like a belt onto a pulley."
       }
     },
     {
@@ -92,7 +92,7 @@
       "answerKey": [],
       "feedback": {
         "correct": "Shafts, couplings, belts, pulleys, chains and gears are power transmission parts. [1910.219]",
-        "incorrect": "Shafts, couplings, belts, pulleys, chains and gears are power transmission parts. [1910.219]"
+        "incorrect": "Trays, lights and mats don't move. A shaft coupling transmits power and must be guarded. [1910.219]"
       }
     },
     {
@@ -116,14 +116,14 @@
         },
         {
           "id": "d",
-          "text": "It's bolted on and needs a tool to remove",
+          "text": "It's bolted on and takes a tool to remove",
           "isCorrect": true
         }
       ],
       "answerKey": [],
       "feedback": {
         "correct": "Fixed guards are a permanent part of the machine; interlocked guards stop the machine when opened.",
-        "incorrect": "Fixed guards are a permanent part of the machine; interlocked guards stop the machine when opened."
+        "incorrect": "Stopping when opened is an interlocked guard. A fixed guard is bolted on and takes a tool to remove."
       }
     },
     {
@@ -135,12 +135,12 @@
       "options": [
         {
           "id": "a",
-          "text": "Stops the machine when something breaks the beam",
+          "text": "Stops the machine if the beam is broken",
           "isCorrect": true
         },
         {
           "id": "b",
-          "text": "Lights up the work area"
+          "text": "Lights up the work area so the operator can see the parts better"
         },
         {
           "id": "c",
@@ -154,7 +154,7 @@
       "answerKey": [],
       "feedback": {
         "correct": "Breaking the light curtain's beam stops the hazardous motion.",
-        "incorrect": "Breaking the light curtain's beam stops the hazardous motion."
+        "incorrect": "A light curtain isn't a work light. Breaking its beam stops the hazardous motion."
       }
     },
     {
@@ -166,11 +166,11 @@
       "options": [
         {
           "id": "a",
-          "text": "A guard may create a new hazard if it's faster"
+          "text": "It may create a new hazard if it lets the line run faster"
         },
         {
           "id": "b",
-          "text": "A guard must not create a hazard of its own",
+          "text": "It must not create a hazard of its own",
           "isCorrect": true
         },
         {
@@ -185,7 +185,7 @@
       "answerKey": [],
       "feedback": {
         "correct": "Guards are affixed to the machine and must not themselves create a hazard. [1910.212(a)(2)]",
-        "incorrect": "Guards are affixed to the machine and must not themselves create a hazard. [1910.212(a)(2)]"
+        "incorrect": "A guard can't trade one hazard for another, and you shouldn't be able to reach through it. [1910.212(a)(2)]"
       }
     },
     {
@@ -205,7 +205,7 @@
         },
         {
           "id": "c",
-          "text": "Report it so it's fixed, and don't run the machine bypassed",
+          "text": "Report it and don't run it bypassed",
           "isCorrect": true
         },
         {
@@ -216,8 +216,9 @@
       "answerKey": [],
       "feedback": {
         "correct": "Never bypass a guard. Report it so the problem gets fixed properly.",
-        "incorrect": "Never bypass a guard. Report it so the problem gets fixed properly."
-      }
+        "incorrect": "Copying, ignoring or removing it puts people at risk. Report it and don't run it bypassed."
+      },
+      "critical": true
     },
     {
       "id": "guard-08",
@@ -247,8 +248,9 @@
       "answerKey": [],
       "feedback": {
         "correct": "Going past a guard for service, cleaning or jams means lockout first. [1910.147]",
-        "incorrect": "Going past a guard for service, cleaning or jams means lockout first. [1910.147]"
-      }
+        "incorrect": "Speed, gloves or a lookout don't control the energy. Going past a guard into the danger zone means lockout first. [1910.147]"
+      },
+      "critical": true
     },
     {
       "id": "guard-09",
@@ -259,7 +261,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Check that guards are on and interlocks work",
+          "text": "Guards on and interlocks working",
           "isCorrect": true
         },
         {
@@ -268,7 +270,7 @@
         },
         {
           "id": "c",
-          "text": "Check the paint"
+          "text": "Check the paint and labels on the machine for any wear or fading"
         },
         {
           "id": "d",
@@ -278,7 +280,7 @@
       "answerKey": [],
       "feedback": {
         "correct": "A quick pre-start look: guards on, interlocks working, nothing in the danger zone.",
-        "incorrect": "A quick pre-start look: guards on, interlocks working, nothing in the danger zone."
+        "incorrect": "Paint and labels can wait. Before you start: guards on, interlocks working, nothing in the danger zone."
       }
     },
     {
@@ -309,7 +311,7 @@
       "answerKey": [],
       "feedback": {
         "correct": "Work rests are adjusted closely, with a maximum opening of 1/8 inch. [1910.215(a)(4)]",
-        "incorrect": "Work rests are adjusted closely, with a maximum opening of 1/8 inch. [1910.215(a)(4)]"
+        "incorrect": "The work rest is within 1/8 inch. A wider gap can grab the part and your hand. [1910.215(a)(4)]"
       }
     },
     {
@@ -340,7 +342,7 @@
       "answerKey": [],
       "feedback": {
         "correct": "The adjustable tongue guard is kept within 1/4 inch of the wheel. [1910.215(b)(9)]",
-        "incorrect": "The adjustable tongue guard is kept within 1/4 inch of the wheel. [1910.215(b)(9)]"
+        "incorrect": "The tongue guard is within 1/4 inch, and it's never removed. [1910.215(b)(9)]"
       }
     },
     {
@@ -371,7 +373,284 @@
       "answerKey": [],
       "feedback": {
         "correct": "Cleaning air is under 30 psi, with effective chip guarding and PPE. [1910.242(b)]",
-        "incorrect": "Cleaning air is under 30 psi, with effective chip guarding and PPE. [1910.242(b)]"
+        "incorrect": "Cleaning air stays under 30 psi, with chip guarding and eye protection. [1910.242(b)]"
+      }
+    },
+    {
+      "id": "guard-13",
+      "objective": "GI.GUARD.1",
+      "type": "mcq",
+      "prompt": "Where is the point of operation in this picture?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Where the punch meets the steel sheet",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "The control buttons"
+        },
+        {
+          "id": "c",
+          "text": "The base of the press"
+        },
+        {
+          "id": "d",
+          "text": "The power cord that runs to the press motor"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. The point of operation is where the work happens.",
+        "incorrect": "The point of operation is where the work happens: where the punch meets the sheet."
+      },
+      "image": {
+        "src": "picture:point_op",
+        "alt": "The punch of a press brake coming down on a steel sheet while the operator's hands stay back."
+      }
+    },
+    {
+      "id": "guard-14",
+      "objective": "GI.GUARD.1",
+      "type": "mcq",
+      "prompt": "What hazard does this exposed coupling create?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A slip hazard"
+        },
+        {
+          "id": "b",
+          "text": "It can catch and wind clothing or hair",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "A fire hazard"
+        },
+        {
+          "id": "d",
+          "text": "Electrical shock, because the coupling carries current"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Rotating parts catch and wind. Couplings must be guarded. [1910.219]",
+        "incorrect": "Rotating couplings catch and wind sleeves, gloves and hair. They must be guarded. [1910.219]"
+      },
+      "image": {
+        "src": "picture:rotating",
+        "alt": "An exposed spinning shaft coupling between a motor and a pump."
+      },
+      "critical": true
+    },
+    {
+      "id": "guard-15",
+      "objective": "GI.GUARD.2",
+      "type": "mcq",
+      "prompt": "What type of guard is this?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A light curtain"
+        },
+        {
+          "id": "b",
+          "text": "An interlocked guard"
+        },
+        {
+          "id": "c",
+          "text": "A fixed guard",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "A two-hand control"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Bolted mesh that takes a tool to remove is a fixed guard.",
+        "incorrect": "Bolted-on mesh that takes a tool to remove is a fixed guard."
+      },
+      "image": {
+        "src": "picture:fixed_guard",
+        "alt": "A machine fully enclosed in bolted yellow mesh guards with a clear panel."
+      }
+    },
+    {
+      "id": "guard-16",
+      "objective": "GI.GUARD.2",
+      "type": "mcq",
+      "prompt": "What does the red switch on this guard door do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Counts how many times the door is opened each shift"
+        },
+        {
+          "id": "b",
+          "text": "Opens the door"
+        },
+        {
+          "id": "c",
+          "text": "Turns on the lights"
+        },
+        {
+          "id": "d",
+          "text": "Stops the machine when the door opens",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. That's an interlock: open the door, the machine stops.",
+        "incorrect": "That red switch is the interlock. Opening the door stops the machine."
+      },
+      "image": {
+        "src": "picture:interlock",
+        "alt": "A hinged clear guard door on a packaging machine with a red interlock switch on the frame."
+      }
+    },
+    {
+      "id": "guard-17",
+      "objective": "GI.GUARD.4",
+      "type": "mcq",
+      "prompt": "What is this machinist doing right?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Safety glasses and a safety nozzle aimed away",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Blowing chips toward a coworker"
+        },
+        {
+          "id": "c",
+          "text": "Blowing off their own clothes"
+        },
+        {
+          "id": "d",
+          "text": "Using full shop pressure to get the chips off faster"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Safety nozzle under 30 psi, aimed away, with eye protection. [1910.242(b)]",
+        "incorrect": "Never at people or clothes, and never at full pressure. Under 30 psi, aimed away, eyes protected. [1910.242(b)]"
+      },
+      "image": {
+        "src": "picture:air_gun",
+        "alt": "A machinist in safety glasses blowing chips off a fixture with a safety nozzle pointed away."
+      }
+    },
+    {
+      "id": "guard-18",
+      "objective": "GI.GUARD.2",
+      "type": "mcq",
+      "prompt": "Where should the upper blade guard on this band saw be?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Raised all the way"
+        },
+        {
+          "id": "b",
+          "text": "Lowered close to the work",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Removed for thick stock"
+        },
+        {
+          "id": "d",
+          "text": "Anywhere, as long as the operator keeps their hands at least a foot from the blade"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Adjustable guards are set close to the work.",
+        "incorrect": "Adjustable guards are set as close to the work as possible, every cut."
+      },
+      "image": {
+        "src": "picture:band_saw",
+        "alt": "An operator feeding wood into a band saw with its upper blade guard lowered close to the work."
+      }
+    },
+    {
+      "id": "guard-19",
+      "objective": "GI.GUARD.3",
+      "type": "mcq",
+      "prompt": "What is this operator doing right?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Putting the guard on themselves"
+        },
+        {
+          "id": "b",
+          "text": "Running the machine without the panel"
+        },
+        {
+          "id": "c",
+          "text": "Stopped the machine and is reporting the guard",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Waiting until the end of the shift to tell anyone"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Stop it, tag it, tell your supervisor.",
+        "incorrect": "A guard on the floor means stop, tag and report. Don't run it or wait."
+      },
+      "image": {
+        "src": "picture:report_guard",
+        "alt": "An operator showing a supervisor a stopped machine with a guard panel lying on the floor."
+      }
+    },
+    {
+      "id": "guard-20",
+      "objective": "GI.GUARD.4",
+      "type": "mcq",
+      "prompt": "When you first switch on a bench grinder, where should you stand?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Behind the wheel"
+        },
+        {
+          "id": "b",
+          "text": "Right in front of the wheel"
+        },
+        {
+          "id": "c",
+          "text": "To one side of the wheel",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Anywhere, as long as the eye shield is down and you're wearing glasses"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Stand aside at startup in case a wheel breaks.",
+        "incorrect": "A cracked wheel can burst at startup. Stand to one side."
       }
     }
   ]
