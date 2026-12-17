@@ -226,6 +226,10 @@ RESERVED_TENANT_IDS = frozenset(
         "assets",
         "staging",
         "content",
+        # games.<root> serves the Unity sims (deploy/vps/games); firetrainer.<root> is
+        # the stand-alone PASS trainer app.
+        "games",
+        "firetrainer",
         LIBRARY_TENANT_ID,
         PUBLIC_TENANT_ID,
     }

@@ -267,7 +267,19 @@ ADMIN_ROOT_DOMAIN = os.environ.get("FORGE_ADMIN_ROOT_DOMAIN", f"admin.{ROOT_DOMA
 # Platform hosts that never run our apps (SCORM content, static files, the API itself)
 # are left out: a script there must not be able to spend the refresh cookie. Keep
 # SCORM content on a separate registrable domain anyway (docs/archive/railway-go-live-plan.md, D9).
-CORS_UNTRUSTED_LABELS = ("api", "content", "static", "assets", "cdn", "media", "files")
+# The Unity builds on games.<root> and the stand-alone fire trainer are on that list too:
+# they only call the cmi5/xAPI paths, which accept any origin anyway (apps/standards/apps.py).
+CORS_UNTRUSTED_LABELS = (
+    "api",
+    "content",
+    "static",
+    "assets",
+    "cdn",
+    "media",
+    "files",
+    "games",
+    "firetrainer",
+)
 _untrusted = "|".join(CORS_UNTRUSTED_LABELS)
 CORS_ALLOWED_ORIGIN_REGEXES = [
     rf"^https://(?!(?:{_untrusted})\.)([a-z0-9-]+\.)?{re.escape(domain)}$"

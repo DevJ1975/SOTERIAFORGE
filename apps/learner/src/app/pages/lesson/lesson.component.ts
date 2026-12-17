@@ -163,6 +163,7 @@ const GAME_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
                 <assurance-managed-cmi5-player
                   [lessonId]="l.id"
                   [challenge]="challenge()"
+                  [needs3d]="true"
                   (completed)="onCompleted($event)"
                 />
                 @for (alt of l.alternatives; track alt.id) {

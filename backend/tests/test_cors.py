@@ -56,3 +56,21 @@ def test_cmi5_units_may_send_the_xapi_version_header():
         HTTP_ACCESS_CONTROL_REQUEST_HEADERS="x-experience-api-version",
     )
     assert "x-experience-api-version" in res["Access-Control-Allow-Headers"].lower()
+
+
+@pytest.mark.parametrize(
+    "origin",
+    ["https://games.soteriaforge.com", "https://firetrainer.soteriaforge.com"],
+)
+def test_unity_hosts_get_no_app_access_but_may_still_report(origin):
+    # games.<root> serves Unity builds (deploy/vps/games): code that is not one of our
+    # apps must not call the API with a learner's credentials...
+    assert "Access-Control-Allow-Origin" not in preflight(origin)
+    # ...but the sims report through the cmi5/xAPI paths, which take any origin.
+    res = APIClient().options(
+        "/api/standards/xapi/statements",
+        HTTP_ORIGIN=origin,
+        HTTP_ACCESS_CONTROL_REQUEST_METHOD="POST",
+        HTTP_ACCESS_CONTROL_REQUEST_HEADERS="authorization,x-experience-api-version",
+    )
+    assert res["Access-Control-Allow-Origin"] in (origin, "*")

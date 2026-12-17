@@ -53,12 +53,17 @@ import { buildLaunchUrl } from './cmi5';
         class="assurance-cmi5-launcher__wrapper"
         [class.assurance-cmi5-launcher__wrapper--filled]="filled()"
       >
+        <!-- What the frame may do. allow-pointer-lock lets a 3D sim hold the mouse
+             for look-around on a computer (Unity's Cursor.lockState); everything else
+             stays as it was. In allow=, fullscreen, gamepad and autoplay are handed to
+             the content. WebGPU and WebGL need no entry: no browser puts them behind
+             an iframe permission, so the sim gets whichever the browser has. -->
         <iframe
           #frame
           class="assurance-cmi5-launcher__frame"
           [src]="safeLaunchUrl()"
           title="cmi5 content"
-          sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals"
+          sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals allow-pointer-lock"
           allow="fullscreen; gamepad; autoplay"
           allowfullscreen
           loading="lazy"

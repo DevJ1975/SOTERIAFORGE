@@ -29,6 +29,8 @@ written after the fact from the git history.
 
 ### Added
 
+- Unity sims get their own fast host, `games.<root>`: Brotli files sent with the right headers so the browser unpacks them itself (engine starts about 3x sooner on the forklift sim), year-long caching per version, `deploy/vps/publish-game.sh` to put a build live, how-to in `docs/unity-web-delivery.md` (#PR)
+- 3D lessons check the browser can draw WebGPU or WebGL 2 first and explain what to do if it can't, with a "Try anyway" button (#PR)
 - Lockout Breakout 3D (LOTO lesson 7): a Unity case-packer bay where the learner walks to the real
   devices (panel, disconnects, HPU, elevator, accumulator, air drop) and picks a picture card for
   each step. Same scoring rulebook as before, so results are unchanged; the web game stays as the
@@ -230,6 +232,7 @@ written after the fact from the git history.
 
 ### Security
 
+- `games` and `firetrainer` are reserved tenant ids and get no credentialed CORS access to the API, since they serve Unity builds; the lesson frame now also allows pointer lock for 3D mouse look (#PR)
 - The superadmin password no longer works on a company's own sign-in page; use
   the console or `/door`. The assistant (MCP) sign-in keeps its organization box.
   (#127)

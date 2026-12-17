@@ -91,6 +91,9 @@ export const RESERVED_SUBDOMAINS = [
   'assets',
   'staging',
   'content',
+  // Unity sims (games.<root>) and the stand-alone fire trainer app.
+  'games',
+  'firetrainer',
 ] as const;
 
 /** xAPI verbs emitted by the platform (ADL + custom). */
