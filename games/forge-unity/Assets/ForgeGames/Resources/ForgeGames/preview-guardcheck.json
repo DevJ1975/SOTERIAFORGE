@@ -1,0 +1,59 @@
+{
+  "id": "machine_guarding.guardcheck",
+  "format": 3,
+  "passScore": 80,
+  "parTimeMs": 150000,
+  "minDurationMs": 24000,
+  "game": {
+    "template": "hazard_hunt",
+    "reasons": [
+      "bypassed",
+      "guard-off",
+      "gloves-rotating",
+      "rest-gap",
+      "tongue-gap",
+      "air-pressure",
+      "dirty-dented",
+      "no-sign"
+    ],
+    "tags": 7,
+    "spots": [
+      {
+        "id": "interlock-bypass",
+        "reason": "bypassed",
+        "critical": true
+      },
+      {
+        "id": "belt-guard-off",
+        "reason": "guard-off",
+        "critical": true
+      },
+      {
+        "id": "gloves-at-drill",
+        "reason": "gloves-rotating",
+        "critical": true
+      },
+      {
+        "id": "rest-gap",
+        "reason": "rest-gap"
+      },
+      {
+        "id": "tongue-gap",
+        "reason": "tongue-gap"
+      },
+      {
+        "id": "air-nozzle",
+        "reason": "air-pressure"
+      },
+      {
+        "id": "grinder-ok"
+      },
+      {
+        "id": "light-curtain"
+      },
+      {
+        "id": "ugly-guard"
+      }
+    ]
+  }
+}

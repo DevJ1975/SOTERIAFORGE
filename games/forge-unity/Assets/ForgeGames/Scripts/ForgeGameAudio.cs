@@ -106,6 +106,9 @@ namespace SoteriaForge.Games
         /// </summary>
         public void Voice(string line, float volume = 1f)
         {
+            // An empty name means "no clip for this moment in this language" (a view
+            // blanks a line rather than let a Spanish walk fall back to English Ray).
+            if (string.IsNullOrEmpty(line)) return;
             var clip = Resources.Load<AudioClip>("ForgeAudio/Ray/" + line);
             if (clip == null) { Debug.LogWarning($"[Forge] no Ray line {line}"); return; }
             _voice.Stop();

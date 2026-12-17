@@ -1,7 +1,7 @@
 {
   "format": 1,
   "pack": "forge-manufacturing",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "category": "general-industry",
   "assetPrefix": "forge-mfg-l08-",
   "title": "Forge Manufacturing · Lesson 8: Machine Guarding",
@@ -1095,6 +1095,25 @@
           "minutes": 4,
           "tags": ["GI.GUARD.3"],
           "xp": 25
+        },
+        {
+          "type": "unity",
+          "title": "Guard Check (3D)",
+          "run": "machine_guarding.guardcheck",
+          "key": "forge-games/machine_guarding.guardcheck",
+          "scenario": "games/guardcheck.game.json",
+          "view": "games/guardcheck.view.json",
+          "minutes": 5,
+          "xp": 50,
+          "tags": [
+            "GI.GUARD.1",
+            "GI.GUARD.2",
+            "GI.GUARD.3",
+            "GI.GUARD.4",
+            "29 CFR 1910.212",
+            "29 CFR 1910.215",
+            "29 CFR 1910.242(b)"
+          ]
         },
         {
           "type": "quiz",

@@ -1,0 +1,112 @@
+{
+  "id": "machine_guarding.guardcheck",
+  "lang": "es",
+  "title": "Revisión de guardas: Línea Dos",
+  "kind": "hazard_hunt",
+  "config": {
+    "scene": "machine-line",
+    "sceneVariants": ["machine-line", "machine-line-b", "machine-line-c"],
+    "title": "Es antes del primer turno en la Línea Dos. Recorra cada máquina y acérquese a ver las guardas y las separaciones. Ponga una etiqueta de PELIGRO en todo lo que pueda lastimar a alguien y diga por qué. Tiene una etiqueta de sobra, así que no etiquete lo que solo se ve feo.",
+    "removeLabel": "Poner etiqueta",
+    "proceedLabel": "Está bien",
+    "reasons": [
+      {
+        "id": "bypassed",
+        "text": "Un dispositivo de seguridad está anulado"
+      },
+      {
+        "id": "guard-off",
+        "text": "Falta la guarda"
+      },
+      {
+        "id": "gloves-rotating",
+        "text": "Guantes cerca de una pieza que gira"
+      },
+      {
+        "id": "rest-gap",
+        "text": "El apoyo está muy separado"
+      },
+      {
+        "id": "tongue-gap",
+        "text": "La guarda de arriba está muy separada"
+      },
+      {
+        "id": "air-pressure",
+        "text": "Aire muy fuerte para limpiar"
+      },
+      {
+        "id": "dirty-dented",
+        "text": "La guarda está sucia o abollada"
+      },
+      {
+        "id": "no-sign",
+        "text": "Falta un letrero de advertencia"
+      }
+    ],
+    "spots": [
+      {
+        "id": "interlock-bypass",
+        "label": "Interruptor de la puerta de la celda del robot",
+        "defect": true,
+        "finding": "El interruptor de la puerta está amarrado con un cincho y tiene una llave de repuesto metida, así que la celda funciona con la puerta abierta. No corte el cincho ni saque la llave usted: la celda podría moverse. Mantenga a la gente afuera, pare la línea si puede hacerlo desde el tablero y avise a su supervisor ahora. Solo una persona autorizada la repara, con bloqueo. [29 CFR 1910.212(a)]"
+      },
+      {
+        "id": "belt-guard-off",
+        "label": "Transmisión de banda de la prensa",
+        "defect": true,
+        "finding": "La guarda de la banda está quitada y recargada en el piso mientras la transmisión funciona. Donde la banda entra a la polea puede jalar un guante o una manga más rápido de lo que usted puede soltar. Aléjese, no vuelva a poner la guarda usted y repórtelo ahora. Una guarda se quita y se pone solo con bloqueo. [29 CFR 1910.219]"
+      },
+      {
+        "id": "gloves-at-drill",
+        "label": "Operadora en el taladro de banco",
+        "defect": true,
+        "finding": "Trae guantes de trabajo y la mano cerca del mandril que gira. Un guante se puede enganchar en el mandril o la broca y enrollarle la mano antes de que pueda soltar. En un husillo que gira: sin guantes, mangas abotonadas o enrolladas, sin anillos y el cabello recogido. Pídale que pare el taladro, ahora y con amabilidad. [29 CFR 1910.212(a)]"
+      },
+      {
+        "id": "rest-gap",
+        "label": "Esmeril de banco, apoyo izquierdo",
+        "defect": true,
+        "finding": "El apoyo está a más de media pulgada de la piedra. Una pieza se puede atorar en ese espacio y jalarle la mano. El apoyo va a no más de 1/8 de pulgada de la piedra, y eso es un máximo, no una meta. No lo use: etiquételo y que lo ajusten con el esmeril bloqueado. [29 CFR 1910.215(a)(4)]"
+      },
+      {
+        "id": "tongue-gap",
+        "label": "Esmeril de banco, guarda de arriba a la derecha",
+        "defect": true,
+        "finding": "La guarda de arriba de la piedra está como a una pulgada de ella. Si la piedra revienta, los pedazos salen por esa abertura hacia su cara. Debe quedar a no más de 1/4 de pulgada de la piedra, y los lentes de seguridad van de todos modos. [29 CFR 1910.215(b)(9), 1910.133]"
+      },
+      {
+        "id": "air-nozzle",
+        "label": "Aire comprimido en el banco de trabajo",
+        "defect": true,
+        "finding": "El manómetro está en rojo, a presión completa de la línea, y la pistola de aire tiene una punta abierta. El aire para limpiar debe estar por debajo de 30 psi, con protección contra rebabas y protección para los ojos. El aire a presión completa mete rebabas en los ojos y la piel. Use una punta que reduzca la presión y nunca se sacuda usted ni su ropa. [29 CFR 1910.242(b)]"
+      },
+      {
+        "id": "grinder-ok",
+        "label": "El segundo esmeril de banco",
+        "defect": false,
+        "finding": "Los apoyos y las guardas de arriba están cerca y las pantallas están puestas. Este está bien. Aun así use sus lentes de seguridad."
+      },
+      {
+        "id": "light-curtain",
+        "label": "Prensa con cortina de luz",
+        "defect": false,
+        "finding": "La cortina de luz está encendida, en verde y cubre toda la abertura. Nada está tapado, movido ni anulado. Está bien. Que de verdad pare la prensa se comprueba con la prueba de inicio de turno del procedimiento del operador."
+      },
+      {
+        "id": "ugly-guard",
+        "label": "Guarda del transportador de cadena",
+        "defect": false,
+        "finding": "Rayada y abollada, pero tiene todos los tornillos y nada alcanza la cadena. Feo no es inseguro. Está bien. Si quiere, mencione el desgaste en el cambio de turno."
+      }
+    ],
+    "voice": {
+      "intro": "ray-guard-intro-es",
+      "ugly": "ray-guard-ugly-es",
+      "pass": "ray-guard-pass-es",
+      "critical": "ray-guard-critical-es",
+      "not-yet": "ray-guard-not-yet-es",
+      "two-left": "",
+      "last-tag": ""
+    }
+  }
+}

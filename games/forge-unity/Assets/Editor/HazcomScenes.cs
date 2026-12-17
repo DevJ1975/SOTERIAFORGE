@@ -36,7 +36,14 @@ namespace SoteriaForge.EditorTools
         private const string SceneDir = "Assets/Scenes";
 
         /// <summary>The rooms, by layout file name.</summary>
-        public static readonly string[] Layouts = { "storeroom", "glove-locker", "label-check", "eyewash", "spill-bay" };
+        public static readonly string[] Layouts =
+        {
+            "storeroom", "glove-locker", "label-check", "eyewash", "spill-bay",
+            // Forge Manufacturing Lesson 8, Guard Check: one machine line in three
+            // versions (the faults sit on different machines), written by
+            // Tools~/hazcom3d/machine_line.py. The game picks one per run from the seed.
+            "machine-line", "machine-line-b", "machine-line-c",
+        };
 
         /// <summary>Scene paths of the rooms that have been built (for the WebGL build).</summary>
         public static string[] BuiltScenes() =>
@@ -276,19 +283,51 @@ namespace SoteriaForge.EditorTools
             return go;
         }
 
-        /// <summary>Plain boxes in the layout (spill pallet, drill stand, sheet stock). pos.y is the bottom.</summary>
+        /// <summary>
+        /// Plain shapes in the layout (spill pallet, drill stand, sheet stock, and the
+        /// Guard Check machines, which Poly Haven has no scans of). pos.y is the bottom of
+        /// the shape's upright box. `shape` is "box" (default) or "cylinder"; a cylinder's
+        /// `axis` ("x", "y" or "z", default "y") is the way its length runs, and `size` is
+        /// still the box it fills, so a grinder wheel 8 inches across and 1 inch wide on an
+        /// x axis is size [0.025, 0.2, 0.2]. `rotX`, `rotY` and `rotZ` turn it (Unity's
+        /// order: Z, then X, then Y), `metal` (0 to 1) makes it metallic and `glow`
+        /// ([r, g, b, strength]) makes it light up (the light curtain's status lamp).
+        /// </summary>
         private static GameObject Box(JObject b, string outDir)
         {
-            var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            var cylinder = (string)b["shape"] == "cylinder";
+            var go = GameObject.CreatePrimitive(cylinder ? PrimitiveType.Cylinder : PrimitiveType.Cube);
             go.name = (string)b["id"];
             Object.DestroyImmediate(go.GetComponent<Collider>());
             var size = V3(b["size"]);
             var pos = V3(b["pos"]);
             pos.y += size.y / 2f;
-            go.transform.SetPositionAndRotation(pos, Quaternion.Euler(0f, 0f, (float?)b["rotZ"] ?? 0f));
-            go.transform.localScale = size;
+            var turn = Quaternion.Euler((float?)b["rotX"] ?? 0f, (float?)b["rotY"] ?? 0f, (float?)b["rotZ"] ?? 0f);
+            var scale = size;
+            if (cylinder)
+            {
+                // Unity's cylinder is 1 across and 2 tall on y. Lay it along the asked axis
+                // first, then scale so it fills `size` exactly.
+                switch ((string)b["axis"] ?? "y")
+                {
+                    case "x": turn *= Quaternion.Euler(0f, 0f, 90f); scale = new Vector3(size.y, size.x / 2f, size.z); break;
+                    case "z": turn *= Quaternion.Euler(90f, 0f, 0f); scale = new Vector3(size.x, size.z / 2f, size.y); break;
+                    default: scale = new Vector3(size.x, size.y / 2f, size.z); break;
+                }
+            }
+            go.transform.SetPositionAndRotation(pos, turn);
+            go.transform.localScale = scale;
             var r = go.GetComponent<MeshRenderer>();
-            r.sharedMaterial = Lit($"{outDir}/box-{go.name}.mat", Rgb(b["color"]), (float?)b["smooth"] ?? 0.3f, null);
+            var m = Lit($"{outDir}/box-{go.name}.mat", Rgb(b["color"]), (float?)b["smooth"] ?? 0.3f, null);
+            if (b["metal"] != null) m.SetFloat("_Metallic", (float)b["metal"]);
+            if (b["glow"] is JArray e)
+            {
+                m.SetColor("_EmissionColor", new Color((float)e[0], (float)e[1], (float)e[2]) * (e.Count > 3 ? (float)e[3] : 1f));
+                m.EnableKeyword("_EMISSION");
+                m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.BakedEmissive;
+            }
+            EditorUtility.SetDirty(m); // changed after Lit() saved it: SaveAssets writes it again
+            r.sharedMaterial = m;
             r.receiveGI = ReceiveGI.LightProbes;
             GameObjectUtility.SetStaticEditorFlags(go, StaticEditorFlags.ContributeGI | StaticEditorFlags.ReflectionProbeStatic | StaticEditorFlags.BatchingStatic);
             return go;
@@ -350,6 +389,7 @@ namespace SoteriaForge.EditorTools
             place.Center = bounds.center;
             place.Radius = Mathf.Max(0.12f, Mathf.Max(bounds.extents.x, bounds.extents.z));
             place.Close = (float?)s["close"] ?? 0f;
+            place.Angle = (float?)s["angle"] ?? 0f;
             return place;
         }
 
