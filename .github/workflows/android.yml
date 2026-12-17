@@ -32,7 +32,7 @@ permissions:
 
 env:
   # Versions of the Android SDK pieces the build needs. Raise together with AGP.
-  ANDROID_PLATFORM: platforms;android-37
+  ANDROID_PLATFORM: platforms;android-37.0
   ANDROID_BUILD_TOOLS: build-tools;36.0.0
   ANDROID_NDK: ndk;28.2.13676358
 

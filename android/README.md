@@ -51,7 +51,7 @@ The whole app (one-time setup first):
 ```sh
 rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
 cargo install cargo-ndk
-# Android Studio (or sdkmanager): SDK Platform 37, Build-Tools 36, NDK 28.2
+# Android Studio (or sdkmanager): SDK Platform 37.0 (`platforms;android-37.0`), Build-Tools 36, NDK 28.2
 export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/28.2.13676358"
 
 cd android
