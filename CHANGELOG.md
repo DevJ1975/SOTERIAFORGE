@@ -36,7 +36,7 @@ written after the fact from the git history.
   games, Coach Ray narration and a 40-item final bank (15 drawn, 80% to pass). New company
   settings choose which oil and gas paths (Upstream, Midstream, Downstream) learners see, and
   six new site slots fill in alarms, muster, lifeboat, permit system and stop-work contact.
-  New "Oil and Gas Safety" learner folder. (#PR)
+  New "Oil and Gas Safety" learner folder. (#165)
 - Public website: a course library section with every course and its trailer (Forge
   Manufacturing, Forklift and Hazard Communication as available now; Hospitality (until
   Jay signs off its content), Heat Illness, California Workplace Violence, Warehouse and Construction as coming soon), a
