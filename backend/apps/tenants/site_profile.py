@@ -104,7 +104,8 @@ SLOTS: dict[str, tuple[str, str, str]] = {
     "alarm_signals": (
         "What the alarms sound like on this installation",
         "the alarm signals on your installation's station bill, taught at your induction",
-        "e.g. General alarm: steady bell. Gas/H2S: yelling siren + blue light. Abandon: long blasts.",
+        "e.g. General alarm: steady bell. Gas/H2S: wailing siren + blue light. "
+        "Abandon: long blasts.",
     ),
     "primary_muster": (
         "Primary muster station",
@@ -162,9 +163,7 @@ def problems(values: dict) -> list[str]:
                     f"Unknown oil and gas path '{wrong[0]}'. Use upstream, midstream or downstream."
                 )
         elif (
-            key == "facility_type"
-            and value.strip()
-            and value.strip().lower() not in FACILITY_TYPES
+            key == "facility_type" and value.strip() and value.strip().lower() not in FACILITY_TYPES
         ):
             found.append("Facility type must be one of: " + ", ".join(FACILITY_TYPES) + ".")
     return found
