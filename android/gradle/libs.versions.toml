@@ -28,7 +28,7 @@ kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serializa
 okhttp = { module = "com.squareup.okhttp3:okhttp", version.ref = "okhttp" }
 okhttp-mockwebserver = { module = "com.squareup.okhttp3:mockwebserver3", version.ref = "okhttp" }
 jna = { module = "net.java.dev.jna:jna", version.ref = "jna" }
-# JNA's Android build: the same classes plus the native stubs for each Android CPU.
+# Same artifact as `jna`, used with its "aar" type (Android stubs for each CPU).
 jna-android = { module = "net.java.dev.jna:jna", version.ref = "jna" }
 junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
 junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }

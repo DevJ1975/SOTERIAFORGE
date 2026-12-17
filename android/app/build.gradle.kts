@@ -115,12 +115,17 @@ dependencies {
     implementation(project(":forgekit:api"))
     implementation(project(":forgekit:auth"))
     implementation(project(":forgekit:brand"))
+    implementation(project(":forgekit:learn"))
 
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
+    // Passkeys and saved passwords (Credential Manager; the Play services part does the
+    // work on Android 13 and older).
+    implementation(libs.androidx.credentials)
+    implementation(libs.androidx.credentials.play)
 
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)

@@ -16,6 +16,7 @@ called through generated Kotlin bindings, so a lesson behaves the same everywher
 | `forgekit/core` | Kotlin wrapper over the Rust core: lesson format, learner copies, practice grading, sealed offline queue | No |
 | `forgekit/api` | HTTP client for the Forge API: tenant header, tokens, one refresh on 401, friendly errors | No |
 | `forgekit/auth` | Every sign-in path (password, authenticator code, email code, tablet PIN) and the encrypted token store | No |
+| `forgekit/learn` | The learner's courses, score card, Home helpers and the app-update check | No |
 | `forgekit/brand` | Brand colors and sizes, the same tokens as `libs/ui/.../tokens.css` (a test checks they match) | No |
 | `app` | The Android app: Compose screens, Keystore key, manifest | Yes |
 
@@ -63,6 +64,30 @@ cd android
 task, into `app/src/main/jniLibs`, which git ignores).
 
 Point a debug build at another server with `-Pforge.api=https://api-staging.example`.
+
+## Server settings the app needs
+
+Set these in the server's `deploy/vps/.env` (with `deploy/vps/set-secret.sh`), then
+redeploy. None are secret; until they are set the app still works, minus passkeys.
+
+| Variable | What it does |
+| --- | --- |
+| `FORGE_ANDROID_CERT_SHA256` | The app's signing certificate fingerprints as Play Console shows them (App integrity), `AA:BB:..`, comma separated: the Play app-signing key, plus the upload or debug key for test builds. The storefront serves them in `/.well-known/assetlinks.json` and the API accepts passkey answers signed for them. |
+| `FORGE_ANDROID_LATEST_VERSION` | The newest `versionName` on Google Play. Older apps show an "update available" card. |
+| `FORGE_ANDROID_MINIMUM_VERSION` | Only when old apps must stop (an API change they can't handle): they show "Please update Forge" and nothing else. |
+| `FORGE_ANDROID_UPDATE_NOTE` | Optional one line under the update card. |
+
+Google reads `assetlinks.json` from the passkey domain itself (`soteriaforge.online`),
+with no redirect, just like Apple's file.
+
+### Company devices (Android Enterprise)
+
+A device manager (Intune, Workspace ONE, Google Endpoint Management) can push two
+settings, the same keys as the iPhone app:
+
+- `forgeTenantNumber`: the organization's 6-digit Tenant ID. The tablet becomes that
+  organization's shared tablet (username + PIN) with nobody typing anything.
+- `forgeAPI`: a private deployment's API address (https only).
 
 ## Tests
 

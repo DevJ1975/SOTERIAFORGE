@@ -45,6 +45,7 @@ include(":forgekit:core")
 include(":forgekit:api")
 include(":forgekit:auth")
 include(":forgekit:brand")
+include(":forgekit:learn")
 
 if (providers.gradleProperty("forge.jvmOnly").orNull != "true") {
     include(":app")

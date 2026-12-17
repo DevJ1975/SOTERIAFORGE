@@ -29,6 +29,8 @@ written after the fact from the git history.
 
 ### Added
 
+- Forge Immersive for Android, phase 1: every sign-in path (passkeys, email code, password, authenticator code, shared-tablet PIN with Tenant ID or managed config), adaptive navigation for phones, tablets and foldables, Home, My training and Account (#171)
+- Android passkeys and app links on the server: the API accepts passkey answers from the Forge Android app's signing certificates and the storefront serves `/.well-known/assetlinks.json`, both from `FORGE_ANDROID_CERT_SHA256`; `GET /api/app/android` update check from `FORGE_ANDROID_*` (#171)
 - Forge Immersive for Android, phase 0 (`android/`): native Kotlin + Compose app shell for phones, tablets and foldables, ForgeKit libraries (API client, all sign-in paths, Keystore-encrypted tokens, brand tokens), the Rust lesson core through Kotlin bindings, and an `android` CI workflow that gates every Android PR. See `android/CHANGELOG.md` (#171)
 - Unity sims get their own fast host, `games.<root>`: Brotli files sent with the right headers so the browser unpacks them itself (engine starts about 3x sooner on the forklift sim), year-long caching per version, `deploy/vps/publish-game.sh` to put a build live, how-to in `docs/unity-web-delivery.md` (#170)
 - 3D lessons check the browser can draw WebGPU or WebGL 2 first and explain what to do if it can't, with a "Try anyway" button (#170)

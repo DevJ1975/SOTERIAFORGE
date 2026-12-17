@@ -1,9 +1,83 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">Forge Immersive</string>
-    <string name="welcome_title">Safety training that goes where you work</string>
-    <string name="welcome_body">Sign in to see your courses. Lessons you open are saved on this device so you can keep going without a signal.</string>
-    <string name="welcome_sign_in">Sign in</string>
-    <string name="welcome_core_ok">Lesson engine ready (format %1$d)</string>
-    <string name="welcome_core_missing">Lesson engine not found on this device</string>
+    <string name="restriction_tenant_title">Forge Tenant ID</string>
+    <string name="restriction_tenant_body">The organization\'s 6-digit Tenant ID. Set it to make this a shared tablet where people sign in with a username and PIN.</string>
+    <string name="restriction_api_title">Forge API address</string>
+    <string name="restriction_api_body">Only for a private Forge deployment: its API address, starting with https://.</string>
+    <string name="sign_in">Sign in</string>
+    <string name="sign_in_email_sub">Use your work email. We\'ll send you a code.</string>
+    <string name="sign_in_password_sub">Use the email and password you set on Forge.</string>
+    <string name="reset_title">Reset your password</string>
+    <string name="reset_sub">We\'ll email you a link to choose a new one.</string>
+    <string name="passkey_button">Sign in with fingerprint or face</string>
+    <string name="no_passkey">No Forge passkey on this phone yet. Sign in another way, then add one on the Forge website.</string>
+    <string name="or">or</string>
+    <string name="work_email">Work email</string>
+    <string name="password">Password</string>
+    <string name="email_me_code">Email me a code</string>
+    <string name="use_password">Use my password instead</string>
+    <string name="use_code">Email me a code instead</string>
+    <string name="forgot_password">Forgot password?</string>
+    <string name="reset_send">Email me a reset link</string>
+    <string name="reset_sent">If that email has a Forge account, a reset link is on its way. Open it on any device to choose a new password.</string>
+    <string name="back_to_sign_in">Back to sign in</string>
+    <string name="tenant_hint">your-company</string>
+    <string name="tenant_suffix" translatable="false">.soteriaforge.online</string>
+    <string name="tenant_label">Your organization\'s Forge site</string>
+    <string name="set_up_shared">Set up a shared tablet</string>
+    <string name="check_email">Check your email</string>
+    <string name="code_sent_to">We emailed a 6-digit code to %1$s.</string>
+    <string name="six_digit_code">6-digit code</string>
+    <string name="send_new_code">Send a new code</string>
+    <string name="start_over">Start over</string>
+    <string name="mfa_title">Two-step sign-in</string>
+    <string name="mfa_sub">Enter the 6-digit code from your authenticator app, or one of your recovery codes.</string>
+    <string name="code">Code</string>
+    <string name="verify">Verify</string>
+    <string name="choose_org">Choose your organization</string>
+    <string name="choose_org_sub">Your email is used at more than one.</string>
+    <string name="shared_title">Set up a shared tablet</string>
+    <string name="shared_sub">Enter your organization\'s 6-digit Tenant ID. Your Forge admin can find it in Settings.</string>
+    <string name="tenant_id">Tenant ID</string>
+    <string name="continue_label">Continue</string>
+    <string name="cancel">Cancel</string>
+    <string name="pin_sub">%1$s. Use your username and PIN.</string>
+    <string name="username">Username</string>
+    <string name="pin">PIN</string>
+    <string name="not_your_org">Not your organization?</string>
+    <string name="use_work_email">Use a work email instead</string>
+    <string name="set_up_another">Set up for another organization</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_training">My training</string>
+    <string name="nav_account">Account</string>
+    <string name="good_morning">Good morning</string>
+    <string name="good_afternoon">Good afternoon</string>
+    <string name="good_evening">Good evening</string>
+    <string name="greeting_name" translatable="false">%1$s, %2$s</string>
+    <string name="offline_banner">You\'re offline. Showing what\'s saved on this device.</string>
+    <string name="update_ready">Version %1$s of Forge is ready</string>
+    <string name="update_open">Open Google Play</string>
+    <string name="continue_title">PICK UP WHERE YOU LEFT OFF</string>
+    <string name="next_lesson">Next: %1$s</string>
+    <string name="minutes" translatable="false">%1$d min</string>
+    <string name="progress_pct">%1$d%% done</string>
+    <string name="nothing_to_continue">You\'re all caught up. New training your company assigns shows up here.</string>
+    <string name="score_title">YOUR SCORE</string>
+    <string name="level">Level %1$d</string>
+    <string name="xp_total" translatable="false">%1$d XP</string>
+    <string name="streak">%1$d-day streak</string>
+    <string name="crew">Crew: %1$s</string>
+    <string name="due_soon">Due soon</string>
+    <string name="due_on">Due %1$s</string>
+    <string name="training_empty">No courses yet. When your company assigns training, it shows up here.</string>
+    <string name="done">Done</string>
+    <string name="lessons_phase2">Lessons open in the next app update. For now, finish them on the Forge website.</string>
+    <string name="signed_in_as">Signed in as %1$s</string>
+    <string name="organization">Organization: %1$s</string>
+    <string name="sign_out">Sign out</string>
+    <string name="app_version" translatable="false">Forge Immersive %1$s</string>
+    <string name="update_required_title">Please update Forge</string>
+    <string name="update_required_body">This version of the app is too old to keep your training in sync. Update it from Google Play to carry on.</string>
+    <string name="refresh">Refresh</string>
 </resources>
