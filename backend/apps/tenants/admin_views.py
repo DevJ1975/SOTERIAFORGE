@@ -226,16 +226,13 @@ RESERVED_TENANT_IDS = frozenset(
         "assets",
         "staging",
         "content",
-<<<<<<< HEAD
         # games.<root> serves the Unity sims (deploy/vps/games); firetrainer.<root> is
         # the stand-alone PASS trainer app.
         "games",
         "firetrainer",
-=======
         # Live class media server: video.<root> and turn.<root> (forge-live-classroom.md).
         "video",
         "turn",
->>>>>>> origin/main
         LIBRARY_TENANT_ID,
         PUBLIC_TENANT_ID,
     }
