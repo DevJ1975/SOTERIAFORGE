@@ -12,7 +12,10 @@ import {
   pageOf,
   parsePing,
   percent,
+  roleFromMetadata,
+  spotlightFirst,
   stageRemainingMs,
+  timerRemainingMs,
 } from './engage-session.model';
 
 const tile = (participantId: string, staff = false) => ({ participantId, staff, local: false });
@@ -115,5 +118,46 @@ describe('engage session model', () => {
     ]);
     expect(debriefStage(at(4))).toBe(true);
     expect(debriefStage(at(1))).toBe(false);
+  });
+});
+
+describe('room control helpers', () => {
+  const tile = (participantId: string, screen = false) => ({
+    participantId,
+    local: false,
+    staff: false,
+    screen,
+  });
+
+  it('puts the spotlit person first, their screen before their camera', () => {
+    const tiles = [tile('a'), tile('b'), tile('b', true), tile('c')];
+    expect(spotlightFirst(tiles, 'b')).toEqual([tile('b', true), tile('b'), tile('a'), tile('c')]);
+    expect(spotlightFirst(tiles, null)).toEqual(tiles);
+  });
+
+  it('counts the class timer down from server time and stops at zero', () => {
+    const room = {
+      micPolicy: 'open' as const,
+      cameraPolicy: 'allowed' as const,
+      screenPolicy: 'trainers_only' as const,
+      locked: false,
+      lobby: false,
+      eyesUp: false,
+      timer: { endsAt: new Date(T0 + 5_000).toISOString(), label: '' },
+      spotlight: null,
+      calledOn: null,
+    };
+    expect(timerRemainingMs(room, T0)).toBe(5_000);
+    expect(timerRemainingMs(room, T0 + 9_000)).toBe(0);
+    expect(timerRemainingMs({ ...room, timer: null }, T0)).toBeNull();
+    expect(timerRemainingMs(undefined, T0)).toBeNull();
+  });
+
+  it('reads a role from media metadata and ignores anything else', () => {
+    expect(roleFromMetadata('{"role":"observer"}')).toBe('observer');
+    expect(roleFromMetadata('{"role":"admin"}')).toBeNull();
+    expect(roleFromMetadata('not json')).toBeNull();
+    expect(roleFromMetadata('')).toBeNull();
+    expect(roleFromMetadata(undefined)).toBeNull();
   });
 });

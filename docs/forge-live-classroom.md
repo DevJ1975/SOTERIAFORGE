@@ -188,8 +188,99 @@ server, which is cheaper and keeps a busy class from slowing the app down.
 - **Not done** (needs the server, so it is Jay's steps 2 to 5 above): running the setup
   script, a real device check, the port-443-only test, and the load test.
 
+## Phase 1: running the room (trainer how-to)
+
+Phase 1 gives the trainer control of the class on Forge's own video. Everything below
+is on the **Room control** panel, which the host and any co-host see on the right of
+the classroom once the session is live. Learners see the results (a disabled button, a
+banner), never the panel.
+
+### Class rules
+
+| Rule    | Choices                                                                             | What learners see                                                            |
+| ------- | ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Mics    | **Open** (anyone may unmute), **Hands only** (only the person you call on), **Off** | The microphone button reads "Microphone off (trainer)" and cannot be pressed |
+| Cameras | **Allowed**, **Off**                                                                | "Camera off (trainer)"                                                       |
+| Sharing | **Trainers only** (default), **Everyone**                                           | A "Share screen" button appears                                              |
+
+The media server enforces these. A learner cannot get around them by reloading the
+page or using another browser: the right is gone until you give it back.
+
+- **Mute everyone** turns mics to **Off** and clears every learner's own mic exception,
+  and it sticks. To let people talk again, press **Open** or **Hands only**.
+- **Per person**: each learner's row has **Mic / Camera / Share** chips. Pressing one
+  flips it for that person only (a star `*` marks a personal setting). Pressing it back
+  to what the class rule says removes the exception, so the next class-wide change
+  reaches them again.
+
+### Hands and the floor
+
+1. Set Mics to **Hands only**.
+2. A learner raises their hand. It shows under **Raised hands** in Host tools and as
+   "Hand up" on their row.
+3. Press **Call on**. Their hand goes down, their microphone works, and they see "You
+   have the floor".
+4. Press **Thank <name> (end their turn)** to take the floor back. Calling on someone
+   else moves the floor to them.
+
+### Who gets in
+
+- **Lobby on**: anyone new waits on a "Waiting to join" screen. They show under
+  **Waiting in the lobby** with **Let in** and **Turn away**. Turning someone away
+  keeps them out of this session. Turning the lobby off lets everyone waiting in.
+- **Lock class**: nobody new can join. People already admitted can still rejoin, so a
+  dropped Wi-Fi connection never locks a learner out of their own class.
+- Time in the lobby is not counted as attendance.
+
+### Roles (host only)
+
+The role picker on each row sets **Learner**, **Co-host** or **Observer**.
+
+- **Co-host**: another trainer helping run this class. Same panel as the host, except
+  they cannot change roles or remove another co-host. Nobody can mute, block or remove
+  the host.
+- **Observer**: a company admin watching. They join listen-only (no mic, camera or
+  share) and everyone sees an "Observer" badge on their tile.
+
+### Focus tools
+
+- **Eyes up**: learners' activity and notes panels are replaced with "Eyes up. Look at
+  your trainer." until you press **Release eyes up**. Trainers keep their panels.
+- **Spotlight**: that person's tile (their screen share first) moves to the front and
+  shows twice as wide for everyone, with a "Spotlight" badge.
+- **Timer**: 1, 2 or 5 minutes, shown in gold next to the classroom name on every
+  screen, counted on the server clock so a wrong phone clock does not matter.
+
+### On a Zoom class
+
+Zoom keeps its own mic, camera, waiting room and lock controls, so the panel says so and
+only shows eyes up, spotlight, call on and the timer.
+
+### How it is built (for developers)
+
+- Rules live on the session (`mic_policy`, `camera_policy`, `screen_policy`, `locked`,
+  `lobby`, `eyes_up`, `spotlight`, `called_on`, `timer_*`) and on each attendance seat
+  (`role`, `admitted`, `waiting_since`, `*_override`). Migration `engage/0011`.
+- `backend/apps/engage/room.py` works out each person's sources. It mirrors
+  `rust/forge-live/src/policy.rs`; both run the same case table,
+  `rust/forge-live/tests/vectors/policy.json`, so they cannot disagree.
+- API: `POST /api/engage/sessions/<id>/room` (room-wide actions) and new actions on
+  `.../participants/<member>/moderate` (`admit`, `deny`, `set_role`, `set_rights`). The
+  join endpoint returns `waiting: true` from the lobby and a token with only the allowed
+  sources, plus `{"role": ...}` metadata for badges.
+- After a change, Forge sends each affected person's new sources to the media server
+  (`media.set_publish_rights`) once the database change commits.
+
+### Phase 1 checks
+
+- 20 new backend tests (`backend/tests/test_engage_room_control.py`), all earlier Engage
+  tests, `cargo test -p forge-live` (22 with the shared table), and the learner Engage
+  specs (170, including the new `session-room.component.spec.ts`) pass.
+- **Not done yet**: a real class on the media server (needs Phase 0's server steps).
+  The TV view moved to Phase 2 (below).
+
 ## Next phase
 
-Phase 1, room control: lobby, lock, co-host and observer, mic / camera / share rights
-(using `set_publish_rights` and `forge-live`'s policy), mute all that sticks, spotlight,
-call-on hand queue, class timer, eyes up on web, the new trainer panel and the TV view.
+Phase 2, credit: trainer sign-off at the end of class (the forge-live credit rule),
+completion records and the "Instructor-led, live online" certificate. The big-screen TV
+view (spotlight and timer for a training room projector) is carried over from Phase 1.

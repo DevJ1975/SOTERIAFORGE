@@ -227,10 +227,26 @@ describe('EngageSessionStore', () => {
     expect(await moderated).toBe(true);
     http.expectOne(stateUrl).flush(sessionState({ version: 4 }));
 
+    // Room control: a per-person right travels with the action...
+    const rights = store.moderate('member-7', 'set_rights', { mic: 'block' });
+    const right = http.expectOne(`${api}/sessions/session-1/participants/member-7/moderate`);
+    expect(right.request.body).toEqual({ action: 'set_rights', mic: 'block' });
+    right.flush(null);
+    await rights;
+    http.expectOne(stateUrl).flush(sessionState({ version: 5 }));
+
+    // ...and room-wide actions return the new state straight away.
+    const muted = store.control({ action: 'mute_all' });
+    const room = http.expectOne(`${api}/sessions/session-1/room`);
+    expect(room.request.body).toEqual({ action: 'mute_all' });
+    room.flush(sessionState({ version: 6 }));
+    expect(await muted).toBe(true);
+    expect(store.state()?.version).toBe(6);
+
     const ended = store.end();
     http
       .expectOne(`${api}/sessions/session-1/end`)
-      .flush(sessionState({ version: 5, status: 'ended' }));
+      .flush(sessionState({ version: 7, status: 'ended' }));
     await ended;
     expect(store.live()).toBe(false);
   });

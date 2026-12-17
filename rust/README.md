@@ -69,8 +69,10 @@ a person may publish (class policy, role, per-person override, "hands only"), ho
 breakout rooms are filled (by crew or random, lone crew members merged, 21-person cap,
 deterministic per seed), and the suggested result at trainer sign-off (present 80% and
 answered half the activities by default, thresholds round up). Pure, no I/O; tests in
-`forge-live/tests/live.rs`. The Python, Swift and wasm bindings come with the phases
-that use them (Phase 1 onward), following the `forge-sync` pattern.
+`forge-live/tests/live.rs`. Until the Python binding ships (following the `forge-sync`
+pattern), Django keeps a small mirror of the media rule in `backend/apps/engage/room.py`;
+both sides run the shared case table `forge-live/tests/vectors/policy.json`, so a rule
+change that updates one side and not the other fails a test.
 
 ## forge-sync: the offline queue's rules
 

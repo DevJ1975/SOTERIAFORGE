@@ -29,6 +29,7 @@ written after the fact from the git history.
 
 ### Added
 
+- Live classroom Phase 1, room control: trainer **Room control** panel with class rules for mics (open / hands only / off), cameras and screen sharing that the media server enforces, "Mute everyone" that sticks, per-person mic/camera/share exceptions, lobby (let in / turn away) and lock, co-host and observer roles (role badges from token metadata), call on from the hand queue, spotlight, class timer and eyes up; `POST /api/engage/sessions/<id>/room`, new moderate actions, migration `engage/0011`; Django rules mirror `forge-live` through a shared case table (#164)
 - Live classroom Phase 0: "Check this device" page (`/engage/check`) that tests the class server, live video, the port-443 backup relay, microphone and camera and gives a green/yellow/red answer with a copy-for-IT report; `POST /api/engage/connection-check`; `media.set_publish_rights` for mute-all that sticks; new `rust/forge-live` crate (mic/camera/share policy, breakout room planning, sign-off suggestion); media server on the current VPS for the beta (`deploy/livekit/setup-same-host.sh`, Coolify proxy routes for video./turn., `video` and `turn` reserved as tenant addresses), own-server layout kept for later, how-to in `docs/forge-live-classroom.md` (#164)
 - Public website: a course library section with every course and its trailer (Forge
   Manufacturing, Forklift and Hazard Communication as available now; Hospitality (until
