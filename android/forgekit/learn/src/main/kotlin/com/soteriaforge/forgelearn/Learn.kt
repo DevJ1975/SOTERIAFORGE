@@ -75,15 +75,13 @@ class LearnApi(val client: ApiClient) {
 }
 
 /**
- * Home's "pick up where you left off": the unfinished course touched most recently,
- * else the next one due, else the first unfinished one. Same order as the web Home.
+ * Home's "pick up where you left off": the unfinished course with a next lesson that was
+ * touched most recently (enrolment date if never touched). Same rule as the web Home
+ * (pickContinueEnrollment in apps/learner/src/app/pages/home/home.models.ts) and the
+ * iPhone app. ISO 8601 UTC strings sort like the times they name, so text compare works.
  */
-fun List<MyEnrollment>.continueCourse(): MyEnrollment? {
-    val open = filterNot { it.isDone }
-    return open.filter { it.lastActivityAt != null }.maxByOrNull { it.lastActivityAt!! }
-        ?: open.filter { it.dueAt != null }.minByOrNull { it.dueAt!! }
-        ?: open.firstOrNull()
-}
+fun List<MyEnrollment>.continueCourse(): MyEnrollment? =
+    filter { !it.isDone && it.nextLesson != null }.maxByOrNull { it.lastActivityAt ?: it.createdAt ?: "" }
 
 /** Unfinished courses with a due date, soonest first (ISO dates sort as text). */
 fun List<MyEnrollment>.dueSoon(limit: Int = 5): List<MyEnrollment> =

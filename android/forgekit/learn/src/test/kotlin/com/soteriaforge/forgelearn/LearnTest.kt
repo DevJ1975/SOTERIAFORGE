@@ -12,10 +12,11 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test
 
 class LearnTest {
-    private fun enrollment(id: String, done: Boolean = false, due: String? = null, last: String? = null) =
+    private fun enrollment(id: String, done: Boolean = false, due: String? = null, last: String? = null, created: String? = null, next: Boolean = true) =
         MyEnrollment(
             id = id, courseId = "c$id", completedAt = if (done) "2026-12-01" else null, dueAt = due,
-            lastActivityAt = last, course = MyEnrollment.CourseRef("c$id", "Course $id"),
+            lastActivityAt = last, createdAt = created, course = MyEnrollment.CourseRef("c$id", "Course $id"),
+            nextLesson = if (next) MyEnrollment.NextLesson("l$id", "Lesson $id") else null,
         )
 
     @Test
@@ -29,10 +30,10 @@ class LearnTest {
     }
 
     @Test
-    fun `continue falls back to the next due, then the first`() {
-        assertEquals("b", listOf(enrollment("a", due = "2027-02-01"), enrollment("b", due = "2027-01-01")).continueCourse()?.id)
-        assertEquals("a", listOf(enrollment("a"), enrollment("b")).continueCourse()?.id)
-        assertNull(listOf(enrollment("a", done = true)).continueCourse())
+    fun `never-touched courses count from when they were enrolled, and need a next lesson`() {
+        val list = listOf(enrollment("a", created = "2026-11-01"), enrollment("b", created = "2026-12-01"))
+        assertEquals("b", list.continueCourse()?.id)
+        assertNull(listOf(enrollment("a", done = true), enrollment("b", next = false)).continueCourse())
     }
 
     @Test

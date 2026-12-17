@@ -139,6 +139,41 @@ class ApiClient(
         return check(first)
     }
 
+    /**
+     * Streams a file (`GET assets/<id>/file`) into [target] without holding it in memory:
+     * course videos can be hundreds of MB. Written to a temp file first and renamed, so an
+     * interrupted download never leaves half a video that looks saved.
+     */
+    suspend fun download(path: String, target: java.io.File) {
+        val tokens = store.load()
+        if (tokens?.access.isNullOrEmpty()) throw ApiException.signedOut()
+        var status = fetchInto(path, tokens?.access, target)
+        if (status == 401) status = fetchInto(path, refreshTokens(usedAccess = tokens?.access).access, target)
+        if (status !in 200..299) throw ApiException(status, "The file didn't download ($status).")
+    }
+
+    private suspend fun fetchInto(path: String, access: String?, target: java.io.File): Int = withContext(Dispatchers.IO) {
+        val builder = Request.Builder().url(urlFor(path)).get()
+        tenant?.takeIf { it.isNotEmpty() }?.let { builder.header("X-Forge-Tenant", it) }
+        access?.let { builder.header("Authorization", "Bearer $it") }
+        try {
+            http.newCall(builder.build()).execute().use { response ->
+                if (response.isSuccessful) {
+                    target.parentFile?.mkdirs()
+                    val temp = java.io.File(target.parentFile, target.name + ".part")
+                    temp.outputStream().use { out -> response.body.byteStream().copyTo(out) }
+                    if (!temp.renameTo(target)) {
+                        target.delete()
+                        temp.renameTo(target)
+                    }
+                }
+                response.code
+            }
+        } catch (e: IOException) {
+            throw ApiException.offline()
+        }
+    }
+
     private class Answer(val status: Int, val body: String)
 
     private suspend fun perform(endpoint: Endpoint, access: String?): Answer = withContext(Dispatchers.IO) {
