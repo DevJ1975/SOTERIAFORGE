@@ -1,0 +1,3347 @@
+{
+  "format": 1,
+  "pack": "oil-gas",
+  "version": "0.1.0",
+  "category": "oil-gas",
+  "assetPrefix": "og-core-",
+  "title": "Oil and Gas Safety: Offshore Core",
+  "description": "Coach Ray's core safety course for everyone who works offshore in oil and gas, around Tasha's first 14-day hitch on a semi-submersible rig: who's in charge and Stop Work, getting there by helicopter and basket, alarms and muster, man overboard, permits and isolations, dropped objects and line of fire, hands, H2S, leaks and fire, and living offshore. Ends with a supervisor's first-hitch check. Upstream, Midstream and Downstream paths follow.",
+  "summary": "Stop it early, know your alarms, go to muster with nothing, prove the isolation, stand where it can't reach you, trust the gas detector, and report it this shift.",
+  "tags": ["oil-gas", "offshore", "energy-core"],
+  "cover": "cover",
+  "voice": {
+    "provider": "elevenlabs",
+    "id": "1S5D8qkOhodSWhgvRavU",
+    "name": "Coach Ray (Nick - Warm, Smooth & Powerful)",
+    "model": "eleven_v4"
+  },
+  "review": {
+    "status": "draft",
+    "reviewer": "",
+    "credential": "",
+    "reviewedOn": "",
+    "notes": "Drafted by Claude for Jay's technical review (OSHA #501 trainer). Claim: covers offshore safety awareness topics from BSEE's SEMS rule (30 CFR 250 Subpart S, incl. 250.1914, 250.1930, 250.1931), H2S (250.490), and Coast Guard muster, lifesaving and over-water rules (33 CFR 142, 146). It does not replace HUET, BOSIET or sea survival (hands-on), the installation's induction and station bill, H2S training on the site's equipment, or the operator's SEMS training. The employer remains responsible for the first-hitch check. Never 'meets', 'certifies' or 'BSEE-approved'."
+  },
+  "pictures": {
+    "cover": {
+      "file": "cover.jpg"
+    },
+    "story_heliport": {
+      "file": "story_heliport.jpg"
+    },
+    "story_crew": {
+      "file": "story_crew.jpg"
+    },
+    "oim_bridge": {
+      "file": "oim_bridge.jpg"
+    },
+    "stop_hand": {
+      "file": "stop_hand.jpg"
+    },
+    "report_toolpusher": {
+      "file": "report_toolpusher.jpg"
+    },
+    "helideck_walk": {
+      "file": "helideck_walk.jpg"
+    },
+    "basket_transfer": {
+      "file": "basket_transfer.jpg"
+    },
+    "swing_rope": {
+      "file": "swing_rope.jpg"
+    },
+    "alarm_beacon": {
+      "file": "alarm_beacon.jpg"
+    },
+    "muster_point": {
+      "file": "muster_point.jpg"
+    },
+    "lifeboat_board": {
+      "file": "lifeboat_board.jpg"
+    },
+    "mob_point": {
+      "file": "mob_point.jpg"
+    },
+    "grating_barricade": {
+      "file": "grating_barricade.jpg"
+    },
+    "platform_night": {
+      "file": "platform_night.jpg"
+    },
+    "permit_board": {
+      "file": "permit_board.jpg"
+    },
+    "handover_face": {
+      "file": "handover_face.jpg"
+    },
+    "drop_zone": {
+      "file": "drop_zone.jpg"
+    },
+    "tagline": {
+      "file": "tagline.jpg"
+    },
+    "pinch_door": {
+      "file": "pinch_door.jpg"
+    },
+    "pushpull": {
+      "file": "pushpull.jpg"
+    },
+    "h2s_detector": {
+      "file": "h2s_detector.jpg"
+    },
+    "windsock": {
+      "file": "windsock.jpg"
+    },
+    "flange_leak": {
+      "file": "flange_leak.jpg"
+    },
+    "esd_button": {
+      "file": "esd_button.jpg"
+    },
+    "hot_deck": {
+      "file": "hot_deck.jpg"
+    },
+    "storm_clouds": {
+      "file": "storm_clouds.jpg"
+    },
+    "galley": {
+      "file": "galley.jpg"
+    },
+    "hot_work_near_flange": {
+      "file": "hot_work_near_flange.jpg"
+    }
+  },
+  "videos": {},
+  "decks": {
+    "c0": [
+      {
+        "id": "c0_1",
+        "title": "Hitch One",
+        "layout": "media_right",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c0_1-p",
+            "assetRef": "picture:story_heliport",
+            "alt": "A young woman in coveralls with a green hard hat and a duffel bag waiting at a heliport, a helicopter on the pad behind her."
+          },
+          {
+            "type": "text",
+            "id": "c0_1-c",
+            "text": "New hand. First hitch."
+          },
+          {
+            "type": "bullets",
+            "id": "c0_1-b",
+            "items": [
+              "Tasha: roustabout, first hitch.",
+              "14 days on, 12-hour shifts.",
+              "Green hard hat: new on board."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Meet Tasha. She's twenty-four, she's never been offshore, and tomorrow she flies out to the Iron Pelican, a drilling rig floating in deep water in the Gulf. She'll be there fourteen days, working twelve-hour shifts as a roustabout. She's got a green hard hat, which tells everyone on board she's new. Over this course you'll live her first hitch with her, and every close call in it is one that happens offshore.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "notes": "Trainer: Tasha, Luis, Marcus, Grace and the Iron Pelican are fictional. The close calls are typical of BSEE safety alerts and industry incident reports. Green hard hats mark short service employees on many Gulf operations; colours vary by company."
+      },
+      {
+        "id": "c0_2",
+        "title": "Luis and Marcus",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c0_2-p",
+            "assetRef": "picture:story_crew",
+            "alt": "An experienced derrickhand and a crane operator talking with a new roustabout on the deck of an offshore rig at dusk."
+          },
+          {
+            "type": "text",
+            "id": "c0_2-c",
+            "text": "The fire department is us."
+          },
+          {
+            "type": "bullets",
+            "id": "c0_2-b",
+            "items": [
+              "Luis: derrickhand, 11 years.",
+              "Marcus: crane operator.",
+              "Help is far away. Prevention is the job."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "On board, two people take her under their wing. Luis is the derrickhand, eleven years offshore. Marcus runs the crane. On her first night Luis tells her something she doesn't forget: out here, the nearest hospital is a helicopter ride away, and the fire department is us. So we stop things before they start. You'll see what he means.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      }
+    ],
+    "c1": [
+      {
+        "id": "c1_1",
+        "title": "Who's in charge out here",
+        "layout": "media_right",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c1_1-p",
+            "assetRef": "picture:oim_bridge",
+            "alt": "An offshore installation manager in a control room speaking on a radio, screens and a station bill on the wall behind her."
+          },
+          {
+            "type": "text",
+            "id": "c1_1-c",
+            "text": "Know who's in charge."
+          },
+          {
+            "type": "bullets",
+            "id": "c1_1-b",
+            "items": [
+              "BSEE: oil and gas safety in federal waters.",
+              "Coast Guard: the vessel, lifesaving, muster.",
+              "OIM: the final say in an emergency."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "c1_1-k",
+            "tone": "rule",
+            "text": "SEMS, 30 CFR 250 Subpart S. Ultimate work authority: 30 CFR 250.1931"
+          }
+        ],
+        "narration": {
+          "script": "On land you might think of OSHA. Offshore, in federal waters, the main safety agency is BSEE, the Bureau of Safety and Environmental Enforcement. The Coast Guard covers the rig as a vessel: lifeboats, muster, fire gear. On board, one person has the final say in an emergency: the offshore installation manager, the OIM. On the Iron Pelican that's Grace. When she gives an order in an emergency, you follow it.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "notes": "Trainer: OSHA authority on the OCS is limited to hazards BSEE and the Coast Guard don't regulate, and OSHA has no authority over vessels on the OCS (OSHA directive CPL 02-01-066, 13 Nov 2024). In state waters and onshore, OSHA or the state plan applies. Some facilities call the OIM the person in charge (PIC)."
+      },
+      {
+        "id": "c1_2",
+        "title": "Stop Work is your job",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c1_2-p",
+            "assetRef": "picture:stop_hand",
+            "alt": "A new roustabout holding up a hand and calling stop to a crew on an offshore deck."
+          },
+          {
+            "type": "text",
+            "id": "c1_2-c",
+            "text": "Stop. Hold the job."
+          },
+          {
+            "type": "bullets",
+            "id": "c1_2-b",
+            "items": [
+              "Anyone can stop work.",
+              "You don't need to be sure.",
+              "Then tell the supervisor what you saw."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "c1_2-k",
+            "tone": "rule",
+            "text": "Stop Work Authority: 30 CFR 250.1930. Stop Work contact: {{site.stop_work_contact}}"
+          }
+        ],
+        "narration": {
+          "script": "Here's the rule that matters most. Every person on board has the authority, and the responsibility, to stop work when they see a danger. A green hat. A cook. A contractor on day one. You don't need to be sure, and you don't need permission. Say it in plain words: Stop. Hold the job. Then tell the supervisor what you saw. Who to tell here is on your screen.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "notes": "Trainer: 250.1930 requires the operator's SEMS to give all personnel the responsibility and authority to stop work when they witness an imminent risk or danger. Teach the urgent case first: when something is about to happen, skip the polite wording and say stop."
+      },
+      {
+        "id": "c1_3",
+        "title": "Report it before your shift ends",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c1_3-p",
+            "assetRef": "picture:report_toolpusher",
+            "alt": "A roustabout reporting a loose deck grating to a supervisor holding a tablet on an offshore rig."
+          },
+          {
+            "type": "text",
+            "id": "c1_3-c",
+            "text": "Report it this shift."
+          },
+          {
+            "type": "bullets",
+            "id": "c1_3-b",
+            "items": ["Injuries, even small.", "Near misses.", "Hazards."]
+          },
+          {
+            "type": "callout",
+            "id": "c1_3-k",
+            "tone": "tip",
+            "text": "How to report here: {{site.report_method}}"
+          }
+        ],
+        "narration": {
+          "script": "Injuries, even small ones. Near misses, the things that almost happened. Hazards, like a loose grating or a leak. Report them before your shift ends. Offshore, a small thing left for tomorrow can be a big thing by tonight, and the person who finds it next may be on night shift with fewer people around. How to report here is on your screen.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      }
+    ],
+    "c2": [
+      {
+        "id": "c2_1",
+        "title": "The helicopter",
+        "layout": "media_right",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c2_1-p",
+            "assetRef": "picture:helideck_walk",
+            "alt": "Workers walking toward a helicopter on an offshore helideck, a helideck crew member signalling them forward."
+          },
+          {
+            "type": "text",
+            "id": "c2_1-c",
+            "text": "Wait for the wave."
+          },
+          {
+            "type": "bullets",
+            "id": "c2_1-b",
+            "items": [
+              "Listen to the briefing. Wear the gear.",
+              "Wait for the helideck crew's signal.",
+              "Stay in the pilot's view. Never near the tail."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Most people fly out. Before you board, you'll get a safety briefing and the survival gear the operator issues. Listen and wear it right. On the helideck, wait for the helideck crew to wave you forward. Walk where the pilot can see you, and never go near the tail rotor. Carry bags low, hold on to anything loose, and nothing above your shoulders.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "notes": "Trainer: helicopter underwater escape training (HUET) and BOSIET/T-BOSIET are hands-on courses at an approved training centre. This lesson prepares workers for them and does not replace them. Many US Gulf operators require the OPITO Gulf of Mexico BOSIET; check your operator. BSEE Safety Alert 491 (helideck vigilance)."
+      },
+      {
+        "id": "c2_2",
+        "title": "The personnel basket",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c2_2-p",
+            "assetRef": "picture:basket_transfer",
+            "alt": "Workers in life jackets riding a personnel transfer basket lifted by a platform crane above a supply vessel."
+          },
+          {
+            "type": "text",
+            "id": "c2_2-c",
+            "text": "Any drop: stop the transfer."
+          },
+          {
+            "type": "bullets",
+            "id": "c2_2-b",
+            "items": [
+              "Life jacket on and buckled.",
+              "Follow the transfer brief.",
+              "Any drop, jerk or slip: stop."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "c2_2-k",
+            "tone": "hazard",
+            "text": "BSEE Safety Alert 517 (2026): a basket dropped once and the lowering went on. On the second drop, three people were hurt."
+          }
+        ],
+        "narration": {
+          "script": "Some days you'll go between the boat and the rig in a personnel basket on the crane. Life jacket on and buckled. Follow the transfer brief: where to stand, where your bag goes, how to hold on. Both hands, knees soft. And here's the part people forget: if the basket drops, jerks or slips, say stop. Nobody rides again until the crane is inspected.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "notes": "Trainer: BSEE Safety Alert 517 (6 Jun 2026): an auxiliary brake band let the drum turn under load; the operator kept lowering after an uncontrolled descent and the basket dropped 6 to 7 ft onto the vessel deck, injuring three. Stop Work was not used and the crane was not taken out of service. Basket designs differ (rope baskets, rigid capsules): the transfer brief decides where people and bags go."
+      },
+      {
+        "id": "c2_3",
+        "title": "You can say no",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c2_3-p",
+            "assetRef": "picture:swing_rope",
+            "alt": "A boat landing on an offshore platform leg, a supply vessel heaving alongside in a swell, a deckhand watching the water."
+          },
+          {
+            "type": "text",
+            "id": "c2_3-c",
+            "text": "Bad sea? Wait."
+          },
+          {
+            "type": "bullets",
+            "id": "c2_3-b",
+            "items": [
+              "Rough water: wait.",
+              "No brief: no ride.",
+              "Swing only on the deckhand's call."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "c2_3-k",
+            "tone": "rule",
+            "text": "Use Stop Work Authority for transfers. BSEE Safety Alerts 331, 392, 456"
+          }
+        ],
+        "narration": {
+          "script": "Swing ropes and basket rides happen only when the sea and the wind allow. If the boat is pitching hard, if the brief didn't happen, if you're feeling sick or hurt, you can refuse the transfer. On a swing rope, go only on the deckhand's call, never on your own timing. Waiting an hour for the sea to settle is a normal offshore day.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      }
+    ],
+    "c3": [
+      {
+        "id": "c3_1",
+        "title": "Know your alarms",
+        "layout": "media_right",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c3_1-p",
+            "assetRef": "picture:alarm_beacon",
+            "alt": "A flashing alarm beacon on an offshore deck, workers turning toward the muster route."
+          },
+          {
+            "type": "text",
+            "id": "c3_1-c",
+            "text": "Learn your alarms on day one."
+          },
+          {
+            "type": "bullets",
+            "id": "c3_1-b",
+            "items": [
+              "General alarm: muster station.",
+              "Prepare to abandon: lifeboat station.",
+              "Gas alarm: out of the gas, upwind or crosswind."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "c3_1-k",
+            "tone": "tip",
+            "text": "Alarms on this installation: {{site.alarm_signals}}"
+          }
+        ],
+        "narration": {
+          "script": "Every installation has its own alarm sounds and lights. Learn yours on day one, and they're on your screen. In general: the general alarm means go to your muster station. The prepare-to-abandon alarm means life jacket on and go to your lifeboat station. A gas or H2S alarm means get out of the gas, upwind or crosswind. When the public address speaks, stop and listen.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "notes": "Trainer: alarm signals, muster and abandonment duties are set by the installation's emergency plan and station bill under Coast Guard rules (33 CFR 146; 46 CFR for MODUs). Teach the site's actual signals at induction; the slot carries them."
+      },
+      {
+        "id": "c3_2",
+        "title": "Muster: go, don't gather",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c3_2-p",
+            "assetRef": "picture:muster_point",
+            "alt": "Offshore workers in life jackets checking in at a muster station, a supervisor counting heads with a board of name tags."
+          },
+          {
+            "type": "text",
+            "id": "c3_2-c",
+            "text": "Go now. Take nothing."
+          },
+          {
+            "type": "bullets",
+            "id": "c3_2-b",
+            "items": [
+              "Make it safe in seconds, then go.",
+              "Nothing from your room.",
+              "Route blocked? Second route.",
+              "Check in at muster."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "c3_2-k",
+            "tone": "tip",
+            "text": "Your muster station: {{site.primary_muster}}. Lifeboat station: {{site.lifeboat_station}}"
+          }
+        ],
+        "narration": {
+          "script": "When the alarm goes, stop what you're doing and make it safe in seconds, then go. Don't go back to your room for your phone or your boots. Walk fast, one hand on the rail on stairs. If your route is blocked by smoke or gas, take your second route. At muster, check in the way your installation does it, so nobody is sent looking for you.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "c3_3",
+        "title": "Abandon only on the order",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c3_3-p",
+            "assetRef": "picture:lifeboat_board",
+            "alt": "Workers in life jackets boarding an enclosed orange lifeboat on an offshore installation, a coxswain directing them."
+          },
+          {
+            "type": "text",
+            "id": "c3_3-c",
+            "text": "Board on the order."
+          },
+          {
+            "type": "bullets",
+            "id": "c3_3-b",
+            "items": [
+              "The OIM orders abandon.",
+              "Board when the coxswain says.",
+              "Sit, strap in, listen."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Abandoning the installation is the OIM's call, and you'll hear it. Board the lifeboat only when the coxswain tells you, sit where you're told and strap in. Never jump into the sea unless you're ordered to, or it's the only way left. Your hands-on sea survival course teaches the rest. This is why you take it seriously.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      }
+    ],
+    "c4": [
+      {
+        "id": "c4_1",
+        "title": "Man overboard",
+        "layout": "media_right",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c4_1-p",
+            "assetRef": "picture:mob_point",
+            "alt": "A worker on an offshore deck pointing at a person in the water while another throws a life ring."
+          },
+          {
+            "type": "text",
+            "id": "c4_1-c",
+            "text": "Shout. Throw. Point."
+          },
+          {
+            "type": "bullets",
+            "id": "c4_1-b",
+            "items": [
+              "Shout: man overboard.",
+              "Throw a life ring near them.",
+              "Point and never look away.",
+              "Never jump in."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "If someone goes in the water, three things, at once. Shout: man overboard. Throw a life ring close to them, not at them. And keep pointing at them. Don't take your eyes off them, even for a second: in a swell a head disappears fast. Get the next person to raise the alarm. And don't jump in after them. You'll be the second person to rescue.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "c4_2",
+        "title": "Working over water",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c4_2-p",
+            "assetRef": "picture:grating_barricade",
+            "alt": "An open deck grating hole surrounded by a barricade and a worker in a work vest near the edge of a lower deck."
+          },
+          {
+            "type": "text",
+            "id": "c4_2-c",
+            "text": "Open hole? Barricade it."
+          },
+          {
+            "type": "bullets",
+            "id": "c4_2-b",
+            "items": [
+              "Work vest where you could fall in.",
+              "Fall protection at open edges.",
+              "Barricade every open grating."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "c4_2-k",
+            "tone": "rule",
+            "text": "Personal flotation and fall protection: your installation's rules under 33 CFR 142 and 30 CFR 250.107"
+          }
+        ],
+        "narration": {
+          "script": "Lots of offshore work happens near an open edge: boat landings, lower decks, grating pulled up for a job. Wear the life jacket or work vest your installation requires where you could fall in. Where there's an edge with a drop, use fall protection. And if you lift a grating, barricade the hole before you walk away, even for a minute.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "notes": "Trainer: Coast Guard rules (33 CFR 142) require work vests or life preservers for personnel working over water where there's a risk of falling in; check the operator's rule for exact locations. BSEE Safety Alert 505 (Aug 2025) reported rising slip, trip and fall hazards found on inspections."
+      }
+    ],
+    "c5": [
+      {
+        "id": "c5_1",
+        "title": "Piper Alpha",
+        "layout": "media_right",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c5_1-p",
+            "assetRef": "picture:platform_night",
+            "alt": "An offshore production platform at night lit by deck floodlights, seen from a supply vessel."
+          },
+          {
+            "type": "text",
+            "id": "c5_1-c",
+            "text": "Permits exist because of nights like this."
+          },
+          {
+            "type": "bullets",
+            "id": "c5_1-b",
+            "items": [
+              "A valve was off under a permit.",
+              "The next shift didn't know.",
+              "167 people died."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "July 1988, the North Sea. On the Piper Alpha platform, the day shift took a relief valve off a pump under a permit. The night shift didn't know. They started that pump, gas escaped and the platform burned. One hundred and sixty-seven people died. Most of what we do with permits today was learned that night.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "notes": "Trainer: Piper Alpha, 6 July 1988, 167 deaths (Cullen Inquiry, 1990). Teach the permit and shift-handover failure only; no named workers. Picture is a generic platform, not Piper Alpha."
+      },
+      {
+        "id": "c5_2",
+        "title": "Read the permit before you start",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c5_2-p",
+            "assetRef": "picture:permit_board",
+            "alt": "A worker and a supervisor reading a permit to work clipped to a board at a pump on an offshore deck, lock and tag on a valve beside them."
+          },
+          {
+            "type": "text",
+            "id": "c5_2-c",
+            "text": "No match? Don't start."
+          },
+          {
+            "type": "bullets",
+            "id": "c5_2-b",
+            "items": [
+              "Permit at the job.",
+              "Job matches the permit.",
+              "Isolations proved: gauge at zero, try the start."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "c5_2-k",
+            "tone": "rule",
+            "text": "Safe work practices and lockout/tagout under SEMS: 30 CFR 250.1914. Permit system here: {{site.ptw_system}}"
+          }
+        ],
+        "narration": {
+          "script": "A permit to work says what the job is, where, the hazards, the isolations and who signed it. Before you start: is the permit at the job? Does the job in front of you match it? Have the isolations been proved, not just tagged? That means a gauge at zero after a bleed, or a try at the start button. If any answer is no, don't start. Your permit system's name is on your screen.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "notes": "Trainer: 250.1914 requires written safe work practices including lockout/tagout, hot work and confined space entry. 'Proved' isolation: a gauge reading zero after a bleed, a voltage test by a qualified person, or a try at the local start. Trapped pressure can hide behind a closed valve (BSEE Safety Alert 356)."
+      },
+      {
+        "id": "c5_3",
+        "title": "When the job changes, stop",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c5_3-p",
+            "assetRef": "picture:handover_face",
+            "alt": "Two offshore technicians at shift change talking face to face beside an open valve with a permit board."
+          },
+          {
+            "type": "text",
+            "id": "c5_3-c",
+            "text": "New job, new permit."
+          },
+          {
+            "type": "bullets",
+            "id": "c5_3-b",
+            "items": ["Job changed? Stop.", "Get the permit changed.", "Hand over face to face."]
+          }
+        ],
+        "narration": {
+          "script": "Jobs change. The bolt won't come off, so someone wants to cut it. The leak is bigger than the permit said. Another crew starts work right above you. Each of those is a new job. Stop, make it safe and get the permit changed. And at shift change, hand over face to face at the job, never by a note on a desk.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      }
+    ],
+    "c6": [
+      {
+        "id": "c6_1",
+        "title": "Things fall",
+        "layout": "media_right",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c6_1-p",
+            "assetRef": "picture:drop_zone",
+            "alt": "A barricaded drop zone on an offshore deck under workers on a scaffold, a worker walking around the barricade."
+          },
+          {
+            "type": "text",
+            "id": "c6_1-c",
+            "text": "Look up. Stay out."
+          },
+          {
+            "type": "bullets",
+            "id": "c6_1-b",
+            "items": [
+              "Look up before you walk under.",
+              "Barricade means stay out.",
+              "Tools tied off at height.",
+              "Never under a load."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "On a rig, people work above other people all day: in the derrick, on the pipe rack, on scaffolds, on the crane. A small tool falling a long way can kill. So look up before you walk under work. Stay out of a barricaded drop zone. Tie your tools off when you work at height. And never walk under a load on a crane.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "notes": "Trainer: BSEE receives about five lifting incident reports a week, about 90% on routine lifts (BSEE Lifting Safety page, checked 2026-12-17). The industry DROPS initiative publishes dropped-object guidance. Avoid quoting impact-energy tables unless sourced."
+      },
+      {
+        "id": "c6_2",
+        "title": "Stand where it can't reach you",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c6_2-p",
+            "assetRef": "picture:tagline",
+            "alt": "A roustabout guiding a suspended load with a tag line from a safe distance on an offshore deck."
+          },
+          {
+            "type": "text",
+            "id": "c6_2-c",
+            "text": "Out of reach, not just out of the way."
+          },
+          {
+            "type": "bullets",
+            "id": "c6_2-b",
+            "items": [
+              "Don't guess where it goes.",
+              "Stand where it can't reach you.",
+              "Tag line, hands off.",
+              "Step in only once it's landed."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "c6_2-k",
+            "tone": "hazard",
+            "text": "Never stand under a suspended load or in the bight of a line."
+          }
+        ],
+        "narration": {
+          "script": "Here's how to think about line of fire. Don't guess where a load or a line will go. A snapped sling, a swinging load or a parted rope doesn't go where anyone predicted. Stand where it can't reach you if it drops, swings or snaps. Hands off a load in the air. Guide it with a tag line, and step in only once it's landed.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      }
+    ],
+    "c7": [
+      {
+        "id": "c7_1",
+        "title": "Your hands are in the way",
+        "layout": "media_right",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c7_1-p",
+            "assetRef": "picture:pinch_door",
+            "alt": "A heavy watertight door on an offshore vessel, a worker holding it by the handle with fingers clear of the frame."
+          },
+          {
+            "type": "text",
+            "id": "c7_1-c",
+            "text": "If it moves, where does my hand go?"
+          },
+          {
+            "type": "bullets",
+            "id": "c7_1-b",
+            "items": [
+              "Doors, hatches, pipe, landing loads.",
+              "Ask: if it moves, where's my hand?",
+              "Gloves don't fix a pinch point."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Hand and finger injuries are some of the most common offshore. Watertight doors that slam in a roll. Hatches. Pipe and tubulars rolling on a rack. A load landing on deck. Before you put a hand anywhere, ask: if this moves, where does my hand go? If the answer is crushed, move your hand. Gloves don't make a pinch point safe.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "c7_2",
+        "title": "Use the tool, not your hand",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c7_2-p",
+            "assetRef": "picture:pushpull",
+            "alt": "A roughneck using a push-pull stick to steer a stand of pipe, hands well clear of the pipe."
+          },
+          {
+            "type": "text",
+            "id": "c7_2-c",
+            "text": "Tool in, hands out."
+          },
+          {
+            "type": "bullets",
+            "id": "c7_2-b",
+            "items": [
+              "Push-pull sticks for loads and pipe.",
+              "Doors by the handle.",
+              "No better way? Stop and ask."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Use push-pull sticks and hand tools to steer loads and pipe. Hold doors by the handle, not the edge. Keep your hands off a load until it's landed and the crane has slacked off. If a job needs your hands in a pinch point, stop and ask for a better way. There usually is one.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      }
+    ],
+    "c8": [
+      {
+        "id": "c8_1",
+        "title": "H2S: don't trust your nose",
+        "layout": "media_right",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c8_1-p",
+            "assetRef": "picture:h2s_detector",
+            "alt": "A worker on an offshore deck wearing a personal gas monitor clipped near his collar, a fixed gas detector on the structure beside him."
+          },
+          {
+            "type": "text",
+            "id": "c8_1-c",
+            "text": "Trust the detector, not your nose."
+          },
+          {
+            "type": "bullets",
+            "id": "c8_1-b",
+            "items": [
+              "Rotten eggs at low levels.",
+              "High levels kill your sense of smell.",
+              "Collects in low spots.",
+              "Trust the detector and alarm."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "c8_1-k",
+            "tone": "rule",
+            "text": "H2S training, detection and safe briefing areas: 30 CFR 250.490"
+          }
+        ],
+        "narration": {
+          "script": "Hydrogen sulfide, H2S, comes up with oil and gas in some fields. At low levels it smells like rotten eggs. At higher levels it knocks out your sense of smell, so the smell going away can mean it's getting worse. It's heavier than air and collects in low spots: cellar decks, pits, tanks. Trust the detectors and the alarm, never your nose.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "notes": "Trainer: alarm and action levels come from the operator's H2S contingency plan under 250.490; don't teach numbers until checked against that plan (CSP review SHOULD 1). Personal monitors, escape sets and briefing areas vary by installation."
+      },
+      {
+        "id": "c8_2",
+        "title": "Gas alarm: out, upwind",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c8_2-p",
+            "assetRef": "picture:windsock",
+            "alt": "An orange wind sock on an offshore installation, workers in the background moving crosswind toward a briefing area."
+          },
+          {
+            "type": "text",
+            "id": "c8_2-c",
+            "text": "Upwind. Never in after them."
+          },
+          {
+            "type": "bullets",
+            "id": "c8_2-b",
+            "items": [
+              "Escape set on, if issued.",
+              "Check the wind sock.",
+              "Upwind or crosswind to the briefing area.",
+              "Someone down? Alarm, don't go in."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "c8_2-k",
+            "tone": "hazard",
+            "text": "Would-be rescuers without breathing air become the next victims."
+          }
+        ],
+        "narration": {
+          "script": "When the gas alarm sounds, put on your escape breathing set if you've been issued one and trained on it. Look at the nearest wind sock, and move upwind or crosswind to your safe briefing area. Never down into a low spot. And if someone is down, don't go in after them. Raise the alarm. Rescue is for people with breathing air and a backup.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      }
+    ],
+    "c9": [
+      {
+        "id": "c9_1",
+        "title": "Leaks: report the first sign",
+        "layout": "media_right",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c9_1-p",
+            "assetRef": "picture:flange_leak",
+            "alt": "A worker on an offshore production deck backing away from a hissing flange with a faint vapour plume, speaking into a radio."
+          },
+          {
+            "type": "text",
+            "id": "c9_1-c",
+            "text": "Hiss, smell, sheen: report it."
+          },
+          {
+            "type": "bullets",
+            "id": "c9_1-b",
+            "items": [
+              "Hiss, smell, drip or sheen.",
+              "Report it straight away.",
+              "Keep away. No hands, no sparks."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Most offshore fires start as a leak someone noticed. A hiss. A smell of gas or condensate. A drip or a sheen under a flange. A gas detector going off on its own. Report it straight away, on the radio if you can, and keep away from it. Don't try to find the leak with your hand, and don't make sparks near it.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "notes": "Trainer: Center for Offshore Safety 2025 report: equipment failure contributed to 12 of 22 serious (SPI 1 and 2) events, most often process equipment, pressure vessels or piping."
+      },
+      {
+        "id": "c9_2",
+        "title": "Raise the alarm, let the system work",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c9_2-p",
+            "assetRef": "picture:esd_button",
+            "alt": "A red emergency shutdown push button station on an offshore deck."
+          },
+          {
+            "type": "text",
+            "id": "c9_2-c",
+            "text": "Alarm first. Then muster."
+          },
+          {
+            "type": "bullets",
+            "id": "c9_2-b",
+            "items": [
+              "Raise the alarm first.",
+              "ESD makes the process safe.",
+              "Fire team fights the fire.",
+              "Everyone else: muster."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "If there's fire or a big release, raise the alarm first, with the nearest manual alarm point or the radio. Emergency shutdown, ESD, closes valves and makes the process safe, and the control room or the ESD push buttons start it. Offshore fires are fought by the trained fire team. Everyone else goes to muster. A gas fire isn't put out until the gas is shut off: unburnt gas can build up and explode.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      }
+    ],
+    "c10": [
+      {
+        "id": "c10_1",
+        "title": "Fatigue and heat",
+        "layout": "media_right",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c10_1-p",
+            "assetRef": "picture:hot_deck",
+            "alt": "A roustabout drinking water in the shade on a sunny offshore deck, a cooler of water beside him."
+          },
+          {
+            "type": "text",
+            "id": "c10_1-c",
+            "text": "Tired or hot? Say so."
+          },
+          {
+            "type": "bullets",
+            "id": "c10_1-b",
+            "items": [
+              "Sleep on your off hours.",
+              "Too tired? Tell your supervisor.",
+              "Water often, before thirst.",
+              "Shade and cool-down breaks."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "Twelve-hour shifts for two or three weeks wear you down, and the first few nights after a crew change are the worst. Sleep when you're off, and tell your supervisor if you're too tired to work safely. In the Gulf summer, the deck gets very hot. Drink water often, before you're thirsty, cool down in the shade or AC, and watch your buddy.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "c10_2",
+        "title": "Weather and hurricanes",
+        "layout": "media_left",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c10_2-p",
+            "assetRef": "picture:storm_clouds",
+            "alt": "Dark storm clouds building over the sea behind an offshore platform, a helicopter on the helideck."
+          },
+          {
+            "type": "text",
+            "id": "c10_2-c",
+            "text": "Storm coming? Bag ready."
+          },
+          {
+            "type": "bullets",
+            "id": "c10_2-b",
+            "items": [
+              "Weather can stop lifts and transfers.",
+              "Hurricane season: June to November.",
+              "Follow the evacuation plan."
+            ]
+          },
+          {
+            "type": "callout",
+            "id": "c10_2-k",
+            "tone": "tip",
+            "text": "BSEE Safety Alert 497 (2025): weather creates sudden and unpredictable risks."
+          }
+        ],
+        "narration": {
+          "script": "Weather changes fast offshore. Wind can stop crane work and transfers, and squalls come up in minutes. In hurricane season, from June to November, your company has a plan to shut in wells and fly people off in stages. Follow it, keep your bag ready when a storm is coming, and go when your name is called.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        }
+      },
+      {
+        "id": "c10_3",
+        "title": "Living close together",
+        "layout": "media_right",
+        "transition": "slide",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c10_3-p",
+            "assetRef": "picture:galley",
+            "alt": "Offshore workers eating together in a rig galley, a hand-wash station by the door."
+          },
+          {
+            "type": "text",
+            "id": "c10_3-c",
+            "text": "Look after each other."
+          },
+          {
+            "type": "bullets",
+            "id": "c10_3-b",
+            "items": [
+              "Wash hands before meals.",
+              "Keep shared spaces clean.",
+              "Struggling? Talk to the medic.",
+              "Call or text 988, any hour."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "You live with the same people for weeks. Wash your hands before you eat: a stomach bug can take out half a crew. Keep the galley and cabins tidy. And look after your head as well as your hands. Being far from home is hard. If you're struggling, tell the medic or someone you trust. In the US you can call or text 988 at any hour.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "notes": "Trainer: 988 is the US Suicide and Crisis Lifeline (call or text). Add the company's employee assistance programme in the site briefing."
+      }
+    ],
+    "c11": [
+      {
+        "id": "c11_1",
+        "title": "Back to Tasha",
+        "layout": "media_right",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "picture",
+            "id": "c11_1-p",
+            "assetRef": "picture:hot_work_near_flange",
+            "alt": "A welder setting up near an opened flange on an offshore deck while a new roustabout watches."
+          },
+          {
+            "type": "text",
+            "id": "c11_1-c",
+            "text": "Day twelve. Make the call."
+          },
+          {
+            "type": "bullets",
+            "id": "c11_1-b",
+            "items": ["Hot work starting.", "An open flange nearby.", "Tasha is the new one."]
+          }
+        ],
+        "narration": {
+          "script": "Day twelve. Tasha is tagging a load for Marcus when she sees a welder setting up right next to where the mechanics have a flange opened up. Nobody else seems worried. She's the new one. This is the moment the whole course has been building to. You'll make the call with her next.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "notes": "Trainer: the follow-on role-play has learners say the words out loud. Hot work near an opened hydrocarbon flange needs a gas test and a permit that knows about the other job (SIMOPS)."
+      }
+    ]
+  },
+  "games": {
+    "c1_sort": {
+      "title": "Who covers it?",
+      "config": {
+        "kind": "sort_buckets",
+        "passMark": 75,
+        "title": "Federal waters, oil and gas platform. Who covers it?",
+        "cards": [
+          {
+            "id": "bop",
+            "label": "Blowout preventer testing"
+          },
+          {
+            "id": "crane",
+            "label": "Platform crane inspections"
+          },
+          {
+            "id": "sems",
+            "label": "The safety and environmental management system"
+          },
+          {
+            "id": "lifeboat",
+            "label": "Lifeboats and life rafts"
+          },
+          {
+            "id": "muster",
+            "label": "Muster drills and the station bill"
+          },
+          {
+            "id": "supply",
+            "label": "Crew safety on the supply vessel"
+          },
+          {
+            "id": "oim",
+            "label": "Final say in an emergency on board"
+          }
+        ],
+        "buckets": [
+          {
+            "id": "bsee",
+            "label": "BSEE",
+            "correctCardIds": ["bop", "crane", "sems"]
+          },
+          {
+            "id": "uscg",
+            "label": "Coast Guard",
+            "correctCardIds": ["lifeboat", "muster", "supply"]
+          },
+          {
+            "id": "oimb",
+            "label": "The OIM",
+            "correctCardIds": ["oim"]
+          }
+        ]
+      }
+    },
+    "c2_calls": {
+      "title": "Transfer calls",
+      "config": {
+        "kind": "scenario_cards",
+        "mode": "story",
+        "passMark": 75,
+        "title": "Crew change day. Make the call. A wrong one rewinds the moment.",
+        "scenarios": [
+          {
+            "id": "tail",
+            "prompt": "Tasha's bag strap comes loose on the helideck and her bag slides toward the back of the helicopter.",
+            "imageUrl": "picture:helideck_walk",
+            "imageAlt": "Workers walking toward a helicopter on an offshore helideck.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Let it go and signal the helideck crew.",
+                "isCorrect": true,
+                "outcome": "A helideck crew member picks it up once the rotors are safe.",
+                "feedback": "Right. A bag is never worth going near the tail rotor."
+              },
+              {
+                "id": "b",
+                "text": "Run after it before it reaches the edge.",
+                "isCorrect": false,
+                "outcome": "She ends up close to the tail rotor. The pilot holds the aircraft.",
+                "feedback": "Chasing anything toward the tail is how people get killed. Let it go and signal."
+              }
+            ]
+          },
+          {
+            "id": "jerk",
+            "prompt": "Halfway up in the basket, it jerks and drops a foot, then stops.",
+            "imageUrl": "picture:basket_transfer",
+            "imageAlt": "Workers riding a personnel basket above a supply vessel.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Hold on and keep going. It stopped on its own.",
+                "isCorrect": false,
+                "outcome": "Thirty seconds later it drops again, harder.",
+                "feedback": "A drop that stops on its own is still a failing brake. Stop the transfer."
+              },
+              {
+                "id": "b",
+                "text": "Signal and shout stop. Ask to be landed slowly.",
+                "isCorrect": true,
+                "outcome": "Marcus lands the basket on the boat deck and tags the crane out.",
+                "feedback": "Right. Any drop is the stop signal. The crane gets inspected before anyone rides."
+              }
+            ]
+          },
+          {
+            "id": "sea",
+            "prompt": "The boat is pitching hard and the deckhand says, 'Your call.'",
+            "imageUrl": "picture:swing_rope",
+            "imageAlt": "A supply vessel heaving in a swell beside a platform boat landing.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Wait for the sea to settle.",
+                "isCorrect": true,
+                "outcome": "An hour later the swell drops and she swings across on the deckhand's call.",
+                "feedback": "Right. Waiting is normal. Rough water means wait."
+              },
+              {
+                "id": "b",
+                "text": "Go now. Everyone's watching.",
+                "isCorrect": false,
+                "outcome": "She mistimes the swing and lands hard on the landing.",
+                "feedback": "Pressure from watchers isn't a reason. You can wait or refuse."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "c3_muster": {
+      "title": "Muster Run",
+      "config": {
+        "kind": "scenario_cards",
+        "mode": "story",
+        "passMark": 75,
+        "title": "Muster Run: 03:10, the general alarm sounds. Make each call.",
+        "scenarios": [
+          {
+            "id": "bunk",
+            "prompt": "Tasha is asleep. The general alarm wakes her.",
+            "imageUrl": "picture:alarm_beacon",
+            "imageAlt": "A flashing alarm beacon on an offshore installation.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Boots, coveralls, and go to her muster station.",
+                "isCorrect": true,
+                "outcome": "She's at muster in four minutes.",
+                "feedback": "Right. Dress fast, take nothing else, go."
+              },
+              {
+                "id": "b",
+                "text": "Check her phone for a message about it first.",
+                "isCorrect": false,
+                "outcome": "She's last to muster and they were about to send a search.",
+                "feedback": "Every alarm is real. Go first, ask later."
+              }
+            ]
+          },
+          {
+            "id": "smoke",
+            "prompt": "Her usual stairway has smoke coming up it.",
+            "imageUrl": "picture:muster_point",
+            "imageAlt": "Workers checking in at a muster station.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Hold her breath and go through fast.",
+                "isCorrect": false,
+                "outcome": "She chokes halfway and has to turn back.",
+                "feedback": "Never go through smoke. Take your second route."
+              },
+              {
+                "id": "b",
+                "text": "Turn round and take her second route.",
+                "isCorrect": true,
+                "outcome": "She reaches muster by the other stairway.",
+                "feedback": "Right. Know two ways to your station."
+              }
+            ]
+          },
+          {
+            "id": "count",
+            "prompt": "At muster she realises Luis isn't there.",
+            "imageUrl": "picture:muster_point",
+            "imageAlt": "A supervisor counting heads at a muster station.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Go back to his cabin to wake him.",
+                "isCorrect": false,
+                "outcome": "Now two people are missing.",
+                "feedback": "Never search on your own. Tell the muster checker."
+              },
+              {
+                "id": "b",
+                "text": "Tell the person checking names.",
+                "isCorrect": true,
+                "outcome": "The search team goes. Luis was already at the lifeboat station.",
+                "feedback": "Right. Report, don't search."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "c4_mob": {
+      "title": "Man overboard",
+      "config": {
+        "kind": "scenario_cards",
+        "mode": "story",
+        "passMark": 75,
+        "title": "Man overboard: a deckhand slips off the boat landing. Make each call.",
+        "scenarios": [
+          {
+            "id": "first",
+            "prompt": "Tasha sees him go in. He's already drifting away from the leg.",
+            "imageUrl": "picture:mob_point",
+            "imageAlt": "A worker pointing at a person in the water while another throws a life ring.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Shout 'Man overboard!' and throw the life ring close to him.",
+                "isCorrect": true,
+                "outcome": "He grabs the ring a few metres away.",
+                "feedback": "Right. Shout and throw, at once."
+              },
+              {
+                "id": "b",
+                "text": "Run inside to find a radio.",
+                "isCorrect": false,
+                "outcome": "When she comes back she can't see him in the swell.",
+                "feedback": "Shout first and stay at the rail. Someone else gets the radio."
+              },
+              {
+                "id": "c",
+                "text": "Jump in to hold him up.",
+                "isCorrect": false,
+                "outcome": "Now there are two people in the water.",
+                "feedback": "Never jump in. You become the second person to rescue."
+              }
+            ]
+          },
+          {
+            "id": "eyes",
+            "prompt": "A coworker asks her to help get the rescue boat ready.",
+            "imageUrl": "picture:mob_point",
+            "imageAlt": "A worker on deck pointing at a person in the sea.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Keep pointing at him and tell the coworker to raise the alarm.",
+                "isCorrect": true,
+                "outcome": "The rescue boat crew follow her arm straight to him.",
+                "feedback": "Right. Eyes on him and point until the rescue crew has him."
+              },
+              {
+                "id": "b",
+                "text": "Go and help with the boat.",
+                "isCorrect": false,
+                "outcome": "Nobody is watching him and he drifts out of sight.",
+                "feedback": "In a swell a head vanishes in seconds. Keep pointing."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "c5_permit": {
+      "title": "Permit or stop?",
+      "config": {
+        "kind": "sort_buckets",
+        "passMark": 75,
+        "title": "You're about to start a pump repair. Go, or stop and sort it out?",
+        "cards": [
+          {
+            "id": "match",
+            "label": "Permit is at the pump and names this pump"
+          },
+          {
+            "id": "zero",
+            "label": "Gauge reads zero after the bleed"
+          },
+          {
+            "id": "brief",
+            "label": "You were briefed at the job by the permit holder"
+          },
+          {
+            "id": "other",
+            "label": "Permit was signed for yesterday's shift"
+          },
+          {
+            "id": "noproof",
+            "label": "One valve on the isolation list isn't ticked"
+          },
+          {
+            "id": "note",
+            "label": "The permit holder isn't here and nobody briefed you"
+          },
+          {
+            "id": "cut",
+            "label": "A second crew starts welding right above you"
+          }
+        ],
+        "buckets": [
+          {
+            "id": "go",
+            "label": "OK to start",
+            "correctCardIds": ["match", "zero", "brief"]
+          },
+          {
+            "id": "stop",
+            "label": "Stop and get it fixed",
+            "correctCardIds": ["other", "noproof", "note", "cut"]
+          }
+        ]
+      }
+    },
+    "c6_calls": {
+      "title": "Line of fire",
+      "config": {
+        "kind": "scenario_cards",
+        "mode": "story",
+        "passMark": 75,
+        "title": "On deck with Marcus. Make the call.",
+        "scenarios": [
+          {
+            "id": "swing",
+            "prompt": "A container is coming down to the deck and starts to spin.",
+            "imageUrl": "picture:tagline",
+            "imageAlt": "A roustabout with a tag line guiding a load.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Grab the corner of the container to stop it spinning.",
+                "isCorrect": false,
+                "outcome": "It swings and pins her arm against a rail.",
+                "feedback": "Hands off a load in the air. Let the tag line do it, or let it spin and land."
+              },
+              {
+                "id": "b",
+                "text": "Hold the tag line from a safe spot and let it settle.",
+                "isCorrect": true,
+                "outcome": "It settles and lands. She steps in only after slack is called.",
+                "feedback": "Right. Tag line, out of reach, step in after it lands."
+              }
+            ]
+          },
+          {
+            "id": "shortcut",
+            "prompt": "The fastest way to the stores is under the crane's load path.",
+            "imageUrl": "picture:drop_zone",
+            "imageAlt": "A barricaded drop zone on an offshore deck.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Walk round the long way.",
+                "isCorrect": true,
+                "outcome": "Two minutes longer. Nothing above her head.",
+                "feedback": "Right. Never walk under a load."
+              },
+              {
+                "id": "b",
+                "text": "Duck through quickly while the load is still high.",
+                "isCorrect": false,
+                "outcome": "A strap slips and a pipe joint drops behind her.",
+                "feedback": "Quick is still under. Go round."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "c7_sort": {
+      "title": "Hands safe?",
+      "config": {
+        "kind": "sort_buckets",
+        "passMark": 75,
+        "title": "Hands safe, or hands in the line of fire?",
+        "cards": [
+          {
+            "id": "handle",
+            "label": "Holding a watertight door by the handle"
+          },
+          {
+            "id": "stick",
+            "label": "Steering pipe with a push-pull stick"
+          },
+          {
+            "id": "slack",
+            "label": "Unhooking a sling after the crane slacks off"
+          },
+          {
+            "id": "edge",
+            "label": "Holding a door by its edge in a swell"
+          },
+          {
+            "id": "landing",
+            "label": "Steadying a load with your palm as it lands"
+          },
+          {
+            "id": "roll",
+            "label": "Fingers on the rim of a closing hatch"
+          }
+        ],
+        "buckets": [
+          {
+            "id": "safe",
+            "label": "Hands safe",
+            "correctCardIds": ["handle", "stick", "slack"]
+          },
+          {
+            "id": "fire",
+            "label": "Line of fire",
+            "correctCardIds": ["edge", "landing", "roll"]
+          }
+        ]
+      }
+    },
+    "c8_gas": {
+      "title": "Gas Call",
+      "config": {
+        "kind": "scenario_cards",
+        "mode": "story",
+        "passMark": 75,
+        "title": "Gas Call: the H2S alarm sounds while Tasha is on the cellar deck.",
+        "scenarios": [
+          {
+            "id": "smell",
+            "prompt": "She noticed a rotten egg smell earlier, but now she can't smell anything.",
+            "imageUrl": "picture:h2s_detector",
+            "imageAlt": "A worker with a personal gas monitor on an offshore deck.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Good, it's cleared. Carry on.",
+                "isCorrect": false,
+                "outcome": "Her personal monitor goes into high alarm.",
+                "feedback": "Losing the smell can mean the gas is stronger. Trust the detector."
+              },
+              {
+                "id": "b",
+                "text": "Treat it as worse, not better, and leave.",
+                "isCorrect": true,
+                "outcome": "Her monitor confirms gas. She's already moving.",
+                "feedback": "Right. Don't trust your nose with H2S."
+              }
+            ]
+          },
+          {
+            "id": "wind",
+            "prompt": "The wind sock is blowing from the east, toward her.",
+            "imageUrl": "picture:windsock",
+            "imageAlt": "An orange wind sock on an offshore installation.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Head crosswind, then upwind, to the briefing area.",
+                "isCorrect": true,
+                "outcome": "She reaches the briefing area clear of the gas.",
+                "feedback": "Right. Upwind or crosswind, never downwind."
+              },
+              {
+                "id": "b",
+                "text": "Go down the stairs to the lower deck, away from it.",
+                "isCorrect": false,
+                "outcome": "Gas has collected on the lower deck.",
+                "feedback": "H2S is heavier than air. Never go down into low spots."
+              }
+            ]
+          },
+          {
+            "id": "down",
+            "prompt": "A mechanic is down by the pump skid.",
+            "imageUrl": "picture:windsock",
+            "imageAlt": "Workers moving crosswind on an offshore installation.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Raise the alarm and tell the briefing area where he is.",
+                "isCorrect": true,
+                "outcome": "The rescue team goes in on breathing air with a backup.",
+                "feedback": "Right. Report, don't go in without breathing air."
+              },
+              {
+                "id": "b",
+                "text": "Hold her breath and drag him out.",
+                "isCorrect": false,
+                "outcome": "She collapses two steps from him.",
+                "feedback": "Without breathing air you become the second casualty."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "c9_match": {
+      "title": "First move",
+      "config": {
+        "kind": "match_pairs",
+        "passMark": 80,
+        "title": "Match each moment to your first move.",
+        "pairs": [
+          {
+            "id": "hiss",
+            "question": {
+              "id": "hiss-q",
+              "label": "Your gas detector beeps near a compressor"
+            },
+            "answer": {
+              "id": "hiss-a",
+              "label": "Back away and report it"
+            }
+          },
+          {
+            "id": "fire",
+            "question": {
+              "id": "fire-q",
+              "label": "Smoke pouring from a switch room door"
+            },
+            "answer": {
+              "id": "fire-a",
+              "label": "Raise the alarm, then go to muster"
+            }
+          },
+          {
+            "id": "sheen",
+            "question": {
+              "id": "sheen-q",
+              "label": "Oil dripping from a valve onto the deck"
+            },
+            "answer": {
+              "id": "sheen-a",
+              "label": "Report it to the control room"
+            }
+          },
+          {
+            "id": "gasfire",
+            "question": {
+              "id": "gasfire-q",
+              "label": "A gas jet fire still burning"
+            },
+            "answer": {
+              "id": "gasfire-a",
+              "label": "Leave it to the fire team until the gas is shut off"
+            }
+          }
+        ]
+      }
+    },
+    "c10_calls": {
+      "title": "Hitch life",
+      "config": {
+        "kind": "scenario_cards",
+        "mode": "story",
+        "passMark": 75,
+        "title": "Week two. Make the call.",
+        "scenarios": [
+          {
+            "id": "tired",
+            "prompt": "First night shift after the swap. Tasha nods off on a break and she's on a crane lift next.",
+            "imageUrl": "picture:hot_deck",
+            "imageAlt": "A roustabout resting in the shade on a deck.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Tell her supervisor she's too tired for the lift.",
+                "isCorrect": true,
+                "outcome": "He swaps her to a deck job for an hour and the lift goes ahead with a fresh hand.",
+                "feedback": "Right. Saying you're too tired is a safety call."
+              },
+              {
+                "id": "b",
+                "text": "Drink an energy drink and push through.",
+                "isCorrect": false,
+                "outcome": "She misses a signal during the lift.",
+                "feedback": "Caffeine hides fatigue, it doesn't fix it. Say so."
+              }
+            ]
+          },
+          {
+            "id": "storm",
+            "prompt": "A hurricane is three days out and crew change has been brought forward.",
+            "imageUrl": "picture:storm_clouds",
+            "imageAlt": "Storm clouds over an offshore platform.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Pack her bag now and listen for her name.",
+                "isCorrect": true,
+                "outcome": "She's on the second flight out.",
+                "feedback": "Right. Follow the evacuation plan."
+              },
+              {
+                "id": "b",
+                "text": "Finish her laundry first. There's plenty of time.",
+                "isCorrect": false,
+                "outcome": "Her flight is called early and she holds it up.",
+                "feedback": "Storm plans move fast. Bag ready."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "c11_call": {
+      "title": "Your Call",
+      "config": {
+        "kind": "scenario_cards",
+        "mode": "story",
+        "passMark": 75,
+        "title": "Your Call: hot work is about to start next to an opened flange. You're Tasha.",
+        "scenarios": [
+          {
+            "id": "speak",
+            "prompt": "The welder strikes up his torch.",
+            "imageUrl": "picture:hot_work_near_flange",
+            "imageAlt": "A welder setting up near an opened flange on an offshore deck.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "\"Stop. Hold the job. There's an open flange right there.\"",
+                "isCorrect": true,
+                "outcome": "The welder shuts the torch. The supervisor comes over.",
+                "feedback": "Right. Plain words, said early."
+              },
+              {
+                "id": "b",
+                "text": "Say nothing. He must have a permit.",
+                "isCorrect": false,
+                "outcome": "A flash fire starts at the flange.",
+                "feedback": "A permit doesn't always know about the job next door. Stop it."
+              },
+              {
+                "id": "c",
+                "text": "Go and find the supervisor first, then come back.",
+                "isCorrect": false,
+                "outcome": "By the time she's back, he's already welding.",
+                "feedback": "When something is about to happen, stop it first. Then get the supervisor."
+              }
+            ]
+          },
+          {
+            "id": "explain",
+            "prompt": "The supervisor asks what's wrong.",
+            "imageUrl": "picture:handover_face",
+            "imageAlt": "Two offshore workers talking beside an open valve.",
+            "choices": [
+              {
+                "id": "a",
+                "text": "Say what she saw: hot work, open flange, no gas test she could see.",
+                "isCorrect": true,
+                "outcome": "He checks: the hot work permit didn't know about the flange job. Both jobs pause.",
+                "feedback": "Right. Say what you saw, plainly."
+              },
+              {
+                "id": "b",
+                "text": "Apologise for slowing things down.",
+                "isCorrect": false,
+                "outcome": "He nods and lets the welder carry on.",
+                "feedback": "You don't apologise for stopping danger. Say what you saw."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "quiz": {
+    "title": "Final check",
+    "passThreshold": 80,
+    "drawCount": 15,
+    "questions": [
+      {
+        "id": "f01",
+        "objective": "OG.1",
+        "type": "mcq",
+        "prompt": "On an oil and gas platform in federal waters, which agency enforces most of the safety rules for the oil and gas work?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "OSHA"
+          },
+          {
+            "id": "b",
+            "text": "BSEE",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "The EPA"
+          },
+          {
+            "id": "d",
+            "text": "The state"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "BSEE enforces 30 CFR 250 offshore. The Coast Guard covers the vessel side. [30 CFR 250; OSHA CPL 02-01-066]",
+          "incorrect": "OSHA is the answer on land. In federal waters BSEE covers the oil and gas work, and OSHA only fills gaps. [30 CFR 250; OSHA CPL 02-01-066]"
+        }
+      },
+      {
+        "id": "f02",
+        "objective": "OG.1",
+        "type": "mcq",
+        "prompt": "A contractor on his first day sees a sling with a cut in it about to be used. What can he do?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Stop the lift. Anyone can stop work.",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Nothing until he has been on board longer"
+          },
+          {
+            "id": "c",
+            "text": "Mention it at tomorrow's meeting"
+          },
+          {
+            "id": "d",
+            "text": "Ask his own company's office"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Every person on board has Stop Work Authority, from day one. [30 CFR 250.1930]",
+          "incorrect": "Waiting feels respectful, but the sling is about to be used now. Anyone can stop work. [30 CFR 250.1930]"
+        },
+        "critical": true
+      },
+      {
+        "id": "f03",
+        "objective": "OG.1",
+        "type": "mcq",
+        "prompt": "During an emergency on board, who has the final say?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "The OIM, the person in charge",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "The most senior driller"
+          },
+          {
+            "id": "c",
+            "text": "Whoever got to muster first"
+          },
+          {
+            "id": "d",
+            "text": "The company's operations office onshore"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "The OIM, or person in charge, has ultimate work authority in an emergency. [30 CFR 250.1931]",
+          "incorrect": "Experienced crew advise, but one person has the final say on board: the OIM. [30 CFR 250.1931]"
+        }
+      },
+      {
+        "id": "f04",
+        "objective": "OG.1",
+        "type": "mcq",
+        "prompt": "You catch your hand on a hatch. It hurts but you can keep working. When do you report it?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Before your shift ends",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Only if it's still sore tomorrow"
+          },
+          {
+            "id": "c",
+            "text": "At the end of the hitch"
+          },
+          {
+            "id": "d",
+            "text": "Only if it needs stitches"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Report injuries, even small ones, before your shift ends.",
+          "incorrect": "It might feel better tomorrow, but report it this shift so it's on record and checked."
+        }
+      },
+      {
+        "id": "f05",
+        "objective": "OG.1",
+        "type": "mcq",
+        "prompt": "Something is about to go wrong right in front of you. What do you say?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "\"Stop. Hold the job.\"",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "\"Sorry, would you mind checking something?\""
+          },
+          {
+            "id": "c",
+            "text": "Nothing, and find the supervisor"
+          },
+          {
+            "id": "d",
+            "text": "\"Be careful.\""
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "When it's about to happen, plain words first: stop.",
+          "incorrect": "Polite wording costs seconds you may not have. Say stop, then explain."
+        },
+        "critical": true
+      },
+      {
+        "id": "f06",
+        "objective": "OG.2",
+        "type": "mcq",
+        "prompt": "On the helideck, when do you walk to the helicopter?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "As soon as the doors open"
+          },
+          {
+            "id": "b",
+            "text": "When the rotors stop completely, whatever the crew says"
+          },
+          {
+            "id": "c",
+            "text": "When the helideck crew signals you forward",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "When the person in front of you goes"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Only on the helideck crew's signal.",
+          "incorrect": "Following the person in front feels natural, but only the helideck crew's signal means go."
+        },
+        "critical": true
+      },
+      {
+        "id": "f07",
+        "objective": "OG.2",
+        "type": "mcq",
+        "prompt": "Which way should you never walk on the helideck?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Toward the tail rotor",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Where the pilot can see you"
+          },
+          {
+            "id": "c",
+            "text": "Along the marked walkway"
+          },
+          {
+            "id": "d",
+            "text": "Behind the helideck crew member"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Never go near the tail rotor.",
+          "incorrect": "The other options keep you in view and on the marked route. The tail rotor is the deadly one."
+        },
+        "critical": true
+      },
+      {
+        "id": "f08",
+        "objective": "OG.2",
+        "type": "mcq",
+        "prompt": "From the deck you see a personnel basket with two people drop about a foot. The crane keeps lowering. What do you do?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Nothing: the operator has it under control"
+          },
+          {
+            "id": "b",
+            "text": "Wait and report it after they land"
+          },
+          {
+            "id": "c",
+            "text": "Call stop on the radio right away",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Run to the boat to help them climb out"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Any drop is the stop signal, and anyone who sees it can call it. [BSEE Safety Alert 517; 30 CFR 250.1930]",
+          "incorrect": "The operator may not have felt it. Waiting is how the second, bigger drop happens: call stop now. [BSEE Safety Alert 517; 30 CFR 250.1930]"
+        },
+        "critical": true
+      },
+      {
+        "id": "f09",
+        "objective": "OG.2",
+        "type": "mcq",
+        "prompt": "The sea is rough and the swing rope transfer looks risky to you. What are your options?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "You have to go when the boat is there"
+          },
+          {
+            "id": "b",
+            "text": "Only the boat captain can decide that for you"
+          },
+          {
+            "id": "c",
+            "text": "Wait for better conditions, or refuse",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Go, but hold on tighter"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "You can wait or refuse a transfer. Use Stop Work. [BSEE Safety Alert 331]",
+          "incorrect": "Holding tighter doesn't fix the timing problem in a swell. You can wait or refuse. [BSEE Safety Alert 331]"
+        }
+      },
+      {
+        "id": "f10",
+        "objective": "OG.2",
+        "type": "mcq",
+        "prompt": "What does online training like this course replace?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "None of the hands-on courses",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "HUET and sea survival, if you pass the final check"
+          },
+          {
+            "id": "c",
+            "text": "The helicopter safety briefing"
+          },
+          {
+            "id": "d",
+            "text": "The transfer brief"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Escape and survival skills are hands-on training. This course prepares you for them.",
+          "incorrect": "This course prepares you, but escaping a helicopter underwater is learned in a pool, not on a screen."
+        }
+      },
+      {
+        "id": "f11",
+        "objective": "OG.3",
+        "type": "mcq",
+        "prompt": "The general alarm sounds while you're in the shower. What do you do?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Finish quickly, dress and go to your muster station"
+          },
+          {
+            "id": "b",
+            "text": "Wait to hear on the PA whether it's real"
+          },
+          {
+            "id": "c",
+            "text": "Call the control room to ask"
+          },
+          {
+            "id": "d",
+            "text": "Dress fast and go straight to muster",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Dress fast, take nothing, go. Every alarm is real.",
+          "incorrect": "Finishing feels harmless, but every minute you're missing, someone may be sent to look for you."
+        },
+        "critical": true
+      },
+      {
+        "id": "f12",
+        "objective": "OG.3",
+        "type": "mcq",
+        "prompt": "On the way to muster you pass your cabin, where your phone is charging. What do you do?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Grab it: you'll need it to contact family"
+          },
+          {
+            "id": "b",
+            "text": "Grab it only if the door is open"
+          },
+          {
+            "id": "c",
+            "text": "Ask someone else to get it"
+          },
+          {
+            "id": "d",
+            "text": "Leave it and keep going",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Take nothing. Go to muster.",
+          "incorrect": "Phones feel essential, but seconds count and the route behind you can close."
+        }
+      },
+      {
+        "id": "f13",
+        "objective": "OG.3",
+        "type": "mcq",
+        "prompt": "The general alarm sounds while you're halfway through bolting a flange. What first?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Finish the bolts so the job is done"
+          },
+          {
+            "id": "b",
+            "text": "Make it safe in seconds, then go to muster",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Wait to see if others leave"
+          },
+          {
+            "id": "d",
+            "text": "Drop the tools where they are and run for the stairs"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Make it safe in seconds, then go. Seconds, not minutes.",
+          "incorrect": "Finishing feels responsible, but muster can't count you while you're bolting. Make it safe and go."
+        },
+        "critical": true
+      },
+      {
+        "id": "f14",
+        "objective": "OG.3",
+        "type": "mcq",
+        "prompt": "At the lifeboat station, when do you board?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "On the coxswain's order",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "As soon as you get there"
+          },
+          {
+            "id": "c",
+            "text": "When you see fire"
+          },
+          {
+            "id": "d",
+            "text": "Once most of the others have boarded"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Board on the coxswain's order. The OIM decides to abandon.",
+          "incorrect": "Getting in early feels safe, but boarding is ordered so everyone is counted and strapped in."
+        }
+      },
+      {
+        "id": "f15",
+        "objective": "OG.3",
+        "type": "mcq",
+        "prompt": "On the way to muster, the PA says your muster station is unsafe and to use the alternate. What do you do?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Go to your usual station anyway: that's where you'll be counted"
+          },
+          {
+            "id": "b",
+            "text": "Wait in the corridor for more news"
+          },
+          {
+            "id": "c",
+            "text": "Go to the alternate station and check in there",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Go back to your cabin until it's clear"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Follow the PA to the alternate station and check in there.",
+          "incorrect": "Your usual station is where you're expected, but the PA just told you it's unsafe. Go to the alternate."
+        },
+        "critical": true
+      },
+      {
+        "id": "f16",
+        "objective": "OG.4",
+        "type": "mcq",
+        "prompt": "At night a coworker falls from the lower deck. You can still see him in the floodlights. What's your first move?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Run inside to find a radio"
+          },
+          {
+            "id": "b",
+            "text": "Jump in to keep him afloat"
+          },
+          {
+            "id": "c",
+            "text": "Go below and find the rescue boat crew to launch"
+          },
+          {
+            "id": "d",
+            "text": "Shout 'Man overboard!' and throw a ring",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Shout, throw, point. Never jump in.",
+          "incorrect": "Help is needed, but leaving the rail means nobody is watching him. Shout and throw, and keep him in sight."
+        },
+        "critical": true
+      },
+      {
+        "id": "f17",
+        "objective": "OG.4",
+        "type": "mcq",
+        "prompt": "Why do you keep pointing at a person in the water?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "So rescuers can find them",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "So the cameras can record it"
+          },
+          {
+            "id": "c",
+            "text": "To show them which way to swim to the platform leg"
+          },
+          {
+            "id": "d",
+            "text": "It's a hand signal for the crane"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "In a swell a head vanishes in seconds. Your pointing arm guides the rescue.",
+          "incorrect": "They may not see you at all. The point is for the rescuers."
+        }
+      },
+      {
+        "id": "f18",
+        "objective": "OG.4",
+        "type": "mcq",
+        "prompt": "You lift a deck grating to reach a valve, then you're called away for a minute. What first?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Close or barricade the hole",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Leave it. You'll only be a minute."
+          },
+          {
+            "id": "c",
+            "text": "Ask a coworker nearby to keep an eye on it for you"
+          },
+          {
+            "id": "d",
+            "text": "Put a cone in the middle of the hole"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Barricade it or close it, even for a minute.",
+          "incorrect": "A cone in a hole isn't a barrier and a watcher can get called away too."
+        },
+        "critical": true
+      },
+      {
+        "id": "f19",
+        "objective": "OG.4",
+        "type": "mcq",
+        "prompt": "You're sent to work on the boat landing, right by the water. What do you wear?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Your usual coveralls are enough"
+          },
+          {
+            "id": "b",
+            "text": "A harness clipped to the boat's mooring line"
+          },
+          {
+            "id": "c",
+            "text": "The required work vest",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Only a hard hat"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Where you could fall in, wear the flotation your installation requires. [33 CFR 142]",
+          "incorrect": "Coveralls get heavy in water. Wear the work vest. [33 CFR 142]"
+        }
+      },
+      {
+        "id": "f20",
+        "objective": "OG.5",
+        "type": "mcq",
+        "prompt": "The permit at the job names Compressor 2. You've been sent to Compressor 1. What do you do?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Start, since it's the same job"
+          },
+          {
+            "id": "b",
+            "text": "Change the number on the permit yourself"
+          },
+          {
+            "id": "c",
+            "text": "Stop and get the permit sorted out",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Work on both compressors"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "The permit must match the job in front of you.",
+          "incorrect": "It may be the same job, but the isolations on the permit are for the other machine."
+        },
+        "critical": true
+      },
+      {
+        "id": "f21",
+        "objective": "OG.5",
+        "type": "mcq",
+        "prompt": "What proves a line is isolated before you open it?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "A tag on the valve"
+          },
+          {
+            "id": "b",
+            "text": "The valve handle is turned to the closed position"
+          },
+          {
+            "id": "c",
+            "text": "A bleed, then zero on the gauge",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Someone tells you it's done"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Proved, not just tagged: bleed it and see zero. [30 CFR 250.1914]",
+          "incorrect": "A tag or a closed handle tells you someone meant to isolate it. Only a bleed and a zero gauge prove it. [30 CFR 250.1914]"
+        },
+        "critical": true
+      },
+      {
+        "id": "f22",
+        "objective": "OG.5",
+        "type": "mcq",
+        "prompt": "Halfway through a job, the seized bolt needs grinding. Your permit is a cold work permit. What now?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Grind it quickly while the area is quiet and nobody is near"
+          },
+          {
+            "id": "b",
+            "text": "Stop and get a hot work permit",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Use a smaller grinder"
+          },
+          {
+            "id": "d",
+            "text": "Ask a coworker to grind it"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "A new hazard means a new or changed permit.",
+          "incorrect": "A small grinder still makes sparks. Grinding is hot work, and hot work needs its own permit and gas test."
+        }
+      },
+      {
+        "id": "f23",
+        "objective": "OG.5",
+        "type": "mcq",
+        "prompt": "It's shift change and your job isn't finished. How do you hand over?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Leave a clear written note clipped to the permit"
+          },
+          {
+            "id": "b",
+            "text": "Tell the cook to pass it on"
+          },
+          {
+            "id": "c",
+            "text": "Face to face, at the job",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Text the next shift"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Face to face at the job. That's the Piper Alpha lesson.",
+          "incorrect": "Notes get missed. Piper Alpha's night shift never learned a valve was off."
+        }
+      },
+      {
+        "id": "f24",
+        "objective": "OG.6",
+        "type": "mcq",
+        "prompt": "A cargo basket is being landed on deck. When can you put your hands on it?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Once it's landed and slack is called",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "As it comes within reach"
+          },
+          {
+            "id": "c",
+            "text": "When it stops swinging in the air"
+          },
+          {
+            "id": "d",
+            "text": "Whenever the crane operator looks at you"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Hands on only once it's landed and the crane has slacked off.",
+          "incorrect": "A load that looks still in the air can still swing or drop. Wait until it's landed and slack is called."
+        },
+        "critical": true
+      },
+      {
+        "id": "f25",
+        "objective": "OG.6",
+        "type": "mcq",
+        "prompt": "How should you think about where a snapping line or sling will go?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Work out where it will go and stand just outside that"
+          },
+          {
+            "id": "b",
+            "text": "Lines only snap toward the load"
+          },
+          {
+            "id": "c",
+            "text": "Stand behind the crane operator"
+          },
+          {
+            "id": "d",
+            "text": "Out of its reach, whichever way",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Don't predict. Stand out of reach.",
+          "incorrect": "Guessing the path is the trap: a parted line doesn't go where anyone predicted."
+        },
+        "critical": true
+      },
+      {
+        "id": "f26",
+        "objective": "OG.6",
+        "type": "mcq",
+        "prompt": "You're working on a scaffold three levels up. What about your tools?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Keep them in your pockets"
+          },
+          {
+            "id": "b",
+            "text": "Lay them on the plank by your feet"
+          },
+          {
+            "id": "c",
+            "text": "Use only small tools"
+          },
+          {
+            "id": "d",
+            "text": "Tie them off",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Tools at height get tethered.",
+          "incorrect": "Small tools still kill from height, and planks and pockets spill. Tie them off."
+        }
+      },
+      {
+        "id": "f27",
+        "objective": "OG.6",
+        "type": "mcq",
+        "prompt": "There's a barricaded drop zone between you and the tool room. What do you do?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Duck under the tape quickly"
+          },
+          {
+            "id": "b",
+            "text": "Go round, or wait",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Walk through with your hard hat on"
+          },
+          {
+            "id": "d",
+            "text": "Shout up before walking through"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Barricade means stay out.",
+          "incorrect": "A hard hat doesn't stop a falling wrench from height. Go round."
+        }
+      },
+      {
+        "id": "f28",
+        "objective": "OG.7",
+        "type": "mcq",
+        "prompt": "A heavy hatch cover is being lowered shut. Where do your hands go?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Under the edge to guide it down"
+          },
+          {
+            "id": "b",
+            "text": "Flat on top, pushing it down"
+          },
+          {
+            "id": "c",
+            "text": "On the rim, to feel when it seats"
+          },
+          {
+            "id": "d",
+            "text": "On the handles, clear of the rim",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Handles only, fingers clear of the rim.",
+          "incorrect": "Feeling for the seat or guiding the edge puts fingers where the cover lands."
+        }
+      },
+      {
+        "id": "f29",
+        "objective": "OG.7",
+        "type": "mcq",
+        "prompt": "A pipe joint starts rolling on the rack. What do you do?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Stop it with your hand"
+          },
+          {
+            "id": "b",
+            "text": "Stop it with your boot"
+          },
+          {
+            "id": "c",
+            "text": "Step clear and let it stop",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Catch it with your gloves on"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Step clear. Gloves and boots don't stop a pipe.",
+          "incorrect": "Gloves don't fix a pinch point and a boot can be crushed. Step clear."
+        },
+        "critical": true
+      },
+      {
+        "id": "f30",
+        "objective": "OG.7",
+        "type": "mcq",
+        "prompt": "Which tool keeps your hands out when steering a load into place?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Thicker gloves"
+          },
+          {
+            "id": "b",
+            "text": "A hammer to tap it across"
+          },
+          {
+            "id": "c",
+            "text": "Your knee"
+          },
+          {
+            "id": "d",
+            "text": "A push-pull stick",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Push-pull sticks and tag lines keep hands out.",
+          "incorrect": "Thicker gloves still put your hand in the pinch point."
+        }
+      },
+      {
+        "id": "f31",
+        "objective": "OG.8",
+        "type": "mcq",
+        "prompt": "Why can't you rely on your nose to warn you about H2S?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "H2S has no smell at all"
+          },
+          {
+            "id": "b",
+            "text": "It only smells when it is mixed in with crude oil or mud"
+          },
+          {
+            "id": "c",
+            "text": "Ear protection blocks the smell"
+          },
+          {
+            "id": "d",
+            "text": "Stronger gas knocks out your sense of smell",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "It smells at low levels, then knocks out your sense of smell as it gets stronger. Trust the detector. [30 CFR 250.490]",
+          "incorrect": "It does smell at low levels, which is the trap: as it gets stronger, the smell goes. [30 CFR 250.490]"
+        },
+        "critical": true
+      },
+      {
+        "id": "f32",
+        "objective": "OG.8",
+        "type": "mcq",
+        "prompt": "The H2S alarm sounds. Which way do you go?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Down to the lowest deck"
+          },
+          {
+            "id": "b",
+            "text": "Upwind or crosswind",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Downwind, away from the source"
+          },
+          {
+            "id": "d",
+            "text": "Into your cabin and shut the door"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Check the wind sock. Upwind or crosswind to the briefing area.",
+          "incorrect": "Downwind carries the gas with you, and H2S sinks into low decks."
+        },
+        "critical": true
+      },
+      {
+        "id": "f33",
+        "objective": "OG.8",
+        "type": "mcq",
+        "prompt": "Your personal H2S monitor goes into alarm in a pump room. The fixed alarm hasn't sounded. What do you do?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Wait for the fixed alarm before leaving"
+          },
+          {
+            "id": "b",
+            "text": "Leave upwind or crosswind and report it",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Tap the monitor to see if it's faulty"
+          },
+          {
+            "id": "d",
+            "text": "Finish the step you are on, then walk out and report"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Your own monitor is a warning in its own right. Get out, then report.",
+          "incorrect": "The fixed alarm may not have reached that level yet where its sensor is. Your monitor says leave."
+        },
+        "critical": true
+      },
+      {
+        "id": "f34",
+        "objective": "OG.8",
+        "type": "mcq",
+        "prompt": "Where does H2S tend to collect?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "High up in the derrick"
+          },
+          {
+            "id": "b",
+            "text": "Only near the flare"
+          },
+          {
+            "id": "c",
+            "text": "In low spots",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "It spreads evenly everywhere"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "It's heavier than air, so it collects low.",
+          "incorrect": "It can be anywhere there's a release, but it settles into low spots."
+        }
+      },
+      {
+        "id": "f35",
+        "objective": "OG.9",
+        "type": "mcq",
+        "prompt": "You hear a hiss and smell gas near a flange. First move?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Back away and report it straight away",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Feel around the flange to find the leak"
+          },
+          {
+            "id": "c",
+            "text": "Tighten the bolts"
+          },
+          {
+            "id": "d",
+            "text": "Finish your task, then report it"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Back away and report it. No hands, no sparks.",
+          "incorrect": "Finding the leak feels helpful, but high-pressure gas can cut skin and ignite. Report it."
+        },
+        "critical": true
+      },
+      {
+        "id": "f36",
+        "objective": "OG.9",
+        "type": "mcq",
+        "prompt": "Fire breaks out at a pump skid. You're not on the fire team. What do you do?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Grab the nearest hose and fight it"
+          },
+          {
+            "id": "b",
+            "text": "Take photos for the report"
+          },
+          {
+            "id": "c",
+            "text": "Alarm, then muster",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Go back to your cabin"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Alarm first, then muster. The trained fire team fights it.",
+          "incorrect": "Grabbing a hose feels brave, but offshore fires are fought by the trained, equipped team."
+        }
+      },
+      {
+        "id": "f37",
+        "objective": "OG.9",
+        "type": "mcq",
+        "prompt": "Why isn't a gas fire put out before the gas is shut off?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "It's far too hot for anyone to get close enough"
+          },
+          {
+            "id": "b",
+            "text": "It wastes extinguisher"
+          },
+          {
+            "id": "c",
+            "text": "Unburnt gas can explode",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "The fire team needs permission"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Put it out with the gas still flowing and you build an explosive cloud.",
+          "incorrect": "Heat matters, but the real danger is gas building up once the flame is out."
+        }
+      },
+      {
+        "id": "f38",
+        "objective": "OG.10",
+        "type": "mcq",
+        "prompt": "Noise near your cabin means you've slept four hours in two days. What do you do?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Tell your supervisor and ask for a quieter cabin",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Push through and say nothing: the hitch is nearly over"
+          },
+          {
+            "id": "c",
+            "text": "Drink extra coffee on shift"
+          },
+          {
+            "id": "d",
+            "text": "Nap in the crane cab on a break"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Fatigue is a safety issue. Tell your supervisor so it can be fixed.",
+          "incorrect": "Coffee and pushing through hide fatigue for a while, they don't fix it. Tell your supervisor."
+        }
+      },
+      {
+        "id": "f39",
+        "objective": "OG.10",
+        "type": "mcq",
+        "prompt": "It's August on an open deck. When do you drink water?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Only when you start to feel thirsty"
+          },
+          {
+            "id": "b",
+            "text": "Often, before thirst",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Only at meal breaks"
+          },
+          {
+            "id": "d",
+            "text": "After the shift"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Drink often, before thirst.",
+          "incorrect": "Thirst shows up late in the heat. Drink before it."
+        }
+      },
+      {
+        "id": "f40",
+        "objective": "OG.10",
+        "type": "mcq",
+        "prompt": "A squall line is coming in fast while a crane lift is under way. What should happen?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Speed up and finish before it hits"
+          },
+          {
+            "id": "b",
+            "text": "Keep going, but add a second tag line to the load"
+          },
+          {
+            "id": "c",
+            "text": "Stop, land the load and wait it out",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Only stop if it starts raining"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Weather stops lifts. Land the load and wait. [BSEE Safety Alert 497]",
+          "incorrect": "Rushing to beat the wind is how loads swing out of control. Stop and wait it out. [BSEE Safety Alert 497]"
+        }
+      }
+    ]
+  },
+  "modules": [
+    {
+      "title": "Lesson 0 · Hitch One",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "Hitch One",
+          "deck": "c0",
+          "minutes": 3,
+          "tags": ["OG.STORY"],
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "title": "Lesson 1 · Who's in charge out here",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "Who's in charge out here",
+          "deck": "c1",
+          "minutes": 4,
+          "tags": ["OG.1", "30 CFR 250.1930", "30 CFR 250.1931"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Who covers it?",
+          "game": "c1_sort",
+          "minutes": 2,
+          "tags": ["OG.1"],
+          "xp": 25
+        }
+      ]
+    },
+    {
+      "title": "Lesson 2 · Getting there",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "Getting there",
+          "deck": "c2",
+          "minutes": 5,
+          "tags": ["OG.2", "BSEE SA 517", "BSEE SA 331"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Transfer calls",
+          "game": "c2_calls",
+          "minutes": 3,
+          "tags": ["OG.2"],
+          "xp": 25
+        }
+      ]
+    },
+    {
+      "title": "Lesson 3 · Alarms, muster and abandon",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "Alarms, muster and abandon",
+          "deck": "c3",
+          "minutes": 5,
+          "tags": ["OG.3", "33 CFR 146"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Muster Run",
+          "game": "c3_muster",
+          "minutes": 3,
+          "tags": ["OG.3"],
+          "xp": 25
+        }
+      ]
+    },
+    {
+      "title": "Lesson 4 · Man overboard and working over water",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "Man overboard and working over water",
+          "deck": "c4",
+          "minutes": 3,
+          "tags": ["OG.4", "33 CFR 142"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Man overboard",
+          "game": "c4_mob",
+          "minutes": 2,
+          "tags": ["OG.4"],
+          "xp": 25
+        }
+      ]
+    },
+    {
+      "title": "Lesson 5 · Permit to work and isolations",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "Permit to work and isolations",
+          "deck": "c5",
+          "minutes": 5,
+          "tags": ["OG.5", "30 CFR 250.1914"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Permit or stop?",
+          "game": "c5_permit",
+          "minutes": 2,
+          "tags": ["OG.5"],
+          "xp": 25
+        }
+      ]
+    },
+    {
+      "title": "Lesson 6 · Dropped objects and line of fire",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "Dropped objects and line of fire",
+          "deck": "c6",
+          "minutes": 3,
+          "tags": ["OG.6", "30 CFR 250.108"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Line of fire",
+          "game": "c6_calls",
+          "minutes": 2,
+          "tags": ["OG.6"],
+          "xp": 25
+        }
+      ]
+    },
+    {
+      "title": "Lesson 7 · Hands and pinch points",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "Hands and pinch points",
+          "deck": "c7",
+          "minutes": 3,
+          "tags": ["OG.7"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Hands safe?",
+          "game": "c7_sort",
+          "minutes": 2,
+          "tags": ["OG.7"],
+          "xp": 25
+        }
+      ]
+    },
+    {
+      "title": "Lesson 8 · H2S and gas",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "H2S and gas",
+          "deck": "c8",
+          "minutes": 4,
+          "tags": ["OG.8", "30 CFR 250.490"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Gas Call",
+          "game": "c8_gas",
+          "minutes": 3,
+          "tags": ["OG.8"],
+          "xp": 25
+        }
+      ]
+    },
+    {
+      "title": "Lesson 9 · Leaks, fire and shutdown",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "Leaks, fire and shutdown",
+          "deck": "c9",
+          "minutes": 3,
+          "tags": ["OG.9"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "First move",
+          "game": "c9_match",
+          "minutes": 2,
+          "tags": ["OG.9"],
+          "xp": 25
+        }
+      ]
+    },
+    {
+      "title": "Lesson 10 · Living offshore",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "Living offshore",
+          "deck": "c10",
+          "minutes": 4,
+          "tags": ["OG.10"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Hitch life",
+          "game": "c10_calls",
+          "minutes": 2,
+          "tags": ["OG.10"],
+          "xp": 25
+        }
+      ]
+    },
+    {
+      "title": "Lesson 11 · Your call",
+      "lessons": [
+        {
+          "type": "slides",
+          "title": "Back to Tasha",
+          "deck": "c11",
+          "minutes": 1,
+          "tags": ["OG.1", "OG.STORY"],
+          "xp": 20
+        },
+        {
+          "type": "game",
+          "title": "Your Call",
+          "game": "c11_call",
+          "minutes": 3,
+          "tags": ["OG.1", "OG.5"],
+          "xp": 25
+        },
+        {
+          "type": "signoff",
+          "title": "First-hitch check with your supervisor",
+          "minutes": 15,
+          "tags": ["OG.2", "OG.3", "OG.5", "OG.8"],
+          "xp": 50,
+          "keyPoints": [
+            {
+              "title": "Alarms",
+              "body": "Names each alarm on this installation and what to do for each one."
+            },
+            {
+              "title": "Muster routes",
+              "body": "Walks the primary and secondary routes from their cabin and work area to their muster and lifeboat stations, and checks in the way this installation does it."
+            },
+            {
+              "title": "Life jacket and escape set",
+              "body": "Puts on the life jacket correctly, and the escape breathing set if one is issued, within the time the installation sets."
+            },
+            {
+              "title": "A live permit",
+              "body": "Reads a live permit at a job and says what it covers, which isolations were proved and how, and when it would have to stop."
+            },
+            {
+              "title": "Stop Work and reporting",
+              "body": "Names who to call for Stop Work and how to report a hazard here, and says the Stop Work words out loud."
+            }
+          ]
+        },
+        {
+          "type": "quiz",
+          "title": "Final check",
+          "minutes": 10,
+          "tags": ["OG.1", "OG.2", "OG.3", "OG.4", "OG.5", "OG.6", "OG.7", "OG.8", "OG.9", "OG.10"],
+          "xp": 100
+        }
+      ]
+    }
+  ],
+  "validForMonths": 12
+}

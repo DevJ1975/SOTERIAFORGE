@@ -22,8 +22,8 @@
       "fingerprint": "1b13eaace4c2cef10378bbe3170fbfcad07a847ad49aafc5c522dd14950b7809"
     },
     "backend/data/library/general-industry/confined_spaces": {
-      "version": "0.3.1",
-      "fingerprint": "9342ed6082cf342d60ac95b7485341f9cce50d09ceebe223eac1570249c7395d"
+      "version": "0.4.0",
+      "fingerprint": "7dedb0fd945d5cf128642f9e01388e3055c9b971f61abef09ade982475498a1f"
     },
     "backend/data/library/general-industry/electrical": {
       "version": "0.4.0",
@@ -100,6 +100,10 @@
     "backend/data/library/hospitality/nevada": {
       "version": "0.2.0",
       "fingerprint": "9dec020d066825d154ba93754ca512bbaf3e16ffd1a51f578f4adf7efce520c9"
+    },
+    "backend/data/library/oil-gas/offshore_core": {
+      "version": "0.1.0",
+      "fingerprint": "8aab339235aa1c15718a49ea2cf24d64129b794437362e1594a0a0c1a9d1c21f"
     },
     "content/packs/construction-core.json": {
       "version": "0.2.1",

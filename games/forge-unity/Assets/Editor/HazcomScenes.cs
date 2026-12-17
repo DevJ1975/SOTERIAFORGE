@@ -52,6 +52,9 @@ namespace SoteriaForge.EditorTools
             // versions (the faults sit on different machines), written by
             // Tools~/hazcom3d/machine_line.py. The game picks one per run from the seed.
             "machine-line", "machine-line-b", "machine-line-c",
+            // Lesson 13, Tank Watch: the tank bay around Tank 4, a shift call like the
+            // Spill Bay (Tools~/hazcom3d/tank_bay.py).
+            "tank-bay",
             // LOTO Lesson 7, Lockout Breakout: the case packer bay (Tools~/loto3d).
             "Loto3D/case-packer",
         };
