@@ -29,6 +29,14 @@ written after the fact from the git history.
 
 ### Added
 
+- Oil and Gas Safety: Offshore Core (draft 0.1.0), the first course of the oil and gas module:
+  a 12-part story course (Tasha's first hitch on the Iron Pelican) on Stop Work Authority,
+  helicopter and basket transfers, alarms and muster, man overboard, permits to work and
+  Piper Alpha, dropped objects, hands, H2S, leaks and ESD, and fatigue and weather, with 11
+  games, Coach Ray narration and a 40-item final bank (15 drawn, 80% to pass). New company
+  settings choose which oil and gas paths (Upstream, Midstream, Downstream) learners see, and
+  six new site slots fill in alarms, muster, lifeboat, permit system and stop-work contact.
+  New "Oil and Gas Safety" learner folder. (#165)
 - Guard Check (3D), a new Unity walk in Forge Manufacturing Lesson 8 (machine guarding):
   the learner walks Line Two before first shift and tags what could take a hand (a
   bypassed interlock, a belt guard off, gloves at a drill press, grinder gaps, shop air at

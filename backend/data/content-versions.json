@@ -101,6 +101,10 @@
       "version": "0.2.0",
       "fingerprint": "9dec020d066825d154ba93754ca512bbaf3e16ffd1a51f578f4adf7efce520c9"
     },
+    "backend/data/library/oil-gas/offshore_core": {
+      "version": "0.1.0",
+      "fingerprint": "8aab339235aa1c15718a49ea2cf24d64129b794437362e1594a0a0c1a9d1c21f"
+    },
     "content/packs/construction-core.json": {
       "version": "0.2.1",
       "fingerprint": "c8fd3ebf7981c4def689c84f6be32069678be5882bbc86d8a149e9fd7d2c9e3f"
