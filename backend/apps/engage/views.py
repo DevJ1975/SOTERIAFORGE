@@ -18,7 +18,7 @@ from apps.gamification.awards import award_xp
 from apps.gamification.models import Cohort, CrewMembership, XpSource
 from apps.notify import push
 
-from . import board, events, immersive, media, sessions, zoom
+from . import board, events, immersive, media, room, sessions, zoom
 from .media import join_credentials
 from .models import (
     POLL_POINTS,
@@ -30,6 +30,7 @@ from .models import (
     HazardBoard,
     HuddleNote,
     Response,
+    SeatRole,
     Session,
     default_stages,
     new_join_code,
@@ -58,6 +59,7 @@ from .serializers import (
     ModerateSerializer,
     PointerSerializer,
     RespondSerializer,
+    RoomControlSerializer,
     SessionLessonSerializer,
     SessionStartSerializer,
     SessionStateSerializer,
@@ -150,12 +152,20 @@ class ClassroomListView(APIView):
 
 
 class ClassroomJoinView(APIView):
+    """Media credentials for one classroom.
+
+    With a live session the room rules apply: a locked class lets nobody new in, a class
+    with the lobby on holds newcomers until a trainer admits them (the reply says
+    `waiting` and carries no token), and the token only allows the sources the class
+    rules give this person (engage/room.py).
+    """
+
     @extend_schema(request=None, responses=JoinSerializer)
     def post(self, request, classroom_id):
-        room = get_object_or_404(Classroom, pk=classroom_id, tenant=tenant_of(request))
-        if not sessions.may_join(request.user, room):
+        classroom = get_object_or_404(Classroom, pk=classroom_id, tenant=tenant_of(request))
+        if not sessions.may_join(request.user, classroom):
             raise PermissionDenied("This class is for another cohort.")
-        session = live_session(room)
+        session = live_session(classroom)
         if (
             session
             and Attendance.objects.filter(
@@ -170,8 +180,57 @@ class ClassroomJoinView(APIView):
             # and the browser fetches its join payload from sessions/<id>/zoom.
             zoom.check_configuration()
             return private({"provider": "zoom", "canScreenShare": host, "sessionId": session_id})
-        credentials = join_credentials(room, request.user, can_screen_share=host)
+        if session is None:
+            # Nobody is teaching yet: the room is open, with the default rules.
+            role = "host" if host else SeatRole.LEARNER
+            sources = room.allowed_sources({}, role, {}, False)
+        else:
+            seat = Attendance.objects.filter(session=session, member=request.user).first()
+            if not room.can_run(request.user, session, seat) and not (seat and seat.admitted):
+                # Someone new to this session: the lock and the lobby apply. People
+                # already admitted can always come back (a dropped Wi-Fi connection must
+                # not lock a learner out of their own class).
+                if session.locked:
+                    raise PermissionDenied("This class is locked. Ask your trainer to let you in.")
+                if session.lobby:
+                    wait_in_lobby(request, session, seat)
+                    return private(
+                        {
+                            "provider": "livekit",
+                            "waiting": True,
+                            "canScreenShare": False,
+                            "sessionId": session_id,
+                        }
+                    )
+            role = room.role_of(request.user, seat)
+            sources = room.sources_for(session, request.user, seat)
+        credentials = join_credentials(classroom, request.user, sources=sources, role=role)
         return private({"provider": "livekit", **credentials, "sessionId": session_id})
+
+
+def wait_in_lobby(request, session: Session, seat: Attendance | None) -> None:
+    """Put a newcomer in the lobby and, the first time, tell the trainers someone waits.
+
+    The app asks again every few seconds while it waits, so this must not ping the room
+    on every ask: only the request that creates the seat does.
+    """
+    if seat is not None:
+        return  # already waiting
+    now = timezone.now()
+    with transaction.atomic():
+        _, created = Attendance.objects.get_or_create(
+            session=session,
+            member=request.user,
+            defaults={
+                "tenant": request.tenant,
+                "first_joined_at": now,
+                "last_seen_at": now,
+                "admitted": False,
+                "waiting_since": now,
+            },
+        )
+        if created:
+            sessions.bump(session)
 
 
 class ConnectionCheckView(APIView):
@@ -663,13 +722,23 @@ class HeartbeatView(APIView):
     def post(self, request, session_id):
         session = session_for(request, session_id, live=True)
         now = timezone.now()
-        seat, created = Attendance.objects.get_or_create(
-            session=session,
-            member=request.user,
-            defaults={"tenant": request.tenant, "first_joined_at": now, "last_seen_at": now},
-        )
+        seat = Attendance.objects.filter(session=session, member=request.user).first()
+        gated = session.locked or session.lobby
+        if seat is None and gated and not room.can_run(request.user, session):
+            # Not let in yet: time in the lobby (or outside a locked class) is not time
+            # in class. The join endpoint is the way in.
+            return private(status=204)
+        created = seat is None
+        if created:
+            seat, created = Attendance.objects.get_or_create(
+                session=session,
+                member=request.user,
+                defaults={"tenant": request.tenant, "first_joined_at": now, "last_seen_at": now},
+            )
         if seat.removed_at:
             raise PermissionDenied("The host removed you from this session.")
+        if not seat.admitted:
+            return private(status=204)
         if not created:
             gap = (now - seat.last_seen_at).total_seconds()
             if 0 < gap <= HEARTBEAT_GAP:
@@ -779,6 +848,8 @@ class HandView(APIView):
                 member=request.user,
                 defaults={"tenant": request.tenant, "first_joined_at": now, "last_seen_at": now},
             )
+            if not seat.admitted or seat.removed_at:
+                raise PermissionDenied("You are not in this class yet.")
             raised = now if body.validated_data["raised"] else None
             if bool(seat.hand_raised_at) != bool(raised):
                 seat.hand_raised_at = raised
@@ -787,28 +858,39 @@ class HandView(APIView):
         return private(status=204)
 
 
-class ModerateView(HostView):
-    """Host controls: mute a microphone, lower a hand, or remove someone for the session."""
+class ModerateView(APIView):
+    """Trainer controls for one person (see ModerateSerializer for the actions).
+
+    Hosts and this session's co-hosts may use them. Only a host may change someone's
+    role, and nobody can moderate a host: hosting comes from the account, so a trainer
+    can never be muted, demoted or removed by a co-host.
+    """
 
     @extend_schema(request=ModerateSerializer, responses={204: None})
     def post(self, request, session_id, member_id):
         body = ModerateSerializer(data=request.data)
         body.is_valid(raise_exception=True)
-        action = body.validated_data["action"]
+        data = body.validated_data
+        action = data["action"]
         session = session_for(request, session_id, live=True)
+        if not room.can_run(request.user, session):
+            raise PermissionDenied("Only the trainers running this class can do that.")
         target = get_object_or_404(Member, pk=member_id)
-        room = session.classroom.room_name
+        room_name = session.classroom.room_name
         on_zoom = session.video_provider == "zoom"
+        target_is_host = sessions.is_host(target)
+        if action == "set_role" and not sessions.is_host(request.user):
+            raise PermissionDenied("Only the host can make co-hosts and observers.")
+        if target_is_host and action in ("remove", "set_role", "set_rights", "deny"):
+            raise PermissionDenied("Hosts cannot be moderated.")
+        if on_zoom and action in ("mute", "set_rights", "set_role", "admit", "deny"):
+            raise Conflict("Use Zoom's own host controls for that on a Zoom class.")
         if action == "mute":
-            if on_zoom:
-                raise Conflict("Mute participants from the Zoom controls: you are the Zoom host.")
-            media.mute(room, str(target.pk))
+            media.mute(room_name, str(target.pk))
         else:
-            if action == "remove" and sessions.is_host(target):
-                raise PermissionDenied("Hosts cannot be removed.")
             with transaction.atomic():
                 now = timezone.now()
-                seat, _ = Attendance.objects.get_or_create(
+                seat, _ = Attendance.objects.select_for_update().get_or_create(
                     session=session,
                     member=target,
                     defaults={
@@ -817,25 +899,205 @@ class ModerateView(HostView):
                         "last_seen_at": now,
                     },
                 )
-                seat.hand_raised_at = None
-                if action == "remove":
-                    seat.removed_at = now
-                seat.save(update_fields=["hand_raised_at", "removed_at"])
+                cohost = seat.role == SeatRole.COHOST
+                if action == "remove" and cohost and not sessions.is_host(request.user):
+                    raise PermissionDenied("Only the host can remove a co-host.")
+                changed = moderate_seat(session, seat, action, data, now)
+                seat.save(update_fields=changed)
+                if action in ("remove", "deny"):
+                    clear_floor(session, target)
+                if action in ("set_role", "set_rights"):
+                    room.apply_rights(session, [target])
                 sessions.bump(session)
             if action == "remove" and not on_zoom:
                 # Recorded first: they cannot rejoin even if the media call below fails.
                 # On Zoom the learner's client leaves the meeting when it sees the
                 # removal, the zoom endpoint refuses them, and the host can also remove
                 # them in Zoom itself.
-                media.remove(room, str(target.pk))
+                media.remove(room_name, str(target.pk))
         record(
             action=f"engage.moderation.{action}",
             actor=request.user,
             tenant=request.tenant,
             target=session,
             member=str(target.pk),
+            **({"role": data["role"]} if action == "set_role" else {}),
         )
         return private(status=204)
+
+
+RIGHT_VALUE = {"allow": True, "block": False, "class": None}
+
+
+def moderate_seat(session: Session, seat: Attendance, action: str, data: dict, now) -> list:
+    """Change one seat for a moderation action; returns the fields to save."""
+    if action == "lower_hand":
+        seat.hand_raised_at = None
+        return ["hand_raised_at"]
+    if action == "remove":
+        seat.hand_raised_at = None
+        seat.removed_at = now
+        return ["hand_raised_at", "removed_at"]
+    if action == "admit":
+        seat.admitted, seat.waiting_since = True, None
+        return ["admitted", "waiting_since"]
+    if action == "deny":
+        # Turned away for this session, the same as being removed: they cannot ask again.
+        seat.waiting_since, seat.removed_at = None, now
+        return ["waiting_since", "removed_at"]
+    if action == "set_role":
+        seat.role = data["role"]
+        return ["role"]
+    # set_rights
+    fields = []
+    for key in ("mic", "camera", "screen"):
+        if key in data:
+            setattr(seat, f"{key}_override", RIGHT_VALUE[data[key]])
+            fields.append(f"{key}_override")
+    return fields
+
+
+def clear_floor(session: Session, member) -> None:
+    """Someone leaving for good stops being spotlit or on the floor."""
+    fields = []
+    if session.spotlight_id == member.pk:
+        session.spotlight = None
+        fields.append("spotlight")
+    if session.called_on_id == member.pk:
+        session.called_on = None
+        fields.append("called_on")
+    if fields:
+        session.save(update_fields=fields)
+
+
+class RoomControlView(APIView):
+    """Trainer controls for the whole room (see RoomControlSerializer for the actions).
+
+    Hosts and co-hosts. Media rules, the lock and the lobby belong to Forge's own video;
+    a Zoom class uses Zoom's host controls for those, and gets the rest (timer, eyes up,
+    spotlight, call on) here.
+    """
+
+    MEDIA_ACTIONS = ("policy", "mute_all", "lock", "unlock", "lobby_on", "lobby_off")
+
+    @extend_schema(request=RoomControlSerializer, responses=SessionStateSerializer)
+    def post(self, request, session_id):
+        body = RoomControlSerializer(data=request.data)
+        body.is_valid(raise_exception=True)
+        data = body.validated_data
+        action = data["action"]
+        with transaction.atomic():
+            session = session_for(request, session_id, live=True)
+            # One room change at a time: two trainers pressing at once must not undo
+            # each other halfway through.
+            Session.objects.select_for_update().get(pk=session.pk)
+            session.refresh_from_db()
+            if not room.can_run(request.user, session):
+                raise PermissionDenied("Only the trainers running this class can do that.")
+            if session.video_provider == "zoom" and action in self.MEDIA_ACTIONS:
+                raise Conflict("Use Zoom's own host controls for that on a Zoom class.")
+            changed = control_room(session, action, data)
+            if changed is not None:
+                # An empty list means everyone's rights changed.
+                room.apply_rights(session, changed or None)
+            sessions.bump(session)
+            record(
+                action=f"engage.room.{action}",
+                actor=request.user,
+                tenant=request.tenant,
+                target=session,
+            )
+        return state_of(request, session)
+
+
+def control_room(session: Session, action: str, data: dict):
+    """Apply one room action to the session (saved here).
+
+    Returns whose media rights changed: None for nobody, an empty list for everyone, or
+    the members affected.
+    """
+    fields: list[str] = []
+    rights = None
+    if action == "policy":
+        for key, field in (
+            ("micPolicy", "mic_policy"),
+            ("cameraPolicy", "camera_policy"),
+            ("screenPolicy", "screen_policy"),
+        ):
+            if key in data:
+                setattr(session, field, data[key])
+                fields.append(field)
+        rights = []
+    elif action == "mute_all":
+        # Sticks: microphones off for learners, and every learner's own mic exception
+        # goes too. Opening mics again is a separate, deliberate choice.
+        session.mic_policy = "off"
+        session.called_on = None
+        fields += ["mic_policy", "called_on"]
+        Attendance.objects.filter(session=session, mic_override__isnull=False).update(
+            mic_override=None
+        )
+        rights = []
+    elif action in ("lock", "unlock"):
+        session.locked = action == "lock"
+        fields.append("locked")
+    elif action in ("lobby_on", "lobby_off"):
+        session.lobby = action == "lobby_on"
+        fields.append("lobby")
+        if not session.lobby:
+            # Turning the lobby off lets in everyone who was waiting.
+            waiting = Attendance.objects.filter(
+                session=session, admitted=False, removed_at__isnull=True
+            )
+            waiting.update(admitted=True, waiting_since=None)
+    elif action in ("eyes_up", "eyes_down"):
+        session.eyes_up = action == "eyes_up"
+        fields.append("eyes_up")
+    elif action == "timer":
+        session.timer_ends_at = timezone.now() + timedelta(seconds=data["seconds"])
+        session.timer_label = data.get("label", "")
+        fields += ["timer_ends_at", "timer_label"]
+    elif action == "clear_timer":
+        session.timer_ends_at, session.timer_label = None, ""
+        fields += ["timer_ends_at", "timer_label"]
+    elif action in ("spotlight", "call_on"):
+        member = person_in(session, data["memberId"])
+        if action == "spotlight":
+            session.spotlight = member
+            fields.append("spotlight")
+        else:
+            before = session.called_on
+            session.called_on = member
+            fields.append("called_on")
+            # On the floor answers the raised hand.
+            Attendance.objects.filter(session=session, member=member).update(hand_raised_at=None)
+            rights = [m for m in (before, member) if m is not None]
+    elif action == "clear_spotlight":
+        session.spotlight = None
+        fields.append("spotlight")
+    elif action == "clear_call_on":
+        rights = [session.called_on] if session.called_on else None
+        session.called_on = None
+        fields.append("called_on")
+    if fields:
+        session.save(update_fields=fields)
+    return rights
+
+
+def person_in(session: Session, member_id) -> Member:
+    """Someone in this class: a host, or anyone admitted and not removed."""
+    # Not filtered by tenant: a superadmin host belongs to no tenant. The seat check
+    # below is what ties a learner to this (tenant-scoped) session.
+    member = Member.objects.filter(pk=member_id).first()
+    if member is None:
+        raise ValidationError({"memberId": ["That person is not in this class."]})
+    if sessions.is_host(member):
+        return member
+    if not Attendance.objects.filter(
+        session=session, member=member, admitted=True, removed_at__isnull=True
+    ).exists():
+        raise ValidationError({"memberId": ["That person is not in this class."]})
+    return member
 
 
 class AttendanceView(HostView):

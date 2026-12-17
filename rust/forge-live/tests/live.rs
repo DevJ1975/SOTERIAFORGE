@@ -12,6 +12,36 @@ fn person(id: &str, crew: Option<&str>) -> Present {
 
 // ---------------------------------------------------------------- media policy
 
+/// The shared case table the Django mirror (backend/apps/engage/room.py) also runs, so
+/// the two implementations of "who may publish what" can never disagree.
+#[test]
+fn shared_policy_cases_match_the_django_mirror() {
+    #[derive(serde::Deserialize)]
+    struct Case {
+        name: String,
+        policy: MediaPolicy,
+        role: Role,
+        #[serde(rename = "override")]
+        person: Override,
+        called_on: bool,
+        sources: Vec<Source>,
+    }
+    #[derive(serde::Deserialize)]
+    struct Table {
+        cases: Vec<Case>,
+    }
+    let table: Table = serde_json::from_str(include_str!("vectors/policy.json")).unwrap();
+    assert!(table.cases.len() >= 10, "the shared table lost its cases");
+    for case in table.cases {
+        assert_eq!(
+            allowed_sources(&case.policy, case.role, &case.person, case.called_on),
+            case.sources,
+            "{}",
+            case.name
+        );
+    }
+}
+
 #[test]
 fn trainers_can_always_talk_and_share_even_with_mics_off() {
     let policy = MediaPolicy {

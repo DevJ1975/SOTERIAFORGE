@@ -15,6 +15,7 @@ and a future Forge-built Rust media server would only need to provide these call
 - `set_publish_rights`: change what someone may publish while they are in the room (mute
   all that sticks, "let Maria share her screen").
 - `mute` / `remove`: moderation.
+  (Room control in engage/room.py is built only on `set_publish_rights`.)
 - `notify`: a tiny "state changed, refetch" ping to the room.
 - `connection_check_credentials`: a throwaway private room for the site connection check.
 
@@ -88,7 +89,15 @@ async def ensure_room(classroom: Classroom) -> None:
         )
 
 
-def join_credentials(classroom: Classroom, member: Member, *, can_screen_share: bool) -> dict:
+def join_credentials(
+    classroom: Classroom, member: Member, *, sources: list[str], role: str
+) -> dict:
+    """A five-minute token for one person in one classroom.
+
+    `sources` is what they may publish (room.sources_for works it out from the class
+    rules); `role` travels as participant metadata so every screen can tell trainers
+    from learners and show an Observer badge, without Forge sending the room a roster.
+    """
     check_configuration()
     try:
         async_to_sync(ensure_room)(classroom)
@@ -96,14 +105,15 @@ def join_credentials(classroom: Classroom, member: Member, *, can_screen_share: 
         logger.warning("LiveKit room provisioning failed for classroom %s", classroom.pk)
         raise MediaUnavailable() from None
 
-    sources = ["camera", "microphone"]
-    if can_screen_share:
-        sources.extend(["screen_share", "screen_share_audio"])
+    unknown = set(sources) - set(SOURCES)
+    if unknown:
+        raise ValueError(f"Unknown media sources: {sorted(unknown)}")
     token = (
         api.AccessToken(settings.LIVEKIT_API_KEY, settings.LIVEKIT_API_SECRET)
         .with_identity(str(member.pk))
         .with_name(member.display_name or "Class participant")
         .with_ttl(timedelta(minutes=5))
+        .with_metadata(json.dumps({"role": role}))
         .with_room_config(
             api.RoomConfiguration(
                 max_participants=MAX_PARTICIPANTS,
@@ -115,10 +125,11 @@ def join_credentials(classroom: Classroom, member: Member, *, can_screen_share: 
             api.VideoGrants(
                 room_join=True,
                 room=classroom.room_name,
-                can_publish=True,
+                # An observer (no sources) joins listen-only.
+                can_publish=bool(sources),
                 can_subscribe=True,
                 can_publish_data=False,
-                can_publish_sources=sources,
+                can_publish_sources=list(sources),
                 can_update_own_metadata=False,
                 room_admin=False,
             )
@@ -128,7 +139,7 @@ def join_credentials(classroom: Classroom, member: Member, *, can_screen_share: 
     return {
         "serverUrl": settings.LIVEKIT_URL,
         "token": token,
-        "canScreenShare": can_screen_share,
+        "canScreenShare": "screen_share" in sources,
     }
 
 
@@ -212,7 +223,9 @@ _TRACK_SOURCE = {
 }
 
 
-def set_publish_rights(room_name: str, identity: str, sources: list[str]) -> None:
+def set_publish_rights(
+    room_name: str, identity: str, sources: list[str], *, role: str | None = None
+) -> None:
     """Change what one person may publish, while they are in the room.
 
     This is what makes "mute all" stick: `mute` only switches a microphone off once and
@@ -221,7 +234,9 @@ def set_publish_rights(room_name: str, identity: str, sources: list[str]) -> Non
     away, LiveKit also stops the track they were publishing.
 
     The rest of the participant's permissions stay as `join_credentials` issued them:
-    they can still hear and see the class, and they still cannot publish data.
+    they can still hear and see the class, and they still cannot publish data. When
+    `role` is given (someone made co-host or observer), their metadata changes with it
+    so every screen updates their badge.
     """
     unknown = set(sources) - set(SOURCES)
     if unknown:
@@ -233,6 +248,7 @@ def set_publish_rights(room_name: str, identity: str, sources: list[str]) -> Non
                 api.UpdateParticipantRequest(
                     room=room_name,
                     identity=identity,
+                    metadata=json.dumps({"role": role}) if role else "",
                     permission=api.ParticipantPermission(
                         can_subscribe=True,
                         can_publish=bool(sources),

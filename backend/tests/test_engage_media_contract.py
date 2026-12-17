@@ -5,6 +5,7 @@ share rights; the connection check is what a plant's IT person runs before the f
 live class. See docs/forge-live-classroom.md.
 """
 
+import json
 from unittest.mock import AsyncMock
 
 import jwt
@@ -122,6 +123,15 @@ def test_publish_rights_replace_the_allowed_sources(livekit):
     assert request.permission.can_subscribe is True
     # Learners must never be able to publish data, whatever else changes.
     assert request.permission.can_publish_data is False
+
+
+def test_a_role_change_updates_the_badge_metadata_and_nothing_else_does(livekit):
+    media.set_publish_rights("room-1", "member-1", [], role="observer")
+    request = livekit.room.update_participant.call_args.args[0]
+    assert json.loads(request.metadata) == {"role": "observer"}
+    media.set_publish_rights("room-1", "member-1", ["camera"])
+    # Empty metadata means "leave it as it is" to the media server.
+    assert livekit.room.update_participant.call_args.args[0].metadata == ""
 
 
 def test_no_sources_means_listen_only(livekit):

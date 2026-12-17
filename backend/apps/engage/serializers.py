@@ -41,6 +41,9 @@ class JoinSerializer(serializers.Serializer):
     token = serializers.CharField(required=False)
     canScreenShare = serializers.BooleanField()
     sessionId = serializers.UUIDField(allow_null=True)
+    # True while the class lobby holds this person: no credentials yet. The app asks
+    # again every few seconds until a trainer admits them (or turns them away, 403).
+    waiting = serializers.BooleanField(required=False)
 
 
 class ConnectionCheckSerializer(serializers.Serializer):
@@ -211,8 +214,82 @@ class HandSerializer(serializers.Serializer):
     raised = serializers.BooleanField()
 
 
+RIGHT_CHOICES = ["allow", "block", "class"]
+
+
 class ModerateSerializer(serializers.Serializer):
-    action = serializers.ChoiceField(choices=["mute", "remove", "lower_hand"])
+    """One trainer action on one person.
+
+    - mute / lower_hand / remove: as before.
+    - admit / deny: let someone in from the lobby, or turn them away for this session.
+    - set_role: host only; `role` is learner, cohost or observer.
+    - set_rights: a per-person exception to the class rules. Each of mic, camera and
+      screen is "allow", "block" or "class" (follow the class rule again); leave one
+      out to keep it as it is.
+    """
+
+    action = serializers.ChoiceField(
+        choices=["mute", "remove", "lower_hand", "admit", "deny", "set_role", "set_rights"]
+    )
+    role = serializers.ChoiceField(choices=["learner", "cohost", "observer"], required=False)
+    mic = serializers.ChoiceField(choices=RIGHT_CHOICES, required=False)
+    camera = serializers.ChoiceField(choices=RIGHT_CHOICES, required=False)
+    screen = serializers.ChoiceField(choices=RIGHT_CHOICES, required=False)
+
+    def validate(self, attrs):
+        if attrs["action"] == "set_role" and "role" not in attrs:
+            raise serializers.ValidationError({"role": ["Choose learner, cohost or observer."]})
+        if attrs["action"] == "set_rights" and not {"mic", "camera", "screen"} & set(attrs):
+            raise serializers.ValidationError("Say which right to change: mic, camera or screen.")
+        return attrs
+
+
+class RoomControlSerializer(serializers.Serializer):
+    """One trainer action on the whole room (POST sessions/<id>/room).
+
+    - policy: set any of micPolicy, cameraPolicy, screenPolicy.
+    - mute_all: microphones off for every learner and no exceptions (it sticks: the media
+      server refuses to let them unmute until the trainer opens mics again).
+    - lock / unlock, lobby_on / lobby_off, eyes_up / eyes_down.
+    - timer (seconds, optional label) / clear_timer.
+    - spotlight (memberId) / clear_spotlight.
+    - call_on (memberId) / clear_call_on: give someone the floor from the hand queue.
+    """
+
+    action = serializers.ChoiceField(
+        choices=[
+            "policy",
+            "mute_all",
+            "lock",
+            "unlock",
+            "lobby_on",
+            "lobby_off",
+            "eyes_up",
+            "eyes_down",
+            "timer",
+            "clear_timer",
+            "spotlight",
+            "clear_spotlight",
+            "call_on",
+            "clear_call_on",
+        ]
+    )
+    micPolicy = serializers.ChoiceField(choices=["open", "hands_only", "off"], required=False)
+    cameraPolicy = serializers.ChoiceField(choices=["allowed", "off"], required=False)
+    screenPolicy = serializers.ChoiceField(choices=["trainers_only", "everyone"], required=False)
+    seconds = serializers.IntegerField(min_value=10, max_value=3600, required=False)
+    label = serializers.CharField(max_length=60, required=False, allow_blank=True, default="")
+    memberId = serializers.UUIDField(required=False)
+
+    def validate(self, attrs):
+        action = attrs["action"]
+        if action == "policy" and not {"micPolicy", "cameraPolicy", "screenPolicy"} & set(attrs):
+            raise serializers.ValidationError("Send micPolicy, cameraPolicy or screenPolicy.")
+        if action == "timer" and "seconds" not in attrs:
+            raise serializers.ValidationError({"seconds": ["How long should the timer run?"]})
+        if action in ("spotlight", "call_on") and "memberId" not in attrs:
+            raise serializers.ValidationError({"memberId": ["Who?"]})
+        return attrs
 
 
 class SessionStateSerializer(serializers.Serializer):
@@ -232,6 +309,9 @@ class SessionStateSerializer(serializers.Serializer):
     huddle = serializers.DictField(allow_null=True)
     me = serializers.DictField()
     hands = serializers.ListField(child=serializers.DictField())
+    room = serializers.DictField()
+    people = serializers.ListField(child=serializers.DictField())
+    lobby = serializers.ListField(child=serializers.DictField())
     joinCode = serializers.CharField(allow_null=True)
     pointer = serializers.DictField(allow_null=True)
     board = serializers.DictField(allow_null=True)

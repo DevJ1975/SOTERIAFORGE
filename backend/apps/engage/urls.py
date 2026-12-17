@@ -40,6 +40,7 @@ urlpatterns = [
     path("sessions/<uuid:session_id>/heartbeat", views.HeartbeatView.as_view()),
     path("sessions/<uuid:session_id>/huddle", views.HuddleView.as_view()),
     path("sessions/<uuid:session_id>/hand", views.HandView.as_view()),
+    path("sessions/<uuid:session_id>/room", views.RoomControlView.as_view()),
     path("sessions/<uuid:session_id>/attendance", views.AttendanceView.as_view()),
     path("sessions/<uuid:session_id>/heatmap", views.HeatmapView.as_view()),
     path(
