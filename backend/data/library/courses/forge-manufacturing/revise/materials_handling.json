@@ -1,0 +1,575 @@
+{
+  "objectives": [
+    {
+      "tag": "GI.MH.1",
+      "text": "Stack and store materials so they are stable, with heavy items low and 18 inches clear below sprinkler heads."
+    },
+    {
+      "tag": "GI.MH.2",
+      "text": "Read a rack's posted load rating, place pallets square on both beams, and report rack damage and close the bay."
+    },
+    {
+      "tag": "GI.MH.3",
+      "text": "Work safely around conveyors, hoists and slings: know the e-stop, lock out to clear jams, inspect slings daily and stay out from under suspended loads."
+    },
+    {
+      "tag": "GI.MH.4",
+      "text": "Size up a manual lift, use equipment or a team when needed, and lift with the load close, knees bent and no twisting."
+    }
+  ],
+  "goals": [
+    "Stack and store it so it can't fall.",
+    "Respect rack ratings and report damage.",
+    "Stay safe at conveyors, hoists and slings.",
+    "Plan the lift, use help, and lift it right."
+  ],
+  "goalsSay": "By the end of this lesson you'll be able to stack and store things so they can't fall. You'll respect rack ratings and report damage before it fails. You'll stay safe around conveyors, hoists and slings. And you'll plan a lift, get help or equipment when you need it, and lift it right.",
+  "notes": {
+    "a2": "Show a well-built pallet stack on the floor and a poor one if you can find it.",
+    "a3": "Point to a sprinkler head and estimate 18 inches below it together.",
+    "a4": "Transition to the storeroom walk. Untimed; retries allowed.",
+    "b1": "Find a rack load plaque on site and read it together.",
+    "b2": "Name who inspects racks here and how damage gets reported.",
+    "b3": "Point out the nearest conveyor e-stop and pull cord.",
+    "b4": "Only trained, designated people run cranes and hoists here. Name them.",
+    "b5": "Show a sling's tag and what to look for.",
+    "b6": "Ask: what's the heaviest thing you lift by hand here? What equipment exists for it?",
+    "c1": "Practice the lift with an empty box.",
+    "c2": "Practice a team lift on a count.",
+    "c3": "51 lb is the NIOSH lifting equation's starting weight for ideal conditions, not an OSHA limit.",
+    "c4": "Close the story: what should have happened when the upright was first dented?"
+  },
+  "critical": [
+    "k3",
+    "mh-08",
+    "mh-07"
+  ],
+  "fix": {
+    "k1": {
+      "options": {
+        "b": "Stacked, blocked or interlocked",
+        "a": "Stacked as high as the forklift can reach so space isn't wasted"
+      }
+    },
+    "k2": {
+      "options": {
+        "b": "Report it and stay out of the bay",
+        "d": "Ignore it as long as it's still standing and holding its load"
+      }
+    },
+    "k5": {
+      "options": {
+        "b": "Close, at waist height, no twisting",
+        "a": "From the floor, at arm's length, twisting to set it down"
+      }
+    },
+    "mh-01": {
+      "options": {
+        "a": "Stacked, blocked or interlocked, and stable",
+        "b": "Stacked as high as the ceiling allows to save floor space"
+      },
+      "incorrect": "Height for its own sake makes stacks tip. Stack, block or interlock, and limit the height. [1910.176(b)]"
+    },
+    "mh-02": {
+      "incorrect": "Less than 18 inches blocks the sprinkler's spray. Keep at least 18 inches clear. [1910.159(c)(10)]"
+    },
+    "mh-03": {
+      "incorrect": "Heavy on top makes a stack top-heavy. The heaviest boxes go on the bottom."
+    },
+    "mh-04": {
+      "options": {
+        "d": "The posted load plaque",
+        "a": "Guess from the beam size and how full the other levels are"
+      },
+      "incorrect": "Don't guess or ask around. The posted load rating plaque tells you, and it's never exceeded."
+    },
+    "mh-05": {
+      "options": {
+        "a": "Report it and stay out of the bay"
+      },
+      "incorrect": "Light loads, bars and tape don't make a bent upright safe. Report it right away so the bay is closed."
+    },
+    "mh-06": {
+      "options": {
+        "b": "Square on both beams, no overhang"
+      },
+      "incorrect": "One beam, overhang or double-stacking can drop the pallet. Square on both beams, no overhang."
+    },
+    "mh-07": {
+      "options": {
+        "c": "Stop it and lock it out",
+        "d": "Kick the rollers from the side to free the jammed carton"
+      },
+      "incorrect": "A running conveyor can pull you in. Stop it and lock it out before clearing a jam."
+    },
+    "mh-08": {
+      "incorrect": "The pendant, the barricade and the tag line keep you clear. Under the suspended load is never OK. [1910.184(c)]"
+    },
+    "mh-09": {
+      "options": {
+        "a": "Each day before use",
+        "d": "Never, because every sling is rated and tagged at the factory"
+      },
+      "incorrect": "A rating doesn't stop wear. Slings are inspected each day before use. [1910.184(d)]"
+    },
+    "mh-10": {
+      "options": {
+        "b": "Size it up first"
+      },
+      "incorrect": "Speed and twisting cause injuries. Size it up first: test the weight, check the path, look for a cart."
+    },
+    "mh-11": {
+      "options": {
+        "c": "Close, knees bent, no twisting"
+      },
+      "incorrect": "Bending at the waist, reaching and twisting load the back. Keep it close, knees bent, turn with your feet."
+    },
+    "mh-12": {
+      "incorrect": "Weight isn't the whole story. A light box from the floor at arm's length with a twist can be the hardest lift."
+    }
+  },
+  "addQuiz": [
+    {
+      "id": "k6",
+      "type": "mcq",
+      "prompt": "What makes this pallet stack stable?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "It's tall"
+        },
+        {
+          "id": "b",
+          "text": "Cross-stacked in a brick pattern and wrapped",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "It's on the floor"
+        },
+        {
+          "id": "d",
+          "text": "The boxes are all the same color, so they're easy to count"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Interlocking and wrapping keep the stack square and stable.",
+        "incorrect": "Stability comes from the brick pattern and the wrap, not height or color."
+      },
+      "image": {
+        "src": "picture:stacking",
+        "alt": "Boxes cross-stacked in a brick pattern on a pallet, stretch-wrapped and square."
+      }
+    },
+    {
+      "id": "k7",
+      "type": "mcq",
+      "prompt": "What should happen with this rack bay?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep the tape and keep loading"
+        },
+        {
+          "id": "b",
+          "text": "Load it lighter"
+        },
+        {
+          "id": "c",
+          "text": "Stop using it and report it",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Straighten the upright with a bar so the tape can come off"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. A damaged upright can let the rack collapse. Stay out and report it.",
+        "incorrect": "Tape doesn't fix a bent upright. Stop using the bay and report it."
+      },
+      "image": {
+        "src": "picture:rack_damage",
+        "alt": "The bent, dented base of a rack upright with caution tape around it."
+      },
+      "critical": true
+    },
+    {
+      "id": "k8",
+      "type": "mcq",
+      "prompt": "What is this worker reaching for?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A rag to clean the belt while it runs"
+        },
+        {
+          "id": "b",
+          "text": "A box on the belt"
+        },
+        {
+          "id": "c",
+          "text": "The guard"
+        },
+        {
+          "id": "d",
+          "text": "The e-stop pull cord",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Know where the e-stop is before you need it.",
+        "incorrect": "That red cord is the emergency stop. Know where it is before you need it."
+      },
+      "image": {
+        "src": "picture:conveyor",
+        "alt": "A worker reaching for the red emergency stop pull cord along a belt conveyor."
+      }
+    },
+    {
+      "id": "k9",
+      "type": "mcq",
+      "prompt": "A box feels much heavier than you expected when you tip it. What do you do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Get a cart or a second person",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Lift it fast"
+        },
+        {
+          "id": "c",
+          "text": "Twist to get it up"
+        },
+        {
+          "id": "d",
+          "text": "Lift it anyway; the first feel is often heavier than it really is"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Use equipment or get help.",
+        "incorrect": "Don't push through it. Get a cart, a jack or a second person."
+      }
+    },
+    {
+      "id": "k10",
+      "type": "mcq",
+      "prompt": "Who calls the lift when two people carry a long crate?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "One leader",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Whoever is stronger"
+        },
+        {
+          "id": "c",
+          "text": "Nobody; just go"
+        },
+        {
+          "id": "d",
+          "text": "Both people at the same time"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. One leader counts it off so you lift and set down together.",
+        "incorrect": "One person leads and counts, so you lift and set down together."
+      }
+    }
+  ],
+  "addBank": [
+    {
+      "id": "mh-13",
+      "objective": "GI.MH.2",
+      "type": "mcq",
+      "prompt": "What is this worker pointing to?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "The aisle number"
+        },
+        {
+          "id": "b",
+          "text": "A part number"
+        },
+        {
+          "id": "c",
+          "text": "The rack's load rating",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "The paint date"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. The posted rating tells you the most each level may hold.",
+        "incorrect": "That plaque is the load rating. Never exceed it."
+      },
+      "image": {
+        "src": "picture:rack_label",
+        "alt": "A worker pointing at a yellow load capacity plaque on the end of a pallet rack."
+      }
+    },
+    {
+      "id": "mh-14",
+      "objective": "GI.MH.3",
+      "type": "mcq",
+      "prompt": "What is the hoist operator doing right?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Holding the load with both hands to keep it from swinging"
+        },
+        {
+          "id": "b",
+          "text": "Riding the load"
+        },
+        {
+          "id": "c",
+          "text": "Standing under it"
+        },
+        {
+          "id": "d",
+          "text": "Standing clear and guiding with a tag line",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Stand clear and guide with a tag line.",
+        "incorrect": "Never ride, stand under or hand-steady a load. Stand clear and use a tag line."
+      },
+      "image": {
+        "src": "picture:hoist",
+        "alt": "An overhead hoist lifting a steel part while the operator stands clear guiding it with a tag line."
+      }
+    },
+    {
+      "id": "mh-15",
+      "objective": "GI.MH.3",
+      "type": "mcq",
+      "prompt": "This sling has a frayed edge and a burn. What happens to it?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "It's taken out of service",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Use it for light loads"
+        },
+        {
+          "id": "c",
+          "text": "Tape it"
+        },
+        {
+          "id": "d",
+          "text": "Turn it over"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Cuts, frays and burns mean out of service. [1910.184(i)(9)]",
+        "incorrect": "Damaged slings come out of service. No light loads, no tape. [1910.184(i)(9)]"
+      },
+      "image": {
+        "src": "picture:sling",
+        "alt": "Gloved hands inspecting a web sling with a frayed cut edge and a burn mark."
+      },
+      "critical": true
+    },
+    {
+      "id": "mh-16",
+      "objective": "GI.MH.4",
+      "type": "mcq",
+      "prompt": "What is this worker doing before the lift?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Opening the box"
+        },
+        {
+          "id": "b",
+          "text": "Testing the weight",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Reading the label"
+        },
+        {
+          "id": "d",
+          "text": "Pushing the box over"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Tip a corner to test the weight before you commit.",
+        "incorrect": "Tipping a corner tests the weight before you commit to the lift."
+      },
+      "image": {
+        "src": "picture:size_up",
+        "alt": "A worker tipping the corner of a large box to test its weight, with a cart waiting nearby."
+      }
+    },
+    {
+      "id": "mh-17",
+      "objective": "GI.MH.4",
+      "type": "mcq",
+      "prompt": "What makes this a good lift?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "One hand"
+        },
+        {
+          "id": "b",
+          "text": "Speed"
+        },
+        {
+          "id": "c",
+          "text": "Box close, knees bent, back straight",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "The worker's gloves, which give a better grip on the corners of the box"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Close to the body, knees bent, back straight.",
+        "incorrect": "Good lifts keep the box close, knees bent and back straight."
+      },
+      "image": {
+        "src": "picture:good_lift",
+        "alt": "A worker lifting a box with knees bent, back straight and the box close to the body."
+      }
+    },
+    {
+      "id": "mh-18",
+      "objective": "GI.MH.4",
+      "type": "mcq",
+      "prompt": "What are these two workers doing right?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Carrying it at arm's length to see over it"
+        },
+        {
+          "id": "b",
+          "text": "Lifting fast"
+        },
+        {
+          "id": "c",
+          "text": "Each lifting one end at their own pace"
+        },
+        {
+          "id": "d",
+          "text": "Lifting together on a count",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Team lifts go on a count.",
+        "incorrect": "A team lift works when both people lift and set down together, on a count."
+      },
+      "image": {
+        "src": "picture:team_lift",
+        "alt": "Two workers lifting a long crate together on a count."
+      }
+    },
+    {
+      "id": "mh-19",
+      "objective": "GI.MH.4",
+      "type": "mcq",
+      "prompt": "Why use the hand truck in this picture instead of carrying the load?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Less strain on your back",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "It's slower"
+        },
+        {
+          "id": "c",
+          "text": "It looks better"
+        },
+        {
+          "id": "d",
+          "text": "It's faster"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Equipment takes the strain off your back.",
+        "incorrect": "Carts and jacks take the strain off your back for any load they fit."
+      },
+      "image": {
+        "src": "picture:cart",
+        "alt": "A worker pushing a loaded hand truck down a clear aisle, with a pallet jack parked nearby."
+      }
+    },
+    {
+      "id": "mh-20",
+      "objective": "GI.MH.3",
+      "type": "mcq",
+      "prompt": "Who may run the overhead crane?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Only trained, designated operators",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Anyone who needs a lift"
+        },
+        {
+          "id": "c",
+          "text": "Anyone with a forklift card"
+        },
+        {
+          "id": "d",
+          "text": "Any supervisor"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Only designated, trained people operate cranes. [1910.179(b)(8)]",
+        "incorrect": "A forklift card or a title doesn't qualify anyone. Only designated, trained operators. [1910.179(b)(8)]"
+      }
+    }
+  ]
+}

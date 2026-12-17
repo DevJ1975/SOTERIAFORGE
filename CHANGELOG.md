@@ -170,6 +170,7 @@ written after the fact from the git history.
 
 ### Changed
 
+- Forge Manufacturing Wave A repair: all 14 lesson checks rebuilt (10 questions, 8 asked per try, picture questions, life-safety items marked critical, different right/wrong feedback, no answer-length clue), exam banks grown to 20, a Coach Ray "What you'll be able to do" slide per lesson, citations moved to trainer notes, honest lesson minutes, and a final exam that asks 25 of 70 with every life-safety question always asked and no lesson-check repeats. Tools: `courses/forge-manufacturing/revise/apply_revisions.py`, `build_final_exam.py`. (#TBD)
 - HazCom (Your Right to Know + California): safety reviewer fixes. Nitrogen lesson now says the
   cylinder label does warn in words ("May displace oxygen..."); the training degreaser is a
   fictional brand with 555 numbers (no real company or emergency line); California says

@@ -1,13 +1,17 @@
 {
   "format": 1,
   "pack": "forge-manufacturing",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "category": "general-industry",
   "assetPrefix": "forge-mfg-l02-",
   "title": "Forge Manufacturing · Lesson 2: Walking-Working Surfaces and Fall Protection",
   "description": "Lesson 2 of Forge Manufacturing: slip, trip and fall hazards on plant floors, platforms, mezzanines and docks; the 4-foot fall protection rule and guardrails; floor holes; portable ladder inspection, setup and climbing; and housekeeping.",
   "summary": "Spot slip, trip and fall hazards, know when an edge needs protection, and check and climb a ladder the right way.",
-  "tags": ["forge-manufacturing", "GI.WWS", "29-cfr-1910-subpart-d"],
+  "tags": [
+    "forge-manufacturing",
+    "GI.WWS",
+    "29-cfr-1910-subpart-d"
+  ],
   "cover": "cover",
   "voice": {
     "provider": "elevenlabs",
@@ -87,6 +91,29 @@
         "notes": "Coach Ray's story is fictional. Ask the room: where in this plant could you take one step back and fall? Walk the answers on the next break."
       },
       {
+        "id": "goals",
+        "title": "What you'll be able to do",
+        "layout": "title",
+        "transition": "fade",
+        "blocks": [
+          {
+            "type": "bullets",
+            "id": "goals-b",
+            "items": [
+              "Spot slips and trips, and fix, block or report them.",
+              "Know when an edge or hole needs a guardrail: 4 feet up.",
+              "Check, set up and climb a ladder the safe way.",
+              "Leave your area clean and the aisle clear."
+            ]
+          }
+        ],
+        "narration": {
+          "script": "By the end of this lesson you'll be able to spot slips and trips, and fix them, block them off or report them. You'll know when an edge or a hole needs a guardrail, and that number is four feet. You'll check a ladder, set it up and climb it the right way. And you'll leave your area clean, with the aisle clear.",
+          "voice": "eleven:1S5D8qkOhodSWhgvRavU"
+        },
+        "notes": "The lesson's goals in plain words. In a class, ask who has done this job and what went wrong; start from their answers."
+      },
+      {
         "id": "a2",
         "title": "Slips and trips",
         "layout": "media_right",
@@ -106,18 +133,13 @@
               "Trips: cords, hoses, wrap, pallets, curled mats.",
               "Fix it, block it, or report it right away."
             ]
-          },
-          {
-            "type": "callout",
-            "id": "a2-c",
-            "tone": "rule",
-            "text": "29 CFR 1910.22(a): walking-working surfaces kept clean, orderly and free of hazards."
           }
         ],
         "narration": {
           "script": "Slips and trips start small. A little oil by a machine base. Shrink wrap on the floor. A cord across the aisle. A floor mat with a curled edge. OSHA requires walking surfaces to be kept clean, orderly and free of hazards like spills, loose boards and things sticking out. And when you see one, fix it if you can, or block it off and report it.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Source: 29 CFR 1910.22(a): walking-working surfaces kept clean, orderly and free of hazards.\n\nAsk: what's the most common spill in your area? Where's the nearest spill kit?"
       },
       {
         "id": "a3",
@@ -139,18 +161,13 @@
               "Hazards are corrected, repaired or guarded before use.",
               "Surfaces must hold the load put on them."
             ]
-          },
-          {
-            "type": "callout",
-            "id": "a3-c",
-            "tone": "rule",
-            "text": "29 CFR 1910.22(c) and (d)."
           }
         ],
         "narration": {
           "script": "Your employer has to inspect walking-working surfaces regularly and keep them in safe condition. Hazards get fixed or guarded before anyone uses the surface. That means you're part of the inspection every shift. You walk these floors more than anyone.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Source: 29 CFR 1910.22(c) and (d).\n\nWho inspects surfaces here, and how do you report a broken grate or curled mat?"
       },
       {
         "id": "a4",
@@ -171,7 +188,8 @@
         "background": {
           "kind": "color",
           "color": "#1B1E23"
-        }
+        },
+        "notes": "Transition to the hazard hunt. Untimed; learners can retry."
       }
     ],
     "b": [
@@ -189,12 +207,6 @@
               "Guardrails are the usual answer.",
               "Other options: safety nets, personal fall arrest, travel restraint, positioning systems."
             ]
-          },
-          {
-            "type": "callout",
-            "id": "b1-c",
-            "tone": "rule",
-            "text": "29 CFR 1910.28(b)(1)."
           }
         ],
         "narration": {
@@ -204,7 +216,8 @@
         "background": {
           "kind": "color",
           "color": "#1B1E23"
-        }
+        },
+        "notes": "Source: 29 CFR 1910.28(b)(1).\n\n4 feet is general industry. Construction is 6 feet; learners who've worked construction often mix them up."
       },
       {
         "id": "b2",
@@ -227,18 +240,13 @@
               "Toeboard where things could fall on people below.",
               "Top rail holds 200 pounds."
             ]
-          },
-          {
-            "type": "callout",
-            "id": "b2-c",
-            "tone": "rule",
-            "text": "29 CFR 1910.29(b)."
           }
         ],
         "narration": {
           "script": "A guardrail has a top rail about forty-two inches high, give or take three inches. There's a midrail about halfway down, or screens or mesh, so you can't slip under. A toeboard at the floor keeps tools and parts from falling on people below. And the top rail has to hold two hundred pounds pushed in any direction. If a section is down, a chain is unhooked, or a gate is propped open, the edge is open.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Source: 29 CFR 1910.29(b).\n\nIf you have a guardrail nearby, measure the top rail with the group."
       },
       {
         "id": "b3",
@@ -260,18 +268,13 @@
               "Covers hold the load and are secured.",
               "Guardrail first, then take the cover off."
             ]
-          },
-          {
-            "type": "callout",
-            "id": "b3-c",
-            "tone": "rule",
-            "text": "29 CFR 1910.28(b)(3) and 1910.29(e)."
           }
         ],
         "narration": {
           "script": "A hole in the floor is a fall waiting for somebody who's looking the other way. Floor holes and pits must be covered or guarded. Covers have to hold the weight that could go on them and stay put. When a cover has to come off for work, the guardrail goes up first, and it stays up until the cover is back on.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Source: 29 CFR 1910.28(b)(3) and 1910.29(e).\n\nGuard first, then take the cover off. Ask maintenance how they handle pit covers here."
       },
       {
         "id": "b4",
@@ -298,7 +301,8 @@
         "narration": {
           "script": "The dock is one of the most dangerous edges in a plant. With no trailer in the door, it's a four-foot drop to the lot. Stay back from open dock edges. Don't jump down, and don't use a forklift to bridge a gap. Before anyone drives into a trailer, the trailer is chocked or locked to the dock with a vehicle restraint.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Dock edges are where forklifts and people meet. Point out this site's dock edge markings and trailer restraints."
       },
       {
         "id": "b5",
@@ -321,18 +325,13 @@
               "Damaged: tag it and pull it from use.",
               "Never over the rated load."
             ]
-          },
-          {
-            "type": "callout",
-            "id": "b5-c",
-            "tone": "rule",
-            "text": "29 CFR 1910.23(b)(9) and (b)(10)."
           }
         ],
         "narration": {
           "script": "Portable ladders get inspected before each shift they're used. Look for cracked or bent rails, broken or missing rungs, loose bolts, missing feet, and oil or grease on the steps. If it's damaged, tag it Dangerous, Do Not Use, and take it out of service until it's fixed. Use a ladder only for what it's built for, and never past its rated load, which includes you and what you're carrying.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Source: 29 CFR 1910.23(b)(9) and (b)(10).\n\nBring a ladder to class if you can and run the pre-use check together."
       },
       {
         "id": "b6",
@@ -360,7 +359,8 @@
         "narration": {
           "script": "For a straight or extension ladder, the base goes out about one foot for every four feet of height. The rails stick out at least three feet above the landing, and the top is secured so it can't slide. Step ladders are fully open with the spreaders locked, and you don't stand on the top cap or the top step. Metal ladders stay away from electrical work.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "4 to 1: for a 16-foot working height, the base is about 4 feet out. Demonstrate with a real ladder."
       }
     ],
     "c": [
@@ -385,18 +385,13 @@
               "Tools in a pouch or hoisted up.",
               "Belt buckle between the rails. Don't lean, move it."
             ]
-          },
-          {
-            "type": "callout",
-            "id": "c1-c",
-            "tone": "rule",
-            "text": "29 CFR 1910.23(b)(11) to (b)(13)."
           }
         ],
         "narration": {
           "script": "On the ladder, face it, going up and coming down. Keep three points of contact: two hands and a foot, or two feet and a hand. Carry tools in a pouch or hoist them up, not in your hands. And keep your belt buckle between the rails. If you have to lean, climb down and move the ladder.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Source: 29 CFR 1910.23(b)(11) to (b)(13).\n\nAsk a volunteer to show three points of contact on a step ladder."
       },
       {
         "id": "c2",
@@ -419,18 +414,13 @@
               "Aisles marked, clear and wide enough.",
               "Leave it like you'd want to find it."
             ]
-          },
-          {
-            "type": "callout",
-            "id": "c2-c",
-            "tone": "rule",
-            "text": "29 CFR 1910.22(a) and 1910.176(a)."
           }
         ],
         "narration": {
           "script": "Housekeeping is the cheapest fall protection there is. Clean up spills or block them off right away. Coil cords and hoses. Keep aisles marked and clear, with room for people and trucks to pass. Put scrap and wrap in the bin. And at the end of your shift, leave your area like you'd want to find it.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Source: 29 CFR 1910.22(a) and 1910.176(a).\n\nWalk the nearest aisle after class if time allows."
       },
       {
         "id": "c3",
@@ -450,20 +440,16 @@
             "items": [
               "Tag and block off what you find.",
               "Report it so it gets fixed.",
-              "No protection at an edge? Stop and ask."
+              "No protection at an edge? Stop and ask.",
+              "At your site: report it by {{site.report_method}}."
             ]
-          },
-          {
-            "type": "callout",
-            "id": "c3-c",
-            "tone": "rule",
-            "text": "29 CFR 1910.30: training on fall hazards and protection."
           }
         ],
         "narration": {
           "script": "When you find a bad ladder, a missing guardrail or a loose cover, don't just walk around it. The next person might not see it. Tag it, block it off, and report it so it gets fixed. If you're told to work at an edge with no protection, stop and ask. You've been trained, and you have the right to speak up.",
           "voice": "eleven:1S5D8qkOhodSWhgvRavU"
-        }
+        },
+        "notes": "Source: 29 CFR 1910.30: training on fall hazards and protection.\n\nShow where tags are kept and who to tell about a damaged ladder."
       },
       {
         "id": "c4",
@@ -484,7 +470,8 @@
         "background": {
           "kind": "color",
           "color": "#1B1E23"
-        }
+        },
+        "notes": "Close the story: what would have stopped the fall from the mezzanine?"
       }
     ]
   },
@@ -603,12 +590,22 @@
           {
             "id": "use",
             "label": "OK to use",
-            "correctCardIds": ["clean", "oil", "label"]
+            "correctCardIds": [
+              "clean",
+              "oil",
+              "label"
+            ]
           },
           {
             "id": "tag",
             "label": "Tag it out, or pick another ladder",
-            "correctCardIds": ["bent", "foot", "spreader", "crack", "rated"]
+            "correctCardIds": [
+              "bent",
+              "foot",
+              "spreader",
+              "crack",
+              "rated"
+            ]
           }
         ]
       }
@@ -688,7 +685,7 @@
           },
           {
             "id": "b",
-            "text": "Fall protection, such as a guardrail, because it is 4 feet or more above a lower level.",
+            "text": "Fall protection, such as a guardrail.",
             "isCorrect": true
           },
           {
@@ -697,14 +694,15 @@
           },
           {
             "id": "d",
-            "text": "Only that workers be careful near the edge."
+            "text": "Only that workers stay alert near the edge while they work up there."
           }
         ],
         "answerKey": [],
         "feedback": {
           "correct": "In general industry, unprotected sides and edges 4 feet or more up need protection. [1910.28(b)(1)]",
           "incorrect": "The general industry trigger is 4 feet. 6 feet is construction. [1910.28(b)(1)]"
-        }
+        },
+        "critical": true
       },
       {
         "id": "k2",
@@ -774,7 +772,7 @@
         "options": [
           {
             "id": "a",
-            "text": "Use it carefully and report it after."
+            "text": "Use it carefully this one time and report it after the job is done."
           },
           {
             "id": "b",
@@ -782,7 +780,7 @@
           },
           {
             "id": "c",
-            "text": "Tag it Dangerous, Do Not Use, take it out of service and report it.",
+            "text": "Tag it Do Not Use, pull it and report it.",
             "isCorrect": true
           },
           {
@@ -808,7 +806,7 @@
           },
           {
             "id": "b",
-            "text": "Face the ladder with the tool in a pouch, keeping three points of contact.",
+            "text": "Face the ladder, tool in a pouch.",
             "isCorrect": true
           },
           {
@@ -817,7 +815,7 @@
           },
           {
             "id": "d",
-            "text": "Drop the tool first, then jump the last few rungs."
+            "text": "Drop the tool first, then climb down facing out so you can see the floor."
           }
         ],
         "answerKey": [],
@@ -825,8 +823,168 @@
           "correct": "Face the ladder, three points of contact, tools in a pouch. [1910.23(b)(11)-(13)]",
           "incorrect": "Face the ladder and keep three points of contact. Carry tools in a pouch or hoist them. [1910.23(b)(11)-(13)]"
         }
+      },
+      {
+        "id": "k6",
+        "type": "mcq",
+        "prompt": "Look at this floor. What should you do first?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Step over it carefully and keep going"
+          },
+          {
+            "id": "b",
+            "text": "Block it off and clean it up or call it in",
+            "isCorrect": true
+          },
+          {
+            "id": "c",
+            "text": "Cover it with a piece of cardboard"
+          },
+          {
+            "id": "d",
+            "text": "Wait for the cleaning crew at the end of the shift"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. Block it off so nobody steps in it, then clean it up or call it in, and report the leak.",
+          "incorrect": "Stepping around it or covering it leaves the hazard for someone else. Block it off and get it cleaned up."
+        },
+        "image": {
+          "src": "picture:wet_floor",
+          "alt": "A puddle of hydraulic oil on a smooth plant floor beside a machine, with a work boot about to step in it."
+        }
+      },
+      {
+        "id": "k7",
+        "type": "mcq",
+        "prompt": "This dock door is open and there's no trailer. What's the safe move?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Lean out to wave in the next truck"
+          },
+          {
+            "id": "b",
+            "text": "Hop down to grab the dropped box"
+          },
+          {
+            "id": "c",
+            "text": "Stay back from the edge",
+            "isCorrect": true
+          },
+          {
+            "id": "d",
+            "text": "Stand at the edge to watch for the trailer"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. With no trailer, the dock is an open edge. Stay back.",
+          "incorrect": "With no trailer, the dock is an open edge. Don't jump, lean out or stand at the edge."
+        },
+        "image": {
+          "src": "picture:dock_edge",
+          "alt": "An open dock door with no trailer, a striped dock edge and a worker standing well back."
+        }
+      },
+      {
+        "id": "k8",
+        "type": "mcq",
+        "prompt": "Which ladder can you NOT use near exposed live electrical parts?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Wood"
+          },
+          {
+            "id": "b",
+            "text": "Fiberglass"
+          },
+          {
+            "id": "c",
+            "text": "Any ladder with a label"
+          },
+          {
+            "id": "d",
+            "text": "Metal",
+            "isCorrect": true
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. Metal conducts electricity. Use fiberglass or wood near live parts.",
+          "incorrect": "Metal conducts. Near live parts, use a non-conductive ladder, like fiberglass."
+        }
+      },
+      {
+        "id": "k9",
+        "type": "mcq",
+        "prompt": "Where on a step ladder can you stand?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Below the top step and the top cap",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "On the top cap if someone holds it"
+          },
+          {
+            "id": "c",
+            "text": "On the spreader bar"
+          },
+          {
+            "id": "d",
+            "text": "On the top step, as long as the reach is a short one"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. Don't stand on the top cap or top step.",
+          "incorrect": "The top cap, top step and spreader aren't for standing. Stay below them."
+        }
+      },
+      {
+        "id": "k10",
+        "type": "mcq",
+        "prompt": "Your mezzanine has a gate at the ladder opening, and it's propped open. What do you do?",
+        "points": 1,
+        "options": [
+          {
+            "id": "a",
+            "text": "Close it and report the prop",
+            "isCorrect": true
+          },
+          {
+            "id": "b",
+            "text": "Leave it; it's easier for others"
+          },
+          {
+            "id": "c",
+            "text": "Remove the gate"
+          },
+          {
+            "id": "d",
+            "text": "Put a sign on it"
+          }
+        ],
+        "answerKey": [],
+        "feedback": {
+          "correct": "Right. The gate guards the opening. Close it and tell your supervisor why it was propped.",
+          "incorrect": "A propped gate is an open edge. Close it and report it so it stays closed."
+        },
+        "critical": true
       }
-    ]
+    ],
+    "drawCount": 8
   },
   "modules": [
     {
@@ -836,8 +994,12 @@
           "type": "slides",
           "title": "The chain that wasn't hooked: slips and trips",
           "deck": "a",
-          "minutes": 5,
-          "tags": ["GI.WWS.1", "GI.WWS.4", "29 CFR 1910.22"],
+          "minutes": 4,
+          "tags": [
+            "GI.WWS.1",
+            "GI.WWS.4",
+            "29 CFR 1910.22"
+          ],
           "xp": 20
         },
         {
@@ -845,15 +1007,22 @@
           "title": "Aisle hazard hunt",
           "game": "hunt",
           "minutes": 4,
-          "tags": ["GI.WWS.1"],
+          "tags": [
+            "GI.WWS.1"
+          ],
           "xp": 25
         },
         {
           "type": "slides",
           "title": "Edges, holes, docks and ladders",
           "deck": "b",
-          "minutes": 10,
-          "tags": ["GI.WWS.2", "GI.WWS.3", "29 CFR 1910.28", "29 CFR 1910.23"],
+          "minutes": 5,
+          "tags": [
+            "GI.WWS.2",
+            "GI.WWS.3",
+            "29 CFR 1910.28",
+            "29 CFR 1910.23"
+          ],
           "xp": 20
         },
         {
@@ -861,15 +1030,20 @@
           "title": "Use it or tag it",
           "game": "ladder",
           "minutes": 4,
-          "tags": ["GI.WWS.3"],
+          "tags": [
+            "GI.WWS.3"
+          ],
           "xp": 25
         },
         {
           "type": "slides",
           "title": "Climb right, keep it clean",
           "deck": "c",
-          "minutes": 5,
-          "tags": ["GI.WWS.3", "GI.WWS.4"],
+          "minutes": 3,
+          "tags": [
+            "GI.WWS.3",
+            "GI.WWS.4"
+          ],
           "xp": 20
         },
         {
@@ -877,17 +1051,41 @@
           "title": "Two calls on the floor",
           "game": "apply",
           "minutes": 4,
-          "tags": ["GI.WWS.2", "GI.WWS.3"],
+          "tags": [
+            "GI.WWS.2",
+            "GI.WWS.3"
+          ],
           "xp": 25
         },
         {
           "type": "quiz",
           "title": "Lesson 2: Walking-Working Surfaces check",
-          "minutes": 4,
-          "tags": ["GI.WWS"],
+          "minutes": 5,
+          "tags": [
+            "GI.WWS"
+          ],
           "xp": 50
         }
       ]
     }
-  ]
+  ],
+  "objectives": [
+    {
+      "tag": "GI.WWS.1",
+      "text": "Spot slip and trip hazards on a walking surface (spills, cords, hoses, debris) and fix, block off or report each one."
+    },
+    {
+      "tag": "GI.WWS.2",
+      "text": "Identify an open side, edge, hole or dock edge 4 feet or more above a lower level and name the protection it needs before work starts."
+    },
+    {
+      "tag": "GI.WWS.3",
+      "text": "Inspect a portable ladder before use, set it up (4 to 1, 3 feet above the landing) and climb it with three points of contact; take a damaged ladder out of service."
+    },
+    {
+      "tag": "GI.WWS.4",
+      "text": "Leave a work area with clear, marked aisles and cords and scrap put away."
+    }
+  ],
+  "validForMonths": 12
 }

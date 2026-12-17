@@ -30,6 +30,8 @@ LIBRARY = Path(django_settings.BASE_DIR) / "data" / "library"
 COURSE = LIBRARY / "courses" / "forge-manufacturing"
 DATA = LIBRARY / "general-industry" / "loto"
 TITLE = "Forge Manufacturing · Lesson 7: Lockout/Tagout (prototype)"
+# Any stored picture's ref, for checking questions whose picture the seeder would swap in.
+STAND_IN = "asset:11111111-1111-1111-1111-111111111111"
 
 
 @pytest.fixture
@@ -80,9 +82,13 @@ def lessons(tenant) -> list[Lesson]:
 def test_the_data_is_valid(course_data):
     for spec in course_data["games"].values():
         assert card_game_errors(spec["config"]) == []
-    parse_questions(course_data["quiz"]["questions"])
+    # Picture questions name a course picture (`picture:<name>`); the seeder swaps in the
+    # stored asset ref, so check them the way the server will see them.
+    refs = {name: STAND_IN for name in course_data["pictures"]}
+    parse_questions(quiz_pictures(course_data["quiz"]["questions"], refs))
     bank = json.loads((DATA / "exam-bank.json").read_text(encoding="utf-8"))
-    parse_questions([{k: v for k, v in q.items() if k != "objective"} for q in bank["items"]])
+    items = [{k: v for k, v in q.items() if k != "objective"} for q in bank["items"]]
+    parse_questions(quiz_pictures(items, refs))
     assert {q["objective"] for q in bank["items"]} == {f"GI.LOTO.{n}" for n in (1, 2, 3, 4)}
 
 
@@ -271,25 +277,31 @@ EXAM = COURSE / MANIFEST["finalExam"]
 def test_the_final_exam_follows_the_blueprint():
     data = json.loads((EXAM / "course.json").read_text(encoding="utf-8"))
     questions = data["quiz"]["questions"]
-    parse_questions(questions)
-    assert data["quiz"]["passThreshold"] == 80
-    assert len(questions) == 50 == len({q["id"] for q in questions})
+    parse_questions(quiz_pictures(questions, {name: STAND_IN for name in data["pictures"]}))
+    assert data["quiz"]["passThreshold"] == 80 and data["quiz"]["drawCount"] == 25
+    assert len(questions) == 70 == len({q["id"] for q in questions})
     banks = {
         q["id"]: (folder.name, q["objective"])
         for folder in LESSON_DIRS
         for q in json.loads((folder / "exam-bank.json").read_text(encoding="utf-8"))["items"]
     }
-    # Every exam question comes from a lesson bank, with the objective recorded beside it.
+    # Every exam question comes from a lesson bank and keeps its objective, which the
+    # draw uses to spread each try across objectives.
     assert [banks[q["id"]][1] for q in questions] == data["objectives"]
+    assert [q["objective"] for q in questions] == data["objectives"]
     per_lesson = {}
     for q in questions:
         per_lesson[banks[q["id"]][0]] = per_lesson.get(banks[q["id"]][0], 0) + 1
-    mandatory = [f.name for f in LESSON_DIRS[:6]]
-    assert sum(per_lesson[name] for name in mandatory) == 30
-    assert len(per_lesson) == 14 and min(per_lesson.values()) >= 2
+    assert len(per_lesson) == 14 and set(per_lesson.values()) == {5}
+    # At most one always-asked life-safety question per lesson, so the draw stays a draw.
+    critical = [banks[q["id"]][0] for q in questions if q.get("critical")]
+    assert len(critical) == len(set(critical)) <= data["quiz"]["drawCount"] // 2
+    # Every picture points at a file that exists in a lesson's media folder.
+    for spec in data["pictures"].values():
+        assert (EXAM / "media" / spec["file"]).resolve().is_file()
     # The right answers are spread over a to d.
     rights = [next(o["id"] for o in q["options"] if o.get("isCorrect")) for q in questions]
-    assert max(rights.count(letter) for letter in "abcd") <= 13
+    assert max(rights.count(letter) for letter in "abcd") <= 18
 
 
 def test_the_final_exam_is_current():
@@ -328,8 +340,16 @@ def test_all_loads_every_lesson_and_the_final_exam(lakewood, tmp_path, settings)
     exam = Lesson.objects.get(
         tenant=lakewood, module__course__title="Forge Manufacturing · Final Exam"
     )
-    assert exam.content_type == "quiz" and len(exam.quiz.questions) == 50
-    assert exam.quiz.pass_threshold == 80
+    # A bank of 70 (5 per lesson), 25 asked per try, one life-safety item per lesson
+    # (12 lessons have them) always asked.
+    assert exam.content_type == "quiz" and len(exam.quiz.questions) == 70
+    assert exam.quiz.pass_threshold == 80 and exam.quiz.draw_count == 25
+    assert sum(1 for q in exam.quiz.questions if q.get("critical")) == 12
+    # The final's bank pictures come from the lessons' own media folders.
+    assert sum(1 for q in exam.quiz.questions if q.get("image")) > 30
+    assert all(
+        str(q["image"]["src"]).startswith("asset:") for q in exam.quiz.questions if q.get("image")
+    )
 
 
 @pytest.mark.parametrize("folder", LESSON_DIRS, ids=lambda p: p.name)

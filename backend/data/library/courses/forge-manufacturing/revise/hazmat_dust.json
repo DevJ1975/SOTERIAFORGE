@@ -1,0 +1,575 @@
+{
+  "objectives": [
+    {
+      "tag": "GI.HAZMAT.1",
+      "text": "Explain the dust explosion pentagon and secondary explosions, and clean combustible dust with an approved vacuum, never compressed air."
+    },
+    {
+      "tag": "GI.HAZMAT.2",
+      "text": "Store and dispense flammable liquids safely: closed safety cans and cabinets, ignition controlled, bonded and grounded when pouring."
+    },
+    {
+      "tag": "GI.HAZMAT.3",
+      "text": "Decide whether a spill is small and known enough to clean up using the SDS, or big, unknown or fuming enough to leave, warn others and call it in."
+    }
+  ],
+  "goals": [
+    "Know how dust explodes and clean it the safe way.",
+    "Store, pour and handle flammable liquids so they can't light.",
+    "Clean up a small, known spill, and walk away from a big one."
+  ],
+  "goalsSay": "By the end of this lesson you'll know how dust can explode, and how to clean it up the safe way. You'll store, pour and handle flammable liquids so they can't light. And you'll know when a spill is yours to clean up, and when to walk away and call it in.",
+  "notes": {
+    "a2": "Draw the pentagon on a board. Ask which side this site controls best.",
+    "a3": "Ask which dusts this site makes. Wood, plastic, metal, food?",
+    "a4": "Transition to the scan. Untimed; retries allowed.",
+    "b1": "Show the approved vacuum used here and where it's kept.",
+    "b2": "Who issues hot work permits here?",
+    "b3": "Vapors travel along the floor to drains and pilot lights.",
+    "b4": "Point out the nearest flammable cabinet and how full it is.",
+    "b5": "Demonstrate bonding and grounding clamps on a real drum if possible.",
+    "b6": "Open the SDS for a product used here and find sections 6 and 8.",
+    "c1": "Say clearly what this site allows workers to clean up, and who handles the rest.",
+    "c2": "Walk to the nearest spill kit.",
+    "c3": "Only trained responders handle big or unknown releases. Name who that is here.",
+    "c4": "Close the story: what would have stopped the second blast?"
+  },
+  "critical": [
+    "k2",
+    "k5",
+    "hazmat-11",
+    "hazmat-04"
+  ],
+  "fix": {
+    "k2": {
+      "options": {
+        "a": "Blow it off with compressed air so it clears fast"
+      }
+    },
+    "k4": {
+      "options": {
+        "b": "Bond and ground both",
+        "c": "Open all the windows and doors in the area to air it out"
+      }
+    },
+    "k5": {
+      "options": {
+        "b": "Warn others, get out, call it in",
+        "d": "Wait to see if it stops on its own before doing anything"
+      }
+    },
+    "hazmat-01": {
+      "incorrect": "Water, wind, light and noise aren't on it. The pentagon adds dispersion (a dust cloud) and confinement."
+    },
+    "hazmat-02": {
+      "options": {
+        "b": "Settled dust shaken into the air",
+        "d": "Too much cleaning, which stirs up the dust in the building"
+      },
+      "incorrect": "The second blast comes from settled dust on beams and ledges that the first blast shakes into a cloud."
+    },
+    "hazmat-03": {
+      "options": {
+        "c": "Wood, sugar, plastic and aluminum",
+        "a": "Only gunpowder and other dusts made to be explosive"
+      },
+      "incorrect": "It's not only gunpowder or coal. Many everyday dusts, like wood, sugar, plastic and metal, can explode."
+    },
+    "hazmat-04": {
+      "options": {
+        "a": "Blow it off with compressed air so it's gone quickly"
+      },
+      "incorrect": "Blowing or shaking dust makes the cloud that explodes. Use an approved vacuum."
+    },
+    "hazmat-05": {
+      "incorrect": "It's the vapor that burns, not the liquid itself, and vapor can travel to a spark."
+    },
+    "hazmat-06": {
+      "incorrect": "A cabinet holds no more than 60 gallons of the most flammable liquids. [1910.106(d)(3)]"
+    },
+    "hazmat-07": {
+      "options": {
+        "c": "To stop a static spark",
+        "b": "To pour faster without the liquid glugging out of the drum"
+      },
+      "incorrect": "It isn't about speed or temperature. Bonding and grounding stop a static spark. [1910.106(e)(6)(ii)]"
+    },
+    "hazmat-08": {
+      "options": {
+        "d": "A closed safety can"
+      },
+      "incorrect": "Open buckets and food containers let vapor out and invite mistakes. Use an approved, closed safety can."
+    },
+    "hazmat-09": {
+      "incorrect": "Spill cleanup is section 6. Section 2 is hazards; section 8 is protection."
+    },
+    "hazmat-10": {
+      "options": {
+        "b": "Use SDS protection, contain, absorb, dispose",
+        "d": "Cover it with cardboard and tell the next shift about it"
+      },
+      "incorrect": "Drains, cardboard and walking away spread the problem. Use the SDS protection, contain, absorb and dispose."
+    },
+    "hazmat-11": {
+      "prompt": "A drum of unknown liquid is fuming at the dock. Two coworkers are heading toward it with absorbent pads. What do you do?",
+      "options": {
+        "a": "Help them so it's cleaned up faster",
+        "b": "Find the label and sniff the drum to see what it is",
+        "c": "Stop them, get everyone back and call it in",
+        "d": "Let them go; they know the spill kit"
+      },
+      "incorrect": "Pads and a quick look put them in the vapor. Unknown and fuming is for trained responders: stop them, get everyone back and call it in. [1910.120(q)]"
+    },
+    "hazmat-12": {
+      "options": {
+        "d": "Get it restocked",
+        "c": "Throw the whole kit away and wait for purchasing to send another"
+      },
+      "incorrect": "A used kit needs refilling so it's ready next time."
+    }
+  },
+  "addQuiz": [
+    {
+      "id": "k6",
+      "type": "mcq",
+      "prompt": "A finger drew a line through this dust. What does it tell you?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "The box is dirty but safe"
+        },
+        {
+          "id": "b",
+          "text": "The dust is thick enough to clean up now",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Nothing, dust on boxes is normal"
+        },
+        {
+          "id": "d",
+          "text": "It's time to blow it off with an air gun"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. A layer you can draw a line in is enough to fuel a flash fire or explosion. Clean it with an approved vacuum.",
+        "incorrect": "Settled dust like this can fuel an explosion. Vacuum it; never blow it."
+      },
+      "image": {
+        "src": "picture:dust_layer",
+        "alt": "A gloved finger drawing a line through a thick layer of fine dust on an electrical box."
+      },
+      "critical": true
+    },
+    {
+      "id": "k7",
+      "type": "mcq",
+      "prompt": "What is this worker doing right?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Wearing gloves"
+        },
+        {
+          "id": "b",
+          "text": "Using the vacuum on a spill"
+        },
+        {
+          "id": "c",
+          "text": "Vacuuming dust without making a cloud",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Cleaning only the floor and leaving the machine for later"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Vacuuming removes dust without throwing it into the air.",
+        "incorrect": "The right move is vacuuming without raising a cloud."
+      },
+      "image": {
+        "src": "picture:vacuum",
+        "alt": "A worker cleaning dust off a machine with an industrial vacuum, no cloud in the air."
+      }
+    },
+    {
+      "id": "k8",
+      "type": "mcq",
+      "prompt": "What are the two wires clamped on here for?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Locking out the drum so no one moves it while you pour"
+        },
+        {
+          "id": "b",
+          "text": "Measuring the liquid"
+        },
+        {
+          "id": "c",
+          "text": "Holding the drum up"
+        },
+        {
+          "id": "d",
+          "text": "Bonding and grounding against static sparks",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Bonding and grounding stop a static spark while you pour.",
+        "incorrect": "Those clamps bond and ground the containers so static can't spark."
+      },
+      "image": {
+        "src": "picture:bonding",
+        "alt": "A worker dispensing from a drum into a safety can with bonding and grounding wires clamped on."
+      }
+    },
+    {
+      "id": "k9",
+      "type": "mcq",
+      "prompt": "What should happen in this picture?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Everyone gets out and trained responders handle it",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Grab pads and start cleaning"
+        },
+        {
+          "id": "c",
+          "text": "Hose it to a drain"
+        },
+        {
+          "id": "d",
+          "text": "Wait a few minutes to see if the leak stops by itself"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Big and spreading means leave, warn others and call it in.",
+        "incorrect": "Big leaks are for trained responders. Leave, warn and call."
+      },
+      "image": {
+        "src": "picture:big_spill",
+        "alt": "A large leak from a damaged tote, with a worker waving others toward the exit while on a radio."
+      },
+      "critical": true
+    },
+    {
+      "id": "k10",
+      "type": "mcq",
+      "prompt": "Why are flammable vapors dangerous near floor drains?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Most sink and travel along the floor to a spark",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "They rise and leave"
+        },
+        {
+          "id": "c",
+          "text": "They're harmless once spilled"
+        },
+        {
+          "id": "d",
+          "text": "They only burn when they're inside a closed can"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Most vapors are heavier than air and creep to ignition sources.",
+        "incorrect": "Most flammable vapors sink and travel along the floor to a spark."
+      }
+    }
+  ],
+  "addBank": [
+    {
+      "id": "hazmat-13",
+      "objective": "GI.HAZMAT.1",
+      "type": "mcq",
+      "prompt": "What is the panel on this dust collector for?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Cleaning the filter"
+        },
+        {
+          "id": "b",
+          "text": "Letting in fresh air"
+        },
+        {
+          "id": "c",
+          "text": "Venting an explosion safely",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Showing how full the collector is at a glance"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. An explosion vent sends the blast out to a safe place.",
+        "incorrect": "That panel is an explosion vent. Keep it clear and report damage."
+      },
+      "image": {
+        "src": "picture:collector",
+        "alt": "A large dust collector outside a plant with ductwork and an explosion vent panel."
+      }
+    },
+    {
+      "id": "hazmat-14",
+      "objective": "GI.HAZMAT.2",
+      "type": "mcq",
+      "prompt": "Which is true for this cabinet?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Stack boxes of rags and paper on top of it to save space"
+        },
+        {
+          "id": "b",
+          "text": "Store anything here"
+        },
+        {
+          "id": "c",
+          "text": "Keep doors open to vent"
+        },
+        {
+          "id": "d",
+          "text": "Doors closed, flammables only, within its limit",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Doors closed, only flammables, and within the 60-gallon limit. [1910.106(d)(3)]",
+        "incorrect": "Cabinets keep doors closed, hold only flammables and stay within their limit. [1910.106(d)(3)]"
+      },
+      "image": {
+        "src": "picture:flam_cabinet",
+        "alt": "A yellow flammable storage cabinet with labeled cans on its shelves."
+      }
+    },
+    {
+      "id": "hazmat-15",
+      "objective": "GI.HAZMAT.2",
+      "type": "mcq",
+      "prompt": "Why is this the right container for a small amount of gasoline?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "It's an approved safety can that closes itself",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "It's red"
+        },
+        {
+          "id": "c",
+          "text": "It's metal"
+        },
+        {
+          "id": "d",
+          "text": "It has a long spout, so you can pour from farther away"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Approved safety cans close themselves and limit vapor.",
+        "incorrect": "It's right because it's an approved, self-closing safety can."
+      },
+      "image": {
+        "src": "picture:safety_can",
+        "alt": "A red metal safety can with a flexible spout on a bench."
+      }
+    },
+    {
+      "id": "hazmat-16",
+      "objective": "GI.HAZMAT.3",
+      "type": "mcq",
+      "prompt": "What is this worker checking before cleaning up the spill?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "The time"
+        },
+        {
+          "id": "b",
+          "text": "The SDS",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "The weather"
+        },
+        {
+          "id": "d",
+          "text": "A parts list"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Check the SDS: section 6 for cleanup, section 8 for protection.",
+        "incorrect": "Start with the SDS: section 6 for cleanup and section 8 for protection."
+      },
+      "image": {
+        "src": "picture:sds_spill",
+        "alt": "A worker reading the safety data sheet binder beside a small spill on the floor."
+      }
+    },
+    {
+      "id": "hazmat-17",
+      "objective": "GI.HAZMAT.3",
+      "type": "mcq",
+      "prompt": "What is the first thing the worker does here with the sock?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Hide the spill"
+        },
+        {
+          "id": "b",
+          "text": "Mop it into a drain"
+        },
+        {
+          "id": "c",
+          "text": "Contain the spill so it can't spread",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Soak up the center first and leave the edges for later"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Contain first, then absorb.",
+        "incorrect": "Contain first so it can't spread, then absorb."
+      },
+      "image": {
+        "src": "picture:small_spill",
+        "alt": "A worker in gloves and goggles surrounding a small oil spill with an absorbent sock and pads."
+      }
+    },
+    {
+      "id": "hazmat-18",
+      "objective": "GI.HAZMAT.3",
+      "type": "mcq",
+      "prompt": "What's in a spill kit like this one?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Tools and parts to fix whatever is leaking"
+        },
+        {
+          "id": "b",
+          "text": "Only paper towels"
+        },
+        {
+          "id": "c",
+          "text": "A fire extinguisher"
+        },
+        {
+          "id": "d",
+          "text": "Pads, socks, gloves, goggles and bags",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Absorbents, protection and bags.",
+        "incorrect": "A spill kit has absorbents, gloves, goggles and bags for disposal."
+      },
+      "image": {
+        "src": "picture:spill_kit",
+        "alt": "An open spill kit drum with pads, socks, gloves, goggles and bags."
+      }
+    },
+    {
+      "id": "hazmat-19",
+      "objective": "GI.HAZMAT.2",
+      "type": "mcq",
+      "prompt": "Which is a source of ignition to keep away from flammable vapors?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A grinder throwing sparks",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "A closed safety can"
+        },
+        {
+          "id": "c",
+          "text": "A grounded drum"
+        },
+        {
+          "id": "d",
+          "text": "An approved vacuum"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Sparks, flames and hot surfaces ignite vapors.",
+        "incorrect": "Closed cans, grounding and approved vacuums are controls. A sparking grinder is an ignition source."
+      }
+    },
+    {
+      "id": "hazmat-20",
+      "objective": "GI.HAZMAT.1",
+      "type": "mcq",
+      "prompt": "Which statement about a small amount of combustible dust is true?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A thin layer over a large area can still fuel an explosion",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Only thick piles matter"
+        },
+        {
+          "id": "c",
+          "text": "Dust can't burn"
+        },
+        {
+          "id": "d",
+          "text": "Only thick piles and outdoor dust are a real problem"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. A thin layer spread over a big area is enough.",
+        "incorrect": "Thin isn't safe. A thin layer over a large area can still fuel an explosion."
+      }
+    }
+  ]
+}

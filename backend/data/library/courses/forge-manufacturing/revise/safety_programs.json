@@ -1,0 +1,618 @@
+{
+  "objectives": [
+    {
+      "tag": "GI.PROG.1",
+      "text": "Describe the core parts of a safety program (leadership, worker participation, find and fix hazards, training, checking) and your part in it."
+    },
+    {
+      "tag": "GI.PROG.2",
+      "text": "Report near misses, hazards and injuries right away through the plant's system, knowing reporting is protected from retaliation."
+    },
+    {
+      "tag": "GI.PROG.3",
+      "text": "Use stop-work authority on an unsafe job and help find the system cause with the 5 whys so the fix lasts."
+    }
+  ],
+  "goals": [
+    "Know your part in the plant's safety program.",
+    "Report near misses and hazards right away.",
+    "Stop an unsafe job and help fix the real cause."
+  ],
+  "goalsSay": "Here's what you'll be able to do after this lesson. Know your part in the plant's safety program. Report near misses and hazards right away, without worrying about getting in trouble. And stop an unsafe job, then help find the real cause so it gets fixed for good.",
+  "notes": {
+    "a2": "Ask: what does this site's safety program look like day to day? Who is on the safety committee?",
+    "a3": "Ask for a near miss learners have seen this month. No names needed.",
+    "a4": "Transition to the floor scan game. Untimed; retries allowed.",
+    "b1": "Name the leaders who walk the floor here and how to reach the safety committee.",
+    "b2": "Walk learners through how inspections are scheduled at this site.",
+    "b3": "Show the actual reporting method on a phone or the board. Fill in the site's report method in the site profile.",
+    "b4": "Be plain: you cannot be punished for reporting an injury or a concern. If someone tells learners otherwise, they should go to HR or OSHA.",
+    "b5": "Read the site's stop-work policy aloud if it has one. Practice the words: 'Stop. Let's check this before we go on.'",
+    "b6": "Run a 5 whys on a real near miss from the site, out loud, with the group.",
+    "c1": "Use the hierarchy of controls on the near miss you just walked through.",
+    "c2": "If supervisors are in the room, have one run a 2-minute huddle as a demo.",
+    "c3": "Ask what changed after the last incident here, and whether anyone checked the fix worked.",
+    "c4": "Close the story: what would have stopped the box from falling, and who should hear about it?"
+  },
+  "fix": {
+    "k1": {
+      "options": {
+        "a": "An injury that only needed first aid on site",
+        "c": "A shift that was missed because someone called in sick"
+      }
+    },
+    "k2": {
+      "options": {
+        "a": "Only if a manager saw it happen",
+        "c": "At the end of the month, in a batch",
+        "d": "Never, since no one got hurt"
+      }
+    },
+    "k3": {
+      "options": {
+        "c": "Only for small injuries",
+        "d": "Only for temp workers placed by an agency"
+      }
+    },
+    "k4": {
+      "options": {
+        "a": "Ignore it, since it's his job",
+        "c": "Help him finish faster so the machine is down less",
+        "d": "Take a photo and leave"
+      }
+    },
+    "k5": {
+      "options": {
+        "a": "Finding the one person to blame for it",
+        "c": "Filling out payroll",
+        "d": "Choosing which gloves to buy"
+      }
+    },
+    "prog-01": {
+      "incorrect": "A thicker binder, fewer inspections or secret reports don't make anyone safer. Worker participation is a core piece of a safety program."
+    },
+    "prog-02": {
+      "options": {
+        "a": "Leaders stay in the office",
+        "c": "Leaders read the injury reports once a year at budget time",
+        "d": "Leaders punish people who report"
+      },
+      "incorrect": "Leading from the office or punishing reports isn't leadership. Leaders walk the floor, listen and fund fixes."
+    },
+    "prog-03": {
+      "options": {
+        "a": "A big sign that says be careful",
+        "b": "Telling people to watch out",
+        "d": "Gloves for everyone"
+      },
+      "incorrect": "Signs, reminders and gloves rely on people. Removing the hazard is the strongest fix."
+    },
+    "prog-04": {
+      "options": {
+        "a": "Only full-time staff on the payroll",
+        "c": "Only supervisors and leads"
+      },
+      "incorrect": "Contractors and temps face the same hazards. Include everyone."
+    },
+    "prog-05": {
+      "options": {
+        "b": "An injury that had to be recorded",
+        "c": "A delivery that arrived late",
+        "d": "A training class you missed because the line was down"
+      },
+      "incorrect": "A near miss is an event that could have hurt someone but didn't."
+    },
+    "prog-06": {
+      "options": {
+        "a": "Nothing, you're fine",
+        "c": "Tell someone next week at the meeting",
+        "d": "Walk around it carefully"
+      },
+      "incorrect": "The next person may not catch themselves. Mark it off if you can and report it right away."
+    },
+    "prog-07": {
+      "options": {
+        "a": "Yes, if it slows the line",
+        "b": "Only if it's minor",
+        "d": "Only on night shift"
+      },
+      "incorrect": "No. Employers may not retaliate for reporting a work injury. [1904.35(b)(1)(iv); OSH Act 11(c)]"
+    },
+    "prog-08": {
+      "options": {
+        "a": "Don't report it, just fix it yourself",
+        "b": "A sticky note on your own locker",
+        "c": "A post on social media"
+      },
+      "incorrect": "A note on your locker or a post online doesn't reach anyone who can fix it. Use the plant system, your supervisor or the Forge app."
+    },
+    "prog-09": {
+      "options": {
+        "a": "Stopping a job you believe is unsafe",
+        "b": "Permission to leave early when you're tired",
+        "c": "A union rule that only covers union members",
+        "d": "A power that only supervisors have"
+      },
+      "incorrect": "It's the authority to stop a job you believe is unsafe, without blame. Know your plant's policy."
+    },
+    "prog-10": {
+      "options": {
+        "a": "Walk away and let them sort it out",
+        "b": "Tell those involved and your supervisor, fix it, restart",
+        "c": "Restart right away once they say it's fine",
+        "d": "Write it on a whiteboard and leave"
+      },
+      "incorrect": "Stop, tell, fix, then restart. Walking away or restarting before the fix leaves the hazard in place."
+    },
+    "prog-11": {
+      "options": {
+        "a": "Find out who is to blame",
+        "b": "Make the report long enough to look complete",
+        "c": "Find the system cause and fix it",
+        "d": "Delay the investigation until everyone has calmed down"
+      },
+      "incorrect": "The 5 whys isn't about blame or paperwork. Keep asking why until you reach something the system can fix."
+    },
+    "prog-12": {
+      "options": {
+        "a": "No more questions needed, it's solved",
+        "b": "What's the driver's name?",
+        "c": "Why are the boxes brown?"
+      },
+      "incorrect": "The driver's name doesn't fix anything. Ask why the driver was rushing to find the condition behind it."
+    }
+  },
+  "addQuiz": [
+    {
+      "id": "k6",
+      "type": "mcq",
+      "prompt": "What is this team doing?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Choosing who to write up"
+        },
+        {
+          "id": "b",
+          "text": "Asking why until they find the system cause",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Planning the holiday party and who brings what"
+        },
+        {
+          "id": "d",
+          "text": "Making the production schedule"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. That's the 5 whys at work.",
+        "incorrect": "They're mapping the cause of an incident with the 5 whys, looking for a system fix, not someone to blame."
+      },
+      "image": {
+        "src": "picture:five_whys",
+        "alt": "A team at a whiteboard on the plant floor mapping the cause of an incident."
+      }
+    },
+    {
+      "id": "k7",
+      "type": "mcq",
+      "prompt": "What is this worker doing?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Calling the crew over for an early break"
+        },
+        {
+          "id": "b",
+          "text": "Waving hello across the line"
+        },
+        {
+          "id": "c",
+          "text": "Stopping a coworker before an unsafe job",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Pointing out a parking spot"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. That's stop-work authority.",
+        "incorrect": "The raised hand is stopping a coworker before he starts a job on a machine. That's stop-work authority."
+      },
+      "image": {
+        "src": "picture:stop_work",
+        "alt": "A worker holding up a hand to stop a coworker before he starts a job on a machine."
+      },
+      "critical": true
+    },
+    {
+      "id": "k8",
+      "type": "mcq",
+      "prompt": "Which fix is strongest for a conveyor that keeps catching sleeves?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Telling the crew at the huddle"
+        },
+        {
+          "id": "b",
+          "text": "A sign that says keep clear"
+        },
+        {
+          "id": "c",
+          "text": "Tight sleeves only"
+        },
+        {
+          "id": "d",
+          "text": "A new guard bolted on",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. An engineered guard beats signs and reminders.",
+        "incorrect": "Signs, rules and reminders rely on people. A guard changes the machine."
+      },
+      "image": {
+        "src": "picture:fix",
+        "alt": "A maintenance technician bolting a new yellow guard onto a conveyor."
+      }
+    },
+    {
+      "id": "k9",
+      "type": "mcq",
+      "prompt": "You almost tripped on a hose across the aisle. Nobody saw. What now?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Move it if you safely can and report it",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Step over it from now on"
+        },
+        {
+          "id": "c",
+          "text": "Wait to see if it happens again"
+        },
+        {
+          "id": "d",
+          "text": "Mention it at the end of the week when things slow down"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Protect the next person, then report it.",
+        "incorrect": "The next person may not catch themselves. Clear it if you safely can and report it now."
+      },
+      "critical": true
+    },
+    {
+      "id": "k10",
+      "type": "mcq",
+      "prompt": "Who should be in the pre-shift safety huddle?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Everyone on the shift, temps and contractors too",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Only the full-time crew"
+        },
+        {
+          "id": "c",
+          "text": "Only the supervisor and the leads"
+        },
+        {
+          "id": "d",
+          "text": "Only people who had an incident or a near miss this week"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Everyone who works the shift.",
+        "incorrect": "Temps and contractors face the same hazards. Everyone on the shift is in the huddle."
+      },
+      "image": {
+        "src": "picture:huddle",
+        "alt": "A supervisor leading a pre-shift safety huddle with a circle of workers."
+      }
+    }
+  ],
+  "addBank": [
+    {
+      "id": "prog-13",
+      "objective": "GI.PROG.1",
+      "type": "mcq",
+      "prompt": "What is this leader doing right?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Checking the time clock"
+        },
+        {
+          "id": "b",
+          "text": "Listening to an operator on the floor",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Reading email"
+        },
+        {
+          "id": "d",
+          "text": "Counting pallets on the floor for the monthly inventory"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Leaders who walk the floor and listen.",
+        "incorrect": "Visible leadership: the manager is out on the floor listening to the operator."
+      },
+      "image": {
+        "src": "picture:leadership",
+        "alt": "A plant manager in a white hard hat listening to a machine operator on the floor."
+      }
+    },
+    {
+      "id": "prog-14",
+      "objective": "GI.PROG.1",
+      "type": "mcq",
+      "prompt": "What is this group?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "A sales meeting"
+        },
+        {
+          "id": "b",
+          "text": "A hiring panel"
+        },
+        {
+          "id": "c",
+          "text": "A safety committee of workers and supervisors",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "A lunch break crew waiting for the food truck to arrive"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Workers and supervisors working on safety together.",
+        "incorrect": "It's a safety committee: workers and supervisors talking through safety together."
+      },
+      "image": {
+        "src": "picture:committee",
+        "alt": "A safety committee of workers and supervisors talking around a table."
+      }
+    },
+    {
+      "id": "prog-15",
+      "objective": "GI.PROG.1",
+      "type": "mcq",
+      "prompt": "What is this worker doing?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Timing how fast the operator works for a speed contest"
+        },
+        {
+          "id": "b",
+          "text": "Fixing a jam with the power on"
+        },
+        {
+          "id": "c",
+          "text": "Painting the machine"
+        },
+        {
+          "id": "d",
+          "text": "Checking a machine guard during an inspection",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Regular inspections find hazards early.",
+        "incorrect": "They're inspecting the machine guard with a checklist."
+      },
+      "image": {
+        "src": "picture:inspect",
+        "alt": "A worker with a clipboard checking a machine guard during an inspection."
+      }
+    },
+    {
+      "id": "prog-16",
+      "objective": "GI.PROG.1",
+      "type": "mcq",
+      "prompt": "When should a worker be trained on a machine's emergency stop?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Before running the machine",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "After the first week"
+        },
+        {
+          "id": "c",
+          "text": "Only if something goes wrong"
+        },
+        {
+          "id": "d",
+          "text": "At the yearly meeting"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Train before the task.",
+        "incorrect": "Training comes before the task, not after something goes wrong."
+      },
+      "image": {
+        "src": "picture:training",
+        "alt": "A trainer showing new workers a machine's emergency stop."
+      }
+    },
+    {
+      "id": "prog-17",
+      "objective": "GI.PROG.2",
+      "type": "mcq",
+      "prompt": "What is this worker doing?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Texting a friend"
+        },
+        {
+          "id": "b",
+          "text": "Reporting a near miss on the phone app",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Checking the weather"
+        },
+        {
+          "id": "d",
+          "text": "Ordering lunch for the whole crew from the break room"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Report it right away, from where you are.",
+        "incorrect": "They're typing a near-miss report in the aisle, right after it happened."
+      },
+      "image": {
+        "src": "picture:report_app",
+        "alt": "A worker typing a near-miss report on a phone app in a warehouse aisle."
+      }
+    },
+    {
+      "id": "prog-18",
+      "objective": "GI.PROG.2",
+      "type": "mcq",
+      "prompt": "Why is the supervisor thanking this worker?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "For skipping a break"
+        },
+        {
+          "id": "b",
+          "text": "For working through lunch"
+        },
+        {
+          "id": "c",
+          "text": "For reporting a hazard",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "For finishing early"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Good plants thank people for reporting.",
+        "incorrect": "Thanking people who report keeps reports coming. Skipping breaks isn't the goal."
+      },
+      "image": {
+        "src": "picture:thanks",
+        "alt": "A supervisor shaking hands with and thanking a young worker on the warehouse floor."
+      }
+    },
+    {
+      "id": "prog-19",
+      "objective": "GI.PROG.2",
+      "type": "mcq",
+      "prompt": "Your crew lead says, 'Don't report that cut, it'll ruin our streak.' What's true?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Small cuts are never reported, only lost-time injuries"
+        },
+        {
+          "id": "b",
+          "text": "You have to follow the lead"
+        },
+        {
+          "id": "c",
+          "text": "Only the lead can report it"
+        },
+        {
+          "id": "d",
+          "text": "You can still report it, and you're protected",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Reporting is your right, and retaliation isn't allowed.",
+        "incorrect": "No streak or bonus can take away your right to report. Retaliation isn't allowed. [1904.35(b)(1)(iv)]"
+      }
+    },
+    {
+      "id": "prog-20",
+      "objective": "GI.PROG.3",
+      "type": "mcq",
+      "prompt": "A guard is missing and the operator is about to start the machine. What's first?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Write it up at the end of the shift so the line keeps running"
+        },
+        {
+          "id": "b",
+          "text": "Finish your own task first"
+        },
+        {
+          "id": "c",
+          "text": "Let the operator decide"
+        },
+        {
+          "id": "d",
+          "text": "Stop the job and tell the supervisor",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Stop it first, then get it fixed before restart.",
+        "incorrect": "A missing guard can take a hand in a second. Stop the job, then tell the supervisor and get it fixed."
+      },
+      "image": {
+        "src": "picture:stop_work",
+        "alt": "A worker holding up a hand to stop a coworker before he starts a job on a machine."
+      },
+      "critical": true
+    }
+  ],
+  "critical": [
+    "k4",
+    "prog-10"
+  ]
+}

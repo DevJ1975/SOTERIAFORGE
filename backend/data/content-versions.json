@@ -14,32 +14,32 @@
       "fingerprint": "be0f3aac6b11b4e0bd023156ecf7f96895cdd327497ac9a8f363034d5c589cb8"
     },
     "backend/data/library/courses/forge-manufacturing": {
-      "version": "0.1.0",
-      "fingerprint": "9340efa8ff3ec4b8c00069de9fa042cfaf64b4935743f731a1e47aaa2e356b4a"
+      "version": "0.2.0",
+      "fingerprint": "20d36e9fbb3e8457decf3a10ba91679fa267a95114aaaa68e1e9f7e27d5e462b"
     },
     "backend/data/library/courses/forge-manufacturing/final_exam": {
-      "version": "0.2.0",
-      "fingerprint": "1b13eaace4c2cef10378bbe3170fbfcad07a847ad49aafc5c522dd14950b7809"
+      "version": "0.3.0",
+      "fingerprint": "70911398f96d1d5130242384f7ffd259d371f2fa218d98134e422acebf2481a2"
     },
     "backend/data/library/general-industry/confined_spaces": {
-      "version": "0.3.1",
-      "fingerprint": "9342ed6082cf342d60ac95b7485341f9cce50d09ceebe223eac1570249c7395d"
+      "version": "0.4.0",
+      "fingerprint": "d94be817d20d252728fcda876fd90a0b75c51a860fe271ecefaf738d1bd89baa"
     },
     "backend/data/library/general-industry/electrical": {
-      "version": "0.4.0",
-      "fingerprint": "4d49b6ee4e8febd0c4226eb54e769202fa42b3dfb757dc7000aff5c1343b4bf9"
+      "version": "0.5.0",
+      "fingerprint": "1bee3d4e5df8e8d72eab136b2554f172d60434884bfa95378192359515647b75"
     },
     "backend/data/library/general-industry/ergonomics": {
-      "version": "0.1.1",
-      "fingerprint": "96cab8f78afd7d57d287dc9173bbddd7c2099df678b8c744f05251fcf920403b"
+      "version": "0.2.0",
+      "fingerprint": "0858e5b852a40ec9933e98aabc101c86f904811d01f0d3e511576da7da302f33"
     },
     "backend/data/library/general-industry/exit_fire": {
-      "version": "0.3.1",
-      "fingerprint": "ba30f4a188f82e5461a8d3f29f05332dba20d56a83ed98a9d4b6c3750d135d51"
+      "version": "0.4.0",
+      "fingerprint": "22ef4e3bffab746f0606db3c95a18a6aad3d657a87d2fb957dd163e641d6a7d3"
     },
     "backend/data/library/general-industry/hazcom": {
-      "version": "0.4.0",
-      "fingerprint": "c5b4d3af7cba99b1b86913c06130781a1a86f5a063005626e816cce76b15b89a"
+      "version": "0.5.0",
+      "fingerprint": "d7412d241d672d60266299359543d03a87dd6bb0bd1a2b71865d00ec322a6210"
     },
     "backend/data/library/general-industry/hazcom_california": {
       "version": "0.1.1",
@@ -50,40 +50,40 @@
       "fingerprint": "c95943905282a57f419123fc38b79a3a52d6aeedb849df566a08acae8db21d6f"
     },
     "backend/data/library/general-industry/hazmat_dust": {
-      "version": "0.3.1",
-      "fingerprint": "95b9c0a30c0a836d807fa0aebd363ae249b24477ccc74cf923c9f528cf1ff18e"
+      "version": "0.4.0",
+      "fingerprint": "3a39fc46c05f4ae762ad756de555298ca805496152610c76ed00a28e1c71033e"
     },
     "backend/data/library/general-industry/loto": {
-      "version": "0.3.0",
-      "fingerprint": "c898f7c75735dea26fa3a7190f2d77457bb3dc83bef930455431c9cabd94b911"
+      "version": "0.4.0",
+      "fingerprint": "738f1518b0a4f29fa68add4fa306ac4e8f310e300ed2c8c854e6f399947da298"
     },
     "backend/data/library/general-industry/machine_guarding": {
-      "version": "0.2.1",
-      "fingerprint": "378cc57c7d8088a1215bfe3d4f615bb1e44766acf7f03fb88f19b6eba4b6d0a3"
+      "version": "0.3.0",
+      "fingerprint": "2219f02c5d5a65cf27dffe53305eb746815a65a62b3df30f1718f6399a55fd5f"
     },
     "backend/data/library/general-industry/materials_handling": {
-      "version": "0.1.1",
-      "fingerprint": "0c5ff0e5aae9cf93b7a40cf1c9efcf4a2e950721e40d5c177f29165a6feef12e"
+      "version": "0.2.0",
+      "fingerprint": "c1c7d667a157d9fbe4c91c85e556db4341b355bfed00cf60339246f01c3e572f"
     },
     "backend/data/library/general-industry/osha": {
-      "version": "0.3.1",
-      "fingerprint": "f7696dcfc05e71189c943590641bd831e32f02509bb486a81b04bc5beee1d5bc"
+      "version": "0.4.0",
+      "fingerprint": "7a9f6826cc719f0e4eacbf5a17ce217c6dc5473ff2fb97f80336c09f183b7664"
     },
     "backend/data/library/general-industry/pit": {
-      "version": "0.2.1",
-      "fingerprint": "b89bc73785dc9c869720e775051e1f625a97546b3ab14f034d049c0b9d576533"
+      "version": "0.3.0",
+      "fingerprint": "97d985029244264789ced4ed97d296133af23d33a6b7e82c4cb0e43eddbb94b4"
     },
     "backend/data/library/general-industry/ppe": {
-      "version": "0.2.1",
-      "fingerprint": "9090ff981d5eb3edef496f1900a2c21ba54ab1c08282600cd8b585756bb3eaad"
+      "version": "0.3.0",
+      "fingerprint": "2b56f098766d896598ee89e409c8fc575ee8fe10f747392ec3715f12f4de3d5c"
     },
     "backend/data/library/general-industry/safety_programs": {
-      "version": "0.3.1",
-      "fingerprint": "588b3bb87178c7c046a22c8db9bfae6078d1a0804530a4c22117cb8b01f38e52"
+      "version": "0.4.0",
+      "fingerprint": "f90fdf07de9524f099122ad5e9166daa4a8f529a533a4d72870b5b5d5e0b34c0"
     },
     "backend/data/library/general-industry/walking_surfaces": {
-      "version": "0.2.1",
-      "fingerprint": "5a80c98d72ccd6a68eef218aa3abc7ed23a3cefe348fafb294d13bccda295a5e"
+      "version": "0.3.0",
+      "fingerprint": "16b4989480402070b1942779b77e5963acdf8e4991e0de232f5a8b03d65a36ed"
     },
     "backend/data/library/hospitality/front_to_back": {
       "version": "0.2.0",

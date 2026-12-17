@@ -1,0 +1,563 @@
+{
+  "objectives": [
+    {
+      "tag": "GI.FIRE.1",
+      "text": "Recognize a compliant exit route and spot violations: blocked, locked, chained, unmarked or unlit exits."
+    },
+    {
+      "tag": "GI.FIRE.2",
+      "text": "Describe your part in the emergency action plan: raise the alarm, take your route, go to the assembly point and check in."
+    },
+    {
+      "tag": "GI.FIRE.3",
+      "text": "Match a fire's class to the right extinguisher, describe PASS, and decide when to get out instead of fighting a fire."
+    },
+    {
+      "tag": "GI.FIRE.4",
+      "text": "Keep fuel and ignition sources apart: flammable storage, oily rags, hot work permits and fire watch."
+    }
+  ],
+  "goals": [
+    "Spot a blocked, locked or unmarked exit.",
+    "Know your part when the alarm sounds: out, counted, safe.",
+    "Pick the right extinguisher, use PASS, and know when to just get out.",
+    "Keep fuel away from sparks and heat."
+  ],
+  "goalsSay": "Here's what you'll be able to do after this lesson. Spot an exit that's blocked, locked or not marked. Know your part when the alarm goes off: get out, get counted, stay safe. Pick the right extinguisher, use PASS, and know when to skip the extinguisher and just get out. And keep fuel away from sparks and heat.",
+  "notes": {
+    "a2": "Walk the nearest exit route with the group if you can.",
+    "a3": "Ask: has anyone seen a locked or blocked exit here? What happened?",
+    "a4": "Transition to the hunt. Untimed; retries allowed.",
+    "b1": "Have a copy of this site's emergency action plan on hand. Point to the evacuation map nearest the classroom.",
+    "b2": "Play or describe this site's alarm sounds. Different signals can mean evacuate or shelter.",
+    "b3": "Name the assembly point and the person who takes the headcount here.",
+    "b4": "Show the extinguishers this site uses and their class labels.",
+    "b5": "Online training doesn't replace hands-on extinguisher practice where employees are expected to use them (1910.157(g)). Schedule the live-fire or simulator session.",
+    "b6": "Stress: evacuation is always an acceptable choice. No one is required to fight a fire unless that's their trained role.",
+    "c1": "Show where monthly inspection tags are. Ask who to tell if a gauge is in the red.",
+    "c2": "Point out the nearest flammable cabinet and oily-waste can.",
+    "c3": "Who issues hot work permits here? Show a blank permit.",
+    "c4": "Close the story: what would have saved time that night?"
+  },
+  "critical": [
+    "k1",
+    "k5",
+    "k8",
+    "fire-01",
+    "fire-09"
+  ],
+  "fix": {
+    "k1": {
+      "options": {
+        "b": "No. It must open from inside with no key.",
+        "d": "Yes, as long as there's another exit somewhere else in the building."
+      }
+    },
+    "k3": {
+      "options": {
+        "b": "Aim at the top of the flames, where the fire is biggest"
+      }
+    },
+    "k5": {
+      "options": {
+        "c": "A fire spreading up a wall as smoke fills the room",
+        "d": "A small fire just after the alarm was raised and your exit is clear"
+      }
+    },
+    "fire-01": {
+      "options": {
+        "a": "With no key, tool or special know-how",
+        "b": "With a key the shift supervisor keeps on their belt"
+      },
+      "incorrect": "A key, badge or shift rule can trap people. Exit doors open from inside with no key, tool or special knowledge. [1910.36(d)(1)]"
+    },
+    "fire-02": {
+      "incorrect": "18 inches is too narrow. Exit routes are at least 28 inches wide at all points. [1910.36(g)(2)]"
+    },
+    "fire-03": {
+      "options": {
+        "c": "A Not an Exit sign",
+        "d": "A fire extinguisher mounted right beside the door"
+      },
+      "incorrect": "A lock or an extinguisher doesn't tell people it's a dead end. Mark it Not an Exit, or with its actual use. [1910.37(b)(5)]"
+    },
+    "fire-04": {
+      "options": {
+        "a": "Always, for every employer no matter how small"
+      },
+      "incorrect": "It's about size: more than 10 employees means a written plan; smaller employers may explain it out loud. [1910.38(b)]"
+    },
+    "fire-05": {
+      "options": {
+        "a": "Accounting for everyone after evacuation",
+        "c": "A list of approved vendors and their emergency phone numbers"
+      },
+      "incorrect": "The plan is about people: reporting, evacuating, shutting down critical operations and accounting for everyone. [1910.38(c)]"
+    },
+    "fire-06": {
+      "options": {
+        "b": "At hire, and when your role or the plan changes",
+        "d": "Only if you ask for it in writing from your manager"
+      },
+      "incorrect": "It's not one-and-done or on request. The plan is reviewed at hire and whenever your duties or the plan change. [1910.38(f)]"
+    },
+    "fire-07": {
+      "incorrect": "Energized electrical equipment is Class C, not A or B. Never use water on it."
+    },
+    "fire-08": {
+      "incorrect": "It's Pull the pin, Aim at the base, Squeeze the handle, Sweep side to side."
+    },
+    "fire-09": {
+      "options": {
+        "a": "When smoke fills the room or it's spreading",
+        "b": "When the fire is in a small trash can and you're trained on extinguishers"
+      },
+      "incorrect": "A small fire with training and a clear exit might be fought. Spreading fire or smoke filling the room means get out."
+    },
+    "fire-10": {
+      "options": {
+        "b": "At hire and at least yearly",
+        "a": "Only once, on your first day, when you're hired"
+      },
+      "incorrect": "Once isn't enough. Training is at hire and at least once a year after. [1910.157(g)(1)-(2)]"
+    },
+    "fire-11": {
+      "options": {
+        "c": "A self-closing metal can, emptied daily",
+        "b": "On the workbench until the end of the shift, then the trash"
+      },
+      "incorrect": "Oily rags can heat up and catch fire on their own. They go in a self-closing metal can, emptied daily."
+    },
+    "fire-12": {
+      "incorrect": "Smoldering fires show up late. The fire watch stays at least 30 minutes after hot work ends. [1910.252(a)(2)(iii)(B)]"
+    }
+  },
+  "addQuiz": [
+    {
+      "id": "k6",
+      "type": "mcq",
+      "prompt": "What's wrong with this exit route, if anything?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "The exit sign should be red"
+        },
+        {
+          "id": "b",
+          "text": "Nothing; this route is clear, lit and marked",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "The door needs a lock for security"
+        },
+        {
+          "id": "d",
+          "text": "The door should open with a badge"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Lit sign, clear path, push bar. That's how an exit should look.",
+        "incorrect": "Nothing's wrong here. Green or red signs are both fine; locks and badges on exits are the problem."
+      },
+      "image": {
+        "src": "picture:exit_sign",
+        "alt": "A lit green exit sign above a steel exit door with a push bar and nothing in front of it."
+      }
+    },
+    {
+      "id": "k7",
+      "type": "mcq",
+      "prompt": "Smoke is banking down from the ceiling as you head out. What do you do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Stop and wait for it to clear"
+        },
+        {
+          "id": "b",
+          "text": "Stand up tall so you can see better"
+        },
+        {
+          "id": "c",
+          "text": "Stay low and keep going to the exit",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Go back to your station for a mask"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Cleaner air is near the floor. Stay low and go.",
+        "incorrect": "Smoke and heat rise. Stay low and keep moving to the exit."
+      },
+      "image": {
+        "src": "picture:get_out",
+        "alt": "Two workers moving low toward a lit exit as smoke banks down from the ceiling."
+      }
+    },
+    {
+      "id": "k8",
+      "type": "mcq",
+      "prompt": "Your area's evacuation route is blocked by a pallet. The alarm sounds. What do you do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Climb over it"
+        },
+        {
+          "id": "b",
+          "text": "Move the pallet first"
+        },
+        {
+          "id": "c",
+          "text": "Wait for someone to clear it"
+        },
+        {
+          "id": "d",
+          "text": "Take your second route out",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. That's why you know a second route. Use it, then report the blocked one.",
+        "incorrect": "Don't stop to move it or climb it. Take your second route, then report the blockage."
+      }
+    },
+    {
+      "id": "k9",
+      "type": "mcq",
+      "prompt": "A coworker is welding near a pile of cardboard. What's missing?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Moving or covering the cardboard, plus a fire watch",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "A second welder to speed things up"
+        },
+        {
+          "id": "c",
+          "text": "A brighter work light"
+        },
+        {
+          "id": "d",
+          "text": "Nothing, as long as the welding is quick and careful"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Move or cover combustibles and post a fire watch. [1910.252(a)]",
+        "incorrect": "Speed and care don't stop sparks. Move or cover the cardboard and post a fire watch. [1910.252(a)]"
+      }
+    },
+    {
+      "id": "k10",
+      "type": "mcq",
+      "prompt": "Which extinguisher is for a fryer fire in the break room?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Class K (wet chemical)",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Water"
+        },
+        {
+          "id": "c",
+          "text": "Class D"
+        },
+        {
+          "id": "d",
+          "text": "Any ABC extinguisher works best"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Cooking oil is Class K.",
+        "incorrect": "Cooking oils and fats are Class K, a wet chemical extinguisher. Water spreads a grease fire."
+      }
+    }
+  ],
+  "addBank": [
+    {
+      "id": "fire-13",
+      "objective": "GI.FIRE.2",
+      "type": "mcq",
+      "prompt": "After an evacuation, what is the supervisor in this picture doing?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Starting a training class"
+        },
+        {
+          "id": "b",
+          "text": "Assigning new jobs"
+        },
+        {
+          "id": "c",
+          "text": "Checking time cards"
+        },
+        {
+          "id": "d",
+          "text": "Taking a headcount",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Everyone checks in so no one is left inside. [1910.38(c)(4)]",
+        "incorrect": "At the assembly point the job is accounting for everyone, so no one is left inside. [1910.38(c)(4)]"
+      },
+      "image": {
+        "src": "picture:assembly",
+        "alt": "A crew gathered at an outdoor assembly point while a supervisor does a headcount."
+      }
+    },
+    {
+      "id": "fire-14",
+      "objective": "GI.FIRE.3",
+      "type": "mcq",
+      "prompt": "Look at these extinguishers. Which one should you never use on an energized electrical fire?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Water",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Carbon dioxide"
+        },
+        {
+          "id": "c",
+          "text": "Dry chemical ABC"
+        },
+        {
+          "id": "d",
+          "text": "Any of them is fine"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Water conducts electricity. Use CO2 or dry chemical on Class C.",
+        "incorrect": "Water conducts electricity and can shock you. Use CO2 or dry chemical on an energized fire."
+      },
+      "image": {
+        "src": "picture:extinguishers",
+        "alt": "Four portable extinguishers in a row: water, dry chemical, carbon dioxide and wet chemical."
+      },
+      "critical": true
+    },
+    {
+      "id": "fire-15",
+      "objective": "GI.FIRE.3",
+      "type": "mcq",
+      "prompt": "Where is the trainee in this picture aiming?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "At the top of the flames"
+        },
+        {
+          "id": "b",
+          "text": "At the base of the fire",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Over the fire"
+        },
+        {
+          "id": "d",
+          "text": "At the wall behind it"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Aim at the base, where the fuel is.",
+        "incorrect": "Aiming at the flames misses the fuel. Aim at the base."
+      },
+      "image": {
+        "src": "picture:pass",
+        "alt": "A trainee aiming an extinguisher at a small fire in a training pan, with an instructor beside them."
+      }
+    },
+    {
+      "id": "fire-16",
+      "objective": "GI.FIRE.4",
+      "type": "mcq",
+      "prompt": "What is the worker in this picture doing right?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Leaving the cabinet open to vent it"
+        },
+        {
+          "id": "b",
+          "text": "Storing paint on top of the cabinet"
+        },
+        {
+          "id": "c",
+          "text": "Dropping an oily rag in a self-closing metal can",
+          "isCorrect": true
+        },
+        {
+          "id": "d",
+          "text": "Cleaning the cabinet with solvent"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Oily rags go in a self-closing metal can.",
+        "incorrect": "The right move here is the rag in the self-closing metal can. Cabinets stay closed, with nothing stored on top."
+      },
+      "image": {
+        "src": "picture:flammables",
+        "alt": "A yellow flammable liquids cabinet beside a red oily-waste can, with a worker dropping in a rag."
+      }
+    },
+    {
+      "id": "fire-17",
+      "objective": "GI.FIRE.2",
+      "type": "mcq",
+      "prompt": "You hear the fire alarm, but your lead thinks it's a test. Nobody told you about a test. What do you do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Wait until you smell smoke"
+        },
+        {
+          "id": "b",
+          "text": "Finish the part you're running first"
+        },
+        {
+          "id": "c",
+          "text": "Ask the lead to check the panel"
+        },
+        {
+          "id": "d",
+          "text": "Evacuate by your route and check in",
+          "isCorrect": true
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Unless you were told ahead of time it's a test, it's real.",
+        "incorrect": "Waiting costs the minutes you need. Unless you were told ahead of time it's a test, evacuate."
+      },
+      "critical": true
+    },
+    {
+      "id": "fire-18",
+      "objective": "GI.FIRE.3",
+      "type": "mcq",
+      "prompt": "How often should a portable extinguisher get a visual check?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Monthly",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "text": "Every five years"
+        },
+        {
+          "id": "c",
+          "text": "Only after it's used"
+        },
+        {
+          "id": "d",
+          "text": "Daily, by every worker in the area"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. A visual check every month, maintenance every year. [1910.157(e)(2)-(3)]",
+        "incorrect": "It's monthly for the visual check and yearly for maintenance. [1910.157(e)(2)-(3)]"
+      }
+    },
+    {
+      "id": "fire-19",
+      "objective": "GI.FIRE.4",
+      "type": "mcq",
+      "prompt": "Where should you NOT store flammable liquids?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "In an approved flammable cabinet"
+        },
+        {
+          "id": "b",
+          "text": "Near an exit or under stairs",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "In approved safety cans with lids on"
+        },
+        {
+          "id": "d",
+          "text": "In a flammable storage room"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Never block exits or stairs with flammables.",
+        "incorrect": "Approved cabinets, cans and rooms are fine. Near exits or under stairs isn't."
+      }
+    },
+    {
+      "id": "fire-20",
+      "objective": "GI.FIRE.2",
+      "type": "mcq",
+      "prompt": "During an evacuation you remember your phone is in your locker. What do you do?",
+      "points": 1,
+      "options": [
+        {
+          "id": "a",
+          "text": "Grab it if the locker is on your way"
+        },
+        {
+          "id": "b",
+          "text": "Leave it and keep going",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "text": "Ask a coworker to grab it"
+        },
+        {
+          "id": "d",
+          "text": "Go back once the smoke clears a bit"
+        }
+      ],
+      "answerKey": [],
+      "feedback": {
+        "correct": "Right. Never go back for belongings.",
+        "incorrect": "Never go back. Things can be replaced; you can't."
+      }
+    }
+  ]
+}
