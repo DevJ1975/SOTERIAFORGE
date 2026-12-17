@@ -41,6 +41,7 @@ namespace SoteriaForge.EditorTools
         {
             if (!File.Exists(DrillScene)) CreateDrillScene();
             // Hosts that cannot send Content-Encoding headers still load the build.
+            WebGraphics.Apply();
             PlayerSettings.WebGL.decompressionFallback = true;
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
             {
@@ -82,6 +83,7 @@ namespace SoteriaForge.EditorTools
         public static void BuildPlayerWebGL()
         {
             if (!File.Exists(PlayerScene)) CreatePlayerScene();
+            WebGraphics.Apply();
             PlayerSettings.WebGL.decompressionFallback = true;
             PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Brotli;
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
@@ -127,6 +129,7 @@ namespace SoteriaForge.EditorTools
         public static void BuildGamesWebGL()
         {
             if (!File.Exists(GamesScene)) CreateGamesScene();
+            WebGraphics.Apply();
             PlayerSettings.WebGL.decompressionFallback = true;
             PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Brotli;
             // The games scene first (the player opens it), then any 3D rooms that have

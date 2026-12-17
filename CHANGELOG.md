@@ -103,6 +103,12 @@ written after the fact from the git history.
   6.7.0, glTFast 6.21. Ambient occlusion moved from the PC renderer into the
   default volume profile with the same settings. Open branches pick it up when
   they merge `main`. (#169)
+- Forge web builds ask for WebGPU first and fall back to WebGL 2, with code
+  built for the smallest download (`Assets/Editor/WebGraphics.cs`). They also
+  switch Unity to the WebGL target before building: built from a Mac-target
+  editor, URP stripped the lit shaders and the 3D rooms drew as an empty sky.
+  Tank Watch looked the same on WebGPU as on WebGL 2; its wasm went from
+  9.3 MB to 8.4 MB, while the data file (103 MB) is nearly all textures. (#169)
 
 - iPhone app: the sign-in screen no longer offers "Set up a shared iPad" on phones
   (shared mode is for site iPads; MDM-managed phones still work). (#143)
